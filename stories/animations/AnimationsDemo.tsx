@@ -155,23 +155,28 @@ export function AnimationDemo() {
 export function AnimationNameDemo() {
   const rows = animationRows("animation-name", [
     { className: "animation-name:none", guidance: "Detaches the element from keyframes; paired timing longhands have nothing to play.", sampleLabel: "none" },
-    { className: "animation-name:spin", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite", guidance: "Names the spin theme keyframes explicitly and loads their top-level definition on demand.", sampleLabel: "spin" },
-    { className: "animation-name:pulse", sampleClassName: "animation-name:pulse animation-duration:1000 animation-iteration:infinite", guidance: "Loads reusable theme keyframes without using the all-in-one animation shorthand.", sampleLabel: "pulse" },
-    { className: "animation-name:fade-in", sampleClassName: "animation-name:fade-in animation-duration:1000 animation-iteration:infinite", guidance: "Loads the named theme keyframes while leaving timing longhands independently composable.", sampleLabel: "fade" },
+    {
+      className: "animation-name:spin",
+      sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite",
+      guidance: "References the already-defined spin keyframes. This preview uses animation:spin to make the theme resource available.",
+      sampleLabel: "spin",
+    },
+    { className: "animation-name:pulse", sampleClassName: "animation:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite", guidance: "References reusable pulse keyframes; animation:pulse provides the theme resource used by this preview.", sampleLabel: "pulse" },
+    { className: "animation-name:fade-in", sampleClassName: "animation:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:infinite", guidance: "References the fade-in keyframes while the explicit longhands independently control playback.", sampleLabel: "fade" },
   ]);
   return (
     <AnimationGuidedDemo
       property="animation-name"
       intro="animation-name chooses which @keyframes rule the element should play."
       examplesNote="Core animation-name forms: none, named keyframes, comma-separated names, and value-side variables."
-      referenceNote="Theme keyframe-name tokens, CSS keywords, TeaCSS-supported forms, and global keywords."
+      referenceNote="Named animation identifiers, CSS keywords, TeaCSS-supported forms, and global keywords."
       rows={rows}
       cssKeywordValues={["none"]}
       themeTokenValues={themeTokenValues(rows, ["none"])}
       supportedFormRows={animationNameSupportedRows}
       globalKeywordRows={animationGlobalKeywordRows("animation-name", "animation-name")}
-      groupTitle="Named keyframes"
-      groupNote="Static theme names load their top-level @keyframes automatically. External or runtime names only set animation-name, so provide their @keyframes at the stylesheet top level."
+      groupTitle="Named keyframe references"
+      groupNote="animation-name only selects an already-defined @keyframes resource. Define raw keyframes at the stylesheet top level, or use a named animation:<name> utility when TeaCSS should emit theme keyframes."
     />
   );
 }
@@ -225,10 +230,10 @@ export function AnimationDelayDemo() {
 
 export function AnimationDirectionDemo() {
   const rows = animationRows("animation-direction", [
-    { className: "animation-direction:normal", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:normal", guidance: "Each cycle plays from the first keyframe to the last.", sampleLabel: "normal" },
-    { className: "animation-direction:reverse", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:reverse", guidance: "Each cycle plays from the last keyframe back to the first.", sampleLabel: "reverse" },
-    { className: "animation-direction:alternate", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate", guidance: "Odd cycles play forward, even cycles play backward.", sampleLabel: "alt" },
-    { className: "animation-direction:alternate-reverse", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate-reverse", guidance: "Odd cycles play backward, even cycles play forward.", sampleLabel: "alt-rev" },
+    { className: "animation-direction:normal", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:normal", guidance: "Each cycle plays from the first keyframe to the last.", sampleLabel: "normal" },
+    { className: "animation-direction:reverse", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:reverse", guidance: "Each cycle plays from the last keyframe back to the first.", sampleLabel: "reverse" },
+    { className: "animation-direction:alternate", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate", guidance: "Odd cycles play forward, even cycles play backward.", sampleLabel: "alt" },
+    { className: "animation-direction:alternate-reverse", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate-reverse", guidance: "Odd cycles play backward, even cycles play forward.", sampleLabel: "alt-rev" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -270,8 +275,8 @@ export function AnimationIterationCountDemo() {
 
 export function AnimationPlayStateDemo() {
   const rows = animationRows("animation-play-state", [
-    { className: "animation-play:paused", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused", guidance: "Loads the animation but freezes it at its current position.", sampleLabel: "paused" },
-    { className: "animation-play:running", sampleClassName: "animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:running", guidance: "Lets the animation timeline advance normally.", sampleLabel: "run" },
+    { className: "animation-play:paused", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused", guidance: "Loads the animation but freezes it at its current position.", sampleLabel: "paused" },
+    { className: "animation-play:running", sampleClassName: "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:running", guidance: "Lets the animation timeline advance normally.", sampleLabel: "run" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -291,10 +296,10 @@ export function AnimationPlayStateDemo() {
 
 export function AnimationFillModeDemo() {
   const rows = animationRows("animation-fill-mode", [
-    { className: "animation-fill:none", sampleClassName: "opacity:25 animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "Returns to the underlying 25% opacity after playback.", replayable: true, sampleLabel: "none" },
-    { className: "animation-fill:forwards", sampleClassName: "opacity:25 animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "Keeps the final fully opaque keyframe after playback.", replayable: true, sampleLabel: "forward" },
-    { className: "animation-fill:backwards", sampleClassName: "opacity:25 animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Uses the transparent first frame during the delay, then returns to 25% opacity.", replayable: true, sampleLabel: "back" },
-    { className: "animation-fill:both", sampleClassName: "opacity:25 animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Uses the first frame during the delay and keeps the fully opaque final frame.", replayable: true, sampleLabel: "both" },
+    { className: "animation-fill:none", sampleClassName: "opacity:25 animation:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "Returns to the underlying 25% opacity after playback.", replayable: true, sampleLabel: "none" },
+    { className: "animation-fill:forwards", sampleClassName: "opacity:25 animation:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "Keeps the final fully opaque keyframe after playback.", replayable: true, sampleLabel: "forward" },
+    { className: "animation-fill:backwards", sampleClassName: "opacity:25 animation:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Uses the transparent first frame during the delay, then returns to 25% opacity.", replayable: true, sampleLabel: "back" },
+    { className: "animation-fill:both", sampleClassName: "opacity:25 animation:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Uses the first frame during the delay and keeps the fully opaque final frame.", replayable: true, sampleLabel: "both" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -313,49 +318,49 @@ export function AnimationFillModeDemo() {
 
 export function AnimationTimingFunctionDemo() {
   const rows = animationRows("animation-timing-function", [
-    { className: "animation-timing:linear", sampleClassName: "animation-name:slide-in-up animation-timing:linear animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Moves at constant speed between keyframes.", replayable: true, sampleLabel: "linear" },
-    { className: "animation-timing:ease", sampleClassName: "animation-name:slide-in-up animation-timing:ease animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Uses the browser's default easing curve.", replayable: true, sampleLabel: "ease" },
-    { className: "animation-timing:ease-in", sampleClassName: "animation-name:slide-in-up animation-timing:ease-in animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts slowly and accelerates into the motion.", replayable: true, sampleLabel: "in" },
-    { className: "animation-timing:ease-out", sampleClassName: "animation-name:slide-in-up animation-timing:ease-out animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts quickly and slows as it finishes.", replayable: true, sampleLabel: "out" },
+    { className: "animation-timing:linear", sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:linear animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Moves at constant speed between keyframes.", replayable: true, sampleLabel: "linear" },
+    { className: "animation-timing:ease", sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:ease animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Uses the browser's default easing curve.", replayable: true, sampleLabel: "ease" },
+    { className: "animation-timing:ease-in", sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:ease-in animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts slowly and accelerates into the motion.", replayable: true, sampleLabel: "in" },
+    { className: "animation-timing:ease-out", sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:ease-out animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts quickly and slows as it finishes.", replayable: true, sampleLabel: "out" },
     {
       className: "animation-timing:ease-in-out",
-      sampleClassName: "animation-name:slide-in-up animation-timing:ease-in-out animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:ease-in-out animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Starts and ends gently, with more speed in the middle.",
       replayable: true,
       sampleLabel: "in-out",
     },
     {
       className: "animation-timing:step-start",
-      sampleClassName: "animation-name:slide-in-up animation-timing:step-start animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:step-start animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Jumps at the start of each interval instead of interpolating smoothly.",
       replayable: true,
       sampleLabel: "start",
     },
-    { className: "animation-timing:step-end", sampleClassName: "animation-name:slide-in-up animation-timing:step-end animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Jumps at the end of each interval.", replayable: true, sampleLabel: "end" },
+    { className: "animation-timing:step-end", sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:step-end animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Jumps at the end of each interval.", replayable: true, sampleLabel: "end" },
     {
       className: "animation-timing:accelerate",
-      sampleClassName: "animation-name:slide-in-up animation-timing:accelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:accelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Uses the accelerating theme curve through --timing-accelerate.",
       replayable: true,
       sampleLabel: "accelerate",
     },
     {
       className: "animation-timing:decelerate",
-      sampleClassName: "animation-name:slide-in-up animation-timing:decelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:decelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Uses the decelerating theme curve through --timing-decelerate.",
       replayable: true,
       sampleLabel: "decelerate",
     },
     {
       className: "animation-timing:smooth",
-      sampleClassName: "animation-name:slide-in-up animation-timing:smooth animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:smooth animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Uses the emphasized smooth theme curve through --timing-smooth.",
       replayable: true,
       sampleLabel: "smooth",
     },
     {
       className: "animation-timing:tooltip",
-      sampleClassName: "animation-name:slide-in-up animation-timing:tooltip animation-duration:1400 animation-iteration:1 animation-fill:both",
+      sampleClassName: "animation:slide-in-up animation-name:slide-in-up animation-timing:tooltip animation-duration:1400 animation-iteration:1 animation-fill:both",
       guidance: "Uses the fast entrance theme curve through --timing-tooltip.",
       replayable: true,
       sampleLabel: "tooltip",
@@ -382,19 +387,19 @@ export function AnimationCompositionDemo() {
   const rows = animationRows("animation-composition", [
     {
       className: "animation-composition:replace",
-      sampleClassName: "transform:[scale(.75)] animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:replace",
+      sampleClassName: "transform:[scale(.75)] animation:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:replace",
       guidance: "At the fixed midpoint, the animated scale replaces the underlying 0.75 scale.",
       sampleLabel: "replace",
     },
     {
       className: "animation-composition:add",
-      sampleClassName: "transform:[scale(.75)] animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:add",
+      sampleClassName: "transform:[scale(.75)] animation:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:add",
       guidance: "At the same midpoint, the animated transform is added after the underlying scale.",
       sampleLabel: "add",
     },
     {
       className: "animation-composition:accumulate",
-      sampleClassName: "transform:[scale(.75)] animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:accumulate",
+      sampleClassName: "transform:[scale(.75)] animation:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:accumulate",
       guidance: "At the same midpoint, transform parameters accumulate with the underlying scale.",
       sampleLabel: "acc",
     },

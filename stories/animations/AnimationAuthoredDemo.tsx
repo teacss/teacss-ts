@@ -34,7 +34,7 @@ function ScrollDrivenScene({ className, title, kind, progressSource = "scroll" }
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this overflow region must be keyboard-scrollable. */}
         <section className={scrollViewportClassName} tabIndex={0} aria-label={`${title}; scroll to inspect animation progress`}>
           <span className={scrollSpacerClassName}>scroll down</span>
-          <MotionBox className={`animation-name:fade-in ${durationClassName} ${className} animation-fill:both`} compact scrollTarget>
+          <MotionBox className={`animation:fade-in animation-name:fade-in ${durationClassName} ${className} animation-fill:both`} compact scrollTarget>
             fade
           </MotionBox>
           <span className={scrollSpacerClassName}>scroll up</span>

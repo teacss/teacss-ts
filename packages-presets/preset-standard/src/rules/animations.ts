@@ -98,12 +98,6 @@ function resolveAnimationName(value: string): string | undefined {
   return items.length > 0 && items.every((item) => item === "none" || isCssString(item) || isKeyframesName(item)) ? arbitrary : undefined;
 }
 
-function staticAnimationNames(value: string): string[] {
-  const arbitrary = h.bracket(value);
-  if (arbitrary == null) return isKeyframesName(value) ? [value] : [];
-  return splitTopLevelCommas(arbitrary).filter(isKeyframesName);
-}
-
 function isAnimationRangeEndpoint(components: string[]): boolean {
   if (components.length === 1) return (animationRangeNames as readonly string[]).includes(components[0]) || isCssLengthPercentageValue(components[0]);
   return components.length === 2 && components[0] !== "normal" && (animationRangeNames as readonly string[]).includes(components[0]) && isCssLengthPercentageValue(components[1]);
@@ -154,20 +148,9 @@ export const animations: Rule<Theme>[] = [
   [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": resolveKeywordList(v, animationDirectionValues) })],
   [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": resolveKeywordList(v, animationFillValues) })],
   [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": resolveKeywordList(v, animationPlayValues) })],
-  // animation-name:<value> — names one or more animations. Statically known theme names load their
-  // matching top-level @keyframes on demand; external names and runtime variables remain property-only.
-  [
-    /^animation-name:(.+)$/,
-    ([, v], { symbols, theme }: RuleContext<Theme>): CSSValueInput[] | CSSObject | undefined => {
-      const name = resolveAnimationName(v);
-      if (name == null) return;
-      const definitions = staticAnimationNames(v).flatMap((animationName) => {
-        const body = theme.animation?.keyframes?.[animationName];
-        return body == null ? [] : [keyframesRule(animationName, body, symbols)];
-      });
-      return definitions.length === 0 ? { "animation-name": name } : [{ "animation-name": name }, ...definitions];
-    },
-  ],
+  // animation-name:<value> — references one or more already-defined @keyframes names.
+  // Resource generation belongs only to named `animation:<name>` theme utilities.
+  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": resolveAnimationName(v) })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": resolveNonnegativeTime(d, ["auto"]) }), { autocomplete: "animation-duration:<time>" }],
   [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": resolveTime(d) }), { autocomplete: "animation-delay:<time>" }],

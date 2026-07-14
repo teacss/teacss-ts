@@ -50,7 +50,7 @@ describe("finite animation replay", () => {
     const html = renderToStaticMarkup(<AnimationTimingFunctionDemo />);
 
     expect(html.includes("animation:bounce")).toEqual(false);
-    expect(html.match(/animation-name:slide-in-up animation-timing:/g)?.length).toEqual(11);
+    expect(html.match(/animation:slide-in-up animation-name:slide-in-up animation-timing:/g)?.length).toEqual(11);
     expect(html.match(/data-animation-replayable=""/g)?.length).toEqual(11);
     expect(html.includes("animation-timing:accelerate")).toEqual(true);
     expect(html.includes("animation-timing:decelerate")).toEqual(true);
@@ -60,14 +60,21 @@ describe("finite animation replay", () => {
     expect(html.includes("Uses the accelerating theme curve through --timing-accelerate.")).toEqual(true);
   });
 
-  it("uses longhands for direction and play-state comparisons without global controls overriding fixed play states", () => {
+  it("loads keyframes through animation while comparing direction and play-state longhands", () => {
     const directionHtml = renderToStaticMarkup(<AnimationDirectionDemo />);
     const playStateHtml = renderToStaticMarkup(<AnimationPlayStateDemo />);
 
-    expect(directionHtml.match(/animation-name:spin animation-duration:1000/g)?.length).toEqual(4);
-    expect(directionHtml.includes("animation:spin animation-duration:1000 animation-direction:")).toEqual(false);
-    expect(playStateHtml.includes("animation-name:spin animation-duration:1000")).toEqual(true);
+    expect(directionHtml.match(/animation:spin animation-name:spin animation-duration:1000/g)?.length).toEqual(4);
+    expect(playStateHtml.includes("animation:spin animation-name:spin animation-duration:1000")).toEqual(true);
     expect(playStateHtml.includes('data-animation-replay-controls=""')).toEqual(false);
+  });
+
+  it("documents animation-name as a reference to already-defined keyframes", () => {
+    const html = renderToStaticMarkup(<AnimationNameDemo />);
+
+    expect(html.includes("animation-name only selects an already-defined @keyframes resource.")).toEqual(true);
+    expect(html.match(/animation:(spin|pulse|fade-in) animation-name:/g)?.length).toEqual(3);
+    expect(html.includes("load their top-level @keyframes automatically")).toEqual(false);
   });
 
   it("gives composition samples an underlying transform and a fixed comparison time", () => {

@@ -55,10 +55,10 @@ describe("keyframes:<name> (removed public syntax)", () => {
 });
 
 describe("animation-name", () => {
-  assertRule("animation-name:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation-name\\:spin{animation-name:spin;}");
+  assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
-  assertRule("animation-name:[spin,_pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
+  assertRule("animation-name:[spin,_pulse]", ".animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
   assertRule("animation-name:[spin,_foo()]", "");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
   assertRule("animation-name:$x|spin", ".animation-name\\:\\$x\\|spin{animation-name:var(--x, spin);}");
@@ -76,14 +76,14 @@ describe("animation-name", () => {
   assertMerge(["animation-name:spin@hover", "animation-name:none@hover"], "animation-name:none@hover");
   assertMerge(["animation-name:spin", "animation-name:[spin,_foo()]"], "animation-name:spin animation-name:[spin,_foo()]");
 
-  it("emits valid custom theme keyframes on demand and trims a wrapped body", async () => {
+  it("does not emit custom theme keyframes", async () => {
     const generator = await createGenerator({
       presets: [presetStandard({ preflight: false })],
       theme: { animation: { keyframes: { probe: "  {from{opacity:0}to{opacity:1}}  " } } },
     });
     const css = (await generator.generate("animation-name:probe", { minify: true, preflights: false })).css;
 
-    expect(css).toEqual("@keyframes probe{from{opacity:0}to{opacity:1}}.animation-name\\:probe{animation-name:probe;}");
+    expect(css).toEqual(".animation-name\\:probe{animation-name:probe;}");
   });
 
   it("does not interpolate an invalid custom theme key into @keyframes", async () => {

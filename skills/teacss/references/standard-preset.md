@@ -68,12 +68,12 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 
 `animation:<theme-name>` emits the complete named animation and its matching
-top-level `@keyframes`. `animation-name:<theme-name>` also loads matching theme
-keyframes on demand while leaving duration, timing, iteration, and other
-longhands independently composable. TeaCSS does not provide a `keyframes:*`
-utility. For external names, quoted names, complete `animation:[…]` values, or
-runtime variables, define the corresponding raw `@keyframes` at the stylesheet
-top level.
+top-level `@keyframes`. `animation-name:<name>` only emits the
+`animation-name` declaration and references keyframes that are already defined;
+it never generates a keyframes resource. TeaCSS does not provide a
+`keyframes:*` utility. Define external keyframes as raw `@keyframes` at the
+stylesheet top level, or use a named `animation:<theme-name>` utility when
+TeaCSS should emit matching theme keyframes.
 
 `fill-color:` and `stroke-color:` emit the current Fill and Stroke color
 longhands. They accept colors (and comma-separated color lists for
