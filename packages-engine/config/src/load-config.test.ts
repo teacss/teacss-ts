@@ -1,5 +1,5 @@
 import { afterEach, expect, it, jest, spyOn } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { consola } from "consola";
 import { createRecoveryConfigLoader, findEntry, loadConfig } from "./index";
@@ -55,6 +55,26 @@ it("does not discover a convention file with @teacss text only inside CSS conten
   writeFileSync(join(dir, "index.css"), `.example { content: "@teacss;"; }\n`);
 
   expect(findEntry(dir)).toEqual(undefined);
+});
+
+it("surfaces errors while reading an existing convention entry", () => {
+  if (process.platform === "win32") return;
+
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, "@teacss;\n");
+  chmodSync(entry, 0);
+
+  let code: string | undefined;
+  try {
+    findEntry(dir);
+  } catch (error) {
+    code = (error as NodeJS.ErrnoException).code;
+  } finally {
+    chmodSync(entry, 0o600);
+  }
+
+  expect(code).toEqual("EACCES");
 });
 
 it("package.json entry overrides convention entries", () => {

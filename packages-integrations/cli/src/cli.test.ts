@@ -59,6 +59,17 @@ it("`teacss <glob> --stdout --preset standard` generates CSS with no config", ()
   expect(res.stdout).toContain("padding");
 });
 
+it("reports an unknown fallback preset at the CLI boundary", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--preset", "toString"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toEqual(1);
+  expect(res.stderr).toContain('Unknown preset "toString"');
+});
+
 it("emits preflight variables when the only utility comes from @apply", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-apply-"));
   dirs.push(dir);

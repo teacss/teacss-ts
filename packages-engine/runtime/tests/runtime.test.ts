@@ -24,6 +24,16 @@ describe("defaults", () => {
     await reload;
   });
 
+  it("drains settled tasks after a flush failure", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    ctx.tasks.push(Promise.reject(new Error("task failed")));
+
+    await expect(ctx.flushTasks()).rejects.toThrow("task failed");
+    expect(ctx.tasks).toEqual([]);
+    await expect(ctx.flushTasks()).resolves.toEqual(undefined);
+  });
+
   it("matches custom virtual module prefixes literally", async () => {
     const ctx = createContext({ virtualModulePrefix: "tea+dev" });
     await ctx.ready;

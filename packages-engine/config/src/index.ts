@@ -29,8 +29,9 @@ const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
 function hasTeacssDirective(file: string): boolean {
   try {
     return parseEntry(fs.readFileSync(file, "utf8")).hasTeacss;
-  } catch {
-    return false;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
   }
 }
 

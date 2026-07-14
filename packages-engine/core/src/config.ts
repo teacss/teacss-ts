@@ -24,6 +24,11 @@ const __RESOLVED = "_tea_resolved";
 export async function resolvePreset<Theme extends object = object>(presetInput: PresetOrFactoryAwaitable<Theme>): Promise<Preset<Theme>> {
   let preset = typeof presetInput === "function" ? await presetInput() : await presetInput;
 
+  if (preset == null || typeof preset !== "object" || Array.isArray(preset)) {
+    const received = preset === null ? "null" : Array.isArray(preset) ? "array" : typeof preset;
+    throw new TypeError(`Invalid TeaCSS preset: expected an object, received ${received}.`);
+  }
+
   if (__RESOLVED in preset) return preset;
 
   preset = { ...preset };

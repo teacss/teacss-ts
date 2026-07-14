@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { conflicts } from "./conflicts";
-import { directionMap, radiusCornersForConflict } from "./helpers/mappings";
+import { directionMap, isDirectionKey, radiusCornersForConflict } from "./helpers/mappings";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
@@ -317,6 +317,7 @@ describe("standard conflict table", () => {
     expect(directionMap.c).toEqual(["-block"]);
     expect(directionMap.u).toEqual(["-block-start"]);
     expect(directionMap.n).toEqual(["-block-end"]);
+    expect(isDirectionKey("toString")).toEqual(false);
     const looseDirectionMap = directionMap as Record<string, unknown>;
     expect(looseDirectionMap.inline).toBeUndefined();
     expect(looseDirectionMap["x-start"]).toBeUndefined();

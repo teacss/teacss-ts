@@ -20,7 +20,7 @@ export type DirectionConflictSide = "top" | "right" | "bottom" | "left" | "inlin
 export const directionKeys = ["", "x", "y", "a", "c", "s", "e", "u", "n", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
 
 export function isDirectionKey(value: string): value is DirectionKey {
-  return value in directionMap;
+  return Object.hasOwn(directionMap, value);
 }
 
 export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {

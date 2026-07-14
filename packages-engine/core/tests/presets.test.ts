@@ -89,6 +89,17 @@ it("async function presets with async nested presets", async () => {
   `);
 });
 
+it("reports a stable error when a preset factory resolves to a non-object", async () => {
+  let message: string | undefined;
+  try {
+    await createGenerator({ presets: [async () => null as never] });
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual("Invalid TeaCSS preset: expected an object, received null.");
+});
+
 it("generate does not mutate a Set input when safelist entries are added", async () => {
   const uno = await createGenerator({
     safelist: ["foo"],

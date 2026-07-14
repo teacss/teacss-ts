@@ -62,7 +62,8 @@ export async function initializeConfig(options: CliOptions) {
       standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
     };
 
-    if (preset && preset in defaultPresets) {
+    if (preset) {
+      if (!Object.hasOwn(defaultPresets, preset)) throw new PrettyError(`Unknown preset "${preset}". Available preset: standard.`);
       await ctx.generator.setConfig({
         presets: [await defaultPresets[preset]()],
         transformers: [transformerDirectives()],

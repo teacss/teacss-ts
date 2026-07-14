@@ -109,7 +109,9 @@ describe("isObject", () => {
     expect(isObject({})).toBe(true);
     expect(isObject({ a: 1 })).toBe(true);
     expect(isObject([])).toBe(false);
-    expect(isObject(null)).toBeFalsy();
+    expect(isObject(null)).toEqual(false);
+    expect(isObject(0)).toEqual(false);
+    expect(isObject(undefined)).toEqual(false);
     expect(isObject("x")).toBe(false);
   });
 });
