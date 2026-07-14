@@ -4467,21 +4467,6 @@ Group order:
 
 ## shadows
 
-### shadow-color
-
-| 名称 | 结果 |
-|---|---|
-| `shadow-color:gray-100` | `--T-shadow-color:var(--color-gray-100);` |
-| `shadow-color:gray-150` | `--T-shadow-color:var(--color-gray-150);` |
-| `shadow-color:gray-200` | `--T-shadow-color:var(--color-gray-200);` |
-| `shadow-color:gray-300` | `--T-shadow-color:var(--color-gray-300);` |
-| `shadow-color:gray-400` | `--T-shadow-color:var(--color-gray-400);` |
-| `shadow-color:gray-500` | `--T-shadow-color:var(--color-gray-500);` |
-| `shadow-color:gray-600` | `--T-shadow-color:var(--color-gray-600);` |
-| `shadow-color:gray-700` | `--T-shadow-color:var(--color-gray-700);` |
-| `shadow-color:gray-800` | `--T-shadow-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 376 条生成示例 |
-
 ### shadow
 
 | 名称 | 结果 |
@@ -4496,6 +4481,21 @@ Group order:
 | `shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 6 条生成示例 |
+
+### shadow-color
+
+| 名称 | 结果 |
+|---|---|
+| `shadow-color:gray-100` | `--T-shadow-color:var(--color-gray-100);` |
+| `shadow-color:gray-150` | `--T-shadow-color:var(--color-gray-150);` |
+| `shadow-color:gray-200` | `--T-shadow-color:var(--color-gray-200);` |
+| `shadow-color:gray-300` | `--T-shadow-color:var(--color-gray-300);` |
+| `shadow-color:gray-400` | `--T-shadow-color:var(--color-gray-400);` |
+| `shadow-color:gray-500` | `--T-shadow-color:var(--color-gray-500);` |
+| `shadow-color:gray-600` | `--T-shadow-color:var(--color-gray-600);` |
+| `shadow-color:gray-700` | `--T-shadow-color:var(--color-gray-700);` |
+| `shadow-color:gray-800` | `--T-shadow-color:var(--color-gray-800);` |
+| … | Storybook 展示剩余 376 条生成示例 |
 
 ### inset-shadow
 

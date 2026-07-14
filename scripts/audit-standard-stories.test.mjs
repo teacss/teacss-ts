@@ -158,6 +158,8 @@ describe("audit-standard-stories", () => {
     const properties = uniqueProperties(categories.shadows);
     const stories = parseStandardStories(readFileSync(new URL("../stories/shadows/shadows.stories.tsx", import.meta.url), "utf8"));
 
+    expect(properties[0]).toEqual("shadow");
+    expect(properties[1]).toEqual("shadow-color");
     expect(properties.includes("shadow")).toEqual(true);
     expect(properties.includes("box-shadow")).toEqual(false);
     expect(properties.includes("box-shadow-offset")).toEqual(false);
@@ -165,6 +167,8 @@ describe("audit-standard-stories", () => {
     expect(properties.includes("box-shadow-spread")).toEqual(false);
     expect(properties.includes("box-shadow-position")).toEqual(false);
     expect(properties.includes("box-shadow-color")).toEqual(false);
+    expect(stories[0]?.property).toEqual("shadow");
+    expect(stories[1]?.property).toEqual("shadow-color");
     expect(stories.some((story) => story.property === "shadow")).toEqual(true);
     expect(stories.some((story) => story.property === "box-shadow")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-offset")).toEqual(false);

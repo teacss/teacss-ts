@@ -9,8 +9,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ShadowColor: Story = standardStory("shadows", "shadow-color", ShadowColorDemo);
 export const Shadow: Story = standardStory("shadows", "shadow", ShadowDemo);
+export const ShadowColor: Story = standardStory("shadows", "shadow-color", ShadowColorDemo);
 export const InsetShadow: Story = standardStory("shadows", "inset-shadow", InsetShadowDemo);
 export const InsetShadowColor: Story = standardStory("shadows", "inset-shadow-color", InsetShadowColorDemo);
 export const Ring: Story = standardStory("shadows", "ring", RingDemo);

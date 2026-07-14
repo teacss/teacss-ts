@@ -590,8 +590,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   shadows: [
-    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
     { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow", ...c.globalKeywords] },
+    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow", ...c.globalKeywords] },
     { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues },
     { property: "ring", bare: true, prefixes: [], values: ["ring"] },
