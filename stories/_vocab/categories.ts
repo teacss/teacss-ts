@@ -552,7 +552,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "direction", prefixes: ["direction"], values: [...c.directionValues, "[rtl]", "$direction"] },
     { property: "unicode-bidi", prefixes: ["unicode-bidi"], values: [...c.unicodeBidiValues, "[isolate]", "$bidi"] },
     { property: "text-orientation", prefixes: ["text-orientation"], values: [...c.textOrientationValues, "[upright]", "$orientation", ...c.globalKeywords] },
-    { property: "text-combine-upright", prefixes: ["text-combine-upright"], values: [...c.textCombineUprightValues, "[digits]", "[digits_2]", "$combine"] },
+    { property: "text-combine-upright", prefixes: ["text-combine-upright"], values: [...c.textCombineUprightValues, "[digits_2]", "$combine"] },
     { property: "ruby-position", prefixes: ["ruby-position"], values: [...c.rubyPositionValues, "[alternate_under]", "$position"] },
     { property: "ruby-align", prefixes: ["ruby-align"], values: [...c.rubyAlignValues, "[center]", "$align"] },
     { property: "ruby-merge", prefixes: ["ruby-merge"], values: [...c.rubyMergeValues, "[merge]", "$merge"] },

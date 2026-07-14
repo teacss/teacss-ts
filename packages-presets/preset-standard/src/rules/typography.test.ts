@@ -456,6 +456,8 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:revert", ".text-combine-upright\\:revert{text-combine-upright:revert;}");
   assertRule("text-combine-upright:revert-layer", ".text-combine-upright\\:revert-layer{text-combine-upright:revert-layer;}");
   assertRule("text-combine-upright:unset", ".text-combine-upright\\:unset{text-combine-upright:unset;}");
+  assertMerge(["text-combine-upright:digits", "text-combine-upright:[digits_2]"], "text-combine-upright:[digits_2]");
+  assertMerge(["text-combine-upright:[digits_2]", "text-combine-upright:$combine"], "text-combine-upright:$combine");
   assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
   assertMerge(["text-combine-upright:none", "text-combine-upright:digits"], "text-combine-upright:digits");
 });

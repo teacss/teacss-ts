@@ -3850,8 +3850,8 @@ Group order:
 | `text-combine-upright:revert` | `text-combine-upright:revert;` |
 | `text-combine-upright:revert-layer` | `text-combine-upright:revert-layer;` |
 | `text-combine-upright:unset` | `text-combine-upright:unset;` |
-| `text-combine-upright:[digits]` | `text-combine-upright:digits;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `text-combine-upright:[digits_2]` | `text-combine-upright:digits 2;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### ruby-position
 

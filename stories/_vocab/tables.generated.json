@@ -65337,10 +65337,6 @@
         "css": "text-combine-upright:unset;"
       },
       {
-        "class": "text-combine-upright:[digits]",
-        "css": "text-combine-upright:digits;"
-      },
-      {
         "class": "text-combine-upright:[digits_2]",
         "css": "text-combine-upright:digits 2;"
       },

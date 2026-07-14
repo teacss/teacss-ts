@@ -12,6 +12,7 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
+import { vocabularyMergeErrors } from "./vocab-merge-audit.mjs";
 
 const OUT = "stories/_vocab/tables.generated.json";
 const METADATA_OUT = "stories/_vocab/metadata.generated.json";
@@ -95,6 +96,8 @@ for (const [category, groups] of Object.entries(categories)) {
   out[category] = pages;
   metadata[category] = finalizePageMetadata(category, pages, pageMetadata, manifestErrors);
 }
+
+manifestErrors.push(...vocabularyMergeErrors(out));
 
 if (emptyTokens.length || overlongTokens.length || manifestErrors.length) {
   const failures = [];
