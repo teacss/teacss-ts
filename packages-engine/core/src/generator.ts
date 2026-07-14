@@ -113,10 +113,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Property-prefix dispatch index for `config.rulesDynamic`, rebuilt when the config changes. */
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
+  private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _configVersion = 0;
-  private get dynamicIndex() {
-    if (this._dynamicIndex?.config !== this.config) {
-      this._dynamicIndex = { config: this.config, ...buildDynamicIndex(this.config.rulesDynamic) };
+  private getDynamicIndex(config: ResolvedConfig<Theme>) {
+    if (this._dynamicIndex?.config !== config) {
+      this._dynamicIndex = { config, ...buildDynamicIndex(config.rulesDynamic) };
     }
     return this._dynamicIndex;
   }
@@ -179,18 +180,27 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return extracted;
   }
 
-  makeContext(raw: string, applied: VariantMatchedResult<Theme>): RuleContext<Theme> {
+  private makeContextForConfig(raw: string, applied: VariantMatchedResult<Theme>, config: ResolvedConfig<Theme>): RuleContext<Theme> {
     const context: RuleContext<Theme> = {
       rawSelector: raw,
       currentSelector: applied[1],
-      theme: this.config.theme,
+      theme: config.theme,
       generator: this,
       symbols,
       variantHandlers: applied[2],
       constructCSS: (...args) => this.constructCustomCSS(context, ...args),
       variantMatch: applied,
     };
+    this._contextConfigs.set(context, config);
     return context;
+  }
+
+  makeContext(raw: string, applied: VariantMatchedResult<Theme>): RuleContext<Theme> {
+    return this.makeContextForConfig(raw, applied, this.config);
+  }
+
+  private getContextConfig(context?: Readonly<RuleContext<Theme>>): ResolvedConfig<Theme> {
+    return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
   }
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
@@ -201,8 +211,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // use caches if possible
     if (this.cache.has(cacheKey)) return this.cache.get(cacheKey);
 
+    const config = this.config;
     const source = raw;
-    const current = this.config.preprocess.reduce((acc, p) => p(acc) ?? acc, source);
+    const current = config.preprocess.reduce((acc, p) => p(acc) ?? acc, source);
 
     if (this.isBlocked(current)) {
       this.blocked.add(raw);
@@ -210,7 +221,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return;
     }
 
-    const variantResults = await this.matchVariants(source, current);
+    const variantResults = await this.matchVariantsForConfig(source, current, config);
+    if (this.config !== config) return this.parseToken(raw, alias);
 
     if (variantResults.every((i) => !i || this.isBlocked(i[1]))) {
       this.blocked.add(raw);
@@ -219,9 +231,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     const handleVariantResult = async (matched: VariantMatchedResult<Theme>) => {
-      const context = this.makeContext(source, [alias || matched[0], matched[1], matched[2], matched[3]]);
+      const context = this.makeContextForConfig(source, [alias || matched[0], matched[1], matched[2], matched[3]], config);
 
-      if (this.config.details) context.variants = [...matched[3]];
+      if (config.details) context.variants = [...matched[3]];
 
       const expandedShortcut = await this.expandShortcut(context.currentSelector, context);
       const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
@@ -230,6 +242,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     };
 
     const result = (await Promise.all(variantResults.map((i) => handleVariantResult(i)))).flat().filter((x) => !!x);
+    if (this.config !== config) return this.parseToken(raw, alias);
     if (result?.length) {
       this.cache.set(cacheKey, result);
       return result;
@@ -459,9 +472,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async matchVariants(raw: string, current?: string): Promise<readonly VariantMatchedResult<Theme>[]> {
+    return this.matchVariantsForConfig(raw, current, this.config);
+  }
+
+  private async matchVariantsForConfig(raw: string, current: string | undefined, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
     const context: VariantContext<Theme> = {
       rawSelector: raw,
-      theme: this.config.theme,
+      theme: config.theme,
       generator: this,
     };
 
@@ -471,7 +488,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       while (applied) {
         applied = false;
         const processed = result[1];
-        for (const v of this.config.variants) {
+        for (const v of config.variants) {
           if (!v.multiPass && variants.has(v)) continue;
           // Sync fast path: only await variants that actually return a thenable.
           const matched = v.match(processed, context);
@@ -519,7 +536,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return await match([raw, current || raw, [], new Set<Variant<Theme>>()]);
   }
 
-  private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw)): UtilObject[] {
+  private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw), context?: Readonly<RuleContext<Theme>>): UtilObject[] {
     // Order by `order` only when there's more than one — a 0/1-length list is
     // already sorted, so skip the slice + sort allocations (the common case).
     const ordered = variantHandlers.length > 1 ? variantHandlers.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) : variantHandlers;
@@ -554,7 +571,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     });
 
     const { parent, parentOrder } = variantContextResult;
-    if (parent != null && parentOrder != null) this.parentOrders.set(parent, parentOrder);
+    const config = this.getContextConfig(context);
+    if (config === this.config && parent != null && parentOrder != null) this.parentOrders.set(parent, parentOrder);
 
     const obj: UtilObject = {
       selector: [variantContextResult.prefix, variantContextResult.selector, variantContextResult.pseudo].join(""),
@@ -565,7 +583,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       noMerge: variantContextResult.noMerge,
     };
 
-    return this.config.postprocess.reduce<UtilObject[]>(
+    return config.postprocess.reduce<UtilObject[]>(
       (utilities, p) => {
         const result: UtilObject[] = [];
         for (const util of utilities) {
@@ -586,7 +604,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const normalizedBody = normalizeCSSEntries(body);
     if (isString(normalizedBody)) return normalizedBody;
 
-    return this.applyVariants([0, overrideSelector || context.rawSelector, normalizedBody, undefined, context.variantHandlers])
+    return this.applyVariants([0, overrideSelector || context.rawSelector, normalizedBody, undefined, context.variantHandlers], undefined, undefined, undefined, context)
       .map(({ selector, entries, parent }) => {
         const cssBody = `${selector}{${entriesToCss(entries)}}`;
         if (parent) return `${parent}{${cssBody}}`;
@@ -596,19 +614,21 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async parseUtil(input: string | VariantMatchedResult<Theme>, context: RuleContext<Theme>, internal = false, shortcutPrefix?: string | string[] | undefined): Promise<(ParsedUtil | RawUtil)[] | undefined> {
-    const variantResults = isString(input) ? await this.matchVariants(input) : [input];
+    const config = this.getContextConfig(context);
+    const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
 
     const parse = async ([raw, processed, variantHandlers]: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
-      if (this.config.details) context.rules = context.rules ?? [];
+      if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
       const scopeContext = {
         ...context,
         variantHandlers,
       };
+      this._contextConfigs.set(scopeContext, this.getContextConfig(context));
 
       // use map to for static rules
-      const staticMatch = this.config.rulesStaticMap[processed];
+      const staticMatch = config.rulesStaticMap[processed];
       if (staticMatch) {
         if (staticMatch[1] && (internal || !staticMatch[2]?.internal)) {
           return this.resolveCSSResult(raw, staticMatch[1], staticMatch, scopeContext);
@@ -619,7 +639,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       // bucket (+ the prefix-less fallback) instead of all ~300 dynamic rules.
       // Each bucket preserves scan order, so priority is identical to a full scan.
       const colon = processed.indexOf(":");
-      const candidates = (colon > 0 && this.dynamicIndex.map.get(processed.slice(0, colon))) || this.dynamicIndex.fallback;
+      const dynamicIndex = this.getDynamicIndex(config);
+      const candidates = (colon > 0 && dynamicIndex.map.get(processed.slice(0, colon))) || dynamicIndex.fallback;
 
       // match rules
       for (const rule of candidates) {
@@ -680,10 +701,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private resolveCSSResult = (raw: string, result: CSSValueInput | string | (CSSValueInput | string)[], rule: Rule<Theme>, context: RuleContext<Theme>) => {
     const entries = normalizeCSSValues(result).filter((i) => i.length) as (string | CSSEntriesInput)[];
     if (entries.length) {
-      if (this.config.details) {
+      const config = this.getContextConfig(context);
+      if (config.details) {
         context.rules!.push(rule);
       }
-      context.generator.activatedRules.add(rule);
+      if (config === this.config) context.generator.activatedRules.add(rule);
       const meta = rule[2];
 
       return entries.map((css): ParsedUtil | RawUtil => {
@@ -741,9 +763,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   stringifyUtil(parsed?: ParsedUtil | RawUtil, context?: RuleContext<Theme>): StringifiedUtil<Theme>[] | undefined {
     if (!parsed) return;
-    if (isRawUtil(parsed)) return [[parsed[0], undefined, parsed[1], undefined, parsed[2], this.config.details ? context : undefined, undefined]];
+    const config = this.getContextConfig(context);
+    if (isRawUtil(parsed)) return [[parsed[0], undefined, parsed[1], undefined, parsed[2], config.details ? context : undefined, undefined]];
 
-    const utilities = this.applyVariants(parsed);
+    const utilities = this.applyVariants(parsed, undefined, undefined, undefined, context);
     const result: StringifiedUtil<Theme>[] = [];
     for (const util of utilities) {
       const { selector, entries, parent, layer: variantLayer, sort: variantSort, noMerge } = util;
@@ -760,13 +783,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const { layer: metaLayer, sort: metaSort, ...meta } = parsed[3] ?? {};
         ruleMeta = { ...meta, layer: variantLayer ?? metaLayer, sort: variantSort ?? metaSort };
       }
-      result.push([parsed[0], selector, body, parent, ruleMeta, this.config.details ? context : undefined, noMerge]);
+      result.push([parsed[0], selector, body, parent, ruleMeta, config.details ? context : undefined, noMerge]);
     }
     return result;
   }
 
   async expandShortcut(input: string, context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
-    return this.expandConfiguredExpansions(input, context, depth, this.config.shortcuts, "shortcut");
+    return this.expandConfiguredExpansions(input, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
   async expandConfiguredExpansions(
@@ -779,7 +802,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   ): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
     if (depth === 0 || !entries.length) return;
 
-    const recordExpansion = this.config.details
+    const config = this.getContextConfig(context);
+    const recordExpansion = config.details
       ? (entry: ExpansionEntry<Theme>) => {
           context.shortcuts = context.shortcuts ?? [];
           context.shortcuts.push(entry as Shortcut<Theme>);
@@ -829,7 +853,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     if (!result) {
-      const matched = isString(input) ? await this.matchVariants(input) : [input];
+      const matched = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
@@ -861,7 +885,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     ];
   }
 
-  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta = { layer: this.config.shortcutsLayer }): Promise<StringifiedUtil<Theme>[] | undefined> {
+  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta): Promise<StringifiedUtil<Theme>[] | undefined> {
+    const config = this.getContextConfig(context);
+    meta = meta ?? { layer: config.shortcutsLayer };
     const layerMap = new BetterMap<string | undefined, TwoKeyMap<string, string | undefined, [[CSSEntries, boolean, number][], number]>>();
 
     const parsed = (
@@ -873,7 +899,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             : // inline CSS value from an expansion
               [[Number.POSITIVE_INFINITY, "{inline}", normalizeCSSEntries(i.value), undefined, i.handles] as ParsedUtil];
 
-          if (!result && this.config.warn) warnOnce(`unmatched utility "${i}" in shortcut "${parent[1]}"`);
+          if (!result && config.warn) warnOnce(`unmatched utility "${i}" in shortcut "${parent[1]}"`);
           return result || [];
         }),
       )
@@ -892,7 +918,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       const isNoMerge = Object.fromEntries(item[2])[symbols.shortcutsNoMerge];
       const variants = [...item[4], ...(!isNoMerge ? parentVariants : [])];
-      for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw)) {
+      for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw, undefined, context)) {
         // find existing layer and merge
         const selectorMap = layerMap.getFallback(layer ?? meta.layer, new TwoKeyMap());
         // find existing selector/mediaQuery pair and merge
