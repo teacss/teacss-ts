@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
-import { isRingLengthValue } from "../helpers/shadow-syntax";
+import { isNonnegativeLengthValue } from "../helpers/shadow-syntax";
 import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
@@ -9,7 +9,7 @@ function outlineWidth(value: string): string | number | undefined {
   if (value === "px") return;
   const global = h.global(value);
   if (global != null) return global;
-  if (!isRingLengthValue(value)) return;
+  if (!isNonnegativeLengthValue(value)) return;
   return h.bracket.cssvar.px(value);
 }
 

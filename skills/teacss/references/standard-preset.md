@@ -28,19 +28,20 @@ and CSS-wide keywords emit the composed standard `box-shadow` declaration.
 standard `box-shadow:` spelling and its CSS Borders 4 longhands are reserved as
 Planned and are not current utilities.
 
-Use the established `i` mnemonic for inset shadow layers and rings:
-`i-shadow:`, `i-shadow-color:`, `i-ring-width:`, and `i-ring-color:`. Their
+Use the established `i` mnemonic for inset shadow layers and boxrims:
+`i-shadow:`, `i-shadow-color:`, `i-boxrim-width:`, and `i-boxrim-color:`. Their
 internal composition variables use the same spelling,
-including `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-ring-shadow`, and
-`--T-i-ring-color`. Custom inset-shadow theme steps use `theme.iShadow` and the
+including `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-boxrim-shadow`, and
+`--T-i-boxrim-color`. Custom inset-shadow theme steps use `theme.iShadow` and the
 `--i-shadow-*` namespace. The former `inset-shadow*` and `inset-ring*`
 spellings are not compatibility aliases.
 
-Ring widths use only the explicit `ring-width:` and `i-ring-width:` forms.
-Bare `ring` and bare `i-ring` are not utilities; migrate their former 1px
-behavior to `ring-width:1` and `i-ring-width:1`. The value-bearing `ring:` and
-`i-ring:` shorthand forms are also absent. Colors remain separate through
-`ring-color:` and `i-ring-color:`.
+The box-shadow rim component uses only the explicit `boxrim-width:` and
+`i-boxrim-width:` forms. Bare `boxrim` and bare `i-boxrim` are not utilities.
+Colors remain separate through `boxrim-color:` and `i-boxrim-color:`, while an
+outside gap uses `boxrim-offset:` and `boxrim-offset-color:`. The former
+`ring-*` and `i-ring-*` utility spellings are not compatibility aliases; rename
+their prefix directly to `boxrim-*` or `i-boxrim-*`.
 
 ## Major Utility Families
 
@@ -55,7 +56,7 @@ behavior to `ring-width:1` and `i-ring-width:1`. The value-bearing `ring:` and
 | fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
-| shadows/graphics/svgs/filters/transforms | `shadow:3x`, `i-shadow:2x`, `i-ring-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
+| shadows/graphics/svgs/filters/transforms | `shadow:3x`, `i-shadow:2x`, `i-boxrim-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 

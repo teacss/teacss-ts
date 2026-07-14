@@ -48,7 +48,7 @@ describe("resolveEntryConfig", () => {
     const gen = await createGenerator(config);
     const result = await gen.generate("i-shadow:soft", { preflights: false, minify: true });
 
-    expect(result.getLayer("utilities")).toEqual(".i-shadow\\:soft{--T-i-shadow:inset 0 2px 4px var(--T-i-shadow-color, #0003);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}");
+    expect(result.getLayer("utilities")).toEqual(".i-shadow\\:soft{--T-i-shadow:inset 0 2px 4px var(--T-i-shadow-color, #0003);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}");
   });
 
   test("no @preset → no implicit default; resolves to zero presets", async () => {

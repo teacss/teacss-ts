@@ -87,13 +87,13 @@ The standard CSS spelling `box-shadow:` is reserved as Planned together with `bo
 
 Current outer shadows use `shadow:`. Theme steps such as `shadow:2x`, complete values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`, and CSS-wide keywords emit the composed standard `box-shadow` declaration. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. The former `box-shadow:` TeaCSS spelling has no compatibility alias; migrate it directly to `shadow:`. Reconsider the six Planned standard-property spellings together only when their public grammar and longhand support are predictable enough for the v0 contract.
 
-#### Accepted Name Abbreviation: `i-` for Inset Shadow and Ring Families
+#### Accepted Names: `i-` for Inset Shadow and Boxrim Families
 
-The inset shadow and inside ring families use the same `i` mnemonic as TeaCSS inset positioning. Their canonical public spellings are `i-shadow:`, `i-shadow-color:`, `i-ring-width:`, and `i-ring-color:`. The abbreviation is applied to the whole family rather than mixing short roots with full longhands.
+The inset shadow and inside boxrim families use the same `i` mnemonic as TeaCSS inset positioning. Their canonical public spellings are `i-shadow:`, `i-shadow-color:`, `i-boxrim-width:`, and `i-boxrim-color:`. The abbreviation is applied to the whole family rather than mixing short roots with full longhands.
 
-The implementation follows the same names through every exposed layer: composition variables use `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-ring-shadow`, and `--T-i-ring-color`; the theme configuration key is `iShadow`; and `@custom` theme steps use the `--i-shadow-*` namespace. The former `inset-shadow*`, `inset-ring*`, `Theme.insetShadow`, and `--inset-shadow-*` spellings are removed without compatibility aliases.
+The implementation follows the same names through every exposed layer: composition variables use `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-boxrim-shadow`, and `--T-i-boxrim-color`; the theme configuration key is `iShadow`; and `@custom` theme steps use the `--i-shadow-*` namespace. The former `inset-shadow*`, `inset-ring*`, `Theme.insetShadow`, and `--inset-shadow-*` spellings are removed without compatibility aliases.
 
-Ring width stays explicit: use `ring-width:` for the outside ring and `i-ring-width:` for the inside ring, then pair them with `ring-color:` or `i-ring-color:` when needed. Bare `ring` and bare `i-ring` are removed without aliases; migrate their former 1px default directly to `ring-width:1` and `i-ring-width:1`. The value-bearing `ring:` and `i-ring:` shorthand forms also remain absent.
+The TeaCSS box-shadow rim component is named `boxrim` rather than `ring`. Its width stays explicit: use `boxrim-width:` for the outside boxrim and `i-boxrim-width:` for the inside boxrim, then pair them with `boxrim-color:` or `i-boxrim-color:` when needed. Outside gaps use `boxrim-offset:` and `boxrim-offset-color:`. Migrate `ring-width:` → `boxrim-width:`, `ring-color:` → `boxrim-color:`, `ring-offset:` → `boxrim-offset:`, `ring-offset-color:` → `boxrim-offset-color:`, `i-ring-width:` → `i-boxrim-width:`, and `i-ring-color:` → `i-boxrim-color:`. The former spellings are removed without aliases. Bare and value-bearing `boxrim` / `i-boxrim` forms remain absent.
 
 ## Minimal Language Surface
 

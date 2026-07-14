@@ -3,8 +3,8 @@ import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule, tester } from "../../tests/testers";
 import { presetStandard } from "../index";
 
-const BOX = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
-const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
+const BOX = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const OFFSET = "0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff)";
 const SHADOW_NONE = "0 0 var(--T-shadow-color, rgb(0 0 0 / 0))";
 const SHADOW_PX = "0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const SHADOW_1X = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
@@ -99,12 +99,28 @@ describe("planned CSS Borders 4 box-shadow shorthand and longhands", () => {
   assertRule("box-shadow-position:inset", "");
 });
 
-describe("removed inset shadow and ring spellings", () => {
+describe("removed inset shadow and boxrim spellings", () => {
   assertRule("inset-shadow:1x", "");
   assertRule("inset-shadow-color:red-800", "");
+  assertRule("inset-boxrim", "");
+  assertRule("inset-boxrim-width:2", "");
+  assertRule("inset-boxrim-color:red-800", "");
   assertRule("inset-ring", "");
   assertRule("inset-ring-width:2", "");
   assertRule("inset-ring-color:red-800", "");
+});
+
+describe("removed ring public spellings", () => {
+  assertRule("ring", "");
+  assertRule("ring:2", "");
+  assertRule("ring-width:2", "");
+  assertRule("ring-color:red-800", "");
+  assertRule("ring-offset:2", "");
+  assertRule("ring-offset-color:red-800", "");
+  assertRule("i-ring", "");
+  assertRule("i-ring:2", "");
+  assertRule("i-ring-width:2", "");
+  assertRule("i-ring-color:red-800", "");
 });
 
 describe("i-shadow: (value prefix) — themed key resolves locally; color via i-shadow-color:", () => {
@@ -177,112 +193,112 @@ describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () =
   assertMerge(["text-shadow:2x", "text-shadow-color:red-800/50"], "text-shadow:2x text-shadow-color:red-800/50");
 });
 
-describe("ring — bare form removed; use ring-width:", () => {
-  assertRule("ring", "");
-  assertRule("ring:2", "");
+describe("boxrim — bare form removed; use boxrim-width:", () => {
+  assertRule("boxrim", "");
+  assertRule("boxrim:2", "");
 });
 
-describe("ring-width (explicit ring width — handles [], $var)", () => {
-  assertRule("ring-width:1", `.ring-width\\:1{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:px", "");
-  assertRule("ring-width:2", `.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:+2px", `.ring-width\\:\\+2px{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:1e2px", `.ring-width\\:1e2px{--T-ring-shadow:${OFFSET}, 0 0 0 calc(100px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:2rpx", "");
-  assertRule("ring-width:[3px]", `.ring-width\\:\\[3px\\]{--T-ring-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:[calc(1px_*_progress(50%,_0%,_100%))]", `.ring-width\\:\\[calc\\(1px_\\*_progress\\(50\\%\\,_0\\%\\,_100\\%\\)\\)\\]{--T-ring-shadow:${OFFSET}, 0 0 0 calc(calc(1px * progress(50%, 0%, 100%)) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:$x", `.ring-width\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring-width:10%", "");
-  assertRule("ring-width:-2", "");
-  assertRule("ring-width:[10%]", "");
-  assertRule("ring-width:[-2px]", "");
-  assertRule("ring-length:2", "");
+describe("boxrim-width (explicit boxrim width — handles [], $var)", () => {
+  assertRule("boxrim-width:1", `.boxrim-width\\:1{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:px", "");
+  assertRule("boxrim-width:2", `.boxrim-width\\:2{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:+2px", `.boxrim-width\\:\\+2px{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:1e2px", `.boxrim-width\\:1e2px{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(100px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:2rpx", "");
+  assertRule("boxrim-width:[3px]", `.boxrim-width\\:\\[3px\\]{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:[calc(1px_*_progress(50%,_0%,_100%))]", `.boxrim-width\\:\\[calc\\(1px_\\*_progress\\(50\\%\\,_0\\%\\,_100\\%\\)\\)\\]{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(calc(1px * progress(50%, 0%, 100%)) + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:$x", `.boxrim-width\\:\\$x{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
+  assertRule("boxrim-width:10%", "");
+  assertRule("boxrim-width:-2", "");
+  assertRule("boxrim-width:[10%]", "");
+  assertRule("boxrim-width:[-2px]", "");
+  assertRule("boxrim-length:2", "");
 
-  assertMerge(["ring-width:1", "ring-width:2"], "ring-width:2");
-  assertMerge(["ring-width:1!", "ring-width:2"], "ring-width:1!");
-  assertMerge(["ring-width:1@hover", "ring-width:2"], "ring-width:1@hover ring-width:2");
-  assertMerge(["ring-width:1@hover", "ring-width:2@hover"], "ring-width:2@hover");
+  assertMerge(["boxrim-width:1", "boxrim-width:2"], "boxrim-width:2");
+  assertMerge(["boxrim-width:1!", "boxrim-width:2"], "boxrim-width:1!");
+  assertMerge(["boxrim-width:1@hover", "boxrim-width:2"], "boxrim-width:1@hover boxrim-width:2");
+  assertMerge(["boxrim-width:1@hover", "boxrim-width:2@hover"], "boxrim-width:2@hover");
 });
 
-describe("i-ring — bare form removed; use i-ring-width:", () => {
-  assertRule("i-ring", "");
-  assertRule("i-ring:2", "");
-  assertRule("i-ring-width:1", `.i-ring-width\\:1{--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);${BOX}}`);
-  assertRule("i-ring-width:+2px", `.i-ring-width\\:\\+2px{--T-i-ring-shadow:inset 0 0 0 2px var(--T-i-ring-color, currentColor);${BOX}}`);
-  assertRule("i-ring-width:1e2px", `.i-ring-width\\:1e2px{--T-i-ring-shadow:inset 0 0 0 100px var(--T-i-ring-color, currentColor);${BOX}}`);
-  assertRule("i-ring-width:px", "");
-  assertRule("i-ring-width:[3px]", `.i-ring-width\\:\\[3px\\]{--T-i-ring-shadow:inset 0 0 0 3px var(--T-i-ring-color, currentColor);${BOX}}`);
-  assertRule("i-ring-width:$x", `.i-ring-width\\:\\$x{--T-i-ring-shadow:inset 0 0 0 var(--x) var(--T-i-ring-color, currentColor);${BOX}}`);
-  assertRule("i-ring-color:red-800", ".i-ring-color\\:red-800{--T-i-ring-color:var(--color-red-800);}");
-  assertRule("i-ring-color:current", ".i-ring-color\\:current{--T-i-ring-color:currentColor;}");
-  assertRule("i-ring-color:$x", ".i-ring-color\\:\\$x{--T-i-ring-color:var(--x);}");
-  assertRule("i-ring-width:10%", "");
-  assertRule("i-ring-color:none", "");
-  assertRule("i-ring-color:red/nope", "");
-  assertRule("i-ring-color:[red,_blue]", "");
+describe("i-boxrim — bare form removed; use i-boxrim-width:", () => {
+  assertRule("i-boxrim", "");
+  assertRule("i-boxrim:2", "");
+  assertRule("i-boxrim-width:1", `.i-boxrim-width\\:1{--T-i-boxrim-shadow:inset 0 0 0 1px var(--T-i-boxrim-color, currentColor);${BOX}}`);
+  assertRule("i-boxrim-width:+2px", `.i-boxrim-width\\:\\+2px{--T-i-boxrim-shadow:inset 0 0 0 2px var(--T-i-boxrim-color, currentColor);${BOX}}`);
+  assertRule("i-boxrim-width:1e2px", `.i-boxrim-width\\:1e2px{--T-i-boxrim-shadow:inset 0 0 0 100px var(--T-i-boxrim-color, currentColor);${BOX}}`);
+  assertRule("i-boxrim-width:px", "");
+  assertRule("i-boxrim-width:[3px]", `.i-boxrim-width\\:\\[3px\\]{--T-i-boxrim-shadow:inset 0 0 0 3px var(--T-i-boxrim-color, currentColor);${BOX}}`);
+  assertRule("i-boxrim-width:$x", `.i-boxrim-width\\:\\$x{--T-i-boxrim-shadow:inset 0 0 0 var(--x) var(--T-i-boxrim-color, currentColor);${BOX}}`);
+  assertRule("i-boxrim-color:red-800", ".i-boxrim-color\\:red-800{--T-i-boxrim-color:var(--color-red-800);}");
+  assertRule("i-boxrim-color:current", ".i-boxrim-color\\:current{--T-i-boxrim-color:currentColor;}");
+  assertRule("i-boxrim-color:$x", ".i-boxrim-color\\:\\$x{--T-i-boxrim-color:var(--x);}");
+  assertRule("i-boxrim-width:10%", "");
+  assertRule("i-boxrim-color:none", "");
+  assertRule("i-boxrim-color:red/nope", "");
+  assertRule("i-boxrim-color:[red,_blue]", "");
 
-  assertMerge(["i-ring-width:[3px]", "i-ring-width:$x"], "i-ring-width:$x");
-  assertMerge(["i-ring-color:red-800", "i-ring-color:blue-800"], "i-ring-color:blue-800");
-  assertMerge(["i-ring-width:2!", "i-ring-width:[3px]"], "i-ring-width:2!");
-  assertMerge(["i-ring-width:2@hover", "i-ring-width:[3px]"], "i-ring-width:2@hover i-ring-width:[3px]");
-  assertMerge(["i-ring-width:[3px]@hover", "i-ring-width:2@hover"], "i-ring-width:2@hover");
+  assertMerge(["i-boxrim-width:[3px]", "i-boxrim-width:$x"], "i-boxrim-width:$x");
+  assertMerge(["i-boxrim-color:red-800", "i-boxrim-color:blue-800"], "i-boxrim-color:blue-800");
+  assertMerge(["i-boxrim-width:2!", "i-boxrim-width:[3px]"], "i-boxrim-width:2!");
+  assertMerge(["i-boxrim-width:2@hover", "i-boxrim-width:[3px]"], "i-boxrim-width:2@hover i-boxrim-width:[3px]");
+  assertMerge(["i-boxrim-width:[3px]@hover", "i-boxrim-width:2@hover"], "i-boxrim-width:2@hover");
 });
 
-describe("ring-color — full color grammar (--T-ring-color)", () => {
-  assertRule("ring-color:blue-800", ".ring-color\\:blue-800{--T-ring-color:var(--color-blue-800);}");
-  assertRule("ring-color:red", ".ring-color\\:red{--T-ring-color:red;}");
-  assertRule("ring-color:current", ".ring-color\\:current{--T-ring-color:currentColor;}");
-  assertRule("ring-color:[#abc]", ".ring-color\\:\\[\\#abc\\]{--T-ring-color:#abc;}");
-  assertRule("ring-color:$x", ".ring-color\\:\\$x{--T-ring-color:var(--x);}");
-  assertRule("ring-color:red-800/50", ".ring-color\\:red-800\\/50{--T-ring-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
-  assertRule("ring-color:none", "");
-  assertRule("ring-color:red/nope", "");
-  assertRule("ring-color:[none]", "");
-  assertRule("ring-color:[red,_blue]", "");
+describe("boxrim-color — full color grammar (--T-boxrim-color)", () => {
+  assertRule("boxrim-color:blue-800", ".boxrim-color\\:blue-800{--T-boxrim-color:var(--color-blue-800);}");
+  assertRule("boxrim-color:red", ".boxrim-color\\:red{--T-boxrim-color:red;}");
+  assertRule("boxrim-color:current", ".boxrim-color\\:current{--T-boxrim-color:currentColor;}");
+  assertRule("boxrim-color:[#abc]", ".boxrim-color\\:\\[\\#abc\\]{--T-boxrim-color:#abc;}");
+  assertRule("boxrim-color:$x", ".boxrim-color\\:\\$x{--T-boxrim-color:var(--x);}");
+  assertRule("boxrim-color:red-800/50", ".boxrim-color\\:red-800\\/50{--T-boxrim-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+  assertRule("boxrim-color:none", "");
+  assertRule("boxrim-color:red/nope", "");
+  assertRule("boxrim-color:[none]", "");
+  assertRule("boxrim-color:[red,_blue]", "");
 
-  assertMerge(["ring-color:red-800", "ring-color:blue-800"], "ring-color:blue-800");
-  assertMerge(["ring-width:2", "ring-color:blue-800"], "ring-width:2 ring-color:blue-800");
+  assertMerge(["boxrim-color:red-800", "boxrim-color:blue-800"], "boxrim-color:blue-800");
+  assertMerge(["boxrim-width:2", "boxrim-color:blue-800"], "boxrim-width:2 boxrim-color:blue-800");
 });
 
-describe("ring-offset (width) / ring-offset-color", () => {
-  assertRule("ring-offset:1", ".ring-offset\\:1{--T-ring-offset-width:1px;}");
-  assertRule("ring-offset:px", "");
-  assertRule("ring-offset:2", ".ring-offset\\:2{--T-ring-offset-width:2px;}");
-  assertRule("ring-offset:+2px", ".ring-offset\\:\\+2px{--T-ring-offset-width:2px;}");
-  assertRule("ring-offset:1e2px", ".ring-offset\\:1e2px{--T-ring-offset-width:100px;}");
-  assertRule("ring-offset:[3px]", ".ring-offset\\:\\[3px\\]{--T-ring-offset-width:3px;}");
-  assertRule("ring-offset:$x", ".ring-offset\\:\\$x{--T-ring-offset-width:var(--x);}");
-  assertRule("ring-offset-color:red-800", ".ring-offset-color\\:red-800{--T-ring-offset-color:var(--color-red-800);}");
-  assertRule("ring-offset-color:current", ".ring-offset-color\\:current{--T-ring-offset-color:currentColor;}");
-  assertRule("ring-offset-color:$x", ".ring-offset-color\\:\\$x{--T-ring-offset-color:var(--x);}");
-  assertRule("ring-offset:10%", "");
-  assertRule("ring-offset:-2", "");
-  assertRule("ring-offset:[10%]", "");
-  assertRule("ring-offset:[-2px]", "");
-  assertRule("ring-offset-color:none", "");
-  assertRule("ring-offset-color:red/nope", "");
-  assertRule("ring-offset-color:[red,_blue]", "");
+describe("boxrim-offset (width) / boxrim-offset-color", () => {
+  assertRule("boxrim-offset:1", ".boxrim-offset\\:1{--T-boxrim-offset-width:1px;}");
+  assertRule("boxrim-offset:px", "");
+  assertRule("boxrim-offset:2", ".boxrim-offset\\:2{--T-boxrim-offset-width:2px;}");
+  assertRule("boxrim-offset:+2px", ".boxrim-offset\\:\\+2px{--T-boxrim-offset-width:2px;}");
+  assertRule("boxrim-offset:1e2px", ".boxrim-offset\\:1e2px{--T-boxrim-offset-width:100px;}");
+  assertRule("boxrim-offset:[3px]", ".boxrim-offset\\:\\[3px\\]{--T-boxrim-offset-width:3px;}");
+  assertRule("boxrim-offset:$x", ".boxrim-offset\\:\\$x{--T-boxrim-offset-width:var(--x);}");
+  assertRule("boxrim-offset-color:red-800", ".boxrim-offset-color\\:red-800{--T-boxrim-offset-color:var(--color-red-800);}");
+  assertRule("boxrim-offset-color:current", ".boxrim-offset-color\\:current{--T-boxrim-offset-color:currentColor;}");
+  assertRule("boxrim-offset-color:$x", ".boxrim-offset-color\\:\\$x{--T-boxrim-offset-color:var(--x);}");
+  assertRule("boxrim-offset:10%", "");
+  assertRule("boxrim-offset:-2", "");
+  assertRule("boxrim-offset:[10%]", "");
+  assertRule("boxrim-offset:[-2px]", "");
+  assertRule("boxrim-offset-color:none", "");
+  assertRule("boxrim-offset-color:red/nope", "");
+  assertRule("boxrim-offset-color:[red,_blue]", "");
 
-  assertMerge(["ring-offset:2", "ring-offset:[3px]"], "ring-offset:[3px]");
-  assertMerge(["ring-offset-color:red-800", "ring-offset-color:blue-800"], "ring-offset-color:blue-800");
-  assertMerge(["ring-offset:2", "ring-offset-color:red-800"], "ring-offset:2 ring-offset-color:red-800");
+  assertMerge(["boxrim-offset:2", "boxrim-offset:[3px]"], "boxrim-offset:[3px]");
+  assertMerge(["boxrim-offset-color:red-800", "boxrim-offset-color:blue-800"], "boxrim-offset-color:blue-800");
+  assertMerge(["boxrim-offset:2", "boxrim-offset-color:red-800"], "boxrim-offset:2 boxrim-offset-color:red-800");
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
-  assertRule(["shadow:2x", "ring-width:2", "i-shadow:1x"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.i-shadow\\:1x{--T-i-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(["shadow:2x", "boxrim-width:2", "i-shadow:1x"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.i-shadow\\:1x{--T-i-shadow:${INSET_1X};${BOX}}.boxrim-width\\:2{--T-boxrim-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);${BOX}}`);
 });
 
-describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {
-  it("registers --T-shadow-color / --T-i-shadow-color / --T-text-shadow-color / --T-ring-color with inherits:false", async () => {
+describe("shadow/boxrim color vars are @property inherits:false (no bleed to children)", () => {
+  it("registers --T-shadow-color / --T-i-shadow-color / --T-text-shadow-color / --T-boxrim-color with inherits:false", async () => {
     const shadow = (await tester.properties("shadow:2x")) ?? "";
     const inset = (await tester.properties("i-shadow:2x")) ?? "";
     const text = (await tester.properties("text-shadow:2x")) ?? "";
-    const ring = (await tester.properties("ring-width:2")) ?? "";
-    const iRing = (await tester.properties("i-ring-width:2")) ?? "";
+    const boxrim = (await tester.properties("boxrim-width:2")) ?? "";
+    const iBoxrim = (await tester.properties("i-boxrim-width:2")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-i-shadow-color{syntax:"*";inherits:false;}');
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
-    expect(ring).toContain('@property --T-ring-color{syntax:"*";inherits:false;}');
-    expect(iRing).toContain('@property --T-i-ring-color{syntax:"*";inherits:false;}');
+    expect(boxrim).toContain('@property --T-boxrim-color{syntax:"*";inherits:false;}');
+    expect(iBoxrim).toContain('@property --T-i-boxrim-color{syntax:"*";inherits:false;}');
   });
 });

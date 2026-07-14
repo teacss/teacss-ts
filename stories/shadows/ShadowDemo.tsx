@@ -13,8 +13,8 @@ import tables from "../_vocab/tables.generated.json";
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
 const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
 const elevatedShadowGridClassName = `${demoSampleGridClassName} gap-column:[72px] gap-row:[64px] p:[32px]`;
-// Rings draw outside the box, so give them margin to keep the ring off neighbors.
-const ringBoxClassName = `${boxClassName} m:[6px]`;
+// Boxrims draw outside the box, so give them margin to keep the boxrim off neighbors.
+const boxrimBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
 const wellBoxClassName = `${boxLayoutClassName} bg-color:zinc-100 text-color:zinc-900`;
 const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
@@ -36,9 +36,9 @@ function shadowColorTarget(property: string) {
   if (property === "shadow-color") return "outer box shadow";
   if (property === "i-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
-  if (property === "ring-color") return "outside ring";
-  if (property === "i-ring-color") return "inside ring";
-  if (property === "ring-offset-color") return "ring offset gap";
+  if (property === "boxrim-color") return "outside boxrim";
+  if (property === "i-boxrim-color") return "inside boxrim";
+  if (property === "boxrim-offset-color") return "boxrim offset gap";
   return "";
 }
 
@@ -145,7 +145,7 @@ function isSupportedShadowValue(row: GeneratedGuidanceRow) {
   return false;
 }
 
-const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 // Theme layers keep their original color as a fallback, but resolve the override on the sample element.
 const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const iShadow1xCss = "inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
@@ -298,20 +298,20 @@ function shadowGuidance(property: string, value: string) {
     if (opacity) return `Uses text shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses text shadow step ${value}, casting shade behind glyphs.`;
   }
-  if (property === "ring-width") {
-    if (value === "px") return "Draws a 1px outside ring.";
-    if (value === "0") return "Removes the outside ring width.";
-    return `Draws an outside ring ${value}px wide.`;
+  if (property === "boxrim-width") {
+    if (value === "px") return "Draws a 1px outside boxrim.";
+    if (value === "0") return "Removes the outside boxrim width.";
+    return `Draws an outside boxrim ${value}px wide.`;
   }
-  if (property === "i-ring-width") {
-    if (value === "px") return "Draws a 1px inside ring.";
-    if (value === "0") return "Removes the inside ring width.";
-    return `Draws an inside ring ${value}px wide.`;
+  if (property === "i-boxrim-width") {
+    if (value === "px") return "Draws a 1px inside boxrim.";
+    if (value === "0") return "Removes the inside boxrim width.";
+    return `Draws an inside boxrim ${value}px wide.`;
   }
-  if (property === "ring-offset") {
-    if (value === "px") return "Creates a 1px gap between the box and the ring.";
-    if (value === "0") return "Removes the gap between the box and the ring.";
-    return `Creates a ${value}px gap between the box and the ring.`;
+  if (property === "boxrim-offset") {
+    if (value === "px") return "Creates a 1px gap between the box and the boxrim.";
+    if (value === "0") return "Removes the gap between the box and the boxrim.";
+    return `Creates a ${value}px gap between the box and the boxrim.`;
   }
   return `Sets ${property} to ${value}.`;
 }
@@ -340,43 +340,43 @@ const textShadowSamples = [
   { className: "text-shadow:[0_1px_2px_3px_red_inset]", children: "inset" },
 ] as const;
 
-const ringWidthSamples = [
-  { className: "ring-width:0", sampleClassName: "ring-width:0 ring-color:teal-500" },
-  { className: "ring-width:1", sampleClassName: "ring-width:1 ring-color:teal-500" },
-  { className: "ring-width:2", sampleClassName: "ring-width:2 ring-color:teal-500" },
-  { className: "ring-width:3", sampleClassName: "ring-width:3 ring-color:teal-500" },
-  { className: "ring-width:4", sampleClassName: "ring-width:4 ring-color:teal-500" },
-  { className: "ring-width:5", sampleClassName: "ring-width:5 ring-color:teal-500" },
-  { className: "ring-width:6", sampleClassName: "ring-width:6 ring-color:teal-500" },
-  { className: "ring-width:7", sampleClassName: "ring-width:7 ring-color:teal-500" },
-  { className: "ring-width:8", sampleClassName: "ring-width:8 ring-color:teal-500" },
-  { className: "ring-width:9", sampleClassName: "ring-width:9 ring-color:teal-500" },
+const boxrimWidthSamples = [
+  { className: "boxrim-width:0", sampleClassName: "boxrim-width:0 boxrim-color:teal-500" },
+  { className: "boxrim-width:1", sampleClassName: "boxrim-width:1 boxrim-color:teal-500" },
+  { className: "boxrim-width:2", sampleClassName: "boxrim-width:2 boxrim-color:teal-500" },
+  { className: "boxrim-width:3", sampleClassName: "boxrim-width:3 boxrim-color:teal-500" },
+  { className: "boxrim-width:4", sampleClassName: "boxrim-width:4 boxrim-color:teal-500" },
+  { className: "boxrim-width:5", sampleClassName: "boxrim-width:5 boxrim-color:teal-500" },
+  { className: "boxrim-width:6", sampleClassName: "boxrim-width:6 boxrim-color:teal-500" },
+  { className: "boxrim-width:7", sampleClassName: "boxrim-width:7 boxrim-color:teal-500" },
+  { className: "boxrim-width:8", sampleClassName: "boxrim-width:8 boxrim-color:teal-500" },
+  { className: "boxrim-width:9", sampleClassName: "boxrim-width:9 boxrim-color:teal-500" },
 ] as const;
 
-const iRingWidthSamples = [
-  { className: "i-ring-width:0", sampleClassName: "i-ring-width:0 i-ring-color:pink-500" },
-  { className: "i-ring-width:1", sampleClassName: "i-ring-width:1 i-ring-color:pink-500" },
-  { className: "i-ring-width:2", sampleClassName: "i-ring-width:2 i-ring-color:pink-500" },
-  { className: "i-ring-width:3", sampleClassName: "i-ring-width:3 i-ring-color:pink-500" },
-  { className: "i-ring-width:4", sampleClassName: "i-ring-width:4 i-ring-color:pink-500" },
-  { className: "i-ring-width:5", sampleClassName: "i-ring-width:5 i-ring-color:pink-500" },
-  { className: "i-ring-width:6", sampleClassName: "i-ring-width:6 i-ring-color:pink-500" },
-  { className: "i-ring-width:7", sampleClassName: "i-ring-width:7 i-ring-color:pink-500" },
-  { className: "i-ring-width:8", sampleClassName: "i-ring-width:8 i-ring-color:pink-500" },
-  { className: "i-ring-width:9", sampleClassName: "i-ring-width:9 i-ring-color:pink-500" },
+const iBoxrimWidthSamples = [
+  { className: "i-boxrim-width:0", sampleClassName: "i-boxrim-width:0 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:1", sampleClassName: "i-boxrim-width:1 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:2", sampleClassName: "i-boxrim-width:2 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:3", sampleClassName: "i-boxrim-width:3 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:4", sampleClassName: "i-boxrim-width:4 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:5", sampleClassName: "i-boxrim-width:5 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:6", sampleClassName: "i-boxrim-width:6 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:7", sampleClassName: "i-boxrim-width:7 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:8", sampleClassName: "i-boxrim-width:8 i-boxrim-color:pink-500" },
+  { className: "i-boxrim-width:9", sampleClassName: "i-boxrim-width:9 i-boxrim-color:pink-500" },
 ] as const;
 
-const ringOffsetSamples = [
-  { className: "ring-offset:0", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:0 ring-offset-color:amber-400" },
-  { className: "ring-offset:1", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:1 ring-offset-color:amber-400" },
-  { className: "ring-offset:2", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:2 ring-offset-color:amber-400" },
-  { className: "ring-offset:3", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400" },
-  { className: "ring-offset:4", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:4 ring-offset-color:amber-400" },
-  { className: "ring-offset:5", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:5 ring-offset-color:amber-400" },
-  { className: "ring-offset:6", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:6 ring-offset-color:amber-400" },
-  { className: "ring-offset:7", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:7 ring-offset-color:amber-400" },
-  { className: "ring-offset:8", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:8 ring-offset-color:amber-400" },
-  { className: "ring-offset:9", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:9 ring-offset-color:amber-400" },
+const boxrimOffsetSamples = [
+  { className: "boxrim-offset:0", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:0 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:1", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:1 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:2", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:2 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:3", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:4", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:4 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:5", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:5 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:6", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:6 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:7", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:7 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:8", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:8 boxrim-offset-color:amber-400" },
+  { className: "boxrim-offset:9", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:9 boxrim-offset-color:amber-400" },
 ] as const;
 
 // Per-property demos: each renders above its property's reference list,
@@ -399,7 +399,7 @@ export function ShadowDemo() {
   return (
     <ShadowDemoCanvas
       title="shadow"
-      intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a ring or inset shadow."
+      intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a boxrim or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
       groups={groups}
     />
@@ -437,62 +437,69 @@ export function TextShadowDemo() {
   );
 }
 
-export function RingWidthDemo() {
+export function BoxrimWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "ring-width:",
-      note: "The samples pair each explicit width with ring-color so the outside ring remains visible, including the zero-width reset.",
-      samples: [shadowSamplesNode("ring-width-samples", ringWidthSamples, ringBoxClassName)],
+      title: "boxrim-width:",
+      note: "The samples pair each explicit width with boxrim-color so the outside boxrim remains visible, including the zero-width reset.",
+      samples: [shadowSamplesNode("boxrim-width-samples", boxrimWidthSamples, boxrimBoxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. ring-width: sets its explicit width." examplesNote="Examples compare the outside ring width scale, including the 1px form and the zero-width reset." groups={groups} />;
+  return <ShadowDemoCanvas title="boxrim-width" intro="A boxrim is drawn outside the box through the box-shadow stack. boxrim-width: sets its explicit width." examplesNote="Examples compare the outside boxrim width scale, including the 1px form and the zero-width reset." groups={groups} />;
 }
 
-export function InsetRingWidthDemo() {
+export function InsetBoxrimWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-ring-width:",
-      note: "The samples pair each width with i-ring-color so the inside ring remains visible.",
-      samples: [shadowSamplesNode("i-ring-width-samples", iRingWidthSamples, boxClassName)],
+      title: "i-boxrim-width:",
+      note: "The samples pair each width with i-boxrim-color so the inside boxrim remains visible.",
+      samples: [shadowSamplesNode("i-boxrim-width-samples", iBoxrimWidthSamples, boxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-ring-width" intro="Inset ring is drawn inside the box edge. i-ring-width: sets its explicit inner width." examplesNote="Examples compare the inside ring width scale, including the 1px form and the zero-width reset." groups={groups} />;
+  return <ShadowDemoCanvas title="i-boxrim-width" intro="Inset boxrim is drawn inside the box edge. i-boxrim-width: sets its explicit inner width." examplesNote="Examples compare the inside boxrim width scale, including the 1px form and the zero-width reset." groups={groups} />;
 }
 
-export function RingOffsetDemo() {
+export function BoxrimOffsetDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "ring-offset:",
-      note: "Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.",
-      samples: [shadowSamplesNode("ring-offset-samples", ringOffsetSamples, `${boxClassName} m:[14px]`)],
+      title: "boxrim-offset:",
+      note: "Each sample keeps the same boxrim width and color so only the offset gap changes across the generated scale.",
+      samples: [shadowSamplesNode("boxrim-offset-samples", boxrimOffsetSamples, `${boxClassName} m:[14px]`)],
     },
   ];
 
-  return <ShadowDemoCanvas title="ring-offset" intro="Ring offset creates a gap between the box and the ring. The gap is filled by ring-offset-color, while the ring itself keeps its own ring-color." examplesNote="Examples compare ring offset gap widths while keeping ring width and color constant." groups={groups} />;
+  return (
+    <ShadowDemoCanvas
+      title="boxrim-offset"
+      intro="Boxrim offset creates a gap between the box and the boxrim. The gap is filled by boxrim-offset-color, while the boxrim itself keeps its own boxrim-color."
+      examplesNote="Examples compare boxrim offset gap widths while keeping boxrim width and color constant."
+      groups={groups}
+    />
+  );
 }
 
-export function RingColorDemo() {
+export function BoxrimColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "ring-color:",
-      note: "Use ring-color to tint the outside ring independently from the box fill and shadow layers.",
+      title: "boxrim-color:",
+      note: "Use boxrim-color to tint the outside boxrim independently from the box fill and shadow layers.",
       samples: [
         shadowSamplesNode(
-          "ring-color-samples",
+          "boxrim-color-samples",
           [
-            { className: "ring-color:teal-500", sampleClassName: "ring-width:2 ring-color:teal-500", children: "teal" },
-            { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
-            { className: "shadow:4x", sampleClassName: "shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", surfaceClassName: `${boxClassName} m:[10px]` },
+            { className: "boxrim-color:teal-500", sampleClassName: "boxrim-width:2 boxrim-color:teal-500", children: "teal" },
+            { className: "boxrim-color:sky-500", sampleClassName: "boxrim-width:2 boxrim-color:sky-500", children: "sky" },
+            { className: "shadow:4x", sampleClassName: "shadow:4x boxrim-width:2 boxrim-color:teal-500", children: "shadow + boxrim", surfaceClassName: `${boxClassName} m:[10px]` },
           ],
-          ringBoxClassName,
+          boxrimBoxClassName,
         ),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="ring-color" intro="ring-color tints the ring layer — and shadow layers compose, so a drop shadow and a colored ring can render at once." examplesNote="Examples show outside ring colors and composition with a box-shadow layer." groups={groups} />;
+  return <ShadowDemoCanvas title="boxrim-color" intro="boxrim-color tints the boxrim layer — and shadow layers compose, so a drop shadow and a colored boxrim can render at once." examplesNote="Examples show outside boxrim colors and composition with a box-shadow layer." groups={groups} />;
 }
 
 export function ShadowColorDemo() {
@@ -557,34 +564,34 @@ export function TextShadowColorDemo() {
   return <ShadowDemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs." examplesNote="Examples show text shadow color tokens applied to the generated glyph shadow scale." groups={groups} />;
 }
 
-export function InsetRingColorDemo() {
+export function InsetBoxrimColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-ring-color:",
-      note: "Use i-ring-color to tint the inside ring independently from outside rings and shadows.",
+      title: "i-boxrim-color:",
+      note: "Use i-boxrim-color to tint the inside boxrim independently from outside boxrims and shadows.",
       samples: [
-        shadowSamplesNode("i-ring-color-samples", [
-          { className: "i-ring-color:teal-500", sampleClassName: "i-ring-width:3 i-ring-color:teal-500", children: "teal" },
-          { className: "i-ring-color:jade-500", sampleClassName: "i-ring-width:3 i-ring-color:jade-500", children: "jade" },
+        shadowSamplesNode("i-boxrim-color-samples", [
+          { className: "i-boxrim-color:teal-500", sampleClassName: "i-boxrim-width:3 i-boxrim-color:teal-500", children: "teal" },
+          { className: "i-boxrim-color:jade-500", sampleClassName: "i-boxrim-width:3 i-boxrim-color:jade-500", children: "jade" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-ring-color" intro="i-ring-color tints the i-ring layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside ring layer." groups={groups} />;
+  return <ShadowDemoCanvas title="i-boxrim-color" intro="i-boxrim-color tints the i-boxrim layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside boxrim layer." groups={groups} />;
 }
 
-export function RingOffsetColorDemo() {
+export function BoxrimOffsetColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "ring-offset-color:",
-      note: "Use ring-offset-color with ring-offset; it fills only the gap between the box and the outside ring.",
+      title: "boxrim-offset-color:",
+      note: "Use boxrim-offset-color with boxrim-offset; it fills only the gap between the box and the outside boxrim.",
       samples: [
         shadowSamplesNode(
-          "ring-offset-color-samples",
+          "boxrim-offset-color-samples",
           [
-            { className: "ring-offset-color:amber-400", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400", children: "amber gap" },
-            { className: "ring-offset-color:sky-300", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300", children: "sky gap" },
+            { className: "boxrim-offset-color:amber-400", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:amber-400", children: "amber gap" },
+            { className: "boxrim-offset-color:sky-300", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:sky-300", children: "sky gap" },
           ],
           `${boxClassName} m:[10px]`,
         ),
@@ -592,5 +599,5 @@ export function RingOffsetColorDemo() {
     },
   ];
 
-  return <ShadowDemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring." examplesNote="Examples show color tokens applied to the offset gap while ring width and ring color stay constant." groups={groups} />;
+  return <ShadowDemoCanvas title="boxrim-offset-color" intro="boxrim-offset-color fills the offset gap between the box and its boxrim." examplesNote="Examples show color tokens applied to the offset gap while boxrim width and boxrim color stay constant." groups={groups} />;
 }

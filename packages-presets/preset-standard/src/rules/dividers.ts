@@ -1,7 +1,7 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, defineProperty, h, notLastChildSelector } from "../helpers";
-import { isRingLengthValue } from "../helpers/shadow-syntax";
+import { isNonnegativeLengthValue } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 
 type DivideAxis = "x" | "y";
@@ -29,7 +29,7 @@ function divideWidthValue(value: string): string | number | undefined {
   if (value === "px") return;
   const global = h.global(value);
   if (global != null) return global;
-  if (!isRingLengthValue(value)) return;
+  if (!isNonnegativeLengthValue(value)) return;
   return h.bracket.cssvar.px(value);
 }
 

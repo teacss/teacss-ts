@@ -1,31 +1,31 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
 import { applyOpacity, colorHandler, defineProperty, h, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
-import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow-syntax";
+import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 
 /**
- * Shadow & ring utilities: shadow / i-shadow / text-shadow + ring-width / i-ring-width.
+ * Shadow & boxrim utilities: shadow / i-shadow / text-shadow + boxrim-width / i-boxrim-width.
  *
- * shadow / i-shadow / ring-width / i-ring-width each write an independent layer var
- * (--T-shadow / --T-i-shadow / --T-ring-shadow / --T-i-ring-shadow) composed into
+ * shadow / i-shadow / boxrim-width / i-boxrim-width each write an independent layer var
+ * (--T-shadow / --T-i-shadow / --T-boxrim-shadow / --T-i-boxrim-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
  * theme.shadow / theme.iShadow / theme.textShadow. text-shadow is its own property (not composed).
  */
 
 // Composed box-shadow chain: each utility writes its own layer var.
-const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
+const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 
-// Color vars (--T-shadow-color / --T-i-shadow-color / --T-ring-color) are registered as
+// Color vars (--T-shadow-color / --T-i-shadow-color / --T-boxrim-color) are registered as
 // @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
-// but a parent's shadow/ring color no longer bleeds into descendants.
+// but a parent's shadow/boxrim color no longer bleeds into descendants.
 
-// outer ring: an optional offset gap (ring-offset) then the ring; width extends past the gap.
-const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
-const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
-const I_RING_PROPS: CSSValueInput[] = [defineProperty("--T-i-ring-color")];
+// outer boxrim: an optional offset gap (boxrim-offset) then the boxrim; width extends past the gap.
+const BOXRIM_OFFSET_SHADOW = "0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff)";
+const BOXRIM_PROPS: CSSValueInput[] = [defineProperty("--T-boxrim-color"), defineProperty("--T-boxrim-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-boxrim-offset-color", { syntax: "<color>", initialValue: "#fff" })];
+const I_BOXRIM_PROPS: CSSValueInput[] = [defineProperty("--T-i-boxrim-color")];
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function cssPx(value: string): string | number | undefined {
@@ -40,8 +40,8 @@ function cssPx(value: string): string | number | undefined {
   return match[2] ? `${normalized}${match[2]}` : `${normalized}px`;
 }
 
-export function ringLength(value: string): string | number | undefined {
-  if (!isRingLengthValue(value)) return undefined;
+export function boxrimLength(value: string): string | number | undefined {
+  if (!isNonnegativeLengthValue(value)) return undefined;
   const escaped = h.bracket.cssvar(value);
   if (escaped != null) return escaped;
   return cssPx(value);
@@ -144,43 +144,43 @@ function shadowDeclaration(property: string, layerVar: string | null, value: str
   return layerVar ? { [layerVar]: value, "box-shadow": BOX_SHADOW } : { [property]: value };
 }
 
-type RingLayer = (width: string) => CSSValueInput[];
+type BoxrimLayer = (width: string) => CSSValueInput[];
 
-function outerRingLayer(width: string): CSSValueInput[] {
-  return [{ "--T-ring-shadow": `${RING_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
+function outerBoxrimLayer(width: string): CSSValueInput[] {
+  return [{ "--T-boxrim-shadow": `${BOXRIM_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...BOXRIM_PROPS];
 }
 
-function iRingLayer(width: string): CSSValueInput[] {
-  return [{ "--T-i-ring-shadow": `inset 0 0 0 ${width} var(--T-i-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_RING_PROPS];
+function iBoxrimLayer(width: string): CSSValueInput[] {
+  return [{ "--T-i-boxrim-shadow": `inset 0 0 0 ${width} var(--T-i-boxrim-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_BOXRIM_PROPS];
 }
 
-function ringWidth(layer: RingLayer): DynamicMatcher<Theme> {
+function boxrimWidth(layer: BoxrimLayer): DynamicMatcher<Theme> {
   return ([, value]) => {
     if (value === "px") return;
-    const width = ringLength(value);
+    const width = boxrimLength(value);
     return width == null ? undefined : layer(String(width));
   };
 }
 
-/** Ring width/color/offset rules — each writes a layer var into the composed box-shadow. */
-function ringRules(): Rule<Theme>[] {
-  // Width uses the explicit `ring-width:` / `i-ring-width:` prefixes; color uses
-  // `ring-color:` / `i-ring-color:`. Bare and value-bearing ring shorthands are not exposed.
+/** Boxrim width/color/offset rules — each writes a layer var into the composed box-shadow. */
+function boxrimRules(): Rule<Theme>[] {
+  // Width uses the explicit `boxrim-width:` / `i-boxrim-width:` prefixes; color uses
+  // `boxrim-color:` / `i-boxrim-color:`. Bare and value-bearing boxrim shorthands are not exposed.
   return [
-    [/^ring-width:(.+)$/, ringWidth(outerRingLayer), { autocomplete: ["ring-width:<num>"] }],
-    [/^i-ring-width:(.+)$/, ringWidth(iRingLayer), { autocomplete: ["i-ring-width:<num>"] }],
-    [/^ring-color:(.+)$/, shadowColorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
-    [/^i-ring-color:(.+)$/, shadowColorHandler("--T-i-ring-color"), { autocomplete: "i-ring-color:$colors" }],
+    [/^boxrim-width:(.+)$/, boxrimWidth(outerBoxrimLayer), { autocomplete: ["boxrim-width:<num>"] }],
+    [/^i-boxrim-width:(.+)$/, boxrimWidth(iBoxrimLayer), { autocomplete: ["i-boxrim-width:<num>"] }],
+    [/^boxrim-color:(.+)$/, shadowColorHandler("--T-boxrim-color"), { autocomplete: "boxrim-color:$colors" }],
+    [/^i-boxrim-color:(.+)$/, shadowColorHandler("--T-i-boxrim-color"), { autocomplete: "i-boxrim-color:$colors" }],
     [
-      /^ring-offset:(.+)$/,
+      /^boxrim-offset:(.+)$/,
       (([, d]: string[]) => {
         if (d === "px") return undefined;
-        const width = ringLength(d);
-        return width == null ? undefined : { "--T-ring-offset-width": width };
+        const width = boxrimLength(d);
+        return width == null ? undefined : { "--T-boxrim-offset-width": width };
       }) as never,
-      { autocomplete: "ring-offset:<num>" },
+      { autocomplete: "boxrim-offset:<num>" },
     ],
-    [/^ring-offset-color:(.+)$/, shadowColorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
+    [/^boxrim-offset-color:(.+)$/, shadowColorHandler("--T-boxrim-offset-color"), { autocomplete: "boxrim-offset-color:$colors" }],
   ];
 }
 
@@ -220,8 +220,8 @@ export const shadows: Rule<Theme>[] = [
   [/^i-shadow:(.+)$/, shadowRule("iShadow", "box-shadow", "--T-i-shadow", "--T-i-shadow-color"), { autocomplete: ["i-shadow:$i-shadow", "i-shadow:[]"] }],
   [/^i-shadow-color:(.+)$/, shadowColorHandler("--T-i-shadow-color"), { autocomplete: "i-shadow-color:$colors" }],
 
-  // ── ring width/color/offset (box-shadow composition) ────────────────────
-  ...ringRules(),
+  // ── boxrim width/color/offset (box-shadow composition) ────────────────────
+  ...boxrimRules(),
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
   [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],

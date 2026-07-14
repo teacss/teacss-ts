@@ -41,7 +41,7 @@ function isDirectLength(value: string): boolean {
   return unitOnlyLengthRe.test(value) || cssLengthRe.test(value);
 }
 
-export function isRingLengthValue(value: string): boolean {
+export function isNonnegativeLengthValue(value: string): boolean {
   const arbitrary = decodeArbitraryValue(value);
   if (arbitrary != null) return splitTopLevelCommas(arbitrary).length === 1 && splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !hasNegativeTopLevelNumber(arbitrary);
   if (value.startsWith("[") || value.endsWith("]")) return false;
