@@ -3,7 +3,6 @@ import process from "node:process";
 import { pathToFileURL } from "node:url";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
-import type { Disposable } from "vscode-languageserver/node";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { registerColorProvider } from "./capabilities/colorProvider";
@@ -11,6 +10,7 @@ import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
+import { createConfigWatcherUpdater } from "./config-watcher";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -38,7 +38,6 @@ let settings: ServerSettings = { ...defaultSettings };
 let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let serverInitialized = false;
-let watcherDisposable: Disposable | undefined;
 const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
 const fallbackConfigSourceWatchers = [
   { globPattern: "**/*.css", kind: configSourceWatchKind },
@@ -96,19 +95,14 @@ function createService() {
   // The service self-manages autocomplete-cache invalidation; the server only
   // needs to refresh its config-source watchers when a context (re)loads.
   service.events.on("contextLoaded", () => {
-    void updateConfigWatchers();
+    void updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
   });
 }
 
-async function updateConfigWatchers(): Promise<void> {
-  if (!hasWatchedFilesCapability || !serverInitialized || !service) return;
+const configWatcherUpdater = createConfigWatcherUpdater(async () => {
+  const sourceFiles = service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
 
-  watcherDisposable?.dispose();
-  watcherDisposable = undefined;
-
-  const sourceFiles = service.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList());
-
-  watcherDisposable = await connection.client.register(DidChangeWatchedFilesNotification.type, {
+  return connection.client.register(DidChangeWatchedFilesNotification.type, {
     watchers: sourceFiles.length
       ? sourceFiles.map((file) => ({
           globPattern: {
@@ -119,6 +113,15 @@ async function updateConfigWatchers(): Promise<void> {
         }))
       : fallbackConfigSourceWatchers,
   });
+});
+
+async function updateConfigWatchers(): Promise<void> {
+  if (!hasWatchedFilesCapability || !serverInitialized || !service) return;
+  await configWatcherUpdater.update();
+}
+
+function reportServerError(action: string, error: unknown) {
+  connection.console.error(`[teacss] ${action}: ${error instanceof Error ? error.message : String(error)}`);
 }
 
 // Don't crash the server.
@@ -186,29 +189,33 @@ connection.onInitialized(async () => {
   }
   serverInitialized = true;
   connection.console.log("✅ TeaCSS Language Server initialized");
-  await updateConfigWatchers();
+  await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
 });
 
 let configReloadTimer: ReturnType<typeof setTimeout> | undefined;
 
 connection.onDidChangeWatchedFiles((_change) => {
   clearTimeout(configReloadTimer);
-  configReloadTimer = setTimeout(async () => {
-    if (!service) return;
-    connection.console.log("🔄 Config source changed, reloading TeaCSS...");
-    clearAllCache();
-    await service.contextManager.reload();
-    connection.console.log("🔵 Reloaded.");
-    await updateConfigWatchers();
+  configReloadTimer = setTimeout(() => {
+    void reloadConfigSources().catch((error) => reportServerError("Failed to reload config sources", error));
   }, 500);
 });
+
+async function reloadConfigSources() {
+  if (!service) return;
+  connection.console.log("🔄 Config source changed, reloading TeaCSS...");
+  clearAllCache();
+  await service.contextManager.reload();
+  connection.console.log("🔵 Reloaded.");
+  await updateConfigWatchers();
+}
 
 connection.onDidChangeConfiguration(async (change) => {
   const nextSettings = change.settings?.teacss;
   if (nextSettings) {
     mergeSettings(nextSettings);
     await applyConfiguredRoots();
-    await updateConfigWatchers();
+    await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
     service?.resetAutoCompleteCache();
   }
 });
