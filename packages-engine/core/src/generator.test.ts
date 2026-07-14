@@ -19,6 +19,60 @@ test("reports cached equivalent tokens without exposing parse cache tuples", asy
   expect(generator.getCachedEquivalentTokens("missing")).toEqual(["missing"]);
 });
 
+test("generation does not mutate rule result entries", async () => {
+  let bodyKey = "";
+  let entries: [string, string][] = [];
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^raw-body$/,
+        (_match, context) => {
+          bodyKey = context.symbols.body as unknown as string;
+          entries = [[bodyKey, "color:red;"]];
+          return entries;
+        },
+      ],
+    ],
+  });
+
+  const result = await generator.generate("raw-body", { preflights: false, minify: true });
+
+  expect(result.css).toEqual(".raw-body{color:red;}");
+  expect(entries).toEqual([[bodyKey, "color:red;"]]);
+});
+
+test("shortcut details keep rule order stable across async completion", async () => {
+  let resumeSlow!: () => void;
+  const slowReady = new Promise<void>((resolve) => {
+    resumeSlow = resolve;
+  });
+  const generator = await createGenerator({
+    envMode: "dev",
+    rules: [
+      [
+        /^slow$/,
+        async () => {
+          await slowReady;
+          return { color: "red" };
+        },
+      ],
+      [
+        /^fast$/,
+        () => {
+          resumeSlow();
+          return { display: "block" };
+        },
+      ],
+    ],
+    shortcuts: { combined: "slow fast" },
+  });
+
+  const result = await generator.generate("combined", { extendedInfo: true, preflights: false });
+  const rules = result.matched.get("combined")?.data[0][5]?.rules;
+
+  expect(rules?.map((rule) => rule[2]?.__index)).toEqual([0, 1]);
+});
+
 test("scope placeholder detection is stable across repeated calls", () => {
   expect(hasScopePlaceholder(".parent $$ .child")).toEqual(true);
   expect(hasScopePlaceholder(".parent $$ .child")).toEqual(true);

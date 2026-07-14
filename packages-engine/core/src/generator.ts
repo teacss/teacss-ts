@@ -9,7 +9,6 @@ import type {
   ControlSymbolsEntry,
   CSSEntries,
   CSSEntriesInput,
-  CSSEntry,
   CSSObject,
   CSSValueInput,
   DynamicExpansionMatcher,
@@ -720,6 +719,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (isString(css)) return [meta!.__index!, css, meta];
 
         // Extract variants from special symbols
+        let resolvedEntries = css as CSSEntries;
         let variants = context.variantHandlers;
         let entryMeta = meta;
         const setVariant = (variant: (typeof variants)[number]) => {
@@ -731,7 +731,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             ...partial,
           };
         };
-        for (const entry of css) {
+        for (const [index, entry] of css.entries()) {
           switch (entry[0]) {
             case symbols.variants:
               if (typeof entry[1] === "function") {
@@ -759,12 +759,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               setMeta({ noScope: entry[1] });
               break;
             case symbols.body:
-              (entry as unknown as CSSEntry)[0] = VirtualKey;
+              if (resolvedEntries === css) resolvedEntries = [...resolvedEntries];
+              resolvedEntries[index] = [VirtualKey, entry[1] as string];
               break;
           }
         }
 
-        return [meta!.__index!, raw, css as CSSEntries, entryMeta, variants];
+        return [meta!.__index!, raw, resolvedEntries, entryMeta, variants];
       });
     }
   };
@@ -915,6 +916,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       .flat(1)
       .filter(Boolean)
       .sort((a, b) => a[0] - b[0]);
+
+    // Async rule handlers above complete independently. Keep tooling details in
+    // resolved rule order instead of exposing timing-dependent completion order.
+    if (config.details && context.rules && context.rules.length > 1) {
+      context.rules.sort((a, b) => (a[2]?.__index ?? Number.POSITIVE_INFINITY) - (b[2]?.__index ?? Number.POSITIVE_INFINITY));
+    }
 
     const [raw, , parentVariants] = parent;
     const rawStringifiedUtil: StringifiedUtil<Theme>[] = [];
