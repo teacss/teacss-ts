@@ -17,8 +17,21 @@ import { parseScreen } from "./screen";
 import { parseTheme } from "./theme";
 import type { TeacssPostcssPluginOptions } from "./types";
 
+const DEFAULT_GENERATED_IGNORE = ["**/dist/**", "**/build/**", "**/storybook-static/**"];
+
 function fileSignature({ mtimeMs, ctimeMs, size, ino }: Stats) {
   return `${mtimeMs}:${ctimeMs}:${size}:${ino}`;
+}
+
+async function readScannedFile(file: string): Promise<{ content: string; signature: string } | undefined> {
+  try {
+    const signature = fileSignature(await stat(file));
+    const content = await readFile(file, "utf8");
+    return { content, signature };
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
+    throw error;
+  }
 }
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
@@ -103,14 +116,16 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       throw new Error(`TeaCSS config not found: ${message}`);
     }
 
-    const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
+    const configuredGlobs = generator.config.content?.filesystem;
+    const globs = configuredGlobs ?? defaultFilesystemGlobs;
     const needCheckNodeModules = globs.some((i) => i.includes("node_modules"));
+    const ignore = [...(needCheckNodeModules ? [] : ["**/node_modules/**"]), ...(configuredGlobs === undefined ? DEFAULT_GENERATED_IGNORE : [])];
     const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
     const entries = await glob(isScanTarget ? globs : [from], {
       cwd,
       absolute: true,
-      ignore: needCheckNodeModules ? undefined : ["**/node_modules/**"],
+      ignore,
       expandDirectories: false,
     });
 
@@ -155,17 +170,20 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
             parent: from,
           });
 
-          const signature = fileSignature(await stat(file));
+          const source = await readScannedFile(file);
+          if (!source) {
+            fileMap.delete(file);
+            fileClassMap.delete(file);
+            return;
+          }
+          if (fileMap.get(file) === source.signature) return;
 
-          if (fileMap.get(file) === signature) return;
-
-          const content = await readFile(file, "utf8");
-          const { matched } = await generator.generate(content, {
+          const { matched } = await generator.generate(source.content, {
             id: file,
           });
 
           fileClassMap.set(file, matched);
-          fileMap.set(file, signature);
+          fileMap.set(file, source.signature);
         }),
       );
       await Promise.all(promises);

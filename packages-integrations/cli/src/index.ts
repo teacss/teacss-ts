@@ -80,9 +80,13 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
     const files = await glob(entry.patterns, { cwd: options.cwd, absolute: true, expandDirectories: false });
-    const cssFiles = files.filter((f) => f.endsWith(".css")).filter((f) => f !== resolve(options.cwd, outFile));
-    const otherFiles = files.filter((f) => !f.endsWith(".css"));
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
+    const resolvedOutFile = resolve(options.cwd, outFile);
+    const resolvedSingleFile = resolve(options.cwd, singleKey);
+    const multiOutputFiles = new Set(files.filter((file) => file.endsWith(".css")).map((file) => file.replace(/(\.css)?$/, `-${hash(file)}.css`)));
+    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && (entry.splitCss !== "multi" || !multiOutputFiles.has(file)));
+    const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
+    const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
     const addToCache = (file: string, code: string, key: string) => {
       const existing = newCache.get(key) || [];
@@ -105,7 +109,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
       } else if (entry.splitCss === "multi") {
         const fileHash = hash(file);
         const currentOutFile = file.replace(/(\.css)?$/, `-${fileHash}.css`);
-        addToCache(file, code, files.length > 1 ? currentOutFile : outFile);
+        addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files
     }

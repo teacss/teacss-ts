@@ -160,6 +160,33 @@ it("drops utilities from source files that disappear between entry builds", asyn
   expect(second.css).not.toContain(".p\\:8");
 });
 
+it("tolerates a source file deleted after globbing but before reading", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-delete-race-"));
+  dirs.push(dir);
+  const source = join(dir, "content.html");
+  writeFileSync(source, '<div class="p:8"></div>\n');
+
+  const result = await postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: {
+        presets: [presetStandard()],
+        content: {
+          filesystem: ["*.html"],
+          inline: [
+            () => {
+              rmSync(source);
+              return "";
+            },
+          ],
+        },
+      } as any,
+    }),
+  ]).process("@teacss;", { from: join(dir, "input.css") });
+
+  expect(result.css).not.toContain(".p\\:8");
+});
+
 it("rescans a changed source file with an older timestamp", async () => {
   const dir = repoTempDir("postcss-source-replace-");
   const source = join(dir, "content.html");
@@ -205,6 +232,19 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
 
   expect(result.css).toContain("padding"); // p:8 from the scanned index.html
   expect(result.css).not.toContain("@teacss");
+});
+
+it("ignores generated output directories during the default scan", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-generated-"));
+  dirs.push(dir);
+  mkdirSync(join(dir, "storybook-static"));
+  writeFileSync(join(dir, "index.html"), '<div class="p:8"></div>\n');
+  writeFileSync(join(dir, "storybook-static", "stale.html"), '<div class="d:grid"></div>\n');
+
+  const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: { presets: [presetStandard()] } as any })]).process("@teacss;", { from: join(dir, "input.css") });
+
+  expect(result.css).toContain(".p\\:8");
+  expect(result.css).not.toContain(".d\\:grid");
 });
 
 it("extracts utilities from the PostCSS content option", async () => {

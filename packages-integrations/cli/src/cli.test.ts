@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,4 +82,38 @@ it("emits preflight variables when the only utility comes from @apply", () => {
   expect(css).toContain("padding:");
   expect(css).toContain("--spacing:");
   expect(css).not.toContain("@apply");
+});
+
+it("does not rescan its own multi-mode output on a repeated build", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { color: red; }\n");
+  const args = [bin, "*.css", "--out-file", "bundle.css", "--split-css", "multi", "--preset", "standard", "--no-preflights"];
+
+  const first = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+  const second = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+
+  expect(first.status).toEqual(0);
+  expect(second.status).toEqual(0);
+  expect(
+    readdirSync(dir)
+      .filter((file) => file.endsWith(".css"))
+      .sort(),
+  ).toEqual(["bundle.css", "input.css"]);
+});
+
+it("keeps repeated single-mode output byte-stable", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-single-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { color: red; }\n");
+  const args = [bin, "*.css", "--out-file", "bundle.css", "--split-css", "single", "--preset", "standard", "--no-preflights"];
+
+  const first = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+  const firstCss = readFileSync(join(dir, "bundle-merged.css"), "utf8");
+  const second = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+  const secondCss = readFileSync(join(dir, "bundle-merged.css"), "utf8");
+
+  expect(first.status).toEqual(0);
+  expect(second.status).toEqual(0);
+  expect(secondCss).toEqual(firstCss);
 });
