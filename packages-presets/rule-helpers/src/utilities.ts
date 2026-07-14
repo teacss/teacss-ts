@@ -1,4 +1,4 @@
-import { isString } from "@teacss/core";
+import { escapeRegExp, isString } from "@teacss/core";
 
 /**
  * Build the regex alternation fragment for a config's token separators, e.g.
@@ -6,7 +6,11 @@ import { isString } from "@teacss/core";
  * as a separator. Pure (no generator context) so it can be unit-tested directly.
  */
 export function joinSeparators(separators: string[], excludeDash = false): string {
-  return (excludeDash ? separators.filter((s) => s !== "-") : separators).join("|");
+  return (excludeDash ? separators.filter((s) => s !== "-") : separators)
+    .slice()
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join("|");
 }
 
 export function getBracket(str: string, open: string, close: string) {

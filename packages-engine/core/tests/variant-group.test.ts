@@ -17,6 +17,16 @@ describe("variant-group", () => {
     expect(expandVariantGroup("a-(b c) c-(a:b d)")).toEqual("a-b a-c c-a:b c-d");
   });
 
+  it("treats configured regex characters as literal separators", () => {
+    expect(expandVariantGroup("dark.(a b)", ["."])).toEqual("dark.a dark.b");
+    expect(expandVariantGroup("darkX(a b)", ["."])).toEqual("darkX(a b)");
+    expect(expandVariantGroup("dark*(a b)", ["*"])).toEqual("dark*a dark*b");
+  });
+
+  it("matches a multi-character separator before its prefix", () => {
+    expect(expandVariantGroup("dark::(a b)", [":", "::"])).toEqual("dark::a dark::b");
+  });
+
   it("tilde symbol", () => {
     expect(expandVariantGroup("a-(~ b c)")).toEqual("a a-b a-c");
   });

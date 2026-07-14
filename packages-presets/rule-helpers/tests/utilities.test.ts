@@ -12,6 +12,10 @@ describe("joinSeparators", () => {
     expect(joinSeparators(["-", ":"], true)).toBe(":");
     expect(joinSeparators(["-"], true)).toBe("");
   });
+
+  it("escapes regular-expression characters and matches longer separators first", () => {
+    expect(joinSeparators([":", "::", "."])).toEqual("::|:|\\.");
+  });
 });
 
 describe("getBracket", () => {

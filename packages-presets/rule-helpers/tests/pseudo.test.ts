@@ -69,10 +69,46 @@ describe("pseudo variant factories (behavioral, fake ctx)", () => {
     expect(base.match!("notapseudo:x", ctx)).toBeUndefined();
   });
 
+  it("rebuilds pseudo matchers when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const [base] = createPseudoClassesAndElements(utils);
+
+    expect((base.match!("hover:text", mutableCtx) as any)?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((base.match!("hover#text", mutableCtx) as any)?.matcher).toEqual("text");
+  });
+
+  it("rebuilds multi-pseudo matchers when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const [, multi] = createPseudoClassesAndElements(utils);
+
+    expect((multi.match!("selection:text", mutableCtx) as any[])?.[0]?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((multi.match!("selection#text", mutableCtx) as any[])?.[0]?.matcher).toEqual("text");
+  });
+
+  it("rebuilds pseudo-function matchers when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const v = createPseudoClassFunctions(utils);
+
+    expect((v.match!("not-hover:text", mutableCtx) as any)?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((v.match!("not-hover#text", mutableCtx) as any)?.matcher).toEqual("text");
+  });
+
   it("matches a tagged pseudo (group-hover:)", () => {
     const v = createTaggedPseudoClassMatcher("group", ".group", " ", utils);
     const r: any = v.match!("group-hover:text", ctx);
     expect(r?.matcher).toBe("text");
     expect(v.match!("group-nope", ctx)).toBeUndefined();
+  });
+
+  it("rebuilds tagged pseudo matchers when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const v = createTaggedPseudoClassMatcher("group", ".group", " ", utils);
+
+    expect((v.match!("group-hover:text", mutableCtx) as any)?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((v.match!("group-hover#text", mutableCtx) as any)?.matcher).toEqual("text");
   });
 });

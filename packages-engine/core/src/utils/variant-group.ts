@@ -1,11 +1,16 @@
 import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { notNull } from ".";
+import { escapeRegExp } from "./escape";
 
 const regexCache: Record<string, RegExp> = {};
 
 export function makeRegexClassGroup(separators = ["-", ":"]) {
-  const key = separators.join("|");
-  if (!regexCache[key]) regexCache[key] = new RegExp(`((?:[!@*<~\\w+:_-]|\\[&?>?:?\\S*\\])+?)(${key})\\(((?:[~!<>\\w\\s:/\\\\,%#.$?-]|\\[[^\\]]*?\\])+?)\\)(?!\\s*?=>)`, "gm");
+  const key = JSON.stringify(separators);
+  const separatorSource = [...separators]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join("|");
+  if (!regexCache[key]) regexCache[key] = new RegExp(`((?:[!@*<~\\w+:_-]|\\[&?>?:?\\S*\\])+?)(${separatorSource})\\(((?:[~!<>\\w\\s:/\\\\,%#.$?-]|\\[[^\\]]*?\\])+?)\\)(?!\\s*?=>)`, "gm");
   regexCache[key].lastIndex = 0;
   return regexCache[key];
 }

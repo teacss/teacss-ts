@@ -52,6 +52,15 @@ describe("variantMatcher (unit)", () => {
     expect(Array.isArray(handlers)).toBe(true);
     expect((handlers as any[]).length).toBe(2);
   });
+
+  it("rebuilds its matcher when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const v = variantMatcher("dark", () => ({}));
+
+    expect((v.match!("dark:text", mutableCtx) as any)?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((v.match!("dark#text", mutableCtx) as any)?.matcher).toEqual("text");
+  });
 });
 
 describe("variantParentMatcher", () => {
@@ -66,5 +75,14 @@ describe("variantParentMatcher", () => {
     const v = variantParentMatcher("dark", "@media dark");
     const handler: any = v.match!("dark:x", ctx);
     expect(handler.handle({ parent: "@media a" }, (x: any) => x).parent).toBe("@media a $$ @media dark");
+  });
+
+  it("rebuilds its matcher when configured separators change", () => {
+    const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
+    const v = variantParentMatcher("dark", "@media dark");
+
+    expect((v.match!("dark:text", mutableCtx) as any)?.matcher).toEqual("text");
+    mutableCtx.generator.config.separators = ["#"];
+    expect((v.match!("dark#text", mutableCtx) as any)?.matcher).toEqual("text");
   });
 });

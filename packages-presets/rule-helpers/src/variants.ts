@@ -4,10 +4,15 @@ import { getBracket, joinSeparators } from "./utilities";
 
 export function variantMatcher<T extends object = object>(name: string, handler: Arrayable<(input: VariantHandlerContext) => Record<string, any>>, options: Omit<VariantObject<T>, "match"> = {}): VariantObject<T> {
   let re: RegExp;
+  let separatorSource: string;
   return {
     name,
     match(input, ctx) {
-      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${joinSeparators(ctx.generator.config.separators)})`);
+      const nextSeparatorSource = joinSeparators(ctx.generator.config.separators);
+      if (!re || separatorSource !== nextSeparatorSource) {
+        separatorSource = nextSeparatorSource;
+        re = new RegExp(`^${escapeRegExp(name)}(?:${separatorSource})`);
+      }
 
       const match = input.match(re);
       if (match) {
@@ -30,10 +35,15 @@ export function variantMatcher<T extends object = object>(name: string, handler:
 
 export function variantParentMatcher<T extends object = object>(name: string, parent: string): VariantObject<T> {
   let re: RegExp;
+  let separatorSource: string;
   return {
     name,
     match(input, ctx) {
-      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${joinSeparators(ctx.generator.config.separators)})`);
+      const nextSeparatorSource = joinSeparators(ctx.generator.config.separators);
+      if (!re || separatorSource !== nextSeparatorSource) {
+        separatorSource = nextSeparatorSource;
+        re = new RegExp(`^${escapeRegExp(name)}(?:${separatorSource})`);
+      }
 
       const match = input.match(re);
       if (match) {

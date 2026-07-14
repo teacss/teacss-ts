@@ -141,6 +141,7 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
   let pseudoRE: RegExp;
   let pseudoColonRE: RegExp;
   let pseudoVarRE: RegExp;
+  let separatorKey: string;
 
   const matchBracket = (input: string): [label: string, rest: string, prefix: string] | undefined => {
     const body = variantGetBracket(`${tag}-`, input, []);
@@ -180,11 +181,15 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
   return {
     name: `pseudo:${tag}`,
     match(input, ctx) {
-      if (!(splitRE && pseudoRE && pseudoColonRE)) {
-        splitRE = new RegExp(`(?:${joinSeparators(ctx.generator.config.separators)})`);
-        pseudoRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesStr}))(?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators)})`);
-        pseudoColonRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesColonStr}))(?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators, true)})`);
-        pseudoVarRE = new RegExp(`^${tag}-(?:(${PseudoClassFunctionsStr})-)?\\[(.+)\\](?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators, true)})`);
+      const separatorSource = joinSeparators(ctx.generator.config.separators);
+      const colonSeparatorSource = joinSeparators(ctx.generator.config.separators, true);
+      const nextSeparatorKey = `${separatorSource}\0${colonSeparatorSource}`;
+      if (separatorKey !== nextSeparatorKey) {
+        separatorKey = nextSeparatorKey;
+        splitRE = new RegExp(`(?:${separatorSource})`);
+        pseudoRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesStr}))(?:(/[\\w-]+))?(?:${separatorSource})`);
+        pseudoColonRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesColonStr}))(?:(/[\\w-]+))?(?:${colonSeparatorSource})`);
+        pseudoVarRE = new RegExp(`^${tag}-(?:(${PseudoClassFunctionsStr})-)?\\[(.+)\\](?:(/[\\w-]+))?(?:${colonSeparatorSource})`);
       }
 
       if (!input.startsWith(tag)) return;
@@ -213,14 +218,20 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
   let PseudoClassesAndElementsRE: RegExp;
   let PseudoClassesAndElementsColonRE: RegExp;
   let PseudoClassesMultiRE: RegExp;
+  let baseSeparatorKey: string;
+  let multiSeparatorSource: string;
 
   return [
     {
       name: "pseudo",
       match(input, ctx) {
-        if (!(PseudoClassesAndElementsRE && PseudoClassesAndElementsColonRE)) {
-          PseudoClassesAndElementsRE = new RegExp(`^(${PseudoClassesAndElementsStr})(?:-(\\d+|\\[(\\w|[+-.])+\\]))?(?:${joinSeparators(ctx.generator.config.separators)})`);
-          PseudoClassesAndElementsColonRE = new RegExp(`^(${PseudoClassesAndElementsColonStr})(?:${joinSeparators(ctx.generator.config.separators, true)})`);
+        const separatorSource = joinSeparators(ctx.generator.config.separators);
+        const colonSeparatorSource = joinSeparators(ctx.generator.config.separators, true);
+        const nextSeparatorKey = `${separatorSource}\0${colonSeparatorSource}`;
+        if (baseSeparatorKey !== nextSeparatorKey) {
+          baseSeparatorKey = nextSeparatorKey;
+          PseudoClassesAndElementsRE = new RegExp(`^(${PseudoClassesAndElementsStr})(?:-(\\d+|\\[(\\w|[+-.])+\\]))?(?:${separatorSource})`);
+          PseudoClassesAndElementsColonRE = new RegExp(`^(${PseudoClassesAndElementsColonStr})(?:${colonSeparatorSource})`);
         }
 
         const match = input.match(PseudoClassesAndElementsRE) || input.match(PseudoClassesAndElementsColonRE);
@@ -273,8 +284,10 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
     {
       name: "pseudo:multi",
       match(input, ctx) {
-        if (!PseudoClassesMultiRE) {
-          PseudoClassesMultiRE = new RegExp(`^(${PseudoClassesMultiStr})(?:${joinSeparators(ctx.generator.config.separators)})`);
+        const separatorSource = joinSeparators(ctx.generator.config.separators);
+        if (multiSeparatorSource !== separatorSource) {
+          multiSeparatorSource = separatorSource;
+          PseudoClassesMultiRE = new RegExp(`^(${PseudoClassesMultiStr})(?:${separatorSource})`);
         }
 
         const match = input.match(PseudoClassesMultiRE);
@@ -303,12 +316,17 @@ export function createPseudoClassFunctions<T extends object = object>(utils: Pse
   let PseudoClassFunctionsRE: RegExp;
   let PseudoClassColonFunctionsRE: RegExp;
   let PseudoClassVarFunctionRE: RegExp;
+  let separatorKey: string;
   return {
     match(input, ctx) {
-      if (!(PseudoClassFunctionsRE && PseudoClassColonFunctionsRE)) {
-        PseudoClassFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesStr})(?:${joinSeparators(ctx.generator.config.separators)})`);
-        PseudoClassColonFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesColonStr})(?:${joinSeparators(ctx.generator.config.separators, true)})`);
-        PseudoClassVarFunctionRE = new RegExp(`^(${PseudoClassFunctionsStr})-(\\[.+\\])(?:${joinSeparators(ctx.generator.config.separators, true)})`);
+      const separatorSource = joinSeparators(ctx.generator.config.separators);
+      const colonSeparatorSource = joinSeparators(ctx.generator.config.separators, true);
+      const nextSeparatorKey = `${separatorSource}\0${colonSeparatorSource}`;
+      if (separatorKey !== nextSeparatorKey) {
+        separatorKey = nextSeparatorKey;
+        PseudoClassFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesStr})(?:${separatorSource})`);
+        PseudoClassColonFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesColonStr})(?:${colonSeparatorSource})`);
+        PseudoClassVarFunctionRE = new RegExp(`^(${PseudoClassFunctionsStr})-(\\[.+\\])(?:${colonSeparatorSource})`);
       }
 
       const match = input.match(PseudoClassFunctionsRE) || input.match(PseudoClassColonFunctionsRE) || input.match(PseudoClassVarFunctionRE);
