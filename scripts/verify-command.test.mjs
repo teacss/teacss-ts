@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 describe("verify command", () => {
   it("runs the full test command once and keeps rule tests as a focused shortcut", () => {
@@ -8,7 +11,25 @@ describe("verify command", () => {
 
     expect(verifySteps.filter((step) => step === "bun run test")).toEqual(["bun run test"]);
     expect(verifySteps.includes("bun run test:rules")).toEqual(false);
-    expect(manifest.scripts.test).toContain("bun test");
-    expect(manifest.scripts["test:rules"]).toEqual("bun test packages-presets/preset-standard");
+    expect(manifest.scripts.test).toContain("bun test --only-failures");
+    expect(manifest.scripts["test:rules"]).toEqual("bun test --only-failures packages-presets/preset-standard");
+  });
+
+  it("keeps assertion diagnostics when the compact reporter sees a failure", () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-test-reporter-"));
+    const testFile = join(directory, "failure.test.ts");
+    writeFileSync(testFile, 'import { expect, test } from "bun:test";\ntest("keeps assertion details", () => expect(1).toEqual(2));\n');
+
+    try {
+      const result = spawnSync("bun", ["test", "--only-failures"], { cwd: directory, encoding: "utf8" });
+      const output = `${result.stdout}${result.stderr}`;
+
+      expect(result.status).toEqual(1);
+      expect(output.includes("(fail) keeps assertion details")).toEqual(true);
+      expect(output.includes("Expected: 2")).toEqual(true);
+      expect(output.includes("Received: 1")).toEqual(true);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 });
