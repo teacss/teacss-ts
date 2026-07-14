@@ -51,8 +51,17 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         const config = await ctx.getConfig();
         const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
         const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_IGNORE });
-        const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
-        const { css } = await ctx.generator.generate(sources.join("\n"), { minify: false });
+        const extracted = await Promise.all(
+          files.map(async (file) => {
+            const source = await readFile(file, "utf8").catch(() => "");
+            return ctx.generator.applyExtractors(source, file, new Set<string>());
+          }),
+        );
+        const tokens = new Set<string>();
+        for (const fileTokens of extracted) {
+          for (const token of fileTokens) tokens.add(token);
+        }
+        const { css } = await ctx.generator.generate(tokens, { minify: false });
         return { contents: css, loader: "css" };
       });
 

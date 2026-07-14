@@ -78,6 +78,17 @@ async function readContent(cwd: string, globs: string[], ignore: string[]): Prom
   return { files, sources };
 }
 
+async function generateSources(generator: TeacssGenerator, files: string[], sources: string[]) {
+  if (!files.length) return generator.generate(sources.join("\n"));
+
+  const extracted = await Promise.all(sources.map((source, index) => generator.applyExtractors(source, files[index], new Set<string>())));
+  const tokens = new Set<string>();
+  for (const fileTokens of extracted) {
+    for (const token of fileTokens) tokens.add(token);
+  }
+  return generator.generate(tokens);
+}
+
 /**
  * Scan content (or use inline `contents`) and generate the utilities used.
  * Returns the raw layered CSS (preflight vars + utilities, no optimization),
@@ -90,10 +101,7 @@ export async function generate(options: TeacssGenerateOptions = {}): Promise<{ c
   const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
   const { files, sources } = contents ? { files: [], sources: contents } : await readContent(cwd, globs, ignore);
 
-  // One generation pass over all content. The generator extracts + dedupes
-  // candidates internally, so a single pass over the joined sources matches the
-  // exact same utility set as scanning file-by-file in one shot.
-  const result = await generator.generate(sources.join("\n"));
+  const result = await generateSources(generator, files, sources);
   return { css: result.getLayers() || "", utilities: result.matched.size, files };
 }
 

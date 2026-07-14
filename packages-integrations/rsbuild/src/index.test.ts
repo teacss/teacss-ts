@@ -112,6 +112,26 @@ describe("@teacss/rsbuild generate", () => {
     expect(css).toContain(".d\\:flex");
     expect(css).not.toContain(".d\\:grid{");
   });
+
+  it("passes scanned file ids to custom extractors", async () => {
+    const { css } = await generate({
+      cwd: import.meta.dir,
+      config: {
+        content: { filesystem: ["__fixtures__/source.tea"] },
+        extractors: [
+          {
+            name: "id-extractor",
+            extract({ id }) {
+              return id?.endsWith("source.tea") ? ["source:matched"] : [];
+            },
+          },
+        ],
+        rules: [["source:matched", { color: "red" }]],
+      },
+    });
+
+    expect(css.includes(".source\\:matched")).toEqual(true);
+  });
 });
 
 describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {

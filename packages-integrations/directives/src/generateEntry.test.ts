@@ -51,4 +51,13 @@ describe("generateEntry (e2e)", () => {
     const { unknown } = await generateEntry(`@preset "${PRESET}"; @custom { --totally-random: 1 } @teacss;`, { base: here, contents: [] });
     expect(unknown).toEqual(["--totally-random"]);
   });
+
+  test("passes scanned file ids to custom extractors", async () => {
+    const entry = '@preset "./__fixtures__/id-extractor-preset.ts";\n@teacss;';
+    const readSources = async () => ({ files: ["/content/component.tea"], sources: [""] });
+
+    const { layers } = await generateEntry(entry, { base: here, readSources });
+
+    expect(layers.includes(".source\\:matched")).toEqual(true);
+  });
 });

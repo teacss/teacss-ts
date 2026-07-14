@@ -1,5 +1,5 @@
 import { parseEntry, resolveEntryConfig } from "@teacss/config";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type TeacssGenerator } from "@teacss/core";
 
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
@@ -25,6 +25,17 @@ export interface GenerateEntryResult {
   hasPreset: boolean;
 }
 
+async function generateSources(generator: TeacssGenerator, files: string[], sources: string[]) {
+  if (!files.length) return generator.generate(sources.join("\n"));
+
+  const extracted = await Promise.all(sources.map((source, index) => generator.applyExtractors(source, files[index], new Set<string>())));
+  const tokens = new Set<string>();
+  for (const fileTokens of extracted) {
+    for (const token of fileTokens) tokens.add(token);
+  }
+  return generator.generate(tokens);
+}
+
 /**
  * Drive generation from a CSS entry: parse its directives, resolve `@preset`,
  * register `@custom` into the theme, scan `@source` content, and generate.
@@ -47,6 +58,6 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
   const excludes = entry.sources.filter((s) => s.exclude).map((s) => s.glob);
   const { files, sources } = contents ? { files: [], sources: contents } : readSources ? await readSources(includes, excludes) : { files: [], sources: [] };
 
-  const result = await generator.generate(sources.join("\n"));
+  const result = await generateSources(generator, files, sources);
   return { layers: result.getLayers() || "", files, unknown: resolved.unknown, matched: result.matched.size, hasTeacss: resolved.hasTeacss, hasPreset: Boolean(resolved.config.presets?.length) };
 }

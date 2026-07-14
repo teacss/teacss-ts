@@ -40,4 +40,29 @@ describe("@teacss/bun plugin", () => {
     expect(css).not.toContain("@apply"); // styles.css `.btn { @apply … }` was expanded
     expect(css).toContain(".btn"); // the rule survives, with declarations inlined
   });
+
+  it("passes scanned file ids to custom extractors", async () => {
+    const out = await Bun.build({
+      entrypoints: [join(root, "entry.ts")],
+      root,
+      plugins: [
+        pluginTeacss({
+          presets: [presetStandard()],
+          content: { filesystem: ["**/*.tsx"] },
+          extractors: [
+            {
+              name: "id-extractor",
+              extract({ id }) {
+                return id?.endsWith("App.tsx") ? ["source:matched"] : [];
+              },
+            },
+          ],
+          rules: [["source:matched", { color: "red" }]],
+        }),
+      ],
+    });
+
+    const css = await cssFrom(out);
+    expect(css.includes(".source\\:matched")).toEqual(true);
+  });
 });
