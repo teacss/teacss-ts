@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createStoryLearningAudit, inspectRenderedCompanionStory, inspectRenderedStory } from "./audit-story-learning.mjs";
+import { createStoryLearningAudit, inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNames } from "./audit-story-learning.mjs";
 
 const completeHtml = `
   <section>
@@ -142,6 +142,18 @@ describe("inspectRenderedCompanionStory", () => {
         minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
       }),
     ).toEqual(["learning categories are incomplete"]);
+  });
+});
+
+describe("parseStoryExportNames", () => {
+  it("discovers typed and inferred CSF story exports", () => {
+    const source = `
+      export default { title: "standard/example" };
+      export const Typed: Story = {};
+      export const Inferred = {};
+    `;
+
+    expect(parseStoryExportNames(source)).toEqual(["Typed", "Inferred"]);
   });
 });
 

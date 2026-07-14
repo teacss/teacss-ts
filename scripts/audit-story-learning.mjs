@@ -190,6 +190,10 @@ export function inspectRenderedCompanionStory({ displayName, html, profile, mini
   return issues;
 }
 
+export function parseStoryExportNames(source) {
+  return [...source.matchAll(/^[ \t]*export\s+const\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=/gm)].map((match) => match[1]);
+}
+
 function discoverStoryExports(root) {
   const storyPaths = [];
 
@@ -204,7 +208,7 @@ function discoverStoryExports(root) {
   visit(resolve(root, "stories"));
   return storyPaths.flatMap((storyPath) => {
     const relativePath = storyPath.slice(root.length + 1);
-    return [...readFileSync(storyPath, "utf8").matchAll(/^export const ([A-Za-z0-9_]+): Story\b/gm)].map((match) => `${relativePath}#${match[1]}`);
+    return parseStoryExportNames(readFileSync(storyPath, "utf8")).map((exportName) => `${relativePath}#${exportName}`);
   });
 }
 

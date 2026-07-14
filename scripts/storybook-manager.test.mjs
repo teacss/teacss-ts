@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
+import { categories } from "../stories/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
   it("uses a compact global sidebar width", () => {
@@ -32,6 +33,13 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("loads only canonical TSX story files", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
+    expect(source).toContain("test: /\\.stories\\.tsx$/");
+  });
+
   it("ships bundled font licenses with the static Storybook artifact", () => {
     const mainSource = readFileSync(".storybook/main.ts", "utf8");
     const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
@@ -46,6 +54,14 @@ describe("Storybook preview config", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
+  });
+
+  it("keeps every standard sidebar category in canonical vocabulary order", () => {
+    const source = readFileSync(".storybook/preview.tsx", "utf8");
+    const standardOrder = source.match(/"standard",\s*\[([\s\S]*?)\],\s*"shortcuts"/)?.[1] ?? "";
+    const categoryOrder = [...standardOrder.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+    expect(categoryOrder).toEqual(Object.keys(categories));
   });
 
   it("redirects old gutter story ids without indexing legacy stories", () => {

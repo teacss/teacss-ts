@@ -11,7 +11,7 @@ function standardStoryNames(code: string): Map<string, string> {
 }
 
 const standardStoryIndexer: Indexer = {
-  test: /(stories|story)\.(m?js|ts)x?$/,
+  test: /\.stories\.tsx$/,
   async createIndex(fileName, options) {
     const code = await readFile(fileName, "utf8");
     const names = standardStoryNames(code);
@@ -75,7 +75,7 @@ const legacyStoryRedirectScript = `
 `;
 
 const config: StorybookConfig = {
-  stories: ["../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: ["../stories/**/*.stories.tsx"],
 
   staticDirs: [{ from: "../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
 
