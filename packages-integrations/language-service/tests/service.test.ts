@@ -250,6 +250,35 @@ it("returns no semantic tokens when syntax highlighting is disabled", async () =
   expect(tokens.data).toEqual([]);
 });
 
+it("warns once on repeated semantic-token failures and reports them again after recovery", async () => {
+  const warnings: string[] = [];
+  const { root, service } = await createWorkspace(defaultSettings, {
+    log: noop,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+  const document = makeDoc(root, '<div class="p:4" />\n');
+  const positionAt = document.positionAt.bind(document);
+  let shouldFail = true;
+  document.positionAt = (offset) => {
+    if (shouldFail) throw new Error("position failed");
+    return positionAt(offset);
+  };
+
+  expect(await service.getSemanticTokens(document)).toEqual({ data: [] });
+  expect(await service.getSemanticTokens(document)).toEqual({ data: [] });
+  shouldFail = false;
+  expect((await service.getSemanticTokens(document)).data.length > 0).toEqual(true);
+  const changedDocument = TextDocument.create(document.uri, document.languageId, 2, '<div class="m:2" />\n');
+  changedDocument.positionAt = () => {
+    throw new Error("position failed");
+  };
+  expect(await service.getSemanticTokens(changedDocument)).toEqual({ data: [] });
+
+  expect(warnings).toEqual([`⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`, `⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`]);
+});
+
 it("renders hover CSS for the token under the cursor", async () => {
   const { root, service } = await createWorkspace();
   const code = '<div class="bg-color:red-500" />\n';

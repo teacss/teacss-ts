@@ -226,21 +226,29 @@ export class TeacssLanguageService {
   /** Master-CSS-style token highlighting as LSP semantic tokens. */
   async getSemanticTokens(doc: TextDocument): Promise<SemanticTokens> {
     const empty: SemanticTokens = { data: [] };
-
-    const settings = this.getSettings();
-    if (!settings.syntaxHighlight) return empty;
-
-    const target = await this.resolveTargetContext(doc);
-    if (!target) return empty;
-
-    const { ctx, id, code } = target;
-    const strictAnnotationMatch = settings.strictAnnotationMatch;
-    const cached = this.semanticTokensCache.get(id);
-    if (cached && cached.code === code && cached.generator === ctx.generator && cached.strictAnnotationMatch === strictAnnotationMatch) {
-      return cached.result;
-    }
+    const feature = "semantic tokens";
 
     try {
+      const settings = this.getSettings();
+      if (!settings.syntaxHighlight) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return empty;
+      }
+
+      const target = await this.resolveTargetContext(doc);
+      if (!target) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return empty;
+      }
+
+      const { ctx, id, code } = target;
+      const strictAnnotationMatch = settings.strictAnnotationMatch;
+      const cached = this.semanticTokensCache.get(id);
+      if (cached && cached.code === code && cached.generator === ctx.generator && cached.strictAnnotationMatch === strictAnnotationMatch) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return cached.result;
+      }
+
       const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, strictAnnotationMatch);
       const classify = getClassifier(ctx.generator);
       const tokens: { line: number; char: number; length: number; type: number; modifiers: number }[] = [];
@@ -273,8 +281,10 @@ export class TeacssLanguageService {
 
       const result = encodeSemanticTokens(tokens);
       this.semanticTokensCache.set(id, { code, generator: ctx.generator, strictAnnotationMatch, result });
+      this.clearFeatureFailure(feature, doc.uri);
       return result;
-    } catch {
+    } catch (error) {
+      this.reportFeatureFailure(feature, doc.uri, error);
       return empty;
     }
   }
