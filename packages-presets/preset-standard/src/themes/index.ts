@@ -5,7 +5,7 @@ import { container } from "./container";
 import { blur, dropShadow } from "./filter";
 import { modes } from "./modes";
 import { radius } from "./radius";
-import { boxShadow, iShadow, textShadow } from "./shadow";
+import { boxShadow, insetShadow, textShadow } from "./shadow";
 import { spacing } from "./spacing";
 import { timing } from "./transition";
 import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacing } from "./typography";
@@ -28,7 +28,7 @@ export const theme = {
   letterSpacing,
   wordSpacing,
   shadow: boxShadow,
-  iShadow,
+  insetShadow,
   textShadow,
   blur,
   dropShadow,

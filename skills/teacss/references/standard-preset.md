@@ -28,23 +28,23 @@ and CSS-wide keywords emit the composed standard `box-shadow` declaration.
 standard `box-shadow:` spelling and its CSS Borders 4 longhands are reserved as
 Planned and are not current utilities.
 
-Use the established `i` mnemonic for inset shadow layers and inside shadow
-outlines: `i-shadow:`, `i-shadow-color:`, `i-shadow-outline-width:`, and
-`i-shadow-outline-color:`. Their internal composition variables use the same
-spelling, including `--T-i-shadow`, `--T-i-shadow-color`,
-`--T-i-shadow-outline-shadow`, and `--T-i-shadow-outline-color`. Custom
-inset-shadow theme steps use `theme.iShadow` and the `--i-shadow-*` namespace.
-The former `inset-shadow*` and `inset-ring*` spellings are not compatibility
-aliases.
+Use the explicit `inset-shadow` spelling for inset shadow layers and inside
+shadow outlines: `inset-shadow:`, `inset-shadow-color:`,
+`inset-shadow-outline-width:`, and `inset-shadow-outline-color:`. Their internal
+composition variables use the same spelling, including `--T-inset-shadow`,
+`--T-inset-shadow-color`, `--T-inset-shadow-outline-shadow`, and
+`--T-inset-shadow-outline-color`. Custom inset-shadow theme steps use
+`theme.insetShadow` and the `--inset-shadow-*` namespace. The former
+`i-shadow*` and `inset-ring*` spellings are not compatibility aliases.
 
 The box-shadow-based outline component uses only the explicit
-`shadow-outline-width:` and `i-shadow-outline-width:` forms. Bare
-`shadow-outline` and bare `i-shadow-outline` are not utilities. Colors remain
-separate through `shadow-outline-color:` and `i-shadow-outline-color:`, while
+`shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
+`shadow-outline` and bare `inset-shadow-outline` are not utilities. Colors remain
+separate through `shadow-outline-color:` and `inset-shadow-outline-color:`, while
 an outside gap uses `shadow-outline-offset:` and
 `shadow-outline-offset-color:`. The former `ring-*`, `i-ring-*`, `boxrim-*`,
 and `i-boxrim-*` utility spellings are not compatibility aliases; migrate them
-directly to `shadow-outline-*` or `i-shadow-outline-*`.
+directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 
 ## Major Utility Families
 
@@ -59,7 +59,7 @@ directly to `shadow-outline-*` or `i-shadow-outline-*`.
 | fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
-| shadows/graphics/svgs/filters/transforms | `shadow:3x`, `i-shadow:2x`, `i-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
+| shadows/graphics/svgs/filters/transforms | `shadow:3x`, `inset-shadow:2x`, `inset-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 

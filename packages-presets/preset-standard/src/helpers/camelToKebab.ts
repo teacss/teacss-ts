@@ -1,7 +1,7 @@
 /**
  * Convert a camelCase theme key to its kebab-case CSS-variable segment: every
  * uppercase letter becomes `-<lowercase>` (`fontFamily` → `font-family`,
- * `iShadow` → `i-shadow`, `dropShadow` → `drop-shadow`). Single-word
+ * `insetShadow` → `inset-shadow`, `dropShadow` → `drop-shadow`). Single-word
  * keys (`spacing`, `blur`) pass through unchanged. Lets the `Theme` interface use
  * consistent camelCase keys while the emitted variables stay kebab-case.
  */

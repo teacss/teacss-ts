@@ -117,7 +117,7 @@ const directIntros: Record<string, string> = {
   "initial-letter-align": "Chooses the font metrics used to align a CSS initial-letter drop cap.",
   "initial-letter-wrap": "Controls whether text wraps against the rectangular or glyph shape of an initial letter.",
   inset: "Sets one or more offsets for a positioned element, such as top, right, bottom, and left.",
-  "i-shadow": "Adds inset shadow layers inside the element's box.",
+  "inset-shadow": "Adds inset shadow layers inside the element's box.",
   "inline-size": "Sets the element's logical inline dimension, which follows the writing mode.",
   "inline-sizing": "Chooses whether an inline box keeps normal text metrics or stretches to its line box.",
   isolation: "Creates a new stacking context so blending inside the element can be isolated from the backdrop.",

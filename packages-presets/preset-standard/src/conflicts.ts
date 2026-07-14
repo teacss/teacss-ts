@@ -419,9 +419,9 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
   shadow: boxShadowAtoms,
-  "i-shadow": boxShadowAtoms,
+  "inset-shadow": boxShadowAtoms,
   "shadow-outline-width": ["shadow-outline-width", ...boxShadowAtoms],
-  "i-shadow-outline-width": ["i-shadow-outline-width", ...boxShadowAtoms],
+  "inset-shadow-outline-width": ["inset-shadow-outline-width", ...boxShadowAtoms],
 
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],

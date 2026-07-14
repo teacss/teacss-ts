@@ -35,20 +35,20 @@ describe("resolveEntryConfig", () => {
     expect(css).toContain("var(--color-brand-500)");
   });
 
-  test("the resolved config supports an @custom i-shadow theme value", async () => {
+  test("the resolved config supports an @custom inset-shadow theme value", async () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
 @preset "@teacss/preset-standard";
-@custom { --i-shadow-soft: inset 0 2px 4px #0003; }
+@custom { --inset-shadow-soft: inset 0 2px 4px #0003; }
 @teacss;
 `,
       here,
     );
     const gen = await createGenerator(config);
-    const result = await gen.generate("i-shadow:soft", { preflights: false, minify: true });
+    const result = await gen.generate("inset-shadow:soft", { preflights: false, minify: true });
 
-    expect(result.getLayer("utilities")).toEqual(".i-shadow\\:soft{--T-i-shadow:inset 0 2px 4px var(--T-i-shadow-color, #0003);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}");
+    expect(result.getLayer("utilities")).toEqual(".inset-shadow\\:soft{--T-inset-shadow:inset 0 2px 4px var(--T-inset-shadow-color, #0003);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}");
   });
 
   test("no @preset → no implicit default; resolves to zero presets", async () => {

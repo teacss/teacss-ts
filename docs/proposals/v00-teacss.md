@@ -87,13 +87,13 @@ The standard CSS spelling `box-shadow:` is reserved as Planned together with `bo
 
 Current outer shadows use `shadow:`. Theme steps such as `shadow:2x`, complete values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`, and CSS-wide keywords emit the composed standard `box-shadow` declaration. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. The former `box-shadow:` TeaCSS spelling has no compatibility alias; migrate it directly to `shadow:`. Reconsider the six Planned standard-property spellings together only when their public grammar and longhand support are predictable enough for the v0 contract.
 
-#### Accepted Names: `shadow-outline` and `i-` for Inset Families
+#### Accepted Names: `shadow-outline` and Explicit `inset-shadow`
 
 The box-shadow-based outline component uses the explicit `shadow-outline` family because the name states both its composition layer and its visual purpose. Use `shadow-outline-width:` and `shadow-outline-color:` for the outside outline, plus `shadow-outline-offset:` and `shadow-outline-offset-color:` for its outside gap. Bare and value-bearing `shadow-outline` forms remain absent.
 
-Inset shadow and inside shadow-outline families use the same `i` mnemonic as TeaCSS inset positioning. Their canonical public spellings are `i-shadow:`, `i-shadow-color:`, `i-shadow-outline-width:`, and `i-shadow-outline-color:`. The implementation follows the same names through every exposed layer: composition variables use `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-shadow-outline-shadow`, and `--T-i-shadow-outline-color`; the theme configuration key is `iShadow`; and `@custom` theme steps use the `--i-shadow-*` namespace.
+Inset shadow and inside shadow-outline families use the full `inset-shadow` spelling so their purpose is explicit without relying on an `i` mnemonic. Their canonical public spellings are `inset-shadow:`, `inset-shadow-color:`, `inset-shadow-outline-width:`, and `inset-shadow-outline-color:`. The implementation follows the same names through every exposed layer: composition variables use `--T-inset-shadow`, `--T-inset-shadow-color`, `--T-inset-shadow-outline-shadow`, and `--T-inset-shadow-outline-color`; the theme configuration key is `insetShadow`; and `@custom` theme steps use the `--inset-shadow-*` namespace.
 
-The former `inset-shadow*`, `inset-ring*`, `ring-*`, `i-ring-*`, `boxrim-*`, and `i-boxrim-*` spellings are removed without compatibility aliases. Migrate the old width, color, offset, and offset-color forms directly to the corresponding `shadow-outline-*` form; inset width and color forms migrate to `i-shadow-outline-*`. `Theme.insetShadow` and `--inset-shadow-*` also remain removed in favor of `iShadow` and `--i-shadow-*`.
+The former abbreviated `i-shadow*` spellings are removed without compatibility aliases; migrate them directly to the corresponding `inset-shadow*` form. The earlier `inset-ring*`, `ring-*`, `i-ring-*`, `boxrim-*`, and `i-boxrim-*` spellings also remain removed: migrate outside width, color, offset, and offset-color forms to the corresponding `shadow-outline-*` form, and inside width and color forms to `inset-shadow-outline-*`. `Theme.iShadow` and `--i-shadow-*` are removed in favor of `Theme.insetShadow` and `--inset-shadow-*`.
 
 ## Minimal Language Surface
 

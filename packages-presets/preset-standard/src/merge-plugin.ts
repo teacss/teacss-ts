@@ -15,13 +15,13 @@ const filterAmountPrefixes = new Set(["brightness", "contrast", "grayscale", "in
 const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
 const shadowCompositionFamilies = new Map([
   ["shadow", "shadow"],
-  ["i-shadow", "i-shadow"],
+  ["inset-shadow", "inset-shadow"],
   ["shadow-outline-width", "shadow-outline-width"],
-  ["i-shadow-outline-width", "i-shadow-outline-width"],
+  ["inset-shadow-outline-width", "inset-shadow-outline-width"],
 ]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
-const shadowColorPrefixes = new Set(["i-shadow-outline-color", "i-shadow-color", "shadow-outline-color", "shadow-outline-offset-color", "shadow-color", "text-shadow-color"]);
+const shadowColorPrefixes = new Set(["inset-shadow-outline-color", "inset-shadow-color", "shadow-outline-color", "shadow-outline-offset-color", "shadow-color", "text-shadow-color"]);
 const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
 const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
@@ -390,8 +390,8 @@ function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenVi
   const earlierFamily = shadowCompositionFamilies.get(earlier.prefix);
   const laterFamily = shadowCompositionFamilies.get(later.prefix);
   if (earlierFamily == null || laterFamily == null || earlierFamily === laterFamily) return null;
-  const earlierResetsProperty = (earlier.prefix === "shadow" || earlier.prefix === "i-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
-  const laterResetsProperty = (later.prefix === "shadow" || later.prefix === "i-shadow") && later.value != null && globalKeywords.has(later.value);
+  const earlierResetsProperty = (earlier.prefix === "shadow" || earlier.prefix === "inset-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
+  const laterResetsProperty = (later.prefix === "shadow" || later.prefix === "inset-shadow") && later.value != null && globalKeywords.has(later.value);
   if (earlierResetsProperty || laterResetsProperty) return earlier.important && !later.important ? "later" : "earlier";
   return "none";
 }
@@ -1407,13 +1407,13 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
     return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }
-  if (token.prefix === "shadow-outline-width" || token.prefix === "i-shadow-outline-width" || token.prefix === "shadow-outline-offset") return value == null || value === "px" || !isNonnegativeLengthValue(value);
+  if (token.prefix === "shadow-outline-width" || token.prefix === "inset-shadow-outline-width" || token.prefix === "shadow-outline-offset") return value == null || value === "px" || !isNonnegativeLengthValue(value);
   if (token.prefix === "text-shadow") {
     if (value == null) return true;
     const arbitrary = decodeArbitraryValue(value);
     return arbitrary != null && hasInvalidTextShadowRadius(arbitrary);
   }
-  return (token.prefix === "shadow" || token.prefix === "i-shadow") && (value == null || value.length === 0);
+  return (token.prefix === "shadow" || token.prefix === "inset-shadow") && (value == null || value.length === 0);
 }
 
 function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {

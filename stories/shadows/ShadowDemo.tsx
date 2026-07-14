@@ -34,10 +34,10 @@ type ShadowExampleSample = {
 
 function shadowColorTarget(property: string) {
   if (property === "shadow-color") return "outer box shadow";
-  if (property === "i-shadow-color") return "inset shadow";
+  if (property === "inset-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
   if (property === "shadow-outline-color") return "outside shadow outline";
-  if (property === "i-shadow-outline-color") return "inside shadow outline";
+  if (property === "inset-shadow-outline-color") return "inside shadow outline";
   if (property === "shadow-outline-offset-color") return "shadow outline offset gap";
   return "";
 }
@@ -135,7 +135,7 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
 }
 
 function isThemeShadowRow(property: string, row: GeneratedGuidanceRow) {
-  return (property === "shadow" || property === "i-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
+  return (property === "shadow" || property === "inset-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
 }
 
 function isSupportedShadowValue(row: GeneratedGuidanceRow) {
@@ -145,10 +145,10 @@ function isSupportedShadowValue(row: GeneratedGuidanceRow) {
   return false;
 }
 
-const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const composedBoxShadowCss = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 // Theme layers keep their original color as a fallback, but resolve the override on the sample element.
 const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
-const iShadow1xCss = "inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
+const insetShadow1xCss = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
 const textShadow2xCss = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
 
 function shadowValueReferenceRow(property: string, value: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
@@ -165,8 +165,8 @@ function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
     return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity.")];
   }
 
-  if (property === "i-shadow") {
-    return [shadowValueReferenceRow(property, "1x/20", `--T-i-shadow:${iShadow1xCss};${composedBoxShadowCss}--T-i-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
+  if (property === "inset-shadow") {
+    return [shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
   }
 
   if (property === "text-shadow") {
@@ -250,7 +250,7 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
 }
 
 function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
-  const isComposedShadowValue = title === "shadow" || title === "i-shadow" || title === "text-shadow";
+  const isComposedShadowValue = title === "shadow" || title === "inset-shadow" || title === "text-shadow";
   const referenceNote = shadowColorTarget(title)
     ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
     : isComposedShadowValue
@@ -280,11 +280,11 @@ function shadowGuidance(property: string, value: string) {
     if (opacity) return `Uses elevation step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return value === "6x" ? "Uses elevation step 6x, the strongest generated outer shadow." : `Uses elevation step ${value} for an outer shadow.`;
   }
-  if (property === "i-shadow") {
+  if (property === "inset-shadow") {
     if (value === "none") return "Uses the theme's transparent none token to clear the inset shadow layer while preserving shadow composition.";
     if (value === "px") return "Uses a sharp 1px inset perimeter shadow to define the inside edge.";
-    if (value.startsWith("[")) return "Uses a complete arbitrary i-shadow layer instead of a theme step.";
-    if (value.startsWith("$")) return "Reads a complete i-shadow layer from a CSS variable instead of a theme step.";
+    if (value.startsWith("[")) return "Uses a complete arbitrary inset-shadow layer instead of a theme step.";
+    if (value.startsWith("$")) return "Reads a complete inset-shadow layer from a CSS variable instead of a theme step.";
     const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
     if (opacity) return `Uses inset shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses inset shadow step ${value}, casting shade inside the box edge.`;
@@ -303,7 +303,7 @@ function shadowGuidance(property: string, value: string) {
     if (value === "0") return "Removes the outside shadow outline width.";
     return `Draws an outside shadow outline ${value}px wide.`;
   }
-  if (property === "i-shadow-outline-width") {
+  if (property === "inset-shadow-outline-width") {
     if (value === "px") return "Draws a 1px inside shadow outline.";
     if (value === "0") return "Removes the inside shadow outline width.";
     return `Draws an inside shadow outline ${value}px wide.`;
@@ -322,12 +322,12 @@ function ShadowColorProofNote({ token }: { token: string }) {
 
 const shadowSamples = [{ className: "shadow:none" }, { className: "shadow:1x" }, { className: "shadow:2x" }, { className: "shadow:3x" }, { className: "shadow:4x" }, { className: "shadow:5x" }, { className: "shadow:6x" }] as const;
 
-const iShadowSamples = [
-  { className: "i-shadow:none", sampleClassName: "i-shadow:none" },
-  { className: "i-shadow:px", sampleClassName: "i-shadow:px" },
-  { className: "i-shadow:1x", sampleClassName: "i-shadow:1x" },
-  { className: "i-shadow:2x", sampleClassName: "i-shadow:2x" },
-  { className: "i-shadow:3x", sampleClassName: "i-shadow:3x" },
+const insetShadowSamples = [
+  { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
+  { className: "inset-shadow:px", sampleClassName: "inset-shadow:px" },
+  { className: "inset-shadow:1x", sampleClassName: "inset-shadow:1x" },
+  { className: "inset-shadow:2x", sampleClassName: "inset-shadow:2x" },
+  { className: "inset-shadow:3x", sampleClassName: "inset-shadow:3x" },
 ] as const;
 
 const textShadowSamples = [
@@ -353,17 +353,17 @@ const shadowOutlineWidthSamples = [
   { className: "shadow-outline-width:9", sampleClassName: "shadow-outline-width:9 shadow-outline-color:teal-500" },
 ] as const;
 
-const iShadowOutlineWidthSamples = [
-  { className: "i-shadow-outline-width:0", sampleClassName: "i-shadow-outline-width:0 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:1", sampleClassName: "i-shadow-outline-width:1 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:2", sampleClassName: "i-shadow-outline-width:2 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:3", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:4", sampleClassName: "i-shadow-outline-width:4 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:5", sampleClassName: "i-shadow-outline-width:5 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:6", sampleClassName: "i-shadow-outline-width:6 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:7", sampleClassName: "i-shadow-outline-width:7 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:8", sampleClassName: "i-shadow-outline-width:8 i-shadow-outline-color:pink-500" },
-  { className: "i-shadow-outline-width:9", sampleClassName: "i-shadow-outline-width:9 i-shadow-outline-color:pink-500" },
+const insetShadowOutlineWidthSamples = [
+  { className: "inset-shadow-outline-width:0", sampleClassName: "inset-shadow-outline-width:0 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:1", sampleClassName: "inset-shadow-outline-width:1 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:2", sampleClassName: "inset-shadow-outline-width:2 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:3", sampleClassName: "inset-shadow-outline-width:3 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:4", sampleClassName: "inset-shadow-outline-width:4 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:5", sampleClassName: "inset-shadow-outline-width:5 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:6", sampleClassName: "inset-shadow-outline-width:6 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:7", sampleClassName: "inset-shadow-outline-width:7 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:8", sampleClassName: "inset-shadow-outline-width:8 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:9", sampleClassName: "inset-shadow-outline-width:9 inset-shadow-outline-color:pink-500" },
 ] as const;
 
 const shadowOutlineOffsetSamples = [
@@ -409,13 +409,15 @@ export function ShadowDemo() {
 export function InsetShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-shadow:",
+      title: "inset-shadow:",
       note: "The full generated inset scale is shown here, including the 1px perimeter token and none for clearing the inset layer.",
-      samples: [shadowSamplesNode("i-shadow-samples", iShadowSamples, wellBoxClassName)],
+      samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBoxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element." examplesNote="Examples show the generated i-shadow scale from none through the strongest inset step." groups={groups} />;
+  return (
+    <ShadowDemoCanvas title="inset-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element." examplesNote="Examples show the generated inset-shadow scale from none through the strongest inset step." groups={groups} />
+  );
 }
 
 export function TextShadowDemo() {
@@ -454,13 +456,15 @@ export function ShadowOutlineWidthDemo() {
 export function InsetShadowOutlineWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-shadow-outline-width:",
-      note: "The samples pair each width with i-shadow-outline-color so the inside shadow outline remains visible.",
-      samples: [shadowSamplesNode("i-shadow-outline-width-samples", iShadowOutlineWidthSamples, boxClassName)],
+      title: "inset-shadow-outline-width:",
+      note: "The samples pair each width with inset-shadow-outline-color so the inside shadow outline remains visible.",
+      samples: [shadowSamplesNode("inset-shadow-outline-width-samples", insetShadowOutlineWidthSamples, boxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-shadow-outline-width" intro="An inset shadow outline is drawn inside the box edge. i-shadow-outline-width: sets its explicit inner width." examplesNote="Examples compare the inside shadow outline width scale, including the 1px form and the zero-width reset." groups={groups} />;
+  return (
+    <ShadowDemoCanvas title="inset-shadow-outline-width" intro="An inset shadow outline is drawn inside the box edge. inset-shadow-outline-width: sets its explicit inner width." examplesNote="Examples compare the inside shadow outline width scale, including the 1px form and the zero-width reset." groups={groups} />
+  );
 }
 
 export function ShadowOutlineOffsetDemo() {
@@ -527,15 +531,15 @@ export function ShadowColorDemo() {
 export function InsetShadowColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-shadow-color:",
-      note: "Use i-shadow-color with an i-shadow scale token; the color is cast inward from the edge.",
+      title: "inset-shadow-color:",
+      note: "Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.",
       samples: [
-        { key: "proof", node: <ShadowColorProofNote token="i-shadow-color:*" /> },
+        { key: "proof", node: <ShadowColorProofNote token="inset-shadow-color:*" /> },
         shadowSamplesNode(
-          "i-shadow-color-samples",
+          "inset-shadow-color-samples",
           [
-            { className: "i-shadow-color:teal-500", sampleClassName: "i-shadow:3x i-shadow-color:teal-500", children: "teal" },
-            { className: "i-shadow-color:pink-500", sampleClassName: "i-shadow:3x i-shadow-color:pink-500", children: "pink" },
+            { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
+            { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
           ],
           wellBoxClassName,
         ),
@@ -543,7 +547,7 @@ export function InsetShadowColorDemo() {
     },
   ];
 
-  return <ShadowDemoCanvas title="i-shadow-color" intro="i-shadow-color recolors the inward-cast inset shadow layer." examplesNote="Examples show inset shadow color tokens applied to the generated i-shadow scale." groups={groups} />;
+  return <ShadowDemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer." examplesNote="Examples show inset shadow color tokens applied to the generated inset-shadow scale." groups={groups} />;
 }
 
 export function TextShadowColorDemo() {
@@ -571,18 +575,18 @@ export function TextShadowColorDemo() {
 export function InsetShadowOutlineColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-shadow-outline-color:",
-      note: "Use i-shadow-outline-color to tint the inside shadow outline independently from outside outlines and shadows.",
+      title: "inset-shadow-outline-color:",
+      note: "Use inset-shadow-outline-color to tint the inside shadow outline independently from outside outlines and shadows.",
       samples: [
-        shadowSamplesNode("i-shadow-outline-color-samples", [
-          { className: "i-shadow-outline-color:teal-500", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:teal-500", children: "teal" },
-          { className: "i-shadow-outline-color:jade-500", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:jade-500", children: "jade" },
+        shadowSamplesNode("inset-shadow-outline-color-samples", [
+          { className: "inset-shadow-outline-color:teal-500", sampleClassName: "inset-shadow-outline-width:3 inset-shadow-outline-color:teal-500", children: "teal" },
+          { className: "inset-shadow-outline-color:jade-500", sampleClassName: "inset-shadow-outline-width:3 inset-shadow-outline-color:jade-500", children: "jade" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-shadow-outline-color" intro="i-shadow-outline-color tints the shadow outline layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside shadow outline layer." groups={groups} />;
+  return <ShadowDemoCanvas title="inset-shadow-outline-color" intro="inset-shadow-outline-color tints the shadow outline layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside shadow outline layer." groups={groups} />;
 }
 
 export function ShadowOutlineOffsetColorDemo() {

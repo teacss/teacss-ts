@@ -5,19 +5,19 @@ import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers
 import type { Theme } from "../types";
 
 /**
- * Shadow & shadow-outline utilities: shadow / i-shadow / text-shadow + shadow-outline-width / i-shadow-outline-width.
+ * Shadow & shadow-outline utilities: shadow / inset-shadow / text-shadow + shadow-outline-width / inset-shadow-outline-width.
  *
- * shadow / i-shadow / shadow-outline-width / i-shadow-outline-width each write an independent layer var
- * (--T-shadow / --T-i-shadow / --T-shadow-outline-shadow / --T-i-shadow-outline-shadow) composed into
+ * shadow / inset-shadow / shadow-outline-width / inset-shadow-outline-width each write an independent layer var
+ * (--T-shadow / --T-inset-shadow / --T-shadow-outline-shadow / --T-inset-shadow-outline-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
- * theme.shadow / theme.iShadow / theme.textShadow. text-shadow is its own property (not composed).
+ * theme.shadow / theme.insetShadow / theme.textShadow. text-shadow is its own property (not composed).
  */
 
 // Composed box-shadow chain: each utility writes its own layer var.
-const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
+const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 
-// Color vars (--T-shadow-color / --T-i-shadow-color / --T-shadow-outline-color) are registered as
+// Color vars (--T-shadow-color / --T-inset-shadow-color / --T-shadow-outline-color) are registered as
 // @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
 // but a parent's shadow/shadow-outline color no longer bleeds into descendants.
@@ -25,7 +25,7 @@ const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shado
 // outer shadow-outline: an optional offset gap (shadow-outline-offset) then the shadow-outline; width extends past the gap.
 const SHADOW_OUTLINE_OFFSET_SHADOW = "0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff)";
 const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-shadow-outline-color"), defineProperty("--T-shadow-outline-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" })];
-const I_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-i-shadow-outline-color")];
+const INSET_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-inset-shadow-outline-color")];
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function cssPx(value: string): string | number | undefined {
@@ -150,8 +150,8 @@ function outerShadowOutlineLayer(width: string): CSSValueInput[] {
   return [{ "--T-shadow-outline-shadow": `${SHADOW_OUTLINE_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...SHADOW_OUTLINE_PROPS];
 }
 
-function iShadowOutlineLayer(width: string): CSSValueInput[] {
-  return [{ "--T-i-shadow-outline-shadow": `inset 0 0 0 ${width} var(--T-i-shadow-outline-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_SHADOW_OUTLINE_PROPS];
+function insetShadowOutlineLayer(width: string): CSSValueInput[] {
+  return [{ "--T-inset-shadow-outline-shadow": `inset 0 0 0 ${width} var(--T-inset-shadow-outline-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_SHADOW_OUTLINE_PROPS];
 }
 
 function shadowOutlineWidth(layer: ShadowOutlineLayer): DynamicMatcher<Theme> {
@@ -164,13 +164,13 @@ function shadowOutlineWidth(layer: ShadowOutlineLayer): DynamicMatcher<Theme> {
 
 /** Shadow outline width/color/offset rules — each writes a layer var into the composed box-shadow. */
 function shadowOutlineRules(): Rule<Theme>[] {
-  // Width uses the explicit `shadow-outline-width:` / `i-shadow-outline-width:` prefixes; color uses
-  // `shadow-outline-color:` / `i-shadow-outline-color:`. Bare and value-bearing shadow-outline shorthands are not exposed.
+  // Width uses the explicit `shadow-outline-width:` / `inset-shadow-outline-width:` prefixes; color uses
+  // `shadow-outline-color:` / `inset-shadow-outline-color:`. Bare and value-bearing shadow-outline shorthands are not exposed.
   return [
     [/^shadow-outline-width:(.+)$/, shadowOutlineWidth(outerShadowOutlineLayer), { autocomplete: ["shadow-outline-width:<num>"] }],
-    [/^i-shadow-outline-width:(.+)$/, shadowOutlineWidth(iShadowOutlineLayer), { autocomplete: ["i-shadow-outline-width:<num>"] }],
+    [/^inset-shadow-outline-width:(.+)$/, shadowOutlineWidth(insetShadowOutlineLayer), { autocomplete: ["inset-shadow-outline-width:<num>"] }],
     [/^shadow-outline-color:(.+)$/, shadowColorHandler("--T-shadow-outline-color"), { autocomplete: "shadow-outline-color:$colors" }],
-    [/^i-shadow-outline-color:(.+)$/, shadowColorHandler("--T-i-shadow-outline-color"), { autocomplete: "i-shadow-outline-color:$colors" }],
+    [/^inset-shadow-outline-color:(.+)$/, shadowColorHandler("--T-inset-shadow-outline-color"), { autocomplete: "inset-shadow-outline-color:$colors" }],
     [
       /^shadow-outline-offset:(.+)$/,
       (([, d]: string[]) => {
@@ -184,10 +184,10 @@ function shadowOutlineRules(): Rule<Theme>[] {
   ];
 }
 
-// Value prefix (`shadow:` / `i-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
+// Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
 // globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
-// use the explicit `shadow-color:` / `i-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(scaleKey: "shadow" | "iShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
+// use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
+function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   return ([, value], { theme }: RuleContext<Theme>) => {
     const scale = theme[scaleKey] as Record<string, string[] | string> | undefined;
@@ -206,19 +206,19 @@ function shadowRule(scaleKey: "shadow" | "iShadow" | "textShadow", property: str
     // a bare color no longer dispatches here (v00.01) — use the explicit *-color: prefix.
     if (arbitrary == null) return;
     if (scaleKey === "textShadow" && hasInvalidTextShadowRadius(arbitrary)) return;
-    // shadow / i-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
+    // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
     return [shadowDeclaration(property, layerVar, arbitrary), colorProperty];
   };
 }
 
 export const shadows: Rule<Theme>[] = [
-  // ── shadow / i-shadow (independent layer vars, composed) ──────────────────
-  // `shadow:` / `i-shadow:` take the shadow
-  // value; color goes through the explicit `shadow-color:` / `i-shadow-color:` prefixes.
+  // ── shadow / inset-shadow (independent layer vars, composed) ──────────────────
+  // `shadow:` / `inset-shadow:` take the shadow
+  // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
   [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  [/^i-shadow:(.+)$/, shadowRule("iShadow", "box-shadow", "--T-i-shadow", "--T-i-shadow-color"), { autocomplete: ["i-shadow:$i-shadow", "i-shadow:[]"] }],
-  [/^i-shadow-color:(.+)$/, shadowColorHandler("--T-i-shadow-color"), { autocomplete: "i-shadow-color:$colors" }],
+  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
+  [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
   ...shadowOutlineRules(),

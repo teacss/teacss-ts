@@ -16,7 +16,7 @@ export const boxShadow = {
   "6x": ["0 12px 60px rgb(0 0 0 / 0.12)", "0 16px 64px rgb(0 0 0 / 0.06)", "0 16px 36px -20px rgb(0 0 0 / 0.28)"],
 } satisfies Record<string, string[]>;
 
-export const iShadow = {
+export const insetShadow = {
   none: ["inset 0 0 rgb(0 0 0 / 0)"],
   px: ["inset 0 0 0 1px rgb(0 0 0 / 0.06)"],
   "1x": ["inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06)"],
