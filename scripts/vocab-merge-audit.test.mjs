@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+import tables from "../stories/_vocab/tables.generated.ts";
 import { vocabularyMergeErrors } from "./vocab-merge-audit.mjs";
 
 describe("vocabulary merge audit", () => {

@@ -8,7 +8,7 @@ import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import shadowsGeneratedTable from "../_vocab/tables.generated/shadows.json";
 
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
 const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
@@ -18,7 +18,7 @@ const shadowOutlineBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
 const wellBoxClassName = `${boxLayoutClassName} bg-color:zinc-100 text-color:zinc-900`;
 const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
-const shadowsTable = tables.shadows as GeneratedVocabTable;
+const shadowsTable = shadowsGeneratedTable as GeneratedVocabTable;
 
 type ShadowSample = {
   className: string;

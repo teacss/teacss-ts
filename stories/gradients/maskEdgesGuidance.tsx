@@ -2,9 +2,9 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import gradientsGeneratedTable from "../_vocab/tables.generated/gradients.json";
 
-const gradientsTable = tables.gradients as GeneratedVocabTable;
+const gradientsTable = gradientsGeneratedTable as GeneratedVocabTable;
 const maskEdgeBase = "mask-image:var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t);mask-composite:intersect;--T-mask-t:linear-gradient(to top, var(--T-mask-t-1-color) var(--T-mask-t-1-position), var(--T-mask-t-9-color) var(--T-mask-t-9-position));";
 
 const edgeNames: Record<string, string> = {

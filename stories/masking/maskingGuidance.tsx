@@ -4,9 +4,9 @@ import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } f
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import maskingGeneratedTable from "../_vocab/tables.generated/masking.json";
 
-const maskingTable = tables.masking as GeneratedVocabTable;
+const maskingTable = maskingGeneratedTable as GeneratedVocabTable;
 
 export type MaskExampleGroup = CoreExampleGroup<ReactNode>;
 

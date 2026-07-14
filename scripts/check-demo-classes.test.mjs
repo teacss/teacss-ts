@@ -21,7 +21,7 @@ describe("check-demo-classes script", () => {
   it("reuses generated vocabulary CSS before invoking generator checks", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
-    expect(source).toContain("../stories/_vocab/tables.generated.json");
+    expect(source).toContain("../stories/_vocab/tables.generated.ts");
     expect(source).toContain("generatedCssByToken");
     expect(source).toContain("tokensMissingGeneratedCss");
   });

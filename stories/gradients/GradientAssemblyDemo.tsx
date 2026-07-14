@@ -5,7 +5,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 import { referenceRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import gradientsGeneratedTable from "../_vocab/tables.generated/gradients.json";
 
 type GradientSurface = "bg" | "border";
 type GradientPage = {
@@ -22,7 +22,7 @@ type GradientSample = {
   children: ReactNode;
 };
 
-const gradientsTable = tables.gradients as GeneratedVocabTable;
+const gradientsTable = gradientsGeneratedTable as GeneratedVocabTable;
 const sampleBaseStyle: CSSProperties = {
   alignItems: "center",
   boxSizing: "border-box",

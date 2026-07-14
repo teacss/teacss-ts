@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { categories } from "../stories/_vocab/categories.ts";
-import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+import tables from "../stories/_vocab/tables.generated.ts";
 
 const STANDARD_STORY_RE = /standardStory\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']\s*(?:,\s*([A-Za-z_$][\w$]*))?\s*\)/g;
 const STANDARD_STORY_EXPORT_RE = /export\s+const\s+([A-Za-z_$][\w$]*)[^=]*=\s*(?:\{\s*\.\.\.\s*)?standardStory\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']\s*(?:,\s*([A-Za-z_$][\w$]*))?\s*\)/g;

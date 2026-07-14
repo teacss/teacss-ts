@@ -5,9 +5,9 @@ import type { GeneratedGuidanceRow, GeneratedVocabTable } from "../_shared/gener
 import { supportedValueGuidance } from "../_shared/generatedGuidance";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { colorGuidance, SampleSupport, TextDemoCanvas, type TextSample, TextSamples, textFrameClassName } from "../_shared/TextDemoCanvas";
-import tables from "../_vocab/tables.generated.json";
+import decorationsGeneratedTable from "../_vocab/tables.generated/decorations.json";
 
-const decorationsTable = tables.decorations as GeneratedVocabTable;
+const decorationsTable = decorationsGeneratedTable as GeneratedVocabTable;
 
 // Generated Core examples apply these classes dynamically. Keep every CSS
 // keyword literal beside the decorations renderer so TeaCSS can discover it.

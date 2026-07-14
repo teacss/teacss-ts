@@ -4,10 +4,10 @@ import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
-import tables from "../_vocab/tables.generated.json";
+import publishingGeneratedTable from "../_vocab/tables.generated/publishing.json";
 
 const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";
-const publishingTable = tables.publishing as GeneratedVocabTable;
+const publishingTable = publishingGeneratedTable as GeneratedVocabTable;
 const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const articleCardClassName = "break-inside:avoid m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]";
 const articleKickerClassName = "d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";

@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
-import tables from "../_vocab/tables.generated.json";
+import alignmentsGeneratedTable from "../_vocab/tables.generated/alignments.json";
 
-const alignmentsTable = tables.alignments as GeneratedVocabTable;
+const alignmentsTable = alignmentsGeneratedTable as GeneratedVocabTable;
 const boxSurfaceClassName = "box-sizing:border-box bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] text-align:center";
 const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
 const justifyContentOverflowBoxClassName = `d:inline-block min-w:[84px] ${boxSurfaceClassName}`;

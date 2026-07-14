@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import tables from "../_vocab/tables.generated.json";
+import motionsGeneratedTable from "../_vocab/tables.generated/motions.json";
 
-const motionsTable = tables.motions as GeneratedVocabTable;
+const motionsTable = motionsGeneratedTable as GeneratedVocabTable;
 const motionStageClassName = "position:relative d:grid place-items:center min-w:0 max-w:full h:[132px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const motionCanvasClassName = "position:relative d:grid place-items:center w:[calc(100%_-_32px)] h:[72px] m-t:[20px]";
 const motionRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3x min-w:0 max-w:full";

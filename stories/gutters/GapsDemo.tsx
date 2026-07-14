@@ -9,9 +9,9 @@ import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSecti
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 
-const guttersTable = tables.gutters as GeneratedVocabTable;
+const guttersTable = guttersGeneratedTable as GeneratedVocabTable;
 
 const boardContentWidthPx = 150;
 const boardContentHeightPx = 120;

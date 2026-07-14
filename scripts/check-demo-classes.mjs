@@ -9,7 +9,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
-import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+import tables from "../stories/_vocab/tables.generated.ts";
+import { loadedStoryContext } from "./story-loaders.mjs";
 
 function demoFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -272,7 +273,9 @@ for (const file of storyFiles) {
     const location = `${relative(process.cwd(), file)}#${exportName}`;
     let html = "";
     try {
-      html = renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "suppress-token-reference" }, story.render(story.args ?? {}, { args: story.args ?? {}, globals: {}, loaded: {}, parameters: {} })));
+      const args = story.args ?? {};
+      const context = await loadedStoryContext(story, args);
+      html = renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "suppress-token-reference" }, story.render(args, context)));
     } catch (error) {
       console.error(`✖ failed to render ${location}: ${error?.message ?? error}`);
       process.exit(1);

@@ -5,9 +5,9 @@ import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } f
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import speechGeneratedTable from "../_vocab/tables.generated/speech.json";
 
-const speechTable = tables.speech as GeneratedVocabTable;
+const speechTable = speechGeneratedTable as GeneratedVocabTable;
 
 const sampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(150px,1fr))] gap:[10px]";
 const sampleCardClassName = `${demoFrameClassName} d:grid gap:2x align-content:start min-h:[90px]`;

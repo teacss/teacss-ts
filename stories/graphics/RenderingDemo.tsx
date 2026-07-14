@@ -10,7 +10,8 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
-import tables from "../_vocab/tables.generated.json";
+import graphicsGeneratedTable from "../_vocab/tables.generated/graphics.json";
+import transitionsGeneratedTable from "../_vocab/tables.generated/transitions.json";
 import { interactivityGuidance } from "../adjustments/InteractivityDemo";
 
 type RenderingRow = RuleGuidanceRow & {
@@ -24,8 +25,8 @@ const keywordFrameClassName = `${keywordFrameLayoutClassName} min-h:[56px]`;
 const textFrameClassName = `${frameClassName} m:0 max-w:[220px]`;
 const imageBoxClassName = "w:[96px] h:[96px] bg-size:[100%_100%]";
 const imageResolutionFrameClassName = `${keywordFrameLayoutClassName} align-content:center min-h:[88px] bg-repeat:no-repeat bg-position:center`;
-const graphicsTable = tables.graphics as GeneratedVocabTable;
-const transitionsTable = tables.transitions as GeneratedVocabTable;
+const graphicsTable = graphicsGeneratedTable as GeneratedVocabTable;
+const transitionsTable = transitionsGeneratedTable as GeneratedVocabTable;
 const dynamicRangeFrameClassName = "d:grid gap:2x max-w:[620px] p:3x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const dynamicRangeGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:2x";
 const dynamicRangePanelClassName = "p:3x border border-width:1 border-color:[color-mix(in_oklab,currentColor_16%,transparent)]";

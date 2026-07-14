@@ -11,9 +11,11 @@ stories/
                                 # generated W3C/CSSWG spec links (from gen:w3c-css)
   _vocab/
     categories.ts              # authored input: canonical group -> rule page mapping
-    tables.generated.json      # generated class→emitted-CSS data (from gen:vocab)
+    tables.generated/          # generated category-scoped class→CSS data (from gen:vocab)
+    tables.generated.ts        # aggregate entry for Bun audit scripts
+    tableLoaders.generated.ts  # lazy category loaders for Storybook
     declsOf.ts                 # shared CSS→declarations reducer used by generation/check scripts
-    types.ts                  # generated vocabulary row metadata shared by renderers
+    types.ts                   # generated vocabulary row metadata shared by renderers
     formatCss.ts               # pretty-prints a row's emitted CSS into a readable rule
     vocabRender.tsx            # propRender(category, property, Demo?) → demo (if any) + reference
   <group>/
@@ -42,7 +44,7 @@ stories/
 
    Keep value sets property-aware: preferred and minimum sizes accept `auto`, maximum sizes accept `none`, and generated rows should not rely on invalid tokens being silently dropped.
 
-4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
+4. **Generate**: `bun run gen:vocab` → `tables.generated/<group>.json`, plus the aggregate audit entry and lazy Storybook loader. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
 5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Keep the default `meta` export as an object literal because Storybook's CSF indexer requires it. Use the shared `standardStory` helper for story name and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
    ```tsx
@@ -54,7 +56,7 @@ stories/
    export const Height: Story = standardStory("sizing", "height");
    ```
 
-   `standardStory` delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows from `tables.generated.json` render inside the default-collapsed `Token reference`.
+   `standardStory` loads only the current group's generated table, then delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows render inside the default-collapsed `Token reference`.
 
 6. **storySort**: keep the `standard` order array in `.storybook/preview.tsx` identical to the top-level key order in `stories/_vocab/categories.ts`.
 

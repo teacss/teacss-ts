@@ -3,7 +3,7 @@
 `presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。该清单也统一声明页面层级、规则类型和兼容别名。
 
 - 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。
-- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。
+- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated/` 为准。
 - 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。
 - `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。
 - 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `0…100` 整数 `/NN` 透明度语法,由各颜色属性自己的前缀承载;非数字或越界修饰符不生成 CSS。

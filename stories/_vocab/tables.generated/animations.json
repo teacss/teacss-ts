@@ -1,0 +1,1496 @@
+{
+  "animation": [
+    {
+      "class": "animation:none",
+      "css": "animation:none;"
+    },
+    {
+      "class": "animation:spin",
+      "css": "animation:spin 1s infinite;"
+    },
+    {
+      "class": "animation:ping",
+      "css": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite;"
+    },
+    {
+      "class": "animation:pulse",
+      "css": "animation:pulse 2s cubic-bezier(0.4,0,.6,1) infinite;"
+    },
+    {
+      "class": "animation:bounce",
+      "css": "animation:bounce 1s infinite;"
+    },
+    {
+      "class": "animation:bounce-alt",
+      "css": "animation:bounce-alt 1s infinite;transform-origin:center bottom;"
+    },
+    {
+      "class": "animation:flash",
+      "css": "animation:flash 1s;"
+    },
+    {
+      "class": "animation:pulse-alt",
+      "css": "animation:pulse-alt 1s ease-in-out infinite;"
+    },
+    {
+      "class": "animation:rubber-band",
+      "css": "animation:rubber-band 1s;"
+    },
+    {
+      "class": "animation:shake-x",
+      "css": "animation:shake-x 1s;"
+    },
+    {
+      "class": "animation:shake-y",
+      "css": "animation:shake-y 1s;"
+    },
+    {
+      "class": "animation:head-shake",
+      "css": "animation:head-shake 1s ease-in-out;"
+    },
+    {
+      "class": "animation:swing",
+      "css": "animation:swing 1s;transform-origin:top center;"
+    },
+    {
+      "class": "animation:tada",
+      "css": "animation:tada 1s;"
+    },
+    {
+      "class": "animation:wobble",
+      "css": "animation:wobble 1s;"
+    },
+    {
+      "class": "animation:jello",
+      "css": "animation:jello 1s;transform-origin:center;"
+    },
+    {
+      "class": "animation:heart-beat",
+      "css": "animation:heart-beat 1.3s ease-in-out;"
+    },
+    {
+      "class": "animation:hinge",
+      "css": "animation:hinge 2s;transform-origin:top left;"
+    },
+    {
+      "class": "animation:jack-in-the-box",
+      "css": "animation:jack-in-the-box 1s;"
+    },
+    {
+      "class": "animation:light-speed-in-left",
+      "css": "animation:light-speed-in-left 1s ease-out;"
+    },
+    {
+      "class": "animation:light-speed-in-right",
+      "css": "animation:light-speed-in-right 1s ease-out;"
+    },
+    {
+      "class": "animation:light-speed-out-left",
+      "css": "animation:light-speed-out-left 1s ease-in;"
+    },
+    {
+      "class": "animation:light-speed-out-right",
+      "css": "animation:light-speed-out-right 1s ease-in;"
+    },
+    {
+      "class": "animation:flip",
+      "css": "animation:flip 1s;backface-visibility:visible;"
+    },
+    {
+      "class": "animation:flip-in-x",
+      "css": "animation:flip-in-x 1s;backface-visibility:visible !important;"
+    },
+    {
+      "class": "animation:flip-in-y",
+      "css": "animation:flip-in-y 1s;backface-visibility:visible !important;"
+    },
+    {
+      "class": "animation:flip-out-x",
+      "css": "animation:flip-out-x 0.75s;backface-visibility:visible !important;"
+    },
+    {
+      "class": "animation:flip-out-y",
+      "css": "animation:flip-out-y 0.75s;backface-visibility:visible !important;"
+    },
+    {
+      "class": "animation:rotate-in",
+      "css": "animation:rotate-in 1s;transform-origin:center;"
+    },
+    {
+      "class": "animation:rotate-in-down-left",
+      "css": "animation:rotate-in-down-left 1s;transform-origin:left bottom;"
+    },
+    {
+      "class": "animation:rotate-in-down-right",
+      "css": "animation:rotate-in-down-right 1s;transform-origin:right bottom;"
+    },
+    {
+      "class": "animation:rotate-in-up-left",
+      "css": "animation:rotate-in-up-left 1s;transform-origin:left bottom;"
+    },
+    {
+      "class": "animation:rotate-in-up-right",
+      "css": "animation:rotate-in-up-right 1s;transform-origin:right bottom;"
+    },
+    {
+      "class": "animation:rotate-out",
+      "css": "animation:rotate-out 1s;transform-origin:center;"
+    },
+    {
+      "class": "animation:rotate-out-down-left",
+      "css": "animation:rotate-out-down-left 1s;transform-origin:left bottom;"
+    },
+    {
+      "class": "animation:rotate-out-down-right",
+      "css": "animation:rotate-out-down-right 1s;transform-origin:right bottom;"
+    },
+    {
+      "class": "animation:rotate-out-up-left",
+      "css": "animation:rotate-out-up-left 1s;transform-origin:left bottom;"
+    },
+    {
+      "class": "animation:rotate-out-up-right",
+      "css": "animation:rotate-out-up-right 1s;transform-origin:right bottom;"
+    },
+    {
+      "class": "animation:roll-in",
+      "css": "animation:roll-in 1s;"
+    },
+    {
+      "class": "animation:roll-out",
+      "css": "animation:roll-out 1s;"
+    },
+    {
+      "class": "animation:zoom-in",
+      "css": "animation:zoom-in 1s;"
+    },
+    {
+      "class": "animation:zoom-in-down",
+      "css": "animation:zoom-in-down 1s;"
+    },
+    {
+      "class": "animation:zoom-in-left",
+      "css": "animation:zoom-in-left 1s;"
+    },
+    {
+      "class": "animation:zoom-in-right",
+      "css": "animation:zoom-in-right 1s;"
+    },
+    {
+      "class": "animation:zoom-in-up",
+      "css": "animation:zoom-in-up 1s;"
+    },
+    {
+      "class": "animation:zoom-out",
+      "css": "animation:zoom-out 1s;"
+    },
+    {
+      "class": "animation:zoom-out-down",
+      "css": "animation:zoom-out-down 1s;transform-origin:center bottom;"
+    },
+    {
+      "class": "animation:zoom-out-left",
+      "css": "animation:zoom-out-left 1s;transform-origin:left center;"
+    },
+    {
+      "class": "animation:zoom-out-right",
+      "css": "animation:zoom-out-right 1s;transform-origin:right center;"
+    },
+    {
+      "class": "animation:zoom-out-up",
+      "css": "animation:zoom-out-up 1s;transform-origin:center bottom;"
+    },
+    {
+      "class": "animation:bounce-in",
+      "css": "animation:bounce-in 0.75s;"
+    },
+    {
+      "class": "animation:bounce-in-down",
+      "css": "animation:bounce-in-down 1s;"
+    },
+    {
+      "class": "animation:bounce-in-left",
+      "css": "animation:bounce-in-left 1s;"
+    },
+    {
+      "class": "animation:bounce-in-right",
+      "css": "animation:bounce-in-right 1s;"
+    },
+    {
+      "class": "animation:bounce-in-up",
+      "css": "animation:bounce-in-up 1s;"
+    },
+    {
+      "class": "animation:bounce-out",
+      "css": "animation:bounce-out 0.75s;"
+    },
+    {
+      "class": "animation:bounce-out-down",
+      "css": "animation:bounce-out-down 1s;"
+    },
+    {
+      "class": "animation:bounce-out-left",
+      "css": "animation:bounce-out-left 1s;"
+    },
+    {
+      "class": "animation:bounce-out-right",
+      "css": "animation:bounce-out-right 1s;"
+    },
+    {
+      "class": "animation:bounce-out-up",
+      "css": "animation:bounce-out-up 1s;"
+    },
+    {
+      "class": "animation:slide-in-down",
+      "css": "animation:slide-in-down 1s;"
+    },
+    {
+      "class": "animation:slide-in-left",
+      "css": "animation:slide-in-left 1s;"
+    },
+    {
+      "class": "animation:slide-in-right",
+      "css": "animation:slide-in-right 1s;"
+    },
+    {
+      "class": "animation:slide-in-up",
+      "css": "animation:slide-in-up 1s;"
+    },
+    {
+      "class": "animation:slide-out-down",
+      "css": "animation:slide-out-down 1s;"
+    },
+    {
+      "class": "animation:slide-out-left",
+      "css": "animation:slide-out-left 1s;"
+    },
+    {
+      "class": "animation:slide-out-right",
+      "css": "animation:slide-out-right 1s;"
+    },
+    {
+      "class": "animation:slide-out-up",
+      "css": "animation:slide-out-up 1s;"
+    },
+    {
+      "class": "animation:fade-in",
+      "css": "animation:fade-in 1s;"
+    },
+    {
+      "class": "animation:fade-in-down",
+      "css": "animation:fade-in-down 1s;"
+    },
+    {
+      "class": "animation:fade-in-down-big",
+      "css": "animation:fade-in-down-big 1s;"
+    },
+    {
+      "class": "animation:fade-in-left",
+      "css": "animation:fade-in-left 1s;"
+    },
+    {
+      "class": "animation:fade-in-left-big",
+      "css": "animation:fade-in-left-big 1s;"
+    },
+    {
+      "class": "animation:fade-in-right",
+      "css": "animation:fade-in-right 1s;"
+    },
+    {
+      "class": "animation:fade-in-right-big",
+      "css": "animation:fade-in-right-big 1s;"
+    },
+    {
+      "class": "animation:fade-in-up",
+      "css": "animation:fade-in-up 1s;"
+    },
+    {
+      "class": "animation:fade-in-up-big",
+      "css": "animation:fade-in-up-big 1s;"
+    },
+    {
+      "class": "animation:fade-in-top-left",
+      "css": "animation:fade-in-top-left 1s;"
+    },
+    {
+      "class": "animation:fade-in-top-right",
+      "css": "animation:fade-in-top-right 1s;"
+    },
+    {
+      "class": "animation:fade-in-bottom-left",
+      "css": "animation:fade-in-bottom-left 1s;"
+    },
+    {
+      "class": "animation:fade-in-bottom-right",
+      "css": "animation:fade-in-bottom-right 1s;"
+    },
+    {
+      "class": "animation:fade-out",
+      "css": "animation:fade-out 1s;"
+    },
+    {
+      "class": "animation:fade-out-down",
+      "css": "animation:fade-out-down 1s;"
+    },
+    {
+      "class": "animation:fade-out-down-big",
+      "css": "animation:fade-out-down-big 1s;"
+    },
+    {
+      "class": "animation:fade-out-left",
+      "css": "animation:fade-out-left 1s;"
+    },
+    {
+      "class": "animation:fade-out-left-big",
+      "css": "animation:fade-out-left-big 1s;"
+    },
+    {
+      "class": "animation:fade-out-right",
+      "css": "animation:fade-out-right 1s;"
+    },
+    {
+      "class": "animation:fade-out-right-big",
+      "css": "animation:fade-out-right-big 1s;"
+    },
+    {
+      "class": "animation:fade-out-up",
+      "css": "animation:fade-out-up 1s;"
+    },
+    {
+      "class": "animation:fade-out-up-big",
+      "css": "animation:fade-out-up-big 1s;"
+    },
+    {
+      "class": "animation:fade-out-top-left",
+      "css": "animation:fade-out-top-left 1s;"
+    },
+    {
+      "class": "animation:fade-out-top-right",
+      "css": "animation:fade-out-top-right 1s;"
+    },
+    {
+      "class": "animation:fade-out-bottom-left",
+      "css": "animation:fade-out-bottom-left 1s;"
+    },
+    {
+      "class": "animation:fade-out-bottom-right",
+      "css": "animation:fade-out-bottom-right 1s;"
+    },
+    {
+      "class": "animation:back-in-up",
+      "css": "animation:back-in-up 1s;"
+    },
+    {
+      "class": "animation:back-in-down",
+      "css": "animation:back-in-down 1s;"
+    },
+    {
+      "class": "animation:back-in-right",
+      "css": "animation:back-in-right 1s;"
+    },
+    {
+      "class": "animation:back-in-left",
+      "css": "animation:back-in-left 1s;"
+    },
+    {
+      "class": "animation:back-out-up",
+      "css": "animation:back-out-up 1s;"
+    },
+    {
+      "class": "animation:back-out-down",
+      "css": "animation:back-out-down 1s;"
+    },
+    {
+      "class": "animation:back-out-right",
+      "css": "animation:back-out-right 1s;"
+    },
+    {
+      "class": "animation:back-out-left",
+      "css": "animation:back-out-left 1s;"
+    },
+    {
+      "class": "animation:spinner",
+      "css": "animation:spinner 1s;"
+    },
+    {
+      "class": "animation:skeleton",
+      "css": "animation:skeleton 1000ms ease-in-out infinite alternate-reverse;"
+    },
+    {
+      "class": "animation:[fade-in_1s_ease-in]",
+      "css": "animation:fade-in 1s ease-in;"
+    },
+    {
+      "class": "animation:$animation",
+      "css": "animation:var(--animation);"
+    },
+    {
+      "class": "animation:inherit",
+      "css": "animation:inherit;"
+    },
+    {
+      "class": "animation:initial",
+      "css": "animation:initial;"
+    },
+    {
+      "class": "animation:revert",
+      "css": "animation:revert;"
+    },
+    {
+      "class": "animation:revert-layer",
+      "css": "animation:revert-layer;"
+    },
+    {
+      "class": "animation:unset",
+      "css": "animation:unset;"
+    }
+  ],
+  "animation-name": [
+    {
+      "class": "animation-name:none",
+      "css": "animation-name:none;"
+    },
+    {
+      "class": "animation-name:pulse",
+      "css": "animation-name:pulse;"
+    },
+    {
+      "class": "animation-name:bounce",
+      "css": "animation-name:bounce;"
+    },
+    {
+      "class": "animation-name:spin",
+      "css": "animation-name:spin;"
+    },
+    {
+      "class": "animation-name:ping",
+      "css": "animation-name:ping;"
+    },
+    {
+      "class": "animation-name:bounce-alt",
+      "css": "animation-name:bounce-alt;"
+    },
+    {
+      "class": "animation-name:flash",
+      "css": "animation-name:flash;"
+    },
+    {
+      "class": "animation-name:pulse-alt",
+      "css": "animation-name:pulse-alt;"
+    },
+    {
+      "class": "animation-name:rubber-band",
+      "css": "animation-name:rubber-band;"
+    },
+    {
+      "class": "animation-name:shake-x",
+      "css": "animation-name:shake-x;"
+    },
+    {
+      "class": "animation-name:shake-y",
+      "css": "animation-name:shake-y;"
+    },
+    {
+      "class": "animation-name:head-shake",
+      "css": "animation-name:head-shake;"
+    },
+    {
+      "class": "animation-name:swing",
+      "css": "animation-name:swing;"
+    },
+    {
+      "class": "animation-name:tada",
+      "css": "animation-name:tada;"
+    },
+    {
+      "class": "animation-name:wobble",
+      "css": "animation-name:wobble;"
+    },
+    {
+      "class": "animation-name:jello",
+      "css": "animation-name:jello;"
+    },
+    {
+      "class": "animation-name:heart-beat",
+      "css": "animation-name:heart-beat;"
+    },
+    {
+      "class": "animation-name:hinge",
+      "css": "animation-name:hinge;"
+    },
+    {
+      "class": "animation-name:jack-in-the-box",
+      "css": "animation-name:jack-in-the-box;"
+    },
+    {
+      "class": "animation-name:light-speed-in-left",
+      "css": "animation-name:light-speed-in-left;"
+    },
+    {
+      "class": "animation-name:light-speed-in-right",
+      "css": "animation-name:light-speed-in-right;"
+    },
+    {
+      "class": "animation-name:light-speed-out-left",
+      "css": "animation-name:light-speed-out-left;"
+    },
+    {
+      "class": "animation-name:light-speed-out-right",
+      "css": "animation-name:light-speed-out-right;"
+    },
+    {
+      "class": "animation-name:flip",
+      "css": "animation-name:flip;"
+    },
+    {
+      "class": "animation-name:flip-in-x",
+      "css": "animation-name:flip-in-x;"
+    },
+    {
+      "class": "animation-name:flip-in-y",
+      "css": "animation-name:flip-in-y;"
+    },
+    {
+      "class": "animation-name:flip-out-x",
+      "css": "animation-name:flip-out-x;"
+    },
+    {
+      "class": "animation-name:flip-out-y",
+      "css": "animation-name:flip-out-y;"
+    },
+    {
+      "class": "animation-name:rotate-in",
+      "css": "animation-name:rotate-in;"
+    },
+    {
+      "class": "animation-name:rotate-in-down-left",
+      "css": "animation-name:rotate-in-down-left;"
+    },
+    {
+      "class": "animation-name:rotate-in-down-right",
+      "css": "animation-name:rotate-in-down-right;"
+    },
+    {
+      "class": "animation-name:rotate-in-up-left",
+      "css": "animation-name:rotate-in-up-left;"
+    },
+    {
+      "class": "animation-name:rotate-in-up-right",
+      "css": "animation-name:rotate-in-up-right;"
+    },
+    {
+      "class": "animation-name:rotate-out",
+      "css": "animation-name:rotate-out;"
+    },
+    {
+      "class": "animation-name:rotate-out-down-left",
+      "css": "animation-name:rotate-out-down-left;"
+    },
+    {
+      "class": "animation-name:rotate-out-down-right",
+      "css": "animation-name:rotate-out-down-right;"
+    },
+    {
+      "class": "animation-name:rotate-out-up-left",
+      "css": "animation-name:rotate-out-up-left;"
+    },
+    {
+      "class": "animation-name:rotate-out-up-right",
+      "css": "animation-name:rotate-out-up-right;"
+    },
+    {
+      "class": "animation-name:roll-in",
+      "css": "animation-name:roll-in;"
+    },
+    {
+      "class": "animation-name:roll-out",
+      "css": "animation-name:roll-out;"
+    },
+    {
+      "class": "animation-name:zoom-in",
+      "css": "animation-name:zoom-in;"
+    },
+    {
+      "class": "animation-name:zoom-in-down",
+      "css": "animation-name:zoom-in-down;"
+    },
+    {
+      "class": "animation-name:zoom-in-left",
+      "css": "animation-name:zoom-in-left;"
+    },
+    {
+      "class": "animation-name:zoom-in-right",
+      "css": "animation-name:zoom-in-right;"
+    },
+    {
+      "class": "animation-name:zoom-in-up",
+      "css": "animation-name:zoom-in-up;"
+    },
+    {
+      "class": "animation-name:zoom-out",
+      "css": "animation-name:zoom-out;"
+    },
+    {
+      "class": "animation-name:zoom-out-down",
+      "css": "animation-name:zoom-out-down;"
+    },
+    {
+      "class": "animation-name:zoom-out-left",
+      "css": "animation-name:zoom-out-left;"
+    },
+    {
+      "class": "animation-name:zoom-out-right",
+      "css": "animation-name:zoom-out-right;"
+    },
+    {
+      "class": "animation-name:zoom-out-up",
+      "css": "animation-name:zoom-out-up;"
+    },
+    {
+      "class": "animation-name:bounce-in",
+      "css": "animation-name:bounce-in;"
+    },
+    {
+      "class": "animation-name:bounce-in-down",
+      "css": "animation-name:bounce-in-down;"
+    },
+    {
+      "class": "animation-name:bounce-in-left",
+      "css": "animation-name:bounce-in-left;"
+    },
+    {
+      "class": "animation-name:bounce-in-right",
+      "css": "animation-name:bounce-in-right;"
+    },
+    {
+      "class": "animation-name:bounce-in-up",
+      "css": "animation-name:bounce-in-up;"
+    },
+    {
+      "class": "animation-name:bounce-out",
+      "css": "animation-name:bounce-out;"
+    },
+    {
+      "class": "animation-name:bounce-out-down",
+      "css": "animation-name:bounce-out-down;"
+    },
+    {
+      "class": "animation-name:bounce-out-left",
+      "css": "animation-name:bounce-out-left;"
+    },
+    {
+      "class": "animation-name:bounce-out-right",
+      "css": "animation-name:bounce-out-right;"
+    },
+    {
+      "class": "animation-name:bounce-out-up",
+      "css": "animation-name:bounce-out-up;"
+    },
+    {
+      "class": "animation-name:slide-in-down",
+      "css": "animation-name:slide-in-down;"
+    },
+    {
+      "class": "animation-name:slide-in-left",
+      "css": "animation-name:slide-in-left;"
+    },
+    {
+      "class": "animation-name:slide-in-right",
+      "css": "animation-name:slide-in-right;"
+    },
+    {
+      "class": "animation-name:slide-in-up",
+      "css": "animation-name:slide-in-up;"
+    },
+    {
+      "class": "animation-name:slide-out-down",
+      "css": "animation-name:slide-out-down;"
+    },
+    {
+      "class": "animation-name:slide-out-left",
+      "css": "animation-name:slide-out-left;"
+    },
+    {
+      "class": "animation-name:slide-out-right",
+      "css": "animation-name:slide-out-right;"
+    },
+    {
+      "class": "animation-name:slide-out-up",
+      "css": "animation-name:slide-out-up;"
+    },
+    {
+      "class": "animation-name:fade-in",
+      "css": "animation-name:fade-in;"
+    },
+    {
+      "class": "animation-name:fade-in-down",
+      "css": "animation-name:fade-in-down;"
+    },
+    {
+      "class": "animation-name:fade-in-down-big",
+      "css": "animation-name:fade-in-down-big;"
+    },
+    {
+      "class": "animation-name:fade-in-left",
+      "css": "animation-name:fade-in-left;"
+    },
+    {
+      "class": "animation-name:fade-in-left-big",
+      "css": "animation-name:fade-in-left-big;"
+    },
+    {
+      "class": "animation-name:fade-in-right",
+      "css": "animation-name:fade-in-right;"
+    },
+    {
+      "class": "animation-name:fade-in-right-big",
+      "css": "animation-name:fade-in-right-big;"
+    },
+    {
+      "class": "animation-name:fade-in-up",
+      "css": "animation-name:fade-in-up;"
+    },
+    {
+      "class": "animation-name:fade-in-up-big",
+      "css": "animation-name:fade-in-up-big;"
+    },
+    {
+      "class": "animation-name:fade-in-top-left",
+      "css": "animation-name:fade-in-top-left;"
+    },
+    {
+      "class": "animation-name:fade-in-top-right",
+      "css": "animation-name:fade-in-top-right;"
+    },
+    {
+      "class": "animation-name:fade-in-bottom-left",
+      "css": "animation-name:fade-in-bottom-left;"
+    },
+    {
+      "class": "animation-name:fade-in-bottom-right",
+      "css": "animation-name:fade-in-bottom-right;"
+    },
+    {
+      "class": "animation-name:fade-out",
+      "css": "animation-name:fade-out;"
+    },
+    {
+      "class": "animation-name:fade-out-down",
+      "css": "animation-name:fade-out-down;"
+    },
+    {
+      "class": "animation-name:fade-out-down-big",
+      "css": "animation-name:fade-out-down-big;"
+    },
+    {
+      "class": "animation-name:fade-out-left",
+      "css": "animation-name:fade-out-left;"
+    },
+    {
+      "class": "animation-name:fade-out-left-big",
+      "css": "animation-name:fade-out-left-big;"
+    },
+    {
+      "class": "animation-name:fade-out-right",
+      "css": "animation-name:fade-out-right;"
+    },
+    {
+      "class": "animation-name:fade-out-right-big",
+      "css": "animation-name:fade-out-right-big;"
+    },
+    {
+      "class": "animation-name:fade-out-up",
+      "css": "animation-name:fade-out-up;"
+    },
+    {
+      "class": "animation-name:fade-out-up-big",
+      "css": "animation-name:fade-out-up-big;"
+    },
+    {
+      "class": "animation-name:fade-out-top-left",
+      "css": "animation-name:fade-out-top-left;"
+    },
+    {
+      "class": "animation-name:fade-out-top-right",
+      "css": "animation-name:fade-out-top-right;"
+    },
+    {
+      "class": "animation-name:fade-out-bottom-left",
+      "css": "animation-name:fade-out-bottom-left;"
+    },
+    {
+      "class": "animation-name:fade-out-bottom-right",
+      "css": "animation-name:fade-out-bottom-right;"
+    },
+    {
+      "class": "animation-name:back-in-up",
+      "css": "animation-name:back-in-up;"
+    },
+    {
+      "class": "animation-name:back-in-down",
+      "css": "animation-name:back-in-down;"
+    },
+    {
+      "class": "animation-name:back-in-right",
+      "css": "animation-name:back-in-right;"
+    },
+    {
+      "class": "animation-name:back-in-left",
+      "css": "animation-name:back-in-left;"
+    },
+    {
+      "class": "animation-name:back-out-up",
+      "css": "animation-name:back-out-up;"
+    },
+    {
+      "class": "animation-name:back-out-down",
+      "css": "animation-name:back-out-down;"
+    },
+    {
+      "class": "animation-name:back-out-right",
+      "css": "animation-name:back-out-right;"
+    },
+    {
+      "class": "animation-name:back-out-left",
+      "css": "animation-name:back-out-left;"
+    },
+    {
+      "class": "animation-name:spinner",
+      "css": "animation-name:spinner;"
+    },
+    {
+      "class": "animation-name:skeleton",
+      "css": "animation-name:skeleton;"
+    },
+    {
+      "class": "animation-name:custom-animation",
+      "css": "animation-name:custom-animation;"
+    },
+    {
+      "class": "animation-name:[slide-in,_fade-out]",
+      "css": "animation-name:slide-in, fade-out;"
+    },
+    {
+      "class": "animation-name:$animationName",
+      "css": "animation-name:var(--animationName);"
+    },
+    {
+      "class": "animation-name:inherit",
+      "css": "animation-name:inherit;"
+    },
+    {
+      "class": "animation-name:initial",
+      "css": "animation-name:initial;"
+    },
+    {
+      "class": "animation-name:revert",
+      "css": "animation-name:revert;"
+    },
+    {
+      "class": "animation-name:revert-layer",
+      "css": "animation-name:revert-layer;"
+    },
+    {
+      "class": "animation-name:unset",
+      "css": "animation-name:unset;"
+    }
+  ],
+  "animation-duration": [
+    {
+      "class": "animation-duration:auto",
+      "css": "animation-duration:auto;"
+    },
+    {
+      "class": "animation-duration:0",
+      "css": "animation-duration:0s;"
+    },
+    {
+      "class": "animation-duration:200",
+      "css": "animation-duration:200ms;"
+    },
+    {
+      "class": "animation-duration:300",
+      "css": "animation-duration:300ms;"
+    },
+    {
+      "class": "animation-duration:500",
+      "css": "animation-duration:500ms;"
+    },
+    {
+      "class": "animation-duration:700",
+      "css": "animation-duration:700ms;"
+    },
+    {
+      "class": "animation-duration:1000",
+      "css": "animation-duration:1000ms;"
+    },
+    {
+      "class": "animation-duration:[2s]",
+      "css": "animation-duration:2s;"
+    },
+    {
+      "class": "animation-duration:$duration",
+      "css": "animation-duration:var(--duration);"
+    },
+    {
+      "class": "animation-duration:inherit",
+      "css": "animation-duration:inherit;"
+    },
+    {
+      "class": "animation-duration:initial",
+      "css": "animation-duration:initial;"
+    },
+    {
+      "class": "animation-duration:revert",
+      "css": "animation-duration:revert;"
+    },
+    {
+      "class": "animation-duration:revert-layer",
+      "css": "animation-duration:revert-layer;"
+    },
+    {
+      "class": "animation-duration:unset",
+      "css": "animation-duration:unset;"
+    }
+  ],
+  "animation-timing-function": [
+    {
+      "class": "animation-timing:linear",
+      "css": "animation-timing-function:linear;"
+    },
+    {
+      "class": "animation-timing:ease",
+      "css": "animation-timing-function:ease;"
+    },
+    {
+      "class": "animation-timing:ease-in",
+      "css": "animation-timing-function:ease-in;"
+    },
+    {
+      "class": "animation-timing:ease-out",
+      "css": "animation-timing-function:ease-out;"
+    },
+    {
+      "class": "animation-timing:ease-in-out",
+      "css": "animation-timing-function:ease-in-out;"
+    },
+    {
+      "class": "animation-timing:step-start",
+      "css": "animation-timing-function:step-start;"
+    },
+    {
+      "class": "animation-timing:step-end",
+      "css": "animation-timing-function:step-end;"
+    },
+    {
+      "class": "animation-timing:accelerate",
+      "css": "animation-timing-function:var(--timing-accelerate);"
+    },
+    {
+      "class": "animation-timing:decelerate",
+      "css": "animation-timing-function:var(--timing-decelerate);"
+    },
+    {
+      "class": "animation-timing:smooth",
+      "css": "animation-timing-function:var(--timing-smooth);"
+    },
+    {
+      "class": "animation-timing:tooltip",
+      "css": "animation-timing-function:var(--timing-tooltip);"
+    },
+    {
+      "class": "animation-timing:[cubic-bezier(.2,0,.1,1)]",
+      "css": "animation-timing-function:cubic-bezier(.2,0,.1,1);"
+    },
+    {
+      "class": "animation-timing:[steps(4,end)]",
+      "css": "animation-timing-function:steps(4,end);"
+    },
+    {
+      "class": "animation-timing:$timing",
+      "css": "animation-timing-function:var(--timing);"
+    },
+    {
+      "class": "animation-timing:inherit",
+      "css": "animation-timing-function:inherit;"
+    },
+    {
+      "class": "animation-timing:initial",
+      "css": "animation-timing-function:initial;"
+    },
+    {
+      "class": "animation-timing:revert",
+      "css": "animation-timing-function:revert;"
+    },
+    {
+      "class": "animation-timing:revert-layer",
+      "css": "animation-timing-function:revert-layer;"
+    },
+    {
+      "class": "animation-timing:unset",
+      "css": "animation-timing-function:unset;"
+    }
+  ],
+  "animation-delay": [
+    {
+      "class": "animation-delay:0",
+      "css": "animation-delay:0s;"
+    },
+    {
+      "class": "animation-delay:-200",
+      "css": "animation-delay:-200ms;"
+    },
+    {
+      "class": "animation-delay:200",
+      "css": "animation-delay:200ms;"
+    },
+    {
+      "class": "animation-delay:300",
+      "css": "animation-delay:300ms;"
+    },
+    {
+      "class": "animation-delay:500",
+      "css": "animation-delay:500ms;"
+    },
+    {
+      "class": "animation-delay:700",
+      "css": "animation-delay:700ms;"
+    },
+    {
+      "class": "animation-delay:1000",
+      "css": "animation-delay:1000ms;"
+    },
+    {
+      "class": "animation-delay:[calc(1s_-_200ms)]",
+      "css": "animation-delay:calc(1s - 200ms);"
+    },
+    {
+      "class": "animation-delay:$delay",
+      "css": "animation-delay:var(--delay);"
+    },
+    {
+      "class": "animation-delay:inherit",
+      "css": "animation-delay:inherit;"
+    },
+    {
+      "class": "animation-delay:initial",
+      "css": "animation-delay:initial;"
+    },
+    {
+      "class": "animation-delay:revert",
+      "css": "animation-delay:revert;"
+    },
+    {
+      "class": "animation-delay:revert-layer",
+      "css": "animation-delay:revert-layer;"
+    },
+    {
+      "class": "animation-delay:unset",
+      "css": "animation-delay:unset;"
+    }
+  ],
+  "animation-iteration-count": [
+    {
+      "class": "animation-iteration:infinite",
+      "css": "animation-iteration-count:infinite;"
+    },
+    {
+      "class": "animation-iteration:0",
+      "css": "animation-iteration-count:0;"
+    },
+    {
+      "class": "animation-iteration:1",
+      "css": "animation-iteration-count:1;"
+    },
+    {
+      "class": "animation-iteration:2",
+      "css": "animation-iteration-count:2;"
+    },
+    {
+      "class": "animation-iteration:2.5",
+      "css": "animation-iteration-count:2.5;"
+    },
+    {
+      "class": "animation-iteration:3",
+      "css": "animation-iteration-count:3;"
+    },
+    {
+      "class": "animation-iteration:[2,_infinite]",
+      "css": "animation-iteration-count:2, infinite;"
+    },
+    {
+      "class": "animation-iteration:$iterations",
+      "css": "animation-iteration-count:var(--iterations);"
+    },
+    {
+      "class": "animation-iteration:inherit",
+      "css": "animation-iteration-count:inherit;"
+    },
+    {
+      "class": "animation-iteration:initial",
+      "css": "animation-iteration-count:initial;"
+    },
+    {
+      "class": "animation-iteration:revert",
+      "css": "animation-iteration-count:revert;"
+    },
+    {
+      "class": "animation-iteration:revert-layer",
+      "css": "animation-iteration-count:revert-layer;"
+    },
+    {
+      "class": "animation-iteration:unset",
+      "css": "animation-iteration-count:unset;"
+    }
+  ],
+  "animation-direction": [
+    {
+      "class": "animation-direction:normal",
+      "css": "animation-direction:normal;"
+    },
+    {
+      "class": "animation-direction:reverse",
+      "css": "animation-direction:reverse;"
+    },
+    {
+      "class": "animation-direction:alternate",
+      "css": "animation-direction:alternate;"
+    },
+    {
+      "class": "animation-direction:alternate-reverse",
+      "css": "animation-direction:alternate-reverse;"
+    },
+    {
+      "class": "animation-direction:[normal,_reverse]",
+      "css": "animation-direction:normal, reverse;"
+    },
+    {
+      "class": "animation-direction:$direction",
+      "css": "animation-direction:var(--direction);"
+    },
+    {
+      "class": "animation-direction:inherit",
+      "css": "animation-direction:inherit;"
+    },
+    {
+      "class": "animation-direction:initial",
+      "css": "animation-direction:initial;"
+    },
+    {
+      "class": "animation-direction:revert",
+      "css": "animation-direction:revert;"
+    },
+    {
+      "class": "animation-direction:revert-layer",
+      "css": "animation-direction:revert-layer;"
+    },
+    {
+      "class": "animation-direction:unset",
+      "css": "animation-direction:unset;"
+    }
+  ],
+  "animation-fill-mode": [
+    {
+      "class": "animation-fill:none",
+      "css": "animation-fill-mode:none;"
+    },
+    {
+      "class": "animation-fill:forwards",
+      "css": "animation-fill-mode:forwards;"
+    },
+    {
+      "class": "animation-fill:backwards",
+      "css": "animation-fill-mode:backwards;"
+    },
+    {
+      "class": "animation-fill:both",
+      "css": "animation-fill-mode:both;"
+    },
+    {
+      "class": "animation-fill:[none,_both]",
+      "css": "animation-fill-mode:none, both;"
+    },
+    {
+      "class": "animation-fill:$fillMode",
+      "css": "animation-fill-mode:var(--fillMode);"
+    },
+    {
+      "class": "animation-fill:inherit",
+      "css": "animation-fill-mode:inherit;"
+    },
+    {
+      "class": "animation-fill:initial",
+      "css": "animation-fill-mode:initial;"
+    },
+    {
+      "class": "animation-fill:revert",
+      "css": "animation-fill-mode:revert;"
+    },
+    {
+      "class": "animation-fill:revert-layer",
+      "css": "animation-fill-mode:revert-layer;"
+    },
+    {
+      "class": "animation-fill:unset",
+      "css": "animation-fill-mode:unset;"
+    }
+  ],
+  "animation-play-state": [
+    {
+      "class": "animation-play:paused",
+      "css": "animation-play-state:paused;"
+    },
+    {
+      "class": "animation-play:running",
+      "css": "animation-play-state:running;"
+    },
+    {
+      "class": "animation-play:[running,_paused]",
+      "css": "animation-play-state:running, paused;"
+    },
+    {
+      "class": "animation-play:$playState",
+      "css": "animation-play-state:var(--playState);"
+    },
+    {
+      "class": "animation-play:inherit",
+      "css": "animation-play-state:inherit;"
+    },
+    {
+      "class": "animation-play:initial",
+      "css": "animation-play-state:initial;"
+    },
+    {
+      "class": "animation-play:revert",
+      "css": "animation-play-state:revert;"
+    },
+    {
+      "class": "animation-play:revert-layer",
+      "css": "animation-play-state:revert-layer;"
+    },
+    {
+      "class": "animation-play:unset",
+      "css": "animation-play-state:unset;"
+    }
+  ],
+  "animation-composition": [
+    {
+      "class": "animation-composition:replace",
+      "css": "animation-composition:replace;"
+    },
+    {
+      "class": "animation-composition:add",
+      "css": "animation-composition:add;"
+    },
+    {
+      "class": "animation-composition:accumulate",
+      "css": "animation-composition:accumulate;"
+    },
+    {
+      "class": "animation-composition:inherit",
+      "css": "animation-composition:inherit;"
+    },
+    {
+      "class": "animation-composition:initial",
+      "css": "animation-composition:initial;"
+    },
+    {
+      "class": "animation-composition:revert",
+      "css": "animation-composition:revert;"
+    },
+    {
+      "class": "animation-composition:revert-layer",
+      "css": "animation-composition:revert-layer;"
+    },
+    {
+      "class": "animation-composition:unset",
+      "css": "animation-composition:unset;"
+    },
+    {
+      "class": "animation-composition:[replace,_add]",
+      "css": "animation-composition:replace, add;"
+    },
+    {
+      "class": "animation-composition:$composition",
+      "css": "animation-composition:var(--composition);"
+    }
+  ],
+  "animation-timeline": [
+    {
+      "class": "animation-timeline:auto",
+      "css": "animation-timeline:auto;"
+    },
+    {
+      "class": "animation-timeline:none",
+      "css": "animation-timeline:none;"
+    },
+    {
+      "class": "animation-timeline:--reveal",
+      "css": "animation-timeline:--reveal;"
+    },
+    {
+      "class": "animation-timeline:[scroll()]",
+      "css": "animation-timeline:scroll();"
+    },
+    {
+      "class": "animation-timeline:[view()]",
+      "css": "animation-timeline:view();"
+    },
+    {
+      "class": "animation-timeline:$timeline",
+      "css": "animation-timeline:var(--timeline);"
+    },
+    {
+      "class": "animation-timeline:inherit",
+      "css": "animation-timeline:inherit;"
+    },
+    {
+      "class": "animation-timeline:initial",
+      "css": "animation-timeline:initial;"
+    },
+    {
+      "class": "animation-timeline:revert",
+      "css": "animation-timeline:revert;"
+    },
+    {
+      "class": "animation-timeline:revert-layer",
+      "css": "animation-timeline:revert-layer;"
+    },
+    {
+      "class": "animation-timeline:unset",
+      "css": "animation-timeline:unset;"
+    }
+  ],
+  "animation-range-start": [
+    {
+      "class": "animation-range-start:normal",
+      "css": "animation-range-start:normal;"
+    },
+    {
+      "class": "animation-range-start:cover",
+      "css": "animation-range-start:cover;"
+    },
+    {
+      "class": "animation-range-start:contain",
+      "css": "animation-range-start:contain;"
+    },
+    {
+      "class": "animation-range-start:entry",
+      "css": "animation-range-start:entry;"
+    },
+    {
+      "class": "animation-range-start:exit",
+      "css": "animation-range-start:exit;"
+    },
+    {
+      "class": "animation-range-start:entry-crossing",
+      "css": "animation-range-start:entry-crossing;"
+    },
+    {
+      "class": "animation-range-start:exit-crossing",
+      "css": "animation-range-start:exit-crossing;"
+    },
+    {
+      "class": "animation-range-start:scroll",
+      "css": "animation-range-start:scroll;"
+    },
+    {
+      "class": "animation-range-start:10%",
+      "css": "animation-range-start:10%;"
+    },
+    {
+      "class": "animation-range-start:[entry_20%]",
+      "css": "animation-range-start:entry 20%;"
+    },
+    {
+      "class": "animation-range-start:$rangeStart",
+      "css": "animation-range-start:var(--rangeStart);"
+    },
+    {
+      "class": "animation-range-start:inherit",
+      "css": "animation-range-start:inherit;"
+    },
+    {
+      "class": "animation-range-start:initial",
+      "css": "animation-range-start:initial;"
+    },
+    {
+      "class": "animation-range-start:revert",
+      "css": "animation-range-start:revert;"
+    },
+    {
+      "class": "animation-range-start:revert-layer",
+      "css": "animation-range-start:revert-layer;"
+    },
+    {
+      "class": "animation-range-start:unset",
+      "css": "animation-range-start:unset;"
+    }
+  ],
+  "animation-range-end": [
+    {
+      "class": "animation-range-end:normal",
+      "css": "animation-range-end:normal;"
+    },
+    {
+      "class": "animation-range-end:cover",
+      "css": "animation-range-end:cover;"
+    },
+    {
+      "class": "animation-range-end:contain",
+      "css": "animation-range-end:contain;"
+    },
+    {
+      "class": "animation-range-end:entry",
+      "css": "animation-range-end:entry;"
+    },
+    {
+      "class": "animation-range-end:exit",
+      "css": "animation-range-end:exit;"
+    },
+    {
+      "class": "animation-range-end:entry-crossing",
+      "css": "animation-range-end:entry-crossing;"
+    },
+    {
+      "class": "animation-range-end:exit-crossing",
+      "css": "animation-range-end:exit-crossing;"
+    },
+    {
+      "class": "animation-range-end:scroll",
+      "css": "animation-range-end:scroll;"
+    },
+    {
+      "class": "animation-range-end:90%",
+      "css": "animation-range-end:90%;"
+    },
+    {
+      "class": "animation-range-end:[exit_80%]",
+      "css": "animation-range-end:exit 80%;"
+    },
+    {
+      "class": "animation-range-end:$rangeEnd",
+      "css": "animation-range-end:var(--rangeEnd);"
+    },
+    {
+      "class": "animation-range-end:inherit",
+      "css": "animation-range-end:inherit;"
+    },
+    {
+      "class": "animation-range-end:initial",
+      "css": "animation-range-end:initial;"
+    },
+    {
+      "class": "animation-range-end:revert",
+      "css": "animation-range-end:revert;"
+    },
+    {
+      "class": "animation-range-end:revert-layer",
+      "css": "animation-range-end:revert-layer;"
+    },
+    {
+      "class": "animation-range-end:unset",
+      "css": "animation-range-end:unset;"
+    }
+  ]
+}

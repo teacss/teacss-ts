@@ -7,10 +7,10 @@ import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import backgroundsGeneratedTable from "../_vocab/tables.generated/backgrounds.json";
 
 const swatchClassName = "box-sizing:border-box d:grid place-items:center font-family:mono";
-const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+const backgroundsTable = backgroundsGeneratedTable as GeneratedVocabTable;
 
 type DynamicBackgroundAssetStyle = Pick<CSSProperties, "backgroundImage">;
 

@@ -6,7 +6,7 @@ import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import navigationsGeneratedTable from "../_vocab/tables.generated/navigations.json";
 
 const frameClassName = "box-sizing:border-box min-w:0 max-w:full outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const mutedTextClassName = "m:0 min-w:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -18,7 +18,7 @@ const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:
 const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:[#0f766e] text-color:white`;
 const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:[#0f766e] flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
-const navigationsTable = tables.navigations as GeneratedVocabTable;
+const navigationsTable = navigationsGeneratedTable as GeneratedVocabTable;
 
 type NavigationExampleGroup = CoreExampleGroup<ReactNode>;
 

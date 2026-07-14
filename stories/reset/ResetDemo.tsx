@@ -4,9 +4,9 @@ import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame,
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import tables from "../_vocab/tables.generated.json";
+import basesGeneratedTable from "../_vocab/tables.generated/bases.json";
 
-const basesTable = tables.bases as GeneratedVocabTable;
+const basesTable = basesGeneratedTable as GeneratedVocabTable;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
 const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "anywhere", wordBreak: "break-word" };

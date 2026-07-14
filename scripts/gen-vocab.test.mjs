@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { categories } from "../stories/_vocab/categories.ts";
 import metadata from "../stories/_vocab/metadata.generated.json" with { type: "json" };
-import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+import tables from "../stories/_vocab/tables.generated.ts";
 
 const staleTypographyTokens = [...Array.from({ length: 9 }, (_, index) => `text-indent:${index + 1}x`), ...["tight", "dense", "basic", "loose", "spacy", "roomy"].map((value) => `line-height:${value}`), ...["packed", "snugly", "narrow", "spaced", "looser", "widest"].map((value) => `letter-spacing:${value}`)];
 const globalKeywords = ["inherit", "initial", "revert", "revert-layer", "unset"];
@@ -26,6 +26,21 @@ function isolatedGeneratorSource(root) {
 }
 
 describe("gen-vocab script", () => {
+  it("publishes category-scoped tables and a lazy browser loader", () => {
+    const sizing = JSON.parse(readFileSync("stories/_vocab/tables.generated/sizing.json", "utf8"));
+    const loaderSource = readFileSync("stories/_vocab/tableLoaders.generated.ts", "utf8");
+
+    expect(sizing.width.some((row) => row.class === "w:full")).toEqual(true);
+    expect(loaderSource.includes('() => import("./tables.generated/sizing.json")')).toEqual(true);
+    expect(loaderSource.includes('import sizing from "./tables.generated/sizing.json"')).toEqual(false);
+  });
+
+  it("keeps the aggregate table entry out of browser story modules", () => {
+    const aggregateImporters = [...new Bun.Glob("stories/**/*.tsx").scanSync(".")].filter((file) => !file.includes(".test.")).filter((file) => readFileSync(file, "utf8").includes("tables.generated.ts"));
+
+    expect(aggregateImporters).toEqual([]);
+  });
+
   it("keeps per-token generation on the no-preflight path", () => {
     const source = readFileSync("scripts/gen-vocab.mjs", "utf8");
 
@@ -381,8 +396,8 @@ describe("gen-vocab script", () => {
     const source = isolatedGeneratorSource(root)
       .replace("const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;", "const MAX_UTILITY_DECLARATIONS_LENGTH = 1;")
       .replace(
-        'const OUT = "stories/_vocab/tables.generated.json";',
-        'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [\n  { property: "empty", prefixes: ["invalid-vocab-token"], values: ["value"] },\n  { property: "overlong", prefixes: ["d"], values: ["block"] },\n];\n\nconst OUT = "stories/_vocab/tables.generated.json";',
+        'const TABLES_DIR = "stories/_vocab/tables.generated";',
+        'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [\n  { property: "empty", prefixes: ["invalid-vocab-token"], values: ["value"] },\n  { property: "overlong", prefixes: ["d"], values: ["block"] },\n];\n\nconst TABLES_DIR = "stories/_vocab/tables.generated";',
       );
     writeFileSync(tempScript, source);
 
@@ -402,8 +417,8 @@ describe("gen-vocab script", () => {
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));
     const tempScript = join(tempDir, "gen-vocab-duplicate.mjs");
     const source = isolatedGeneratorSource(root).replace(
-      'const OUT = "stories/_vocab/tables.generated.json";',
-      'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [{ property: "duplicate", prefixes: ["w"], values: ["1/2", "50%"] }];\n\nconst OUT = "stories/_vocab/tables.generated.json";',
+      'const TABLES_DIR = "stories/_vocab/tables.generated";',
+      'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [{ property: "duplicate", prefixes: ["w"], values: ["1/2", "50%"] }];\n\nconst TABLES_DIR = "stories/_vocab/tables.generated";',
     );
     writeFileSync(tempScript, source);
 
@@ -422,8 +437,8 @@ describe("gen-vocab script", () => {
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));
     const tempScript = join(tempDir, "gen-vocab-token-metadata.mjs");
     const source = isolatedGeneratorSource(root).replace(
-      'const OUT = "stories/_vocab/tables.generated.json";',
-      'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "advanced" } },\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "experimental" } },\n];\n\nconst OUT = "stories/_vocab/tables.generated.json";',
+      'const TABLES_DIR = "stories/_vocab/tables.generated";',
+      'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "advanced" } },\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "experimental" } },\n];\n\nconst TABLES_DIR = "stories/_vocab/tables.generated";',
     );
     writeFileSync(tempScript, source);
 

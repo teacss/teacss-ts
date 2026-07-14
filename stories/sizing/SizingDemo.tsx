@@ -5,9 +5,9 @@ import { type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import sizingGeneratedTable from "../_vocab/tables.generated/sizing.json";
 
-const sizingTable = tables.sizing as GeneratedVocabTable;
+const sizingTable = sizingGeneratedTable as GeneratedVocabTable;
 const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere word-break:break-word";
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";

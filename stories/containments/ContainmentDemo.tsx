@@ -6,9 +6,9 @@ import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } f
 import { type RuleReferenceGroup, ruleFrameClassName, ruleMono, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import containmentsTable from "../_vocab/tables.generated/containments.json";
 
-const containmentTable = tables.containments as GeneratedVocabTable;
+const containmentTable = containmentsTable as GeneratedVocabTable;
 const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
 const overflowingChipClassName = "position:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
 const intrinsicSizeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";

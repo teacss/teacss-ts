@@ -6,12 +6,13 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import flexboxGeneratedTable from "../_vocab/tables.generated/flexbox.json";
+import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 
 const boxSurfaceClassName = "box-sizing:border-box bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] text-align:center";
 const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
-const flexboxTable = tables.flexbox as GeneratedVocabTable;
-const guttersTable = tables.gutters as GeneratedVocabTable;
+const flexboxTable = flexboxGeneratedTable as GeneratedVocabTable;
+const guttersTable = guttersGeneratedTable as GeneratedVocabTable;
 const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0 max-w:full";
 const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
 const flexDirectionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:full";

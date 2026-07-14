@@ -1,20 +1,24 @@
 // Generate the vocabulary reference tables from the preset — the single source
 // of truth. Reads the authored per-category mapping (stories/_vocab/categories.ts),
 // expands every value to a token, runs each through presetStandard, and writes
-// the emitted CSS to stories/_vocab/tables.generated.json, the representative
+// the emitted CSS to category-scoped files under stories/_vocab/tables.generated,
+// the Node/Bun aggregate and browser loader modules, the representative
 // docs/knowledge/vocabulary.md snapshot, and the static typography scanner hint.
 //
 // Run under bun (`bun run gen:vocab`): bun loads the .ts mapping and resolves the
 // @teacss/* workspace packages natively.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { vocabularyMergeErrors } from "./vocab-merge-audit.mjs";
 
-const OUT = "stories/_vocab/tables.generated.json";
+const TABLES_DIR = "stories/_vocab/tables.generated";
+const TABLES_INDEX_OUT = "stories/_vocab/tables.generated.ts";
+const TABLE_LOADERS_OUT = "stories/_vocab/tableLoaders.generated.ts";
+const LEGACY_TABLES_OUT = "stories/_vocab/tables.generated.json";
 const METADATA_OUT = "stories/_vocab/metadata.generated.json";
 const DOC_OUT = "docs/knowledge/vocabulary.md";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
@@ -108,15 +112,26 @@ if (emptyTokens.length || overlongTokens.length || manifestErrors.length) {
   process.exit(1);
 }
 
-const serialized = `${JSON.stringify(out, null, 2)}\n`;
+const categoryTables = Object.fromEntries(Object.entries(out).map(([category, pages]) => [`${TABLES_DIR}/${category}.json`, `${JSON.stringify(pages, null, 2)}\n`]));
+const tablesIndexSerialized = renderTablesIndex(Object.keys(out));
+const tableLoadersSerialized = renderTableLoaders(Object.keys(out));
 const metadataSerialized = serializeMetadata(metadata);
 const docSerialized = renderVocabularyMarkdown(out, categories, metadata);
 const typographySourceSerialized = renderTypographyExampleSource(out.typography);
 
 if (check) {
-  const current = readFileSync(OUT, "utf8");
-  if (current !== serialized) {
-    console.error(`✖ ${OUT} is stale. Run: bun run gen:vocab`);
+  const expectedGeneratedFiles = new Map([...Object.entries(categoryTables), [TABLES_INDEX_OUT, tablesIndexSerialized], [TABLE_LOADERS_OUT, tableLoadersSerialized]]);
+  const staleGeneratedFiles = [...expectedGeneratedFiles].flatMap(([path, expected]) => (!existsSync(path) || readFileSync(path, "utf8") !== expected ? [path] : []));
+  const expectedCategoryFiles = new Set(Object.keys(categoryTables).map((path) => path.slice(TABLES_DIR.length + 1)));
+  const extraCategoryFiles = existsSync(TABLES_DIR)
+    ? readdirSync(TABLES_DIR)
+        .filter((file) => file.endsWith(".json") && !expectedCategoryFiles.has(file))
+        .map((file) => `${TABLES_DIR}/${file}`)
+    : [];
+  if (existsSync(LEGACY_TABLES_OUT)) extraCategoryFiles.push(LEGACY_TABLES_OUT);
+  if (staleGeneratedFiles.length || extraCategoryFiles.length) {
+    const paths = [...staleGeneratedFiles, ...extraCategoryFiles];
+    console.error(`✖ generated vocabulary tables are stale: ${paths.join(", ")}. Run: bun run gen:vocab`);
     process.exit(1);
   }
   const currentMetadata = readFileSync(METADATA_OUT, "utf8");
@@ -135,7 +150,15 @@ if (check) {
     process.exit(1);
   }
 } else {
-  writeFileSync(OUT, serialized);
+  mkdirSync(TABLES_DIR, { recursive: true });
+  const expectedCategoryFiles = new Set(Object.keys(categoryTables).map((path) => path.slice(TABLES_DIR.length + 1)));
+  for (const file of readdirSync(TABLES_DIR)) {
+    if (file.endsWith(".json") && !expectedCategoryFiles.has(file)) rmSync(`${TABLES_DIR}/${file}`);
+  }
+  for (const [path, serialized] of Object.entries(categoryTables)) writeFileSync(path, serialized);
+  writeFileSync(TABLES_INDEX_OUT, tablesIndexSerialized);
+  writeFileSync(TABLE_LOADERS_OUT, tableLoadersSerialized);
+  rmSync(LEGACY_TABLES_OUT, { force: true });
   writeFileSync(METADATA_OUT, metadataSerialized);
   writeFileSync(DOC_OUT, docSerialized);
   writeFileSync(TYPOGRAPHY_SOURCE_OUT, typographySourceSerialized);
@@ -143,7 +166,18 @@ if (check) {
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}, ${METADATA_OUT}, ${DOC_OUT}, ${TYPOGRAPHY_SOURCE_OUT}`);
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${TABLES_DIR}, ${TABLES_INDEX_OUT}, ${TABLE_LOADERS_OUT}, ${METADATA_OUT}, ${DOC_OUT}, ${TYPOGRAPHY_SOURCE_OUT}`);
+
+function renderTablesIndex(categoryNames) {
+  const imports = categoryNames.map((category, index) => `import table${index} from "./tables.generated/${category}.json";`);
+  const entries = categoryNames.map((category, index) => `  ${JSON.stringify(category)}: table${index},`);
+  return `${imports.join("\n")}\n\nimport type { VocabTables } from "./types";\n\nconst tables = {\n${entries.join("\n")}\n} as unknown as VocabTables;\n\nexport default tables;\n`;
+}
+
+function renderTableLoaders(categoryNames) {
+  const entries = categoryNames.map((category) => `  ${JSON.stringify(category)}: () => import("./tables.generated/${category}.json").then((module) => module.default as unknown as VocabTable),`);
+  return `// Generated by scripts/gen-vocab.mjs. Do not edit.\nimport type { VocabTable } from "./types";\n\nconst tableLoaders = {\n${entries.join("\n")}\n};\n\nexport async function loadVocabTable(category: string): Promise<VocabTable> {\n  const loader = tableLoaders[category as keyof typeof tableLoaders];\n  return loader == null ? {} : loader();\n}\n`;
+}
 
 function finalizePageMetadata(category, pages, pageMetadata, errors) {
   const result = {};
@@ -284,7 +318,7 @@ function renderVocabularyMarkdown(data, categoryDefinitions, pageMetadata) {
     "`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。该清单也统一声明页面层级、规则类型和兼容别名。",
     "",
     "- 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。",
-    "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。",
+    "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated/` 为准。",
     "- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。",
     "- `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。",
     "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `0…100` 整数 `/NN` 透明度语法,由各颜色属性自己的前缀承载;非数字或越界修饰符不生成 CSS。",

@@ -1,0 +1,582 @@
+{
+  "grid-areas": [
+    {
+      "class": "grid-areas:none",
+      "css": "grid-template-areas:none;"
+    },
+    {
+      "class": "grid-areas:$layout",
+      "css": "grid-template-areas:var(--layout);"
+    }
+  ],
+  "grid-columns": [
+    {
+      "class": "grid-columns:none",
+      "css": "grid-template-columns:none;"
+    },
+    {
+      "class": "grid-columns:subgrid",
+      "css": "grid-template-columns:subgrid;"
+    },
+    {
+      "class": "grid-columns:stretch",
+      "css": "grid-template-columns:minmax(0, 1fr);"
+    },
+    {
+      "class": "grid-columns:1",
+      "css": "grid-template-columns:repeat(1,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:2",
+      "css": "grid-template-columns:repeat(2,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:3",
+      "css": "grid-template-columns:repeat(3,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:4",
+      "css": "grid-template-columns:repeat(4,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:5",
+      "css": "grid-template-columns:repeat(5,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:6",
+      "css": "grid-template-columns:repeat(6,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:7",
+      "css": "grid-template-columns:repeat(7,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:8",
+      "css": "grid-template-columns:repeat(8,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:9",
+      "css": "grid-template-columns:repeat(9,minmax(0,1fr));"
+    }
+  ],
+  "grid-rows": [
+    {
+      "class": "grid-rows:none",
+      "css": "grid-template-rows:none;"
+    },
+    {
+      "class": "grid-rows:subgrid",
+      "css": "grid-template-rows:subgrid;"
+    },
+    {
+      "class": "grid-rows:stretch",
+      "css": "grid-template-rows:minmax(0, 1fr);"
+    },
+    {
+      "class": "grid-rows:1",
+      "css": "grid-template-rows:repeat(1,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:2",
+      "css": "grid-template-rows:repeat(2,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:3",
+      "css": "grid-template-rows:repeat(3,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:4",
+      "css": "grid-template-rows:repeat(4,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:5",
+      "css": "grid-template-rows:repeat(5,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:6",
+      "css": "grid-template-rows:repeat(6,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:7",
+      "css": "grid-template-rows:repeat(7,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:8",
+      "css": "grid-template-rows:repeat(8,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:9",
+      "css": "grid-template-rows:repeat(9,minmax(0,1fr));"
+    }
+  ],
+  "grid-auto-flow": [
+    {
+      "class": "grid-auto-flow:row",
+      "css": "grid-auto-flow:row;"
+    },
+    {
+      "class": "grid-auto-flow:column",
+      "css": "grid-auto-flow:column;"
+    },
+    {
+      "class": "grid-auto-flow:dense",
+      "css": "grid-auto-flow:dense;"
+    },
+    {
+      "class": "grid-auto-flow:row-dense",
+      "css": "grid-auto-flow:row dense;"
+    },
+    {
+      "class": "grid-auto-flow:column-dense",
+      "css": "grid-auto-flow:column dense;"
+    },
+    {
+      "class": "grid-auto-flow:inherit",
+      "css": "grid-auto-flow:inherit;"
+    },
+    {
+      "class": "grid-auto-flow:initial",
+      "css": "grid-auto-flow:initial;"
+    },
+    {
+      "class": "grid-auto-flow:revert",
+      "css": "grid-auto-flow:revert;"
+    },
+    {
+      "class": "grid-auto-flow:revert-layer",
+      "css": "grid-auto-flow:revert-layer;"
+    },
+    {
+      "class": "grid-auto-flow:unset",
+      "css": "grid-auto-flow:unset;"
+    }
+  ],
+  "grid-auto-columns": [
+    {
+      "class": "grid-auto-columns:auto",
+      "css": "grid-auto-columns:auto;"
+    },
+    {
+      "class": "grid-auto-columns:min",
+      "css": "grid-auto-columns:min-content;"
+    },
+    {
+      "class": "grid-auto-columns:max",
+      "css": "grid-auto-columns:max-content;"
+    },
+    {
+      "class": "grid-auto-columns:fr",
+      "css": "grid-auto-columns:minmax(0,1fr);"
+    }
+  ],
+  "grid-auto-rows": [
+    {
+      "class": "grid-auto-rows:auto",
+      "css": "grid-auto-rows:auto;"
+    },
+    {
+      "class": "grid-auto-rows:min",
+      "css": "grid-auto-rows:min-content;"
+    },
+    {
+      "class": "grid-auto-rows:max",
+      "css": "grid-auto-rows:max-content;"
+    },
+    {
+      "class": "grid-auto-rows:fr",
+      "css": "grid-auto-rows:minmax(0,1fr);"
+    }
+  ],
+  "grid-area": [
+    {
+      "class": "grid-area:[1/1/2/3]",
+      "css": "grid-area:1/1/2/3;"
+    },
+    {
+      "class": "grid-area:[a]",
+      "css": "grid-area:a;"
+    },
+    {
+      "class": "grid-area:auto",
+      "css": "grid-area:auto;"
+    }
+  ],
+  "grid-column": [
+    {
+      "class": "grid-column:[1/3]",
+      "css": "grid-column:1/3;"
+    },
+    {
+      "class": "grid-column:[span_2/auto]",
+      "css": "grid-column:span 2/auto;"
+    },
+    {
+      "class": "grid-column:auto",
+      "css": "grid-column:auto;"
+    }
+  ],
+  "grid-column-span": [
+    {
+      "class": "grid-column-span:1",
+      "css": "grid-column:span 1/span 1;"
+    },
+    {
+      "class": "grid-column-span:2",
+      "css": "grid-column:span 2/span 2;"
+    },
+    {
+      "class": "grid-column-span:3",
+      "css": "grid-column:span 3/span 3;"
+    },
+    {
+      "class": "grid-column-span:full",
+      "css": "grid-column:1/-1;"
+    }
+  ],
+  "grid-column-start": [
+    {
+      "class": "grid-column-start:1",
+      "css": "grid-column-start:1;"
+    },
+    {
+      "class": "grid-column-start:2",
+      "css": "grid-column-start:2;"
+    },
+    {
+      "class": "grid-column-start:-1",
+      "css": "grid-column-start:-1;"
+    },
+    {
+      "class": "grid-column-start:auto",
+      "css": "grid-column-start:auto;"
+    },
+    {
+      "class": "grid-column-start:[span_2]",
+      "css": "grid-column-start:span 2;"
+    }
+  ],
+  "grid-column-end": [
+    {
+      "class": "grid-column-end:1",
+      "css": "grid-column-end:1;"
+    },
+    {
+      "class": "grid-column-end:3",
+      "css": "grid-column-end:3;"
+    },
+    {
+      "class": "grid-column-end:-1",
+      "css": "grid-column-end:-1;"
+    },
+    {
+      "class": "grid-column-end:auto",
+      "css": "grid-column-end:auto;"
+    },
+    {
+      "class": "grid-column-end:[span_2]",
+      "css": "grid-column-end:span 2;"
+    }
+  ],
+  "grid-row": [
+    {
+      "class": "grid-row:[1/3]",
+      "css": "grid-row:1/3;"
+    },
+    {
+      "class": "grid-row:[span_2/auto]",
+      "css": "grid-row:span 2/auto;"
+    },
+    {
+      "class": "grid-row:auto",
+      "css": "grid-row:auto;"
+    }
+  ],
+  "grid-row-span": [
+    {
+      "class": "grid-row-span:1",
+      "css": "grid-row:span 1/span 1;"
+    },
+    {
+      "class": "grid-row-span:2",
+      "css": "grid-row:span 2/span 2;"
+    },
+    {
+      "class": "grid-row-span:3",
+      "css": "grid-row:span 3/span 3;"
+    },
+    {
+      "class": "grid-row-span:full",
+      "css": "grid-row:1/-1;"
+    }
+  ],
+  "grid-row-start": [
+    {
+      "class": "grid-row-start:1",
+      "css": "grid-row-start:1;"
+    },
+    {
+      "class": "grid-row-start:2",
+      "css": "grid-row-start:2;"
+    },
+    {
+      "class": "grid-row-start:-1",
+      "css": "grid-row-start:-1;"
+    },
+    {
+      "class": "grid-row-start:auto",
+      "css": "grid-row-start:auto;"
+    },
+    {
+      "class": "grid-row-start:[span_2]",
+      "css": "grid-row-start:span 2;"
+    }
+  ],
+  "grid-row-end": [
+    {
+      "class": "grid-row-end:1",
+      "css": "grid-row-end:1;"
+    },
+    {
+      "class": "grid-row-end:3",
+      "css": "grid-row-end:3;"
+    },
+    {
+      "class": "grid-row-end:-1",
+      "css": "grid-row-end:-1;"
+    },
+    {
+      "class": "grid-row-end:auto",
+      "css": "grid-row-end:auto;"
+    },
+    {
+      "class": "grid-row-end:[span_2]",
+      "css": "grid-row-end:span 2;"
+    }
+  ],
+  "item-direction": [
+    {
+      "class": "item-direction:auto",
+      "css": "item-direction:auto;"
+    },
+    {
+      "class": "item-direction:row",
+      "css": "item-direction:row;"
+    },
+    {
+      "class": "item-direction:column",
+      "css": "item-direction:column;"
+    },
+    {
+      "class": "item-direction:row-reverse",
+      "css": "item-direction:row-reverse;"
+    },
+    {
+      "class": "item-direction:column-reverse",
+      "css": "item-direction:column-reverse;"
+    },
+    {
+      "class": "item-direction:inherit",
+      "css": "item-direction:inherit;"
+    },
+    {
+      "class": "item-direction:initial",
+      "css": "item-direction:initial;"
+    },
+    {
+      "class": "item-direction:revert",
+      "css": "item-direction:revert;"
+    },
+    {
+      "class": "item-direction:revert-layer",
+      "css": "item-direction:revert-layer;"
+    },
+    {
+      "class": "item-direction:unset",
+      "css": "item-direction:unset;"
+    }
+  ],
+  "item-track": [
+    {
+      "class": "item-track:auto",
+      "css": "item-track:auto;"
+    },
+    {
+      "class": "item-track:row",
+      "css": "item-track:row;"
+    },
+    {
+      "class": "item-track:column",
+      "css": "item-track:column;"
+    },
+    {
+      "class": "item-track:row-reverse",
+      "css": "item-track:row-reverse;"
+    },
+    {
+      "class": "item-track:column-reverse",
+      "css": "item-track:column-reverse;"
+    },
+    {
+      "class": "item-track:inherit",
+      "css": "item-track:inherit;"
+    },
+    {
+      "class": "item-track:initial",
+      "css": "item-track:initial;"
+    },
+    {
+      "class": "item-track:revert",
+      "css": "item-track:revert;"
+    },
+    {
+      "class": "item-track:revert-layer",
+      "css": "item-track:revert-layer;"
+    },
+    {
+      "class": "item-track:unset",
+      "css": "item-track:unset;"
+    }
+  ],
+  "item-wrap": [
+    {
+      "class": "item-wrap:auto",
+      "css": "item-wrap:auto;"
+    },
+    {
+      "class": "item-wrap:nowrap",
+      "css": "item-wrap:nowrap;"
+    },
+    {
+      "class": "item-wrap:wrap",
+      "css": "item-wrap:wrap;"
+    },
+    {
+      "class": "item-wrap:normal",
+      "css": "item-wrap:normal;"
+    },
+    {
+      "class": "item-wrap:reverse",
+      "css": "item-wrap:reverse;"
+    },
+    {
+      "class": "item-wrap:wrap-reverse",
+      "css": "item-wrap:wrap-reverse;"
+    },
+    {
+      "class": "item-wrap:inherit",
+      "css": "item-wrap:inherit;"
+    },
+    {
+      "class": "item-wrap:initial",
+      "css": "item-wrap:initial;"
+    },
+    {
+      "class": "item-wrap:revert",
+      "css": "item-wrap:revert;"
+    },
+    {
+      "class": "item-wrap:revert-layer",
+      "css": "item-wrap:revert-layer;"
+    },
+    {
+      "class": "item-wrap:unset",
+      "css": "item-wrap:unset;"
+    },
+    {
+      "class": "item-wrap:[wrap_reverse]",
+      "css": "item-wrap:wrap reverse;"
+    }
+  ],
+  "item-cross": [
+    {
+      "class": "item-cross:auto",
+      "css": "item-cross:auto;"
+    },
+    {
+      "class": "item-cross:nowrap",
+      "css": "item-cross:nowrap;"
+    },
+    {
+      "class": "item-cross:wrap",
+      "css": "item-cross:wrap;"
+    },
+    {
+      "class": "item-cross:normal",
+      "css": "item-cross:normal;"
+    },
+    {
+      "class": "item-cross:reverse",
+      "css": "item-cross:reverse;"
+    },
+    {
+      "class": "item-cross:wrap-reverse",
+      "css": "item-cross:wrap-reverse;"
+    },
+    {
+      "class": "item-cross:inherit",
+      "css": "item-cross:inherit;"
+    },
+    {
+      "class": "item-cross:initial",
+      "css": "item-cross:initial;"
+    },
+    {
+      "class": "item-cross:revert",
+      "css": "item-cross:revert;"
+    },
+    {
+      "class": "item-cross:revert-layer",
+      "css": "item-cross:revert-layer;"
+    },
+    {
+      "class": "item-cross:unset",
+      "css": "item-cross:unset;"
+    },
+    {
+      "class": "item-cross:[nowrap_reverse]",
+      "css": "item-cross:nowrap reverse;"
+    }
+  ],
+  "item-pack": [
+    {
+      "class": "item-pack:normal",
+      "css": "item-pack:normal;"
+    },
+    {
+      "class": "item-pack:dense",
+      "css": "item-pack:dense;"
+    },
+    {
+      "class": "item-pack:balance",
+      "css": "item-pack:balance;"
+    },
+    {
+      "class": "item-pack:dense-balance",
+      "css": "item-pack:dense balance;"
+    },
+    {
+      "class": "item-pack:inherit",
+      "css": "item-pack:inherit;"
+    },
+    {
+      "class": "item-pack:initial",
+      "css": "item-pack:initial;"
+    },
+    {
+      "class": "item-pack:revert",
+      "css": "item-pack:revert;"
+    },
+    {
+      "class": "item-pack:revert-layer",
+      "css": "item-pack:revert-layer;"
+    },
+    {
+      "class": "item-pack:unset",
+      "css": "item-pack:unset;"
+    },
+    {
+      "class": "item-pack:[balance_dense]",
+      "css": "item-pack:balance dense;"
+    }
+  ]
+}

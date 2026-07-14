@@ -6,9 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { categories } from "../stories/_vocab/categories.ts";
 import { metadataFor } from "../stories/_vocab/pageMetadata.ts";
-import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+import tables from "../stories/_vocab/tables.generated.ts";
 import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
 import { parseStandardStoryExports } from "./audit-standard-stories.mjs";
+import { loadedStoryContext } from "./story-loaders.mjs";
 
 const minimumDescriptionLength = 40;
 const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported forms", "Global keywords"];
@@ -212,9 +213,10 @@ function isPaletteReference(property, rows) {
   return isColorProperty && rows.filter((row) => /var\(--color-[a-z0-9-]+-\d+\)/.test(row.css)).length >= 10;
 }
 
-function renderStory(story) {
+async function renderStory(story) {
   const args = story.args ?? {};
-  return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, { args, globals: {}, loaded: {}, parameters: {} })));
+  const context = await loadedStoryContext(story, args);
+  return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, context)));
 }
 
 export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables } = {}) {
@@ -230,7 +232,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
       const story = module[storyExport.exportName];
       const rows = tablesInput[category]?.[storyExport.property] ?? [];
       const displayName = story?.name ?? storyExport.property;
-      const html = story?.render ? renderStory(story) : "";
+      const html = story?.render ? await renderStory(story) : "";
       const referenceValues = directReferenceRows(rows).map((row) => row.class);
       const issues = inspectRenderedStory({
         category,
@@ -257,7 +259,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
   for (const companion of companionStories) {
     const module = await import(pathToFileURL(resolve(root, companion.storyPath)).href);
     const story = module[companion.exportName];
-    const html = story?.render ? renderStory(story) : "";
+    const html = story?.render ? await renderStory(story) : "";
     const issues = inspectRenderedCompanionStory({ ...companion, html });
 
     pages.push({

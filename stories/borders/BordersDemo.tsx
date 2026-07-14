@@ -9,14 +9,16 @@ import { StandardGeneratedDemo, StandardGeneratedTokenReference, standardGenerat
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import bordersGeneratedTable from "../_vocab/tables.generated/borders.json";
+import dividersTable from "../_vocab/tables.generated/dividers.json";
+import outlinesTable from "../_vocab/tables.generated/outlines.json";
 
 const boxClassName = "d:inline-block p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageBoxClassName = "box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageGradientSourceClassName = "border-image-source:[linear-gradient(45deg,#0f766e,#ec4899)]";
 const outlineBoxClassName = "box-sizing:border-box min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] radius:[6px]";
 const surfaceClassName = "bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers } as GeneratedVocabTable;
+const bordersTable = { ...bordersGeneratedTable, ...outlinesTable, ...dividersTable } as GeneratedVocabTable;
 
 // Three stacked rows, used by the divide-* demos to show borders inserted
 // between children.

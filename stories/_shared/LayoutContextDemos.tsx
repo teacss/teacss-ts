@@ -1,5 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import tables from "../_vocab/tables.generated.json";
+import basesTable from "../_vocab/tables.generated/bases.json";
+import graphicsTable from "../_vocab/tables.generated/graphics.json";
+import overflowsTable from "../_vocab/tables.generated/overflows.json";
+import publishingTable from "../_vocab/tables.generated/publishing.json";
+import wrappingTable from "../_vocab/tables.generated/wrapping.json";
 import { DemoSection } from "./DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
@@ -8,7 +12,7 @@ import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
 
 type ContextRow = GeneratedGuidanceRow;
 
-const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
+const contextTable = { ...basesTable, ...publishingTable, ...wrappingTable, ...graphicsTable, ...overflowsTable } as GeneratedVocabTable;
 const alphaShapeMaskUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='black' fill-opacity='.12'/%3E%3Ccircle cx='56' cy='62' r='48' fill='black' fill-opacity='.52'/%3E%3Ccircle cx='76' cy='58' r='31' fill='black'/%3E%3C/svg%3E";
 const photo =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='120' height='60' fill='%23f59e0b'/%3E%3Crect x='120' width='120' height='60' fill='%230ea5e9'/%3E%3Crect y='60' width='120' height='60' fill='%2314b8a6'/%3E%3Crect x='120' y='60' width='120' height='60' fill='%237c3aed'/%3E%3Ccircle cx='24' cy='24' r='13' fill='white'/%3E%3Cpath d='M216 96l-18-10v20z' fill='white'/%3E%3C/svg%3E";

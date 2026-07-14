@@ -6,7 +6,7 @@ import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleToke
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus, FontFixtureStatus, FontGatedNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import fontsGeneratedTable from "../_vocab/tables.generated/fonts.json";
 
 type FontSampleRow = {
   className: string;
@@ -17,7 +17,7 @@ type FontSampleRow = {
   support?: ReactNode;
 };
 
-const fontsTable = tables.fonts as GeneratedVocabTable;
+const fontsTable = fontsGeneratedTable as GeneratedVocabTable;
 const fontSampleClassName = `${ruleFrameClassName} box-sizing:border-box min-w:[180px] max-w:full m:0 p:2x`;
 const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
 const fontSampleStatusListClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";

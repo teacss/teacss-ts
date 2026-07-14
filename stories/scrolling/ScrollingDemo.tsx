@@ -7,9 +7,10 @@ import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import scrollbarsTable from "../_vocab/tables.generated/scrollbars.json";
+import scrollingGeneratedTable from "../_vocab/tables.generated/scrolling.json";
 
-const scrollingTable = { ...tables.scrolling, ...tables.scrollbars } as GeneratedVocabTable;
+const scrollingTable = { ...scrollingGeneratedTable, ...scrollbarsTable } as GeneratedVocabTable;
 const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:full max-w:[360px] min-w:0 box-sizing:border-box";
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
 const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;

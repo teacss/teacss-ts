@@ -8,9 +8,9 @@ import { ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleToke
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
-import tables from "../_vocab/tables.generated.json";
+import transitionsTable from "../_vocab/tables.generated/transitions.json";
 
-const transitionTable = tables.transitions as GeneratedVocabTable;
+const transitionTable = transitionsTable as GeneratedVocabTable;
 const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
 const transitionBoxClassName = "appearance:none box-sizing:border-box min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
 const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border-box d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;

@@ -883,7 +883,7 @@ Testing scope:
 Storybook scope:
 
 - Update `stories/_vocab/categories.ts` so every added / renamed generated property page uses the emitted CSS property as the `property` key.
-- Regenerate `stories/_vocab/tables.generated.json` and `docs/knowledge/vocabulary.md` with `bun run gen:vocab`.
+- Regenerate `stories/_vocab/tables.generated/`, its generated entry modules, and `docs/knowledge/vocabulary.md` with `bun run gen:vocab`.
 - For every affected Storybook page, Token reference group titles must be corresponding CSS property names, not TeaCSS prefix aliases.
 - Sidebar labels, story export names, and file names introduced or renamed by this migration should use the corresponding CSS property names.
 - Core examples must use canonical tokens only, and each example must visually demonstrate the emitted CSS behavior it claims to teach.

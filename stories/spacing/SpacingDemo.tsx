@@ -8,9 +8,9 @@ import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgro
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import spacingGeneratedTable from "../_vocab/tables.generated/spacing.json";
 
-const spacingTable = tables.spacing as GeneratedVocabTable;
+const spacingTable = spacingGeneratedTable as GeneratedVocabTable;
 
 const innerClassName = "bg-color:[#0f766e] text-color:white p-y:1x p-x:2x";
 const previewSurfaceClassName = `${ruleFrameClassName} p:[14px] overflow:auto`;

@@ -1,0 +1,534 @@
+{
+  "transition": [
+    {
+      "class": "transition:full",
+      "css": "transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:none",
+      "css": "transition-property:none;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:all",
+      "css": "transition-property:all;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:colors",
+      "css": "transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:opacity",
+      "css": "transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:shadow",
+      "css": "transition-property:box-shadow;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:transform",
+      "css": "transition-property:transform, translate, scale, rotate;transition-timing-function:ease;transition-duration:150ms;"
+    },
+    {
+      "class": "transition:[opacity_200ms_ease]",
+      "css": "transition:opacity 200ms ease;"
+    },
+    {
+      "class": "transition:$transition",
+      "css": "transition:var(--transition);"
+    },
+    {
+      "class": "transition:inherit",
+      "css": "transition:inherit;"
+    },
+    {
+      "class": "transition:initial",
+      "css": "transition:initial;"
+    },
+    {
+      "class": "transition:revert",
+      "css": "transition:revert;"
+    },
+    {
+      "class": "transition:revert-layer",
+      "css": "transition:revert-layer;"
+    },
+    {
+      "class": "transition:unset",
+      "css": "transition:unset;"
+    }
+  ],
+  "transition-property": [
+    {
+      "class": "transition-property:none",
+      "css": "transition-property:none;"
+    },
+    {
+      "class": "transition-property:all",
+      "css": "transition-property:all;"
+    },
+    {
+      "class": "transition-property:colors",
+      "css": "transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;"
+    },
+    {
+      "class": "transition-property:opacity",
+      "css": "transition-property:opacity;"
+    },
+    {
+      "class": "transition-property:shadow",
+      "css": "transition-property:box-shadow;"
+    },
+    {
+      "class": "transition-property:transform",
+      "css": "transition-property:transform, translate, scale, rotate;"
+    },
+    {
+      "class": "transition-property:inherit",
+      "css": "transition-property:inherit;"
+    },
+    {
+      "class": "transition-property:initial",
+      "css": "transition-property:initial;"
+    },
+    {
+      "class": "transition-property:revert",
+      "css": "transition-property:revert;"
+    },
+    {
+      "class": "transition-property:revert-layer",
+      "css": "transition-property:revert-layer;"
+    },
+    {
+      "class": "transition-property:unset",
+      "css": "transition-property:unset;"
+    },
+    {
+      "class": "transition-property:[color,_opacity]",
+      "css": "transition-property:color, opacity;"
+    },
+    {
+      "class": "transition-property:$property",
+      "css": "transition-property:var(--property);"
+    }
+  ],
+  "transition-duration": [
+    {
+      "class": "transition-duration:0",
+      "css": "transition-duration:0s;"
+    },
+    {
+      "class": "transition-duration:75",
+      "css": "transition-duration:75ms;"
+    },
+    {
+      "class": "transition-duration:100",
+      "css": "transition-duration:100ms;"
+    },
+    {
+      "class": "transition-duration:150",
+      "css": "transition-duration:150ms;"
+    },
+    {
+      "class": "transition-duration:200",
+      "css": "transition-duration:200ms;"
+    },
+    {
+      "class": "transition-duration:300",
+      "css": "transition-duration:300ms;"
+    },
+    {
+      "class": "transition-duration:500",
+      "css": "transition-duration:500ms;"
+    },
+    {
+      "class": "transition-duration:700",
+      "css": "transition-duration:700ms;"
+    },
+    {
+      "class": "transition-duration:1000",
+      "css": "transition-duration:1000ms;"
+    },
+    {
+      "class": "transition-duration:[250ms]",
+      "css": "transition-duration:250ms;"
+    },
+    {
+      "class": "transition-duration:$duration",
+      "css": "transition-duration:var(--duration);"
+    },
+    {
+      "class": "transition-duration:inherit",
+      "css": "transition-duration:inherit;"
+    },
+    {
+      "class": "transition-duration:initial",
+      "css": "transition-duration:initial;"
+    },
+    {
+      "class": "transition-duration:revert",
+      "css": "transition-duration:revert;"
+    },
+    {
+      "class": "transition-duration:revert-layer",
+      "css": "transition-duration:revert-layer;"
+    },
+    {
+      "class": "transition-duration:unset",
+      "css": "transition-duration:unset;"
+    }
+  ],
+  "transition-timing-function": [
+    {
+      "class": "transition-timing:linear",
+      "css": "transition-timing-function:linear;"
+    },
+    {
+      "class": "transition-timing:ease",
+      "css": "transition-timing-function:ease;"
+    },
+    {
+      "class": "transition-timing:ease-in",
+      "css": "transition-timing-function:ease-in;"
+    },
+    {
+      "class": "transition-timing:ease-out",
+      "css": "transition-timing-function:ease-out;"
+    },
+    {
+      "class": "transition-timing:ease-in-out",
+      "css": "transition-timing-function:ease-in-out;"
+    },
+    {
+      "class": "transition-timing:step-start",
+      "css": "transition-timing-function:step-start;"
+    },
+    {
+      "class": "transition-timing:step-end",
+      "css": "transition-timing-function:step-end;"
+    },
+    {
+      "class": "transition-timing:accelerate",
+      "css": "transition-timing-function:var(--timing-accelerate);"
+    },
+    {
+      "class": "transition-timing:decelerate",
+      "css": "transition-timing-function:var(--timing-decelerate);"
+    },
+    {
+      "class": "transition-timing:smooth",
+      "css": "transition-timing-function:var(--timing-smooth);"
+    },
+    {
+      "class": "transition-timing:tooltip",
+      "css": "transition-timing-function:var(--timing-tooltip);"
+    },
+    {
+      "class": "transition-timing:[cubic-bezier(.2,0,.1,1)]",
+      "css": "transition-timing-function:cubic-bezier(.2,0,.1,1);"
+    },
+    {
+      "class": "transition-timing:[steps(4,end)]",
+      "css": "transition-timing-function:steps(4,end);"
+    },
+    {
+      "class": "transition-timing:$timing",
+      "css": "transition-timing-function:var(--timing);"
+    },
+    {
+      "class": "transition-timing:inherit",
+      "css": "transition-timing-function:inherit;"
+    },
+    {
+      "class": "transition-timing:initial",
+      "css": "transition-timing-function:initial;"
+    },
+    {
+      "class": "transition-timing:revert",
+      "css": "transition-timing-function:revert;"
+    },
+    {
+      "class": "transition-timing:revert-layer",
+      "css": "transition-timing-function:revert-layer;"
+    },
+    {
+      "class": "transition-timing:unset",
+      "css": "transition-timing-function:unset;"
+    }
+  ],
+  "transition-delay": [
+    {
+      "class": "transition-delay:0",
+      "css": "transition-delay:0s;"
+    },
+    {
+      "class": "transition-delay:-75",
+      "css": "transition-delay:-75ms;"
+    },
+    {
+      "class": "transition-delay:75",
+      "css": "transition-delay:75ms;"
+    },
+    {
+      "class": "transition-delay:100",
+      "css": "transition-delay:100ms;"
+    },
+    {
+      "class": "transition-delay:150",
+      "css": "transition-delay:150ms;"
+    },
+    {
+      "class": "transition-delay:200",
+      "css": "transition-delay:200ms;"
+    },
+    {
+      "class": "transition-delay:300",
+      "css": "transition-delay:300ms;"
+    },
+    {
+      "class": "transition-delay:500",
+      "css": "transition-delay:500ms;"
+    },
+    {
+      "class": "transition-delay:700",
+      "css": "transition-delay:700ms;"
+    },
+    {
+      "class": "transition-delay:1000",
+      "css": "transition-delay:1000ms;"
+    },
+    {
+      "class": "transition-delay:[calc(1s_-_200ms)]",
+      "css": "transition-delay:calc(1s - 200ms);"
+    },
+    {
+      "class": "transition-delay:$delay",
+      "css": "transition-delay:var(--delay);"
+    },
+    {
+      "class": "transition-delay:inherit",
+      "css": "transition-delay:inherit;"
+    },
+    {
+      "class": "transition-delay:initial",
+      "css": "transition-delay:initial;"
+    },
+    {
+      "class": "transition-delay:revert",
+      "css": "transition-delay:revert;"
+    },
+    {
+      "class": "transition-delay:revert-layer",
+      "css": "transition-delay:revert-layer;"
+    },
+    {
+      "class": "transition-delay:unset",
+      "css": "transition-delay:unset;"
+    }
+  ],
+  "transition-behavior": [
+    {
+      "class": "transition-behavior:normal",
+      "css": "transition-behavior:normal;"
+    },
+    {
+      "class": "transition-behavior:allow-discrete",
+      "css": "transition-behavior:allow-discrete;"
+    },
+    {
+      "class": "transition-behavior:inherit",
+      "css": "transition-behavior:inherit;"
+    },
+    {
+      "class": "transition-behavior:initial",
+      "css": "transition-behavior:initial;"
+    },
+    {
+      "class": "transition-behavior:revert",
+      "css": "transition-behavior:revert;"
+    },
+    {
+      "class": "transition-behavior:revert-layer",
+      "css": "transition-behavior:revert-layer;"
+    },
+    {
+      "class": "transition-behavior:unset",
+      "css": "transition-behavior:unset;"
+    },
+    {
+      "class": "transition-behavior:[normal,_allow-discrete]",
+      "css": "transition-behavior:normal, allow-discrete;"
+    },
+    {
+      "class": "transition-behavior:$behavior",
+      "css": "transition-behavior:var(--behavior);"
+    }
+  ],
+  "view-transition-name": [
+    {
+      "class": "view-transition-name:none",
+      "css": "view-transition-name:none;"
+    },
+    {
+      "class": "view-transition-name:auto",
+      "css": "view-transition-name:auto;"
+    },
+    {
+      "class": "view-transition-name:match-element",
+      "css": "view-transition-name:match-element;"
+    },
+    {
+      "class": "view-transition-name:header",
+      "css": "view-transition-name:header;"
+    },
+    {
+      "class": "view-transition-name:[hero-card]",
+      "css": "view-transition-name:hero-card;"
+    },
+    {
+      "class": "view-transition-name:$viewTransitionName",
+      "css": "view-transition-name:var(--viewTransitionName);"
+    },
+    {
+      "class": "view-transition-name:inherit",
+      "css": "view-transition-name:inherit;"
+    },
+    {
+      "class": "view-transition-name:initial",
+      "css": "view-transition-name:initial;"
+    },
+    {
+      "class": "view-transition-name:revert",
+      "css": "view-transition-name:revert;"
+    },
+    {
+      "class": "view-transition-name:revert-layer",
+      "css": "view-transition-name:revert-layer;"
+    },
+    {
+      "class": "view-transition-name:unset",
+      "css": "view-transition-name:unset;"
+    }
+  ],
+  "view-transition-class": [
+    {
+      "class": "view-transition-class:none",
+      "css": "view-transition-class:none;"
+    },
+    {
+      "class": "view-transition-class:card",
+      "css": "view-transition-class:card;"
+    },
+    {
+      "class": "view-transition-class:[card_featured]",
+      "css": "view-transition-class:card featured;"
+    },
+    {
+      "class": "view-transition-class:$viewTransitionClass",
+      "css": "view-transition-class:var(--viewTransitionClass);"
+    },
+    {
+      "class": "view-transition-class:inherit",
+      "css": "view-transition-class:inherit;"
+    },
+    {
+      "class": "view-transition-class:initial",
+      "css": "view-transition-class:initial;"
+    },
+    {
+      "class": "view-transition-class:revert",
+      "css": "view-transition-class:revert;"
+    },
+    {
+      "class": "view-transition-class:revert-layer",
+      "css": "view-transition-class:revert-layer;"
+    },
+    {
+      "class": "view-transition-class:unset",
+      "css": "view-transition-class:unset;"
+    }
+  ],
+  "view-transition-group": [
+    {
+      "class": "view-transition-group:normal",
+      "css": "view-transition-group:normal;"
+    },
+    {
+      "class": "view-transition-group:contain",
+      "css": "view-transition-group:contain;"
+    },
+    {
+      "class": "view-transition-group:nearest",
+      "css": "view-transition-group:nearest;"
+    },
+    {
+      "class": "view-transition-group:inherit",
+      "css": "view-transition-group:inherit;"
+    },
+    {
+      "class": "view-transition-group:initial",
+      "css": "view-transition-group:initial;"
+    },
+    {
+      "class": "view-transition-group:revert",
+      "css": "view-transition-group:revert;"
+    },
+    {
+      "class": "view-transition-group:revert-layer",
+      "css": "view-transition-group:revert-layer;"
+    },
+    {
+      "class": "view-transition-group:unset",
+      "css": "view-transition-group:unset;"
+    },
+    {
+      "class": "view-transition-group:gallery",
+      "css": "view-transition-group:gallery;"
+    },
+    {
+      "class": "view-transition-group:[gallery]",
+      "css": "view-transition-group:gallery;"
+    },
+    {
+      "class": "view-transition-group:$viewTransitionGroup",
+      "css": "view-transition-group:var(--viewTransitionGroup);"
+    }
+  ],
+  "view-transition-scope": [
+    {
+      "class": "view-transition-scope:none",
+      "css": "view-transition-scope:none;"
+    },
+    {
+      "class": "view-transition-scope:all",
+      "css": "view-transition-scope:all;"
+    },
+    {
+      "class": "view-transition-scope:inherit",
+      "css": "view-transition-scope:inherit;"
+    },
+    {
+      "class": "view-transition-scope:initial",
+      "css": "view-transition-scope:initial;"
+    },
+    {
+      "class": "view-transition-scope:revert",
+      "css": "view-transition-scope:revert;"
+    },
+    {
+      "class": "view-transition-scope:revert-layer",
+      "css": "view-transition-scope:revert-layer;"
+    },
+    {
+      "class": "view-transition-scope:unset",
+      "css": "view-transition-scope:unset;"
+    },
+    {
+      "class": "view-transition-scope:[none]",
+      "css": "view-transition-scope:none;"
+    },
+    {
+      "class": "view-transition-scope:$viewTransitionScope",
+      "css": "view-transition-scope:var(--viewTransitionScope);"
+    }
+  ]
+}

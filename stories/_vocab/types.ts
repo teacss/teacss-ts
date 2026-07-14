@@ -6,3 +6,6 @@ export type VocabRow = {
   tier?: "stable" | "advanced" | "experimental";
   browserGate?: string;
 };
+
+export type VocabTable = Record<string, VocabRow[]>;
+export type VocabTables = Record<string, VocabTable>;

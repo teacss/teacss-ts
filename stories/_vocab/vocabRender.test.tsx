@@ -1,8 +1,13 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import tables from "./tables.generated.json";
-import type { VocabRow } from "./types";
+import tables from "./tables.generated";
+import type { VocabRow, VocabTable } from "./types";
 import { directReferenceRows, GeneratedTokenReference, propRender, referenceRowsWithoutDuplicateEscapes } from "./vocabRender";
+
+function renderProperty(category: string, property: string, table: VocabTable) {
+  const render = propRender(category, property);
+  return renderToStaticMarkup(render({}, { loaded: { standardVocabTable: table } }));
+}
 
 describe("propRender", () => {
   it("keeps canonical values in primary examples and excludes compatibility aliases", () => {
@@ -41,8 +46,7 @@ describe("propRender", () => {
   });
 
   it("does not render the generated token tree before the collapsed reference opens", () => {
-    const GapStory = propRender("gutters", "gap");
-    const html = renderToStaticMarkup(<GapStory />);
+    const html = renderProperty("gutters", "gap", tables.gutters);
 
     expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
     expect(html.includes('data-property="column-gap"')).toEqual(false);
@@ -50,8 +54,7 @@ describe("propRender", () => {
   });
 
   it("keeps box-sizing on its single canonical spelling", () => {
-    const BoxSizingStory = propRender("layouts", "box-sizing");
-    const html = renderToStaticMarkup(<BoxSizingStory />);
+    const html = renderProperty("layouts", "box-sizing", tables.layouts);
 
     expect(html.includes("Compatibility aliases")).toEqual(false);
     expect(html.includes('data-example-token="box-sizing:border-box"')).toEqual(true);
@@ -59,10 +62,8 @@ describe("propRender", () => {
   });
 
   it("shows the manifest choice tier and browser gate on each page", () => {
-    const StableStory = propRender("typography", "text-align");
-    const ExperimentalStory = propRender("typography", "text-group-align");
-    const stableHtml = renderToStaticMarkup(<StableStory />);
-    const experimentalHtml = renderToStaticMarkup(<ExperimentalStory />);
+    const stableHtml = renderProperty("typography", "text-align", tables.typography);
+    const experimentalHtml = renderProperty("typography", "text-group-align", tables.typography);
 
     expect(stableHtml.includes('data-vocab-tier="stable"')).toEqual(true);
     expect(stableHtml.includes("shorthand")).toEqual(true);
@@ -71,8 +72,7 @@ describe("propRender", () => {
   });
 
   it("surfaces token-level experimental support without demoting the whole page", () => {
-    const TextShadowStory = propRender("shadows", "text-shadow");
-    const html = renderToStaticMarkup(<TextShadowStory />);
+    const html = renderProperty("shadows", "text-shadow", tables.shadows);
     const rowsWithoutInlineStatus = (tables.shadows["text-shadow"] as VocabRow[]).map(({ tier: _tier, browserGate: _browserGate, ...row }) => row);
     const referenceHtml = renderToStaticMarkup(<GeneratedTokenReference category="shadows" property="text-shadow" rows={rowsWithoutInlineStatus} />);
 

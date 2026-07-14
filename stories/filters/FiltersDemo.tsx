@@ -8,14 +8,13 @@ import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleToke
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import filtersTable from "../_vocab/tables.generated/filters.json";
 
 type FilterTarget = "foreground" | "backdrop";
 type FilterDemoRow = GeneratedGuidanceRow;
 type FilterExampleGroup = CoreExampleGroup<ReactNode>;
 
-const filterTable = tables.filters as GeneratedVocabTable;
-const generatedTables = tables as Record<string, GeneratedVocabTable>;
+const filterTable = filtersTable as GeneratedVocabTable;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const swatchLayoutClassName = "w:[132px] min-h:[64px] d:grid place-items:center text-color:white font-family:mono font-size:[12px] text-align:center";
 const swatchClassName = `${swatchLayoutClassName} bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]`;
@@ -36,8 +35,7 @@ const labelValue = (value: string) => {
 };
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
-  const sourceTable = Object.values(generatedTables).find((table) => Object.hasOwn(table, property)) ?? filterTable;
-  return rowsForGeneratedGuidance(sourceTable, property, guidance);
+  return rowsForGeneratedGuidance(filterTable, property, guidance);
 }
 
 function FilterCoreExamples({ groups }: { groups: readonly FilterExampleGroup[] }) {

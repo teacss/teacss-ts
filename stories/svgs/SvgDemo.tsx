@@ -9,7 +9,7 @@ import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleToke
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import svgsTable from "../_vocab/tables.generated/svgs.json";
 
 type SvgDemoRow = {
   className: string;
@@ -26,7 +26,7 @@ type SvgExampleSample = {
 type SvgColorProperty = "fill-color" | "stroke-color";
 type SvgColorTarget = "fill" | "stroke";
 
-const svgTable = tables.svgs as GeneratedVocabTable;
+const svgTable = svgsTable as GeneratedVocabTable;
 const svgViewportClassName = "d:block w:[92px] h:[92px] overflow:visible";
 const sampleSurfaceClassName = `${ruleFrameClassName} box-sizing:border-box w:[116px] min-h:[112px] d:grid place-items:center p:[10px]`;
 const openLine = "M16 46 L76 46";

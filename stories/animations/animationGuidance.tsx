@@ -7,7 +7,7 @@ import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import animationsGeneratedTable from "../_vocab/tables.generated/animations.json";
 
 export type AnimationDemoRow = GeneratedGuidanceRow & {
   preview?: boolean;
@@ -19,7 +19,7 @@ export type AnimationDemoRow = GeneratedGuidanceRow & {
 export type AuthoredAnimationRow = Omit<AnimationDemoRow, "css" | "value">;
 export type AnimationExampleGroup = CoreExampleGroup<ReactNode>;
 
-const animationsTable = tables.animations as GeneratedVocabTable;
+const animationsTable = animationsGeneratedTable as GeneratedVocabTable;
 const replayControlsClassName = "d:flex flex-wrap:wrap flex-basis:full align-items:center gap:[8px_12px] min-w:0 p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_13%,transparent)] radius:2x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const replayButtonClassName =
   "d:inline-flex align-items:center justify-content:center min-h:[36px] p-y:[7px] p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";

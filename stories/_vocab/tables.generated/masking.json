@@ -1,0 +1,498 @@
+{
+  "clip-path": [
+    {
+      "class": "clip-path:none",
+      "css": "clip-path:none;"
+    },
+    {
+      "class": "clip-path:[circle(50%)]",
+      "css": "clip-path:circle(50%);"
+    },
+    {
+      "class": "clip-path:[inset(10%)]",
+      "css": "clip-path:inset(10%);"
+    },
+    {
+      "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
+      "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
+    },
+    {
+      "class": "clip-path:$value",
+      "css": "clip-path:var(--value);"
+    },
+    {
+      "class": "clip-path:inherit",
+      "css": "clip-path:inherit;"
+    },
+    {
+      "class": "clip-path:initial",
+      "css": "clip-path:initial;"
+    },
+    {
+      "class": "clip-path:revert",
+      "css": "clip-path:revert;"
+    },
+    {
+      "class": "clip-path:revert-layer",
+      "css": "clip-path:revert-layer;"
+    },
+    {
+      "class": "clip-path:unset",
+      "css": "clip-path:unset;"
+    }
+  ],
+  "mask-image": [
+    {
+      "class": "mask-image:none",
+      "css": "mask-image:none;"
+    },
+    {
+      "class": "mask-image:[url(mask.svg)]",
+      "css": "mask-image:url(mask.svg);"
+    },
+    {
+      "class": "mask-image:$image",
+      "css": "mask-image:var(--image);"
+    },
+    {
+      "class": "mask-image:inherit",
+      "css": "mask-image:inherit;"
+    },
+    {
+      "class": "mask-image:initial",
+      "css": "mask-image:initial;"
+    },
+    {
+      "class": "mask-image:revert",
+      "css": "mask-image:revert;"
+    },
+    {
+      "class": "mask-image:revert-layer",
+      "css": "mask-image:revert-layer;"
+    },
+    {
+      "class": "mask-image:unset",
+      "css": "mask-image:unset;"
+    }
+  ],
+  "mask-position": [
+    {
+      "class": "mask-position:top",
+      "css": "mask-position:top;"
+    },
+    {
+      "class": "mask-position:bottom",
+      "css": "mask-position:bottom;"
+    },
+    {
+      "class": "mask-position:left",
+      "css": "mask-position:left;"
+    },
+    {
+      "class": "mask-position:right",
+      "css": "mask-position:right;"
+    },
+    {
+      "class": "mask-position:center",
+      "css": "mask-position:center;"
+    },
+    {
+      "class": "mask-position:top-left",
+      "css": "mask-position:top left;"
+    },
+    {
+      "class": "mask-position:top-right",
+      "css": "mask-position:top right;"
+    },
+    {
+      "class": "mask-position:bottom-left",
+      "css": "mask-position:bottom left;"
+    },
+    {
+      "class": "mask-position:bottom-right",
+      "css": "mask-position:bottom right;"
+    },
+    {
+      "class": "mask-position:inherit",
+      "css": "mask-position:inherit;"
+    },
+    {
+      "class": "mask-position:initial",
+      "css": "mask-position:initial;"
+    },
+    {
+      "class": "mask-position:revert",
+      "css": "mask-position:revert;"
+    },
+    {
+      "class": "mask-position:revert-layer",
+      "css": "mask-position:revert-layer;"
+    },
+    {
+      "class": "mask-position:unset",
+      "css": "mask-position:unset;"
+    },
+    {
+      "class": "mask-position:50%",
+      "css": "mask-position:50%;"
+    },
+    {
+      "class": "mask-position:10px",
+      "css": "mask-position:10px;"
+    },
+    {
+      "class": "mask-position:[25%_75%]",
+      "css": "mask-position:25% 75%;"
+    },
+    {
+      "class": "mask-position:$position",
+      "css": "mask-position:var(--position);"
+    }
+  ],
+  "mask-size": [
+    {
+      "class": "mask-size:auto",
+      "css": "mask-size:auto;"
+    },
+    {
+      "class": "mask-size:cover",
+      "css": "mask-size:cover;"
+    },
+    {
+      "class": "mask-size:contain",
+      "css": "mask-size:contain;"
+    },
+    {
+      "class": "mask-size:full",
+      "css": "mask-size:100%;"
+    },
+    {
+      "class": "mask-size:50%",
+      "css": "mask-size:50%;"
+    },
+    {
+      "class": "mask-size:100px",
+      "css": "mask-size:100px;"
+    },
+    {
+      "class": "mask-size:[120px_60px]",
+      "css": "mask-size:120px 60px;"
+    },
+    {
+      "class": "mask-size:$size",
+      "css": "mask-size:var(--size);"
+    },
+    {
+      "class": "mask-size:inherit",
+      "css": "mask-size:inherit;"
+    },
+    {
+      "class": "mask-size:initial",
+      "css": "mask-size:initial;"
+    },
+    {
+      "class": "mask-size:revert",
+      "css": "mask-size:revert;"
+    },
+    {
+      "class": "mask-size:revert-layer",
+      "css": "mask-size:revert-layer;"
+    },
+    {
+      "class": "mask-size:unset",
+      "css": "mask-size:unset;"
+    }
+  ],
+  "mask-repeat": [
+    {
+      "class": "mask-repeat:repeat",
+      "css": "mask-repeat:repeat;"
+    },
+    {
+      "class": "mask-repeat:repeat-x",
+      "css": "mask-repeat:repeat-x;"
+    },
+    {
+      "class": "mask-repeat:repeat-y",
+      "css": "mask-repeat:repeat-y;"
+    },
+    {
+      "class": "mask-repeat:no-repeat",
+      "css": "mask-repeat:no-repeat;"
+    },
+    {
+      "class": "mask-repeat:space",
+      "css": "mask-repeat:space;"
+    },
+    {
+      "class": "mask-repeat:round",
+      "css": "mask-repeat:round;"
+    },
+    {
+      "class": "mask-repeat:[repeat_space]",
+      "css": "mask-repeat:repeat space;"
+    },
+    {
+      "class": "mask-repeat:$repeat",
+      "css": "mask-repeat:var(--repeat);"
+    },
+    {
+      "class": "mask-repeat:inherit",
+      "css": "mask-repeat:inherit;"
+    },
+    {
+      "class": "mask-repeat:initial",
+      "css": "mask-repeat:initial;"
+    },
+    {
+      "class": "mask-repeat:revert",
+      "css": "mask-repeat:revert;"
+    },
+    {
+      "class": "mask-repeat:revert-layer",
+      "css": "mask-repeat:revert-layer;"
+    },
+    {
+      "class": "mask-repeat:unset",
+      "css": "mask-repeat:unset;"
+    }
+  ],
+  "mask-origin": [
+    {
+      "class": "mask-origin:border-box",
+      "css": "mask-origin:border-box;"
+    },
+    {
+      "class": "mask-origin:padding-box",
+      "css": "mask-origin:padding-box;"
+    },
+    {
+      "class": "mask-origin:content-box",
+      "css": "mask-origin:content-box;"
+    },
+    {
+      "class": "mask-origin:fill-box",
+      "css": "mask-origin:fill-box;"
+    },
+    {
+      "class": "mask-origin:stroke-box",
+      "css": "mask-origin:stroke-box;"
+    },
+    {
+      "class": "mask-origin:view-box",
+      "css": "mask-origin:view-box;"
+    },
+    {
+      "class": "mask-origin:[content-box]",
+      "css": "mask-origin:content-box;"
+    },
+    {
+      "class": "mask-origin:$origin",
+      "css": "mask-origin:var(--origin);"
+    },
+    {
+      "class": "mask-origin:inherit",
+      "css": "mask-origin:inherit;"
+    },
+    {
+      "class": "mask-origin:initial",
+      "css": "mask-origin:initial;"
+    },
+    {
+      "class": "mask-origin:revert",
+      "css": "mask-origin:revert;"
+    },
+    {
+      "class": "mask-origin:revert-layer",
+      "css": "mask-origin:revert-layer;"
+    },
+    {
+      "class": "mask-origin:unset",
+      "css": "mask-origin:unset;"
+    }
+  ],
+  "mask-clip": [
+    {
+      "class": "mask-clip:border-box",
+      "css": "mask-clip:border-box;"
+    },
+    {
+      "class": "mask-clip:padding-box",
+      "css": "mask-clip:padding-box;"
+    },
+    {
+      "class": "mask-clip:content-box",
+      "css": "mask-clip:content-box;"
+    },
+    {
+      "class": "mask-clip:fill-box",
+      "css": "mask-clip:fill-box;"
+    },
+    {
+      "class": "mask-clip:stroke-box",
+      "css": "mask-clip:stroke-box;"
+    },
+    {
+      "class": "mask-clip:view-box",
+      "css": "mask-clip:view-box;"
+    },
+    {
+      "class": "mask-clip:no-clip",
+      "css": "mask-clip:no-clip;"
+    },
+    {
+      "class": "mask-clip:[content-box]",
+      "css": "mask-clip:content-box;"
+    },
+    {
+      "class": "mask-clip:$clip",
+      "css": "mask-clip:var(--clip);"
+    },
+    {
+      "class": "mask-clip:inherit",
+      "css": "mask-clip:inherit;"
+    },
+    {
+      "class": "mask-clip:initial",
+      "css": "mask-clip:initial;"
+    },
+    {
+      "class": "mask-clip:revert",
+      "css": "mask-clip:revert;"
+    },
+    {
+      "class": "mask-clip:revert-layer",
+      "css": "mask-clip:revert-layer;"
+    },
+    {
+      "class": "mask-clip:unset",
+      "css": "mask-clip:unset;"
+    }
+  ],
+  "mask-mode": [
+    {
+      "class": "mask-mode:alpha",
+      "css": "mask-mode:alpha;"
+    },
+    {
+      "class": "mask-mode:luminance",
+      "css": "mask-mode:luminance;"
+    },
+    {
+      "class": "mask-mode:match-source",
+      "css": "mask-mode:match-source;"
+    },
+    {
+      "class": "mask-mode:[alpha]",
+      "css": "mask-mode:alpha;"
+    },
+    {
+      "class": "mask-mode:$mode",
+      "css": "mask-mode:var(--mode);"
+    },
+    {
+      "class": "mask-mode:inherit",
+      "css": "mask-mode:inherit;"
+    },
+    {
+      "class": "mask-mode:initial",
+      "css": "mask-mode:initial;"
+    },
+    {
+      "class": "mask-mode:revert",
+      "css": "mask-mode:revert;"
+    },
+    {
+      "class": "mask-mode:revert-layer",
+      "css": "mask-mode:revert-layer;"
+    },
+    {
+      "class": "mask-mode:unset",
+      "css": "mask-mode:unset;"
+    }
+  ],
+  "mask-composite": [
+    {
+      "class": "mask-composite:add",
+      "css": "mask-composite:add;"
+    },
+    {
+      "class": "mask-composite:subtract",
+      "css": "mask-composite:subtract;"
+    },
+    {
+      "class": "mask-composite:intersect",
+      "css": "mask-composite:intersect;"
+    },
+    {
+      "class": "mask-composite:exclude",
+      "css": "mask-composite:exclude;"
+    },
+    {
+      "class": "mask-composite:[add,_exclude]",
+      "css": "mask-composite:add, exclude;"
+    },
+    {
+      "class": "mask-composite:$composite",
+      "css": "mask-composite:var(--composite);"
+    },
+    {
+      "class": "mask-composite:inherit",
+      "css": "mask-composite:inherit;"
+    },
+    {
+      "class": "mask-composite:initial",
+      "css": "mask-composite:initial;"
+    },
+    {
+      "class": "mask-composite:revert",
+      "css": "mask-composite:revert;"
+    },
+    {
+      "class": "mask-composite:revert-layer",
+      "css": "mask-composite:revert-layer;"
+    },
+    {
+      "class": "mask-composite:unset",
+      "css": "mask-composite:unset;"
+    }
+  ],
+  "mask-type": [
+    {
+      "class": "mask-type:luminance",
+      "css": "mask-type:luminance;"
+    },
+    {
+      "class": "mask-type:alpha",
+      "css": "mask-type:alpha;"
+    },
+    {
+      "class": "mask-type:[alpha]",
+      "css": "mask-type:alpha;"
+    },
+    {
+      "class": "mask-type:$type",
+      "css": "mask-type:var(--type);"
+    },
+    {
+      "class": "mask-type:inherit",
+      "css": "mask-type:inherit;"
+    },
+    {
+      "class": "mask-type:initial",
+      "css": "mask-type:initial;"
+    },
+    {
+      "class": "mask-type:revert",
+      "css": "mask-type:revert;"
+    },
+    {
+      "class": "mask-type:revert-layer",
+      "css": "mask-type:revert-layer;"
+    },
+    {
+      "class": "mask-type:unset",
+      "css": "mask-type:unset;"
+    }
+  ]
+}

@@ -3,9 +3,9 @@ import { DemoSection } from "../_shared/DemoCanvas";
 import { type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { tokenValueFromClassName } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import transformsGeneratedTable from "../_vocab/tables.generated/transforms.json";
 
-const transformsTable = tables.transforms as GeneratedVocabTable;
+const transformsTable = transformsGeneratedTable as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 // Transforms are statically visible, so each shows several representative

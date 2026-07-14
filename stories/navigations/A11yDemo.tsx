@@ -6,9 +6,10 @@ import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleToke
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import adjustmentsTable from "../_vocab/tables.generated/adjustments.json";
+import navigationsTable from "../_vocab/tables.generated/navigations.json";
 
-const a11yTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
+const a11yTable = { ...adjustmentsTable, ...navigationsTable } as GeneratedVocabTable;
 const buttonClassName =
   "appearance:none justify-self:start p-y:[10px] p-x:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] text-color:inherit font-family:inherit font-size:inherit line-height:inherit cursor:pointer outline-offset:3";
 const sampleFrameClassName = `${ruleFrameClassName} m:0 p:3x line-height:[1.6]`;

@@ -1,0 +1,492 @@
+{
+  "justify-content": [
+    {
+      "class": "justify-content:center",
+      "css": "justify-content:center;"
+    },
+    {
+      "class": "justify-content:safe-center",
+      "css": "justify-content:safe center;"
+    },
+    {
+      "class": "justify-content:start",
+      "css": "justify-content:flex-start;"
+    },
+    {
+      "class": "justify-content:end",
+      "css": "justify-content:flex-end;"
+    },
+    {
+      "class": "justify-content:safe-end",
+      "css": "justify-content:safe flex-end;"
+    },
+    {
+      "class": "justify-content:normal",
+      "css": "justify-content:normal;"
+    },
+    {
+      "class": "justify-content:space-between",
+      "css": "justify-content:space-between;"
+    },
+    {
+      "class": "justify-content:space-around",
+      "css": "justify-content:space-around;"
+    },
+    {
+      "class": "justify-content:space-evenly",
+      "css": "justify-content:space-evenly;"
+    },
+    {
+      "class": "justify-content:stretch",
+      "css": "justify-content:stretch;"
+    },
+    {
+      "class": "justify-content:inherit",
+      "css": "justify-content:inherit;"
+    },
+    {
+      "class": "justify-content:initial",
+      "css": "justify-content:initial;"
+    },
+    {
+      "class": "justify-content:revert",
+      "css": "justify-content:revert;"
+    },
+    {
+      "class": "justify-content:revert-layer",
+      "css": "justify-content:revert-layer;"
+    },
+    {
+      "class": "justify-content:unset",
+      "css": "justify-content:unset;"
+    }
+  ],
+  "justify-items": [
+    {
+      "class": "justify-items:center",
+      "css": "justify-items:center;"
+    },
+    {
+      "class": "justify-items:safe-center",
+      "css": "justify-items:safe center;"
+    },
+    {
+      "class": "justify-items:start",
+      "css": "justify-items:start;"
+    },
+    {
+      "class": "justify-items:end",
+      "css": "justify-items:end;"
+    },
+    {
+      "class": "justify-items:safe-end",
+      "css": "justify-items:safe end;"
+    },
+    {
+      "class": "justify-items:normal",
+      "css": "justify-items:normal;"
+    },
+    {
+      "class": "justify-items:stretch",
+      "css": "justify-items:stretch;"
+    },
+    {
+      "class": "justify-items:inherit",
+      "css": "justify-items:inherit;"
+    },
+    {
+      "class": "justify-items:initial",
+      "css": "justify-items:initial;"
+    },
+    {
+      "class": "justify-items:revert",
+      "css": "justify-items:revert;"
+    },
+    {
+      "class": "justify-items:revert-layer",
+      "css": "justify-items:revert-layer;"
+    },
+    {
+      "class": "justify-items:unset",
+      "css": "justify-items:unset;"
+    }
+  ],
+  "justify-self": [
+    {
+      "class": "justify-self:auto",
+      "css": "justify-self:auto;"
+    },
+    {
+      "class": "justify-self:center",
+      "css": "justify-self:center;"
+    },
+    {
+      "class": "justify-self:safe-center",
+      "css": "justify-self:safe center;"
+    },
+    {
+      "class": "justify-self:start",
+      "css": "justify-self:start;"
+    },
+    {
+      "class": "justify-self:end",
+      "css": "justify-self:end;"
+    },
+    {
+      "class": "justify-self:safe-end",
+      "css": "justify-self:safe end;"
+    },
+    {
+      "class": "justify-self:stretch",
+      "css": "justify-self:stretch;"
+    },
+    {
+      "class": "justify-self:inherit",
+      "css": "justify-self:inherit;"
+    },
+    {
+      "class": "justify-self:initial",
+      "css": "justify-self:initial;"
+    },
+    {
+      "class": "justify-self:revert",
+      "css": "justify-self:revert;"
+    },
+    {
+      "class": "justify-self:revert-layer",
+      "css": "justify-self:revert-layer;"
+    },
+    {
+      "class": "justify-self:unset",
+      "css": "justify-self:unset;"
+    }
+  ],
+  "align-content": [
+    {
+      "class": "align-content:center",
+      "css": "align-content:center;"
+    },
+    {
+      "class": "align-content:start",
+      "css": "align-content:flex-start;"
+    },
+    {
+      "class": "align-content:end",
+      "css": "align-content:flex-end;"
+    },
+    {
+      "class": "align-content:normal",
+      "css": "align-content:normal;"
+    },
+    {
+      "class": "align-content:space-between",
+      "css": "align-content:space-between;"
+    },
+    {
+      "class": "align-content:space-around",
+      "css": "align-content:space-around;"
+    },
+    {
+      "class": "align-content:space-evenly",
+      "css": "align-content:space-evenly;"
+    },
+    {
+      "class": "align-content:baseline",
+      "css": "align-content:baseline;"
+    },
+    {
+      "class": "align-content:stretch",
+      "css": "align-content:stretch;"
+    },
+    {
+      "class": "align-content:inherit",
+      "css": "align-content:inherit;"
+    },
+    {
+      "class": "align-content:initial",
+      "css": "align-content:initial;"
+    },
+    {
+      "class": "align-content:revert",
+      "css": "align-content:revert;"
+    },
+    {
+      "class": "align-content:revert-layer",
+      "css": "align-content:revert-layer;"
+    },
+    {
+      "class": "align-content:unset",
+      "css": "align-content:unset;"
+    }
+  ],
+  "align-items": [
+    {
+      "class": "align-items:center",
+      "css": "align-items:center;"
+    },
+    {
+      "class": "align-items:safe-center",
+      "css": "align-items:safe center;"
+    },
+    {
+      "class": "align-items:start",
+      "css": "align-items:flex-start;"
+    },
+    {
+      "class": "align-items:end",
+      "css": "align-items:flex-end;"
+    },
+    {
+      "class": "align-items:safe-end",
+      "css": "align-items:safe flex-end;"
+    },
+    {
+      "class": "align-items:baseline",
+      "css": "align-items:baseline;"
+    },
+    {
+      "class": "align-items:last",
+      "css": "align-items:last baseline;"
+    },
+    {
+      "class": "align-items:stretch",
+      "css": "align-items:stretch;"
+    },
+    {
+      "class": "align-items:inherit",
+      "css": "align-items:inherit;"
+    },
+    {
+      "class": "align-items:initial",
+      "css": "align-items:initial;"
+    },
+    {
+      "class": "align-items:revert",
+      "css": "align-items:revert;"
+    },
+    {
+      "class": "align-items:revert-layer",
+      "css": "align-items:revert-layer;"
+    },
+    {
+      "class": "align-items:unset",
+      "css": "align-items:unset;"
+    }
+  ],
+  "align-self": [
+    {
+      "class": "align-self:auto",
+      "css": "align-self:auto;"
+    },
+    {
+      "class": "align-self:center",
+      "css": "align-self:center;"
+    },
+    {
+      "class": "align-self:safe-center",
+      "css": "align-self:safe center;"
+    },
+    {
+      "class": "align-self:start",
+      "css": "align-self:flex-start;"
+    },
+    {
+      "class": "align-self:end",
+      "css": "align-self:flex-end;"
+    },
+    {
+      "class": "align-self:safe-end",
+      "css": "align-self:safe flex-end;"
+    },
+    {
+      "class": "align-self:baseline",
+      "css": "align-self:baseline;"
+    },
+    {
+      "class": "align-self:last",
+      "css": "align-self:last baseline;"
+    },
+    {
+      "class": "align-self:stretch",
+      "css": "align-self:stretch;"
+    },
+    {
+      "class": "align-self:inherit",
+      "css": "align-self:inherit;"
+    },
+    {
+      "class": "align-self:initial",
+      "css": "align-self:initial;"
+    },
+    {
+      "class": "align-self:revert",
+      "css": "align-self:revert;"
+    },
+    {
+      "class": "align-self:revert-layer",
+      "css": "align-self:revert-layer;"
+    },
+    {
+      "class": "align-self:unset",
+      "css": "align-self:unset;"
+    }
+  ],
+  "place-content": [
+    {
+      "class": "place-content:center",
+      "css": "place-content:center;"
+    },
+    {
+      "class": "place-content:safe-center",
+      "css": "place-content:safe center;"
+    },
+    {
+      "class": "place-content:start",
+      "css": "place-content:start;"
+    },
+    {
+      "class": "place-content:end",
+      "css": "place-content:end;"
+    },
+    {
+      "class": "place-content:safe-end",
+      "css": "place-content:safe end;"
+    },
+    {
+      "class": "place-content:space-between",
+      "css": "place-content:space-between;"
+    },
+    {
+      "class": "place-content:space-around",
+      "css": "place-content:space-around;"
+    },
+    {
+      "class": "place-content:space-evenly",
+      "css": "place-content:space-evenly;"
+    },
+    {
+      "class": "place-content:stretch",
+      "css": "place-content:stretch;"
+    },
+    {
+      "class": "place-content:inherit",
+      "css": "place-content:inherit;"
+    },
+    {
+      "class": "place-content:initial",
+      "css": "place-content:initial;"
+    },
+    {
+      "class": "place-content:revert",
+      "css": "place-content:revert;"
+    },
+    {
+      "class": "place-content:revert-layer",
+      "css": "place-content:revert-layer;"
+    },
+    {
+      "class": "place-content:unset",
+      "css": "place-content:unset;"
+    }
+  ],
+  "place-items": [
+    {
+      "class": "place-items:center",
+      "css": "place-items:center;"
+    },
+    {
+      "class": "place-items:safe-center",
+      "css": "place-items:safe center;"
+    },
+    {
+      "class": "place-items:start",
+      "css": "place-items:start;"
+    },
+    {
+      "class": "place-items:end",
+      "css": "place-items:end;"
+    },
+    {
+      "class": "place-items:safe-end",
+      "css": "place-items:safe end;"
+    },
+    {
+      "class": "place-items:baseline",
+      "css": "place-items:baseline;"
+    },
+    {
+      "class": "place-items:stretch",
+      "css": "place-items:stretch;"
+    },
+    {
+      "class": "place-items:inherit",
+      "css": "place-items:inherit;"
+    },
+    {
+      "class": "place-items:initial",
+      "css": "place-items:initial;"
+    },
+    {
+      "class": "place-items:revert",
+      "css": "place-items:revert;"
+    },
+    {
+      "class": "place-items:revert-layer",
+      "css": "place-items:revert-layer;"
+    },
+    {
+      "class": "place-items:unset",
+      "css": "place-items:unset;"
+    }
+  ],
+  "place-self": [
+    {
+      "class": "place-self:auto",
+      "css": "place-self:auto;"
+    },
+    {
+      "class": "place-self:center",
+      "css": "place-self:center;"
+    },
+    {
+      "class": "place-self:safe-center",
+      "css": "place-self:safe center;"
+    },
+    {
+      "class": "place-self:start",
+      "css": "place-self:start;"
+    },
+    {
+      "class": "place-self:end",
+      "css": "place-self:end;"
+    },
+    {
+      "class": "place-self:safe-end",
+      "css": "place-self:safe end;"
+    },
+    {
+      "class": "place-self:stretch",
+      "css": "place-self:stretch;"
+    },
+    {
+      "class": "place-self:inherit",
+      "css": "place-self:inherit;"
+    },
+    {
+      "class": "place-self:initial",
+      "css": "place-self:initial;"
+    },
+    {
+      "class": "place-self:revert",
+      "css": "place-self:revert;"
+    },
+    {
+      "class": "place-self:revert-layer",
+      "css": "place-self:revert-layer;"
+    },
+    {
+      "class": "place-self:unset",
+      "css": "place-self:unset;"
+    }
+  ]
+}

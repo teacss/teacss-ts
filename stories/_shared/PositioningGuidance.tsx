@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import tables from "../_vocab/tables.generated.json";
+import layoutsTable from "../_vocab/tables.generated/layouts.json";
+import spacingTable from "../_vocab/tables.generated/spacing.json";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "./generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
-const positioningTable = { ...tables.layouts, ...tables.spacing } as GeneratedVocabTable;
+const positioningTable = { ...layoutsTable, ...spacingTable } as GeneratedVocabTable;
 
 function displayGuidance(value: string) {
   const cascade = cascadeGuidance("display", value);

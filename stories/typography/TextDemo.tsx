@@ -4,10 +4,11 @@ import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitive
 import { type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { SampleSupport, type TextCanvasProps, TextDemoCanvas, TextSamples, textFrameClassName } from "../_shared/TextDemoCanvas";
-import tables from "../_vocab/tables.generated.json";
+import overflowsTable from "../_vocab/tables.generated/overflows.json";
+import typographyTable from "../_vocab/tables.generated/typography.json";
 import { typographyExampleSourceHint } from "./TypographyExamples";
 
-const textTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
+const textTable = { ...typographyTable, ...overflowsTable } as GeneratedVocabTable;
 
 function textGuidance(property: string, value: string, className: string): ReactNode {
   const supportedValue = supportedValueGuidance(property, value);

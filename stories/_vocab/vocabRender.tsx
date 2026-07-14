@@ -5,10 +5,7 @@ import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
-import tables from "./tables.generated.json";
-import type { VocabRow } from "./types";
-
-const data = tables as Record<string, Record<string, VocabRow[]>>;
+import type { VocabRow, VocabTable } from "./types";
 
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, minWidth: 0 };
@@ -33,7 +30,6 @@ const otherColorReferenceGroups = new Set(["css-color-keywords", "supported-form
 
 type ReferenceProfile = "color" | "length" | "semantic";
 
-const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
 const groupedGutterReferenceProperties = new Set(["gap", "rule", "rule-break", "rule-color", "rule-inset", "rule-style", "rule-visibility-items", "rule-width"]);
 
@@ -622,23 +618,26 @@ function compatibilityAliasGroup(aliasRows: readonly VocabRow[], canonicalRows: 
 }
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
-  const rows = rowsFor(category, property);
-  const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows.filter((row) => row.role !== "alias"));
-  const pageMetadata = metadataFor(category, property);
-  const referenceProfile = referenceProfileFor(property, canonicalRows);
+  return (_args?: unknown, context?: { loaded?: Record<string, unknown> }) => {
+    const table = context?.loaded?.standardVocabTable as VocabTable | undefined;
+    const rows = table?.[property] ?? [];
+    const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows.filter((row) => row.role !== "alias"));
+    const pageMetadata = metadataFor(category, property);
+    const referenceProfile = referenceProfileFor(property, canonicalRows);
 
-  return () => (
-    <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null}>
-      <VocabPageStatus property={property} metadata={pageMetadata} />
-      {Demo ? (
-        <Demo />
-      ) : (
-        <DemoCanvas title={property} intro={learningIntroForProperty(category, property, canonicalRows)}>
-          <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={canonicalRows} />
-        </DemoCanvas>
-      )}
-    </RuleReferenceProvider>
-  );
+    return (
+      <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null}>
+        <VocabPageStatus property={property} metadata={pageMetadata} />
+        {Demo ? (
+          <Demo />
+        ) : (
+          <DemoCanvas title={property} intro={learningIntroForProperty(category, property, canonicalRows)}>
+            <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={canonicalRows} />
+          </DemoCanvas>
+        )}
+      </RuleReferenceProvider>
+    );
+  };
 }
 
 export function GeneratedTokenReference({ category, property, rows }: { category: string; property: string; rows: readonly VocabRow[] }) {

@@ -6,7 +6,7 @@ import { rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedTokenReference, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import tables from "../_vocab/tables.generated.json";
+import adjustmentsGeneratedTable from "../_vocab/tables.generated/adjustments.json";
 
 const accentComparisonClassName = "d:grid gap:2x";
 const accentGroupClassName = `${demoFrameClassName} d:flex flex-wrap:wrap gap:[10px_16px] align-items:center min-w:0 m:0 border-width:0`;
@@ -17,7 +17,7 @@ const caretColorInputClassName = `${demoFrameClassName} box-sizing:border-box w:
 const colorSchemePanelClassName = "box-sizing:border-box outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] p:3x";
 const colorSchemeDefaultPanelClassName = `${colorSchemePanelClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
 const colorSchemeInputClassName = "box-sizing:border-box w:[180px] max-w:full";
-export const adjustmentsTable = tables.adjustments as GeneratedVocabTable;
+export const adjustmentsTable = adjustmentsGeneratedTable as GeneratedVocabTable;
 
 type AdjustmentExampleGroup = CoreExampleGroup<ReactNode>;
 type AdjustmentDemoSectionProps = {

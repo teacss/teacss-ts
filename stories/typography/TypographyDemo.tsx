@@ -7,12 +7,13 @@ import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import overflowsTable from "../_vocab/tables.generated/overflows.json";
+import typographyGeneratedTable from "../_vocab/tables.generated/typography.json";
 import { completeTypographyExampleGroups, isSupportedTypographyForm, isThemeTypographyRow, typographyExampleSourceHint } from "./TypographyExamples";
 
 type TypographyRow = GeneratedGuidanceRow;
 
-const typographyTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
+const typographyTable = { ...typographyGeneratedTable, ...overflowsTable } as GeneratedVocabTable;
 const typographyFrameClassName = `${demoFrameClassName} box-sizing:border-box m:0`;
 const supportNoteClassName = "m-t:[10px] m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 const chipClassName = "d:inline-block bg-color:[#0f766e] text-color:white p-y:[5px] p-x:2x";

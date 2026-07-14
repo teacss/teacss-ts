@@ -1,0 +1,963 @@
+{
+  "transform": [
+    {
+      "class": "transform:none",
+      "css": "transform:none;"
+    },
+    {
+      "class": "transform:[translateX(6px)_rotate(12deg)_scale(1.1)]",
+      "css": "transform:translateX(6px) rotate(12deg) scale(1.1);"
+    },
+    {
+      "class": "transform:$transform",
+      "css": "transform:var(--transform);"
+    },
+    {
+      "class": "transform:inherit",
+      "css": "transform:inherit;"
+    },
+    {
+      "class": "transform:initial",
+      "css": "transform:initial;"
+    },
+    {
+      "class": "transform:revert",
+      "css": "transform:revert;"
+    },
+    {
+      "class": "transform:revert-layer",
+      "css": "transform:revert-layer;"
+    },
+    {
+      "class": "transform:unset",
+      "css": "transform:unset;"
+    }
+  ],
+  "transform-origin": [
+    {
+      "class": "transform-origin:top",
+      "css": "transform-origin:top;"
+    },
+    {
+      "class": "transform-origin:bottom",
+      "css": "transform-origin:bottom;"
+    },
+    {
+      "class": "transform-origin:left",
+      "css": "transform-origin:left;"
+    },
+    {
+      "class": "transform-origin:right",
+      "css": "transform-origin:right;"
+    },
+    {
+      "class": "transform-origin:center",
+      "css": "transform-origin:center;"
+    },
+    {
+      "class": "transform-origin:top-left",
+      "css": "transform-origin:top left;"
+    },
+    {
+      "class": "transform-origin:top-right",
+      "css": "transform-origin:top right;"
+    },
+    {
+      "class": "transform-origin:bottom-left",
+      "css": "transform-origin:bottom left;"
+    },
+    {
+      "class": "transform-origin:bottom-right",
+      "css": "transform-origin:bottom right;"
+    },
+    {
+      "class": "transform-origin:inherit",
+      "css": "transform-origin:inherit;"
+    },
+    {
+      "class": "transform-origin:initial",
+      "css": "transform-origin:initial;"
+    },
+    {
+      "class": "transform-origin:revert",
+      "css": "transform-origin:revert;"
+    },
+    {
+      "class": "transform-origin:revert-layer",
+      "css": "transform-origin:revert-layer;"
+    },
+    {
+      "class": "transform-origin:unset",
+      "css": "transform-origin:unset;"
+    },
+    {
+      "class": "transform-origin:[20%_30%]",
+      "css": "transform-origin:20% 30%;"
+    },
+    {
+      "class": "transform-origin:$origin",
+      "css": "transform-origin:var(--origin);"
+    }
+  ],
+  "transform-box": [
+    {
+      "class": "transform-box:border-box",
+      "css": "transform-box:border-box;"
+    },
+    {
+      "class": "transform-box:content-box",
+      "css": "transform-box:content-box;"
+    },
+    {
+      "class": "transform-box:fill-box",
+      "css": "transform-box:fill-box;"
+    },
+    {
+      "class": "transform-box:stroke-box",
+      "css": "transform-box:stroke-box;"
+    },
+    {
+      "class": "transform-box:view-box",
+      "css": "transform-box:view-box;"
+    },
+    {
+      "class": "transform-box:inherit",
+      "css": "transform-box:inherit;"
+    },
+    {
+      "class": "transform-box:initial",
+      "css": "transform-box:initial;"
+    },
+    {
+      "class": "transform-box:revert",
+      "css": "transform-box:revert;"
+    },
+    {
+      "class": "transform-box:revert-layer",
+      "css": "transform-box:revert-layer;"
+    },
+    {
+      "class": "transform-box:unset",
+      "css": "transform-box:unset;"
+    },
+    {
+      "class": "transform-box:[fill-box]",
+      "css": "transform-box:fill-box;"
+    },
+    {
+      "class": "transform-box:$transformBox",
+      "css": "transform-box:var(--transformBox);"
+    }
+  ],
+  "transform-style": [
+    {
+      "class": "transform-style:flat",
+      "css": "transform-style:flat;"
+    },
+    {
+      "class": "transform-style:preserve-3d",
+      "css": "transform-style:preserve-3d;"
+    },
+    {
+      "class": "transform-style:inherit",
+      "css": "transform-style:inherit;"
+    },
+    {
+      "class": "transform-style:initial",
+      "css": "transform-style:initial;"
+    },
+    {
+      "class": "transform-style:revert",
+      "css": "transform-style:revert;"
+    },
+    {
+      "class": "transform-style:revert-layer",
+      "css": "transform-style:revert-layer;"
+    },
+    {
+      "class": "transform-style:unset",
+      "css": "transform-style:unset;"
+    },
+    {
+      "class": "transform-style:[preserve-3d]",
+      "css": "transform-style:preserve-3d;"
+    },
+    {
+      "class": "transform-style:$transformStyle",
+      "css": "transform-style:var(--transformStyle);"
+    }
+  ],
+  "translate": [
+    {
+      "class": "translate:full",
+      "css": "--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
+      "kind": "composer"
+    },
+    {
+      "class": "translate:none",
+      "css": "translate:none;"
+    },
+    {
+      "class": "translate:1",
+      "css": "--T-translate-x:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
+      "kind": "composer"
+    },
+    {
+      "class": "translate:1/2",
+      "css": "--T-translate-x:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
+      "kind": "composer"
+    },
+    {
+      "class": "translate:[8px_4px]",
+      "css": "--T-translate-x:8px;--T-translate-y:4px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
+      "kind": "composer"
+    },
+    {
+      "class": "translate:[8px_4px_2px]",
+      "css": "--T-translate-x:8px;--T-translate-y:4px;--T-translate-z:2px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
+      "kind": "composer"
+    },
+    {
+      "class": "translate:$translate",
+      "css": "translate:var(--translate);"
+    },
+    {
+      "class": "translate:inherit",
+      "css": "translate:inherit;"
+    },
+    {
+      "class": "translate:initial",
+      "css": "translate:initial;"
+    },
+    {
+      "class": "translate:revert",
+      "css": "translate:revert;"
+    },
+    {
+      "class": "translate:revert-layer",
+      "css": "translate:revert-layer;"
+    },
+    {
+      "class": "translate:unset",
+      "css": "translate:unset;"
+    }
+  ],
+  "translate-x": [
+    {
+      "class": "translate-x:1",
+      "css": "--T-translate-x:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:2",
+      "css": "--T-translate-x:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:4",
+      "css": "--T-translate-x:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:8",
+      "css": "--T-translate-x:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:1/2",
+      "css": "--T-translate-x:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:full",
+      "css": "--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:[12px]",
+      "css": "--T-translate-x:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-x:$translateX",
+      "css": "--T-translate-x:var(--translateX);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    }
+  ],
+  "translate-y": [
+    {
+      "class": "translate-y:1",
+      "css": "--T-translate-y:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:2",
+      "css": "--T-translate-y:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:4",
+      "css": "--T-translate-y:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:8",
+      "css": "--T-translate-y:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:1/2",
+      "css": "--T-translate-y:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:full",
+      "css": "--T-translate-y:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:[12px]",
+      "css": "--T-translate-y:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-y:$translateY",
+      "css": "--T-translate-y:var(--translateY);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    }
+  ],
+  "translate-z": [
+    {
+      "class": "translate-z:1",
+      "css": "--T-translate-z:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:2",
+      "css": "--T-translate-z:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:4",
+      "css": "--T-translate-z:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:8",
+      "css": "--T-translate-z:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:[12px]",
+      "css": "--T-translate-z:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:[-12px]",
+      "css": "--T-translate-z:-12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    },
+    {
+      "class": "translate-z:$translateZ",
+      "css": "--T-translate-z:var(--translateZ);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+    }
+  ],
+  "scale": [
+    {
+      "class": "scale:none",
+      "css": "scale:none;"
+    },
+    {
+      "class": "scale:50",
+      "css": "--T-scale-x:50%;--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:100",
+      "css": "--T-scale-x:100%;--T-scale-y:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:150",
+      "css": "--T-scale-x:150%;--T-scale-y:150%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:[1.25]",
+      "css": "--T-scale-x:1.25;--T-scale-y:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:[1.25_0.75]",
+      "css": "--T-scale-x:1.25;--T-scale-y:0.75;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:[1.25_0.75_1]",
+      "css": "--T-scale-x:1.25;--T-scale-y:0.75;--T-scale-z:1;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);",
+      "kind": "composer"
+    },
+    {
+      "class": "scale:$scale",
+      "css": "scale:var(--scale);"
+    },
+    {
+      "class": "scale:inherit",
+      "css": "scale:inherit;"
+    },
+    {
+      "class": "scale:initial",
+      "css": "scale:initial;"
+    },
+    {
+      "class": "scale:revert",
+      "css": "scale:revert;"
+    },
+    {
+      "class": "scale:revert-layer",
+      "css": "scale:revert-layer;"
+    },
+    {
+      "class": "scale:unset",
+      "css": "scale:unset;"
+    }
+  ],
+  "scale-x": [
+    {
+      "class": "scale-x:50",
+      "css": "--T-scale-x:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:75",
+      "css": "--T-scale-x:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:90",
+      "css": "--T-scale-x:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:100",
+      "css": "--T-scale-x:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:110",
+      "css": "--T-scale-x:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:125",
+      "css": "--T-scale-x:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:[1.25]",
+      "css": "--T-scale-x:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-x:$scaleX",
+      "css": "--T-scale-x:var(--scaleX);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    }
+  ],
+  "scale-y": [
+    {
+      "class": "scale-y:50",
+      "css": "--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:75",
+      "css": "--T-scale-y:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:90",
+      "css": "--T-scale-y:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:100",
+      "css": "--T-scale-y:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:110",
+      "css": "--T-scale-y:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:125",
+      "css": "--T-scale-y:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:[1.25]",
+      "css": "--T-scale-y:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-y:$scaleY",
+      "css": "--T-scale-y:var(--scaleY);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    }
+  ],
+  "scale-z": [
+    {
+      "class": "scale-z:50",
+      "css": "--T-scale-z:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:75",
+      "css": "--T-scale-z:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:90",
+      "css": "--T-scale-z:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:100",
+      "css": "--T-scale-z:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:110",
+      "css": "--T-scale-z:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:125",
+      "css": "--T-scale-z:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:[1.25]",
+      "css": "--T-scale-z:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    },
+    {
+      "class": "scale-z:$scaleZ",
+      "css": "--T-scale-z:var(--scaleZ);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+    }
+  ],
+  "rotate": [
+    {
+      "class": "rotate:none",
+      "css": "rotate:none;"
+    },
+    {
+      "class": "rotate:0",
+      "css": "rotate:0;"
+    },
+    {
+      "class": "rotate:45",
+      "css": "rotate:45deg;"
+    },
+    {
+      "class": "rotate:90",
+      "css": "rotate:90deg;"
+    },
+    {
+      "class": "rotate:180",
+      "css": "rotate:180deg;"
+    },
+    {
+      "class": "rotate:270",
+      "css": "rotate:270deg;"
+    },
+    {
+      "class": "rotate:360",
+      "css": "rotate:360deg;"
+    },
+    {
+      "class": "rotate:-45",
+      "css": "rotate:-45deg;"
+    },
+    {
+      "class": "rotate:-90",
+      "css": "rotate:-90deg;"
+    },
+    {
+      "class": "rotate:-180",
+      "css": "rotate:-180deg;"
+    },
+    {
+      "class": "rotate:-270",
+      "css": "rotate:-270deg;"
+    },
+    {
+      "class": "rotate:-360",
+      "css": "rotate:-360deg;"
+    },
+    {
+      "class": "rotate:[x_45deg]",
+      "css": "rotate:x 45deg;"
+    },
+    {
+      "class": "rotate:[1_0_0_45deg]",
+      "css": "rotate:1 0 0 45deg;"
+    },
+    {
+      "class": "rotate:$rotate",
+      "css": "rotate:var(--rotate);"
+    },
+    {
+      "class": "rotate:inherit",
+      "css": "rotate:inherit;"
+    },
+    {
+      "class": "rotate:initial",
+      "css": "rotate:initial;"
+    },
+    {
+      "class": "rotate:revert",
+      "css": "rotate:revert;"
+    },
+    {
+      "class": "rotate:revert-layer",
+      "css": "rotate:revert-layer;"
+    },
+    {
+      "class": "rotate:unset",
+      "css": "rotate:unset;"
+    }
+  ],
+  "rotate-x": [
+    {
+      "class": "rotate-x:45",
+      "css": "--T-rotate-x:rotateX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-x:90",
+      "css": "--T-rotate-x:rotateX(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-x:180",
+      "css": "--T-rotate-x:rotateX(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-x:270",
+      "css": "--T-rotate-x:rotateX(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-x:[0.5turn]",
+      "css": "--T-rotate-x:rotateX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-x:$rotateX",
+      "css": "--T-rotate-x:rotateX(var(--rotateX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "rotate-y": [
+    {
+      "class": "rotate-y:45",
+      "css": "--T-rotate-y:rotateY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-y:90",
+      "css": "--T-rotate-y:rotateY(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-y:180",
+      "css": "--T-rotate-y:rotateY(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-y:270",
+      "css": "--T-rotate-y:rotateY(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-y:[0.5turn]",
+      "css": "--T-rotate-y:rotateY(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-y:$rotateY",
+      "css": "--T-rotate-y:rotateY(var(--rotateY));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "rotate-z": [
+    {
+      "class": "rotate-z:45",
+      "css": "--T-rotate-z:rotateZ(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-z:90",
+      "css": "--T-rotate-z:rotateZ(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-z:180",
+      "css": "--T-rotate-z:rotateZ(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-z:270",
+      "css": "--T-rotate-z:rotateZ(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-z:[0.5turn]",
+      "css": "--T-rotate-z:rotateZ(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "rotate-z:$rotateZ",
+      "css": "--T-rotate-z:rotateZ(var(--rotateZ));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "skew": [
+    {
+      "class": "skew:3",
+      "css": "--T-skew:skew(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew:6",
+      "css": "--T-skew:skew(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew:12",
+      "css": "--T-skew:skew(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew:45",
+      "css": "--T-skew:skew(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew:[12deg_6deg]",
+      "css": "--T-skew:skew(12deg, 6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew:$skew",
+      "css": "--T-skew:skew(var(--skew));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "skew-x": [
+    {
+      "class": "skew-x:3",
+      "css": "--T-skew-x:skewX(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-x:6",
+      "css": "--T-skew-x:skewX(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-x:12",
+      "css": "--T-skew-x:skewX(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-x:45",
+      "css": "--T-skew-x:skewX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-x:[0.5turn]",
+      "css": "--T-skew-x:skewX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-x:$skewX",
+      "css": "--T-skew-x:skewX(var(--skewX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "skew-y": [
+    {
+      "class": "skew-y:3",
+      "css": "--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-y:6",
+      "css": "--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-y:12",
+      "css": "--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-y:45",
+      "css": "--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-y:[0.5turn]",
+      "css": "--T-skew-y:skewY(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    },
+    {
+      "class": "skew-y:$skewY",
+      "css": "--T-skew-y:skewY(var(--skewY));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);"
+    }
+  ],
+  "perspective": [
+    {
+      "class": "perspective:none",
+      "css": "perspective:none;"
+    },
+    {
+      "class": "perspective:0",
+      "css": "perspective:0px;"
+    },
+    {
+      "class": "perspective:800",
+      "css": "perspective:800px;"
+    },
+    {
+      "class": "perspective:1.5",
+      "css": "perspective:1.5px;"
+    },
+    {
+      "class": "perspective:2rem",
+      "css": "perspective:2rem;"
+    },
+    {
+      "class": "perspective:[800px]",
+      "css": "perspective:800px;"
+    },
+    {
+      "class": "perspective:[calc(100px_+_1rem)]",
+      "css": "perspective:calc(100px + 1rem);"
+    },
+    {
+      "class": "perspective:$perspective",
+      "css": "perspective:var(--perspective);"
+    },
+    {
+      "class": "perspective:inherit",
+      "css": "perspective:inherit;"
+    },
+    {
+      "class": "perspective:initial",
+      "css": "perspective:initial;"
+    },
+    {
+      "class": "perspective:revert",
+      "css": "perspective:revert;"
+    },
+    {
+      "class": "perspective:revert-layer",
+      "css": "perspective:revert-layer;"
+    },
+    {
+      "class": "perspective:unset",
+      "css": "perspective:unset;"
+    }
+  ],
+  "perspective-origin": [
+    {
+      "class": "perspective-origin:top",
+      "css": "perspective-origin:top;"
+    },
+    {
+      "class": "perspective-origin:bottom",
+      "css": "perspective-origin:bottom;"
+    },
+    {
+      "class": "perspective-origin:left",
+      "css": "perspective-origin:left;"
+    },
+    {
+      "class": "perspective-origin:right",
+      "css": "perspective-origin:right;"
+    },
+    {
+      "class": "perspective-origin:center",
+      "css": "perspective-origin:center;"
+    },
+    {
+      "class": "perspective-origin:top-left",
+      "css": "perspective-origin:top left;"
+    },
+    {
+      "class": "perspective-origin:top-right",
+      "css": "perspective-origin:top right;"
+    },
+    {
+      "class": "perspective-origin:bottom-left",
+      "css": "perspective-origin:bottom left;"
+    },
+    {
+      "class": "perspective-origin:bottom-right",
+      "css": "perspective-origin:bottom right;"
+    },
+    {
+      "class": "perspective-origin:inherit",
+      "css": "perspective-origin:inherit;"
+    },
+    {
+      "class": "perspective-origin:initial",
+      "css": "perspective-origin:initial;"
+    },
+    {
+      "class": "perspective-origin:revert",
+      "css": "perspective-origin:revert;"
+    },
+    {
+      "class": "perspective-origin:revert-layer",
+      "css": "perspective-origin:revert-layer;"
+    },
+    {
+      "class": "perspective-origin:unset",
+      "css": "perspective-origin:unset;"
+    },
+    {
+      "class": "perspective-origin:[20%_30%]",
+      "css": "perspective-origin:20% 30%;"
+    },
+    {
+      "class": "perspective-origin:$perspectiveOrigin",
+      "css": "perspective-origin:var(--perspectiveOrigin);"
+    }
+  ],
+  "backface-visibility": [
+    {
+      "class": "backface-vis:visible",
+      "css": "backface-visibility:visible;"
+    },
+    {
+      "class": "backface-vis:hidden",
+      "css": "backface-visibility:hidden;"
+    },
+    {
+      "class": "backface-vis:inherit",
+      "css": "backface-visibility:inherit;"
+    },
+    {
+      "class": "backface-vis:initial",
+      "css": "backface-visibility:initial;"
+    },
+    {
+      "class": "backface-vis:revert",
+      "css": "backface-visibility:revert;"
+    },
+    {
+      "class": "backface-vis:revert-layer",
+      "css": "backface-visibility:revert-layer;"
+    },
+    {
+      "class": "backface-vis:unset",
+      "css": "backface-visibility:unset;"
+    },
+    {
+      "class": "backface-vis:[visible]",
+      "css": "backface-visibility:visible;"
+    },
+    {
+      "class": "backface-vis:$backfaceVisibility",
+      "css": "backface-visibility:var(--backfaceVisibility);"
+    }
+  ],
+  "zoom": [
+    {
+      "class": "zoom:0.5",
+      "css": "zoom:0.5;"
+    },
+    {
+      "class": "zoom:1",
+      "css": "zoom:1;"
+    },
+    {
+      "class": "zoom:1.5",
+      "css": "zoom:1.5;"
+    },
+    {
+      "class": "zoom:2",
+      "css": "zoom:2;"
+    },
+    {
+      "class": "zoom:50%",
+      "css": "zoom:50%;"
+    },
+    {
+      "class": "zoom:100%",
+      "css": "zoom:100%;"
+    },
+    {
+      "class": "zoom:150%",
+      "css": "zoom:150%;"
+    },
+    {
+      "class": "zoom:200%",
+      "css": "zoom:200%;"
+    },
+    {
+      "class": "zoom:[calc(1_+_0.25)]",
+      "css": "zoom:calc(1 + 0.25);"
+    },
+    {
+      "class": "zoom:$zoom",
+      "css": "zoom:var(--zoom);"
+    },
+    {
+      "class": "zoom:inherit",
+      "css": "zoom:inherit;"
+    },
+    {
+      "class": "zoom:initial",
+      "css": "zoom:initial;"
+    },
+    {
+      "class": "zoom:revert",
+      "css": "zoom:revert;"
+    },
+    {
+      "class": "zoom:revert-layer",
+      "css": "zoom:revert-layer;"
+    },
+    {
+      "class": "zoom:unset",
+      "css": "zoom:unset;"
+    }
+  ]
+}

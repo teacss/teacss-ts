@@ -7,12 +7,12 @@ import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClas
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
-import tables from "../_vocab/tables.generated.json";
+import gridsTable from "../_vocab/tables.generated/grids.json";
 
 const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const implicitTrackFrameClassName = `${frameClassName} overflow:auto`;
 const longBoxClassName = `${boxClassName} max-w:[150px] white-space:normal`;
-const gridTable = tables.grids as GeneratedVocabTable;
+const gridTable = gridsTable as GeneratedVocabTable;
 const gridColumnScaleClasses = ["grid-columns:1", "grid-columns:2", "grid-columns:3", "grid-columns:4", "grid-columns:5", "grid-columns:6", "grid-columns:7", "grid-columns:8", "grid-columns:9"] as const;
 const gridRowScaleClasses = ["grid-rows:1", "grid-rows:2", "grid-rows:3", "grid-rows:4", "grid-rows:5", "grid-rows:6", "grid-rows:7", "grid-rows:8", "grid-rows:9"] as const;
 const gridExampleSamplesClassName = "d:grid gap:3x min-w:0";

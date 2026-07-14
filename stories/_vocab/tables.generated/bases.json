@@ -1,0 +1,54 @@
+{
+  "variable": [
+    {
+      "class": "$gap:1rem",
+      "css": "--gap:1rem;"
+    },
+    {
+      "class": "$brand:#0f766e",
+      "css": "--brand:#0f766e;"
+    },
+    {
+      "class": "$x:$gap",
+      "css": "--x:var(--gap);"
+    },
+    {
+      "class": "m:$gap",
+      "css": "margin:var(--gap);"
+    },
+    {
+      "class": "p:$gap",
+      "css": "padding:var(--gap);"
+    },
+    {
+      "class": "w:$gap",
+      "css": "width:var(--gap);"
+    }
+  ],
+  "reset": [
+    {
+      "class": "all:inherit",
+      "css": "all:inherit;"
+    },
+    {
+      "class": "all:initial",
+      "css": "all:initial;"
+    },
+    {
+      "class": "all:revert",
+      "css": "all:revert;"
+    },
+    {
+      "class": "all:revert-layer",
+      "css": "all:revert-layer;"
+    },
+    {
+      "class": "all:unset",
+      "css": "all:unset;"
+    },
+    {
+      "class": "all:$reset",
+      "css": "all:var(--reset);"
+    }
+  ]
+}
