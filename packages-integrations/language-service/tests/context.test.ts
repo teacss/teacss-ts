@@ -69,6 +69,25 @@ it("discovers nested config within a configured root set after initialization", 
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeTruthy();
 });
 
+it("does not rediscover configuration under a root removed by setRoots", async () => {
+  const tempDir = await createTempWorkspace();
+
+  const initialRoot = path.join(tempDir, "workspace-a");
+  const configuredRoot = path.join(tempDir, "workspace-b");
+  const initialSourceFile = path.join(initialRoot, "src", "App.tsx");
+  const sourceCode = await writeSourceFile(initialSourceFile);
+
+  await writeFile(path.join(initialRoot, "index.css"), "@teacss;\n");
+  await mkdir(configuredRoot, { recursive: true });
+  await writeFile(path.join(configuredRoot, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(initialRoot, logger);
+  await manager.ready;
+  await manager.setRoots([configuredRoot]);
+
+  await expect(manager.resolveClosestContext(sourceCode, initialSourceFile)).resolves.toBeUndefined();
+});
+
 it("discovers nested config inside a secondary workspace folder by default", async () => {
   const tempDir = await createTempWorkspace();
 

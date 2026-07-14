@@ -35,7 +35,7 @@ export class ContextManager {
     presets: [presetStandard()],
   };
 
-  private readonly workspaceRoots: string[];
+  private workspaceRoots: string[];
 
   public events = createNanoEvents<{
     reload: () => void;
@@ -77,6 +77,8 @@ export class ContextManager {
     if (currentRoots.length === nextRoots.length && nextRoots.every((root) => currentRoots.includes(root))) {
       return;
     }
+
+    this.workspaceRoots = nextRoots;
 
     await Promise.all(currentRoots.filter((root) => !nextRoots.includes(root)).map((root) => this.unloadContext(root)));
 
