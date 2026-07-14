@@ -462,7 +462,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: ["auto", "[red_blue]", "$value", ...c.globalKeywords] },
     { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues, kind: "composer" },
     { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues, kind: "composer" },
-    { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "both-edges"] },
+    { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "[stable_both-edges]"] },
   ],
 
   fonts: [

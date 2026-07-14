@@ -2626,7 +2626,7 @@ Group order:
 |---|---|
 | `scrollbar-gutter:auto` | `scrollbar-gutter:auto;` |
 | `scrollbar-gutter:stable` | `scrollbar-gutter:stable;` |
-| `scrollbar-gutter:both-edges` | `scrollbar-gutter:stable both-edges;` |
+| `scrollbar-gutter:[stable_both-edges]` | `scrollbar-gutter:stable both-edges;` |
 
 ## fonts
 

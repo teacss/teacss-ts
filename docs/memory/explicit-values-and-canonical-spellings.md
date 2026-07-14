@@ -6,6 +6,8 @@ TeaCSS keeps one predictable public spelling for each standard-preset rule. Conv
 
 Value keywords also keep their CSS spelling. Use `bg-origin:border-box`, `bg-clip:content-box`, `bg-repeat:repeat-x`, `mask-origin:fill-box`, `mask-clip:no-clip`, `mask-repeat:no-repeat`, `mask-mode:match-source`, `overflow-wrap:break-word`, `word-break:break-all`, `word-break:keep-all`, and `text-transform:none`. The former shortened values and bare position/table spellings are removed without aliases.
 
+Multi-keyword values use their complete CSS form. Use `scrollbar-gutter:[stable_both-edges]`; `scrollbar-gutter:both-edges` is not provided because it hides the required `stable` keyword.
+
 Complete shorthands must carry an explicit value. Bare `border`, directional `border-*`, `outline`, `rule`, and `block-step` utilities are not provided. Use explicit longhands, a complete bracket value such as `border:[1px_solid_red]` or `block-step:[24px_padding-box_start_nearest]`, or a value-side CSS variable such as `outline:$value`.
 
 Mask edge stops use only indexed, typed fields such as `mask-t-1-color:*` and `mask-t-9-position:*`. Position visibility uses singular `anchor-valid` and `anchor-visible` components. The former short, bare, plural, and hidden compatibility spellings are removed without aliases.

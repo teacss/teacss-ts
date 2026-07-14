@@ -436,7 +436,9 @@ describe("v00.52 hyphenate limit controls", () => {
 
   assertMerge(["hyphenate-limit-zone:inherit", "hyphenate-limit-zone:unset"], "hyphenate-limit-zone:unset");
   assertMerge(["hyphenate-limit-chars:inherit", "hyphenate-limit-chars:unset"], "hyphenate-limit-chars:unset");
+  assertMerge(["hyphenate-limit-chars:auto", "hyphenate-limit-chars:0"], "hyphenate-limit-chars:0");
   assertMerge(["hyphenate-limit-lines:inherit", "hyphenate-limit-lines:unset"], "hyphenate-limit-lines:unset");
+  assertMerge(["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:0"], "hyphenate-limit-lines:0");
   assertMerge(["hyphenate-limit-last:inherit", "hyphenate-limit-last:unset"], "hyphenate-limit-last:unset");
 });
 
@@ -455,6 +457,7 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:revert-layer", ".text-combine-upright\\:revert-layer{text-combine-upright:revert-layer;}");
   assertRule("text-combine-upright:unset", ".text-combine-upright\\:unset{text-combine-upright:unset;}");
   assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
+  assertMerge(["text-combine-upright:none", "text-combine-upright:digits"], "text-combine-upright:digits");
 });
 
 describe("v00.52 ruby and bidi typography controls", () => {

@@ -137,6 +137,7 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-a-color:red-800", "border-e-color:blue-800"], "border-a-color:red-800 border-e-color:blue-800");
   assertMerge(["border-e-color:blue-800", "border-a-color:red-800"], "border-a-color:red-800");
   assertMerge(["border-color:red-800", "border-color:blue-800"], "border-color:blue-800");
+  assertMerge(["border-color:red-800", "border-color:[#abc]/30"], "border-color:[#abc]/30");
   assertMerge(["border-color:red-800!", "border-t-color:blue-800"], "border-color:red-800!");
   assertMerge(["border-t-color:blue-800@hover", "border-color:red-800@hover"], "border-color:red-800@hover");
 });

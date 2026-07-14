@@ -117,6 +117,8 @@ The former abbreviated `i-shadow*` spellings are removed without compatibility a
 
 The standard preset exposes one predictable spelling for each value. CSS keywords stay complete: use `box-sizing:border-box`, `float:inline-start`, `justify-content:space-between`, `transform-box:fill-box`, and `transform-style:preserve-3d`. Hidden or convenience spellings such as `box-sizing:border`, `float:start`, `justify-content:between`, `transform-box:fill`, bare `border-box`, `grid-template-columns:*`, mask edge `from/to`, and plural position-visibility components are removed without compatibility aliases.
 
+Multi-keyword CSS values also remain explicit. Use `scrollbar-gutter:[stable_both-edges]`; the former `scrollbar-gutter:both-edges` convenience spelling is removed without a compatibility alias because `both-edges` is not a complete standalone CSS value.
+
 Complete shorthands must carry a value. Bare `border`, directional `border-*`, `outline`, `rule`, and `block-step` utilities are absent; compose their longhands or use `[…]`, `$value`, or a CSS-wide keyword on the shorthand prefix. `line-clamp:none` is also absent because the clamp utility is a multi-declaration recipe and cannot safely restore an element's earlier display and overflow state. Remove the active clamp token instead.
 
 ## Minimal Language Surface

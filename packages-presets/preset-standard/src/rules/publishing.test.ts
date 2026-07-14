@@ -70,6 +70,8 @@ describe("multicol longhands", () => {
   assertMerge(["column-width:20", "columns:3"], "columns:3");
   assertMerge(["column-count:2", "column-count:4"], "column-count:4");
   assertMerge(["column-width:20", "column-width:30"], "column-width:30");
+  assertMerge(["column-height:auto", "column-height:1c"], "column-height:1c");
+  assertMerge(["column-width:auto", "column-width:1c"], "column-width:1c");
 });
 
 describe("column-span", () => {

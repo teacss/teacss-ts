@@ -59637,7 +59637,7 @@
         "css": "scrollbar-gutter:stable;"
       },
       {
-        "class": "scrollbar-gutter:both-edges",
+        "class": "scrollbar-gutter:[stable_both-edges]",
         "css": "scrollbar-gutter:stable both-edges;"
       }
     ]

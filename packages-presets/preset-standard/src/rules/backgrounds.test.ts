@@ -143,6 +143,7 @@ describe("background-size (bg-size)", () => {
 
 describe("merge behavior", () => {
   assertMerge(["bg-color:red-500", "bg-color:blue-500"], "bg-color:blue-500");
+  assertMerge(["bg-color:red-500", "bg-color:[#abc]/30"], "bg-color:[#abc]/30");
   assertMerge(["bg-position:center", "bg-position:top-left"], "bg-position:top-left");
   assertMerge(["bg-origin:border-box", "bg-origin:content-box"], "bg-origin:content-box");
   assertMerge(["bg-clip:border-box", "bg-clip:text"], "bg-clip:text");

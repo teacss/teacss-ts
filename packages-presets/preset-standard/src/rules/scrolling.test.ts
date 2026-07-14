@@ -181,7 +181,7 @@ describe("scrollbar", () => {
   assertRule("scrollbar-width:none", ".scrollbar-width\\:none{scrollbar-width:none;}");
   assertRule("scrollbar-gutter:auto", ".scrollbar-gutter\\:auto{scrollbar-gutter:auto;}");
   assertRule("scrollbar-gutter:stable", ".scrollbar-gutter\\:stable{scrollbar-gutter:stable;}");
-  assertRule("scrollbar-gutter:both-edges", ".scrollbar-gutter\\:both-edges{scrollbar-gutter:stable both-edges;}");
+  assertRule("scrollbar-gutter:both-edges", "");
   assertRule("scrollbar-color:auto", ".scrollbar-color\\:auto{scrollbar-color:auto;}");
   assertRule("scrollbar-color:[red_blue]", ".scrollbar-color\\:\\[red_blue\\]{scrollbar-color:red blue;}");
   assertRule("scrollbar-color:[lab(50%_40_59.5)_transparent]", ".scrollbar-color\\:\\[lab\\(50\\%_40_59\\.5\\)_transparent\\]{scrollbar-color:lab(50% 40 59.5) transparent;}");

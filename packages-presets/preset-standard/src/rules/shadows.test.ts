@@ -125,6 +125,7 @@ describe("shadow-color: (color escape)", () => {
   assertRule(["shadow:2x", "shadow-color:red-800/50"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
 
   assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
+  assertMerge(["shadow-color:red-800", "shadow-color:[#abc]/30"], "shadow-color:[#abc]/30");
   assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 

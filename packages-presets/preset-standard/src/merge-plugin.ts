@@ -1,4 +1,5 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import { containerKeywords } from "./constants";
 import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
@@ -32,7 +33,8 @@ const lineWidthValues = new Set(["thin", "medium", "thick"]);
 const borderStyleValues = new Set(["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]);
 const borderImageRepeatValues = new Set(["stretch", "repeat", "round", "space"]);
 const overflowClipVisualBoxValues = new Set(["content-box", "padding-box", "border-box"]);
-const scrollbarGutterValues = new Set(["auto", "stable", "stable_both-edges"]);
+const scrollbarGutterValues = new Set(["auto", "stable"]);
+const containerLengthValues = new Set<string>(containerKeywords);
 const scrollbarWidthValues = new Set(["auto", "thin", "none"]);
 const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 const fontStyleValues = new Set(["normal", "italic", "oblique"]);
@@ -432,6 +434,15 @@ function isClearlyMalformedIndirectValue(value: string): boolean {
     return decoded == null || decoded.trim().length === 0;
   }
   return value.startsWith("$") && !isCssVariableToken(value);
+}
+
+function hasValidArbitraryColorOpacity(token: MergerTokenView): boolean {
+  const value = token.value;
+  const acceptsColorOpacity = (token.prefix.endsWith("-color") && token.prefix !== "scrollbar-color") || token.prefix === "scrollbar-thumb" || token.prefix === "scrollbar-track";
+  if (value == null || !acceptsColorOpacity) return false;
+  const [color, opacity] = splitOpacityModifier(value);
+  const decoded = decodeArbitraryValue(color);
+  return decoded != null && decoded.trim().length > 0 && opacity != null && /^\d{1,3}$/.test(opacity);
 }
 
 function isValidIndirectValue(value: string, { globals = true } = {}): boolean {
@@ -1115,7 +1126,7 @@ function isClearlyInvalidGap(value: string, maxComponents: number): boolean {
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
-  if (isClearlyMalformedIndirectValue(value)) return true;
+  if (isClearlyMalformedIndirectValue(value) && !hasValidArbitraryColorOpacity(token)) return true;
 
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-width$/.test(token.prefix)) return isClearlyInvalidBorderWidth(value);
@@ -1140,7 +1151,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "border-spacing" || token.prefix === "border-spacing-x" || token.prefix === "border-spacing-y") return isClearlyInvalidBorderSpacingValue(value);
   if (token.prefix === "columns") return cssNumberRe.test(value) && !/^[1-9]\d*$/.test(value);
   if (token.prefix === "column-count") return value !== "auto" && !globalKeywords.has(value) && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
-  if (token.prefix === "column-height" || token.prefix === "column-width") return value !== "auto" && !globalKeywords.has(value) && !isValidFilterLengthValue(value);
+  if (token.prefix === "column-height" || token.prefix === "column-width") return value !== "auto" && !containerLengthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value);
   if (/^overflow-m(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?$/.test(token.prefix)) return isClearlyInvalidOverflowClipMarginValue(value);
   if (token.prefix === "line-clamp") return value !== "none" && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
   if (token.prefix === "shape-margin") return isClearlyInvalidShapeMarginValue(value);
@@ -1167,16 +1178,16 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "hyphenate-limit-chars") {
     if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
     const components = splitTopLevelWhitespace(decodedBracketValue(value));
-    return components.length < 1 || components.length > 3 || components.some((component) => component !== "auto" && !/^[1-9]\d*$/.test(component));
+    return components.length < 1 || components.length > 3 || components.some((component) => component !== "auto" && !/^\d+$/.test(component));
   }
   if (token.prefix === "initial-letter") return isClearlyInvalidInitialLetterValue(value);
-  if (token.prefix === "hyphenate-limit-lines") return value !== "no-limit" && !globalKeywords.has(value) && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
+  if (token.prefix === "hyphenate-limit-lines") return value !== "no-limit" && !globalKeywords.has(value) && !isCssVariableToken(value) && !/^\d+$/.test(decodedBracketValue(value));
   if (token.prefix === "initial-letter-wrap") {
     const arbitrary = decodeArbitraryValue(value);
     return arbitrary != null && (splitTopLevelWhitespace(arbitrary).length !== 1 || !isCssLengthPercentageValue(arbitrary));
   }
   if (token.prefix === "text-combine-upright") {
-    if (globalKeywords.has(value) || isCssVariableToken(value) || value === "none" || value === "all") return false;
+    if (globalKeywords.has(value) || isCssVariableToken(value) || value === "none" || value === "all" || value === "digits") return false;
     return !/^digits [2-4]$/.test(decodedBracketValue(value));
   }
   if (token.prefix === "decoration-thickness" || token.prefix === "underline-offset") {
@@ -1184,7 +1195,10 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
     const allowsLineWidth = token.prefix === "decoration-thickness";
     return arbitrary != null && (splitTopLevelWhitespace(arbitrary).length !== 1 || (!(allowsLineWidth && lineWidthValues.has(arbitrary)) && !isCssLengthPercentageValue(arbitrary)));
   }
-  if (token.prefix === "text-stroke-width") return value === "px" || (!lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
+  if (token.prefix === "text-stroke-width") {
+    const arbitrary = decodeArbitraryValue(value);
+    return value === "px" || (!(arbitrary != null && lineWidthValues.has(arbitrary)) && !lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
+  }
   if (token.prefix === "counter-reset" || token.prefix === "counter-increment" || token.prefix === "counter-set") return isClearlyInvalidCounterValue(value);
   if (/^(?:pause|rest)-(?:before|after)$/.test(token.prefix) || token.prefix === "voice-duration") return isDirectNegativeTokenValue(value);
   if (token.prefix === "voice-balance") {
@@ -1390,7 +1404,7 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
   const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || token.prefix === "shadow-outline-offset" || token.prefix === "text-shadow";
   if (!tracked) return false;
   const value = token.value;
-  if (value != null && isClearlyMalformedIndirectValue(value)) return true;
+  if (value != null && isClearlyMalformedIndirectValue(value) && !hasValidArbitraryColorOpacity(token)) return true;
   if (shadowColorPrefixes.has(token.prefix)) {
     if (value == null) return true;
     const [color, opacity] = splitOpacityModifier(value);

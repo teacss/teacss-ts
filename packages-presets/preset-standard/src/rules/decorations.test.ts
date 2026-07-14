@@ -262,6 +262,7 @@ describe("text-stroke (complete shorthand + -webkit longhands)", () => {
   assertMerge(["text-stroke:[2px_red]!", "text-stroke-color:red-800"], "text-stroke:[2px_red]!");
   assertMerge(["text-stroke-color:red-800@hover", "text-stroke:[2px_red]@hover"], "text-stroke:[2px_red]@hover");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
+  assertMerge(["text-stroke-width:0", "text-stroke-width:[thin]"], "text-stroke-width:[thin]");
   assertMerge(["text-stroke-width:1", "text-stroke-width:-1"], "text-stroke-width:1 text-stroke-width:-1");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
   assertMerge(["text-stroke-width:1!", "text-stroke-width:2"], "text-stroke-width:1!");
