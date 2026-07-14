@@ -1,4 +1,5 @@
 import { afterEach, expect, it } from "bun:test";
+import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -27,6 +28,51 @@ it("exposes the plugin pair with a global-mode api", () => {
   const api = (plugins[1] as any).api;
   expect(api.getMode()).toBe("global");
   expect(api.getContext()).toBeTruthy();
+});
+
+it("keeps one invalidation listener and releases it when the plugin closes", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+  const invalidationListeners: Array<() => void> = [];
+  ctx.onInvalidate = (listener: () => void) => {
+    invalidationListeners.push(listener);
+    return () => {
+      const index = invalidationListeners.indexOf(listener);
+      if (index >= 0) invalidationListeners.splice(index, 1);
+    };
+  };
+
+  await main.configResolved({ command: "serve", root });
+  await main.configResolved({ command: "serve", root });
+
+  const createServer = () => {
+    let updates = 0;
+    return {
+      httpServer: new EventEmitter(),
+      moduleGraph: { getModuleById: () => ({ url: "/__tea.css" }), invalidateModule() {} },
+      ws: { send: () => updates++ },
+      updates: () => updates,
+    };
+  };
+  const first = createServer();
+  const second = createServer();
+  main.configureServer(first);
+  main.configureServer(second);
+
+  expect(invalidationListeners.length).toEqual(1);
+  for (const listener of invalidationListeners) listener();
+  expect(first.updates()).toEqual(0);
+  expect(second.updates()).toEqual(1);
+
+  await main.closeBundle();
+  expect(invalidationListeners.length).toEqual(0);
+
+  const third = createServer();
+  main.configureServer(third);
+  expect(invalidationListeners.length).toEqual(1);
+  third.httpServer.emit("close");
+  expect(invalidationListeners.length).toEqual(0);
 });
 
 it("scans source and serves generated CSS from the virtual entry", async () => {

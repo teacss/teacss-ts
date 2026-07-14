@@ -1,4 +1,5 @@
 import { expect, it } from "bun:test";
+import { EventEmitter } from "node:events";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
@@ -52,6 +53,66 @@ it("registers a TeaCSS iframe dock in Vite DevTools", () => {
   let entry: { id?: string; type?: string; url?: string } | undefined;
   plugin.devtools?.setup({ docks: { register: (e: typeof entry) => (entry = e) } });
   expect(entry).toMatchObject({ id: "teacss", type: "iframe", url: "/__teacss/" });
+});
+
+it("replaces the context invalidation subscription and disposes it on close", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const listeners: Array<() => void> = [];
+  const ctx = {
+    ...fakeCtx(generator),
+    onInvalidate(listener: () => void) {
+      listeners.push(listener);
+      return () => {
+        const index = listeners.indexOf(listener);
+        if (index >= 0) listeners.splice(index, 1);
+      };
+    },
+  } as TeacssPluginContext;
+  const plugin = pluginInspector();
+  const config = { plugins: [{ name: "teacss:api", api: { getContext: () => ctx } }], logger: { warn() {} } };
+
+  (plugin.configResolved as any)(config);
+  (plugin.configResolved as any)(config);
+  expect(listeners.length).toEqual(1);
+
+  await (plugin.closeBundle as any)();
+  expect(listeners.length).toEqual(0);
+});
+
+it("mounts once per server and removes watcher and context listeners on server close", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const invalidationListeners: Array<() => void> = [];
+  const ctx = {
+    ...fakeCtx(generator),
+    onInvalidate(listener: () => void) {
+      invalidationListeners.push(listener);
+      return () => {
+        const index = invalidationListeners.indexOf(listener);
+        if (index >= 0) invalidationListeners.splice(index, 1);
+      };
+    },
+  } as TeacssPluginContext;
+  const plugin = pluginInspector();
+  (plugin.configResolved as any)({ plugins: [{ name: "teacss:api", api: { getContext: () => ctx } }], logger: { warn() {} } });
+
+  const watcher = new EventEmitter();
+  const httpServer = new EventEmitter();
+  let middlewareMounts = 0;
+  const server = {
+    watcher,
+    httpServer,
+    middlewares: { use: () => middlewareMounts++ },
+    config: { server: { port: 5173 }, logger: { info() {} } },
+  };
+
+  await (plugin.configureServer as any)(server);
+  await (plugin.configureServer as any)(server);
+  expect(watcher.listenerCount("unlink")).toEqual(1);
+  expect(middlewareMounts).toEqual(2);
+
+  httpServer.emit("close");
+  expect(watcher.listenerCount("unlink")).toEqual(0);
+  expect(invalidationListeners.length).toEqual(0);
 });
 
 function fakeCtx(generator: Awaited<ReturnType<typeof createGenerator>>): TeacssPluginContext {

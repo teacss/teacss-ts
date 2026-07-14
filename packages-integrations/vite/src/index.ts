@@ -45,6 +45,8 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let resolvedEntry = "/__tea.css";
   let isDev = false;
   let server: ViteDevServer | undefined;
+  let disposeInvalidation: (() => void) | undefined;
+  let removeServerCloseListener: (() => void) | undefined;
   // Keep previously seen sources too, so deletion and recreation still trigger
   // a config reload while Vite is watching.
   const configSources = new Set<string>();
@@ -84,6 +86,14 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     server.ws.send({ type: "update", updates: [{ type: "css-update", path: mod.url ?? resolvedEntry, acceptedPath: mod.url ?? resolvedEntry, timestamp: Date.now() }] });
   }
 
+  function disposeServerBindings() {
+    removeServerCloseListener?.();
+    removeServerCloseListener = undefined;
+    disposeInvalidation?.();
+    disposeInvalidation = undefined;
+    server = undefined;
+  }
+
   const main: Plugin = {
     name: "teacss",
     enforce: "pre",
@@ -118,9 +128,21 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     configureServer(_server) {
+      disposeServerBindings();
       server = _server;
       // Regenerate the virtual stylesheet when the config reloads.
-      ctx.onInvalidate(invalidateEntry);
+      disposeInvalidation = ctx.onInvalidate(invalidateEntry);
+      if (_server.httpServer) {
+        const close = () => {
+          if (server === _server) disposeServerBindings();
+        };
+        _server.httpServer.once("close", close);
+        removeServerCloseListener = () => _server.httpServer?.off("close", close);
+      }
+    },
+
+    closeBundle() {
+      disposeServerBindings();
     },
 
     transformIndexHtml: {

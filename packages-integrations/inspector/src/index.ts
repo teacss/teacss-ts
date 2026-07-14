@@ -5,7 +5,7 @@ import type { TeacssGenerator, TeacssPluginContext } from "@teacss/core";
 import { SKIP_COMMENT_RE } from "@teacss/core";
 import type {} from "@vitejs/devtools-kit"; // type-only: augments vite's Plugin with `devtools` (erased at runtime)
 import sirv from "sirv";
-import type { Plugin } from "vite";
+import type { Plugin, ViteDevServer } from "vite";
 import { allTokens, generateDTO, type ModuleTokens } from "./analyzer";
 import { API_BASE, CLIENT_BASE, type ConfigSummary, type OverviewInfo, type ProjectInfo } from "./types";
 
@@ -162,6 +162,9 @@ export function pluginInspector(): Plugin {
   };
   const store: InspectorStore = { modules, version: () => version };
   let ctx: TeacssPluginContext | undefined;
+  let disposeInvalidation: (() => void) | undefined;
+  let activeServer: ViteDevServer | undefined;
+  let removeServerCloseListener: (() => void) | undefined;
 
   function rebuildModule(key: string) {
     const parts = moduleParts.get(key);
@@ -184,15 +187,48 @@ export function pluginInspector(): Plugin {
     return true;
   }
 
+  function unlinkModule(file: string) {
+    const key = cleanId(file);
+    const partId = modulePartId(file);
+    if (partId !== key) {
+      latestModuleTransforms.delete(partId);
+      if (deleteModulePart(key, partId)) bump();
+      return;
+    }
+    for (const pendingId of latestModuleTransforms.keys()) {
+      if (cleanId(pendingId) === key) latestModuleTransforms.delete(pendingId);
+    }
+    const changed = moduleParts.delete(key) || modules.delete(key);
+    modules.delete(key);
+    if (changed) bump();
+  }
+
+  function disposeServerBindings() {
+    removeServerCloseListener?.();
+    removeServerCloseListener = undefined;
+    activeServer?.watcher.off("unlink", unlinkModule);
+    activeServer = undefined;
+  }
+
+  function disposePluginBindings() {
+    disposeServerBindings();
+    disposeInvalidation?.();
+    disposeInvalidation = undefined;
+    ctx = undefined;
+  }
+
   return {
     name: "teacss:inspector",
     apply: "serve",
 
     configResolved(config) {
+      disposeInvalidation?.();
+      disposeInvalidation = undefined;
       const api = config.plugins.find((p) => p.name === "teacss:api")?.api as TeacssApi | undefined;
       ctx = api?.getContext?.();
       if (!ctx) config.logger.warn("[teacss:inspector] no teacss() plugin found — the inspector is disabled.");
-      else ctx.onInvalidate(bump); // config/regeneration → invalidate the overview cache
+      // Config/regeneration invalidates the overview cache.
+      else disposeInvalidation = ctx.onInvalidate(bump);
     },
 
     async transform(code, id) {
@@ -228,28 +264,29 @@ export function pluginInspector(): Plugin {
     },
 
     async configureServer(server) {
-      if (!ctx) return;
-      await ctx.ready;
+      const activeContext = ctx;
+      if (!activeContext) return;
+      await activeContext.ready;
+      if (ctx !== activeContext || activeServer === server) return;
+      disposeServerBindings();
+      activeServer = server;
       // Evict deleted/renamed files so they leave the sidebar and overview.
-      server.watcher.on("unlink", (file) => {
-        const key = cleanId(file);
-        const partId = modulePartId(file);
-        if (partId !== key) {
-          latestModuleTransforms.delete(partId);
-          if (deleteModulePart(key, partId)) bump();
-          return;
-        }
-        for (const pendingId of latestModuleTransforms.keys()) {
-          if (cleanId(pendingId) === key) latestModuleTransforms.delete(pendingId);
-        }
-        const changed = moduleParts.delete(key) || modules.delete(key);
-        modules.delete(key);
-        if (changed) bump();
-      });
+      server.watcher.on("unlink", unlinkModule);
+      if (server.httpServer) {
+        const close = () => {
+          if (activeServer === server) disposePluginBindings();
+        };
+        server.httpServer.once("close", close);
+        removeServerCloseListener = () => server.httpServer?.off("close", close);
+      }
       const clientDir = fileURLToPath(new URL("./client", import.meta.url));
       server.middlewares.use(`/${CLIENT_BASE}`, sirv(clientDir, { single: true, dev: true }));
-      server.middlewares.use(`/${API_BASE}`, createInspectorApi(ctx, store));
+      server.middlewares.use(`/${API_BASE}`, createInspectorApi(activeContext, store));
       server.config.logger.info(`\n  \x1b[32m➜\x1b[0m  \x1b[36mTeaCSS Inspector\x1b[0m: \x1b[2mhttp://localhost:${server.config.server.port ?? 5173}/${CLIENT_BASE}/\x1b[0m\n`);
+    },
+
+    closeBundle() {
+      disposePluginBindings();
     },
 
     // Register the inspector as an iframe dock in Vite DevTools (when present) —
