@@ -41,48 +41,74 @@ async function readSourceFile(file: string): Promise<string> {
  * `:css:` compile-class transform is not applied here).
  */
 export function pluginTeacss(configOrPath?: UserConfig<object> | string, defaults: UserConfigDefaults = {}): BunPlugin {
-  const ctx = createContext<UserConfig<object>>(configOrPath, {
-    ...defaults,
-    // Inline `@apply` (+ `@screen` / `theme()` / `icon()`) in `.css` files.
-    transformers: [...(defaults.transformers ?? []), transformerDirectives()],
-  });
-  let setupRoot: string | undefined;
-
   return {
     name: "teacss",
     async setup(build) {
+      const ctx = createContext<UserConfig<object>>(configOrPath, {
+        ...defaults,
+        // Inline `@apply` (+ `@screen` / `theme()` / `icon()`) in `.css` files.
+        transformers: [...(defaults.transformers ?? []), transformerDirectives()],
+      });
       const root = build.config.root ?? process.cwd();
-      if (setupRoot === root) await ctx.reloadConfig();
-      else await ctx.updateRoot(root);
-      setupRoot = root;
+      await ctx.updateRoot(root);
       await ctx.ready;
+      const pendingLoads = new Set<Promise<unknown>>();
+      const transformedModules = new Set<string>();
+      let initialBuild = true;
+
+      async function trackLoad<T>(load: () => Promise<T>): Promise<T> {
+        const pending = load();
+        pendingLoads.add(pending);
+        try {
+          return await pending;
+        } finally {
+          pendingLoads.delete(pending);
+        }
+      }
+
+      build.onStart(async () => {
+        if (initialBuild) {
+          initialBuild = false;
+          return;
+        }
+
+        await Promise.allSettled(pendingLoads);
+        for (const id of transformedModules) await ctx.extract("", id);
+        transformedModules.clear();
+        await ctx.reloadConfig();
+      });
 
       // `virtual:teacss.css` / `teacss.css` → generated utilities.
       build.onResolve({ filter: ENTRY_RE }, () => ({ path: "teacss.css", namespace: NAMESPACE }));
-      build.onLoad({ filter: /.*/, namespace: NAMESPACE }, async () => {
-        const config = await ctx.getConfig();
-        const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
-        const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_IGNORE });
-        const extracted = await Promise.all(
-          files.map(async (file) => {
-            const source = await readSourceFile(file);
-            return ctx.generator.applyExtractors(source, file, new Set<string>());
-          }),
-        );
-        const tokens = new Set<string>();
-        for (const fileTokens of extracted) {
-          for (const token of fileTokens) tokens.add(token);
-        }
-        const { css } = await ctx.generator.generate(tokens, { minify: false });
-        return { contents: css, loader: "css" };
-      });
+      build.onLoad({ filter: /.*/, namespace: NAMESPACE }, () =>
+        trackLoad(async () => {
+          const config = await ctx.getConfig();
+          const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
+          const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_IGNORE });
+          const extracted = await Promise.all(
+            files.map(async (file) => {
+              const source = await readSourceFile(file);
+              return ctx.generator.applyExtractors(source, file, new Set<string>());
+            }),
+          );
+          const tokens = new Set<string>();
+          for (const fileTokens of extracted) {
+            for (const token of fileTokens) tokens.add(token);
+          }
+          const { css } = await ctx.generator.generate(tokens, { minify: false });
+          return { contents: css, loader: "css" as const };
+        }),
+      );
 
       // Every `.css` → inline the authoring directives.
-      build.onLoad({ filter: CSS_RE }, async (args) => {
-        const code = await readFile(args.path, "utf8");
-        const transformed = await applyTransformerPipeline(ctx, code, args.path);
-        return { contents: transformed?.code ?? code, loader: "css" };
-      });
+      build.onLoad({ filter: CSS_RE }, (args) =>
+        trackLoad(async () => {
+          const code = await readFile(args.path, "utf8");
+          transformedModules.add(args.path);
+          const transformed = await applyTransformerPipeline(ctx, code, args.path);
+          return { contents: transformed?.code ?? code, loader: "css" as const };
+        }),
+      );
     },
   };
 }

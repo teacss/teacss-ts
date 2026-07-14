@@ -3,6 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
+import type { OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
 import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
@@ -17,6 +18,49 @@ writeFileSync(join(root, "storybook-static", "stale.tsx"), `<div class="d:grid" 
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 const cssFrom = async (out: Awaited<ReturnType<typeof Bun.build>>) => (await Promise.all(out.outputs.filter((o) => o.path.endsWith(".css")).map((o) => o.text()))).join("\n");
+
+function pluginHarness(root: string) {
+  let start: OnStartCallback | undefined;
+  let virtualLoad: OnLoadCallback | undefined;
+  let cssLoad: OnLoadCallback | undefined;
+  let builder: PluginBuilder;
+  builder = {
+    config: { entrypoints: [], plugins: [], root },
+    onStart(callback: OnStartCallback) {
+      start = callback;
+      return builder;
+    },
+    onResolve() {
+      return builder;
+    },
+    onLoad(constraints: PluginConstraints, callback: OnLoadCallback) {
+      if (constraints.namespace === "teacss") virtualLoad = callback;
+      else cssLoad = callback;
+      return builder;
+    },
+  } as unknown as PluginBuilder;
+
+  async function load(callback: OnLoadCallback | undefined, path: string, namespace: string) {
+    if (!callback) throw new Error(`No onLoad hook registered for ${namespace}:${path}`);
+    const args: OnLoadArgs = { path, namespace, loader: "css", defer: async () => {} };
+    const result = await callback(args);
+    if (!result || !("contents" in result) || typeof result.contents !== "string") throw new Error(`No string contents returned for ${namespace}:${path}`);
+    return result.contents;
+  }
+
+  return {
+    builder,
+    async loadCss(path: string) {
+      return await load(cssLoad, path, "file");
+    },
+    async loadVirtual() {
+      return await load(virtualLoad, "teacss.css", "teacss");
+    },
+    async start() {
+      if (start) await start();
+    },
+  };
+}
 
 describe("@teacss/bun plugin", () => {
   it("generates utilities from scanned content via the virtual stylesheet", async () => {
@@ -100,6 +144,164 @@ describe("@teacss/bun plugin", () => {
       expect(css.includes("#111")).toEqual(false);
     } finally {
       rmSync(configRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("isolates concurrent setups of the same plugin instance", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const rootA = mkdtempSync(join(base, "concurrent-a-"));
+    const rootB = mkdtempSync(join(base, "concurrent-b-"));
+    writeFileSync(join(rootA, "App.tsx"), '<div class="bg-color:brand-500" />\n');
+    writeFileSync(join(rootA, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    writeFileSync(join(rootB, "App.tsx"), '<div class="bg-color:brand-500" />\n');
+    writeFileSync(join(rootB, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+    const plugin = pluginTeacss();
+    const buildA = pluginHarness(rootA);
+    const buildB = pluginHarness(rootB);
+
+    try {
+      await Promise.all([plugin.setup(buildA.builder), plugin.setup(buildB.builder)]);
+      await Promise.all([buildA.start(), buildB.start()]);
+      const [cssA, cssB] = await Promise.all([buildA.loadVirtual(), buildB.loadVirtual()]);
+
+      expect(cssA.includes("#111")).toEqual(true);
+      expect(cssA.includes("#222")).toEqual(false);
+      expect(cssB.includes("#222")).toEqual(true);
+      expect(cssB.includes("#111")).toEqual(false);
+    } finally {
+      rmSync(rootA, { recursive: true, force: true });
+      rmSync(rootB, { recursive: true, force: true });
+    }
+  });
+
+  it("reloads CSS entry config before an incremental rebuild", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const rebuildRoot = mkdtempSync(join(base, "config-rebuild-"));
+    const entry = join(rebuildRoot, "index.css");
+    writeFileSync(join(rebuildRoot, "App.tsx"), '<div class="bg-color:brand-500" />\n');
+    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    const plugin = pluginTeacss();
+    const build = pluginHarness(rebuildRoot);
+
+    try {
+      await plugin.setup(build.builder);
+      await build.start();
+      const first = await build.loadVirtual();
+      expect(first.includes("#111")).toEqual(true);
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      await build.start();
+      const second = await build.loadVirtual();
+
+      expect(second.includes("#222")).toEqual(true);
+      expect(second.includes("#111")).toEqual(false);
+    } finally {
+      rmSync(rebuildRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("releases stateful transformer modules before an incremental rebuild", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const rebuildRoot = mkdtempSync(join(base, "stateful-rebuild-"));
+    const stylesheet = join(rebuildRoot, "state.css");
+    writeFileSync(stylesheet, ".state { color: red; }\n");
+    const activeModules = new Set<string>();
+    const removedModules: string[] = [];
+    const plugin = pluginTeacss({
+      transformers: [
+        {
+          name: "stateful-test",
+          idFilter: (id) => id.endsWith(".css"),
+          transform(_code, id) {
+            activeModules.add(id);
+          },
+          onModuleRemoved(id) {
+            activeModules.delete(id);
+            removedModules.push(id);
+          },
+        },
+      ],
+    });
+    const build = pluginHarness(rebuildRoot);
+
+    try {
+      await plugin.setup(build.builder);
+      await build.start();
+      await build.loadCss(stylesheet);
+      expect(activeModules.has(stylesheet)).toEqual(true);
+
+      await build.start();
+
+      expect(activeModules.has(stylesheet)).toEqual(false);
+      expect(removedModules).toEqual([stylesheet]);
+    } finally {
+      rmSync(rebuildRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("waits for an older async transform before starting the next rebuild", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const rebuildRoot = mkdtempSync(join(base, "async-rebuild-"));
+    const stylesheet = join(rebuildRoot, "state.css");
+    writeFileSync(stylesheet, ".old { color: red; }\n");
+    let markStarted!: () => void;
+    let resume!: () => void;
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const paused = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    let markNewStarted!: () => void;
+    const newStarted = new Promise<void>((resolve) => {
+      markNewStarted = resolve;
+    });
+    let activeCode = "";
+    const plugin = pluginTeacss({
+      transformers: [
+        {
+          name: "async-stateful-test",
+          idFilter: (id) => id.endsWith(".css"),
+          async transform(code) {
+            const next = code.toString();
+            if (next.includes(".old")) {
+              markStarted();
+              await paused;
+            }
+            if (next.includes(".new")) markNewStarted();
+            activeCode = next;
+          },
+          onModuleRemoved() {
+            activeCode = "";
+          },
+        },
+      ],
+    });
+    const build = pluginHarness(rebuildRoot);
+
+    try {
+      await plugin.setup(build.builder);
+      await build.start();
+      const oldLoad = build.loadCss(stylesheet);
+      await started;
+
+      const rebuild = build.start();
+      writeFileSync(stylesheet, ".new { color: blue; }\n");
+      const newLoad = rebuild.then(() => build.loadCss(stylesheet));
+      const rescue = setTimeout(resume, 20);
+      await newStarted;
+      clearTimeout(rescue);
+      resume();
+      await Promise.all([oldLoad, newLoad]);
+
+      expect(activeCode.includes(".new")).toEqual(true);
+      expect(activeCode.includes(".old")).toEqual(false);
+    } finally {
+      rmSync(rebuildRoot, { recursive: true, force: true });
     }
   });
 
