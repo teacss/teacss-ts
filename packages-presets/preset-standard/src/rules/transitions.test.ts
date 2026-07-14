@@ -14,10 +14,14 @@ describe("transition", () => {
   assertRule("transition:shadow", `.transition\\:shadow{${T("box-shadow")}}`);
   assertRule("transition:transform", `.transition\\:transform{${T("transform, translate, scale, rotate")}}`);
   assertRule("transition:none", `.transition\\:none{${T("none")}}`);
-  assertRule("transition:[width]", "");
-  assertRule("transition:[opacity,transform]", "");
-  assertRule("transition:$x", "");
-  assertRule("transition:inherit", "");
+  assertRule("transition:[width]", ".transition\\:\\[width\\]{transition:width;}");
+  assertRule("transition:[opacity,transform]", ".transition\\:\\[opacity\\,transform\\]{transition:opacity,transform;}");
+  assertRule("transition:$x", ".transition\\:\\$x{transition:var(--x);}");
+  assertRule("transition:inherit", ".transition\\:inherit{transition:inherit;}");
+  assertRule("transition:initial", ".transition\\:initial{transition:initial;}");
+  assertRule("transition:revert", ".transition\\:revert{transition:revert;}");
+  assertRule("transition:revert-layer", ".transition\\:revert-layer{transition:revert-layer;}");
+  assertRule("transition:unset", ".transition\\:unset{transition:unset;}");
   assertRule("transition:foo", "");
 
   assertMerge(["transition:full", "transition-property:opacity"], "transition:full transition-property:opacity");

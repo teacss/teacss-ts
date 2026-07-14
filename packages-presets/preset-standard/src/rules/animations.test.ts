@@ -25,6 +25,11 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
   assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
+  assertRule("animation:inherit", ".animation\\:inherit{animation:inherit;}");
+  assertRule("animation:initial", ".animation\\:initial{animation:initial;}");
+  assertRule("animation:revert", ".animation\\:revert{animation:revert;}");
+  assertRule("animation:revert-layer", ".animation\\:revert-layer{animation:revert-layer;}");
+  assertRule("animation:unset", ".animation\\:unset{animation:unset;}");
   assertRule(
     ["animation:spin", "animation-direction:reverse", "animation-fill:both", "animation-play:paused", "animation-composition:add"],
     "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}",

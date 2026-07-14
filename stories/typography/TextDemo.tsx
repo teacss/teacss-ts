@@ -134,7 +134,6 @@ const textTransformSamples = [
   { className: "text-transform:uppercase", children: "uppercase me" },
   { className: "text-transform:lowercase", children: "LOWERCASE ME" },
   { className: "text-transform:capitalize", children: "capitalize each word" },
-  { className: "text-transform:normalcase", children: "Alias for none" },
   { className: "text-transform:full-width", children: "日本語ABC123", lang: "ja", support: { property: "text-transform", value: "full-width" } },
   { className: "text-transform:full-size-kana", children: "ぁぃぅぇぉ", lang: "ja", support: { property: "text-transform", value: "full-size-kana" } },
 ] as const;

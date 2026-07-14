@@ -120,8 +120,8 @@ const animationShorthandRule: Rule<Theme> = [
   /^animation:(.+)$/,
   ([, v], { symbols, theme }: RuleContext<Theme>): CSSValueInput[] | CSSObject | undefined => {
     if (v === "none") return { animation: "none" };
-    // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes).
-    const raw = h.bracket.cssvar(v);
+    // `[…]` / `$var` / CSS-wide keyword → raw shorthand, verbatim (no theme expansion, no @keyframes).
+    const raw = h.bracket.cssvar.global(v);
     if (raw != null) return { animation: raw };
     // bare → theme keyframe name → shorthand + on-demand @keyframes.
     const resolved = resolveAnimation(theme.animation, v);

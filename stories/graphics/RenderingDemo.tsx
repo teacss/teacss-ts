@@ -39,7 +39,7 @@ const viewTransitionDetailClassName = "font-size:[11.5px] line-height:[1.4] text
 const viewTransitionControlClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
 const viewTransitionButtonClassName =
   "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
-const viewTransitionStatusClassName = "m:0 flex:[1_1_170px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const viewTransitionStatusClassName = "m:0 flex-grow:1 flex-shrink:1 flex-basis:[170px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
 // A real 2×2 PNG checker, so interpolation examples exercise raster scaling
 // instead of silently falling back to vector rendering.
@@ -579,7 +579,7 @@ function ViewTransitionNameSample({ className, detail, label }: { className: str
           : "document.startViewTransition() is unavailable or was rejected; the state still changed without transition animation.";
 
   return (
-    <LabeledSample label={label} className="flex:[1_1_300px] min-w:0 max-w:full">
+    <LabeledSample label={label} className="flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:full">
       <div className={viewTransitionSampleStackClassName}>
         <div className={viewTransitionStageClassName}>
           <div

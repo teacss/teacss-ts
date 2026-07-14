@@ -5,7 +5,7 @@ import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections"
 import { BrowserGatedCssNote } from "./SupportNotes";
 
 const anchorSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
-const anchorSampleClassName = "d:grid gap:[6px] flex:[1_1_280px] min-w:0 max-w:full";
+const anchorSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[280px] min-w:0 max-w:full";
 const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
 const anchorSurfaceClassName = `${demoCompactFrameClassName} position:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border d:grid place-items:center`;
 const anchorTargetClassName = "bg-color:#0f766e text-color:#fff p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid place-items:center text-align:center box-sizing:border";

@@ -17,7 +17,7 @@ const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden ove
 const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
 const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
 const scrollBoxClassName = "p:2x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
-const scrollSampleClassName = "d:grid gap:[6px] flex:[1_1_220px] min-w:0";
+const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
 const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border max-w:full h:[80px] overflow-y:auto`;
 const scrollablePlatformSampleClassName = `${scrollbarSampleClassName} w:[220px]`;
@@ -28,7 +28,7 @@ const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor
 const scrollingLinkClassName = "text-color:#0f766e";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex:[0_0_56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
 const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[220px] min-w:0 h:[100px] p:2x`;
@@ -862,7 +862,7 @@ function ViewTimelineScene({ subjectClassName, supportProperty, supportValue }: 
           <span data-view-timeline-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
             ↻
           </span>
-          <strong className="flex:[1_1_150px] min-w:0 overflow-wrap:anywhere">View-timeline subject and animated target</strong>
+          <strong className="flex-grow:1 flex-shrink:1 flex-basis:[150px] min-w:0 overflow-wrap:anywhere">View-timeline subject and animated target</strong>
         </div>
         <div className="min-h:[200px] d:grid align-content:end p-b:3x">
           <span className={timelineHintClassName}>Keep scrolling to drive the subject through its full view range.</span>

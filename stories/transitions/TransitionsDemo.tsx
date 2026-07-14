@@ -22,7 +22,7 @@ const viewDetailClassName = "font-size:[12px] line-height:[1.45] text-color:[col
 const viewControlRowClassName = "d:flex flex-wrap:wrap align-items:center gap:2x max-w:[360px]";
 const viewButtonClassName =
   "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
-const viewStatusClassName = "m:0 flex:[1_1_180px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const viewStatusClassName = "m:0 flex-grow:1 flex-shrink:1 flex-basis:[180px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const miniPageClassName = "d:grid grid-columns:[80px_minmax(0,1fr)] grid-columns:[64px_minmax(0,1fr)]@max-[480px] gap:2x align-items:stretch min-w:0";
 const miniPageRailClassName = "min-h:[62px] radius:1x";
 const miniPageLinesClassName = "d:grid align-content:center gap:[5px] min-w:0";
@@ -30,6 +30,8 @@ const miniPageLineClassName = "d:block h:[8px] radius:full";
 const groupChildClassName = "d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
 
 function transitionGuidance(value: string) {
+  const supported = supportedValueGuidance("transition", value);
+  if (supported) return supported;
   if (value === "full") return "Animates TeaCSS's complete common property set with ease timing and a 150ms duration.";
   return `${transitionPropertyGuidance(value)} This preset also applies ease timing and a 150ms duration.`;
 }
@@ -193,7 +195,7 @@ export function TransitionDemo() {
       intro="transition:full applies TeaCSS's complete common-property transition preset."
       property="transition"
       label="transition:"
-      note="The full preset sets TeaCSS's complete common property list, ease timing, and a 150ms duration; it is not transition:all or the complete CSS transition shorthand."
+      note="Named values are TeaCSS presets: full sets the common-property list, ease timing, and a 150ms duration. Bracket and variable values represent the complete CSS transition shorthand."
       guidance={transitionGuidance}
     >
       <div className={demoRowClassName}>
@@ -202,6 +204,9 @@ export function TransitionDemo() {
         </TransitionSampleButton>
         <TransitionSampleButton activeClassName="bg-color:green-600!" className="transition:full transition-property:colors transition-duration:300 bg-color:teal-700 text-color:white">
           color
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition:[opacity_200ms_ease] text-color:white bg-color:teal-700">
+          shorthand
         </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>

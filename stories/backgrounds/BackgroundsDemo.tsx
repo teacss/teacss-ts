@@ -290,27 +290,23 @@ const backgroundRepeatSamples = [
   { className: "bg-repeat:no-repeat", sampleClassName: "bg-repeat:no-repeat" },
   { className: "bg-repeat:space", sampleClassName: "bg-repeat:space" },
   { className: "bg-repeat:round", sampleClassName: "bg-repeat:round" },
-  { className: "bg-repeat:both", sampleClassName: "bg-repeat:both" },
-  { className: "bg-repeat:x", sampleClassName: "bg-repeat:x" },
-  { className: "bg-repeat:y", sampleClassName: "bg-repeat:y" },
-  { className: "bg-repeat:none", sampleClassName: "bg-repeat:none" },
 ] as const;
 
 const backgroundRepeatExampleGroups = [
   {
     title: "Both axes",
-    note: "repeat is the CSS value for tiling on both axes. both is the TeaCSS alias that emits the same behavior. Tiles the image on both axes.",
-    samples: [backgroundRepeatSamples[0], backgroundRepeatSamples[6]],
+    note: "repeat tiles the image on both axes.",
+    samples: [backgroundRepeatSamples[0]],
   },
   {
     title: "Single axis",
-    note: "repeat-x and x repeat only across the horizontal axis. repeat-y and y repeat only down the vertical axis.",
-    samples: [backgroundRepeatSamples[1], backgroundRepeatSamples[2], backgroundRepeatSamples[7], backgroundRepeatSamples[8]],
+    note: "repeat-x repeats only across the horizontal axis; repeat-y repeats only down the vertical axis.",
+    samples: [backgroundRepeatSamples[1], backgroundRepeatSamples[2]],
   },
   {
     title: "No tiling",
-    note: "no-repeat is the CSS value. none is the TeaCSS alias. Disables image tiling and draws the source once.",
-    samples: [backgroundRepeatSamples[3], backgroundRepeatSamples[9]],
+    note: "no-repeat disables image tiling and draws the source once.",
+    samples: [backgroundRepeatSamples[3]],
   },
   {
     title: "Tile fitting",
@@ -320,11 +316,13 @@ const backgroundRepeatExampleGroups = [
 ] as const satisfies readonly CoreExampleGroup<BackgroundSample>[];
 
 const backgroundRepeatExamplesNote = "Each example shows how the same source image tiles, stops, or fits across the background box.";
-const backgroundRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-repeat.";
+const backgroundRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, global keywords, and compatibility aliases for background-repeat.";
 const backgroundRepeatCssKeywordValues = new Set(["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"]);
-const backgroundRepeatCssKeywordRows = backgroundRepeatGuidanceRows.filter((row) => backgroundRepeatCssKeywordValues.has(row.value));
-const backgroundRepeatSupportedFormRows = backgroundRepeatGuidanceRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
-const backgroundRepeatGlobalKeywordRows = backgroundRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
+const backgroundRepeatCanonicalRows = backgroundRepeatGuidanceRows.filter((row) => row.role !== "alias");
+const backgroundRepeatAliasRows = backgroundRepeatGuidanceRows.filter((row) => row.role === "alias");
+const backgroundRepeatCssKeywordRows = backgroundRepeatCanonicalRows.filter((row) => backgroundRepeatCssKeywordValues.has(row.value));
+const backgroundRepeatSupportedFormRows = backgroundRepeatCanonicalRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundRepeatGlobalKeywordRows = backgroundRepeatCanonicalRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -342,6 +340,16 @@ function BackgroundRepeatTokenReference() {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
       rows: referenceRows(backgroundRepeatGlobalKeywordRows),
+    },
+    {
+      title: "Compatibility aliases",
+      dataValue: "compatibility-aliases",
+      rows: referenceRows(
+        backgroundRepeatAliasRows.map((row) => {
+          const canonical = backgroundRepeatCanonicalRows.find((candidate) => candidate.css === row.css);
+          return { ...row, guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.className}.` };
+        }),
+      ),
     },
   ];
 

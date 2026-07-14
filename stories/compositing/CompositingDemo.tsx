@@ -131,7 +131,7 @@ function BackgroundBlendSample({ mode }: { mode: BlendMode }) {
 
 function IsolationSample({ className, label }: { className: "isolation:auto" | "isolation:isolate"; label: string }) {
   return (
-    <LabeledSample label={className} className="flex:[1_1_240px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[240px] min-w:0 max-w:full">
       <div data-isolation-scene="" className={isolationSceneClassName}>
         <div data-isolation-backdrop="" className={isolationBackdropClassName} aria-hidden="true" />
         <div data-compositing-subject={className} className={`${className} ${isolationGroupClassName}`}>

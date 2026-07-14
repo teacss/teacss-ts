@@ -14,9 +14,9 @@ const flexboxTable = tables.flexbox as GeneratedVocabTable;
 const guttersTable = tables.gutters as GeneratedVocabTable;
 const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0 max-w:full";
 const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
-const flexDirectionSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0 max-w:full";
-const flexWideSampleClassName = "d:grid gap:[6px] flex:[1_1_300px] min-w:0 max-w:full";
-const flexExtraWideSampleClassName = "d:grid gap:[6px] flex:[1_1_320px] min-w:0 max-w:full";
+const flexDirectionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:full";
+const flexWideSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:full";
+const flexExtraWideSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[320px] min-w:0 max-w:full";
 const flexBasisReadableTokenClassName = "flex-shrink:0 min-w:[124px] white-space:nowrap";
 const flexboxFrameClassName = `${frameClassName} box-sizing:border-box min-w:0 max-w:full`;
 const flexDemoFrameClassName = `d:flex gap:2x ${flexboxFrameClassName} overflow:hidden`;
@@ -29,7 +29,7 @@ const gapXSourceHint =
   "gap-column:0 gap-column:normal gap-column:1x gap-column:2x gap-column:3x gap-column:4x gap-column:5x gap-column:6x gap-column:7x gap-column:8x gap-column:9x gap-column:2 gap-column:[10px] gap-column:$x gap-column:inherit gap-column:initial gap-column:revert gap-column:revert-layer gap-column:unset";
 const gapYSourceHint = "gap-row:0 gap-row:normal gap-row:1x gap-row:2x gap-row:3x gap-row:4x gap-row:5x gap-row:6x gap-row:7x gap-row:8x gap-row:9x gap-row:2 gap-row:[10px] gap-row:$x gap-row:inherit gap-row:initial gap-row:revert gap-row:revert-layer gap-row:unset";
 const flexboxSourceHint = [
-  "d:flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:contain flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
+  "d:flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:contain flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
   gapXSourceHint,
   gapYSourceHint,
@@ -104,18 +104,16 @@ function gapGuidance(value: string, className: string) {
 }
 
 function flexboxGuidance(property: string, value: string, className: string) {
-  const cascade = cascadeGuidance(property, value);
-  if (cascade) return cascade;
-  if (property === "flex-direction") return flexDirectionGuidance(value);
-  if (property === "flex-wrap") return flexWrapGuidance(value);
   if (property === "flex") {
     if (value === "none") return "Prevents the item from growing or shrinking; it keeps its content size.";
     if (value === "initial") return "Uses 0 1 auto: size to content, allow shrink, do not grow.";
     if (value === "auto") return "Uses 1 1 auto: size to content, then grow to share available space.";
-    if (/^\d+$/.test(value)) return `Uses numeric flex shorthand ${value}; flex:1 is the generated equal-share form.`;
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact CSS flex shorthand value.";
-    if (value.startsWith("$")) return "Reads the flex shorthand from a value-side CSS variable.";
+    if (/^\d+$/.test(value)) return `Uses ${value} 1 0%: grow factor ${value}, shrink factor 1, and a zero basis.`;
   }
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+  if (property === "flex-direction") return flexDirectionGuidance(value);
+  if (property === "flex-wrap") return flexWrapGuidance(value);
   if (property === "flex-basis") return flexBasisGuidance(value);
   if (property === "flex-grow") {
     if (value === "0") return "Leaves positive main-axis free space available to other items or the container.";
@@ -171,7 +169,7 @@ function FlexboxTokenReference({ anchorPrefix, cssKeywordValues = [], rows, them
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
   const generatedSupportedRows = rows.filter((row) => !themeTokenRows.includes(row) && !cssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
   const supportedRows = generatedSupportedRows;
-  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value) && !cssKeywordRows.includes(row));
   const groups: RuleReferenceGroup[] = [];
 
   if (themeTokenRows.length) {
@@ -522,7 +520,7 @@ export function FlexDemo() {
     <FlexboxCanvas
       title="flex"
       intro="The flex shorthand sets grow / shrink / basis at once."
-      examplesNote="Core flex examples: CSS keywords, numeric shorthands, arbitrary values, and value-side variables."
+      examplesNote="Core flex examples: CSS keywords and normalized numeric shorthands."
       reference={<FlexboxTokenReference anchorPrefix="flexbox-flex" cssKeywordValues={["none", "initial", "auto"]} rows={rows} />}
       referenceNote="CSS keywords, TeaCSS-supported shorthand forms, and global keywords for flex."
     >
@@ -548,15 +546,11 @@ export function FlexDemo() {
           },
           {
             title: "Supported forms",
-            note: "Numeric values, bracket syntax, and CSS variables cover authored flex shorthand values.",
+            note: "Numeric values normalize to <grow> 1 0%. Use flex-grow, flex-shrink, and flex-basis for custom component combinations.",
             samples: [
               <div key="numeric" className={flexDemoFrameClassName} data-flex-sample="flex:1 / flex:2">
                 <DemoBox className="flex:1">flex:1</DemoBox>
                 <DemoBox className="flex:2">flex:2</DemoBox>
-              </div>,
-              <div key="dynamic" className={flexDemoFrameClassName} data-flex-sample="flex:[2_2_0%] / flex:$x" style={{ "--x": "0 0 9rem" } as CSSProperties}>
-                <DemoBox className="flex:[2_2_0%]">flex:[2_2_0%]</DemoBox>
-                <DemoBox className="flex:$x">flex:$x</DemoBox>
               </div>,
             ],
           },

@@ -13,19 +13,27 @@ describe("W3C display coverage", () => {
 
 describe("W3C coverage counter invariants", () => {
   it("derives every group and top-level summary from row statuses", () => {
-    const totals = { supported: 0, planned: 0, unsupported: 0, pending: 0, total: 0 };
+    const totals = { supported: 0, planned: 0, unsupported: 0, pending: 0, direct: 0, alias: 0, recipe: 0, compatibility: 0, total: 0 };
 
     for (const group of w3cPropertyCoverageGroups) {
       const supported = group.rows.filter((row) => row.teacss === "supported").length;
       const planned = group.rows.filter((row) => row.teacss === "planned").length;
       const unsupported = group.rows.filter((row) => row.teacss === "unsupported").length;
       const pending = group.rows.filter((row) => row.teacss === "pending").length;
+      const direct = group.rows.filter((row) => row.relation === "direct").length;
+      const alias = group.rows.filter((row) => row.relation === "alias").length;
+      const recipe = group.rows.filter((row) => row.relation === "recipe").length;
+      const compatibility = group.rows.filter((row) => row.relation === "compatibility").length;
 
-      expect({ supported: group.supported, planned: group.planned, unsupported: group.unsupported, pending: group.pending, total: group.total }).toEqual({
+      expect({ supported: group.supported, planned: group.planned, unsupported: group.unsupported, pending: group.pending, direct: group.direct, alias: group.alias, recipe: group.recipe, compatibility: group.compatibility, total: group.total }).toEqual({
         supported,
         planned,
         unsupported,
         pending,
+        direct,
+        alias,
+        recipe,
+        compatibility,
         total: group.rows.length,
       });
 
@@ -33,6 +41,10 @@ describe("W3C coverage counter invariants", () => {
       totals.planned += planned;
       totals.unsupported += unsupported;
       totals.pending += pending;
+      totals.direct += direct;
+      totals.alias += alias;
+      totals.recipe += recipe;
+      totals.compatibility += compatibility;
       totals.total += group.rows.length;
     }
 
@@ -129,17 +141,34 @@ describe("W3C timeline shorthand coverage", () => {
 });
 
 describe("W3C transition shorthand coverage", () => {
-  it("does not count the TeaCSS transition preset as the complete CSS shorthand", () => {
+  it("counts the complete bracket, variable, and global escape as direct shorthand support", () => {
     const transitions = w3cPropertyCoverageGroups.find((group) => group.module === "css-transitions-1");
     const transition = transitions?.rows.find((row) => row.property === "transition");
 
-    expect(transition?.teacss).toEqual("unsupported");
-    expect(transition?.syntax).toEqual([]);
-    expect(transition?.note.includes("named preset family")).toEqual(true);
-    expect(transition?.note.includes("`transition:full`")).toEqual(true);
-    expect(transition?.note.includes("`transition-property`, `transition-timing-function`, and `transition-duration`")).toEqual(true);
-    expect(transitions?.supported).toEqual(4);
-    expect(transitions?.unsupported).toEqual(1);
+    expect(transition?.teacss).toEqual("supported");
+    expect(transition?.relation).toEqual("direct");
+    expect(transition?.syntax).toEqual(["transition:"]);
+    expect(transition?.note.includes("complete CSS shorthand")).toEqual(true);
+    expect(transitions?.supported).toEqual(5);
+    expect(transitions?.unsupported).toEqual(0);
+  });
+});
+
+describe("W3C TeaCSS support relation and maturity", () => {
+  const row = (module: string, property: string) => w3cPropertyCoverageGroups.find((group) => group.module === module)?.rows.find((candidate) => candidate.property === property);
+
+  it("distinguishes direct properties from recipes and compatibility output", () => {
+    expect(row("css-masking-1", "clip")?.relation).toEqual("recipe");
+    expect(row("css-overflow-4", "line-clamp")?.relation).toEqual("recipe");
+    expect(row("css-overflow-4", "line-clamp")?.maturity).toEqual("browser-gated");
+    expect(row("css-overflow-4", "-webkit-line-clamp")?.relation).toEqual("compatibility");
+    expect(row("css-display-3", "display")?.relation).toEqual("direct");
+  });
+
+  it("marks reviewed draft-only surfaces as experimental or browser-gated", () => {
+    expect(row("css-line-grid-1", "line-grid")?.maturity).toEqual("experimental");
+    expect(row("css-text-4", "text-group-align")?.maturity).toEqual("experimental");
+    expect(row("css-images-3", "image-orientation")?.maturity).toEqual("browser-gated");
   });
 });
 
@@ -157,9 +186,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(580);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(581);
     expect(w3cPropertyCoverageSummary.planned).toEqual(6);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(137);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(136);
   });
 });
 
@@ -309,12 +338,16 @@ describe("W3C coverage statistics", () => {
     expect(speech?.supported).toEqual(15);
     expect(speech?.unsupported).toEqual(4);
     expect(w3cPropertyCoverageSummary).toEqual({
+      alias: 0,
+      compatibility: 1,
+      direct: 578,
       groups: 84,
       pending: 0,
       planned: 6,
-      supported: 580,
+      recipe: 2,
+      supported: 581,
       total: 723,
-      unsupported: 137,
+      unsupported: 136,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

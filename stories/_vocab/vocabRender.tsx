@@ -4,6 +4,7 @@ import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import tables from "./tables.generated.json";
 import type { VocabRow } from "./VocabTable";
 
@@ -28,6 +29,7 @@ const lengthValuePattern =
 const lengthPropertyPattern =
   /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
 const cssKeywordValues = new Set(["auto", "normal", "none", "full", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
+const otherColorReferenceGroups = new Set(["css-color-keywords", "supported-forms", "global-keywords", "compatibility-aliases"]);
 
 type ReferenceProfile = "color" | "length" | "semantic";
 
@@ -111,7 +113,7 @@ function isThemeTokenRow(row: VocabRow) {
 }
 
 export function directReferenceRows(rows: readonly VocabRow[]) {
-  return rows.filter((row) => !isGlobalKeywordRow(row) && !isVariableOrArbitraryRow(row) && !isThemeTokenRow(row));
+  return rows.filter((row) => row.role !== "alias" && !isGlobalKeywordRow(row) && !isVariableOrArbitraryRow(row) && !isThemeTokenRow(row));
 }
 
 function isSupportedFormRow(row: VocabRow) {
@@ -289,10 +291,11 @@ function formattedList(items: readonly string[]) {
 function referenceSummaryNoteFor(profile: ReferenceProfile, groups: readonly RuleReferenceGroup[]): ReactNode {
   if (profile === "color") {
     const labels: string[] = [];
-    if (groups.some((group) => !["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""))) labels.push("theme palette tokens");
+    if (groups.some((group) => !otherColorReferenceGroups.has(group.dataValue ?? ""))) labels.push("theme palette tokens");
     if (groups.some((group) => group.dataValue === "css-color-keywords")) labels.push("CSS color keywords");
     if (groups.some((group) => group.dataValue === "supported-forms")) labels.push("supported forms");
     if (groups.some((group) => group.dataValue === "global-keywords")) labels.push("global keywords");
+    if (groups.some((group) => group.dataValue === "compatibility-aliases")) labels.push("compatibility aliases");
     return `Complete list of ${formattedList(labels)}. Open when you need the generated surface.`;
   }
   if (profile === "length") {
@@ -579,8 +582,8 @@ function anchorPrefixFor(category: string, property: string) {
 function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPrefix: string; groups: readonly RuleReferenceGroup[]; profile: ReferenceProfile }) {
   if (profile !== "color") return <TokenReferenceGroups groups={groups} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />;
 
-  const themeGroups = groups.filter((group) => !["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""));
-  const otherGroups = groups.filter((group) => ["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""));
+  const themeGroups = groups.filter((group) => !otherColorReferenceGroups.has(group.dataValue ?? ""));
+  const otherGroups = groups.filter((group) => otherColorReferenceGroups.has(group.dataValue ?? ""));
 
   return (
     <>
@@ -590,21 +593,67 @@ function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPre
   );
 }
 
+const tierTone: Record<VocabPageMetadata["tier"], { border: string; background: string; color: string }> = {
+  stable: { border: "color-mix(in oklab, #0f766e 34%, transparent)", background: "color-mix(in oklab, #0f766e 7%, transparent)", color: "#0f766e" },
+  advanced: { border: "color-mix(in oklab, #2563eb 34%, transparent)", background: "color-mix(in oklab, #2563eb 7%, transparent)", color: "#2563eb" },
+  experimental: { border: "color-mix(in oklab, #b45309 38%, transparent)", background: "color-mix(in oklab, #b45309 8%, transparent)", color: "#b45309" },
+};
+
+function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {
+  const tone = tierTone[metadata.tier];
+  const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "Confirm browser support before production use.";
+  return (
+    <aside
+      data-vocab-page={property}
+      data-vocab-tier={metadata.tier}
+      data-vocab-kind={metadata.kind}
+      style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 10px", marginBlockEnd: 12, padding: "8px 10px", border: `1px solid ${tone.border}`, background: tone.background, color: "var(--color-foreground)", fontSize: 12, lineHeight: 1.45 }}
+    >
+      <strong style={{ color: tone.color, textTransform: "uppercase", letterSpacing: "0.055em", fontSize: 10.5 }}>{metadata.tier}</strong>
+      <code>{metadata.kind}</code>
+      <span>{tierGuidance}</span>
+      {metadata.browserGate ? <span>{metadata.browserGate}</span> : null}
+      {metadata.aliases.length ? <span>{metadata.aliases.length} compatibility aliases are listed separately in Token reference.</span> : null}
+    </aside>
+  );
+}
+
+function compatibilityAliasGroup(aliasRows: readonly VocabRow[], canonicalRows: readonly VocabRow[]): RuleReferenceGroup | null {
+  if (aliasRows.length === 0) return null;
+  return {
+    title: "Compatibility aliases",
+    dataValue: "compatibility-aliases",
+    rows: aliasRows.map((row) => {
+      const canonical = canonicalRows.find((candidate) => candidate.css === row.css);
+      return {
+        ...referenceRow(row),
+        guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.class}.`,
+      };
+    }),
+  };
+}
+
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
-  const referenceProfile = referenceProfileFor(property, rows);
-  const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, rows);
-  const referenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(rows) : referenceGroupsFor(referenceProfile, rows);
+  const canonicalRows = rows.filter((row) => row.role !== "alias");
+  const aliasRows = rows.filter((row) => row.role === "alias");
+  const pageMetadata = metadataFor(category, property);
+  const referenceProfile = referenceProfileFor(property, canonicalRows);
+  const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, canonicalRows);
+  const primaryReferenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
+  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
+  const referenceGroups = aliases == null ? primaryReferenceGroups : [...primaryReferenceGroups, aliases];
   const anchorPrefix = anchorPrefixFor(category, property);
   const tokenReference = rows.length > 0 ? groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} /> : null;
 
   return () => (
     <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>
+      <VocabPageStatus property={property} metadata={pageMetadata} />
       {Demo ? (
         <Demo />
       ) : (
-        <DemoCanvas title={property} intro={learningIntroForProperty(category, property, rows)}>
-          <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={rows} />
+        <DemoCanvas title={property} intro={learningIntroForProperty(category, property, canonicalRows)}>
+          <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={canonicalRows} />
         </DemoCanvas>
       )}
     </RuleReferenceProvider>

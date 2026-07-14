@@ -67,6 +67,15 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 
+`flex:<non-negative-number>` is a normalized numeric shorthand: for example,
+`flex:2` emits `flex:2 1 0%`. Custom grow / shrink / basis combinations stay
+explicit through `flex-grow:`, `flex-shrink:`, and `flex-basis:`; `flex:[…]` and
+`flex:$value` are intentionally not utilities.
+
+Named `transition:` values such as `transition:colors` remain TeaCSS presets.
+Use `transition:[opacity_200ms_ease]` or `transition:$value` when the value is a
+complete CSS `transition` shorthand; CSS-wide keywords are accepted there too.
+
 `animation:<theme-name>` emits the complete named animation and its matching
 top-level `@keyframes`. `animation-name:<name>` only emits the
 `animation-name` declaration and references keyframes that are already defined;

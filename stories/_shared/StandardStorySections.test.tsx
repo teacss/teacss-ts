@@ -48,17 +48,18 @@ describe("StandardGeneratedTokenReference", () => {
     const rows = [
       standardGeneratedReferenceRow("box-sizing:border", "box-sizing:border-box;", "Uses border-box sizing."),
       standardGeneratedReferenceRow("box-sizing:content", "box-sizing:content-box;", "Uses content-box sizing."),
-      standardGeneratedReferenceRow("box-sizing:border-box", "box-sizing:border-box;", "Uses the full border-box keyword."),
-      standardGeneratedReferenceRow("box-sizing:content-box", "box-sizing:content-box;", "Uses the full content-box keyword."),
-      standardGeneratedReferenceRow("border-box", "box-sizing:border-box;", "Bare alias for border-box."),
-      standardGeneratedReferenceRow("content-box", "box-sizing:content-box;", "Bare alias for content-box."),
+      { ...standardGeneratedReferenceRow("box-sizing:border-box", "box-sizing:border-box;", "Uses the full border-box keyword."), role: "alias" as const },
+      { ...standardGeneratedReferenceRow("box-sizing:content-box", "box-sizing:content-box;", "Uses the full content-box keyword."), role: "alias" as const },
+      { ...standardGeneratedReferenceRow("border-box", "box-sizing:border-box;", "Bare alias for border-box."), role: "alias" as const },
+      { ...standardGeneratedReferenceRow("content-box", "box-sizing:content-box;", "Bare alias for content-box."), role: "alias" as const },
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="box-sizing-test" property="box-sizing" rows={rows} />);
 
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="box-sizing"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="box-sizing-aliases"')).toEqual(true);
+    expect(html.includes('data-reference-group="compatibility-aliases"')).toEqual(true);
+    expect(html.includes("Prefer box-sizing:border.")).toEqual(true);
     expect(tokenListCount(html)).toEqual(2);
   });
 

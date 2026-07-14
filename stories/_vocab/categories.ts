@@ -21,6 +21,14 @@ export type VocabGroup = {
   values: readonly string[];
   /** When true, the token is the bare value itself (e.g. `border-box`), no prefix/colon. */
   bare?: boolean;
+  /** Choice hierarchy shown in Storybook. Stable is the default. */
+  tier?: "stable" | "advanced" | "experimental";
+  /** How the utility relates to the CSS it emits. Direct is the default. */
+  kind?: "direct" | "shorthand" | "recipe" | "composer";
+  /** Duplicate public spellings retained for compatibility, expressed as complete class tokens. */
+  aliases?: readonly string[];
+  /** Concise browser-support warning shown for gated pages. */
+  browserGate?: string;
 };
 
 // Full palette: every family × every step (`red-500`, `blue-800`, …).
@@ -116,8 +124,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: ["static", "fixed", "absolute", "relative", "sticky"] },
-    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
-    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
+    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues, aliases: ["box-sizing:border-box", "box-sizing:content-box"] },
+    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"], aliases: ["border-box", "content-box"] },
     { property: "float", prefixes: ["float"], values: c.floatValues },
     { property: "clear", prefixes: ["clear"], values: c.clearValues },
     { property: "z-index", prefixes: ["z-index"], values: [...c.zIndexValues, "5", "-5", "[5]", "$layer", ...c.globalKeywords] },
@@ -131,7 +139,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   flexbox: [
-    { property: "flex", prefixes: ["flex"], values: [...c.flexValues, "2", "[2_2_0%]", "$flex", ...c.globalKeywords] },
+    { property: "flex", prefixes: ["flex"], values: [...c.flexValues, "2", ...c.globalKeywords], kind: "shorthand" },
     { property: "flex-direction", prefixes: ["flex-direction"], values: c.flexDirectionValues },
     { property: "flex-wrap", prefixes: ["flex-wrap"], values: c.flexWrapValues },
     { property: "flex-basis", prefixes: ["flex-basis"], values: flexBasisReferenceValues },
@@ -289,7 +297,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-image", prefixes: ["bg-image"], values: [...c.backgroundImageValues, "[url(image.svg)]", "$image", ...c.globalKeywords] },
     { property: "background-position", prefixes: ["bg-position"], values: [...c.backgroundPositionValues, ...c.placementKeywords, "50%", "10px", "[25%_75%]", "$position"] },
     { property: "background-size", prefixes: ["bg-size"], values: [...c.backgroundSizeValues, "50%", "100px", "[120px_60px]", "$size", ...c.globalKeywords] },
-    { property: "background-repeat", prefixes: ["bg-repeat"], values: [...c.backgroundRepeatValues, "[repeat_space]", "$repeat", ...c.globalKeywords] },
+    { property: "background-repeat", prefixes: ["bg-repeat"], values: [...c.backgroundRepeatValues, "[repeat_space]", "$repeat", ...c.globalKeywords], aliases: ["bg-repeat:both", "bg-repeat:x", "bg-repeat:y", "bg-repeat:none"] },
     { property: "background-attachment", prefixes: ["bg-attachment"], values: [...c.backgroundAttachmentValues, "[local]", "$attachment", ...c.globalKeywords] },
     { property: "background-origin", prefixes: ["bg-origin"], values: [...c.backgroundOriginValues, "[content-box]", "$origin", ...c.globalKeywords] },
     { property: "background-clip", prefixes: ["bg-clip"], values: [...c.backgroundClipValues, "[content-box]", "$clip", ...c.globalKeywords] },
@@ -309,7 +317,13 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   borders: [
-    { property: "border", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"] },
+    { property: "border", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"], kind: "shorthand" },
+    {
+      property: "border",
+      prefixes: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"],
+      values: ["[1px_solid_red]", "$border", ...c.globalKeywords],
+      kind: "shorthand",
+    },
     {
       property: "border-width",
       prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width", "border-a-width", "border-c-width", "border-s-width", "border-e-width", "border-u-width", "border-n-width"],
@@ -332,7 +346,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   outlines: [
-    { property: "outline", bare: true, prefixes: [], values: ["outline"] },
+    { property: "outline", bare: true, prefixes: [], values: ["outline"], kind: "shorthand" },
+    { property: "outline", prefixes: ["outline"], values: ["[2px_solid_red]", "$outline", ...c.globalKeywords], kind: "shorthand" },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },
     { property: "outline-color", prefixes: ["outline-color"], values: colorValues },
@@ -409,7 +424,7 @@ export const categories: Record<string, VocabGroup[]> = {
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
     { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"] },
-    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
+    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "recipe", browserGate: "Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand." },
   ],
 
   scrolling: [
@@ -467,10 +482,10 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   typography: [
-    { property: "text-align", prefixes: ["text-align"], values: [...c.textAlignValues, "[center]", "$align", ...c.globalKeywords] },
-    { property: "text-align-last", prefixes: ["text-align-last"], values: [...c.textAlignLastValues, "[center]", "$alignLast"] },
-    { property: "text-align-all", prefixes: ["text-align-all"], values: [...c.textAlignAllValues, "[center]", "$alignAll"] },
-    { property: "text-group-align", prefixes: ["text-group-align"], values: [...c.textGroupAlignValues, "[end]", "$groupAlign"] },
+    { property: "text-align", prefixes: ["text-align"], values: [...c.textAlignValues, "[center]", "$align", ...c.globalKeywords], kind: "shorthand" },
+    { property: "text-align-last", prefixes: ["text-align-last"], values: [...c.textAlignLastValues, "[center]", "$alignLast"], tier: "advanced" },
+    { property: "text-align-all", prefixes: ["text-align-all"], values: [...c.textAlignAllValues, "[center]", "$alignAll"], tier: "advanced" },
+    { property: "text-group-align", prefixes: ["text-group-align"], values: [...c.textGroupAlignValues, "[end]", "$groupAlign"], tier: "experimental", browserGate: "CSS Text Level 4 draft feature with limited browser support." },
     { property: "text-justify", prefixes: ["text-justify"], values: [...c.textJustifyValues, "[auto]", "$justify"] },
     { property: "text-indent", prefixes: ["text-indent"], values: c.textIndentValues },
     { property: "line-height", prefixes: ["line-height"], values: c.lineHeightValues },
@@ -479,20 +494,20 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "initial-letter-wrap", prefixes: ["initial-letter-wrap"], values: [...c.initialLetterWrapValues, "-40%", "[0.1em]", "$initialLetterWrap"] },
     { property: "text-box-trim", prefixes: ["text-box-trim"], values: [...c.textBoxTrimValues, "[trim-start]", "$textBoxTrim"] },
     { property: "text-box-edge", prefixes: ["text-box-edge"], values: [...c.textBoxEdgeValues, "[cap_alphabetic]", "$textBoxEdge"] },
-    { property: "text-wrap", prefixes: ["text-wrap"], values: [...c.textWrapValues, "[balance]", "$wrap", ...c.globalKeywords] },
-    { property: "text-wrap-mode", prefixes: ["text-wrap-mode"], values: [...c.textWrapModeValues, "[nowrap]", "$wrapMode"] },
-    { property: "text-wrap-style", prefixes: ["text-wrap-style"], values: [...c.textWrapStyleValues, "[pretty]", "$wrapStyle"] },
-    { property: "white-space", prefixes: ["white-space"], values: [...c.whiteSpaceValues, "[pre]", "$whiteSpace", ...c.globalKeywords] },
-    { property: "white-space-collapse", prefixes: ["white-space-collapse"], values: [...c.whiteSpaceCollapseValues, "[preserve]", "$whiteSpaceCollapse"] },
-    { property: "white-space-trim", prefixes: ["white-space-trim"], values: [...c.whiteSpaceTrimValues, "[discard-before_discard-after]", "$whiteSpaceTrim"] },
+    { property: "text-wrap", prefixes: ["text-wrap"], values: [...c.textWrapValues, "[balance]", "$wrap", ...c.globalKeywords], kind: "shorthand" },
+    { property: "text-wrap-mode", prefixes: ["text-wrap-mode"], values: [...c.textWrapModeValues, "[nowrap]", "$wrapMode"], tier: "advanced" },
+    { property: "text-wrap-style", prefixes: ["text-wrap-style"], values: [...c.textWrapStyleValues, "[pretty]", "$wrapStyle"], tier: "advanced" },
+    { property: "white-space", prefixes: ["white-space"], values: [...c.whiteSpaceValues, "[pre]", "$whiteSpace", ...c.globalKeywords], kind: "shorthand" },
+    { property: "white-space-collapse", prefixes: ["white-space-collapse"], values: [...c.whiteSpaceCollapseValues, "[preserve]", "$whiteSpaceCollapse"], tier: "advanced" },
+    { property: "white-space-trim", prefixes: ["white-space-trim"], values: [...c.whiteSpaceTrimValues, "[discard-before_discard-after]", "$whiteSpaceTrim"], tier: "advanced" },
     { property: "wrap-before", prefixes: ["wrap-before"], values: [...c.wrapBeforeAfterValues, "[avoid-flex]", "$wrapBefore"] },
     { property: "wrap-after", prefixes: ["wrap-after"], values: [...c.wrapBeforeAfterValues, "[avoid-flex]", "$wrapAfter"] },
     { property: "wrap-inside", prefixes: ["wrap-inside"], values: [...c.wrapInsideValues, "[avoid]", "$wrapInside"] },
     { property: "line-break", prefixes: ["line-break"], values: [...c.lineBreakValues, "[strict]", "$lineBreak"] },
-    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: [...c.overflowWrapValues, "[anywhere]", "$overflowWrap", ...c.globalKeywords] },
-    { property: "word-break", prefixes: ["word-break"], values: [...c.wordBreakValues, "[break-all]", "$wordBreak", ...c.globalKeywords] },
+    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: [...c.overflowWrapValues, "[anywhere]", "$overflowWrap", ...c.globalKeywords], aliases: ["overflow-wrap:break"] },
+    { property: "word-break", prefixes: ["word-break"], values: [...c.wordBreakValues, "[break-all]", "$wordBreak", ...c.globalKeywords], aliases: ["word-break:all", "word-break:keep"] },
     { property: "text-color", prefixes: ["text-color"], values: colorValues },
-    { property: "text-transform", prefixes: ["text-transform"], values: [...c.textTransformValues, "[uppercase_full-width]", "$transform", ...c.globalKeywords] },
+    { property: "text-transform", prefixes: ["text-transform"], values: [...c.textTransformValues, "[uppercase_full-width]", "$transform", ...c.globalKeywords], aliases: ["text-transform:normalcase"] },
     { property: "text-autospace", prefixes: ["text-autospace"], values: [...c.textAutospaceValues, "[ideograph-alpha_ideograph-numeric_replace]", "$autospace"] },
     { property: "text-spacing", prefixes: ["text-spacing"], values: [...c.textSpacingValues, "[trim-both_ideograph-alpha]", "$spacing"] },
     { property: "text-spacing-trim", prefixes: ["text-spacing-trim"], values: [...c.textSpacingTrimValues, "[trim-start]", "$spacingTrim"] },
@@ -507,12 +522,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "hyphenate-limit-lines", prefixes: ["hyphenate-limit-lines"], values: ["no-limit", "0", "1", "2", "$lines", ...c.globalKeywords] },
     { property: "hyphenate-limit-last", prefixes: ["hyphenate-limit-last"], values: [...c.hyphenateLimitLastValues, "[spread]", "$last"] },
     { property: "vertical-align", prefixes: ["vertical-align"], values: [...c.verticalAlignValues, "10px", "-0.2em", "50%", "[middle]", "$verticalAlign", ...c.globalKeywords] },
-    { property: "line-grid", prefixes: ["line-grid"], values: [...c.lineGridValues, "[create]", "$grid"] },
-    { property: "line-snap", prefixes: ["line-snap"], values: [...c.lineSnapValues, "[baseline]", "$snap"] },
+    { property: "line-grid", prefixes: ["line-grid"], values: [...c.lineGridValues, "[create]", "$grid"], tier: "experimental", browserGate: "CSS Rhythmic Sizing draft feature with limited browser support." },
+    { property: "line-snap", prefixes: ["line-snap"], values: [...c.lineSnapValues, "[baseline]", "$snap"], tier: "experimental", browserGate: "CSS Rhythmic Sizing draft feature with limited browser support." },
     { property: "line-fit-edge", prefixes: ["line-fit-edge"], values: [...c.lineFitEdgeValues, "[cap_alphabetic]", "$lineFitEdge"] },
     { property: "line-padding", prefixes: ["line-padding"], values: ["0", "2", "0.5em", "[0.5em]", "$linePadding", ...c.globalKeywords] },
     { property: "line-height-step", prefixes: ["line-height-step"], values: ["0", "6", "24px", "[calc(1lh+4px)]", "$step", ...c.globalKeywords] },
-    { property: "box-snap", prefixes: ["box-snap"], values: [...c.boxSnapValues, "[first-baseline]", "$snap"] },
+    { property: "box-snap", prefixes: ["box-snap"], values: [...c.boxSnapValues, "[first-baseline]", "$snap"], tier: "experimental", browserGate: "CSS Rhythmic Sizing draft feature with limited browser support." },
     { property: "baseline-source", prefixes: ["baseline-source"], values: [...c.baselineSourceValues, "[first]", "$baselineSource"] },
     { property: "baseline-shift", prefixes: ["baseline-shift"], values: [...c.baselineShiftValues, "10px", "-0.2em", "50%", "[10px]", "$baselineShift"] },
     { property: "dominant-baseline", prefixes: ["dominant-baseline"], values: [...c.dominantBaselineValues, "[central]", "$dominantBaseline"] },
@@ -546,12 +561,19 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-decoration-skip-spaces", prefixes: ["decoration-skip-spaces"], values: [...c.textDecorationSkipSpacesValues, "[start_end]", "$skip"] },
     { property: "text-underline-offset", prefixes: ["underline-offset"], values: [...c.underlineOffsetValues, "2", "4", "50%", "[3px]", "$offset", ...c.globalKeywords] },
     { property: "text-underline-position", prefixes: ["underline-position"], values: [...c.textUnderlinePositionValues, "[under_left]", "$position"] },
-    { property: "text-emphasis", prefixes: ["text-emphasis"], values: [...c.textEmphasisStyleValues, "[filled_red]", "$value"] },
+    { property: "text-emphasis", prefixes: ["text-emphasis"], values: [...c.textEmphasisStyleValues, "[filled_red]", "$value"], kind: "shorthand" },
     { property: "text-emphasis-style", prefixes: ["text-emphasis-style"], values: [...c.textEmphasisStyleValues, "[filled_dot]", "$style"] },
     { property: "text-emphasis-color", prefixes: ["text-emphasis-color"], values: colorValues },
     { property: "text-emphasis-position", prefixes: ["text-emphasis-position"], values: [...c.textEmphasisPositionValues, "[over_right]", "$position"] },
     { property: "text-emphasis-skip", prefixes: ["text-emphasis-skip"], values: [...c.textEmphasisSkipValues, "[spaces_punctuation]", "$skip"] },
-    { property: "text-stroke", prefixes: ["text-stroke"], values: ["[1px_currentColor]", "[2px_red]", "$value", ...c.globalKeywords] },
+    {
+      property: "text-stroke",
+      prefixes: ["text-stroke"],
+      values: ["[1px_currentColor]", "[2px_red]", "$value", ...c.globalKeywords],
+      tier: "advanced",
+      kind: "shorthand",
+      browserGate: "Non-standard WebKit-prefixed shorthand; confirm browser support before production use.",
+    },
     { property: "text-stroke-width", prefixes: ["text-stroke-width"], values: [...c.borderWidthValues, "[thin]", "$width", ...c.globalKeywords] },
     { property: "text-stroke-color", prefixes: ["text-stroke-color"], values: colorValues },
   ],
@@ -606,7 +628,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: [...c.aspectValues, "[auto_16/9]"] },
     { property: "object-fit", prefixes: ["object-fit"], values: [...c.objectFitValues, "[cover_scale-down]"] },
     { property: "object-position", prefixes: ["object-position"], values: [...c.objectPositionValues, "[25%_75%]"] },
-    { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues },
+    { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues, tier: "experimental", browserGate: "Limited browser support; prefer correctly oriented image assets when possible." },
     { property: "will-change", prefixes: ["will-change"], values: [...c.willChangeValues, "[transform,opacity]"] },
     { property: "dynamic-range-limit", prefixes: ["dynamic-range-limit"], values: [...c.dynamicRangeLimitValues, "[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"] },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
@@ -674,20 +696,20 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "transform-box", prefixes: ["transform-box"], values: [...c.transformBoxValues, "[fill-box]", "$transformBox"] },
     { property: "transform-style", prefixes: ["transform-style"], values: [...c.transformStyleValues, "[preserve-3d]", "$transformStyle"] },
     { property: "translate", prefixes: ["translate"], values: [...c.translateValues, "none", "1", "1/2", "[8px_4px]", "[8px_4px_2px]", "$translate", ...c.globalKeywords] },
-    { property: "translate-x", prefixes: ["translate-x"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateX"] },
-    { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateY"] },
-    { property: "translate-z", prefixes: ["translate-z"], values: ["1", "2", "4", "8", "[12px]", "[-12px]", "$translateZ"] },
+    { property: "translate-x", prefixes: ["translate-x"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateX"], tier: "advanced", kind: "composer" },
+    { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateY"], tier: "advanced", kind: "composer" },
+    { property: "translate-z", prefixes: ["translate-z"], values: ["1", "2", "4", "8", "[12px]", "[-12px]", "$translateZ"], tier: "advanced", kind: "composer" },
     { property: "scale", prefixes: ["scale"], values: [...c.scaleValues, "50", "100", "150", "1/2", "[1.25]", "[1.25_0.75]", "[1.25_0.75_1]", "$scale", ...c.globalKeywords] },
-    { property: "scale-x", prefixes: ["scale-x"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleX"] },
-    { property: "scale-y", prefixes: ["scale-y"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleY"] },
-    { property: "scale-z", prefixes: ["scale-z"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleZ"] },
+    { property: "scale-x", prefixes: ["scale-x"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleX"], tier: "advanced", kind: "composer" },
+    { property: "scale-y", prefixes: ["scale-y"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleY"], tier: "advanced", kind: "composer" },
+    { property: "scale-z", prefixes: ["scale-z"], values: ["50", "75", "90", "100", "110", "125", "1/2", "[1.25]", "$scaleZ"], tier: "advanced", kind: "composer" },
     { property: "rotate", prefixes: ["rotate"], values: [...c.rotateValues, "[x_45deg]", "[1_0_0_45deg]", "$rotate", ...c.globalKeywords] },
-    { property: "rotate-x", prefixes: ["rotate-x"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateX"] },
-    { property: "rotate-y", prefixes: ["rotate-y"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateY"] },
-    { property: "rotate-z", prefixes: ["rotate-z"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateZ"] },
+    { property: "rotate-x", prefixes: ["rotate-x"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateX"], tier: "advanced", kind: "composer" },
+    { property: "rotate-y", prefixes: ["rotate-y"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateY"], tier: "advanced", kind: "composer" },
+    { property: "rotate-z", prefixes: ["rotate-z"], values: ["45", "90", "180", "270", "[0.5turn]", "$rotateZ"], tier: "advanced", kind: "composer" },
     { property: "skew", prefixes: ["skew"], values: ["3", "6", "12", "45", "[12deg_6deg]", "$skew"] },
-    { property: "skew-x", prefixes: ["skew-x"], values: ["3", "6", "12", "45", "[0.5turn]", "$skewX"] },
-    { property: "skew-y", prefixes: ["skew-y"], values: ["3", "6", "12", "45", "[0.5turn]", "$skewY"] },
+    { property: "skew-x", prefixes: ["skew-x"], values: ["3", "6", "12", "45", "[0.5turn]", "$skewX"], tier: "advanced", kind: "composer" },
+    { property: "skew-y", prefixes: ["skew-y"], values: ["3", "6", "12", "45", "[0.5turn]", "$skewY"], tier: "advanced", kind: "composer" },
     { property: "perspective", prefixes: ["perspective"], values: c.perspectiveValues },
     { property: "perspective-origin", prefixes: ["perspective-origin"], values: [...c.transformOriginValues, "[20%_30%]", "$perspectiveOrigin"] },
     { property: "backface-visibility", prefixes: ["backface-vis"], values: [...c.backfaceVisibilityValues, "[visible]", "$backfaceVisibility"] },
@@ -703,7 +725,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   transitions: [
-    { property: "transition", prefixes: ["transition"], values: ["full", "none", "all", "colors", "opacity", "shadow", "transform"] },
+    { property: "transition", prefixes: ["transition"], values: ["full", "none", "all", "colors", "opacity", "shadow", "transform", "[opacity_200ms_ease]", "$transition", ...c.globalKeywords], kind: "shorthand" },
     { property: "transition-property", prefixes: ["transition-property"], values: [...c.transitionPropertyValues, "[color,_opacity]", "$property"] },
     { property: "transition-duration", prefixes: ["transition-duration"], values: ["0", "75", "100", "150", "200", "300", "500", "700", "1000", "[250ms]", "$duration", ...c.globalKeywords] },
     { property: "transition-timing-function", prefixes: ["transition-timing"], values: timingValues },
@@ -716,7 +738,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   animations: [
-    { property: "animation", prefixes: ["animation"], values: [...c.animationValues, ...animationNames, "[fade-in_1s_ease-in]", "$animation"] },
+    { property: "animation", prefixes: ["animation"], values: [...c.animationValues, ...animationNames, "[fade-in_1s_ease-in]", "$animation", ...c.globalKeywords], kind: "shorthand" },
     { property: "animation-name", prefixes: ["animation-name"], values: ["none", ...animationNames, "custom-animation", "[slide-in,_fade-out]", "$animationName", ...c.globalKeywords] },
     { property: "animation-duration", prefixes: ["animation-duration"], values: ["auto", "0", "200", "300", "500", "700", "1000", "[2s]", "$duration", ...c.globalKeywords] },
     { property: "animation-timing-function", prefixes: ["animation-timing"], values: timingValues },
@@ -753,7 +775,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   navigations: [
-    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues },
+    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "recipe" },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
     { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"] },

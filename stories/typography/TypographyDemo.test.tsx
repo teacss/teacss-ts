@@ -161,6 +161,20 @@ describe("typography demos", () => {
     expect(verticalAlignHtml.includes("explicit CSS value -0.2em")).toEqual(true);
   });
 
+  it("keeps legacy word-breaking spellings out of core examples", () => {
+    const wordBreakHtml = renderToStaticMarkup(<WordBreakDemo />);
+    const overflowWrapHtml = renderToStaticMarkup(<OverflowWrapDemo />);
+    const wordBreakExamples = coreExamples(wordBreakHtml);
+    const overflowWrapExamples = coreExamples(overflowWrapHtml);
+
+    expect(wordBreakExamples.includes('data-typography-core-token="word-break:all"')).toEqual(false);
+    expect(wordBreakExamples.includes('data-typography-core-token="word-break:keep"')).toEqual(false);
+    expect(overflowWrapExamples.includes('data-typography-core-token="overflow-wrap:break"')).toEqual(false);
+    expect(wordBreakHtml.includes("Compatibility aliases")).toEqual(true);
+    expect(wordBreakHtml.includes("Prefer word-break:break-all.")).toEqual(true);
+    expect(overflowWrapHtml.includes("Prefer overflow-wrap:break-word.")).toEqual(true);
+  });
+
   it("styles rhythm samples with inspectable TeaCSS background utilities", () => {
     const html = renderToStaticMarkup(<LineGridDemo />);
 

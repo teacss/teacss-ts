@@ -22,6 +22,10 @@ function overlapProbe(prefix: string): string {
     "box-sizing": "box-sizing:border",
     position: "position:relative",
     vis: "vis:hidden",
+    flex: "flex:1",
+    "flex-grow": "flex-grow:1",
+    "flex-shrink": "flex-shrink:1",
+    "flex-basis": "flex-basis:auto",
     "flex-direction": "flex-direction:row",
     "flex-wrap": "flex-wrap:wrap",
     "border-collapse": "border-collapse:collapse",
@@ -332,6 +336,10 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps.d).toEqual(["display"]);
     expect(conflicts.overlaps.display).toBeUndefined();
     expect(conflicts.overlaps["flex-wrap"]).toEqual(["flex-wrap"]);
+    expect(conflicts.overlaps.flex).toEqual(["flex-grow", "flex-shrink", "flex-basis"]);
+    expect(conflicts.overlaps["flex-grow"]).toEqual(["flex-grow"]);
+    expect(conflicts.overlaps["flex-shrink"]).toEqual(["flex-shrink"]);
+    expect(conflicts.overlaps["flex-basis"]).toEqual(["flex-basis"]);
     expect(conflicts.overlaps.sr).toContain("padding-inline-start");
     expect(conflicts.overlaps.sr).toContain("overflow-inline");
     expect(conflicts.overlaps.sr).toContain("border-width-block-end");
@@ -539,6 +547,15 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("animation-range-start:[entry]", "animation:fade-in")).toBe("animation:fade-in");
     expect(cn("animation:fade-in", "animation-timeline:[view()]")).toBe("animation:fade-in animation-timeline:[view()]");
     expect(cn("animation:fade-in", "animation-range-start:[entry]")).toBe("animation:fade-in animation-range-start:[entry]");
+  });
+
+  it("models flex shorthand resets for its three longhands", () => {
+    expect(cn("flex-grow:2", "flex:1")).toEqual("flex:1");
+    expect(cn("flex-shrink:0", "flex:1")).toEqual("flex:1");
+    expect(cn("flex-basis:10px", "flex:1")).toEqual("flex:1");
+    expect(cn("flex:1", "flex-grow:2")).toEqual("flex:1 flex-grow:2");
+    expect(cn("flex:1", "flex-shrink:0")).toEqual("flex:1 flex-shrink:0");
+    expect(cn("flex:1", "flex-basis:10px")).toEqual("flex:1 flex-basis:10px");
   });
 
   it("keeps transform-function components composable while raw transform remains last-token-wins", () => {

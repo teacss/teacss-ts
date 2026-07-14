@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { categories } from "../stories/_vocab/categories.ts";
+import metadata from "../stories/_vocab/metadata.generated.json" with { type: "json" };
 import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
 
 const staleTypographyTokens = [...Array.from({ length: 9 }, (_, index) => `text-indent:${index + 1}x`), ...["tight", "dense", "basic", "loose", "spacy", "roomy"].map((value) => `line-height:${value}`), ...["packed", "snugly", "narrow", "spaced", "looser", "widest"].map((value) => `letter-spacing:${value}`)];
@@ -11,6 +12,10 @@ const globalKeywords = ["inherit", "initial", "revert", "revert-layer", "unset"]
 
 function authoredTokens(category) {
   return categories[category].flatMap((group) => (group.bare ? group.values : group.prefixes.flatMap((prefix) => group.values.map((value) => `${prefix}:${value}`))));
+}
+
+function groupFor(category, property) {
+  return categories[category].find((group) => group.property === property);
 }
 
 describe("gen-vocab script", () => {
@@ -162,8 +167,94 @@ describe("gen-vocab script", () => {
     expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
   });
 
-  it("keeps the transition root limited to explicit named presets", () => {
-    expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition:full", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
+  it("includes complete transition shorthand escapes beside the named presets", () => {
+    expect(tables.transitions.transition.map((row) => row.class)).toEqual([
+      "transition:full",
+      "transition:none",
+      "transition:all",
+      "transition:colors",
+      "transition:opacity",
+      "transition:shadow",
+      "transition:transform",
+      "transition:[opacity_200ms_ease]",
+      "transition:$transition",
+      "transition:inherit",
+      "transition:initial",
+      "transition:revert",
+      "transition:revert-layer",
+      "transition:unset",
+    ]);
+  });
+
+  it("keeps flex shorthand examples on the normalized public surface", () => {
+    const rows = tables.flexbox.flex;
+
+    expect(rows.find((row) => row.class === "flex:2")?.css).toEqual("flex:2 1 0%;");
+    expect(rows.some((row) => row.class.startsWith("flex:["))).toEqual(false);
+    expect(rows.some((row) => row.class.startsWith("flex:$"))).toEqual(false);
+  });
+
+  it("includes complete border and outline shorthand escapes", () => {
+    expect(tables.borders.border.some((row) => row.class === "border:[1px_solid_red]" && row.css === "border:1px solid red;")).toEqual(true);
+    expect(tables.borders.border.some((row) => row.class === "border-x:$border")).toEqual(true);
+    expect(tables.borders.border.some((row) => row.class === "border-t:inherit")).toEqual(true);
+    expect(tables.outlines.outline.some((row) => row.class === "outline:[2px_solid_red]" && row.css === "outline:2px solid red;")).toEqual(true);
+    expect(tables.outlines.outline.some((row) => row.class === "outline:$outline")).toEqual(true);
+    expect(tables.outlines.outline.some((row) => row.class === "outline:unset")).toEqual(true);
+  });
+
+  it("declares choice hierarchy and compatibility aliases in the authored manifest", () => {
+    expect(groupFor("typography", "text-align")?.kind).toEqual("shorthand");
+    expect(groupFor("typography", "text-align-last")?.tier).toEqual("advanced");
+    expect(groupFor("typography", "text-wrap-mode")?.tier).toEqual("advanced");
+    expect(groupFor("typography", "text-group-align")?.tier).toEqual("experimental");
+    expect(groupFor("overflows", "line-clamp")?.kind).toEqual("recipe");
+    expect(groupFor("navigations", "screen-reader")?.kind).toEqual("recipe");
+    expect(groupFor("transforms", "translate-x")?.kind).toEqual("composer");
+    expect(groupFor("decorations", "text-emphasis")?.kind).toEqual("shorthand");
+    expect(groupFor("decorations", "text-stroke")?.kind).toEqual("shorthand");
+    expect(groupFor("decorations", "text-stroke")?.tier).toEqual("advanced");
+    expect(groupFor("decorations", "text-stroke")?.browserGate).toEqual("Non-standard WebKit-prefixed shorthand; confirm browser support before production use.");
+    expect(groupFor("animations", "animation")?.kind).toEqual("shorthand");
+    expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(["box-sizing:border-box", "box-sizing:content-box"]);
+    expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)?.aliases).toEqual(["border-box", "content-box"]);
+  });
+
+  it("marks duplicate spellings as aliases without demoting their canonical tokens", () => {
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border")?.role).toEqual(undefined);
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.role).toEqual("alias");
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "border-box")?.role).toEqual("alias");
+    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:repeat")?.role).toEqual(undefined);
+    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:both")?.role).toEqual("alias");
+    expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")?.role).toEqual("alias");
+    expect(tables.typography["word-break"].find((row) => row.class === "word-break:all")?.role).toEqual("alias");
+    expect(tables.typography["text-transform"].find((row) => row.class === "text-transform:normalcase")?.role).toEqual("alias");
+  });
+
+  it("generates one validated metadata entry for every vocabulary page", () => {
+    const missingMetadata = [];
+    const orphanedMetadata = [];
+    const invalidRoles = [];
+
+    for (const [category, pages] of Object.entries(tables)) {
+      for (const [property, rows] of Object.entries(pages)) {
+        if (metadata[category]?.[property] == null) missingMetadata.push(`${category}/${property}`);
+        if (rows.some((row) => row.role != null && row.role !== "alias")) invalidRoles.push(`${category}/${property}`);
+      }
+    }
+    for (const [category, pages] of Object.entries(metadata)) {
+      for (const property of Object.keys(pages)) {
+        if (tables[category]?.[property] == null) orphanedMetadata.push(`${category}/${property}`);
+      }
+    }
+
+    expect(missingMetadata).toEqual([]);
+    expect(orphanedMetadata).toEqual([]);
+    expect(invalidRoles).toEqual([]);
+    expect(metadata.typography["text-group-align"].tier).toEqual("experimental");
+    expect(metadata.overflows["line-clamp"].kind).toEqual("recipe");
+    expect(metadata.borders.border.forms).toEqual({ arbitrary: true, variable: true, global: true });
+    expect(metadata.layouts["box-sizing"].aliases).toEqual(["box-sizing:border-box", "box-sizing:content-box", "border-box", "content-box"]);
   });
 
   it("keeps filter roots limited to explicit value-bearing forms", () => {
@@ -185,6 +276,8 @@ describe("gen-vocab script", () => {
     expect(tables.animations["animation-fill-mode"].some((row) => row.class === "animation-fill:$fillMode")).toEqual(true);
     expect(tables.animations["animation-play-state"].some((row) => row.class === "animation-play:[running,_paused]")).toEqual(true);
     expect(tables.animations["animation-play-state"].some((row) => row.class === "animation-play:$playState")).toEqual(true);
+    expect(tables.animations.animation.some((row) => row.class === "animation:inherit")).toEqual(true);
+    expect(tables.animations.animation.some((row) => row.class === "animation:unset")).toEqual(true);
   });
 
   it("includes current view-transition names and dynamic forms", () => {

@@ -115,6 +115,7 @@ function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readon
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
+const flexAtoms = ["flex-grow", "flex-shrink", "flex-basis"];
 const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
@@ -211,6 +212,10 @@ const overlaps: Overlaps = {
   "box-sizing": ["box-sizing"],
   position: ["position"],
   vis: ["visibility"],
+  flex: flexAtoms,
+  "flex-grow": ["flex-grow"],
+  "flex-shrink": ["flex-shrink"],
+  "flex-basis": ["flex-basis"],
   "flex-direction": ["flex-direction"],
   "flex-wrap": ["flex-wrap"],
   "border-collapse": ["border-collapse"],

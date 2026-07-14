@@ -16,7 +16,7 @@ const focusableButtonLayoutClassName = "box-sizing:border d:grid place-items:cen
 const focusableCardClassName = `${focusableButtonLayoutClassName} border-width:1 border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:[#0f766e] bg-color:Canvas text-color:CanvasText`;
 const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:[#0f766e] text-color:white`;
-const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:[#0f766e] flex:[1_1_86px]`;
+const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:[#0f766e] flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
 const navigationsTable = tables.navigations as GeneratedVocabTable;
 
@@ -119,7 +119,7 @@ function ReadingFlowBoard({ className, mode, children, domOrder = "A → B → C
   const layoutClassName = grid ? "d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x min-w:0" : "d:flex flex-wrap:wrap gap:2x min-w:0";
 
   return (
-    <LabeledSample label={className} className="flex:[1_1_360px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[360px] min-w:0 max-w:full">
       <div data-navigation-structure="reading-flow" className={`${className} ${frameClassName} d:grid gap:[10px] w:full max-w:[420px]`}>
         <div className={sampleHeaderClassName}>
           <span className={mutedTextClassName}>DOM order: {domOrder}</span>
@@ -143,7 +143,7 @@ function ReadingCard({ label, detail, orderClassName }: { label: string; detail:
 
 function ReadingOrderBoard({ className, highlight }: { className: string; highlight: string }) {
   return (
-    <LabeledSample label={className} className="flex:[1_1_360px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[360px] min-w:0 max-w:full">
       <div className={`reading-flow:source-order ${frameClassName} d:grid gap:2x w:full max-w:[420px]`}>
         <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x align-items:stretch min-w:0">
           <ReadingCard label="A" detail="DOM first" />
@@ -173,7 +173,7 @@ function DirectionPad({ className, direction, explicit = false }: { className: s
   const instructionsId = explicit ? `${copy.property}-instructions` : `${copy.property}-auto-instructions`;
 
   return (
-    <LabeledSample label={className} className="flex:[1_1_320px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[320px] min-w:0 max-w:full">
       <div className={`${frameClassName} d:grid gap:[10px] w:full max-w:[360px]`}>
         <fieldset className="m:0 p:0 border-width:0 d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-rows:[repeat(3,54px)] gap:[7px] min-w:0">
           <legend className="sr:only">{direction} directional focus candidates</legend>
@@ -209,7 +209,7 @@ function StaticStructureNote({ children }: { children: ReactNode }) {
 
 function SpatialGrid({ className, title, caption }: { className: string; title: string; caption: string }) {
   return (
-    <LabeledSample label={className} className="flex:[1_1_280px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[280px] min-w:0 max-w:full">
       <div className={`${className} ${frameClassName} d:grid gap:[9px] w:full max-w:[320px]`}>
         <div className={sampleHeaderClassName}>
           <strong>{title}</strong>
@@ -246,7 +246,7 @@ function SpatialActionPanel({ className, title, caption, scroll = false }: { cla
   const panelClassName = scroll ? "max-h:[180px] overflow-y:auto" : "";
 
   return (
-    <LabeledSample label={className} className="flex:[1_1_270px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[270px] min-w:0 max-w:full">
       <div className={`${className} ${frameClassName} ${panelClassName} d:grid gap:2x w:full max-w:[300px]`}>
         <strong>{title}</strong>
         <span className={mutedTextClassName}>{caption}</span>
@@ -271,7 +271,7 @@ function SpatialFunctionMap({ className, title, caption, aligned = false }: { cl
   const candidateLayoutClassName = aligned ? "d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:2x min-w:0" : "d:grid grid-columns:[repeat(2,minmax(0,1fr))] gap:[8px_18px] min-w:0";
 
   return (
-    <LabeledSample label={className} className="flex:[1_1_300px] min-w:0 max-w:full">
+    <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:full">
       <div className={`${className} ${frameClassName} d:grid gap:2x w:full max-w:[340px]`}>
         <div className={sampleHeaderClassName}>
           <strong>{title}</strong>

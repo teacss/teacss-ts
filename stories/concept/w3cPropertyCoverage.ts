@@ -2,11 +2,15 @@
 // biome-ignore-all format: coverage matrix keeps W3C module/property order stable.
 
 export type W3cTeaCssCoverage = "supported" | "planned" | "unsupported" | "pending";
+export type W3cTeaCssRelation = "direct" | "alias" | "recipe" | "compatibility" | "not-provided";
+export type W3cTeaCssMaturity = "stable" | "advanced" | "experimental" | "browser-gated";
 
 export type W3cPropertyCoverageRow = {
   readonly property: string;
   readonly url: string;
   readonly teacss: W3cTeaCssCoverage;
+  readonly relation: W3cTeaCssRelation;
+  readonly maturity: W3cTeaCssMaturity;
   readonly w3cStatus: string;
   readonly syntax: readonly string[];
   readonly note: string;
@@ -18,13 +22,21 @@ export type W3cPropertyCoverageGroup = {
   readonly planned: number;
   readonly unsupported: number;
   readonly pending: number;
+  readonly direct: number;
+  readonly alias: number;
+  readonly recipe: number;
+  readonly compatibility: number;
   readonly total: number;
   readonly rows: readonly W3cPropertyCoverageRow[];
 };
 
 export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
 
-type RawW3cPropertyCoverageGroup = Pick<W3cPropertyCoverageGroup, "module" | "rows">;
+type RawW3cPropertyCoverageRow = Omit<W3cPropertyCoverageRow, "relation" | "maturity"> & Partial<Pick<W3cPropertyCoverageRow, "relation" | "maturity">>;
+type RawW3cPropertyCoverageGroup = {
+  readonly module: string;
+  readonly rows: readonly RawW3cPropertyCoverageRow[];
+};
 
 const rawW3cPropertyCoverageGroups = [
   {
@@ -3340,6 +3352,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "image-orientation",
         "url": "https://drafts.csswg.org/css-images-3/#propdef-image-orientation",
         "teacss": "supported",
+        "maturity": "browser-gated",
         "w3cStatus": "ED",
         "syntax": [
           "image-orientation:"
@@ -3543,6 +3556,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "box-snap",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap",
         "teacss": "supported",
+        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "box-snap:"
@@ -3553,6 +3567,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-grid",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid",
         "teacss": "supported",
+        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "line-grid:"
@@ -3563,6 +3578,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-snap",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap",
         "teacss": "supported",
+        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "line-snap:"
@@ -3916,6 +3932,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "clip",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-clip",
         "teacss": "supported",
+        "relation": "recipe",
         "w3cStatus": "CRD",
         "syntax": [
           "sr:"
@@ -4300,6 +4317,8 @@ const rawW3cPropertyCoverageGroups = [
         "property": "-webkit-line-clamp",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef--webkit-line-clamp",
         "teacss": "supported",
+        "relation": "compatibility",
+        "maturity": "browser-gated",
         "w3cStatus": "WD",
         "syntax": [
           "line-clamp:"
@@ -4326,11 +4345,13 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-clamp",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-line-clamp",
         "teacss": "supported",
+        "relation": "recipe",
+        "maturity": "browser-gated",
         "w3cStatus": "WD",
         "syntax": [
           "line-clamp:"
         ],
-        "note": "Supported because `line-clamp` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `line-clamp:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Provided as a browser-gated compatibility recipe, not as direct standard-property output. `line-clamp:` currently emits `-webkit-line-clamp`, overflow clipping, `display: -webkit-box`, and vertical box orientation. The standard shorthand for `max-lines`, `block-ellipsis`, and `continue` remains unavailable until interoperable browser support makes direct output dependable."
       },
       {
         "property": "max-lines",
@@ -5750,6 +5771,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "text-group-align",
         "url": "https://www.w3.org/TR/css-text-4/#propdef-text-group-align",
         "teacss": "supported",
+        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "text-group-align:"
@@ -6238,10 +6260,12 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "transition",
         "url": "https://www.w3.org/TR/css-transitions-1/#propdef-transition",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because TeaCSS does not expose the complete CSS `transition` shorthand grammar. TeaCSS has a separate named preset family with forms such as `transition:full` and `transition:colors`; those tokens emit only `transition-property`, `transition-timing-function`, and `transition-duration`, so they must not be counted as shorthand-property coverage. Use the individual transition longhands when exact CSS shorthand control is required."
+        "syntax": [
+          "transition:"
+        ],
+        "note": "Supported through complete CSS shorthand bracket values, shorthand variables, and CSS-wide keywords. Named forms such as `transition:full` and `transition:colors` remain TeaCSS presets that emit selected longhands; use `transition:[…]` or `transition:$value` when the value represents the complete CSS shorthand."
       },
       {
         "property": "transition-delay",
@@ -7395,21 +7419,36 @@ const rawW3cPropertyCoverageGroups = [
   }
 ] as const satisfies readonly RawW3cPropertyCoverageGroup[];
 
+function relationFor(row: RawW3cPropertyCoverageRow): W3cTeaCssRelation {
+  if (row.relation != null) return row.relation;
+  return row.teacss === "supported" ? "direct" : "not-provided";
+}
+
+function maturityFor(row: RawW3cPropertyCoverageRow): W3cTeaCssMaturity {
+  if (row.maturity != null) return row.maturity;
+  if (row.w3cStatus === "REC" || row.w3cStatus === "CR" || row.w3cStatus === "CRD") return "stable";
+  if (row.w3cStatus === "ED" || row.w3cStatus === "FPWD") return "experimental";
+  return "advanced";
+}
+
 function coverageCounts(rows: readonly W3cPropertyCoverageRow[]) {
   return {
     supported: rows.filter((row) => row.teacss === "supported").length,
     planned: rows.filter((row) => row.teacss === "planned").length,
     unsupported: rows.filter((row) => row.teacss === "unsupported").length,
     pending: rows.filter((row) => row.teacss === "pending").length,
+    direct: rows.filter((row) => row.relation === "direct").length,
+    alias: rows.filter((row) => row.relation === "alias").length,
+    recipe: rows.filter((row) => row.relation === "recipe").length,
+    compatibility: rows.filter((row) => row.relation === "compatibility").length,
     total: rows.length,
   };
 }
 
-export const w3cPropertyCoverageGroups: readonly W3cPropertyCoverageGroup[] = rawW3cPropertyCoverageGroups.map((group) => ({
-  module: group.module,
-  rows: group.rows,
-  ...coverageCounts(group.rows),
-}));
+export const w3cPropertyCoverageGroups: readonly W3cPropertyCoverageGroup[] = rawW3cPropertyCoverageGroups.map((group) => {
+  const rows: readonly W3cPropertyCoverageRow[] = group.rows.map((row) => ({ ...row, relation: relationFor(row), maturity: maturityFor(row) }));
+  return { module: group.module, rows, ...coverageCounts(rows) };
+});
 
 const summaryCounts = w3cPropertyCoverageGroups.reduce(
   (summary, group) => ({
@@ -7417,9 +7456,13 @@ const summaryCounts = w3cPropertyCoverageGroups.reduce(
     planned: summary.planned + group.planned,
     unsupported: summary.unsupported + group.unsupported,
     pending: summary.pending + group.pending,
+    direct: summary.direct + group.direct,
+    alias: summary.alias + group.alias,
+    recipe: summary.recipe + group.recipe,
+    compatibility: summary.compatibility + group.compatibility,
     total: summary.total + group.total,
   }),
-  { supported: 0, planned: 0, unsupported: 0, pending: 0, total: 0 },
+  { supported: 0, planned: 0, unsupported: 0, pending: 0, direct: 0, alias: 0, recipe: 0, compatibility: 0, total: 0 },
 );
 
 export const w3cPropertyCoverageSummary = {

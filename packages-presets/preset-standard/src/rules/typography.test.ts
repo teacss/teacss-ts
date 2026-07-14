@@ -173,6 +173,7 @@ describe("word-break (full keywords + all/keep abbrevs)", () => {
   assertRule("word-break:keep", ".word-break\\:keep{word-break:keep-all;}");
   assertRule("word-break:break-word", ".word-break\\:break-word{word-break:break-word;}");
   assertRule("word-break:auto-phrase", ".word-break\\:auto-phrase{word-break:auto-phrase;}");
+  assertRule("word-break:manual", ".word-break\\:manual{word-break:manual;}");
   assertRule("word-break:[break-all]", ".word-break\\:\\[break-all\\]{word-break:break-all;}");
   assertRule("word-break:$x", ".word-break\\:\\$x{word-break:var(--x);}");
   assertRule("word-break:inherit", ".word-break\\:inherit{word-break:inherit;}");

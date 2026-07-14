@@ -30,6 +30,7 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:normalcase", ".text-transform\\:normalcase{text-transform:none;}");
   assertRule("text-transform:full-width", ".text-transform\\:full-width{text-transform:full-width;}");
   assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
+  assertRule("text-transform:math-auto", ".text-transform\\:math-auto{text-transform:math-auto;}");
 
   assertRule("text:uppercase", "");
 
@@ -272,6 +273,7 @@ describe("text-align-last", () => {
   assertRule("text-align-last:auto", ".text-align-last\\:auto{text-align-last:auto;}");
   assertRule("text-align-last:justify", ".text-align-last\\:justify{text-align-last:justify;}");
   assertRule("text-align-last:center", ".text-align-last\\:center{text-align-last:center;}");
+  assertRule("text-align-last:match-parent", ".text-align-last\\:match-parent{text-align-last:match-parent;}");
   assertRule("text-align-last:[center]", ".text-align-last\\:\\[center\\]{text-align-last:center;}");
   assertRule("text-align-last:inherit", ".text-align-last\\:inherit{text-align-last:inherit;}");
   assertRule("text-align-last:foo", "");
@@ -318,6 +320,8 @@ describe("text-justify", () => {
   assertRule("text-justify:none", ".text-justify\\:none{text-justify:none;}");
   assertRule("text-justify:inter-word", ".text-justify\\:inter-word{text-justify:inter-word;}");
   assertRule("text-justify:inter-character", ".text-justify\\:inter-character{text-justify:inter-character;}");
+  assertRule("text-justify:ruby", ".text-justify\\:ruby{text-justify:ruby;}");
+  assertRule("text-justify:no-compress", ".text-justify\\:no-compress{text-justify:no-compress;}");
   assertRule("text-justify:inherit", ".text-justify\\:inherit{text-justify:inherit;}");
   assertRule("text-justify:initial", ".text-justify\\:initial{text-justify:initial;}");
   assertRule("text-justify:revert", ".text-justify\\:revert{text-justify:revert;}");
@@ -368,6 +372,7 @@ describe("text-wrap-style", () => {
   assertRule("text-wrap-style:balance", ".text-wrap-style\\:balance{text-wrap-style:balance;}");
   assertRule("text-wrap-style:stable", ".text-wrap-style\\:stable{text-wrap-style:stable;}");
   assertRule("text-wrap-style:pretty", ".text-wrap-style\\:pretty{text-wrap-style:pretty;}");
+  assertRule("text-wrap-style:avoid-orphans", ".text-wrap-style\\:avoid-orphans{text-wrap-style:avoid-orphans;}");
   assertRule("text-wrap-style:inherit", ".text-wrap-style\\:inherit{text-wrap-style:inherit;}");
   assertRule("text-wrap-style:initial", ".text-wrap-style\\:initial{text-wrap-style:initial;}");
   assertRule("text-wrap-style:revert", ".text-wrap-style\\:revert{text-wrap-style:revert;}");

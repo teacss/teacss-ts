@@ -27,12 +27,26 @@ describe("inspectRenderedStory", () => {
   it("accepts an official CSSWG Editor's Draft link", () => {
     expect(
       inspectRenderedStory({
-        category: "decorations",
-        property: "text-decoration-line",
+        category: "layouts",
+        property: "display",
         displayName: "display",
         html: completeHtml.replace("https://www.w3.org/TR/css-display-3/#propdef-display", "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-line"),
         hasDemo: true,
         referenceValues: ["display:block"],
+        colorReference: false,
+      }),
+    ).toEqual([]);
+  });
+
+  it("keeps the CSS property as the page title while validating a tiered sidebar name", () => {
+    expect(
+      inspectRenderedStory({
+        category: "typography",
+        property: "text-align-last",
+        displayName: "advanced · text-align-last",
+        html: completeHtml.replaceAll("display", "text-align-last"),
+        hasDemo: true,
+        referenceValues: ["text-align-last:block"],
         colorReference: false,
       }),
     ).toEqual([]);
@@ -49,7 +63,7 @@ describe("inspectRenderedStory", () => {
         referenceValues: ["font-synthesis-weight:auto", "font-synthesis-weight:none"],
         colorReference: false,
       }),
-    ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
+    ).toEqual(["title does not match the Storybook sidebar name or choice tier", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
   });
 
   it("reports directly named values missing from an otherwise present Token reference", () => {

@@ -14,6 +14,7 @@ import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 
 const OUT = "stories/_vocab/tables.generated.json";
+const METADATA_OUT = "stories/_vocab/metadata.generated.json";
 const DOC_OUT = "docs/knowledge/vocabulary.md";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
@@ -25,16 +26,25 @@ const check = process.argv.includes("--check");
 
 const gen = await createGenerator({ presets: [presetStandard()] });
 const out = {};
+const metadata = {};
 const emptyTokens = [];
 const overlongTokens = [];
+const manifestErrors = [];
 
 for (const [category, groups] of Object.entries(categories)) {
   // Per category: one page (array) per `property`. Groups sharing a property
   // merge; a `seen` set dedupes tokens across the whole category.
   const pages = {};
+  const pageMetadata = {};
   const seen = new Set();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
+    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set() });
+    if (group.tier != null) pageState.tiers.add(group.tier);
+    if (group.kind != null) pageState.kinds.add(group.kind);
+    if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
+    for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
+    const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
     for (const prefix of prefixes) {
       for (const value of group.values) {
@@ -47,29 +57,37 @@ for (const [category, groups] of Object.entries(categories)) {
         // declaration. Larger results still indicate a preflight/palette dump.
         if (!decls) emptyTokens.push(cls);
         else if (decls.length > MAX_UTILITY_DECLARATIONS_LENGTH) overlongTokens.push({ token: cls, length: decls.length });
-        else rows.push({ class: cls, css: decls });
+        else rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}) });
       }
     }
   }
   out[category] = pages;
+  metadata[category] = finalizePageMetadata(category, pages, pageMetadata, manifestErrors);
 }
 
-if (emptyTokens.length || overlongTokens.length) {
+if (emptyTokens.length || overlongTokens.length || manifestErrors.length) {
   const failures = [];
   if (emptyTokens.length) failures.push(`✖ ${emptyTokens.length} authored ${emptyTokens.length === 1 ? "token" : "tokens"} generated empty CSS:\n${emptyTokens.map((token) => `  - ${token}`).join("\n")}`);
   if (overlongTokens.length) failures.push(`✖ ${overlongTokens.length} authored ${overlongTokens.length === 1 ? "token" : "tokens"} exceeded the ${MAX_UTILITY_DECLARATIONS_LENGTH}-character declaration limit:\n${overlongTokens.map(({ token, length }) => `  - ${token} (${length} characters)`).join("\n")}`);
+  if (manifestErrors.length) failures.push(`✖ ${manifestErrors.length} vocabulary manifest ${manifestErrors.length === 1 ? "error" : "errors"}:\n${manifestErrors.map((error) => `  - ${error}`).join("\n")}`);
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
 const serialized = `${JSON.stringify(out, null, 2)}\n`;
-const docSerialized = renderVocabularyMarkdown(out, categories);
+const metadataSerialized = serializeMetadata(metadata);
+const docSerialized = renderVocabularyMarkdown(out, categories, metadata);
 const typographySourceSerialized = renderTypographyExampleSource(out.typography);
 
 if (check) {
   const current = readFileSync(OUT, "utf8");
   if (current !== serialized) {
     console.error(`✖ ${OUT} is stale. Run: bun run gen:vocab`);
+    process.exit(1);
+  }
+  const currentMetadata = readFileSync(METADATA_OUT, "utf8");
+  if (currentMetadata !== metadataSerialized) {
+    console.error(`✖ ${METADATA_OUT} is stale. Run: bun run gen:vocab`);
     process.exit(1);
   }
   const currentDoc = readFileSync(DOC_OUT, "utf8");
@@ -84,18 +102,82 @@ if (check) {
   }
 } else {
   writeFileSync(OUT, serialized);
+  writeFileSync(METADATA_OUT, metadataSerialized);
   writeFileSync(DOC_OUT, docSerialized);
   writeFileSync(TYPOGRAPHY_SOURCE_OUT, typographySourceSerialized);
 }
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}, ${DOC_OUT}, ${TYPOGRAPHY_SOURCE_OUT}`);
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}, ${METADATA_OUT}, ${DOC_OUT}, ${TYPOGRAPHY_SOURCE_OUT}`);
+
+function finalizePageMetadata(category, pages, pageMetadata, errors) {
+  const result = {};
+  for (const [property, rows] of Object.entries(pages)) {
+    const state = pageMetadata[property];
+    if (state.tiers.size > 1) errors.push(`${category}/${property} declares conflicting tiers: ${[...state.tiers].join(", ")}`);
+    if (state.kinds.size > 1) errors.push(`${category}/${property} declares conflicting kinds: ${[...state.kinds].join(", ")}`);
+    if (state.browserGates.size > 1) errors.push(`${category}/${property} declares conflicting browser gates`);
+
+    const aliases = [...state.aliases];
+    const rowsByClass = new Map(rows.map((row) => [row.class, row]));
+    const canonicalCss = new Set(rows.filter((row) => row.role !== "alias").map((row) => row.css));
+    for (const alias of aliases) {
+      const row = rowsByClass.get(alias);
+      if (row == null) errors.push(`${category}/${property} declares missing alias ${alias}`);
+      else if (row.role !== "alias") errors.push(`${category}/${property} did not mark ${alias} as an alias`);
+      else if (!canonicalCss.has(row.css)) errors.push(`${category}/${property} alias ${alias} has no canonical token with the same CSS`);
+    }
+
+    const values = rows.map((row) => tokenValue(row.class));
+    result[property] = {
+      tier: [...state.tiers][0] ?? "stable",
+      kind: [...state.kinds][0] ?? "direct",
+      aliases,
+      forms: {
+        arbitrary: values.some((value) => value.startsWith("[")),
+        variable: values.some((value) => value.startsWith("$")),
+        global: values.some((value) => GLOBAL_KEYWORDS.has(value)),
+      },
+      ...([...state.browserGates][0] == null ? {} : { browserGate: [...state.browserGates][0] }),
+    };
+  }
+  return result;
+}
+
+function serializeMetadata(value) {
+  const aliasArrays = [];
+  const formatted = Object.fromEntries(
+    Object.entries(value).map(([category, pages]) => [
+      category,
+      Object.fromEntries(
+        Object.entries(pages).map(([property, page]) => {
+          const placeholder = `__TEACSS_ALIASES_${aliasArrays.length}__`;
+          aliasArrays.push(page.aliases);
+          return [property, { ...page, aliases: placeholder }];
+        }),
+      ),
+    ]),
+  );
+
+  let serialized = JSON.stringify(formatted, null, 2);
+  for (const [index, aliases] of aliasArrays.entries()) {
+    const aliasesJson = `[${aliases.map((alias) => JSON.stringify(alias)).join(", ")}]`;
+    serialized = serialized.replace(JSON.stringify(`__TEACSS_ALIASES_${index}__`), aliasesJson);
+  }
+  return `${serialized}\n`;
+}
+
+function tokenValue(className) {
+  const separator = className.indexOf(":");
+  return separator < 0 ? className : className.slice(separator + 1);
+}
 
 function renderTypographyExampleSource(pages) {
   const tokens = [];
   for (const [property, rows] of Object.entries(pages)) {
     for (const row of rows) {
+      if (row.role === "alias") continue;
       const separator = row.class.indexOf(":");
       const value = separator < 0 ? row.class : row.class.slice(separator + 1);
       const isTheme = !value.startsWith("$") && (/var\(--(?:line-height|letter-spacing|word-spacing)-/.test(row.css) || paletteValue(row.css) === value);
@@ -111,16 +193,17 @@ function paletteValue(css) {
   return palette == null ? undefined : `${palette[1]}-${palette[2]}`;
 }
 
-function renderVocabularyMarkdown(data, categoryDefinitions) {
+function renderVocabularyMarkdown(data, categoryDefinitions, pageMetadata) {
   const categoryNames = Object.keys(categoryDefinitions);
   const lines = [
     "# TeaCSS preset-standard 词汇表",
     "",
-    "`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。",
+    "`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。该清单也统一声明页面层级、规则类型和兼容别名。",
     "",
     "- 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。",
     "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。",
     "- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。",
+    "- `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。",
     "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `/NN` 透明度语法,由各颜色属性自己的前缀承载。",
     "- `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。",
     "",
@@ -137,19 +220,23 @@ function renderVocabularyMarkdown(data, categoryDefinitions) {
     const pageNames = uniquePageNames(categoryDefinitions[category]);
     for (const pageName of pageNames) {
       const rows = data[category]?.[pageName] ?? [];
-      lines.push(`### ${pageName}`, "");
+      const meta = pageMetadata[category]?.[pageName];
+      const isDefaultMeta = meta == null || (meta.tier === "stable" && meta.kind === "direct" && meta.aliases.length === 0 && meta.browserGate == null);
+      lines.push(`### ${pageName}${isDefaultMeta ? "" : ` · ${meta.tier} · ${meta.kind}`}`, "");
+      if (meta?.browserGate) lines.push(`> ${meta.browserGate}`, "");
       if (!rows.length) {
         lines.push("_No generated CSS rows._", "");
         continue;
       }
 
-      lines.push("| 名称 | 结果 |", "|---|---|");
+      const hasAliases = rows.some((row) => row.role === "alias");
+      lines.push(hasAliases ? "| 名称 | 角色 | 结果 |" : "| 名称 | 结果 |", hasAliases ? "|---|---|---|" : "|---|---|");
       const previewRows = rows.slice(0, 9);
       for (const row of previewRows) {
-        lines.push(`| \`${escapeTableCell(row.class)}\` | \`${escapeTableCell(row.css)}\` |`);
+        lines.push(hasAliases ? `| \`${escapeTableCell(row.class)}\` | ${row.role ?? "canonical"} | \`${escapeTableCell(row.css)}\` |` : `| \`${escapeTableCell(row.class)}\` | \`${escapeTableCell(row.css)}\` |`);
       }
       if (rows.length > previewRows.length) {
-        lines.push(`| … | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |`);
+        lines.push(hasAliases ? `| … |  | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |` : `| … | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |`);
       }
       lines.push("");
     }

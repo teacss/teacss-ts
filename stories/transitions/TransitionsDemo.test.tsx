@@ -20,11 +20,11 @@ describe("basic Transition demos", () => {
   it("uses keyboard-operable TeaCSS controls without inline presentation", () => {
     const html = [<TransitionDemo key="transition" />, <TransitionPropertyDemo key="property" />, <TransitionTimingFunctionDemo key="timing" />, <TransitionDurationDemo key="duration" />, <TransitionDelayDemo key="delay" />].map((demo) => renderToStaticMarkup(demo)).join("");
 
-    expect(html.match(/data-transition-sample=""/g)?.length).toEqual(28);
+    expect(html.match(/data-transition-sample=""/g)?.length).toEqual(29);
     expect(html.match(/data-transition-comparison=""/g)?.length).toEqual(5);
     expect(html.match(/data-transition-comparison-toggle=""/g)?.length).toEqual(5);
-    expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*aria-pressed="false")[^>]*>/g)?.length).toEqual(28);
-    expect(html.match(/data-transition-active-class=/g)?.length).toEqual(28);
+    expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*aria-pressed="false")[^>]*>/g)?.length).toEqual(29);
+    expect(html.match(/data-transition-active-class=/g)?.length).toEqual(29);
     expect(html.match(/>Toggle comparison<\/button>/g)?.length).toEqual(5);
     expect(html.includes("Reset comparison")).toEqual(false);
     expect(html.includes("@focus-visible")).toEqual(false);
@@ -33,12 +33,14 @@ describe("basic Transition demos", () => {
     expect(html.includes("style=")).toEqual(false);
   });
 
-  it("describes transition as a TeaCSS preset instead of the complete CSS shorthand", () => {
+  it("separates named TeaCSS presets from complete CSS shorthand escapes", () => {
     const html = renderToStaticMarkup(<TransitionDemo />);
 
     expect(html.includes("transition:full applies TeaCSS&#x27;s complete common-property transition preset.")).toEqual(true);
-    expect(html.includes("The transition shorthand")).toEqual(false);
+    expect(html.includes("Bracket and variable values represent the complete CSS transition shorthand.")).toEqual(true);
     expect(html.includes('data-token="transition:full"')).toEqual(true);
+    expect(html.includes('data-token="transition:[opacity_200ms_ease]"')).toEqual(true);
+    expect(html.includes('data-transition-active-class="opacity:50"')).toEqual(true);
     expect(html.includes('data-token="transition"')).toEqual(false);
   });
 

@@ -1,0 +1,4703 @@
+{
+  "bases": {
+    "variable": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "reset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "spacing": {
+    "padding": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "margin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "space": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "inset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    }
+  },
+  "sizing": {
+    "width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "height": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "inline-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "layouts": {
+    "display": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "visibility": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "box-sizing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": ["box-sizing:border-box", "box-sizing:content-box", "border-box", "content-box"],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "float": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "clear": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "z-index": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "overlay": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "anchor-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "anchor-scope": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "position-anchor": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "position-area": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "position-visibility": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "position-try": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "flexbox": {
+    "flex": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "flex-direction": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "flex-wrap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "flex-basis": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "flex-grow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "flex-shrink": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "order": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "grids": {
+    "grid-areas": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "grid-columns": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-rows": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-auto-flow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "grid-auto-columns": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-auto-rows": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-area": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-column": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-column-span": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-column-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-column-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-row": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-row-span": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-row-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grid-row-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "item-direction": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "item-track": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "item-wrap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "item-cross": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "item-pack": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "alignments": {
+    "justify-content": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "justify-items": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "justify-self": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "align-content": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "align-items": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "align-self": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "place-content": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "place-items": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "place-self": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "gutters": {
+    "gap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "rule": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-break": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "rule-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-inset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-inset-cap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-inset-junction": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-inset-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-inset-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-overlap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "rule-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-visibility-items": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rule-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "gradients": {
+    "background-gradient": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "border-gradient": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "mask-gradient": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "mask-edges": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    }
+  },
+  "backgrounds": {
+    "background-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-image": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-repeat": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": ["bg-repeat:both", "bg-repeat:x", "bg-repeat:y", "bg-repeat:none"],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-attachment": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-origin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "background-clip": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "masking": {
+    "clip-path": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-image": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-repeat": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-origin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-clip": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-mode": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-composite": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "mask-type": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "borders": {
+    "border": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "border-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-shape": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-image": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-image-source": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-image-slice": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-image-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-image-outset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-repeat": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "border-radius": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "corner": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "corner-shape": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "outlines": {
+    "outline": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "outline-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "outline-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "outline-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "outline-offset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    }
+  },
+  "dividers": {
+    "divide-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "divide-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "divide-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "containments": {
+    "contain": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "content-visibility": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "container-type": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "container-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "contain-intrinsic-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "contain-intrinsic-height": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "contain-intrinsic-block-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "contain-intrinsic-inline-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "min-intrinsic-sizing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "interpolate-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "tables": {
+    "table-layout": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "border-collapse": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "border-spacing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "caption-side": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "empty-cells": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "publishing": {
+    "columns": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "column-count": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "column-height": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "column-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "column-fill": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "column-wrap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "column-span": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "break-before": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "break-after": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "break-inside": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "box-decoration-break": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "page": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "orphans": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "widows": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "running": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "bookmark-level": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "bookmark-label": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "bookmark-state": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "footnote-display": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "footnote-policy": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    }
+  },
+  "wrapping": {
+    "shape-outside": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "shape-inside": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "shape-margin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "shape-image-threshold": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "border-boundary": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "wrap-flow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "wrap-through": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "overflows": {
+    "overflow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "overflow-anchor": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "overflow-clip-margin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "text-overflow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "line-clamp": {
+      "tier": "advanced",
+      "kind": "recipe",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      },
+      "browserGate": "Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand."
+    }
+  },
+  "scrolling": {
+    "scroll-behavior": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "overscroll-behavior": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-margin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "scroll-padding": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "scroll-snap-type": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-snap-align": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-snap-stop": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-marker-group": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-target-group": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-start-target": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-initial-target": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "scroll-timeline-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "scroll-timeline-axis": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "view-timeline-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "view-timeline-axis": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "view-timeline-inset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "timeline-scope": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "scrollbars": {
+    "scrollbar-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "scrollbar-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "scrollbar-thumb": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "scrollbar-track": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "scrollbar-gutter": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    }
+  },
+  "fonts": {
+    "font-family": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-size-adjust": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-weight": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-stretch": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-smoothing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "font-kerning": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-optical-sizing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-feature-settings": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-variation-settings": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "font-variant-numeric": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-caps": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-ligatures": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-east-asian": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-alternates": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-variant-emoji": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-synthesis-weight": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-synthesis-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-synthesis-small-caps": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-language-override": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "font-palette": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "typography": {
+    "text-align": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-align-last": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-align-all": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-group-align": {
+      "tier": "experimental",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "browserGate": "CSS Text Level 4 draft feature with limited browser support."
+    },
+    "text-justify": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-indent": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "line-height": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "initial-letter": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "initial-letter-align": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "initial-letter-wrap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-box-trim": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-box-edge": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-wrap": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-wrap-mode": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-wrap-style": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "white-space": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "white-space-collapse": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "white-space-trim": {
+      "tier": "advanced",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "wrap-before": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "wrap-after": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "wrap-inside": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "line-break": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "overflow-wrap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": ["overflow-wrap:break"],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "word-break": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": ["word-break:all", "word-break:keep"],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-transform": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": ["text-transform:normalcase"],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-autospace": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-spacing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-spacing-trim": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "letter-spacing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "word-spacing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "word-space-transform": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "tab-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphens": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphenate-character": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphenate-limit-zone": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphenate-limit-chars": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphenate-limit-lines": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "hyphenate-limit-last": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "vertical-align": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "line-grid": {
+      "tier": "experimental",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "browserGate": "CSS Rhythmic Sizing draft feature with limited browser support."
+    },
+    "line-snap": {
+      "tier": "experimental",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "browserGate": "CSS Rhythmic Sizing draft feature with limited browser support."
+    },
+    "line-fit-edge": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "line-padding": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "line-height-step": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "box-snap": {
+      "tier": "experimental",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "browserGate": "CSS Rhythmic Sizing draft feature with limited browser support."
+    },
+    "baseline-source": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "baseline-shift": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "dominant-baseline": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "alignment-baseline": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-step": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-step-size": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-step-insert": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-step-align": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "block-step-round": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "inline-sizing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "writing-mode": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "direction": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "unicode-bidi": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-orientation": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-combine-upright": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "ruby-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "ruby-align": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "ruby-merge": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "ruby-overhang": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "decorations": {
+    "text-decoration-line": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-thickness": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-skip-ink": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-skip-box": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-skip-self": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-decoration-skip-spaces": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-underline-offset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-underline-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-emphasis": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-emphasis-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-emphasis-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-emphasis-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-emphasis-skip": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-stroke": {
+      "tier": "advanced",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "browserGate": "Non-standard WebKit-prefixed shorthand; confirm browser support before production use."
+    },
+    "text-stroke-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-stroke-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "contents": {
+    "content": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "quotes": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": true
+      }
+    },
+    "string-set": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "list-style-type": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "list-style-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "list-style-image": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "marker-side": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "counter-increment": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "counter-reset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "counter-set": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "speech": {
+    "speak": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-family": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-rate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-pitch": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-range": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-volume": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-stress": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-balance": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "voice-duration": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "pause-before": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "pause-after": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "rest-before": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "rest-after": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "cue-before": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "cue-after": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "shadows": {
+    "shadow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "shadow-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "shadow-outline-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "shadow-outline-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "shadow-outline-offset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "shadow-outline-offset-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "inset-shadow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "inset-shadow-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "inset-shadow-outline-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "inset-shadow-outline-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-shadow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "text-shadow-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "graphics": {
+    "aspect-ratio": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "object-fit": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "object-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "image-orientation": {
+      "tier": "experimental",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      },
+      "browserGate": "Limited browser support; prefer correctly oriented image assets when possible."
+    },
+    "will-change": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "dynamic-range-limit": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "text-rendering": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "image-rendering": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "image-resolution": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "svgs": {
+    "fill-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "fill-opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "fill-rule": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "stroke-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "stroke-width": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "stroke-opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "stroke-dasharray": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "stroke-dashoffset": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "stroke-linecap": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "stroke-linejoin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "stroke-miterlimit": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "clip-rule": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "paint-order": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "marker-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "marker-mid": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    },
+    "marker-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "filters": {
+    "blur": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "brightness": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "contrast": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "grayscale": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "invert": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "filter-opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "saturate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "sepia": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "hue-rotate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "drop-shadow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "filter": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "backdrop-blur": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-brightness": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-contrast": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-grayscale": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-invert": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-saturate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-sepia": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-hue-rotate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "backdrop-filter": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "color-interpolation-filters": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "flood-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "flood-opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "lighting-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "compositing": {
+    "opacity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "mix-blend-mode": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "background-blend-mode": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "isolation": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  },
+  "transforms": {
+    "transform": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transform-origin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transform-box": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transform-style": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "translate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "translate-x": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "translate-y": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "translate-z": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "scale": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "scale-x": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "scale-y": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "scale-z": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "rotate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "rotate-x": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "rotate-y": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "rotate-z": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "skew": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "skew-x": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "skew-y": {
+      "tier": "advanced",
+      "kind": "composer",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": false
+      }
+    },
+    "perspective": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "perspective-origin": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "backface-visibility": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "zoom": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "motions": {
+    "offset-path": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "offset-distance": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "offset-rotate": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "offset-anchor": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "offset-position": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    }
+  },
+  "transitions": {
+    "transition": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transition-property": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transition-duration": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transition-timing-function": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transition-delay": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "transition-behavior": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "view-transition-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "view-transition-class": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "view-transition-group": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "view-transition-scope": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "animations": {
+    "animation": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-name": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-duration": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-timing-function": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-delay": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-iteration-count": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-direction": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-fill-mode": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-play-state": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-composition": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-timeline": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-range-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "animation-range-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "adjustments": {
+    "cursor": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "pointer-events": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "user-select": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "touch-action": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "resize": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "interactivity": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "interest-delay-start": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "interest-delay-end": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "window-drag": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "appearance": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "field-sizing": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "accent-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "caret-color": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "caret-shape": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "caret-animation": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "color-scheme": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "forced-color-adjust": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    },
+    "print-color-adjust": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      }
+    }
+  },
+  "navigations": {
+    "screen-reader": {
+      "tier": "stable",
+      "kind": "recipe",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": false
+      }
+    },
+    "reading-flow": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "reading-order": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": true,
+        "global": false
+      }
+    },
+    "nav-up": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "nav-right": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "nav-down": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "nav-left": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": false,
+        "global": false
+      }
+    },
+    "spatial-navigation-contain": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "spatial-navigation-action": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    },
+    "spatial-navigation-function": {
+      "tier": "stable",
+      "kind": "direct",
+      "aliases": [],
+      "forms": {
+        "arbitrary": false,
+        "variable": false,
+        "global": true
+      }
+    }
+  }
+}

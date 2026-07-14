@@ -80,8 +80,10 @@ export const transitions: Rule<Theme>[] = [
     ([, v]) => {
       const property = TRANSITION_PRESET_MAP[v];
       if (property != null) return transitionDeclarations(property);
+      const raw = h.bracket.cssvar.global(v);
+      if (raw != null) return { transition: raw };
     },
-    { autocomplete: ["transition:(full|none|all|colors|opacity|shadow|transform)"] },
+    { autocomplete: ["transition:(full|none|all|colors|opacity|shadow|transform)", "transition:[]"] },
   ],
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],

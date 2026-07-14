@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { categories } from "../stories/_vocab/categories.ts";
+import { metadataFor } from "../stories/_vocab/pageMetadata.ts";
 import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
 import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
 import { parseStandardStoryExports } from "./audit-standard-stories.mjs";
@@ -129,12 +130,15 @@ function referencedValues(html) {
   return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeHtml(match[1])));
 }
 
-export function inspectRenderedStory({ displayName, html, hasDemo, referenceValues, colorReference }) {
+export function inspectRenderedStory({ category, property, displayName, html, hasDemo, referenceValues, colorReference }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
   const hasTokenReference = html.includes('data-token-reference="collapsed"');
+  const title = pageTitle(html);
+  const { tier } = metadataFor(category, property);
+  const expectedDisplayName = tier === "stable" ? title : `${tier} · ${title}`;
 
-  if (pageTitle(html) !== displayName) issues.push("title does not match the Storybook sidebar name");
+  if (displayName !== expectedDisplayName) issues.push("title does not match the Storybook sidebar name or choice tier");
   if (pageDescription(html).length < minimumDescriptionLength) issues.push("description is missing or too short");
   if (!hasW3cLink(html)) issues.push("W3C property link is missing");
   if (!hasCoreExamples) issues.push("Core examples section is missing");
@@ -173,7 +177,7 @@ export function inspectRenderedCompanionStory({ displayName, html, profile, mini
 
   if (profile === "coverage") {
     if (!html.includes('data-coverage-index=""') || !html.includes('data-coverage-matrix=""')) issues.push("coverage navigation or matrix is missing");
-    if (!["Supported", "Planned", "Not provided", "Pending"].every((label) => html.includes(label))) issues.push("coverage status legend is incomplete");
+    if (!["Provided", "Planned", "Not provided", "Pending"].every((label) => html.includes(label))) issues.push("coverage status legend is incomplete");
     const propertyLinks = [...html.matchAll(/<a\b[^>]*data-coverage-property-link=""[^>]*>/g)].map((match) => match[0].match(/href="([^"]+)"/)?.[1] ?? "");
     const isOfficialCssSpec = (href) => href.startsWith("https://www.w3.org/") || href.startsWith("https://drafts.csswg.org/");
     if (!propertyLinks.length || propertyLinks.some((href) => !isOfficialCssSpec(href))) issues.push("coverage property links are incomplete");

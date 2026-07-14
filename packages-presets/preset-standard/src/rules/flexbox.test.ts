@@ -7,15 +7,16 @@ describe("flex shorthand", () => {
   assertRule("flex:1", ".flex\\:1{flex:1 1 0%;}");
   assertRule("flex:auto", ".flex\\:auto{flex:1 1 auto;}");
   assertRule("flex:initial", ".flex\\:initial{flex:0 1 auto;}");
-  assertRule("flex:none", ".flex\\:none{flex:none;}");
-  assertRule("flex:2", ".flex\\:2{flex:2;}");
-  assertRule("flex:+2", ".flex\\:\\+2{flex:+2;}");
-  assertRule("flex:1e2", ".flex\\:1e2{flex:1e2;}");
-  assertRule("flex:[4]", ".flex\\:\\[4\\]{flex:4;}");
+  assertRule("flex:none", ".flex\\:none{flex:0 0 auto;}");
+  assertRule("flex:2", ".flex\\:2{flex:2 1 0%;}");
+  assertRule("flex:+2", ".flex\\:\\+2{flex:+2 1 0%;}");
+  assertRule("flex:1e2", ".flex\\:1e2{flex:1e2 1 0%;}");
 
-  assertRule("flex:[2_2_0%]", ".flex\\:\\[2_2_0\\%\\]{flex:2 2 0%;}");
-  assertRule("flex:$x", ".flex\\:\\$x{flex:var(--x);}");
+  assertRule("flex:[4]", "");
+  assertRule("flex:[2_2_0%]", "");
+  assertRule("flex:$x", "");
   assertRule("flex:inherit", ".flex\\:inherit{flex:inherit;}");
+  assertRule("flex:unset", ".flex\\:unset{flex:unset;}");
   assertRule("flex:-1", "");
   assertRule("flex:[-1_1_auto]", "");
   assertRule("flex:foo", "");
@@ -26,6 +27,7 @@ describe("flex-direction", () => {
   assertRule("flex-direction:row-reverse", ".flex-direction\\:row-reverse{flex-direction:row-reverse;}");
   assertRule("flex-direction:column", ".flex-direction\\:column{flex-direction:column;}");
   assertRule("flex-direction:column-reverse", ".flex-direction\\:column-reverse{flex-direction:column-reverse;}");
+  assertRule("flex-direction:inherit", ".flex-direction\\:inherit{flex-direction:inherit;}");
 
   assertRule("flex-row", "");
   assertRule("flex-row-reverse", "");
@@ -41,6 +43,7 @@ describe("flex-wrap", () => {
   assertRule("flex-wrap:wrap", ".flex-wrap\\:wrap{flex-wrap:wrap;}");
   assertRule("flex-wrap:nowrap", ".flex-wrap\\:nowrap{flex-wrap:nowrap;}");
   assertRule("flex-wrap:wrap-reverse", ".flex-wrap\\:wrap-reverse{flex-wrap:wrap-reverse;}");
+  assertRule("flex-wrap:inherit", ".flex-wrap\\:inherit{flex-wrap:inherit;}");
 
   assertRule("flex-wrap", "");
   assertRule("flex-nowrap", "");

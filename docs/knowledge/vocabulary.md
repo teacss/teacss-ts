@@ -1,10 +1,11 @@
 # TeaCSS preset-standard 词汇表
 
-`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。
+`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。该清单也统一声明页面层级、规则类型和兼容别名。
 
 - 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。
 - 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。
 - 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。
+- `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。
 - 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `/NN` 透明度语法,由各颜色属性自己的前缀承载。
 - `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。
 
@@ -243,20 +244,20 @@ Group order:
 | `position:revert-layer` | `position:revert-layer;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### box-sizing
+### box-sizing · stable · direct
 
-| 名称 | 结果 |
-|---|---|
-| `box-sizing:border` | `box-sizing:border-box;` |
-| `box-sizing:content` | `box-sizing:content-box;` |
-| `box-sizing:border-box` | `box-sizing:border-box;` |
-| `box-sizing:content-box` | `box-sizing:content-box;` |
-| `box-sizing:inherit` | `box-sizing:inherit;` |
-| `box-sizing:initial` | `box-sizing:initial;` |
-| `box-sizing:revert` | `box-sizing:revert;` |
-| `box-sizing:revert-layer` | `box-sizing:revert-layer;` |
-| `box-sizing:unset` | `box-sizing:unset;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| 名称 | 角色 | 结果 |
+|---|---|---|
+| `box-sizing:border` | canonical | `box-sizing:border-box;` |
+| `box-sizing:content` | canonical | `box-sizing:content-box;` |
+| `box-sizing:border-box` | alias | `box-sizing:border-box;` |
+| `box-sizing:content-box` | alias | `box-sizing:content-box;` |
+| `box-sizing:inherit` | canonical | `box-sizing:inherit;` |
+| `box-sizing:initial` | canonical | `box-sizing:initial;` |
+| `box-sizing:revert` | canonical | `box-sizing:revert;` |
+| `box-sizing:revert-layer` | canonical | `box-sizing:revert-layer;` |
+| `box-sizing:unset` | canonical | `box-sizing:unset;` |
+| … |  | Storybook 展示剩余 2 条生成示例 |
 
 ### float
 
@@ -407,20 +408,19 @@ Group order:
 
 ## flexbox
 
-### flex
+### flex · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
 | `flex:1` | `flex:1 1 0%;` |
-| `flex:none` | `flex:none;` |
+| `flex:none` | `flex:0 0 auto;` |
 | `flex:initial` | `flex:0 1 auto;` |
 | `flex:auto` | `flex:1 1 auto;` |
-| `flex:2` | `flex:2;` |
-| `flex:[2_2_0%]` | `flex:2 2 0%;` |
-| `flex:$flex` | `flex:var(--flex);` |
+| `flex:2` | `flex:2 1 0%;` |
 | `flex:inherit` | `flex:inherit;` |
 | `flex:revert` | `flex:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `flex:revert-layer` | `flex:revert-layer;` |
+| `flex:unset` | `flex:unset;` |
 
 ### flex-direction
 
@@ -430,6 +430,11 @@ Group order:
 | `flex-direction:row-reverse` | `flex-direction:row-reverse;` |
 | `flex-direction:column` | `flex-direction:column;` |
 | `flex-direction:column-reverse` | `flex-direction:column-reverse;` |
+| `flex-direction:inherit` | `flex-direction:inherit;` |
+| `flex-direction:initial` | `flex-direction:initial;` |
+| `flex-direction:revert` | `flex-direction:revert;` |
+| `flex-direction:revert-layer` | `flex-direction:revert-layer;` |
+| `flex-direction:unset` | `flex-direction:unset;` |
 
 ### flex-wrap
 
@@ -438,6 +443,11 @@ Group order:
 | `flex-wrap:wrap` | `flex-wrap:wrap;` |
 | `flex-wrap:nowrap` | `flex-wrap:nowrap;` |
 | `flex-wrap:wrap-reverse` | `flex-wrap:wrap-reverse;` |
+| `flex-wrap:inherit` | `flex-wrap:inherit;` |
+| `flex-wrap:initial` | `flex-wrap:initial;` |
+| `flex-wrap:revert` | `flex-wrap:revert;` |
+| `flex-wrap:revert-layer` | `flex-wrap:revert-layer;` |
+| `flex-wrap:unset` | `flex-wrap:unset;` |
 
 ### flex-basis
 
@@ -1181,20 +1191,20 @@ Group order:
 | `bg-size:inherit` | `background-size:inherit;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### background-repeat
+### background-repeat · stable · direct
 
-| 名称 | 结果 |
-|---|---|
-| `bg-repeat:repeat` | `background-repeat:repeat;` |
-| `bg-repeat:repeat-x` | `background-repeat:repeat-x;` |
-| `bg-repeat:repeat-y` | `background-repeat:repeat-y;` |
-| `bg-repeat:no-repeat` | `background-repeat:no-repeat;` |
-| `bg-repeat:space` | `background-repeat:space;` |
-| `bg-repeat:round` | `background-repeat:round;` |
-| `bg-repeat:both` | `background-repeat:repeat;` |
-| `bg-repeat:x` | `background-repeat:repeat-x;` |
-| `bg-repeat:y` | `background-repeat:repeat-y;` |
-| … | Storybook 展示剩余 8 条生成示例 |
+| 名称 | 角色 | 结果 |
+|---|---|---|
+| `bg-repeat:repeat` | canonical | `background-repeat:repeat;` |
+| `bg-repeat:repeat-x` | canonical | `background-repeat:repeat-x;` |
+| `bg-repeat:repeat-y` | canonical | `background-repeat:repeat-y;` |
+| `bg-repeat:no-repeat` | canonical | `background-repeat:no-repeat;` |
+| `bg-repeat:space` | canonical | `background-repeat:space;` |
+| `bg-repeat:round` | canonical | `background-repeat:round;` |
+| `bg-repeat:both` | alias | `background-repeat:repeat;` |
+| `bg-repeat:x` | alias | `background-repeat:repeat-x;` |
+| `bg-repeat:y` | alias | `background-repeat:repeat-y;` |
+| … |  | Storybook 展示剩余 8 条生成示例 |
 
 ### background-attachment
 
@@ -1392,7 +1402,7 @@ Group order:
 
 ## borders
 
-### border
+### border · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -1405,7 +1415,7 @@ Group order:
 | `border-r` | `border-right:1px solid var(--color-border, #D9D9D9);` |
 | `border-b` | `border-bottom:1px solid var(--color-border, #D9D9D9);` |
 | `border-l` | `border-left:1px solid var(--color-border, #D9D9D9);` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| … | Storybook 展示剩余 95 条生成示例 |
 
 ### border-width
 
@@ -1600,11 +1610,18 @@ Group order:
 
 ## outlines
 
-### outline
+### outline · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
 | `outline` | `outline:1px solid var(--color-border, #D9D9D9);` |
+| `outline:[2px_solid_red]` | `outline:2px solid red;` |
+| `outline:$outline` | `outline:var(--outline);` |
+| `outline:inherit` | `outline:inherit;` |
+| `outline:initial` | `outline:initial;` |
+| `outline:revert` | `outline:revert;` |
+| `outline:revert-layer` | `outline:revert-layer;` |
+| `outline:unset` | `outline:unset;` |
 
 ### outline-width
 
@@ -2268,7 +2285,9 @@ Group order:
 | `text-overflow:ellipsis` | `text-overflow:ellipsis;` |
 | `text-overflow:truncate` | `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;` |
 
-### line-clamp
+### line-clamp · advanced · recipe
+
+> Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand.
 
 | 名称 | 结果 |
 |---|---|
@@ -2876,7 +2895,7 @@ Group order:
 
 ## typography
 
-### text-align
+### text-align · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -2891,7 +2910,7 @@ Group order:
 | `text-align:[center]` | `text-align:center;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### text-align-last
+### text-align-last · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -2902,11 +2921,11 @@ Group order:
 | `text-align-last:right` | `text-align-last:right;` |
 | `text-align-last:center` | `text-align-last:center;` |
 | `text-align-last:justify` | `text-align-last:justify;` |
+| `text-align-last:match-parent` | `text-align-last:match-parent;` |
 | `text-align-last:inherit` | `text-align-last:inherit;` |
-| `text-align-last:initial` | `text-align-last:initial;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
-### text-align-all
+### text-align-all · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -2921,7 +2940,9 @@ Group order:
 | `text-align-all:initial` | `text-align-all:initial;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### text-group-align
+### text-group-align · experimental · direct
+
+> CSS Text Level 4 draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -2944,12 +2965,12 @@ Group order:
 | `text-justify:none` | `text-justify:none;` |
 | `text-justify:inter-word` | `text-justify:inter-word;` |
 | `text-justify:inter-character` | `text-justify:inter-character;` |
+| `text-justify:ruby` | `text-justify:ruby;` |
+| `text-justify:no-compress` | `text-justify:no-compress;` |
 | `text-justify:inherit` | `text-justify:inherit;` |
 | `text-justify:initial` | `text-justify:initial;` |
 | `text-justify:revert` | `text-justify:revert;` |
-| `text-justify:revert-layer` | `text-justify:revert-layer;` |
-| `text-justify:unset` | `text-justify:unset;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### text-indent
 
@@ -3056,7 +3077,7 @@ Group order:
 | `text-box-edge:unset` | `text-box-edge:unset;` |
 | … | Storybook 展示剩余 2 条生成示例 |
 
-### text-wrap
+### text-wrap · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -3071,7 +3092,7 @@ Group order:
 | `text-wrap:initial` | `text-wrap:initial;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### text-wrap-mode
+### text-wrap-mode · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -3085,7 +3106,7 @@ Group order:
 | `text-wrap-mode:[nowrap]` | `text-wrap-mode:nowrap;` |
 | `text-wrap-mode:$wrapMode` | `text-wrap-mode:var(--wrapMode);` |
 
-### text-wrap-style
+### text-wrap-style · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -3093,14 +3114,14 @@ Group order:
 | `text-wrap-style:balance` | `text-wrap-style:balance;` |
 | `text-wrap-style:stable` | `text-wrap-style:stable;` |
 | `text-wrap-style:pretty` | `text-wrap-style:pretty;` |
+| `text-wrap-style:avoid-orphans` | `text-wrap-style:avoid-orphans;` |
 | `text-wrap-style:inherit` | `text-wrap-style:inherit;` |
 | `text-wrap-style:initial` | `text-wrap-style:initial;` |
 | `text-wrap-style:revert` | `text-wrap-style:revert;` |
 | `text-wrap-style:revert-layer` | `text-wrap-style:revert-layer;` |
-| `text-wrap-style:unset` | `text-wrap-style:unset;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
-### white-space
+### white-space · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -3115,7 +3136,7 @@ Group order:
 | `white-space:inherit` | `white-space:inherit;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### white-space-collapse
+### white-space-collapse · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -3130,7 +3151,7 @@ Group order:
 | `white-space-collapse:revert` | `white-space-collapse:revert;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### white-space-trim
+### white-space-trim · advanced · direct
 
 | 名称 | 结果 |
 |---|---|
@@ -3204,35 +3225,35 @@ Group order:
 | `line-break:revert-layer` | `line-break:revert-layer;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### overflow-wrap
+### overflow-wrap · stable · direct
 
-| 名称 | 结果 |
-|---|---|
-| `overflow-wrap:normal` | `overflow-wrap:normal;` |
-| `overflow-wrap:break-word` | `overflow-wrap:break-word;` |
-| `overflow-wrap:anywhere` | `overflow-wrap:anywhere;` |
-| `overflow-wrap:break` | `overflow-wrap:break-word;` |
-| `overflow-wrap:[anywhere]` | `overflow-wrap:anywhere;` |
-| `overflow-wrap:$overflowWrap` | `overflow-wrap:var(--overflowWrap);` |
-| `overflow-wrap:inherit` | `overflow-wrap:inherit;` |
-| `overflow-wrap:initial` | `overflow-wrap:initial;` |
-| `overflow-wrap:revert` | `overflow-wrap:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| 名称 | 角色 | 结果 |
+|---|---|---|
+| `overflow-wrap:normal` | canonical | `overflow-wrap:normal;` |
+| `overflow-wrap:break-word` | canonical | `overflow-wrap:break-word;` |
+| `overflow-wrap:anywhere` | canonical | `overflow-wrap:anywhere;` |
+| `overflow-wrap:break` | alias | `overflow-wrap:break-word;` |
+| `overflow-wrap:[anywhere]` | canonical | `overflow-wrap:anywhere;` |
+| `overflow-wrap:$overflowWrap` | canonical | `overflow-wrap:var(--overflowWrap);` |
+| `overflow-wrap:inherit` | canonical | `overflow-wrap:inherit;` |
+| `overflow-wrap:initial` | canonical | `overflow-wrap:initial;` |
+| `overflow-wrap:revert` | canonical | `overflow-wrap:revert;` |
+| … |  | Storybook 展示剩余 2 条生成示例 |
 
-### word-break
+### word-break · stable · direct
 
-| 名称 | 结果 |
-|---|---|
-| `word-break:normal` | `word-break:normal;` |
-| `word-break:break-all` | `word-break:break-all;` |
-| `word-break:keep-all` | `word-break:keep-all;` |
-| `word-break:break-word` | `word-break:break-word;` |
-| `word-break:auto-phrase` | `word-break:auto-phrase;` |
-| `word-break:all` | `word-break:break-all;` |
-| `word-break:keep` | `word-break:keep-all;` |
-| `word-break:[break-all]` | `word-break:break-all;` |
-| `word-break:$wordBreak` | `word-break:var(--wordBreak);` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| 名称 | 角色 | 结果 |
+|---|---|---|
+| `word-break:normal` | canonical | `word-break:normal;` |
+| `word-break:break-all` | canonical | `word-break:break-all;` |
+| `word-break:keep-all` | canonical | `word-break:keep-all;` |
+| `word-break:break-word` | canonical | `word-break:break-word;` |
+| `word-break:auto-phrase` | canonical | `word-break:auto-phrase;` |
+| `word-break:manual` | canonical | `word-break:manual;` |
+| `word-break:all` | alias | `word-break:break-all;` |
+| `word-break:keep` | alias | `word-break:keep-all;` |
+| `word-break:[break-all]` | canonical | `word-break:break-all;` |
+| … |  | Storybook 展示剩余 6 条生成示例 |
 
 ### text-color
 
@@ -3249,20 +3270,20 @@ Group order:
 | `text-color:gray-800` | `color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### text-transform
+### text-transform · stable · direct
 
-| 名称 | 结果 |
-|---|---|
-| `text-transform:none` | `text-transform:none;` |
-| `text-transform:uppercase` | `text-transform:uppercase;` |
-| `text-transform:lowercase` | `text-transform:lowercase;` |
-| `text-transform:capitalize` | `text-transform:capitalize;` |
-| `text-transform:normalcase` | `text-transform:none;` |
-| `text-transform:full-width` | `text-transform:full-width;` |
-| `text-transform:full-size-kana` | `text-transform:full-size-kana;` |
-| `text-transform:[uppercase_full-width]` | `text-transform:uppercase full-width;` |
-| `text-transform:$transform` | `text-transform:var(--transform);` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| 名称 | 角色 | 结果 |
+|---|---|---|
+| `text-transform:none` | canonical | `text-transform:none;` |
+| `text-transform:uppercase` | canonical | `text-transform:uppercase;` |
+| `text-transform:lowercase` | canonical | `text-transform:lowercase;` |
+| `text-transform:capitalize` | canonical | `text-transform:capitalize;` |
+| `text-transform:normalcase` | alias | `text-transform:none;` |
+| `text-transform:full-width` | canonical | `text-transform:full-width;` |
+| `text-transform:full-size-kana` | canonical | `text-transform:full-size-kana;` |
+| `text-transform:math-auto` | canonical | `text-transform:math-auto;` |
+| `text-transform:[uppercase_full-width]` | canonical | `text-transform:uppercase full-width;` |
+| … |  | Storybook 展示剩余 6 条生成示例 |
 
 ### text-autospace
 
@@ -3471,7 +3492,9 @@ Group order:
 | `vertical-align:10px` | `vertical-align:10px;` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### line-grid
+### line-grid · experimental · direct
+
+> CSS Rhythmic Sizing draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -3485,7 +3508,9 @@ Group order:
 | `line-grid:[create]` | `line-grid:create;` |
 | `line-grid:$grid` | `line-grid:var(--grid);` |
 
-### line-snap
+### line-snap · experimental · direct
+
+> CSS Rhythmic Sizing draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -3545,7 +3570,9 @@ Group order:
 | `line-height-step:revert-layer` | `line-height-step:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### box-snap
+### box-snap · experimental · direct
+
+> CSS Rhythmic Sizing draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -3992,7 +4019,7 @@ Group order:
 | `underline-position:unset` | `text-underline-position:unset;` |
 | … | Storybook 展示剩余 2 条生成示例 |
 
-### text-emphasis
+### text-emphasis · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -4066,7 +4093,9 @@ Group order:
 | `text-emphasis-skip:unset` | `text-emphasis-skip:unset;` |
 | … | Storybook 展示剩余 2 条生成示例 |
 
-### text-stroke
+### text-stroke · advanced · shorthand
+
+> Non-standard WebKit-prefixed shorthand; confirm browser support before production use.
 
 | 名称 | 结果 |
 |---|---|
@@ -4689,7 +4718,9 @@ Group order:
 | `object-position:bottom-right` | `object-position:bottom right;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### image-orientation
+### image-orientation · experimental · direct
+
+> Limited browser support; prefer correctly oriented image assets when possible.
 
 | 名称 | 结果 |
 |---|---|
@@ -5476,7 +5507,7 @@ Group order:
 | `translate:initial` | `translate:initial;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### translate-x
+### translate-x · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5489,7 +5520,7 @@ Group order:
 | `translate-x:[12px]` | `--T-translate-x:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-x:$translateX` | `--T-translate-x:var(--translateX);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 
-### translate-y
+### translate-y · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5502,7 +5533,7 @@ Group order:
 | `translate-y:[12px]` | `--T-translate-y:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-y:$translateY` | `--T-translate-y:var(--translateY);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 
-### translate-z
+### translate-z · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5529,7 +5560,7 @@ Group order:
 | `scale:$scale` | `scale:var(--scale);` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### scale-x
+### scale-x · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5543,7 +5574,7 @@ Group order:
 | `scale-x:[1.25]` | `--T-scale-x:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-x:$scaleX` | `--T-scale-x:var(--scaleX);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 
-### scale-y
+### scale-y · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5557,7 +5588,7 @@ Group order:
 | `scale-y:[1.25]` | `--T-scale-y:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-y:$scaleY` | `--T-scale-y:var(--scaleY);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 
-### scale-z
+### scale-z · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5586,7 +5617,7 @@ Group order:
 | `rotate:-90` | `rotate:-90deg;` |
 | … | Storybook 展示剩余 11 条生成示例 |
 
-### rotate-x
+### rotate-x · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5597,7 +5628,7 @@ Group order:
 | `rotate-x:[0.5turn]` | `--T-rotate-x:rotateX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 | `rotate-x:$rotateX` | `--T-rotate-x:rotateX(var(--rotateX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
-### rotate-y
+### rotate-y · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5608,7 +5639,7 @@ Group order:
 | `rotate-y:[0.5turn]` | `--T-rotate-y:rotateY(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 | `rotate-y:$rotateY` | `--T-rotate-y:rotateY(var(--rotateY));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
-### rotate-z
+### rotate-z · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5630,7 +5661,7 @@ Group order:
 | `skew:[12deg_6deg]` | `--T-skew:skew(12deg, 6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 | `skew:$skew` | `--T-skew:skew(var(--skew));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
-### skew-x
+### skew-x · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5641,7 +5672,7 @@ Group order:
 | `skew-x:[0.5turn]` | `--T-skew-x:skewX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 | `skew-x:$skewX` | `--T-skew-x:skewX(var(--skewX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
-### skew-y
+### skew-y · advanced · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5758,7 +5789,7 @@ Group order:
 
 ## transitions
 
-### transition
+### transition · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -5769,6 +5800,9 @@ Group order:
 | `transition:opacity` | `transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;` |
 | `transition:shadow` | `transition-property:box-shadow;transition-timing-function:ease;transition-duration:150ms;` |
 | `transition:transform` | `transition-property:transform, translate, scale, rotate;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:[opacity_200ms_ease]` | `transition:opacity 200ms ease;` |
+| `transition:$transition` | `transition:var(--transition);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### transition-property
 
@@ -5904,7 +5938,7 @@ Group order:
 
 ## animations
 
-### animation
+### animation · stable · shorthand
 
 | 名称 | 结果 |
 |---|---|
@@ -5917,7 +5951,7 @@ Group order:
 | `animation:flash` | `animation:flash 1s;` |
 | `animation:pulse-alt` | `animation:pulse-alt 1s ease-in-out infinite;` |
 | `animation:rubber-band` | `animation:rubber-band 1s;` |
-| … | Storybook 展示剩余 97 条生成示例 |
+| … | Storybook 展示剩余 102 条生成示例 |
 
 ### animation-name
 
@@ -6367,7 +6401,7 @@ Group order:
 
 ## navigations
 
-### screen-reader
+### screen-reader · stable · recipe
 
 | 名称 | 结果 |
 |---|---|

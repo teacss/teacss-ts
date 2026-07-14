@@ -6,6 +6,7 @@ import { tokenValueFromClassName } from "./tokenReferenceRows";
 export type GeneratedVocabTable = Record<string, VocabRow[]>;
 
 export type GeneratedGuidanceRow = RuleGuidanceRow & {
+  role?: "alias";
   value: string;
 };
 
@@ -31,6 +32,6 @@ export function supportedValueGuidance(property: string, value: string) {
 export function rowsForGeneratedGuidance(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode): GeneratedGuidanceRow[] {
   return (table[property] ?? []).map((row) => {
     const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, guidance: guidance(value, row.class), value };
+    return { className: row.class, css: row.css, guidance: guidance(value, row.class), role: row.role, value };
   });
 }

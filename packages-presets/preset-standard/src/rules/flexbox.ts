@@ -53,10 +53,10 @@ function nonnegativeNumber(value: string): string | number | undefined {
   return h.cssvar.global(value) ?? (nonnegativeCssNumberRe.test(value) ? value : undefined);
 }
 
-function flexShorthandValue(value: string): string | number | undefined {
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) return hasDefiniteNegativeComponent(arbitrary) ? undefined : arbitrary;
-  return h.cssvar.global(value) ?? (nonnegativeCssNumberRe.test(value) ? value : undefined);
+function flexShorthandValue(value: string): string | undefined {
+  const global = h.global(value);
+  if (global != null) return global;
+  return nonnegativeCssNumberRe.test(value) ? `${value} 1 0%` : undefined;
 }
 
 function integerValue(value: string): string | undefined {
@@ -75,7 +75,7 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:1", { flex: "1 1 0%" }],
   ["flex:auto", { flex: "1 1 auto" }],
   ["flex:initial", { flex: "0 1 auto" }],
-  ["flex:none", { flex: "none" }],
+  ["flex:none", { flex: "0 0 auto" }],
   // flex-direction: colon syntax only.
   ...makeStaticRules("flex-direction", constants.flexDirectionValues),
   // flex-wrap: colon syntax only.
@@ -85,7 +85,7 @@ export const flexbox: Rule<Theme>[] = [
   ["order:first", { order: "calc(-infinity)" }],
   ["order:last", { order: "calc(infinity)" }],
   ["order:none", { order: "0" }],
-  // flex:<number> / flex:[…] / flex:$x
+  // flex:<number> / CSS-wide keyword. Custom component combinations use the longhands.
   [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
   // ── flex-basis ─────────────────────────────────────────────────────────────

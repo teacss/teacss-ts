@@ -117,4 +117,16 @@ describe("Background demos", () => {
     expect(countOccurrences(html, "Moves the background with the element&#x27;s scrollable content.")).toEqual(2);
     expect(html.includes(":$value")).toEqual(false);
   });
+
+  it("keeps background-repeat aliases out of core examples", () => {
+    const html = renderToStaticMarkup(<BackgroundRepeatDemo />);
+    const examples = html.slice(0, html.indexOf('data-token-reference="collapsed"'));
+
+    expect(examples.includes("bg-repeat:both")).toEqual(false);
+    expect(examples.includes("bg-repeat:x")).toEqual(false);
+    expect(examples.includes("bg-repeat:y")).toEqual(false);
+    expect(examples.includes("bg-repeat:none")).toEqual(false);
+    expect(html.includes("Compatibility aliases")).toEqual(true);
+    expect(html.includes("Prefer bg-repeat:repeat.")).toEqual(true);
+  });
 });
