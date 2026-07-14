@@ -86,3 +86,21 @@ it("discovers nested config inside a secondary workspace folder by default", asy
 
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeTruthy();
 });
+
+it("warns once when Yarn PnP setup fails across context reloads", async () => {
+  const tempDir = await createTempWorkspace();
+  const warnings: string[] = [];
+
+  await writeFile(path.join(tempDir, ".pnp.cjs"), 'throw new Error("pnp setup failed");\n');
+
+  const manager = new ContextManager(tempDir, {
+    log: noop,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+  await manager.ready;
+  await manager.reload();
+
+  expect(warnings).toEqual([`⚠️ Failed to setup Yarn PnP from ${path.join(tempDir, ".pnp.cjs")}: pnp setup failed`]);
+});

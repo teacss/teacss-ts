@@ -30,6 +30,7 @@ export class ContextManager {
   private configExistsCache = new Map<string, string | false>();
   private loadingContexts = new Map<string, Promise<UnoContext>>();
   private discoveredConfigs = new Set<string>();
+  private yarnPnpSetupFailures = new Set<string>();
   private readonly defaultConfig: UserConfigDefaults = {
     presets: [presetStandard()],
   };
@@ -203,11 +204,19 @@ export class ContextManager {
 
   private setupYarnPnp(dir: string) {
     for (const file of [".pnp.js", ".pnp.cjs"]) {
-      if (existsSync(path.join(dir, file))) {
+      const pnpPath = path.join(dir, file);
+      if (existsSync(pnpPath)) {
         try {
           // eslint-disable-next-line ts/no-require-imports
-          require(path.join(dir, file)).setup();
-        } catch {}
+          require(pnpPath).setup();
+          this.yarnPnpSetupFailures.delete(pnpPath);
+        } catch (error) {
+          if (this.yarnPnpSetupFailures.has(pnpPath)) continue;
+
+          this.yarnPnpSetupFailures.add(pnpPath);
+          const message = error instanceof Error ? error.message : String(error);
+          this.warn(`⚠️ Failed to setup Yarn PnP from ${pnpPath}: ${message}`);
+        }
       }
     }
   }
