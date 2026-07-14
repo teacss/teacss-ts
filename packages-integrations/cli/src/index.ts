@@ -151,7 +151,7 @@ export async function build(_options: CliOptions) {
 
   if (fileCache.size === 0) {
     consola.warn("No files matched the provided patterns.");
-    return;
+    if (!options.watch) return;
   }
 
   if (!options.watch) {
@@ -219,6 +219,7 @@ export async function build(_options: CliOptions) {
               files.splice(index, 1);
             }
           }
+          await ctx.extract("", absolutePath);
         } else if (type === "add") {
           consola.log(`${green(type)} ${dim(file)}`);
           await parseEntries(options, fileCache);

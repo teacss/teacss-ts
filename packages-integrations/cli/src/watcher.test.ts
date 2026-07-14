@@ -47,7 +47,38 @@ it("dedupes watch roots across command-line and config entries", () => {
     ]),
   );
 
-  expect(patterns).toEqual(["/repo/src", "/repo/stories/**/*.tsx", "/repo/docs/*.md"]);
+  expect(patterns).toEqual(["/repo/src", "/repo/stories", "/repo/docs"]);
+});
+
+it("derives a stable directory root from an extension glob", () => {
+  const patterns = resolveWatchPatterns(
+    options([
+      {
+        patterns: ["src/**/*.{ts,tsx,html}"],
+        outFile: "tea.css",
+        rewrite: false,
+        splitCss: true,
+      },
+    ]),
+  );
+
+  expect(patterns).toEqual(["/repo/src"]);
+});
+
+it("does not treat glob-like characters in cwd as part of the pattern", () => {
+  const patterns = resolveWatchPatterns({
+    cwd: "/repo/[app]",
+    entries: [
+      {
+        patterns: ["src/**/*.tsx"],
+        outFile: "tea.css",
+        rewrite: false,
+        splitCss: true,
+      },
+    ],
+  });
+
+  expect(patterns).toEqual(["/repo/[app]/src"]);
 });
 
 it("combines resolved watch roots with current source and config sources", () => {
@@ -128,6 +159,47 @@ async function waitFor(check: () => boolean) {
   throw new Error("timed out waiting for CLI watch output");
 }
 
+it("uses native file events by default", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-native-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class="p:4"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      expect(watcher.options.usePolling).toEqual(false);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("keeps watching when a glob initially matches no files", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-empty-"));
+  const sourceDir = join(root, "src");
+  const source = join(sourceDir, "index.html");
+  const output = join(root, "tea.css");
+
+  try {
+    await build({ cwd: root, patterns: ["src/**/*.{ts,tsx,html}"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      mkdirSync(sourceDir, { recursive: true });
+      writeFileSync(source, '<div class="p:4"></div>\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+      expect(readFileSync(output, "utf8").includes("padding:")).toEqual(true);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("retransforms the latest source in watch mode", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-"));
   const source = join(root, "index.html");
@@ -146,6 +218,36 @@ it("retransforms the latest source in watch mode", async () => {
       await watcher.close();
     }
   } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("releases compiled classes when their source file is deleted", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-compile-delete-"));
+  const card = join(root, "card.html");
+  const list = join(root, "list.html");
+  const output = join(root, "tea.css");
+  const previousExitCode = process.exitCode;
+  writeFileSync(card, '<div class=":css-card: d:flex"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex"));
+
+      rmSync(card);
+      await waitFor(() => existsSync(output) && !readFileSync(output, "utf8").includes("display:flex"));
+
+      writeFileSync(list, '<div class=":css-card: d:grid"></div>\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:grid"));
+
+      expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(false);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    process.exitCode = previousExitCode ?? 0;
     rmSync(root, { recursive: true, force: true });
   }
 });

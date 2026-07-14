@@ -1,7 +1,8 @@
 import process from "node:process";
 import type { FSWatcher } from "chokidar";
-import { normalize, resolve } from "pathe";
+import { dirname, normalize, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
+import { isDynamicPattern } from "tinyglobby";
 import type { ResolvedCliOptions } from "./types";
 
 let watcher: FSWatcher;
@@ -15,8 +16,9 @@ export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "
   const patterns: string[] = [];
 
   for (const pattern of options.entries.flatMap((entry) => entry.patterns)) {
-    const absolute = resolve(options.cwd, pattern);
-    const watched = absolute.endsWith("/**/*") ? absolute.slice(0, -5) : absolute;
+    let watched = pattern;
+    while (isDynamicPattern(watched)) watched = dirname(watched);
+    watched = resolve(options.cwd, watched);
     if (seen.has(watched)) continue;
     seen.add(watched);
     patterns.push(watched);
@@ -70,8 +72,6 @@ export async function getWatcher(options?: ResolvedCliOptions) {
     ignoreInitial: false,
     ignorePermissionErrors: true,
     ignored,
-    usePolling: true,
-    interval: 100,
   });
   watcher = newWatcher;
   return newWatcher;
