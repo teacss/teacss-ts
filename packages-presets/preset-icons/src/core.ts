@@ -134,7 +134,13 @@ export function combineLoaders(loaders: UniversalIconLoader[]) {
 export function createCDNFetchLoader(fetcher: (url: string) => Promise<any>, cdnBase: string, cacheMap: Map<string, IconifyJSON | Promise<IconifyJSON>> = new Map()): UniversalIconLoader {
   function fetchCollection(name: string) {
     if (!icons.includes(name)) return undefined;
-    if (!cacheMap.has(name)) cacheMap.set(name, fetcher(`${cdnBase}@iconify-json/${name}/icons.json`));
+    if (!cacheMap.has(name)) {
+      const request = Promise.resolve().then(() => fetcher(`${cdnBase}@iconify-json/${name}/icons.json`)) as Promise<IconifyJSON>;
+      cacheMap.set(name, request);
+      void request.catch(() => {
+        if (cacheMap.get(name) === request) cacheMap.delete(name);
+      });
+    }
     return cacheMap.get(name)!;
   }
 
