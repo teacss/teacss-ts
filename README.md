@@ -101,6 +101,96 @@ bun add @teacss/merge
 import { createMerger } from "@teacss/merge";
 ```
 
+## AI-Assisted Project Structure
+
+AI collaboration in TeaCSS is treated as a repository system rather than a one-off chat. The workspace provides clear entry points, executable rules, layered documentation, package-local tests, specs, and durable memory.
+
+### Repository Map
+
+```txt
+.
+├── AGENTS.md
+├── README.md
+├── docs/
+│   ├── knowledge/
+│   │   └── index.md
+│   ├── memory/
+│   │   └── index.md
+│   ├── proposals/
+│   │   └── index.md
+│   ├── specs/
+│   │   └── index.md
+│   └── guides/
+│       └── index.md
+├── skills/
+│   ├── llms.md
+│   └── teacss/
+│       └── SKILL.md
+├── packages-engine/
+│   ├── core/                 # @teacss/core
+│   ├── config/               # @teacss/config
+│   ├── runtime/              # @teacss/runtime
+│   ├── merge/                # @teacss/merge
+│   └── autocomplete/         # @teacss/autocomplete
+├── packages-presets/
+│   ├── preset-standard/      # @teacss/preset-standard
+│   ├── preset-icons/         # @teacss/preset-icons
+│   └── rule-helpers/         # @teacss/rule-helpers
+├── packages-integrations/
+│   ├── teacss/               # teacss
+│   ├── bun/                  # @teacss/bun
+│   ├── cli/                  # @teacss/cli
+│   ├── postcss/              # @teacss/postcss
+│   ├── vite/                 # @teacss/vite
+│   ├── astro/                # @teacss/astro
+│   ├── rsbuild/              # @teacss/rsbuild
+│   ├── directives/           # @teacss/directives
+│   ├── inspector/            # @teacss/inspector
+│   ├── language-service/     # @teacss/language-service
+│   ├── language-server/      # @teacss/language-server
+│   └── vscode/               # @teacss/vscode
+├── examples/
+│   ├── astro-basic/
+│   ├── astro-tailwind/
+│   ├── react-rsbuild/
+│   ├── react-tailwind/
+│   └── react-vite/
+├── stories/
+└── scripts/
+```
+
+Tests stay package-local or next to the narrow behavior they verify.
+
+### Responsibilities
+
+| Location | Purpose |
+| --- | --- |
+| `README.md` | Workspace entry point, setup, package map, and collaboration structure. |
+| `AGENTS.md` | Actionable AI operating rules: orientation, submission workflow, documentation boundaries, and verification. |
+| `docs/knowledge/` | Background, reusable project knowledge, domain context, design rationale, and retrospectives. |
+| `docs/memory/` | Short durable rules and decisions future agents should remember. |
+| `docs/proposals/` | Direction, tradeoffs, and current design/status records. |
+| `docs/specs/` | Executable SDD contracts for future behavior: requirements, behavior, verification, and acceptance criteria. |
+| `docs/guides/` | Detailed operational material kept out of `AGENTS.md`. |
+| `skills/` | Publishable agent-facing instructions and compact TeaCSS usage references. |
+| `packages-engine/` | Parsing, configuration, generation runtime, class merging, and autocomplete mechanisms. |
+| `packages-presets/` | Standard and icon vocabularies plus shared rule-authoring helpers. |
+| `packages-integrations/` | All-in-one exports, build-tool adapters, CLI, directives, inspector, and editor tooling. |
+| `examples/` | Executable integration examples used by repository verification. |
+| `stories/` | Storybook teaching pages and generated standard-vocabulary references. |
+| `scripts/` | Generation, audit, build, packaging, and verification automation. |
+
+### Collaboration Rules
+
+- Orient in order: `README.md`, then `AGENTS.md`, then the relevant `docs/**` and `skills/**` files.
+- Put stable collaboration rules in the repository, not only in chat history.
+- Keep this README focused on workspace orientation and first use; put detailed operational procedures in `docs/guides/`.
+- Put learning material in `docs/knowledge/`; distill stable preferences into `docs/memory/`.
+- Discuss naming, compatibility, public API boundaries, runtime targets, and testing strategy before implementation when the user asks to decide first.
+- Use documentation and tests to lock down real public behavior.
+- Document only real behavior, approved proposals, or clearly marked pending work; do not invent utilities, aliases, package exports, CLI flags, or config fields the project does not support.
+- Organize tests by public method, component, command, business capability, or narrow concept once behavior is stable.
+
 ## Status
 
 TeaCSS is currently pre-1.0 and under active development.

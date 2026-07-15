@@ -10,6 +10,5 @@ Detailed operational material kept out of `AGENTS.md` so it stays concise: how t
 
 ## Index
 
-- [AI Assisted Project Structure](ai-assisted-project-structure.md): reusable AI collaboration structure, responsibilities, and documentation rules.
 - [Maintaining](maintaining.md): documentation-editing conventions and the verification workflow before submitting.
 - [Authoring a Rules Gallery Page](storybook-gallery.md): how to add a category's demo + generated per-property reference pages to the Storybook gallery.
