@@ -210,10 +210,19 @@ export function pluginInspector(): Plugin {
     activeServer = undefined;
   }
 
+  function resetModules() {
+    latestModuleTransforms.clear();
+    const changed = modules.size > 0 || moduleParts.size > 0;
+    modules.clear();
+    moduleParts.clear();
+    if (changed) bump();
+  }
+
   function disposePluginBindings() {
     disposeServerBindings();
     disposeInvalidation?.();
     disposeInvalidation = undefined;
+    resetModules();
     ctx = undefined;
   }
 
@@ -225,29 +234,35 @@ export function pluginInspector(): Plugin {
       disposeInvalidation?.();
       disposeInvalidation = undefined;
       const api = config.plugins.find((p) => p.name === "teacss:api")?.api as TeacssApi | undefined;
-      ctx = api?.getContext?.();
+      const nextContext = api?.getContext?.();
+      if (ctx !== nextContext) {
+        disposeServerBindings();
+        resetModules();
+      }
+      ctx = nextContext;
       if (!ctx) config.logger.warn("[teacss:inspector] no teacss() plugin found — the inspector is disabled.");
       // Config/regeneration invalidates the overview cache.
       else disposeInvalidation = ctx.onInvalidate(bump);
     },
 
     async transform(code, id) {
-      if (!ctx) return null;
+      const activeContext = ctx;
+      if (!activeContext) return null;
       const key = cleanId(id);
       const partId = modulePartId(id);
       const request = {};
       latestModuleTransforms.set(partId, request);
-      if (!ctx.filter(code, id)) {
+      if (!activeContext.filter(code, id)) {
         latestModuleTransforms.delete(partId);
         if (deleteModulePart(key, partId)) bump();
         return null;
       }
       try {
-        await ctx.ready;
+        await activeContext.ready;
         // Mirror the engine's extraction: strip `@teacss-skip` regions so the
         // inspector counts the same tokens the real stylesheet contains.
-        const tokens = (await ctx.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
-        if (latestModuleTransforms.get(partId) !== request) return null;
+        const tokens = (await activeContext.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
+        if (ctx !== activeContext || latestModuleTransforms.get(partId) !== request) return null;
         // Aggregate semantic query submodules under a single source-file entry.
         // An empty part removes only its own contribution, not sibling parts.
         if (tokens.size) {

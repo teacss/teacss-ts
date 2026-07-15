@@ -145,8 +145,7 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-async function mountInspector(ctx: TeacssPluginContext) {
-  const plugin = pluginInspector();
+async function mountInspector(ctx: TeacssPluginContext, plugin = pluginInspector()) {
   (plugin.configResolved as any)({ plugins: [{ name: "teacss:api", api: { getContext: () => ctx } }], logger: { warn() {} } });
 
   let api!: ReturnType<typeof createInspectorApi>;
@@ -156,6 +155,7 @@ async function mountInspector(ctx: TeacssPluginContext) {
       on(event: string, handler: (file: string) => void) {
         if (event === "unlink") unlink = handler;
       },
+      off() {},
     },
     middlewares: {
       use(route: string, handler: ReturnType<typeof createInspectorApi>) {
@@ -166,6 +166,7 @@ async function mountInspector(ctx: TeacssPluginContext) {
   });
 
   return {
+    plugin,
     call: caller(api),
     transform: (code: string, id: string) => (plugin.transform as any)(code, id),
     unlink,
@@ -244,6 +245,32 @@ it("does not restore an unlinked module after an in-flight extraction", async ()
   await transform;
 
   expect((await inspector.call("/")).body.modules).toEqual([]);
+});
+
+it("drops old modules and in-flight extractions when the TeaCSS context changes", async () => {
+  const oldGenerator = await createGenerator({ presets: [presetStandard()] });
+  const extraction = deferred<Set<string>>();
+  const started = deferred<void>();
+  (oldGenerator as any).applyExtractors = (code: string) => {
+    if (code === "settled") return Promise.resolve(new Set(["p:4"]));
+    started.resolve();
+    return extraction.promise;
+  };
+  const oldContext = { ...fakeCtx(oldGenerator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
+  const inspector = await mountInspector(oldContext);
+
+  await inspector.transform("settled", "/old.tsx");
+  const pending = inspector.transform("pending", "/pending.tsx");
+  await started.promise;
+
+  const nextGenerator = await createGenerator({ presets: [presetStandard()] });
+  const nextContext = { ...fakeCtx(nextGenerator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
+  (inspector.plugin.configResolved as any)({ plugins: [{ name: "teacss:api", api: { getContext: () => nextContext } }], logger: { warn() {} } });
+  extraction.resolve(new Set(["d:flex"]));
+  await pending;
+
+  const remounted = await mountInspector(nextContext, inspector.plugin);
+  expect((await remounted.call("/")).body.modules).toEqual([]);
 });
 
 it("aggregates tokens from query submodules under their source module", async () => {
