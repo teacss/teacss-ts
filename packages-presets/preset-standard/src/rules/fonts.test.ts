@@ -42,7 +42,6 @@ describe("font-size (font-size / fsz)", () => {
   assertRule("font-size:revert", ".font-size\\:revert{font-size:revert;}");
   assertRule("font-size:revert-layer", ".font-size\\:revert-layer{font-size:revert-layer;}");
   assertRule("font-size:unset", ".font-size\\:unset{font-size:unset;}");
-  assertMerge(["font-size:20px", "font-size:-1"], "font-size:20px font-size:-1");
 });
 
 describe("font-weight (font-weight / fwt)", () => {
@@ -72,7 +71,6 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:revert", ".font-weight\\:revert{font-weight:revert;}");
   assertRule("font-weight:revert-layer", ".font-weight\\:revert-layer{font-weight:revert-layer;}");
   assertRule("font-weight:unset", ".font-weight\\:unset{font-weight:unset;}");
-  assertMerge(["font-weight:600", "font-weight:1001"], "font-weight:600 font-weight:1001");
 });
 
 describe("font-family (font-family / ffm)", () => {
@@ -122,7 +120,6 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:revert", ".font-style\\:revert{font-style:revert;}");
   assertRule("font-style:revert-layer", ".font-style\\:revert-layer{font-style:revert-layer;}");
   assertRule("font-style:unset", ".font-style\\:unset{font-style:unset;}");
-  assertMerge(["font-style:italic", "font-style:[14deg]"], "font-style:italic font-style:[14deg]");
 });
 
 describe("font-stretch (font-stretch / fsr)", () => {
@@ -380,7 +377,6 @@ describe("font-size-adjust", () => {
   assertRule("font-size-adjust:[foo_0.5]", "");
   assertRule("font-size-adjust:[foo_from-font]", "");
   assertRule("font-size-adjust:[0.5_0.6]", "");
-  assertMerge(["font-size-adjust:0.5", "font-size-adjust:foo"], "font-size-adjust:0.5 font-size-adjust:foo");
 });
 
 describe("font palette, language override, and emoji variant", () => {
@@ -410,7 +406,6 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-variant-emoji:color", "");
 
   assertMerge(["font-palette:light", "font-palette:dark"], "font-palette:dark");
-  assertMerge(["font-palette:light", "font-palette:[foo]"], "font-palette:light font-palette:[foo]");
   assertMerge(["font-language-override:normal", 'font-language-override:["SRB"]'], 'font-language-override:["SRB"]');
   assertMerge(["font-variant-emoji:text", "font-variant-emoji:emoji"], "font-variant-emoji:emoji");
 });

@@ -194,38 +194,45 @@ that conflict by semantic footprints. It is not a sorter. The all-in-one
 `teacss` entry understands the standard vocabulary and the canonical
 `icon:<collection>-<icon-name>` grammar.
 
-`all:*` tokens with literal CSS-wide keywords supersede earlier fixed standard
-utilities only when their exact static-rule output proves that CSS `all` fully
-replaces their declarations on the same element. Dynamic rules remain because
-public theme/config can change their output. Variable-valued `all:$value`
-remains conservative because its runtime value cannot be proven.
-Unknown tokens and later utilities remain, as do `direction`, `unicode-bidi`,
-custom-property/composer state, descendant rules, different conditions, and
-declarations that win through `!important`.
+Merge is shape-driven. Parsed token footprints, ordered conditions, and
+importance decide the winner; the merger does not ask whether a value can
+generate CSS. A later unsupported or empty value can replace an earlier class
+and then emit no CSS:
 
-This proof covers only the standard preset's fixed rule surface. Configuration
-that redefines standard token semantics through overlapping rules or shortcuts,
-preprocessors, postprocessors, variants, additional presets, or
-`configResolved` hooks needs matching merger metadata from its owning preset.
+```ts
+cn("p:4", "p:invalid"); // "p:invalid"
+```
+
+`all:*` is conservative and conflicts only with another `all:*`:
+
+```ts
+cn("d:block", "all:unset"); // "d:block all:unset"
+```
 
 Advanced users who need the standard preset merger directly can import it from
 `@teacss/preset-standard/merge`; that zero-config subpath is standard-only.
-Preset-specific merger metadata can be composed without exposing the standard
-conflict table:
+Preset-specific merger metadata can be composed directly without exposing the
+standard conflict table:
 
 ```sh
-bun add @teacss/preset-standard @teacss/preset-icons
+bun add @teacss/merge @teacss/preset-standard @teacss/preset-icons
 ```
 
 ```ts
+import { createMerger } from "@teacss/merge";
 import { iconMergePlugin } from "@teacss/preset-icons/merge";
-import { createStandardMerger } from "@teacss/preset-standard/merge";
+import { standardMergePlugin } from "@teacss/preset-standard/merge";
 
-const cn = createStandardMerger({ plugins: [iconMergePlugin] });
+const cn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
 ```
 
-The icon plugin validates lexical grammar only. It cannot know which icon
-collections or icon data are installed at runtime.
+The standard `/merge` entry also retains
+`createStandardMerger({ plugins: [iconMergePlugin] })` as a compatibility
+factory. The icon `/merge` entry exports its own lazy icon-only `cn`. The icon
+plugin checks lexical grammar only; it cannot know which collections or icon
+data are installed. Canonical names merge even when the resource is missing,
+while non-canonical icon declarations and the bare `icon` keyword remain
+opaque.
 
 For a generic merger with custom conflict metadata or plugins, install and
 import the dedicated package:
@@ -239,6 +246,12 @@ import { createMerger } from "@teacss/merge";
 
 const cn = createMerger({ conflicts, plugins });
 ```
+
+Plugins may own static `conflicts`, return `MERGE_OPAQUE` from `group()`, drop
+stable occurrence ids from `finalize()`, and override candidate pairs from
+`resolve()`. Plugin names must be unique. Construction snapshots plugin order,
+hook references, and static metadata; use `cache: false` for hooks that close
+over mutable state.
 
 Generic merger APIs are not exported from `@teacss/core`; the generator has no
 `merge` method and its config does not accept `conflicts` or `mergePlugins`.

@@ -109,7 +109,6 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-s-width:2", "border-a-width:1"], "border-a-width:1");
   assertMerge(["border-width:1", "border-width:2"], "border-width:2");
   assertMerge(["border-width:1", "border-width:[calc(1px_+_2px)]"], "border-width:[calc(1px_+_2px)]");
-  assertMerge(["border-width:1", "border-width:[-3px]"], "border-width:1 border-width:[-3px]");
   assertMerge(["border-width:1!", "border-t-width:2"], "border-width:1!");
   assertMerge(["border-t-width:2", "border-width:1!"], "border-width:1!");
   assertMerge(["border-width:1@hover", "border-t-width:2"], "border-width:1@hover border-t-width:2");
@@ -124,7 +123,6 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-a-style:solid", "border-e-style:dashed"], "border-a-style:solid border-e-style:dashed");
   assertMerge(["border-e-style:dashed", "border-a-style:solid"], "border-a-style:solid");
   assertMerge(["border-style:solid", "border-style:dashed"], "border-style:dashed");
-  assertMerge(["border-style:solid", "border-style:[foo]"], "border-style:solid border-style:[foo]");
   assertMerge(["border-style:solid!", "border-t-style:dashed"], "border-style:solid!");
   assertMerge(["border-t-style:dashed@hover", "border-style:solid@hover"], "border-style:solid@hover");
 
@@ -218,7 +216,6 @@ describe("border-radius (radius family)", () => {
   assertMerge(["radius-ss:4x", "radius-u:2x"], "radius-u:2x");
   assertMerge(["radius-tl:2x", "radius-ss:4x"], "radius-tl:2x radius-ss:4x");
   assertMerge(["radius:2x", "radius:4x"], "radius:4x");
-  assertMerge(["radius:2x", "radius:[-10px]"], "radius:2x radius:[-10px]");
   assertMerge(["radius:2x!", "radius-t:4x"], "radius:2x!");
   assertMerge(["radius-t:4x", "radius:2x!"], "radius:2x!");
   assertMerge(["radius:2x@hover", "radius-t:4x"], "radius:2x@hover radius-t:4x");
@@ -365,10 +362,6 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertMerge(["border-image:[url(a.png)_20]", "border-image:[url(b.png)_30]"], "border-image:[url(b.png)_30]");
   assertMerge(["border-image-source:none", "border-image-source:[url(b.png)]"], "border-image-source:[url(b.png)]");
   assertMerge(["border-repeat:round", "border-repeat:stretch"], "border-repeat:stretch");
-  assertMerge(["border-repeat:round", "border-repeat:[stretch_foo]"], "border-repeat:round border-repeat:[stretch_foo]");
-  assertMerge(["border-image-slice:30", "border-image-slice:[-30]"], "border-image-slice:30 border-image-slice:[-30]");
-  assertMerge(["border-image-width:3", "border-image-width:[-1]"], "border-image-width:3 border-image-width:[-1]");
-  assertMerge(["border-image-outset:2", "border-image-outset:[10%]"], "border-image-outset:2 border-image-outset:[10%]");
   assertMerge(["border-image:[url(border.png)_30]!", "border-repeat:round"], "border-image:[url(border.png)_30]!");
   assertMerge(["border-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
 });

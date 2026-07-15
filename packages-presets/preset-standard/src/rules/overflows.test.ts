@@ -77,7 +77,6 @@ describe("overflow-anchor / overflow-m", () => {
   assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-x:4");
   assertMerge(["overflow-m-a:4", "overflow-m-e:8"], "overflow-m-a:4 overflow-m-e:8");
   assertMerge(["overflow-m-e:8", "overflow-m-a:4"], "overflow-m-a:4");
-  assertMerge(["overflow-m:4", "overflow-m:foo"], "overflow-m:4 overflow-m:foo");
 });
 
 describe("text-overflow", () => {
@@ -118,7 +117,6 @@ describe("line-clamp", () => {
   assertRule("line-clamp:0", "");
   assertRule("line-clamp:[0]", "");
   assertRule("line-clamp:[foo]", "");
-  assertMerge(["line-clamp:3", "line-clamp:0"], "line-clamp:3 line-clamp:0");
 
   assertMerge(["line-clamp:2", "overflow:visible"], "line-clamp:2 overflow:visible");
   assertMerge(["overflow:visible", "line-clamp:2"], "line-clamp:2");

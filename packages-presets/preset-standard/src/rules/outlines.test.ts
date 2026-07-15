@@ -46,6 +46,4 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertMerge(["outline-color:red-800", "outline-color:blue-800"], "outline-color:blue-800");
   assertMerge(["outline-width:1!", "outline-width:2"], "outline-width:1!");
   assertMerge(["outline-style:solid@hover", "outline-style:dashed"], "outline-style:solid@hover outline-style:dashed");
-  assertMerge(["outline-width:1", "outline-width:-2"], "outline-width:1 outline-width:-2");
-  assertMerge(["outline-width:[-2px]", "outline-width:1"], "outline-width:[-2px] outline-width:1");
 });

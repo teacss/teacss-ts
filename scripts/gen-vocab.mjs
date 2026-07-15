@@ -2,19 +2,18 @@
 // of truth. Reads the authored per-category mapping (stories/_vocab/categories.ts),
 // expands every value to a token, runs each through presetStandard, and writes
 // the emitted CSS to category-scoped files under stories/_vocab/tables.generated,
-// the Node/Bun aggregate and browser loader modules, metadata, the static
-// typography scanner hint, and the standard all-reset lookup.
+// the Node/Bun aggregate and browser loader modules, metadata, and the static
+// typography scanner hint.
 //
 // Run under bun (`bun run gen:vocab`): bun loads the .ts mapping and resolves the
 // @teacss/* workspace packages natively.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createGenerator, toEscapedSelector } from "@teacss/core";
+import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
-import { buildAllResetLookup, isFullySupersededByAll, isStandardStaticRuleOutput, renderAllResetLookup } from "./gen-vocab-all-reset.mjs";
-import { vocabularyMergeErrors } from "./vocab-merge-audit.mjs";
+import { auditVocabularyMergeTables } from "./vocab-merge-audit.mjs";
 
 const TABLES_DIR = "stories/_vocab/tables.generated";
 const TABLES_INDEX_OUT = "stories/_vocab/tables.generated.ts";
@@ -22,35 +21,20 @@ const TABLE_LOADERS_OUT = "stories/_vocab/tableLoaders.generated.ts";
 const LEGACY_TABLES_OUT = "stories/_vocab/tables.generated.json";
 const METADATA_OUT = "stories/_vocab/metadata.generated.json";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
-const ALL_RESET_TOKENS_OUT = "packages-presets/preset-standard/src/all-reset-tokens.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
 const GLOBAL_KEYWORDS = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const FORM_PROBE_VALUES = { arbitrary: "[inherit]", variable: "$__teacss_vocab_probe", global: "inherit" };
-const ALL_RESET_REQUIRED_TOKENS = ["column-width:auto", "d:block", "float:left", "sr:only"];
 const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
 // `{ … }` block — see `stories/_vocab/declsOf.ts` (shared with the parity test).
 
-const gen = await createGenerator({ presets: [presetStandard()], details: true });
-const standardStaticRules = new Set(gen.config.rules.filter((rule) => typeof rule[0] === "string"));
+const gen = await createGenerator({ presets: [presetStandard()] });
 const out = {};
 const metadata = {};
 const emptyTokens = [];
 const overlongTokens = [];
 const manifestErrors = [];
-const allResetRecords = [];
-const allResetRuleIndexes = [];
-for (const keyword of GLOBAL_KEYWORDS) {
-  const cls = `all:${keyword}`;
-  const generated = await gen.generate(cls, { preflights: false, extendedInfo: true });
-  const selector = toEscapedSelector(cls);
-  const styleRules = (generated.matched.get(cls)?.data ?? []).filter((item) => item[1] === selector);
-  if (styleRules.length !== 1) manifestErrors.push(`${cls} must resolve to exactly one class-targeting rule for the CSS all order proof`);
-  else allResetRuleIndexes.push(styleRules[0][0]);
-}
-const allResetRuleIndex = Math.max(...allResetRuleIndexes);
-
 for (const [category, groups] of Object.entries(categories)) {
   // Per category: one page (array) per `property`. Groups sharing a property
   // merge; a `seen` set dedupes tokens across the whole category.
@@ -86,7 +70,7 @@ for (const [category, groups] of Object.entries(categories)) {
         for (const [form, value] of Object.entries(FORM_PROBE_VALUES)) {
           if (prefixForms[form]) continue;
           const cls = `${prefix}:${value}`;
-          const generated = await gen.generate(cls, { preflights: false, extendedInfo: true });
+          const generated = await gen.generate(cls, { preflights: false });
           if (declsOf(generated.css)) {
             prefixForms[form] = true;
           }
@@ -96,7 +80,7 @@ for (const [category, groups] of Object.entries(categories)) {
         const cls = group.bare ? value : `${prefix}:${value}`;
         if (seen.has(cls)) continue;
         seen.add(cls);
-        const generated = await gen.generate(cls, { preflights: false, extendedInfo: true });
+        const generated = await gen.generate(cls, { preflights: false });
         const { css } = generated;
         const decls = declsOf(css);
         // Generated mask family activators legitimately carry a fixed three-slot
@@ -104,7 +88,6 @@ for (const [category, groups] of Object.entries(categories)) {
         if (!decls) emptyTokens.push(cls);
         else if (decls.length > MAX_UTILITY_DECLARATIONS_LENGTH) overlongTokens.push({ token: cls, length: decls.length });
         else {
-          recordAllResetSafety(cls, generated.matched.get(cls)?.data, true, ALL_RESET_REQUIRED_TOKENS.includes(cls));
           const defaultKind = group.kind ?? pageDefaultKinds.get(group.property) ?? "direct";
           const kind = group.tokenKinds?.[cls] ?? defaultKind;
           const tier = group.tokenTiers?.[cls];
@@ -120,15 +103,13 @@ for (const [category, groups] of Object.entries(categories)) {
   metadata[category] = finalizePageMetadata(category, pages, pageMetadata, manifestErrors);
 }
 
-for (const cls of ALL_RESET_REQUIRED_TOKENS) {
-  const generated = await gen.generate(cls, { preflights: false, extendedInfo: true });
-  recordAllResetSafety(cls, generated.matched.get(cls)?.data, true, true);
+if (emptyTokens.length === 0 && overlongTokens.length === 0 && manifestErrors.length === 0) {
+  const { result: mergeAudit } = await auditVocabularyMergeTables(out);
+  manifestErrors.push(...mergeAudit.allowlist.errors, ...mergeAudit.details);
+  if (mergeAudit.mismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.mismatchCount} mismatches`);
+  if (mergeAudit.unallowlistedChangeCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.unallowlistedChangeCount} unallowlisted baseline changes`);
+  if (mergeAudit.repeatMismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.repeatMismatchCount} repeated-call mismatches`);
 }
-
-const allResetLookup = buildAllResetLookup(allResetRecords);
-for (const token of allResetLookup.missingRetainedTokens) manifestErrors.push(`${token} must remain an exact proven CSS all merge token`);
-
-manifestErrors.push(...vocabularyMergeErrors(out));
 
 if (emptyTokens.length || overlongTokens.length || manifestErrors.length) {
   const failures = [];
@@ -144,10 +125,9 @@ const tablesIndexSerialized = renderTablesIndex(Object.keys(out));
 const tableLoadersSerialized = renderTableLoaders(Object.keys(out));
 const metadataSerialized = serializeMetadata(metadata);
 const typographySourceSerialized = renderTypographyExampleSource(out.typography);
-const allResetTokensSerialized = renderAllResetLookup(allResetLookup);
 
 if (check) {
-  const expectedGeneratedFiles = new Map([...Object.entries(categoryTables), [TABLES_INDEX_OUT, tablesIndexSerialized], [TABLE_LOADERS_OUT, tableLoadersSerialized], [ALL_RESET_TOKENS_OUT, allResetTokensSerialized]]);
+  const expectedGeneratedFiles = new Map([...Object.entries(categoryTables), [TABLES_INDEX_OUT, tablesIndexSerialized], [TABLE_LOADERS_OUT, tableLoadersSerialized]]);
   const staleGeneratedFiles = [...expectedGeneratedFiles].flatMap(([path, expected]) => (!existsSync(path) || readFileSync(path, "utf8") !== expected ? [path] : []));
   const expectedCategoryFiles = new Set(Object.keys(categoryTables).map((path) => path.slice(TABLES_DIR.length + 1)));
   const extraCategoryFiles = existsSync(TABLES_DIR)
@@ -180,7 +160,6 @@ if (check) {
   for (const [path, serialized] of Object.entries(categoryTables)) writeFileSync(path, serialized);
   writeFileSync(TABLES_INDEX_OUT, tablesIndexSerialized);
   writeFileSync(TABLE_LOADERS_OUT, tableLoadersSerialized);
-  writeFileSync(ALL_RESET_TOKENS_OUT, allResetTokensSerialized);
   rmSync(LEGACY_TABLES_OUT, { force: true });
   writeFileSync(METADATA_OUT, metadataSerialized);
   writeFileSync(TYPOGRAPHY_SOURCE_OUT, typographySourceSerialized);
@@ -188,11 +167,7 @@ if (check) {
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${TABLES_DIR}, ${TABLES_INDEX_OUT}, ${TABLE_LOADERS_OUT}, ${METADATA_OUT}, ${TYPOGRAPHY_SOURCE_OUT}, ${ALL_RESET_TOKENS_OUT}`);
-
-function recordAllResetSafety(cls, data = [], publish, retain = false) {
-  allResetRecords.push({ cls, publish, retain, safe: isStandardStaticRuleOutput(data, standardStaticRules) && isFullySupersededByAll(cls, data, allResetRuleIndex) });
-}
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${TABLES_DIR}, ${TABLES_INDEX_OUT}, ${TABLE_LOADERS_OUT}, ${METADATA_OUT}, ${TYPOGRAPHY_SOURCE_OUT}`);
 
 function renderTablesIndex(categoryNames) {
   const imports = categoryNames.map((category, index) => `import table${index} from "./tables.generated/${category}.json";`);

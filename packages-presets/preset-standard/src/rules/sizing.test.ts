@@ -120,13 +120,6 @@ describe("sizing merge behavior", () => {
   assertMerge(["a-size:4@hover", "a-size:8"], "a-size:4@hover a-size:8");
   assertMerge(["a-size:4@hover", "a-size:8@hover"], "a-size:8@hover");
 
-  assertMerge(["w:4", "w:-1"], "w:4 w:-1");
-  assertMerge(["w:4", "w:1/-2"], "w:4 w:1/-2");
-  assertMerge(["w:4", "w:1/0"], "w:4 w:1/0");
-  assertMerge(["max-w:4", "max-w:auto"], "max-w:4 max-w:auto");
-  assertMerge(["max-w:4", "max-w:[auto]"], "max-w:4 max-w:[auto]");
-  assertMerge(["min-a-size:4", "min-a-size:none"], "min-a-size:4 min-a-size:none");
-  assertMerge(["c-size:4", "c-size:[-2px]"], "c-size:4 c-size:[-2px]");
   assertMerge(["w:4", "w:[bad]"], "w:[bad]");
 });
 

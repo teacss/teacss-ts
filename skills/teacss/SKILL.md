@@ -18,6 +18,8 @@ make output easy to infer from the token text.
 - Use `!` after the value for important output: `bg-color:red-500!`.
 - Use `@!disabled` for condition negation; multiple `@cond` segments are AND conditions.
 - Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
+- Treat runtime `cn` as shape-driven: unsupported values can replace earlier
+  tokens, while `all:*` conflicts only with another `all:*`.
 - Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 

@@ -20,7 +20,6 @@ describe("columns", () => {
   assertRule("columns:0", "");
   assertRule("columns:-1", "");
   assertRule("columns:1.5", "");
-  assertMerge(["columns:3", "columns:-1"], "columns:3 columns:-1");
 });
 
 describe("multicol longhands", () => {
@@ -76,8 +75,6 @@ describe("multicol longhands", () => {
   assertMerge(["column-width:20", "column-width:30"], "column-width:30");
   assertMerge(["column-height:auto", "column-height:1c"], "column-height:1c");
   assertMerge(["column-width:auto", "column-width:1c"], "column-width:1c");
-  assertMerge(["column-height:1c", "column-height:10%"], "column-height:1c column-height:10%");
-  assertMerge(["column-width:20", "column-width:10%"], "column-width:20 column-width:10%");
 });
 
 describe("column-span", () => {

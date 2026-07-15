@@ -22,7 +22,6 @@ describe("gap", () => {
   assertMerge(["gap:4", "gap-row:8"], "gap:4 gap-row:8");
   assertMerge(["gap-row:8", "gap:4"], "gap:4");
   assertMerge(["gap:4", "gap:8"], "gap:8");
-  assertMerge(["gap:4", "gap:[2]"], "gap:4 gap:[2]");
   assertMerge(["gap:4!", "gap-column:8"], "gap:4!");
   assertMerge(["gap-column:8", "gap:4!"], "gap:4!");
   assertMerge(["gap:4@hover", "gap-column:8"], "gap:4@hover gap-column:8");

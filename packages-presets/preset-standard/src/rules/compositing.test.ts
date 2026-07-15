@@ -65,5 +65,4 @@ describe("merge behavior", () => {
   assertMerge(["isolation:isolate", "isolation:auto"], "isolation:auto");
   assertMerge(["bg-blend-mode:multiply", "bg-blend-mode:screen"], "bg-blend-mode:screen");
   assertMerge(["mix-blend-mode:multiply", "bg-blend-mode:screen", "opacity:50"], "mix-blend-mode:multiply bg-blend-mode:screen opacity:50");
-  assertMerge(["opacity:50", "opacity:[1px]"], "opacity:50 opacity:[1px]");
 });

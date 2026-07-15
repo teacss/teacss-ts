@@ -15,7 +15,6 @@ describe("reading-flow", () => {
   assertRule("reading-flow:[visual]", "");
 
   assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
-  assertMerge(["reading-flow:normal", "reading-flow:[visual]"], "reading-flow:normal reading-flow:[visual]");
 });
 
 describe("reading-order", () => {
@@ -33,7 +32,6 @@ describe("reading-order", () => {
 
   assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
   assertMerge(["reading-order:0", "reading-order:[calc(1_+_1)]"], "reading-order:[calc(1_+_1)]");
-  assertMerge(["reading-order:0", "reading-order:[1.5]"], "reading-order:0 reading-order:[1.5]");
 });
 
 describe("directional navigation", () => {
@@ -49,7 +47,6 @@ describe("directional navigation", () => {
   assertRule("nav-up:[next_current]", "");
 
   assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
-  assertMerge(["nav-up:auto", "nav-up:[#next_current_root]"], "nav-up:auto nav-up:[#next_current_root]");
 });
 
 describe("spatial navigation", () => {
@@ -82,7 +79,6 @@ describe("spatial navigation", () => {
   assertMerge(["spatial-nav-contain:auto", "spatial-nav-contain:contain"], "spatial-nav-contain:contain");
   assertMerge(["spatial-nav-action:auto", "spatial-nav-action:focus"], "spatial-nav-action:focus");
   assertMerge(["spatial-nav-function:normal", "spatial-nav-function:grid"], "spatial-nav-function:grid");
-  assertMerge(["spatial-nav-action:auto", "spatial-nav-action:[contain]"], "spatial-nav-action:auto spatial-nav-action:[contain]");
 });
 
 describe("screen-reader", () => {
@@ -105,7 +101,7 @@ describe("screen-reader", () => {
   assertMerge(["position:absolute", "w:4", "h:4", "p:4", "m:4", "overflow:auto", "white-space:normal", "border-width:2", "sr:only"], "sr:only");
   assertMerge(["sr:visible", "position:relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2"], "sr:visible position:relative w:4 h:4 p:4 m:4 overflow:hidden white-space:nowrap border-width:2");
   assertMerge(["position:relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2", "sr:visible"], "sr:visible");
-  assertMerge(["w:4!", "sr:only"], "w:4! sr:only");
+  assertMerge(["w:4!", "sr:only"], "w:4!");
   assertMerge(["w:4", "sr:only!"], "sr:only!");
   assertMerge(["w:4@hover", "sr:only"], "w:4@hover sr:only");
   assertMerge(["w:4@hover", "sr:only@hover"], "sr:only@hover");

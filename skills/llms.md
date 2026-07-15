@@ -52,7 +52,7 @@ Generation rules:
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use `cn` from `@teacss/preset-standard/merge` for standard-only merging, or `createStandardMerger({ plugins })` to compose preset-specific merger metadata without exposing the standard conflict table.
+Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `standardMergePlugin` and `iconMergePlugin` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, and `all:*` conflicts only with another `all:*`.
 
 ## Documentation Contract
 

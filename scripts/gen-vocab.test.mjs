@@ -3,7 +3,6 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isAllResettableDeclarationToken } from "../packages-presets/preset-standard/src/all-reset-tokens.generated.ts";
 import { categories } from "../stories/_vocab/categories.ts";
 import metadata from "../stories/_vocab/metadata.generated.json" with { type: "json" };
 import tables from "../stories/_vocab/tables.generated.ts";
@@ -22,13 +21,8 @@ function groupFor(category, property) {
 function isolatedGeneratorSource(root) {
   const categoriesUrl = pathToFileURL(join(root, "stories/_vocab/categories.ts")).href;
   const declsUrl = pathToFileURL(join(root, "stories/_vocab/declsOf.ts")).href;
-  const allResetProofUrl = pathToFileURL(join(root, "scripts/gen-vocab-all-reset.mjs")).href;
   const mergeAuditUrl = pathToFileURL(join(root, "scripts/vocab-merge-audit.mjs")).href;
-  return readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8")
-    .replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`)
-    .replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`)
-    .replace('from "./gen-vocab-all-reset.mjs"', `from "${allResetProofUrl}"`)
-    .replace('from "./vocab-merge-audit.mjs"', `from "${mergeAuditUrl}"`);
+  return readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8").replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`).replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`).replace('from "./vocab-merge-audit.mjs"', `from "${mergeAuditUrl}"`);
 }
 
 describe("gen-vocab script", () => {
@@ -63,33 +57,8 @@ describe("gen-vocab script", () => {
   it("keeps per-token generation on the no-preflight path", () => {
     const source = readFileSync("scripts/gen-vocab.mjs", "utf8");
 
-    expect(/gen\.generate\(cls,\s*\{\s*preflights:\s*false,\s*extendedInfo:\s*true\s*\}\)/s.test(source)).toEqual(true);
-  });
-
-  it("generates the CSS all merge boundary from real utility output", () => {
-    const source = readFileSync("packages-presets/preset-standard/src/all-reset-tokens.generated.ts", "utf8");
-
-    expect(source.includes("accepted tokens are exact preset-standard static-rule proofs")).toEqual(true);
-    expect(isAllResettableDeclarationToken("d", "block", "d:block")).toEqual(true);
-    expect(isAllResettableDeclarationToken("column-width", "auto", "column-width:auto")).toEqual(true);
-    expect(isAllResettableDeclarationToken("float", "left", "float:left")).toEqual(true);
-    expect(isAllResettableDeclarationToken("p", "4", "p:4")).toEqual(false);
-    expect(isAllResettableDeclarationToken("columns", "auto", "columns:auto")).toEqual(false);
-    expect(isAllResettableDeclarationToken("translate", "none", "translate:none")).toEqual(false);
-    expect(isAllResettableDeclarationToken("float", "foo", "float:foo")).toEqual(false);
-    expect(isAllResettableDeclarationToken("direction", "rtl", "direction:rtl")).toEqual(false);
-    expect(isAllResettableDeclarationToken("unicode-bidi", "isolate", "unicode-bidi:isolate")).toEqual(false);
-    expect(isAllResettableDeclarationToken("space-x", "4", "space-x:4")).toEqual(false);
-    expect(isAllResettableDeclarationToken("text-shadow", "2x/30", "text-shadow:2x/30")).toEqual(false);
-    expect(isAllResettableDeclarationToken("animation", "spin", "animation:spin")).toEqual(false);
-    expect(isAllResettableDeclarationToken("bg-g", "linear", "bg-g:linear")).toEqual(false);
-    expect(isAllResettableDeclarationToken("shadow", "inherit", "shadow:inherit")).toEqual(false);
-    expect(isAllResettableDeclarationToken("animation", "flip-in-x", "animation:flip-in-x")).toEqual(false);
-    expect(isAllResettableDeclarationToken("animation", "[spin_1s!important]", "animation:[spin_1s!important]")).toEqual(false);
-    expect(isAllResettableDeclarationToken("d", "[block!important]", "d:[block!important]")).toEqual(false);
-    expect(isAllResettableDeclarationToken("p", "$__teacss_vocab_probe", "p:$__teacss_vocab_probe")).toEqual(false);
-    expect(source.includes("__teacss_vocab_probe")).toEqual(false);
-    expect(source.length < 22_000).toEqual(true);
+    expect(/gen\.generate\(cls,\s*\{\s*preflights:\s*false\s*\}\)/s.test(source)).toEqual(true);
+    expect(source.includes("extendedInfo")).toEqual(false);
   });
 
   it("keeps legitimate fixed-family mask declarations in the vocabulary", () => {
@@ -97,6 +66,13 @@ describe("gen-vocab script", () => {
     const limit = Number(source.match(/const MAX_UTILITY_DECLARATIONS_LENGTH = (\d+);/)?.[1] ?? 0);
 
     expect(limit >= 1600).toEqual(true);
+  });
+
+  it("uses the deterministic semantic corpus instead of the retired merge-error API", () => {
+    const source = readFileSync("scripts/gen-vocab.mjs", "utf8");
+
+    expect(source.includes("auditVocabularyMergeTables(out)")).toEqual(true);
+    expect(source.includes("vocabularyMergeErrors")).toEqual(false);
   });
 
   it("does not author the 21 stale typography tokens that generate empty CSS", () => {

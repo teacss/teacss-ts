@@ -50,13 +50,79 @@ Options:
 
 - `conflicts`: keyword and shorthand/longhand conflict footprints.
 - `overlap`: `"precise"` by default, or `"symmetric"` for last-intersection wins.
-- `plugins`: token, conflict-group, and pair-resolution hooks. Token hooks also
-  receive a `{ viewToken }` context for inspecting the merger's parsed token
-  shape without importing a parser.
+- `plugins`: ordered, uniquely named plugins with optional static `conflicts`,
+  token transforms, dynamic groups, drop-only finalizers, and pair resolvers.
 - `cache`: LRU settings, or `false` to disable caching.
 
-The package also exports the public merger, conflict, plugin, token-view, and
-input types used to build custom integrations.
+Each static conflict value is one atom or a readonly atom array. Static metadata
+is composed once from top-level options and then plugins. Identical atom sets
+deduplicate; a different set for the same keyword or declaration key is a
+protocol error. Keyword and declaration keys are separate namespaces.
+Shared CSS atoms use CSS property names; a third-party private atom must begin
+with that plugin's unique name.
+
+```ts
+import {
+  createMerger,
+  MERGE_OPAQUE,
+  type MergerPlugin,
+} from "@teacss/merge";
+
+const plugin: MergerPlugin = {
+  name: "example-icons",
+  conflicts: {
+    keywords: {},
+    overlaps: { icon: "example-icons:icon" },
+  },
+  group(token) {
+    if (token.keyword || token.prefix !== "icon") return null;
+    return token.value?.includes("-") ? null : MERGE_OPAQUE;
+  },
+};
+
+const cn = createMerger({ plugins: [plugin] });
+```
+
+`MERGE_OPAQUE` is terminal classification. Different opaque raw strings survive;
+an exact duplicate keeps only its last occurrence and never enters finalizers or
+pair resolution. Import and return the named marker rather than raw `false`.
+
+Token transforms receive a readonly token list and a run-local `viewToken()`
+function. Their result must be an array of individual non-empty strings without
+whitespace; transform output is not split or group-expanded again. Dynamic
+`group()` hooks return atoms, `MERGE_OPAQUE`, or `null`. `finalize()` receives
+current non-opaque occurrences with stable ids and may only return ids to drop;
+`null` and `[]` both drop nothing. Every returned id must be an integer, unique,
+and present in that exact input. Core validates the whole result before applying
+any drop. `resolve()` may return `"earlier"`, `"later"`, `"none"`, or `null`.
+
+The package exports the `MergerProtocolError` class and the
+`MergerProtocolErrorCode` type. Errors expose `code` plus optional `plugin` and
+`hook` fields. The eight codes cover invalid/duplicate plugin names, invalid or
+colliding static metadata, and invalid transform, group, finalizer, or resolver
+results. Hook exceptions are propagated unchanged. A failed run writes neither
+the input LRU nor tagged-template call-site cache.
+
+Plugin arrays, hook references, static records, and atom arrays are snapshotted
+when `createMerger()` runs. Hooks are called with `this === undefined` and should
+be pure. If a hook closes over mutable state, use `cache: false`.
+
+## Conflict Semantics
+
+Only tokens with the same ordered condition sequence and intersecting atom
+footprints are candidates. Important wins over non-important regardless of
+input order or footprint width. With equal importance, precise mode drops an
+earlier token only when the later footprint covers it; symmetric mode treats
+any intersection as coverage. Surviving tokens keep their original order.
+
+Merge never validates TeaCSS or CSS values. A structurally parsed declaration
+uses its declared or fallback footprint even when the value is unsupported or
+empty:
+
+```ts
+cn("p:4", "p:invalid"); // "p:invalid"
+cn("p:4", "p:"); // "p:"
+```
 
 ## Migration from Core
 
@@ -67,6 +133,15 @@ aliases. For the standard vocabulary, replace `generator.merge(...)` with the
 pre-bound `cn` from `@teacss/preset-standard/merge`. The all-in-one `cn` from
 `teacss` also composes official preset-specific metadata such as the canonical
 icon grammar.
+
+## v02.01 Migration
+
+Remove plugin-side value-validity guards and synthetic invalid-token atoms.
+Unsupported values now participate in normal shape conflicts, and important
+tokens win every intersecting candidate pair even when their footprint is
+narrower. Plugins must have unique non-empty names and must return values that
+match the public hook protocol; violations now throw `MergerProtocolError`
+synchronously.
 
 ## Status
 

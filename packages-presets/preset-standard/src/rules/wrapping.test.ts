@@ -51,7 +51,6 @@ describe("shape-margin", () => {
   assertRule("shape-margin:[-2px]", "");
   assertRule("shape-margin:[2px_3px]", "");
   assertRule("shape-margin:auto", "");
-  assertMerge(["shape-margin:8", "shape-margin:-1"], "shape-margin:8 shape-margin:-1");
 });
 
 describe("shape-image-threshold", () => {
@@ -69,7 +68,6 @@ describe("shape-image-threshold", () => {
   assertRule("shape-image-threshold:foo", "");
   assertRule("shape-image-threshold:[red]", "");
   assertRule("shape-image-threshold:[0.5_0.8]", "");
-  assertMerge(["shape-image-threshold:0.5", "shape-image-threshold:foo"], "shape-image-threshold:0.5 shape-image-threshold:foo");
 });
 
 describe("border-boundary", () => {

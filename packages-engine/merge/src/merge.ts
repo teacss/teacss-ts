@@ -1,15 +1,7 @@
 /**
- * Class merger — the generic class-name resolution algorithm.
- *
- * Pure algorithm (clsx-style join + semantic conflict merge); the conflict table
- * (`ConflictMeta`) is supplied by the caller / preset. Reuses @teacss/core's pure
- * `parseClassToken` / `expandGroups` — no generator or rule engine is bundled.
- *
- * Merge rule: among tokens sharing the same condition sequence, a token is
- * dropped when a later token "covers" its property footprint and wins the
- * cascade (important beats non-important regardless of order; otherwise the
- * later token wins).
- * Overlap coverage defaults to asymmetric-precise (set containment).
+ * Class merger — generic clsx-style joining plus shape-driven conflict
+ * resolution. Vocabulary-specific footprints and behavior are composed once by
+ * `createMerger`; runtime calls only parse, classify, finalize, and resolve.
  */
 import { expandGroups, parseClassToken } from "@teacss/core";
 
@@ -19,39 +11,59 @@ export type ClassValue = string | number | bigint | null | undefined | boolean |
 export type ConflictAtoms = string | readonly string[];
 
 export interface ConflictMeta {
-  keywords: Record<string, ConflictAtoms>;
-  overlaps: Record<string, string[]>;
+  readonly keywords: Readonly<Record<string, ConflictAtoms>>;
+  readonly overlaps: Readonly<Record<string, ConflictAtoms>>;
 }
 
 export interface MergerTokenView {
-  raw: string;
-  prefix: string;
-  body: string;
-  value?: string;
-  keyword: boolean;
-  conditions: string[];
-  important: boolean;
+  readonly raw: string;
+  readonly prefix: string;
+  readonly body: string;
+  readonly value?: string;
+  readonly keyword: boolean;
+  readonly conditions: readonly string[];
+  readonly important: boolean;
+}
+
+export interface MergerTokenOccurrence {
+  /** Zero-based ordinal in the final transformed raw list and stable run-local id. */
+  readonly id: number;
+  readonly view: MergerTokenView;
+  readonly atoms: readonly string[];
 }
 
 export type ResolveVerdict = "earlier" | "later" | "none";
 
+/** Dedicated, allocation-free classification result. */
+export const MERGE_OPAQUE = false as const;
+
 export interface MergerPlugin {
-  name: string;
-  tokens?: (tokens: string[], context: { viewToken(raw: string): MergerTokenView }) => string[];
-  group?: (token: MergerTokenView) => string | string[] | null;
-  resolve?: (earlier: MergerTokenView, later: MergerTokenView, context: { covers: boolean; defaultDrop: ResolveVerdict }) => ResolveVerdict | null;
+  readonly name: string;
+  readonly conflicts?: ConflictMeta;
+  readonly tokens?: (this: void, tokens: readonly string[], context: { readonly viewToken: (raw: string) => MergerTokenView }) => readonly string[];
+  readonly group?: (this: void, token: MergerTokenView) => ConflictAtoms | typeof MERGE_OPAQUE | null;
+  readonly finalize?: (this: void, tokens: readonly MergerTokenOccurrence[]) => readonly number[] | null;
+  readonly resolve?: (
+    this: void,
+    earlier: MergerTokenView,
+    later: MergerTokenView,
+    context: {
+      readonly covers: boolean;
+      readonly defaultDrop: ResolveVerdict;
+    },
+  ) => ResolveVerdict | null;
 }
 
 export type OverlapMode = "precise" | "symmetric";
 
 export interface MergerOptions {
-  /** Keyword + overlap tables (a preset's `conflicts`). Absent → same-prefix merge only. */
-  conflicts?: ConflictMeta;
+  /** Keyword + overlap tables. Absent means generic same-prefix merging only. */
+  readonly conflicts?: ConflictMeta;
   /** Overlap coverage rule. Default `"precise"` (asymmetric containment). */
-  overlap?: OverlapMode;
-  plugins?: MergerPlugin[];
-  /** LRU bound for the input→output cache. Default 1500; `false` disables. */
-  cache?: { max?: number } | false;
+  readonly overlap?: OverlapMode;
+  readonly plugins?: readonly MergerPlugin[];
+  /** LRU bound for the input-to-output cache. Default 1500; `false` disables. */
+  readonly cache?: { readonly max?: number } | false;
 }
 
 export interface Merger {
@@ -59,7 +71,52 @@ export interface Merger {
   (...inputs: ClassValue[]): string;
 }
 
-function toClassString(inputs: ClassValue[]): string {
+export type MergerProtocolErrorCode = "INVALID_PLUGIN_NAME" | "DUPLICATE_PLUGIN_NAME" | "INVALID_STATIC_CONFLICT" | "STATIC_CONFLICT_COLLISION" | "INVALID_TOKEN_TRANSFORM_RESULT" | "INVALID_GROUP_RESULT" | "INVALID_FINALIZER_RESULT" | "INVALID_RESOLVE_RESULT";
+
+export class MergerProtocolError extends TypeError {
+  override readonly name = "MergerProtocolError" as const;
+  readonly code: MergerProtocolErrorCode;
+  readonly plugin?: string;
+  readonly hook?: "tokens" | "group" | "finalize" | "resolve";
+
+  constructor(code: MergerProtocolErrorCode, detail: string, plugin?: string, hook?: "tokens" | "group" | "finalize" | "resolve") {
+    super(`[TeaCSS merge:${code}] ${detail}`);
+    this.code = code;
+    if (plugin !== undefined) this.plugin = plugin;
+    if (hook !== undefined) this.hook = hook;
+  }
+}
+
+type TokensHook = NonNullable<MergerPlugin["tokens"]>;
+type GroupHook = NonNullable<MergerPlugin["group"]>;
+type FinalizeHook = NonNullable<MergerPlugin["finalize"]>;
+type ResolveHook = NonNullable<MergerPlugin["resolve"]>;
+
+interface CompiledPlugin {
+  readonly name: string;
+  readonly conflicts?: ConflictMeta;
+  readonly tokens?: TokensHook;
+  readonly group?: GroupHook;
+  readonly finalize?: FinalizeHook;
+  readonly resolve?: ResolveHook;
+}
+
+interface StaticEntry {
+  readonly atoms: readonly string[];
+  readonly source: string;
+}
+
+interface ComposedConflicts {
+  readonly keywords: ReadonlyMap<string, StaticEntry>;
+  readonly overlaps: ReadonlyMap<string, StaticEntry>;
+}
+
+interface RankedOccurrence extends MergerTokenOccurrence {
+  readonly atomSet: ReadonlySet<string>;
+  readonly opaque: boolean;
+}
+
+function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
   for (const input of inputs) {
     const part = resolveValue(input);
@@ -83,115 +140,288 @@ function resolveValue(input: ClassValue): string {
   return "";
 }
 
-interface RankedToken {
-  raw: string;
-  index: number;
-  conditionKey: string;
-  important: boolean;
-  properties: Set<string>;
-  view: MergerTokenView;
-}
+function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null {
+  const values = typeof value === "string" ? [value] : Array.isArray(value) ? value : null;
+  if (values === null || values.length === 0) return null;
 
-function viewToken(raw: string): MergerTokenView {
-  const token = parseClassToken(raw);
-  return {
-    raw,
-    prefix: token.property ?? token.body,
-    body: token.body,
-    value: token.value,
-    keyword: token.keyword,
-    conditions: token.conditions,
-    important: token.important,
-  };
-}
-
-function toProperties(value: ConflictAtoms | undefined, fallback: string): Set<string> {
-  if (value == null) return new Set([fallback]);
-  return new Set(Array.isArray(value) ? value : [value]);
-}
-
-function propertiesOf(token: MergerTokenView, conflicts: ConflictMeta | undefined, plugins: MergerPlugin[]): Set<string> {
-  for (const plugin of plugins) {
-    if (!plugin.group) continue;
-    const group = plugin.group(token);
-    if (group != null) return new Set(Array.isArray(group) ? group : [group]);
+  const unique = new Set<string>();
+  for (const atom of values) {
+    if (typeof atom !== "string" || atom.length === 0) return null;
+    unique.add(atom);
   }
-  if (token.keyword) return toProperties(conflicts?.keywords[token.prefix], `kw:${token.prefix}`);
-  return toProperties(conflicts?.overlaps[token.prefix], `g:${token.prefix}`);
+  const atoms = [...unique];
+  if (sort) atoms.sort();
+  return atoms;
 }
 
-function covers(left: Set<string>, right: Set<string>, overlap: OverlapMode): boolean {
-  if (overlap === "symmetric") {
-    for (const property of right) if (left.has(property)) return true;
-    return false;
+function sameAtoms(left: readonly string[], right: readonly string[]): boolean {
+  if (left.length !== right.length) return false;
+  for (let index = 0; index < left.length; index++) {
+    if (left[index] !== right[index]) return false;
   }
-  for (const property of right) if (!left.has(property)) return false;
   return true;
 }
 
-function intersects(left: Set<string>, right: Set<string>): boolean {
-  for (const property of right) if (left.has(property)) return true;
+function addStaticMeta(target: Map<string, StaticEntry>, record: Readonly<Record<string, ConflictAtoms>>, kind: "keyword" | "declaration", source: string, plugin?: string): void {
+  for (const [key, value] of Object.entries(record)) {
+    const atoms = normalizeAtoms(value, true);
+    if (atoms === null) {
+      throw new MergerProtocolError("INVALID_STATIC_CONFLICT", `"${source}" ${kind} "${key}" must contain at least one non-empty atom`, plugin);
+    }
+
+    const previous = target.get(key);
+    if (previous === undefined) {
+      target.set(key, { atoms, source });
+      continue;
+    }
+    if (sameAtoms(previous.atoms, atoms)) continue;
+
+    throw new MergerProtocolError("STATIC_CONFLICT_COLLISION", `static ${kind} "${key}" has conflicting atom sets from "${previous.source}" and "${source}"`, plugin);
+  }
+}
+
+function compilePlugins(input: readonly MergerPlugin[]): readonly CompiledPlugin[] {
+  const plugins: CompiledPlugin[] = [];
+  const names = new Set<string>();
+
+  for (let index = 0; index < input.length; index++) {
+    const plugin = input[index] as MergerPlugin | null | undefined;
+    if (plugin == null) {
+      throw new MergerProtocolError("INVALID_PLUGIN_NAME", `plugin at index ${index} must have a non-empty name`);
+    }
+    const name = plugin.name;
+    if (typeof name !== "string" || name.length === 0) {
+      throw new MergerProtocolError("INVALID_PLUGIN_NAME", `plugin at index ${index} must have a non-empty name`);
+    }
+    if (names.has(name)) {
+      throw new MergerProtocolError("DUPLICATE_PLUGIN_NAME", `duplicate plugin name "${name}"`, name);
+    }
+    names.add(name);
+    plugins.push({
+      name,
+      conflicts: plugin.conflicts,
+      tokens: plugin.tokens,
+      group: plugin.group,
+      finalize: plugin.finalize,
+      resolve: plugin.resolve,
+    });
+  }
+
+  return plugins;
+}
+
+function composeConflicts(conflicts: ConflictMeta | undefined, plugins: readonly CompiledPlugin[]): ComposedConflicts {
+  const keywords = new Map<string, StaticEntry>();
+  const overlaps = new Map<string, StaticEntry>();
+
+  if (conflicts !== undefined) {
+    addStaticMeta(keywords, conflicts.keywords, "keyword", "<options.conflicts>");
+    addStaticMeta(overlaps, conflicts.overlaps, "declaration", "<options.conflicts>");
+  }
+  for (const plugin of plugins) {
+    if (plugin.conflicts === undefined) continue;
+    addStaticMeta(keywords, plugin.conflicts.keywords, "keyword", plugin.name, plugin.name);
+    addStaticMeta(overlaps, plugin.conflicts.overlaps, "declaration", plugin.name, plugin.name);
+  }
+
+  return { keywords, overlaps };
+}
+
+function createRunViewToken(): (raw: string) => MergerTokenView {
+  const views = new Map<string, MergerTokenView>();
+  return (raw: string): MergerTokenView => {
+    const existing = views.get(raw);
+    if (existing !== undefined) return existing;
+
+    const token = parseClassToken(raw);
+    const view: MergerTokenView = {
+      raw,
+      prefix: token.property ?? token.body,
+      body: token.body,
+      value: token.value,
+      keyword: token.keyword,
+      conditions: token.conditions,
+      important: token.important,
+    };
+    views.set(raw, view);
+    return view;
+  };
+}
+
+function transformTokens(tokens: readonly string[], plugins: readonly CompiledPlugin[], viewToken: (raw: string) => MergerTokenView): readonly string[] {
+  let current = tokens;
+  const context = { viewToken };
+
+  for (const plugin of plugins) {
+    const hook = plugin.tokens;
+    if (hook === undefined) continue;
+    const output: unknown = hook(current, context);
+    if (!Array.isArray(output)) {
+      throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", `plugin "${plugin.name}" tokens() must return an array of non-empty strings without whitespace`, plugin.name, "tokens");
+    }
+    for (const raw of output) {
+      if (typeof raw !== "string" || raw.length === 0 || /\s/.test(raw)) {
+        throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", `plugin "${plugin.name}" tokens() must return an array of non-empty strings without whitespace`, plugin.name, "tokens");
+      }
+    }
+    current = output as readonly string[];
+  }
+
+  return current;
+}
+
+function classifyOccurrence(raw: string, id: number, plugins: readonly CompiledPlugin[], conflicts: ComposedConflicts, viewToken: (raw: string) => MergerTokenView): RankedOccurrence {
+  const view = viewToken(raw);
+
+  for (const plugin of plugins) {
+    const hook = plugin.group;
+    if (hook === undefined) continue;
+    const result: unknown = hook(view);
+    if (result === null) continue;
+    if (result === MERGE_OPAQUE) {
+      return { id, view, atoms: [], atomSet: new Set(), opaque: true };
+    }
+    const atoms = normalizeAtoms(result, false);
+    if (atoms === null) {
+      throw new MergerProtocolError("INVALID_GROUP_RESULT", `plugin "${plugin.name}" group() must return null, MERGE_OPAQUE, or at least one non-empty atom`, plugin.name, "group");
+    }
+    return { id, view, atoms, atomSet: new Set(atoms), opaque: false };
+  }
+
+  const entry = view.keyword ? conflicts.keywords.get(view.prefix) : conflicts.overlaps.get(view.prefix);
+  const atoms = entry?.atoms ?? [view.keyword ? `@teacss/merge:keyword:${view.prefix}` : `@teacss/merge:declaration:${view.prefix}`];
+  return { id, view, atoms, atomSet: new Set(atoms), opaque: false };
+}
+
+function exactDedupeOpaque(occurrences: readonly RankedOccurrence[], dropped: Set<number>): void {
+  const latest = new Map<string, number>();
+  for (const occurrence of occurrences) {
+    if (!occurrence.opaque) continue;
+    const previous = latest.get(occurrence.view.raw);
+    if (previous !== undefined) dropped.add(previous);
+    latest.set(occurrence.view.raw, occurrence.id);
+  }
+}
+
+function invalidFinalizerId(plugin: string, value: unknown): MergerProtocolError {
+  return new MergerProtocolError("INVALID_FINALIZER_RESULT", `plugin "${plugin}" finalize() returned invalid occurrence id ${String(value)}`, plugin, "finalize");
+}
+
+function runFinalizers(occurrences: readonly RankedOccurrence[], plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
+  for (const plugin of plugins) {
+    const hook = plugin.finalize;
+    if (hook === undefined) continue;
+
+    const input: MergerTokenOccurrence[] = [];
+    for (const occurrence of occurrences) {
+      if (!occurrence.opaque && !dropped.has(occurrence.id)) input.push(occurrence);
+    }
+
+    const result: unknown = hook(input);
+    if (result === null) continue;
+    if (!Array.isArray(result)) throw invalidFinalizerId(plugin.name, result);
+
+    const valid = new Set<number>();
+    for (const occurrence of input) valid.add(occurrence.id);
+    const returned = new Set<number>();
+    for (const value of result) {
+      if (!Number.isInteger(value) || !valid.has(value as number) || returned.has(value as number)) {
+        throw invalidFinalizerId(plugin.name, value);
+      }
+      returned.add(value as number);
+    }
+    for (const id of returned) dropped.add(id);
+  }
+}
+
+function covers(left: ReadonlySet<string>, right: ReadonlySet<string>, overlap: OverlapMode): boolean {
+  if (overlap === "symmetric") return intersects(left, right);
+  for (const atom of right) {
+    if (!left.has(atom)) return false;
+  }
+  return true;
+}
+
+function intersects(left: ReadonlySet<string>, right: ReadonlySet<string>): boolean {
+  for (const atom of right) {
+    if (left.has(atom)) return true;
+  }
   return false;
 }
 
-function overridesPair(overriding: RankedToken, overridden: RankedToken, overlap: OverlapMode): boolean {
-  if (!covers(overriding.properties, overridden.properties, overlap)) return false;
-  if (overriding.important !== overridden.important) return overriding.important;
-  return overriding.index > overridden.index;
+function equalConditions(left: readonly string[], right: readonly string[]): boolean {
+  if (left.length !== right.length) return false;
+  for (let index = 0; index < left.length; index++) {
+    if (left[index] !== right[index]) return false;
+  }
+  return true;
 }
 
-function decide(earlier: RankedToken, later: RankedToken, overlap: OverlapMode, plugins: MergerPlugin[]): ResolveVerdict {
-  const defaultDrop: ResolveVerdict = overridesPair(later, earlier, overlap) ? "earlier" : overridesPair(earlier, later, overlap) ? "later" : "none";
+function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, laterCoversEarlier: boolean): ResolveVerdict {
+  if (earlier.view.important !== later.view.important) return later.view.important ? "earlier" : "later";
+  return laterCoversEarlier ? "earlier" : "none";
+}
+
+function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, plugins: readonly CompiledPlugin[]): ResolveVerdict {
+  const laterCoversEarlier = covers(later.atomSet, earlier.atomSet, overlap);
+  const defaultDrop = defaultVerdict(earlier, later, laterCoversEarlier);
+
   for (const plugin of plugins) {
-    if (!plugin.resolve) continue;
-    const verdict = plugin.resolve(earlier.view, later.view, {
-      covers: covers(later.properties, earlier.properties, overlap),
-      defaultDrop,
-    });
-    if (verdict != null) return verdict;
+    const hook = plugin.resolve;
+    if (hook === undefined) continue;
+    const verdict: unknown = hook(earlier.view, later.view, { covers: laterCoversEarlier, defaultDrop });
+    if (verdict === null) continue;
+    if (verdict === "earlier" || verdict === "later" || verdict === "none") return verdict;
+    throw new MergerProtocolError("INVALID_RESOLVE_RESULT", `plugin "${plugin.name}" resolve() must return null, "earlier", "later", or "none"`, plugin.name, "resolve");
   }
+
   return defaultDrop;
 }
 
-function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergerPlugin[]): string[] {
-  let list = tokens;
-  for (const plugin of plugins) {
-    if (plugin.tokens) list = plugin.tokens(list, { viewToken });
+function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
+  const survivors: RankedOccurrence[] = [];
+  for (const occurrence of occurrences) {
+    if (!occurrence.opaque && !dropped.has(occurrence.id)) survivors.push(occurrence);
   }
 
-  const ranked: RankedToken[] = list.map((raw, index) => {
-    const token = viewToken(raw);
-    return {
-      raw,
-      index,
-      conditionKey: JSON.stringify(token.conditions),
-      important: token.important,
-      properties: propertiesOf(token, conflicts, plugins),
-      view: token,
-    };
-  });
+  for (let earlierIndex = 0; earlierIndex < survivors.length; earlierIndex++) {
+    const earlier = survivors[earlierIndex];
+    for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
+      const later = survivors[laterIndex];
+      if (!equalConditions(earlier.view.conditions, later.view.conditions)) continue;
+      if (!intersects(earlier.atomSet, later.atomSet)) continue;
 
-  const dropped = new Set<number>();
-  for (let earlierIndex = 0; earlierIndex < ranked.length; earlierIndex++) {
-    const earlier = ranked[earlierIndex];
-    for (let laterIndex = earlierIndex + 1; laterIndex < ranked.length; laterIndex++) {
-      const later = ranked[laterIndex];
-      if (earlier.conditionKey !== later.conditionKey) continue;
-      if (!intersects(earlier.properties, later.properties)) continue;
-      const verdict = decide(earlier, later, overlap, plugins);
-      if (verdict === "earlier") dropped.add(earlier.index);
-      else if (verdict === "later") dropped.add(later.index);
+      const verdict = resolvePair(earlier, later, overlap, plugins);
+      if (verdict === "earlier") dropped.add(earlier.id);
+      else if (verdict === "later") dropped.add(later.id);
     }
   }
+}
 
-  return ranked.filter((token) => !dropped.has(token.index)).map((token) => token.raw);
+function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConflicts, overlap: OverlapMode, plugins: readonly CompiledPlugin[], viewToken: (raw: string) => MergerTokenView): string {
+  const rawTokens = transformTokens(initialTokens, plugins, viewToken);
+  const occurrences: RankedOccurrence[] = [];
+  for (let id = 0; id < rawTokens.length; id++) {
+    occurrences.push(classifyOccurrence(rawTokens[id], id, plugins, conflicts, viewToken));
+  }
+
+  const dropped = new Set<number>();
+  exactDedupeOpaque(occurrences, dropped);
+  runFinalizers(occurrences, plugins, dropped);
+  resolvePairs(occurrences, overlap, plugins, dropped);
+
+  const output: string[] = [];
+  for (const occurrence of occurrences) {
+    if (!dropped.has(occurrence.id)) output.push(occurrence.view.raw);
+  }
+  return output.join(" ");
 }
 
 function isTemplateStringsArray(value: unknown): value is TemplateStringsArray {
   return Array.isArray(value) && Object.hasOwn(value, "raw");
 }
 
-function buildTemplateInput(strings: TemplateStringsArray, expressions: ClassValue[]): string {
+function buildTemplateInput(strings: TemplateStringsArray, expressions: readonly ClassValue[]): string {
   const inputs: ClassValue[] = [];
   for (let index = 0; index < strings.length; index++) {
     inputs.push(strings[index]);
@@ -200,16 +430,20 @@ function buildTemplateInput(strings: TemplateStringsArray, expressions: ClassVal
   return toClassString(inputs);
 }
 
-/** Build a merger bound to a conflict table, overlap mode, plugins, and cache. */
+/** Build a merger bound to static footprints, overlap mode, plugins, and cache. */
 export function createMerger(options: MergerOptions = {}): Merger {
-  const { conflicts, plugins = [] } = options;
+  const optionPlugins = options.plugins;
+  const pluginInput = optionPlugins === undefined ? [] : [...optionPlugins];
+  const plugins = compilePlugins(pluginInput);
+  const conflicts = composeConflicts(options.conflicts, plugins);
   const overlap = options.overlap ?? "precise";
-  const max = options.cache === false ? 0 : (options.cache?.max ?? 1500);
+  const cacheOptions = options.cache;
+  const max = cacheOptions === false ? 0 : (cacheOptions?.max ?? 1500);
   const cache = max > 0 ? new Map<string, string>() : null;
-  const callSites = cache ? new WeakMap<TemplateStringsArray, Map<string, string>>() : null;
+  const callSites = cache === null ? null : new WeakMap<TemplateStringsArray, Map<string, string>>();
 
   function run(input: string): string {
-    if (cache) {
+    if (cache !== null) {
       const cached = cache.get(input);
       if (cached !== undefined) {
         cache.delete(input);
@@ -218,10 +452,11 @@ export function createMerger(options: MergerOptions = {}): Merger {
       }
     }
 
-    const tokens = expandGroups(input).split(/\s+/).filter(Boolean);
-    const output = mergeTokens(tokens, conflicts, overlap, plugins).join(" ");
+    const initialTokens = expandGroups(input).split(/\s+/).filter(Boolean);
+    const viewToken = createRunViewToken();
+    const output = mergeTokens(initialTokens, conflicts, overlap, plugins, viewToken);
 
-    if (cache) {
+    if (cache !== null) {
       cache.set(input, output);
       if (cache.size > max) cache.delete(cache.keys().next().value as string);
     }
@@ -231,19 +466,19 @@ export function createMerger(options: MergerOptions = {}): Merger {
   function merger(...args: unknown[]): string {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
-      const expressions = args.slice(1) as ClassValue[];
-      const input = buildTemplateInput(first, expressions);
-      if (callSites) {
-        let site = callSites.get(first);
-        if (!site) callSites.set(first, (site = new Map()));
-        const cached = site.get(input);
-        if (cached !== undefined) return cached;
-        const output = run(input);
-        if (site.size >= 256) site.clear();
-        site.set(input, output);
-        return output;
-      }
-      return run(input);
+      const input = buildTemplateInput(first, args.slice(1) as ClassValue[]);
+      if (callSites === null) return run(input);
+
+      const existingSite = callSites.get(first);
+      const cached = existingSite?.get(input);
+      if (cached !== undefined) return cached;
+
+      const output = run(input);
+      const site = existingSite ?? new Map<string, string>();
+      if (site.size >= 256) site.clear();
+      site.set(input, output);
+      if (existingSite === undefined) callSites.set(first, site);
+      return output;
     }
     return run(toClassString(args as ClassValue[]));
   }

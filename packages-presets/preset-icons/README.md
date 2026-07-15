@@ -55,7 +55,8 @@ helper now accepts the same hyphen-qualified name, and `createCDNFetchLoader()`
 performs only the CDN step; use `combineLoaders()` when composing it with a
 separate local loader.
 
-For runtime class merging, the package exposes its grammar metadata separately:
+For runtime class merging, the `/merge` entry exports both a lazy icon-only
+`cn` and the self-contained plugin:
 
 ```sh
 bun add @teacss/merge
@@ -63,15 +64,30 @@ bun add @teacss/merge
 
 ```ts
 import { createMerger } from "@teacss/merge";
-import { iconMergePlugin } from "@teacss/preset-icons/merge";
+import {
+  cn as iconCn,
+  iconMergePlugin,
+} from "@teacss/preset-icons/merge";
 
 const cn = createMerger({ plugins: [iconMergePlugin] });
+
+iconCn("icon:carbon-sun", "icon:not-real-name"); // "icon:not-real-name"
 ```
 
 The all-in-one `cn` from `teacss` already composes this plugin with the standard
 vocabulary. The zero-config `cn` from `@teacss/preset-standard/merge` remains
-standard-only. Runtime merging validates the lexical icon grammar, not whether
-a collection or icon is installed.
+standard-only. Runtime merging checks only the canonical lexical grammar, not
+whether a collection or icon is installed. Canonical nonexistent resources
+merge normally; non-canonical `icon:*` declarations are opaque, so different
+raw strings survive and exact duplicates keep their last position. The bare
+keyword `icon` has no canonical value and is opaque as well.
+
+## v02.01 Merge Migration
+
+Use the icon-local `cn` when no other vocabulary is needed, or compose
+`iconMergePlugin` directly with other named plugins. Non-canonical icon tokens
+and the bare `icon` keyword are preserved as opaque input rather than assigned
+synthetic conflict atoms.
 
 ## Status
 

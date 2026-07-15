@@ -221,9 +221,6 @@ describe("filter sub-filters (colon syntax)", () => {
   assertMerge(["grayscale", "grayscale:50"], "grayscale:50");
   assertMerge(["blur:2", "brightness:50"], "blur:2 brightness:50");
   assertMerge(["grayscale", "invert", "sepia"], "grayscale invert sepia");
-  assertMerge(["filter:none", "brightness:[10px]"], "filter:none brightness:[10px]");
-  assertMerge(["filter:none", "hue-rotate:[10px]"], "filter:none hue-rotate:[10px]");
-  assertMerge(["filter:none", "blur:[10px_20px]"], "filter:none blur:[10px_20px]");
 });
 
 describe("backdrop sub-filters (colon syntax)", () => {
@@ -323,8 +320,6 @@ describe("drop-shadow (colon syntax)", () => {
   assertMerge(["drop-shadow:1x", "blur:2x"], "drop-shadow:1x blur:2x");
   assertMerge(["drop-shadow:1x!", "drop-shadow:2x"], "drop-shadow:1x!");
   assertMerge(["drop-shadow:2x@hover", "drop-shadow:1x@hover"], "drop-shadow:1x@hover");
-  assertMerge(["drop-shadow:1x", "drop-shadow:[0_2px_3px_4px]"], "drop-shadow:1x drop-shadow:[0_2px_3px_4px]");
-  assertMerge(["drop-shadow:1x", "drop-shadow:[0_2px_-3px_red]"], "drop-shadow:1x drop-shadow:[0_2px_-3px_red]");
   assertMerge(["drop-shadow:1x", "drop-shadow:[var(--offsets)_red]"], "drop-shadow:[var(--offsets)_red]");
 });
 
@@ -393,7 +388,6 @@ describe("filter effects presentation attributes", () => {
   assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
   assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
   assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
-  assertMerge(["flood-opacity:0.5", "flood-opacity:[1px]"], "flood-opacity:0.5 flood-opacity:[1px]");
   assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
   assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
 });

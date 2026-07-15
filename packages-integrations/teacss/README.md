@@ -78,18 +78,15 @@ standard vocabulary and canonical `icon:<collection>-<icon-name>` utilities:
 import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
-cn("d:block", "all:unset"); // "all:unset"
+cn("p:4", "p:invalid"); // "p:invalid"
+cn("d:block", "all:unset"); // "d:block all:unset"
 ```
 
-The standard merger conservatively removes earlier fixed standard utilities
-whose exact static-rule declaration footprint is proven to be replaced by an
-`all:*` with a literal CSS-wide keyword. Dynamic rules remain in place because
-public theme/config can change their output. It also preserves CSS exceptions,
-unknown tokens, custom-property/composer state, and descendant rules that `all`
-cannot fully supersede. Configuration that redefines standard token semantics
-through overlapping rules or shortcuts, preprocessors, postprocessors,
-variants, additional presets, or `configResolved` hooks is outside this proof
-and needs matching merger metadata.
+The default `cn` is one direct merger composed from `standardMergePlugin` and
+`iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
+on parsed shape, conditions, importance, and declared footprints. It does not
+validate values, so an unsupported winner may emit no CSS. `all:*` conflicts
+only with another `all:*` and never deletes an unrelated utility.
 
 Generic class merging is a separate package for custom conflict metadata:
 
@@ -100,6 +97,12 @@ bun add @teacss/merge
 ```ts
 import { createMerger } from "@teacss/merge";
 ```
+
+## v02.01 Merge Migration
+
+Generator-invalid and empty values no longer preserve an earlier valid class;
+they merge by parsed shape. `all:*` no longer performs cross-property cleanup.
+Review component fallbacks that depended on either old behavior.
 
 ## Status
 

@@ -1,5 +1,27 @@
 import { describe, expect, it } from "bun:test";
-import { type ConflictMeta, createMerger, type MergerTokenView, type ResolveVerdict } from "./index";
+import * as publicMerge from "./index";
+import { type ConflictMeta, createMerger, type MergerPlugin, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "./index";
+
+const MERGE_OPAQUE = (publicMerge as unknown as { readonly MERGE_OPAQUE: false }).MERGE_OPAQUE;
+
+interface ProtocolErrorView extends Error {
+  readonly code: string;
+  readonly plugin?: string;
+  readonly hook?: "tokens" | "group" | "finalize" | "resolve";
+}
+
+function captureError(run: () => unknown): unknown {
+  try {
+    run();
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
+function protocolError(run: () => unknown): ProtocolErrorView {
+  return captureError(run) as ProtocolErrorView;
+}
 
 const conflicts = {
   keywords: { flex: "display", hidden: "display", absolute: "position", relative: "position" },
@@ -29,6 +51,150 @@ describe("@teacss/merge public entry", () => {
     const merge = createMerger();
 
     expect(merge("p:4", "p:8")).toEqual("p:8");
+  });
+
+  it("exports the allocation-free opaque marker", () => {
+    expect(MERGE_OPAQUE).toEqual(false);
+  });
+
+  it("exports protocol errors as typed TypeErrors with exact fields", () => {
+    const error = protocolError(() => createMerger({ plugins: [{ name: "" }] }));
+    const ProtocolErrorClass = (publicMerge as unknown as { readonly MergerProtocolError?: typeof TypeError }).MergerProtocolError;
+
+    expect(typeof ProtocolErrorClass).toEqual("function");
+    expect(ProtocolErrorClass !== undefined && error instanceof ProtocolErrorClass).toEqual(true);
+    expect(error instanceof TypeError).toEqual(true);
+    expect(error.name).toEqual("MergerProtocolError");
+    expect(error.code).toEqual("INVALID_PLUGIN_NAME");
+    expect(error.message).toEqual("[TeaCSS merge:INVALID_PLUGIN_NAME] plugin at index 0 must have a non-empty name");
+    expect(error.plugin).toEqual(undefined);
+    expect(error.hook).toEqual(undefined);
+  });
+});
+
+describe("creation-time composition", () => {
+  it("rejects non-string plugin names without trimming valid names", () => {
+    const invalid = protocolError(() => createMerger({ plugins: [{ name: 1 } as unknown as MergerPlugin] }));
+    const whitespace = createMerger({ plugins: [{ name: " " }] });
+
+    expect(invalid.code).toEqual("INVALID_PLUGIN_NAME");
+    expect(invalid.message).toEqual("[TeaCSS merge:INVALID_PLUGIN_NAME] plugin at index 0 must have a non-empty name");
+    expect(whitespace("p:1 p:2")).toEqual("p:2");
+  });
+
+  it("rejects duplicate plugin names with exact source fields", () => {
+    const error = protocolError(() => createMerger({ plugins: [{ name: "same" }, { name: "same" }] }));
+
+    expect(error.code).toEqual("DUPLICATE_PLUGIN_NAME");
+    expect(error.message).toEqual('[TeaCSS merge:DUPLICATE_PLUGIN_NAME] duplicate plugin name "same"');
+    expect(error.plugin).toEqual("same");
+    expect(error.hook).toEqual(undefined);
+  });
+
+  it("rejects invalid top-level keyword atoms", () => {
+    const error = protocolError(() =>
+      createMerger({
+        conflicts: { keywords: { broken: [] }, overlaps: {} },
+      }),
+    );
+
+    expect(error.code).toEqual("INVALID_STATIC_CONFLICT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_STATIC_CONFLICT] "<options.conflicts>" keyword "broken" must contain at least one non-empty atom');
+    expect(error.plugin).toEqual(undefined);
+    expect(error.hook).toEqual(undefined);
+  });
+
+  it("rejects invalid plugin declaration atoms with plugin attribution", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { broken: "" } },
+    } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] }));
+
+    expect(error.code).toEqual("INVALID_STATIC_CONFLICT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_STATIC_CONFLICT] "shape" declaration "broken" must contain at least one non-empty atom');
+    expect(error.plugin).toEqual("shape");
+  });
+
+  it("deduplicates identical normalized static atom sets", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { x: ["right", "left", "right"] } },
+    } as unknown as MergerPlugin;
+    const merge = createMerger({
+      conflicts: { keywords: {}, overlaps: { x: ["left", "right"] } },
+      plugins: [plugin],
+    });
+
+    expect(merge("x:1", "x:2")).toEqual("x:2");
+  });
+
+  it("rejects divergent static atom sets with exact collision provenance", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { x: ["other"] } },
+    } as unknown as MergerPlugin;
+    const error = protocolError(() =>
+      createMerger({
+        conflicts: { keywords: {}, overlaps: { x: ["base"] } },
+        plugins: [plugin],
+      }),
+    );
+
+    expect(error.code).toEqual("STATIC_CONFLICT_COLLISION");
+    expect(error.message).toEqual('[TeaCSS merge:STATIC_CONFLICT_COLLISION] static declaration "x" has conflicting atom sets from "<options.conflicts>" and "shape"');
+    expect(error.plugin).toEqual("shape");
+    expect(error.hook).toEqual(undefined);
+  });
+
+  it("keeps keyword and declaration keys in separate namespaces", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { x: "declaration" } },
+    } as unknown as MergerPlugin;
+    const merge = createMerger({
+      conflicts: { keywords: { x: "keyword" }, overlaps: {} },
+      plugins: [plugin],
+    });
+
+    expect(merge("x", "x:1")).toEqual("x x:1");
+  });
+
+  it("snapshots the plugin array and captured hook references", () => {
+    const plugin = {
+      name: "stable",
+      group: (_token: MergerTokenView): string | null => null,
+    };
+    const plugins: MergerPlugin[] = [plugin];
+    const merge = createMerger({ plugins });
+
+    plugin.group = () => "shared";
+    plugins.push({ name: "late", tokens: () => [] });
+
+    expect(merge("a:1", "b:2")).toEqual("a:1 b:2");
+  });
+
+  it("snapshots top-level metadata records and atom arrays", () => {
+    const xAtoms = ["shared"];
+    const overlaps: Record<string, string[]> = { x: xAtoms, y: ["shared"] };
+    const merge = createMerger({ conflicts: { keywords: {}, overlaps } });
+
+    xAtoms[0] = "changed";
+    overlaps.y = ["other"];
+
+    expect(merge("x:1", "y:2")).toEqual("y:2");
+  });
+
+  it("snapshots plugin metadata records and atom arrays", () => {
+    const xAtoms = ["shared"];
+    const overlaps: Record<string, string[]> = { x: xAtoms, y: ["shared"] };
+    const plugin = { name: "shape", conflicts: { keywords: {}, overlaps } } as unknown as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    xAtoms[0] = "changed";
+    overlaps.y = ["other"];
+
+    expect(merge("x:1", "y:2")).toEqual("y:2");
   });
 });
 
@@ -322,5 +488,590 @@ describe("cache", () => {
 
     expect(render("a", "b")).toEqual("a x b");
     expect(render("a b", "")).toEqual("a b x");
+  });
+});
+
+describe("token transform protocol", () => {
+  it("runs readonly transforms in order and requires separate output elements", () => {
+    let secondInput: readonly string[] = [];
+    const merge = createMerger({
+      plugins: [
+        { name: "expand", tokens: () => ["p:1", "m:1"] },
+        {
+          name: "inspect",
+          tokens(tokens) {
+            secondInput = tokens;
+            return ["p:2", tokens[1]];
+          },
+        },
+      ],
+    });
+
+    expect(merge("source")).toEqual("p:2 m:1");
+    expect(secondInput).toEqual(["p:1", "m:1"]);
+  });
+
+  it("lets an empty transform result delete every token", () => {
+    const merge = createMerger({ plugins: [{ name: "delete", tokens: () => [] }] });
+
+    expect(merge("p:1 m:1")).toEqual("");
+  });
+
+  it("rejects a non-array transform result", () => {
+    const plugin = { name: "invalid", tokens: () => "p:1" } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("source"));
+
+    expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_TOKEN_TRANSFORM_RESULT] plugin "invalid" tokens() must return an array of non-empty strings without whitespace');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("tokens");
+  });
+
+  it("rejects a non-string transform element", () => {
+    const plugin = { name: "invalid", tokens: () => [1] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("source"));
+
+    expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(error.hook).toEqual("tokens");
+  });
+
+  it("rejects an empty transform element", () => {
+    const merge = createMerger({ plugins: [{ name: "invalid", tokens: () => [""] }] });
+    const error = protocolError(() => merge("source"));
+
+    expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(error.hook).toEqual("tokens");
+  });
+
+  it("rejects a whitespace-containing transform element without splitting it", () => {
+    const merge = createMerger({ plugins: [{ name: "invalid", tokens: () => ["p:1 m:1"] }] });
+    const error = protocolError(() => merge("source"));
+
+    expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(error.hook).toEqual("tokens");
+  });
+
+  it("does not expand a no-whitespace group-like transformed raw", () => {
+    const merge = createMerger({ plugins: [{ name: "group-like", tokens: () => ["{p:1;m:2}@hover"] }] });
+
+    expect(merge("source")).toEqual("{p:1;m:2}@hover");
+  });
+
+  it("uses the existing parser result for a structurally malformed transformed raw", () => {
+    let malformed: MergerTokenView | undefined;
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "malformed",
+          tokens: () => ["p:1", "p:[unterminated"],
+          group(token) {
+            if (token.raw === "p:[unterminated") malformed = token;
+            return null;
+          },
+        },
+      ],
+    });
+
+    expect(merge("source")).toEqual("p:[unterminated");
+    expect(malformed).toEqual({
+      raw: "p:[unterminated",
+      prefix: "p",
+      body: "p:[unterminated",
+      value: "[unterminated",
+      keyword: false,
+      conditions: [],
+      important: false,
+    });
+  });
+
+  it("shares one parsed view while duplicate occurrences keep stable ids", () => {
+    let firstPreview: MergerTokenView | undefined;
+    let secondPreview: MergerTokenView | undefined;
+    const classified: MergerTokenView[] = [];
+    let occurrences: readonly MergerTokenOccurrence[] = [];
+    const plugin = {
+      name: "identity",
+      tokens(_tokens: readonly string[], { viewToken }: { readonly viewToken: (raw: string) => MergerTokenView }) {
+        firstPreview = viewToken("x:2");
+        secondPreview = viewToken("x:2");
+        return ["x:2", "x:2"];
+      },
+      group(token: MergerTokenView) {
+        classified.push(token);
+        return null;
+      },
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        occurrences = tokens;
+        return null;
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    expect(merge("source")).toEqual("x:2");
+    expect(firstPreview === secondPreview).toEqual(true);
+    expect(firstPreview === classified[0]).toEqual(true);
+    expect(classified[0] === classified[1]).toEqual(true);
+    expect(occurrences[0].id).toEqual(0);
+    expect(occurrences[1].id).toEqual(1);
+    expect(occurrences[0].view === occurrences[1].view).toEqual(true);
+    expect(occurrences[0].atoms).toEqual(["@teacss/merge:declaration:x"]);
+    expect(occurrences[1].atoms).toEqual(["@teacss/merge:declaration:x"]);
+  });
+});
+
+describe("classification protocol", () => {
+  it("uses the first dynamic group result other than null", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "first",
+          group() {
+            calls.push("first");
+            return null;
+          },
+        },
+        {
+          name: "second",
+          group() {
+            calls.push("second");
+            return "shared";
+          },
+        },
+        {
+          name: "third",
+          group() {
+            calls.push("third");
+            return "other";
+          },
+        },
+      ],
+    });
+
+    expect(merge("a:1", "b:2")).toEqual("b:2");
+    expect(calls).toEqual(["first", "second", "first", "second"]);
+  });
+
+  it("rejects an empty string group result", () => {
+    const merge = createMerger({ plugins: [{ name: "invalid", group: () => "" }] });
+    const error = protocolError(() => merge("x:1"));
+
+    expect(error.code).toEqual("INVALID_GROUP_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_GROUP_RESULT] plugin "invalid" group() must return null, MERGE_OPAQUE, or at least one non-empty atom');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("group");
+  });
+
+  it("rejects an empty array group result", () => {
+    const merge = createMerger({ plugins: [{ name: "invalid", group: () => [] }] });
+    const error = protocolError(() => merge("x:1"));
+
+    expect(error.code).toEqual("INVALID_GROUP_RESULT");
+    expect(error.hook).toEqual("group");
+  });
+
+  it("rejects a non-atom group result", () => {
+    const plugin = { name: "invalid", group: () => true } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("x:1"));
+
+    expect(error.code).toEqual("INVALID_GROUP_RESULT");
+    expect(error.hook).toEqual("group");
+  });
+
+  it("keeps only the last exact opaque occurrence at its original position", () => {
+    let finalized: readonly MergerTokenOccurrence[] = [];
+    let resolveCalls = 0;
+    const plugin = {
+      name: "opaque",
+      group(token: MergerTokenView) {
+        return token.raw === "opaque" ? MERGE_OPAQUE : null;
+      },
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        finalized = tokens;
+        return null;
+      },
+      resolve() {
+        resolveCalls++;
+        return null;
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    expect(merge("opaque p:1 p:2 opaque")).toEqual("p:2 opaque");
+    expect(finalized.length).toEqual(2);
+    expect(finalized[0].id).toEqual(1);
+    expect(finalized[1].id).toEqual(2);
+    expect(resolveCalls).toEqual(1);
+  });
+
+  it("treats condition and important markers as part of opaque identity", () => {
+    const merge = createMerger({ plugins: [{ name: "opaque", group: () => MERGE_OPAQUE }] });
+
+    expect(merge("x x! x@hover x")).toEqual("x! x@hover x");
+  });
+});
+
+describe("finalizer protocol", () => {
+  it("runs finalizers in order over current non-opaque survivors", () => {
+    let firstInput: readonly number[] = [];
+    let secondInput: readonly number[] = [];
+    const first = {
+      name: "first",
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        firstInput = [tokens[0].id, tokens[1].id, tokens[2].id];
+        return [tokens[1].id];
+      },
+    } as MergerPlugin;
+    const second = {
+      name: "second",
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        secondInput = [tokens[0].id, tokens[1].id];
+        return [tokens[0].id];
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [first, second] });
+
+    expect(merge("a:1 b:1 c:1")).toEqual("c:1");
+    expect(firstInput).toEqual([0, 1, 2]);
+    expect(secondInput).toEqual([0, 2]);
+  });
+
+  it("treats null and an empty id list as no drops", () => {
+    const first = { name: "null", finalize: () => null } as MergerPlugin;
+    const second = { name: "empty", finalize: () => [] } as MergerPlugin;
+    const merge = createMerger({ plugins: [first, second] });
+
+    expect(merge("a:1 b:1")).toEqual("a:1 b:1");
+  });
+
+  it("rejects a non-integer occurrence id", () => {
+    const plugin = { name: "invalid", finalize: () => [1.5] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 1.5');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("finalize");
+  });
+
+  it("rejects an absent occurrence id", () => {
+    const plugin = { name: "invalid", finalize: () => [99] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 99');
+  });
+
+  it("rejects a duplicate occurrence id", () => {
+    const plugin = { name: "invalid", finalize: () => [0, 0] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 0');
+  });
+
+  it("rejects an id already dropped by an earlier finalizer", () => {
+    const first = { name: "first", finalize: () => [0] } as unknown as MergerPlugin;
+    const second = { name: "second", finalize: () => [0] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [first, second] })("a:1 b:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "second" finalize() returned invalid occurrence id 0');
+    expect(error.plugin).toEqual("second");
+  });
+
+  it("rejects an opaque occurrence id", () => {
+    const opaque = { name: "opaque", group: (token: MergerTokenView) => (token.raw === "opaque" ? MERGE_OPAQUE : null) } as MergerPlugin;
+    const invalid = { name: "invalid", finalize: () => [0] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [opaque, invalid] })("opaque a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 0');
+  });
+
+  it("validates the entire id list before applying any drop or cache entry", () => {
+    let attempts = 0;
+    const plugin = {
+      name: "atomic",
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        attempts++;
+        return attempts === 1 ? [tokens[0].id, 99] : null;
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    const firstError = protocolError(() => merge("a:1 b:1"));
+    expect(firstError.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(merge("a:1 b:1")).toEqual("a:1 b:1");
+    expect(attempts).toEqual(2);
+  });
+});
+
+describe("shape-driven pair resolution", () => {
+  it("merges unsupported and empty values by structural footprints", () => {
+    expect(cn("p:4", "p:invalid")).toEqual("p:invalid");
+    expect(cn("p:invalid", "p:4")).toEqual("p:4");
+    expect(cn("p:4", "p:")).toEqual("p:");
+    expect(cn("px:4", "p:invalid")).toEqual("p:invalid");
+    expect(cn("p:4", "px:invalid")).toEqual("p:4 px:invalid");
+    expect(cn("p:4!", "p:invalid")).toEqual("p:4!");
+    expect(cn("p:4@hover", "p:invalid")).toEqual("p:4@hover p:invalid");
+    expect(cn("p:4@hover", "p:invalid@hover")).toEqual("p:invalid@hover");
+  });
+
+  it("lets an important intersecting token win without requiring coverage", () => {
+    expect(cn("p:4", "px:8!")).toEqual("px:8!");
+    expect(cn("px:4!", "p:8")).toEqual("px:4!");
+  });
+
+  it("reports later-to-earlier coverage independently from important ranking", () => {
+    let seen: { readonly covers: boolean; readonly defaultDrop: ResolveVerdict } | undefined;
+    const merge = createMerger({
+      conflicts,
+      plugins: [
+        {
+          name: "inspect-important",
+          resolve(_earlier, _later, context) {
+            seen = context;
+            return null;
+          },
+        },
+      ],
+    });
+
+    expect(merge("p:4", "px:8!")).toEqual("px:8!");
+    expect(seen).toEqual({ covers: false, defaultDrop: "earlier" });
+  });
+
+  it("applies precise and symmetric coverage to dynamic footprints", () => {
+    const plugin = {
+      name: "dynamic",
+      group(token: MergerTokenView) {
+        if (token.prefix === "broad") return ["x", "y"];
+        if (token.prefix === "narrow") return ["x"];
+        return null;
+      },
+    } as MergerPlugin;
+    const precise = createMerger({ plugins: [plugin] });
+    const symmetric = createMerger({ overlap: "symmetric", plugins: [plugin] });
+
+    expect(precise("broad:1", "narrow:2")).toEqual("broad:1 narrow:2");
+    expect(precise("narrow:1", "broad:2")).toEqual("broad:2");
+    expect(symmetric("broad:1", "narrow:2")).toEqual("narrow:2");
+    expect(symmetric("narrow:1", "broad:2")).toEqual("broad:2");
+  });
+
+  it("rejects an invalid resolver verdict", () => {
+    const plugin = { name: "invalid", resolve: () => "invalid" } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("p:1 p:2"));
+
+    expect(error.code).toEqual("INVALID_RESOLVE_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_RESOLVE_RESULT] plugin "invalid" resolve() must return null, "earlier", "later", or "none"');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("resolve");
+  });
+
+  it("uses the first resolver verdict other than null", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "first",
+          resolve() {
+            calls.push("first");
+            return null;
+          },
+        },
+        {
+          name: "second",
+          resolve() {
+            calls.push("second");
+            return "none";
+          },
+        },
+        {
+          name: "third",
+          resolve() {
+            calls.push("third");
+            return "earlier";
+          },
+        },
+      ],
+    });
+
+    expect(merge("p:1 p:2")).toEqual("p:1 p:2");
+    expect(calls).toEqual(["first", "second"]);
+  });
+
+  it("keeps dropped occurrences in the remaining pair traversal", () => {
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "traversal",
+          group: () => "shared",
+          resolve(earlier, later) {
+            if (earlier.raw === "a" && later.raw === "b") return "later";
+            if (earlier.raw === "b" && later.raw === "c") return "later";
+            return "none";
+          },
+        },
+      ],
+    });
+
+    expect(merge("a b c")).toEqual("a");
+  });
+});
+
+describe("hook invocation and failure atomicity", () => {
+  it("invokes every captured hook with undefined this", () => {
+    const seen: unknown[] = [];
+    const plugin = {
+      name: "this-void",
+      tokens(this: unknown, tokens: readonly string[]) {
+        seen.push(this);
+        return tokens;
+      },
+      group(this: unknown) {
+        seen.push(this);
+        return null;
+      },
+      finalize(this: unknown) {
+        seen.push(this);
+        return null;
+      },
+      resolve(this: unknown) {
+        seen.push(this);
+        return null;
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    expect(merge("p:1 p:2")).toEqual("p:2");
+    expect(seen).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
+
+  it("propagates a tokens hook exception by identity", () => {
+    const sentinel = new Error("tokens");
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "throw",
+          tokens: () => {
+            throw sentinel;
+          },
+        },
+      ],
+    });
+
+    expect(captureError(() => merge("p:1")) === sentinel).toEqual(true);
+  });
+
+  it("propagates a group hook exception by identity", () => {
+    const sentinel = new Error("group");
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "throw",
+          group: () => {
+            throw sentinel;
+          },
+        },
+      ],
+    });
+
+    expect(captureError(() => merge("p:1")) === sentinel).toEqual(true);
+  });
+
+  it("propagates a finalizer hook exception by identity", () => {
+    const sentinel = new Error("finalize");
+    const plugin = {
+      name: "throw",
+      finalize: () => {
+        throw sentinel;
+      },
+    } as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    expect(captureError(() => merge("p:1")) === sentinel).toEqual(true);
+  });
+
+  it("propagates a resolver hook exception by identity", () => {
+    const sentinel = new Error("resolve");
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "throw",
+          resolve: () => {
+            throw sentinel;
+          },
+        },
+      ],
+    });
+
+    expect(captureError(() => merge("p:1 p:2")) === sentinel).toEqual(true);
+  });
+
+  it("does not cache a failed normal invocation", () => {
+    const sentinel = new Error("once");
+    let calls = 0;
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "once",
+          tokens() {
+            calls++;
+            if (calls === 1) throw sentinel;
+            return ["ok"];
+          },
+        },
+      ],
+    });
+
+    expect(captureError(() => merge("source")) === sentinel).toEqual(true);
+    expect(merge("source")).toEqual("ok");
+    expect(calls).toEqual(2);
+  });
+
+  it("does not cache a failed tagged-template invocation", () => {
+    let calls = 0;
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "once",
+          tokens() {
+            calls++;
+            if (calls === 1) return ["bad token"];
+            return ["ok"];
+          },
+        },
+      ],
+    });
+    const render = () => merge`source`;
+
+    expect(protocolError(render).code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(render()).toEqual("ok");
+    expect(calls).toEqual(2);
+  });
+
+  it("preserves bounded input LRU behavior", () => {
+    let calls = 0;
+    const merge = createMerger({
+      cache: { max: 1 },
+      plugins: [
+        {
+          name: "count",
+          tokens(tokens) {
+            calls++;
+            return tokens;
+          },
+        },
+      ],
+    });
+
+    expect(merge("a")).toEqual("a");
+    expect(merge("a")).toEqual("a");
+    expect(merge("b")).toEqual("b");
+    expect(merge("a")).toEqual("a");
+    expect(calls).toEqual(3);
   });
 });

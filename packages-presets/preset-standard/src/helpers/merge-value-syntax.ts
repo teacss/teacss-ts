@@ -21,7 +21,7 @@ export function isBareDashedIdentifier(value: string): boolean {
   return true;
 }
 
-/** Browser-safe mirror of TeaCSS arbitrary-value decoding for the lightweight merger. */
+/** Browser-safe arbitrary-value decoding shared by standard rule helpers. */
 export function decodeArbitraryValue(value: string): string | undefined {
   if (!value.startsWith("[") || !value.endsWith("]")) return;
   const type = value.match(bracketTypeRe);
@@ -67,24 +67,4 @@ export function isCssVariableToken(value: string): boolean {
   const name = separator === -1 ? body : body.slice(0, separator);
   const fallback = separator === -1 ? undefined : body.slice(separator + 1);
   return Boolean(name && !/[,\s'"`;{}]/.test(name) && (separator === -1 || fallback));
-}
-
-export function splitOpacityModifier(value: string): [color: string, opacity?: string] {
-  let depth = 0;
-  let quote: string | undefined;
-  for (let index = value.length - 1; index >= 0; index--) {
-    const character = value[index];
-    if (quote) {
-      if (character === quote && value[index - 1] !== "\\") quote = undefined;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === ")" || character === "]") depth++;
-    else if (character === "(" || character === "[") depth--;
-    else if (character === "/" && depth === 0) return [value.slice(0, index), value.slice(index + 1)];
-  }
-  return [value];
 }

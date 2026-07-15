@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertRule } from "../../tests/testers";
 
 describe("offset-path", () => {
   assertRule("offset-path:none", ".offset-path\\:none{offset-path:none;}");
@@ -36,7 +36,6 @@ describe("offset-distance", () => {
   assertRule("offset-distance:inherit", ".offset-distance\\:inherit{offset-distance:inherit;}");
   assertRule("offset-distance:unset", ".offset-distance\\:unset{offset-distance:unset;}");
   assertRule("offset-distance:garbage", "");
-  assertMerge(["offset-distance:10", "offset-distance:[foo]"], "offset-distance:10 offset-distance:[foo]");
 });
 
 describe("offset-rotate", () => {
@@ -52,7 +51,6 @@ describe("offset-rotate", () => {
   assertRule("offset-rotate:inherit", ".offset-rotate\\:inherit{offset-rotate:inherit;}");
   assertRule("offset-rotate:unset", ".offset-rotate\\:unset{offset-rotate:unset;}");
   assertRule("offset-rotate:garbage", "");
-  assertMerge(["offset-rotate:auto", "offset-rotate:[foo]"], "offset-rotate:auto offset-rotate:[foo]");
 });
 
 describe("offset-anchor", () => {

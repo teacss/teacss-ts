@@ -169,7 +169,6 @@ describe("scroll-padding", () => {
   assertMerge(["scroll-p:4", "scroll-p-e:8"], "scroll-p:4 scroll-p-e:8");
   assertMerge(["scroll-p-e:8", "scroll-p:4"], "scroll-p:4");
   assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
-  assertMerge(["scroll-p:4", "scroll-p:-4"], "scroll-p:4 scroll-p:-4");
   assertMerge(["scroll-p:4!", "scroll-p:8"], "scroll-p:4!");
   assertMerge(["scroll-p:4@hover", "scroll-p:8"], "scroll-p:4@hover scroll-p:8");
   assertMerge(["scroll-p:4@hover", "scroll-p:8@hover"], "scroll-p:8@hover");
@@ -256,7 +255,6 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline:--v", "");
 
   assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:--page"], "scroll-timeline-name:--page");
-  assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:[--page_--section]"], "scroll-timeline-name:--reveal scroll-timeline-name:[--page_--section]");
   assertMerge(["scroll-timeline-axis:block", "scroll-timeline-axis:inline"], "scroll-timeline-axis:inline");
   assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
   assertMerge(["view-timeline-name:--reveal", "view-timeline-name:--page"], "view-timeline-name:--page");

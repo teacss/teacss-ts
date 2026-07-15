@@ -37,7 +37,6 @@ describe("perspective", () => {
   assertRule("perspective:unset", ".perspective\\:unset{perspective:unset;}");
 
   assertRule("perspective:foo", "");
-  assertMerge(["perspective:800", "perspective:[calc(1deg)]"], "perspective:800 perspective:[calc(1deg)]");
 });
 
 describe("perspective-origin", () => {
@@ -160,7 +159,6 @@ describe("translate", () => {
   assertMerge(["translate-x:8", "translate:4!"], "translate:4!");
   assertMerge(["translate:4@hover", "translate-x:8"], "translate:4@hover translate-x:8");
   assertMerge(["translate-x:8@hover", "translate:4@hover"], "translate:4@hover");
-  assertMerge(["translate:4", "translate:[calc(1deg)]"], "translate:4 translate:[calc(1deg)]");
 });
 
 describe("rotate", () => {
@@ -185,7 +183,6 @@ describe("rotate", () => {
   assertRule("rotate-y:initial", "");
   assertRule("rotate-z:unset", "");
   assertRule(["rotate-x:45", "rotate-y:30"], `.rotate-x\\:45{--T-rotate-x:rotateX(45deg);transform:${TF};}.rotate-y\\:30{--T-rotate-y:rotateY(30deg);transform:${TF};}`);
-  assertMerge(["rotate:45", "rotate:[calc(1px)]"], "rotate:45 rotate:[calc(1px)]");
 });
 
 describe("scale", () => {
@@ -244,7 +241,6 @@ describe("scale", () => {
   assertMerge(["scale-y:75", "scale:50!"], "scale:50!");
   assertMerge(["scale:50@hover", "scale-y:75"], "scale:50@hover scale-y:75");
   assertMerge(["scale-y:75@hover", "scale:50@hover"], "scale:50@hover");
-  assertMerge(["scale:50", "scale:[calc(1px)]"], "scale:50 scale:[calc(1px)]");
 });
 
 describe("skew", () => {
@@ -272,7 +268,6 @@ describe("skew", () => {
   assertMerge(["skew-x:12", "skew:6!"], "skew-x:12 skew:6!");
   assertMerge(["skew:6@hover", "skew-x:12"], "skew:6@hover skew-x:12");
   assertMerge(["skew-x:12@hover", "skew:6@hover"], "skew-x:12@hover skew:6@hover");
-  assertMerge(["skew:6", "skew:[calc(1px)]"], "skew:6 skew:[calc(1px)]");
 });
 
 describe("transform-box", () => {
@@ -341,7 +336,6 @@ describe("zoom", () => {
   assertRule("zoom:unset", ".zoom\\:unset{zoom:unset;}");
   assertRule("zoom:foo", "");
   assertRule("zoom:[calc(1px)]", "");
-  assertMerge(["zoom:1", "zoom:[calc(1px)]"], "zoom:1 zoom:[calc(1px)]");
   assertRule("zoom-50", "");
 });
 

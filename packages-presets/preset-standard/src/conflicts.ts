@@ -4,6 +4,10 @@ import { type DirectionConflictSide, type DirectionKey, directionConflictMap, di
 type Overlaps = Record<string, string[]>;
 type RadiusConflictKey = (typeof radiusConflictKeys)[number];
 
+function standardAtom(...parts: string[]): string {
+  return `@teacss/preset-standard:${parts.join(":")}`;
+}
+
 function aliases(atom: string, prefixes: readonly string[]): Overlaps {
   const out: Overlaps = {};
   for (const prefix of prefixes) out[prefix] = [atom];
@@ -122,7 +126,7 @@ const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-
 const screenReaderAtoms = ["position", "position-anchor", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-composition", "animation-timeline", "animation-range-start", "animation-range-end"];
-const transformFunctionAtoms = ["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew", "transform-skew-x", "transform-skew-y"];
+const transformFunctionAtoms = ["transform", standardAtom("transform", "rotate-x"), standardAtom("transform", "rotate-y"), standardAtom("transform", "rotate-z"), standardAtom("transform", "skew"), standardAtom("transform", "skew-x"), standardAtom("transform", "skew-y")];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
@@ -143,31 +147,31 @@ function insetOverlaps(): Overlaps {
 }
 
 const filterComponentAtoms = {
-  blur: "filter-blur",
-  brightness: "filter-brightness",
-  contrast: "filter-contrast",
-  grayscale: "filter-grayscale",
-  "hue-rotate": "filter-hue-rotate",
-  invert: "filter-invert",
-  "filter-opacity": "filter-opacity",
-  saturate: "filter-saturate",
-  sepia: "filter-sepia",
-  "drop-shadow": "filter-drop-shadow",
+  blur: standardAtom("filter", "blur"),
+  brightness: standardAtom("filter", "brightness"),
+  contrast: standardAtom("filter", "contrast"),
+  grayscale: standardAtom("filter", "grayscale"),
+  "hue-rotate": standardAtom("filter", "hue-rotate"),
+  invert: standardAtom("filter", "invert"),
+  "filter-opacity": standardAtom("filter", "opacity"),
+  saturate: standardAtom("filter", "saturate"),
+  sepia: standardAtom("filter", "sepia"),
+  "drop-shadow": standardAtom("filter", "drop-shadow"),
 } as const;
 const backdropComponentAtoms = {
-  "backdrop-blur": "backdrop-blur",
-  "backdrop-brightness": "backdrop-brightness",
-  "backdrop-contrast": "backdrop-contrast",
-  "backdrop-grayscale": "backdrop-grayscale",
-  "backdrop-hue-rotate": "backdrop-hue-rotate",
-  "backdrop-invert": "backdrop-invert",
-  "backdrop-opacity": "backdrop-opacity",
-  "backdrop-saturate": "backdrop-saturate",
-  "backdrop-sepia": "backdrop-sepia",
+  "backdrop-blur": standardAtom("backdrop-filter", "blur"),
+  "backdrop-brightness": standardAtom("backdrop-filter", "brightness"),
+  "backdrop-contrast": standardAtom("backdrop-filter", "contrast"),
+  "backdrop-grayscale": standardAtom("backdrop-filter", "grayscale"),
+  "backdrop-hue-rotate": standardAtom("backdrop-filter", "hue-rotate"),
+  "backdrop-invert": standardAtom("backdrop-filter", "invert"),
+  "backdrop-opacity": standardAtom("backdrop-filter", "opacity"),
+  "backdrop-saturate": standardAtom("backdrop-filter", "saturate"),
+  "backdrop-sepia": standardAtom("backdrop-filter", "sepia"),
 } as const;
 const filterComponentAtomList = Object.values(filterComponentAtoms);
 const backdropComponentAtomList = Object.values(backdropComponentAtoms);
-const boxShadowAtoms = ["box-shadow-value"];
+const shadowValueAtom = standardAtom("shadow", "value");
 const ruleAxes = ["column", "row"] as const;
 const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
@@ -423,26 +427,26 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
-  shadow: boxShadowAtoms,
-  "inset-shadow": boxShadowAtoms,
-  "shadow-outline-width": ["shadow-outline-width", ...boxShadowAtoms],
-  "inset-shadow-outline-width": ["inset-shadow-outline-width", ...boxShadowAtoms],
+  shadow: [shadowValueAtom],
+  "inset-shadow": [shadowValueAtom],
+  "shadow-outline-width": [shadowValueAtom, standardAtom("shadow", "outline-width")],
+  "inset-shadow-outline-width": [shadowValueAtom, standardAtom("shadow", "inset-outline-width")],
 
-  translate: ["translate-x", "translate-y"],
-  "translate-x": ["translate-x"],
-  "translate-y": ["translate-y"],
-  "translate-z": ["translate-z"],
-  scale: ["scale-x", "scale-y"],
-  "scale-x": ["scale-x"],
-  "scale-y": ["scale-y"],
-  "scale-z": ["scale-z"],
+  translate: [standardAtom("translate", "x")],
+  "translate-x": [standardAtom("translate", "x")],
+  "translate-y": [standardAtom("translate", "y")],
+  "translate-z": [standardAtom("translate", "z")],
+  scale: [standardAtom("scale", "x"), standardAtom("scale", "y")],
+  "scale-x": [standardAtom("scale", "x")],
+  "scale-y": [standardAtom("scale", "y")],
+  "scale-z": [standardAtom("scale", "z")],
   transform: transformFunctionAtoms,
-  "rotate-x": ["transform-rotate-x"],
-  "rotate-y": ["transform-rotate-y"],
-  "rotate-z": ["transform-rotate-z"],
-  skew: ["transform-skew"],
-  "skew-x": ["transform-skew-x"],
-  "skew-y": ["transform-skew-y"],
+  "rotate-x": [standardAtom("transform", "rotate-x")],
+  "rotate-y": [standardAtom("transform", "rotate-y")],
+  "rotate-z": [standardAtom("transform", "rotate-z")],
+  skew: [standardAtom("transform", "skew")],
+  "skew-x": [standardAtom("transform", "skew-x")],
+  "skew-y": [standardAtom("transform", "skew-y")],
 
   transition: transitionAtoms,
   "transition-behavior": ["transition-behavior"],

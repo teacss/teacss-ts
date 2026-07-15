@@ -21,36 +21,45 @@ bun add @teacss/preset-standard
 import { cn } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
-cn("float:left", "all:unset"); // "all:unset"
+cn("p:4", "p:invalid"); // "p:invalid"
+cn("float:left", "all:unset"); // "float:left all:unset"
 cn("all:unset", "float:left"); // "all:unset float:left"
 ```
 
-The merger conservatively removes earlier fixed standard utilities whose exact
-static-rule declaration footprint is proven to be replaced by an `all:*` with a
-literal CSS-wide keyword. Dynamic rules remain because public theme/config can
-change their output. It also preserves unknown tokens, the CSS exceptions
-(`direction`, `unicode-bidi`, and custom properties), descendant-targeting
-utilities, and composer state that `all` cannot fully replace. Custom rules and
-shortcuts, preprocessors, postprocessors, variants, additional presets, or
-`configResolved` hooks that redefine standard token semantics are outside this
-standard-only proof and need matching merger metadata.
+The merger uses parsed utility shape and declared footprints; it does not ask
+the generator whether a value is supported. An unsupported or empty later value
+can therefore replace an earlier token and then emit no CSS. `all:*` has only
+the `all` footprint and conflicts only with another `all:*`; it never removes an
+unrelated utility.
 
-Compose another preset's merger metadata without exposing the standard
-conflict table:
+The `/merge` entry exports the self-contained `standardMergePlugin`, a lazy
+standard-only `cn`, and the compatibility `createStandardMerger()` factory.
+Compose official plugins directly when building a unified merger:
 
 ```sh
-bun add @teacss/preset-icons
+bun add @teacss/merge @teacss/preset-icons
 ```
 
 ```ts
+import { createMerger } from "@teacss/merge";
 import { iconMergePlugin } from "@teacss/preset-icons/merge";
-import { createStandardMerger } from "@teacss/preset-standard/merge";
+import { standardMergePlugin } from "@teacss/preset-standard/merge";
 
-const cn = createStandardMerger({ plugins: [iconMergePlugin] });
+const cn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
 ```
 
-The zero-config `cn` from this package remains standard-only. The all-in-one
-`cn` from `teacss` includes the official icon plugin by default.
+Existing code may still use
+`createStandardMerger({ plugins: [iconMergePlugin] })`; it delegates to that
+same direct plugin composition without hidden transforms or metadata. The
+zero-config `cn` from this package remains standard-only. The all-in-one `cn`
+from `teacss` includes the official icon plugin by default.
+
+## v02.01 Migration
+
+Remove assumptions that generator-invalid values preserve an earlier class.
+Also replace any reliance on `all:*` deleting other standard utilities; it now
+merges only with `all:*`. Conditions and important markers still participate in
+normal cascade resolution.
 
 ## Vocabulary
 

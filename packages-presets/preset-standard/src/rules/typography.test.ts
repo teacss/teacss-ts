@@ -14,7 +14,6 @@ describe("line-height (full name only)", () => {
   assertRule("line-height:-1", "");
   assertRule("line-height:[-1px]", "");
   assertRule("line-height:[1_2]", "");
-  assertMerge(["line-height:1.5", "line-height:-1"], "line-height:1.5 line-height:-1");
   assertRule("line-h:none", "");
 });
 
@@ -499,7 +498,6 @@ describe("initial-letter", () => {
   assertRule("initial-letter:[2_0]", "");
   assertRule("initial-letter:[2_1.5]", "");
   assertRule("initial-letter:foo", "");
-  assertMerge(["initial-letter:2", "initial-letter:0"], "initial-letter:2 initial-letter:0");
 });
 
 describe("properties not provided without Chromium support", () => {

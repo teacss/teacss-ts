@@ -25,13 +25,9 @@ describe("text-align (text-align)", () => {
   assertMerge(["text-align-all:center", "text-align:left"], "text-align:left");
   assertMerge(["text-align:left", "text-align-last:center"], "text-align:left text-align-last:center");
   assertMerge(["text-align:left", "text-align-all:center"], "text-align:left text-align-all:center");
-  assertMerge(["text-align-last:center!", "text-align:left"], "text-align-last:center! text-align:left");
+  assertMerge(["text-align-last:center!", "text-align:left"], "text-align-last:center!");
   assertMerge(["text-align-last:center", "text-align:left!"], "text-align:left!");
   assertMerge(["text-align-last:center@hover", "text-align:left"], "text-align-last:center@hover text-align:left");
-  assertMerge(["text-align-last:center", "text-align:foo"], "text-align-last:center text-align:foo");
-  assertMerge(["text-align-all:center", "text-align:foo"], "text-align-all:center text-align:foo");
-  assertMerge(["text-align-last:center", "text-align-last:foo"], "text-align-last:center text-align-last:foo");
-  assertMerge(["text-align-all:center", "text-align-all:foo"], "text-align-all:center text-align-all:foo");
 });
 
 describe("text-transform (text-transform)", () => {
@@ -201,7 +197,6 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
   assertRule("decoration-thickness:[thin]", ".decoration-thickness\\:\\[thin\\]{text-decoration-thickness:thin;}");
   assertRule("decoration-thickness:[1px_2px]", "");
-  assertMerge(["decoration-thickness:1", "decoration-thickness:[1px_2px]"], "decoration-thickness:1 decoration-thickness:[1px_2px]");
   assertRule("text-decoration-thickness:auto", "");
   assertRule("decoration:auto", "");
 });
@@ -243,7 +238,6 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
   assertRule("underline-offset:[thin]", "");
   assertRule("underline-offset:[1px_2px]", "");
-  assertMerge(["underline-offset:1", "underline-offset:[thin]"], "underline-offset:1 underline-offset:[thin]");
   assertRule("text-underline-offset:auto", "");
 });
 
@@ -275,7 +269,6 @@ describe("text-stroke (complete shorthand + -webkit longhands)", () => {
   assertMerge(["text-stroke-color:red-800@hover", "text-stroke:[2px_red]@hover"], "text-stroke:[2px_red]@hover");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
   assertMerge(["text-stroke-width:0", "text-stroke-width:[thin]"], "text-stroke-width:[thin]");
-  assertMerge(["text-stroke-width:1", "text-stroke-width:-1"], "text-stroke-width:1 text-stroke-width:-1");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
   assertMerge(["text-stroke-width:1!", "text-stroke-width:2"], "text-stroke-width:1!");
   assertMerge(["text-stroke-width:1@hover", "text-stroke-width:2"], "text-stroke-width:1@hover text-stroke-width:2");

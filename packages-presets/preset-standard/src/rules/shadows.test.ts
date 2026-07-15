@@ -130,7 +130,6 @@ describe("shadow-color: (color escape)", () => {
 
   assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
   assertMerge(["shadow-color:red-800", "shadow-color:[#abc]/30"], "shadow-color:[#abc]/30");
-  assertMerge(["shadow-color:red-800", "shadow-color:red/101"], "shadow-color:red-800 shadow-color:red/101");
   assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 

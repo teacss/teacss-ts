@@ -30,7 +30,6 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:red-13", "");
 
   assertRule("background-color:red-500", "");
-  assertMerge(["bg-color:blue", "bg-color:red/101"], "bg-color:blue bg-color:red/101");
 });
 
 describe("background-position (bg-position)", () => {

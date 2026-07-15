@@ -85,7 +85,6 @@ describe("counter-reset / counter-increment / counter-set", () => {
   assertRule("counter-reset:[123_section]", "");
   assertRule("counter-increment:[c_1_2]", "");
   assertRule("counter-set:[none_1]", "");
-  assertMerge(["counter-reset:section", "counter-reset:123"], "counter-reset:section counter-reset:123");
 });
 
 describe("quotes", () => {

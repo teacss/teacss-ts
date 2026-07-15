@@ -16,7 +16,6 @@ describe("appearance", () => {
   assertRule("appearance:[foo]", "");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 
-  assertMerge(["appearance:none", "appearance:[foo]"], "appearance:none appearance:[foo]");
   assertMerge(["appearance:none", "appearance:[inherit]"], "appearance:[inherit]");
 });
 
@@ -35,9 +34,6 @@ describe("accent-color", () => {
   assertRule("accent-color:blue-800!", ".accent-color\\:blue-800\\!{accent-color:var(--color-blue-800) !important;}");
 
   assertRule("accent-color:red-13", "");
-
-  assertMerge(["accent-color:blue-800", "accent-color:[foo]"], "accent-color:blue-800 accent-color:[foo]");
-  assertMerge(["accent-color:blue-800", "accent-color:red/101"], "accent-color:blue-800 accent-color:red/101");
 });
 
 describe("caret-color", () => {
@@ -57,8 +53,6 @@ describe("caret-color", () => {
   assertRule("caret-color:red-800!", ".caret-color\\:red-800\\!{caret-color:var(--color-red-800) !important;}");
 
   assertRule("caret-color:red-20", "");
-
-  assertMerge(["caret-color:blue-800", "caret-color:[foo]"], "caret-color:blue-800 caret-color:[foo]");
 });
 
 describe("color-scheme", () => {
@@ -93,8 +87,6 @@ describe("cursor", () => {
   assertRule("cursor:[url(hand.cur)_4,_pointer]", "");
   assertRule("cursor:[url(hand.cur),_foo]", "");
   assertRule("cursor:$x", ".cursor\\:\\$x{cursor:var(--x);}");
-
-  assertMerge(["cursor:pointer", "cursor:[url(hand.cur)]"], "cursor:pointer cursor:[url(hand.cur)]");
 });
 
 describe("field-sizing", () => {
@@ -144,8 +136,6 @@ describe("touch-action", () => {
   assertRule("touch-action:[auto_pinch-zoom]", "");
   assertRule("touch-action:[pan-x_foo]", "");
   assertRule("touch-action:$x", ".touch-action\\:\\$x{touch-action:var(--x);}");
-
-  assertMerge(["touch-action:pan-x", "touch-action:[pan-left_pan-right]"], "touch-action:pan-x touch-action:[pan-left_pan-right]");
 });
 
 describe("user-select", () => {
@@ -231,8 +221,6 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
   assertRule("window-drag:auto", "");
   assertRule("window-drag:[auto]", "");
-
-  assertMerge(["interest-delay-start:100", "interest-delay-start:[100ms_200ms]"], "interest-delay-start:100 interest-delay-start:[100ms_200ms]");
 });
 
 describe("merge behavior", () => {

@@ -19,6 +19,4 @@ describe("dividers", () => {
 
   assertMerge(["divide-x", "divide-x-width:2"], "divide-x-width:2");
   assertMerge(["divide-x-width:2", "divide-x"], "divide-x");
-  assertMerge(["divide-x-width:2", "divide-x-width:-1"], "divide-x-width:2 divide-x-width:-1");
-  assertMerge(["divide-y-width:[-1px]", "divide-y-width:2"], "divide-y-width:[-1px] divide-y-width:2");
 });

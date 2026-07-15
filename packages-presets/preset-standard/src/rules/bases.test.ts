@@ -39,10 +39,6 @@ describe("reset cascade-wide all", () => {
 
   assertMerge(["all:initial", "all:unset"], "all:unset");
   assertMerge(["p:4", "all:unset"], "p:4 all:unset");
-  assertMerge(["d:block", "all:unset"], "all:unset");
-  assertMerge(["column-width:auto", "all:unset"], "all:unset");
-  assertMerge(["float:left", "all:unset"], "all:unset");
-  assertMerge(["sr:only", "all:unset"], "all:unset");
   assertMerge(["all:unset", "p:4"], "all:unset p:4");
   assertMerge(["p:4!", "all:unset"], "p:4! all:unset");
   assertMerge(["all:unset!", "p:4"], "all:unset! p:4");
@@ -78,7 +74,7 @@ describe("reset cascade-wide all", () => {
   assertMerge(["p:4", "all:$reset"], "p:4 all:$reset");
   assertMerge(["p:4", "all:$reset!"], "p:4 all:$reset!");
 
-  it("preserves dynamic theme-dependent rules while deleting an exact static rule", async () => {
+  it("preserves dynamic and static rules with conservative all merging", async () => {
     const generator = await createGenerator({
       presets: [presetStandard()],
       theme: { container: { auto: "7px;--survivor:1" } },
@@ -88,7 +84,7 @@ describe("reset cascade-wide all", () => {
     expect(css.includes(".columns\\:auto{columns:7px;--survivor:1;}")).toEqual(true);
     expect(css.includes(".column-width\\:auto{column-width:auto;}")).toEqual(true);
     expect(cn("columns:auto", "all:unset")).toEqual("columns:auto all:unset");
-    expect(cn("column-width:auto", "all:unset")).toEqual("all:unset");
+    expect(cn("column-width:auto", "all:unset")).toEqual("column-width:auto all:unset");
   });
 
   it("preserves named animation resources and declarations from public theme", async () => {
@@ -109,12 +105,12 @@ describe("reset cascade-wide all", () => {
     expect(cn("animation:proof", "all:unset")).toEqual("animation:proof all:unset");
   });
 
-  it("keeps the all reset merge valid when the preset forces every declaration important", async () => {
+  it("keeps generator-important output with conservative all merging", async () => {
     const generator = await createGenerator({ presets: [presetStandard({ important: true })] });
     const css = (await generator.generate(["d:block", "all:unset"], { preflights: false })).css;
 
     expect(css.includes("display:block !important;")).toEqual(true);
     expect(css.includes("all:unset !important;")).toEqual(true);
-    expect(cn("d:block", "all:unset")).toEqual("all:unset");
+    expect(cn("d:block", "all:unset")).toEqual("d:block all:unset");
   });
 });

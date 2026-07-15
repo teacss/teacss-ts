@@ -1,6 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createMerger } from "@teacss/merge";
+import { cn as iconCn, iconMergePlugin } from "@teacss/preset-icons/merge";
+import { cn as standardCn, standardMergePlugin } from "@teacss/preset-standard/merge";
 import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
@@ -15,6 +18,11 @@ import { pluginTeacss } from "./vite";
 
 let emittedDeclarations: Map<string, string> | undefined;
 const repoRoot = join(import.meta.dir, "..", "..", "..");
+const explicitStandardCn = createMerger({ plugins: [standardMergePlugin] });
+const explicitIconCn = createMerger({ plugins: [iconMergePlugin] });
+const explicitUnifiedCn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
+const uncachedUnifiedCn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin], cache: false });
+const reversedUnifiedCn = createMerger({ plugins: [iconMergePlugin, standardMergePlugin] });
 
 function emitDeclaration(fileName: string): string {
   if (emittedDeclarations) return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
@@ -60,10 +68,56 @@ describe("teacss meta-package", () => {
     expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
   });
 
+  it("composes the official plugins directly without using preset-local mergers", () => {
+    const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
+
+    expect(source.includes('import { createMerger, type Merger } from "@teacss/merge"')).toEqual(true);
+    expect(source.includes('import { iconMergePlugin } from "@teacss/preset-icons/merge"')).toEqual(true);
+    expect(source.includes('import { standardMergePlugin } from "@teacss/preset-standard/merge"')).toEqual(true);
+    expect(source.includes("plugins: [standardMergePlugin, iconMergePlugin]")).toEqual(true);
+    expect(source.includes("createStandardMerger")).toEqual(false);
+    expect(source.includes("standardCn")).toEqual(false);
+    expect(source.includes("iconCn")).toEqual(false);
+  });
+
+  it("keeps preset-local, explicit, and unified outputs directly equivalent", () => {
+    expect(standardCn("p:4", "p:8")).toEqual("p:8");
+    expect(standardCn("p:4", "p:8")).toEqual(explicitStandardCn("p:4", "p:8"));
+    expect(standardCn("p:4", "p:8")).toEqual(cn("p:4", "p:8"));
+    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual("icon:carbon-moon");
+    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual(explicitIconCn("icon:carbon-sun", "icon:carbon-moon"));
+    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual(cn("icon:carbon-sun", "icon:carbon-moon"));
+  });
+
+  it("keeps unified, explicit, cache-disabled, repeated, and order-permuted composition equivalent", () => {
+    const input = "p:4 icon:carbon-sun icon:test:tea p:8 icon:carbon-moon";
+    expect(cn(input)).toEqual("icon:test:tea p:8 icon:carbon-moon");
+    expect(cn(input)).toEqual(explicitUnifiedCn(input));
+    expect(cn(input)).toEqual(uncachedUnifiedCn(input));
+    expect(cn(input)).toEqual(reversedUnifiedCn(input));
+    expect(explicitUnifiedCn(input)).toEqual(explicitUnifiedCn(input));
+  });
+
+  it("keeps tagged templates, groups, conditions, importance, and opaque duplicates equivalent", () => {
+    const override = "p:8 icon:carbon-moon";
+    expect(cn`p:4 icon:carbon-sun ${override}`).toEqual("p:8 icon:carbon-moon");
+    expect(cn("{p:4;icon:carbon-sun}@dark", "{p:8;icon:carbon-moon}@dark")).toEqual("p:8@dark icon:carbon-moon@dark");
+    expect(cn("p:4! icon:carbon-sun!", "p:8 icon:carbon-moon")).toEqual("p:4! icon:carbon-sun!");
+    expect(cn("icon:test:tea", "p:1", "icon:test:tea")).toEqual("p:1 icon:test:tea");
+    expect(cn("icon:test:tea", "icon:test:tea@dark")).toEqual("icon:test:tea icon:test:tea@dark");
+  });
+
+  it("preserves the standard sequence finalizer under unified direct composition", () => {
+    expect(cn("filter:none!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
+    expect(cn("filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
+    expect(cn("shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("inset-shadow:1x shadow-outline-width:1!");
+    expect(cn("filter:none!@dark", "brightness:50@dark", "blur:2!@dark")).toEqual("brightness:50@dark blur:2!@dark");
+  });
+
   it("declares the all-in-one `cn` export as the merger type", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import type { Merger } from "@teacss/merge";');
+    expect(declaration).toContain('import { type Merger } from "@teacss/merge";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });

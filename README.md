@@ -68,6 +68,36 @@ TeaCSS keeps three principles in view:
 └── scripts/
 ```
 
+## Runtime Class Merging
+
+The all-in-one package exports a merger composed from the standard and icon
+vocabularies:
+
+```ts
+import { cn } from "teacss";
+
+cn("p:4 d:flex", "p:8"); // "d:flex p:8"
+cn("d:block", "all:unset"); // "d:block all:unset"
+```
+
+Merging is shape-driven: parsed token footprints, conditions, and importance
+decide the winner. It does not validate utility values or fall back to an
+earlier token when the winner emits no CSS:
+
+```ts
+cn("p:4", "p:invalid"); // "p:invalid"
+```
+
+Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
+preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
+
+## v02.01 Merge Migration
+
+Unsupported and empty values no longer receive runtime merge protection;
+tokens with the same parsed shape now conflict normally. `all:*` is deliberately
+conservative and conflicts only with another `all:*`, so it never removes an
+unrelated utility. Review components that relied on either previous behavior.
+
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.

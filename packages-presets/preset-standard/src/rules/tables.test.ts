@@ -88,7 +88,6 @@ describe("border-spacing (bsp, x/y axes)", () => {
   assertMerge(["border-spacing-x:4", "border-spacing-x:8"], "border-spacing-x:8");
   assertMerge(["border-spacing-y:2", "border-spacing-y:4"], "border-spacing-y:4");
   assertMerge(["border-spacing-x:4", "border-spacing-y:2"], "border-spacing-x:4 border-spacing-y:2");
-  assertMerge(["border-spacing:4", "border-spacing:-1"], "border-spacing:4 border-spacing:-1");
   assertMerge(["border-spacing:4!", "border-spacing-x:8"], "border-spacing:4!");
   assertMerge(["border-spacing-x:8", "border-spacing:4!"], "border-spacing:4!");
   assertMerge(["border-spacing:4@hover", "border-spacing-x:8"], "border-spacing:4@hover border-spacing-x:8");
