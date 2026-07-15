@@ -235,4 +235,4 @@ Future behavior contracts live in [`docs/specs/`](../specs/). When there are no 
 
 ## Summary
 
-TeaCSS v0 uses CSS-declaration-shaped tokens so humans and models can reliably predict the emitted CSS. This document is the core language record; exact vocabulary, implementation details, and verification results belong to the knowledge base and tests.
+TeaCSS v0 uses CSS-declaration-shaped tokens so humans and models can reliably predict the emitted CSS. This document is the core language record; exact vocabulary, implementation details, and verification results belong to package documentation, tests, generated references, and Storybook.
