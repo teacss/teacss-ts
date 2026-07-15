@@ -29,7 +29,7 @@ stories/
 
 2. **Demo components** `stories/<group>/<Group>Demo.tsx`: optional exported components for property pages with meaningful visuals. Each demo should use a `DemoCanvas` of representative `DemoSection`s for that property, applying the real `className`. Static Storybook chrome — frames, sample grids, labels, chips, table cells, and repeated demo surfaces — should be authored with TeaCSS `className` utilities or shared class constants. Keep inline `style` only for runtime CSS variables, per-sample dynamic values, diagram geometry, or browser-feature/selector cases that are not cleanly represented as static utilities. Keep examples focused on authored teaching. The complete generated token list is supplied by `propRender`, so demos should not hand-maintain exhaustive token references.
 
-3. **Vocabulary mapping** in `stories/_vocab/categories.ts` — top-level keys must exactly match canonical group ids and order. Use one `VocabGroup` per rule/property page; reference value sets by import so enumeration follows the code (`bare: true` makes the token its own value, e.g. `relative`):
+3. **Vocabulary mapping** in `stories/_vocab/categories.ts` — top-level keys must exactly match canonical group ids and order. Use one `VocabGroup` per rule/property page; reference value sets by import so enumeration follows the code (`bare: true` makes the token its own value, e.g. `mask-g-linear`):
    ```ts
    const preferredSizingValues = [...c.sizingValues, "0", "1/2", "$size", ...c.globalKeywords];
    const maximumSizingValues = [...c.sizingValues.filter((value) => value !== "auto"), "none", "0", "1/2", "$size", ...c.globalKeywords];

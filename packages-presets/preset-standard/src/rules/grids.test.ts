@@ -248,6 +248,7 @@ describe("grid-area", () => {
 
 describe("grid-areas", () => {
   assertRule("grid-areas:none", ".grid-areas\\:none{grid-template-areas:none;}");
+  assertRule("grid-areas:[quoted:a_a]", '.grid-areas\\:\\[quoted\\:a_a\\]{grid-template-areas:"a a";}');
   assertRule("grid-areas:$layout", ".grid-areas\\:\\$layout{grid-template-areas:var(--layout);}");
   assertRule("grid-areas:inherit", ".grid-areas\\:inherit{grid-template-areas:inherit;}");
   assertRule("grid-areas:initial", ".grid-areas\\:initial{grid-template-areas:initial;}");

@@ -5,8 +5,32 @@
       "css": "grid-template-areas:none;"
     },
     {
+      "class": "grid-areas:[quoted:a_a]",
+      "css": "grid-template-areas:\"a a\";"
+    },
+    {
       "class": "grid-areas:$layout",
       "css": "grid-template-areas:var(--layout);"
+    },
+    {
+      "class": "grid-areas:inherit",
+      "css": "grid-template-areas:inherit;"
+    },
+    {
+      "class": "grid-areas:initial",
+      "css": "grid-template-areas:initial;"
+    },
+    {
+      "class": "grid-areas:revert",
+      "css": "grid-template-areas:revert;"
+    },
+    {
+      "class": "grid-areas:revert-layer",
+      "css": "grid-template-areas:revert-layer;"
+    },
+    {
+      "class": "grid-areas:unset",
+      "css": "grid-template-areas:unset;"
     }
   ],
   "grid-columns": [
@@ -57,6 +81,34 @@
     {
       "class": "grid-columns:9",
       "css": "grid-template-columns:repeat(9,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-columns:[1fr_2fr]",
+      "css": "grid-template-columns:1fr 2fr;"
+    },
+    {
+      "class": "grid-columns:$tracks",
+      "css": "grid-template-columns:var(--tracks);"
+    },
+    {
+      "class": "grid-columns:inherit",
+      "css": "grid-template-columns:inherit;"
+    },
+    {
+      "class": "grid-columns:initial",
+      "css": "grid-template-columns:initial;"
+    },
+    {
+      "class": "grid-columns:revert",
+      "css": "grid-template-columns:revert;"
+    },
+    {
+      "class": "grid-columns:revert-layer",
+      "css": "grid-template-columns:revert-layer;"
+    },
+    {
+      "class": "grid-columns:unset",
+      "css": "grid-template-columns:unset;"
     }
   ],
   "grid-rows": [
@@ -107,6 +159,34 @@
     {
       "class": "grid-rows:9",
       "css": "grid-template-rows:repeat(9,minmax(0,1fr));"
+    },
+    {
+      "class": "grid-rows:[auto_1fr]",
+      "css": "grid-template-rows:auto 1fr;"
+    },
+    {
+      "class": "grid-rows:$tracks",
+      "css": "grid-template-rows:var(--tracks);"
+    },
+    {
+      "class": "grid-rows:inherit",
+      "css": "grid-template-rows:inherit;"
+    },
+    {
+      "class": "grid-rows:initial",
+      "css": "grid-template-rows:initial;"
+    },
+    {
+      "class": "grid-rows:revert",
+      "css": "grid-template-rows:revert;"
+    },
+    {
+      "class": "grid-rows:revert-layer",
+      "css": "grid-template-rows:revert-layer;"
+    },
+    {
+      "class": "grid-rows:unset",
+      "css": "grid-template-rows:unset;"
     }
   ],
   "grid-auto-flow": [
@@ -167,6 +247,34 @@
     {
       "class": "grid-auto-columns:fr",
       "css": "grid-auto-columns:minmax(0,1fr);"
+    },
+    {
+      "class": "grid-auto-columns:[minmax(0,_1fr)]",
+      "css": "grid-auto-columns:minmax(0, 1fr);"
+    },
+    {
+      "class": "grid-auto-columns:$track",
+      "css": "grid-auto-columns:var(--track);"
+    },
+    {
+      "class": "grid-auto-columns:inherit",
+      "css": "grid-auto-columns:inherit;"
+    },
+    {
+      "class": "grid-auto-columns:initial",
+      "css": "grid-auto-columns:initial;"
+    },
+    {
+      "class": "grid-auto-columns:revert",
+      "css": "grid-auto-columns:revert;"
+    },
+    {
+      "class": "grid-auto-columns:revert-layer",
+      "css": "grid-auto-columns:revert-layer;"
+    },
+    {
+      "class": "grid-auto-columns:unset",
+      "css": "grid-auto-columns:unset;"
     }
   ],
   "grid-auto-rows": [
@@ -185,6 +293,34 @@
     {
       "class": "grid-auto-rows:fr",
       "css": "grid-auto-rows:minmax(0,1fr);"
+    },
+    {
+      "class": "grid-auto-rows:[minmax(0,_1fr)]",
+      "css": "grid-auto-rows:minmax(0, 1fr);"
+    },
+    {
+      "class": "grid-auto-rows:$track",
+      "css": "grid-auto-rows:var(--track);"
+    },
+    {
+      "class": "grid-auto-rows:inherit",
+      "css": "grid-auto-rows:inherit;"
+    },
+    {
+      "class": "grid-auto-rows:initial",
+      "css": "grid-auto-rows:initial;"
+    },
+    {
+      "class": "grid-auto-rows:revert",
+      "css": "grid-auto-rows:revert;"
+    },
+    {
+      "class": "grid-auto-rows:revert-layer",
+      "css": "grid-auto-rows:revert-layer;"
+    },
+    {
+      "class": "grid-auto-rows:unset",
+      "css": "grid-auto-rows:unset;"
     }
   ],
   "grid-area": [
@@ -199,6 +335,30 @@
     {
       "class": "grid-area:auto",
       "css": "grid-area:auto;"
+    },
+    {
+      "class": "grid-area:$area",
+      "css": "grid-area:var(--area);"
+    },
+    {
+      "class": "grid-area:inherit",
+      "css": "grid-area:inherit;"
+    },
+    {
+      "class": "grid-area:initial",
+      "css": "grid-area:initial;"
+    },
+    {
+      "class": "grid-area:revert",
+      "css": "grid-area:revert;"
+    },
+    {
+      "class": "grid-area:revert-layer",
+      "css": "grid-area:revert-layer;"
+    },
+    {
+      "class": "grid-area:unset",
+      "css": "grid-area:unset;"
     }
   ],
   "grid-column": [
@@ -213,6 +373,30 @@
     {
       "class": "grid-column:auto",
       "css": "grid-column:auto;"
+    },
+    {
+      "class": "grid-column:$line",
+      "css": "grid-column:var(--line);"
+    },
+    {
+      "class": "grid-column:inherit",
+      "css": "grid-column:inherit;"
+    },
+    {
+      "class": "grid-column:initial",
+      "css": "grid-column:initial;"
+    },
+    {
+      "class": "grid-column:revert",
+      "css": "grid-column:revert;"
+    },
+    {
+      "class": "grid-column:revert-layer",
+      "css": "grid-column:revert-layer;"
+    },
+    {
+      "class": "grid-column:unset",
+      "css": "grid-column:unset;"
     }
   ],
   "grid-column-span": [
@@ -253,6 +437,30 @@
     {
       "class": "grid-column-start:[span_2]",
       "css": "grid-column-start:span 2;"
+    },
+    {
+      "class": "grid-column-start:$line",
+      "css": "grid-column-start:var(--line);"
+    },
+    {
+      "class": "grid-column-start:inherit",
+      "css": "grid-column-start:inherit;"
+    },
+    {
+      "class": "grid-column-start:initial",
+      "css": "grid-column-start:initial;"
+    },
+    {
+      "class": "grid-column-start:revert",
+      "css": "grid-column-start:revert;"
+    },
+    {
+      "class": "grid-column-start:revert-layer",
+      "css": "grid-column-start:revert-layer;"
+    },
+    {
+      "class": "grid-column-start:unset",
+      "css": "grid-column-start:unset;"
     }
   ],
   "grid-column-end": [
@@ -275,6 +483,30 @@
     {
       "class": "grid-column-end:[span_2]",
       "css": "grid-column-end:span 2;"
+    },
+    {
+      "class": "grid-column-end:$line",
+      "css": "grid-column-end:var(--line);"
+    },
+    {
+      "class": "grid-column-end:inherit",
+      "css": "grid-column-end:inherit;"
+    },
+    {
+      "class": "grid-column-end:initial",
+      "css": "grid-column-end:initial;"
+    },
+    {
+      "class": "grid-column-end:revert",
+      "css": "grid-column-end:revert;"
+    },
+    {
+      "class": "grid-column-end:revert-layer",
+      "css": "grid-column-end:revert-layer;"
+    },
+    {
+      "class": "grid-column-end:unset",
+      "css": "grid-column-end:unset;"
     }
   ],
   "grid-row": [
@@ -289,6 +521,30 @@
     {
       "class": "grid-row:auto",
       "css": "grid-row:auto;"
+    },
+    {
+      "class": "grid-row:$line",
+      "css": "grid-row:var(--line);"
+    },
+    {
+      "class": "grid-row:inherit",
+      "css": "grid-row:inherit;"
+    },
+    {
+      "class": "grid-row:initial",
+      "css": "grid-row:initial;"
+    },
+    {
+      "class": "grid-row:revert",
+      "css": "grid-row:revert;"
+    },
+    {
+      "class": "grid-row:revert-layer",
+      "css": "grid-row:revert-layer;"
+    },
+    {
+      "class": "grid-row:unset",
+      "css": "grid-row:unset;"
     }
   ],
   "grid-row-span": [
@@ -329,6 +585,30 @@
     {
       "class": "grid-row-start:[span_2]",
       "css": "grid-row-start:span 2;"
+    },
+    {
+      "class": "grid-row-start:$line",
+      "css": "grid-row-start:var(--line);"
+    },
+    {
+      "class": "grid-row-start:inherit",
+      "css": "grid-row-start:inherit;"
+    },
+    {
+      "class": "grid-row-start:initial",
+      "css": "grid-row-start:initial;"
+    },
+    {
+      "class": "grid-row-start:revert",
+      "css": "grid-row-start:revert;"
+    },
+    {
+      "class": "grid-row-start:revert-layer",
+      "css": "grid-row-start:revert-layer;"
+    },
+    {
+      "class": "grid-row-start:unset",
+      "css": "grid-row-start:unset;"
     }
   ],
   "grid-row-end": [
@@ -351,6 +631,30 @@
     {
       "class": "grid-row-end:[span_2]",
       "css": "grid-row-end:span 2;"
+    },
+    {
+      "class": "grid-row-end:$line",
+      "css": "grid-row-end:var(--line);"
+    },
+    {
+      "class": "grid-row-end:inherit",
+      "css": "grid-row-end:inherit;"
+    },
+    {
+      "class": "grid-row-end:initial",
+      "css": "grid-row-end:initial;"
+    },
+    {
+      "class": "grid-row-end:revert",
+      "css": "grid-row-end:revert;"
+    },
+    {
+      "class": "grid-row-end:revert-layer",
+      "css": "grid-row-end:revert-layer;"
+    },
+    {
+      "class": "grid-row-end:unset",
+      "css": "grid-row-end:unset;"
     }
   ],
   "item-direction": [

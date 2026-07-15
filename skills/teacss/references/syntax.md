@@ -10,7 +10,8 @@ conditions, values, grouping, theme variables, or directives.
 ```
 
 - `property:value` splits on the first depth-0 `:`.
-- `keyword` is a static bare utility such as `relative`, `absolute`, or `sticky`.
+- `keyword` is a static bare utility such as the generated-mask activator
+  `mask-g-linear`.
 - `!` immediately after the value marks generated declarations important.
 - `@cond` applies selectors, relations, media, supports, containers, modes, or
   other relative conditions.

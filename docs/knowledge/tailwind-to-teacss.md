@@ -4,7 +4,7 @@
 
 ## 约定
 
-- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;少量独立关键字(如 `relative`/`sticky`)两边同名。
+- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;标准属性值使用显式前缀，例如 `relative` → `position:relative`。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
 - **颜色**:TeaCSS 用 12 档语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是另一条 ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
@@ -30,7 +30,7 @@
 | `object-cover` / `object-center` / `object-[50%_50%]` | `object-fit:cover` / `object-position:center` / `object-position:[50%_50%]` |
 | `overflow-auto` / `overflow-x-hidden` / `overflow-clip` | `overflow:auto` / `overflow-x:hidden` / `overflow:clip` |
 | `overscroll-contain` | `overscroll:contain` |
-| `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
+| `static` `fixed` `absolute` `relative` `sticky` | `position:static` `position:fixed` `position:absolute` `position:relative` `position:sticky` |
 | `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `i-t:0` `i-a:4` `i-b:-2` `i-l:1/2` |
 | `visible` / `invisible` / `collapse` | `vis:visible` / `vis:hidden` / `vis:collapse` |
 | `z-10` / `z-auto` / `z-[100]` | `z-index:10` / `z-index:auto` / `z-index:100` |

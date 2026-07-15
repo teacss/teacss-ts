@@ -514,7 +514,13 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `grid-areas:none` | `grid-template-areas:none;` |
+| `grid-areas:[quoted:a_a]` | `grid-template-areas:"a a";` |
 | `grid-areas:$layout` | `grid-template-areas:var(--layout);` |
+| `grid-areas:inherit` | `grid-template-areas:inherit;` |
+| `grid-areas:initial` | `grid-template-areas:initial;` |
+| `grid-areas:revert` | `grid-template-areas:revert;` |
+| `grid-areas:revert-layer` | `grid-template-areas:revert-layer;` |
+| `grid-areas:unset` | `grid-template-areas:unset;` |
 
 ### grid-columns
 
@@ -529,7 +535,7 @@ Group order:
 | `grid-columns:4` | `grid-template-columns:repeat(4,minmax(0,1fr));` |
 | `grid-columns:5` | `grid-template-columns:repeat(5,minmax(0,1fr));` |
 | `grid-columns:6` | `grid-template-columns:repeat(6,minmax(0,1fr));` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### grid-rows
 
@@ -544,7 +550,7 @@ Group order:
 | `grid-rows:4` | `grid-template-rows:repeat(4,minmax(0,1fr));` |
 | `grid-rows:5` | `grid-template-rows:repeat(5,minmax(0,1fr));` |
 | `grid-rows:6` | `grid-template-rows:repeat(6,minmax(0,1fr));` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### grid-auto-flow
 
@@ -569,6 +575,12 @@ Group order:
 | `grid-auto-columns:min` | `grid-auto-columns:min-content;` |
 | `grid-auto-columns:max` | `grid-auto-columns:max-content;` |
 | `grid-auto-columns:fr` | `grid-auto-columns:minmax(0,1fr);` |
+| `grid-auto-columns:[minmax(0,_1fr)]` | `grid-auto-columns:minmax(0, 1fr);` |
+| `grid-auto-columns:$track` | `grid-auto-columns:var(--track);` |
+| `grid-auto-columns:inherit` | `grid-auto-columns:inherit;` |
+| `grid-auto-columns:initial` | `grid-auto-columns:initial;` |
+| `grid-auto-columns:revert` | `grid-auto-columns:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### grid-auto-rows
 
@@ -578,6 +590,12 @@ Group order:
 | `grid-auto-rows:min` | `grid-auto-rows:min-content;` |
 | `grid-auto-rows:max` | `grid-auto-rows:max-content;` |
 | `grid-auto-rows:fr` | `grid-auto-rows:minmax(0,1fr);` |
+| `grid-auto-rows:[minmax(0,_1fr)]` | `grid-auto-rows:minmax(0, 1fr);` |
+| `grid-auto-rows:$track` | `grid-auto-rows:var(--track);` |
+| `grid-auto-rows:inherit` | `grid-auto-rows:inherit;` |
+| `grid-auto-rows:initial` | `grid-auto-rows:initial;` |
+| `grid-auto-rows:revert` | `grid-auto-rows:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### grid-area
 
@@ -586,6 +604,12 @@ Group order:
 | `grid-area:[1/1/2/3]` | `grid-area:1/1/2/3;` |
 | `grid-area:[a]` | `grid-area:a;` |
 | `grid-area:auto` | `grid-area:auto;` |
+| `grid-area:$area` | `grid-area:var(--area);` |
+| `grid-area:inherit` | `grid-area:inherit;` |
+| `grid-area:initial` | `grid-area:initial;` |
+| `grid-area:revert` | `grid-area:revert;` |
+| `grid-area:revert-layer` | `grid-area:revert-layer;` |
+| `grid-area:unset` | `grid-area:unset;` |
 
 ### grid-column
 
@@ -594,6 +618,12 @@ Group order:
 | `grid-column:[1/3]` | `grid-column:1/3;` |
 | `grid-column:[span_2/auto]` | `grid-column:span 2/auto;` |
 | `grid-column:auto` | `grid-column:auto;` |
+| `grid-column:$line` | `grid-column:var(--line);` |
+| `grid-column:inherit` | `grid-column:inherit;` |
+| `grid-column:initial` | `grid-column:initial;` |
+| `grid-column:revert` | `grid-column:revert;` |
+| `grid-column:revert-layer` | `grid-column:revert-layer;` |
+| `grid-column:unset` | `grid-column:unset;` |
 
 ### grid-column-span
 
@@ -613,6 +643,11 @@ Group order:
 | `grid-column-start:-1` | `grid-column-start:-1;` |
 | `grid-column-start:auto` | `grid-column-start:auto;` |
 | `grid-column-start:[span_2]` | `grid-column-start:span 2;` |
+| `grid-column-start:$line` | `grid-column-start:var(--line);` |
+| `grid-column-start:inherit` | `grid-column-start:inherit;` |
+| `grid-column-start:initial` | `grid-column-start:initial;` |
+| `grid-column-start:revert` | `grid-column-start:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### grid-column-end
 
@@ -623,6 +658,11 @@ Group order:
 | `grid-column-end:-1` | `grid-column-end:-1;` |
 | `grid-column-end:auto` | `grid-column-end:auto;` |
 | `grid-column-end:[span_2]` | `grid-column-end:span 2;` |
+| `grid-column-end:$line` | `grid-column-end:var(--line);` |
+| `grid-column-end:inherit` | `grid-column-end:inherit;` |
+| `grid-column-end:initial` | `grid-column-end:initial;` |
+| `grid-column-end:revert` | `grid-column-end:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### grid-row
 
@@ -631,6 +671,12 @@ Group order:
 | `grid-row:[1/3]` | `grid-row:1/3;` |
 | `grid-row:[span_2/auto]` | `grid-row:span 2/auto;` |
 | `grid-row:auto` | `grid-row:auto;` |
+| `grid-row:$line` | `grid-row:var(--line);` |
+| `grid-row:inherit` | `grid-row:inherit;` |
+| `grid-row:initial` | `grid-row:initial;` |
+| `grid-row:revert` | `grid-row:revert;` |
+| `grid-row:revert-layer` | `grid-row:revert-layer;` |
+| `grid-row:unset` | `grid-row:unset;` |
 
 ### grid-row-span
 
@@ -650,6 +696,11 @@ Group order:
 | `grid-row-start:-1` | `grid-row-start:-1;` |
 | `grid-row-start:auto` | `grid-row-start:auto;` |
 | `grid-row-start:[span_2]` | `grid-row-start:span 2;` |
+| `grid-row-start:$line` | `grid-row-start:var(--line);` |
+| `grid-row-start:inherit` | `grid-row-start:inherit;` |
+| `grid-row-start:initial` | `grid-row-start:initial;` |
+| `grid-row-start:revert` | `grid-row-start:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### grid-row-end
 
@@ -660,6 +711,11 @@ Group order:
 | `grid-row-end:-1` | `grid-row-end:-1;` |
 | `grid-row-end:auto` | `grid-row-end:auto;` |
 | `grid-row-end:[span_2]` | `grid-row-end:span 2;` |
+| `grid-row-end:$line` | `grid-row-end:var(--line);` |
+| `grid-row-end:inherit` | `grid-row-end:inherit;` |
+| `grid-row-end:initial` | `grid-row-end:initial;` |
+| `grid-row-end:revert` | `grid-row-end:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### item-direction · experimental · direct
 

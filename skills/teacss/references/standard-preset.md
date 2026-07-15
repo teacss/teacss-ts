@@ -300,20 +300,20 @@ codes: `ss`, `se`, `es`, and `ee`. Use `radius-ss:` for
 directional property names such as `corner-top:`, `corner-inline-start:`, and
 `corner-top-left:` are not TeaCSS aliases once the short form exists.
 
-## Bare Keywords
+## Bare Utilities
 
-Some static utilities are bare keywords:
+The standard preset reserves bare static utilities for deliberate composer
+activators:
 
 ```txt
-static relative absolute fixed sticky
+mask-g-linear mask-g-radial mask-g-conic
 ```
 
-Bare values should be reserved for highly predictable CSS keyword utilities.
-When a value could target multiple properties, use the explicit property prefix.
-Display and visibility therefore use `d:flex`, `d:block`, `d:grid`, and
-`vis:hidden`; box sizing uses `box-sizing:border-box` or
-`box-sizing:content-box`. The corresponding bare words are not standard-preset
-utilities.
+Property values always use an explicit property prefix. Position uses
+`position:relative`, `position:absolute`, and `position:sticky`; display and
+visibility use `d:flex`, `d:block`, `d:grid`, and `vis:hidden`; box sizing uses
+`box-sizing:border-box` or `box-sizing:content-box`. The corresponding bare CSS
+keywords are not standard-preset utilities.
 
 ## Tailwind Translation Pattern
 
