@@ -26,6 +26,39 @@ async function writeSourceFile(filePath: string, sourceCode = '<div className="t
   return sourceCode;
 }
 
+it("uses the workspace root context when the conventional entry is in src", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const sourceFile = path.join(workspaceRoot, "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+
+  await mkdir(path.join(workspaceRoot, "src"), { recursive: true });
+  await writeFile(path.join(workspaceRoot, "src", "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+
+  const context = await manager.resolveClosestContext(sourceCode, sourceFile);
+
+  expect(context?.root).toEqual(workspaceRoot);
+});
+
+it("uses the workspace root context when package.json points to a nested entry", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const sourceFile = path.join(workspaceRoot, "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+
+  await mkdir(path.join(workspaceRoot, "styles"), { recursive: true });
+  await writeFile(path.join(workspaceRoot, "package.json"), JSON.stringify({ teacss: { entry: "styles/teacss.css" } }));
+  await writeFile(path.join(workspaceRoot, "styles", "teacss.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+
+  const context = await manager.resolveClosestContext(sourceCode, sourceFile);
+
+  expect(context?.root).toEqual(workspaceRoot);
+});
+
 it("loads configured roots outside the default workspace root", async () => {
   const tempDir = await createTempWorkspace();
 

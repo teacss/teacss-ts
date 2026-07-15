@@ -227,13 +227,6 @@ export class ContextManager {
       return this.finishLoading(dir, null, lifecycleVersion, loadVersion);
     }
 
-    const baseDir = path.dirname(sources[0]);
-    if (baseDir !== dir) {
-      this.contextsMap.set(dir, null);
-      this.syncConfigSources();
-      return null;
-    }
-
     await context.ready;
     if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
     this.setupContextReload(context);
