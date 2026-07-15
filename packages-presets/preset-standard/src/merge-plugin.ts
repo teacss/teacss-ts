@@ -1,6 +1,6 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
 import { containerKeywords } from "./constants";
-import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
+import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
@@ -106,6 +106,8 @@ const gridAutoTrackValues = new Set(["auto", "min", "max", "fr"]);
 const spatialNavigationContainValues = new Set(["auto", "contain"]);
 const spatialNavigationActionValues = new Set(["auto", "focus", "scroll"]);
 const spatialNavigationFunctionValues = new Set(["normal", "grid"]);
+const zIndexKeywords = new Set(["auto"]);
+const orderKeywords = new Set(["first", "last"]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -1135,6 +1137,40 @@ function isClearlyInvalidFlexShorthand(value: string): boolean {
   return !nonnegativeCssNumberRe.test(value);
 }
 
+function isClearlyInvalidIntegerValue(value: string, directKeywords: ReadonlySet<string>): boolean {
+  if (directKeywords.has(value) || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !/^[+-]?\d+$/.test(value);
+  const candidate = arbitrary.trim();
+  const keyword = normalizedCssIdentifier(candidate);
+  if (globalKeywords.has(keyword) || /^[+-]?\d+$/.test(candidate)) return false;
+  const type = inferNumericFunction(candidate, new Set());
+  return type !== "number" && type !== "unknown";
+}
+
+function isClearlyInvalidNonnegativeNumber(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !nonnegativeCssNumberRe.test(value);
+  const candidate = arbitrary.trim();
+  if (globalKeywords.has(normalizedCssIdentifier(candidate))) return false;
+  if (isNegativeNumericLiteral(candidate)) return true;
+  if (cssNumberRe.test(candidate)) return !nonnegativeCssNumberRe.test(candidate);
+  const type = inferNumericFunction(candidate, new Set());
+  return type !== "number" && type !== "unknown";
+}
+
+function isClearlyInvalidFlexBasis(value: string): boolean {
+  if (value === "none" || value.startsWith("-")) return true;
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return normalizedCssIdentifier(arbitrary.trim()) === "none" || splitTopLevelWhitespace(arbitrary).some(isNegativeNumericLiteral);
+  const fraction = value.split("/");
+  if (fraction.length !== 2 || !fraction.every((component) => cssNumberRe.test(component))) return false;
+  const result = Number(fraction[0]) / Number(fraction[1]);
+  return !Number.isFinite(result) || result < 0;
+}
+
 function isClearlyInvalidGridTemplate(value: string): boolean {
   return !gridTemplateValues.has(value) && !isValidIndirectValue(value) && !/^[1-9]\d*$/.test(value);
 }
@@ -1160,6 +1196,10 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
 
   if (token.prefix === "position") return !positionValues.has(value);
   if (token.prefix === "flex") return isClearlyInvalidFlexShorthand(value);
+  if (token.prefix === "z-index") return isClearlyInvalidIntegerValue(value, zIndexKeywords);
+  if (token.prefix === "order") return isClearlyInvalidIntegerValue(value, orderKeywords);
+  if (token.prefix === "flex-grow" || token.prefix === "flex-shrink") return isClearlyInvalidNonnegativeNumber(value);
+  if (token.prefix === "flex-basis") return isClearlyInvalidFlexBasis(value);
   if (token.prefix === "grid-columns" || token.prefix === "grid-rows") return isClearlyInvalidGridTemplate(value);
   if (/^grid-(?:column|row)(?:-(?:start|end))?$/.test(token.prefix)) return isClearlyInvalidGridLine(value);
   if (token.prefix === "grid-column-span" || token.prefix === "grid-row-span") return isClearlyInvalidGridSpan(value);

@@ -568,6 +568,38 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("flex-basis:auto", "flex:[-1_1_auto]")).toEqual("flex-basis:auto flex:[-1_1_auto]");
   });
 
+  it("does not let invalid numeric layout or flex values erase valid values", () => {
+    expect(cn("z-index:1", "z-index:1.5")).toEqual("z-index:1 z-index:1.5");
+    expect(cn("z-index:1", "z-index:[auto]")).toEqual("z-index:1 z-index:[auto]");
+    expect(cn("order:1", "order:[1.5]")).toEqual("order:1 order:[1.5]");
+    expect(cn("flex-grow:1", "flex-grow:-1")).toEqual("flex-grow:1 flex-grow:-1");
+    expect(cn("flex-shrink:1", "flex-shrink:[-1]")).toEqual("flex-shrink:1 flex-shrink:[-1]");
+    expect(cn("flex-basis:auto", "flex-basis:[-2px]")).toEqual("flex-basis:auto flex-basis:[-2px]");
+  });
+
+  it("still merges valid layout and flex numeric escape values", () => {
+    expect(cn("z-index:1", "z-index:[2]")).toEqual("z-index:[2]");
+    expect(cn("z-index:1", "z-index:$layer")).toEqual("z-index:$layer");
+    expect(cn("z-index:1", "z-index:inherit")).toEqual("z-index:inherit");
+    expect(cn("z-index:1", "z-index:[calc(1_+_1)]")).toEqual("z-index:[calc(1_+_1)]");
+    expect(cn("order:1", "order:[2]")).toEqual("order:[2]");
+    expect(cn("order:1", "order:$value")).toEqual("order:$value");
+    expect(cn("order:1", "order:unset")).toEqual("order:unset");
+    expect(cn("order:1", "order:[calc(1_+_1)]")).toEqual("order:[calc(1_+_1)]");
+    expect(cn("flex-grow:1", "flex-grow:[2]")).toEqual("flex-grow:[2]");
+    expect(cn("flex-grow:1", "flex-grow:$value")).toEqual("flex-grow:$value");
+    expect(cn("flex-grow:1", "flex-grow:initial")).toEqual("flex-grow:initial");
+    expect(cn("flex-grow:1", "flex-grow:[calc(1_+_1)]")).toEqual("flex-grow:[calc(1_+_1)]");
+    expect(cn("flex-shrink:1", "flex-shrink:[2]")).toEqual("flex-shrink:[2]");
+    expect(cn("flex-shrink:1", "flex-shrink:$value")).toEqual("flex-shrink:$value");
+    expect(cn("flex-shrink:1", "flex-shrink:revert")).toEqual("flex-shrink:revert");
+    expect(cn("flex-shrink:1", "flex-shrink:[calc(1_+_1)]")).toEqual("flex-shrink:[calc(1_+_1)]");
+    expect(cn("flex-basis:auto", "flex-basis:[10px]")).toEqual("flex-basis:[10px]");
+    expect(cn("flex-basis:auto", "flex-basis:$value")).toEqual("flex-basis:$value");
+    expect(cn("flex-basis:auto", "flex-basis:unset")).toEqual("flex-basis:unset");
+    expect(cn("flex-basis:auto", "flex-basis:[calc(10px_+_1rem)]")).toEqual("flex-basis:[calc(10px_+_1rem)]");
+  });
+
   it("does not let invalid grid numbers erase valid placement or track values", () => {
     expect(cn("grid-columns:3", "grid-columns:0")).toEqual("grid-columns:3 grid-columns:0");
     expect(cn("grid-column-start:2", "grid-column:0")).toEqual("grid-column-start:2 grid-column:0");
