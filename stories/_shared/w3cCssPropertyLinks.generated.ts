@@ -382,6 +382,7 @@ export const w3cCssPropertyLinks: Record<string, string> = {
   "line-height-step": "https://www.w3.org/TR/css-rhythm-1/#propdef-line-height-step",
   "line-padding": "https://www.w3.org/TR/css-text-4/#propdef-line-padding",
   "line-snap": "https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap",
+  "link-parameters": "https://www.w3.org/TR/css-link-params-1/#propdef-link-parameters",
   "list-style": "https://www.w3.org/TR/css-lists-3/#propdef-list-style",
   "list-style-image": "https://www.w3.org/TR/css-lists-3/#propdef-list-style-image",
   "list-style-position": "https://www.w3.org/TR/css-lists-3/#propdef-list-style-position",

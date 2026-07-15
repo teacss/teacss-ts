@@ -30,7 +30,7 @@ export type W3cPropertyCoverageGroup = {
   readonly rows: readonly W3cPropertyCoverageRow[];
 };
 
-export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
+export const w3cPropertyCoverageSnapshotAt = "2026-07-15";
 
 type RawW3cPropertyCoverageRow = Omit<W3cPropertyCoverageRow, "relation" | "maturity"> & Partial<Pick<W3cPropertyCoverageRow, "relation" | "maturity">>;
 type RawW3cPropertyCoverageGroup = {
@@ -3588,6 +3588,19 @@ const rawW3cPropertyCoverageGroups = [
     ],
   },
   {
+    "module": "css-link-params-1",
+    "rows": [
+      {
+        "property": "link-parameters",
+        "url": "https://www.w3.org/TR/css-link-params-1/#propdef-link-parameters",
+        "teacss": "pending",
+        "w3cStatus": "FPWD",
+        "syntax": [],
+        "note": "Pending review because `link-parameters` was newly indexed in the CSS Linked Parameters Module Level 1 First Public Working Draft. The property passes CSS values into linked resources such as SVG images, but TeaCSS does not yet document a utility contract for it. Keep the row pending until browser interoperability and a predictable token shape are reviewed."
+      }
+    ],
+  },
+  {
     "module": "css-lists-3",
     "rows": [
       {
@@ -6091,6 +6104,14 @@ const rawW3cPropertyCoverageGroups = [
           "decoration-skip-ink:"
         ],
         "note": "Supported because `text-decoration-skip-ink` is a focused typography and writing-system control with an implemented TeaCSS rule. TeaCSS exposes it as `decoration-skip-ink:` and links the current Editor's Draft so the alias and its browser-dependent rendering remain auditable."
+      },
+      {
+        "property": "text-decoration-skip-inset",
+        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset",
+        "teacss": "unsupported",
+        "w3cStatus": "WD",
+        "syntax": [],
+        "note": "Not provided because `text-decoration-skip-inset` belongs to the 2022 Working Draft and has been replaced by `text-decoration-inset` in the current Editor's Draft. TeaCSS does not emit the obsolete property and keeps the indexed historical name visible only so the W3C snapshot remains complete."
       },
       {
         "property": "text-decoration-skip-self",
