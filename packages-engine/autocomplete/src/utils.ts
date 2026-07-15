@@ -62,15 +62,16 @@ export function searchAttrKey(content: string, cursor: number) {
     tagStart = text.indexOf("<", tagStart + 1);
   }
   if (tagStart < 0) return;
+  const tagText = text.slice(tagStart + 1);
 
   // Preserve the previous regex's greedy matching semantics with a single
   // forward scan so incomplete editor input cannot trigger quadratic backtracking.
-  const lastQuote = Math.max(text.lastIndexOf('"'), text.lastIndexOf("'"));
+  const lastQuote = Math.max(tagText.lastIndexOf('"'), tagText.lastIndexOf("'"));
   let quoteEquals = -1;
   if (lastQuote >= 0) {
     let equalsEnd = lastQuote;
-    while (equalsEnd > 0 && /\s/.test(text.charAt(equalsEnd - 1))) equalsEnd--;
-    if (text.charAt(equalsEnd - 1) === "=") quoteEquals = equalsEnd - 1;
+    while (equalsEnd > 0 && /\s/.test(tagText.charAt(equalsEnd - 1))) equalsEnd--;
+    if (tagText.charAt(equalsEnd - 1) === "=") quoteEquals = equalsEnd - 1;
   }
 
   let currentStart = -1;
@@ -79,8 +80,8 @@ export function searchAttrKey(content: string, cursor: number) {
   let bestStart = -1;
   let bestEnd = -1;
 
-  for (let index = 0; index < text.length; index++) {
-    const character = text.charAt(index);
+  for (let index = 0; index < tagText.length; index++) {
+    const character = tagText.charAt(index);
     if (/\s/.test(character)) {
       if (currentStart >= 0) {
         previousStart = currentStart;
@@ -102,7 +103,7 @@ export function searchAttrKey(content: string, cursor: number) {
     if (currentStart < 0) currentStart = index;
   }
 
-  return bestStart >= 0 ? text.slice(bestStart, bestEnd) : undefined;
+  return bestStart >= 0 ? tagText.slice(bestStart, bestEnd) : undefined;
 }
 
 export function cartesian<T>(arr: T[][]): T[][] {

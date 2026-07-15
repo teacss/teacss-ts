@@ -34,6 +34,12 @@ describe("searchAttrKey", () => {
     expect(searchAttrKey('plain class="p:4', 17)).toEqual(undefined);
   });
 
+  it("does not reuse assignments before an unfinished tag-like comparison", () => {
+    const content = "<script>\nconst result = left<right";
+
+    expect(searchAttrKey(content, content.length)).toEqual(undefined);
+  });
+
   it("keeps unfinished long attribute names responsive", () => {
     const content = `<div ${"a".repeat(100_000)}`;
 

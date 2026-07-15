@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { searchAttrKey } from "@teacss/autocomplete";
 
 export { getMatchedPositionsFromCode } from "../match-positions";
 
@@ -42,6 +43,7 @@ export function shouldProvideAutocomplete(code: string, id: string, offset: numb
     : true;
 
   if (isInStyleTag) return true;
+  if (searchAttrKey(code, offset) !== undefined) return true;
 
   const codeStripStrings = code.slice(offset).replace(/"[^"]*"|\{[^}]*\}|'[^']*'/g, "");
 

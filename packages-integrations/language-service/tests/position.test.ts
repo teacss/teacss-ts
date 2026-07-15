@@ -14,6 +14,18 @@ describe("shouldProvideAutocomplete", () => {
 
     expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(false);
   });
+
+  it("provides strict autocomplete in an unfinished class attribute", () => {
+    const code = '<template>\n<div class="p:4';
+
+    expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(true);
+  });
+
+  it("does not mistake an unfinished script comparison for an attribute", () => {
+    const code = "<script>\nconst result = left<right";
+
+    expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(false);
+  });
 });
 
 describe("isVueWithPug", () => {
