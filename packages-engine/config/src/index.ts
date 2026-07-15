@@ -112,22 +112,24 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
 export function createRecoveryConfigLoader<U extends UserConfig>() {
   const lastResolved = new Map<string, LoadConfigResult<U>>();
   const requestVersions = new Map<string, number>();
-  let lastInline: LoadConfigResult<U> | undefined;
-  let inlineRequestVersion = 0;
+  const lastInlineResolved = new WeakMap<object, LoadConfigResult<U>>();
+  const inlineRequestVersions = new WeakMap<object, number>();
   return async (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
     const target = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : undefined;
-    const requestVersion = target ? (requestVersions.get(target) ?? 0) + 1 : inlineRequestVersion + 1;
+    const inlineConfig = typeof configOrPath === "object" && configOrPath !== null ? configOrPath : undefined;
+    const requestVersion = target ? (requestVersions.get(target) ?? 0) + 1 : inlineConfig ? (inlineRequestVersions.get(inlineConfig) ?? 0) + 1 : 0;
     if (target) requestVersions.set(target, requestVersion);
-    else inlineRequestVersion = requestVersion;
+    else if (inlineConfig) inlineRequestVersions.set(inlineConfig, requestVersion);
     try {
       const result = await loadConfig<U>(cwd, configOrPath, legacySources, defaults);
       if (target && requestVersions.get(target) === requestVersion) lastResolved.set(target, result);
-      else if (!target && inlineRequestVersion === requestVersion) lastInline = result;
+      else if (inlineConfig && inlineRequestVersions.get(inlineConfig) === requestVersion) lastInlineResolved.set(inlineConfig, result);
       return result;
     } catch (e) {
-      const recovered = target ? lastResolved.get(target) : lastInline;
+      const recovered = target ? lastResolved.get(target) : inlineConfig ? lastInlineResolved.get(inlineConfig) : undefined;
       if (recovered) {
-        consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
+        const isLatestRequest = target ? requestVersions.get(target) === requestVersion : inlineConfig ? inlineRequestVersions.get(inlineConfig) === requestVersion : true;
+        if (isLatestRequest) consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
         return recovered;
       }
       throw e;

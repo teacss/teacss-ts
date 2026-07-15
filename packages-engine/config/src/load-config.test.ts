@@ -193,6 +193,51 @@ it("recovery loader never returns config from a different root", async () => {
   expect(rejected).toEqual(true);
 });
 
+it("recovery loader never returns config from a different inline config", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const load = createRecoveryConfigLoader();
+  await load(dir, { details: true });
+  const broken = {};
+  Object.defineProperty(broken, "details", {
+    enumerable: true,
+    get() {
+      throw new Error("broken inline config");
+    },
+  });
+  let message: string | undefined;
+
+  try {
+    await load(dir, broken);
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual("broken inline config");
+});
+
+it("recovery loader keeps the last good result for the same inline config", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const load = createRecoveryConfigLoader();
+  let broken = false;
+  const inline = {};
+  Object.defineProperty(inline, "details", {
+    enumerable: true,
+    get() {
+      if (broken) throw new Error("temporarily broken inline config");
+      return true;
+    },
+  });
+
+  const good = await load(dir, inline);
+  broken = true;
+  const recovered = await load(dir, inline);
+
+  expect((good.config as any).details).toEqual(true);
+  expect(recovered).toEqual(good);
+});
+
 it("recovery loader keeps the latest successful request for a root", async () => {
   spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
@@ -212,4 +257,27 @@ it("recovery loader keeps the latest successful request for a root", async () =>
 
   const recovered = await load(dir, dir);
   expect((recovered.config as any).presets[0].name).toEqual("fast");
+});
+
+it("recovery loader does not report failures from superseded requests", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  writeFileSync(join(dir, "slow-broken.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 50));\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n');
+  writeFileSync(join(dir, "fast.mjs"), 'export default { name: "fast" };\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./slow-broken.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const staleRequest = load(dir, dir);
+  writeFileSync(join(dir, "index.css"), '@preset "./fast.mjs";\n@teacss;\n');
+  const fast = await load(dir, dir);
+  const staleRecovery = await staleRequest;
+
+  expect((fast.config as any).presets[0].name).toEqual("fast");
+  expect(staleRecovery).toEqual(fast);
+  expect(reportError.mock.calls.length).toEqual(0);
+
+  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.mjs";\n@teacss;\n');
+  const latestRecovery = await load(dir, dir);
+  expect(latestRecovery).toEqual(fast);
+  expect(reportError.mock.calls.length).toEqual(1);
 });
