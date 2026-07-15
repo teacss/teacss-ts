@@ -370,11 +370,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const sheet = new Map<string, StringifiedUtil<Theme>[]>();
     let preflightsMap: Record<string, string> = {};
 
-    const tokenPromises = Array.from(tokens).map(async (raw) => {
-      if (matched.has(raw)) return;
+    const tokenPayloads = await Promise.all(Array.from(tokens).map(async (raw) => [raw, await this.parseToken(raw)] as const));
+    if (this.config !== config) return retry();
 
-      const payload = await this.parseToken(raw);
-      if (payload == null) return;
+    // Token handlers may resolve in any order. Commit their results in input
+    // order so matched iteration and the preflight context stay deterministic.
+    for (const [raw, payload] of tokenPayloads) {
+      if (payload == null) continue;
 
       if (matched instanceof Map) {
         matched.set(raw, {
@@ -392,10 +394,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         sheet.get(parent)!.push(item);
         if (layer) layerSet.add(layer);
       }
-    });
-
-    await Promise.all(tokenPromises);
-    if (this.config !== config) return retry();
+    }
 
     await (async () => {
       if (!preflights) return;

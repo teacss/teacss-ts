@@ -82,6 +82,45 @@ test("shortcut details keep rule order stable across async completion", async ()
   expect(rules?.map((rule) => rule[2]?.__index)).toEqual([0, 1]);
 });
 
+test("generation keeps input order across async token completion", async () => {
+  let generatedBodies: string[] = [];
+  let resumeSlow!: () => void;
+  const slowReady = new Promise<void>((resolve) => {
+    resumeSlow = resolve;
+  });
+  const generator = await createGenerator({
+    preflights: [
+      {
+        getCSS: ({ generated }) => {
+          generatedBodies = generated?.map((item) => item[2]) ?? [];
+          return "";
+        },
+      },
+    ],
+    rules: [
+      [
+        /^slow$/,
+        async () => {
+          await slowReady;
+          return { color: "red" };
+        },
+      ],
+      [
+        /^fast$/,
+        () => {
+          resumeSlow();
+          return { color: "blue" };
+        },
+      ],
+    ],
+  });
+
+  const result = await generator.generate(["slow", "fast"], { extendedInfo: true });
+
+  expect([...result.matched.keys()]).toEqual(["slow", "fast"]);
+  expect(generatedBodies).toEqual(["color:red;", "color:blue;"]);
+});
+
 test("scope placeholder detection is stable across repeated calls", () => {
   expect(hasScopePlaceholder(".parent $$ .child")).toEqual(true);
   expect(hasScopePlaceholder(".parent $$ .child")).toEqual(true);
