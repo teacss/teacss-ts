@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cartesian, searchUsageBoundary } from "@teacss/autocomplete";
+import { cartesian, searchAttrKey, searchUsageBoundary } from "@teacss/autocomplete";
 
 describe("searchUsageBoundary", () => {
   it("works", () => {
@@ -16,6 +16,29 @@ describe("searchUsageBoundary", () => {
     // No attributify
     expect(searchUsageBoundary("<div p-1 p-2>", 10, false)?.content).toBe(undefined);
   });
+});
+
+describe("searchAttrKey", () => {
+  it("finds the attribute whose value contains the cursor", () => {
+    const doubleQuoted = '<div class="p:4';
+    const singleQuoted = "<div :class = 'p:4";
+    const unquoted = '<div class="done" data-state=active';
+    const repeatedEquals = "<div data=a=b";
+    const closed = '<div class="done" ';
+
+    expect(searchAttrKey(doubleQuoted, doubleQuoted.length)).toEqual("class");
+    expect(searchAttrKey(singleQuoted, singleQuoted.length)).toEqual(":class");
+    expect(searchAttrKey(unquoted, unquoted.length)).toEqual("data-state");
+    expect(searchAttrKey(repeatedEquals, repeatedEquals.length)).toEqual("data=a");
+    expect(searchAttrKey(closed, closed.length)).toEqual(undefined);
+    expect(searchAttrKey('plain class="p:4', 17)).toEqual(undefined);
+  });
+
+  it("keeps unfinished long attribute names responsive", () => {
+    const content = `<div ${"a".repeat(100_000)}`;
+
+    expect(searchAttrKey(content, content.length)).toEqual(undefined);
+  }, 1_000);
 });
 
 it("cartesian", () => {
