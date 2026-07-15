@@ -10,8 +10,9 @@ const INJECT_ID = "teacss-astro";
 export interface AstroIntegrationConfig<Theme extends object = object> extends TeacssVitePluginConfig<Theme> {
   /**
    * Inject the TeaCSS entry (`import "virtual:teacss.css"`) into every page.
-   * Pass a complete module statement, such as `import "./styles.css";`, to
-   * replace the default statement.
+   * Pass complete module code to replace the default statement. A replacement
+   * must import `virtual:teacss.css` itself when the generated stylesheet is
+   * still needed; use `injectExtra` to add modules without replacing it.
    *
    * @default true
    */

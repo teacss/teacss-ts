@@ -25,12 +25,17 @@ export interface TeacssVitePluginAPI {
 }
 
 export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePluginConfig<Theme> | string, defaults: UserConfigDefaults = {}): Plugin[] {
-  // Pull the vite-only `lightningcss` switch off the config so it never reaches
-  // the engine; the rest is the TeaCSS `UserConfig` createContext expects.
+  // Pull Vite-only options off the config so they never reach the engine. When
+  // no engine options remain, preserve CSS-entry discovery just like an omitted
+  // config does.
   let lightningcss: boolean | LightningCSSOptions | undefined;
   let engineConfig: TeacssVitePluginConfig<Theme> | string | undefined = configOrPath;
   if (configOrPath && typeof configOrPath === "object") {
-    ({ lightningcss, ...engineConfig } = configOrPath);
+    lightningcss = configOrPath.lightningcss;
+    const engineOnlyConfig = { ...configOrPath };
+    delete engineOnlyConfig.lightningcss;
+    delete engineOnlyConfig.mode;
+    engineConfig = Object.keys(engineOnlyConfig).length ? engineOnlyConfig : undefined;
   }
 
   const ctx = createContext<TeacssVitePluginConfig>(engineConfig as any, {

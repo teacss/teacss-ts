@@ -45,9 +45,9 @@
     "@teacss/vite": "workspace:*"
   },
   "peerDependencies": {
-    "@rsbuild/core": ">=1.0.0",
+    "@rsbuild/core": "^2",
     "astro": ">=7.0.0",
-    "postcss": ">=8.0.0",
+    "postcss": "^8.4.21",
     "vite": ">=8.0.0"
   },
   "peerDependenciesMeta": {

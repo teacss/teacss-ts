@@ -1,11 +1,10 @@
 import { afterEach, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { pluginTeacss } from "./index";
 
-const root = mkdtempSync(join(tmpdir(), "teacss-astro-"));
+const root = join(import.meta.dir, ".tmp", "empty-root");
 const dirs: string[] = [];
 
 function tempRoot() {
@@ -59,13 +58,13 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 });
 
 it("uses string injection options as complete module statements", () => {
-  const integration = pluginTeacss({ injectEntry: 'import "./styles.css";', injectExtra: ['import "./fonts.css";'] });
+  const integration = pluginTeacss({ injectEntry: 'import "virtual:teacss.css";\nimport "./styles.css";', injectExtra: ['import "./fonts.css";'] });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
   const inject = viteConfig.vite.plugins.flat().find((plugin: any) => plugin.name === "teacss:astro");
 
-  expect(inject.load("teacss-astro")).toEqual('import "./styles.css";\nimport "./fonts.css";');
+  expect(inject.load("teacss-astro")).toEqual('import "virtual:teacss.css";\nimport "./styles.css";\nimport "./fonts.css";');
 });
 
 it("loads the CSS entry by default when no inline TeaCSS config is passed", async () => {
@@ -84,6 +83,23 @@ it("loads the CSS entry by default when no inline TeaCSS config is passed", asyn
 
   const config = await api.getContext().getConfig();
   expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc");
+});
+
+it("loads the CSS entry when only Vite options are passed", async () => {
+  const dir = tempRoot();
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+
+  const integration = pluginTeacss({ lightningcss: false, mode: "global" });
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const plugins = viteConfig.vite.plugins.flat();
+  const main = plugins.find((p: any) => p.name === "teacss");
+  const api = plugins.find((p: any) => p.name === "teacss:api").api;
+
+  await main.configResolved({ command: "serve", root: dir, plugins } as any);
+
+  expect((await api.getContext().getConfig()).theme?.colors?.brand?.["500"]).toEqual("#abcabc");
 });
 
 it("injects nothing when injectEntry is false", () => {

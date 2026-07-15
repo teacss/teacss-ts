@@ -17,14 +17,17 @@ export default defineConfig({
 ```
 
 Use `injectEntry: false` when you want to import `virtual:teacss.css` yourself.
-String values are complete module statements, not paths:
+A string value fully replaces that default import, so it must import
+`virtual:teacss.css` itself when the generated stylesheet is still needed.
+Use `injectExtra` to keep the default and add other module statements:
 
 ```ts
 pluginTeacss({
-  injectEntry: 'import "./src/styles.css";',
-  injectExtra: ['import "./src/fonts.css";'],
+  injectExtra: ['import "./src/styles.css";', 'import "./src/fonts.css";'],
 });
 ```
+
+All string values are complete module statements, not bare paths.
 
 ## Status
 

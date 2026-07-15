@@ -1,12 +1,11 @@
 import { afterEach, expect, it } from "bun:test";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { pluginTeacss } from "./index";
 
-const root = mkdtempSync(join(tmpdir(), "teacss-vite-"));
+const root = join(import.meta.dir, ".tmp", "empty-root");
 const tempDirs: string[] = [];
 
 function configTempDir(prefix: string) {
@@ -236,6 +235,18 @@ it("registers the CSS entry and entry-discovery topology as watched files", asyn
   });
 
   expect(watched).toEqual([entry, join(configRoot, "package.json"), join(configRoot, "src", "index.css")]);
+});
+
+it("keeps CSS entry discovery when only Vite options are passed", async () => {
+  const configRoot = configTempDir("config-vite-options-");
+  writeFileSync(join(configRoot, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+  const plugins = pluginTeacss({ lightningcss: false, mode: "global" });
+  const main = plugins[0] as any;
+  const api = (plugins[1] as any).api;
+
+  await main.configResolved({ command: "serve", root: configRoot });
+
+  expect((await api.getContext().getConfig()).theme?.colors?.brand?.["500"]).toEqual("#abcabc");
 });
 
 it("reloads when a higher-priority CSS entry is added", async () => {
