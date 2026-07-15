@@ -19,6 +19,7 @@
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["./packages-presets/preset-standard/src/merge.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
+      "@teacss/preset-icons/merge": ["./packages-presets/preset-icons/src/merge.ts"],
       "@teacss/bun": ["./packages-integrations/bun/src/index.ts"],
       "@teacss/cli": ["./packages-integrations/cli/src/index.ts"],
       "@teacss/postcss": ["./packages-integrations/postcss/src/index.ts"],

@@ -11,6 +11,7 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 .button {
   @apply p-x:4 p-y:2 radius:2;
   color: theme("colors.red.500");
+  background-image: icon("carbon-sun");
 }
 
 @screen md {
@@ -19,6 +20,9 @@ This package expands authoring helpers such as `@apply`, `@screen`,
   }
 }
 ```
+
+`icon()` receives `<collection>-<icon-name>` without the class utility's
+`icon:` property prefix.
 
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
 

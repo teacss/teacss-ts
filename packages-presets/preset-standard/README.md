@@ -23,6 +23,23 @@ import { cn } from "@teacss/preset-standard/merge";
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 ```
 
+Compose another preset's merger metadata without exposing the standard
+conflict table:
+
+```sh
+bun add @teacss/preset-icons
+```
+
+```ts
+import { iconMergePlugin } from "@teacss/preset-icons/merge";
+import { createStandardMerger } from "@teacss/preset-standard/merge";
+
+const cn = createStandardMerger({ plugins: [iconMergePlugin] });
+```
+
+The zero-config `cn` from this package remains standard-only. The all-in-one
+`cn` from `teacss` includes the official icon plugin by default.
+
 ## Vocabulary
 
 The preset covers layout, spacing, sizing, positioning, typography, color,

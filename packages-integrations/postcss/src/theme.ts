@@ -1,5 +1,4 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
 import type { FunctionNode } from "css-tree";
 import { parse, walk } from "css-tree";
@@ -9,6 +8,11 @@ interface Replacement {
   end: number;
   start: number;
   value: string;
+}
+
+interface IconPresetAPI {
+  encodeSvgForCss: (svg: string) => string;
+  resolveIcon: (name: string) => Promise<{ svg: string } | undefined>;
 }
 
 export async function parseTheme(root: Root, generator: TeacssGenerator) {
@@ -100,34 +104,7 @@ async function transformIconString(generator: TeacssGenerator, icon: string, col
     return;
   }
 
-  const { scale = 1, prefix = "i-", collections: customCollections, customizations = {}, autoInstall = false, iconifyCollectionsNames, collectionsNodeResolvePath, unit } = presetIcons.options as any;
-  const api = presetIcons.api as any;
-
-  const loaderOptions = {
-    addXmlNs: true,
-    scale,
-    customCollections,
-    autoInstall,
-    cwd: collectionsNodeResolvePath,
-    warn: undefined,
-    customizations: {
-      ...customizations,
-      trimCustomSvg: true,
-      async iconCustomizer(collection: string, icon: string, props: Record<string, string>) {
-        await customizations.iconCustomizer?.(collection, icon, props);
-        if (unit) {
-          if (!props.width) props.width = `${scale}${unit}`;
-          if (!props.height) props.height = `${scale}${unit}`;
-        }
-      },
-    },
-  };
-
-  const loader = (await api.createNodeLoader?.()) || (async () => undefined);
-
-  for (const p of toArray(prefix)) {
-    if (!icon.startsWith(p)) continue;
-    const parsed = await api.parseIconWithLoader(icon.slice(p.length), loader, loaderOptions, iconifyCollectionsNames);
-    if (parsed) return `url("data:image/svg+xml;utf8,${color ? api.encodeSvgForCss(parsed.svg).replace(/currentcolor/gi, color) : api.encodeSvgForCss(parsed.svg)}")`;
-  }
+  const api = presetIcons.api as IconPresetAPI;
+  const parsed = await api.resolveIcon(icon);
+  if (parsed) return `url("data:image/svg+xml;utf8,${color ? api.encodeSvgForCss(parsed.svg).replace(/currentcolor/gi, color) : api.encodeSvgForCss(parsed.svg)}")`;
 }

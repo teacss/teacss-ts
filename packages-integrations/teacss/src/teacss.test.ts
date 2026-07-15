@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as ts from "typescript";
 import * as coreEntry from "./core";
@@ -13,11 +14,11 @@ import { pluginTeacss } from "./vite";
 // surfaces the right thing from the workspace package it points at.
 
 let emittedDeclarations: Map<string, string> | undefined;
+const repoRoot = join(import.meta.dir, "..", "..", "..");
 
 function emitDeclaration(fileName: string): string {
   if (emittedDeclarations) return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
 
-  const repoRoot = join(import.meta.dir, "..", "..", "..");
   const outputs = new Map<string, string>();
   const options: ts.CompilerOptions = {
     baseUrl: repoRoot,
@@ -29,6 +30,7 @@ function emitDeclaration(fileName: string): string {
     paths: {
       "@teacss/core": ["packages-engine/core/src/index.ts"],
       "@teacss/merge": ["packages-engine/merge/src/index.ts"],
+      "@teacss/preset-icons/merge": ["packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
       "@teacss/rule-helpers": ["packages-presets/rule-helpers/src/index.ts"],
@@ -53,6 +55,9 @@ describe("teacss meta-package", () => {
   it("the default entry is the runtime `cn` merger (engine-free)", () => {
     expect(typeof cn).toEqual("function");
     expect(cn("p:4 d:flex", "p:8")).toEqual("d:flex p:8"); // pre-bound to the standard table
+    expect(cn("icon:carbon-sun", "icon:carbon-moon")).toEqual("icon:carbon-moon");
+    expect(cn("icon:carbon-sun", "icon:test:tea")).toEqual("icon:carbon-sun icon:test:tea");
+    expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
   });
 
   it("declares the all-in-one `cn` export as the merger type", () => {
@@ -61,6 +66,12 @@ describe("teacss meta-package", () => {
     expect(declaration).toContain('import type { Merger } from "@teacss/merge";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
+  });
+
+  it("resolves the icon merger from workspace source before packages are built", () => {
+    const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
+
+    expect(tsconfig.compilerOptions.paths["@teacss/preset-icons/merge"]).toEqual(["./packages-presets/preset-icons/src/merge.ts"]);
   });
 
   it("teacss/core exposes the engine API", () => {

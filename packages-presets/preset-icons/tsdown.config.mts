@@ -6,6 +6,7 @@ export default defineConfig({
     "src/index.ts",
     "src/browser.ts",
     "src/core.ts",
+    "src/merge.ts",
   ],
   deps: {
     neverBundle: ["@iconify/types"],

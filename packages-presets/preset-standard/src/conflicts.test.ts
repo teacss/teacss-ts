@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import { conflicts } from "./conflicts";
 import { directionMap, isDirectionKey, radiusCornersForConflict } from "./helpers/mappings";
 import { presetStandard } from "./index";
-import { cn } from "./merge";
+import { cn, createStandardMerger } from "./merge";
 
 const spacingDirections = "(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?";
 const directions = "(?:x|y|a|c|s|e|u|n|t|r|b|l)?";
@@ -541,6 +541,14 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("d:flex", "d:none")).toBe("d:none");
     expect(cn("box-sizing:border-box", "box-sizing:content-box")).toBe("box-sizing:content-box");
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
+  });
+
+  it("composes preset-specific merger plugins without exposing the conflict table", () => {
+    const merge = createStandardMerger({
+      plugins: [{ name: "keep-custom", group: (token) => (token.prefix === "keep" ? `keep:${token.raw}` : null) }],
+    });
+
+    expect(merge("p:4", "p:8", "keep:first", "keep:second")).toEqual("p:8 keep:first keep:second");
   });
 
   it("models animation shorthand resets for timeline and range longhands", () => {

@@ -71,7 +71,8 @@ Grouped utilities can share the same condition:
 </button>
 ```
 
-Use the standard preset's pre-bound runtime merger for component class names:
+Use the all-in-one runtime merger for component class names. It understands the
+standard vocabulary and canonical `icon:<collection>-<icon-name>` utilities:
 
 ```ts
 import { cn } from "teacss";

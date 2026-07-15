@@ -2,10 +2,13 @@ import type { IconifyJSON } from "@iconify/types";
 import type { CustomIconLoader, IconCustomizations, InlineCollection } from "@iconify/utils";
 import type { Awaitable, CSSObject } from "@teacss/core";
 
-interface IconMeta {
+export interface ParsedIcon {
   collection: string;
   name: string;
   svg: string;
+}
+
+interface IconMeta extends ParsedIcon {
   mode?: IconsOptions["mode"];
 
   /**
@@ -33,13 +36,6 @@ export interface IconsOptions {
    * @see https://antfu.me/posts/icons-in-pure-css
    */
   mode?: "mask" | "bg" | "auto";
-
-  /**
-   * Class prefix for matching icon rules.
-   *
-   * @default `i-`
-   */
-  prefix?: string | string[];
 
   /**
    * Extra CSS properties applied to the generated CSS
@@ -125,5 +121,5 @@ export interface IconsOptions {
   /**
    * Processor for the CSS object before stringify
    */
-  processor?: (cssObject: CSSObject, meta: Required<IconMeta>) => void;
+  processor?: (cssObject: CSSObject, meta: Required<IconMeta>) => Awaitable<void>;
 }

@@ -64,7 +64,9 @@ Import `createMerger` and all merger-owned types from `@teacss/merge`. The old
 Core root exports, `@teacss/core/merge` subpath, `generator.merge`, and Core
 `conflicts` / `mergePlugins` config fields have been removed without forwarding
 aliases. For the standard vocabulary, replace `generator.merge(...)` with the
-pre-bound `cn` from `teacss` or `@teacss/preset-standard/merge`.
+pre-bound `cn` from `@teacss/preset-standard/merge`. The all-in-one `cn` from
+`teacss` also composes official preset-specific metadata such as the canonical
+icon grammar.
 
 ## Status
 

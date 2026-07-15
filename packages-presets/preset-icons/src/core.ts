@@ -1,14 +1,20 @@
 import type { IconifyJSON } from "@iconify/types";
 import type { IconifyLoaderOptions, UniversalIconLoader } from "@iconify/utils";
-import { loadIcon } from "@iconify/utils/lib/loader/loader";
+import { quicklyValidateIconSet } from "@iconify/utils";
 import { searchForIcon } from "@iconify/utils/lib/loader/modern";
 import { encodeSvgForCss } from "@iconify/utils/lib/svg/encode-svg-for-css";
 import type { CSSObject } from "@teacss/core";
 import { definePreset, getEnvFlags, warnOnce } from "@teacss/core";
 import icons from "./collections";
-import type { IconsOptions } from "./types";
+import { iconRuleRE } from "./syntax";
+import type { IconsOptions, ParsedIcon } from "./types";
 
-export { type IconsOptions, icons };
+export { type IconsOptions, icons, type ParsedIcon };
+
+interface ParsedIconName {
+  collection: string;
+  name: string;
+}
 
 /**
  * API for preset-icons
@@ -16,15 +22,12 @@ export { type IconsOptions, icons };
 export interface IconsAPI {
   encodeSvgForCss: typeof encodeSvgForCss;
   parseIconWithLoader: typeof parseIconWithLoader;
-  /**
-   * This API only available for preset-icons created on Node.js environment
-   */
-  createNodeLoader?: () => Promise<UniversalIconLoader | undefined>;
+  resolveIcon: (name: string) => Promise<ParsedIcon | undefined>;
 }
 
 export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => Promise<UniversalIconLoader>) {
   return definePreset((options: IconsOptions = {}) => {
-    const { scale = 1, mode = "auto", prefix = "i-", warn = false, iconifyCollectionsNames, collections: customCollections, extraProperties = {}, customizations = {}, autoInstall = false, collectionsNodeResolvePath, layer = "icons", unit, processor } = options;
+    const { scale = 1, mode = "auto", warn = false, iconifyCollectionsNames, collections: customCollections, extraProperties = {}, customizations = {}, autoInstall = false, collectionsNodeResolvePath, layer = "icons", unit, processor } = options;
 
     const flags = getEnvFlags();
 
@@ -49,6 +52,7 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
         },
       },
     };
+    const collectionNames = new Set<string>([...icons, ...(iconifyCollectionsNames || []), ...Object.keys(customCollections || {})]);
 
     let loaderPromise: Promise<UniversalIconLoader> | undefined;
 
@@ -63,25 +67,32 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
       return loaderPromise;
     };
 
+    const resolveIcon = async (name: string, usedProps?: Record<string, string>): Promise<ParsedIcon | undefined> => {
+      const parsedName = parseIconName(name, collectionNames);
+      if (!parsedName) return;
+
+      const iconLoader = await getIconLoader();
+      return loadParsedIcon(parsedName, iconLoader, usedProps ? { ...loaderOptions, usedProps } : loaderOptions);
+    };
+
     return {
       name: "@teacss/preset-icons",
       enforce: "pre",
       options,
-      layers: { icons: -30 },
+      layers: { [layer]: -30 },
       api: <IconsAPI>{
         encodeSvgForCss,
         parseIconWithLoader,
+        resolveIcon: (name) => resolveIcon(name),
       },
       rules: [
         [
-          /^([\w:-]+)(?:\?(mask|bg|auto))?$/,
+          iconRuleRE,
           async (matcher) => {
             let [full, body, _mode = mode] = matcher as [string, string, IconsOptions["mode"]];
 
-            const iconLoader = await getIconLoader();
-
-            const usedProps = {};
-            const parsed = await parseIconWithLoader(body, iconLoader, { ...loaderOptions, usedProps }, iconifyCollectionsNames);
+            const usedProps: Record<string, string> = {};
+            const parsed = await resolveIcon(body, usedProps);
 
             if (!parsed) {
               if (warn && !flags.isESLint) warnOnce(`failed to load icon "${full}"`);
@@ -91,23 +102,28 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
             let cssObject: CSSObject;
             const url = `url("data:image/svg+xml;utf8,${encodeSvgForCss(parsed.svg)}")`;
 
-            if (_mode === "auto") _mode = parsed.svg.includes("currentColor") ? "mask" : "bg";
+            if (_mode === "auto") _mode = /currentcolor/i.test(parsed.svg) ? "mask" : "bg";
 
             if (_mode === "mask") {
               // Thanks to https://codepen.io/noahblon/post/coloring-svgs-in-css-background-images
               cssObject = {
-                "--un-icon": url,
-                "-webkit-mask": "var(--un-icon) no-repeat",
-                mask: "var(--un-icon) no-repeat",
+                "--tea-icon": url,
+                display: "inline-block",
+                "-webkit-mask": "var(--tea-icon) no-repeat",
+                mask: "var(--tea-icon) no-repeat",
                 "-webkit-mask-size": "100% 100%",
                 "mask-size": "100% 100%",
                 "background-color": "currentColor",
+                "background-image": "none",
                 // for Safari https://github.com/elk-zone/elk/pull/264
                 color: "inherit",
                 ...usedProps,
               };
             } else {
               cssObject = {
+                display: "inline-block",
+                "-webkit-mask": "none",
+                mask: "none",
                 background: `${url} no-repeat`,
                 "background-size": "100% 100%",
                 "background-color": "transparent",
@@ -115,7 +131,7 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
               };
             }
 
-            processor?.(cssObject, {
+            await processor?.(cssObject, {
               ...parsed,
               icon: parsed.name,
               mode: _mode,
@@ -123,7 +139,7 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
 
             return cssObject;
           },
-          { layer, prefix },
+          { layer },
         ],
       ],
     };
@@ -140,10 +156,16 @@ export function combineLoaders(loaders: UniversalIconLoader[]) {
   }) as UniversalIconLoader;
 }
 
-export function createCDNFetchLoader(fetcher: (url: string) => Promise<any>, cdnBase: string, cacheMap: Map<string, IconifyJSON | Promise<IconifyJSON>> = new Map()): UniversalIconLoader {
+export function createCDNFetchLoader(fetcher: (url: string) => Promise<IconifyJSON>, cdnBase: string, cacheMap: Map<string, IconifyJSON | Promise<IconifyJSON>> = new Map()): UniversalIconLoader {
   function fetchCollection(name: string) {
     if (!cacheMap.has(name)) {
-      const request = Promise.resolve().then(() => fetcher(`${cdnBase}@iconify-json/${name}/icons.json`)) as Promise<IconifyJSON>;
+      const request = Promise.resolve()
+        .then(() => fetcher(`${cdnBase}@iconify-json/${name}/icons.json`))
+        .then((data) => {
+          const iconSet = quicklyValidateIconSet(data);
+          if (!iconSet || iconSet.prefix !== name) throw new TypeError(`Invalid Iconify collection data for "${name}"`);
+          return iconSet;
+        });
       cacheMap.set(name, request);
       void request.catch(() => {
         if (cacheMap.get(name) === request) cacheMap.delete(name);
@@ -153,56 +175,35 @@ export function createCDNFetchLoader(fetcher: (url: string) => Promise<any>, cdn
   }
 
   return async (collection, icon, options) => {
-    let result = await loadIcon(collection, icon, options);
-    if (result) return result;
-
     const iconSet = await fetchCollection(collection);
     if (iconSet) {
       // possible icon names
       const ids = [icon, icon.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase(), icon.replace(/([a-z])(\d+)/g, "$1-$2")];
-      result = await searchForIcon(iconSet, collection, ids, options);
+      return await searchForIcon(iconSet, collection, ids, options);
     }
-
-    return result;
   };
 }
 
-export async function parseIconWithLoader(body: string, loader: UniversalIconLoader, options: IconifyLoaderOptions = {}, safeCollectionsNames: string[] = []) {
-  let collection = "";
-  let name = "";
-  let svg: string | undefined;
+export async function parseIconWithLoader(body: string, loader: UniversalIconLoader, options: IconifyLoaderOptions = {}, safeCollectionsNames: string[] = []): Promise<ParsedIcon | undefined> {
+  const collectionNames = new Set<string>([...icons, ...safeCollectionsNames, ...Object.keys(options.customCollections || {})]);
+  const parsedName = parseIconName(body, collectionNames);
+  if (!parsedName) return;
+  return loadParsedIcon(parsedName, loader, options);
+}
 
-  const allCollections = new Set<string>([...icons, ...safeCollectionsNames, ...Object.keys(options.customCollections || {})]);
+function parseIconName(body: string, collectionNames: ReadonlySet<string>): ParsedIconName | undefined {
+  const parts = body.split("-");
+  if (parts.length < 2 || parts.some((part) => part.length === 0)) return;
 
-  if (body.includes(":")) {
-    const parts = body.split(":");
-    if (parts.length !== 2 || !parts[0] || !parts[1]) return;
-    [collection, name] = parts;
-
-    if (!allCollections.has(collection)) return;
-
-    svg = await loader(collection, name, options);
-  } else {
-    const parts = body.split(/-/g);
-    for (let i = parts.length - 1; i >= 1; i--) {
-      collection = parts.slice(0, i).join("-");
-
-      if (!allCollections.has(collection)) continue;
-
-      name = parts.slice(i).join("-");
-      svg = await loader(collection, name, options);
-
-      if (svg) break;
-    }
+  for (let index = parts.length - 1; index >= 1; index--) {
+    const collection = parts.slice(0, index).join("-");
+    if (!collectionNames.has(collection)) continue;
+    return { collection, name: parts.slice(index).join("-") };
   }
+}
 
-  if (!svg) {
-    return;
-  }
-
-  return {
-    collection,
-    name,
-    svg,
-  };
+async function loadParsedIcon(parsedName: ParsedIconName, loader: UniversalIconLoader, options: IconifyLoaderOptions): Promise<ParsedIcon | undefined> {
+  const svg = await loader(parsedName.collection, parsedName.name, options);
+  if (!svg) return;
+  return { ...parsedName, svg };
 }

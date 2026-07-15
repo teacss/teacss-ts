@@ -126,7 +126,9 @@ Conditioned tokens become host-scoped sibling rules:
 ```
 
 The directives transformer also handles `@screen`, `theme("...")`, and
-`icon("...")` where supported by the integration.
+`icon("...")` where supported by the integration. `icon()` receives the raw
+qualified Iconify value, such as `icon("carbon-sun")`; the corresponding class
+utility is `icon:carbon-sun`.
 
 `@screen` resolves names from `theme.breakpoint`. Custom names may contain
 hyphens, so `@screen tablet-wide`, `@screen lt-tablet-wide`, and

@@ -19,6 +19,7 @@
 | `teacss/core` | 引擎 API;不暴露 generic merger。 |
 | `@teacss/merge` | 唯一的 generic class merger 入口与扩展类型。 |
 | `teacss/preset-standard` | 标准 preset 与配置 API。 |
+| `teacss/preset-icons` | Iconify 纯 CSS 图标 preset；使用 canonical `icon:<collection>-<icon>` 规则。 |
 | `teacss/vite` | Vite plugin pair。 |
 | `teacss/rsbuild` | Rsbuild 插件。 |
 | `teacss/astro` | Astro integration。 |
@@ -94,6 +95,14 @@
 
 同一变换器也处理 `@screen`、`theme()` 和 `icon()`。CSS-in-JS 还没有集成。
 
+### 图标
+
+`preset-icons` 只接受 `icon:<collection>-<icon-name>`，例如
+`icon:carbon-sun`。值必须包含集合名；重叠集合取最长的已知集合前缀，确定后只加载一次，不按图标数据回退到较短集合。旧 `i-*`、第二个冒号和自定义 `prefix` 均无兼容入口。
+
+CSS 中的 `icon()` 接收不带 property 前缀的同一 qualified value，例如
+`icon("carbon-sun")`。class 规则与 `icon()` 共用 preset resolver，因此内联集合、Node 安装集合和 CDN 配置的解析行为一致。
+
 ### `cn`
 
 `cn` 做 clsx-style 拼接和 TeaCSS 语义合并。标准 preset 预绑定冲突元数据,所以调用方可以覆盖组件默认 class:
@@ -106,7 +115,7 @@ import { cn } from "teacss";
 
 核心原则是同属性 / 同条件后写覆盖先写;不同条件并存;`!important` 参与裁决。
 
-`teacss` 和 `@teacss/preset-standard/merge` 暴露的是标准词汇预绑定的 `cn`。自定义 conflict metadata 或 merger plugin 使用独立的 `@teacss/merge`;Core generator 不提供 `merge` 方法,Core config 也不接受 `conflicts` 或 `mergePlugins`。
+`@teacss/preset-standard/merge` 暴露标准词汇预绑定的 `cn`，并通过 `createStandardMerger({ plugins })` 组合其他 preset 的 merger metadata，而不公开内部 conflict table。`teacss` 的零配置 `cn` 在标准词汇之上组合官方 `@teacss/preset-icons/merge`，因此能隔离词法无效的 `icon:*`；该运行时检查不判断集合或图标是否已安装。完全自定义的 conflict metadata 或 merger plugin 使用独立的 `@teacss/merge`;Core generator 不提供 `merge` 方法,Core config 也不接受 `conflicts` 或 `mergePlugins`。
 
 ## 标准 preset 与 Storybook
 

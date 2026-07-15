@@ -142,12 +142,27 @@ Use `@teacss/preset-icons` for pure CSS Iconify utilities:
 ```
 
 ```html
-<span class="i-carbon-sun"></span>
+<span class="icon:carbon-sun"></span>
+<span class="icon:carbon-moon@dark"></span>
 ```
 
 Install the Iconify JSON package for the collections you use, for example
 `@iconify-json/carbon`. If a project installs `@teacss/preset-icons` directly
 instead of the all-in-one `teacss` package, use `@preset "@teacss/preset-icons";`.
+
+The canonical grammar is `icon:<collection>-<icon-name>`. The value always
+includes its collection; overlapping collection names use the longest known
+collection prefix. Use `?mask`, `?bg`, or `?auto` only when overriding the
+preset's icon mode. CSS helpers receive the raw qualified value:
+
+```css
+.logo {
+  background-image: icon("carbon-sun");
+}
+```
+
+Do not generate the former `i-carbon-sun`, `i-carbon:sun`, custom-prefix, or
+`icon:carbon:sun` spellings; they are not compatibility aliases.
 
 ## Inspector
 
@@ -175,10 +190,28 @@ cn("p:4 d:flex", props.className);
 ```
 
 `cn` is a class merger. It preserves input order while dropping earlier tokens
-that conflict by semantic footprints. It is not a sorter.
+that conflict by semantic footprints. It is not a sorter. The all-in-one
+`teacss` entry understands the standard vocabulary and the canonical
+`icon:<collection>-<icon-name>` grammar.
 
 Advanced users who need the standard preset merger directly can import it from
-`@teacss/preset-standard/merge`.
+`@teacss/preset-standard/merge`; that zero-config subpath is standard-only.
+Preset-specific merger metadata can be composed without exposing the standard
+conflict table:
+
+```sh
+bun add @teacss/preset-standard @teacss/preset-icons
+```
+
+```ts
+import { iconMergePlugin } from "@teacss/preset-icons/merge";
+import { createStandardMerger } from "@teacss/preset-standard/merge";
+
+const cn = createStandardMerger({ plugins: [iconMergePlugin] });
+```
+
+The icon plugin validates lexical grammar only. It cannot know which icon
+collections or icon data are installed at runtime.
 
 For a generic merger with custom conflict metadata or plugins, install and
 import the dedicated package:

@@ -1,6 +1,9 @@
 import { expect, it } from "bun:test";
+import type { IconifyJSON } from "@iconify/types";
 import { createGenerator } from "@teacss/core";
-import presetIcons, { createCDNFetchLoader, createPresetIcons, icons } from "./index";
+import * as browserEntry from "./browser";
+import * as nodeEntry from "./index";
+import presetIcons, { createCDNFetchLoader, createPresetIcons, type IconsAPI, icons } from "./index";
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
@@ -13,7 +16,11 @@ it("recognizes current Iconify collections without dropping legacy names", () =>
   expect(icons.includes("bubbles")).toEqual(true);
 });
 
-it("generates an icon utility from an inline custom collection (offline)", async () => {
+it("exposes the same public symbols from Node and browser entries", () => {
+  expect(Object.keys(nodeEntry).sort()).toEqual(Object.keys(browserEntry).sort());
+});
+
+it("generates an icon utility with the canonical icon:name syntax", async () => {
   const generator = await createGenerator({
     presets: [
       presetIcons({
@@ -22,28 +29,33 @@ it("generates an icon utility from an inline custom collection (offline)", async
     ],
   });
 
-  const { css } = await generator.generate("i-test-tea", { preflights: false });
+  const { css, matched } = await generator.generate("icon:test-tea", { preflights: false });
 
-  expect(css).toContain("i-test-tea");
+  expect([...matched]).toEqual(["icon:test-tea"]);
+  expect(css).toContain("icon\\:test-tea");
   // A currentColor SVG resolves in "mask" mode → mask + currentColor.
   expect(css.toLowerCase()).toContain("mask");
   expect(css).toContain("currentColor");
+  expect(css).toContain("display:inline-block");
+  expect(css).toContain("background-image:none");
 });
 
-it("requires exactly one colon between a non-empty collection and icon name", async () => {
+it("rejects legacy, extra-colon, and malformed icon utility names", async () => {
   const generator = await createGenerator({
     presets: [presetIcons({ collections: { test: { tea: SVG } } })],
   });
 
-  const valid = await generator.generate("i-test:tea", { preflights: false });
-  const extraColon = await generator.generate("i-test:tea:extra", { preflights: false });
-  const emptyCollection = await generator.generate("i-:tea", { preflights: false });
-  const emptyName = await generator.generate("i-test:", { preflights: false });
+  const legacy = await generator.generate("i-test-tea", { preflights: false });
+  const extraColon = await generator.generate("icon:test:tea", { preflights: false });
+  const emptyValue = await generator.generate("icon:", { preflights: false });
+  const missingIcon = await generator.generate("icon:test-", { preflights: false });
+  const emptySegment = await generator.generate("icon:test--tea", { preflights: false });
 
-  expect([...valid.matched]).toEqual(["i-test:tea"]);
+  expect([...legacy.matched]).toEqual([]);
   expect([...extraColon.matched]).toEqual([]);
-  expect([...emptyCollection.matched]).toEqual([]);
-  expect([...emptyName.matched]).toEqual([]);
+  expect([...emptyValue.matched]).toEqual([]);
+  expect([...missingIcon.matched]).toEqual([]);
+  expect([...emptySegment.matched]).toEqual([]);
 });
 
 it("supports collection names with more than three hyphen-separated parts", async () => {
@@ -55,34 +67,123 @@ it("supports collection names with more than three hyphen-separated parts", asyn
     ],
   });
 
-  const { matched } = await generator.generate("i-fluent-emoji-high-contrast-tea", { preflights: false });
+  const { matched } = await generator.generate("icon:fluent-emoji-high-contrast-tea", { preflights: false });
 
-  expect([...matched]).toEqual(["i-fluent-emoji-high-contrast-tea"]);
+  expect([...matched]).toEqual(["icon:fluent-emoji-high-contrast-tea"]);
 });
 
 const BG_SVG = '<svg viewBox="0 0 24 24"><path fill="#f00" d="M4 4h16v16H4z"/></svg>'; // no currentColor
+
+it("uses the longest known collection prefix without data-dependent fallback", async () => {
+  const calls: string[] = [];
+  const factory = createPresetIcons(async () => async (collection, name) => {
+    calls.push(`${collection}:${name}`);
+    return collection === "test" && name === "icons-tea" ? SVG : undefined;
+  });
+  const generator = await createGenerator({
+    presets: [factory({ iconifyCollectionsNames: ["test", "test-icons"] })],
+  });
+
+  const { matched } = await generator.generate("icon:test-icons-tea", { preflights: false });
+
+  expect([...matched]).toEqual([]);
+  expect(calls).toEqual(["test-icons:tea"]);
+});
 
 it("uses background mode for a non-currentColor icon", async () => {
   const generator = await createGenerator({
     presets: [presetIcons({ collections: { test: { box: BG_SVG } } })],
   });
 
-  const { css } = await generator.generate("i-test-box", { preflights: false });
+  const { css } = await generator.generate("icon:test-box", { preflights: false });
 
   expect(css).toContain("background:");
   expect(css).toContain("data:image/svg+xml");
-  expect(css.toLowerCase()).not.toContain("-webkit-mask");
+  expect(css).toContain("display:inline-block");
+  expect(css).toContain("-webkit-mask:none");
+  expect(css).toContain("mask:none");
 });
 
-it("honors a custom prefix option", async () => {
+it("treats currentColor case-insensitively in auto mode", async () => {
   const generator = await createGenerator({
-    presets: [presetIcons({ prefix: "icon-", collections: { test: { box: BG_SVG } } })],
+    presets: [presetIcons({ collections: { test: { tea: SVG.replace("currentColor", "currentcolor") } } })],
   });
 
-  const { css, matched } = await generator.generate("icon-test-box", { preflights: false });
+  const { css } = await generator.generate("icon:test-tea", { preflights: false });
 
-  expect([...matched]).toContain("icon-test-box");
-  expect(css).toContain("icon-test-box");
+  expect(css.toLowerCase()).toContain("-webkit-mask");
+  expect(css).not.toContain("background:url(");
+});
+
+it("supports explicit per-icon mask and background modes", async () => {
+  const generator = await createGenerator({
+    presets: [presetIcons({ collections: { test: { box: BG_SVG, tea: SVG } } })],
+  });
+
+  const forcedBackground = await generator.generate("icon:test-tea?bg", { preflights: false });
+  const forcedMask = await generator.generate("icon:test-box?mask", { preflights: false });
+
+  expect(forcedBackground.css).toContain("background:url(");
+  expect(forcedBackground.css).toContain("mask:none");
+  expect(forcedMask.css).toContain("-webkit-mask:var(--tea-icon) no-repeat");
+  expect(forcedMask.css).toContain("background-image:none");
+});
+
+it("awaits an asynchronous CSS processor", async () => {
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        collections: { test: { tea: SVG } },
+        processor: async (cssObject) => {
+          await new Promise((resolve) => setTimeout(resolve, 10));
+          cssObject.opacity = "0.5";
+        },
+      }),
+    ],
+  });
+
+  const { css } = await generator.generate("icon:test-tea", { preflights: false });
+
+  expect(css).toContain("opacity:0.5");
+});
+
+it("does not match noncanonical or legacy utility prefixes", async () => {
+  const generator = await createGenerator({
+    presets: [presetIcons({ collections: { test: { box: BG_SVG } } })],
+  });
+
+  const custom = await generator.generate("glyph:test-box", { preflights: false });
+  const legacy = await generator.generate("i-test-box", { preflights: false });
+
+  expect([...custom.matched]).toEqual([]);
+  expect([...legacy.matched]).toEqual([]);
+});
+
+it("registers the configured icon layer priority", async () => {
+  const generator = await createGenerator({
+    presets: [presetIcons({ collections: { test: { tea: SVG } }, layer: "glyphs" })],
+  });
+
+  expect(generator.config.layers?.glyphs).toEqual(-30);
+});
+
+it("does not initialize a loader for malformed icon names", async () => {
+  let initializations = 0;
+  const factory = createPresetIcons(async () => {
+    initializations++;
+    return async () => SVG;
+  });
+  const preset = factory({ collections: { test: { tea: SVG } } });
+  const api = preset.api as IconsAPI;
+
+  const missingIcon = await api.resolveIcon("test-");
+  const emptySegment = await api.resolveIcon("test--tea");
+  const extraColon = await api.resolveIcon("test:tea");
+
+  expect(missingIcon).toEqual(undefined);
+  expect(emptySegment).toEqual(undefined);
+  expect(extraColon).toEqual(undefined);
+  expect(initializations).toEqual(0);
 });
 
 it("retries a CDN collection after a transient fetch failure", async () => {
@@ -111,6 +212,19 @@ it("retries a CDN collection after a transient fetch failure", async () => {
   expect(svg?.includes("<svg")).toEqual(true);
 });
 
+it("rejects malformed CDN collection data with a clear error", async () => {
+  const loader = createCDNFetchLoader(async () => ({}) as unknown as IconifyJSON, "https://cdn.example/");
+  let message = "";
+
+  try {
+    await loader("academicons", "tea", {});
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual('Invalid Iconify collection data for "academicons"');
+});
+
 it("uses a custom CDN fetcher from the Node entry", async () => {
   let requestedUrl = "";
   const generator = await createGenerator({
@@ -131,10 +245,31 @@ it("uses a custom CDN fetcher from the Node entry", async () => {
     ],
   });
 
-  const { matched } = await generator.generate("i-future-icons-tea", { preflights: false });
+  const { matched } = await generator.generate("icon:future-icons-tea", { preflights: false });
 
-  expect([...matched]).toEqual(["i-future-icons-tea"]);
+  expect([...matched]).toEqual(["icon:future-icons-tea"]);
   expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+});
+
+it("calls a missing custom collection loader only once in the Node entry", async () => {
+  let calls = 0;
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        collections: {
+          test: async () => {
+            calls++;
+            return undefined;
+          },
+        },
+      }),
+    ],
+  });
+
+  const { matched } = await generator.generate("icon:test-missing", { preflights: false });
+
+  expect([...matched]).toEqual([]);
+  expect(calls).toEqual(1);
 });
 
 it("initializes one icon loader for concurrent icon rules", async () => {
@@ -148,9 +283,9 @@ it("initializes one icon loader for concurrent icon rules", async () => {
     presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
   });
 
-  const { matched } = await generator.generate("i-test-one i-test-two", { preflights: false });
+  const { matched } = await generator.generate("icon:test-one icon:test-two", { preflights: false });
 
-  expect([...matched].sort()).toEqual(["i-test-one", "i-test-two"]);
+  expect([...matched].sort()).toEqual(["icon:test-one", "icon:test-two"]);
   expect(initializations).toEqual(1);
 });
 
@@ -167,13 +302,13 @@ it("retries icon loader initialization after a failure", async () => {
 
   let rejected = false;
   try {
-    await generator.generate("i-test-one", { preflights: false });
+    await generator.generate("icon:test-one", { preflights: false });
   } catch {
     rejected = true;
   }
   expect(rejected).toEqual(true);
 
-  const { matched } = await generator.generate("i-test-two", { preflights: false });
-  expect([...matched]).toEqual(["i-test-two"]);
+  const { matched } = await generator.generate("icon:test-two", { preflights: false });
+  expect([...matched]).toEqual(["icon:test-two"]);
   expect(initializations).toEqual(2);
 });

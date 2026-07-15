@@ -201,7 +201,7 @@ it("throws on an unknown @screen breakpoint", async () => {
 
 it("resolves the icon() function from a preset-icons collection", async () => {
   const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
-  const code = new MagicString(".a{ background-image: icon('i-test-tea'); }");
+  const code = new MagicString(".a{ background-image: icon('test-tea'); }");
 
   await transformDirectives(code, generator as any, {}, "test.css");
   const out = code.toString();
@@ -210,9 +210,36 @@ it("resolves the icon() function from a preset-icons collection", async () => {
   expect(out).not.toContain("icon(");
 });
 
+it("resolves icon() through the preset CDN loader", async () => {
+  let requestedUrl = "";
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        cdn: "invalid:///",
+        iconifyCollectionsNames: ["future-icons"],
+        customFetch: async (url) => {
+          requestedUrl = url;
+          return {
+            prefix: "future-icons",
+            width: 24,
+            height: 24,
+            icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
+          };
+        },
+      }),
+    ],
+  });
+  const code = new MagicString(".a{ background-image: icon('future-icons-tea'); }");
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+
+  expect(code.toString()).toContain("data:image/svg+xml");
+  expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+});
+
 it("applies a color argument to icon()", async () => {
   const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
-  const code = new MagicString(".a{ background-image: icon('i-test-tea', 'red'); }");
+  const code = new MagicString(".a{ background-image: icon('test-tea', 'red'); }");
 
   await transformDirectives(code, generator as any, {}, "test.css");
   const out = code.toString().toLowerCase();
@@ -236,7 +263,7 @@ it("keeps async function replacements inside their rule while nested @apply reso
       }),
     ],
   });
-  const code = new MagicString(`.outer{.nested{@apply p:4@hover;}}.icon{background-image:icon("i-test-tea")}`);
+  const code = new MagicString(`.outer{.nested{@apply p:4@hover;}}.icon{background-image:icon("test-tea")}`);
 
   await transformDirectives(code, generator as any, {}, "test.css");
   const out = code.toString();

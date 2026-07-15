@@ -13,6 +13,7 @@ This folder stores durable project notes explicitly requested by the user or dis
 ## Index
 
 - [Language Contract](language-contract.md): durable syntax and package-boundary rules for TeaCSS.
+- [Icon utility syntax](icon-utility-syntax.md): preset-icons uses one `icon:<collection>-<icon>` grammar with deterministic collection parsing and no prefix aliases.
 - [Generic merger package boundary](merge-package-boundary.md): generic class merging lives only in `@teacss/merge`; standard `cn` remains pre-bound and Core has no merger surface.
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list intentional bare static utilities first, static property/value rules next, and dynamic matchers last.

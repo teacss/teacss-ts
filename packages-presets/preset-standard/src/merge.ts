@@ -1,4 +1,4 @@
-import { createMerger, type Merger } from "@teacss/merge";
+import { createMerger, type Merger, type MergerPlugin } from "@teacss/merge";
 import { conflicts } from "./conflicts";
 import { standardMergePlugin } from "./merge-plugin";
 
@@ -9,12 +9,21 @@ import { standardMergePlugin } from "./merge-plugin";
  *   cn("p:4", props.class);   // props overrides p:4
  *
  * The name `cn` is the public callable (the shadcn convention LLMs reach for);
- * the subpath stays `/merge` (descriptive). Custom presets build their own
- * runtime mergers with `createMerger({ conflicts })` from `@teacss/merge`.
+ * the subpath stays `/merge` (descriptive). Preset-specific plugins can be
+ * composed with `createStandardMerger`; fully custom mergers use
+ * `createMerger()` from `@teacss/merge`.
  */
+export interface StandardMergerOptions {
+  plugins?: MergerPlugin[];
+}
+
+export function createStandardMerger(options: StandardMergerOptions = {}): Merger {
+  return createMerger({ conflicts, plugins: [standardMergePlugin, ...(options.plugins ?? [])] });
+}
+
 let standardMerger: Merger | undefined;
 
 export const cn = ((...inputs: unknown[]) => {
-  const merge = (standardMerger ??= createMerger({ conflicts, plugins: [standardMergePlugin] }));
+  const merge = (standardMerger ??= createStandardMerger());
   return merge(...(inputs as Parameters<Merger>));
 }) as Merger;

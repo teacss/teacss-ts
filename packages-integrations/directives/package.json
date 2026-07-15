@@ -25,7 +25,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@iconify/utils": "catalog:",
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
@@ -33,7 +32,6 @@
     "css-tree": "catalog:"
   },
   "devDependencies": {
-    "@iconify/types": "catalog:",
     "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
     "magic-string": "catalog:"

@@ -37,6 +37,8 @@ Generation rules:
 - Treat multiple `@cond` segments as AND conditions.
 - Treat `{…}` grouping as local expansion only; it does not emit CSS itself.
 - Preserve `()` and `[]` literal-region parsing rules.
+- Use `icon:<collection>-<icon-name>` for preset-icons utilities, such as
+  `icon:carbon-sun`; do not invent `i-*`, custom-prefix, or second-colon forms.
 
 ## Package Boundary Contract
 
@@ -45,11 +47,12 @@ Generation rules:
 | `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
 | `@teacss/merge` | Generic runtime class joining, conflict resolution, extension hooks, and merger types. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
+| `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` or `@teacss/preset-standard/merge` when the standard conflict metadata should be pre-bound.
+Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use `cn` from `@teacss/preset-standard/merge` for standard-only merging, or `createStandardMerger({ plugins })` to compose preset-specific merger metadata without exposing the standard conflict table.
 
 ## Documentation Contract
 

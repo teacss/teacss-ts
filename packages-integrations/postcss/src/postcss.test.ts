@@ -108,11 +108,40 @@ it("resolves icon() functions from preset-icons collections", async () => {
     pluginTeacss({
       configOrPath: { presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })], content: { filesystem: [] } } as any,
     }),
-  ]).process('.x{ background-image: icon("i-test-tea", "red"); }', { from: "input.css" });
+  ]).process('.x{ background-image: icon("test-tea", "red"); }', { from: "input.css" });
 
   expect(result.css).toContain("data:image/svg+xml");
   expect(result.css.toLowerCase()).toContain("red");
   expect(result.css).not.toContain("icon(");
+});
+
+it("resolves icon() functions through the preset CDN loader", async () => {
+  let requestedUrl = "";
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        presets: [
+          presetIcons({
+            cdn: "invalid:///",
+            iconifyCollectionsNames: ["future-icons"],
+            customFetch: async (url) => {
+              requestedUrl = url;
+              return {
+                prefix: "future-icons",
+                width: 24,
+                height: 24,
+                icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
+              };
+            },
+          }),
+        ],
+        content: { filesystem: [] },
+      } as any,
+    }),
+  ]).process('.x{ background-image: icon("future-icons-tea"); }', { from: "input.css" });
+
+  expect(result.css).toContain("data:image/svg+xml");
+  expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
 });
 
 it("drops cached target state when a file no longer contains TeaCSS syntax", async () => {

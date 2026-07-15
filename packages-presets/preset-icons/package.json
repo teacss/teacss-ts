@@ -17,6 +17,7 @@
     },
     "./browser": "./dist/browser.js",
     "./core": "./dist/core.js",
+    "./merge": "./dist/merge.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -33,6 +34,7 @@
     "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",
     "@teacss/core": "workspace:*",
+    "@teacss/merge": "workspace:*",
     "ofetch": "catalog:"
   },
   "engines": {

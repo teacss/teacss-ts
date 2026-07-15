@@ -85,6 +85,10 @@ The bare `filter` and `backdrop-filter` utilities are removed without compatibil
 
 The SVG marker presentation utilities use the standard CSS property spellings: `marker-start:`, `marker-mid:`, and `marker-end:`. The former `svg-marker-start:`, `svg-marker-mid:`, and `svg-marker-end:` spellings are removed without compatibility aliases. The three exact property prefixes take precedence over the dash-separated `marker-` pseudo-element variant form, while the existing `marker:…` pseudo-element variant remains available.
 
+#### Canonical Icon Utility Names
+
+`preset-icons` uses one property-shaped utility: `icon:<collection>-<icon-name>`, such as `icon:carbon-sun`. The value includes its Iconify collection, and the longest known collection prefix fixes the collection/name split before loading. The former `i-<collection>-<icon>`, `i-<collection>:<icon>`, configurable-prefix, and second-colon forms are removed without compatibility aliases. CSS `icon()` helpers receive only the qualified value, such as `icon("carbon-sun")`.
+
 #### Explicit Text Emphasis and Text Stroke Shorthands
 
 The bare `text-emphasis` and `text-stroke` utilities are removed without compatibility aliases because their omitted value boundary made them less predictable than explicit complete shorthand forms. A direct emphasis style such as `text-emphasis:filled` emits `text-emphasis: filled var(--color-emphasis, #D9D9D9)`: its mark shape remains writing-mode aware, while its color is explicit and themeable through the default `emphasis` semantic color role, which points to `--color-gray-500`. Projects that require inherited text color can set `theme.semanticColors.emphasis` to `currentColor`.
