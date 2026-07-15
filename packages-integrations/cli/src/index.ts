@@ -158,7 +158,14 @@ export async function build(_options: CliOptions) {
     return await generate(options);
   }
 
-  const debouncedBuild = createBuildScheduler(() => generate(options), handleError);
+  let rescanBeforeBuild = false;
+  const debouncedBuild = createBuildScheduler(async () => {
+    if (rescanBeforeBuild) {
+      rescanBeforeBuild = false;
+      await parseEntries(options, fileCache);
+    }
+    return generate(options);
+  }, handleError);
 
   await startWatcher().catch(handleError);
 
@@ -171,20 +178,23 @@ export async function build(_options: CliOptions) {
     const { ctx } = options;
     const queuedEvents: Array<[string, string]> = [];
     let canHandleEvents = false;
-    const watcher = await getWatcher(options, (type, file) => {
-      if (!canHandleEvents) {
-        queuedEvents.push([type, file]);
-        return;
-      }
-      void handleWatchEvent(type, file).catch(handleError);
-    });
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     // Retain previously seen config sources so a deleted entry is still
     // recognized when the watcher reports its recreation.
     const configSources = new Set(resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()));
     const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
+    const watcher = await getWatcher(
+      options,
+      (type, file) => {
+        if (!canHandleEvents) {
+          queuedEvents.push([type, file]);
+          return;
+        }
+        void handleWatchEvent(type, file).catch(handleError);
+      },
+      watchedFiles,
+    );
 
-    watcher.add(watchedFiles);
     canHandleEvents = true;
     for (const [type, file] of queuedEvents) {
       void handleWatchEvent(type, file).catch(handleError);
@@ -194,7 +204,11 @@ export async function build(_options: CliOptions) {
 
     async function handleWatchEvent(type: string, file: string) {
       const absolutePath = resolve(options.cwd, file);
-      if (type === "addDir" || type === "unlinkDir") return;
+      if (type === "addDir" || type === "unlinkDir") {
+        rescanBeforeBuild = true;
+        debouncedBuild();
+        return;
+      }
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (configSources.has(absolutePath)) {

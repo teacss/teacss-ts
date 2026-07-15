@@ -78,7 +78,7 @@ export function waitForWatcherReady(target: FSWatcher) {
   return watcherReady.get(target) ?? Promise.resolve();
 }
 
-export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void) {
+export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void, watchFiles?: string[]) {
   // test case entry without options
   if (watcher && !options) return watcher;
 
@@ -86,7 +86,7 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
 
   const { watch } = await import("chokidar");
   const ignored = ["**/{.git,node_modules}/**"];
-  const patterns = resolveExistingWatchRoots(resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() }));
+  const patterns = resolveExistingWatchRoots(watchFiles ?? resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() }));
   // cli may create multiple watchers
   const newWatcher = watch([], {
     ignoreInitial: false,
