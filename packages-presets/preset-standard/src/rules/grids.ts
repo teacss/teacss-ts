@@ -9,7 +9,7 @@ import type { Theme } from "../types";
  * (and `-span` / `-start` / `-end`). (Flex lives in flexbox.ts; box-alignment in alignments.ts.)
  */
 
-// grid-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
+// grid-columns/rows value: keywords + positive-integer repeat() sugar; track-lists via arbitrary `[…]`.
 function gridTemplateValue(v: string): string | number | undefined {
   if (v === "none" || v === "subgrid") return v;
   if (v === "stretch") return "minmax(0, 1fr)";
@@ -59,7 +59,7 @@ export const grids: Rule<Theme>[] = [
       if (val == null) return;
       return { [prefix.includes("col") ? "grid-template-columns" : "grid-template-rows"]: val };
     },
-    { autocomplete: ["(grid-columns|grid-rows):<num>", "(grid-columns|grid-rows):(none|subgrid|stretch)"] },
+    { autocomplete: ["(grid-columns|grid-rows):<integer>", "(grid-columns|grid-rows):(none|subgrid|stretch)"] },
   ],
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
@@ -71,8 +71,8 @@ export const grids: Rule<Theme>[] = [
     },
     { autocomplete: ["(grid-column|grid-row)-span:<integer>", "(grid-column|grid-row)-span:full"] },
   ],
-  [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<num>"] }],
-  [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
+  [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
+  [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<nonzero-integer>", "(grid-column|grid-row):auto"] }],
   [/^item-direction:(.+)$/, globalCssVar("item-direction"), { autocomplete: ["item-direction:(auto|row|column|row-reverse|column-reverse)"] }],
   [/^item-track:(.+)$/, globalCssVar("item-track"), { autocomplete: ["item-track:(auto|row|column|row-reverse|column-reverse)"] }],
   [/^item-wrap:(.+)$/, globalCssVar("item-wrap"), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
@@ -87,5 +87,5 @@ export const grids: Rule<Theme>[] = [
   // ── grid-template-areas ──────────────────────────────────────────────────
   // W3C `none | <string>+`. A single quoted row can use `[quoted:a_a]`; complete
   // multi-row templates can use a CSS variable so the quoted strings stay intact.
-  [/^grid-areas:(.+)$/, ([, s]) => ({ "grid-template-areas": h.bracket.cssvar.none.global(s) }), { autocomplete: ["grid-areas:none", "grid-areas:[quoted:<row>]", "grid-areas:<cssvar>"] }],
+  [/^grid-areas:(.+)$/, ([, s]) => ({ "grid-template-areas": h.bracket.cssvar.none.global(s) }), { autocomplete: ["grid-areas:none", "grid-areas:[quoted:area_area]", "grid-areas:<cssvar>"] }],
 ];

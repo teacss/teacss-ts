@@ -12,6 +12,7 @@ export const shorthands = {
   degree: ["0", "45", "90", "180"],
   "grid-lines": "1_/_3",
   integer: ["1", "2", "3", "4"],
+  "nonzero-integer": ["-4", "-3", "-2", "-1", "1", "2", "3", "4"],
   length: ["1px", "1rem", "10ch"],
   ms: ["100ms", "200ms", "500ms"],
   name: ["Inter", "system-ui"],
