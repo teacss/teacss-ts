@@ -2,8 +2,8 @@
 // of truth. Reads the authored per-category mapping (stories/_vocab/categories.ts),
 // expands every value to a token, runs each through presetStandard, and writes
 // the emitted CSS to category-scoped files under stories/_vocab/tables.generated,
-// the Node/Bun aggregate and browser loader modules, the representative
-// docs/knowledge/vocabulary.md snapshot, and the static typography scanner hint.
+// the Node/Bun aggregate and browser loader modules, metadata, the static
+// typography scanner hint, and the standard all-reset lookup.
 //
 // Run under bun (`bun run gen:vocab`): bun loads the .ts mapping and resolves the
 // @teacss/* workspace packages natively.
@@ -21,7 +21,6 @@ const TABLES_INDEX_OUT = "stories/_vocab/tables.generated.ts";
 const TABLE_LOADERS_OUT = "stories/_vocab/tableLoaders.generated.ts";
 const LEGACY_TABLES_OUT = "stories/_vocab/tables.generated.json";
 const METADATA_OUT = "stories/_vocab/metadata.generated.json";
-const DOC_OUT = "docs/knowledge/vocabulary.md";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
 const ALL_RESET_TOKENS_OUT = "packages-presets/preset-standard/src/all-reset-tokens.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
@@ -144,7 +143,6 @@ const categoryTables = Object.fromEntries(Object.entries(out).map(([category, pa
 const tablesIndexSerialized = renderTablesIndex(Object.keys(out));
 const tableLoadersSerialized = renderTableLoaders(Object.keys(out));
 const metadataSerialized = serializeMetadata(metadata);
-const docSerialized = renderVocabularyMarkdown(out, categories, metadata);
 const typographySourceSerialized = renderTypographyExampleSource(out.typography);
 const allResetTokensSerialized = renderAllResetLookup(allResetLookup);
 
@@ -168,11 +166,6 @@ if (check) {
     console.error(`✖ ${METADATA_OUT} is stale. Run: bun run gen:vocab`);
     process.exit(1);
   }
-  const currentDoc = readFileSync(DOC_OUT, "utf8");
-  if (currentDoc !== docSerialized) {
-    console.error(`✖ ${DOC_OUT} is stale. Run: bun run gen:vocab`);
-    process.exit(1);
-  }
   const currentTypographySource = readFileSync(TYPOGRAPHY_SOURCE_OUT, "utf8");
   if (currentTypographySource !== typographySourceSerialized) {
     console.error(`✖ ${TYPOGRAPHY_SOURCE_OUT} is stale. Run: bun run gen:vocab`);
@@ -190,13 +183,12 @@ if (check) {
   writeFileSync(ALL_RESET_TOKENS_OUT, allResetTokensSerialized);
   rmSync(LEGACY_TABLES_OUT, { force: true });
   writeFileSync(METADATA_OUT, metadataSerialized);
-  writeFileSync(DOC_OUT, docSerialized);
   writeFileSync(TYPOGRAPHY_SOURCE_OUT, typographySourceSerialized);
 }
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${TABLES_DIR}, ${TABLES_INDEX_OUT}, ${TABLE_LOADERS_OUT}, ${METADATA_OUT}, ${DOC_OUT}, ${TYPOGRAPHY_SOURCE_OUT}, ${ALL_RESET_TOKENS_OUT}`);
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${TABLES_DIR}, ${TABLES_INDEX_OUT}, ${TABLE_LOADERS_OUT}, ${METADATA_OUT}, ${TYPOGRAPHY_SOURCE_OUT}, ${ALL_RESET_TOKENS_OUT}`);
 
 function recordAllResetSafety(cls, data = [], publish, retain = false) {
   allResetRecords.push({ cls, publish, retain, safe: isStandardStaticRuleOutput(data, standardStaticRules) && isFullySupersededByAll(cls, data, allResetRuleIndex) });
@@ -342,81 +334,4 @@ function renderTypographyExampleSource(pages) {
 function paletteValue(css) {
   const palette = css.match(/var\(--color-([a-z0-9-]+)-(\d+)\)/);
   return palette == null ? undefined : `${palette[1]}-${palette[2]}`;
-}
-
-function renderVocabularyMarkdown(data, categoryDefinitions, pageMetadata) {
-  const categoryNames = Object.keys(categoryDefinitions);
-  const lines = [
-    "# TeaCSS preset-standard 词汇表",
-    "",
-    "`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。该清单也统一声明页面层级、规则类型和兼容别名。",
-    "",
-    "- 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。",
-    "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated/` 为准。",
-    "- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。",
-    "- `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。",
-    "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `0…100` 整数 `/NN` 透明度语法,由各颜色属性自己的前缀承载;非数字或越界修饰符不生成 CSS。",
-    "- `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。",
-    "",
-    "Group order:",
-    "",
-    ...categoryNames.map((category) => `- [${category}](#${anchor(category)})`),
-    "",
-    "---",
-    "",
-  ];
-
-  for (const category of categoryNames) {
-    lines.push(`## ${category}`, "");
-    const pageNames = uniquePageNames(categoryDefinitions[category]);
-    for (const pageName of pageNames) {
-      const rows = data[category]?.[pageName] ?? [];
-      const meta = pageMetadata[category]?.[pageName];
-      const isDefaultMeta = meta == null || (meta.tier === "stable" && meta.kind === "direct" && meta.aliases.length === 0 && meta.browserGate == null && Object.keys(meta.tokenStatuses ?? {}).length === 0);
-      lines.push(`### ${pageName}${isDefaultMeta ? "" : ` · ${meta.tier} · ${meta.kind}`}`, "");
-      if (meta?.browserGate) lines.push(`> ${meta.browserGate}`, "");
-      for (const [token, status] of Object.entries(meta?.tokenStatuses ?? {})) {
-        lines.push(`> Token-level support: \`${token}\` — ${status.tier}.${status.browserGate == null ? "" : ` ${status.browserGate}`}`, "");
-      }
-      if (!rows.length) {
-        lines.push("_No generated CSS rows._", "");
-        continue;
-      }
-
-      const hasAliases = rows.some((row) => row.role === "alias");
-      lines.push(hasAliases ? "| 名称 | 角色 | 结果 |" : "| 名称 | 结果 |", hasAliases ? "|---|---|---|" : "|---|---|");
-      const previewRows = rows.slice(0, 9);
-      for (const row of previewRows) {
-        lines.push(hasAliases ? `| \`${escapeTableCell(row.class)}\` | ${row.role ?? "canonical"} | \`${escapeTableCell(row.css)}\` |` : `| \`${escapeTableCell(row.class)}\` | \`${escapeTableCell(row.css)}\` |`);
-      }
-      if (rows.length > previewRows.length) {
-        lines.push(hasAliases ? `| … |  | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |` : `| … | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |`);
-      }
-      lines.push("");
-    }
-  }
-
-  return `${lines.join("\n").trimEnd()}\n`;
-}
-
-function uniquePageNames(groups) {
-  const names = [];
-  const seen = new Set();
-  for (const group of groups) {
-    if (seen.has(group.property)) continue;
-    seen.add(group.property);
-    names.push(group.property);
-  }
-  return names;
-}
-
-function escapeTableCell(value) {
-  return String(value).replaceAll("|", "\\|");
-}
-
-function anchor(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9 -]/g, "")
-    .replace(/\s+/g, "-");
 }

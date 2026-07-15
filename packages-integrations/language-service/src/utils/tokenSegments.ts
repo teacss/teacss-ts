@@ -11,7 +11,7 @@ import { parseClassToken } from "@teacss/core";
  * which conditions are breakpoints, etc.
  *
  * See `docs/proposals/v07-language-server.md` and
- * `docs/knowledge/language-architecture.md` (Token Shape).
+ * `docs/proposals/v00-teacss.md` (Minimal Language Surface).
  */
 
 /**

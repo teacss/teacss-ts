@@ -58,7 +58,7 @@ Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merg
 
 - Read `AGENTS.md` before modifying the repository.
 - Read `docs/proposals/v00-teacss.md` for implemented core syntax and design intent.
-- Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
+- Read the relevant rule and test files plus `stories/_vocab/categories.ts` before changing `@teacss/preset-standard` rules.
 - Read `docs/proposals/index.md` and `docs/proposals/v00-teacss.md` before changing language direction or locked behavior.
 - Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
 - When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.

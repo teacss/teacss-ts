@@ -92,7 +92,7 @@ Out of scope：
 
 该方向接受两个受控的 aggregate recipe 例外，但让 scope 体现在 token 中：`reset:document` 是文档 baseline，`reset:h5` 是当前目标的 heading profile。看到 `<h5>` 时选择 `reset:h5`，比记忆一组 margin / font utilities 或再选择一个抽象 family 名更容易预测；看到 `<html>` 上的 `reset:document`，也能直接判断它影响整份文档。
 
-同时，封闭白名单避免 `reset:` 退化成无法推断输出的 recipe 容器。每个值必须拥有稳定、完整、公开的声明 footprint，并接入 merge metadata；这延续了 [TeaCSS v0 的 predictability-first 与 shorthand boundary](v00-teacss.md#vocabulary-shorthand-boundary)。实现仍属于 `preset-standard` 词汇，不改变 [Core / preset 的语言架构边界](../knowledge/language-architecture.md#核心思想)。
+同时，封闭白名单避免 `reset:` 退化成无法推断输出的 recipe 容器。每个值必须拥有稳定、完整、公开的声明 footprint，并接入 merge metadata；这延续了 [TeaCSS v0 的 predictability-first 与 shorthand boundary](v00-teacss.md#vocabulary-shorthand-boundary)。实现仍属于 `preset-standard` 词汇，不改变 [Core / preset 的语言架构边界](v00-teacss.md#architecture-boundary)。
 
 相较之下：
 

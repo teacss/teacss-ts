@@ -11,14 +11,7 @@ bg-color:red-500@hover
 {p:4;text-color:white;bg-color:red-500}@hover
 ```
 
-This document keeps only the v0 core language, design principles, boundaries, and current status. Details live in the knowledge base:
-
-| Document | Contents |
-| --- | --- |
-| [`current-implementation.md`](../knowledge/current-implementation.md) | Package entry points, CSS entry configuration, theme, reuse layer, Storybook, editor tooling, and verification. |
-| [`language-architecture.md`](../knowledge/language-architecture.md) | The architecture boundary between core, preset, and tooling. |
-| [`vocabulary.md`](../knowledge/vocabulary.md) | The complete `presetStandard` utility vocabulary. |
-| [`storybook-gallery.md`](../guides/storybook-gallery.md) | Authoring rules for standard Storybook property pages. |
+This document keeps only the v0 core language, design principles, boundaries, and current status. Standard Storybook authoring guidance lives in [`storybook-gallery.md`](../guides/storybook-gallery.md).
 
 TeaCSS is still pre-1.0. This document records the current v0 direction; it is not a permanently frozen stable API.
 
@@ -233,8 +226,6 @@ v0 is implemented and documented across:
 - Reuse layer: `@apply`, shortcuts, the standard pre-bound `cn`, and standalone generic merging through `@teacss/merge`.
 - Editor intelligence: semantic tokens, hover, completion, document colors, and diagnostics.
 - Verification gate: `bun run verify` covers lint, typecheck, build, packaging, examples, and the full root test suite, including standard-preset rules.
-
-See [`current-implementation.md`](../knowledge/current-implementation.md) for the concrete implementation surface.
 
 ## Not Frozen Yet
 
