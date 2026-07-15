@@ -2321,6 +2321,13 @@ describe("applyTransformers", () => {
     expect(res?.code).toEqual(`${original}!`);
   });
 
+  it("keeps repeated unfinished skip regions responsive", async () => {
+    const original = "// @teacss-skip-start\n".repeat(10_000);
+    const ctx = ctxWith([{ transform() {} }]);
+
+    expect(await applyTransformers(ctx, original, "a.ts")).toEqual(undefined);
+  }, 1_000);
+
   it("reconciles overlapping same-id calls within one explicit phase", async () => {
     let markOldStarted = () => {};
     let releaseOld = () => {};

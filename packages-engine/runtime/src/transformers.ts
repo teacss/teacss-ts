@@ -1,7 +1,7 @@
 import type { EncodedSourceMap } from "@jridgewell/remapping";
 import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformer, SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
-import { IGNORE_COMMENT, restoreSkipCode, SKIP_COMMENT_RE, transformSkipCode } from "@teacss/core";
+import { IGNORE_COMMENT, restoreSkipCode, SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT, transformSkipCode } from "@teacss/core";
 import MagicString from "magic-string";
 import {
   beginModulePhaseRequest,
@@ -36,6 +36,11 @@ function unchangedTransformResult(code: string, id: string) {
     code,
     map: new MagicString(code).generateMap({ hires: true, includeContent: true, source: id }) as EncodedSourceMap,
   };
+}
+
+function maskSkippedCode(code: string, skipMap: Map<string, string>) {
+  if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
+  return transformSkipCode(code, skipMap, SKIP_COMMENT_RE, "@teacss-skip-placeholder-");
 }
 
 async function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext, lifecycleContext: TeacssPluginContext) {
@@ -73,7 +78,7 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
 
   const skipMap = new Map<string, string>();
   let code = original;
-  let s = new MagicString(transformSkipCode(code, skipMap, SKIP_COMMENT_RE, "@teacss-skip-placeholder-"));
+  let s = new MagicString(maskSkippedCode(code, skipMap));
   const maps: EncodedSourceMap[] = [];
 
   for (const t of transformers) {
@@ -87,7 +92,7 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
       code = restoreSkipCode(s.toString(), skipMap);
       maps.push(s.generateMap({ hires: true, source: id }) as EncodedSourceMap);
       skipMap.clear();
-      s = new MagicString(transformSkipCode(code, skipMap, SKIP_COMMENT_RE, "@teacss-skip-placeholder-"));
+      s = new MagicString(maskSkippedCode(code, skipMap));
     }
   }
 
