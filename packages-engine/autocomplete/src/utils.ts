@@ -6,53 +6,19 @@ export function searchUsageBoundary(line: string, index: number, attributify = t
   while (start && regex.test(line.charAt(start - 1))) --start;
   while (end < line.length && regex.test(line.charAt(end))) ++end;
 
-  if (attributify) {
-    return {
-      content: line.slice(start, end),
-      start,
-      end,
-    };
-  }
+  const result = {
+    content: line.slice(start, end),
+    start,
+    end,
+  };
 
-  let temp = start - 1;
-  // match class="" or className="" or @apply
-  const matchClassText = "class";
-  const matchClassNameText = "className";
-  const applyText = "@apply";
-  while (temp > matchClassText.length && !/[="'{}><@;]/.test(line[temp--])) {
-    // Continue to match attrName forward
-  }
-  if (line[temp + 1] === "@") {
-    const data = line.slice(temp + 1, temp + applyText.length + 1);
-    if (data === applyText) {
-      return {
-        content: line.slice(start, end),
-        start,
-        end,
-      };
-    }
-  }
-  if (line[temp] !== "=") return;
-  if (temp > matchClassNameText.length) {
-    const data = line.slice(temp - matchClassNameText.length, temp);
-    if (data === matchClassNameText) {
-      return {
-        content: line.slice(start, end),
-        start,
-        end,
-      };
-    }
-  }
-  if (temp > matchClassText.length) {
-    const data = line.slice(temp - matchClassText.length, temp);
-    if (data === matchClassText) {
-      return {
-        content: line.slice(start, end),
-        start,
-        end,
-      };
-    }
-  }
+  if (attributify) return result;
+
+  const attrKey = searchAttrKey(line, index);
+  if (attrKey?.endsWith("class") || attrKey?.endsWith("className")) return result;
+
+  const codeBeforeToken = line.slice(0, start).trimEnd();
+  if (/(?:^|[\s;{])@apply$/.test(codeBeforeToken)) return result;
 }
 
 export function searchAttrKey(content: string, cursor: number) {

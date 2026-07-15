@@ -16,6 +16,18 @@ describe("searchUsageBoundary", () => {
     // No attributify
     expect(searchUsageBoundary("<div p-1 p-2>", 10, false)?.content).toBe(undefined);
   });
+
+  it("recognizes a class attribute with whitespace around the equals sign", () => {
+    const content = '<div class = "p:4';
+
+    expect(searchUsageBoundary(content, content.length, false)?.content).toEqual("p:4");
+  });
+
+  it("recognizes @apply after a short CSS selector", () => {
+    const content = ".a { @apply p:4";
+
+    expect(searchUsageBoundary(content, content.length, false)?.content).toEqual("p:4");
+  });
 });
 
 describe("searchAttrKey", () => {
