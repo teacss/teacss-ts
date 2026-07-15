@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type PreflightContext } from "@teacss/core";
 import { transformDirectives } from "@teacss/directives";
 import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
@@ -58,6 +58,42 @@ it("processes directives when PostCSS does not provide a source file", async () 
 
   expect(result.css).toContain("padding");
   expect(result.css).not.toContain("@teacss");
+});
+
+it("runs preflights once with inline tokens in source order", async () => {
+  let preflightCalls = 0;
+  let generatedBodies: string[] = [];
+  const orderedPreset = {
+    name: "ordered-inline-test",
+    preflights: [
+      {
+        getCSS: ({ generated }: PreflightContext) => {
+          preflightCalls++;
+          generatedBodies = generated?.map((item) => item[2]) ?? [];
+          return "";
+        },
+      },
+    ],
+    rules: [
+      [
+        /^slow$/,
+        async () => {
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          return { color: "red" };
+        },
+      ],
+      [/^fast$/, () => ({ color: "blue" })],
+    ],
+  };
+
+  await postcss([
+    pluginTeacss({
+      configOrPath: { presets: [orderedPreset], content: { inline: ["slow", "fast"], filesystem: [] } } as any,
+    }),
+  ]).process("@teacss;", { from: "input.css" });
+
+  expect(preflightCalls).toEqual(1);
+  expect(generatedBodies).toEqual(["color:red;", "color:blue;"]);
 });
 
 it("expands @apply inside a rule", async () => {

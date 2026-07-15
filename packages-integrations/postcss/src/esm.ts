@@ -231,18 +231,18 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     await parseScreen(root, generator, directiveMap.screen);
 
     const classes = new Set<string>();
-    let promises: Promise<void>[] = [];
-    promises.push(
-      ...plainContent.map(async (c, idx) => {
+    const inlineMatches = await Promise.all(
+      plainContent.map(async (c, idx) => {
         if (typeof c === "function") c = await c();
         if (typeof c === "string") c = { code: c };
-        const { matched } = await generator.generate(c.code, { id: c.id ?? `__plain_content_${idx}__` });
-
-        for (const candidate of matched) classes.add(candidate);
+        return (await generator.generate(c.code, { id: c.id ?? `__plain_content_${idx}__`, preflights: false, safelist: false })).matched;
       }),
     );
-    await Promise.all(promises);
-    promises = [];
+    for (const matched of inlineMatches) {
+      for (const candidate of matched) classes.add(candidate);
+    }
+
+    let promises: Promise<void>[] = [];
 
     const BATCH_SIZE = 500;
 
@@ -262,6 +262,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
           const { matched } = await generator.generate(source.content, {
             id: file,
+            preflights: false,
+            safelist: false,
           });
 
           fileClassMap.set(file, matched);
@@ -272,7 +274,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       promises = [];
     }
 
-    for (const set of fileClassMap.values()) {
+    for (const file of [...fileClassMap.keys()].sort()) {
+      const set = fileClassMap.get(file)!;
       for (const candidate of set) classes.add(candidate);
     }
     const c = await generator.generate(classes);
