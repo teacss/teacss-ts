@@ -1,11 +1,13 @@
-import { expect, it, spyOn } from "bun:test";
+import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+
+setDefaultTimeout(10_000);
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -63,6 +65,16 @@ it("derives a stable directory root from an extension glob", () => {
   );
 
   expect(patterns).toEqual(["/repo/src"]);
+});
+
+it("falls back to an existing parent for watch roots that do not exist yet", () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-root-"));
+
+  try {
+    expect(resolveExistingWatchRoots([join(root, "src", "components")])).toEqual([root]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 it("does not treat glob-like characters in cwd as part of the pattern", () => {

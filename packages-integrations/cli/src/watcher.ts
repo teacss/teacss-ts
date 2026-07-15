@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import process from "node:process";
 import type { FSWatcher } from "chokidar";
 import { dirname, normalize, resolve } from "pathe";
@@ -41,6 +42,20 @@ export function resolveWatchFiles(options: Pick<ResolvedCliOptions, "cwd" | "ent
   return files;
 }
 
+export function resolveExistingWatchRoots(roots: string[]) {
+  const existing = new Set<string>();
+  for (const root of roots) {
+    let watched = normalize(root);
+    while (!existsSync(watched)) {
+      const parent = dirname(watched);
+      if (parent === watched) break;
+      watched = parent;
+    }
+    existing.add(watched);
+  }
+  return [...existing];
+}
+
 export function resolveConfigWatchFiles(cwd: string, configPath: string | undefined, activeSources: string[]) {
   const sources = activeSources.map(normalize);
   const target = normalize(resolve(cwd, configPath || "."));
@@ -71,7 +86,7 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
 
   const { watch } = await import("chokidar");
   const ignored = ["**/{.git,node_modules}/**"];
-  const patterns = resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() });
+  const patterns = resolveExistingWatchRoots(resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() }));
   // cli may create multiple watchers
   const newWatcher = watch([], {
     ignoreInitial: false,
