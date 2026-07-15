@@ -191,6 +191,23 @@ it("uses native file events by default", async () => {
   }
 });
 
+it("keeps repeated unfinished skip regions responsive in production builds", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-skip-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, "// @teacss-skip-start\n".repeat(10_000));
+
+  try {
+    const start = performance.now();
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, preset: "standard", preflights: false });
+
+    expect(performance.now() - start < 1_000).toEqual(true);
+    expect(existsSync(output)).toEqual(true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}, 1_000);
+
 it("keeps watching when a glob initially matches no files", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-empty-"));
   const sourceDir = join(root, "src");

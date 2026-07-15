@@ -1,7 +1,7 @@
 import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
-import { hash, SKIP_COMMENT_RE, toArray } from "@teacss/core";
+import { hash, SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
@@ -13,6 +13,11 @@ import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
 import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+
+function stripSkippedCode(code: string) {
+  if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
+  return code.replace(SKIP_COMMENT_RE, "");
+}
 
 async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
   if (ctx.getConfigFileList().length || !preset) return;
@@ -278,7 +283,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   let matchedLen = 0;
 
   for (const file of transformedFiles) {
-    const input = (file.transformedCode || file.code).replace(SKIP_COMMENT_RE, "");
+    const input = stripSkippedCode(file.transformedCode || file.code);
     if (!input) continue;
 
     if (file.id.endsWith(".css")) {
