@@ -59,6 +59,14 @@
     {
       "class": "justify-content:unset",
       "css": "justify-content:unset;"
+    },
+    {
+      "class": "justify-content:[safe_start]",
+      "css": "justify-content:safe start;"
+    },
+    {
+      "class": "justify-content:$alignment",
+      "css": "justify-content:var(--alignment);"
     }
   ],
   "justify-items": [
@@ -109,6 +117,14 @@
     {
       "class": "justify-items:unset",
       "css": "justify-items:unset;"
+    },
+    {
+      "class": "justify-items:[legacy_center]",
+      "css": "justify-items:legacy center;"
+    },
+    {
+      "class": "justify-items:$alignment",
+      "css": "justify-items:var(--alignment);"
     }
   ],
   "justify-self": [
@@ -159,6 +175,14 @@
     {
       "class": "justify-self:unset",
       "css": "justify-self:unset;"
+    },
+    {
+      "class": "justify-self:[self-start]",
+      "css": "justify-self:self-start;"
+    },
+    {
+      "class": "justify-self:$alignment",
+      "css": "justify-self:var(--alignment);"
     }
   ],
   "align-content": [
@@ -217,6 +241,14 @@
     {
       "class": "align-content:unset",
       "css": "align-content:unset;"
+    },
+    {
+      "class": "align-content:[safe_center]",
+      "css": "align-content:safe center;"
+    },
+    {
+      "class": "align-content:$alignment",
+      "css": "align-content:var(--alignment);"
     }
   ],
   "align-items": [
@@ -271,6 +303,14 @@
     {
       "class": "align-items:unset",
       "css": "align-items:unset;"
+    },
+    {
+      "class": "align-items:[unsafe_end]",
+      "css": "align-items:unsafe end;"
+    },
+    {
+      "class": "align-items:$alignment",
+      "css": "align-items:var(--alignment);"
     }
   ],
   "align-self": [
@@ -329,6 +369,14 @@
     {
       "class": "align-self:unset",
       "css": "align-self:unset;"
+    },
+    {
+      "class": "align-self:[self-start]",
+      "css": "align-self:self-start;"
+    },
+    {
+      "class": "align-self:$alignment",
+      "css": "align-self:var(--alignment);"
     }
   ],
   "place-content": [
@@ -387,6 +435,14 @@
     {
       "class": "place-content:unset",
       "css": "place-content:unset;"
+    },
+    {
+      "class": "place-content:[center_space-between]",
+      "css": "place-content:center space-between;"
+    },
+    {
+      "class": "place-content:$alignment",
+      "css": "place-content:var(--alignment);"
     }
   ],
   "place-items": [
@@ -437,6 +493,14 @@
     {
       "class": "place-items:unset",
       "css": "place-items:unset;"
+    },
+    {
+      "class": "place-items:[normal_stretch]",
+      "css": "place-items:normal stretch;"
+    },
+    {
+      "class": "place-items:$alignment",
+      "css": "place-items:var(--alignment);"
     }
   ],
   "place-self": [
@@ -487,6 +551,14 @@
     {
       "class": "place-self:unset",
       "css": "place-self:unset;"
+    },
+    {
+      "class": "place-self:[auto_center]",
+      "css": "place-self:auto center;"
+    },
+    {
+      "class": "place-self:$alignment",
+      "css": "place-self:var(--alignment);"
     }
   ]
 }

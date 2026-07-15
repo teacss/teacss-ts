@@ -1,5 +1,5 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
-import { containerKeywords } from "./constants";
+import { alignContentValues, alignItemsValues, alignSelfValues, containerKeywords, justifyContentValues, justifyItemsValues, justifySelfValues, placeContentValues, placeItemsValues, placeSelfValues } from "./constants";
 import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
@@ -108,6 +108,17 @@ const spatialNavigationActionValues = new Set(["auto", "focus", "scroll"]);
 const spatialNavigationFunctionValues = new Set(["normal", "grid"]);
 const zIndexKeywords = new Set(["auto"]);
 const orderKeywords = new Set(["first", "last"]);
+const alignmentValuesByPrefix = new Map<string, ReadonlySet<string>>([
+  ["justify-content", new Set(justifyContentValues)],
+  ["justify-items", new Set(justifyItemsValues)],
+  ["justify-self", new Set(justifySelfValues)],
+  ["align-content", new Set(alignContentValues)],
+  ["align-items", new Set(alignItemsValues)],
+  ["align-self", new Set(alignSelfValues)],
+  ["place-content", new Set(placeContentValues)],
+  ["place-items", new Set(placeItemsValues)],
+  ["place-self", new Set(placeSelfValues)],
+]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -1194,6 +1205,8 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (value == null) return false;
   if (isClearlyMalformedIndirectValue(value) && !hasValidArbitraryColorOpacity(token)) return true;
 
+  const alignmentValues = alignmentValuesByPrefix.get(token.prefix);
+  if (alignmentValues) return isClearlyInvalidEnumValue(value, alignmentValues);
   if (token.prefix === "position") return !positionValues.has(value);
   if (token.prefix === "flex") return isClearlyInvalidFlexShorthand(value);
   if (token.prefix === "z-index") return isClearlyInvalidIntegerValue(value, zIndexKeywords);

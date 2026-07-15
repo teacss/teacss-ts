@@ -1170,14 +1170,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "justify-content": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1188,14 +1188,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "justify-items": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1206,14 +1206,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "justify-self": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1224,14 +1224,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "align-content": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1242,14 +1242,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "align-items": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1260,14 +1260,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "align-self": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1278,14 +1278,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "place-content": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1296,14 +1296,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "place-items": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -1314,14 +1314,14 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "place-self": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }

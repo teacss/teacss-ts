@@ -187,15 +187,15 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   alignments: [
-    { property: "justify-content", prefixes: ["justify-content"], values: c.justifyContentValues },
-    { property: "justify-items", prefixes: ["justify-items"], values: c.justifyItemsValues },
-    { property: "justify-self", prefixes: ["justify-self"], values: c.justifySelfValues },
-    { property: "align-content", prefixes: ["align-content"], values: c.alignContentValues },
-    { property: "align-items", prefixes: ["align-items"], values: c.alignItemsValues },
-    { property: "align-self", prefixes: ["align-self"], values: c.alignSelfValues },
-    { property: "place-content", prefixes: ["place-content"], values: c.placeContentValues },
-    { property: "place-items", prefixes: ["place-items"], values: c.placeItemsValues },
-    { property: "place-self", prefixes: ["place-self"], values: c.placeSelfValues },
+    { property: "justify-content", prefixes: ["justify-content"], values: [...c.justifyContentValues, "[safe_start]", "$alignment"] },
+    { property: "justify-items", prefixes: ["justify-items"], values: [...c.justifyItemsValues, "[legacy_center]", "$alignment"] },
+    { property: "justify-self", prefixes: ["justify-self"], values: [...c.justifySelfValues, "[self-start]", "$alignment"] },
+    { property: "align-content", prefixes: ["align-content"], values: [...c.alignContentValues, "[safe_center]", "$alignment"] },
+    { property: "align-items", prefixes: ["align-items"], values: [...c.alignItemsValues, "[unsafe_end]", "$alignment"] },
+    { property: "align-self", prefixes: ["align-self"], values: [...c.alignSelfValues, "[self-start]", "$alignment"] },
+    { property: "place-content", prefixes: ["place-content"], values: [...c.placeContentValues, "[center_space-between]", "$alignment"] },
+    { property: "place-items", prefixes: ["place-items"], values: [...c.placeItemsValues, "[normal_stretch]", "$alignment"] },
+    { property: "place-self", prefixes: ["place-self"], values: [...c.placeSelfValues, "[auto_center]", "$alignment"] },
   ],
 
   gutters: [

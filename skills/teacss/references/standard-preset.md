@@ -59,7 +59,7 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `a-size:full`, `min-c-size:auto` |
 | layouts | `d:flex`, `d:none`, `box-sizing:border-box`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `flex-basis:1/2`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
-| alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
+| alignments | `justify-content:center`, `align-items:$alignment`, `place-content:[center_space-between]`, `place-self:end` |
 | fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis:filled`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |

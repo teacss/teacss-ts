@@ -817,7 +817,7 @@ Group order:
 | `justify-content:space-between` | `justify-content:space-between;` |
 | `justify-content:space-around` | `justify-content:space-around;` |
 | `justify-content:space-evenly` | `justify-content:space-evenly;` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### justify-items
 
@@ -832,7 +832,7 @@ Group order:
 | `justify-items:stretch` | `justify-items:stretch;` |
 | `justify-items:inherit` | `justify-items:inherit;` |
 | `justify-items:initial` | `justify-items:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### justify-self
 
@@ -847,7 +847,7 @@ Group order:
 | `justify-self:stretch` | `justify-self:stretch;` |
 | `justify-self:inherit` | `justify-self:inherit;` |
 | `justify-self:initial` | `justify-self:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### align-content
 
@@ -862,7 +862,7 @@ Group order:
 | `align-content:space-evenly` | `align-content:space-evenly;` |
 | `align-content:baseline` | `align-content:baseline;` |
 | `align-content:stretch` | `align-content:stretch;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### align-items
 
@@ -877,7 +877,7 @@ Group order:
 | `align-items:last` | `align-items:last baseline;` |
 | `align-items:stretch` | `align-items:stretch;` |
 | `align-items:inherit` | `align-items:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### align-self
 
@@ -892,7 +892,7 @@ Group order:
 | `align-self:baseline` | `align-self:baseline;` |
 | `align-self:last` | `align-self:last baseline;` |
 | `align-self:stretch` | `align-self:stretch;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### place-content
 
@@ -907,7 +907,7 @@ Group order:
 | `place-content:space-around` | `place-content:space-around;` |
 | `place-content:space-evenly` | `place-content:space-evenly;` |
 | `place-content:stretch` | `place-content:stretch;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### place-items
 
@@ -922,7 +922,7 @@ Group order:
 | `place-items:stretch` | `place-items:stretch;` |
 | `place-items:inherit` | `place-items:inherit;` |
 | `place-items:initial` | `place-items:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### place-self
 
@@ -937,7 +937,7 @@ Group order:
 | `place-self:stretch` | `place-self:stretch;` |
 | `place-self:inherit` | `place-self:inherit;` |
 | `place-self:initial` | `place-self:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ## gutters
 

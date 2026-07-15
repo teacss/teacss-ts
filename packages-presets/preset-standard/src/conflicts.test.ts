@@ -577,6 +577,29 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("flex-basis:auto", "flex-basis:[-2px]")).toEqual("flex-basis:auto flex-basis:[-2px]");
   });
 
+  it("does not let unsupported direct alignment values erase valid values", () => {
+    expect(cn("justify-content:center", "justify-content:between")).toEqual("justify-content:center justify-content:between");
+    expect(cn("justify-items:center", "justify-items:foo")).toEqual("justify-items:center justify-items:foo");
+    expect(cn("justify-self:center", "justify-self:self-start")).toEqual("justify-self:center justify-self:self-start");
+    expect(cn("align-content:center", "align-content:around")).toEqual("align-content:center align-content:around");
+    expect(cn("align-items:center", "align-items:foo")).toEqual("align-items:center align-items:foo");
+    expect(cn("align-self:center", "align-self:last-baseline")).toEqual("align-self:center align-self:last-baseline");
+    expect(cn("align-content:center", "justify-content:center", "place-content:baseline")).toEqual("align-content:center justify-content:center place-content:baseline");
+    expect(cn("align-items:center", "justify-items:center", "place-items:normal")).toEqual("align-items:center justify-items:center place-items:normal");
+    expect(cn("align-self:center", "justify-self:center", "place-self:baseline")).toEqual("align-self:center justify-self:center place-self:baseline");
+  });
+
+  it("still merges valid alignment static and escape values with their CSS footprints", () => {
+    expect(cn("align-items:center", "align-items:last")).toEqual("align-items:last");
+    expect(cn("align-items:center", "align-items:[unsafe_end]")).toEqual("align-items:[unsafe_end]");
+    expect(cn("justify-items:center", "justify-items:$alignment")).toEqual("justify-items:$alignment");
+    expect(cn("justify-self:center", "justify-self:inherit")).toEqual("justify-self:inherit");
+    expect(cn("align-content:start", "justify-content:end", "place-content:[center_space-between]")).toEqual("place-content:[center_space-between]");
+    expect(cn("place-content:[center_space-between]", "align-content:start")).toEqual("place-content:[center_space-between] align-content:start");
+    expect(cn("align-items:start", "justify-items:end", "place-items:$alignment")).toEqual("place-items:$alignment");
+    expect(cn("align-self:start", "justify-self:end", "place-self:unset")).toEqual("place-self:unset");
+  });
+
   it("still merges valid layout and flex numeric escape values", () => {
     expect(cn("z-index:1", "z-index:[2]")).toEqual("z-index:[2]");
     expect(cn("z-index:1", "z-index:$layer")).toEqual("z-index:$layer");

@@ -17,6 +17,7 @@ describe("justify-content (justify-content)", () => {
   assertRule("justify-content:space-around", ".justify-content\\:space-around{justify-content:space-around;}");
   assertRule("justify-content:space-evenly", ".justify-content\\:space-evenly{justify-content:space-evenly;}");
   assertRule("justify-content:stretch", ".justify-content\\:stretch{justify-content:stretch;}");
+  assertRule("justify-content:[safe_start]", ".justify-content\\:\\[safe_start\\]{justify-content:safe start;}");
   assertRule("justify-content:baseline", "");
   assertRule("justify-content:inherit", ".justify-content\\:inherit{justify-content:inherit;}");
   assertRule("justify-content:initial", ".justify-content\\:initial{justify-content:initial;}");
@@ -40,6 +41,7 @@ describe("justify-items (justify-items)", () => {
   assertRule("justify-items:safe-end", ".justify-items\\:safe-end{justify-items:safe end;}");
   assertRule("justify-items:normal", ".justify-items\\:normal{justify-items:normal;}");
   assertRule("justify-items:stretch", ".justify-items\\:stretch{justify-items:stretch;}");
+  assertRule("justify-items:$alignment", ".justify-items\\:\\$alignment{justify-items:var(--alignment);}");
   assertRule("justify-items:inherit", ".justify-items\\:inherit{justify-items:inherit;}");
   assertRule("justify-items:initial", ".justify-items\\:initial{justify-items:initial;}");
   assertRule("justify-items:revert", ".justify-items\\:revert{justify-items:revert;}");
@@ -62,6 +64,7 @@ describe("justify-self (justify-self)", () => {
   assertRule("justify-self:end", ".justify-self\\:end{justify-self:end;}");
   assertRule("justify-self:safe-end", ".justify-self\\:safe-end{justify-self:safe end;}");
   assertRule("justify-self:stretch", ".justify-self\\:stretch{justify-self:stretch;}");
+  assertRule("justify-self:[self-start]", ".justify-self\\:\\[self-start\\]{justify-self:self-start;}");
   assertRule("justify-self:inherit", ".justify-self\\:inherit{justify-self:inherit;}");
   assertRule("justify-self:initial", ".justify-self\\:initial{justify-self:initial;}");
   assertRule("justify-self:revert", ".justify-self\\:revert{justify-self:revert;}");
@@ -89,6 +92,7 @@ describe("align-content (align-content)", () => {
   assertRule("align-content:space-evenly", ".align-content\\:space-evenly{align-content:space-evenly;}");
   assertRule("align-content:baseline", ".align-content\\:baseline{align-content:baseline;}");
   assertRule("align-content:stretch", ".align-content\\:stretch{align-content:stretch;}");
+  assertRule("align-content:$alignment", ".align-content\\:\\$alignment{align-content:var(--alignment);}");
   assertRule("align-content:inherit", ".align-content\\:inherit{align-content:inherit;}");
   assertRule("align-content:initial", ".align-content\\:initial{align-content:initial;}");
   assertRule("align-content:revert", ".align-content\\:revert{align-content:revert;}");
@@ -112,6 +116,7 @@ describe("align-items (align-items)", () => {
   assertRule("align-items:baseline", ".align-items\\:baseline{align-items:baseline;}");
   assertRule("align-items:last", ".align-items\\:last{align-items:last baseline;}");
   assertRule("align-items:stretch", ".align-items\\:stretch{align-items:stretch;}");
+  assertRule("align-items:[unsafe_end]", ".align-items\\:\\[unsafe_end\\]{align-items:unsafe end;}");
   assertRule("align-items:inherit", ".align-items\\:inherit{align-items:inherit;}");
   assertRule("align-items:initial", ".align-items\\:initial{align-items:initial;}");
   assertRule("align-items:revert", ".align-items\\:revert{align-items:revert;}");
@@ -138,6 +143,7 @@ describe("align-self (align-self)", () => {
   assertRule("align-self:baseline", ".align-self\\:baseline{align-self:baseline;}");
   assertRule("align-self:last", ".align-self\\:last{align-self:last baseline;}");
   assertRule("align-self:stretch", ".align-self\\:stretch{align-self:stretch;}");
+  assertRule("align-self:$alignment", ".align-self\\:\\$alignment{align-self:var(--alignment);}");
   assertRule("align-self:inherit", ".align-self\\:inherit{align-self:inherit;}");
   assertRule("align-self:initial", ".align-self\\:initial{align-self:initial;}");
   assertRule("align-self:revert", ".align-self\\:revert{align-self:revert;}");
@@ -167,6 +173,7 @@ describe("place-content (place-content)", () => {
   assertRule("place-content:space-around", ".place-content\\:space-around{place-content:space-around;}");
   assertRule("place-content:space-evenly", ".place-content\\:space-evenly{place-content:space-evenly;}");
   assertRule("place-content:stretch", ".place-content\\:stretch{place-content:stretch;}");
+  assertRule("place-content:[center_space-between]", ".place-content\\:\\[center_space-between\\]{place-content:center space-between;}");
   assertRule("place-content:baseline", "");
   assertRule("place-content:inherit", ".place-content\\:inherit{place-content:inherit;}");
   assertRule("place-content:initial", ".place-content\\:initial{place-content:initial;}");
@@ -194,6 +201,7 @@ describe("place-items (place-items)", () => {
   assertRule("place-items:safe-end", ".place-items\\:safe-end{place-items:safe end;}");
   assertRule("place-items:baseline", ".place-items\\:baseline{place-items:baseline;}");
   assertRule("place-items:stretch", ".place-items\\:stretch{place-items:stretch;}");
+  assertRule("place-items:$alignment", ".place-items\\:\\$alignment{place-items:var(--alignment);}");
   assertRule("place-items:inherit", ".place-items\\:inherit{place-items:inherit;}");
   assertRule("place-items:initial", ".place-items\\:initial{place-items:initial;}");
   assertRule("place-items:revert", ".place-items\\:revert{place-items:revert;}");
@@ -220,6 +228,7 @@ describe("place-self (place-self)", () => {
   assertRule("place-self:end", ".place-self\\:end{place-self:end;}");
   assertRule("place-self:safe-end", ".place-self\\:safe-end{place-self:safe end;}");
   assertRule("place-self:stretch", ".place-self\\:stretch{place-self:stretch;}");
+  assertRule("place-self:[auto_center]", ".place-self\\:\\[auto_center\\]{place-self:auto center;}");
   assertRule("place-self:inherit", ".place-self\\:inherit{place-self:inherit;}");
   assertRule("place-self:initial", ".place-self\\:initial{place-self:initial;}");
   assertRule("place-self:revert", ".place-self\\:revert{place-self:revert;}");
