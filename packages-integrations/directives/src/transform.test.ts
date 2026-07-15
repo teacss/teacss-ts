@@ -137,6 +137,17 @@ it("rewrites @screen into a min-width media query from the theme breakpoints", a
   expect(out).not.toContain("@screen");
 });
 
+it("rewrites @screen inside nested CSS without requiring an unrelated @apply", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".outer{.nested{@screen md { color: red; }}}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("@media (min-width: 1024px)");
+  expect(out).not.toContain("@screen");
+});
+
 it("rewrites @screen lt-<bp> into a max-width query", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".a{ @screen lt-md { color: red; } }");
@@ -211,6 +222,29 @@ it("applies a color argument to icon()", async () => {
   expect(out).not.toContain("currentcolor");
 });
 
+it("keeps async function replacements inside their rule while nested @apply resolves", async () => {
+  const generator = await createGenerator({
+    presets: [
+      presetStandard(),
+      presetIcons({
+        collections: {
+          test: async (name) => {
+            await new Promise((resolve) => setTimeout(resolve, 30));
+            return name === "tea" ? ICON_SVG : undefined;
+          },
+        },
+      }),
+    ],
+  });
+  const code = new MagicString(`.outer{.nested{@apply p:4@hover;}}.icon{background-image:icon("i-test-tea")}`);
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain(`.icon{background-image:url("data:image/svg+xml`);
+  expect(out).not.toContain("icon(");
+});
+
 it("resolves the theme() function from the config theme", async () => {
   const generator = await createGenerator({ theme: { colors: { brand: "#abcdef" } } });
   const code = new MagicString(".x{ color: theme('colors.brand'); }");
@@ -219,5 +253,16 @@ it("resolves the theme() function from the config theme", async () => {
   const out = code.toString();
 
   expect(out).toContain("#abcdef");
+  expect(out).not.toContain("theme(");
+});
+
+it("resolves theme() inside nested CSS without requiring an unrelated @apply", async () => {
+  const generator = await createGenerator({ theme: { colors: { brand: "#abcdef" } } });
+  const code = new MagicString(".outer{.nested{color:theme('colors.brand')}}");
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("color:#abcdef");
   expect(out).not.toContain("theme(");
 });

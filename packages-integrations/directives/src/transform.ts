@@ -49,7 +49,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   const processNode = async (node: CssNode, _item: ListItem<CssNode>, _list: List<CssNode>) => {
     if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
     else if (node.type === "Function") await handleFunction(ctx, node);
-    else if (hasApply && node.type === "Rule") await handleApply(ctx, node);
+    else if (node.type === "Rule") await handleApply(ctx, node);
   };
 
   walk(ast, (...args) => stack.push(processNode(...args)));
@@ -57,8 +57,9 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   await Promise.all(stack);
 
   const oldCode = code.toString();
-  // transformDirectives has recursive behavior, only for the last call
-  if (!isHasApply(oldCode)) {
+  // Recursive calls share the outer MagicString. Only the outer call may
+  // replace the whole document after every async node transform has settled.
+  if (originalCode === undefined && !isHasApply(oldCode)) {
     const newCode = oldCode.replace(/([^{}]+)\{\s*\}\s*/g, (m, selector) => {
       // Only remove empty rules with valid selectors
       if (/^[\s\w\-.,#:[\]=*"'>~+^$|()\\]+$/.test(selector.trim())) return "";
