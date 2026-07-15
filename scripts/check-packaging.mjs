@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 // Packaging-correctness gate. Catches "passes locally via workspace hoisting,
 // breaks on publish" bugs that lint/typecheck/test can't see:
 //
@@ -13,6 +14,7 @@
 //      must stay browser-safe and must not pull in Core or Node builtins.
 //   4. The standard preset's built `/merge` entry stays within its raw and gzip
 //      budgets so generated exact lookup data cannot silently bloat consumers.
+//   5. Every public npm tarball carries the repository's MIT license.
 //
 // Uses the workspace TypeScript scanner so import-like text inside bundled
 // strings cannot be mistaken for a dependency. Run AFTER `bun run build`.
@@ -27,6 +29,28 @@ const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
 const STANDARD_MERGE_RAW_BUDGET = 80_000;
 const STANDARD_MERGE_GZIP_BUDGET = 23_000;
+const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
+
+function checkPackedLicense({ manifest, root }, errors) {
+  const licensePath = join(root, "LICENSE");
+  if (!existsSync(licensePath) || readFileSync(licensePath, "utf8") !== ROOT_LICENSE) {
+    errors.push(`${manifest.name}: package LICENSE must match the repository LICENSE`);
+    return;
+  }
+
+  const packed = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" });
+  if (packed.status !== 0) {
+    errors.push(`${manifest.name}: npm pack --dry-run failed: ${packed.stderr.trim() || packed.stdout.trim()}`);
+    return;
+  }
+
+  try {
+    const files = JSON.parse(packed.stdout)[0]?.files ?? [];
+    if (!files.some((file) => /^licen[cs]e(?:\.|$)/i.test(file.path))) errors.push(`${manifest.name}: published tarball does not contain a LICENSE file`);
+  } catch (error) {
+    errors.push(`${manifest.name}: could not inspect npm pack output: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
 
 /** Bare specifier → package name (handles `@scope/name` and `pkg/subpath`). */
 function pkgOf(spec) {
@@ -107,8 +131,11 @@ for (const group of GROUPS) {
     const manifestPath = join(root, "package.json");
     if (!existsSync(manifestPath)) continue;
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    if (manifest.private) continue;
     const dist = join(root, "dist");
     if (!existsSync(dist)) continue; // not a built node package (e.g. client-only)
+
+    checkPackedLicense({ manifest, root }, errors);
 
     const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
 
@@ -137,4 +164,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ packaging: dist imports/exports are valid, browser runtime entries are safe, and merge size budgets pass");
+console.log("✓ packaging: dist imports/exports and licenses are valid, browser runtime entries are safe, and merge size budgets pass");
