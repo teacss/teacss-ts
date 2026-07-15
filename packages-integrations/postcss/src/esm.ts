@@ -52,8 +52,6 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     ...options.directiveMap,
   };
 
-  const fileMap = new Map<string, string>();
-  const fileClassMap = new Map<string, Set<string>>();
   const loadConfig = createRecoveryConfigLoader();
   let config: ReturnType<typeof loadConfig> | undefined;
 
@@ -78,20 +76,72 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     return (
       await Promise.all(
-        Array.from(files, async (file) => {
-          try {
-            return `${file}:${fileSignature(await stat(file))}`;
-          } catch (error) {
-            if ((error as NodeJS.ErrnoException).code === "ENOENT") return `${file}:missing`;
-            throw error;
-          }
-        }),
+        Array.from(files)
+          .sort()
+          .map(async (file) => {
+            try {
+              return `${file}:${fileSignature(await stat(file))}`;
+            } catch (error) {
+              if ((error as NodeJS.ErrnoException).code === "ENOENT") return `${file}:missing`;
+              throw error;
+            }
+          }),
       )
     ).join("|");
   };
 
-  let generator: TeacssGenerator;
-  let lastConfigSignature = "";
+  // Keep the generator and its scan caches in one config-generation snapshot.
+  // A superseded async reload resolves to the latest snapshot instead of
+  // publishing stale config with a newer file signature.
+  interface GeneratorState {
+    generator: TeacssGenerator;
+    signature: string;
+    sources: string[];
+    fileMap: Map<string, string>;
+    fileClassMap: Map<string, Set<string>>;
+  }
+
+  let generatorState: GeneratorState | undefined;
+  let configRequestVersion = 0;
+  let pendingConfig: { signature: string; promise: Promise<GeneratorState> } | undefined;
+
+  async function getGeneratorState(): Promise<GeneratorState> {
+    const signature = await getConfigSignature(generatorState?.sources ?? []);
+    if (generatorState?.signature === signature) return generatorState;
+    if (pendingConfig?.signature === signature) return pendingConfig.promise;
+
+    const version = ++configRequestVersion;
+    const forceReload = Boolean(generatorState || pendingConfig || config);
+    let task!: Promise<GeneratorState>;
+    task = (async () => {
+      const resolved = forceReload ? await loadConfig(cwd, configOrPath) : await getConfig();
+      const next: GeneratorState = {
+        generator: await createGenerator(resolved.config),
+        signature,
+        sources: resolved.sources,
+        fileMap: new Map(),
+        fileClassMap: new Map(),
+      };
+
+      if (configRequestVersion === version) {
+        config = Promise.resolve(resolved);
+        generatorState = next;
+        return next;
+      }
+
+      const latest = pendingConfig?.promise;
+      if (latest && latest !== task) return await latest;
+      return generatorState ?? next;
+    })();
+    pendingConfig = { signature, promise: task };
+
+    try {
+      return await task;
+    } finally {
+      if (pendingConfig?.promise === task) pendingConfig = undefined;
+    }
+  }
+
   const directiveNames = new Set(Object.values(directiveMap));
 
   return async function plugin(root: Root, result: Result) {
@@ -123,24 +173,14 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     if (!isTarget) return;
 
+    let state: GeneratorState;
     try {
-      const cfg = await getConfig();
-      const configSignature = await getConfigSignature(cfg.sources);
-      if (!generator) {
-        generator = await createGenerator(cfg.config);
-        lastConfigSignature = configSignature;
-      } else if (configSignature !== lastConfigSignature) {
-        const nextConfig = await loadConfig(cwd, configOrPath);
-        config = Promise.resolve(nextConfig);
-        generator = await createGenerator(nextConfig.config);
-        fileMap.clear();
-        fileClassMap.clear();
-        lastConfigSignature = await getConfigSignature(nextConfig.sources);
-      }
+      state = await getGeneratorState();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(`TeaCSS config not found: ${message}`);
     }
+    const { generator, fileMap, fileClassMap } = state;
 
     const configuredGlobs = generator.config.content?.filesystem;
     const globs = configuredGlobs ?? defaultFilesystemGlobs;

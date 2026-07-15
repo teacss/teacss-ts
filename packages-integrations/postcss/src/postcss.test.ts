@@ -331,6 +331,52 @@ it("retries configuration after the initial CSS entry load fails", async () => {
   expect(recovered.css).toContain(".p\\:4");
 });
 
+it("keeps the latest config when concurrent reloads finish out of order", async () => {
+  const dir = repoTempDir("postcss-config-race-");
+  const entry = join(dir, "index.css");
+  const from = join(dir, "input.css");
+  const input = ".brand { @apply brand-rule; }";
+  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(join(dir, "slow.mjs"), 'globalThis.__teacssPostcssSlowStarted();\nawait globalThis.__teacssPostcssSlowRelease;\nexport default { name: "slow", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(join(dir, "latest.mjs"), 'export default { name: "latest", rules: [["brand-rule", { color: "lime" }]] };\n');
+  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
+
+  let markStarted!: () => void;
+  let releaseSlow!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const slowRelease = new Promise<void>((resolve) => {
+    releaseSlow = resolve;
+  });
+  (globalThis as any).__teacssPostcssSlowStarted = markStarted;
+  (globalThis as any).__teacssPostcssSlowRelease = slowRelease;
+  let stale: Promise<unknown> | undefined;
+
+  try {
+    writeFileSync(entry, '@preset "./slow.mjs";\n@teacss;\n');
+    stale = processor.process(input, { from }).async();
+    await started;
+
+    writeFileSync(entry, '@preset "./latest.mjs";\n@teacss;\n');
+    const latest = await processor.process(input, { from });
+    expect(latest.css.includes("color:lime")).toEqual(true);
+
+    releaseSlow();
+    await stale;
+    const stable = await processor.process(input, { from });
+    expect(stable.css.includes("color:lime")).toEqual(true);
+    expect(stable.css.includes("color:blue")).toEqual(false);
+  } finally {
+    releaseSlow();
+    await stale?.catch(() => {});
+    delete (globalThis as any).__teacssPostcssSlowStarted;
+    delete (globalThis as any).__teacssPostcssSlowRelease;
+  }
+});
+
 // Conformance: the two parallel `@apply` implementations — `@teacss/directives`
 // (css-tree on a MagicString, used by rsbuild/vite/cli) and this PostCSS plugin
 // — must agree on output so they don't drift. They share `generator.parseToken`,
