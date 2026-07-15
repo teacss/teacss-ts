@@ -10,6 +10,7 @@ import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
 import { createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
+import { registerProcessErrorMonitor } from "./process-errors";
 import { readWorkspaceConfiguration } from "./workspace-configuration";
 
 const connection = createConnection(ProposedFeatures.all);
@@ -132,14 +133,7 @@ const diagnosticPublisher = createDiagnosticPublisher<TextDocument>({
   },
 });
 
-// Don't crash the server.
-process.on("unhandledRejection", (reason) => {
-  connection.console.error(`[teacss] Unhandled rejection: ${String(reason)}`);
-});
-// Same as above.
-process.on("uncaughtException", (err) => {
-  connection.console.error(`[teacss] Uncaught exception: ${err.message}`);
-});
+registerProcessErrorMonitor(process, (message) => connection.console.error(message));
 
 function getSettings() {
   return settings;
