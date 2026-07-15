@@ -1,6 +1,20 @@
 import { describe, expect, it } from "bun:test";
 import path from "node:path";
-import { isSubdir } from "../src/utils/position";
+import { isSubdir, shouldProvideAutocomplete } from "../src/utils/position";
+
+describe("shouldProvideAutocomplete", () => {
+  it("provides strict autocomplete in an unfinished SFC style block", () => {
+    const code = "<style>\n.p:4";
+
+    expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(true);
+  });
+
+  it("does not treat content after a closed SFC style block as CSS", () => {
+    const code = "<style>\n.p:4\n</style>\nplain text";
+
+    expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(false);
+  });
+});
 
 describe("isSubdir", () => {
   const parent = path.join("workspace", "project");

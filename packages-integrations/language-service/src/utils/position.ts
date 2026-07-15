@@ -17,7 +17,8 @@ export function uriToFsPath(uri: string): string {
   }
 }
 
-const styleTagsRe = /<style[^>]*>[\s\S]*?(?:<\/style>|<\/>)/g;
+const styleTagsRe = /<style[^>]*>[\s\S]*?(?:<\/style>|<\/>|$)/g;
+const closingStyleTagRe = /(?:<\/style>|<\/>)$/;
 const pugTemplateRe = /<template.*?lang=['"]pug['"][^>]*>/i;
 
 export function shouldProvideAutocomplete(code: string, id: string, offset: number) {
@@ -31,7 +32,14 @@ export function shouldProvideAutocomplete(code: string, id: string, offset: numb
     }
   }
 
-  const isInStyleTag = isSfcLike ? [...code.matchAll(styleTagsRe)].map((v) => [v.index, v.index + v[0].length]).some(([start, end]) => offset > start && offset < end) : true;
+  const isInStyleTag = isSfcLike
+    ? [...code.matchAll(styleTagsRe)].some((match) => {
+        const start = match.index;
+        const end = start + match[0].length;
+        const isUnclosedAtEnd = end === code.length && !closingStyleTagRe.test(match[0]);
+        return offset > start && (offset < end || (isUnclosedAtEnd && offset === end));
+      })
+    : true;
 
   if (isInStyleTag) return true;
 
