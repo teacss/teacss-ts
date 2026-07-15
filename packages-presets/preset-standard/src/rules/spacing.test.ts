@@ -76,6 +76,7 @@ describe("padding spacing rules", () => {
   assertRule("p:-10px", "");
   assertRule("p:-1/2", "");
   assertRule("p:1/-2", "");
+  assertRule("p:1/0", "");
   assertRule("p:[-2px]", "");
   assertRule("p:[calc(-2px)]", ".p\\:\\[calc\\(-2px\\)\\]{padding:calc(-2px);}");
   assertRule("p:[2px_-4px]", "");
@@ -124,6 +125,14 @@ describe("padding merge conflicts", () => {
   assertMerge(["p:4", "p:8!"], "p:8!");
   assertMerge(["p:4@hover", "p:8"], "p:4@hover p:8");
   assertMerge(["p:4@hover", "p:8@hover"], "p:8@hover");
+  assertMerge(["p:4", "p:auto"], "p:4 p:auto");
+  assertMerge(["p:4", "p:-1"], "p:4 p:-1");
+  assertMerge(["p:4", "p:1/-2"], "p:4 p:1/-2");
+  assertMerge(["p:4", "p:1/0"], "p:4 p:1/0");
+  assertMerge(["p:4", "p:[1]"], "p:4 p:[1]");
+  assertMerge(["p:4", "p:[bad]"], "p:4 p:[bad]");
+  assertMerge(["p:4", "p:[none]"], "p:4 p:[none]");
+  assertMerge(["p-x:4", "p-x:[-2px]"], "p-x:4 p-x:[-2px]");
 });
 
 describe("margin spacing rules", () => {
@@ -148,6 +157,7 @@ describe("margin spacing rules", () => {
   assertRule("m:0", ".m\\:0{margin:0;}");
   assertRule("m:0.5", ".m\\:0\\.5{margin:calc(var(--spacing) * 0.5);}");
   assertRule("m:1/2", ".m\\:1\\/2{margin:calc(var(--spacing) * 0.5);}");
+  assertRule("m:1/0", "");
   assertRule("m:10", ".m\\:10{margin:calc(var(--spacing) * 10);}");
   assertRule("m:10px", ".m\\:10px{margin:10px;}");
   assertRule("m:10pt", ".m\\:10pt{margin:10pt;}");
@@ -248,6 +258,7 @@ describe("margin merge conflicts", () => {
   assertMerge(["m:4", "m:8!"], "m:8!");
   assertMerge(["m:4@hover", "m:8"], "m:4@hover m:8");
   assertMerge(["m:4@hover", "m:8@hover"], "m:8@hover");
+  assertMerge(["m:4", "m:1/0"], "m:4 m:1/0");
 });
 
 describe("inset spacing rules", () => {
@@ -257,6 +268,7 @@ describe("inset spacing rules", () => {
   assertRule("i-a:4", ".i-a\\:4{inset-inline:calc(var(--spacing) * 4);}");
   assertRule("i-c:auto", ".i-c\\:auto{inset-block:auto;}");
   assertRule("i-s:1/2", ".i-s\\:1\\/2{inset-inline-start:50%;}");
+  assertRule("i:1/0", "");
   assertRule("i-e:$gap", ".i-e\\:\\$gap{inset-inline-end:var(--gap);}");
   assertRule("i-e:$gap|2px", ".i-e\\:\\$gap\\|2px{inset-inline-end:var(--gap, 2px);}");
   assertRule("i-u:[2ch]", ".i-u\\:\\[2ch\\]{inset-block-start:2ch;}");
@@ -283,6 +295,8 @@ describe("inset merge conflicts", () => {
   assertMerge(["i:4", "i-t:8"], "i:4 i-t:8");
   assertMerge(["i-t:8", "i:4"], "i:4");
   assertMerge(["i:4", "i:8"], "i:8");
+  assertMerge(["i:4", "i:full"], "i:4 i:full");
+  assertMerge(["i:4", "i:1/0"], "i:4 i:1/0");
 });
 
 describe("space rules", () => {
@@ -305,6 +319,7 @@ describe("space rules", () => {
   assertRule("space-x:-4", ":where(.space-x\\:-4>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * -4) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * -4) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:-1x", ":where(.space-y\\:-1x>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(calc(var(--spacing-1x) * -1) * var(--T-space-y-reverse));margin-bottom: calc(calc(var(--spacing-1x) * -1) * calc(1 - var(--T-space-y-reverse)));}");
   assertRule("space-x:auto", "");
+  assertRule("space-x:1/0", "");
   assertRule("space-s:1x", "");
 
   assertMerge(["space-x:4", "space-x:reverse"], "space-x:4 space-x:reverse");
@@ -313,5 +328,6 @@ describe("space rules", () => {
   assertMerge(["space-x:4", "space-x:[red]"], "space-x:4 space-x:[red]");
   assertMerge(["space-x:[inherit]", "space-x:4"], "space-x:[inherit] space-x:4");
   assertMerge(["space-x:4", "space-x:auto"], "space-x:4 space-x:auto");
+  assertMerge(["space-x:4", "space-x:1/0"], "space-x:4 space-x:1/0");
   assertMerge(["space-x:4", "space-x:[2px]"], "space-x:[2px]");
 });

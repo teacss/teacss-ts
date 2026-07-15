@@ -303,7 +303,7 @@ const overlaps: Overlaps = {
   "text-wrap": textWrapAtoms,
   "text-wrap-mode": ["text-wrap-mode"],
   "text-wrap-style": ["text-wrap-style"],
-  "text-align": ["text-align"],
+  "text-align": ["text-align-all", "text-align-last"],
   "text-align-all": ["text-align-all"],
   "text-align-last": ["text-align-last"],
   "text-group-align": ["text-group-align"],

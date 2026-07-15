@@ -4883,6 +4883,16 @@
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
+      "tokenStatuses": {
+        "container-type:scroll-state": {
+          "tier": "experimental",
+          "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
+        },
+        "container-type:[inline-size_scroll-state]": {
+          "tier": "experimental",
+          "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
+        }
+      },
       "forms": {
         "arbitrary": true,
         "variable": true,

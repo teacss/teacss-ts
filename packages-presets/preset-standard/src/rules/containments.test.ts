@@ -5,8 +5,14 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-type:normal", ".container-type\\:normal{container-type:normal;}");
   assertRule("container-type:size", ".container-type\\:size{container-type:size;}");
   assertRule("container-type:inline-size", ".container-type\\:inline-size{container-type:inline-size;}");
+  assertRule("container-type:scroll-state", ".container-type\\:scroll-state{container-type:scroll-state;}");
+  assertRule("container-type:[inline-size_scroll-state]", ".container-type\\:\\[inline-size_scroll-state\\]{container-type:inline-size scroll-state;}");
   assertRule("container-type:inherit", ".container-type\\:inherit{container-type:inherit;}");
   assertRule("container-type:foo", "");
+  assertMerge(["container-type:size", "container-type:scroll-state"], "container-type:scroll-state");
+  assertMerge(["container-type:size", "container-type:$type"], "container-type:$type");
+  assertMerge(["container-type:size", "container-type:[inline-size_scroll-state]"], "container-type:[inline-size_scroll-state]");
+  assertMerge(["container-type:size", "container-type:foo"], "container-type:size container-type:foo");
 
   assertRule("container-name:none", ".container-name\\:none{container-name:none;}");
   assertRule("container-name:sidebar", ".container-name\\:sidebar{container-name:sidebar;}");
@@ -26,6 +32,8 @@ describe("content-visibility (content-visibility / content-vis)", () => {
   assertRule("content-vis:[auto]", ".content-vis\\:\\[auto\\]{content-visibility:auto;}");
   assertRule("content-vis:$x", ".content-vis\\:\\$x{content-visibility:var(--x);}");
   assertRule("content-vis:inherit", ".content-vis\\:inherit{content-visibility:inherit;}");
+  assertRule("content-vis:foo", "");
+  assertMerge(["content-vis:auto", "content-vis:foo"], "content-vis:auto content-vis:foo");
 
   assertRule("content-visibility:visible", "");
 });
@@ -47,6 +55,9 @@ describe("contain", () => {
 
   assertRule("contain:[layout_paint]", ".contain\\:\\[layout_paint\\]{contain:layout paint;}");
   assertRule("contain:$x", ".contain\\:\\$x{contain:var(--x);}");
+  assertRule("contain:foo", "");
+  assertMerge(["contain:strict", "contain:[layout_paint]"], "contain:[layout_paint]");
+  assertMerge(["contain:strict", "contain:foo"], "contain:strict contain:foo");
 });
 
 describe("min-intrinsic-sizing", () => {
@@ -59,6 +70,8 @@ describe("min-intrinsic-sizing", () => {
   assertRule("min-intrinsic-sizing:none", "");
 
   assertMerge(["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll"], "min-intrinsic-sizing:zero-if-scroll");
+  assertMerge(["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]"], "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]");
+  assertMerge(["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:none"], "min-intrinsic-sizing:legacy min-intrinsic-sizing:none");
 });
 
 describe("intrinsic size interpolation", () => {
@@ -69,6 +82,8 @@ describe("intrinsic size interpolation", () => {
   assertRule("interpolate-size:auto", "");
 
   assertMerge(["interpolate-size:numeric-only", "interpolate-size:allow-keywords"], "interpolate-size:allow-keywords");
+  assertMerge(["interpolate-size:numeric-only", "interpolate-size:$mode"], "interpolate-size:$mode");
+  assertMerge(["interpolate-size:numeric-only", "interpolate-size:auto"], "interpolate-size:numeric-only interpolate-size:auto");
 });
 
 describe("contain-intrinsic-w / -h / -a-size / -c-size", () => {

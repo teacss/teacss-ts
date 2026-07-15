@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
@@ -21,6 +22,19 @@ describe("ContainerTypeDemo", () => {
     expect(html.includes("container-type:revert")).toEqual(true);
     expect(html.includes("container-type:revert-layer")).toEqual(true);
     expect(html.includes("container-type:unset")).toEqual(true);
+  });
+
+  it("labels scroll-state forms as experimental in the token reference", () => {
+    const html = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <ContainerTypeDemo />
+      </DemoAuditModeProvider>,
+    );
+    const warning = /Experimental token\. CSS Conditional Rules Level 5 scroll-state containers have limited browser support\./g;
+
+    expect(html.includes('data-token="container-type:scroll-state"')).toEqual(true);
+    expect(html.includes('data-token="container-type:[inline-size_scroll-state]"')).toEqual(true);
+    expect(html.match(warning)?.length).toEqual(2);
   });
 });
 

@@ -1846,18 +1846,24 @@ Group order:
 | `content-vis:hidden` | `content-visibility:hidden;` |
 | `content-vis:auto` | `content-visibility:auto;` |
 
-### container-type
+### container-type · stable · direct
+
+> Token-level support: `container-type:scroll-state` — experimental. CSS Conditional Rules Level 5 scroll-state containers have limited browser support.
+
+> Token-level support: `container-type:[inline-size_scroll-state]` — experimental. CSS Conditional Rules Level 5 scroll-state containers have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
 | `container-type:normal` | `container-type:normal;` |
 | `container-type:size` | `container-type:size;` |
 | `container-type:inline-size` | `container-type:inline-size;` |
+| `container-type:scroll-state` | `container-type:scroll-state;` |
 | `container-type:inherit` | `container-type:inherit;` |
 | `container-type:initial` | `container-type:initial;` |
 | `container-type:revert` | `container-type:revert;` |
 | `container-type:revert-layer` | `container-type:revert-layer;` |
 | `container-type:unset` | `container-type:unset;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### container-name
 

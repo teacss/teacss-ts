@@ -376,7 +376,16 @@ export const categories: Record<string, VocabGroup[]> = {
   containments: [
     { property: "contain", prefixes: ["contain"], values: c.containValues },
     { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
-    { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
+    {
+      property: "container-type",
+      prefixes: ["container-type"],
+      values: [...c.containerTypeValues, "[inline-size_scroll-state]"],
+      tokenTiers: { "container-type:scroll-state": "experimental", "container-type:[inline-size_scroll-state]": "experimental" },
+      tokenBrowserGates: {
+        "container-type:scroll-state": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support.",
+        "container-type:[inline-size_scroll-state]": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support.",
+      },
+    },
     { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
     { property: "contain-intrinsic-width", prefixes: ["contain-intrinsic-w"], values: ["none", "1c", "4x", "300px", "[auto_300px]"] },
     { property: "contain-intrinsic-height", prefixes: ["contain-intrinsic-h"], values: ["none", "1c", "4x", "200px", "[auto_200px]"] },

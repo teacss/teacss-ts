@@ -81,6 +81,12 @@
       "css": "container-type:inline-size;"
     },
     {
+      "class": "container-type:scroll-state",
+      "css": "container-type:scroll-state;",
+      "tier": "experimental",
+      "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
+    },
+    {
       "class": "container-type:inherit",
       "css": "container-type:inherit;"
     },
@@ -99,6 +105,12 @@
     {
       "class": "container-type:unset",
       "css": "container-type:unset;"
+    },
+    {
+      "class": "container-type:[inline-size_scroll-state]",
+      "css": "container-type:inline-size scroll-state;",
+      "tier": "experimental",
+      "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
     }
   ],
   "container-name": [

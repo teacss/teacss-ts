@@ -6,15 +6,23 @@ import {
   borderCollapseValues,
   boxSizingValues,
   containerKeywords,
+  containerTypeValues,
+  containValues,
+  contentVisibilityValues,
   displayValues,
   flexDirectionValues,
   flexWrapValues,
+  interpolateSizeValues,
   justifyContentValues,
   justifyItemsValues,
   justifySelfValues,
+  minIntrinsicSizingValues,
   placeContentValues,
   placeItemsValues,
   placeSelfValues,
+  textAlignAllValues,
+  textAlignLastValues,
+  textAlignValues,
   visibilityValues,
 } from "./constants";
 import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
@@ -123,10 +131,15 @@ const readingFlowValues = new Set(["normal", "source-order", "flex-visual", "fle
 const positionValues = new Set(["static", "relative", "absolute", "sticky", "fixed", ...globalKeywords]);
 const borderCollapseValueSet = new Set<string>(borderCollapseValues);
 const boxSizingValueSet = new Set<string>(boxSizingValues);
+const containValueSet = new Set<string>(containValues);
+const containerTypeValueSet = new Set<string>(containerTypeValues);
+const contentVisibilityValueSet = new Set<string>(contentVisibilityValues);
 const displayValueSet = new Set<string>(displayValues);
 const flexDirectionValueSet = new Set<string>(flexDirectionValues);
 const flexWrapValueSet = new Set<string>(flexWrapValues);
 const visibilityValueSet = new Set<string>(visibilityValues);
+const minIntrinsicSizingValueSet = new Set<string>(minIntrinsicSizingValues);
+const interpolateSizeValueSet = new Set<string>(interpolateSizeValues);
 const gridTemplateValues = new Set(["none", "subgrid", "stretch"]);
 const gridAutoTrackValues = new Set(["auto", "min", "max", "fr"]);
 const spatialNavigationContainValues = new Set(["auto", "contain"]);
@@ -144,6 +157,9 @@ const alignmentValuesByPrefix = new Map<string, ReadonlySet<string>>([
   ["place-content", new Set(placeContentValues)],
   ["place-items", new Set(placeItemsValues)],
   ["place-self", new Set(placeSelfValues)],
+  ["text-align", new Set(textAlignValues)],
+  ["text-align-all", new Set(textAlignAllValues)],
+  ["text-align-last", new Set(textAlignLastValues)],
 ]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
@@ -507,6 +523,7 @@ function isClearlyInvalidAlphaValue(value: string): boolean {
 
 function isClearlyInvalidChildSpacingValue(value: string): boolean {
   if (value === "reverse") return false;
+  if (isClearlyInvalidNumericFraction(value, true)) return true;
   const arbitrary = decodeArbitraryValue(value);
   if (arbitrary != null) {
     const components = splitTopLevelWhitespace(arbitrary);
@@ -519,6 +536,44 @@ function isClearlyInvalidChildSpacingValue(value: string): boolean {
   }
   if (value.startsWith("[") || value.endsWith("]")) return true;
   return value === "auto" || globalKeywords.has(value);
+}
+
+function numericFractionResult(value: string): number | "invalid" | undefined {
+  const parts = value.split("/");
+  if (parts.length === 1 || !parts.every((part) => cssNumberRe.test(part))) return;
+  if (parts.length !== 2) return "invalid";
+  const result = Number(parts[0]) / Number(parts[1]);
+  return Number.isFinite(result) ? result : "invalid";
+}
+
+function isClearlyInvalidNumericFraction(value: string, allowNegative: boolean): boolean {
+  const result = numericFractionResult(value);
+  return result === "invalid" || (typeof result === "number" && !allowNegative && result < 0);
+}
+
+function isClearlyInvalidPaddingValue(value: string): boolean {
+  if (value === "auto" || value === "a" || value.startsWith("-") || isClearlyInvalidNumericFraction(value, false)) return true;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return false;
+  if (globalKeywords.has(normalizedCssIdentifier(arbitrary.trim()))) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length < 1 || components.length > 4 || components.some((component) => !isValidLengthPercentageComponent(component));
+}
+
+function isClearlyInvalidSizeValue(prefix: string, value: string): boolean {
+  const match = prefix.match(/^(?:(min|max)-)?(?:[wh]|[ac]-size)$/);
+  if (match == null) return false;
+  const kind = match[1] === "min" ? "minimum" : match[1] === "max" ? "maximum" : "preferred";
+  if (value.startsWith("-") || isClearlyInvalidNumericFraction(value, false)) return true;
+
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) {
+    if (splitTopLevelWhitespace(arbitrary).some(isNegativeNumericLiteral)) return true;
+    const keyword = normalizedCssIdentifier(arbitrary.trim());
+    return kind === "maximum" ? keyword === "auto" : keyword === "none";
+  }
+
+  return kind === "maximum" ? value === "auto" || value === "a" : value === "none";
 }
 
 function isClearlyInvalidColorValue(value: string): boolean {
@@ -1248,6 +1303,11 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "flex-direction") return !flexDirectionValueSet.has(value);
   if (token.prefix === "flex-wrap") return !flexWrapValueSet.has(value);
   if (token.prefix === "border-collapse") return !borderCollapseValueSet.has(value) && !isValidIndirectValue(value);
+  if (token.prefix === "contain") return isClearlyInvalidEnumValue(value, containValueSet);
+  if (token.prefix === "content-vis") return isClearlyInvalidEnumValue(value, contentVisibilityValueSet);
+  if (token.prefix === "container-type") return isClearlyInvalidEnumValue(value, containerTypeValueSet);
+  if (token.prefix === "min-intrinsic-sizing") return isClearlyInvalidEnumValue(value, minIntrinsicSizingValueSet);
+  if (token.prefix === "interpolate-size") return isClearlyInvalidEnumValue(value, interpolateSizeValueSet);
   if (token.prefix === "z-index") return isClearlyInvalidIntegerValue(value, zIndexKeywords);
   if (token.prefix === "order") return isClearlyInvalidIntegerValue(value, orderKeywords);
   if (token.prefix === "flex-grow" || token.prefix === "flex-shrink") return isClearlyInvalidNonnegativeNumber(value);
@@ -1257,6 +1317,10 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "grid-column-span" || token.prefix === "grid-row-span") return isClearlyInvalidGridSpan(value);
   if (token.prefix === "grid-auto-columns" || token.prefix === "grid-auto-rows") return isClearlyInvalidGridAutoTrack(value);
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
+  if (/^p(?:-(?:s|e|u|n|x|y|a|c|r|l|t|b))?$/.test(token.prefix)) return isClearlyInvalidPaddingValue(value);
+  if (/^m(?:-(?:s|e|u|n|x|y|a|c|r|l|t|b))?$/.test(token.prefix) && isClearlyInvalidNumericFraction(value, true)) return true;
+  if (/^i(?:-(?:s|e|u|n|x|y|a|c|t|r|b|l))?$/.test(token.prefix) && (value === "full" || isClearlyInvalidNumericFraction(value, true))) return true;
+  if (/^(?:(?:min|max)-)?(?:[wh]|[ac]-size)$/.test(token.prefix)) return isClearlyInvalidSizeValue(token.prefix, value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?$/.test(token.prefix)) return !isValidIndirectValue(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-width$/.test(token.prefix)) return isClearlyInvalidBorderWidth(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-style$/.test(token.prefix)) return isClearlyInvalidSingleKeywordValue(value, borderStyleValues);

@@ -20,6 +20,18 @@ describe("text-align (text-align)", () => {
   assertRule("text-align:revert", ".text-align\\:revert{text-align:revert;}");
   assertRule("text-align:revert-layer", ".text-align\\:revert-layer{text-align:revert-layer;}");
   assertRule("text-align:unset", ".text-align\\:unset{text-align:unset;}");
+
+  assertMerge(["text-align-last:center", "text-align:left"], "text-align:left");
+  assertMerge(["text-align-all:center", "text-align:left"], "text-align:left");
+  assertMerge(["text-align:left", "text-align-last:center"], "text-align:left text-align-last:center");
+  assertMerge(["text-align:left", "text-align-all:center"], "text-align:left text-align-all:center");
+  assertMerge(["text-align-last:center!", "text-align:left"], "text-align-last:center! text-align:left");
+  assertMerge(["text-align-last:center", "text-align:left!"], "text-align:left!");
+  assertMerge(["text-align-last:center@hover", "text-align:left"], "text-align-last:center@hover text-align:left");
+  assertMerge(["text-align-last:center", "text-align:foo"], "text-align-last:center text-align:foo");
+  assertMerge(["text-align-all:center", "text-align:foo"], "text-align-all:center text-align:foo");
+  assertMerge(["text-align-last:center", "text-align-last:foo"], "text-align-last:center text-align-last:foo");
+  assertMerge(["text-align-all:center", "text-align-all:foo"], "text-align-all:center text-align-all:foo");
 });
 
 describe("text-transform (text-transform)", () => {

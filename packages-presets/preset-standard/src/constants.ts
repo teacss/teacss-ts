@@ -330,7 +330,7 @@ export const markerValues = ["none", ...globalKeywords] as const;
 export const colorInterpolationFiltersValues = ["auto", "sRGB", "linearRGB", ...globalKeywords] as const;
 
 // containment / container queries (definition side; `@container-*` handles querying)
-export const containerTypeValues = ["normal", "size", "inline-size", ...globalKeywords] as const;
+export const containerTypeValues = ["normal", "size", "inline-size", "scroll-state", ...globalKeywords] as const;
 
 // P2 additions
 export const directionValues = ["ltr", "rtl", ...globalKeywords] as const;

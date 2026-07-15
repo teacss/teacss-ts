@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createElement, Fragment, type ReactNode } from "react";
 import type { VocabRow } from "../_vocab/types";
 import type { RuleGuidanceRow } from "./RuleTokenGallery";
 import { tokenValueFromClassName } from "./tokenReferenceRows";
@@ -29,9 +29,17 @@ export function supportedValueGuidance(property: string, value: string) {
   return "";
 }
 
+function withSupportGuidance(guidance: ReactNode, row: VocabRow): ReactNode {
+  if (row.browserGate == null) return guidance;
+  const support = `${row.tier === "experimental" ? "Experimental token." : "Support note:"} ${row.browserGate}`;
+  if (guidance == null || typeof guidance === "boolean") return support;
+  if (typeof guidance === "string" || typeof guidance === "number" || typeof guidance === "bigint") return `${guidance} ${support}`;
+  return createElement(Fragment, null, guidance, " ", support);
+}
+
 export function rowsForGeneratedGuidance(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode): GeneratedGuidanceRow[] {
   return (table[property] ?? []).map((row) => {
     const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, guidance: guidance(value, row.class), role: row.role, value };
+    return { className: row.class, css: row.css, guidance: withSupportGuidance(guidance(value, row.class), row), role: row.role, value };
   });
 }

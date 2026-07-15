@@ -221,12 +221,6 @@ const contentVisibilityGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRo
 
 const containerTypeSupportedFormRows: ContainmentReferenceRow[] = [
   {
-    className: "container-type:[size]",
-    css: "container-type:size;",
-    guidance: "Uses bracket syntax for an exact container-type keyword.",
-    value: "[size]",
-  },
-  {
     className: "container-type:$x",
     css: "container-type:var(--x);",
     guidance: "Reads the query container mode from a value-side CSS variable.",
@@ -642,6 +636,7 @@ function containerTypeGuidance(value: string) {
   if (value === "normal") return "Use to opt out of container query behavior.";
   if (value === "inline-size") return "Use for component containers whose descendants should respond to available inline width.";
   if (value === "size") return "Use when descendants may query both inline and block size.";
+  if (value === "scroll-state") return "Use when descendants should query scroll-state features.";
   if (value.startsWith("[")) return "Use bracket syntax for an exact container-type value.";
   if (value.startsWith("$")) return "Read container-type from a value-side CSS variable.";
   return `Sets container-type to ${value}.`;
@@ -705,10 +700,10 @@ export function ContainerTypeDemo() {
   return (
     <DemoCanvasWithReference
       title="container-type"
-      intro="Makes the element a query container so descendants can react to its size."
+      intro="Makes the element a query container so descendants can react to its size or scroll state."
       examplesNote="Core container-type examples: opt out, inline-size queries, two-axis size queries, dynamic values, and cascade keywords."
-      reference={<ContainmentTokenReference property="container-type" cssKeywordValues={["normal", "inline-size", "size"]} supportedFormValues={["[size]", "$x"]} supportedFormRows={containerTypeSupportedFormRows} />}
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for container-type."
+      reference={<ContainmentTokenReference property="container-type" cssKeywordValues={["normal", "inline-size", "size", "scroll-state"]} supportedFormValues={["[inline-size_scroll-state]", "$x"]} supportedFormRows={containerTypeSupportedFormRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for container-type; scroll-state forms are experimental."
     >
       <ContainmentCoreExamples
         groups={[
