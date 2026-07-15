@@ -37,12 +37,12 @@ describe("preset-standard autocomplete", () => {
   it("keeps complete suggestions aligned with tokens that emit CSS", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const autocomplete = createAutocomplete(generator);
+    const completeSuggestions = [...(await autocomplete.enumerate())].filter((token) => !token.endsWith(":") && !token.endsWith(":[]") && !token.endsWith(":$") && !token.includes("<"));
+    const { matched } = await generator.generate(completeSuggestions, { preflights: false });
     const invalidSuggestions = [];
 
-    for (const token of await autocomplete.enumerate()) {
-      if (token.endsWith(":") || token.endsWith(":[]") || token.endsWith(":$") || token.includes("<")) continue;
-      const { css } = await generator.generate(token, { preflights: false });
-      if (css) continue;
+    for (const token of completeSuggestions) {
+      if (matched.has(token)) continue;
       const continuations = await autocomplete.suggest(`${token}-`);
       if (continuations.some((suggestion) => suggestion.startsWith(`${token}-`))) continue;
       invalidSuggestions.push(token);

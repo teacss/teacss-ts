@@ -12,7 +12,11 @@ import { pluginTeacss } from "./vite";
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.
 
+let emittedDeclarations: Map<string, string> | undefined;
+
 function emitDeclaration(fileName: string): string {
+  if (emittedDeclarations) return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
+
   const repoRoot = join(import.meta.dir, "..", "..", "..");
   const outputs = new Map<string, string>();
   const options: ts.CompilerOptions = {
@@ -36,12 +40,13 @@ function emitDeclaration(fileName: string): string {
     types: ["bun-types"],
   };
   const host = ts.createCompilerHost(options);
-  const program = ts.createProgram([fileName], options, host);
+  const program = ts.createProgram([join(import.meta.dir, "index.ts"), join(import.meta.dir, "core.ts")], options, host);
   const result = program.emit(undefined, (outputName, text) => outputs.set(outputName, text), undefined, true);
   const diagnostics = ts.getPreEmitDiagnostics(program).concat(result.diagnostics);
 
   expect(diagnostics.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"))).toEqual([]);
-  return outputs.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
+  emittedDeclarations = outputs;
+  return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
 }
 
 describe("teacss meta-package", () => {
