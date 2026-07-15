@@ -11,6 +11,7 @@ export function uriToFsPath(uri: string): string {
   } catch {
     try {
       const url = new URL(uri);
+      if (url.protocol === "file:") return uri;
       return decodeURIComponent(url.pathname.replace(/^\/([a-z]:)/i, "$1"));
     } catch {
       return uri;

@@ -1,6 +1,18 @@
 import { describe, expect, it } from "bun:test";
 import path from "node:path";
-import { isSubdir, isVueWithPug, shouldProvideAutocomplete } from "../src/utils/position";
+import { isSubdir, isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "../src/utils/position";
+
+describe("uriToFsPath", () => {
+  it("decodes a valid file URI", () => {
+    expect(uriToFsPath("file:///tmp/Tea%20CSS/App.vue")).toEqual("/tmp/Tea CSS/App.vue");
+  });
+
+  it("does not reinterpret an invalid encoded file separator", () => {
+    const uri = "file:///tmp/Tea%2FCSS/App.vue";
+
+    expect(uriToFsPath(uri)).toEqual(uri);
+  });
+});
 
 describe("shouldProvideAutocomplete", () => {
   it("provides strict autocomplete in an unfinished SFC style block", () => {
