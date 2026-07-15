@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import path from "node:path";
-import { isSubdir, shouldProvideAutocomplete } from "../src/utils/position";
+import { isSubdir, isVueWithPug, shouldProvideAutocomplete } from "../src/utils/position";
 
 describe("shouldProvideAutocomplete", () => {
   it("provides strict autocomplete in an unfinished SFC style block", () => {
@@ -13,6 +13,18 @@ describe("shouldProvideAutocomplete", () => {
     const code = "<style>\n.p:4\n</style>\nplain text";
 
     expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(false);
+  });
+});
+
+describe("isVueWithPug", () => {
+  it("recognizes a multiline Vue template tag with Pug enabled", () => {
+    const code = '<template\n  id="app"\n  lang = "pug"\n>';
+
+    expect(isVueWithPug(code, "App.vue")).toEqual(true);
+  });
+
+  it("does not mistake a data attribute for the Pug language", () => {
+    expect(isVueWithPug('<template data-lang="pug">', "App.vue")).toEqual(false);
   });
 });
 

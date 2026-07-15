@@ -19,7 +19,7 @@ export function uriToFsPath(uri: string): string {
 
 const styleTagsRe = /<style[^>]*>[\s\S]*?(?:<\/style>|<\/>|$)/g;
 const closingStyleTagRe = /(?:<\/style>|<\/>)$/;
-const pugTemplateRe = /<template.*?lang=['"]pug['"][^>]*>/i;
+const pugTemplateRe = /<template\b[^>]*\slang\s*=\s*(?:'pug'|"pug")[^>]*>/i;
 
 export function shouldProvideAutocomplete(code: string, id: string, offset: number) {
   const isSfcLike = id.match(/\.(svelte|vue|astro|marko)$/);
