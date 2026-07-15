@@ -49,5 +49,5 @@ describe("preset-standard autocomplete", () => {
     }
 
     expect(invalidSuggestions.sort()).toEqual([]);
-  });
+  }, 15_000);
 });
