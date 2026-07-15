@@ -189,7 +189,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
   function processSuggestions(suggestions: (string[] | undefined)[], prefix = "", suffix = "") {
     return uniq(suggestions.flat())
-      .filter((i): i is string => !!(i && !i.endsWith("-") && !generator.isBlocked(i)))
+      .filter((i): i is string => !!(i && !i.endsWith("-") && !generator.isBlocked(i) && !generator.isBlocked(prefix + i + suffix)))
       .sort((a, b) => {
         if (/\d/.test(a) && /\D/.test(b)) return 1;
 

@@ -22,6 +22,42 @@ test("preserves a trailing variant while completing the declaration", async () =
   expect(await autocomplete.suggest("p:@hover")).toEqual(["p:4@hover", "p:8@hover"]);
 });
 
+test("filters a conditioned suggestion when the complete token is blocked", async () => {
+  const generator = await createGenerator({
+    blocklist: ["p:4@hover"],
+    rules: [["p:4", { padding: "1rem" }]],
+    variants: [
+      (matcher) =>
+        matcher.endsWith("@hover")
+          ? {
+              matcher: matcher.slice(0, -"@hover".length),
+            }
+          : undefined,
+    ],
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("p:@hover")).toEqual([]);
+});
+
+test("filters a conditioned suggestion when its bare utility is blocked", async () => {
+  const generator = await createGenerator({
+    blocklist: ["p:4"],
+    rules: [["p:4", { padding: "1rem" }]],
+    variants: [
+      (matcher) =>
+        matcher.endsWith("@hover")
+          ? {
+              matcher: matcher.slice(0, -"@hover".length),
+            }
+          : undefined,
+    ],
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("p:@hover")).toEqual([]);
+});
+
 test("instance-cache suggestions do not expose internal alias cache keys", async () => {
   const generator = await createGenerator({
     rules: [[/^dynamic:(.+)$/, ([, value]) => ({ value })]],

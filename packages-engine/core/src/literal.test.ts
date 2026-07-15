@@ -50,6 +50,42 @@ describe("spaceCalcOperators", () => {
   test("non-calc values are untouched", () => {
     expect(spaceCalcOperators("16px/1.5")).toBe("16px/1.5");
   });
+
+  test("stops normalization at the matching math-function boundary", () => {
+    expect(spaceCalcOperators("calc(100%-1rem) url(foo1-2.svg)")).toEqual("calc(100% - 1rem) url(foo1-2.svg)");
+  });
+
+  test("preserves nested non-math function contents", () => {
+    expect(spaceCalcOperators("calc(1px+var(--size,url(foo1-2.svg)))")).toEqual("calc(1px + var(--size,url(foo1-2.svg)))");
+  });
+
+  test("keeps exponent signs while spacing adjacent operators", () => {
+    expect(spaceCalcOperators("calc(1e-3+2)")).toEqual("calc(1e-3 + 2)");
+  });
+
+  test("recognizes calculation keywords as operands", () => {
+    expect(spaceCalcOperators("calc(pi+1) calc(infinity-1) calc(-infinity+NaN)")).toEqual("calc(pi + 1) calc(infinity - 1) calc(-infinity + NaN)");
+  });
+
+  test("recognizes an operand followed by a comment", () => {
+    expect(spaceCalcOperators("calc(1px/* keep */+2px)")).toEqual("calc(1px/* keep */ + 2px)");
+  });
+
+  test("normalizes each math function in a compound value", () => {
+    expect(spaceCalcOperators("min(100%-1rem,50px) max(20px+1rem,30px)")).toEqual("min(100% - 1rem,50px) max(20px + 1rem,30px)");
+  });
+
+  test("preserves escaped parentheses while finding a math-function boundary", () => {
+    expect(spaceCalcOperators(String.raw`calc(var(--x,url(foo\)bar))+2px)`)).toEqual(String.raw`calc(var(--x,url(foo\)bar)) + 2px)`);
+  });
+
+  test("does not match calc inside a non-ASCII CSS identifier", () => {
+    expect(spaceCalcOperators("μcalc(1px+2px)")).toEqual("μcalc(1px+2px)");
+  });
+
+  test("does not match calc inside an escaped CSS identifier", () => {
+    expect(spaceCalcOperators(String.raw`x\calc(1px+2px)`)).toEqual(String.raw`x\calc(1px+2px)`);
+  });
 });
 
 describe("isArbitrary", () => {
