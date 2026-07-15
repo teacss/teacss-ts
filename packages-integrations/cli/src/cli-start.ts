@@ -3,6 +3,7 @@ import { cac } from "cac";
 import { green } from "colorette";
 import { resolve } from "pathe";
 import { version } from "../package.json";
+import { PrettyError } from "./errors";
 import { build } from "./index";
 import type { CliOptions } from "./types";
 
@@ -36,6 +37,9 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
 
       if (String(options.splitCss) === "true") options.splitCss = true;
       if (String(options.splitCss) === "false") options.splitCss = false;
+      if (options.splitCss !== undefined && options.splitCss !== true && options.splitCss !== false && options.splitCss !== "multi" && options.splitCss !== "single") {
+        throw new PrettyError(`Invalid --split-css mode "${String(options.splitCss)}". Expected true, false, multi, or single.`);
+      }
 
       if (patterns) options.patterns = patterns;
 

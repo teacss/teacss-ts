@@ -53,10 +53,70 @@ it("`teacss <glob> --stdout --preset standard` generates CSS with no config", ()
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
 
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--preset", "standard", "--no-preflights"], { cwd: dir, encoding: "utf8" });
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--preset", "standard", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
 
-  expect(res.status).toBe(0);
+  expect(res.status).toEqual(0);
   expect(res.stdout).toContain("padding");
+  expect(res.stdout).not.toContain("TeaCSS v");
+  expect(res.stdout).not.toContain("TeaCSS for production");
+});
+
+it("rejects --stdout together with --out-file", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--out-file", "tea.css"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toEqual(1);
+  expect(res.stderr).toContain("Cannot use --stdout and --out-file at the same time");
+});
+
+it("rejects an invalid --split-css mode", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { color: red; }\n");
+
+  const res = spawnSync("node", [bin, "input.css", "--split-css", "banana"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toEqual(1);
+  expect(res.stderr).toContain('Invalid --split-css mode "banana"');
+});
+
+it("uses a relative source path in generated CSS", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { color: red; }\n");
+
+  const res = spawnSync("node", [bin, "input.css", "--out-file", "tea.css", "--preset", "standard", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  const css = readFileSync(join(dir, "tea.css"), "utf8");
+  expect(css).toContain("/* Source: input.css */");
+  expect(css).not.toContain(dir);
+});
+
+it("omits source comments from minified CSS", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { color: red; }\n");
+
+  const res = spawnSync("node", [bin, "input.css", "--out-file", "tea.css", "--minify", "--preset", "standard", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(readFileSync(join(dir, "tea.css"), "utf8")).not.toContain("/* Source:");
 });
 
 it("reports an unknown fallback preset at the CLI boundary", () => {

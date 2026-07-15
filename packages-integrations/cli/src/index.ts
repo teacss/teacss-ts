@@ -5,7 +5,7 @@ import { hash, SKIP_COMMENT_RE, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
-import { consola } from "consola";
+import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
 import { glob } from "tinyglobby";
 import { version } from "../package.json";
@@ -136,21 +136,21 @@ export async function build(_options: CliOptions) {
   const configResult = await initializeConfig(_options);
   const options = await resolveOptions(_options, configResult.config);
   options.ctx = configResult.ctx;
+  const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
 
   if (options.stdout && options.outFile) {
-    consola.fatal(`Cannot use --stdout and --out-file at the same time`);
-    return;
+    throw new PrettyError(`Cannot use --stdout and --out-file at the same time`);
   }
 
-  consola.log(green(`TeaCSS v${version}`));
+  logger.log(green(`TeaCSS v${version}`));
 
-  if (options.watch) consola.start(`TeaCSS in watch mode...`);
-  else consola.start(`TeaCSS for production...`);
+  if (options.watch) logger.start(`TeaCSS in watch mode...`);
+  else logger.start(`TeaCSS for production...`);
 
   await parseEntries(options, fileCache);
 
   if (fileCache.size === 0) {
-    consola.warn("No files matched the provided patterns.");
+    logger.warn("No files matched the provided patterns.");
     if (!options.watch) return;
   }
 
@@ -209,11 +209,11 @@ export async function build(_options: CliOptions) {
         const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
         watcher.add(resolveWatchFiles(options, sourceFiles, Array.from(configSources)));
 
-        if (type === "change") consola.info(`${cyan(basename(file))} changed, setting new config`);
-        consola.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+        if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
+        logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
       } else {
         if (type === "change") {
-          consola.log(`${green(type)} ${dim(file)}`);
+          logger.log(`${green(type)} ${dim(file)}`);
           const content = await fs.readFile(absolutePath, "utf8");
 
           for (const [, files] of fileCache.entries()) {
@@ -223,7 +223,7 @@ export async function build(_options: CliOptions) {
             }
           }
         } else if (type === "unlink") {
-          consola.log(`${green(type)} ${dim(file)}`);
+          logger.log(`${green(type)} ${dim(file)}`);
           for (const [, files] of fileCache.entries()) {
             const index = files.findIndex((f) => f.id === absolutePath);
             if (index !== -1) {
@@ -232,7 +232,7 @@ export async function build(_options: CliOptions) {
           }
           await ctx.extract("", absolutePath);
         } else if (type === "add") {
-          consola.log(`${green(type)} ${dim(file)}`);
+          logger.log(`${green(type)} ${dim(file)}`);
           await parseEntries(options, fileCache);
         }
       }
@@ -268,7 +268,8 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     if (!input) continue;
 
     if (file.id.endsWith(".css")) {
-      css.push(process.env.CI || process.env.NODE_ENV === "test" ? input : `/* Source: ${file.id} */\n${input}`.trim());
+      const sourcePath = relative(options.cwd, file.id);
+      css.push(process.env.CI || process.env.NODE_ENV === "test" || options.minify ? input : `/* Source: ${sourcePath} */\n${input}`.trim());
     } else {
       (
         await ctx.generator.generate(input, {
