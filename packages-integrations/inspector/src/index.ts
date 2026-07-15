@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import type { TeacssGenerator, TeacssPluginContext } from "@teacss/core";
-import { SKIP_COMMENT_RE } from "@teacss/core";
+import { SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import type {} from "@vitejs/devtools-kit"; // type-only: augments vite's Plugin with `devtools` (erased at runtime)
 import sirv from "sirv";
 import type { Plugin, ViteDevServer } from "vite";
@@ -43,6 +43,11 @@ const tokenView = (modules: Map<string, ModuleEntry>): ModuleTokens => new Map([
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 const MAX_REPL_INPUT = 50_000;
+
+function stripSkippedCode(code: string) {
+  if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
+  return code.replace(SKIP_COMMENT_RE, "");
+}
 
 function hostnameFromHeader(header: string): string {
   if (header.startsWith("[")) {
@@ -261,7 +266,7 @@ export function pluginInspector(): Plugin {
         await activeContext.ready;
         // Mirror the engine's extraction: strip `@teacss-skip` regions so the
         // inspector counts the same tokens the real stylesheet contains.
-        const tokens = (await activeContext.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
+        const tokens = (await activeContext.generator.applyExtractors(stripSkippedCode(code), id, new Set<string>())) as Set<string>;
         if (ctx !== activeContext || latestModuleTransforms.get(partId) !== request) return null;
         // Aggregate semantic query submodules under a single source-file entry.
         // An empty part removes only its own contribution, not sibling parts.

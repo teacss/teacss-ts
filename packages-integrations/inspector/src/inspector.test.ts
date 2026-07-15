@@ -232,6 +232,24 @@ it("keeps the newest inspector transform when extraction finishes out of order",
   expect(module.body.matched.map((item: { token: string }) => item.token)).toEqual(["d:flex"]);
 });
 
+it("keeps repeated unfinished skip regions responsive during inspection", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = "// @teacss-skip-start\n".repeat(10_000);
+  let extracted = "";
+  (generator as any).applyExtractors = (input: string) => {
+    extracted = input;
+    return Promise.resolve(new Set(["p:4"]));
+  };
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  const start = performance.now();
+  await inspector.transform(code, "/a.tsx");
+
+  expect(performance.now() - start < 1_000).toEqual(true);
+  expect(extracted).toEqual(code);
+}, 1_000);
+
 it("does not restore an unlinked module after an in-flight extraction", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const extraction = deferred<Set<string>>();
