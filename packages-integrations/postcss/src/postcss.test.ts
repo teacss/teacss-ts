@@ -49,6 +49,17 @@ it("injects generated utilities at the @teacss at-rule", async () => {
   expect(result.css).toContain("color:red"); // original CSS preserved
 });
 
+it("processes directives when PostCSS does not provide a source file", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { presets: [presetStandard()], content: { inline: ["p:4"], filesystem: [] } } as any,
+    }),
+  ]).process("@teacss;", { from: undefined });
+
+  expect(result.css).toContain("padding");
+  expect(result.css).not.toContain("@teacss");
+});
+
 it("expands @apply inside a rule", async () => {
   const result = await run(".btn{ @apply p:4 bg-color:red-500; }");
 

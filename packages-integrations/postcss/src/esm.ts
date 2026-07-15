@@ -155,9 +155,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   const directiveNames = new Set(Object.values(directiveMap));
 
   return async function plugin(root: Root, result: Result) {
-    const from = result.opts.from?.split("?")[0];
-
-    if (!from) return;
+    const from = result.opts.from?.split("?")[0] || join(cwd, "__teacss_postcss_input.css");
 
     const source = root.toString();
     const mayContainDirective = [...directiveNames].some((name) => source.includes(`@${name}`));
