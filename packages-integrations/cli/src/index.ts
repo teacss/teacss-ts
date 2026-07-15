@@ -293,6 +293,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
       (
         await ctx.generator.generate(input, {
           preflights: false,
+          safelist: false,
           minify: true,
           id: file.id,
         })

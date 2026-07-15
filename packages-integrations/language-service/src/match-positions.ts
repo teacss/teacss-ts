@@ -334,7 +334,7 @@ export async function getMatchedPositionsFromCode(generator: TeacssGenerator, co
   }
 
   const { pug, code: pugCode } = await isPug(generator, s.toString(), id);
-  const result = await generator.generate(pug ? pugCode : s.toString(), { preflights: false });
+  const result = await generator.generate(pug ? pugCode : s.toString(), { preflights: false, safelist: false });
   return getMatchedPositions(code, [...result.matched], annotations, {
     isPug: pug,
     ...options,

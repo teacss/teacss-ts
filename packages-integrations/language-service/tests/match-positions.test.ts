@@ -1,5 +1,27 @@
 import { describe, expect, it } from "bun:test";
-import { getMatchedPositions, getPlainClassMatchedPositionsForPug } from "../src/match-positions";
+import { createGenerator } from "@teacss/core";
+import { getMatchedPositions, getMatchedPositionsFromCode, getPlainClassMatchedPositionsForPug } from "../src/match-positions";
+
+it("does not evaluate the global safelist while locating source tokens", async () => {
+  let safelistCalls = 0;
+  const generator = await createGenerator({
+    rules: [
+      ["used", { color: "red" }],
+      ["safe", { color: "blue" }],
+    ],
+    safelist: [
+      () => {
+        safelistCalls++;
+        return ["safe"];
+      },
+    ],
+  });
+
+  const positions = await getMatchedPositionsFromCode(generator, '<div class="used"></div>');
+
+  expect(positions).toEqual([[12, 16, "used"]]);
+  expect(safelistCalls).toEqual(0);
+});
 
 describe("getMatchedPositions", () => {
   it("locates plain class names in markup", () => {

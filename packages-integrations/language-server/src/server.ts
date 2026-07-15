@@ -247,7 +247,7 @@ async function handleGetMatchedCount(params: { uri: string }) {
   const ctx = await service.contextManager.resolveClosestContext(code, id);
   if (!ctx) return { count: 0 };
 
-  const result = await ctx.generator.generate(code, { id, preflights: false, minify: true });
+  const result = await ctx.generator.generate(code, { id, preflights: false, safelist: false, minify: true });
   return { count: result.matched.size };
 }
 
