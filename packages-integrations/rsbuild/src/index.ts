@@ -175,10 +175,14 @@ export function resolveMinify(minify: Minify | undefined, isProd: boolean): bool
 
 /** Resolve the config (inline `config`, or discovered from `cwd`/`configPath`) and build a generator. */
 async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssGenerator> {
+  return (await resolveGeneratorWithSources(options)).generator;
+}
+
+async function resolveGeneratorWithSources(options: TeacssGenerateOptions): Promise<{ generator: TeacssGenerator; sources: string[] }> {
   const { cwd = process.cwd(), configPath, config } = options;
   const [{ createRecoveryConfigLoader }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
-  return createGenerator(resolved);
+  const resolved = config ? { config, sources: [] } : await createRecoveryConfigLoader()(cwd, configPath);
+  return { generator: await createGenerator(resolved.config), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
@@ -227,14 +231,23 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   const applyEnabled = applyOption !== false;
   const applyTest = (typeof applyOption === "object" && applyOption.test) || CSS_FILE_RE;
 
-  // The `@apply` pass shares one generator across the whole build (built lazily
-  // from the resolved config the first time a file needs inlining).
-  let applyGenerator: Promise<TeacssGenerator> | undefined;
-  const getApplyGenerator = () => (applyGenerator ??= resolveGenerator(generateOptions));
-
   return {
     name: "teacss",
     setup(api) {
+      // Each Rsbuild setup and environment owns its lazy @apply generator.
+      const applyGenerators = new Map<string, Promise<{ generator: TeacssGenerator; sources: string[] }>>();
+      const getApplyGenerator = (environment: string) => {
+        const existing = applyGenerators.get(environment);
+        if (existing) return existing;
+        const generator = resolveGeneratorWithSources(generateOptions);
+        applyGenerators.set(environment, generator);
+        return generator;
+      };
+
+      api.onBeforeEnvironmentCompile(({ environment }) => {
+        applyGenerators.delete(environment.name);
+      });
+
       // One transform over CSS: all `.css` when @apply is on (a superset that still
       // covers the entry even if `apply.test` narrows the scope), else just the
       // entry. Every matched file gets the @apply pass (fast-bailed); the entry
@@ -249,13 +262,25 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         // The entry is (re)processed whenever its config (the entry CSS) changes —
-        // drop the memoized @apply generator so this and subsequent non-entry files
-        // resolve tokens against the fresh config (avoids stale theme in watch/dev).
-        if (isEntry) applyGenerator = applyEnabled && hasEntryConfig ? resolveEntryGenerator(code, entryBase) : undefined;
+        // replace this environment's @apply generator so this and subsequent
+        // non-entry files resolve against the fresh config in watch/dev.
+        if (isEntry) {
+          if (applyEnabled && hasEntryConfig) {
+            applyGenerators.set(
+              environment.name,
+              resolveEntryGenerator(code, entryBase).then((generator) => ({ generator, sources: resourcePath ? [resourcePath] : [] })),
+            );
+          } else applyGenerators.delete(environment.name);
+        }
 
         // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
         // plus the entry itself before its splice. Fast-bail keeps it cheap.
-        const working = applyEnabled && (isEntry || matches(applyTest, path)) ? await applyDirectives(code, path, await getApplyGenerator()) : code;
+        let working = code;
+        if (applyEnabled && (isEntry || matches(applyTest, path))) {
+          const { generator, sources } = await getApplyGenerator(environment.name);
+          for (const source of sources) addDependency(source);
+          working = await applyDirectives(code, path, generator);
+        }
 
         // Non-entry `.css`: done after the @apply pass.
         if (!isEntry) return working === code ? code : { code: working };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
@@ -10,8 +10,13 @@ const CONFIG = { config: { presets: [presetStandard()] } };
 /** Capture the single `api.transform` handler so it can be invoked directly. */
 function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}) {
   let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void }) => Promise<string | { code: string }>;
-  plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), logger: { warn() {}, info() {} } } as any);
-  return (code: string, resourcePath: string) => handler({ code, resourcePath, environment: { config: { mode: "development", output: {} } }, addDependency });
+  let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
+  plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), onBeforeEnvironmentCompile: (fn: typeof beforeCompile) => (beforeCompile = fn), logger: { warn() {}, info() {} } } as any);
+  const run = (code: string, resourcePath: string, environmentName = "web") => handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency });
+  run.beforeCompile = async (environmentName = "web") => {
+    await beforeCompile?.({ environment: { name: environmentName } });
+  };
+  return run;
 }
 const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.code);
 
@@ -64,6 +69,47 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(dependencies.some((file) => /packages-presets\/preset-standard\/(?:dist\/index\.js|src\/index\.ts)$/.test(file))).toEqual(true);
   });
 
+  it("registers the CSS entry as a dependency of non-entry @apply transforms", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-config-"));
+    const entry = join(root, "index.css");
+    await writeFile(join(root, "preset.mjs"), 'export default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\n');
+    await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
+    const dependencies: string[] = [];
+    const run = harness(pluginTeacss({ cwd: root, configPath: entry }), (file) => dependencies.push(file));
+
+    try {
+      const output = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+
+      expect(output.includes("color:red")).toEqual(true);
+      expect(dependencies.includes(entry)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("reloads file-backed @apply config when an environment recompiles", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-reload-"));
+    const entry = join(root, "index.css");
+    await writeFile(join(root, "red.mjs"), 'export default { name: "red", rules: [["brand-rule", { color: "red" }]] };\n');
+    await writeFile(join(root, "blue.mjs"), 'export default { name: "blue", rules: [["brand-rule", { color: "blue" }]] };\n');
+    await writeFile(entry, '@preset "./red.mjs";\n@teacss;\n');
+    const run = harness(pluginTeacss({ cwd: root, configPath: entry }));
+
+    try {
+      const first = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      expect(first.includes("color:red")).toEqual(true);
+
+      await writeFile(entry, '@preset "./blue.mjs";\n@teacss;\n');
+      await run.beforeCompile();
+      const second = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+
+      expect(second.includes("color:blue")).toEqual(true);
+      expect(second.includes("color:red")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("resolves entry @apply against the current in-memory entry config", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-"));
     const entry = join(root, "index.css");
@@ -76,6 +122,60 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       const out = text(await run('@preset "./fresh.mjs";\n.fixture { @apply fresh-rule; }\n@teacss;', entry));
       expect(out).toContain("color:lime");
       expect(out).not.toContain("@apply");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("isolates @apply generators between Rsbuild environments", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-environments-"));
+    const webRoot = join(root, "web");
+    const nodeRoot = join(root, "node");
+    await mkdir(webRoot);
+    await mkdir(nodeRoot);
+    await writeFile(join(webRoot, "preset.mjs"), 'export default { name: "web", rules: [["brand-rule", { color: "red" }]] };\n');
+    await writeFile(join(nodeRoot, "preset.mjs"), 'export default { name: "node", rules: [["brand-rule", { color: "blue" }]] };\n');
+    const run = harness(pluginTeacss());
+
+    try {
+      await run('@preset "./preset.mjs";\n@teacss;', join(webRoot, "index.css"), "web");
+      await run('@preset "./preset.mjs";\n@teacss;', join(nodeRoot, "index.css"), "node");
+
+      const web = text(await run(".web { @apply brand-rule; }", join(webRoot, "style.css"), "web"));
+      const node = text(await run(".node { @apply brand-rule; }", join(nodeRoot, "style.css"), "node"));
+
+      expect(web.includes("color:red")).toEqual(true);
+      expect(web.includes("color:blue")).toEqual(false);
+      expect(node.includes("color:blue")).toEqual(true);
+      expect(node.includes("color:red")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("isolates @apply generators when one plugin instance is set up twice", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-setups-"));
+    const firstRoot = join(root, "first");
+    const secondRoot = join(root, "second");
+    await mkdir(firstRoot);
+    await mkdir(secondRoot);
+    await writeFile(join(firstRoot, "preset.mjs"), 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
+    await writeFile(join(secondRoot, "preset.mjs"), 'export default { name: "second", rules: [["brand-rule", { color: "blue" }]] };\n');
+    const plugin = pluginTeacss();
+    const runFirst = harness(plugin);
+    const runSecond = harness(plugin);
+
+    try {
+      await runFirst('@preset "./preset.mjs";\n@teacss;', join(firstRoot, "index.css"));
+      await runSecond('@preset "./preset.mjs";\n@teacss;', join(secondRoot, "index.css"));
+
+      const first = text(await runFirst(".first { @apply brand-rule; }", join(firstRoot, "style.css")));
+      const second = text(await runSecond(".second { @apply brand-rule; }", join(secondRoot, "style.css")));
+
+      expect(first.includes("color:red")).toEqual(true);
+      expect(first.includes("color:blue")).toEqual(false);
+      expect(second.includes("color:blue")).toEqual(true);
+      expect(second.includes("color:red")).toEqual(false);
     } finally {
       await rm(root, { recursive: true, force: true });
     }
