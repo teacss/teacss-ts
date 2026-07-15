@@ -41,7 +41,9 @@ const borderShorthandKinds = ["width", "style", "color"] as const;
 function borderShorthand(): Overlaps {
   const out: Overlaps = {};
   for (const key of directionKeys) {
-    out[prefixDirection("border", key)] = borderShorthandKinds.flatMap((kind) => sideAtoms(`border-${kind}`, directionConflictMap[key]));
+    const atoms = borderShorthandKinds.flatMap((kind) => sideAtoms(`border-${kind}`, directionConflictMap[key]));
+    if (key === "") atoms.push(...borderImageAtoms);
+    out[prefixDirection("border", key)] = atoms;
   }
   return out;
 }
@@ -443,6 +445,7 @@ const overlaps: Overlaps = {
   "skew-y": ["transform-skew-y"],
 
   transition: transitionAtoms,
+  "transition-behavior": ["transition-behavior"],
   "transition-property": ["transition-property"],
   "transition-duration": ["transition-duration"],
   "transition-delay": ["transition-delay"],

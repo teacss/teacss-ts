@@ -1,5 +1,5 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
-import { escapeRegExp, expandVariantGroup } from "@teacss/core";
+import { escapeRegExp, expandGroups, expandVariantGroup } from "@teacss/core";
 
 interface RegisteredCompileClass {
   body: string;
@@ -77,7 +77,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
 export interface CompileClassOptions {
   /**
    * Trigger regex literal. The default trigger regex literal matches `:css:`,
-   * for example: `<div class=":css: font-bold text-white">`.
+   * for example: `<div class=":css: font-weight:700 text-color:white">`.
    *
    * @example
    * The trigger additionally allows defining a capture group named `name`, which
@@ -87,7 +87,7 @@ export interface CompileClassOptions {
    * export default defineConfig({
    *   transformers: [
    *     transformerCompileClass({
-   *       trigger: /(["'`]):css(?:-)?(?<name>[^\s\1]+)?:\s([^\1]*?)\1/g
+   *       trigger: /(["'`])\s*:css-?(?<name>\S+)?:\s([\s\S]*?)\1/g
    *     }),
    *   ],
    * })
@@ -95,14 +95,14 @@ export interface CompileClassOptions {
    *
    * This regular expression matches `:css-MYNAME:` and uses `MYNAME` in
    * combination with the class prefix as the final class name, for example:
-   * `.uno-MYNAME`. It should be noted that the regex literal needs to include
+   * `.css-MYNAME`. It should be noted that the regex literal needs to include
    * the global flag `/g`.
    *
    * @note
    * This parameter is backwards compatible. It accepts string only trigger
    * words, like `:css:` or a regex literal.
    *
-   * @default `/(["'`]):css(?:-)?(?<name>[^\s\1]+)?:\s([^\1]*?)\1/g`
+   * @default `/(["'`])\s*:css-?(?<name>\S+)?:\s([\s\S]*?)\1/g`
    */
   trigger?: string | RegExp;
 
@@ -175,18 +175,15 @@ export default function transformerCompileClass(options: CompileClassOptions = {
         const definitions = new Map<string, string>();
 
         for (const match of matches) {
-          let body = (match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim())).replace(/\s+/g, " ");
+          const expandedBody = match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim());
+          const bodyTokens = expandGroups(expandedBody).split(/\s+/).filter(Boolean);
+          let body = bodyTokens.join(" ");
 
           const start = match.index!;
           const replacements = [];
 
           if (keepUnknown) {
-            const result = await Promise.all(
-              body
-                .split(/\s+/)
-                .filter(Boolean)
-                .map(async (i) => [i, !!(await generator.parseToken(i))] as const),
-            );
+            const result = await Promise.all(bodyTokens.map(async (i) => [i, !!(await generator.parseToken(i))] as const));
             const known = result.filter(([, matched]) => matched).map(([i]) => i);
             const unknown = result.filter(([, matched]) => !matched).map(([i]) => i);
             replacements.push(...unknown);

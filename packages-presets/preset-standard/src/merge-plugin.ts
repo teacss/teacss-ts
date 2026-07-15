@@ -1,5 +1,22 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
-import { alignContentValues, alignItemsValues, alignSelfValues, containerKeywords, justifyContentValues, justifyItemsValues, justifySelfValues, placeContentValues, placeItemsValues, placeSelfValues } from "./constants";
+import {
+  alignContentValues,
+  alignItemsValues,
+  alignSelfValues,
+  borderCollapseValues,
+  boxSizingValues,
+  containerKeywords,
+  displayValues,
+  flexDirectionValues,
+  flexWrapValues,
+  justifyContentValues,
+  justifyItemsValues,
+  justifySelfValues,
+  placeContentValues,
+  placeItemsValues,
+  placeSelfValues,
+  visibilityValues,
+} from "./constants";
 import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
@@ -47,6 +64,9 @@ const animationPlayValues = new Set(["paused", "running"]);
 const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 const animationRangeNames = new Set(["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"]);
 const transitionPropertyValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
+const transitionPresetValues = new Set(["full", ...transitionPropertyValues]);
+const transitionPresetAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
+const transitionShorthandAtoms = [...transitionPresetAtoms, "transition-delay", "transition-behavior"];
 const easingValues = new Set(["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
 const appearanceValues = new Set(["none", "auto", "base", "base-select", "textfield", "menulist-button", "button", "searchfield", "textarea", "checkbox", "radio", "menulist", "listbox", "meter", "progress-bar"]);
@@ -101,6 +121,12 @@ const caretShapeValues = new Set(["auto", "bar", "block", "underscore"]);
 const printColorAdjustValues = new Set(["economy", "exact"]);
 const readingFlowValues = new Set(["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order"]);
 const positionValues = new Set(["static", "relative", "absolute", "sticky", "fixed", ...globalKeywords]);
+const borderCollapseValueSet = new Set<string>(borderCollapseValues);
+const boxSizingValueSet = new Set<string>(boxSizingValues);
+const displayValueSet = new Set<string>(displayValues);
+const flexDirectionValueSet = new Set<string>(flexDirectionValues);
+const flexWrapValueSet = new Set<string>(flexWrapValues);
+const visibilityValueSet = new Set<string>(visibilityValues);
 const gridTemplateValues = new Set(["none", "subgrid", "stretch"]);
 const gridAutoTrackValues = new Set(["auto", "min", "max", "fr"]);
 const spatialNavigationContainValues = new Set(["auto", "contain"]);
@@ -929,6 +955,11 @@ function isClearlyInvalidTransitionProperty(value: string): boolean {
   return items.length === 0 || items.some((item) => item !== "all" && (item === "none" || !isValidCustomIdent(item)));
 }
 
+function transitionGroup(token: MergerTokenView): string[] | null {
+  if (token.prefix !== "transition" || token.value == null) return null;
+  return transitionPresetValues.has(token.value) ? transitionPresetAtoms : transitionShorthandAtoms;
+}
+
 function isCssString(value: string): boolean {
   return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
 }
@@ -1203,12 +1234,20 @@ function isClearlyInvalidGridAutoTrack(value: string): boolean {
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
+  if (value.length === 0) return true;
   if (isClearlyMalformedIndirectValue(value) && !hasValidArbitraryColorOpacity(token)) return true;
 
   const alignmentValues = alignmentValuesByPrefix.get(token.prefix);
   if (alignmentValues) return isClearlyInvalidEnumValue(value, alignmentValues);
+  if (token.prefix === "all") return !globalKeywords.has(value) && !isCssVariableToken(value);
+  if (token.prefix === "d") return !displayValueSet.has(value) && !isValidIndirectValue(value);
+  if (token.prefix === "box-sizing") return !boxSizingValueSet.has(value);
+  if (token.prefix === "vis") return !visibilityValueSet.has(value);
   if (token.prefix === "position") return !positionValues.has(value);
   if (token.prefix === "flex") return isClearlyInvalidFlexShorthand(value);
+  if (token.prefix === "flex-direction") return !flexDirectionValueSet.has(value);
+  if (token.prefix === "flex-wrap") return !flexWrapValueSet.has(value);
+  if (token.prefix === "border-collapse") return !borderCollapseValueSet.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "z-index") return isClearlyInvalidIntegerValue(value, zIndexKeywords);
   if (token.prefix === "order") return isClearlyInvalidIntegerValue(value, orderKeywords);
   if (token.prefix === "flex-grow" || token.prefix === "flex-shrink") return isClearlyInvalidNonnegativeNumber(value);
@@ -1218,6 +1257,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "grid-column-span" || token.prefix === "grid-row-span") return isClearlyInvalidGridSpan(value);
   if (token.prefix === "grid-auto-columns" || token.prefix === "grid-auto-rows") return isClearlyInvalidGridAutoTrack(value);
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
+  if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?$/.test(token.prefix)) return !isValidIndirectValue(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-width$/.test(token.prefix)) return isClearlyInvalidBorderWidth(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-style$/.test(token.prefix)) return isClearlyInvalidSingleKeywordValue(value, borderStyleValues);
   if (token.prefix === "radius") return isClearlyInvalidRadius(value, 4, true);
@@ -1328,6 +1368,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "spatial-nav-function") return isClearlyInvalidSingleKeywordValue(value, spatialNavigationFunctionValues);
 
   if (token.prefix === "transition-behavior") return isClearlyInvalidKeywordList(value, transitionBehaviorValues);
+  if (token.prefix === "transition") return !transitionPresetValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "transition-property") return isClearlyInvalidTransitionProperty(value);
   if (token.prefix === "transition-duration") return isClearlyInvalidTimeList(value, { nonnegative: true });
   if (token.prefix === "transition-delay" || token.prefix === "animation-delay") return isClearlyInvalidTimeList(value);
@@ -1584,6 +1625,8 @@ export const standardMergePlugin: MergerPlugin = {
     if (isClearlyInvalidReviewedToken(token) || isClearlyInvalidFilterToken(token) || isClearlyInvalidShadowToken(token)) return [atom("invalid", token.raw)];
     const childSpacing = childSpacingGroup(token);
     if (childSpacing != null) return childSpacing;
+    const transition = transitionGroup(token);
+    if (transition != null) return transition;
     const individualTransform = individualTransformGroup(token);
     if (individualTransform != null) return individualTransform;
     if (token.prefix === "text-overflow" && token.value === "truncate") return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];

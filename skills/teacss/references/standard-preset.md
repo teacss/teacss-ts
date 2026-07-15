@@ -65,7 +65,7 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `shadow:3x`, `inset-shadow:2x`, `inset-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
-| scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
+| scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse:collapse`, `cursor:pointer`, `sr:only` |
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
 `flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit

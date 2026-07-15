@@ -157,6 +157,14 @@ describe("transformerCompileClass — options", () => {
 });
 
 describe("transformerCompileClass — variant groups", () => {
+  it("compiles native TeaCSS groups into the shortcut body", async () => {
+    const { out, shortcuts } = await run('<div class=":css: {p:4;m:2}@hover">');
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`<div class="${name}">`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("p:4@hover m:2@hover");
+  });
+
   it("expands variant groups inside the compiled body", async () => {
     const { out, shortcuts } = await run('<div class=":css: hover:(p:4 m:2)">');
     const body = shortcuts.find((s) => s[0] === compiledName(out))?.[1];

@@ -213,6 +213,7 @@ function overlapProbe(prefix: string): string {
     "skew-x": "skew-x:6",
     "skew-y": "skew-y:6",
     transition: "transition:all",
+    "transition-behavior": "transition-behavior:normal",
     "transition-property": "transition-property:all",
     "transition-duration": "transition-duration:100",
     "transition-delay": "transition-delay:100",
@@ -549,6 +550,17 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("animation:fade-in", "animation-range-start:[entry]")).toBe("animation:fade-in animation-range-start:[entry]");
   });
 
+  it("distinguishes transition presets from the complete CSS shorthand", () => {
+    expect(cn("transition-behavior:normal", "transition-behavior:allow-discrete")).toEqual("transition-behavior:allow-discrete");
+    expect(cn("transition-delay:100", "transition:[opacity_200ms_50ms]")).toEqual("transition:[opacity_200ms_50ms]");
+    expect(cn("transition-behavior:allow-discrete", "transition:$value")).toEqual("transition:$value");
+    expect(cn("transition-delay:100", "transition-behavior:allow-discrete", "transition:inherit")).toEqual("transition:inherit");
+    expect(cn("transition:[opacity_200ms]", "transition-delay:100")).toEqual("transition:[opacity_200ms] transition-delay:100");
+    expect(cn("transition:full", "transition-delay:100")).toEqual("transition:full transition-delay:100");
+    expect(cn("transition-behavior:allow-discrete", "transition:full")).toEqual("transition-behavior:allow-discrete transition:full");
+    expect(cn("transition-delay:100", "transition:foo")).toEqual("transition-delay:100 transition:foo");
+  });
+
   it("models flex shorthand resets for its three longhands", () => {
     expect(cn("flex-grow:2", "flex:1")).toEqual("flex:1");
     expect(cn("flex-shrink:0", "flex:1")).toEqual("flex:1");
@@ -561,11 +573,48 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("flex:1", "flex-basis:10px")).toEqual("flex:1 flex-basis:10px");
   });
 
+  it("models the border shorthand reset-only border-image longhands", () => {
+    expect(cn("border-image-source:none", "border:[1px_solid_red]")).toEqual("border:[1px_solid_red]");
+    expect(cn("border-image-source:none", "border:$value")).toEqual("border:$value");
+    expect(cn("border:[1px_solid_red]", "border-image-source:none")).toEqual("border:[1px_solid_red] border-image-source:none");
+    expect(cn("border-image:[url(border.png)_30]", "border:inherit")).toEqual("border:inherit");
+    expect(cn("border:inherit", "border-image:[url(border.png)_30]")).toEqual("border:inherit border-image:[url(border.png)_30]");
+    expect(cn("border-image-source:none", "border-t:[1px_solid_red]")).toEqual("border-image-source:none border-t:[1px_solid_red]");
+    expect(cn("border-image-source:none", "border:foo")).toEqual("border-image-source:none border:foo");
+    expect(cn("border-t-width:1", "border-t:foo")).toEqual("border-t-width:1 border-t:foo");
+  });
+
   it("does not let invalid layout or flex shorthands erase valid component values", () => {
     expect(cn("position-anchor:--menu", "position:foo")).toEqual("position-anchor:--menu position:foo");
     expect(cn("flex-grow:2", "flex:-1")).toEqual("flex-grow:2 flex:-1");
     expect(cn("flex-shrink:0", "flex:foo")).toEqual("flex-shrink:0 flex:foo");
     expect(cn("flex-basis:auto", "flex:[-1_1_auto]")).toEqual("flex-basis:auto flex:[-1_1_auto]");
+  });
+
+  it("does not let empty value tokens erase valid declarations", () => {
+    expect(cn("d:block", "d:")).toEqual("d:block d:");
+    expect(cn("p:4", "p:")).toEqual("p:4 p:");
+    expect(cn("transition-delay:100", "transition:")).toEqual("transition-delay:100 transition:");
+    expect(cn("border-image-source:none", "border:")).toEqual("border-image-source:none border:");
+  });
+
+  it("does not let unsupported static enum values erase valid declarations", () => {
+    expect(cn("all:initial", "all:none")).toEqual("all:initial all:none");
+    expect(cn("all:initial", "all:foo")).toEqual("all:initial all:foo");
+    expect(cn("d:block", "d:foo")).toEqual("d:block d:foo");
+    expect(cn("box-sizing:border-box", "box-sizing:foo")).toEqual("box-sizing:border-box box-sizing:foo");
+    expect(cn("vis:visible", "vis:$value")).toEqual("vis:visible vis:$value");
+    expect(cn("flex-direction:row", "flex-direction:auto")).toEqual("flex-direction:row flex-direction:auto");
+    expect(cn("flex-wrap:wrap", "flex-wrap:none")).toEqual("flex-wrap:wrap flex-wrap:none");
+    expect(cn("border-collapse:collapse", "border-collapse:foo")).toEqual("border-collapse:collapse border-collapse:foo");
+  });
+
+  it("still merges supported enum escape values", () => {
+    expect(cn("all:initial", "all:$reset")).toEqual("all:$reset");
+    expect(cn("d:block", "d:[inline_flow-root]")).toEqual("d:[inline_flow-root]");
+    expect(cn("d:block", "d:$display")).toEqual("d:$display");
+    expect(cn("border-collapse:collapse", "border-collapse:[separate]")).toEqual("border-collapse:[separate]");
+    expect(cn("border-collapse:collapse", "border-collapse:$value")).toEqual("border-collapse:$value");
   });
 
   it("does not let invalid numeric layout or flex values erase valid values", () => {
