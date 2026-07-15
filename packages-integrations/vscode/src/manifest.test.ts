@@ -29,6 +29,13 @@ test("configuration only exposes settings consumed by the extension or server", 
   expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight"]);
 });
 
+test("requires workspace trust before loading executable TeaCSS configuration", () => {
+  expect(manifest.capabilities.untrustedWorkspaces).toEqual({
+    supported: false,
+    description: "TeaCSS loads workspace configuration, preset, and Plug'n'Play modules as executable code. Trust the workspace before enabling the extension.",
+  });
+});
+
 test("light palette covers the same TeaCSS scopes as the default palette", () => {
   expect(Object.keys(colors["[*Light*]"].rules).sort()).toEqual(Object.keys(colors.rules).sort());
 });

@@ -268,5 +268,11 @@
   "engines": {
     "vscode": "^1.125.0"
   },
-  "icon": "logo.png"
+  "icon": "logo.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "TeaCSS loads workspace configuration, preset, and Plug'n'Play modules as executable code. Trust the workspace before enabling the extension."
+    }
+  }
 }
