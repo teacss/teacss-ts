@@ -1,6 +1,6 @@
 import { expandGroups } from "../group";
 import type { Extractor } from "../types";
-import { hash, restoreSkipCode } from "../utils/source";
+import { hash } from "../utils/source";
 
 // Split source on whitespace, quotes, backticks, semicolons, and braces.
 export const defaultSplitRE = /[\\:]?[\s'"`;{}]+/g;
@@ -19,33 +19,92 @@ export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 // URLs). Refuse newlines so a prose `[` cannot swallow a multi-line document,
 // without imposing a silent length limit on valid tokens.
 const bracketSkipFlag = "@teacss-skip-bracket-";
+const bracketSkipRE = /@teacss-skip-bracket-[\da-z]{6}/g;
 const splitBoundaryRE = /[\s'"`;{}]/;
+
+// A compact host object value such as `active:["p:4"]` has the same local
+// `:[…]` shape as an arbitrary value. Keep quoted string arrays visible to the
+// normal source split when an enclosing host-expression boundary disambiguates
+// them; direct class tokens and arbitrary-selector-prefixed tokens stay masked.
+function isHostStringArrayValue(code: string, start: number, end: number): boolean {
+  let index = start + 1;
+  let values = 0;
+
+  while (index < end - 1) {
+    while (/\s/.test(code[index] ?? "")) index++;
+    const quote = code[index];
+    if (quote !== '"' && quote !== "'" && quote !== "`") return false;
+    index++;
+
+    let closed = false;
+    while (index < end - 1) {
+      const char = code[index];
+      if (char === "\\") index += 2;
+      else if (char === quote) {
+        index++;
+        closed = true;
+        break;
+      } else index++;
+    }
+    if (!closed) return false;
+    values++;
+
+    while (/\s/.test(code[index] ?? "")) index++;
+    if (index === end - 1) break;
+    if (code[index] !== ",") return false;
+    index++;
+    while (/\s/.test(code[index] ?? "")) index++;
+    if (index === end - 1) break;
+  }
+  if (values === 0) return false;
+
+  let prefixStart = start - 1;
+  while (prefixStart > 0 && /[\w$-]/.test(code[prefixStart - 1])) prefixStart--;
+  let before = prefixStart - 1;
+  while (before >= 0 && /\s/.test(code[before])) before--;
+  return before >= 0 && "=({,[".includes(code[before]);
+}
 
 function bracketRanges(code: string): Array<readonly [start: number, end: number]> {
   const stack: number[] = [];
   const candidates: Array<readonly [number, number]> = [];
+  let quotedRanges: Array<readonly [number, number]> = [];
   let quote: string | undefined;
+  let quoteStart = -1;
   for (let i = 0; i < code.length; i++) {
     const ch = code[i];
     if (stack.length === 0) {
-      if (ch === "[") stack.push(i);
+      if (ch === "[") {
+        stack.push(i);
+        quotedRanges = [];
+      }
       continue;
     }
     if (ch === "\n" || ch === "\r") {
       stack.length = 0;
+      quotedRanges = [];
       quote = undefined;
+      quoteStart = -1;
       continue;
     }
     if (quote) {
       if (ch === "\\") i++;
-      else if (ch === quote) quote = undefined;
+      else if (ch === quote) {
+        quotedRanges.push([quoteStart + 1, i]);
+        quote = undefined;
+        quoteStart = -1;
+      }
       continue;
     }
-    if (ch === '"' || ch === "'") quote = ch;
-    else if (ch === "\\") {
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      quoteStart = i;
+    } else if (ch === "\\") {
       if (code[i + 1] === "\n" || code[i + 1] === "\r") {
         stack.length = 0;
+        quotedRanges = [];
         quote = undefined;
+        quoteStart = -1;
       }
       i++;
     } else if (ch === "[") {
@@ -53,10 +112,24 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
     } else if (ch === "]") {
       const start = stack.pop()!;
       const end = i + 1;
+      let candidate = false;
       if (end !== start + 2) {
         const attachedToValue = code[start - 1] === ":" || code[start - 1] === "@";
         const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
-        if (attachedToValue || attachedToDeclaration) candidates.push([start, end]);
+        candidate = (attachedToValue && !isHostStringArrayValue(code, start, end)) || attachedToDeclaration;
+        if (candidate) candidates.push([start, end]);
+      }
+      if (stack.length === 0) {
+        if (!candidate) {
+          // Host arrays stay unmasked, but their quoted elements may themselves
+          // contain arbitrary TeaCSS values that still need atomic restoration.
+          for (const [quotedStart, quotedEnd] of quotedRanges) {
+            for (const [nestedStart, nestedEnd] of bracketRanges(code.slice(quotedStart, quotedEnd))) {
+              candidates.push([quotedStart + nestedStart, quotedStart + nestedEnd]);
+            }
+          }
+        }
+        quotedRanges = [];
       }
     }
   }
@@ -69,21 +142,34 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
 }
 
 function maskBracketRegions(code: string, map: Map<string, string>): string {
-  let out = "";
+  const sourceKeys = new Set([...code.matchAll(bracketSkipRE)].map((match) => match[0]));
+  const occupied = new Set([...map.keys(), ...sourceKeys]);
+
+  const out: string[] = [];
   let cursor = 0;
   for (const [start, end] of bracketRanges(code)) {
     const matched = code.slice(start, end);
     let salt = 0;
     let key: string;
-    do {
+    while (true) {
       key = `${bracketSkipFlag}${hash(salt ? `${matched}:${salt}` : matched)}`;
       salt++;
-    } while (map.has(key) || code.includes(key));
+      // Repeated values can share a key; a placeholder already authored in the
+      // source cannot, or restoration would rewrite user text too.
+      if (map.get(key) === matched && !sourceKeys.has(key)) break;
+      if (!occupied.has(key)) break;
+    }
+    occupied.add(key);
     map.set(key, matched);
-    out += code.slice(cursor, start) + key;
+    out.push(code.slice(cursor, start), key);
     cursor = end;
   }
-  return out + code.slice(cursor);
+  out.push(code.slice(cursor));
+  return out.join("");
+}
+
+function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): string {
+  return code.replace(bracketSkipRE, (key) => map.get(key) ?? key);
 }
 
 export function splitCode(code: string): string[] {
@@ -95,7 +181,7 @@ export function splitCode(code: string): string[] {
 
   const skipMap = new Map<string, string>();
   code = maskBracketRegions(code, skipMap);
-  return code.split(defaultSplitRE).map((tok) => (tok.includes(bracketSkipFlag) ? restoreSkipCode(tok, skipMap) : tok));
+  return code.split(defaultSplitRE).map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));
 }
 
 export const extractorSplit: Extractor = {

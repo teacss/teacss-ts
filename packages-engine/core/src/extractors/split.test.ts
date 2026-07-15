@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { hash } from "../utils/source";
 import { extractorSplit, splitCode } from "./split";
 
 /** Meaningful tokens only (drop the empties/markup the split leaves around). */
@@ -37,6 +38,13 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
 describe("splitCode — bracket regions survive the split", () => {
   it("does not mask JavaScript arrays that contain class tokens", () => {
     expect(tokens('const classes = ["grid-columns:5", "grid-columns:6"]')).toEqual(expect.arrayContaining(["grid-columns:5", "grid-columns:6"]));
+    expect(tokens(`const classes = ['content:["hi"]', 'p:4']`)).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
+  });
+
+  it("does not mask compact object string arrays that contain class tokens", () => {
+    expect(tokens('const variants = { active:["p:4", "m:2"] }')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
+    expect(tokens('const variants = { active:["d:flex"] }')).toEqual(expect.arrayContaining(["d:flex"]));
+    expect(tokens(`const variants = { active:['content:["hi"]', 'p:4'] }`)).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
   });
 
   it("masks the matched bracket occurrence when the same text appears earlier", () => {
@@ -54,6 +62,11 @@ describe("splitCode — bracket regions survive the split", () => {
 
   it('keeps a double-quoted `content:["hi"]` whole', () => {
     expect(tokens('content:["hi"] p:4')).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
+  });
+
+  it("keeps comma-separated quoted arbitrary values whole", () => {
+    expect(tokens('font-family:["Inter","Arial"] p:4')).toEqual(['font-family:["Inter","Arial"]', "p:4"]);
+    expect(tokens('[&]:font-family:["Inter","Arial"] p:4')).toEqual(['[&]:font-family:["Inter","Arial"]', "p:4"]);
   });
 
   it("keeps closing brackets and condition operators inside quoted arbitrary strings", () => {
@@ -91,6 +104,13 @@ describe("splitCode — bracket regions survive the split", () => {
 
   it("restores two identical bracket tokens (shared skip key)", () => {
     expect(tokens('content:[""] content:[""]')).toEqual(['content:[""]', 'content:[""]']);
+  });
+
+  it("does not restore placeholder-like text that already exists in the source", () => {
+    const bracket = '["hi"]';
+    const placeholder = `@teacss-skip-bracket-${hash(bracket)}`;
+
+    expect(tokens(`${placeholder} content:${bracket}`)).toEqual([placeholder, `content:${bracket}`]);
   });
 
   it("does not corrupt a digit-bearing token adjacent to a bracket token", () => {
