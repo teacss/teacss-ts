@@ -41,9 +41,14 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
     const keys = a2z.flatMap((i) => [i, ...a2zd.map((j) => `${i}${j}`)]);
 
-    await Promise.all(keys.map((key) => suggest(key).then((i) => i.forEach((j) => matched.add(j)))));
+    for (const suggestions of await Promise.all(keys.map((key) => suggest(key)))) {
+      for (const suggestion of suggestions) matched.add(suggestion);
+    }
 
-    await Promise.all([...matched].filter((i) => /^\w+$/.test(i) && i.length > 3).map((i) => suggest(`${i}-`).then((i) => i.forEach((j) => matched.add(j)))));
+    const expanded = [...matched].filter((i) => /^\w+$/.test(i) && i.length > 3);
+    for (const suggestions of await Promise.all(expanded.map((i) => suggest(`${i}-`)))) {
+      for (const suggestion of suggestions) matched.add(suggestion);
+    }
 
     return matched;
   }

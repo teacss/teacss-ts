@@ -83,3 +83,22 @@ test("refreshes suggestions after the generator config changes", async () => {
   expect(await autocomplete.suggest("new:")).toEqual(["new:token"]);
   expect(await autocomplete.suggest("old:")).toEqual([]);
 });
+
+test("enumerates async suggestions in prefix order", async () => {
+  const generator = await createGenerator({
+    autocomplete: {
+      templates: [
+        async (input) => {
+          if (input === "a") {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            return ["first"];
+          }
+          return input === "b" ? ["second"] : [];
+        },
+      ],
+    },
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect([...(await autocomplete.enumerate())]).toEqual(["first", "second"]);
+});
