@@ -1,7 +1,7 @@
 import type { EncodedSourceMap } from "@jridgewell/remapping";
 import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformer, SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
-import { IGNORE_COMMENT, restoreSkipCode, SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT, transformSkipCode } from "@teacss/core";
+import { IGNORE_COMMENT, restoreSkipCode } from "@teacss/core";
 import MagicString from "magic-string";
 import {
   beginModulePhaseRequest,
@@ -22,6 +22,7 @@ import {
   runModuleCleanup,
   wasModuleRemoved,
 } from "./module-state";
+import { maskSkippedCode } from "./skip-code";
 import { getTransformerContext } from "./transformer-context";
 
 function composeSourceMaps(maps: EncodedSourceMap[], original: string): EncodedSourceMap {
@@ -36,11 +37,6 @@ function unchangedTransformResult(code: string, id: string) {
     code,
     map: new MagicString(code).generateMap({ hires: true, includeContent: true, source: id }) as EncodedSourceMap,
   };
-}
-
-function maskSkippedCode(code: string, skipMap: Map<string, string>) {
-  if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
-  return transformSkipCode(code, skipMap, SKIP_COMMENT_RE, "@teacss-skip-placeholder-");
 }
 
 async function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext, lifecycleContext: TeacssPluginContext) {

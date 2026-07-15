@@ -2,7 +2,7 @@ import process from "node:process";
 import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import type { SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, SKIP_COMMENT_RE } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { deprecationCheck } from "./deprecation";
@@ -23,6 +23,7 @@ import {
   runModuleCleanup,
   wasModuleRemoved,
 } from "./module-state";
+import { stripSkippedCode } from "./skip-code";
 import { createTransformerContext, getTransformerContext, setTransformerContext, type TransformerContextController } from "./transformer-context";
 import { replayTransformerPipeline } from "./transformers";
 
@@ -131,7 +132,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
               output = transformed?.code ?? source;
             }
             const next = new Set<string>();
-            if (included) await prepared.generator.applyExtractors(output.replace(SKIP_COMMENT_RE, ""), id, next);
+            if (included) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
             return { code, content, id, included, next, output, source, version: moduleVersion };
           }),
         );
@@ -363,7 +364,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     const deletionLock = id && !code ? acquireModuleLifecycle(context, id) : undefined;
     if (id && deletionLock) markModuleRemoved(context, id);
     const generator = await _generator;
-    const cleaned = code.replace(SKIP_COMMENT_RE, "");
+    const cleaned = stripSkippedCode(code);
     if (id) {
       if (!code) {
         const release = await deletionLock!;

@@ -1,6 +1,7 @@
 import type { LoadConfigResult } from "@teacss/config";
 import type { PreparedGeneratorConfig, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { BetterMap, SKIP_COMMENT_RE } from "@teacss/core";
+import { BetterMap } from "@teacss/core";
+import { stripSkippedCode } from "./skip-code";
 
 class SwitchableSet<T> extends Set<T> {
   constructor(private target: Set<T>) {
@@ -201,7 +202,7 @@ export function createTransformerContext<Config extends UserConfig>(
     if (mode === "active") return await liveContext.extract(code, id);
     if (mode === "detached") return;
     if (!id) {
-      await candidateGenerator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, stagedTokens);
+      await candidateGenerator.applyExtractors(stripSkippedCode(code), id, stagedTokens);
       return;
     }
 
@@ -216,7 +217,7 @@ export function createTransformerContext<Config extends UserConfig>(
 
     const next = new Set<string>();
     try {
-      await candidateGenerator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, next);
+      await candidateGenerator.applyExtractors(stripSkippedCode(code), id, next);
       if (stagedExtractionRequests.get(id) !== request) return;
       stagedModules.set(id, code);
       stagedExtractions.set(id, { code, tokens: next });

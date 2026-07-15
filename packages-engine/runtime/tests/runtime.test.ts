@@ -718,6 +718,18 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens).sort()).toEqual(["anonymous-tail", "anonymous-visible", "app-token", "tail-token", "visible-token"]);
   });
 
+  it("keeps repeated unfinished skip regions responsive during extraction", async () => {
+    const ctx = createContext();
+    const code = "// @teacss-skip-start\n".repeat(10_000);
+    await ctx.ready;
+
+    const start = performance.now();
+    await ctx.extract(code, "app.tsx");
+
+    expect(performance.now() - start < 1_000).toEqual(true);
+    expect(ctx.modules.get("app.tsx")).toEqual(code);
+  }, 1_000);
+
   it("commits the latest overlapping extraction from a staged transformer", async () => {
     let markOlderStarted = () => {};
     let markNewerFinished = () => {};
