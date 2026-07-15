@@ -78,6 +78,8 @@ describe("position", () => {
   assertMerge(["position:absolute", "position:relative!"], "position:relative!");
   assertMerge(["position:absolute@hover", "position:relative"], "position:absolute@hover position:relative");
   assertMerge(["position:absolute@hover", "position:relative@hover"], "position:relative@hover");
+  assertMerge(["position-anchor:--menu", "position:absolute"], "position:absolute");
+  assertMerge(["position:absolute", "position-anchor:--menu"], "position:absolute position-anchor:--menu");
 });
 
 describe("z-index", () => {

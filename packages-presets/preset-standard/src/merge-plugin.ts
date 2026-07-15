@@ -1,6 +1,6 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
 import { containerKeywords } from "./constants";
-import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
+import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, isNegativeNumericLiteral, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
@@ -100,6 +100,9 @@ const forcedColorAdjustValues = new Set(["auto", "none", "preserve-parent-color"
 const caretShapeValues = new Set(["auto", "bar", "block", "underscore"]);
 const printColorAdjustValues = new Set(["economy", "exact"]);
 const readingFlowValues = new Set(["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order"]);
+const positionValues = new Set(["static", "relative", "absolute", "sticky", "fixed", ...globalKeywords]);
+const gridTemplateValues = new Set(["none", "subgrid", "stretch"]);
+const gridAutoTrackValues = new Set(["auto", "min", "max", "fr"]);
 const spatialNavigationContainValues = new Set(["auto", "contain"]);
 const spatialNavigationActionValues = new Set(["auto", "focus", "scroll"]);
 const spatialNavigationFunctionValues = new Set(["normal", "grid"]);
@@ -111,6 +114,7 @@ const cssLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc
 const nonnegativeCssLengthPercentageRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
 const motionLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:px|pt|pc|q|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 const resolutionRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?:dpi|dpcm|dppx|x)$/i;
+const gridAutoTrackSpacingRe = /^(?:-?(?:\d+|\d*\.\d+)(?:px|pt|pc|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm|rpx)?|(?:px|[sld]?v[wh]))$/i;
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -1124,11 +1128,42 @@ function isClearlyInvalidGap(value: string, maxComponents: number): boolean {
   return components.length < 1 || components.length > maxComponents || components.some((component) => !isValidLengthPercentageComponent(component));
 }
 
+function isClearlyInvalidFlexShorthand(value: string): boolean {
+  if (value === "none" || value === "auto" || value === "initial" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).some(isNegativeNumericLiteral);
+  return !nonnegativeCssNumberRe.test(value);
+}
+
+function isClearlyInvalidGridTemplate(value: string): boolean {
+  return !gridTemplateValues.has(value) && !isValidIndirectValue(value) && !/^[1-9]\d*$/.test(value);
+}
+
+function isClearlyInvalidGridLine(value: string): boolean {
+  if (value === "auto" || isValidIndirectValue(value)) return false;
+  return !/^-?\d+$/.test(value) || Number(value) === 0;
+}
+
+function isClearlyInvalidGridSpan(value: string): boolean {
+  return value !== "full" && !/^[1-9]\d*$/.test(value);
+}
+
+function isClearlyInvalidGridAutoTrack(value: string): boolean {
+  if (gridAutoTrackValues.has(value) || isValidIndirectValue(value)) return false;
+  return !gridAutoTrackSpacingRe.test(value) || Number.parseFloat(value) < 0;
+}
+
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
   if (isClearlyMalformedIndirectValue(value) && !hasValidArbitraryColorOpacity(token)) return true;
 
+  if (token.prefix === "position") return !positionValues.has(value);
+  if (token.prefix === "flex") return isClearlyInvalidFlexShorthand(value);
+  if (token.prefix === "grid-columns" || token.prefix === "grid-rows") return isClearlyInvalidGridTemplate(value);
+  if (/^grid-(?:column|row)(?:-(?:start|end))?$/.test(token.prefix)) return isClearlyInvalidGridLine(value);
+  if (token.prefix === "grid-column-span" || token.prefix === "grid-row-span") return isClearlyInvalidGridSpan(value);
+  if (token.prefix === "grid-auto-columns" || token.prefix === "grid-auto-rows") return isClearlyInvalidGridAutoTrack(value);
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-width$/.test(token.prefix)) return isClearlyInvalidBorderWidth(value);
   if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-style$/.test(token.prefix)) return isClearlyInvalidSingleKeywordValue(value, borderStyleValues);

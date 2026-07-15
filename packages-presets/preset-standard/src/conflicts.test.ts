@@ -20,6 +20,7 @@ function overlapProbe(prefix: string): string {
     d: "d:block",
     "box-sizing": "box-sizing:border-box",
     position: "position:relative",
+    "position-anchor": "position-anchor:--anchor",
     vis: "vis:hidden",
     flex: "flex:1",
     "flex-grow": "flex-grow:1",
@@ -333,6 +334,8 @@ describe("standard conflict table", () => {
     expect(conflicts.keywords["flex-wrap-reverse"]).toBeUndefined();
     expect(conflicts.overlaps.d).toEqual(["display"]);
     expect(conflicts.overlaps.display).toBeUndefined();
+    expect(conflicts.overlaps.position).toEqual(["position", "position-anchor"]);
+    expect(conflicts.overlaps["position-anchor"]).toEqual(["position-anchor"]);
     expect(conflicts.overlaps["flex-wrap"]).toEqual(["flex-wrap"]);
     expect(conflicts.overlaps.flex).toEqual(["flex-grow", "flex-shrink", "flex-basis"]);
     expect(conflicts.overlaps["flex-grow"]).toEqual(["flex-grow"]);
@@ -556,6 +559,27 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("flex:$x", "flex-basis:10px")).toEqual("flex:$x flex-basis:10px");
     expect(cn("flex:1", "flex-shrink:0")).toEqual("flex:1 flex-shrink:0");
     expect(cn("flex:1", "flex-basis:10px")).toEqual("flex:1 flex-basis:10px");
+  });
+
+  it("does not let invalid layout or flex shorthands erase valid component values", () => {
+    expect(cn("position-anchor:--menu", "position:foo")).toEqual("position-anchor:--menu position:foo");
+    expect(cn("flex-grow:2", "flex:-1")).toEqual("flex-grow:2 flex:-1");
+    expect(cn("flex-shrink:0", "flex:foo")).toEqual("flex-shrink:0 flex:foo");
+    expect(cn("flex-basis:auto", "flex:[-1_1_auto]")).toEqual("flex-basis:auto flex:[-1_1_auto]");
+  });
+
+  it("does not let invalid grid numbers erase valid placement or track values", () => {
+    expect(cn("grid-columns:3", "grid-columns:0")).toEqual("grid-columns:3 grid-columns:0");
+    expect(cn("grid-column-start:2", "grid-column:0")).toEqual("grid-column-start:2 grid-column:0");
+    expect(cn("grid-row-end:-1", "grid-row:1.5")).toEqual("grid-row-end:-1 grid-row:1.5");
+    expect(cn("grid-column-start:2", "grid-column-span:0")).toEqual("grid-column-start:2 grid-column-span:0");
+    expect(cn("grid-auto-columns:auto", "grid-auto-columns:-4")).toEqual("grid-auto-columns:auto grid-auto-columns:-4");
+  });
+
+  it("still merges valid grid arbitrary and variable values", () => {
+    expect(cn("grid-columns:3", "grid-columns:$tracks")).toEqual("grid-columns:$tracks");
+    expect(cn("grid-column-start:2", "grid-column:[1/3]")).toEqual("grid-column:[1/3]");
+    expect(cn("grid-auto-columns:auto", "grid-auto-columns:[calc(1rem_-_2rem)]")).toEqual("grid-auto-columns:[calc(1rem_-_2rem)]");
   });
 
   it("keeps transform-function components composable while raw transform remains last-token-wins", () => {
