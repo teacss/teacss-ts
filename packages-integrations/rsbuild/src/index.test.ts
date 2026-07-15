@@ -457,6 +457,19 @@ describe("@teacss/rsbuild optimize", () => {
     expect(css).toContain(".ok");
     expect(skipped).toBeGreaterThan(0);
   });
+
+  it("preserves a variable-backed all declaration", async () => {
+    const { css, skipped } = await optimize(".reset{all:var(--reset)}", {});
+    expect(css).toContain("all:var(--reset)");
+    expect(skipped).toEqual(0);
+  });
+
+  it("preserves standard position-try rules", async () => {
+    const { css, skipped } = await optimize("@position-try --shift { left: auto; right: 12px; }", {});
+    expect(css).toContain("@position-try --shift");
+    expect(css).toContain("right:12px");
+    expect(skipped).toEqual(0);
+  });
 });
 
 describe("@teacss/rsbuild resolveMinify", () => {

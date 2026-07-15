@@ -196,8 +196,26 @@ async function generateEntryCssWithState(entryCss: string, options: GenerateEntr
 export async function optimize(css: string, { minify = true, targets, browserslist }: { minify?: boolean; targets?: Targets; browserslist?: string[] } = {}): Promise<{ css: string; skipped: number }> {
   const { transform, browserslistToTargets } = await import("lightningcss");
   const resolvedTargets = targets ?? (browserslist?.length ? browserslistToTargets(browserslist) : DEFAULT_TARGETS);
-  const out = transform({ filename: "teacss.css", code: Buffer.from(css), minify, errorRecovery: true, targets: resolvedTargets });
-  return { css: out.code.toString(), skipped: out.warnings?.length ?? 0 };
+  const protectedAll = protectVariableAllDeclarations(css);
+  const out = transform({
+    filename: "teacss.css",
+    code: Buffer.from(protectedAll.css),
+    minify,
+    errorRecovery: true,
+    targets: resolvedTargets,
+    customAtRules: { "position-try": { prelude: "<custom-ident>", body: "declaration-list" } },
+  });
+  return { css: protectedAll.restore(out.code.toString()), skipped: out.warnings?.length ?? 0 };
+}
+
+const variableAllDeclarationRE = /(^|[;{])((?:\s|\/\*[\s\S]*?\*\/)*)all((?:\s|\/\*[\s\S]*?\*\/)*):((?:\s|\/\*[\s\S]*?\*\/)*)(?=(?:var|env)\()/gi;
+
+/** Work around Lightning CSS rejecting valid substitution functions on `all`. */
+function protectVariableAllDeclarations(css: string): { css: string; restore: (output: string) => string } {
+  let placeholder = "--teacss-optimized-all";
+  while (css.includes(placeholder)) placeholder += "-x";
+  const protectedCss = css.replace(variableAllDeclarationRE, (_match, boundary, before, between, after) => `${boundary}${before}${placeholder}${between}:${after}`);
+  return { css: protectedCss, restore: (output) => output.replaceAll(placeholder, "all") };
 }
 
 /** Whether to minify, from Rsbuild's `output.minify` config + build mode. */
