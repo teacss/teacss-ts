@@ -211,6 +211,49 @@ describe("defaults", () => {
     expect(ctx.modules.has("app.tsx")).toEqual(false);
   });
 
+  it("does not add anonymous tokens from an extraction that finishes after reload", async () => {
+    let markStarted = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const config = {
+      extractors: [
+        {
+          name: "old-delayed",
+          async extract({ code }: { code: string }) {
+            markStarted();
+            await pending;
+            return [code];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+
+    const stale = ctx.extract("old-token");
+    await started;
+    config.extractors = [
+      {
+        name: "new",
+        async extract({ code }: { code: string }) {
+          return [code];
+        },
+      },
+    ];
+    await ctx.reloadConfig();
+    release();
+    await stale;
+
+    expect(Array.from(ctx.tokens)).toEqual([]);
+    await ctx.extract("new-token");
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
+  });
+
   it("notifies stateful transformers when a tracked module is deleted", async () => {
     const removed: string[] = [];
     const ctx = createContext({

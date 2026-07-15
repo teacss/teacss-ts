@@ -171,8 +171,13 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
       return;
     }
+    const activeConfig = generator.config;
+    const next = new Set(tokens);
+    await generator.applyExtractors(cleaned, id, next);
+    if (generator.config !== activeConfig) return;
+
     const before = tokens.size;
-    await generator.applyExtractors(cleaned, id, tokens);
+    for (const token of next) tokens.add(token);
     if (tokens.size > before) invalidate();
   }
 
