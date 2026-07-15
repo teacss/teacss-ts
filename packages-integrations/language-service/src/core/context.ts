@@ -19,6 +19,7 @@ const noopLogger: ContextLogger = { log() {}, warn() {} };
 const frameworkConfigRE = /^(?:vite|svelte|astro|iles)\.config/;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
 const FILE_CONTEXT_CACHE_LIMIT = 100;
+const CONFIG_EXISTS_CACHE_LIMIT = 100;
 
 type UnoContext = TeacssPluginContext<UserConfig<any>> | null | undefined;
 
@@ -350,9 +351,10 @@ export class ContextManager {
   }
 
   private async discoverAndLoadConfig(file: string): Promise<UnoContext> {
-    const configDir = await this.findConfigDirectory(path.dirname(file));
+    const lifecycleVersion = this.lifecycleVersion;
+    const configDir = await this.findConfigDirectory(path.dirname(file), lifecycleVersion);
 
-    if (!configDir || this.contextsMap.has(configDir)) return undefined;
+    if (lifecycleVersion !== this.lifecycleVersion || !configDir || this.contextsMap.has(configDir)) return undefined;
 
     // Log only on first discovery
     if (!this.discoveredConfigs.has(configDir)) {
@@ -360,7 +362,10 @@ export class ContextManager {
       this.discoveredConfigs.add(configDir);
     }
 
-    await this.loadContextInDirectory(configDir);
+    const loadVersion = this.contextLoadVersions.get(configDir) ?? 0;
+    await this.loadContextInDirectoryWithVersion(configDir, lifecycleVersion, loadVersion);
+
+    if (!this.isLoadCurrent(configDir, lifecycleVersion, loadVersion)) return undefined;
 
     const context = this.contextsMap.get(configDir);
     if (context) setBoundedMapValue(this.fileContextCache, file, context, FILE_CONTEXT_CACHE_LIMIT);
@@ -368,10 +373,13 @@ export class ContextManager {
     return context;
   }
 
-  private async findConfigDirectory(startDir: string): Promise<string | undefined> {
+  private async findConfigDirectory(startDir: string, lifecycleVersion: number): Promise<string | undefined> {
     // Check cache first
     const cached = this.configExistsCache.get(startDir);
-    if (cached !== undefined) return cached || undefined;
+    if (cached !== undefined) {
+      setBoundedMapValue(this.configExistsCache, startDir, cached, CONFIG_EXISTS_CACHE_LIMIT);
+      return cached || undefined;
+    }
 
     const searchBoundary = this.getWorkspaceBoundary(startDir);
     if (!searchBoundary) return undefined;
@@ -387,12 +395,14 @@ export class ContextManager {
       // Check if this directory is already cached
       const cached = this.configExistsCache.get(dir);
       if (cached !== undefined) {
+        setBoundedMapValue(this.configExistsCache, dir, cached, CONFIG_EXISTS_CACHE_LIMIT);
         this.cacheSearchPath(searchedDirs, cached || false);
         return cached || undefined;
       }
 
       // Check for CSS entry sources.
       const hasConfig = await this.hasConfigFiles(dir);
+      if (lifecycleVersion !== this.lifecycleVersion) return undefined;
       if (hasConfig) {
         this.cacheSearchPath(searchedDirs, dir);
         return dir;
@@ -423,6 +433,6 @@ export class ContextManager {
   }
 
   private cacheSearchPath(dirs: string[], result: string | false) {
-    for (const dir of dirs) this.configExistsCache.set(dir, result);
+    for (const dir of dirs) setBoundedMapValue(this.configExistsCache, dir, result, CONFIG_EXISTS_CACHE_LIMIT);
   }
 }

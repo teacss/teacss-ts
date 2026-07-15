@@ -146,6 +146,31 @@ it("does not restore an initial root replaced while initialization is in flight"
   expect(manager.configSources).toEqual([entryB]);
 });
 
+it("does not attach a discovered context after its workspace root is replaced", async () => {
+  const tempDir = await createTempWorkspace();
+  const initialRoot = path.join(tempDir, "workspace-a");
+  const configuredRoot = path.join(tempDir, "workspace-b");
+  const nestedConfig = path.join(initialRoot, "packages", "app");
+  const sourceFile = path.join(nestedConfig, "src", "App.tsx");
+  const configuredEntry = path.join(configuredRoot, "index.css");
+
+  const sourceCode = await writeSourceFile(sourceFile);
+  await writeFile(path.join(nestedConfig, "index.css"), "@teacss;\n");
+  await mkdir(configuredRoot, { recursive: true });
+  await writeFile(configuredEntry, "@teacss;\n");
+
+  const manager = new ContextManager(initialRoot, logger);
+  await manager.ready;
+
+  const staleResolution = manager.resolveClosestContext(sourceCode, sourceFile);
+  await manager.setRoots([configuredRoot]);
+
+  await expect(staleResolution).resolves.toBeUndefined();
+  expect(Array.from(manager.contextsMap.keys())).toEqual([configuredRoot]);
+  expect(manager.configSources).toEqual([configuredEntry]);
+  await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeUndefined();
+});
+
 it("stops forwarding reloads from an unloaded context", async () => {
   const workspace = await createTempWorkspace();
   await writeFile(path.join(workspace, "index.css"), "@teacss;\n");
@@ -223,6 +248,29 @@ it("releases the cached context for a closed document", async () => {
   manager.releaseDocument(sourceFile);
   await manager.resolveClosestContext(sourceCode, sourceFile);
   expect(filterCalls).toEqual(2);
+});
+
+it("bounds cached config discovery misses during long-running sessions", async () => {
+  const workspace = await createTempWorkspace();
+  const manager = new ContextManager(workspace, logger);
+  await manager.ready;
+  const discovery = manager as unknown as { hasConfigFiles(dir: string): Promise<boolean> };
+  let checks = 0;
+  discovery.hasConfigFiles = async () => {
+    checks++;
+    return false;
+  };
+  const sourceCode = '<div className="p:4" />\n';
+  const oldestFile = path.join(workspace, "oldest", "App.tsx");
+
+  await manager.resolveClosestContext(sourceCode, oldestFile);
+  for (let index = 0; index < 100; index++) {
+    await manager.resolveClosestContext(sourceCode, path.join(workspace, `directory-${index}`, "App.tsx"));
+  }
+  expect(checks).toEqual(102);
+
+  await manager.resolveClosestContext(sourceCode, oldestFile);
+  expect(checks).toEqual(103);
 });
 
 it("does not add an implicit preset to a CSS entry", async () => {
