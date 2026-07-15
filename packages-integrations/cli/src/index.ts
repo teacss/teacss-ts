@@ -12,7 +12,7 @@ import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
 
 async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
   if (ctx.getConfigFileList().length || !preset) return;
@@ -169,7 +169,15 @@ export async function build(_options: CliOptions) {
   async function startWatcher() {
     if (!options.watch) return;
     const { ctx } = options;
-    const watcher = await getWatcher(options);
+    const queuedEvents: Array<[string, string]> = [];
+    let canHandleEvents = false;
+    const watcher = await getWatcher(options, (type, file) => {
+      if (!canHandleEvents) {
+        queuedEvents.push([type, file]);
+        return;
+      }
+      void handleWatchEvent(type, file).catch(handleError);
+    });
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     // Retain previously seen config sources so a deleted entry is still
     // recognized when the watcher reports its recreation.
@@ -177,9 +185,12 @@ export async function build(_options: CliOptions) {
     const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
 
     watcher.add(watchedFiles);
-    watcher.on("all", (type, file) => {
+    canHandleEvents = true;
+    for (const [type, file] of queuedEvents) {
       void handleWatchEvent(type, file).catch(handleError);
-    });
+    }
+    queuedEvents.length = 0;
+    await waitForWatcherReady(watcher);
 
     async function handleWatchEvent(type: string, file: string) {
       const absolutePath = resolve(options.cwd, file);

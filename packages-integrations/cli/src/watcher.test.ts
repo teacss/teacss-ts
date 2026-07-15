@@ -1,5 +1,5 @@
 import { expect, it, spyOn } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
@@ -152,7 +152,7 @@ it("serializes a trailing build behind the current build", async () => {
 });
 
 async function waitFor(check: () => boolean) {
-  for (let attempt = 0; attempt < 60; attempt++) {
+  for (let attempt = 0; attempt < 100; attempt++) {
     if (check()) return;
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
@@ -170,6 +170,7 @@ it("uses native file events by default", async () => {
     const watcher = await getWatcher();
     try {
       expect(watcher.options.usePolling).toEqual(false);
+      await waitFor(() => existsSync(output));
     } finally {
       await watcher.close();
     }
@@ -196,6 +197,39 @@ it("keeps watching when a glob initially matches no files", async () => {
       await watcher.close();
     }
   } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reconciles a source change while watch mode starts", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  const readFile = fs.readFile.bind(fs);
+  let changedSource = false;
+  writeFileSync(source, '<div class="p:4"></div>\n');
+  const mockReadFile = async (...args: Parameters<typeof fs.readFile>) => {
+    const content = await readFile(...args);
+    if (!changedSource && String(args[0]) === source) {
+      changedSource = true;
+      writeFileSync(source, '<div class="m:2"></div>\n');
+    }
+    return content;
+  };
+  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
+      expect(readFileSync(output, "utf8").includes("margin:")).toEqual(true);
+      expect(readFileSync(output, "utf8").includes("padding:")).toEqual(false);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    readSource.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });

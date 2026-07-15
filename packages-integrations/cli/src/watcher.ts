@@ -6,6 +6,7 @@ import { isDynamicPattern } from "tinyglobby";
 import type { ResolvedCliOptions } from "./types";
 
 let watcher: FSWatcher;
+const watcherReady = new WeakMap<FSWatcher, Promise<void>>();
 
 export function createBuildScheduler(build: () => Promise<unknown>, onError: (error: unknown) => unknown, wait = 100) {
   return debounce(() => build().catch(onError), wait);
@@ -58,7 +59,11 @@ export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: s
   return false;
 }
 
-export async function getWatcher(options?: ResolvedCliOptions) {
+export function waitForWatcherReady(target: FSWatcher) {
+  return watcherReady.get(target) ?? Promise.resolve();
+}
+
+export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: string, file: string) => void) {
   // test case entry without options
   if (watcher && !options) return watcher;
 
@@ -68,11 +73,33 @@ export async function getWatcher(options?: ResolvedCliOptions) {
   const ignored = ["**/{.git,node_modules}/**"];
   const patterns = resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() });
   // cli may create multiple watchers
-  const newWatcher = watch(patterns, {
+  const newWatcher = watch([], {
     ignoreInitial: false,
     ignorePermissionErrors: true,
     ignored,
   });
+  if (onEvent) newWatcher.on("all", onEvent);
+  watcherReady.set(
+    newWatcher,
+    new Promise<void>((resolveReady, rejectReady) => {
+      const cleanup = () => {
+        newWatcher.off("ready", onReady);
+        newWatcher.off("error", onError);
+      };
+      const onReady = () => {
+        cleanup();
+        resolveReady();
+      };
+      const onError = (error: unknown) => {
+        cleanup();
+        rejectReady(error);
+      };
+
+      newWatcher.once("ready", onReady);
+      newWatcher.once("error", onError);
+    }),
+  );
+  newWatcher.add(patterns);
   watcher = newWatcher;
   return newWatcher;
 }
