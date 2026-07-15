@@ -90,6 +90,7 @@
     "colorette": "^2.0.20",
     "consola": "^3.4.2",
     "fzf": "^0.5.2",
+    "jiti": "^2.7.0",
     "lightningcss": "^1.32.0",
     "lru-cache": "^11.5.1",
     "magic-string": "^0.30.21",

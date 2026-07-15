@@ -26,7 +26,8 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "consola": "catalog:"
+    "consola": "catalog:",
+    "jiti": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"

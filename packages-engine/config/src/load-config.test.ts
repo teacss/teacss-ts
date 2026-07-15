@@ -146,6 +146,64 @@ it("resolves a relative config path from the provided cwd", async () => {
   expect((result.config as any).theme?.colors?.brand?.["500"]).toBe("#abcdef");
 });
 
+it("returns the bounded same-package local preset graph as config sources", async () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.mjs");
+  const external = join(dir, "external");
+  mkdirSync(external);
+  writeFileSync(dependency, 'export const name = "dependency";\n');
+  writeFileSync(join(external, "package.json"), '{ "type": "module" }\n');
+  writeFileSync(join(external, "dependency.mjs"), 'export const suffix = "external";\n');
+  writeFileSync(join(external, "index.mjs"), 'export { suffix } from "./dependency.mjs";\n');
+  writeFileSync(preset, 'import { createGenerator } from "@teacss/core";\nimport { name } from "./dependency.mjs";\nimport { suffix } from "./external/index.mjs";\nexport default async () => ({ name: name + ":" + suffix + ":" + typeof createGenerator });\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+
+  const result = await loadConfig(dir, dir);
+
+  expect((result.config as any).presets[0].name).toEqual("dependency:external:function");
+  expect(result.sources).toEqual([entry, preset, dependency]);
+});
+
+it("reloads and tracks CommonJS dependencies imported by a local preset", async () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.cjs");
+  writeFileSync(dependency, 'module.exports = { name: "first" };\n');
+  writeFileSync(preset, 'import dependency from "./dependency.cjs";\nexport default { name: dependency.name };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+
+  const first = await loadConfig(dir, dir);
+  writeFileSync(dependency, 'module.exports = { name: "second" };\n');
+  const second = await loadConfig(dir, dir);
+
+  expect((first.config as any).presets[0].name).toEqual("first");
+  expect(first.sources).toEqual([entry, preset, dependency]);
+  expect((second.config as any).presets[0].name).toEqual("second");
+  expect(second.sources).toEqual([entry, preset, dependency]);
+});
+
+it("reloads and tracks JSON dependencies imported by a local preset", async () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.json");
+  writeFileSync(dependency, '{ "name": "first" }\n');
+  writeFileSync(preset, 'import dependency from "./dependency.json";\nexport default { name: dependency.name };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+
+  const first = await loadConfig(dir, dir);
+  writeFileSync(dependency, '{ "name": "second" }\n');
+  const second = await loadConfig(dir, dir);
+
+  expect((first.config as any).presets[0].name).toEqual("first");
+  expect(first.sources).toEqual([entry, preset, dependency]);
+  expect((second.config as any).presets[0].name).toEqual("second");
+  expect(second.sources).toEqual([entry, preset, dependency]);
+});
+
 it("does not discover CSS files outside the entry conventions", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "loose.css"), "@teacss;\n");
@@ -172,6 +230,71 @@ it("recovery loader returns the last good config when resolution throws", async 
   expect(reportError.mock.calls.length).toEqual(1);
   expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
   expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
+});
+
+it("recovery loader exposes a missing local preset as a config source", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const initialPreset = join(dir, "initial.mjs");
+  const missingPreset = join(dir, "missing.mjs");
+  writeFileSync(initialPreset, 'export default { name: "initial" };\n');
+  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  await load(dir, dir);
+  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  const recovered = await load(dir, dir);
+
+  expect(recovered.sources.includes(missingPreset)).toEqual(true);
+});
+
+it("recovery loader exposes and recovers a missing transitive preset dependency", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.mjs");
+  const missingDependency = join(dir, "missing.mjs");
+  writeFileSync(dependency, 'export const name = "first";\n');
+  writeFileSync(preset, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const first = await load(dir, dir);
+  writeFileSync(dependency, 'export { name } from "./missing.mjs";\n');
+  const recovered = await load(dir, dir);
+  writeFileSync(missingDependency, 'export const name = "second";\n');
+  const second = await load(dir, dir);
+
+  expect((first.config as any).presets[0].name).toEqual("first");
+  expect((recovered.config as any).presets[0].name).toEqual("first");
+  expect(recovered.sources.includes(missingDependency)).toEqual(true);
+  expect((second.config as any).presets[0].name).toEqual("second");
+});
+
+it("recovery loader watches extension candidates for a missing extensionless preset dependency", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.ts");
+  const missingDependency = join(dir, "missing.ts");
+  writeFileSync(dependency, 'export const name = "first";\n');
+  writeFileSync(preset, 'import { name } from "./dependency";\nexport default { name };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const first = await load(dir, dir);
+  writeFileSync(dependency, 'export { name } from "./missing";\n');
+  const recovered = await load(dir, dir);
+  writeFileSync(missingDependency, 'export const name = "second";\n');
+  const second = await load(dir, dir);
+
+  expect((first.config as any).presets[0].name).toEqual("first");
+  expect((recovered.config as any).presets[0].name).toEqual("first");
+  expect(recovered.sources.includes(missingDependency)).toEqual(true);
+  expect((second.config as any).presets[0].name).toEqual("second");
 });
 
 it("recovery loader never returns config from a different root", async () => {
@@ -278,6 +401,7 @@ it("recovery loader does not report failures from superseded requests", async ()
 
   writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.mjs";\n@teacss;\n');
   const latestRecovery = await load(dir, dir);
-  expect(latestRecovery).toEqual(fast);
+  expect(latestRecovery.config).toEqual(fast.config);
+  expect(latestRecovery.sources).toEqual([...fast.sources, join(dir, "missing-preset.mjs")]);
   expect(reportError.mock.calls.length).toEqual(1);
 });

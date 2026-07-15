@@ -54,6 +54,15 @@ export const symbols: ControlSymbols = {
 
 type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 
+export interface PreparedGeneratorConfig<Theme extends object = object> {
+  readonly config: ResolvedConfig<Theme>;
+  readonly defaults: UserConfigDefaults<Theme>;
+  /** Isolated generator for validating work against `config` before commit. */
+  readonly generator: TeacssGenerator<Theme>;
+  readonly userConfig: UserConfig<Theme>;
+  readonly version: number;
+}
+
 /**
  * Numeric sort key for a width media query, so at-rule blocks cascade mobile-first
  * regardless of unit/digit count: `min-width` ascending (larger overrides), `max-width`
@@ -124,6 +133,23 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _configVersion = 0;
+  private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
+
+  private dispatchConfig(config: ResolvedConfig<Theme>) {
+    const registered = Object.hasOwn(this.events.events, "config") ? this.events.events.config : undefined;
+    const listeners = Array.isArray(registered) ? [...registered] : [];
+    const errors: unknown[] = [];
+    for (const listener of listeners) {
+      try {
+        listener(config);
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    if (!errors.length) return;
+    console.error("[@teacss/core] Configuration observer failed:", new AggregateError(errors, "Configuration observers failed"));
+  }
+
   private getDynamicIndex(config: ResolvedConfig<Theme>) {
     if (this._dynamicIndex?.config !== config) {
       this._dynamicIndex = { config, ...buildDynamicIndex(config.rulesDynamic) };
@@ -148,33 +174,59 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // rather than resetting to an empty one.
     if (!userConfig) return;
 
+    const prepared = await this.prepareConfig(userConfig, defaults);
+    this.commitConfig(prepared);
+  }
+
+  /** Resolve a candidate configuration without mutating this live generator. */
+  async prepareConfig(userConfig: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<PreparedGeneratorConfig<Theme>> {
     const version = ++this._configVersion;
     const nextDefaults = defaults ?? this.defaults;
     const config = await resolveConfig(userConfig, nextDefaults);
-    if (version !== this._configVersion) return;
+    const candidate = new TeacssGeneratorInternal(userConfig, nextDefaults);
+    candidate.config = config;
+    const prepared: PreparedGeneratorConfig<Theme> = Object.freeze({
+      config,
+      defaults: nextDefaults,
+      generator: candidate as TeacssGenerator<Theme>,
+      userConfig,
+      version,
+    });
+    this._preparedConfigs.add(prepared);
+    return prepared;
+  }
 
-    this.defaults = nextDefaults;
-    this.userConfig = userConfig;
+  /** Commit a prepared configuration if no newer configuration request superseded it. */
+  commitConfig(prepared: PreparedGeneratorConfig<Theme>): boolean {
+    if (!this._preparedConfigs.delete(prepared) || prepared.version !== this._configVersion || prepared.generator.config !== prepared.config) return false;
+
+    this.defaults = prepared.defaults;
+    this.userConfig = prepared.userConfig;
     this.blocked.clear();
     this.parentOrders.clear();
     this.activatedRules.clear();
     this.cache.clear();
-    this.config = config;
-    this.events.emit("config", this.config);
+    this.config = prepared.config;
+    this.dispatchConfig(this.config);
+    return true;
   }
 
   applyExtractors(code: string, id?: string, extracted?: Set<string>): Promise<Set<string>>;
   applyExtractors(code: string, id?: string, extracted?: CountableSet<string>): Promise<CountableSet<string>>;
   async applyExtractors(code: string, id?: string, extracted: Set<string> | CountableSet<string> = new Set<string>()): Promise<Set<string> | CountableSet<string>> {
+    return await this.applyExtractorsForConfig(this.config, code, id, extracted);
+  }
+
+  private async applyExtractorsForConfig(config: ResolvedConfig<Theme>, code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
     const context: ExtractorContext = {
       original: code,
       code,
       id,
       extracted,
-      envMode: this.config.envMode,
+      envMode: config.envMode,
     };
 
-    for (const extractor of this.config.extractors) {
+    for (const extractor of config.extractors) {
       const result = await extractor.extract?.(context);
 
       if (!result) continue;

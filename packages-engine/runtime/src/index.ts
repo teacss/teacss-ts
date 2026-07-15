@@ -1,4 +1,5 @@
 export * from "./context";
 export * from "./defaults";
 export * from "./deprecation";
-export * from "./transformers";
+export { getModuleOutput } from "./module-state";
+export { applyTransformerPipeline, applyTransformers } from "./transformers";

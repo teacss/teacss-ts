@@ -3,7 +3,7 @@ import process from "node:process";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
-import { applyTransformerPipeline, createContext } from "@teacss/runtime";
+import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
 import { type LightningCSSOptions, normalizePath, type Plugin, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 
@@ -52,27 +52,33 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let server: ViteDevServer | undefined;
   let disposeInvalidation: (() => void) | undefined;
   let removeServerCloseListener: (() => void) | undefined;
-  // Keep previously seen sources too, so deletion and recreation still trigger
-  // a config reload while Vite is watching.
-  const configSources = new Set<string>();
+  // The runtime config list retains recovery candidates from the latest load.
+  // Replace this snapshot after every reload so obsolete graph nodes cannot
+  // keep triggering unrelated replays.
+  let configSources = new Set<string>();
   const latestTransforms = new Map<string, object>();
   const moduleSources = new Map<string, string>();
   const moduleOutputs = new Map<string, string>();
   const pendingTransforms = new Set<Promise<void>>();
   let configReplay: Promise<void> | undefined;
 
-  function recordConfigSources(root?: string) {
+  function recordConfigSources(root = ctx.root) {
     const activeSources = ctx.getConfigFileList().map(normalizePath);
-    for (const file of activeSources) configSources.add(file);
-    if (!root || typeof engineConfig === "object") return;
+    const nextSources = new Set(activeSources);
+    if (typeof engineConfig === "object") {
+      configSources = nextSources;
+      return;
+    }
 
     const target = normalizePath(typeof engineConfig === "string" ? resolve(root, engineConfig) : root);
     // A string that resolves directly to the active source is an explicit entry
     // file. Otherwise it is a discovery root whose topology can change.
-    if (activeSources.includes(target)) return;
-    configSources.add(normalizePath(join(target, "package.json")));
-    configSources.add(normalizePath(join(target, "index.css")));
-    configSources.add(normalizePath(join(target, "src", "index.css")));
+    if (!activeSources.includes(target)) {
+      nextSources.add(normalizePath(join(target, "package.json")));
+      nextSources.add(normalizePath(join(target, "index.css")));
+      nextSources.add(normalizePath(join(target, "src", "index.css")));
+    }
+    configSources = nextSources;
   }
 
   async function resolveEntryId() {
@@ -118,21 +124,17 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   async function transformModule(code: string, id: string, recordSource: boolean) {
     const request = {};
     latestTransforms.set(id, request);
+    if (recordSource) moduleSources.set(id, code);
     try {
       const transformed = await applyTransformerPipeline(ctx, code, id);
       if (latestTransforms.get(id) !== request) return transformed ?? null;
+      if (recordSource) {
+        if (transformed) moduleOutputs.set(id, transformed.code);
+        else moduleOutputs.delete(id);
+      }
       if (ctx.filter(code, id)) {
-        if (recordSource) {
-          moduleSources.set(id, code);
-          if (transformed) moduleOutputs.set(id, transformed.code);
-          else moduleOutputs.delete(id);
-        }
         await ctx.extract(transformed?.code ?? code, id);
       } else {
-        if (recordSource) {
-          moduleSources.delete(id);
-          moduleOutputs.delete(id);
-        }
         if (ctx.modules.has(id)) await ctx.extract("", id);
       }
       return transformed ?? null;
@@ -162,18 +164,19 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
   async function replayModules() {
     const sources = Array.from(moduleSources);
-    for (const [id] of sources) await ctx.extract("", id);
-    await ctx.reloadConfig();
-    recordConfigSources(ctx.root);
+    const previousOutputs = new Map(sources.map(([id, code]) => [id, moduleOutputs.get(id) ?? code]));
+    try {
+      await ctx.reloadConfig();
+    } finally {
+      recordConfigSources(ctx.root);
+    }
     await resolveEntryId();
     const changedModules: string[] = [];
     for (const [id, code] of sources) {
-      const previous = moduleOutputs.get(id) ?? code;
-      const transformed = await transformModule(code, id, false);
-      const output = transformed?.code ?? code;
-      if (transformed) moduleOutputs.set(id, transformed.code);
-      else moduleOutputs.delete(id);
-      if (output !== previous) changedModules.push(id);
+      const output = getModuleOutput(ctx, id) ?? code;
+      if (output === code) moduleOutputs.delete(id);
+      else moduleOutputs.set(id, output);
+      if (output !== previousOutputs.get(id)) changedModules.push(id);
     }
     invalidateChangedModules(changedModules);
   }
@@ -280,8 +283,11 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       const configChanged = configSources.has(normalizePath(id));
 
       if (configChanged) {
-        await scheduleConfigReplay();
-        for (const file of configSources) this.addWatchFile(file);
+        try {
+          await scheduleConfigReplay();
+        } finally {
+          for (const file of configSources) this.addWatchFile(file);
+        }
         changed = true;
       } else if (configReplay) await configReplay;
 

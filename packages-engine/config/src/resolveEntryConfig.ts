@@ -1,7 +1,7 @@
 import { createGenerator, type UserConfig } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
 import { parseEntry } from "./parseEntry";
-import { resolvePresets } from "./resolvePresets";
+import { resolvePresetGraph } from "./resolvePresets";
 
 export interface ResolveEntryResult {
   /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
@@ -10,6 +10,8 @@ export interface ResolveEntryResult {
   unknown: string[];
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
+  /** Absolute same-package modules behind local relative or absolute preset specifiers. */
+  sources: string[];
 }
 
 /** The theme's scale-namespace keys (drops `modes` / `defaultMode` and any non-object). */
@@ -28,7 +30,8 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
 export async function resolveEntryConfig(entryCss: string, base: string): Promise<ResolveEntryResult> {
   const entry = parseEntry(entryCss);
 
-  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : [];
+  const resolvedPresets = entry.presets.length ? await resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] };
+  const presets = resolvedPresets.presets;
 
   // Discover the theme's scale namespaces from the resolved presets, then map
   // @custom into a theme patch (deep-merged by the generator).
@@ -42,5 +45,6 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
     config: { presets, theme, content: { filesystem } } as UserConfig,
     unknown,
     hasTeacss: entry.hasTeacss,
+    sources: resolvedPresets.sources,
   };
 }

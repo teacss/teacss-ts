@@ -12,6 +12,35 @@ phase explicitly. Stateful transformers can implement `onModuleRemoved(id, ctx)`
 to release module-owned registrations when a build integration deletes a source
 module.
 
+Configuration reloads are transactional. The runtime resolves a candidate
+configuration, replays tracked sources through its transformers and extractors,
+and settles staged tasks before switching the live configuration, modules, and
+tokens together. A failed candidate leaves the last successful runtime state
+active. The configuration source list still follows the latest resolved attempt
+so build integrations can watch candidate dependencies and recover from a later
+file change. Once the new snapshot commits, lifecycle observers and cleanup hooks
+are isolated and reported as diagnostics rather than turning the successful
+reload into a rollback-style rejection. `ctx.modules` contains only currently
+included modules; the runtime
+can retain an original source or last extracted content internally so a later
+filter expansion can reactivate them without replaying transformed content as
+source.
+The read-only `getModuleOutput(ctx, id)` helper is a build-integration API.
+Unlike active-only `ctx.modules`, it can expose the latest successful
+full-pipeline output from an `idFilter` transformer even when global content
+filtering excludes that module. Failed transforms and failed configuration
+replays retain the last successful output; deleting the module clears it.
+
+Transforms for the same module may overlap. Full pipelines, and explicit calls
+within the same phase, reconcile to the latest source and transformer context,
+so a superseded call resolves with the latest transformed output instead of
+publishing stale state. Stateful transformers should therefore key state by the
+passed `ctx` (or its `ctx.generator`) rather than a global module-ID-only store:
+staging and completed configuration generations use isolated contexts.
+`onModuleRemoved` must be idempotent because deletion, reload, and late transform
+reconciliation can call cleanup more than once before replaying the current
+source.
+
 `onReload` and `onInvalidate` subscriptions return a disposer. Integrations that
 own shorter-lived contexts should call it when that context is released.
 

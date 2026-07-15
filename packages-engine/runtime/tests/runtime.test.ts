@@ -1,6 +1,11 @@
-import { describe, expect, it } from "bun:test";
-import type { UserConfig } from "@teacss/core";
-import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
+import { describe, expect, it, spyOn } from "bun:test";
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { SourceCodeTransformer, UserConfig } from "@teacss/core";
+import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
+import { acquireModuleLifecycle, getModuleContent, getModulePhaseVersion, getModulePipelineVersion, getModuleRemovalVersion, getModuleSource } from "../src/module-state";
+import { getTransformerContext } from "../src/transformer-context";
 
 describe("defaults", () => {
   it("pipeline include matches common source files", () => {
@@ -23,6 +28,21 @@ describe("defaults", () => {
     expect(ctx.generator.config.envMode).toEqual("dev");
   });
 
+  it("uses pipeline filters resolved from presets", async () => {
+    const ctx = createContext({
+      presets: [
+        {
+          name: "preset-filter",
+          content: { pipeline: { include: [/only[.]tea$/] } },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    expect(ctx.filter("token", "app.tsx")).toEqual(false);
+    expect(ctx.filter("token", "only.tea")).toEqual(true);
+  });
+
   it("tracks an explicit reload through the ready promise", async () => {
     const ctx = createContext();
     await ctx.ready;
@@ -31,6 +51,125 @@ describe("defaults", () => {
 
     expect(Object.is(ctx.ready, reload)).toEqual(true);
     await reload;
+  });
+
+  it("keeps the generator identity and config subscriptions across reload", async () => {
+    const config: UserConfig = { rules: [["initial", { color: "blue" }]] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    const generator = ctx.generator;
+    let configEvents = 0;
+    let eventTransformerConfig: object | undefined;
+    let eventInvalidations = 0;
+    ctx.onInvalidate(() => {
+      eventInvalidations++;
+    });
+    generator.events.on("config", () => {
+      configEvents++;
+      const transformerContext = getTransformerContext(ctx);
+      eventTransformerConfig = transformerContext.generator.config;
+      transformerContext.invalidate();
+    });
+
+    config.rules = [["next", { color: "green" }]];
+    await ctx.reloadConfig();
+
+    expect(Object.is(ctx.generator, generator)).toEqual(true);
+    expect(configEvents).toEqual(1);
+    expect(Object.is(eventTransformerConfig, ctx.generator.config)).toEqual(true);
+    expect(eventInvalidations).toEqual(2);
+  });
+
+  it("keeps committed reload state when observers and old cleanup fail", async () => {
+    const report = spyOn(console, "error").mockImplementation(() => {});
+    let cleanupCalls = 0;
+    let configObserverCalls = 0;
+    let invalidationObserverCalls = 0;
+    let reloadObserverCalls = 0;
+    const config: UserConfig = {
+      transformers: [
+        {
+          name: "old",
+          transform() {},
+          onModuleRemoved() {
+            cleanupCalls++;
+            throw new Error("cleanup observer failed");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+
+    try {
+      await ctx.ready;
+      await applyTransformerPipeline(ctx, "old", "app.tsx");
+      await ctx.extract("old", "app.tsx");
+      ctx.generator.events.on("config", () => {
+        throw new Error("config observer failed");
+      });
+      ctx.generator.events.on("config", () => {
+        configObserverCalls++;
+      });
+      ctx.onInvalidate(() => {
+        throw new Error("invalidation observer failed");
+      });
+      ctx.onInvalidate(() => {
+        invalidationObserverCalls++;
+      });
+      ctx.onReload(() => {
+        throw new Error("reload observer failed");
+      });
+      ctx.onReload(() => {
+        reloadObserverCalls++;
+      });
+
+      config.transformers = [{ name: "replacement", transform() {} }];
+      await ctx.reloadConfig();
+
+      expect(ctx.generator.config.transformers?.[0]?.name).toEqual("replacement");
+      expect((await ctx.getConfig()).transformers?.[0]?.name).toEqual("replacement");
+      expect(cleanupCalls).toEqual(1);
+      expect(configObserverCalls).toEqual(1);
+      expect(invalidationObserverCalls).toEqual(1);
+      expect(reloadObserverCalls).toEqual(1);
+      expect(report.mock.calls.length).toEqual(4);
+      expect(report.mock.calls.every((call) => call[1] instanceof AggregateError)).toEqual(true);
+
+      await applyTransformerPipeline(ctx, "current", "app.tsx");
+      await ctx.extract("current", "app.tsx");
+      expect(ctx.modules.get("app.tsx")).toEqual("current");
+    } finally {
+      report.mockRestore();
+    }
+  });
+
+  it("releases module locks and restores the old transformer context when commit throws", async () => {
+    const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract("old", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    const commitConfig = ctx.generator.commitConfig;
+    ctx.generator.commitConfig = () => {
+      throw new Error("commit failed before commit point");
+    };
+    config.transformers = [{ name: "candidate", transform() {} }];
+
+    await expect(ctx.reloadConfig()).rejects.toThrow("commit failed before commit point");
+    ctx.generator.commitConfig = commitConfig;
+    const update = ctx.extract("current", "app.tsx").then(() => true);
+    const settled = await Promise.race([
+      update,
+      new Promise<false>((resolve) => {
+        setTimeout(() => resolve(false), 50);
+      }),
+    ]);
+
+    expect(settled).toEqual(true);
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Object.is(getTransformerContext(ctx).generator.config, previousConfig)).toEqual(true);
+    expect(ctx.modules.get("app.tsx")).toEqual("current");
   });
 
   it("allows lifecycle listeners to unsubscribe", async () => {
@@ -100,11 +239,50 @@ describe("defaults", () => {
   it("drains settled tasks after a flush failure", async () => {
     const ctx = createContext();
     await ctx.ready;
-    ctx.tasks.push(Promise.reject(new Error("task failed")));
+    let resolveDelayedTask = () => {};
+    const delayedTask = new Promise<void>((resolve) => {
+      resolveDelayedTask = resolve;
+    });
+    const failedTask = Promise.reject(new Error("task failed"));
+    ctx.tasks.push(failedTask, delayedTask);
+    let flushSettled = false;
+    const flush = ctx.flushTasks().finally(() => {
+      flushSettled = true;
+    });
 
-    await expect(ctx.flushTasks()).rejects.toThrow("task failed");
+    await Promise.resolve();
+    expect(flushSettled).toEqual(false);
+    expect(ctx.tasks).toEqual([failedTask, delayedTask]);
+    resolveDelayedTask();
+
+    await expect(flush).rejects.toThrow("task failed");
     expect(ctx.tasks).toEqual([]);
     await expect(ctx.flushTasks()).resolves.toEqual(undefined);
+  });
+
+  it("drains tasks appended by a failing task before the flush settles", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let resolveFollowup = () => {};
+    const followup = new Promise<void>((resolve) => {
+      resolveFollowup = resolve;
+    });
+    const first = Promise.reject(new Error("first task failed")).finally(() => {
+      ctx.tasks.push(followup);
+    });
+    ctx.tasks.push(first);
+    let flushSettled = false;
+    const flush = ctx.flushTasks().finally(() => {
+      flushSettled = true;
+    });
+
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(flushSettled).toEqual(false);
+    resolveFollowup();
+
+    await expect(flush).rejects.toThrow("first task failed");
+    expect(ctx.tasks).toEqual([]);
   });
 
   it("drains each task when flushes overlap", async () => {
@@ -120,16 +298,19 @@ describe("defaults", () => {
     });
 
     ctx.tasks.push(firstTask);
-    const firstFlush = ctx.flushTasks();
+    let firstFlushSettled = false;
+    const firstFlush = ctx.flushTasks().finally(() => {
+      firstFlushSettled = true;
+    });
     ctx.tasks.push(secondTask);
     const secondFlush = ctx.flushTasks();
 
     resolveFirst();
-    await firstFlush;
-    expect(ctx.tasks).toEqual([secondTask]);
+    await Promise.resolve();
+    expect(firstFlushSettled).toEqual(false);
 
     resolveSecond();
-    await secondFlush;
+    await Promise.all([firstFlush, secondFlush]);
     expect(ctx.tasks).toEqual([]);
   });
 
@@ -211,6 +392,138 @@ describe("defaults", () => {
     expect(ctx.modules.has("app.tsx")).toEqual(false);
   });
 
+  it("keeps a re-added module when an extraction from before deletion finishes later", async () => {
+    let markStarted = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "delayed",
+          async extract({ code }) {
+            if (code === "stale-token") {
+              markStarted();
+              await pending;
+            }
+            return [code];
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const stale = ctx.extract("stale-token", "app.tsx");
+    await started;
+    await ctx.extract("", "app.tsx");
+    await ctx.extract("current-token", "app.tsx");
+    release();
+    await stale;
+
+    expect(ctx.modules.get("app.tsx")).toEqual("current-token");
+    expect(Array.from(ctx.tokens)).toEqual(["current-token"]);
+  });
+
+  it("keeps the previous module, content, and tokens when an extraction update fails", async () => {
+    let fail = false;
+    const config = {
+      content: { pipeline: { include: [/app[.]tsx$/] } },
+      extractors: [
+        {
+          name: "controlled",
+          extract({ code }: { code: string }) {
+            if (fail) throw new Error("extraction failed");
+            return [code];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+
+    fail = true;
+    await expect(ctx.extract("new-token", "app.tsx")).rejects.toThrow("extraction failed");
+
+    expect(ctx.modules.get("app.tsx")).toEqual("old-token");
+    expect(Array.from(ctx.tokens)).toEqual(["old-token"]);
+
+    config.content.pipeline.include = [/other[.]tsx$/];
+    await ctx.reloadConfig();
+    fail = false;
+    config.content.pipeline.include = [/app[.]tsx$/];
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("app.tsx")).toEqual("old-token");
+    expect(Array.from(ctx.tokens)).toEqual(["old-token"]);
+  });
+
+  it("does not retain a new module after its first extraction fails", async () => {
+    let fail = true;
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "controlled",
+          extract({ code }) {
+            if (fail) throw new Error("first extraction failed");
+            return [code];
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    await expect(ctx.extract("ghost-token", "app.tsx")).rejects.toThrow("first extraction failed");
+    await ctx.reloadConfig();
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+    expect(ctx.tokens.has("ghost-token")).toEqual(false);
+
+    fail = false;
+    await ctx.extract("current-token", "app.tsx");
+    expect(ctx.modules.get("app.tsx")).toEqual("current-token");
+    expect(Array.from(ctx.tokens)).toEqual(["current-token"]);
+  });
+
+  it("retries a first identified extraction after configuration commits", async () => {
+    let markExtractionStarted = () => {};
+    let releaseExtraction = () => {};
+    const extractionStarted = new Promise<void>((resolve) => {
+      markExtractionStarted = resolve;
+    });
+    const extractionRelease = new Promise<void>((resolve) => {
+      releaseExtraction = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [
+        {
+          name: "old-delayed",
+          async extract({ code }) {
+            markExtractionStarted();
+            await extractionRelease;
+            return [`old:${code}`];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+
+    const extraction = ctx.extract("first-token", "first.tsx");
+    await extractionStarted;
+    config.extractors = [{ name: "current", extract: ({ code }) => [`current:${code}`] }];
+    await ctx.reloadConfig();
+    releaseExtraction();
+    await extraction;
+
+    expect(ctx.modules.get("first.tsx")).toEqual("first-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["current:first-token", "first-token"]);
+    expect(ctx.tokens.has("old:first-token")).toEqual(false);
+  });
+
   it("does not add anonymous tokens from an extraction that finishes after reload", async () => {
     let markStarted = () => {};
     let release = () => {};
@@ -254,6 +567,888 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
   });
 
+  it("keeps the last good config and candidates when reload extraction fails", async () => {
+    const config: UserConfig = {
+      extractors: [
+        {
+          name: "working",
+          extract({ code }) {
+            return [code];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    const previousRawConfig = await ctx.getConfig();
+    let configEvents = 0;
+    let reloadEvents = 0;
+    ctx.generator.events.on("config", () => {
+      configEvents++;
+    });
+    ctx.onReload(() => {
+      reloadEvents++;
+    });
+
+    config.extractors = [
+      {
+        name: "broken",
+        extract() {
+          throw new Error("extract failed");
+        },
+      },
+    ];
+
+    await expect(ctx.reloadConfig()).rejects.toThrow("extract failed");
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["old-token"]);
+    expect(ctx.modules.get("app.tsx")).toEqual("old-token");
+    expect(configEvents).toEqual(0);
+    expect(reloadEvents).toEqual(0);
+    expect(Object.is(await ctx.getConfig(), previousRawConfig)).toEqual(true);
+  });
+
+  it("keeps the last good config when transformer replay fails", async () => {
+    const config: UserConfig = {
+      transformers: [{ name: "working", transform() {} }],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old-token", "app.tsx");
+    await ctx.extract("old-token", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    const previousRawConfig = await ctx.getConfig();
+    let configEvents = 0;
+    let reloadEvents = 0;
+    ctx.generator.events.on("config", () => {
+      configEvents++;
+    });
+    ctx.onReload(() => {
+      reloadEvents++;
+    });
+
+    config.transformers = [
+      {
+        name: "broken",
+        transform(_code, _id, { generator, tokens }) {
+          generator.config.shortcuts.push(["leaked-shortcut", "old-token"]);
+          tokens.add("leaked-token");
+          throw new Error("transform failed");
+        },
+      },
+    ];
+
+    await expect(ctx.reloadConfig()).rejects.toThrow("transform failed");
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Object.is(await ctx.getConfig(), previousRawConfig)).toEqual(true);
+    expect(ctx.modules.get("app.tsx")).toEqual("old-token");
+    expect(Array.from(ctx.tokens)).toEqual(["old-token"]);
+    expect(ctx.generator.config.shortcuts.some(([name]) => name === "leaked-shortcut")).toEqual(false);
+    expect(ctx.tokens.has("leaked-token")).toEqual(false);
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("old-token");
+    expect(configEvents).toEqual(0);
+    expect(reloadEvents).toEqual(0);
+  });
+
+  it("commits modules extracted by staged transformers with durable token ownership", async () => {
+    let extractVirtualModule = false;
+    let virtualSource = "virtual-token";
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "virtual-module",
+          async transform(_code, id, transformerContext) {
+            if (extractVirtualModule && id === "app.tsx") await transformerContext.extract(virtualSource, "virtual.tsx");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    extractVirtualModule = true;
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("virtual.tsx")).toEqual("virtual-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "virtual-token"]);
+
+    virtualSource = "updated-virtual-token";
+    await ctx.reloadConfig();
+    expect(ctx.modules.get("virtual.tsx")).toEqual("updated-virtual-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "updated-virtual-token"]);
+
+    await ctx.extract("other-token", "other.tsx");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "other-token", "updated-virtual-token"]);
+
+    await ctx.extract("", "virtual.tsx");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "other-token"]);
+  });
+
+  it("removes skip-marked regions from staged transformer extractions", async () => {
+    let extractVirtualModule = false;
+    const anonymousSource = "anonymous-visible /* @teacss-skip-start */ anonymous-hidden /* @teacss-skip-end */ anonymous-tail";
+    const virtualSource = "visible-token /* @teacss-skip-start */ hidden-token /* @teacss-skip-end */ tail-token";
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "skip-aware-virtual-module",
+          async transform(_code, id, transformerContext) {
+            if (!extractVirtualModule || id !== "app.tsx") return;
+            await transformerContext.extract(virtualSource, "virtual.tsx");
+            await transformerContext.extract(anonymousSource);
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    extractVirtualModule = true;
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("virtual.tsx")).toEqual(virtualSource);
+    expect(Array.from(ctx.tokens).sort()).toEqual(["anonymous-tail", "anonymous-visible", "app-token", "tail-token", "visible-token"]);
+  });
+
+  it("commits the latest overlapping extraction from a staged transformer", async () => {
+    let markOlderStarted = () => {};
+    let markNewerFinished = () => {};
+    let releaseOlder = () => {};
+    let stageOverlappingExtractions = false;
+    const olderStarted = new Promise<void>((resolve) => {
+      markOlderStarted = resolve;
+    });
+    const newerFinished = new Promise<void>((resolve) => {
+      markNewerFinished = resolve;
+    });
+    const olderRelease = new Promise<void>((resolve) => {
+      releaseOlder = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [
+        {
+          name: "controlled",
+          async extract({ code }) {
+            if (code === "older-token") {
+              markOlderStarted();
+              await olderRelease;
+            }
+            return [code];
+          },
+        },
+      ],
+      transformers: [
+        {
+          name: "overlapping-virtual-module",
+          async transform(_code, id, transformerContext) {
+            if (!stageOverlappingExtractions || id !== "app.tsx") return;
+            const older = transformerContext.extract("older-token", "virtual.tsx");
+            await olderStarted;
+            await transformerContext.extract("newer-token", "virtual.tsx");
+            markNewerFinished();
+            await older;
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    stageOverlappingExtractions = true;
+    const reload = ctx.reloadConfig();
+    await newerFinished;
+    releaseOlder();
+    await reload;
+
+    expect(ctx.modules.get("virtual.tsx")).toEqual("newer-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "newer-token"]);
+  });
+
+  it("commits module deletions requested by staged transformers", async () => {
+    let removeVirtualModule = false;
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "virtual-module-removal",
+          async transform(_code, id, transformerContext) {
+            if (removeVirtualModule && id === "app.tsx") await transformerContext.extract("", "virtual.tsx");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+    await applyTransformerPipeline(ctx, "virtual-token", "virtual.tsx");
+    await ctx.extract("virtual-token", "virtual.tsx");
+
+    removeVirtualModule = true;
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.has("virtual.tsx")).toEqual(false);
+    expect(ctx.tokens.has("virtual-token")).toEqual(false);
+    expect(getModuleOutput(ctx, "virtual.tsx")).toEqual(undefined);
+    expect(getModuleSource(ctx, "virtual.tsx")).toEqual(undefined);
+
+    await ctx.extract("other-token", "other.tsx");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "other-token"]);
+  });
+
+  it("discards modules extracted by a staged transformer when replay fails", async () => {
+    let stageBrokenTransformer = false;
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "candidate",
+          async transform(_code, id, transformerContext) {
+            if (!stageBrokenTransformer || id !== "app.tsx") return;
+            await transformerContext.extract("", "retained.tsx");
+            await transformerContext.extract("leaked-token", "leaked.tsx");
+            throw new Error("candidate failed");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+    await ctx.extract("retained-token", "retained.tsx");
+
+    stageBrokenTransformer = true;
+    await expect(ctx.reloadConfig()).rejects.toThrow("candidate failed");
+
+    expect(ctx.modules.has("leaked.tsx")).toEqual(false);
+    expect(ctx.tokens.has("leaked-token")).toEqual(false);
+    expect(ctx.modules.get("retained.tsx")).toEqual("retained-token");
+    expect(ctx.modules.get("app.tsx")).toEqual("app-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "retained-token"]);
+  });
+
+  it("publishes recovery config sources when transformer staging fails", async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-runtime-watch-recovery-"));
+    const entry = join(root, "index.css");
+    const workingPreset = join(root, "working.mjs");
+    const recoveryPreset = join(root, "recovery.mjs");
+    const moduleId = join(root, "app.tsx");
+    writeFileSync(workingPreset, 'export default { name: "working", transformers: [{ name: "working", transform() {} }] };\n');
+    writeFileSync(entry, '@preset "./working.mjs";\n@teacss;\n');
+    const ctx = createContext(root);
+
+    try {
+      await ctx.ready;
+      await applyTransformerPipeline(ctx, "source", moduleId);
+      await ctx.extract("source", moduleId);
+      expect(ctx.getConfigFileList()).toEqual([entry, realpathSync(workingPreset)]);
+
+      writeFileSync(recoveryPreset, 'export default { name: "recovery", transformers: [{ name: "broken", transform() { throw new Error("staging failed"); } }] };\n');
+      writeFileSync(entry, '@preset "./recovery.mjs";\n@teacss;\n');
+
+      await expect(ctx.reloadConfig()).rejects.toThrow("staging failed");
+
+      expect(ctx.generator.config.transformers?.[0]?.name).toEqual("working");
+      expect(ctx.getConfigFileList()).toEqual([entry, realpathSync(recoveryPreset)]);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it("waits for staged tasks even when another module replay fails", async () => {
+    let markSlowFinished = () => {};
+    let markSlowStarted = () => {};
+    let releaseSlow = () => {};
+    const slowFinished = new Promise<void>((resolve) => {
+      markSlowFinished = resolve;
+    });
+    const slowStarted = new Promise<void>((resolve) => {
+      markSlowStarted = resolve;
+    });
+    const slowRelease = new Promise<void>((resolve) => {
+      releaseSlow = resolve;
+    });
+    const stagedOwners = new Set<string>();
+    const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "fail", "fail.tsx");
+    await ctx.extract("fail", "fail.tsx");
+    await applyTransformerPipeline(ctx, "slow", "slow.tsx");
+    await ctx.extract("slow", "slow.tsx");
+    const previousConfig = ctx.generator.config;
+
+    config.transformers = [
+      {
+        name: "partially-failing",
+        transform(_code, id, { tasks }) {
+          if (id === "fail.tsx") throw new Error("staging failed");
+          tasks.push(
+            (async () => {
+              markSlowStarted();
+              await slowRelease;
+              stagedOwners.add(id);
+              markSlowFinished();
+            })(),
+          );
+        },
+        onModuleRemoved(id) {
+          stagedOwners.delete(id);
+        },
+      },
+    ];
+    let reloadSettled = false;
+    const reloadOutcome = ctx.reloadConfig().then(
+      () => undefined,
+      (error) => error as Error,
+    );
+    void reloadOutcome.finally(() => {
+      reloadSettled = true;
+    });
+    await slowStarted;
+    await Promise.resolve();
+    expect(reloadSettled).toEqual(false);
+    releaseSlow();
+    const error = await reloadOutcome;
+    await slowFinished;
+
+    expect(error?.message).toEqual("staging failed");
+    expect(Array.from(stagedOwners)).toEqual([]);
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+  });
+
+  it("isolates an old transform that finishes after reload commits", async () => {
+    let markTransformStarted = () => {};
+    let releaseTransform = () => {};
+    let delay = false;
+    const transformStarted = new Promise<void>((resolve) => {
+      markTransformStarted = resolve;
+    });
+    const transformRelease = new Promise<void>((resolve) => {
+      releaseTransform = resolve;
+    });
+    const config: UserConfig = {
+      rules: [["d:block", { display: "block" }]],
+      transformers: [
+        {
+          name: "old",
+          async transform(_code, _id, { generator, tokens }) {
+            if (!delay) return;
+            const setConfig = generator.setConfig;
+            markTransformStarted();
+            await transformRelease;
+            await setConfig({ rules: [["stale-rule", { color: "red" }]] });
+            generator.config.shortcuts.push(["stale-shortcut", "d:block"]);
+            tokens.add("stale-token");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+
+    delay = true;
+    const staleTransform = applyTransformerPipeline(ctx, "source", "app.tsx");
+    await transformStarted;
+    config.transformers = [{ name: "replacement", transform() {} }];
+    await ctx.reloadConfig();
+    releaseTransform();
+    await staleTransform;
+
+    expect(ctx.generator.config.shortcuts.some(([name]) => name === "stale-shortcut")).toEqual(false);
+    expect(ctx.generator.config.transformers?.[0]?.name).toEqual("replacement");
+    expect((await ctx.generator.generate(["stale-rule"], { preflights: false })).matched.has("stale-rule")).toEqual(false);
+    expect(ctx.tokens.has("stale-token")).toEqual(false);
+  });
+
+  it("isolates generator collections captured by an old transform", async () => {
+    let markTransformStarted = () => {};
+    let releaseTransform = () => {};
+    let delay = false;
+    const transformStarted = new Promise<void>((resolve) => {
+      markTransformStarted = resolve;
+    });
+    const transformRelease = new Promise<void>((resolve) => {
+      releaseTransform = resolve;
+    });
+    const config: UserConfig = {
+      rules: [["shared", { color: "blue" }]],
+      transformers: [
+        {
+          name: "old-cache-owner",
+          async transform(_code, _id, { generator }) {
+            if (!delay) return;
+            const cache = generator.cache;
+            const cached = cache.get("shared");
+            markTransformStarted();
+            await transformRelease;
+            if (cached) cache.set("shared", cached);
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.generator.generate(["shared"], { preflights: false });
+
+    delay = true;
+    const staleTransform = applyTransformerPipeline(ctx, "source", "app.tsx");
+    await transformStarted;
+    config.rules = [["shared", { color: "green" }]];
+    config.transformers = [{ name: "replacement", transform() {} }];
+    await ctx.reloadConfig();
+    releaseTransform();
+    await staleTransform;
+
+    const generated = await ctx.generator.generate(["shared"], { preflights: false });
+    expect(generated.css.includes("color:green")).toEqual(true);
+    expect(generated.css.includes("color:blue")).toEqual(false);
+  });
+
+  it("reruns a pipeline from its original source when reload commits between phases", async () => {
+    let markTransformStarted = () => {};
+    let releaseTransform = () => {};
+    const transformStarted = new Promise<void>((resolve) => {
+      markTransformStarted = resolve;
+    });
+    const transformRelease = new Promise<void>((resolve) => {
+      releaseTransform = resolve;
+    });
+    const config: UserConfig = {
+      transformers: [
+        {
+          name: "old-pre",
+          enforce: "pre",
+          async transform(code) {
+            markTransformStarted();
+            await transformRelease;
+            code.overwrite(0, code.original.length, "old");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+
+    const transforming = applyTransformerPipeline(ctx, "source", "app.tsx");
+    await transformStarted;
+    config.transformers = [
+      {
+        name: "new-default",
+        transform(code) {
+          code.overwrite(0, code.original.length, "new");
+        },
+      },
+    ];
+    await ctx.reloadConfig();
+    releaseTransform();
+    const transformed = await transforming;
+
+    expect(transformed?.code).toEqual("new");
+  });
+
+  it("does not let a superseded reload permanently remove a module", async () => {
+    let markSlowStarted = () => {};
+    let releaseSlow = () => {};
+    let delay = false;
+    const slowStarted = new Promise<void>((resolve) => {
+      markSlowStarted = resolve;
+    });
+    const slowRelease = new Promise<void>((resolve) => {
+      releaseSlow = resolve;
+    });
+    const config = {
+      content: { pipeline: { include: [/[.]tsx$/] } },
+      extractors: [
+        {
+          name: "controlled",
+          async extract({ code }: { code: string }) {
+            if (delay && code === "slow-token") {
+              markSlowStarted();
+              await slowRelease;
+            }
+            return [code];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("app-token", "app.tsx");
+    await ctx.extract("slow-token", "slow.tsx");
+
+    delay = true;
+    config.content.pipeline.include = [/slow[.]tsx$/];
+    const staleReload = ctx.reloadConfig();
+    await slowStarted;
+    config.content.pipeline.include = [/[.]tsx$/];
+    const latestReload = ctx.reloadConfig();
+    releaseSlow();
+    await Promise.all([staleReload, latestReload]);
+
+    expect(ctx.modules.get("app.tsx")).toEqual("app-token");
+    expect(ctx.tokens.has("app-token")).toEqual(true);
+    expect(ctx.tokens.has("slow-token")).toEqual(true);
+  });
+
+  it("does not let reload extraction overwrite a newer module update", async () => {
+    let markReloadStarted = () => {};
+    let releaseReload = () => {};
+    let delayOldToken = false;
+    const reloadStarted = new Promise<void>((resolve) => {
+      markReloadStarted = resolve;
+    });
+    const reloadRelease = new Promise<void>((resolve) => {
+      releaseReload = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [
+        {
+          name: "controlled",
+          async extract({ code }) {
+            if (delayOldToken && code === "old-token") {
+              markReloadStarted();
+              await reloadRelease;
+            }
+            return [code];
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+
+    delayOldToken = true;
+    const reload = ctx.reloadConfig();
+    await reloadStarted;
+    await ctx.extract("new-token", "app.tsx");
+    releaseReload();
+    await reload;
+
+    expect(ctx.modules.get("app.tsx")).toEqual("new-token");
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
+  });
+
+  it("retries a changed module against the candidate extractors", async () => {
+    let markReloadStarted = () => {};
+    let releaseReload = () => {};
+    const reloadStarted = new Promise<void>((resolve) => {
+      markReloadStarted = resolve;
+    });
+    const reloadRelease = new Promise<void>((resolve) => {
+      releaseReload = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [{ name: "old", extract: ({ code }) => [`old:${code}`] }],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+
+    config.extractors = [
+      {
+        name: "new",
+        async extract({ code }) {
+          if (code === "old-token") {
+            markReloadStarted();
+            await reloadRelease;
+          }
+          return [`new:${code}`];
+        },
+      },
+    ];
+    const reload = ctx.reloadConfig();
+    await reloadStarted;
+    await ctx.extract("new-token", "app.tsx");
+    releaseReload();
+    await reload;
+
+    expect(ctx.modules.get("app.tsx")).toEqual("new-token");
+    expect(ctx.tokens.has("new-token")).toEqual(true);
+    expect(ctx.tokens.has("new:new-token")).toEqual(true);
+    expect(ctx.tokens.has("old:new-token")).toEqual(false);
+    expect(ctx.tokens.size).toEqual(2);
+  });
+
+  it("replays tracked source transformers after reload", async () => {
+    const transformer = {
+      name: "compiled-class-test",
+      transform(code: { original: string; overwrite: (start: number, end: number, content: string) => void }, _id: string, { generator }: any) {
+        const start = code.original.indexOf(":compiled:");
+        if (start < 0) return;
+        generator.config.shortcuts.push(["compiled", "d:flex"]);
+        generator.cache.clear();
+        code.overwrite(start, start + ":compiled:".length, "compiled");
+      },
+    };
+    const ctx = createContext({
+      rules: [["d:flex", { display: "flex" }]],
+      transformers: [transformer],
+    });
+    await ctx.ready;
+    const source = '<div class=":compiled:"></div>';
+    const transformed = await applyTransformerPipeline(ctx, source, "app.tsx");
+    await ctx.extract(transformed?.code ?? source, "app.tsx");
+
+    expect((await ctx.generator.generate(ctx.tokens)).css.includes(".compiled")).toEqual(true);
+
+    await ctx.reloadConfig();
+
+    expect((await ctx.generator.generate(ctx.tokens)).css.includes(".compiled")).toEqual(true);
+  });
+
+  it("keeps the staged transformer context active after commit", async () => {
+    const calls = new Map<object, number>();
+    const transformer: SourceCodeTransformer = {
+      name: "context-owner",
+      transform(_code, _id, transformerContext) {
+        calls.set(transformerContext, (calls.get(transformerContext) ?? 0) + 1);
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "first", "app.tsx");
+    await ctx.extract("first", "app.tsx");
+
+    await ctx.reloadConfig();
+    await applyTransformerPipeline(ctx, "second", "app.tsx");
+
+    expect(calls.size).toEqual(2);
+    expect(Array.from(calls.values()).sort()).toEqual([1, 2]);
+  });
+
+  it("stages transformer modules, tokens, and tasks before commit", async () => {
+    let markTaskQueued = () => {};
+    let releaseTask = () => {};
+    let stage = false;
+    const taskQueued = new Promise<void>((resolve) => {
+      markTaskQueued = resolve;
+    });
+    const taskRelease = new Promise<void>((resolve) => {
+      releaseTask = resolve;
+    });
+    const transformer: SourceCodeTransformer = {
+      name: "transactional-context",
+      transform(_code, id, { generator, modules, tasks, tokens }) {
+        if (!stage) return;
+        if (modules.get(id) !== "source") throw new Error("missing staged module");
+        tokens.add("staged-token");
+        tasks.push(
+          taskRelease.then(() => {
+            generator.config.shortcuts.push(["task-shortcut", "source"]);
+          }),
+        );
+        markTaskQueued();
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+
+    stage = true;
+    let reloadSettled = false;
+    const reload = ctx.reloadConfig().finally(() => {
+      reloadSettled = true;
+    });
+    await taskQueued;
+    await Promise.resolve();
+    expect(reloadSettled).toEqual(false);
+    releaseTask();
+    await reload;
+
+    expect(ctx.tokens.has("staged-token")).toEqual(true);
+    expect(ctx.generator.config.shortcuts.some(([name]) => name === "task-shortcut")).toEqual(true);
+  });
+
+  it("does not leak subscriptions from a failed staged transformer context", async () => {
+    let leakedInvalidations = 0;
+    let leakedReloads = 0;
+    const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "failing-subscriber",
+        transform(_code, _id, transformerContext) {
+          transformerContext.onInvalidate(() => {
+            leakedInvalidations++;
+          });
+          transformerContext.onReload(() => {
+            leakedReloads++;
+          });
+          throw new Error("staged subscription failed");
+        },
+      },
+    ];
+    await expect(ctx.reloadConfig()).rejects.toThrow("staged subscription failed");
+
+    ctx.invalidate();
+    config.transformers = [{ name: "replacement", transform() {} }];
+    await ctx.reloadConfig();
+
+    expect(leakedInvalidations).toEqual(0);
+    expect(leakedReloads).toEqual(0);
+  });
+
+  it("does not leak subscriptions from a superseded staged context", async () => {
+    let markStagingStarted = () => {};
+    let releaseStaging = () => {};
+    const stagingStarted = new Promise<void>((resolve) => {
+      markStagingStarted = resolve;
+    });
+    const stagingRelease = new Promise<void>((resolve) => {
+      releaseStaging = resolve;
+    });
+    let leakedInvalidations = 0;
+    const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "superseded-subscriber",
+        async transform(_code, _id, transformerContext) {
+          transformerContext.onInvalidate(() => {
+            leakedInvalidations++;
+          });
+          markStagingStarted();
+          await stagingRelease;
+        },
+      },
+    ];
+    const superseded = ctx.reloadConfig();
+    await stagingStarted;
+    config.transformers = [{ name: "replacement", transform() {} }];
+    const current = ctx.reloadConfig();
+    releaseStaging();
+    await Promise.all([superseded, current]);
+
+    ctx.invalidate();
+    expect(ctx.generator.config.transformers?.[0]?.name).toEqual("replacement");
+    expect(leakedInvalidations).toEqual(0);
+  });
+
+  it("drains and releases staged task references before activation", async () => {
+    let staged = false;
+    let capturedTasks: Promise<unknown>[] | undefined;
+    const transformer: SourceCodeTransformer = {
+      name: "staged-task-owner",
+      transform(_code, _id, { tasks }) {
+        if (!staged) return;
+        capturedTasks = tasks;
+        tasks.push(
+          Promise.resolve().then(() => {
+            tasks.push(Promise.resolve());
+          }),
+        );
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+
+    staged = true;
+    await ctx.reloadConfig();
+
+    expect(capturedTasks).toEqual([]);
+  });
+
+  it("rolls back when a staged transformer task fails", async () => {
+    let markDelayedTaskFinished = () => {};
+    let markDelayedTaskStarted = () => {};
+    let markTaskQueued = () => {};
+    let rejectTask = (_error: Error) => {};
+    let releaseDelayedTask = () => {};
+    let stage = false;
+    const delayedTaskFinished = new Promise<void>((resolve) => {
+      markDelayedTaskFinished = resolve;
+    });
+    const delayedTaskStarted = new Promise<void>((resolve) => {
+      markDelayedTaskStarted = resolve;
+    });
+    const delayedTaskRelease = new Promise<void>((resolve) => {
+      releaseDelayedTask = resolve;
+    });
+    const taskQueued = new Promise<void>((resolve) => {
+      markTaskQueued = resolve;
+    });
+    const stagedTaskOwners = new Set<string>();
+    const transformer: SourceCodeTransformer = {
+      name: "failing-task",
+      transform(_code, id, { tasks, tokens }) {
+        if (!stage) return;
+        tokens.add("leaked-task-token");
+        tasks.push(
+          new Promise<void>((_resolve, reject) => {
+            rejectTask = reject;
+          }),
+        );
+        tasks.push(
+          (async () => {
+            markDelayedTaskStarted();
+            await delayedTaskRelease;
+            stagedTaskOwners.add(id);
+            markDelayedTaskFinished();
+          })(),
+        );
+        markTaskQueued();
+      },
+      onModuleRemoved() {
+        stagedTaskOwners.clear();
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    const previousRawConfig = await ctx.getConfig();
+
+    stage = true;
+    let reloadSettled = false;
+    const reloadOutcome = ctx.reloadConfig().then(
+      () => undefined,
+      (error) => error as Error,
+    );
+    void reloadOutcome.finally(() => {
+      reloadSettled = true;
+    });
+    await taskQueued;
+    await delayedTaskStarted;
+    await Promise.resolve();
+    rejectTask(new Error("staged task failed"));
+    await Promise.resolve();
+    expect(reloadSettled).toEqual(false);
+    releaseDelayedTask();
+    const error = await reloadOutcome;
+    await delayedTaskFinished;
+
+    expect(error?.message).toEqual("staged task failed");
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Object.is(await ctx.getConfig(), previousRawConfig)).toEqual(true);
+    expect(ctx.tokens.has("leaked-task-token")).toEqual(false);
+    expect(Array.from(stagedTaskOwners)).toEqual([]);
+  });
+
   it("notifies stateful transformers when a tracked module is deleted", async () => {
     const removed: string[] = [];
     const ctx = createContext({
@@ -275,8 +1470,685 @@ describe("defaults", () => {
     expect(removed).toEqual(["app.tsx"]);
   });
 
+  it("does not let asynchronous removal cleanup erase a newer transform", async () => {
+    let markRemovalStarted = () => {};
+    let releaseRemoval = () => {};
+    const removalStarted = new Promise<void>((resolve) => {
+      markRemovalStarted = resolve;
+    });
+    const removalRelease = new Promise<void>((resolve) => {
+      releaseRemoval = resolve;
+    });
+    let active = "";
+    let updateStarted = false;
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          idFilter: () => true,
+          transform(code) {
+            if (code.original === "new") updateStarted = true;
+            active = code.original;
+          },
+          async onModuleRemoved() {
+            markRemovalStarted();
+            await removalRelease;
+            active = "";
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract("old", "app.tsx");
+
+    const deletion = ctx.extract("", "app.tsx");
+    const update = applyTransformerPipeline(ctx, "new", "app.tsx");
+    await removalStarted;
+    await Promise.resolve();
+    expect(updateStarted).toEqual(false);
+    releaseRemoval();
+    const transformed = await update;
+    await deletion;
+    await ctx.extract(transformed?.code ?? "new", "app.tsx");
+
+    expect(active).toEqual("new");
+    expect(ctx.modules.get("app.tsx")).toEqual("new");
+  });
+
+  it("allows removal cleanup to reenter the same module without recursive deletion", async () => {
+    let cleanupCalls = 0;
+    let ctx: ReturnType<typeof createContext>;
+    const transformer: SourceCodeTransformer = {
+      name: "reentrant-cleanup",
+      transform() {},
+      async onModuleRemoved(id, cleanupContext) {
+        cleanupCalls++;
+        await cleanupContext.extract("", id);
+        const transformed = await applyTransformerPipeline(ctx, "readded", id);
+        await cleanupContext.extract(transformed?.code ?? "readded", id);
+      },
+    };
+    ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract("old", "app.tsx");
+
+    const deletion = ctx.extract("", "app.tsx").then(() => true);
+    const settled = await Promise.race([
+      deletion,
+      new Promise<false>((resolve) => {
+        setTimeout(() => resolve(false), 50);
+      }),
+    ]);
+
+    expect(settled).toEqual(true);
+    if (!settled) return;
+    expect(cleanupCalls).toEqual(1);
+    expect(ctx.modules.get("app.tsx")).toEqual("readded");
+  });
+
+  it("does not let cleanup-derived tasks bypass locks after the hook returns", async () => {
+    let releaseLateTask = () => {};
+    const lateTaskRelease = new Promise<void>((resolve) => {
+      releaseLateTask = resolve;
+    });
+    let lateTask = Promise.resolve();
+    let lateTaskSettled = false;
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "late-cleanup-task",
+          transform() {},
+          onModuleRemoved(id, cleanupContext) {
+            lateTask = (async () => {
+              await lateTaskRelease;
+              await cleanupContext.extract("late", id);
+              lateTaskSettled = true;
+            })();
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await ctx.extract("old", "app.tsx");
+    await ctx.extract("", "app.tsx");
+    const releaseLock = await acquireModuleLifecycle(ctx, "app.tsx");
+
+    let settledWhileLocked = false;
+    try {
+      releaseLateTask();
+      await Promise.resolve();
+      await Promise.resolve();
+      settledWhileLocked = lateTaskSettled;
+    } finally {
+      releaseLock();
+    }
+    await lateTask;
+
+    expect(settledWhileLocked).toEqual(false);
+    expect(lateTaskSettled).toEqual(true);
+    expect(ctx.modules.get("app.tsx")).toEqual("late");
+  });
+
+  it("keeps deletion authoritative when it starts during reload cleanup", async () => {
+    let markReloadCleanupStarted = () => {};
+    let releaseReloadCleanup = () => {};
+    let delayReloadCleanup = false;
+    const reloadCleanupStarted = new Promise<void>((resolve) => {
+      markReloadCleanupStarted = resolve;
+    });
+    const reloadCleanupRelease = new Promise<void>((resolve) => {
+      releaseReloadCleanup = resolve;
+    });
+    const oldTransformer = {
+      name: "old-state",
+      transform() {},
+      async onModuleRemoved() {
+        if (!delayReloadCleanup) return;
+        markReloadCleanupStarted();
+        await reloadCleanupRelease;
+      },
+    };
+    const config: UserConfig = { transformers: [oldTransformer] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old-token", "app.tsx");
+    await ctx.extract("old-token", "app.tsx");
+
+    delayReloadCleanup = true;
+    config.transformers = [{ name: "replacement", transform() {} }];
+    const reload = ctx.reloadConfig();
+    await reloadCleanupStarted;
+    let deletionSettled = false;
+    const deletion = ctx.extract("", "app.tsx").finally(() => {
+      deletionSettled = true;
+    });
+    await Promise.resolve();
+    expect(deletionSettled).toEqual(false);
+    releaseReloadCleanup();
+    await Promise.all([reload, deletion]);
+
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+    expect(ctx.tokens.has("old-token")).toEqual(false);
+  });
+
+  it("applies a direct update queued after deletion intent", async () => {
+    let markReloadCleanupStarted = () => {};
+    let releaseReloadCleanup = () => {};
+    let delayReloadCleanup = false;
+    const reloadCleanupStarted = new Promise<void>((resolve) => {
+      markReloadCleanupStarted = resolve;
+    });
+    const reloadCleanupRelease = new Promise<void>((resolve) => {
+      releaseReloadCleanup = resolve;
+    });
+    const oldTransformer = {
+      name: "old-state",
+      transform() {},
+      async onModuleRemoved() {
+        if (!delayReloadCleanup) return;
+        markReloadCleanupStarted();
+        await reloadCleanupRelease;
+      },
+    };
+    const config: UserConfig = { transformers: [oldTransformer] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old-token", "app.tsx");
+    await ctx.extract("old-token", "app.tsx");
+
+    delayReloadCleanup = true;
+    config.transformers = [{ name: "replacement", transform() {} }];
+    const reload = ctx.reloadConfig();
+    await reloadCleanupStarted;
+    const deletion = ctx.extract("", "app.tsx");
+    const update = ctx.extract("new-token", "app.tsx");
+    releaseReloadCleanup();
+    await Promise.all([reload, deletion, update]);
+
+    expect(ctx.modules.get("app.tsx")).toEqual("new-token");
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
+  });
+
+  it("cleans an older transform again when it finishes after deletion", async () => {
+    let markTransformStarted = () => {};
+    let releaseTransform = () => {};
+    const transformStarted = new Promise<void>((resolve) => {
+      markTransformStarted = resolve;
+    });
+    const transformRelease = new Promise<void>((resolve) => {
+      releaseTransform = resolve;
+    });
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          idFilter: () => true,
+          async transform(_code, _id, { generator, tokens }) {
+            markTransformStarted();
+            await transformRelease;
+            generator.config.shortcuts.push(["stale-shortcut", "stale-token"]);
+            tokens.add("stale-token");
+          },
+          onModuleRemoved(_id, { generator, tokens }) {
+            const index = generator.config.shortcuts.findIndex(([name]) => name === "stale-shortcut");
+            if (index >= 0) generator.config.shortcuts.splice(index, 1);
+            tokens.delete("stale-token");
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const staleTransform = applyTransformerPipeline(ctx, "source", "app.tsx");
+    await transformStarted;
+    await ctx.extract("", "app.tsx");
+    releaseTransform();
+    await staleTransform;
+
+    expect(ctx.generator.config.shortcuts.some(([name]) => name === "stale-shortcut")).toEqual(false);
+    expect(ctx.tokens.has("stale-token")).toEqual(false);
+    expect(getModuleContent(ctx, "app.tsx")).toEqual(undefined);
+    expect(getModuleSource(ctx, "app.tsx")).toEqual(undefined);
+    expect(getModulePipelineVersion(ctx, "app.tsx")).toEqual(0);
+    expect(getModuleRemovalVersion(ctx, "app.tsx")).toEqual(0);
+  });
+
+  it("cleans a failed current transform and retains output until deletion", async () => {
+    let fail = false;
+    const failedOwners = new Set<string>();
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "failure-cleanup",
+          transform(code, id) {
+            if (fail && code.original === "next") {
+              failedOwners.add(id);
+              throw new Error("current transform failed");
+            }
+            code.appendRight(code.original.length, "-ok");
+          },
+          onModuleRemoved(id) {
+            failedOwners.delete(id);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const successful = await applyTransformerPipeline(ctx, "source", "app.tsx");
+    expect(successful?.code).toEqual("source-ok");
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("source-ok");
+
+    fail = true;
+    await expect(applyTransformerPipeline(ctx, "next", "app.tsx")).rejects.toThrow("current transform failed");
+
+    expect(failedOwners.has("app.tsx")).toEqual(false);
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("source-ok");
+
+    await ctx.extract("", "app.tsx");
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual(undefined);
+  });
+
+  it("restores the last successful transformer state after the latest call fails", async () => {
+    const activeSources = new Map<string, string>();
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "state-restore",
+          transform(code, id) {
+            activeSources.set(id, code.original);
+            if (code.original === "new") throw new Error("latest transform failed");
+            code.overwrite(0, code.original.length, code.original.toUpperCase());
+          },
+          onModuleRemoved(id) {
+            activeSources.delete(id);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+
+    await expect(applyTransformerPipeline(ctx, "new", "app.tsx")).rejects.toThrow("latest transform failed");
+
+    expect(activeSources.get("app.tsx")).toEqual("old");
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("OLD");
+  });
+
+  it("drops tracked state when the last successful source cannot be restored", async () => {
+    let broken = false;
+    const activeSources = new Map<string, string>();
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "unrecoverable-state",
+          transform(code, id) {
+            activeSources.set(id, code.original);
+            if (broken) throw new Error("transformer unavailable");
+            code.overwrite(0, code.original.length, code.original.toUpperCase());
+          },
+          onModuleRemoved(id) {
+            activeSources.delete(id);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    const successful = await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract(successful?.code ?? "old", "app.tsx");
+
+    broken = true;
+    await expect(applyTransformerPipeline(ctx, "new", "app.tsx")).rejects.toThrow("transformer unavailable");
+
+    expect(activeSources.has("app.tsx")).toEqual(false);
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual(undefined);
+  });
+
+  it("reconciles an older failed call to a newer successful transform", async () => {
+    let markOldStarted = () => {};
+    let releaseOld = () => {};
+    const oldStarted = new Promise<void>((resolve) => {
+      markOldStarted = resolve;
+    });
+    const oldRelease = new Promise<void>((resolve) => {
+      releaseOld = resolve;
+    });
+    let active = "";
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stale-failure-reconcile",
+          async transform(code) {
+            if (code.original === "old") {
+              markOldStarted();
+              await oldRelease;
+              active = "stale";
+              throw new Error("stale transform failed");
+            }
+            active = code.original;
+            code.overwrite(0, code.original.length, code.original.toUpperCase());
+          },
+          onModuleRemoved() {
+            active = "";
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const oldTransform = applyTransformerPipeline(ctx, "old", "app.tsx");
+    await oldStarted;
+    const newResult = await applyTransformerPipeline(ctx, "new", "app.tsx");
+    releaseOld();
+    const oldResult = await oldTransform;
+
+    expect(newResult?.code).toEqual("NEW");
+    expect(oldResult?.code).toEqual("NEW");
+    expect(oldResult?.map.sourcesContent).toEqual(["new"]);
+    expect(active).toEqual("new");
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("NEW");
+  });
+
+  it("surfaces cleanup diagnostics after reconciling a stale failure", async () => {
+    let markOldStarted = () => {};
+    let releaseOld = () => {};
+    const oldStarted = new Promise<void>((resolve) => {
+      markOldStarted = resolve;
+    });
+    const oldRelease = new Promise<void>((resolve) => {
+      releaseOld = resolve;
+    });
+    let active = "";
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stale-cleanup-diagnostics",
+          async transform(code) {
+            if (code.original === "old") {
+              markOldStarted();
+              await oldRelease;
+              throw new Error("stale call failed");
+            }
+            active = code.original;
+            code.overwrite(0, code.original.length, code.original.toUpperCase());
+          },
+          onModuleRemoved() {
+            active = "";
+            throw new Error("cleanup diagnostic");
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const oldOutcome = applyTransformerPipeline(ctx, "old", "app.tsx").then(
+      () => undefined,
+      (error) => error,
+    );
+    await oldStarted;
+    await applyTransformerPipeline(ctx, "new", "app.tsx");
+    releaseOld();
+    const error = await oldOutcome;
+
+    expect(error instanceof AggregateError).toEqual(true);
+    expect((error as AggregateError).errors.some((item) => item instanceof Error && item.message === "cleanup diagnostic")).toEqual(true);
+    expect(active).toEqual("new");
+    expect(getModuleOutput(ctx, "app.tsx")).toEqual("NEW");
+  });
+
+  it("restores the latest state when same-id transforms finish out of order", async () => {
+    let markOldTransformStarted = () => {};
+    let releaseOldTransform = () => {};
+    const oldTransformStarted = new Promise<void>((resolve) => {
+      markOldTransformStarted = resolve;
+    });
+    const oldTransformRelease = new Promise<void>((resolve) => {
+      releaseOldTransform = resolve;
+    });
+    let active = "";
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          idFilter: () => true,
+          async transform(code) {
+            if (code.original === "old") {
+              markOldTransformStarted();
+              await oldTransformRelease;
+            }
+            active = code.original;
+          },
+          onModuleRemoved() {
+            active = "";
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const oldTransform = applyTransformerPipeline(ctx, "old", "app.tsx");
+    await oldTransformStarted;
+    await applyTransformerPipeline(ctx, "new", "app.tsx");
+    expect(active).toEqual("new");
+    releaseOldTransform();
+    await oldTransform;
+
+    expect(active).toEqual("new");
+  });
+
+  it("returns the latest unchanged source and mapping to a superseded same-id call", async () => {
+    let markOldTransformStarted = () => {};
+    let releaseOldTransform = () => {};
+    const oldTransformStarted = new Promise<void>((resolve) => {
+      markOldTransformStarted = resolve;
+    });
+    const oldTransformRelease = new Promise<void>((resolve) => {
+      releaseOldTransform = resolve;
+    });
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "old-only",
+          async transform(code) {
+            if (code.original !== "old") return;
+            markOldTransformStarted();
+            await oldTransformRelease;
+            code.overwrite(0, code.original.length, "OLD");
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const oldTransform = applyTransformerPipeline(ctx, "old", "app.tsx");
+    await oldTransformStarted;
+    const newResult = await applyTransformerPipeline(ctx, "new", "app.tsx");
+    releaseOldTransform();
+    const oldResult = await oldTransform;
+
+    expect(newResult).toEqual(undefined);
+    expect(oldResult?.code).toEqual("new");
+    expect(oldResult?.map.sources).toEqual(["app.tsx"]);
+    expect(oldResult?.map.sourcesContent).toEqual(["new"]);
+  });
+
+  it("cleans a superseded replay that fails after module deletion", async () => {
+    let markOldStarted = () => {};
+    let markReplayStarted = () => {};
+    let releaseOld = () => {};
+    let releaseReplay = () => {};
+    const oldStarted = new Promise<void>((resolve) => {
+      markOldStarted = resolve;
+    });
+    const oldRelease = new Promise<void>((resolve) => {
+      releaseOld = resolve;
+    });
+    const replayStarted = new Promise<void>((resolve) => {
+      markReplayStarted = resolve;
+    });
+    const replayRelease = new Promise<void>((resolve) => {
+      releaseReplay = resolve;
+    });
+    let active = "";
+    let newCalls = 0;
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          async transform(code) {
+            if (code.original === "old") {
+              markOldStarted();
+              await oldRelease;
+              active = "old";
+              return;
+            }
+            newCalls++;
+            if (newCalls === 2) {
+              markReplayStarted();
+              await replayRelease;
+              active = "leaked";
+              throw new Error("replay failed");
+            }
+            active = "new";
+          },
+          onModuleRemoved() {
+            active = "";
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const oldOutcome = applyTransformerPipeline(ctx, "old", "app.tsx").then(
+      () => undefined,
+      (error) => error as Error,
+    );
+    await oldStarted;
+    await applyTransformerPipeline(ctx, "new", "app.tsx");
+    releaseOld();
+    await replayStarted;
+    await ctx.extract("", "app.tsx");
+    releaseReplay();
+    const error = await oldOutcome;
+
+    expect(error?.message).toEqual("replay failed");
+    expect(active).toEqual("");
+  });
+
+  it("waits for the latest same-id state when the older transform finishes first", async () => {
+    let markNewTransformStarted = () => {};
+    let markOldTransformStarted = () => {};
+    let releaseNewTransform = () => {};
+    let releaseOldTransform = () => {};
+    const newTransformStarted = new Promise<void>((resolve) => {
+      markNewTransformStarted = resolve;
+    });
+    const oldTransformStarted = new Promise<void>((resolve) => {
+      markOldTransformStarted = resolve;
+    });
+    const newTransformRelease = new Promise<void>((resolve) => {
+      releaseNewTransform = resolve;
+    });
+    const oldTransformRelease = new Promise<void>((resolve) => {
+      releaseOldTransform = resolve;
+    });
+    let active = "";
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          idFilter: () => true,
+          async transform(code) {
+            if (code.original === "old") {
+              markOldTransformStarted();
+              await oldTransformRelease;
+            } else {
+              markNewTransformStarted();
+              await newTransformRelease;
+            }
+            active = code.original;
+            code.overwrite(0, code.original.length, code.original.toUpperCase());
+          },
+          onModuleRemoved() {
+            active = "";
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    let oldSettled = false;
+    const oldTransform = applyTransformerPipeline(ctx, "old", "app.tsx").finally(() => {
+      oldSettled = true;
+    });
+    await oldTransformStarted;
+    const newTransform = applyTransformerPipeline(ctx, "new", "app.tsx");
+    await newTransformStarted;
+    releaseOldTransform();
+    await Promise.resolve();
+    expect(oldSettled).toEqual(false);
+    releaseNewTransform();
+    const [oldResult, newResult] = await Promise.all([oldTransform, newTransform]);
+
+    expect(oldResult?.code).toEqual("NEW");
+    expect(newResult?.code).toEqual("NEW");
+    expect(oldResult?.map.sourcesContent).toEqual(["new"]);
+    expect(newResult?.map.sourcesContent).toEqual(["new"]);
+    expect(active).toEqual("new");
+  });
+
+  it("reports deletion cleanup failures after attempting every hook", async () => {
+    const calls: string[] = [];
+    const report = spyOn(console, "error").mockImplementation(() => {});
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "first",
+          transform() {},
+          onModuleRemoved() {
+            calls.push("first");
+            throw new Error("cleanup failed");
+          },
+        },
+        {
+          name: "second",
+          transform() {},
+          onModuleRemoved() {
+            calls.push("second");
+          },
+        },
+      ],
+    });
+    try {
+      await ctx.ready;
+      await ctx.extract("token", "app.tsx");
+      await ctx.extract("", "app.tsx");
+
+      expect(calls).toEqual(["first", "second"]);
+      expect(ctx.modules.has("app.tsx")).toEqual(false);
+      expect(report.mock.calls.length).toEqual(1);
+    } finally {
+      report.mockRestore();
+    }
+  });
+
   it("removes tracked modules excluded by a reloaded pipeline filter", async () => {
-    const config = { content: { pipeline: { include: [/app\.tsx$/] } } };
+    const removed: string[] = [];
+    const config = {
+      content: { pipeline: { include: [/app\.tsx$/] } },
+      transformers: [
+        {
+          name: "stateful",
+          transform() {},
+          onModuleRemoved(id: string) {
+            removed.push(id);
+          },
+        },
+      ],
+    };
     const ctx = createContext(config);
     await ctx.ready;
     await ctx.extract("old-token", "app.tsx");
@@ -286,6 +2158,126 @@ describe("defaults", () => {
 
     expect(Array.from(ctx.tokens)).toEqual([]);
     expect(ctx.modules.has("app.tsx")).toEqual(false);
+    expect(removed).toEqual(["app.tsx"]);
+  });
+
+  it("reactivates remembered source when a reloaded filter includes it", async () => {
+    const observedModules: Array<string | undefined> = [];
+    const config = {
+      content: { pipeline: { include: [/visible[.]tsx$/] } },
+      transformers: [
+        {
+          name: "module-observer",
+          transform(_code: unknown, id: string, { modules }: { modules: Map<string, string> }) {
+            observedModules.push(modules.get(id));
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "revived-token", "hidden.tsx");
+
+    expect(ctx.modules.has("hidden.tsx")).toEqual(false);
+    expect(ctx.tokens.has("revived-token")).toEqual(false);
+
+    config.content.pipeline.include = [/hidden[.]tsx$/];
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("hidden.tsx")).toEqual("revived-token");
+    expect(ctx.tokens.has("revived-token")).toEqual(true);
+    expect(observedModules).toEqual(["revived-token"]);
+
+    config.content.pipeline.include = [/visible[.]tsx$/];
+    await ctx.reloadConfig();
+    expect(ctx.modules.has("hidden.tsx")).toEqual(false);
+    expect(ctx.tokens.has("revived-token")).toEqual(false);
+
+    config.content.pipeline.include = [/hidden[.]tsx$/];
+    await ctx.reloadConfig();
+    expect(ctx.modules.get("hidden.tsx")).toEqual("revived-token");
+    expect(ctx.tokens.has("revived-token")).toEqual(true);
+    expect(observedModules).toEqual(["revived-token", "revived-token"]);
+  });
+
+  it("replays an excluded source matched by a transformer id filter", async () => {
+    let suffix = "first";
+    const config = {
+      content: { pipeline: { include: [/visible[.]tsx$/] } },
+      transformers: [
+        {
+          name: "id-filtered",
+          idFilter: (id: string) => id.endsWith("hidden.tsx"),
+          transform(code: any) {
+            code.overwrite(0, code.original.length, `${code.original}-${suffix}`);
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    const first = await applyTransformerPipeline(ctx, "source", "hidden.tsx");
+
+    expect(first?.code).toEqual("source-first");
+    expect(ctx.modules.has("hidden.tsx")).toEqual(false);
+
+    suffix = "second";
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.has("hidden.tsx")).toEqual(false);
+    expect(getModuleOutput(ctx, "hidden.tsx")).toEqual("source-second");
+    expect(ctx.tokens.size).toEqual(0);
+  });
+
+  it("reactivates direct extracted content without replaying source transformers", async () => {
+    let transformerCalls = 0;
+    const config = {
+      content: { pipeline: { include: [/app[.]tsx$/] } },
+      transformers: [
+        {
+          name: "source-only",
+          transform() {
+            transformerCalls++;
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("direct-token", "app.tsx");
+
+    config.content.pipeline.include = [/other[.]tsx$/];
+    await ctx.reloadConfig();
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+    expect(ctx.tokens.has("direct-token")).toEqual(false);
+
+    config.content.pipeline.include = [/app[.]tsx$/];
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("app.tsx")).toEqual("direct-token");
+    expect(ctx.tokens.has("direct-token")).toEqual(true);
+    expect(transformerCalls).toEqual(0);
+  });
+
+  it("cleans modules owned by a transformer removed during reload", async () => {
+    const removed: string[] = [];
+    const oldTransformer = {
+      name: "old-stateful",
+      transform() {},
+      onModuleRemoved(id: string) {
+        removed.push(id);
+      },
+    };
+    const config: UserConfig = { transformers: [oldTransformer] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "token", "app.tsx");
+    await ctx.extract("token", "app.tsx");
+
+    config.transformers = [{ name: "replacement", transform() {} }];
+    await ctx.reloadConfig();
+
+    expect(removed).toEqual(["app.tsx"]);
   });
 });
 
@@ -327,6 +2319,66 @@ describe("applyTransformers", () => {
     const res = await applyTransformers(ctx, original, "a.ts");
 
     expect(res?.code).toEqual(`${original}!`);
+  });
+
+  it("reconciles overlapping same-id calls within one explicit phase", async () => {
+    let markOldStarted = () => {};
+    let releaseOld = () => {};
+    const oldStarted = new Promise<void>((resolve) => {
+      markOldStarted = resolve;
+    });
+    const oldRelease = new Promise<void>((resolve) => {
+      releaseOld = resolve;
+    });
+    let active = "";
+    const ctx = ctxWith([
+      {
+        async transform(code: any) {
+          if (code.original === "old") {
+            markOldStarted();
+            await oldRelease;
+          }
+          active = code.original;
+          code.overwrite(0, code.original.length, code.original.toUpperCase());
+        },
+        onModuleRemoved() {
+          active = "";
+        },
+      },
+    ]);
+
+    const oldTransform = applyTransformers(ctx, "old", "a.ts");
+    await oldStarted;
+    const newResult = await applyTransformers(ctx, "new", "a.ts");
+    releaseOld();
+    const oldResult = await oldTransform;
+
+    expect(oldResult?.code).toEqual("NEW");
+    expect(newResult?.code).toEqual("NEW");
+    expect(oldResult?.map.sourcesContent).toEqual(["new"]);
+    expect(active).toEqual("new");
+    expect(getModulePhaseVersion(ctx, "a.ts", "default")).toEqual(0);
+  });
+
+  it("restores the last successful explicit phase after the latest call fails", async () => {
+    let active = "";
+    const ctx = ctxWith([
+      {
+        transform(code: any) {
+          active = code.original;
+          if (code.original === "new") throw new Error("explicit phase failed");
+        },
+        onModuleRemoved() {
+          active = "";
+        },
+      },
+    ]);
+    await applyTransformers(ctx, "old", "a.ts");
+
+    await expect(applyTransformers(ctx, "new", "a.ts")).rejects.toThrow("explicit phase failed");
+
+    expect(active).toEqual("old");
+    expect(getModulePhaseVersion(ctx, "a.ts", "default")).toEqual(0);
   });
 
   it("skips transformers whose enforce phase does not match", async () => {

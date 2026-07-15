@@ -321,6 +321,81 @@ it("reloads a changed CSS entry config with an older timestamp", async () => {
   expect(second.css).not.toContain("#111111");
 });
 
+it("reports and reloads a local preset dependency graph", async () => {
+  const dir = repoTempDir("postcss-preset-graph-");
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const dependency = join(dir, "dependency.mjs");
+  const from = join(dir, "input.css");
+  writeFileSync(dependency, 'export const color = "red";\n');
+  writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+
+  const first = await processor.process(".brand { @apply brand-rule; }", { from });
+  expect(first.css.includes("color:red")).toEqual(true);
+  expect(first.messages.some((message: any) => message.type === "dependency" && message.file === entry)).toEqual(true);
+  expect(first.messages.some((message: any) => message.type === "dependency" && message.file === preset)).toEqual(true);
+  expect(first.messages.some((message: any) => message.type === "dependency" && message.file === dependency)).toEqual(true);
+
+  writeFileSync(dependency, 'export const color = "blue";\n');
+  const second = await processor.process(".brand { @apply brand-rule; }", { from });
+  expect(second.css.includes("color:blue")).toEqual(true);
+  expect(second.css.includes("color:red")).toEqual(false);
+});
+
+it("publishes a changed preset graph with its new signature", async () => {
+  const dir = repoTempDir("postcss-preset-topology-");
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "preset.mjs");
+  const from = join(dir, "input.css");
+  writeFileSync(join(dir, "red.mjs"), 'export const color = "red";\n');
+  writeFileSync(join(dir, "blue.mjs"), 'export const color = "blue";\n');
+  writeFileSync(preset, 'import { color } from "./red.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  (globalThis as any).__teacssPostcssPresetLoads = 0;
+
+  try {
+    const first = await processor.process(".brand { @apply brand-rule; }", { from });
+    expect(first.css.includes("color:red")).toEqual(true);
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(1);
+
+    writeFileSync(preset, 'import { color } from "./blue.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    const second = await processor.process(".brand { @apply brand-rule; }", { from });
+    expect(second.css.includes("color:blue")).toEqual(true);
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
+
+    const stable = await processor.process(".brand { @apply brand-rule; }", { from });
+    expect(stable.css.includes("color:blue")).toEqual(true);
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
+  } finally {
+    delete (globalThis as any).__teacssPostcssPresetLoads;
+  }
+});
+
+it("recovers after a missing local preset is created", async () => {
+  const dir = repoTempDir("postcss-missing-preset-");
+  const entry = join(dir, "index.css");
+  const initialPreset = join(dir, "initial.mjs");
+  const missingPreset = join(dir, "missing.mjs");
+  const from = join(dir, "input.css");
+  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  expect((await processor.process(".brand { @apply brand-rule; }", { from })).css.includes("color:red")).toEqual(true);
+
+  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  const recovered = await processor.process(".brand { @apply brand-rule; }", { from });
+  expect(recovered.css.includes("color:red")).toEqual(true);
+  expect(recovered.messages.some((message: any) => message.type === "dependency" && message.file === missingPreset)).toEqual(true);
+
+  writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand-rule", { color: "blue" }]] };\n');
+  const created = await processor.process(".brand { @apply brand-rule; }", { from });
+  expect(created.css.includes("color:blue")).toEqual(true);
+  expect(created.css.includes("color:red")).toEqual(false);
+});
+
 it("reloads when CSS entry priority changes", async () => {
   const dir = repoTempDir("postcss-entry-priority-");
   const primaryEntry = join(dir, "index.css");

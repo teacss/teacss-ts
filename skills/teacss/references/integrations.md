@@ -194,6 +194,20 @@ that conflict by semantic footprints. It is not a sorter. The all-in-one
 `teacss` entry understands the standard vocabulary and the canonical
 `icon:<collection>-<icon-name>` grammar.
 
+`all:*` tokens with literal CSS-wide keywords supersede earlier fixed standard
+utilities only when their exact static-rule output proves that CSS `all` fully
+replaces their declarations on the same element. Dynamic rules remain because
+public theme/config can change their output. Variable-valued `all:$value`
+remains conservative because its runtime value cannot be proven.
+Unknown tokens and later utilities remain, as do `direction`, `unicode-bidi`,
+custom-property/composer state, descendant rules, different conditions, and
+declarations that win through `!important`.
+
+This proof covers only the standard preset's fixed rule surface. Configuration
+that redefines standard token semantics through overlapping rules or shortcuts,
+preprocessors, postprocessors, variants, additional presets, or
+`configResolved` hooks needs matching merger metadata from its owning preset.
+
 Advanced users who need the standard preset merger directly can import it from
 `@teacss/preset-standard/merge`; that zero-config subpath is standard-only.
 Preset-specific merger metadata can be composed without exposing the standard

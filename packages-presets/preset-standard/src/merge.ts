@@ -1,6 +1,6 @@
 import { createMerger, type Merger, type MergerPlugin } from "@teacss/merge";
 import { conflicts } from "./conflicts";
-import { standardMergePlugin } from "./merge-plugin";
+import { composeStandardMergePlugins } from "./merge-plugin";
 
 /**
  * Pre-bound class merger for the standard vocabulary — zero-config, engine-free.
@@ -18,7 +18,7 @@ export interface StandardMergerOptions {
 }
 
 export function createStandardMerger(options: StandardMergerOptions = {}): Merger {
-  return createMerger({ conflicts, plugins: [standardMergePlugin, ...(options.plugins ?? [])] });
+  return createMerger({ conflicts, plugins: composeStandardMergePlugins(options.plugins ?? []) });
 }
 
 let standardMerger: Merger | undefined;

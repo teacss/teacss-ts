@@ -11,19 +11,22 @@
 //   2. The package's `types` / `main` / `exports` targets must exist in `dist`.
 //   3. The standard preset's `/merge` export and its emitted relative chunks
 //      must stay browser-safe and must not pull in Core or Node builtins.
+//   4. The standard preset's built `/merge` entry stays within its raw and gzip
+//      budgets so generated exact lookup data cannot silently bloat consumers.
 //
-// Dependency-free; mirrors scripts/check-tests.mjs. Run AFTER `bun run build`.
+// Uses the workspace TypeScript scanner so import-like text inside bundled
+// strings cannot be mistaken for a dependency. Run AFTER `bun run build`.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { gzipSync } from "node:zlib";
+import { importSpecifiers } from "./import-specifiers.mjs";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 // Node builtins + host runtime modules that package managers do not install.
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
-
-// Published files are generated ESM; cover static imports/exports, side-effect
-// imports, and literal dynamic imports used for lazy optional paths.
-const SPEC_RE_LIST = [/\b(?:import|export)\s*(?![.(])[^;"']*?\bfrom\s*["']([^"']+)["']/g, /\bimport\s*["']([^"']+)["']/g, /\bimport\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g];
+const STANDARD_MERGE_RAW_BUDGET = 80_000;
+const STANDARD_MERGE_GZIP_BUDGET = 23_000;
 
 /** Bare specifier → package name (handles `@scope/name` and `pkg/subpath`). */
 function pkgOf(spec) {
@@ -46,16 +49,6 @@ function exportTargets(exports, out = []) {
   if (typeof exports === "string") out.push(exports);
   else if (exports && typeof exports === "object") for (const v of Object.values(exports)) exportTargets(v, out);
   return out;
-}
-
-function importSpecifiers(code) {
-  code = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n\r]*/g, "$1");
-  const specs = [];
-  for (const re of SPEC_RE_LIST) {
-    re.lastIndex = 0;
-    for (const match of code.matchAll(re)) specs.push(match[1]);
-  }
-  return specs;
 }
 
 function checkBrowserSafeMergeExport({ dist, manifest, root }, errors) {
@@ -91,6 +84,20 @@ function checkBrowserSafeMergeExport({ dist, manifest, root }, errors) {
   }
 }
 
+function checkStandardMergeSize({ manifest, root }, errors) {
+  if (manifest.name !== "@teacss/preset-standard") return;
+
+  const entries = [...new Set(exportTargets(manifest.exports?.["./merge"]).filter((target) => /\.[cm]?js$/.test(target)))];
+  for (const target of entries) {
+    const file = resolve(root, target);
+    if (!existsSync(file)) continue;
+    const built = readFileSync(file);
+    const gzipSize = gzipSync(built, { level: 9 }).byteLength;
+    if (built.byteLength > STANDARD_MERGE_RAW_BUDGET) errors.push(`${manifest.name}: ${target} is ${built.byteLength} bytes (raw budget: ${STANDARD_MERGE_RAW_BUDGET})`);
+    if (gzipSize > STANDARD_MERGE_GZIP_BUDGET) errors.push(`${manifest.name}: ${target} is ${gzipSize} bytes gzipped (gzip budget: ${STANDARD_MERGE_GZIP_BUDGET})`);
+  }
+}
+
 const errors = [];
 for (const group of GROUPS) {
   if (!existsSync(group)) continue;
@@ -121,6 +128,7 @@ for (const group of GROUPS) {
     }
 
     checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
+    checkStandardMergeSize({ manifest, root }, errors);
   }
 }
 
@@ -129,4 +137,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ packaging: dist imports are declared, exports/types targets exist, and browser runtime entries are safe");
+console.log("✓ packaging: dist imports/exports are valid, browser runtime entries are safe, and merge size budgets pass");

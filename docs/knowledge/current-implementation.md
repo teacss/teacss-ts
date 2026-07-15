@@ -44,6 +44,7 @@
 实现规则:
 
 - `@preset` 必须显式声明;缺失时不生成工具类并给出警告。
+- 相对或绝对路径的本地 `@preset` 会解析同 package 内的静态模块依赖图;入口与 ESM、TypeScript、CommonJS、JSON 本地传递依赖共同进入 config `sources`，bare / 外部 package 依赖树不会扩散成无界 watcher。没有 `package.json` 时，边界保守地收窄到 preset 入口目录。Vite / Rsbuild 注册这些 sources 的 watch，PostCSS 报告 dependency。开发模式会关闭 Jiti 的持久 filesystem / module cache 并重新执行本地图；临时缺失的 preset 或静态传递依赖路径也会保留，以便文件创建后自动恢复；无扩展名的本地静态传递依赖会保留受支持的原路径、扩展名与目录入口候选，因此创建 `missing.ts` 等实际文件也能恢复。本地 preset 入口支持 top-level `await`，传递模块必须同步；依赖必须使用静态 `import` / `export` 或模块顶层的 literal CommonJS `require`。函数内 / 非 literal `require`、与 top-level `await` 混用的 `require`，以及不可追踪的 dynamic `import()` 都会明确报错，以保持完整且并发安全的 watch 图。
 - 默认入口发现顺序是 `./index.css` → `./src/index.css`。
 - `package.json` 的 `"teacss": { "entry": "..." }` 可以覆盖入口路径。
 - `@source` 配置扫描内容,`!` 前缀表示排除。
@@ -114,6 +115,8 @@ import { cn } from "teacss";
 ```
 
 核心原则是同属性 / 同条件后写覆盖先写;不同条件并存;`!important` 参与裁决。
+
+使用字面 CSS-wide keyword 的 `all:*` 只会清理 merger 已逐 token 证明可在同元素、同条件下完整覆盖的先前固定静态 standard utility。动态规则会继续保留，因为公开 theme/config 可能改变其输出；变量形式的 `all:$value`、未识别 token 和后写 utility 也继续保留。`direction`、`unicode-bidi`、CSS 自定义属性、依赖自定义属性的 composer state 和作用于后代元素的规则不属于 `all` 可完整替代的范围，因此 merger 不会误删它们。通过重叠 rules/shortcuts、preprocess/postprocess、variants、额外 presets 或 `configResolved` hooks 重定义 standard token 语义的配置不属于这份 standard-only proof，需要对应 preset 提供匹配的 merger metadata。
 
 `@teacss/preset-standard/merge` 暴露标准词汇预绑定的 `cn`，并通过 `createStandardMerger({ plugins })` 组合其他 preset 的 merger metadata，而不公开内部 conflict table。`teacss` 的零配置 `cn` 在标准词汇之上组合官方 `@teacss/preset-icons/merge`，因此能隔离词法无效的 `icon:*`；该运行时检查不判断集合或图标是否已安装。完全自定义的 conflict metadata 或 merger plugin 使用独立的 `@teacss/merge`;Core generator 不提供 `merge` 方法,Core config 也不接受 `conflicts` 或 `mergePlugins`。
 

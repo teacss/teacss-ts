@@ -1,5 +1,8 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
+import { cn } from "../merge";
 
 describe("theme variables (#14)", () => {
   assertRule("m:$gap", ".m\\:\\$gap{margin:var(--gap);}");
@@ -35,4 +38,83 @@ describe("reset cascade-wide all", () => {
   assertRule("all:none", "");
 
   assertMerge(["all:initial", "all:unset"], "all:unset");
+  assertMerge(["p:4", "all:unset"], "p:4 all:unset");
+  assertMerge(["d:block", "all:unset"], "all:unset");
+  assertMerge(["column-width:auto", "all:unset"], "all:unset");
+  assertMerge(["float:left", "all:unset"], "all:unset");
+  assertMerge(["sr:only", "all:unset"], "all:unset");
+  assertMerge(["all:unset", "p:4"], "all:unset p:4");
+  assertMerge(["p:4!", "all:unset"], "p:4! all:unset");
+  assertMerge(["all:unset!", "p:4"], "all:unset! p:4");
+  assertMerge(["p:4@hover", "all:unset"], "p:4@hover all:unset");
+  assertMerge(["p:4@hover", "all:unset@hover"], "p:4@hover all:unset@hover");
+  assertMerge(["all:unset", "p:4", "all:initial"], "p:4 all:initial");
+  assertMerge(["all:unset", "p:4!", "all:initial"], "p:4! all:initial");
+
+  assertMerge(["direction:rtl", "all:unset"], "direction:rtl all:unset");
+  assertMerge(["unicode-bidi:isolate", "all:unset"], "unicode-bidi:isolate all:unset");
+  assertMerge(["$brand:red", "all:unset"], "$brand:red all:unset");
+  assertMerge(["space-x:4", "all:unset"], "space-x:4 all:unset");
+  assertMerge(["shadow:2x", "all:unset"], "shadow:2x all:unset");
+  assertMerge(["translate:1", "all:unset"], "translate:1 all:unset");
+
+  assertMerge(["shadow:inherit", "all:unset"], "shadow:inherit all:unset");
+  assertMerge(["translate:none", "all:unset"], "translate:none all:unset");
+  assertMerge(["animation:spin", "all:unset"], "animation:spin all:unset");
+  assertMerge(["animation:spin", "all:unset", "animation-name:spin"], "animation:spin all:unset animation-name:spin");
+  assertMerge(["bg-g:linear", "all:unset"], "bg-g:linear all:unset");
+  assertMerge(["animation:flip-in-x", "all:unset"], "animation:flip-in-x all:unset");
+  assertMerge(["animation:flip-in-x", "all:unset!"], "animation:flip-in-x all:unset!");
+  assertMerge(["animation:[spin_1s!important]", "all:unset"], "animation:[spin_1s!important] all:unset");
+  assertMerge(["d:[block!important]", "all:unset"], "d:[block!important] all:unset");
+  assertMerge(["d:foo", "all:unset"], "d:foo all:unset");
+  assertMerge(["float:foo", "all:unset"], "float:foo all:unset");
+  assertMerge(["caption-side:foo", "all:unset"], "caption-side:foo all:unset");
+  assertMerge(["bg-attachment:foo", "all:unset"], "bg-attachment:foo all:unset");
+  assertMerge(["sr:foo", "all:unset"], "sr:foo all:unset");
+  assertMerge(["w:foo", "all:unset"], "w:foo all:unset");
+  assertMerge(["text-shadow:2x/30", "all:unset"], "text-shadow:2x/30 all:unset");
+  assertMerge(["p:4", "all:foo"], "p:4 all:foo");
+  assertMerge(["p:4", "all:$reset"], "p:4 all:$reset");
+  assertMerge(["p:4", "all:$reset!"], "p:4 all:$reset!");
+
+  it("preserves dynamic theme-dependent rules while deleting an exact static rule", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: { container: { auto: "7px;--survivor:1" } },
+    });
+    const css = (await generator.generate(["columns:auto", "column-width:auto"], { preflights: false })).css;
+
+    expect(css.includes(".columns\\:auto{columns:7px;--survivor:1;}")).toEqual(true);
+    expect(css.includes(".column-width\\:auto{column-width:auto;}")).toEqual(true);
+    expect(cn("columns:auto", "all:unset")).toEqual("columns:auto all:unset");
+    expect(cn("column-width:auto", "all:unset")).toEqual("all:unset");
+  });
+
+  it("preserves named animation resources and declarations from public theme", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: {
+        animation: {
+          keyframes: { proof: "from{opacity:0}to{opacity:1}" },
+          iterations: { proof: 7 },
+          properties: { proof: { "--survivor": "1" } },
+        },
+      },
+    });
+    const css = (await generator.generate("animation:proof", { preflights: false })).css;
+
+    expect(css.includes("@keyframes proof{from{opacity:0}to{opacity:1}}")).toEqual(true);
+    expect(css.includes("animation:proof 1s 7;--survivor:1;")).toEqual(true);
+    expect(cn("animation:proof", "all:unset")).toEqual("animation:proof all:unset");
+  });
+
+  it("keeps the all reset merge valid when the preset forces every declaration important", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ important: true })] });
+    const css = (await generator.generate(["d:block", "all:unset"], { preflights: false })).css;
+
+    expect(css.includes("display:block !important;")).toEqual(true);
+    expect(css.includes("all:unset !important;")).toEqual(true);
+    expect(cn("d:block", "all:unset")).toEqual("all:unset");
+  });
 });

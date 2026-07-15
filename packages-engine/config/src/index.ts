@@ -5,6 +5,7 @@ import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import { consola } from "consola";
 import { parseEntry } from "./parseEntry";
 import { resolveEntryConfig } from "./resolveEntryConfig";
+import { addPresetSourcesToError, getPresetSourcesFromError } from "./resolvePresets";
 
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
 // consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
@@ -12,7 +13,7 @@ export * from "./customToTheme";
 export * from "./diagnoseCustom";
 export * from "./parseEntry";
 export * from "./resolveEntryConfig";
-export * from "./resolvePresets";
+export { getPresetSourcesFromError as getConfigSourcesFromError, resolvePresets } from "./resolvePresets";
 export * from "./scanCustom";
 
 /** Legacy parameter shape, kept for call-site compatibility — ignored. */
@@ -20,7 +21,7 @@ export type LoadConfigSource = unknown;
 
 export interface LoadConfigResult<U> {
   config: U;
-  /** Files that drive the config (the CSS entry) — for watch invalidation. */
+  /** Files that drive the config (CSS entry plus bounded local preset graph). */
   sources: string[];
 }
 
@@ -91,7 +92,14 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
 
   if (!entry) return { config: { ...defaults } as U, sources: [] };
 
-  const { config } = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
+  let resolvedEntry: Awaited<ReturnType<typeof resolveEntryConfig>>;
+  try {
+    resolvedEntry = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
+  } catch (error) {
+    addPresetSourcesToError(error, [entry]);
+    throw error;
+  }
+  const { config } = resolvedEntry;
   const merged = mergeDefinedConfig(defaults, config as U);
 
   // No implicit default preset: an entry that declares no `@preset` produces no
@@ -102,7 +110,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
     else consola.warn(`[@teacss/config] "${entry}" declares no @preset — no utilities will be generated. Add one, e.g. \`@preset "@teacss/preset-standard";\``);
   }
 
-  return { config: merged, sources: [entry] };
+  return { config: merged, sources: Array.from(new Set([entry, ...resolvedEntry.sources])) };
 }
 
 /**
@@ -129,7 +137,11 @@ export function createRecoveryConfigLoader<U extends UserConfig>() {
       const recovered = target ? lastResolved.get(target) : inlineConfig ? lastInlineResolved.get(inlineConfig) : undefined;
       if (recovered) {
         const isLatestRequest = target ? requestVersions.get(target) === requestVersion : inlineConfig ? inlineRequestVersions.get(inlineConfig) === requestVersion : true;
-        if (isLatestRequest) consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
+        if (isLatestRequest) {
+          consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
+          const sources = Array.from(new Set([...recovered.sources, ...getPresetSourcesFromError(e)]));
+          return sources.length === recovered.sources.length ? recovered : { ...recovered, sources };
+        }
         return recovered;
       }
       throw e;

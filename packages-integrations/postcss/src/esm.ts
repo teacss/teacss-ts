@@ -63,20 +63,24 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     return config;
   };
 
-  const getConfigSignature = async (activeSources: string[]) => {
-    if (hasInlineConfig) return "";
-
+  const getConfigSourceFiles = (activeSources: string[]) => {
     const files = new Set(activeSources);
+    if (hasInlineConfig) return files;
     if (hasExplicitEntry) files.add(configTarget);
     else {
       files.add(join(configTarget, "package.json"));
       files.add(join(configTarget, "index.css"));
       files.add(join(configTarget, "src", "index.css"));
     }
+    return files;
+  };
+
+  const getConfigSignature = async (activeSources: string[]) => {
+    if (hasInlineConfig) return "";
 
     return (
       await Promise.all(
-        Array.from(files)
+        Array.from(getConfigSourceFiles(activeSources))
           .sort()
           .map(async (file) => {
             try {
@@ -115,9 +119,15 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     let task!: Promise<GeneratorState>;
     task = (async () => {
       const resolved = forceReload ? await loadConfig(cwd, configOrPath) : await getConfig();
+      const generator = await createGenerator(resolved.config);
+      // The loaded graph may differ from the graph used to decide that a reload
+      // was needed (for example, a preset switched from dependency A to B).
+      // Publish the snapshot with a signature of its own resolved sources so the
+      // next unchanged build does not perform a redundant second reload.
+      const resolvedSignature = await getConfigSignature(resolved.sources);
       const next: GeneratorState = {
-        generator: await createGenerator(resolved.config),
-        signature,
+        generator,
+        signature: resolvedSignature,
         sources: resolved.sources,
         fileMap: new Map(),
         fileClassMap: new Map(),
@@ -181,6 +191,19 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       throw new Error(`TeaCSS config not found: ${message}`);
     }
     const { generator, fileMap, fileClassMap } = state;
+    const dependencyFiles = new Set<string>();
+    const addDependency = (file: string) => {
+      const normalized = normalize(file);
+      if (dependencyFiles.has(normalized)) return;
+      dependencyFiles.add(normalized);
+      result.messages.push({
+        type: "dependency",
+        plugin: directiveMap.teacss,
+        file: normalized,
+        parent: from,
+      });
+    };
+    for (const file of getConfigSourceFiles(state.sources)) addDependency(file);
 
     const configuredGlobs = generator.config.content?.filesystem;
     const globs = configuredGlobs ?? defaultFilesystemGlobs;
@@ -229,12 +252,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       const batch = entries.slice(i, i + BATCH_SIZE);
       promises.push(
         ...batch.map(async (file) => {
-          result.messages.push({
-            type: "dependency",
-            plugin: directiveMap.teacss,
-            file: normalize(file),
-            parent: from,
-          });
+          addDependency(file);
 
           const source = await readScannedFile(file);
           if (!source) {

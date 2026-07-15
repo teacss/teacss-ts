@@ -1,4 +1,5 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import { isAllResettableDeclarationToken } from "./all-reset-tokens.generated";
 import {
   alignContentValues,
   alignItemsValues,
@@ -1645,6 +1646,42 @@ function tokenConditionKey(token: MergerTokenView): string {
   return JSON.stringify(token.conditions);
 }
 
+function isClearlyInvalidStandardToken(token: MergerTokenView): boolean {
+  return isClearlyInvalidReviewedToken(token) || isClearlyInvalidFilterToken(token) || isClearlyInvalidShadowToken(token);
+}
+
+function isValidAllReset(token: MergerTokenView): boolean {
+  return token.prefix === "all" && token.value != null && globalKeywords.has(token.value) && !isClearlyInvalidStandardToken(token);
+}
+
+function isFullyResettableByAll(token: MergerTokenView): boolean {
+  if (token.prefix === "all" || isClearlyInvalidStandardToken(token)) return false;
+  return isAllResettableDeclarationToken(token.prefix, token.value, token.body);
+}
+
+function removeDeclarationsSupersededByAll(tokens: string[], viewToken: (raw: string) => MergerTokenView): string[] {
+  if (!tokens.some((token) => token.startsWith("all:"))) return tokens;
+  const views = tokens.map(viewToken);
+  const conditions = views.map(tokenConditionKey);
+  const dropped = new Set<number>();
+
+  for (let allIndex = 0; allIndex < views.length; allIndex++) {
+    const reset = views[allIndex];
+    if (!isValidAllReset(reset)) continue;
+
+    for (let candidateIndex = 0; candidateIndex < views.length; candidateIndex++) {
+      if (candidateIndex === allIndex || conditions[candidateIndex] !== conditions[allIndex]) continue;
+      const candidate = views[candidateIndex];
+      if (!isFullyResettableByAll(candidate)) continue;
+
+      const allWins = reset.important === candidate.important ? allIndex > candidateIndex : reset.important;
+      if (allWins) dropped.add(candidateIndex);
+    }
+  }
+
+  return tokens.filter((_, index) => !dropped.has(index));
+}
+
 function removeSupersededImportantResetBarriers(tokens: string[], viewToken: (raw: string) => MergerTokenView): string[] {
   const views = tokens.map(viewToken);
   const conditions = views.map(tokenConditionKey);
@@ -1682,11 +1719,10 @@ function removeSupersededImportantResetBarriers(tokens: string[], viewToken: (ra
   return tokens.filter((_, index) => !dropped.has(index));
 }
 
-export const standardMergePlugin: MergerPlugin = {
+const standardMergeSemanticsPlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
-  tokens: (tokens, { viewToken }) => removeSupersededImportantResetBarriers(tokens, viewToken),
   group(token) {
-    if (isClearlyInvalidReviewedToken(token) || isClearlyInvalidFilterToken(token) || isClearlyInvalidShadowToken(token)) return [atom("invalid", token.raw)];
+    if (isClearlyInvalidStandardToken(token)) return [atom("invalid", token.raw)];
     const childSpacing = childSpacingGroup(token);
     if (childSpacing != null) return childSpacing;
     const transition = transitionGroup(token);
@@ -1714,3 +1750,27 @@ export const standardMergePlugin: MergerPlugin = {
     return resolveImage(earlier, later, ctx.defaultDrop);
   },
 };
+
+function finalizeStandardTokens(tokens: string[], viewToken: (raw: string) => MergerTokenView): string[] {
+  return removeSupersededImportantResetBarriers(removeDeclarationsSupersededByAll(tokens, viewToken), viewToken);
+}
+
+/** Complete standalone plugin for direct `createMerger()` composition. */
+export const standardMergePlugin: MergerPlugin = {
+  ...standardMergeSemanticsPlugin,
+  tokens(tokens, { viewToken }) {
+    return finalizeStandardTokens(tokens, viewToken);
+  },
+};
+
+const standardFinalTokensPlugin: MergerPlugin = {
+  name: "@teacss/preset-standard/merge/finalize",
+  tokens(tokens, { viewToken }) {
+    return finalizeStandardTokens(tokens, viewToken);
+  },
+};
+
+/** Keep standard group/resolve precedence while running token cleanup after composed hooks. */
+export function composeStandardMergePlugins(plugins: MergerPlugin[]): MergerPlugin[] {
+  return [standardMergeSemanticsPlugin, ...plugins, standardFinalTokensPlugin];
+}

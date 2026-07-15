@@ -78,7 +78,18 @@ standard vocabulary and canonical `icon:<collection>-<icon-name>` utilities:
 import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
+cn("d:block", "all:unset"); // "all:unset"
 ```
+
+The standard merger conservatively removes earlier fixed standard utilities
+whose exact static-rule declaration footprint is proven to be replaced by an
+`all:*` with a literal CSS-wide keyword. Dynamic rules remain in place because
+public theme/config can change their output. It also preserves CSS exceptions,
+unknown tokens, custom-property/composer state, and descendant rules that `all`
+cannot fully supersede. Configuration that redefines standard token semantics
+through overlapping rules or shortcuts, preprocessors, postprocessors,
+variants, additional presets, or `configResolved` hooks is outside this proof
+and needs matching merger metadata.
 
 Generic class merging is a separate package for custom conflict metadata:
 

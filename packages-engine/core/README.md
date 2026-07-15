@@ -36,6 +36,27 @@ bun add @teacss/merge
 import { createMerger } from "@teacss/merge";
 ```
 
+## Transactional configuration
+
+Runtime integrations that reload configuration can stage work without mutating
+the live generator:
+
+```ts
+const prepared = await generator.prepareConfig(nextConfig);
+const candidates = await prepared.generator.applyExtractors(source, id);
+
+if (validationPassed) generator.commitConfig(prepared);
+```
+
+`prepared.generator` is isolated but shares the candidate resolved config that
+will be committed. `commitConfig()` returns `false` when a newer preparation has
+superseded the candidate or the candidate generator was reconfigured. The
+prepared snapshot is frozen, while its resolved config remains mutable for
+staged transformer work. A successful commit keeps the live generator identity
+and notifies every `config` observer; preparation and failed validation emit
+nothing. Observer failures are reported as diagnostics after the commit and do
+not roll the active configuration back.
+
 ## Preflight context
 
 Preset preflights receive the generator and theme through their `getCSS(context)`

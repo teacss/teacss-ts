@@ -551,6 +551,37 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(merge("p:4", "p:8", "keep:first", "keep:second")).toEqual("p:8 keep:first keep:second");
   });
 
+  it("applies all-reset cleanup after composed token hooks reach their final form", () => {
+    const rewriteAll = createStandardMerger({
+      plugins: [
+        {
+          name: "rewrite-all",
+          tokens: (tokens) => tokens.map((token) => (token === "all:unset" ? "all:$reset" : token)),
+        },
+      ],
+    });
+    const removeAll = createStandardMerger({
+      plugins: [
+        {
+          name: "remove-all",
+          tokens: (tokens) => tokens.filter((token) => token !== "all:unset"),
+        },
+      ],
+    });
+    const createAll = createStandardMerger({
+      plugins: [
+        {
+          name: "create-all",
+          tokens: (tokens) => tokens.map((token) => (token === "all:$reset" ? "all:unset" : token)),
+        },
+      ],
+    });
+
+    expect(rewriteAll("d:block", "all:unset")).toEqual("d:block all:$reset");
+    expect(removeAll("d:block", "all:unset")).toEqual("d:block");
+    expect(createAll("d:block", "all:$reset")).toEqual("all:unset");
+  });
+
   it("models animation shorthand resets for timeline and range longhands", () => {
     expect(cn("animation-timeline:[view()]", "animation:fade-in")).toBe("animation:fade-in");
     expect(cn("animation-range-start:[entry]", "animation:fade-in")).toBe("animation:fade-in");

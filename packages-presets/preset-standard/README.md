@@ -21,7 +21,19 @@ bun add @teacss/preset-standard
 import { cn } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
+cn("float:left", "all:unset"); // "all:unset"
+cn("all:unset", "float:left"); // "all:unset float:left"
 ```
+
+The merger conservatively removes earlier fixed standard utilities whose exact
+static-rule declaration footprint is proven to be replaced by an `all:*` with a
+literal CSS-wide keyword. Dynamic rules remain because public theme/config can
+change their output. It also preserves unknown tokens, the CSS exceptions
+(`direction`, `unicode-bidi`, and custom properties), descendant-targeting
+utilities, and composer state that `all` cannot fully replace. Custom rules and
+shortcuts, preprocessors, postprocessors, variants, additional presets, or
+`configResolved` hooks that redefine standard token semantics are outside this
+standard-only proof and need matching merger metadata.
 
 Compose another preset's merger metadata without exposing the standard
 conflict table:

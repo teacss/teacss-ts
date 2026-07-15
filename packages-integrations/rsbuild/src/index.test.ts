@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
@@ -69,10 +69,118 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(dependencies.some((file) => /packages-presets\/preset-standard\/(?:dist\/index\.js|src\/index\.ts)$/.test(file))).toEqual(true);
   });
 
+  it("registers and reloads a local preset dependency graph", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-preset-graph-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const dependency = join(root, "dependency.mjs");
+    await writeFile(dependency, 'export const color = "red";\n');
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
+    await writeFile(entry, entryCss);
+    const dependencies: string[] = [];
+    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+
+    try {
+      const first = text(await run(entryCss, entry));
+      expect(first.includes("color:red")).toEqual(true);
+      expect(dependencies.includes(await realpath(preset))).toEqual(true);
+      expect(dependencies.includes(await realpath(dependency))).toEqual(true);
+
+      await writeFile(dependency, 'export const color = "blue";\n');
+      await run.beforeCompile();
+      const second = text(await run(entryCss, entry));
+      expect(second.includes("color:blue")).toEqual(true);
+      expect(second.includes("color:red")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps the last good in-memory entry and watches a missing transitive dependency", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-recovery-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const dependency = join(root, "dependency.mjs");
+    const missing = join(await realpath(root), "missing.mjs");
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
+    await writeFile(dependency, 'export const color = "red";\n');
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(entry, entryCss);
+    const dependencies: string[] = [];
+    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+
+    try {
+      const first = text(await run(entryCss, entry));
+      expect(first.includes("color:red")).toEqual(true);
+
+      await writeFile(dependency, 'export { color } from "./missing.mjs";\n');
+      await run.beforeCompile();
+      const recovered = text(await run(entryCss, entry));
+      expect(recovered.includes("color:red")).toEqual(true);
+      expect(dependencies.includes(missing)).toEqual(true);
+
+      await writeFile(missing, 'export const color = "blue";\n');
+      await run.beforeCompile();
+      const created = text(await run(entryCss, entry));
+      expect(created.includes("color:blue")).toEqual(true);
+      expect(created.includes("color:red")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("watches a missing transitive dependency when the first in-memory entry fails", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-first-failure-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const missing = join(await realpath(root), "missing.mjs");
+    const entryCss = '@preset "./preset.mjs";\n@teacss;';
+    await writeFile(preset, 'import { color } from "./missing.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(entry, entryCss);
+    const dependencies: string[] = [];
+    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+    let rejected = false;
+
+    try {
+      await run(entryCss, entry);
+    } catch {
+      rejected = true;
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+
+    expect(rejected).toEqual(true);
+    expect(dependencies.includes(missing)).toEqual(true);
+  });
+
+  it("evaluates an inline entry preset once per transform", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-preset-once-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
+    await writeFile(preset, 'globalThis.__teacssRsbuildPresetLoads = (globalThis.__teacssRsbuildPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\n');
+    await writeFile(entry, entryCss);
+    (globalThis as any).__teacssRsbuildPresetLoads = 0;
+
+    try {
+      const run = harness(pluginTeacss());
+      const output = text(await run(entryCss, entry));
+
+      expect(output.includes("color:red")).toEqual(true);
+      expect((globalThis as any).__teacssRsbuildPresetLoads).toEqual(1);
+    } finally {
+      delete (globalThis as any).__teacssRsbuildPresetLoads;
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("registers the CSS entry as a dependency of non-entry @apply transforms", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-config-"));
     const entry = join(root, "index.css");
-    await writeFile(join(root, "preset.mjs"), 'export default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\n');
+    const dependency = join(root, "dependency.mjs");
+    await writeFile(dependency, 'export const color = "red";\n');
+    await writeFile(join(root, "preset.mjs"), 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
     await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
     const dependencies: string[] = [];
     const run = harness(pluginTeacss({ cwd: root, configPath: entry }), (file) => dependencies.push(file));
@@ -82,6 +190,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
       expect(output.includes("color:red")).toEqual(true);
       expect(dependencies.includes(entry)).toEqual(true);
+      expect(dependencies.includes(await realpath(join(root, "preset.mjs")))).toEqual(true);
+      expect(dependencies.includes(await realpath(dependency))).toEqual(true);
     } finally {
       await rm(root, { recursive: true, force: true });
     }
@@ -105,6 +215,38 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
       expect(second.includes("color:blue")).toEqual(true);
       expect(second.includes("color:red")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps the last good file config and watches a missing transitive dependency", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-recovery-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const dependency = join(root, "dependency.mjs");
+    const missing = join(await realpath(root), "missing.mjs");
+    await writeFile(dependency, 'export const color = "red";\n');
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
+    const dependencies: string[] = [];
+    const run = harness(pluginTeacss({ cwd: root, configPath: entry }), (file) => dependencies.push(file));
+
+    try {
+      const first = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      expect(first.includes("color:red")).toEqual(true);
+
+      await writeFile(dependency, 'export { color } from "./missing.mjs";\n');
+      await run.beforeCompile();
+      const recovered = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      expect(recovered.includes("color:red")).toEqual(true);
+      expect(dependencies.includes(missing)).toEqual(true);
+
+      await writeFile(missing, 'export const color = "blue";\n');
+      await run.beforeCompile();
+      const created = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      expect(created.includes("color:blue")).toEqual(true);
+      expect(created.includes("color:red")).toEqual(false);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

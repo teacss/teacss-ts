@@ -104,8 +104,13 @@ async function generateSources(generator: TeacssGenerator, files: string[], sour
  * the match count, and the absolute paths scanned (for watch registration).
  */
 export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number; files: string[] }> {
-  const { cwd = process.cwd(), contents, ignore = DEFAULT_IGNORE } = options;
   const [{ defaultFilesystemGlobs }, generator] = await Promise.all([import("@teacss/runtime"), resolveGenerator(options)]);
+  return generateWithGenerator(options, generator, defaultFilesystemGlobs);
+}
+
+async function generateWithGenerator(options: TeacssGenerateOptions, generator: TeacssGenerator, defaultGlobs?: string[]): Promise<{ css: string; utilities: number; files: string[] }> {
+  const { cwd = process.cwd(), contents, ignore = DEFAULT_IGNORE } = options;
+  const defaultFilesystemGlobs = defaultGlobs ?? (await import("@teacss/runtime")).defaultFilesystemGlobs;
 
   const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
   const { files, sources } = contents ? { files: [], sources: contents } : await readContent(cwd, globs, ignore);
@@ -124,14 +129,13 @@ export function makeReadSources(base: string, ignore: string[] = DEFAULT_IGNORE)
   };
 }
 
-async function presetDependenciesFromEntry(entryCss: string, base: string): Promise<string[]> {
+async function packagePresetDependenciesFromEntry(entryCss: string, base: string): Promise<string[]> {
   const { parseEntry } = await import("@teacss/config");
   const require = createRequire(resolve(base, "_"));
 
-  return parseEntry(entryCss).presets.map((specifier) => {
-    if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
-    return require.resolve(specifier);
-  });
+  return parseEntry(entryCss)
+    .presets.filter((specifier) => !specifier.startsWith(".") && !isAbsolute(specifier))
+    .map((specifier) => require.resolve(specifier));
 }
 
 export interface GenerateEntryCssOptions {
@@ -150,9 +154,38 @@ export interface GenerateEntryCssOptions {
  * utility count. Optimization (lightningcss) is the caller's step.
  */
 export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
-  const { generateEntry, spliceEntry } = await import("@teacss/directives");
-  const { layers, files, matched, unknown, hasPreset } = await generateEntry(entryCss, options);
-  return { css: spliceEntry(entryCss, layers), files, matched, unknown, hasPreset };
+  return generateEntryCssWithState(entryCss, options, await resolveEntryGenerator(entryCss, options.base));
+}
+
+interface GeneratorSnapshot {
+  generator: TeacssGenerator;
+  sources: string[];
+}
+
+interface EntryGeneratorSnapshot extends GeneratorSnapshot {
+  hasPreset: boolean;
+  unknown: string[];
+}
+
+interface EntryRecoverySnapshot {
+  id: string;
+  state: EntryGeneratorSnapshot;
+}
+
+async function generateEntryCssWithState(entryCss: string, options: GenerateEntryCssOptions, state: EntryGeneratorSnapshot): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
+  const [{ parseEntry }, { spliceEntry }] = await Promise.all([import("@teacss/config"), import("@teacss/directives")]);
+  const entry = parseEntry(entryCss);
+  const includes = entry.sources.filter((source) => !source.exclude).map((source) => source.glob);
+  const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
+  const { files, sources } = options.contents ? { files: [], sources: options.contents } : options.readSources ? await options.readSources(includes, excludes) : { files: [], sources: [] };
+  const result = await generateSources(state.generator, files, sources);
+  return {
+    css: spliceEntry(entryCss, result.getLayers() || ""),
+    files,
+    matched: result.matched.size,
+    unknown: state.unknown,
+    hasPreset: state.hasPreset,
+  };
 }
 
 /**
@@ -178,18 +211,21 @@ async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssG
   return (await resolveGeneratorWithSources(options)).generator;
 }
 
-async function resolveGeneratorWithSources(options: TeacssGenerateOptions): Promise<{ generator: TeacssGenerator; sources: string[] }> {
+type ConfigLoader = (cwd?: string, configOrPath?: string | UserConfig) => Promise<{ config: UserConfig; sources: string[] }>;
+
+async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadConfig?: ConfigLoader): Promise<GeneratorSnapshot> {
   const { cwd = process.cwd(), configPath, config } = options;
-  const [{ createRecoveryConfigLoader }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const resolved = config ? { config, sources: [] } : await createRecoveryConfigLoader()(cwd, configPath);
+  const { createGenerator } = await import("@teacss/core");
+  const loader = loadConfig ?? (await import("@teacss/config")).createRecoveryConfigLoader<UserConfig>();
+  const resolved = config ? { config, sources: [] } : await loader(cwd, configPath);
   return { generator: await createGenerator(resolved.config), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
-async function resolveEntryGenerator(entryCss: string, base: string): Promise<TeacssGenerator> {
+async function resolveEntryGenerator(entryCss: string, base: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const { config } = await resolveEntryConfig(entryCss, base);
-  return createGenerator(config);
+  const { config, sources, unknown } = await resolveEntryConfig(entryCss, base);
+  return { generator: await createGenerator(config), sources, unknown, hasPreset: Boolean(config.presets?.length) };
 }
 
 /**
@@ -235,17 +271,22 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
     name: "teacss",
     setup(api) {
       // Each Rsbuild setup and environment owns its lazy @apply generator.
-      const applyGenerators = new Map<string, Promise<{ generator: TeacssGenerator; sources: string[] }>>();
+      let configLoader: Promise<ConfigLoader> | undefined;
+      const getConfigLoader = () => (configLoader ??= import("@teacss/config").then(({ createRecoveryConfigLoader }) => createRecoveryConfigLoader<UserConfig>()));
+      const applyGenerators = new Map<string, Promise<GeneratorSnapshot>>();
+      const entryAttempts = new Map<string, Promise<EntryGeneratorSnapshot>>();
+      const lastEntryGenerators = new Map<string, EntryRecoverySnapshot>();
       const getApplyGenerator = (environment: string) => {
         const existing = applyGenerators.get(environment);
         if (existing) return existing;
-        const generator = resolveGeneratorWithSources(generateOptions);
+        const generator = getConfigLoader().then((loadConfig) => resolveGeneratorWithSources(generateOptions, loadConfig));
         applyGenerators.set(environment, generator);
         return generator;
       };
 
       api.onBeforeEnvironmentCompile(({ environment }) => {
         applyGenerators.delete(environment.name);
+        entryAttempts.delete(environment.name);
       });
 
       // One transform over CSS: all `.css` when @apply is on (a superset that still
@@ -261,25 +302,56 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const isEntry = entry?.hasTeacss === true;
         const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
+        const entryId = resourcePath || resolve(entryBase, "index.css");
+        let entryGenerator: Promise<EntryGeneratorSnapshot> | undefined;
+        let resolvedEntryGenerator: EntryGeneratorSnapshot | undefined;
         // The entry is (re)processed whenever its config (the entry CSS) changes —
         // replace this environment's @apply generator so this and subsequent
         // non-entry files resolve against the fresh config in watch/dev.
         if (isEntry) {
-          if (applyEnabled && hasEntryConfig) {
-            applyGenerators.set(
-              environment.name,
-              resolveEntryGenerator(code, entryBase).then((generator) => ({ generator, sources: resourcePath ? [resourcePath] : [] })),
-            );
-          } else applyGenerators.delete(environment.name);
+          if (hasEntryConfig) {
+            entryGenerator = resolveEntryGenerator(code, entryBase)
+              .then((state) => {
+                resolvedEntryGenerator = {
+                  ...state,
+                  sources: Array.from(new Set([entryId, ...state.sources])),
+                };
+                return resolvedEntryGenerator;
+              })
+              .catch(async (error) => {
+                const { getConfigSourcesFromError } = await import("@teacss/config");
+                const failureSources = getConfigSourcesFromError(error);
+                for (const source of failureSources) addDependency(source);
+                const previous = lastEntryGenerators.get(environment.name);
+                if (!previous || previous.id !== entryId) throw error;
+                const sources = Array.from(new Set([...previous.state.sources, ...failureSources]));
+                api.logger.warn(`@teacss/rsbuild: keeping the last valid config for ${entryId} while its preset graph is invalid`);
+                return sources.length === previous.state.sources.length ? previous.state : { ...previous.state, sources };
+              });
+            entryAttempts.set(environment.name, entryGenerator);
+            if (applyEnabled) applyGenerators.set(environment.name, entryGenerator);
+            else applyGenerators.delete(environment.name);
+          } else {
+            applyGenerators.delete(environment.name);
+            entryAttempts.delete(environment.name);
+            lastEntryGenerators.delete(environment.name);
+          }
         }
+
+        const commitEntryGenerator = () => {
+          if (resolvedEntryGenerator && entryGenerator && entryAttempts.get(environment.name) === entryGenerator) {
+            lastEntryGenerators.set(environment.name, { id: entryId, state: resolvedEntryGenerator });
+          }
+        };
 
         // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
         // plus the entry itself before its splice. Fast-bail keeps it cheap.
         let working = code;
+        let activeGenerator: GeneratorSnapshot | undefined;
         if (applyEnabled && (isEntry || matches(applyTest, path))) {
-          const { generator, sources } = await getApplyGenerator(environment.name);
-          for (const source of sources) addDependency(source);
-          working = await applyDirectives(code, path, generator);
+          activeGenerator = await getApplyGenerator(environment.name);
+          for (const source of activeGenerator.sources) addDependency(source);
+          working = await applyDirectives(code, path, activeGenerator.generator);
         }
 
         // Non-entry `.css`: done after the @apply pass.
@@ -295,14 +367,17 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
         if (hasEntryConfig) {
-          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }));
-          presetDependencies = await presetDependenciesFromEntry(working, entryBase);
+          const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase);
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }, state));
+          presetDependencies = Array.from(new Set([...(await packagePresetDependenciesFromEntry(working, entryBase)), ...state.sources]));
         } else {
-          const out = await generate(generateOptions);
+          activeGenerator ??= await getApplyGenerator(environment.name);
+          const out = await generateWithGenerator(generateOptions, activeGenerator.generator);
           const { spliceEntry } = await import("@teacss/directives");
           replaced = spliceEntry(working, out.css);
           utilities = out.utilities;
           files = out.files;
+          presetDependencies = activeGenerator.sources;
         }
 
         // No implicit default preset: an entry with no `@preset` generates nothing.
@@ -325,12 +400,14 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // and tolerant of demo CSS lightningcss would reject — the browser ignores it).
         if (!(optimizeOption ?? isProd)) {
           api.logger.info(`@teacss/rsbuild: ${utilities} utilities (dev, unoptimized) → ${(replaced.length / 1024).toFixed(1)}KB`);
+          commitEntryGenerator();
           return { code: replaced };
         }
 
         const minify = typeof optimizeOption === "object" && optimizeOption.minify !== undefined ? optimizeOption.minify : resolveMinify(environment.config.output.minify, isProd);
         const { css, skipped } = await optimize(replaced, { minify, targets: targetsOption, browserslist: environment.browserslist });
         api.logger.info(`@teacss/rsbuild: ${utilities} utilities${skipped ? `, ${skipped} skipped` : ""} → ${(css.length / 1024).toFixed(1)}KB`);
+        commitEntryGenerator();
         return { code: css };
       });
     },
