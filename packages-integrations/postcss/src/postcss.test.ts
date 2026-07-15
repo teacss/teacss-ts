@@ -72,6 +72,29 @@ it("throws on an unresolved @apply token", async () => {
   await expect(run(".btn{ @apply p:4 not-a-real-token:x; }").async()).rejects.toThrow(/@apply: no rule matched "not-a-real-token:x"/);
 });
 
+it("preserves source order when conditioned @apply tokens resolve out of order", async () => {
+  const delayedPreset = {
+    name: "delayed-apply-test",
+    rules: [
+      [/^fast$/, () => ({ color: "red" })],
+      [
+        /^slow$/,
+        async () => {
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          return { color: "blue" };
+        },
+      ],
+    ],
+  };
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { presets: [presetStandard(), delayedPreset], content: { filesystem: [] } } as any,
+    }),
+  ]).process(".btn{@apply fast@hover;@apply slow@hover;}", { from: "input.css" });
+
+  expect(result.css.indexOf("color:red")).toBeLessThan(result.css.indexOf("color:blue"));
+});
+
 it("rewrites @screen from the standard singular theme.breakpoint map", async () => {
   const result = await run(".a{ @screen md { color: red; } }");
 
