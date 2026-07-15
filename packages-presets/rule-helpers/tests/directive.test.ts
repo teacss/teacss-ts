@@ -62,6 +62,12 @@ describe("transformThemeFn", () => {
     expect(() => transformThemeFn("color: theme(colors.blue)", theme)).toThrow();
     expect(transformThemeFn("color: theme(colors.blue)", theme, false)).toBe("color: theme(colors.blue)");
   });
+
+  it("keeps repeated unfinished calls responsive", () => {
+    const code = "theme(".repeat(20_000);
+
+    expect(transformThemeFn(code, theme)).toEqual(code);
+  }, 1_000);
 });
 
 describe("calcMaxWidthBySize", () => {
