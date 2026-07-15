@@ -77,6 +77,15 @@ describe("transformSkipCode / restoreSkipCode", () => {
     expect(restoreSkipCode(transformed, map)).toEqual(code);
   });
 
+  it("reuses one placeholder for repeated identical skipped values", () => {
+    const code = "@skip(a) @skip(a) @skip(a)";
+    const map = new Map<string, string>();
+    const transformed = transformSkipCode(code, map, /@skip\([^)]*\)/g, "TEA_SKIP_");
+
+    expect(map.size).toEqual(1);
+    expect(restoreSkipCode(transformed, map)).toEqual(code);
+  });
+
   it("does not reuse placeholder text that already exists in the source", () => {
     const skipped = "@skip(a)";
     const placeholder = `TEA_SKIP_${hash(skipped)}`;
@@ -96,6 +105,15 @@ describe("transformSkipCode / restoreSkipCode", () => {
 
     expect(transformed.startsWith("@skip(a) target:TEA_SKIP_")).toEqual(true);
     expect(restoreSkipCode(transformed, map)).toEqual(code);
+  });
+
+  it("restores caller-provided maps that do not use generated hash keys", () => {
+    const map = new Map([
+      ["A", "first"],
+      ["AA", "second"],
+    ]);
+
+    expect(restoreSkipCode("AA A", map)).toEqual("second first");
   });
 });
 
