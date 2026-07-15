@@ -1,8 +1,11 @@
+// Current Iconify collection prefixes plus legacy entries retained for compatibility.
+// Source: https://api.iconify.design/collections
 export default [
   "academicons",
   "akar-icons",
   "ant-design",
   "arcticons",
+  "at-icons",
   "basil",
   "bi",
   "bitcoin-icons",
@@ -88,6 +91,7 @@ export default [
   "gcp",
   "geo",
   "gg",
+  "ginetex",
   "gis",
   "glyphs-poly",
   "glyphs",
@@ -151,6 +155,7 @@ export default [
   "oi",
   "ooui",
   "openmoji",
+  "osmic",
   "oui",
   "pajamas",
   "pepicons-pencil",
@@ -159,6 +164,7 @@ export default [
   "pepicons",
   "ph",
   "picon",
+  "pinhead",
   "pixel",
   "pixelarticons",
   "prime",
@@ -171,6 +177,7 @@ export default [
   "ri",
   "rivet-icons",
   "roentgen",
+  "selfhst",
   "si-glyph",
   "si",
   "sidekickicons",

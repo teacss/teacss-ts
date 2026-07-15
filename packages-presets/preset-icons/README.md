@@ -14,7 +14,7 @@ backgrounds. No runtime script is required.
 ```
 
 ```html
-<span class="i:carbon-sun"></span>
+<span class="i-carbon-sun"></span>
 ```
 
 Install the Iconify collections you use, such as `@iconify-json/carbon`.

@@ -3,12 +3,12 @@ import { loadIcon } from "@iconify/utils";
 import { definePreset, getEnvFlags } from "@teacss/core";
 import { createCDNLoader } from "./cdn";
 import type { IconsAPI, IconsOptions } from "./core";
-import { combineLoaders, createPresetIcons } from "./core";
+import { combineLoaders, createCDNFetchLoader, createPresetIcons } from "./core";
 
 export * from "./core";
 
 const _factory = /* @__PURE__ */ createPresetIcons(async (options) => {
-  const { cdn } = options;
+  const { cdn, customFetch } = options;
 
   const loaders: UniversalIconLoader[] = [];
 
@@ -19,7 +19,7 @@ const _factory = /* @__PURE__ */ createPresetIcons(async (options) => {
     if (nodeLoader !== undefined) loaders.push(nodeLoader);
   }
 
-  if (cdn) loaders.push(await createCDNLoader(cdn));
+  if (cdn) loaders.push(customFetch ? createCDNFetchLoader(customFetch, cdn) : await createCDNLoader(cdn));
 
   loaders.push(loadIcon);
 
@@ -33,8 +33,8 @@ const _factory = /* @__PURE__ */ createPresetIcons(async (options) => {
  *
  * ```html
  * <div class="i-mdi-alarm"></div>
- * <div class="i-logos-vue text-3xl"></div>
- * <button class="i-carbon-sun dark:i-carbon-moon"></div>
+ * <div class="i-logos-vue font-size:3x"></div>
+ * <button class="i-carbon-sun i-carbon-moon@dark"></button>
  * ```
  *
  */

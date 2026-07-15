@@ -8,8 +8,6 @@ import { definePreset, getEnvFlags, warnOnce } from "@teacss/core";
 import icons from "./collections";
 import type { IconsOptions } from "./types";
 
-const COLLECTION_NAME_PARTS_MAX = 3;
-
 export { type IconsOptions, icons };
 
 /**
@@ -144,7 +142,6 @@ export function combineLoaders(loaders: UniversalIconLoader[]) {
 
 export function createCDNFetchLoader(fetcher: (url: string) => Promise<any>, cdnBase: string, cacheMap: Map<string, IconifyJSON | Promise<IconifyJSON>> = new Map()): UniversalIconLoader {
   function fetchCollection(name: string) {
-    if (!icons.includes(name)) return undefined;
     if (!cacheMap.has(name)) {
       const request = Promise.resolve().then(() => fetcher(`${cdnBase}@iconify-json/${name}/icons.json`)) as Promise<IconifyJSON>;
       cacheMap.set(name, request);
@@ -185,7 +182,7 @@ export async function parseIconWithLoader(body: string, loader: UniversalIconLoa
     svg = await loader(collection, name, options);
   } else {
     const parts = body.split(/-/g);
-    for (let i = COLLECTION_NAME_PARTS_MAX; i >= 1; i--) {
+    for (let i = parts.length - 1; i >= 1; i--) {
       collection = parts.slice(0, i).join("-");
 
       if (!allCollections.has(collection)) continue;
