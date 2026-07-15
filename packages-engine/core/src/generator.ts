@@ -1,4 +1,5 @@
 import { version } from "../package.json";
+import { addBoundedSetValue, setBoundedMapValue } from "./bounded-cache";
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
@@ -265,20 +266,27 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
-    if (this.blocked.has(raw)) return;
+    if (this.blocked.has(raw)) {
+      addBoundedSetValue(this.blocked, raw);
+      return;
+    }
 
     const cacheKey = `${raw}${alias ? ` ${alias}` : ""}`;
 
     // use caches if possible
-    if (this.cache.has(cacheKey)) return this.cache.get(cacheKey);
+    if (this.cache.has(cacheKey)) {
+      const cached = this.cache.get(cacheKey)!;
+      setBoundedMapValue(this.cache, cacheKey, cached);
+      return cached;
+    }
 
     const config = this.config;
     const source = raw;
     const current = config.preprocess.reduce((acc, p) => p(acc) ?? acc, source);
 
     if (this.isBlocked(current)) {
-      this.blocked.add(raw);
-      this.cache.set(cacheKey, null);
+      addBoundedSetValue(this.blocked, raw);
+      setBoundedMapValue(this.cache, cacheKey, null);
       return;
     }
 
@@ -286,8 +294,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (this.config !== config) return this.parseToken(raw, alias);
 
     if (variantResults.every((i) => !i || this.isBlocked(i[1]))) {
-      this.blocked.add(raw);
-      this.cache.set(cacheKey, null);
+      addBoundedSetValue(this.blocked, raw);
+      setBoundedMapValue(this.cache, cacheKey, null);
       return;
     }
 
@@ -305,12 +313,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const result = (await Promise.all(variantResults.map((i) => handleVariantResult(i)))).flat().filter((x) => !!x);
     if (this.config !== config) return this.parseToken(raw, alias);
     if (result?.length) {
-      this.cache.set(cacheKey, result);
+      setBoundedMapValue(this.cache, cacheKey, result);
       return result;
     }
 
     // set null cache for unmatched result
-    this.cache.set(cacheKey, null);
+    setBoundedMapValue(this.cache, cacheKey, null);
   }
 
   /**

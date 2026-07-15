@@ -15,6 +15,7 @@
  * core owns the `@` mechanism, presets own the `@` vocabulary.
  */
 
+import { setBoundedMapValue } from "./bounded-cache";
 import type { ConditionResolver } from "./condition";
 import { parseConditions, resolveConditions } from "./condition";
 import { parseClassToken } from "./token";
@@ -58,15 +59,18 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
   const getDescriptor = (conditionsRaw: string[], theme?: object): ConditionDescriptor | null => {
     const key = conditionsRaw.join("\0");
     const cache = cacheOf(theme);
-    const hit = cache.get(key);
-    if (hit !== undefined) return hit;
+    if (cache.has(key)) {
+      const hit = cache.get(key)!;
+      setBoundedMapValue(cache, key, hit);
+      return hit;
+    }
 
     const conditions = parseConditions(conditionsRaw);
     // Thread the (merged) theme through so theme-driven resolvers (breakpoints) can read it.
     const { resolved, unresolved } = resolveConditions(conditions, resolvers, theme);
     // If any condition is unrecognized, don't claim the token.
     if (unresolved.length > 0 || resolved.length === 0) {
-      cache.set(key, null);
+      setBoundedMapValue(cache, key, null);
       return null;
     }
 
@@ -94,7 +98,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
         pseudo: `${descriptor.pseudoElement}${input.pseudo}`,
         parent: [descriptor.parent, input.parent].filter(Boolean).join(" $$ ") || input.parent,
       });
-    cache.set(key, descriptor);
+    setBoundedMapValue(cache, key, descriptor);
     return descriptor;
   };
 
