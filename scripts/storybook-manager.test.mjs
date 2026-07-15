@@ -6,8 +6,7 @@ describe("Storybook manager config", () => {
   it("uses a compact global sidebar width", () => {
     const source = readFileSync(".storybook/manager.ts", "utf8");
 
-    expect(source).toContain("navSize");
-    expect(/navSize:\s*220\b/.test(source)).toEqual(true);
+    expect(/layout:\s*\{\s*navSize:\s*220\b/.test(source)).toEqual(true);
   });
 
   it("labels the built-in zoom popover for assistive technology", () => {
@@ -33,6 +32,12 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("nests manager layout options under the Storybook 10 layout key", () => {
+    const source = readFileSync(".storybook/preview.tsx", "utf8");
+
+    expect(/options:\s*\{\s*layout:\s*\{\s*rightPanelWidth:\s*0,\s*panelPosition:\s*"right"/.test(source)).toEqual(true);
+  });
+
   it("loads only canonical TSX story files", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 

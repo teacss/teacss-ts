@@ -79,7 +79,9 @@ const resolveTheme = (globals?: StorybookGlobals): ThemeVars => (globals?.theme 
 
 const syncManagerTheme = (globals?: StorybookGlobals) => {
   addons.setConfig({
-    navSize: 220,
+    layout: {
+      navSize: 220,
+    },
     theme: resolveTheme(globals),
   });
 };

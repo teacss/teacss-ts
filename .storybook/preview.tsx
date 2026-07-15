@@ -29,8 +29,10 @@ const preview: Preview = {
       },
     },
     options: {
-      rightPanelWidth: 0,
-      panelPosition: "right",
+      layout: {
+        rightPanelWidth: 0,
+        panelPosition: "right",
+      },
       storySort: {
         order: [
           "concept",
