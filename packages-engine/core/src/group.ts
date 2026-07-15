@@ -57,7 +57,9 @@ function findGroupEnd(code: string, open: number): number {
   return -1;
 }
 
-/** Read the `@cond` run that immediately follows the group's `}` (up to whitespace). */
+const trailingConditionBoundaryRE = /[\s'"`;{},\]]/;
+
+/** Read the `@cond` run immediately after `}`, stopping at a host boundary. */
 function readTrailingConditions(code: string, from: number): { conds: string; end: number } {
   if (code[from] !== "@") return { conds: "", end: from };
   const state: LiteralState = { closers: [] };
@@ -69,7 +71,7 @@ function readTrailingConditions(code: string, from: number): { conds: string; en
       i = consumed;
       continue;
     }
-    if (/\s/.test(ch) && state.closers.length === 0) break;
+    if (trailingConditionBoundaryRE.test(ch) && state.closers.length === 0) break;
   }
   return { conds: code.slice(from, i), end: i };
 }
@@ -93,6 +95,20 @@ function splitDeclarations(body: string): string[] {
   }
   out.push(body.slice(start));
   return out.map((s) => s.trim()).filter(Boolean);
+}
+
+function hasHostExpressionBoundary(code: string, open: number): boolean {
+  let before = open - 1;
+  while (before >= 0 && /\s/.test(code[before])) before--;
+  return before >= 0 && "=([{,:>)$".includes(code[before]);
+}
+
+function shouldExpandGroup(code: string, open: number, declarations: readonly string[], conditions: string): boolean {
+  if (declarations.length === 0) return false;
+  // Multiple declarations or trailing conditions make the TeaCSS intent
+  // explicit. A redundant one-declaration group is still supported unless its
+  // opening brace follows a common host-expression boundary (`= {…}`, `${…}`).
+  return declarations.length > 1 || conditions.length > 0 || !hasHostExpressionBoundary(code, open);
 }
 
 /**
@@ -122,6 +138,11 @@ export function expandGroups(code: string): string {
     const body = code.slice(i + 1, end);
     const { conds, end: after } = readTrailingConditions(code, end + 1);
     const decls = splitDeclarations(body);
+    if (!shouldExpandGroup(code, i, decls, conds)) {
+      out += ch;
+      i++;
+      continue;
+    }
     out += decls.map((d) => `${d}${conds}`).join(" ");
     i = after;
   }

@@ -49,4 +49,19 @@ describe("expandGroups (#24)", () => {
   test("two groups in one string", () => {
     expect(expandGroups("{a:1;b:2}@hover {c:3;d:4}@md")).toBe("a:1@hover b:2@hover c:3@md d:4@md");
   });
+
+  test("preserves host object braces while expanding a nested class group", () => {
+    expect(expandGroups('const variants = { active:["{p:4;m:2}@hover"] };')).toEqual('const variants = { active:["p:4@hover m:2@hover"] };');
+  });
+
+  test("keeps an arbitrary condition whole before a host quote", () => {
+    expect(expandGroups('class="{p:4;m:2}@[.parent_&]"')).toEqual('class="p:4@[.parent_&] m:2@[.parent_&]"');
+  });
+
+  test("preserves host template interpolation braces", () => {
+    const interpolation = "$" + "{composedBoxShadowCss}";
+    const source = `const css = \`${interpolation}--T-shadow-color:color-mix(in oklab, red, transparent);\`;`;
+
+    expect(expandGroups(source)).toEqual(source);
+  });
 });

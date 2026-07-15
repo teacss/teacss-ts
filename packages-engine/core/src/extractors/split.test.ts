@@ -47,6 +47,10 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(tokens(`const variants = { active:['content:["hi"]', 'p:4'] }`)).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
   });
 
+  it("distributes grouped conditions inside compact object string arrays", () => {
+    expect(tokens('const variants = { active:["{p:4;m:2}@hover"] }')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+  });
+
   it("masks the matched bracket occurrence when the same text appears earlier", () => {
     const code = `const example = "[chapter_'_'counter(chapter)]"; className="string-set:[chapter_'_'counter(chapter)]"`;
 
