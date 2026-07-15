@@ -204,8 +204,14 @@ export function auditToMarkdown(audit) {
   return `${lines.join("\n")}\n`;
 }
 
+export function hasStandardStoryAuditFailures(audit) {
+  const { withoutDemo, missingStories, extraStories, missingGeneratedRows } = audit.summary;
+  return withoutDemo > 0 || missingStories > 0 || extraStories > 0 || missingGeneratedRows > 0;
+}
+
 if (import.meta.main) {
   const audit = createStandardStoryAudit();
   if (process.argv.includes("--json")) console.log(JSON.stringify(audit, null, 2));
   else console.log(auditToMarkdown(audit));
+  if (hasStandardStoryAuditFailures(audit)) process.exitCode = 1;
 }

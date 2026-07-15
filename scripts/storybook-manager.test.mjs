@@ -50,6 +50,13 @@ describe("Storybook preview config", () => {
     expect(buildSource).toContain("storybook-static/font-fixture-licenses/WPT-LICENSE.md");
   });
 
+  it("runs structural and learning audits before building Storybook", () => {
+    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
+
+    expect(buildSource).toContain('["run", "audit:stories"]');
+    expect(buildSource).toContain('["run", "audit:learning"]');
+  });
+
   it("places visual surface groups immediately before containments in the standard sidebar", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 

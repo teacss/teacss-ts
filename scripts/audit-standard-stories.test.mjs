@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { categories } from "../stories/_vocab/categories.ts";
-import { createStandardStoryAudit, parseStandardStories, parseStandardStoryExports, uniqueProperties } from "./audit-standard-stories.mjs";
+import { createStandardStoryAudit, hasStandardStoryAuditFailures, parseStandardStories, parseStandardStoryExports, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
   it("parses standardStory calls with and without authored demos", () => {
@@ -260,5 +260,13 @@ describe("audit-standard-stories", () => {
     expect(audit.pages.some((page) => page.category === "layouts" && page.property === "position-try")).toEqual(true);
     expect(audit.pages.some((page) => page.category === "animations" && page.property === "keyframes")).toEqual(false);
     expect(audit.pages.some((page) => page.category === "animations" && page.property === "animation-name")).toEqual(true);
+  });
+
+  it("treats structural story gaps as audit failures", () => {
+    const audit = createStandardStoryAudit();
+
+    expect(hasStandardStoryAuditFailures(audit)).toEqual(false);
+    expect(hasStandardStoryAuditFailures({ ...audit, summary: { ...audit.summary, missingStories: 1 } })).toEqual(true);
+    expect(hasStandardStoryAuditFailures({ ...audit, summary: { ...audit.summary, withoutDemo: 1 } })).toEqual(true);
   });
 });

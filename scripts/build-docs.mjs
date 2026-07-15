@@ -38,6 +38,8 @@ if (spawnSync(process.execPath, ["scripts/build.mjs", "--to", "@teacss/rsbuild"]
 // stories/concept/w3cPropertyCoverage.ts and is not generated during docs builds.
 if (spawnSync("bun", ["run", "gen:vocab"], { stdio: "inherit" }).status !== 0) process.exit(1);
 if (spawnSync("bun", ["run", "gen:syntax"], { stdio: "inherit" }).status !== 0) process.exit(1);
+if (spawnSync("bun", ["run", "audit:stories"], { stdio: "inherit" }).status !== 0) process.exit(1);
+if (spawnSync("bun", ["run", "audit:learning"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
 // 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
 // The build loads @teacss/postcss, whose dist files import sibling workspace
