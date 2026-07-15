@@ -175,7 +175,9 @@ export async function parseIconWithLoader(body: string, loader: UniversalIconLoa
   const allCollections = new Set<string>([...icons, ...safeCollectionsNames, ...Object.keys(options.customCollections || {})]);
 
   if (body.includes(":")) {
-    [collection, name] = body.split(":");
+    const parts = body.split(":");
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return;
+    [collection, name] = parts;
 
     if (!allCollections.has(collection)) return;
 

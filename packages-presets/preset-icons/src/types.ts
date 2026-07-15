@@ -118,9 +118,9 @@ export interface IconsOptions {
   cdn?: string;
 
   /**
-   * Custom fetch function to provide the icon data.
+   * Custom fetch function used with `cdn` to return parsed Iconify collection data.
    */
-  customFetch?: (url: string) => Promise<any>;
+  customFetch?: (url: string) => Promise<IconifyJSON>;
 
   /**
    * Processor for the CSS object before stringify

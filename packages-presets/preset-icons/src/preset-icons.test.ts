@@ -30,6 +30,22 @@ it("generates an icon utility from an inline custom collection (offline)", async
   expect(css).toContain("currentColor");
 });
 
+it("requires exactly one colon between a non-empty collection and icon name", async () => {
+  const generator = await createGenerator({
+    presets: [presetIcons({ collections: { test: { tea: SVG } } })],
+  });
+
+  const valid = await generator.generate("i-test:tea", { preflights: false });
+  const extraColon = await generator.generate("i-test:tea:extra", { preflights: false });
+  const emptyCollection = await generator.generate("i-:tea", { preflights: false });
+  const emptyName = await generator.generate("i-test:", { preflights: false });
+
+  expect([...valid.matched]).toEqual(["i-test:tea"]);
+  expect([...extraColon.matched]).toEqual([]);
+  expect([...emptyCollection.matched]).toEqual([]);
+  expect([...emptyName.matched]).toEqual([]);
+});
+
 it("supports collection names with more than three hyphen-separated parts", async () => {
   const generator = await createGenerator({
     presets: [

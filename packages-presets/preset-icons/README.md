@@ -19,6 +19,10 @@ backgrounds. No runtime script is required.
 
 Install the Iconify collections you use, such as `@iconify-json/carbon`.
 
+When configuring `presetIcons()` with `cdn`, `customFetch` can replace the
+default CDN loader. It receives the complete collection URL and must resolve
+to parsed `IconifyJSON` collection data, not a raw `Response` object.
+
 ## Status
 
 Pre-1.0. Icon output follows the installed Iconify collection data.
