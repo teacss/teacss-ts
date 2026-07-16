@@ -34,31 +34,9 @@ export function variantMatcher<T extends object = object>(name: string, handler:
 }
 
 export function variantParentMatcher<T extends object = object>(name: string, parent: string): VariantObject<T> {
-  let re: RegExp;
-  let separatorSource: string;
-  return {
-    name,
-    match(input, ctx) {
-      const nextSeparatorSource = joinSeparators(ctx.generator.config.separators);
-      if (!re || separatorSource !== nextSeparatorSource) {
-        separatorSource = nextSeparatorSource;
-        re = new RegExp(`^${escapeRegExp(name)}(?:${separatorSource})`);
-      }
-
-      const match = input.match(re);
-      if (match) {
-        return {
-          matcher: input.slice(match[0].length),
-          handle: (input, next) =>
-            next({
-              ...input,
-              parent: `${input.parent ? `${input.parent} $$ ` : ""}${parent}`,
-            }),
-        };
-      }
-    },
-    autocomplete: `${name}:`,
-  };
+  return variantMatcher<T>(name, (input) => ({
+    parent: `${input.parent ? `${input.parent} $$ ` : ""}${parent}`,
+  }));
 }
 
 export function variantGetBracket(prefix: string, matcher: string, separators: string[]): string[] | undefined {
