@@ -235,45 +235,53 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     stagedTransformerModules: StagedTransformerModule[],
     stagedTransformerTokens: Set<string>,
     stagedRemovedIds: Set<string>,
+    releases: readonly (() => void)[],
   ): Promise<unknown[]> {
-    const cleanupErrors: unknown[] = [];
-    const retainedTransformers = new Set(prepared.config.transformers ?? []);
-    const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
-    for (const module of stagedModules) {
-      const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
-      if (!transformers.length) continue;
-      cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context)));
-    }
-
-    for (const module of stagedModules) {
-      if (module.source != null) rememberModuleOutput(context, module.id, module.output, module.source);
-      if (!module.included) {
-        modules.delete(module.id);
-        moduleTokens.delete(module.id);
-        latestModuleExtractions.delete(module.id);
-        if (module.source == null) forgetModuleSource(context, module.id);
-        continue;
+    try {
+      const cleanupErrors: unknown[] = [];
+      const retainedTransformers = new Set(prepared.config.transformers ?? []);
+      const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
+      for (const module of stagedModules) {
+        const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
+        if (!transformers.length) continue;
+        cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context)));
       }
-      modules.set(module.id, module.output);
-      moduleTokens.set(module.id, module.next);
-      rememberModuleContent(context, module.id, module.output);
-    }
 
-    for (const module of stagedTransformerModules) {
-      if (!module.code) {
-        markModuleRemoved(context, module.id);
-        clearTrackedModuleState(module.id);
-        cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
-        continue;
+      for (const module of stagedModules) {
+        if (module.source != null) rememberModuleOutput(context, module.id, module.output, module.source);
+        if (!module.included) {
+          modules.delete(module.id);
+          moduleTokens.delete(module.id);
+          latestModuleExtractions.delete(module.id);
+          if (module.source == null) forgetModuleSource(context, module.id);
+          continue;
+        }
+        modules.set(module.id, module.output);
+        moduleTokens.set(module.id, module.next);
+        rememberModuleContent(context, module.id, module.output);
       }
-      modules.set(module.id, module.code);
-      moduleTokens.set(module.id, module.next);
-      rememberModuleContent(context, module.id, module.code);
-    }
 
-    rebuildTokens();
-    for (const token of stagedTransformerTokens) tokens.add(token);
-    return cleanupErrors;
+      for (const module of stagedTransformerModules) {
+        if (!module.code) {
+          markModuleRemoved(context, module.id);
+          clearTrackedModuleState(module.id);
+          cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
+          continue;
+        }
+        modules.set(module.id, module.code);
+        moduleTokens.set(module.id, module.next);
+        rememberModuleContent(context, module.id, module.code);
+      }
+
+      rebuildTokens();
+      for (const token of stagedTransformerTokens) tokens.add(token);
+      invalidate();
+      dispatchReload();
+      return cleanupErrors;
+    } finally {
+      previousTransformerContext?.detach();
+      for (const release of releases) release();
+    }
   }
 
   async function runReload(version: number, requestRoot: string) {
@@ -342,15 +350,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         return result;
       }
 
-      let cleanupErrors: unknown[];
-      try {
-        cleanupErrors = await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds);
-        invalidate();
-        dispatchReload();
-      } finally {
-        commit.previousTransformerContext?.detach();
-        for (const release of releases) release();
-      }
+      const cleanupErrors = await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, releases);
 
       reportRuntimeErrors("Post-commit module cleanup failed", cleanupErrors);
 

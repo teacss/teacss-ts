@@ -126,6 +126,41 @@ describe("defaults", () => {
     expect(observedTaskCounts).toEqual([0]);
   });
 
+  it("dispatches reload observers in the same turn as module publication", async () => {
+    let invalidations = 0;
+    let reloads = 0;
+    const observedEvents: Array<[number, number]> = [];
+    const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract("old", "app.tsx");
+    ctx.onInvalidate(() => {
+      invalidations++;
+    });
+    ctx.onReload(() => {
+      reloads++;
+    });
+    const setModule = ctx.modules.set.bind(ctx.modules);
+    ctx.modules.set = ((id: string, code: string) => {
+      const result = setModule(id, code);
+      if (id === "app.tsx" && code === "old new") queueMicrotask(() => observedEvents.push([invalidations, reloads]));
+      return result;
+    }) as typeof ctx.modules.set;
+
+    config.transformers = [
+      {
+        name: "replacement",
+        transform(code) {
+          code.append(" new");
+        },
+      },
+    ];
+    await ctx.reloadConfig();
+
+    expect(observedEvents).toEqual([[1, 1]]);
+  });
+
   it("keeps committed reload state when observers and old cleanup fail", async () => {
     const report = spyOn(console, "error").mockImplementation(() => {});
     let cleanupCalls = 0;
