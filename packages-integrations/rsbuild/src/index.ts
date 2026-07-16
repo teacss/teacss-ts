@@ -8,13 +8,13 @@
 // workspace ESM packages at config-load — but the functions run under the real
 // runtime, where they resolve. Type-only imports below are erased, so they never
 // hit jiti.
-import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
 import type { Targets } from "lightningcss";
+import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "../../source-generation";
 
 // Matches any file the bundler treats as CSS (incl. `.module.css`, `x.css?inline`)
 // — the default scope for the `@apply` pass. Mirrors core's `cssIdRE` (kept local
@@ -25,17 +25,6 @@ const CSS_FILE_RE = /\.(css|postcss|sass|scss|less|stylus|styl)(\?|$)/;
 // the environment has no browserslist.
 const v = (maj: number, min = 0): number => (maj << 16) | (min << 8);
 export const DEFAULT_TARGETS: Targets = { safari: v(14), chrome: v(90), firefox: v(88), edge: v(90) };
-
-const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
-
-async function readSourceFile(file: string): Promise<string> {
-  try {
-    return await readFile(file, "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
-    throw error;
-  }
-}
 
 function matches(pattern: RegExp, value: string): boolean {
   pattern.lastIndex = 0;
@@ -87,17 +76,6 @@ async function readContent(cwd: string, globs: string[], ignore: string[]): Prom
   return { files, sources };
 }
 
-async function generateSources(generator: TeacssGenerator, files: string[], sources: string[]) {
-  if (!files.length) return generator.generate(sources.join("\n"));
-
-  const extracted = await Promise.all(sources.map((source, index) => generator.applyExtractors(source, files[index], new Set<string>())));
-  const tokens = new Set<string>();
-  for (const fileTokens of extracted) {
-    for (const token of fileTokens) tokens.add(token);
-  }
-  return generator.generate(tokens);
-}
-
 /**
  * Scan content (or use inline `contents`) and generate the utilities used.
  * Returns the raw layered CSS (preflight vars + utilities, no optimization),
@@ -109,7 +87,7 @@ export async function generate(options: TeacssGenerateOptions = {}): Promise<{ c
 }
 
 async function generateWithGenerator(options: TeacssGenerateOptions, generator: TeacssGenerator, defaultGlobs?: string[]): Promise<{ css: string; utilities: number; files: string[] }> {
-  const { cwd = process.cwd(), contents, ignore = DEFAULT_IGNORE } = options;
+  const { cwd = process.cwd(), contents, ignore = DEFAULT_SOURCE_IGNORE } = options;
   const defaultFilesystemGlobs = defaultGlobs ?? (await import("@teacss/runtime")).defaultFilesystemGlobs;
 
   const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
@@ -120,7 +98,7 @@ async function generateWithGenerator(options: TeacssGenerateOptions, generator: 
 }
 
 /** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir. */
-export function makeReadSources(base: string, ignore: string[] = DEFAULT_IGNORE) {
+export function makeReadSources(base: string, ignore: string[] = DEFAULT_SOURCE_IGNORE) {
   return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
     const { glob } = await import("tinyglobby");
     const files = await glob(includes, { cwd: base, absolute: true, ignore: [...excludes, ...ignore] });

@@ -1,5 +1,6 @@
 import { parseEntry, resolveEntryConfig } from "@teacss/config";
-import { createGenerator, type TeacssGenerator } from "@teacss/core";
+import { createGenerator } from "@teacss/core";
+import { generateSources } from "../../source-generation";
 
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
@@ -23,17 +24,6 @@ export interface GenerateEntryResult {
   hasTeacss: boolean;
   /** Whether the entry declared at least one `@preset` (false → nothing to generate; caller warns). */
   hasPreset: boolean;
-}
-
-async function generateSources(generator: TeacssGenerator, files: string[], sources: string[]) {
-  if (!files.length) return generator.generate(sources.join("\n"));
-
-  const extracted = await Promise.all(sources.map((source, index) => generator.applyExtractors(source, files[index], new Set<string>())));
-  const tokens = new Set<string>();
-  for (const fileTokens of extracted) {
-    for (const token of fileTokens) tokens.add(token);
-  }
-  return generator.generate(tokens);
 }
 
 /**

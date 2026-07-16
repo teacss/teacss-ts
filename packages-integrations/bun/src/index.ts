@@ -5,21 +5,12 @@ import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import type { BunPlugin } from "bun";
 import { glob } from "tinyglobby";
+import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "../../source-generation";
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;
 const CSS_RE = /\.css$/;
 const NAMESPACE = "teacss";
-const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
-
-async function readSourceFile(file: string): Promise<string> {
-  try {
-    return await readFile(file, "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
-    throw error;
-  }
-}
 
 /**
  * Bun plugin for TeaCSS. Use it with `Bun.build` (or a `bunfig.toml` preload):
@@ -84,18 +75,9 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         trackLoad(async () => {
           const config = await ctx.getConfig();
           const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
-          const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_IGNORE });
-          const extracted = await Promise.all(
-            files.map(async (file) => {
-              const source = await readSourceFile(file);
-              return ctx.generator.applyExtractors(source, file, new Set<string>());
-            }),
-          );
-          const tokens = new Set<string>();
-          for (const fileTokens of extracted) {
-            for (const token of fileTokens) tokens.add(token);
-          }
-          const { css } = await ctx.generator.generate(tokens, { minify: false });
+          const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
+          const sources = files.map(readSourceFile);
+          const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
           return { contents: css, loader: "css" as const };
         }),
       );
