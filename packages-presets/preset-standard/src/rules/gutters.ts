@@ -1,19 +1,11 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
-import { inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
-}
-
-function isNonnegativeGapComponent(value: string): boolean {
-  if (isNegativeNumericLiteral(value)) return false;
-  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
-  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
-  const type = inferNumericFunction(value, new Set(), false, true);
-  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
 }
 
 function gapValue(theme: Theme, size: string, maxComponents: number): string | number | undefined {
@@ -23,7 +15,7 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
   if (arbitrary != null) {
     if (h.global(arbitrary) != null) return arbitrary;
     const components = splitTopLevelWhitespace(arbitrary);
-    return components.length >= 1 && components.length <= maxComponents && components.every(isNonnegativeGapComponent) ? arbitrary : undefined;
+    return components.length >= 1 && components.length <= maxComponents && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
   }
   if (size.startsWith("-") || /rpx$/i.test(size)) return;
   return spacingScale(theme, size);

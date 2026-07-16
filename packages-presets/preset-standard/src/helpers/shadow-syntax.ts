@@ -1,3 +1,4 @@
+import { h } from "@teacss/rule-helpers";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { isCssLengthValue } from "./css-value-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
@@ -41,16 +42,28 @@ function isDirectLength(value: string): boolean {
   return unitOnlyLengthRe.test(value) || cssLengthRe.test(value);
 }
 
+export function normalizeShadowLength(value: string): string | undefined {
+  if (/rpx$/i.test(value)) return undefined;
+  const existing = h.px(value);
+  if (existing != null) return existing;
+  const match = value.match(cssLengthRe);
+  if (!match) return;
+  const number = Number(match[1]);
+  if (!Number.isFinite(number)) return;
+  const normalized = Number(number.toFixed(10));
+  return match[2] ? `${normalized}${match[2]}` : `${normalized}px`;
+}
+
 export function isNonnegativeLengthValue(value: string): boolean {
   const arbitrary = decodeArbitraryValue(value);
-  if (arbitrary != null) return splitTopLevelCommas(arbitrary).length === 1 && splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !hasNegativeTopLevelNumber(arbitrary);
+  if (arbitrary != null) return splitShadowLayers(arbitrary).length === 1 && splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !hasNegativeTopLevelNumber(arbitrary);
   if (value.startsWith("[") || value.endsWith("]")) return false;
   if (isCssVariableToken(value)) return true;
   if (value.startsWith("-") || globalKeywordSet.has(value)) return false;
   return isDirectLength(value);
 }
 
-function splitTopLevelCommas(value: string): string[] {
+export function splitShadowLayers(value: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let quote: string | undefined;
@@ -117,7 +130,7 @@ function splitTopLevelWhitespace(value: string): string[] {
 }
 
 export function hasInvalidTextShadowRadius(value: string): boolean {
-  return splitTopLevelCommas(value).some((layer) => {
+  return splitShadowLayers(value).some((layer) => {
     const lengths = splitTopLevelWhitespace(layer).filter((component) => cssLengthRe.test(component));
     return lengths.slice(2, 4).some((component) => Number(component.match(cssLengthRe)?.[1]) < 0);
   });

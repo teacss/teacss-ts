@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
-import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -79,20 +79,12 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
   ];
 }
 
-function isNonnegativePaddingComponent(value: string): boolean {
-  if (isNegativeNumericLiteral(value)) return false;
-  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
-  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
-  const type = inferNumericFunction(value, new Set(), false, true);
-  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
-}
-
 function resolvePaddingValue(size: string, theme: Theme): string | number | undefined {
   const arbitrary = h.bracket(size);
   if (arbitrary != null) {
     if (h.global(normalizedCssIdentifier(arbitrary.trim())) != null) return arbitrary;
     const components = splitTopLevelWhitespace(arbitrary);
-    return components.length >= 1 && components.length <= 4 && components.every(isNonnegativePaddingComponent) ? arbitrary : undefined;
+    return components.length >= 1 && components.length <= 4 && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
   }
   if (size === "auto" || size === "a" || size.startsWith("-")) return;
   const fraction = h.fraction(size);

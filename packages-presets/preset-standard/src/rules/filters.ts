@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, defineProperty, h, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, defineProperty, h, isValidOpacityModifier, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
@@ -19,7 +19,6 @@ const backdropKeys = ["backdrop-blur", "backdrop-brightness", "backdrop-contrast
 const backdropProps = backdropKeys.map((i) => defineProperty(`--T-${i}`));
 const backdropCSS = backdropKeys.map((i) => `var(--T-${i},)`).join(" ");
 const percentDefaultFilterNames = ["grayscale", "invert", "sepia"] as const;
-const cssNumberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssLengthRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?([a-z]+)$/i;
 type FilterSurface = "filter" | "backdrop";
@@ -37,15 +36,6 @@ export function filterAmount(value?: string) {
   if (value.startsWith("-")) return;
   if (nonnegativeCssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
   return h.percent(value);
-}
-
-function alphaValue(value: string) {
-  const indirect = h.global(value) ?? h.cssvar(value);
-  if (indirect != null) return indirect;
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
-  if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
-  return h.alpha(value);
 }
 
 export function nonnegativeLength(value: string) {
@@ -143,7 +133,7 @@ export const filters: Rule<Theme>[] = [
   // SVG filter presentation attributes belong to Filter Effects, not compositing.
   [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
   [/^flood-color:(.+)$/, filterColorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
-  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": alphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
+  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": resolveAlphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
   [/^lighting-color:(.+)$/, filterColorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
 
   // arbitrary composite

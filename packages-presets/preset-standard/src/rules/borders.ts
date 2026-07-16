@@ -1,7 +1,7 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
-import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type BorderComponent = "width" | "style";
@@ -95,14 +95,6 @@ function borderStaticRules(component: BorderComponent, values: readonly string[]
   return rules;
 }
 
-function isNonnegativeLengthPercentage(value: string): boolean {
-  if (isNegativeNumericLiteral(value)) return false;
-  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
-  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
-  const type = inferNumericFunction(value, new Set(), false, true);
-  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
-}
-
 function isNonnegativeLength(value: string): boolean {
   if (isNegativeNumericLiteral(value)) return false;
   if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
@@ -129,10 +121,10 @@ function isValidRadiusSyntax(value: string, maxComponents: number, allowSlash: b
   const [horizontal, vertical] = splitTopLevelSlash(value);
   if (vertical != null && (!allowSlash || splitTopLevelSlash(vertical)[1] != null)) return false;
   const horizontalComponents = splitTopLevelWhitespace(horizontal);
-  if (horizontalComponents.length < 1 || horizontalComponents.length > maxComponents || !horizontalComponents.every(isNonnegativeLengthPercentage)) return false;
+  if (horizontalComponents.length < 1 || horizontalComponents.length > maxComponents || !horizontalComponents.every(isNonnegativeCssLengthPercentageValue)) return false;
   if (vertical == null) return true;
   const verticalComponents = splitTopLevelWhitespace(vertical);
-  return verticalComponents.length >= 1 && verticalComponents.length <= maxComponents && verticalComponents.every(isNonnegativeLengthPercentage);
+  return verticalComponents.length >= 1 && verticalComponents.length <= maxComponents && verticalComponents.every(isNonnegativeCssLengthPercentageValue);
 }
 
 function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, allowSlash: boolean): string | number | undefined {
@@ -257,7 +249,7 @@ function resolveBorderImageWidth(value: string): string | number | undefined {
   if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
   if (h.global(arbitrary) != null) return arbitrary;
   const components = splitTopLevelWhitespace(arbitrary);
-  return components.length >= 1 && components.length <= 4 && components.every((component) => component === "auto" || isNonnegativeNumber(component) || isNonnegativeLengthPercentage(component)) ? arbitrary : undefined;
+  return components.length >= 1 && components.length <= 4 && components.every((component) => component === "auto" || isNonnegativeNumber(component) || isNonnegativeCssLengthPercentageValue(component)) ? arbitrary : undefined;
 }
 
 function resolveBorderImageOutset(value: string): string | number | undefined {

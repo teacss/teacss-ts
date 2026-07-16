@@ -1,19 +1,7 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
-import { isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
+import { h, makeStaticRules, resolveAlphaValue } from "../helpers";
 import type { Theme } from "../types";
-
-const cssNumberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
-
-function alphaValue(value: string) {
-  const indirect = h.global(value) ?? h.cssvar(value);
-  if (indirect != null) return indirect;
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
-  if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
-  return h.alpha(value);
-}
 
 /**
  * Compositing utilities (CSS Compositing & Blending): isolation, mix-blend-mode,
@@ -35,5 +23,5 @@ export const compositing: Rule<Theme>[] = [
 
   // ── opacity ────────────────────────────────────────────────────────────────
   // W3C `<alpha-value>` = `<number> | <percentage>`. A bare decimal/exponent is a number; a bare integer (`opacity:50`) is on the 0–100 percentage scale; `[…]`/`$var`/globals pass through.
-  [/^opacity:(.+)$/, ([, d]) => ({ opacity: alphaValue(d) }), { autocomplete: ["opacity:<percent>"] }],
+  [/^opacity:(.+)$/, ([, d]) => ({ opacity: resolveAlphaValue(d) }), { autocomplete: ["opacity:<percent>"] }],
 ];

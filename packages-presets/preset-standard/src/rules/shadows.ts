@@ -2,7 +2,7 @@ import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from
 import { colorToString, parseCssColor } from "@teacss/rule-helpers";
 import { applyOpacity, colorHandler, defineProperty, h, isValidOpacityModifier, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
-import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers/shadow-syntax";
+import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, normalizeShadowLength, splitShadowLayers } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -32,58 +32,11 @@ const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [
   defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" }),
 ];
 const INSET_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-inset-shadow-outline-shadow"), defineProperty("--T-inset-shadow-outline-color")];
-const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
-
-function cssPx(value: string): string | number | undefined {
-  if (/rpx$/i.test(value)) return undefined;
-  const existing = h.px(value);
-  if (existing != null) return existing;
-  const match = value.match(cssLengthRe);
-  if (!match) return;
-  const number = Number(match[1]);
-  if (!Number.isFinite(number)) return;
-  const normalized = Number(number.toFixed(10));
-  return match[2] ? `${normalized}${match[2]}` : `${normalized}px`;
-}
-
 export function shadowOutlineLength(value: string): string | number | undefined {
   if (!isNonnegativeLengthValue(value)) return undefined;
   const escaped = h.bracket.cssvar(value);
   if (escaped != null) return escaped;
-  return cssPx(value);
-}
-
-function splitTopLevelCommas(value: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let quote: string | undefined;
-  let start = 0;
-
-  for (let index = 0; index < value.length; index++) {
-    const char = value[index];
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote) quote = undefined;
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      quote = char;
-      continue;
-    }
-    if (char === "\\") {
-      index++;
-      continue;
-    }
-    if (char === "(") depth++;
-    else if (char === ")") depth = Math.max(0, depth - 1);
-    else if (char === "," && depth === 0) {
-      parts.push(value.slice(start, index).trim());
-      start = index + 1;
-    }
-  }
-
-  parts.push(value.slice(start).trim());
-  return parts;
+  return normalizeShadowLength(value);
 }
 
 /** Keep known non-color keywords from reaching a property whose grammar is strictly `<color>`. */
@@ -92,7 +45,7 @@ function shadowColorHandler(property: string): DynamicMatcher<Theme> {
   return (match, context) => {
     const [color, opacity] = splitOpacity(match[1]);
     if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
-    const colors = splitTopLevelCommas(h.bracket(color) ?? color);
+    const colors = splitShadowLayers(h.bracket(color) ?? color);
     if (colors.length !== 1 || colors.some((value) => !value || value.toLowerCase() === "none")) return undefined;
     return handleColor(match as RegExpMatchArray, context);
   };
@@ -147,7 +100,7 @@ function wrapShadowColor(layer: string, colorVar: string): string {
 }
 
 function themedShadowValue(layers: string[] | string, colorVar: string): string {
-  const values = typeof layers === "string" ? splitTopLevelCommas(layers) : layers;
+  const values = typeof layers === "string" ? splitShadowLayers(layers) : layers;
   return values.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
 }
 
@@ -160,7 +113,7 @@ function opaqueShadowColor(value: string): string {
 }
 
 function themedShadowOpacityColor(layers: string[] | string, opacity: string): string {
-  const values = typeof layers === "string" ? splitTopLevelCommas(layers) : layers;
+  const values = typeof layers === "string" ? splitShadowLayers(layers) : layers;
   const color = shadowComponents(values[0] ?? "").find((component) => isShadowColorComponent(component.value))?.value ?? "currentColor";
   return applyOpacity(opaqueShadowColor(color), opacity);
 }

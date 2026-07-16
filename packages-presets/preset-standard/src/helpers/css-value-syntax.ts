@@ -165,6 +165,10 @@ export function isNegativeNumericLiteral(value: string): boolean {
   return (cssNumberRe.test(candidate) || cssLengthPercentageRe.test(candidate)) && Number.parseFloat(candidate) < 0;
 }
 
+export function hasDefiniteNegativeComponent(value: string): boolean {
+  return splitTopLevelWhitespace(value).some(isNegativeNumericLiteral);
+}
+
 function isValidSubstitutionFunction(name: string, args: string): boolean {
   const parts = splitTopLevelCommas(args);
   if (name === "var") return isCssDashedIdentifier(parts[0]);
@@ -649,6 +653,15 @@ export function isCssLengthValue(value: string): boolean {
 export function isCssLengthPercentageValue(value: string): boolean {
   if (cssNumberRe.test(value)) return Number(value) === 0;
   if (cssLengthPercentageRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
+
+/** True for a nonnegative CSS length-percentage, unitless zero, or a substitution resolved later. */
+export function isNonnegativeCssLengthPercentageValue(value: string): boolean {
+  if (isNegativeNumericLiteral(value)) return false;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
+  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
   const type = inferNumericFunction(value, new Set(), false, true);
   return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
 }

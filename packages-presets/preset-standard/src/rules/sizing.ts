@@ -1,13 +1,9 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { h, resolveThemeVariable } from "../helpers";
-import { isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { hasDefiniteNegativeComponent, normalizedCssIdentifier } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type SizeKind = "preferred" | "minimum" | "maximum";
-
-function hasDefiniteNegativeComponent(value: string): boolean {
-  return splitTopLevelWhitespace(value).some(isNegativeNumericLiteral);
-}
 
 function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKind): string | number | undefined {
   const arbitrary = h.bracket(value);

@@ -49,6 +49,10 @@ function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
 }
 
+function replacementVerdictByImportance(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict {
+  return earlier.important && !later.important ? "later" : "earlier";
+}
+
 function bracketComponentCount(value: string): number | null {
   if (!value.startsWith("[") || !value.endsWith("]")) return null;
   const body = value.slice(1, -1);
@@ -245,8 +249,7 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
     return earlier.important && !later.important ? "later" : "none";
   }
   if (a.generic || b.generic || a.kind !== b.kind) {
-    if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-    return "earlier";
+    return replacementVerdictByImportance(earlier, later);
   }
   if (a.kind === "generated-gradient" && b.kind === "generated-gradient" && a.family !== b.family) return "none";
   return fallback === "none" ? "none" : null;
@@ -256,8 +259,7 @@ function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): 
   const a = parseGradientStop(earlier);
   const b = parseGradientStop(later);
   if (a == null || b == null || a.scope !== b.scope || a.family !== b.family || a.index !== b.index || (a.field != null && b.field != null)) return null;
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
+  return replacementVerdictByImportance(earlier, later);
 }
 
 function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
@@ -266,8 +268,7 @@ function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): 
   const earlierIsFunction = !earlier.keyword && transformFunctionPrefixes.has(earlier.prefix);
   const laterIsFunction = !later.keyword && transformFunctionPrefixes.has(later.prefix);
   if (!(earlierIsRaw && laterIsFunction) && !(earlierIsFunction && laterIsRaw)) return null;
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
+  return replacementVerdictByImportance(earlier, later);
 }
 
 function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
@@ -276,8 +277,7 @@ function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenVi
   const laterReset = shadowRootPrefixes.has(later.prefix) && later.value != null && cssWideKeywords.has(later.value);
   if (earlier.prefix === later.prefix && !earlierReset && !laterReset) return null;
   if (!earlierReset && !laterReset) return "none";
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
+  return replacementVerdictByImportance(earlier, later);
 }
 
 function filterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
@@ -299,8 +299,7 @@ function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): Res
   const earlierIsRaw = !earlier.keyword && earlier.prefix === earlierSurface;
   const laterIsRaw = !later.keyword && later.prefix === laterSurface;
   if (earlierIsRaw === laterIsRaw) return null;
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
+  return replacementVerdictByImportance(earlier, later);
 }
 
 function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
@@ -311,8 +310,7 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
   const earlierDirect = earlier.prefix === earlierFamily && directIndividualRoot(earlier);
   const laterDirect = later.prefix === laterFamily && directIndividualRoot(later);
   if (earlierDirect === laterDirect) return null;
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
+  return replacementVerdictByImportance(earlier, later);
 }
 
 function sameConditions(left: readonly string[], right: readonly string[]): boolean {

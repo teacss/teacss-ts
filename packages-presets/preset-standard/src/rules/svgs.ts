@@ -1,10 +1,9 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,
-  cssPercentageRe,
   inferNumericFunction,
   isCssAngleOrZeroValue,
   isCssAngleValue,
@@ -133,16 +132,6 @@ function strokeMiterlimit(value: string) {
   return nonnegativeCssNumberRe.test(value) && Number(value) >= 1 ? value : undefined;
 }
 
-function svgOpacity(value: string) {
-  const indirect = h.global(value) ?? h.cssvar(value);
-  if (indirect != null) return indirect;
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
-  if (cssPercentageRe.test(value)) return value;
-  if (!cssNumberRe.test(value)) return undefined;
-  return value.includes(".") || /e/i.test(value) ? value : `${value}%`;
-}
-
 function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
   return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
 }
@@ -181,8 +170,8 @@ export const svgs: Rule<Theme>[] = [
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": strokeMiterlimit(s) }), { autocomplete: "stroke-miterlimit:<integer>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
-  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": svgOpacity(d) }), { autocomplete: "fill-opacity:<percent>" }],
-  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": svgOpacity(d) }), { autocomplete: "stroke-opacity:<percent>" }],
+  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": resolveAlphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
+  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": resolveAlphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
   globalValueRule(/^fill-rule:(.+)$/, "fill-rule", "fill-rule:[]"),
   globalValueRule(/^clip-rule:(.+)$/, "clip-rule", "clip-rule:[]"),
   globalValueRule(/^paint-order:(.+)$/, "paint-order", "paint-order:[]"),
