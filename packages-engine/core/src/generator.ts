@@ -403,7 +403,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     for (const extractor of config.extractors) {
       const result = await extractor.extract?.(context);
 
-      if (!result) continue;
+      if (!result || result === extracted) continue;
 
       if (isCountableSet(result) && isCountableSet(extracted)) {
         for (const token of result) extracted.setCount(token, extracted.getCount(token) + result.getCount(token));

@@ -1,6 +1,27 @@
 import { expect, test } from "bun:test";
 import { createGenerator, hasScopePlaceholder, symbols } from "./generator";
 import type { CSSObjectInput, Rule } from "./types";
+import { CountableSet } from "./utils";
+
+test("does not merge an extractor accumulator into itself", async () => {
+  const generator = await createGenerator({
+    extractorDefault: false,
+    extractors: [
+      {
+        name: "return-accumulator",
+        extract({ code, extracted }) {
+          extracted.add(code);
+          return extracted;
+        },
+      },
+    ],
+  });
+  const extracted = new CountableSet<string>();
+
+  await generator.applyExtractors("token", undefined, extracted);
+
+  expect(extracted.getCount("token")).toEqual(1);
+});
 
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
   const generator = await createGenerator({

@@ -490,6 +490,72 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
   });
 
+  it("appends the first extraction of a new module without rebuilding existing tokens", async () => {
+    const ctx = createContext({
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+    });
+    await ctx.ready;
+    await ctx.extract("first-token", "first.tsx");
+    const clearTokens = ctx.tokens.clear.bind(ctx.tokens);
+    let clearCalls = 0;
+    ctx.tokens.clear = () => {
+      clearCalls++;
+      clearTokens();
+    };
+
+    await ctx.extract("second-token", "second.tsx");
+
+    expect(clearCalls).toEqual(0);
+    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
+  });
+
+  it("rebuilds before a first module when the public token set was mutated", async () => {
+    const ctx = createContext({
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+    });
+    await ctx.ready;
+    ctx.tokens.add("manual-token");
+
+    await ctx.extract("module-token", "app.tsx");
+
+    expect(Array.from(ctx.tokens)).toEqual(["module-token"]);
+  });
+
+  it("does not let a slow anonymous extraction restore tokens removed while it was pending", async () => {
+    let markStarted = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "delayed-anonymous",
+          async extract({ code }) {
+            if (code === "anonymous-token") {
+              markStarted();
+              await pending;
+            }
+            return [code];
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await ctx.extract("module-token", "app.tsx");
+    const extraction = ctx.extract("anonymous-token");
+    await started;
+
+    await ctx.extract("", "app.tsx");
+    release();
+    await extraction;
+
+    expect(Array.from(ctx.tokens)).toEqual(["anonymous-token"]);
+  });
+
   it("does not restore tokens from an extraction that finishes after deletion", async () => {
     let markStarted = () => {};
     let release = () => {};
@@ -1414,6 +1480,36 @@ describe("defaults", () => {
 
     expect(ctx.tokens.has("staged-token")).toEqual(true);
     expect(ctx.generator.config.shortcuts.some(([name]) => name === "task-shortcut")).toEqual(true);
+
+    stage = false;
+    await ctx.reloadConfig();
+
+    expect(ctx.tokens.has("staged-token")).toEqual(false);
+  });
+
+  it("drops staged direct tokens when a later module extraction publishes their replacement", async () => {
+    let directToken = "old-token";
+    const ctx = createContext({
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "direct-token",
+          transform(_code, _id, { tokens }) {
+            tokens.add(directToken);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old-token", "app.tsx");
+    await ctx.extract("old-token", "app.tsx");
+    await ctx.reloadConfig();
+
+    directToken = "new-token";
+    await applyTransformerPipeline(ctx, "new-token", "app.tsx");
+    await ctx.extract("new-token", "app.tsx");
+
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
   });
 
   it("does not leak subscriptions from a failed staged transformer context", async () => {

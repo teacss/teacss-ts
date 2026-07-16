@@ -33,6 +33,67 @@ interface StagedTransformerModule {
   next: Set<string>;
 }
 
+class AddedTokenSet extends Set<string> {
+  readonly added = new Set<string>();
+
+  constructor(tokens: Iterable<string>) {
+    super();
+    for (const token of tokens) super.add(token);
+  }
+
+  override add(token: string): this {
+    this.added.add(token);
+    return super.add(token);
+  }
+}
+
+class RuntimeTokenSet extends Set<string> {
+  private internalMutation = false;
+  private canonical = true;
+
+  get isCanonical(): boolean {
+    return this.canonical;
+  }
+
+  override add(token: string): this {
+    if (!this.internalMutation) this.canonical = false;
+    return super.add(token);
+  }
+
+  override clear(): void {
+    if (!this.internalMutation) this.canonical = false;
+    super.clear();
+  }
+
+  override delete(token: string): boolean {
+    const deleted = super.delete(token);
+    if (deleted && !this.internalMutation) this.canonical = false;
+    return deleted;
+  }
+
+  appendOwned(tokens: Iterable<string>): void {
+    this.internalMutation = true;
+    try {
+      for (const token of tokens) this.add(token);
+    } finally {
+      this.internalMutation = false;
+    }
+  }
+
+  replaceOwned(moduleTokens: Iterable<Set<string>>): void {
+    this.internalMutation = true;
+    try {
+      this.clear();
+      for (const owned of moduleTokens) {
+        for (const token of owned) this.add(token);
+      }
+      this.canonical = true;
+    } finally {
+      this.internalMutation = false;
+    }
+  }
+}
+
 function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: RuntimeModuleSnapshot[]): boolean {
   if (current.length !== expected.length) return false;
   const currentById = new Map(current.map((module) => [module.id, module]));
@@ -63,7 +124,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   // Request identity prevents slower extraction work from overwriting a newer
   // update (or restoring a module that has since been removed).
   const latestModuleExtractions = new Map<string, object>();
-  const tokens = new Set<string>();
+  const tokens = new RuntimeTokenSet();
   const tasks: Promise<void>[] = [];
   const affectedModules = new Set<string>();
 
@@ -405,10 +466,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   function rebuildTokens() {
-    tokens.clear();
-    for (const owned of moduleTokens.values()) {
-      for (const token of owned) tokens.add(token);
-    }
+    tokens.replaceOwned(moduleTokens.values());
   }
 
   function sameSet(a: Set<string> | undefined, b: Set<string>) {
@@ -466,9 +524,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
             if (generator.config !== activeConfig) continue;
             modules.set(id, code);
             rememberModuleContent(context, id, code);
-            if (sameSet(moduleTokens.get(id), next)) return;
+            const previous = moduleTokens.get(id);
+            if (sameSet(previous, next)) return;
             moduleTokens.set(id, next);
-            rebuildTokens();
+            if (previous || !tokens.isCanonical) rebuildTokens();
+            else tokens.appendOwned(next);
             invalidate();
             return;
           }
@@ -484,12 +544,14 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       return;
     }
     const activeConfig = generator.config;
-    const next = new Set(tokens);
+    const next = new AddedTokenSet(tokens);
     await generator.applyExtractors(cleaned, id, next);
     if (generator.config !== activeConfig) return;
 
     const before = tokens.size;
-    for (const token of next) tokens.add(token);
+    for (const token of next.added) {
+      if (next.has(token)) tokens.add(token);
+    }
     if (tokens.size > before) invalidate();
   }
 
