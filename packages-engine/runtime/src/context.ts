@@ -33,6 +33,10 @@ interface StagedTransformerModule {
   next: Set<string>;
 }
 
+interface RuntimeTokenPublication {
+  pendingAdds: Set<string>;
+}
+
 class AddedTokenSet extends Set<string> {
   readonly added = new Set<string>();
 
@@ -50,25 +54,55 @@ class AddedTokenSet extends Set<string> {
 class RuntimeTokenSet extends Set<string> {
   private internalMutation = false;
   private canonical = true;
+  private publication: RuntimeTokenPublication | undefined;
 
   get isCanonical(): boolean {
     return this.canonical;
   }
 
   override add(token: string): this {
-    if (!this.internalMutation) this.canonical = false;
+    if (!this.internalMutation) {
+      this.canonical = false;
+      this.publication?.pendingAdds.add(token);
+    }
     return super.add(token);
   }
 
   override clear(): void {
-    if (!this.internalMutation) this.canonical = false;
+    if (!this.internalMutation) {
+      this.canonical = false;
+      this.publication?.pendingAdds.clear();
+    }
     super.clear();
   }
 
   override delete(token: string): boolean {
     const deleted = super.delete(token);
-    if (deleted && !this.internalMutation) this.canonical = false;
+    if (!this.internalMutation) {
+      if (deleted) this.canonical = false;
+      this.publication?.pendingAdds.delete(token);
+    }
     return deleted;
+  }
+
+  beginPublication(): RuntimeTokenPublication {
+    if (this.publication) throw new Error("A runtime token publication is already active");
+    const publication = { pendingAdds: new Set<string>() };
+    this.publication = publication;
+    return publication;
+  }
+
+  cancelPublication(publication: RuntimeTokenPublication): void {
+    if (this.publication === publication) this.publication = undefined;
+  }
+
+  finishPublication(publication: RuntimeTokenPublication, moduleTokens: Iterable<Set<string>>, stagedTokens: Iterable<string>): void {
+    if (this.publication !== publication) throw new Error("The runtime token publication is no longer active");
+    const pendingAdds = new Set(publication.pendingAdds);
+    this.publication = undefined;
+    this.replaceOwned(moduleTokens);
+    for (const token of stagedTokens) this.add(token);
+    for (const token of pendingAdds) this.add(token);
   }
 
   appendOwned(tokens: Iterable<string>): void {
@@ -81,6 +115,7 @@ class RuntimeTokenSet extends Set<string> {
   }
 
   replaceOwned(moduleTokens: Iterable<Set<string>>): void {
+    this.publication?.pendingAdds.clear();
     this.internalMutation = true;
     try {
       this.clear();
@@ -273,6 +308,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     stagedTransformerModules: StagedTransformerModule[],
     stagedTransformerTokens: Set<string>,
     stagedRemovedIds: Set<string>,
+    tokenPublication: RuntimeTokenPublication,
     releases: readonly (() => void)[],
   ): Promise<void> {
     const cleanupErrors: unknown[] = [];
@@ -311,11 +347,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         rememberModuleContent(context, module.id, module.code);
       }
 
-      rebuildTokens();
-      for (const token of stagedTransformerTokens) tokens.add(token);
+      tokens.finishPublication(tokenPublication, moduleTokens.values(), stagedTransformerTokens);
       invalidate();
       dispatchReload();
     } finally {
+      tokens.cancelPublication(tokenPublication);
       previousTransformerContext?.detach();
       for (const release of releases) release();
     }
@@ -365,10 +401,12 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
 
       const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
+      const tokenPublication = tokens.beginPublication();
       let commit: ReturnType<typeof commitReloadCandidate>;
       try {
         commit = commitReloadCandidate(prepared, result, nextFilter, nextTransformerContext);
       } catch (error) {
+        tokens.cancelPublication(tokenPublication);
         let cleanupErrors: unknown[];
         try {
           cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
@@ -379,6 +417,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         throw error;
       }
       if (!commit.committed) {
+        tokens.cancelPublication(tokenPublication);
         try {
           const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
           reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
@@ -388,7 +427,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         return result;
       }
 
-      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, releases);
+      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, tokenPublication, releases);
 
       return result;
     }

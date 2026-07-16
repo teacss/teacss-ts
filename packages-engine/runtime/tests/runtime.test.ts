@@ -197,6 +197,92 @@ describe("defaults", () => {
     }
   });
 
+  it("keeps anonymous tokens added after config commit while old transformer cleanup is pending", async () => {
+    let markCleanupStarted = () => {};
+    let releaseCleanup = () => {};
+    const cleanupStarted = new Promise<void>((resolve) => {
+      markCleanupStarted = resolve;
+    });
+    const cleanupRelease = new Promise<void>((resolve) => {
+      releaseCleanup = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "old-cleanup",
+          transform() {},
+          async onModuleRemoved() {
+            markCleanupStarted();
+            await cleanupRelease;
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "module-token", "app.tsx");
+    await ctx.extract("module-token", "app.tsx");
+
+    config.transformers = [];
+    const reload = ctx.reloadConfig();
+    await cleanupStarted;
+    await ctx.extract("anonymous-token");
+    releaseCleanup();
+    await reload;
+
+    expect(Array.from(ctx.tokens)).toEqual(["module-token", "anonymous-token"]);
+  });
+
+  it("publishes staged tokens before public tokens added during and after config commit", async () => {
+    let markCleanupStarted = () => {};
+    let releaseCleanup = () => {};
+    const cleanupStarted = new Promise<void>((resolve) => {
+      markCleanupStarted = resolve;
+    });
+    const cleanupRelease = new Promise<void>((resolve) => {
+      releaseCleanup = resolve;
+    });
+    const config: UserConfig = {
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+      transformers: [
+        {
+          name: "old-cleanup",
+          transform() {},
+          async onModuleRemoved() {
+            markCleanupStarted();
+            await cleanupRelease;
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "module-token", "app.tsx");
+    await ctx.extract("module-token", "app.tsx");
+    ctx.generator.events.on("config", () => {
+      ctx.tokens.add("observer-token");
+    });
+
+    config.transformers = [
+      {
+        name: "staged-token",
+        transform(_code, _id, { tokens }) {
+          tokens.add("staged-token");
+        },
+      },
+    ];
+    const reload = ctx.reloadConfig();
+    await cleanupStarted;
+    ctx.tokens.add("public-token");
+    ctx.tokens.delete("public-token");
+    ctx.tokens.add("public-token");
+    releaseCleanup();
+    await reload;
+
+    expect(Array.from(ctx.tokens)).toEqual(["module-token", "staged-token", "observer-token", "public-token"]);
+  });
+
   it("keeps committed reload state when observers and old cleanup fail", async () => {
     const report = spyOn(console, "error").mockImplementation(() => {});
     let cleanupCalls = 0;
