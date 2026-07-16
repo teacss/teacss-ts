@@ -1,16 +1,35 @@
 import { escapeRegExp, isString } from "@teacss/core";
 
+interface SeparatorSourceCacheEntry {
+  signature: string;
+  sources: [withDash?: string, withoutDash?: string];
+}
+
+const separatorSourceCache = new WeakMap<string[], SeparatorSourceCacheEntry>();
+
 /**
  * Build the regex alternation fragment for a config's token separators, e.g.
  * `["-", ":"] -> "-|:"`. Pass `excludeDash` for matchers that must not treat `-`
  * as a separator. Pure (no generator context) so it can be unit-tested directly.
  */
 export function joinSeparators(separators: string[], excludeDash = false): string {
-  return (excludeDash ? separators.filter((s) => s !== "-") : separators)
-    .slice()
+  const signature = separators.join("\0");
+  let cached = separatorSourceCache.get(separators);
+  if (!cached || cached.signature !== signature) {
+    cached = { signature, sources: [] };
+    separatorSourceCache.set(separators, cached);
+  }
+
+  const sourceIndex = excludeDash ? 1 : 0;
+  const cachedSource = cached.sources[sourceIndex];
+  if (cachedSource != null) return cachedSource;
+
+  const source = (excludeDash ? separators.filter((separator) => separator !== "-") : separators.slice())
     .sort((a, b) => b.length - a.length)
     .map(escapeRegExp)
     .join("|");
+  cached.sources[sourceIndex] = source;
+  return source;
 }
 
 export function getBracket(str: string, open: string, close: string) {

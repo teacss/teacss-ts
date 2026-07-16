@@ -16,6 +16,31 @@ describe("joinSeparators", () => {
   it("escapes regular-expression characters and matches longer separators first", () => {
     expect(joinSeparators([":", "::", "."])).toEqual("::|:|\\.");
   });
+
+  it("reuses the compiled source while separator contents stay unchanged", () => {
+    class CountingSeparators extends Array<string> {
+      sliceCalls = 0;
+
+      override slice(start?: number, end?: number): string[] {
+        this.sliceCalls++;
+        return super.slice(start, end);
+      }
+    }
+
+    const separators = new CountingSeparators("cache-test:", "cache-test::");
+
+    expect(joinSeparators(separators)).toEqual("cache-test::|cache-test:");
+    expect(joinSeparators(separators)).toEqual("cache-test::|cache-test:");
+    expect(separators.sliceCalls).toEqual(1);
+  });
+
+  it("invalidates the compiled source when separator contents change in place", () => {
+    const separators = ["cache-mutable:"];
+
+    expect(joinSeparators(separators)).toEqual("cache-mutable:");
+    separators.push("cache-mutable::");
+    expect(joinSeparators(separators)).toEqual("cache-mutable::|cache-mutable:");
+  });
 });
 
 describe("getBracket", () => {
