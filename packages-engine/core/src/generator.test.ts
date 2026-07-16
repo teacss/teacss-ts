@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { createGenerator, hasScopePlaceholder, symbols } from "./generator";
-import type { Rule } from "./types";
+import type { CSSObjectInput, Rule } from "./types";
 
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
   const generator = await createGenerator({
@@ -226,10 +226,11 @@ test("generated results retain the config used to create them", async () => {
 });
 
 test("selector merging keeps the earliest rule position and excludes no-merge rules", async () => {
+  const noMergeBody: CSSObjectInput = { color: "red", [symbols.noMerge]: true };
   const generator = await createGenerator({
     rules: [
       ["first", { color: "red" }],
-      ["no-merge", { color: "red", [symbols.noMerge]: true }],
+      ["no-merge", noMergeBody],
       ["second", { color: "red" }],
       ["third", { color: "red" }],
     ],
