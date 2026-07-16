@@ -44,6 +44,20 @@ describe("audit-standard-stories", () => {
     ).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
   });
 
+  it("ignores standardStory examples inside comments and strings", () => {
+    const source = `
+      // export const CommentedLine = standardStory("sizing", "line-comment");
+      /* export const CommentedBlock = standardStory("sizing", "block-comment"); */
+      const example = 'standardStory("sizing", "string-example")';
+      const Hidden = standardStory("sizing", "not-exported");
+      export const Width: Story = standardStory("sizing", "width", WidthDemo);
+    `;
+
+    expect(parseStandardStories(source)).toEqual([{ category: "sizing", property: "width", demo: "WidthDemo" }]);
+    expect(parseStandardStoryExports(source)).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
+    expect(parseDirectStandardStoryExports(source)).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
+  });
+
   it("keeps the first occurrence order for merged property pages", () => {
     const properties = uniqueProperties([
       { property: "width", prefixes: ["w"], values: ["1"] },
