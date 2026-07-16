@@ -4,7 +4,7 @@ import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
 import process from "node:process";
-import { createRecoveryConfigLoader } from "@teacss/config";
+import { createRecoveryConfigLoader, entryDiscoveryFiles } from "@teacss/config";
 import type { TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
@@ -68,9 +68,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     if (hasInlineConfig) return files;
     if (hasExplicitEntry) files.add(configTarget);
     else {
-      files.add(join(configTarget, "package.json"));
-      files.add(join(configTarget, "index.css"));
-      files.add(join(configTarget, "src", "index.css"));
+      for (const file of entryDiscoveryFiles) files.add(join(configTarget, file));
     }
     return files;
   };

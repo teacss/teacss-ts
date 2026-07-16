@@ -25,7 +25,9 @@ export interface LoadConfigResult<U> {
   sources: string[];
 }
 
-const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
+/** Relative files that can change CSS-entry discovery, in resolution order. */
+export const entryDiscoveryFiles = Object.freeze(["package.json", "index.css", "src/index.css"] as const);
+const [PACKAGE_MANIFEST, ...ENTRY_CANDIDATES] = entryDiscoveryFiles;
 
 function mergeDefinedConfig<U extends UserConfig>(defaults: UserConfigDefaults, config: U): U {
   const merged = { ...defaults } as U;
@@ -51,7 +53,7 @@ function hasTeacssDirective(file: string): boolean {
 /** A `package.json` `"teacss": { "entry": "…" }` override, if present. */
 function entryOverride(root: string): string | undefined {
   try {
-    const pkg = JSON.parse(fs.readFileSync(join(root, "package.json"), "utf8"));
+    const pkg = JSON.parse(fs.readFileSync(join(root, PACKAGE_MANIFEST), "utf8"));
     const entry = pkg?.teacss?.entry;
     return typeof entry === "string" ? entry : undefined;
   } catch (error) {

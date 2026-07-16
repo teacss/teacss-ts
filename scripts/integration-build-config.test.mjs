@@ -16,6 +16,7 @@ describe("integration build configuration", () => {
     expect(languageServerConfig.deps?.alwaysBundle).toEqual(["@teacss/language-service"]);
     expect(languageServerConfig.deps?.onlyBundle).toEqual(["consola", "fzf", "lru-cache"]);
     expect(languageServerConfig.deps?.dts?.neverBundle).toEqual(["@teacss/language-service"]);
+    expect(languageServerManifest.dependencies["@teacss/config"]).toEqual("workspace:*");
     expect(languageServerManifest.dependencies["@teacss/language-service"]).toEqual("workspace:*");
     expect(languageServerManifest.devDependencies["@teacss/language-service"]).toEqual(undefined);
   });

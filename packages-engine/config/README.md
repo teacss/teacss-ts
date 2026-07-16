@@ -21,6 +21,11 @@ const loadConfig = createRecoveryConfigLoader();
 const { config, sources } = await loadConfig(process.cwd());
 ```
 
+Integrations that watch discovery roots can import the frozen
+`entryDiscoveryFiles` list. Its relative paths are ordered like entry
+resolution, including `package.json` because its `teacss.entry` field can
+change the selected CSS entry.
+
 `sources` contains the CSS entry and the static same-package module graph behind
 local relative or absolute `@preset` declarations, including ESM, TypeScript,
 CommonJS, and JSON dependencies. Bare and external package dependency trees are

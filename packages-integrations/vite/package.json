@@ -25,6 +25,7 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
     "@teacss/runtime": "workspace:*",

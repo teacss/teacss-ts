@@ -2,7 +2,7 @@ import { afterEach, expect, it, jest, spyOn } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { consola } from "consola";
-import { createRecoveryConfigLoader, findEntry, loadConfig } from "./index";
+import { createRecoveryConfigLoader, entryDiscoveryFiles, findEntry, loadConfig } from "./index";
 
 const dirs: string[] = [];
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
@@ -20,6 +20,11 @@ function tempDir() {
 afterEach(() => {
   jest.restoreAllMocks();
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+it("exposes frozen entry discovery files in resolution order", () => {
+  expect(entryDiscoveryFiles).toEqual(["package.json", "index.css", "src/index.css"]);
+  expect(Object.isFrozen(entryDiscoveryFiles)).toEqual(true);
 });
 
 it("resolves config from the index.css entry and merges defaults", async () => {

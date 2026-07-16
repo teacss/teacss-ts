@@ -1,5 +1,6 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { entryDiscoveryFiles } from "@teacss/config";
 
 export interface ConfigWatcherDisposable {
   dispose(): void;
@@ -31,9 +32,7 @@ export function createConfigSourceWatchers(sourceFiles: readonly string[], confi
 
   for (const file of sourceFiles) add(path.dirname(file), path.basename(file));
   for (const root of configRoots) {
-    add(root, "package.json");
-    add(root, "index.css");
-    add(root, "src/index.css");
+    for (const file of entryDiscoveryFiles) add(root, file);
   }
 
   return Array.from(watchers.values());

@@ -1,5 +1,6 @@
 import { join, resolve } from "node:path";
 import process from "node:process";
+import { entryDiscoveryFiles } from "@teacss/config";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -74,9 +75,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     // A string that resolves directly to the active source is an explicit entry
     // file. Otherwise it is a discovery root whose topology can change.
     if (!activeSources.includes(target)) {
-      nextSources.add(normalizePath(join(target, "package.json")));
-      nextSources.add(normalizePath(join(target, "index.css")));
-      nextSources.add(normalizePath(join(target, "src", "index.css")));
+      for (const file of entryDiscoveryFiles) nextSources.add(normalizePath(join(target, file)));
     }
     configSources = nextSources;
   }

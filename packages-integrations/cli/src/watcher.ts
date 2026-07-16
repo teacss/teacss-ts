@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import process from "node:process";
+import { entryDiscoveryFiles } from "@teacss/config";
 import type { FSWatcher } from "chokidar";
 import { dirname, normalize, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
@@ -63,7 +64,7 @@ export function resolveConfigWatchFiles(cwd: string, configPath: string | undefi
   // is a discovery root whose package/convention candidates may change.
   if (sources.includes(target)) return sources;
 
-  return Array.from(new Set([...sources, resolve(target, "package.json"), resolve(target, "index.css"), resolve(target, "src/index.css")]));
+  return Array.from(new Set([...sources, ...entryDiscoveryFiles.map((file) => resolve(target, file))]));
 }
 
 export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: string) {
