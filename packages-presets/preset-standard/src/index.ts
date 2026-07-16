@@ -44,13 +44,16 @@ function blocksCommaCssVarFallback(raw: string) {
 }
 
 export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
-  options.preflight = options.preflight ?? true;
-  options.variablePrefix = options.variablePrefix ?? "T-";
+  const resolvedOptions: PresetStandardOptions = {
+    ...options,
+    preflight: options.preflight ?? true,
+    variablePrefix: options.variablePrefix ?? "T-",
+  };
 
   // `:css: …` → hashed shortcut class, on by default (configurable / disable with
   // `compileClass: false`). Runs in vite & cli; rsbuild's direct-transform path
   // doesn't run source transformers.
-  const compileClass = options.compileClass ?? true;
+  const compileClass = resolvedOptions.compileClass ?? true;
 
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
@@ -58,9 +61,9 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     blocklist: [blocksCommaCssVarFallback],
     shortcuts,
     theme,
-    variants: variants(options),
-    preflights: preflights(options),
-    postprocess: postprocessors(options),
+    variants: variants(resolvedOptions),
+    preflights: preflights(resolvedOptions),
+    postprocess: postprocessors(resolvedOptions),
     autocomplete: { shorthands },
     ...(compileClass ? { transformers: [transformerCompileClass(typeof compileClass === "object" ? compileClass : {})] } : {}),
   };
