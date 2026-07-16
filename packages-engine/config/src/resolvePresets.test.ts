@@ -8,6 +8,29 @@ import { addPresetSourcesToError, getPresetSourcesFromError, resolvePresetGraph,
 
 const here = import.meta.dir;
 
+function observePrepareStackTraceWrites() {
+  const descriptor = Object.getOwnPropertyDescriptor(Error, "prepareStackTrace");
+  let prepareStackTrace = Error.prepareStackTrace;
+  let writes = 0;
+  Object.defineProperty(Error, "prepareStackTrace", {
+    configurable: true,
+    get: () => prepareStackTrace,
+    set(next) {
+      writes++;
+      prepareStackTrace = next;
+    },
+  });
+  return {
+    get count() {
+      return writes;
+    },
+    restore() {
+      if (descriptor) Object.defineProperty(Error, "prepareStackTrace", descriptor);
+      else Reflect.deleteProperty(Error, "prepareStackTrace");
+    },
+  };
+}
+
 describe("resolvePresets", () => {
   test("returns isolated config source candidate snapshots", () => {
     const error = new Error("invalid preset graph");
@@ -58,6 +81,57 @@ describe("resolvePresets", () => {
 
       expect(result.status).toEqual(0);
     } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("reexecutes an unchanged local preset when its transform is reusable", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-reexecute-"));
+    const presetFile = join(directory, "preset.mjs");
+    const counter = "__teacssPresetExecutionCount";
+    const prepareStackTraceWrites = observePrepareStackTraceWrites();
+
+    try {
+      writeFileSync(presetFile, `globalThis.${counter} = (globalThis.${counter} ?? 0) + 1;\nexport default { name: String(globalThis.${counter}) };\n`);
+
+      const [first] = await resolvePresets([presetFile], directory);
+      const writesAfterFirstLoad = prepareStackTraceWrites.count;
+      const [second] = await resolvePresets([presetFile], directory);
+
+      expect(first?.name).toEqual("1");
+      expect(second?.name).toEqual("2");
+      expect(prepareStackTraceWrites.count).toEqual(writesAfterFirstLoad);
+    } finally {
+      delete (globalThis as any)[counter];
+      prepareStackTraceWrites.restore();
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("revalidates a cached top-level await module when it becomes a dependency", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-cached-tla-role-"));
+    const dependencyFile = join(directory, "dependency.mjs");
+    const presetFile = join(directory, "preset.mjs");
+    const prepareStackTraceWrites = observePrepareStackTraceWrites();
+
+    try {
+      writeFileSync(dependencyFile, 'export const name = await Promise.resolve("cached-tla");\nexport default { name };\n');
+      writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
+      const [entry] = await resolvePresets([dependencyFile], directory);
+      const writesAfterEntry = prepareStackTraceWrites.count;
+      let message: string | undefined;
+
+      try {
+        await resolvePresets([presetFile], directory);
+      } catch (error) {
+        message = error instanceof Error ? error.message : String(error);
+      }
+
+      expect(entry?.name).toEqual("cached-tla");
+      expect(prepareStackTraceWrites.count).toEqual(writesAfterEntry + 1);
+      expect(message?.includes("Top-level await is only supported in the local preset entry module")).toEqual(true);
+    } finally {
+      prepareStackTraceWrites.restore();
       rmSync(directory, { recursive: true, force: true });
     }
   });

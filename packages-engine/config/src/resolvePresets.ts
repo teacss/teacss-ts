@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import { existsSync, realpathSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -6,7 +7,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Preset } from "@teacss/core";
 import { createJiti, type ModuleCache } from "jiti";
 
-const transformer = createJiti(import.meta.url, { fsCache: false, moduleCache: false });
+const PRESET_INTEROP_DEFAULT = true;
+const transformer = createJiti(import.meta.url, { fsCache: false, interopDefault: PRESET_INTEROP_DEFAULT, moduleCache: false });
 const boundaryStartQueues = new Map<string, Promise<void>>();
 const errorSources = new WeakMap<object, string[]>();
 
@@ -40,6 +42,18 @@ interface PresetSyntaxFacts {
   hasTopLevelAwait: boolean;
   hasTopLevelRequire: boolean;
 }
+
+interface CachedPresetTransform {
+  bytes: number;
+  code: string;
+  facts: PresetSyntaxFacts;
+  source: string;
+}
+
+const MAX_PRESET_TRANSFORM_CACHE_ENTRIES = 256;
+const MAX_PRESET_TRANSFORM_CACHE_BYTES = 16 * 1024 * 1024;
+const presetTransformCache = new Map<string, CachedPresetTransform>();
+let presetTransformCacheBytes = 0;
 
 /** Resolve a `@preset` specifier to an absolute entry file, relative to `base`. */
 function resolveSpecifier(spec: string, base: string): string {
@@ -188,7 +202,110 @@ function validatePresetPolicy(facts: PresetSyntaxFacts, filename: string, entry:
   if (filename !== entry && facts.hasTopLevelAwait) throw new Error(`Top-level await is only supported in the local preset entry module: "${filename}".`);
 }
 
+const UNCACHEABLE_TRANSFORM_OPTION = Symbol("uncacheable transform option");
+
+function stableTransformOption(value: unknown, seen = new Set<object>()): string {
+  if (value === null) return "n";
+  if (typeof value === "string") return `s${JSON.stringify(value)}`;
+  if (typeof value === "boolean") return value ? "b1" : "b0";
+  if (typeof value === "number") {
+    if (Number.isNaN(value)) return "dNaN";
+    if (value === Number.POSITIVE_INFINITY) return "dInfinity";
+    if (value === Number.NEGATIVE_INFINITY) return "d-Infinity";
+    if (Object.is(value, -0)) return "d-0";
+    return `d${JSON.stringify(value)}`;
+  }
+  if (typeof value === "undefined") return "u";
+  if (typeof value !== "object" || seen.has(value)) throw UNCACHEABLE_TRANSFORM_OPTION;
+
+  seen.add(value);
+  try {
+    if (Array.isArray(value)) {
+      for (const key of Reflect.ownKeys(value)) {
+        if (key === "length") continue;
+        if (typeof key !== "string") throw UNCACHEABLE_TRANSFORM_OPTION;
+        const index = Number(key);
+        const descriptor = Object.getOwnPropertyDescriptor(value, key);
+        if (!Number.isSafeInteger(index) || index < 0 || String(index) !== key || index >= value.length || !descriptor?.enumerable || !("value" in descriptor)) throw UNCACHEABLE_TRANSFORM_OPTION;
+      }
+      const items = Array.from({ length: value.length }, (_, index) => {
+        const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+        return descriptor && "value" in descriptor ? stableTransformOption(descriptor.value, seen) : "h";
+      });
+      return `a${value.length}[${items.join(",")}]`;
+    }
+    if (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null) throw UNCACHEABLE_TRANSFORM_OPTION;
+    const entries = Reflect.ownKeys(value).map((key) => {
+      if (typeof key !== "string") throw UNCACHEABLE_TRANSFORM_OPTION;
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor?.enumerable || !("value" in descriptor)) throw UNCACHEABLE_TRANSFORM_OPTION;
+      return [key, descriptor.value] as const;
+    });
+    return `o{${entries
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, item]) => `${JSON.stringify(key)}:${stableTransformOption(item, seen)}`)
+      .join(",")}}`;
+  } finally {
+    seen.delete(value);
+  }
+}
+
+function normalizePresetTransformOptions(options: Parameters<typeof transformer.transform>[0]): Parameters<typeof transformer.transform>[0] {
+  return {
+    ...options,
+    async: false,
+    interopDefault: options.interopDefault ?? PRESET_INTEROP_DEFAULT,
+    jsx: options.jsx ?? transformer.options.jsx,
+    retainLines: options.retainLines ?? transformer.options.transformOptions?.retainLines,
+  };
+}
+
+function presetTransformMode(options: Parameters<typeof transformer.transform>[0]): string | undefined {
+  try {
+    return stableTransformOption({ babel: options.babel, interopDefault: options.interopDefault, jsx: options.jsx, retainLines: options.retainLines, ts: options.ts });
+  } catch {
+    return;
+  }
+}
+
+function presetTransformBytes(key: string, source: string, code: string, facts: PresetSyntaxFacts): number {
+  return Buffer.byteLength(key) + Buffer.byteLength(source) + Buffer.byteLength(code) + Array.from(facts.dependencies, (dependency) => Buffer.byteLength(dependency)).reduce((total, bytes) => total + bytes, 0);
+}
+
+function cachePresetTransform(key: string, transformed: Omit<CachedPresetTransform, "bytes">) {
+  const existing = presetTransformCache.get(key);
+  if (existing) {
+    presetTransformCacheBytes -= existing.bytes;
+    presetTransformCache.delete(key);
+  }
+
+  const bytes = presetTransformBytes(key, transformed.source, transformed.code, transformed.facts);
+  if (bytes > MAX_PRESET_TRANSFORM_CACHE_BYTES) return;
+  presetTransformCache.set(key, { ...transformed, bytes });
+  presetTransformCacheBytes += bytes;
+
+  while (presetTransformCache.size > MAX_PRESET_TRANSFORM_CACHE_ENTRIES || presetTransformCacheBytes > MAX_PRESET_TRANSFORM_CACHE_BYTES) {
+    const oldest = presetTransformCache.keys().next();
+    if (oldest.done) break;
+    const removed = presetTransformCache.get(oldest.value);
+    presetTransformCache.delete(oldest.value);
+    if (removed) presetTransformCacheBytes -= removed.bytes;
+  }
+}
+
 function transformPresetModule(options: Parameters<typeof transformer.transform>[0], entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
+  const filename = options.filename ? normalizeFile(options.filename) : entry;
+  const normalizedOptions = normalizePresetTransformOptions(options);
+  const mode = presetTransformMode(normalizedOptions);
+  const cacheKey = mode === undefined ? undefined : `${filename}\0${mode}`;
+  const cached = cacheKey === undefined ? undefined : presetTransformCache.get(cacheKey);
+  if (cacheKey !== undefined && cached?.source === normalizedOptions.source) {
+    presetTransformCache.delete(cacheKey);
+    presetTransformCache.set(cacheKey, cached);
+    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(cached.facts, filename, entry);
+    return { code: cached.code, dependencies: Array.from(cached.facts.dependencies) };
+  }
+
   const facts: PresetSyntaxFacts = {
     dependencies: new Set(),
     hasDynamicImport: false,
@@ -197,20 +314,19 @@ function transformPresetModule(options: Parameters<typeof transformer.transform>
     hasTopLevelAwait: false,
     hasTopLevelRequire: false,
   };
-  const filename = options.filename ? normalizeFile(options.filename) : entry;
   const policyPlugin = createPresetPolicyPlugin(facts);
   const prepareStackTrace = Error.prepareStackTrace;
   const stackTraceLimit = Error.stackTraceLimit;
 
   try {
     const code = transformer.transform({
-      ...options,
-      async: false,
+      ...normalizedOptions,
       babel: {
-        ...options.babel,
-        plugins: [...(Array.isArray(options.babel?.plugins) ? options.babel.plugins : []), policyPlugin],
+        ...normalizedOptions.babel,
+        plugins: [...(Array.isArray(normalizedOptions.babel?.plugins) ? normalizedOptions.babel.plugins : []), policyPlugin],
       },
     });
+    if (cacheKey !== undefined) cachePresetTransform(cacheKey, { code, facts, source: normalizedOptions.source });
     if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
     return { code, dependencies: Array.from(facts.dependencies) };
   } finally {
@@ -305,7 +421,7 @@ async function loadPresetModule(file: string, specifier: string): Promise<{ pres
   };
   const jiti = createJiti(entry, {
     fsCache: false,
-    interopDefault: true,
+    interopDefault: PRESET_INTEROP_DEFAULT,
     moduleCache: false,
     tryNative: false,
     // Keep the root async for top-level await, but compile static imports to
