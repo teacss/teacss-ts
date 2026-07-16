@@ -381,40 +381,30 @@ function checkStandardMergeSize({ manifest, root }, errors) {
 
 const workspacePackages = loadWorkspacePackages();
 const errors = [];
-for (const group of GROUPS) {
-  if (!existsSync(group)) continue;
-  for (const entry of readdirSync(group, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const root = join(group, entry.name);
-    const manifestPath = join(root, "package.json");
-    if (!existsSync(manifestPath)) continue;
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    if (manifest.private) continue;
-    const dist = join(root, "dist");
-    if (!existsSync(dist)) continue; // not a built node package (e.g. client-only)
+for (const { manifest, root, distRoot: dist } of workspacePackages.values()) {
+  if (manifest.private || !existsSync(dist)) continue; // not a built node package (e.g. client-only)
 
-    checkPackedLicense({ manifest, root }, errors);
+  checkPackedLicense({ manifest, root }, errors);
 
-    const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
+  const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
 
-    for (const file of distPublishedCodeFiles(dist)) {
-      const code = readFileSync(file, "utf8");
-      for (const spec of importSpecifiers(code)) {
-        const pkg = pkgOf(spec);
-        if (!pkg || BUILTINS.has(pkg)) continue;
-        if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${spec}" — not in dependencies/peerDependencies`);
-      }
+  for (const file of distPublishedCodeFiles(dist)) {
+    const code = readFileSync(file, "utf8");
+    for (const spec of importSpecifiers(code)) {
+      const pkg = pkgOf(spec);
+      if (!pkg || BUILTINS.has(pkg)) continue;
+      if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${spec}" — not in dependencies/peerDependencies`);
     }
-
-    for (const t of [manifest.types, manifest.main, ...exportTargets(manifest.exports)]) {
-      if (typeof t !== "string" || !t.startsWith("./")) continue;
-      if (t.endsWith("package.json")) continue;
-      if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
-    }
-
-    checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
-    checkStandardMergeSize({ manifest, root }, errors);
   }
+
+  for (const t of [manifest.types, manifest.main, ...exportTargets(manifest.exports)]) {
+    if (typeof t !== "string" || !t.startsWith("./")) continue;
+    if (t.endsWith("package.json")) continue;
+    if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
+  }
+
+  checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
+  checkStandardMergeSize({ manifest, root }, errors);
 }
 
 checkRuntimeGraphs(workspacePackages, errors);
