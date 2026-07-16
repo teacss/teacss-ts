@@ -1,6 +1,6 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeGlobalValueRule, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,
@@ -132,10 +132,6 @@ function strokeMiterlimit(value: string) {
   return nonnegativeCssNumberRe.test(value) && Number(value) >= 1 ? value : undefined;
 }
 
-function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
-  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
-}
-
 function markerRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
   return [matcher, ([, value]) => ({ [property]: markerValue(value) }), { autocomplete }];
 }
@@ -165,16 +161,16 @@ export const svgs: Rule<Theme>[] = [
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": nonnegativeDasharray(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
   [/^stroke-dashoffset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": strokeDashoffset(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
-  globalValueRule(/^stroke-linecap:(.+)$/, "stroke-linecap", "stroke-linecap:[]"),
-  globalValueRule(/^stroke-linejoin:(.+)$/, "stroke-linejoin", "stroke-linejoin:[]"),
+  makeGlobalValueRule(/^stroke-linecap:(.+)$/, "stroke-linecap", "stroke-linecap:[]"),
+  makeGlobalValueRule(/^stroke-linejoin:(.+)$/, "stroke-linejoin", "stroke-linejoin:[]"),
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": strokeMiterlimit(s) }), { autocomplete: "stroke-miterlimit:<integer>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
   [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": resolveAlphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
   [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": resolveAlphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
-  globalValueRule(/^fill-rule:(.+)$/, "fill-rule", "fill-rule:[]"),
-  globalValueRule(/^clip-rule:(.+)$/, "clip-rule", "clip-rule:[]"),
-  globalValueRule(/^paint-order:(.+)$/, "paint-order", "paint-order:[]"),
+  makeGlobalValueRule(/^fill-rule:(.+)$/, "fill-rule", "fill-rule:[]"),
+  makeGlobalValueRule(/^clip-rule:(.+)$/, "clip-rule", "clip-rule:[]"),
+  makeGlobalValueRule(/^paint-order:(.+)$/, "paint-order", "paint-order:[]"),
   markerRule(/^marker-start:(.+)$/, "marker-start", ["marker-start:none", "marker-start:url(#arrow)", "marker-start:[]"]),
   markerRule(/^marker-mid:(.+)$/, "marker-mid", ["marker-mid:none", "marker-mid:url(#dot)", "marker-mid:[]"]),
   markerRule(/^marker-end:(.+)$/, "marker-end", ["marker-end:none", "marker-end:url(#arrow)", "marker-end:[]"]),

@@ -1,6 +1,6 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeGlobalValueRule, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -55,10 +55,6 @@ function propertiesDeclaration(properties: readonly string[], value: string | nu
   const declaration: CSSObject = {};
   for (const property of properties) declaration[property] = value;
   return declaration;
-}
-
-function globalValueDeclaration(property: string, value: string): CSSObject {
-  return propertyDeclaration(property, h.bracket.cssvar.global(value));
 }
 
 function globalValueDeclarations(properties: readonly string[], value: string): CSSObject {
@@ -331,13 +327,13 @@ export const borders: Rule<Theme>[] = [
   [/^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-color:(.+)$/, (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
-  [/^border:(.+)$/, ([, value]) => globalValueDeclaration("border", value), { autocomplete: "border:[]" }],
+  makeGlobalValueRule(/^border:(.+)$/, "border", "border:[]"),
   [/^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/, (([, direction, value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyPrefixes(direction), value) : undefined)) as never, { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" }],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces
   // stay explicit in TeaCSS class tokens; single shape keywords and superellipse() pass directly.
-  [/^border-shape:(.+)$/, ([, value]) => globalValueDeclaration("border-shape", value), { autocomplete: "border-shape:[circle(50%)]" }],
+  makeGlobalValueRule(/^border-shape:(.+)$/, "border-shape", "border-shape:[circle(50%)]"),
   [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:<cssvar>"] }],
   [
     /^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/,
@@ -415,5 +411,5 @@ export const borders: Rule<Theme>[] = [
   [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": resolveBorderImageWidth(value) }), { autocomplete: "border-image-width:<num>" }],
   [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": resolveBorderImageOutset(value) }), { autocomplete: "border-image-outset:<num>" }],
   [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": resolveBorderImageRepeat(value) }), { autocomplete: "border-repeat:[]" }],
-  [/^border-image:(.+)$/, ([, value]) => ({ "border-image": h.bracket.cssvar.global(value) }), { autocomplete: "border-image:[]" }],
+  makeGlobalValueRule(/^border-image:(.+)$/, "border-image", "border-image:[]"),
 ];

@@ -1,6 +1,6 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { colorHandler, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -80,14 +80,14 @@ export const gutters: Rule<Theme>[] = [
   [/^gap-column:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-column:<num>" }],
   [/^gap-row:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-row:<num>" }],
 
-  [/^rule:(.+)$/, ([, v]) => ({ rule: h.bracket.cssvar.global(v) }), { autocomplete: "rule:[]" }],
-  [/^rule-column:(.+)$/, ([, v]) => ({ "column-rule": h.bracket.cssvar.global(v) }), { autocomplete: "rule-column:[]" }],
-  [/^rule-row:(.+)$/, ([, v]) => ({ "row-rule": h.bracket.cssvar.global(v) }), { autocomplete: "rule-row:[]" }],
+  makeGlobalValueRule(/^rule:(.+)$/, "rule", "rule:[]"),
+  makeGlobalValueRule(/^rule-column:(.+)$/, "column-rule", "rule-column:[]"),
+  makeGlobalValueRule(/^rule-row:(.+)$/, "row-rule", "rule-row:[]"),
 
-  [/^rule-break:(.+)$/, ([, v]) => ({ "rule-break": h.bracket.cssvar(v) }), { autocomplete: "rule-break:[]" }],
-  [/^rule-column-break:(.+)$/, ([, v]) => ({ "column-rule-break": h.bracket.cssvar(v) }), { autocomplete: "rule-column-break:[]" }],
-  [/^rule-row-break:(.+)$/, ([, v]) => ({ "row-rule-break": h.bracket.cssvar(v) }), { autocomplete: "rule-row-break:[]" }],
-  [/^rule-overlap:(.+)$/, ([, v]) => ({ "rule-overlap": h.bracket.cssvar(v) }), { autocomplete: "rule-overlap:[]" }],
+  makeArbitraryValueRule(/^rule-break:(.+)$/, "rule-break", "rule-break:[]"),
+  makeArbitraryValueRule(/^rule-column-break:(.+)$/, "column-rule-break", "rule-column-break:[]"),
+  makeArbitraryValueRule(/^rule-row-break:(.+)$/, "row-rule-break", "rule-row-break:[]"),
+  makeArbitraryValueRule(/^rule-overlap:(.+)$/, "rule-overlap", "rule-overlap:[]"),
 
   [/^rule-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-inset:<num>" }],
   [/^rule-column-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-column-inset:<num>" }],
@@ -96,17 +96,17 @@ export const gutters: Rule<Theme>[] = [
   ...insetShorthandDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, spacingScale)),
   ...insetEndpointDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, insetEndpointValue)),
 
-  [/^rule-vis:(.+)$/, ([, v]) => ({ "rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-vis:[]" }],
-  [/^rule-column-vis:(.+)$/, ([, v]) => ({ "column-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-column-vis:[]" }],
-  [/^rule-row-vis:(.+)$/, ([, v]) => ({ "row-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-row-vis:[]" }],
+  makeArbitraryValueRule(/^rule-vis:(.+)$/, "rule-visibility-items", "rule-vis:[]"),
+  makeArbitraryValueRule(/^rule-column-vis:(.+)$/, "column-rule-visibility-items", "rule-column-vis:[]"),
+  makeArbitraryValueRule(/^rule-row-vis:(.+)$/, "row-rule-visibility-items", "rule-row-vis:[]"),
 
   [/^rule-color:(.+)$/, colorHandler("rule-color"), { autocomplete: "rule-color:$colors" }],
   [/^rule-column-color:(.+)$/, colorHandler("column-rule-color"), { autocomplete: "rule-column-color:$colors" }],
   [/^rule-row-color:(.+)$/, colorHandler("row-rule-color"), { autocomplete: "rule-row-color:$colors" }],
 
-  [/^rule-style:(.+)$/, ([, v]) => ({ "rule-style": h.bracket.cssvar(v) }), { autocomplete: "rule-style:[]" }],
-  [/^rule-column-style:(.+)$/, ([, v]) => ({ "column-rule-style": h.bracket.cssvar(v) }), { autocomplete: "rule-column-style:[]" }],
-  [/^rule-row-style:(.+)$/, ([, v]) => ({ "row-rule-style": h.bracket.cssvar(v) }), { autocomplete: "rule-row-style:[]" }],
+  makeArbitraryValueRule(/^rule-style:(.+)$/, "rule-style", "rule-style:[]"),
+  makeArbitraryValueRule(/^rule-column-style:(.+)$/, "column-rule-style", "rule-column-style:[]"),
+  makeArbitraryValueRule(/^rule-row-style:(.+)$/, "row-rule-style", "rule-row-style:[]"),
 
   [/^rule-width:(.+)$/, ([, v]) => ({ "rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "rule-width:<num>" }],
   [/^rule-column-width:(.+)$/, ([, v]) => ({ "column-rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "rule-column-width:<num>" }],

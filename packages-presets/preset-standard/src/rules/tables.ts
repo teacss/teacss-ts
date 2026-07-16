@@ -1,6 +1,6 @@
 import type { CSSObject, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -56,10 +56,10 @@ export const tables: Rule<Theme>[] = [
   // `cells-empty:` (not `empty-cells:`) — the `empty` token is consumed by the `:empty` pseudo variant,
   // so the full CSS name can't be a prefix; `cells-empty:` is the canonical prefix for `empty-cells`.
   ...makeStaticRules("cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),
-  [/^border-collapse:(.+)$/, ([, s]) => ({ "border-collapse": h.bracket.cssvar.global(s) }), { autocomplete: "border-collapse:[]" }],
-  [/^table-layout:(.+)$/, ([, s]) => ({ "table-layout": h.bracket.cssvar.global(s) }), { autocomplete: "table-layout:[]" }],
-  [/^caption-side:(.+)$/, ([, s]) => ({ "caption-side": h.bracket.cssvar.global(s) }), { autocomplete: "caption-side:[]" }],
-  [/^cells-empty:(.+)$/, ([, s]) => ({ "empty-cells": h.bracket.cssvar.global(s) }), { autocomplete: "cells-empty:[]" }],
+  makeGlobalValueRule(/^border-collapse:(.+)$/, "border-collapse", "border-collapse:[]"),
+  makeGlobalValueRule(/^table-layout:(.+)$/, "table-layout", "table-layout:[]"),
+  makeGlobalValueRule(/^caption-side:(.+)$/, "caption-side", "caption-side:[]"),
+  makeGlobalValueRule(/^cells-empty:(.+)$/, "empty-cells", "cells-empty:[]"),
 
   // border-spacing / bsp (spacing scale, x/y axes)
   [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],

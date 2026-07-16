@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { directionSize, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveSpacingValue } from "../helpers";
 import { isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -33,10 +33,6 @@ function dashedIdentList(value: string): string | undefined {
   if (value === "none" || h.global(value) != null) return value;
   const parts = candidate.split(",").map((part) => part.trim());
   return parts.every((part) => part.startsWith("--") && h.customIdent(part) != null) ? parts.join(",") : undefined;
-}
-
-function bracketCssVar(property: string) {
-  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
 }
 
 function resolveScrollPaddingValue(value: string, { theme }: RuleContext<Theme>): string | number | undefined {
@@ -78,26 +74,26 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding", resolveScrollPaddingValue), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
-  [/^scroll:(.+)$/, bracketCssVar("scroll-behavior"), { autocomplete: "scroll:[]" }],
-  [/^overscroll:(.+)$/, bracketCssVar("overscroll-behavior"), { autocomplete: "overscroll:[]" }],
-  [/^overscroll-x:(.+)$/, bracketCssVar("overscroll-behavior-x"), { autocomplete: "overscroll-x:[]" }],
-  [/^overscroll-y:(.+)$/, bracketCssVar("overscroll-behavior-y"), { autocomplete: "overscroll-y:[]" }],
-  [/^overscroll-a:(.+)$/, bracketCssVar("overscroll-behavior-inline"), { autocomplete: "overscroll-a:[]" }],
-  [/^overscroll-c:(.+)$/, bracketCssVar("overscroll-behavior-block"), { autocomplete: "overscroll-c:[]" }],
-  [/^scroll-snap-type:(.+)$/, bracketCssVar("scroll-snap-type"), { autocomplete: "scroll-snap-type:[]" }],
-  [/^scroll-snap-align:(.+)$/, bracketCssVar("scroll-snap-align"), { autocomplete: "scroll-snap-align:[]" }],
-  [/^scroll-snap-stop:(.+)$/, bracketCssVar("scroll-snap-stop"), { autocomplete: "scroll-snap-stop:[]" }],
+  makeArbitraryValueRule(/^scroll:(.+)$/, "scroll-behavior", "scroll:[]"),
+  makeArbitraryValueRule(/^overscroll:(.+)$/, "overscroll-behavior", "overscroll:[]"),
+  makeArbitraryValueRule(/^overscroll-x:(.+)$/, "overscroll-behavior-x", "overscroll-x:[]"),
+  makeArbitraryValueRule(/^overscroll-y:(.+)$/, "overscroll-behavior-y", "overscroll-y:[]"),
+  makeArbitraryValueRule(/^overscroll-a:(.+)$/, "overscroll-behavior-inline", "overscroll-a:[]"),
+  makeArbitraryValueRule(/^overscroll-c:(.+)$/, "overscroll-behavior-block", "overscroll-c:[]"),
+  makeArbitraryValueRule(/^scroll-snap-type:(.+)$/, "scroll-snap-type", "scroll-snap-type:[]"),
+  makeArbitraryValueRule(/^scroll-snap-align:(.+)$/, "scroll-snap-align", "scroll-snap-align:[]"),
+  makeArbitraryValueRule(/^scroll-snap-stop:(.+)$/, "scroll-snap-stop", "scroll-snap-stop:[]"),
   // ── scroll-driven-animation timelines (definition side) ──────────────────────
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": dashedIdentList(v) }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
   [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": dashedIdentList(v) }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
   [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
-  [/^scroll-timeline-axis:(.+)$/, ([, v]) => ({ "scroll-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "scroll-timeline-axis:[]" }],
-  [/^view-timeline-axis:(.+)$/, ([, v]) => ({ "view-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "view-timeline-axis:[]" }],
+  makeGlobalValueRule(/^scroll-timeline-axis:(.+)$/, "scroll-timeline-axis", "scroll-timeline-axis:[]"),
+  makeGlobalValueRule(/^view-timeline-axis:(.+)$/, "view-timeline-axis", "view-timeline-axis:[]"),
   // view-timeline-inset: `[ auto | <length-percentage> ]{1,2}` (pairs via `[…]`).
   [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
-  [/^scroll-marker-group:(.+)$/, ([, v]) => ({ "scroll-marker-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"] }],
-  [/^scroll-target-group:(.+)$/, ([, v]) => ({ "scroll-target-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-target-group:auto", "scroll-target-group:none"] }],
-  [/^scroll-start-target:(.+)$/, ([, v]) => ({ "scroll-start-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-start-target:none", "scroll-start-target:auto"] }],
-  [/^scroll-initial-target:(.+)$/, ([, v]) => ({ "scroll-initial-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-initial-target:none", "scroll-initial-target:nearest"] }],
+  makeGlobalValueRule(/^scroll-marker-group:(.+)$/, "scroll-marker-group", ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"]),
+  makeGlobalValueRule(/^scroll-target-group:(.+)$/, "scroll-target-group", ["scroll-target-group:auto", "scroll-target-group:none"]),
+  makeGlobalValueRule(/^scroll-start-target:(.+)$/, "scroll-start-target", ["scroll-start-target:none", "scroll-start-target:auto"]),
+  makeGlobalValueRule(/^scroll-initial-target:(.+)$/, "scroll-initial-target", ["scroll-initial-target:none", "scroll-initial-target:nearest"]),
 ];

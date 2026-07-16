@@ -14,6 +14,8 @@ import {
   cssLengthUnits,
   getBracket,
   h,
+  makeArbitraryValueRule,
+  makeGlobalValueRule,
   makeShorthandRules,
   makeStaticRules,
   parseCssColor,
@@ -26,6 +28,12 @@ Use these helpers when a preset needs behavior compatible with TeaCSS's standard
 value and condition model. Use `makeShorthandRules` for bare shorthand rules
 that should emit in TeaCSS's primitives layer by default, e.g.
 `makeShorthandRules("outline", DEFAULT_OUTLINE)`.
+
+Use `makeArbitraryValueRule` for a dynamic fallback that accepts bracket values
+and CSS variables. Use `makeGlobalValueRule` when the same fallback must also
+accept CSS-wide keywords such as `inherit` and `unset`. Both builders preserve
+the supplied matcher, CSS property, and autocomplete metadata; the rule value
+must be the matcher's first capture group.
 
 Use the chainable `h` parser when a value may take several forms. The first
 matching handler wins, for example `h.bracket.cssvar.global.positiveInteger(value)`.

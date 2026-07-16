@@ -1,6 +1,6 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 const decibelRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)dB$/i;
@@ -89,13 +89,13 @@ export const speech: Rule<Theme>[] = [
   speechValueRule(/^rest-after:(.+)$/, "rest-after", nonNegativeTime, ["rest-after:<ms>", "rest-after:(none|weak|medium|strong)", "rest-after:[]"]),
   speechValueRule(/^cue-before:(.+)$/, "cue-before", cueValue, ["cue-before:none", "cue-before:[url(#chime)_-3dB]"]),
   speechValueRule(/^cue-after:(.+)$/, "cue-after", cueValue, ["cue-after:none", "cue-after:[url(#chime)]"]),
-  speechValueRule(/^speak:(.+)$/, "speak", arbitraryCssVarGlobal, ["speak:(auto|never|always)"]),
+  makeGlobalValueRule(/^speak:(.+)$/, "speak", ["speak:(auto|never|always)"]),
   speechValueRule(/^voice-balance:(.+)$/, "voice-balance", voiceBalance, ["voice-balance:(left|center|right)", "voice-balance:<num>"]),
   speechValueRule(/^voice-duration:(.+)$/, "voice-duration", nonNegativeTime, ["voice-duration:auto", "voice-duration:<ms>"]),
-  speechValueRule(/^voice-family:(.+)$/, "voice-family", arbitraryCssVarGlobal, ["voice-family:(male|female|neutral|preserve)", "voice-family:[announcer,_old_male]"]),
+  makeGlobalValueRule(/^voice-family:(.+)$/, "voice-family", ["voice-family:(male|female|neutral|preserve)", "voice-family:[announcer,_old_male]"]),
   speechValueRule(/^voice-pitch:(.+)$/, "voice-pitch", signedAcousticValue, ["voice-pitch:(x-low|low|medium|high|x-high)", "voice-pitch:+2st", "voice-pitch:[200Hz_absolute]"]),
   speechValueRule(/^voice-range:(.+)$/, "voice-range", signedAcousticValue, ["voice-range:(x-low|low|medium|high|x-high)", "voice-range:50%"]),
   speechValueRule(/^voice-rate:(.+)$/, "voice-rate", voiceRate, ["voice-rate:(normal|slow|fast)", "voice-rate:<percent>", "voice-rate:[fast_120%]"]),
-  speechValueRule(/^voice-stress:(.+)$/, "voice-stress", arbitraryCssVarGlobal, ["voice-stress:(normal|strong|moderate|none|reduced)"]),
+  makeGlobalValueRule(/^voice-stress:(.+)$/, "voice-stress", ["voice-stress:(normal|strong|moderate|none|reduced)"]),
   speechValueRule(/^voice-volume:(.+)$/, "voice-volume", signedDecibelValue, ["voice-volume:(silent|soft|medium|loud)", "voice-volume:-6dB", "voice-volume:[soft_-3dB]"]),
 ];

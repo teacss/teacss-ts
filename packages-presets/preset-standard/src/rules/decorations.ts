@@ -1,6 +1,6 @@
-import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
+import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules } from "../helpers";
+import { colorHandler, h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -25,10 +25,6 @@ function resolveDecorationLength(value: string, keywords: ReadonlySet<string>, a
   if (resolved == null || typeof resolved === "number") return resolved;
   if (h.global(resolved) != null || resolved.startsWith("var(") || (allowLineWidth && lineWidthValues.has(resolved))) return resolved;
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
-}
-
-function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
-  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
 }
 
 export const decorations: Rule<Theme>[] = [
@@ -82,48 +78,48 @@ export const decorations: Rule<Theme>[] = [
   // position: `over | under` (combos like `over right` via `[…]`).
   ...makeStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
   ...makeStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
-  globalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
-  globalValueRule(/^text-align-all:(.+)$/, "text-align-all", "text-align-all:[]"),
-  globalValueRule(/^text-group-align:(.+)$/, "text-group-align", "text-group-align:[]"),
-  globalValueRule(/^text-align-last:(.+)$/, "text-align-last", "text-align-last:[]"),
-  globalValueRule(/^text-justify:(.+)$/, "text-justify", ["text-justify:(auto|none|inter-word|inter-character)"]),
-  globalValueRule(/^text-transform:(.+)$/, "text-transform", "text-transform:[]"),
-  globalValueRule(/^text-wrap:(.+)$/, "text-wrap", "text-wrap:[]"),
-  globalValueRule(/^text-wrap-mode:(.+)$/, "text-wrap-mode", ["text-wrap-mode:(wrap|nowrap)"]),
-  globalValueRule(/^text-wrap-style:(.+)$/, "text-wrap-style", ["text-wrap-style:(auto|balance|stable|pretty)"]),
-  globalValueRule(/^text-autospace:(.+)$/, "text-autospace", ["text-autospace:(normal|auto|no-autospace|ideograph-alpha|ideograph-numeric|punctuation|insert|replace)", "text-autospace:[]"]),
-  globalValueRule(/^text-spacing-trim:(.+)$/, "text-spacing-trim", ["text-spacing-trim:(space-all|normal|space-first|trim-start|trim-both|trim-all|auto)"]),
-  globalValueRule(/^text-spacing:(.+)$/, "text-spacing", ["text-spacing:(none|auto)", "text-spacing:[]"]),
-  globalValueRule(/^text-orientation:(.+)$/, "text-orientation", "text-orientation:[]"),
+  makeGlobalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
+  makeGlobalValueRule(/^text-align-all:(.+)$/, "text-align-all", "text-align-all:[]"),
+  makeGlobalValueRule(/^text-group-align:(.+)$/, "text-group-align", "text-group-align:[]"),
+  makeGlobalValueRule(/^text-align-last:(.+)$/, "text-align-last", "text-align-last:[]"),
+  makeGlobalValueRule(/^text-justify:(.+)$/, "text-justify", ["text-justify:(auto|none|inter-word|inter-character)"]),
+  makeGlobalValueRule(/^text-transform:(.+)$/, "text-transform", "text-transform:[]"),
+  makeGlobalValueRule(/^text-wrap:(.+)$/, "text-wrap", "text-wrap:[]"),
+  makeGlobalValueRule(/^text-wrap-mode:(.+)$/, "text-wrap-mode", ["text-wrap-mode:(wrap|nowrap)"]),
+  makeGlobalValueRule(/^text-wrap-style:(.+)$/, "text-wrap-style", ["text-wrap-style:(auto|balance|stable|pretty)"]),
+  makeGlobalValueRule(/^text-autospace:(.+)$/, "text-autospace", ["text-autospace:(normal|auto|no-autospace|ideograph-alpha|ideograph-numeric|punctuation|insert|replace)", "text-autospace:[]"]),
+  makeGlobalValueRule(/^text-spacing-trim:(.+)$/, "text-spacing-trim", ["text-spacing-trim:(space-all|normal|space-first|trim-start|trim-both|trim-all|auto)"]),
+  makeGlobalValueRule(/^text-spacing:(.+)$/, "text-spacing", ["text-spacing:(none|auto)", "text-spacing:[]"]),
+  makeGlobalValueRule(/^text-orientation:(.+)$/, "text-orientation", "text-orientation:[]"),
   // color: `text-color:` only (no `text:` overload — v00.01); set alignment via `text-align:`, transform via `text-transform:`, etc.
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
-  globalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),
-  globalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
+  makeGlobalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),
+  makeGlobalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
   [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": resolveDecorationLength(b, decorationThicknessKeywords, true) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `underline-offset:`; auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": resolveDecorationLength(s, underlineOffsetKeywords) }), { autocomplete: "underline-offset:<num>" }],
-  globalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
+  makeGlobalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
   // CSS Text Decoration L4 pending longhands use the shared decoration-* utility family.
-  globalValueRule(/^decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["decoration-skip-box:(none|all)"]),
-  globalValueRule(/^decoration-skip-self:(.+)$/, "text-decoration-skip-self", ["decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "decoration-skip-self:[]"]),
-  globalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
-  globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
+  makeGlobalValueRule(/^decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["decoration-skip-box:(none|all)"]),
+  makeGlobalValueRule(/^decoration-skip-self:(.+)$/, "text-decoration-skip-self", ["decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "decoration-skip-self:[]"]),
+  makeGlobalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
+  makeGlobalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
 
   // ── text-emphasis shorthand and longhands ────────────────────────────────
   // Fully explicit shorthand values use `[…]`/`$var`; focused longhands remain
   // available when one component needs to cascade independently.
-  globalValueRule(/^text-emphasis:(.+)$/, "text-emphasis", "text-emphasis:[]"),
-  globalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
+  makeGlobalValueRule(/^text-emphasis:(.+)$/, "text-emphasis", "text-emphasis:[]"),
+  makeGlobalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
   [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
-  globalValueRule(/^text-emphasis-position:(.+)$/, "text-emphasis-position", "text-emphasis-position:[]"),
-  globalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
+  makeGlobalValueRule(/^text-emphasis-position:(.+)$/, "text-emphasis-position", "text-emphasis-position:[]"),
+  makeGlobalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
 
   // ── text-stroke shorthand and longhands (non-standard `-webkit-*`) ─────────
   // Complete shorthand values use `[…]`/`$var`; focused longhands remain
   // available for width and color overrides.
-  globalValueRule(/^text-stroke:(.+)$/, "-webkit-text-stroke", "text-stroke:[]"),
+  makeGlobalValueRule(/^text-stroke:(.+)$/, "-webkit-text-stroke", "text-stroke:[]"),
   [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": resolveTextStrokeWidth(s) }), { autocomplete: "text-stroke-width:<num>" }],
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
 ];

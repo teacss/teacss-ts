@@ -1,6 +1,6 @@
-import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -101,10 +101,6 @@ function resolveFontPalette(value: string): string | undefined {
   return candidate.startsWith("palette-mix(") && candidate.endsWith(")") ? candidate : undefined;
 }
 
-function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
-  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
-}
-
 export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` longhand (keeps its full W3C name) — enum; combinations via `[…]`.
   ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
@@ -140,12 +136,12 @@ export const fonts: Rule<Theme>[] = [
   ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": resolveFontStretch(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  globalValueRule(/^font-variant-numeric:(.+)$/, "font-variant-numeric", ["font-variant-numeric:[lining-nums_tabular-nums]"]),
-  globalValueRule(/^font-variant-caps:(.+)$/, "font-variant-caps", ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"]),
-  globalValueRule(/^font-variant-ligatures:(.+)$/, "font-variant-ligatures", ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"]),
-  globalValueRule(/^font-variant-east-asian:(.+)$/, "font-variant-east-asian", ["font-variant-east-asian:(normal|jis78|jis83|jis90|jis04|simplified|traditional|full-width|proportional-width|ruby)", "font-variant-east-asian:[jis83_full-width]"]),
-  globalValueRule(/^font-variant-alternates:(.+)$/, "font-variant-alternates", ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"]),
-  globalValueRule(/^font-variant-position:(.+)$/, "font-variant-position", ["font-variant-position:(normal|sub|super)"]),
+  makeGlobalValueRule(/^font-variant-numeric:(.+)$/, "font-variant-numeric", ["font-variant-numeric:[lining-nums_tabular-nums]"]),
+  makeGlobalValueRule(/^font-variant-caps:(.+)$/, "font-variant-caps", ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"]),
+  makeGlobalValueRule(/^font-variant-ligatures:(.+)$/, "font-variant-ligatures", ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"]),
+  makeGlobalValueRule(/^font-variant-east-asian:(.+)$/, "font-variant-east-asian", ["font-variant-east-asian:(normal|jis78|jis83|jis90|jis04|simplified|traditional|full-width|proportional-width|ruby)", "font-variant-east-asian:[jis83_full-width]"]),
+  makeGlobalValueRule(/^font-variant-alternates:(.+)$/, "font-variant-alternates", ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"]),
+  makeGlobalValueRule(/^font-variant-position:(.+)$/, "font-variant-position", ["font-variant-position:(normal|sub|super)"]),
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
   [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveFontSize(s, theme) }), { autocomplete: ["font-size:$fontSize", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)
@@ -160,16 +156,16 @@ export const fonts: Rule<Theme>[] = [
   [/^font-style:(.+)$/, ([, s]) => ({ "font-style": resolveFontStyle(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<oblique-angle>]"] }],
   // `font-feature:` prefix → `font-feature-settings` (output keeps the full W3C name) — `normal`, or feature-tag list via `["liga"_1]`; $var/global.
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", 'font-feature:["liga"_1]'] }],
-  globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
-  globalValueRule(/^font-synthesis-style:(.+)$/, "font-synthesis-style", ["font-synthesis-style:(auto|none|oblique-only)"]),
-  globalValueRule(/^font-synthesis-small-caps:(.+)$/, "font-synthesis-small-caps", ["font-synthesis-small-caps:(auto|none)"]),
-  globalValueRule(/^font-kerning:(.+)$/, "font-kerning", ["font-kerning:(auto|normal|none)"]),
-  globalValueRule(/^font-optical-sizing:(.+)$/, "font-optical-sizing", ["font-optical-sizing:(auto|none)"]),
+  makeGlobalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
+  makeGlobalValueRule(/^font-synthesis-style:(.+)$/, "font-synthesis-style", ["font-synthesis-style:(auto|none|oblique-only)"]),
+  makeGlobalValueRule(/^font-synthesis-small-caps:(.+)$/, "font-synthesis-small-caps", ["font-synthesis-small-caps:(auto|none)"]),
+  makeGlobalValueRule(/^font-kerning:(.+)$/, "font-kerning", ["font-kerning:(auto|normal|none)"]),
+  makeGlobalValueRule(/^font-optical-sizing:(.+)$/, "font-optical-sizing", ["font-optical-sizing:(auto|none)"]),
   // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.
   [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", 'font-variation:["wght"_700]'] }],
   // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
   [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": resolveFontSizeAdjust(s) }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
-  globalValueRule(/^font-language-override:(.+)$/, "font-language-override", ["font-language-override:normal", 'font-language-override:["SRB"]']),
+  makeGlobalValueRule(/^font-language-override:(.+)$/, "font-language-override", ["font-language-override:normal", 'font-language-override:["SRB"]']),
   [/^font-palette:(.+)$/, ([, s]) => ({ "font-palette": resolveFontPalette(s) }), { autocomplete: ["font-palette:(normal|light|dark)", "font-palette:[--name]", "font-palette:[palette-mix(in_oklab,normal_40%,dark)]"] }],
-  globalValueRule(/^font-variant-emoji:(.+)$/, "font-variant-emoji", ["font-variant-emoji:(normal|text|emoji|unicode)"]),
+  makeGlobalValueRule(/^font-variant-emoji:(.+)$/, "font-variant-emoji", ["font-variant-emoji:(normal|text|emoji|unicode)"]),
 ];

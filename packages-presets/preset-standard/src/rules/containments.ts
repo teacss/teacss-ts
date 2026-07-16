@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -49,10 +49,10 @@ export const containments: Rule<Theme>[] = [
   ...makeStaticRules("container-type", constants.containerTypeValues),
   ...makeStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
   ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
-  [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
-  [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
-  [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
-  [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
+  makeArbitraryValueRule(/^contain:(.+)$/, "contain", "contain:[]"),
+  makeGlobalValueRule(/^content-vis:(.+)$/, "content-visibility", "content-vis:[]"),
+  makeGlobalValueRule(/^min-intrinsic-sizing:(.+)$/, "min-intrinsic-sizing", ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"]),
+  makeGlobalValueRule(/^interpolate-size:(.+)$/, "interpolate-size", ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"]),
   // contain-intrinsic-w / -h / -a-size / -c-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [
@@ -64,6 +64,6 @@ export const containments: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["contain-intrinsic-(w|h|a-size|c-size):none", "contain-intrinsic-(w|h|a-size|c-size):$container", "contain-intrinsic-(w|h|a-size|c-size):$spacing", "contain-intrinsic-(w|h|a-size|c-size):<num>", "contain-intrinsic-(w|h|a-size|c-size):[auto_300px]"] },
   ],
-  [/^container-type:(.+)$/, ([, v]) => ({ "container-type": h.bracket.cssvar.global(v) }), { autocomplete: "container-type:[]" }],
+  makeGlobalValueRule(/^container-type:(.+)$/, "container-type", "container-type:[]"),
   [/^container-name:(.+)$/, ([, v]) => ({ "container-name": resolveContainerName(v) }), { autocomplete: ["container-name:none", "container-name:[]"] }],
 ];

@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
 import type { Theme } from "../types";
@@ -75,9 +75,9 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("position-try", constants.positionTryValues),
   ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
 
-  [/^d:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["d:[]"] }],
+  makeGlobalValueRule(/^d:(.+)$/, "display", ["d:[]"]),
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": integerValue(v) }), { autocomplete: ["z-index:<num>"] }],
-  [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
+  makeGlobalValueRule(/^overlay:(.+)$/, "overlay", ["overlay:auto", "overlay:none"]),
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": anchorNameValue(v) }), { autocomplete: ["anchor-name:(none|--anchor|inherit|initial|revert|revert-layer|unset)", "anchor-name:[--anchor,_--tooltip]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": positionAnchorValue(v) }), { autocomplete: ["position-anchor:(normal|none|auto|match-parent|--anchor|inherit|initial|revert|revert-layer|unset)"] }],
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],

@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -50,11 +50,11 @@ export const contents: Rule<Theme>[] = [
   // Generated content / paged media. Complex `<content-list>` values use `[…]`;
   // bare identifiers are only accepted where the W3C grammar calls for a custom ident.
   ...makeStaticRules("string-set", constants.stringSetValues),
-  [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
+  makeGlobalValueRule(/^list-style-position:(.+)$/, "list-style-position", "list-style-position:[]"),
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
-  [/^list-marker-side:(.+)$/, ([, s]) => ({ "marker-side": h.bracket.cssvar.global(s) }), { autocomplete: ["list-marker-side:match-self", "list-marker-side:match-parent", "list-marker-side:[]"] }],
+  makeGlobalValueRule(/^list-marker-side:(.+)$/, "marker-side", ["list-marker-side:match-self", "list-marker-side:match-parent", "list-marker-side:[]"]),
 
   // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
   // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.
@@ -62,6 +62,6 @@ export const contents: Rule<Theme>[] = [
   [/^counter-increment:(.+)$/, ([, s]) => ({ "counter-increment": resolveCounterValue(s) }), { autocomplete: ["counter-increment:none", "counter-increment:[]"] }],
   [/^counter-set:(.+)$/, ([, s]) => ({ "counter-set": resolveCounterValue(s) }), { autocomplete: ["counter-set:none", "counter-set:[]"] }],
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
-  [/^quotes:(.+)$/, ([, s]) => ({ quotes: h.bracket.cssvar.global(s) }), { autocomplete: ["quotes:none", "quotes:auto", "quotes:<cssvar>"] }],
-  [/^string-set:(.+)$/, ([, s]) => ({ "string-set": h.bracket.cssvar.global(s) }), { autocomplete: ["string-set:none", "string-set:[heading_content(text)]", "string-set:<cssvar>"] }],
+  makeGlobalValueRule(/^quotes:(.+)$/, "quotes", ["quotes:none", "quotes:auto", "quotes:<cssvar>"]),
+  makeGlobalValueRule(/^string-set:(.+)$/, "string-set", ["string-set:none", "string-set:[heading_content(text)]", "string-set:<cssvar>"]),
 ];

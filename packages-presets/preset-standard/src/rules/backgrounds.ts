@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules, placementMap } from "../helpers";
+import { colorHandler, h, makeGlobalValueRule, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");
@@ -24,7 +24,7 @@ export const backgrounds: Rule<Theme>[] = [
   // Arbitrary-value / css-var fallbacks.
   // background-position: `bg-position:`. Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
   [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position:[]" }],
-  [/^bg-image:(.+)$/, ([, s]) => ({ "background-image": h.bracket.cssvar.global(s) }), { autocomplete: "bg-image:[]" }],
+  makeGlobalValueRule(/^bg-image:(.+)$/, "background-image", "bg-image:[]"),
   [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],
   [/^bg-clip:(.+)$/, ([, s]) => ({ "background-clip": h.bracket.cssvar.global(s) })],

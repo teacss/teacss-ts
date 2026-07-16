@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -87,9 +87,9 @@ export const publishing: Rule<Theme>[] = [
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
   [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnLength(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
   [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnLength(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
-  [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
-  [/^column-wrap:(.+)$/, ([, v]) => ({ "column-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["column-wrap:auto", "column-wrap:nowrap", "column-wrap:wrap"] }],
-  [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
+  makeGlobalValueRule(/^column-fill:(.+)$/, "column-fill", ["column-fill:balance", "column-fill:auto"]),
+  makeGlobalValueRule(/^column-wrap:(.+)$/, "column-wrap", ["column-wrap:auto", "column-wrap:nowrap", "column-wrap:wrap"]),
+  makeGlobalValueRule(/^column-span:(.+)$/, "column-span", "column-span:[]"),
   [
     /^page:(.+)$/,
     ([, v]) => {
@@ -101,9 +101,9 @@ export const publishing: Rule<Theme>[] = [
   [/^orphans:(.+)$/, ([, v]) => ({ orphans: h.bracket.cssvar.global.positiveInteger(v) }), { autocomplete: ["orphans:<integer>"] }],
   [/^widows:(.+)$/, ([, v]) => ({ widows: h.bracket.cssvar.global.positiveInteger(v) }), { autocomplete: ["widows:<integer>"] }],
   [/^bookmark-level:(.+)$/, ([, s]) => ({ "bookmark-level": h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["bookmark-level:none", "bookmark-level:<integer>"] }],
-  [/^bookmark-label:(.+)$/, ([, s]) => ({ "bookmark-label": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]", "bookmark-label:<cssvar>"] }],
-  [/^bookmark-state:(.+)$/, ([, s]) => ({ "bookmark-state": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-state:open", "bookmark-state:closed"] }],
+  makeGlobalValueRule(/^bookmark-label:(.+)$/, "bookmark-label", ["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]", "bookmark-label:<cssvar>"]),
+  makeGlobalValueRule(/^bookmark-state:(.+)$/, "bookmark-state", ["bookmark-state:open", "bookmark-state:closed"]),
   [/^running:(.+)$/, ([, s]) => ({ running: h.bracket.cssvar.none.global.customIdent(s) }), { autocomplete: ["running:none", "running:<custom-ident>", "running:<cssvar>"] }],
-  [/^footnote-display:(.+)$/, ([, s]) => ({ "footnote-display": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-display:block", "footnote-display:inline", "footnote-display:compact"] }],
-  [/^footnote-policy:(.+)$/, ([, s]) => ({ "footnote-policy": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-policy:auto", "footnote-policy:line", "footnote-policy:block"] }],
+  makeGlobalValueRule(/^footnote-display:(.+)$/, "footnote-display", ["footnote-display:block", "footnote-display:inline", "footnote-display:compact"]),
+  makeGlobalValueRule(/^footnote-policy:(.+)$/, "footnote-policy", ["footnote-policy:auto", "footnote-policy:line", "footnote-policy:block"]),
 ];

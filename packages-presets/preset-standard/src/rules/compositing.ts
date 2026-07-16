@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveAlphaValue } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules, resolveAlphaValue } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -18,7 +18,7 @@ export const compositing: Rule<Theme>[] = [
 
   // ── background-blend-mode ───────────────────────────────────────────────────
   ...makeStaticRules("bg-blend-mode", constants.backgroundBlendModeValues, { property: "background-blend-mode" }),
-  [/^mix-blend-mode:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mix-blend-mode:[]" }],
+  makeGlobalValueRule(/^mix-blend-mode:(.+)$/, "mix-blend-mode", "mix-blend-mode:[]"),
   [/^bg-blend-mode:(.+)$/, ([, s]) => ({ "background-blend-mode": h.bracket.cssvar.global(s) })],
 
   // ── opacity ────────────────────────────────────────────────────────────────

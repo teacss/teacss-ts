@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, defineProperty, h, isValidOpacityModifier, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, defineProperty, h, isValidOpacityModifier, makeGlobalValueRule, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
@@ -131,7 +131,7 @@ export const filters: Rule<Theme>[] = [
   [/^drop-shadow:(.+)$/, dropShadowMatcher, { autocomplete: ["drop-shadow:$dropShadow", "drop-shadow:[]"] }],
 
   // SVG filter presentation attributes belong to Filter Effects, not compositing.
-  [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
+  makeGlobalValueRule(/^color-interpolation-filters:(.+)$/, "color-interpolation-filters", ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"]),
   [/^flood-color:(.+)$/, filterColorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
   [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": resolveAlphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
   [/^lighting-color:(.+)$/, filterColorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],

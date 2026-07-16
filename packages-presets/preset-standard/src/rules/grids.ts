@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { gridDirectionMap, h, makeStaticRules } from "../helpers";
+import { gridDirectionMap, h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -15,10 +15,6 @@ function gridTemplateValue(v: string): string | number | undefined {
   if (v === "stretch") return "minmax(0, 1fr)";
   if (/^[1-9]\d*$/.test(v)) return `repeat(${v},minmax(0,1fr))`;
   return h.bracket.cssvar.global(v);
-}
-
-function globalCssVar(property: string) {
-  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar.global(value) });
 }
 
 function gridLineValue(value: string): string | number | undefined {
@@ -73,11 +69,11 @@ export const grids: Rule<Theme>[] = [
   ],
   [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<nonzero-integer>", "(grid-column|grid-row):auto"] }],
-  [/^item-direction:(.+)$/, globalCssVar("item-direction"), { autocomplete: ["item-direction:(auto|row|column|row-reverse|column-reverse)"] }],
-  [/^item-track:(.+)$/, globalCssVar("item-track"), { autocomplete: ["item-track:(auto|row|column|row-reverse|column-reverse)"] }],
-  [/^item-wrap:(.+)$/, globalCssVar("item-wrap"), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
-  [/^item-cross:(.+)$/, globalCssVar("item-cross"), { autocomplete: ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"] }],
-  [/^item-pack:(.+)$/, globalCssVar("item-pack"), { autocomplete: ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"] }],
+  makeGlobalValueRule(/^item-direction:(.+)$/, "item-direction", ["item-direction:(auto|row|column|row-reverse|column-reverse)"]),
+  makeGlobalValueRule(/^item-track:(.+)$/, "item-track", ["item-track:(auto|row|column|row-reverse|column-reverse)"]),
+  makeGlobalValueRule(/^item-wrap:(.+)$/, "item-wrap", ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"]),
+  makeGlobalValueRule(/^item-cross:(.+)$/, "item-cross", ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"]),
+  makeGlobalValueRule(/^item-pack:(.+)$/, "item-pack", ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"]),
 
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridAutoTrackValue(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 

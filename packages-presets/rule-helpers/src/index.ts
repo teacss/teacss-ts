@@ -3,6 +3,7 @@ export * from "./constants";
 export * from "./directive";
 export * from "./handlers";
 export * from "./icon";
+export * from "./makeDynamicRules";
 export * from "./makeStaticRules";
 export * from "./properties";
 export * from "./pseudo";

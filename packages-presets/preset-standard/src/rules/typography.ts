@@ -1,6 +1,6 @@
-import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -93,10 +93,6 @@ function resolveTabSize(value: string): string | number | undefined {
   return cssNumberRe.test(resolved) || isCssLengthValue(resolved) ? resolved : undefined;
 }
 
-function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
-  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
-}
-
 export const typography: Rule<Theme>[] = [
   // CSS Line Grid L1 controls. These draft properties define a baseline grid and opt lines/blocks into snapping.
   ...makeStaticRules("line-grid", constants.lineGridValues),
@@ -161,14 +157,14 @@ export const typography: Rule<Theme>[] = [
   [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": resolveLineHeight(s, theme) }), { autocomplete: "line-height:$lineHeight" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": resolveInitialLetter(s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<integer>", "initial-letter:[2_1]"] }],
-  globalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
-  globalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
-  globalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
-  globalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
+  makeGlobalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
+  makeGlobalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
+  makeGlobalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
+  makeGlobalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
   [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
-  globalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
-  globalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
-  globalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
+  makeGlobalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
+  makeGlobalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
+  makeGlobalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
   [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
@@ -178,43 +174,43 @@ export const typography: Rule<Theme>[] = [
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$wordSpacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
   [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": resolveLinePadding(s) }), { autocomplete: "line-padding:<num>" }],
-  globalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),
-  globalValueRule(/^line-break:(.+)$/, "line-break", ["line-break:(auto|loose|normal|strict|anywhere)"]),
-  globalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
-  globalValueRule(/^white-space-collapse:(.+)$/, "white-space-collapse", ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"]),
-  globalValueRule(/^white-space-trim:(.+)$/, "white-space-trim", ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"]),
+  makeGlobalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),
+  makeGlobalValueRule(/^line-break:(.+)$/, "line-break", ["line-break:(auto|loose|normal|strict|anywhere)"]),
+  makeGlobalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
+  makeGlobalValueRule(/^white-space-collapse:(.+)$/, "white-space-collapse", ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"]),
+  makeGlobalValueRule(/^white-space-trim:(.+)$/, "white-space-trim", ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"]),
   [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
-  globalValueRule(/^dominant-baseline:(.+)$/, "dominant-baseline", ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"]),
-  globalValueRule(/^baseline-source:(.+)$/, "baseline-source", ["baseline-source:(auto|first|last)"]),
-  globalValueRule(/^alignment-baseline:(.+)$/, "alignment-baseline", ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"]),
+  makeGlobalValueRule(/^dominant-baseline:(.+)$/, "dominant-baseline", ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"]),
+  makeGlobalValueRule(/^baseline-source:(.+)$/, "baseline-source", ["baseline-source:(auto|first|last)"]),
+  makeGlobalValueRule(/^alignment-baseline:(.+)$/, "alignment-baseline", ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"]),
   [/^baseline-shift:(.+)$/, ([, s]) => ({ "baseline-shift": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["baseline-shift:(sub|super|top|center|bottom)", "baseline-shift:[]"] }],
-  globalValueRule(/^line-fit-edge:(.+)$/, "line-fit-edge", ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"]),
-  globalValueRule(/^text-box-trim:(.+)$/, "text-box-trim", ["text-box-trim:(none|trim-start|trim-end|trim-both)"]),
-  globalValueRule(/^text-box-edge:(.+)$/, "text-box-edge", ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"]),
-  globalValueRule(/^inline-sizing:(.+)$/, "inline-sizing", ["inline-sizing:(normal|stretch)"]),
-  globalValueRule(/^initial-letter-align:(.+)$/, "initial-letter-align", ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"]),
+  makeGlobalValueRule(/^line-fit-edge:(.+)$/, "line-fit-edge", ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"]),
+  makeGlobalValueRule(/^text-box-trim:(.+)$/, "text-box-trim", ["text-box-trim:(none|trim-start|trim-end|trim-both)"]),
+  makeGlobalValueRule(/^text-box-edge:(.+)$/, "text-box-edge", ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"]),
+  makeGlobalValueRule(/^inline-sizing:(.+)$/, "inline-sizing", ["inline-sizing:(normal|stretch)"]),
+  makeGlobalValueRule(/^initial-letter-align:(.+)$/, "initial-letter-align", ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"]),
   [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": resolveInitialLetterWrap(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
-  globalValueRule(/^writing-mode:(.+)$/, "writing-mode", "writing-mode:[]"),
+  makeGlobalValueRule(/^writing-mode:(.+)$/, "writing-mode", "writing-mode:[]"),
   [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": resolveTextCombineUpright(s) }), { autocomplete: ["text-combine-upright:(none|all|digits)", "text-combine-upright:[digits_2]"] }],
-  globalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
-  globalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
-  globalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
+  makeGlobalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
+  makeGlobalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
+  makeGlobalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
   // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. CSS string values need quotes which `[…]` cannot emit (same limit as `font-feature`), so a custom hyphen glyph must come through a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
   // hyphenate limit properties: zone takes a length-percentage; chars/lines use non-negative integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
   [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": resolveHyphenateLimitChars(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
   [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": resolveNonNegativeInteger(s, "no-limit") }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
-  globalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
+  makeGlobalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": resolveTabSize(s) }), { autocomplete: "tab-size:<num>" }],
-  globalValueRule(/^overflow-wrap:(.+)$/, "overflow-wrap", "overflow-wrap:[]"),
-  globalValueRule(/^word-space-transform:(.+)$/, "word-space-transform", ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"]),
-  globalValueRule(/^wrap-before:(.+)$/, "wrap-before", ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"]),
-  globalValueRule(/^wrap-after:(.+)$/, "wrap-after", ["wrap-after:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-after:[]"]),
-  globalValueRule(/^wrap-inside:(.+)$/, "wrap-inside", ["wrap-inside:(auto|avoid)", "wrap-inside:[]"]),
-  globalValueRule(/^ruby-position:(.+)$/, "ruby-position", ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"]),
-  globalValueRule(/^ruby-merge:(.+)$/, "ruby-merge", ["ruby-merge:(separate|merge|auto)"]),
-  globalValueRule(/^ruby-align:(.+)$/, "ruby-align", ["ruby-align:(start|center|space-between|space-around)"]),
-  globalValueRule(/^ruby-overhang:(.+)$/, "ruby-overhang", ["ruby-overhang:(auto|spaces|none)"]),
+  makeGlobalValueRule(/^overflow-wrap:(.+)$/, "overflow-wrap", "overflow-wrap:[]"),
+  makeGlobalValueRule(/^word-space-transform:(.+)$/, "word-space-transform", ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"]),
+  makeGlobalValueRule(/^wrap-before:(.+)$/, "wrap-before", ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"]),
+  makeGlobalValueRule(/^wrap-after:(.+)$/, "wrap-after", ["wrap-after:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-after:[]"]),
+  makeGlobalValueRule(/^wrap-inside:(.+)$/, "wrap-inside", ["wrap-inside:(auto|avoid)", "wrap-inside:[]"]),
+  makeGlobalValueRule(/^ruby-position:(.+)$/, "ruby-position", ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"]),
+  makeGlobalValueRule(/^ruby-merge:(.+)$/, "ruby-merge", ["ruby-merge:(separate|merge|auto)"]),
+  makeGlobalValueRule(/^ruby-align:(.+)$/, "ruby-align", ["ruby-align:(start|center|space-between|space-around)"]),
+  makeGlobalValueRule(/^ruby-overhang:(.+)$/, "ruby-overhang", ["ruby-overhang:(auto|spaces|none)"]),
 ];

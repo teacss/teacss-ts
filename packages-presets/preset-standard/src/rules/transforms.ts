@@ -1,6 +1,6 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { angleRE, defineProperty, h, lengthRE, makeStaticRules, numberWithUnitRE, placementMap } from "../helpers";
+import { angleRE, defineProperty, h, lengthRE, makeGlobalValueRule, makeStaticRules, numberWithUnitRE, placementMap } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -244,12 +244,12 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("transform-box", constants.transformBoxValues),
   ...makeStaticRules("transform-style", constants.transformStyleValues),
   ...makeStaticRules("transform", ["none"]),
-  [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
+  makeGlobalValueRule(/^backface-vis:(.+)$/, "backface-visibility", "backface-vis:[]"),
   [/^perspective:(.+)$/, ([, s]) => ({ perspective: perspectiveValue(s) }), { autocomplete: "perspective:<num>" }],
   [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
-  [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
-  [/^transform-box:(.+)$/, ([, s]) => ({ "transform-box": h.bracket.cssvar.global(s) }), { autocomplete: "transform-box:[]" }],
-  [/^transform-style:(.+)$/, ([, s]) => ({ "transform-style": h.bracket.cssvar.global(s) }), { autocomplete: "transform-style:[]" }],
+  makeGlobalValueRule(/^transform-origin:(.+)$/, "transform-origin", "transform-origin:[]"),
+  makeGlobalValueRule(/^transform-box:(.+)$/, "transform-box", "transform-box:[]"),
+  makeGlobalValueRule(/^transform-style:(.+)$/, "transform-style", "transform-style:[]"),
 
   // translate (individual property) — composed from per-axis vars so axes stack.
   [/^translate(?:-([xyz]))?:(.+)$/, translateMatcher, { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] }],
@@ -264,6 +264,6 @@ export const transforms: Rule<Theme>[] = [
   // skew (transform property) — composes through the shared transform chain with rotate.
   // `skew:` preserves the CSS skew(ax, ay?) function; `skew-x`/`-y` add separate axis functions.
   [/^skew(?:-([xy]))?:(.+)$/, skewMatcher, { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] }],
-  [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
+  makeGlobalValueRule(/^transform:(.+)$/, "transform", "transform:[]"),
   [/^zoom:(.+)$/, ([, v]) => ({ zoom: zoomValue(v) }), { autocomplete: ["zoom:<num>", "zoom:<percent>"] }],
 ];

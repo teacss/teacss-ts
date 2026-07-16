@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { isCssAngleValue, isCssWholeValueFunction } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -70,11 +70,11 @@ export const graphics: Rule<Theme>[] = [
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
   // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": willChangeValue(v) }), { autocomplete: "will-change:[]" }],
-  [/^object-fit:(.+)$/, ([, v]) => ({ "object-fit": h.bracket.cssvar.global(v) }), { autocomplete: "object-fit:[]" }],
-  [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
-  [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
-  [/^image-rendering:(.+)$/, ([, v]) => ({ "image-rendering": h.bracket.cssvar(v) }), { autocomplete: "image-rendering:[]" }],
+  makeGlobalValueRule(/^object-fit:(.+)$/, "object-fit", "object-fit:[]"),
+  makeGlobalValueRule(/^object-position:(.+)$/, "object-position", "object-position:[]"),
+  makeArbitraryValueRule(/^text-rendering:(.+)$/, "text-rendering", "text-rendering:[]"),
+  makeArbitraryValueRule(/^image-rendering:(.+)$/, "image-rendering", "image-rendering:[]"),
   [/^image-orientation:(.+)$/, ([, v]) => ({ "image-orientation": imageOrientationValue(v) }), { autocomplete: ["image-orientation:from-image", "image-orientation:none", "image-orientation:flip", "image-orientation:[90deg]", "image-orientation:[90deg_flip]"] }],
   [/^image-resolution:(.+)$/, ([, v]) => ({ "image-resolution": imageResolutionValue(v) }), { autocomplete: ["image-resolution:from-image", "image-resolution:300dpi", "image-resolution:[from-image_300dpi]"] }],
-  [/^dynamic-range-limit:(.+)$/, ([, v]) => ({ "dynamic-range-limit": h.bracket.cssvar.global(v) }), { autocomplete: ["dynamic-range-limit:standard", "dynamic-range-limit:no-limit", "dynamic-range-limit:constrained", "dynamic-range-limit:[]"] }],
+  makeGlobalValueRule(/^dynamic-range-limit:(.+)$/, "dynamic-range-limit", ["dynamic-range-limit:standard", "dynamic-range-limit:no-limit", "dynamic-range-limit:constrained", "dynamic-range-limit:[]"]),
 ];

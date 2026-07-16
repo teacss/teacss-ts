@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeStaticRules } from "../helpers";
+import { directionSize, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { isCssLengthValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -14,10 +14,6 @@ function resolveOverflowClipMargin(value: string): string | number | undefined {
   const visualBoxes = components.filter((component) => overflowClipVisualBoxes.has(component));
   const lengths = components.filter(isCssLengthValue);
   return components.length >= 1 && components.length <= 2 && visualBoxes.length <= 1 && lengths.length <= 1 && visualBoxes.length + lengths.length === components.length ? resolved : undefined;
-}
-
-function bracketCssVar(property: string) {
-  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
 }
 
 function resolveLineClamp(value: string): string | undefined {
@@ -39,14 +35,14 @@ export const overflows: Rule<Theme>[] = [
   ...makeStaticRules("text-overflow", constants.textOverflowValues),
 
   ["text-overflow:truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  [/^overflow:(.+)$/, bracketCssVar("overflow"), { autocomplete: "overflow:[]" }],
-  [/^overflow-x:(.+)$/, bracketCssVar("overflow-x"), { autocomplete: "overflow-x:[]" }],
-  [/^overflow-y:(.+)$/, bracketCssVar("overflow-y"), { autocomplete: "overflow-y:[]" }],
-  [/^overflow-a:(.+)$/, bracketCssVar("overflow-inline"), { autocomplete: "overflow-a:[]" }],
-  [/^overflow-c:(.+)$/, bracketCssVar("overflow-block"), { autocomplete: "overflow-c:[]" }],
-  [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
+  makeArbitraryValueRule(/^overflow:(.+)$/, "overflow", "overflow:[]"),
+  makeArbitraryValueRule(/^overflow-x:(.+)$/, "overflow-x", "overflow-x:[]"),
+  makeArbitraryValueRule(/^overflow-y:(.+)$/, "overflow-y", "overflow-y:[]"),
+  makeArbitraryValueRule(/^overflow-a:(.+)$/, "overflow-inline", "overflow-a:[]"),
+  makeArbitraryValueRule(/^overflow-c:(.+)$/, "overflow-block", "overflow-c:[]"),
+  makeGlobalValueRule(/^overflow-anchor:(.+)$/, "overflow-anchor", "overflow-anchor:[]"),
   [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
-  [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
+  makeGlobalValueRule(/^text-overflow:(.+)$/, "text-overflow", "text-overflow:[]"),
   [
     /^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/,
     ([, v]) => {
