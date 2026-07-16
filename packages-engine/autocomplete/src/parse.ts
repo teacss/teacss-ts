@@ -180,32 +180,6 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
       }
     }
 
-    // if (listAll && tempParts.length) {
-    //   for (const part of tempParts) {
-    //     if (part.type === 'static') {
-    //       combinations = combinations.map(i => i + part.value)
-    //     }
-    //     else if (part.type === 'group') {
-    //       combinations = part.values.flatMap(i => combinations.map(r => r + i))
-    //     }
-    //     else if (part.type === 'theme') {
-    //       const resolve = (sub: Record<string, unknown>): string[] => {
-    //         const res = []
-    //         for (const key in sub) {
-    //           const value = sub[key]
-    //           if (value === null || value === undefined) continue
-    //           if (typeof value === 'object')
-    //             res.push(...resolve(value as Record<string, unknown>).map(r => `${key}-${r}`))
-    //           else
-    //             res.push(key)
-    //         }
-    //         return res
-    //       }
-    //       combinations = combinations.flatMap(i => resolve(part.value).map(r => i + r))
-    //     }
-    //   }
-    // }
-
     return combinations.flatMap((i) => matched.map((m) => m + i)).filter((i) => i.length >= input.length);
   }
 }
