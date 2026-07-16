@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample as BaseLabeledSample, demoFrameClassName, demoSampleGridClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance, supportedValueGuidance } from "../_shared/generatedGuidance";
@@ -34,9 +35,9 @@ function supportForLabel(label: ReactNode) {
   if (separator < 1) return null;
   const property = className.slice(0, separator);
   const row = typographyTable[property]?.find((candidate) => candidate.class === className);
-  const declaration = row?.css.split(";").find((candidate) => candidate.startsWith(`${property}:`));
+  const declaration = row ? cssLearningDeclarations(row.css).find(({ property: candidate }) => candidate === property) : undefined;
   if (!declaration) return null;
-  return { property, value: declaration.slice(property.length + 1) };
+  return { property, value: declaration.value };
 }
 
 function LabeledSample({ label, children, className, style }: { label: ReactNode; children: ReactNode; className?: string; style?: CSSProperties }) {

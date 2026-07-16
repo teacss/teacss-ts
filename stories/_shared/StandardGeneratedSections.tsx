@@ -1,5 +1,6 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { cssLearningDeclarations } from "./cssValueLearning";
 import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import { groupCssBackedPaletteRows } from "./PaletteReference";
@@ -257,17 +258,7 @@ function groupedPrefixReferenceSections(property: string, rows: readonly Generat
 }
 
 function cssPropertyFromReferenceRow(row: GeneratedGuidanceRow) {
-  const declarations = row.css
-    ?.split(";")
-    .map((declaration) => declaration.trim())
-    .filter(Boolean);
-  const properties =
-    declarations
-      ?.map((declaration) => {
-        const colonIndex = declaration.indexOf(":");
-        return colonIndex === -1 ? "" : declaration.slice(0, colonIndex);
-      })
-      .filter(Boolean) ?? [];
+  const properties = row.css ? cssLearningDeclarations(row.css).map(({ property }) => property) : [];
   if (properties.length) return properties.join(" + ");
   return row.className.split(":", 1)[0];
 }

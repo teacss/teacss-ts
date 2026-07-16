@@ -3,10 +3,51 @@ export type CssLearningDeclaration = {
   value: string;
 };
 
+function findTopLevelDelimiter(css: string, start: number, delimiter: ":" | ";"): number {
+  const blockEndings: string[] = [];
+  let quote = "";
+
+  for (let index = start; index < css.length; index++) {
+    const char = css[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = "";
+      continue;
+    }
+
+    if (char === "\\") index++;
+    else if (char === "/" && css[index + 1] === "*") {
+      const commentEnd = css.indexOf("*/", index + 2);
+      if (commentEnd < 0) break;
+      index = commentEnd + 1;
+    } else if (char === '"' || char === "'") quote = char;
+    else if (char === "(") blockEndings.push(")");
+    else if (char === "[") blockEndings.push("]");
+    else if (char === "{") blockEndings.push("}");
+    else if (char === blockEndings[blockEndings.length - 1]) blockEndings.pop();
+    else if (char === delimiter && blockEndings.length === 0) return index;
+  }
+
+  return css.length;
+}
+
 function splitCssDeclarations(css: string): string[] {
   const declarations: string[] = [];
   let start = 0;
-  let depth = 0;
+
+  while (start <= css.length) {
+    const end = findTopLevelDelimiter(css, start, ";");
+    declarations.push(css.slice(start, end));
+    if (end === css.length) break;
+    start = end + 1;
+  }
+
+  return declarations;
+}
+
+function stripCssComments(css: string): string {
+  let result = "";
+  let start = 0;
   let quote = "";
 
   for (let index = 0; index < css.length; index++) {
@@ -17,28 +58,27 @@ function splitCssDeclarations(css: string): string[] {
       continue;
     }
 
-    if (char === '"' || char === "'") quote = char;
-    else if (char === "(" || char === "[") depth++;
-    else if (char === ")" || char === "]") depth = Math.max(0, depth - 1);
-    else if (char === ";" && depth === 0) {
-      declarations.push(css.slice(start, index));
+    if (char === "\\") index++;
+    else if (char === '"' || char === "'") quote = char;
+    else if (char === "/" && css[index + 1] === "*") {
+      result += css.slice(start, index);
+      const commentEnd = css.indexOf("*/", index + 2);
+      if (commentEnd < 0) return result;
+      index = commentEnd + 1;
       start = index + 1;
     }
   }
 
-  declarations.push(css.slice(start));
-  return declarations;
+  return result + css.slice(start);
 }
 
 export function cssLearningDeclarations(css: string): CssLearningDeclaration[] {
   return splitCssDeclarations(css)
-    .map((decl) => decl.trim())
-    .filter(Boolean)
     .map((decl) => {
-      const i = decl.indexOf(":");
-      if (i < 0) return null;
+      const i = findTopLevelDelimiter(decl, 0, ":");
+      if (i === decl.length) return null;
       return {
-        property: decl.slice(0, i).trim(),
+        property: stripCssComments(decl.slice(0, i)).trim(),
         value: decl.slice(i + 1).trim(),
       };
     })

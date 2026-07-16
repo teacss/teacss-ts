@@ -1,5 +1,6 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
+import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -191,7 +192,7 @@ type GapExampleSample = {
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
 
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
-  return row.css?.match(/^([^:;]+):/)?.[1];
+  return cssLearningDeclarations(row.css ?? "")[0]?.property;
 }
 
 const gutterReferenceRow = standardGeneratedReferenceRow;

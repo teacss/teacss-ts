@@ -1,5 +1,6 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
+import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -631,13 +632,7 @@ function borderColorInputRow(prefix: string, property: string, value: string, cs
 }
 
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
-  const properties =
-    row.css
-      ?.split(";")
-      .map((declaration) => declaration.trim())
-      .filter(Boolean)
-      .map((declaration) => declaration.match(/^([^:;]+):/)?.[1] ?? "")
-      .filter(Boolean) ?? [];
+  const properties = row.css ? cssLearningDeclarations(row.css).map(({ property }) => property) : [];
   return properties.length ? properties.join(" + ") : undefined;
 }
 

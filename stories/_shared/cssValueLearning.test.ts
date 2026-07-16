@@ -8,6 +8,29 @@ describe("cssLearningDeclarations", () => {
       { property: "color", value: "red" },
     ]);
   });
+
+  it("skips a leading comment before the first declaration property", () => {
+    expect(cssLearningDeclarations("/* lead */color:red;")).toEqual([{ property: "color", value: "red" }]);
+  });
+
+  it("skips a comment between declaration properties", () => {
+    expect(cssLearningDeclarations("color:red;/* gap: x */background:blue;")).toEqual([
+      { property: "color", value: "red" },
+      { property: "background", value: "blue" },
+    ]);
+  });
+
+  it("keeps comments inside declaration values intact", () => {
+    expect(cssLearningDeclarations("content:foo/*;*/bar;")).toEqual([{ property: "content", value: "foo/*;*/bar" }]);
+  });
+
+  it("ignores comments while locating the property delimiter", () => {
+    expect(cssLearningDeclarations("color/* annotation:x */:red;")).toEqual([{ property: "color", value: "red" }]);
+  });
+
+  it("keeps escaped colons in declaration properties", () => {
+    expect(cssLearningDeclarations(String.raw`--foo\:bar:red;`)).toEqual([{ property: String.raw`--foo\:bar`, value: "red" }]);
+  });
 });
 
 describe("explainCssDeclarations", () => {

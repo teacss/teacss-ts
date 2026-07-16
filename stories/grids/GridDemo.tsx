@@ -1,4 +1,5 @@
 import { Children, type CSSProperties, Fragment, isValidElement, type ReactNode } from "react";
+import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName } from "../_shared/DemoPrimitives";
@@ -317,9 +318,7 @@ function GridTokenReference({
   const groups: RuleReferenceGroup[] = [];
 
   function cssPropertyFromRow(row: GridReferenceRow) {
-    const declaration = row.css?.split(";", 1)[0] ?? "";
-    const colonIndex = declaration.indexOf(":");
-    return colonIndex === -1 ? row.className.split(":", 1)[0] : declaration.slice(0, colonIndex);
+    return cssLearningDeclarations(row.css ?? "")[0]?.property ?? row.className.split(":", 1)[0];
   }
 
   function sectionsForRows(sectionRows: readonly GridReferenceRow[]): RuleReferenceSubgroup[] {
