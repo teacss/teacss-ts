@@ -92,7 +92,7 @@ function exportTargets(exports, out = []) {
 }
 
 function loadWorkspacePackages() {
-  const packages = new Map();
+  const packages = [];
   for (const group of GROUPS) {
     if (!existsSync(group)) continue;
     for (const entry of readdirSync(group, { withFileTypes: true })) {
@@ -101,10 +101,24 @@ function loadWorkspacePackages() {
       const manifestPath = join(root, "package.json");
       if (!existsSync(manifestPath)) continue;
       const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-      packages.set(manifest.name, { manifest, root, distRoot: resolve(root, "dist") });
+      packages.push({ manifest, root, distRoot: resolve(root, "dist") });
     }
   }
   return packages;
+}
+
+function indexWorkspacePackages(packages, errors) {
+  const indexed = new Map();
+  for (const workspacePackage of packages) {
+    const name = workspacePackage.manifest.name;
+    const previous = indexed.get(name);
+    if (previous) {
+      errors.push(`duplicate workspace package name "${name}" in ${previous.root}/package.json and ${workspacePackage.root}/package.json`);
+      continue;
+    }
+    indexed.set(name, workspacePackage);
+  }
+  return indexed;
 }
 
 function runtimeExportValue(manifest, subpath) {
@@ -379,9 +393,10 @@ function checkStandardMergeSize({ manifest, root }, errors) {
   }
 }
 
-const workspacePackages = loadWorkspacePackages();
 const errors = [];
-for (const { manifest, root, distRoot: dist } of workspacePackages.values()) {
+const workspacePackageList = loadWorkspacePackages();
+const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
+for (const { manifest, root, distRoot: dist } of workspacePackageList) {
   if (manifest.private || !existsSync(dist)) continue; // not a built node package (e.g. client-only)
 
   checkPackedLicense({ manifest, root }, errors);
