@@ -82,6 +82,47 @@ test("shortcut details keep rule order stable across async completion", async ()
   expect(rules?.map((rule) => rule[2]?.__index)).toEqual([0, 1]);
 });
 
+test("top-level shortcut misses do not rematch an already normalized token", async () => {
+  let variantCalls = 0;
+  const generator = await createGenerator({
+    rules: [["plain", { color: "red" }]],
+    shortcuts: { alias: "plain" },
+    variants: [
+      {
+        match() {
+          variantCalls++;
+          return undefined;
+        },
+      },
+    ],
+  });
+
+  const parsed = await generator.parseToken("plain");
+
+  expect(parsed?.map((item) => item[2])).toEqual(["color:red;"]);
+  expect(variantCalls).toEqual(1);
+});
+
+test("recursive shortcuts still match variants inside an expansion", async () => {
+  const generator = await createGenerator({
+    rules: [["plain", { color: "red" }]],
+    shortcuts: { inner: "plain", outer: "hover:inner" },
+    variants: [
+      (matcher) =>
+        matcher.startsWith("hover:")
+          ? {
+              matcher: matcher.slice("hover:".length),
+              selector: (selector) => `${selector}:hover`,
+            }
+          : undefined,
+    ],
+  });
+
+  const result = await generator.generate("outer", { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".outer:hover{color:red;}");
+});
+
 test("generation keeps input order across async token completion", async () => {
   let generatedBodies: string[] = [];
   let resumeSlow!: () => void;

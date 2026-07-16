@@ -450,7 +450,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       if (config.details) context.variants = [...matched[3]];
 
-      const expandedShortcut = await this.expandShortcut(context.currentSelector, context);
+      const expandedShortcut = await this.expandMatchedShortcut(context);
       const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
 
       return utils;
@@ -895,8 +895,23 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this.expandConfiguredExpansions(input, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
+  private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
+    return this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
+  }
+
   async expandConfiguredExpansions(
     input: string,
+    context: RuleContext<Theme>,
+    depth: number,
+    entries: ExpansionEntry<Theme>[],
+    label: "shortcut",
+    fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined>,
+  ): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
+    return this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback);
+  }
+
+  private async expandConfiguredExpansionsForInput(
+    input: string | VariantMatchedResult<Theme>,
     context: RuleContext<Theme>,
     depth: number,
     entries: ExpansionEntry<Theme>[],
@@ -906,6 +921,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (depth === 0 || !entries.length) return;
 
     const config = this.getContextConfig(context);
+    const normalizedInput = isString(input) ? input : input[1];
     const recordExpansion = config.details
       ? (entry: ExpansionEntry<Theme>) => {
           context.shortcuts = context.shortcuts ?? [];
@@ -919,12 +935,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let inlineResult: ExpansionInlineValue[] | undefined;
 
     for (const entry of entries) {
-      let unprefixed = input;
+      let unprefixed = normalizedInput;
       if (entry[2]?.prefix) {
         const prefixes = toArray(entry[2].prefix);
-        const prefix = prefixes.find((i) => input.startsWith(i));
+        const prefix = prefixes.find((i) => normalizedInput.startsWith(i));
         if (prefix == null) continue;
-        unprefixed = input.slice(prefix.length);
+        unprefixed = normalizedInput.slice(prefix.length);
       }
       if (isString(entry[0])) {
         if (entry[0] === unprefixed) {
@@ -955,8 +971,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         .map((i) => ({ handles: [], value: i }));
     }
 
-    if (!result) {
-      const matched = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
+    if (!result && isString(input)) {
+      const matched = await this.matchVariantsForConfig(input, undefined, config);
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
