@@ -181,6 +181,7 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
   return {
     name: `pseudo:${tag}`,
     match(input, ctx) {
+      if (!input.startsWith(tag)) return;
       const separatorSource = joinSeparators(ctx.generator.config.separators);
       const colonSeparatorSource = joinSeparators(ctx.generator.config.separators, true);
       const nextSeparatorKey = `${separatorSource}\0${colonSeparatorSource}`;
@@ -191,8 +192,6 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
         pseudoColonRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesColonStr}))(?:(/[\\w-]+))?(?:${colonSeparatorSource})`);
         pseudoVarRE = new RegExp(`^${tag}-(?:(${PseudoClassFunctionsStr})-)?\\[(.+)\\](?:(/[\\w-]+))?(?:${colonSeparatorSource})`);
       }
-
-      if (!input.startsWith(tag)) return;
 
       const result = matchBracket(input) || matchPseudo(input) || matchPseudoVar(input);
       if (!result) return;

@@ -106,6 +106,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
     name,
     match(matcher, context) {
       // Fast path: no depth-0 `@` → not our concern.
+      if (!matcher.includes("@")) return;
       const parsed = parseClassToken(matcher);
       if (parsed.conditions.length === 0) return;
 

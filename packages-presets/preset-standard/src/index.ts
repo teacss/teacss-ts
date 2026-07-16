@@ -15,6 +15,7 @@ export { default as transformerCompileClass } from "./transformers/compile-class
 export type { CustomRule, CustomShortcut, Theme } from "./types";
 
 function blocksCommaCssVarFallback(raw: string) {
+  if (!raw.includes(":$")) return false;
   let bracketDepth = 0;
 
   for (let i = 0; i < raw.length; i++) {

@@ -641,35 +641,36 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // Order by `order` only when there's more than one — a 0/1-length list is
     // already sorted, so skip the slice + sort allocations (the common case).
     const ordered = variantHandlers.length > 1 ? variantHandlers.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) : variantHandlers;
-    const handler = ordered.reduceRight(
-      (previous, v) => (input: VariantHandlerContext) => {
-        const entries = v.body?.(input.entries) || input.entries;
-        const parents: [string | undefined, number | undefined] = Array.isArray(v.parent) ? v.parent : [v.parent, undefined];
-
-        const selector = v.selector?.(input.selector, entries);
-
-        return (v.handle ?? defaultVariantHandler)(
-          {
-            ...input,
-            entries,
-            selector: selector || input.selector,
-            parent: parents[0] || input.parent,
-            parentOrder: parents[1] ?? input.parentOrder,
-            layer: v.layer || input.layer,
-            sort: v.sort ?? input.sort,
-          },
-          previous,
-        );
-      },
-      (input: VariantHandlerContext) => input,
-    );
-
-    const variantContextResult = handler({
+    const initialVariantContext: VariantHandlerContext = {
       prefix: "",
       selector,
       pseudo: "",
       entries: parsed[2],
-    });
+    };
+    const variantContextResult = ordered.length
+      ? ordered.reduceRight(
+          (previous, v) => (input: VariantHandlerContext) => {
+            const entries = v.body?.(input.entries) || input.entries;
+            const parents: [string | undefined, number | undefined] = Array.isArray(v.parent) ? v.parent : [v.parent, undefined];
+
+            const selector = v.selector?.(input.selector, entries);
+
+            return (v.handle ?? defaultVariantHandler)(
+              {
+                ...input,
+                entries,
+                selector: selector || input.selector,
+                parent: parents[0] || input.parent,
+                parentOrder: parents[1] ?? input.parentOrder,
+                layer: v.layer || input.layer,
+                sort: v.sort ?? input.sort,
+              },
+              previous,
+            );
+          },
+          (input: VariantHandlerContext) => input,
+        )(initialVariantContext)
+      : initialVariantContext;
 
     const { parent, parentOrder } = variantContextResult;
     const config = this.getContextConfig(context);
@@ -683,6 +684,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       sort: variantContextResult.sort,
       noMerge: variantContextResult.noMerge,
     };
+
+    if (!config.postprocess.length) return [obj];
 
     return config.postprocess.reduce<UtilObject[]>(
       (utilities, p) => {
@@ -1092,7 +1095,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   isBlocked(raw: string): boolean {
-    return !raw || this.config.blocklist.map((e) => (Array.isArray(e) ? e[0] : e)).some((e) => this.matchesBlocklist(e, raw));
+    if (!raw) return true;
+    const { blocklist } = this.config;
+    for (let index = 0; index < blocklist.length; index++) {
+      if (!(index in blocklist)) continue;
+      const entry = blocklist[index];
+      if (this.matchesBlocklist(Array.isArray(entry) ? entry[0] : entry, raw)) return true;
+    }
+    return false;
   }
 
   getBlocked(raw: string): [BlocklistValue, BlocklistMeta | undefined] | undefined {

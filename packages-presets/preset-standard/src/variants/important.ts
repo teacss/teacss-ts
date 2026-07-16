@@ -25,6 +25,7 @@ export const importantVariant: VariantObject<Theme> = {
   // the declaration is stripped of its conditions.
   order: -10,
   match(matcher: string) {
+    if (!matcher.includes("!")) return undefined;
     const parsed = parseClassToken(matcher);
     if (!parsed.important) return undefined;
 
