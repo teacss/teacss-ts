@@ -32,6 +32,15 @@ interface ModuleLike {
   filename: string;
 }
 
+interface PresetSyntaxFacts {
+  dependencies: Set<string>;
+  hasDynamicImport: boolean;
+  hasNestedRequire: boolean;
+  hasNonLiteralRequire: boolean;
+  hasTopLevelAwait: boolean;
+  hasTopLevelRequire: boolean;
+}
+
 /** Resolve a `@preset` specifier to an absolute entry file, relative to `base`. */
 function resolveSpecifier(spec: string, base: string): string {
   if (spec.startsWith(".") || isAbsolute(spec)) return resolve(base, spec);
@@ -144,38 +153,52 @@ async function startInsideBoundary<T>(key: string, start: () => T): Promise<{ ev
   }
 }
 
-function transformPresetModule(options: Parameters<typeof transformer.transform>[0], entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
-  const dependencies = new Set<string>();
-  let hasDynamicImport = false;
-  let hasNestedRequire = false;
-  let hasNonLiteralRequire = false;
-  let hasTopLevelAwait = false;
-  let hasTopLevelRequire = false;
-  const filename = options.filename ? normalizeFile(options.filename) : entry;
-  const policyPlugin = () => ({
+function createPresetPolicyPlugin(facts: PresetSyntaxFacts) {
+  return () => ({
     visitor: {
       AwaitExpression(path: BabelPath) {
-        if (!path.getFunctionParent()) hasTopLevelAwait = true;
+        if (!path.getFunctionParent()) facts.hasTopLevelAwait = true;
       },
       CallExpression(path: BabelPath) {
-        if (path.node.callee?.type === "Identifier" && path.node.callee.name === "jitiImport") hasDynamicImport = true;
+        if (path.node.callee?.type === "Identifier" && path.node.callee.name === "jitiImport") facts.hasDynamicImport = true;
         const argument = path.node.arguments?.[0];
         if (path.node.callee?.type !== "Identifier" || path.node.callee.name !== "require") return;
         const isLiteral = argument?.type === "StringLiteral" && typeof argument.value === "string";
-        if (isLiteral) dependencies.add(argument.value as string);
+        if (isLiteral) facts.dependencies.add(argument.value as string);
         // Babel's generated require() calls for static ESM declarations have no
         // source offset. Only enforce the CommonJS policy on calls authored by
         // the preset itself.
         if (typeof path.node.start !== "number") return;
-        if (!isLiteral) hasNonLiteralRequire = true;
-        else if (path.getFunctionParent()) hasNestedRequire = true;
-        else hasTopLevelRequire = true;
+        if (!isLiteral) facts.hasNonLiteralRequire = true;
+        else if (path.getFunctionParent()) facts.hasNestedRequire = true;
+        else facts.hasTopLevelRequire = true;
       },
       ForOfStatement(path: BabelPath) {
-        if (path.node.await && !path.getFunctionParent()) hasTopLevelAwait = true;
+        if (path.node.await && !path.getFunctionParent()) facts.hasTopLevelAwait = true;
       },
     },
   });
+}
+
+function validatePresetPolicy(facts: PresetSyntaxFacts, filename: string, entry: string) {
+  if (facts.hasDynamicImport) throw new Error(`Dynamic imports are not supported in local preset modules: "${filename}". Use static imports so TeaCSS can track and reload the complete graph.`);
+  if (facts.hasNonLiteralRequire) throw new Error(`CommonJS require() specifiers must be string literals in local preset modules: "${filename}".`);
+  if (facts.hasNestedRequire) throw new Error(`CommonJS require() is only supported at module top level in local preset modules: "${filename}".`);
+  if (facts.hasTopLevelRequire && facts.hasTopLevelAwait) throw new Error(`CommonJS require() cannot be combined with top-level await in a local preset module: "${filename}". Use a static import instead.`);
+  if (filename !== entry && facts.hasTopLevelAwait) throw new Error(`Top-level await is only supported in the local preset entry module: "${filename}".`);
+}
+
+function transformPresetModule(options: Parameters<typeof transformer.transform>[0], entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
+  const facts: PresetSyntaxFacts = {
+    dependencies: new Set(),
+    hasDynamicImport: false,
+    hasNestedRequire: false,
+    hasNonLiteralRequire: false,
+    hasTopLevelAwait: false,
+    hasTopLevelRequire: false,
+  };
+  const filename = options.filename ? normalizeFile(options.filename) : entry;
+  const policyPlugin = createPresetPolicyPlugin(facts);
   const prepareStackTrace = Error.prepareStackTrace;
   const stackTraceLimit = Error.stackTraceLimit;
 
@@ -188,14 +211,8 @@ function transformPresetModule(options: Parameters<typeof transformer.transform>
         plugins: [...(Array.isArray(options.babel?.plugins) ? options.babel.plugins : []), policyPlugin],
       },
     });
-    if (isInsideBoundary(filename, boundary, packageRoots)) {
-      if (hasDynamicImport) throw new Error(`Dynamic imports are not supported in local preset modules: "${filename}". Use static imports so TeaCSS can track and reload the complete graph.`);
-      if (hasNonLiteralRequire) throw new Error(`CommonJS require() specifiers must be string literals in local preset modules: "${filename}".`);
-      if (hasNestedRequire) throw new Error(`CommonJS require() is only supported at module top level in local preset modules: "${filename}".`);
-      if (hasTopLevelRequire && hasTopLevelAwait) throw new Error(`CommonJS require() cannot be combined with top-level await in a local preset module: "${filename}". Use a static import instead.`);
-      if (filename !== entry && hasTopLevelAwait) throw new Error(`Top-level await is only supported in the local preset entry module: "${filename}".`);
-    }
-    return { code, dependencies: Array.from(dependencies) };
+    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
+    return { code, dependencies: Array.from(facts.dependencies) };
   } finally {
     // Jiti's bundled Babel transformer temporarily installs this global hook.
     // Always restore the caller's hook, including transform failures.
