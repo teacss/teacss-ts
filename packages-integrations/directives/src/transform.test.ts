@@ -337,3 +337,12 @@ it("resolves theme() inside nested CSS without requiring an unrelated @apply", a
   expect(out).toContain("color:#abcdef");
   expect(out).not.toContain("theme(");
 });
+
+it("keeps a missing theme() value when throwOnMissing is disabled", async () => {
+  const generator = await createGenerator<object>({ theme: { colors: {} } });
+  const code = new MagicString(".x{color:theme('colors.missing')}");
+
+  await transformDirectives(code, generator, { throwOnMissing: false }, "test.css");
+
+  expect(code.toString()).toEqual(".x{color:theme('colors.missing')}");
+});

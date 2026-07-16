@@ -698,3 +698,49 @@ describe("@screen conformance: @teacss/directives vs @teacss/postcss", () => {
     await expect(viaPostcss(input)).rejects.toThrow("breakpoint nope not found");
   });
 });
+
+describe("CSS function conformance: @teacss/directives vs @teacss/postcss", () => {
+  type GeneratorConfig = NonNullable<Parameters<typeof createGenerator>[0]>;
+
+  async function viaDirectives(css: string, config: GeneratorConfig): Promise<string> {
+    const generator = await createGenerator(config);
+    const code = new MagicString(css);
+    await transformDirectives(code, generator, {}, "input.css");
+    return code.toString();
+  }
+
+  const viaPostcss = (css: string, config: GeneratorConfig) =>
+    postcss([pluginTeacss({ configOrPath: { ...config, content: { filesystem: [] } } as any })])
+      .process(css, { from: "input.css" })
+      .then((result) => result.css);
+
+  it("agrees on theme values and fallbacks", async () => {
+    const input = '.x{color:theme("colors.missing",var(--fallback,red));border-color:theme("colors.brand")}';
+    const config = { theme: { colors: { brand: "#abcdef" } } } satisfies GeneratorConfig;
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+
+    expect(directives).toEqual(".x{color:var(--fallback,red);border-color:#abcdef}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on icon resolution and theme-based colors", async () => {
+    const input = '.x{background-image:icon("test-tea","theme(colors.brand)")}';
+    const config = {
+      presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })],
+      theme: { colors: { brand: "#abcdef" } },
+    } satisfies GeneratorConfig;
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+
+    expect(postcssResult).toEqual(directives);
+    expect(directives).toContain("data:image/svg+xml");
+    expect(directives).toContain("%23abcdef");
+  });
+
+  it("preserves matching validation errors", async () => {
+    const input = ".x{color:theme()}";
+    const config = { theme: { colors: { brand: "#abcdef" } } } satisfies GeneratorConfig;
+
+    await expect(viaDirectives(input, config)).rejects.toThrow("theme() expect exact one argument");
+    await expect(viaPostcss(input, config)).rejects.toThrow("theme() expect exact one argument");
+  });
+});
