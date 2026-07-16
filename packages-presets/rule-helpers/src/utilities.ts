@@ -1,11 +1,19 @@
 import { escapeRegExp, isString } from "@teacss/core";
 
 interface SeparatorSourceCacheEntry {
-  signature: string;
+  separators: string[];
   sources: [withDash?: string, withoutDash?: string];
 }
 
 const separatorSourceCache = new WeakMap<string[], SeparatorSourceCacheEntry>();
+
+function hasSameSeparators(cached: string[], separators: string[]) {
+  if (cached.length !== separators.length) return false;
+  for (let index = 0; index < separators.length; index++) {
+    if (cached[index] !== separators[index]) return false;
+  }
+  return true;
+}
 
 /**
  * Build the regex alternation fragment for a config's token separators, e.g.
@@ -13,10 +21,9 @@ const separatorSourceCache = new WeakMap<string[], SeparatorSourceCacheEntry>();
  * as a separator. Pure (no generator context) so it can be unit-tested directly.
  */
 export function joinSeparators(separators: string[], excludeDash = false): string {
-  const signature = separators.join("\0");
   let cached = separatorSourceCache.get(separators);
-  if (!cached || cached.signature !== signature) {
-    cached = { signature, sources: [] };
+  if (!cached || !hasSameSeparators(cached.separators, separators)) {
+    cached = { separators: Array.from(separators), sources: [] };
     separatorSourceCache.set(separators, cached);
   }
 

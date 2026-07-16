@@ -41,6 +41,15 @@ describe("joinSeparators", () => {
     separators.push("cache-mutable::");
     expect(joinSeparators(separators)).toEqual("cache-mutable::|cache-mutable:");
   });
+
+  it("distinguishes separator arrays whose joined signatures collide", () => {
+    const separators = ["a", "\0b"];
+
+    expect(joinSeparators(separators)).toEqual("\0b|a");
+    separators[0] = "a\0";
+    separators[1] = "b";
+    expect(joinSeparators(separators)).toEqual("a\0|b");
+  });
 });
 
 describe("getBracket", () => {
