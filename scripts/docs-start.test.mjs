@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { isTeaCssStorybookIndex, probeDocsServer } from "./start-docs.mjs";
 
@@ -68,5 +69,14 @@ describe("docs:start script", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
     expect(manifest.devDependencies.tinyglobby).toBe("catalog:");
+  });
+
+  it("keeps story navigation independent from the development HMR socket", () => {
+    const lazyCompilation = execFileSync(process.execPath, ["-e", 'import config from "./.storybook/main.ts"; console.log(typeof config.framework === "object" ? config.framework.options?.builder?.lazyCompilation : undefined);'], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+    });
+
+    expect(lazyCompilation).toEqual("false\n");
   });
 });

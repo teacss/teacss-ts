@@ -96,7 +96,13 @@ const config: StorybookConfig = {
 
   framework: {
     name: "storybook-react-rsbuild",
-    options: {},
+    options: {
+      builder: {
+        // Bun does not keep the Rsbuild HMR socket alive, so cold lazy chunks
+        // leave the manager waiting forever after a story navigation.
+        lazyCompilation: false,
+      },
+    },
   },
 
   managerHead: (head) => `${head}${legacyStoryRedirectScript}`,
