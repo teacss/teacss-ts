@@ -3,9 +3,35 @@ export type CssLearningDeclaration = {
   value: string;
 };
 
+function splitCssDeclarations(css: string): string[] {
+  const declarations: string[] = [];
+  let start = 0;
+  let depth = 0;
+  let quote = "";
+
+  for (let index = 0; index < css.length; index++) {
+    const char = css[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = "";
+      continue;
+    }
+
+    if (char === '"' || char === "'") quote = char;
+    else if (char === "(" || char === "[") depth++;
+    else if (char === ")" || char === "]") depth = Math.max(0, depth - 1);
+    else if (char === ";" && depth === 0) {
+      declarations.push(css.slice(start, index));
+      start = index + 1;
+    }
+  }
+
+  declarations.push(css.slice(start));
+  return declarations;
+}
+
 export function cssLearningDeclarations(css: string): CssLearningDeclaration[] {
-  return css
-    .split(";")
+  return splitCssDeclarations(css)
     .map((decl) => decl.trim())
     .filter(Boolean)
     .map((decl) => {
@@ -398,12 +424,9 @@ function compositeExplanationFor({ property, value }: CssLearningDeclaration) {
   return null;
 }
 
-function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
-  if (decl.value.endsWith("}")) {
-    const normalized = semanticExplanationFor({ ...decl, value: decl.value.replace(/\}+$/, "") });
-    if (normalized) return normalized;
-  }
+type SemanticExplainer = (decl: CssLearningDeclaration) => string | null;
 
+function foundationalExplanationFor(decl: CssLearningDeclaration): string | null {
   const exact = exactExplanationFor(decl);
   if (exact) return exact;
 
@@ -460,6 +483,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
     return `Uses ${decl.value} opacity for ${humanizeProperty(decl.property)}.`;
   }
 
+  return null;
+}
+
+function interfaceAndTypeExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "cursor") return `Shows the ${decl.value} cursor to communicate pointer interaction.`;
   if (decl.property === "appearance") return `Uses the ${decl.value} native appearance mode for form/control rendering.`;
   if (decl.property === "border-style" || /^border-.+-style$/.test(decl.property) || decl.property === "outline-style") {
@@ -488,6 +515,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "list-style-position") return `Places list item markers with the ${decl.value} position.`;
   if (decl.property === "list-style-image") return `Uses ${decl.value} as the list item marker image.`;
   if (decl.property === "marker-side") return `Positions outside list markers using the ${decl.value} direction source.`;
+
+  return null;
+}
+
+function publishingAndLayoutExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "string-set") {
     if (decl.value === "none") return "Clears named string capture for paged media.";
     return `Captures generated text into a named string using ${decl.value}.`;
@@ -559,6 +591,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "column-rule-style" || decl.property === "row-rule-style") return `Draws ${humanizeProperty(decl.property)} decorations with the ${decl.value} style.`;
   if (decl.property === "column-rule-visibility-items" || decl.property === "row-rule-visibility-items") return `Controls ${humanizeProperty(decl.property)} item visibility with ${decl.value}.`;
   if (decl.property === "column-rule-width" || decl.property === "row-rule-width") return `Draws ${humanizeProperty(decl.property)} decorations with ${decl.value} width.`;
+
+  return null;
+}
+
+function interactionAndSpeechExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;
@@ -579,6 +616,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "speak") return `Controls whether the element is rendered aurally with ${decl.value}.`;
   if (decl.property === "speak-as") return `Controls speech pronunciation mode with ${decl.value}.`;
   if (decl.property.startsWith("voice-")) return `Controls ${humanizeProperty(decl.property)} for speech synthesis with ${decl.value}.`;
+
+  return null;
+}
+
+function alignmentAndContainmentExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "object-position") return `Positions replaced content at ${decl.value} inside its box.`;
   if (decl.property === "mask-repeat") return `Repeats the mask image using ${decl.value}.`;
   if (alignmentProperties.has(decl.property)) return `Uses ${decl.value} for ${humanizeProperty(decl.property)} alignment.`;
@@ -589,6 +631,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property.startsWith("contain-intrinsic-")) return `Provides ${decl.value} as the fallback intrinsic ${humanizeProperty(decl.property.replace("contain-intrinsic-", ""))}.`;
   if (decl.property === "content-visibility") return `Controls whether the browser renders off-screen content with ${decl.value}.`;
   if (decl.property === "container-type") return `Creates a query container with the ${decl.value} containment type.`;
+
+  return null;
+}
+
+function typographyExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "vertical-align") return `Aligns an inline or table-cell box to the ${decl.value} vertical position.`;
   if (decl.property === "dominant-baseline") return `Uses ${decl.value} as the dominant baseline for inline or SVG text alignment.`;
   if (decl.property === "baseline-source") return `Uses the ${decl.value} baseline set as the source for baseline alignment.`;
@@ -676,6 +723,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "image-resolution") return `Sets raster image density handling with ${decl.value}.`;
   if (decl.property === "font-feature-settings") return `Controls low-level OpenType features with ${decl.value}.`;
   if (decl.property === "font-variation-settings") return `Controls variable font axes with ${decl.value}.`;
+
+  return null;
+}
+
+function wrappingAndGridExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "zoom") return `Scales the element visually to ${decl.value}.`;
   if (decl.property === "shape-outside") return `Shapes inline content wrapping around the float with ${decl.value}.`;
   if (decl.property === "shape-inside") return `Shapes content inside the block with ${decl.value}.`;
@@ -689,6 +741,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "grid-auto-flow") return `Auto-places grid items using ${decl.value} flow.`;
   if (decl.property === "grid-auto-columns" || decl.property === "grid-auto-rows") return `Sizes implicit grid tracks with ${decl.value}.`;
   if (decl.property === "grid-template-areas") return `Defines named grid areas with ${decl.value}.`;
+
+  return null;
+}
+
+function motionAndEffectsExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "transition-property") return `Limits transitions to ${decl.value}.`;
   if (decl.property === "transition-behavior") return `Controls whether transitions can animate discrete properties with ${decl.value}.`;
   if (decl.property === "transition-timing-function" || decl.property === "animation-timing-function") return `Uses ${decl.value} easing for the timing curve.`;
@@ -719,6 +776,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "backface-visibility") return `Controls whether a transformed back face is visible with ${decl.value}.`;
   if (decl.property === "clip-path") return `Clips the element to ${decl.value}.`;
   if (decl.property === "caret-shape") return `Draws the text caret with the ${decl.value} shape.`;
+
+  return null;
+}
+
+function scrollingAndSvgExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "scroll-snap-align") return `Aligns the snap area with ${decl.value}.`;
   if (decl.property === "scroll-behavior") return `Controls scrolling animation behavior with ${decl.value}.`;
   if (decl.property.startsWith("overscroll-behavior")) return `Controls scroll chaining at the edge with ${decl.value}.`;
@@ -759,6 +821,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "view-transition-class") return `Assigns view-transition classes with ${decl.value}.`;
   if (decl.property === "view-transition-group") return `Controls view-transition grouping with ${decl.value}.`;
   if (decl.property === "view-transition-scope") return `Scopes view-transition participation with ${decl.value}.`;
+
+  return null;
+}
+
+function flexAndPositioningExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "aspect-ratio") return `Reserves a preferred aspect ratio of ${decl.value}.`;
   if (decl.property === "flex") return `Sets the flex grow, shrink, and basis shorthand to ${decl.value}.`;
   if (decl.property === "flex-basis") return `Sets the flex item's starting main size to ${decl.value}.`;
@@ -784,6 +851,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property.startsWith("interest-delay")) return `Controls interest-trigger delay timing with ${decl.value}.`;
   if (/^nav-(?:up|right|down|left)$/.test(decl.property)) return `Targets ${decl.value} for ${humanizeProperty(decl.property)} spatial navigation.`;
 
+  return null;
+}
+
+function geometryAndFallbackExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "border-shape") {
     if (decl.value === "none") return "Uses the normal rectangular border path.";
     if (decl.value.includes(",")) return "Draws the border between two explicit basic-shape paths.";
@@ -841,6 +912,34 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
 
   const customProperty = decl.value.match(/^var\((--[^),]+)(?:,[^)]+)?\)$/);
   if (customProperty) return `Uses the ${customProperty[1]} custom property as the ${humanizeProperty(decl.property)} value.`;
+
+  return null;
+}
+
+const semanticExplainers: readonly SemanticExplainer[] = [
+  foundationalExplanationFor,
+  interfaceAndTypeExplanationFor,
+  publishingAndLayoutExplanationFor,
+  interactionAndSpeechExplanationFor,
+  alignmentAndContainmentExplanationFor,
+  typographyExplanationFor,
+  wrappingAndGridExplanationFor,
+  motionAndEffectsExplanationFor,
+  scrollingAndSvgExplanationFor,
+  flexAndPositioningExplanationFor,
+  geometryAndFallbackExplanationFor,
+];
+
+function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
+  if (decl.value.endsWith("}")) {
+    const normalized = semanticExplanationFor({ ...decl, value: decl.value.replace(/\}+$/, "") });
+    if (normalized) return normalized;
+  }
+
+  for (const explain of semanticExplainers) {
+    const explanation = explain(decl);
+    if (explanation) return explanation;
+  }
 
   return null;
 }
