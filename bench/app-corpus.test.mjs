@@ -17,8 +17,9 @@ describe("application benchmark corpus", () => {
     expect(corpus.manifest.sha256.length).toEqual(64);
   });
 
-  it("defines realistic, file-scale, and 50k unique stress scenarios", () => {
-    expect(APP_BENCHMARK_SCENARIOS.real).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 });
+  it("separates native-literal, semantic-direct, file-scale, and unique stress scenarios", () => {
+    expect(APP_BENCHMARK_SCENARIOS["native-literal"]).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 });
+    expect(APP_BENCHMARK_SCENARIOS["semantic-direct"]).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 });
     expect(APP_BENCHMARK_SCENARIOS["unique-50k"]).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 50_000 });
     expect(APP_BENCHMARK_SCENARIOS["files-1000"]).toEqual({ fileCount: 1_000, occurrenceCount: 50_000, uniqueCount: 1_000 });
   });

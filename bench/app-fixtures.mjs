@@ -34,6 +34,70 @@ function chunk(values, size) {
   return chunks;
 }
 
+function expectedClassCounts(corpus, side) {
+  const counts = new Map();
+  for (const file of corpus.files) {
+    for (const pair of file) {
+      const token = tokenFor(side, pair);
+      counts.set(token, (counts.get(token) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+export function expectedRenderedTargetClasses(corpus, side) {
+  assertSide(side);
+  const targets = [];
+  for (const [fileIndex, file] of corpus.files.entries()) {
+    for (const [articleIndex, group] of chunk(file, TOKENS_PER_ELEMENT).entries()) {
+      targets.push([`${fileIndex}-${articleIndex}`, group.map((pair) => tokenFor(side, pair)).join(" ")]);
+    }
+  }
+  return targets;
+}
+
+function assertTargetClassSequence(actual, expected, label) {
+  if (!Array.isArray(actual) || actual.length !== expected.length) {
+    throw new Error(`${label} target class sequence length mismatch: expected ${expected.length}, received ${Array.isArray(actual) ? actual.length : "invalid"}`);
+  }
+  for (const [index, expectedTarget] of expected.entries()) {
+    const actualTarget = actual[index];
+    if (!Array.isArray(actualTarget) || actualTarget[0] !== expectedTarget[0] || actualTarget[1] !== expectedTarget[1]) {
+      throw new Error(`${label} target class sequence mismatch at index ${index}: expected ${JSON.stringify(expectedTarget)}, received ${JSON.stringify(actualTarget)}`);
+    }
+  }
+}
+
+export function assertRenderedCorpusShape({ corpus, label = "rendered corpus", shape, side }) {
+  assertSide(side);
+  const expectedTargets = expectedRenderedTargetClasses(corpus, side);
+  const expectedTargetCount = expectedTargets.length;
+  const expectedCounts = expectedClassCounts(corpus, side);
+  const actualCounts = new Map(shape.classCounts);
+  const missing = [...expectedCounts].filter(([token, count]) => actualCounts.get(token) !== count);
+  const extra = [...actualCounts].filter(([token]) => !expectedCounts.has(token));
+
+  if (shape.signature !== corpus.manifest.sha256) throw new Error(`${label} signature mismatch: expected ${corpus.manifest.sha256}, received ${shape.signature}`);
+  if (shape.moduleCount !== corpus.manifest.fileCount) throw new Error(`${label} module count mismatch: expected ${corpus.manifest.fileCount}, received ${shape.moduleCount}`);
+  if (shape.classTargetCount !== expectedTargetCount) throw new Error(`${label} target count mismatch: expected ${expectedTargetCount}, received ${shape.classTargetCount}`);
+  if (shape.occurrenceCount !== corpus.manifest.occurrenceCount) throw new Error(`${label} occurrence count mismatch: expected ${corpus.manifest.occurrenceCount}, received ${shape.occurrenceCount}`);
+  if (missing.length > 0 || extra.length > 0 || actualCounts.size !== corpus.manifest.uniqueCount) {
+    throw new Error(`${label} unique classes mismatch: expected ${corpus.manifest.uniqueCount}, received ${actualCounts.size}; incorrect or missing ${missing.length}, extra ${extra.length}`);
+  }
+  if (Array.isArray(shape.targetClasses)) {
+    assertTargetClassSequence(shape.targetClasses, expectedTargets, label);
+  } else if (shape.targetClassSequenceValid !== true) {
+    throw new Error(`${label} target class sequence mismatch${shape.targetClassSequenceDetail ? `: ${shape.targetClassSequenceDetail}` : ""}`);
+  }
+
+  return {
+    classTargetCount: shape.classTargetCount,
+    fileCount: shape.moduleCount,
+    occurrenceCount: shape.occurrenceCount,
+    uniqueCount: actualCounts.size,
+  };
+}
+
 export function renderComponentModule(side, index, pairs) {
   assertSide(side);
   const name = componentName(index);
@@ -68,6 +132,7 @@ function renderApp(corpus) {
 export function App() {
   return (
     <main data-benchmark-signature="${corpus.manifest.sha256}">
+      <h1 data-browser-benchmark-lcp>CSS engine runtime benchmark</h1>
 ${components}
     </main>
   );

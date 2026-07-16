@@ -26,6 +26,9 @@ describe("built output metrics", () => {
     expect(metrics.byType.css.rawBytes).toEqual(75);
     expect(metrics.total.gzipBytes > 0).toEqual(true);
     expect(metrics.total.brotliBytes > 0).toEqual(true);
+    expect(metrics.sha256.length).toEqual(64);
+    expect(metrics.files.every((file) => file.sha256.length === 64)).toEqual(true);
+    expect(metrics.css.sha256.length).toEqual(64);
     expect(metrics.css.ruleCount).toEqual(2);
     expect(metrics.css.declarationCount).toEqual(2);
     expect(metrics.css.classSelectors).toEqual(["p-[1px]", "p:[1px]", "x"]);
@@ -34,5 +37,9 @@ describe("built output metrics", () => {
     expect(compact.css.classSelectors).toEqual(undefined);
     expect(compact.css.classSelectorCount).toEqual(3);
     expect(compact.css.classSelectorSha256.length).toEqual(64);
+    expect(compact.sha256).toEqual(metrics.sha256);
+
+    const withSources = await collectOutputMetrics(temporaryRoot, { includeCssSources: true });
+    expect(withSources.css.sources).toEqual([String.raw`.p\:\[1px\],.p-\[1px\]{padding:1px}@media(min-width:1px){.x{display:block}}`]);
   });
 });

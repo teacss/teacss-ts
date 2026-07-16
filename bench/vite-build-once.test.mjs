@@ -6,11 +6,11 @@ describe("single-process Vite build measurement", () => {
     const calls = [];
     const output = { css: { classSelectors: ["p:[1px]"] }, total: { rawBytes: 12 } };
     const result = await runBuildOnce(
-      { mode: "normalized", outDir: "/tmp/out", root: "/tmp/root", side: "teacss" },
+      { includeCssSources: true, mode: "normalized", outDir: "/tmp/out", root: "/tmp/root", side: "teacss" },
       {
         buildApplication: async (options) => calls.push(["build", options.side]),
         collectMetrics: async (outDir, options) => {
-          calls.push(["metrics", outDir, options.includeClassSelectors]);
+          calls.push(["metrics", outDir, options.includeClassSelectors, options.includeCssSources]);
           return output;
         },
       },
@@ -18,7 +18,7 @@ describe("single-process Vite build measurement", () => {
 
     expect(calls).toEqual([
       ["build", "teacss"],
-      ["metrics", "/tmp/out", false],
+      ["metrics", "/tmp/out", false, true],
     ]);
     expect(result.output).toEqual(output);
     expect(result.side).toEqual("teacss");

@@ -45,21 +45,25 @@ function addFile(summary, file) {
   summary.rawBytes += file.rawBytes;
 }
 
-export async function collectOutputMetrics(root, { includeClassSelectors = true } = {}) {
+export async function collectOutputMetrics(root, { includeClassSelectors = true, includeCssSources = false } = {}) {
   const paths = await listFiles(root);
   const files = [];
   const cssSources = [];
+  const outputHash = createHash("sha256");
   const byType = Object.fromEntries(OUTPUT_TYPES.map((type) => [type, emptySizeSummary()]));
   const total = emptySizeSummary();
 
   for (const absolutePath of paths) {
     const content = await readFile(absolutePath);
     const type = outputType(absolutePath);
+    const path = relative(root, absolutePath);
+    outputHash.update(path).update("\0").update(content).update("\0");
     const file = {
       brotliBytes: brotliCompressSync(content).byteLength,
       gzipBytes: gzipSync(content, { level: 9 }).byteLength,
-      path: relative(root, absolutePath),
+      path,
       rawBytes: content.byteLength,
+      sha256: createHash("sha256").update(content).digest("hex"),
       type,
     };
     files.push(file);
@@ -89,8 +93,11 @@ export async function collectOutputMetrics(root, { includeClassSelectors = true 
       ...(includeClassSelectors ? { classSelectors: selectorList } : {}),
       declarationCount,
       ruleCount,
+      sha256: createHash("sha256").update(cssSources.join("\0")).digest("hex"),
+      ...(includeCssSources ? { sources: cssSources } : {}),
     },
     files,
+    sha256: outputHash.digest("hex"),
     total,
   };
 }

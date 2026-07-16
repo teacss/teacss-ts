@@ -1,10 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { compareBuildSummaries, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
+import { assertBuildOutputMatchesValidation, compareBuildSummaries, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
 
-function sample({ cssBytes, maxRssKiB, systemCpuMs, userCpuMs, wallMs }) {
+function sample({ cssBytes, maxRssKiB, outputSha256 = "stable", systemCpuMs, userCpuMs, wallMs }) {
   return {
     memory: { maxRssKiB },
     output: {
+      sha256: outputSha256,
       byType: {
         css: { brotliBytes: cssBytes / 4, gzipBytes: cssBytes / 2, rawBytes: cssBytes },
         js: { rawBytes: 100 },
@@ -17,12 +18,21 @@ function sample({ cssBytes, maxRssKiB, systemCpuMs, userCpuMs, wallMs }) {
 }
 
 describe("Vite build benchmark reporting", () => {
-  it("uses the frozen diverse semantic corpus for the real-app scenario", async () => {
-    const corpus = await loadScenarioCorpus("real");
+  it("uses the frozen diverse semantic corpus only for the semantic-direct scenario", async () => {
+    const corpus = await loadScenarioCorpus("semantic-direct");
 
     expect(corpus.manifest.sourceId).toEqual("semantic-direct-v1");
     expect(corpus.manifest.uniqueCount).toEqual(1_000);
     expect(corpus.files.length).toEqual(100);
+    expect(corpus.files.flat().length).toEqual(50_000);
+  });
+
+  it("uses native utility families for the default application workload", async () => {
+    const corpus = await loadScenarioCorpus("native-literal");
+
+    expect(corpus.manifest.sourceId).toEqual(undefined);
+    expect(corpus.manifest.uniqueCount).toEqual(1_000);
+    expect(corpus.files.flat()[0]).toEqual({ declaration: "padding:1px", tailwind: "p-[1px]", tea: "p:[1px]" });
     expect(corpus.files.flat().length).toEqual(50_000);
   });
 
@@ -37,6 +47,20 @@ describe("Vite build benchmark reporting", () => {
     expect(summary.cssBrotliBytes.median).toEqual(52.5);
     expect(summary.jsRawBytes.median).toEqual(100);
     expect(summary.totalRawBytes.median).toEqual(310);
+  });
+
+  it("rejects non-deterministic output across measured build samples", () => {
+    const first = sample({ cssBytes: 200, maxRssKiB: 1_000, outputSha256: "first", systemCpuMs: 2, userCpuMs: 8, wallMs: 10 });
+    const second = sample({ cssBytes: 200, maxRssKiB: 1_000, outputSha256: "second", systemCpuMs: 2, userCpuMs: 8, wallMs: 10 });
+
+    expect(() => summarizeBuildSamples([first, second])).toThrow("non-deterministic");
+  });
+
+  it("rejects stable timing output that differs from the correctness build", () => {
+    const measured = sample({ cssBytes: 200, maxRssKiB: 1_000, outputSha256: "stable-but-wrong", systemCpuMs: 2, userCpuMs: 8, wallMs: 10 });
+
+    expect(() => assertBuildOutputMatchesValidation(measured, { output: { sha256: "validated" } }, "teacss measured 1")).toThrow("correctness build");
+    expect(assertBuildOutputMatchesValidation(measured, { output: { sha256: "stable-but-wrong" } }, "teacss measured 1")).toEqual(measured);
   });
 
   it("reports TeaCSS-to-Tailwind median ratios", () => {

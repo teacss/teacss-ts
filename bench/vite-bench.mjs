@@ -9,6 +9,8 @@ import { parseArgs } from "node:util";
 import { APP_BENCHMARK_SCENARIOS, createAppCorpus, createAppCorpusFromPairs } from "./app-corpus.mjs";
 import { prepareAppFixtures } from "./app-fixtures.mjs";
 import { createRunSchedule, summarizeSamples } from "./benchmark-statistics.mjs";
+import { validateBuiltCssDeclarations } from "./built-css-parity.mjs";
+import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
 import { auditSelectorCoverage } from "./selector-coverage.mjs";
 import { loadSemanticCorpusManifest } from "./semantic-corpus.mjs";
 
@@ -23,6 +25,9 @@ function metric(samples, select) {
 
 export function summarizeBuildSamples(samples) {
   if (samples.length === 0) throw new TypeError("build samples cannot be empty");
+  if (new Set(samples.map((sample) => sample.output.sha256)).size !== 1) {
+    throw new Error("Vite produced non-deterministic output across measured samples");
+  }
   return {
     buildWallMs: metric(samples, (sample) => sample.timing.wallMs),
     cpuMs: metric(samples, (sample) => sample.timing.userCpuMs + sample.timing.systemCpuMs),
@@ -60,7 +65,7 @@ async function packageVersion(path) {
   return JSON.parse(await readFile(path, "utf8")).version;
 }
 
-async function environmentMetadata(nodeBinary) {
+async function environmentMetadata(nodeBinary, repository) {
   const [tailwind, vite, react, playwrightCore, teacss] = await Promise.all([
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "tailwindcss", "package.json")),
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "vite", "package.json")),
@@ -69,21 +74,24 @@ async function environmentMetadata(nodeBinary) {
     packageVersion(join(REPOSITORY_ROOT, "packages-integrations", "teacss", "package.json")),
   ]);
   return {
+    buildArtifactsSha256: process.env.TEACSS_BENCH_BUILD_SHA256 ?? null,
     cpu: cpus()[0]?.model ?? "unknown",
-    gitCommit: commandOutput("git", ["rev-parse", "HEAD"]),
-    gitDirty: Boolean(commandOutput("git", ["status", "--porcelain"])),
+    dependencyArtifactsSha256: process.env.TEACSS_BENCH_DEPENDENCIES_SHA256 ?? null,
+    ...repositoryEnvironment(repository),
     machine: machine(),
     memoryBytes: totalmem(),
     node: commandOutput(nodeBinary, ["--version"], BENCH_DIRECTORY),
+    nodeBinary,
     platform: `${platform()} ${release()}`,
     versions: { playwrightCore, react, tailwind, teacss, vite },
   };
 }
 
-async function runBuildChild({ includeSelectors = false, mode, nodeBinary, root, side }) {
+async function runBuildChild({ includeCssSources = false, includeSelectors = false, mode, nodeBinary, root, side }) {
   const temporaryRoot = await mkdtemp(join(tmpdir(), `teacss-vite-${side}-`));
   const outDir = join(temporaryRoot, "dist");
   const args = [BUILD_CHILD, "--side", side, "--mode", mode, "--root", root, "--out-dir", outDir];
+  if (includeCssSources) args.push("--include-css-sources");
   if (includeSelectors) args.push("--include-selectors");
   const started = performance.now();
   try {
@@ -111,8 +119,17 @@ function expectedSelectors(corpus, side) {
   return corpus.pairs.map((pair) => (side === "teacss" ? pair.tea : pair.tailwind));
 }
 
-function compactValidation(result, coverage) {
-  const { classSelectors: _classSelectors, ...css } = result.output.css;
+export function assertBuildOutputMatchesValidation(result, validation, label) {
+  const expected = validation?.output?.sha256;
+  const received = result?.output?.sha256;
+  if (typeof expected !== "string" || typeof received !== "string" || received !== expected) {
+    throw new Error(`${label} output does not match the correctness build: expected ${expected ?? "missing"}, received ${received ?? "missing"}`);
+  }
+  return result;
+}
+
+function compactValidation(result, coverage, declarations) {
+  const { classSelectors: _classSelectors, sources: _sources, ...css } = result.output.css;
   return {
     coverage: {
       actualCount: coverage.actualCount,
@@ -121,16 +138,21 @@ function compactValidation(result, coverage) {
       extra: coverage.extra,
       missing: coverage.missing,
     },
+    declarations,
     output: { ...result.output, css },
     timing: result.timing,
   };
 }
 
 async function validateFixture({ corpus, fixture, mode, nodeBinary, side }) {
-  const result = await runBuildChild({ includeSelectors: true, mode, nodeBinary, root: fixture.root, side });
+  const result = await runBuildChild({ includeCssSources: true, includeSelectors: true, mode, nodeBinary, root: fixture.root, side });
   const coverage = auditSelectorCoverage({ actual: result.output.css.classSelectors, expected: expectedSelectors(corpus, side) });
   coverage.assertComplete();
-  return compactValidation(result, coverage);
+  if (mode === "normalized" && coverage.extra.length > 0) {
+    throw new Error(`${side} normalized CSS emitted ${coverage.extra.length} unexpected utility selectors: ${coverage.extra.slice(0, 10).join(", ")}`);
+  }
+  const declarations = validateBuiltCssDeclarations({ cssSources: result.output.css.sources, pairs: corpus.pairs, side });
+  return compactValidation(result, coverage, declarations);
 }
 
 function logProgress(message) {
@@ -140,7 +162,7 @@ function logProgress(message) {
 export async function loadScenarioCorpus(scenario) {
   const shape = APP_BENCHMARK_SCENARIOS[scenario];
   if (!shape) throw new TypeError(`unknown scenario ${scenario}; choose ${Object.keys(APP_BENCHMARK_SCENARIOS).join(", ")}`);
-  if (scenario !== "real") return createAppCorpus(shape);
+  if (scenario !== "semantic-direct") return createAppCorpus(shape);
   const semantic = await loadSemanticCorpusManifest();
   return createAppCorpusFromPairs({
     fileCount: shape.fileCount,
@@ -170,6 +192,7 @@ async function runMode({ corpus, measuredRuns, mode, nodeBinary, scenario, valid
     for (const side of run.order) {
       logProgress(`${scenario}/${mode}: ${run.phase} ${run.index + 1} — ${side}`);
       const result = await runBuildChild({ mode, nodeBinary, root: fixtures[side].root, side });
+      assertBuildOutputMatchesValidation(result, validation[side], `${side} ${run.phase} ${run.index + 1}`);
       if (run.phase === "measured") samples[side].push(result);
     }
   }
@@ -181,7 +204,8 @@ async function runMode({ corpus, measuredRuns, mode, nodeBinary, scenario, valid
   return { comparison: compareBuildSummaries(summary), samples, summary, validation };
 }
 
-export async function runViteBenchmark({ measuredRuns = 10, mode = "normalized", nodeBinary, scenario = "real", validateOnly = false, warmupRuns = 2 } = {}) {
+export async function runViteBenchmark({ measuredRuns = 20, mode = "normalized", nodeBinary, scenario = "native-literal", validateOnly = false, warmupRuns = 2 } = {}) {
+  const repositoryStart = captureRepositoryState(REPOSITORY_ROOT);
   const modes = mode === "both" ? ["defaults", "normalized"] : [mode];
   if (modes.some((entry) => entry !== "defaults" && entry !== "normalized")) {
     throw new TypeError(`mode must be defaults, normalized, or both; received ${mode}`);
@@ -192,10 +216,11 @@ export async function runViteBenchmark({ measuredRuns = 10, mode = "normalized",
   for (const currentMode of modes) {
     results[currentMode] = await runMode({ corpus, measuredRuns, mode: currentMode, nodeBinary: resolvedNodeBinary, scenario, validateOnly, warmupRuns });
   }
+  const repository = assertRepositoryUnchanged(repositoryStart, captureRepositoryState(REPOSITORY_ROOT), "Vite benchmark");
   return {
     benchmark: "mirrored-react-vite",
     corpus: corpus.manifest,
-    environment: await environmentMetadata(resolvedNodeBinary),
+    environment: await environmentMetadata(resolvedNodeBinary, repository),
     protocol: { measuredRuns: validateOnly ? 0 : measuredRuns, order: "alternating", warmupRuns: validateOnly ? 0 : warmupRuns },
     results,
     scenario,
@@ -209,7 +234,16 @@ function conciseReport(report) {
     benchmark: report.benchmark,
     environment: report.environment,
     protocol: report.protocol,
-    results: Object.fromEntries(Object.entries(report.results).map(([mode, result]) => [mode, { comparison: result.comparison, summary: result.summary, validation: Object.fromEntries(SIDES.map((side) => [side, result.validation[side].coverage])) }])),
+    results: Object.fromEntries(
+      Object.entries(report.results).map(([mode, result]) => [
+        mode,
+        {
+          comparison: result.comparison,
+          summary: result.summary,
+          validation: Object.fromEntries(SIDES.map((side) => [side, { coverage: result.validation[side].coverage, declarations: result.validation[side].declarations }])),
+        },
+      ]),
+    ),
     scenario: report.scenario,
     timestamp: report.timestamp,
   };
@@ -221,13 +255,13 @@ async function main() {
       mode: { default: "normalized", type: "string" },
       output: { type: "string" },
       quick: { default: false, type: "boolean" },
-      scenario: { default: "real", type: "string" },
+      scenario: { default: "native-literal", type: "string" },
       "validate-only": { default: false, type: "boolean" },
     },
     strict: true,
   });
   const report = await runViteBenchmark({
-    measuredRuns: values.quick ? 3 : 10,
+    measuredRuns: values.quick ? 3 : 20,
     mode: values.mode,
     scenario: values.scenario,
     validateOnly: values["validate-only"],

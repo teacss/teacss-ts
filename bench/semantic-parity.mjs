@@ -115,9 +115,7 @@ export async function validateSemanticParity(manifest, engines) {
 
 async function main() {
   const result = await validateSemanticParity();
-  process.stdout.write(
-    `semantic parity valid: ${result.pairs} pairs, TeaCSS ${result.teaRules} rules + ${result.teaResources.length} resources, Tailwind ${result.tailwindRules} rules + ${result.tailwindResources.length} resources\n`,
-  );
+  process.stdout.write(`semantic parity valid: ${result.pairs} pairs, TeaCSS ${result.teaRules} rules + ${result.teaResources.length} resources, Tailwind ${result.tailwindRules} rules + ${result.tailwindResources.length} resources\n`);
 }
 
 const isMain = process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;

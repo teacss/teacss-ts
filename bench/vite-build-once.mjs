@@ -9,9 +9,9 @@ async function buildApplication(options) {
   await build(await createViteConfig(options));
 }
 
-async function collectMetrics(outDir) {
+async function collectMetrics(outDir, options) {
   const { collectOutputMetrics } = await import("./output-metrics.mjs");
-  return await collectOutputMetrics(outDir);
+  return await collectOutputMetrics(outDir, options);
 }
 
 export async function runBuildOnce(options, dependencies = {}) {
@@ -25,7 +25,10 @@ export async function runBuildOnce(options, dependencies = {}) {
   const wallMs = performance.now() - wallStart;
   const cpu = process.cpuUsage(cpuStart);
   const resource = process.resourceUsage();
-  const output = await analyzeOutput(options.outDir, { includeClassSelectors: options.includeSelectors ?? false });
+  const output = await analyzeOutput(options.outDir, {
+    includeClassSelectors: options.includeSelectors ?? false,
+    includeCssSources: options.includeCssSources ?? false,
+  });
 
   return {
     memory: { maxRssKiB: resource.maxRSS },
@@ -50,6 +53,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       mode: { type: "string" },
+      "include-css-sources": { type: "boolean" },
       "include-selectors": { type: "boolean" },
       "out-dir": { type: "string" },
       root: { type: "string" },
@@ -58,6 +62,7 @@ async function main() {
     strict: true,
   });
   const result = await runBuildOnce({
+    includeCssSources: values["include-css-sources"] ?? false,
     includeSelectors: values["include-selectors"] ?? false,
     mode: required(values, "mode"),
     outDir: required(values, "out-dir"),

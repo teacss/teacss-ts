@@ -37,6 +37,8 @@ describe("application benchmark fixtures", () => {
     const tailwindCss = await readFile(join(prepared.tailwind.root, "src", "index.css"), "utf8");
     const teacssCss = await readFile(join(prepared.teacss.root, "src", "index.css"), "utf8");
     const teacssPreset = await readFile(join(prepared.teacss.root, "benchmark-preset.mjs"), "utf8");
+    const tailwindApp = await readFile(join(prepared.tailwind.root, "src", "app.tsx"), "utf8");
+    const teacssApp = await readFile(join(prepared.teacss.root, "src", "app.tsx"), "utf8");
     const tailwindMain = await readFile(join(prepared.tailwind.root, "src", "main.tsx"), "utf8");
     const teacssMain = await readFile(join(prepared.teacss.root, "src", "main.tsx"), "utf8");
 
@@ -53,6 +55,8 @@ describe("application benchmark fixtures", () => {
     expect(teacssPreset.includes("safelist: [],")).toEqual(true);
     expect(teacssPreset.includes("content:")).toEqual(true);
     expect(teacssPreset.includes("pipeline:")).toEqual(true);
+    expect(tailwindApp).toEqual(teacssApp);
+    expect(teacssApp.includes("data-browser-benchmark-lcp")).toEqual(true);
     expect(tailwindMain.includes('import "./index.css";')).toEqual(true);
     expect(teacssMain.includes('import "virtual:teacss.css";')).toEqual(true);
     expect(teacssMain.includes('import "./index.css";')).toEqual(true);

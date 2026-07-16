@@ -4,7 +4,8 @@ import { literalCorpus } from "./literal-corpus.mjs";
 const PAIRS_PER_LITERAL_VALUE = literalCorpus(1).length;
 
 export const APP_BENCHMARK_SCENARIOS = Object.freeze({
-  real: { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
+  "native-literal": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
+  "semantic-direct": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
   "unique-1k": { fileCount: 10, occurrenceCount: 1_000, uniqueCount: 1_000 },
   "unique-10k": { fileCount: 100, occurrenceCount: 10_000, uniqueCount: 10_000 },
   "unique-50k": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 50_000 },
