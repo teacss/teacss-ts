@@ -1,5 +1,124 @@
 # Baseline results
 
+## Correctness-gated application lifecycle — 2026-07-17
+
+_Captured from clean commit
+`5901be1bb55a2e6675f7ec17cf8481eb69379aaf` · Apple M2 Max, arm64,
+64GB RAM · macOS (Darwin 24.6.0) · Bun 1.3.14 / Node 24.9.0 · Chrome
+150.0.7871.125 · TeaCSS 0.3.0 · Tailwind CSS 4.3.2 · Vite 8.1.3 · React
+19.2.7 · Lightning CSS 1.32.0. The existing Storybook development service
+remained active throughout all three captures._
+
+This snapshot reports the median of three independent batch medians. Each
+batch used two warmups and twenty measured samples per side, alternating which
+framework ran first. The fixture contains 100 TSX modules, 5,000 benchmark
+elements, 50,000 static class occurrences, and 1,000 unique classes. Every
+batch passed selector and declaration parity, fixed-corpus, Vite output-hash,
+same-poll HMR DOM/CSS, and browser DOM/CSSOM/geometry gates before it was
+accepted.
+
+All three aggregate reports were independently audited as citable. They record
+one repository fingerprint (`7c8fe001...38f05`), one composite dependency hash
+(`016678dd...f03e`), and one 84-file TeaCSS build hash
+(`43cb04a5...5ae5`). The commit, worktree, both lockfiles, 1,086 installed
+benchmark dependency artifacts, and all build outputs remained unchanged
+throughout every batch.
+
+Ratios below are TeaCSS divided by Tailwind; lower is faster or smaller.
+`defaults` retains each integration's documented pipeline behavior, while
+`normalized` removes preflights and gives both sides the same final Lightning
+CSS transform. These modes answer different questions and are not averaged.
+Every batch-spread value is
+`(maximum batch median - minimum batch median) / median of the three batch medians`;
+it is not a per-sample standard deviation.
+
+### Production Vite build
+
+Wall time covers fresh-process framework loading, scanning, generation,
+transforms, minification, bundling, and output writes. CPU is the summed child
+CPU time. Peak RSS is the median of each batch's per-process maxima.
+
+| Workload | Pipeline | Tailwind wall | TeaCSS wall | Wall ratio | CPU ratio | Peak RSS, TW / Tea | Wall spread, TW / Tea |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `native-literal` | defaults | 213.09ms | 957.92ms | 4.50× | 3.68× | 217.0 / 428.9MiB | 0.49% / 0.76% |
+| `native-literal` | normalized | 203.83ms | 946.91ms | 4.65× | 3.80× | 218.0 / 435.1MiB | 0.81% / 0.08% |
+| `semantic-direct` | defaults | 234.67ms | 997.32ms | 4.25× | 3.24× | 230.8 / 445.4MiB | 0.61% / 0.43% |
+| `semantic-direct` | normalized | 211.18ms | 990.47ms | 4.69× | 3.61× | 228.8 / 445.8MiB | 1.20% / 0.76% |
+
+Within each framework, workload, and pipeline combination, the CSS output was
+byte-identical across all measured samples and batches.
+
+| Workload | Pipeline | Raw bytes, TW / Tea | Raw ratio | Gzip bytes, TW / Tea | Gzip ratio |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `native-literal` | defaults | 34,577 / 71,730 | 2.07× | 6,964 / 14,538 | 2.09× |
+| `native-literal` | normalized | 30,643 / 34,609 | 1.13× | 5,504 / 5,026 | 0.91× |
+| `semantic-direct` | defaults | 60,036 / 86,268 | 1.44× | 11,608 / 19,453 | 1.68× |
+| `semantic-direct` | normalized | 55,732 / 49,147 | 0.88× | 10,326 / 9,987 | 0.97× |
+
+### Vite HMR
+
+These are edit-to-browser-acknowledgement totals. Each sample starts a fresh
+development server, loads the full fixture in Chrome, applies one edit, and
+waits for scenario-specific DOM, computed-style, and stylesheet state.
+
+| Pipeline / edit | Tailwind | TeaCSS | Tea / TW | Batch spread, TW / Tea |
+| --- | ---: | ---: | ---: | ---: |
+| defaults / no-op source edit | 97.55ms | 170.56ms | 1.75× | 16.57% / 6.45% |
+| defaults / existing token | 87.32ms | 174.18ms | 1.99× | 21.37% / 0.68% |
+| defaults / new token | 94.25ms | 200.83ms | 2.13× | 31.59% / 2.35% |
+| defaults / delete token | 111.81ms | 200.41ms | not comparable | 22.60% / 1.87% |
+| defaults / config | 72.57ms | 609.99ms | 8.41× | 25.75% / 7.21% |
+| normalized / no-op source edit | 82.04ms | 169.68ms | 2.07× | 8.05% / 3.11% |
+| normalized / existing token | 92.40ms | 156.35ms | 1.69× | 15.78% / 10.71% |
+| normalized / new token | 86.41ms | 186.93ms | 2.16× | 44.76% / 9.08% |
+| normalized / delete token | 80.03ms | 194.89ms | not comparable | 10.06% / 4.75% |
+| normalized / config | 75.94ms | 573.34ms | 7.55× | 92.36% / 8.11% |
+
+Deletion remains a policy-inclusive diagnostic: TeaCSS removes the obsolete
+selector while Tailwind retains it, so both reports set the ratio to `null`.
+The Tailwind batch medians for normalized new-token and config updates varied
+by 44.76% and 92.36%, respectively. The direction was consistent in these
+three batches, but the exact HMR ratios should not be treated as stable point
+estimates.
+
+### Browser class application
+
+Only normalized mode passed cross-framework baseline and terminal geometry
+equivalence. These metrics isolate restoring all 50,000 class occurrences on
+5,000 already-rendered elements after removing and stabilizing them.
+
+| Metric | Tailwind | TeaCSS | Tea / TW | Batch spread, TW / Tea |
+| --- | ---: | ---: | ---: | ---: |
+| Wall | 10.800ms | 10.700ms | 0.991× | 1.39% / 1.87% |
+| Recalculate style | 5.463ms | 5.546ms | 1.015× | 1.13% / 3.34% |
+| Layout | 2.616ms | 2.589ms | 0.990× | 1.30% / 3.48% |
+| Task | 12.979ms | 12.950ms | 0.998× | 0.60% / 1.31% |
+
+All four central ratios fall between 0.990× and 1.015×, within the observed
+batch spread; this capture supports runtime class-application parity, not a
+browser-speed advantage for either framework. Browser `defaults` is retained
+only as a diagnostic because the class-free and restored geometry differed
+between frameworks in all three batches, so its comparison metrics are `null`.
+
+### Interpretation and limits
+
+- Fresh TeaCSS Vite builds are consistently slower in this fixture and use
+  roughly twice Tailwind's peak RSS. The fresh-build path and configuration HMR
+  are the clearest optimization targets; attributing fresh-build cost to an
+  individual stage requires separate profiling.
+- With a shared normalized transform, generated CSS is close in size: TeaCSS
+  is 0.91× gzip for `native-literal` and 0.88× raw / 0.97× gzip for
+  `semantic-direct`. The default pipelines emit materially different
+  scaffolding and must be evaluated separately.
+- Normalized browser class application is effectively tied at this scale.
+- `native-literal` is a controlled application-shaped workload, not a trace of
+  a production site. `semantic-direct` is a broad parser/coverage stress case,
+  not idiomatic Tailwind. These results establish reproducible behavior for the
+  frozen fixture; they do not establish universal framework performance.
+
+Re-run `bun run bench:all` on a clean commit when the engines, integrations,
+fixture, dependencies, or machine change.
+
 ## Strict literal-only generation — 2026-07-16
 
 _Captured on engine commit `b5ac9ee4` · Apple M2 Max, arm64 · macOS 15.7.5
