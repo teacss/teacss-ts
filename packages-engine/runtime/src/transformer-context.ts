@@ -226,10 +226,8 @@ export function createTransformerContext<Config extends UserConfig>(
       if (stagedExtractionRequests.get(id) === request) stagedExtractionRequests.delete(id);
     }
   };
-  const flushTasks = async () => {
-    if (mode === "active") return await liveContext.flushTasks();
-    await drainTaskQueue(stagedTasks, "Failed to settle staged transformer tasks");
-  };
+  const flushActiveTasks = async () => await liveContext.flushTasks();
+  const flushTasks = () => (mode === "active" ? flushActiveTasks() : drainTaskQueue(stagedTasks, "Failed to settle staged transformer tasks"));
   const ready = Promise.resolve(result);
 
   const context = new Proxy(liveContext, {

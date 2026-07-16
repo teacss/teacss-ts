@@ -251,6 +251,20 @@ describe("defaults", () => {
     expect(calls).toEqual(1);
   });
 
+  it("settles an empty task flush without an extra microtask gap", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let settled = false;
+    const flush = ctx.flushTasks().then(() => {
+      settled = true;
+    });
+
+    await Promise.resolve();
+
+    expect(settled).toEqual(true);
+    await flush;
+  });
+
   it("drains settled tasks after a flush failure", async () => {
     const ctx = createContext();
     await ctx.ready;

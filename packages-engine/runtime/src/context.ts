@@ -526,8 +526,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return rawConfig;
   }
 
-  async function flushTasks() {
-    await drainTaskQueue(tasks, "Failed to settle runtime tasks");
+  function flushTasks() {
+    return drainTaskQueue(tasks, "Failed to settle runtime tasks");
   }
 
   /**
