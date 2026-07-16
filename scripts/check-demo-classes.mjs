@@ -10,6 +10,7 @@ import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
+import { decodeRenderedHtml } from "./rendered-html.mjs";
 import { loadedStoryContext } from "./story-loaders.mjs";
 
 function demoFiles(dir, out = []) {
@@ -112,17 +113,6 @@ function globFiles(patterns, { cwd = process.cwd(), absolute = false, ignore = [
     .map((file) => (absolute ? file : slash(relative(cwd, file))));
 }
 
-function decodeHtmlAttr(value) {
-  return value
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-}
-
 function addToken(tokens, token, location) {
   if (token && !tokens.has(token)) tokens.set(token, location);
 }
@@ -133,12 +123,12 @@ const DATA_TOKEN_ATTR_RE = /\bdata-token="([^"]+)"/g;
 function renderedAttrValues(html, re) {
   re.lastIndex = 0;
   const values = [];
-  for (const m of html.matchAll(re)) values.push(decodeHtmlAttr(m[1]).trim());
+  for (const m of html.matchAll(re)) values.push(decodeRenderedHtml(m[1]).trim());
   return values;
 }
 
 function renderedCodeText(html) {
-  return decodeHtmlAttr(html.replace(/<[^>]+>/g, ""))
+  return decodeRenderedHtml(html.replace(/<[^>]+>/g, ""))
     .replace(/\r\n/g, "\n")
     .trim();
 }
@@ -146,7 +136,7 @@ function renderedCodeText(html) {
 function renderedTooltipRows(html) {
   const tooltipRE = /<button\b(?=[^>]*\bclass="[^"]*\brg-token\b[^"]*")(?=[^>]*\bdata-token="([^"]+)")[^>]*>[\s\S]*?<span\b(?=[^>]*\bclass="[^"]*\brg-card\b[^"]*")[^>]*>\s*<code>([\s\S]*?)<\/code>\s*<\/span>\s*<\/button>/g;
   return [...html.matchAll(tooltipRE)].map((m) => ({
-    token: decodeHtmlAttr(m[1]).trim(),
+    token: decodeRenderedHtml(m[1]).trim(),
     css: renderedCodeText(m[2]),
   }));
 }
@@ -159,8 +149,8 @@ function renderedGeneratedPreviewClassTokens(html) {
     const classMatch = tag.match(/\bclass="([^"]+)"/);
     const tokenMatch = tag.match(/\bdata-example-token="([^"]+)"/);
     if (!classMatch || !tokenMatch) continue;
-    const token = decodeHtmlAttr(tokenMatch[1]).trim();
-    const classTokens = decodeHtmlAttr(classMatch[1]).trim().split(/\s+/);
+    const token = decodeRenderedHtml(tokenMatch[1]).trim();
+    const classTokens = decodeRenderedHtml(classMatch[1]).trim().split(/\s+/);
     if (classTokens.includes(token)) tokens.push(token);
   }
   return tokens;
