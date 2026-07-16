@@ -9,6 +9,14 @@ describe("Storybook manager config", () => {
     expect(/layout:\s*\{\s*navSize:\s*220\b/.test(source)).toEqual(true);
   });
 
+  it("disables the addon panel and its toolbar entry", () => {
+    const source = readFileSync(".storybook/manager.ts", "utf8");
+
+    expect(/layout:\s*\{\s*navSize:\s*220,\s*showPanel:\s*false/.test(source)).toEqual(true);
+    expect(/layoutCustomisations:\s*\{\s*showPanel:\s*\(\)\s*=>\s*false/.test(source)).toEqual(true);
+    expect(/toolbar:\s*\{\s*addons:\s*\{\s*hidden:\s*true/.test(source)).toEqual(true);
+  });
+
   it("labels the built-in zoom popover for assistive technology", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const runtime = readFileSync("node_modules/storybook/dist/manager/runtime.js", "utf8");
@@ -32,10 +40,11 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
-  it("nests manager layout options under the Storybook 10 layout key", () => {
+  it("keeps manager-only panel layout out of preview parameters", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 
-    expect(/options:\s*\{\s*layout:\s*\{\s*rightPanelWidth:\s*0,\s*panelPosition:\s*"right"/.test(source)).toEqual(true);
+    expect(source.includes("rightPanelWidth")).toEqual(false);
+    expect(source.includes("panelPosition")).toEqual(false);
   });
 
   it("loads only canonical TSX story files", () => {
@@ -43,6 +52,13 @@ describe("Storybook preview config", () => {
 
     expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
     expect(source).toContain("test: /\\.stories\\.tsx$/");
+  });
+
+  it("indexes standard sidebar stories with property-only names", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain("[story.exportName, story.property]");
+    expect(source).not.toContain("storyDisplayName");
   });
 
   it("ships bundled font licenses with the static Storybook artifact", () => {

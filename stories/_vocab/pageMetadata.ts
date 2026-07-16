@@ -33,7 +33,6 @@ export function metadataFor(category: string, property: string): VocabPageMetada
   );
 }
 
-export function storyDisplayName(category: string, property: string): string {
-  const { tier } = metadataFor(category, property);
-  return tier === "stable" ? property : `${tier} · ${property}`;
+export function storyDisplayName(_category: string, property: string): string {
+  return property;
 }

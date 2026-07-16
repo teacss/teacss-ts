@@ -5,7 +5,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { categories } from "../stories/_vocab/categories.ts";
-import { metadataFor } from "../stories/_vocab/pageMetadata.ts";
 import { parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
 import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
@@ -123,15 +122,13 @@ function referencedValues(html) {
   return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeRenderedHtml(match[1])));
 }
 
-export function inspectRenderedStory({ category, property, displayName, html, hasDemo, referenceValues, colorReference }) {
+export function inspectRenderedStory({ displayName, html, hasDemo, referenceValues, colorReference }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
   const hasTokenReference = html.includes('data-token-reference="collapsed"');
   const title = pageTitle(html);
-  const { tier } = metadataFor(category, property);
-  const expectedDisplayName = tier === "stable" ? title : `${tier} · ${title}`;
 
-  if (displayName !== expectedDisplayName) issues.push("title does not match the Storybook sidebar name or choice tier");
+  if (displayName !== title) issues.push("page title does not match the Storybook sidebar name");
   if (pageDescription(html).length < minimumDescriptionLength) issues.push("description is missing or too short");
   if (!hasW3cLink(html)) issues.push("W3C property link is missing");
   if (!hasCoreExamples) issues.push("Core examples section is missing");

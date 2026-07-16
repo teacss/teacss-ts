@@ -2,21 +2,13 @@
 
 import type { ReactNode } from "react";
 import { GuideHeader, GuideLead, GuidePage, GuideSummary, GuideW3cLink } from "../_shared/GuideDocs";
-import { type W3cTeaCssCoverage, type W3cTeaCssMaturity, type W3cTeaCssRelation, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
+import { type W3cTeaCssCoverage, type W3cTeaCssMaturity, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 const statusLabels: Record<W3cTeaCssCoverage, string> = {
   supported: "Provided",
   planned: "Planned",
   unsupported: "Not provided",
   pending: "Pending",
-};
-
-const relationLabels: Record<W3cTeaCssRelation, string> = {
-  direct: "Direct",
-  alias: "Alias",
-  recipe: "Recipe",
-  compatibility: "Compatibility",
-  "not-provided": "Not provided",
 };
 
 const maturityLabels: Record<W3cTeaCssMaturity, string> = {
@@ -68,8 +60,6 @@ const specStatusClassName =
 const syntaxListClassName = "d:flex flex-wrap:wrap gap:1x";
 const syntaxClassName = "d:inline-flex align-items:center min-h:[22px] max-w:full p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
 const syntaxEmptyClassName = "text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const coverageCellClassName = "d:grid justify-items:start gap:1x";
-const relationBadgeClassName = "d:inline-flex align-items:center min-h:[22px] p-y:[2px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] font-family:mono font-size:[11px] font-weight:7x";
 const statusStackClassName = "d:flex flex-wrap:wrap gap:1x";
 
 function moduleId(moduleName: string) {
@@ -94,7 +84,7 @@ function CoverageBadge({ children, note, property, status }: { status: W3cTeaCss
 
   return (
     <span className={badgeWrapClassName}>
-      <button aria-describedby={noteId} aria-label={`${statusLabels[status]} decision note for ${property}`} className={badgeTriggerClassName} type="button">
+      <button aria-describedby={noteId} aria-label={children ? undefined : `${statusLabels[status]} decision note for ${property}`} className={badgeTriggerClassName} type="button">
         {badge}
       </button>
       <span className={hovercardClassName} id={noteId} role="tooltip">
@@ -119,15 +109,12 @@ function SyntaxList({ syntax }: { syntax: readonly string[] }) {
   );
 }
 
-function TeaCssCoverageCell({ note, property, relation, status, syntax }: { status: W3cTeaCssCoverage; relation: W3cTeaCssRelation; note?: string; property: string; syntax: readonly string[] }) {
+function TeaCssCoverageCell({ note, property, status, syntax }: { status: W3cTeaCssCoverage; note?: string; property: string; syntax: readonly string[] }) {
   if (status === "supported" && syntax.length > 0) {
     return (
-      <span className={coverageCellClassName}>
-        <CoverageBadge note={note} property={property} status={status}>
-          <span className={relationBadgeClassName}>{relationLabels[relation]}</span>
-        </CoverageBadge>
+      <CoverageBadge note={note} property={property} status={status}>
         <SyntaxList syntax={syntax} />
-      </span>
+      </CoverageBadge>
     );
   }
 
@@ -212,7 +199,7 @@ export function W3cProperties() {
                           </a>
                         </td>
                         <td className={cellClassName}>
-                          <TeaCssCoverageCell note={row.note} property={row.property} relation={row.relation} status={row.teacss} syntax={row.syntax} />
+                          <TeaCssCoverageCell note={row.note} property={row.property} status={row.teacss} syntax={row.syntax} />
                         </td>
                         <td className={cellClassName}>
                           <span className={statusStackClassName}>

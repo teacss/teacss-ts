@@ -38,7 +38,21 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
-  it("keeps the CSS property as the page title while validating a tiered sidebar name", () => {
+  it("keeps the CSS property as both the page title and sidebar name", () => {
+    expect(
+      inspectRenderedStory({
+        category: "typography",
+        property: "text-align-last",
+        displayName: "text-align-last",
+        html: completeHtml.replaceAll("display", "text-align-last"),
+        hasDemo: true,
+        referenceValues: ["text-align-last:block"],
+        colorReference: false,
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects obsolete choice-tier prefixes in sidebar names", () => {
     expect(
       inspectRenderedStory({
         category: "typography",
@@ -49,7 +63,7 @@ describe("inspectRenderedStory", () => {
         referenceValues: ["text-align-last:block"],
         colorReference: false,
       }),
-    ).toEqual([]);
+    ).toEqual(["page title does not match the Storybook sidebar name"]);
   });
 
   it("reports missing teaching structure", () => {
@@ -63,7 +77,7 @@ describe("inspectRenderedStory", () => {
         referenceValues: ["font-synthesis-weight:auto", "font-synthesis-weight:none"],
         colorReference: false,
       }),
-    ).toEqual(["title does not match the Storybook sidebar name or choice tier", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
+    ).toEqual(["page title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
   });
 
   it("reports directly named values missing from an otherwise present Token reference", () => {

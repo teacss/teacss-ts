@@ -81,6 +81,13 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
   addons.setConfig({
     layout: {
       navSize: 220,
+      showPanel: false,
+    },
+    layoutCustomisations: {
+      showPanel: () => false,
+    },
+    toolbar: {
+      addons: { hidden: true },
     },
     theme: resolveTheme(globals),
   });

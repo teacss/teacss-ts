@@ -7,16 +7,16 @@ describe("vocabulary page metadata", () => {
     expect(storyDisplayName("typography", "text-align")).toEqual("text-align");
   });
 
-  it("prefixes advanced stories in navigation", () => {
+  it("keeps advanced story names to their property in navigation", () => {
     expect(metadataFor("typography", "text-align-last").tier).toEqual("advanced");
-    expect(storyDisplayName("typography", "text-align-last")).toEqual("advanced · text-align-last");
+    expect(storyDisplayName("typography", "text-align-last")).toEqual("text-align-last");
     expect(metadataFor("decorations", "text-stroke").kind).toEqual("shorthand");
     expect(metadataFor("decorations", "text-stroke").browserGate).toEqual("Non-standard WebKit-prefixed shorthand; confirm browser support before production use.");
-    expect(storyDisplayName("decorations", "text-stroke")).toEqual("advanced · text-stroke");
+    expect(storyDisplayName("decorations", "text-stroke")).toEqual("text-stroke");
   });
 
-  it("prefixes experimental stories in navigation", () => {
+  it("keeps experimental story names to their property in navigation", () => {
     expect(metadataFor("typography", "text-group-align").tier).toEqual("experimental");
-    expect(storyDisplayName("typography", "text-group-align")).toEqual("experimental · text-group-align");
+    expect(storyDisplayName("typography", "text-group-align")).toEqual("text-group-align");
   });
 });
