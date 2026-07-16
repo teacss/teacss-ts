@@ -55,6 +55,28 @@ it("wraps a breakpoint-conditioned @apply token in a media query under the host"
   expect(out).not.toContain("@apply");
 });
 
+it("preserves the declared order of multiple @apply parent conditions", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{@apply p:4@media(min-width:600px)@supports(display:grid);}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString().replace(/\s+/g, "");
+
+  expect(out).toContain("@media(min-width:600px){@supports(display:grid){.btn{padding:");
+  expect(out).not.toContain("@supports(display:grid){@media(min-width:600px)");
+});
+
+it("inlines a selector-less raw @apply rule even when noMerge is set", async () => {
+  const generator = await createGenerator({
+    rules: [[/^raw-declaration$/, () => "color:red;", { noMerge: true }]],
+  });
+  const code = new MagicString(".btn{@apply raw-declaration;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn{color:red;}");
+});
+
 it("splits a mixed @apply: plain decls inline, conditioned token to a sibling rule", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4 bg-color:red-500@hover; }");

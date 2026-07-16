@@ -1,46 +1,13 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { calcMaxWidthBySize } from "@teacss/rule-helpers";
 import type { Root } from "postcss";
+import { resolveScreenQuery } from "../../screen-core";
 
 export async function parseScreen(root: Root, generator: TeacssGenerator, directiveName: string) {
   root.walkAtRules(directiveName, (rule) => {
-    let breakpointName = "";
-    let prefix = "";
-
-    if (rule.params) breakpointName = rule.params.trim();
-
-    if (!breakpointName) return;
-
-    const match = breakpointName.match(/^(?:(lt|at)-)?([\w-]+)$/);
-    if (match) {
-      prefix = match[1];
-      breakpointName = match[2];
-    }
-
-    const resolveBreakpoints = () => {
-      const theme = generator.config.theme as Record<string, Record<string, string> | undefined>;
-      const breakpoints = theme.breakpoint ?? theme.breakpoints;
-
-      return breakpoints
-        ? Object.entries(breakpoints)
-            .sort((a, b) => Number.parseFloat(a[1]) - Number.parseFloat(b[1]))
-            .map(([point, size]) => ({ point, size }))
-        : undefined;
-    };
-    const variantEntries: Array<[string, string, number]> = (resolveBreakpoints() ?? []).map(({ point, size }, idx) => [point, size, idx]);
-    const generateMediaQuery = (breakpointName: string, prefix?: string) => {
-      const [, size, idx] = variantEntries.find((i) => i[0] === breakpointName)!;
-      if (prefix) {
-        if (prefix === "lt") return `(max-width: ${calcMaxWidthBySize(size)})`;
-        else if (prefix === "at") return `(min-width: ${size})${variantEntries[idx + 1] ? ` and (max-width: ${calcMaxWidthBySize(variantEntries[idx + 1][1])})` : ""}`;
-        else throw new Error(`breakpoint variant not supported: ${prefix}`);
-      }
-      return `(min-width: ${size})`;
-    };
-
-    if (!variantEntries.some((i) => i[0] === breakpointName)) throw new Error(`breakpoint ${breakpointName} not found`);
+    const query = resolveScreenQuery(rule.params, generator.config.theme);
+    if (!query) return;
 
     rule.name = "media";
-    rule.params = `${generateMediaQuery(breakpointName, prefix)}`;
+    rule.params = query;
   });
 }

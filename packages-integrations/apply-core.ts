@@ -50,8 +50,9 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
 
   return merged.map(([, rawSelector, body, parent, meta]): PreparedApplyUtility => {
     const selector = rawSelector?.replace(regexScopePlaceholder, " ") || rawSelector;
-    if (parent || (selector && selector !== ".\\-") || meta?.noMerge) {
-      return { kind: "standalone", selector, body, parent, noMerge: Boolean(meta?.noMerge) };
+    const noMerge = Boolean(selector && meta?.noMerge);
+    if (parent || (selector && selector !== ".\\-") || noMerge) {
+      return { kind: "standalone", selector, body, parent, noMerge };
     }
     return { kind: "inline", body };
   });
@@ -78,8 +79,8 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
 
   if (utility.parent) {
     if (utility.parent.includes(" $$ ")) {
-      const [first, ...parentSelectors] = utility.parent.split(" $$ ").reverse();
-      css = `${parentSelectors.reduce((result, parent, index) => (index === parentSelectors.length - 1 ? `${result}{${parent}{${css}}}${"}".repeat(index)}` : `${result}{${parent}`), first)}`;
+      const parents = utility.parent.split(" $$ ");
+      css = `${parents.join("{")}{${css}${"}".repeat(parents.length)}`;
     } else if (utility.parent === ".\\-") {
       css = `${className}{${css}}`;
     } else {

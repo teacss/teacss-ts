@@ -558,14 +558,14 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
   const norm = (s: string) => s.replace(/\s+/g, "");
   const stripEmpty = (s: string) => s.replace(/[^{}]+\{\}/g, "");
 
-  async function viaDirectives(css: string): Promise<string> {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+  async function viaDirectives(css: string, config: Parameters<typeof createGenerator>[0] = { presets: [presetStandard()] }): Promise<string> {
+    const generator = await createGenerator(config);
     const s = new MagicString(css);
     await transformDirectives(s, generator, {}, "input.css");
     return s.toString();
   }
-  const viaPostcss = (css: string) =>
-    postcss([pluginTeacss({ configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any })])
+  const viaPostcss = (css: string, config: Parameters<typeof createGenerator>[0] = { presets: [presetStandard()] }) =>
+    postcss([pluginTeacss({ configOrPath: { ...config, content: { filesystem: [] } } as any })])
       .process(css, { from: "input.css" })
       .then((r) => r.css);
 
@@ -584,5 +584,117 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
 
     expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
     expect(norm(postcssResult).includes(expectedSelector)).toEqual(true);
+  });
+
+  it("preserves multiple parent conditions in declaration order", async () => {
+    const input = ".btn{@apply p:4@media(min-width:600px)@supports(display:grid);}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+    const expected = "@media(min-width:600px){@supports(display:grid){.btn{padding:";
+
+    expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
+    expect(norm(directives)).toContain(expected);
+    expect(norm(postcssResult)).toContain(expected);
+  });
+
+  it("inlines selector-less raw rules marked noMerge", async () => {
+    const input = ".btn{@apply raw-declaration;}";
+    const config = {
+      rules: [[/^raw-declaration$/, () => "color:red;", { noMerge: true }]],
+    } satisfies Parameters<typeof createGenerator>[0];
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+
+    expect(norm(directives)).toEqual(".btn{color:red;}");
+    expect(norm(postcssResult)).toEqual(norm(directives));
+  });
+});
+
+describe("@screen conformance: @teacss/directives vs @teacss/postcss", () => {
+  type GeneratorConfig = NonNullable<Parameters<typeof createGenerator>[0]>;
+
+  const config = {
+    theme: {
+      breakpoint: {
+        sm: "640px",
+        md: "1024px",
+        lg: "1280px",
+        xl: "1640px",
+      },
+    },
+    content: { filesystem: [] },
+  } satisfies GeneratorConfig;
+
+  async function viaDirectives(css: string, generatorConfig: GeneratorConfig = config): Promise<string> {
+    const generator = await createGenerator(generatorConfig);
+    const code = new MagicString(css);
+    await transformDirectives(code, generator, {}, "input.css");
+    return code.toString();
+  }
+
+  const viaPostcss = (css: string, generatorConfig: GeneratorConfig = config) =>
+    postcss([pluginTeacss({ configOrPath: generatorConfig as any })])
+      .process(css, { from: "input.css" })
+      .then((result) => result.css);
+
+  it("agrees on a minimum-width breakpoint", async () => {
+    const input = ".a{@screen md{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 1024px){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on a maximum-width breakpoint", async () => {
+    const input = ".a{@screen lt-md{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+    expect(directives).toEqual(".a{@media (max-width: 1023.9px){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on a bounded breakpoint range", async () => {
+    const input = ".a{@screen at-md{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 1024px) and (max-width: 1279.9px){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on the largest breakpoint without an upper bound", async () => {
+    const input = ".a{@screen at-xl{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 1640px){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on hyphenated names sorted by decimal breakpoint size", async () => {
+    const decimalConfig = {
+      theme: { breakpoint: { "tablet-wide": "64.5rem", "tablet-narrow": "64.25rem" } },
+      content: { filesystem: [] },
+    } satisfies GeneratorConfig;
+    const input = ".a{@screen at-tablet-narrow{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, decimalConfig), viaPostcss(input, decimalConfig)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 64.25rem) and (max-width: calc(64.5rem - 0.1px)){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on the plural breakpoints compatibility key", async () => {
+    const pluralConfig = {
+      theme: { breakpoints: { md: "48rem" } },
+      content: { filesystem: [] },
+    } satisfies GeneratorConfig;
+    const input = ".a{@screen md{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, pluralConfig), viaPostcss(input, pluralConfig)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 48rem){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("preserves the unknown-breakpoint error", async () => {
+    const input = ".a{@screen nope{color:red}}";
+
+    await expect(viaDirectives(input)).rejects.toThrow("breakpoint nope not found");
+    await expect(viaPostcss(input)).rejects.toThrow("breakpoint nope not found");
   });
 });
