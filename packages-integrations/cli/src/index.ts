@@ -33,7 +33,8 @@ async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset
   });
 }
 
-function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, ctx: ResolvedCliOptions["ctx"]): ResolvedCliOptions {
+// Keep option errors on the same promise boundary for initial builds and watched reloads.
+async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, ctx: ResolvedCliOptions["ctx"]): Promise<ResolvedCliOptions> {
   const entries: ResolvedCliOptions["entries"] = [];
 
   if (options.patterns?.length) {
