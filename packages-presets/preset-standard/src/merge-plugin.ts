@@ -33,9 +33,10 @@ interface ImageInfo {
 }
 
 interface GradientStopInfo {
+  family?: string;
+  field: string | undefined;
   scope: string;
   index: string;
-  root: boolean;
 }
 
 interface MaskEdgeStopInfo {
@@ -160,8 +161,25 @@ function gradientComponentName(raw: string): string {
   return raw;
 }
 
-function gradientStopAtoms(scope: readonly string[], index: string, field: string | undefined): readonly string[] {
-  return [standardAtom("gradient", ...scope, "stop", index, "active"), standardAtom("gradient", ...scope, "stop", index, field ?? "reset")];
+function gradientStopAtoms(stop: GradientStopInfo): readonly string[] {
+  const scope = stop.family == null ? [stop.scope] : [stop.scope, stop.family];
+  return [standardAtom("gradient", ...scope, "stop", stop.index, "active"), standardAtom("gradient", ...scope, "stop", stop.index, stop.field ?? "reset")];
+}
+
+function parseGradientStop(token: MergerTokenView): GradientStopInfo | null {
+  if (token.keyword) return null;
+
+  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
+  if (familyStop) {
+    const [, family, index, field] = familyStop;
+    const ownedField = field == null || field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
+    return ownedField ? { family, field, scope: "mask", index } : null;
+  }
+
+  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
+  if (!stop) return null;
+  const scope = stop[1] ?? "g";
+  return { field: stop[3], scope, index: stop[2] };
 }
 
 function gradientComponentGroup(token: MergerTokenView): readonly string[] | null {
@@ -175,12 +193,8 @@ function gradientComponentGroup(token: MergerTokenView): readonly string[] | nul
     return owned ? [standardAtom("gradient", "mask", family, name)] : null;
   }
 
-  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
-  if (familyStop) {
-    const [, family, index, field] = familyStop;
-    const ownedField = field == null || field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
-    return ownedField ? gradientStopAtoms(["mask", family], index, field) : null;
-  }
+  const stop = parseGradientStop(token);
+  if (stop != null) return gradientStopAtoms(stop);
 
   const component = token.prefix.match(/^(?:(bg|border|mask)-)?g-(to|angle|from|at|pivot|shape|in)$/);
   if (component) {
@@ -188,9 +202,7 @@ function gradientComponentGroup(token: MergerTokenView): readonly string[] | nul
     return [standardAtom("gradient", scope, gradientComponentName(component[2]))];
   }
 
-  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
-  if (!stop) return null;
-  return gradientStopAtoms([stop[1] ?? "g"], stop[2], stop[3]);
+  return null;
 }
 
 function maskEdgeStopInfo(token: MergerTokenView): MaskEdgeStopInfo | null {
@@ -225,19 +237,6 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   return family == null ? null : { namespace: "mask", kind: "generated-gradient", family };
 }
 
-function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  if (token.keyword) return null;
-  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
-  if (familyStop) {
-    const [, family, index, field] = familyStop;
-    const ownedField = field == null || field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
-    return ownedField ? { scope: `mask-${family}`, index, root: field == null } : null;
-  }
-
-  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
-  return stop == null ? null : { scope: stop[1] ?? "g", index: stop[2], root: stop[3] == null };
-}
-
 function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
   const a = imageInfo(earlier);
   const b = imageInfo(later);
@@ -254,9 +253,9 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
 }
 
 function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  const a = gradientStopInfo(earlier);
-  const b = gradientStopInfo(later);
-  if (a == null || b == null || a.scope !== b.scope || a.index !== b.index || (!a.root && !b.root)) return null;
+  const a = parseGradientStop(earlier);
+  const b = parseGradientStop(later);
+  if (a == null || b == null || a.scope !== b.scope || a.family !== b.family || a.index !== b.index || (a.field != null && b.field != null)) return null;
   if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
   return "earlier";
 }
