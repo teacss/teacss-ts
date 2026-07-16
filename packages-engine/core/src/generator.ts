@@ -438,7 +438,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return utils;
     };
 
-    const result = (await Promise.all(variantResults.map((i) => handleVariantResult(i)))).flat().filter((x) => !!x);
+    const result = variantResults.length === 1 ? ((await handleVariantResult(variantResults[0])) ?? []) : (await Promise.all(variantResults.map((i) => handleVariantResult(i)))).flat().filter((x) => !!x);
     if (this.config !== config) return this.parseToken(raw, alias);
     if (result?.length) {
       setBoundedMapValue(this.cache, cacheKey, result);
@@ -775,7 +775,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     };
 
     // Common case is a single variant result — skip the Promise.all/flat alloc.
-    const parsed = variantResults.length === 1 ? ((await parse(variantResults[0])) ?? []).filter((x) => !!x) : (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
+    const parsed = variantResults.length === 1 ? ((await parse(variantResults[0])) ?? []) : (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
     if (!parsed.length) return undefined;
 
     return parsed;
