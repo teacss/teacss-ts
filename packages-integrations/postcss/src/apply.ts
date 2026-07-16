@@ -1,11 +1,10 @@
-import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
+import type { TeacssGenerator } from "@teacss/core";
 import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
 import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
 import { clone, generate, List, parse } from "css-tree";
 import type { AtRule, ChildNode, Root } from "postcss";
 import postcss from "postcss";
-
-type Writeable<T> = { -readonly [P in keyof T]: T[P] };
+import { missingApplyTokens, prepareApplyUtilities, resolveApplyTokens } from "../../apply-core";
 
 export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
   const rules: AtRule[] = [];
@@ -22,8 +21,8 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
         .split(/\s+/g)
         .filter(Boolean)
         .map((className) => className.trim().replace(/\\/, ""));
-      const parsed = await Promise.all(classNames.map(async (name) => [name, await generator.parseToken(name, "-")] as const));
-      const missing = parsed.filter(([, util]) => util == null).map(([name]) => name);
+      const parsed = await resolveApplyTokens(classNames, generator);
+      const missing = missingApplyTokens(parsed);
       if (missing.length) throw rule.error(`[@teacss] @apply: no rule matched ${missing.map((name) => `"${name}"`).join(", ")}`);
       return { parsed, rule };
     }),
@@ -35,17 +34,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
 
     const source = rule.source;
 
-    const utils = parsed
-      .flatMap(([, util]) => util ?? [])
-      .sort((a, b) => a[0] - b[0])
-      .sort((a, b) => (a[3] ? (generator.parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (generator.parentOrders.get(b[3]) ?? 0) : 0))
-      .reduce((acc, item) => {
-        const target = acc.find((i) => i[1] === item[1] && i[3] === item[3]);
-        if (target) target[2] += item[2];
-        // use spread operator to prevent reassign to generator internal cache
-        else acc.push([...item] as Writeable<StringifiedUtil>);
-        return acc;
-      }, [] as Writeable<StringifiedUtil>[]);
+    const utils = prepareApplyUtilities(parsed, generator.parentOrders);
 
     if (!utils.length) {
       rule.remove();

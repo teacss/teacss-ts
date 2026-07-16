@@ -1,11 +1,9 @@
-import type { StringifiedUtil } from "@teacss/core";
-import { expandVariantGroup, notNull, regexScopePlaceholder } from "@teacss/core";
+import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
 import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
 import { clone, generate, List, parse } from "css-tree";
+import { missingApplyTokens, prepareApplyUtilities, resolveApplyTokens } from "../../apply-core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesContext } from "./types";
-
-type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 
 export async function handleApply(ctx: TransformerDirectivesContext, node: Rule) {
   const { code, generator, options, filename } = ctx;
@@ -44,24 +42,13 @@ export async function parseApply({ code, generator, applyVariable, options, file
 
   // Resolve each token; track the ones that matched no rule (typo / undefined
   // token) so unknown @apply fails loudly instead of silently shipping raw.
-  const parsed = await Promise.all(classNames.map(async (name) => [name, await generator.parseToken(name, "-")] as const));
-  const missing = parsed.filter(([, u]) => u == null).map(([name]) => name);
+  const parsed = await resolveApplyTokens(classNames, generator);
+  const missing = missingApplyTokens(parsed);
   if (missing.length && (options.throwOnMissing ?? true)) {
     throw new Error(`[@teacss] @apply: no rule matched ${missing.map((m) => `"${m}"`).join(", ")}${filename ? ` in ${filename}` : ""}`);
   }
 
-  const utils = parsed
-    .flatMap(([, u]) => u ?? [])
-    .filter(notNull)
-    .sort((a, b) => a[0] - b[0])
-    .sort((a, b) => (a[3] ? (generator.parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (generator.parentOrders.get(b[3]) ?? 0) : 0))
-    .reduce<Writeable<StringifiedUtil>[]>((acc, item) => {
-      const target = acc.find((i) => i[1] === item[1] && i[3] === item[3]);
-      if (target) target[2] += item[2];
-      // use spread operator to prevent reassign to generator internal cache
-      else acc.push([...item]);
-      return acc;
-    }, []);
+  const utils = prepareApplyUtilities(parsed, generator.parentOrders);
 
   let semicolonOffset = original[childNode.loc!.end.offset] === ";" ? 1 : original[childNode.loc!.end.offset] === "@" ? -1 : 0;
 
