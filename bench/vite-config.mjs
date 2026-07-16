@@ -1,15 +1,14 @@
-import tailwindcss from "@tailwindcss/vite";
-import { pluginTeacss } from "../packages-integrations/vite/dist/index.js";
-
-function frameworkPlugins(side, mode) {
+async function frameworkPlugins(side, mode) {
   if (side === "tailwind") {
+    const { default: tailwindcss } = await import("@tailwindcss/vite");
     return tailwindcss(mode === "normalized" ? { optimize: false } : undefined);
   }
+  const { pluginTeacss } = await import("../packages-integrations/vite/dist/index.js");
   if (mode === "defaults") return pluginTeacss();
   return pluginTeacss({ lightningcss: false });
 }
 
-export function createViteConfig({ mode, outDir, root, side = "tailwind" }) {
+export async function createViteConfig({ mode, outDir, root, side = "tailwind" }, { loadPlugins = frameworkPlugins } = {}) {
   if (side !== "tailwind" && side !== "teacss") {
     throw new TypeError(`side must be tailwind or teacss; received ${side}`);
   }
@@ -21,7 +20,6 @@ export function createViteConfig({ mode, outDir, root, side = "tailwind" }) {
     appType: "spa",
     build: {
       copyPublicDir: false,
-      cssCodeSplit: false,
       emptyOutDir: true,
       outDir,
       reportCompressedSize: false,
@@ -33,7 +31,7 @@ export function createViteConfig({ mode, outDir, root, side = "tailwind" }) {
     configFile: false,
     ...(mode === "normalized" ? { css: { transformer: "lightningcss" } } : {}),
     logLevel: "silent",
-    plugins: frameworkPlugins(side, mode),
+    plugins: await loadPlugins(side, mode),
     root,
   };
 }

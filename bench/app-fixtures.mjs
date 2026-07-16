@@ -20,7 +20,7 @@ function componentName(index) {
 
 function tokenFor(side, pair) {
   const token = side === "teacss" ? pair?.tea : pair?.tailwind;
-  if (typeof token !== "string" || token.length === 0 || /[\s"']/u.test(token)) {
+  if (typeof token !== "string" || token.length === 0 || /[\s"]/u.test(token)) {
     throw new TypeError(`fixture tokens must be non-empty static class names; received ${token}`);
   }
   return token;
@@ -80,7 +80,7 @@ function renderEngineCss(side, mode) {
     const entry = mode === "normalized" ? "tailwindcss/utilities.css" : "tailwindcss";
     return `@import "${entry}" source(none);\n@source "./generated/**/*.tsx";\n`;
   }
-  const preset = mode === "normalized" ? "../benchmark-preset.mjs" : "teacss/preset-standard";
+  const preset = mode === "normalized" ? "../benchmark-preset.mjs" : "@teacss/preset-standard";
   return `@preset "${preset}";\n@teacss;\n`;
 }
 
@@ -106,10 +106,9 @@ const INDEX_HTML = `<!doctype html>
 `;
 
 function renderMain(side) {
-  const engineImport = side === "teacss" ? 'import "virtual:teacss.css";' : 'import "./index.css";';
+  const styleImports = side === "teacss" ? 'import "virtual:teacss.css";\nimport "./base.css";\nimport "./index.css";' : 'import "./base.css";\nimport "./index.css";';
   return `import { createRoot } from "react-dom/client";
-import "./base.css";
-${engineImport}
+${styleImports}
 import { App } from "./app";
 
 const root = document.querySelector("#root");

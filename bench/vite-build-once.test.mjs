@@ -1,0 +1,30 @@
+import { describe, expect, it } from "bun:test";
+import { runBuildOnce } from "./vite-build-once.mjs";
+
+describe("single-process Vite build measurement", () => {
+  it("keeps build timing separate from output analysis", async () => {
+    const calls = [];
+    const output = { css: { classSelectors: ["p:[1px]"] }, total: { rawBytes: 12 } };
+    const result = await runBuildOnce(
+      { mode: "normalized", outDir: "/tmp/out", root: "/tmp/root", side: "teacss" },
+      {
+        buildApplication: async (options) => calls.push(["build", options.side]),
+        collectMetrics: async (outDir) => {
+          calls.push(["metrics", outDir]);
+          return output;
+        },
+      },
+    );
+
+    expect(calls).toEqual([
+      ["build", "teacss"],
+      ["metrics", "/tmp/out"],
+    ]);
+    expect(result.output).toEqual(output);
+    expect(result.side).toEqual("teacss");
+    expect(result.mode).toEqual("normalized");
+    expect(result.timing.wallMs >= 0).toEqual(true);
+    expect(result.timing.userCpuMs >= 0).toEqual(true);
+    expect(result.memory.maxRssKiB > 0).toEqual(true);
+  });
+});

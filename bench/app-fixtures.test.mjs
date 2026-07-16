@@ -50,5 +50,11 @@ describe("application benchmark fixtures", () => {
     expect(teacssPreset.includes("preflights: [], safelist: []")).toEqual(true);
     expect(tailwindMain.includes('import "./index.css";')).toEqual(true);
     expect(teacssMain.includes('import "virtual:teacss.css";')).toEqual(true);
+    expect(teacssMain.includes('import "./index.css";')).toEqual(true);
+    expect(teacssMain.indexOf('import "virtual:teacss.css";') < teacssMain.indexOf('import "./base.css";')).toEqual(true);
+
+    const defaults = await prepareAppFixtures({ corpus, fixtureRoot: temporaryRoot, mode: "defaults" });
+    const defaultTeacssCss = await readFile(join(defaults.teacss.root, "src", "index.css"), "utf8");
+    expect(defaultTeacssCss.includes('@preset "@teacss/preset-standard";')).toEqual(true);
   });
 });
