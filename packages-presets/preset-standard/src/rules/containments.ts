@@ -57,11 +57,11 @@ export const containments: Rule<Theme>[] = [
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [
     /^contain-intrinsic-(w|h|a-size|c-size):(.+)$/,
-    (([, k, v]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ([, k, v]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const value = resolveContainIntrinsicValue(theme, v);
       if (value == null) return;
       return [[containIntrinsicProperties[k as keyof typeof containIntrinsicProperties], value]];
-    }) as never,
+    },
     { autocomplete: ["contain-intrinsic-(w|h|a-size|c-size):none", "contain-intrinsic-(w|h|a-size|c-size):$container", "contain-intrinsic-(w|h|a-size|c-size):$spacing", "contain-intrinsic-(w|h|a-size|c-size):<num>", "contain-intrinsic-(w|h|a-size|c-size):[auto_300px]"] },
   ],
   makeGlobalValueRule(/^container-type:(.+)$/, "container-type", "container-type:[]"),

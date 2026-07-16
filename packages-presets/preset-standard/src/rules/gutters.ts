@@ -45,7 +45,7 @@ const insetEndpointDefinitions = [
 ] as const;
 
 function insetComponentRules(token: string, property: string, matcher: RegExp, resolveValue: typeof spacingScale): Rule<Theme>[] {
-  return [...makeStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, (([, value]: string[], { theme }: RuleContext<Theme>) => ({ [property]: resolveValue(theme, value) })) as never, { autocomplete: `${token}:<num>` }]];
+  return [...makeStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, ([, value]: string[], { theme }: RuleContext<Theme>) => ({ [property]: resolveValue(theme, value) }), { autocomplete: `${token}:<num>` }]];
 }
 
 /**
@@ -76,9 +76,9 @@ export const gutters: Rule<Theme>[] = [
   ...makeStaticRules("gap-column", ["normal"], { property: "column-gap" }),
   ...makeStaticRules("gap-row", ["normal"], { property: "row-gap" }),
 
-  [/^gap:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: gapValue(theme, v, 2) })) as never, { autocomplete: ["gap:$spacing", "gap:<num>"] }],
-  [/^gap-column:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-column:<num>" }],
-  [/^gap-row:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-row:<num>" }],
+  [/^gap:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: gapValue(theme, v, 2) }), { autocomplete: ["gap:$spacing", "gap:<num>"] }],
+  [/^gap-column:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": gapValue(theme, v, 1) }), { autocomplete: "gap-column:<num>" }],
+  [/^gap-row:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": gapValue(theme, v, 1) }), { autocomplete: "gap-row:<num>" }],
 
   makeGlobalValueRule(/^rule:(.+)$/, "rule", "rule:[]"),
   makeGlobalValueRule(/^rule-column:(.+)$/, "column-rule", "rule-column:[]"),
@@ -89,9 +89,9 @@ export const gutters: Rule<Theme>[] = [
   makeArbitraryValueRule(/^rule-row-break:(.+)$/, "row-rule-break", "rule-row-break:[]"),
   makeArbitraryValueRule(/^rule-overlap:(.+)$/, "rule-overlap", "rule-overlap:[]"),
 
-  [/^rule-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-inset:<num>" }],
-  [/^rule-column-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-column-inset:<num>" }],
-  [/^rule-row-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-row-inset:<num>" }],
+  [/^rule-inset:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ "rule-inset": spacingScale(theme, v) }), { autocomplete: "rule-inset:<num>" }],
+  [/^rule-column-inset:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) }), { autocomplete: "rule-column-inset:<num>" }],
+  [/^rule-row-inset:(.+)$/, ([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-rule-inset": spacingScale(theme, v) }), { autocomplete: "rule-row-inset:<num>" }],
 
   ...insetShorthandDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, spacingScale)),
   ...insetEndpointDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, insetEndpointValue)),

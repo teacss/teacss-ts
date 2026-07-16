@@ -74,12 +74,12 @@ function logicalSizeProp(minmax: string, axis: "a" | "c"): string {
 export const sizing: Rule<Theme>[] = [
   [
     /^(?:(min|max)-)?([wh]):(.+)$/,
-    (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
       const v = resolveSize(theme, axis as "w" | "h", s, kind);
       if (v == null) return;
       return [[sizeProp(mm ? `${mm}-` : "", axis as "w" | "h"), v]];
-    }) as never,
+    },
     {
       autocomplete: ["(w|h):<num>", "(w|h):$container", "(w|h):(full|screen|fit|min|max|auto|stretch|contain)", "min-(w|h):<num>", "min-(w|h):$container", "min-(w|h):(full|screen|fit|min|max|auto|stretch|contain)", "max-(w|h):<num>", "max-(w|h):$container", "max-(w|h):(full|screen|fit|min|max|none|stretch|contain)"],
     },
@@ -87,13 +87,13 @@ export const sizing: Rule<Theme>[] = [
 
   [
     /^(?:(min|max)-)?([ac])-size:(.+)$/,
-    (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const logicalAxis = axis as "a" | "c";
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
       const v = resolveSize(theme, logicalAxis === "a" ? "w" : "h", s, kind);
       if (v == null) return;
       return [[logicalSizeProp(mm ? `${mm}-` : "", logicalAxis), v]];
-    }) as never,
+    },
     { autocomplete: ["(a|c)-size:<num>", "min-(a|c)-size:<num>", "max-(a|c)-size:<num>"] },
   ],
 ];

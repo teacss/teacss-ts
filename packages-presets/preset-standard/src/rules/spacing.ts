@@ -66,7 +66,7 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
   // property-side `-m:4`. The value may therefore start with `-`.
   return [
     matcher,
-    (([, matchedDirection, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ([, matchedDirection, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = property === "inset" ? resolveInsetValue(size, theme) : property === "padding" ? resolvePaddingValue(size, theme) : resolveSpacingValue(size, theme);
       if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
@@ -74,7 +74,7 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
         return insetEdgeMap[direction].map((p) => [p, v]);
       }
       return directionMap[direction].map((item) => [`${property}${item}`, v]);
-    }) as never,
+    },
     { autocomplete },
   ];
 }

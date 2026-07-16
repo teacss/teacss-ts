@@ -151,11 +151,11 @@ function shadowOutlineRules(): Rule<Theme>[] {
     [/^inset-shadow-outline-color:(.+)$/, shadowColorHandler("--T-inset-shadow-outline-color"), { autocomplete: "inset-shadow-outline-color:$colors" }],
     [
       /^shadow-outline-offset:(.+)$/,
-      (([, d]: string[]) => {
+      ([, d]: string[]) => {
         if (d === "px") return undefined;
         const width = shadowOutlineLength(d);
         return width == null ? undefined : { "--T-shadow-outline-offset-width": width };
-      }) as never,
+      },
       { autocomplete: "shadow-outline-offset:<num>" },
     ],
     [/^shadow-outline-offset-color:(.+)$/, shadowColorHandler("--T-shadow-outline-offset-color"), { autocomplete: "shadow-outline-offset-color:$colors" }],

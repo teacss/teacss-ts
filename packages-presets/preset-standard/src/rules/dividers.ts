@@ -52,24 +52,32 @@ function divideColor(value: string, ctx: RuleContext<Theme>) {
 }
 
 export const dividers: Rule<Theme>[] = [
-  [/^divide-color:(.+)$/, (([, value]: string[], ctx: RuleContext<Theme>) => divideColor(value, ctx)) as never, { autocomplete: "divide-color:$colors" }],
+  [/^divide-color:(.+)$/, ([, value]: string[], ctx: RuleContext<Theme>) => divideColor(value, ctx), { autocomplete: "divide-color:$colors" }],
   [
     /^divide-style:(.+)$/,
-    (([, value]: string[], { symbols }: RuleContext<Theme>) => {
+    ([, value]: string[], { symbols }: RuleContext<Theme>) => {
       if (!(constants.borderStyleValues as readonly string[]).includes(value)) return;
       return divideComposition(symbols.selector, { "--T-divide-style": value });
-    }) as never,
+    },
     { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
   ],
   [
     /^divide-([xy])-width:(.+)$/,
-    (([, axis, value]: [string, DivideAxis, string], { symbols }: RuleContext<Theme>) => {
+    ([, axis, value]: RegExpMatchArray, { symbols }: RuleContext<Theme>) => {
+      if (axis !== "x" && axis !== "y") return;
       let width = divideWidthValue(value);
       if (width === "0") width = "0px";
       if (width == null) return;
       return divideWidth(axis, width, symbols.selector);
-    }) as never,
+    },
     { autocomplete: ["divide-(x|y)-width:<num>"] },
   ],
-  [/^divide-([xy])$/, (([, axis]: [string, DivideAxis], { symbols }: RuleContext<Theme>) => divideWidth(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
+  [
+    /^divide-([xy])$/,
+    ([, axis]: RegExpMatchArray, { symbols }: RuleContext<Theme>) => {
+      if (axis !== "x" && axis !== "y") return;
+      return divideWidth(axis, "1px", symbols.selector);
+    },
+    { autocomplete: ["divide-(x|y)"] },
+  ],
 ];
