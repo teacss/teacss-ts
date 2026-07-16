@@ -14,6 +14,18 @@ export function createBuildScheduler(build: () => Promise<unknown>, onError: (er
   return debounce(() => build().catch(onError), wait);
 }
 
+export function createSerialTaskScheduler<Arguments extends unknown[], Result>(task: (...arguments_: Arguments) => Promise<Result>, onError: (error: unknown) => unknown) {
+  let tail = Promise.resolve<unknown>(undefined);
+  return (...arguments_: Arguments): Promise<Result> => {
+    const result = tail.then(() => task(...arguments_));
+    tail = result.then(
+      () => undefined,
+      (error) => onError(error),
+    );
+    return result;
+  };
+}
+
 export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "entries">) {
   const seen = new Set<string>();
   const patterns: string[] = [];

@@ -1,9 +1,9 @@
 import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
-import { hash, SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT, toArray } from "@teacss/core";
+import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
-import { applyTransformerPipeline, createContext } from "@teacss/runtime";
+import { createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -11,13 +11,9 @@ import { glob } from "tinyglobby";
 import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
+import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
-
-function stripSkippedCode(code: string) {
-  if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
-  return code.replace(SKIP_COMMENT_RE, "");
-}
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
 
 async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
   if (ctx.getConfigFileList().length || !preset) return;
@@ -85,6 +81,16 @@ export async function initializeConfig(options: CliOptions) {
 
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
+  const reusableEntries = new Map<string, FileEntryItem[]>();
+  const previousIds = new Set<string>();
+  for (const item of cache.values()) {
+    for (const entry of item) {
+      previousIds.add(entry.id);
+      const existing = reusableEntries.get(entry.id) || [];
+      existing.push(entry);
+      reusableEntries.set(entry.id, existing);
+    }
+  }
 
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
@@ -99,7 +105,11 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
 
     const addToCache = (file: string, code: string, key: string) => {
       const existing = newCache.get(key) || [];
-      existing.push({ id: file, code, rewrite });
+      const reusable = reusableEntries.get(file);
+      const reusableIndex = reusable?.findIndex((item) => (item.code === code || item.rewrittenCode === code || item.pendingRewrittenCode === code) && item.rewrite === rewrite) ?? -1;
+      const item = reusableIndex >= 0 ? reusable!.splice(reusableIndex, 1)[0]! : { id: file, code, rewrite };
+      if (reusable?.length === 0) reusableEntries.delete(file);
+      existing.push(item);
       newCache.set(key, existing);
     };
 
@@ -124,6 +134,11 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     }
   }
 
+  for (const entries of reusableEntries.values()) {
+    for (const entry of entries) invalidateFileEntry(entry);
+  }
+  const nextIds = new Set(Array.from(newCache.values()).flatMap((entries) => entries.map((entry) => entry.id)));
+  await releaseRemovedFileEntries(options.ctx, previousIds, nextIds);
   cache.clear();
   for (const [key, value] of newCache) {
     cache.set(key, value);
@@ -141,6 +156,7 @@ export async function build(_options: CliOptions) {
    * value: array of source files with their code
    */
   const fileCache = new Map<string, FileEntryItem[]>();
+  const fileEntryCacheState = createFileEntryCacheState();
   const configResult = await initializeConfig(_options);
   const options = await resolveOptions(_options, configResult.config, configResult.ctx);
   const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
@@ -177,7 +193,13 @@ export async function build(_options: CliOptions) {
   await startWatcher().catch(handleError);
 
   async function generate(options: ResolvedCliOptions) {
-    return Promise.all(Array.from(fileCache.entries()).map(([outFile, entries]) => generateSingle(options, outFile, entries)));
+    const outputs = Array.from(fileCache.entries());
+    const prepared = await prepareFileEntries(
+      options.ctx,
+      outputs.flatMap(([, entries]) => entries),
+      fileEntryCacheState,
+    );
+    return Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
   }
 
   async function startWatcher() {
@@ -185,6 +207,7 @@ export async function build(_options: CliOptions) {
     const { ctx } = options;
     const queuedEvents: Array<[string, string]> = [];
     let canHandleEvents = false;
+    const scheduleWatchEvent = createSerialTaskScheduler(handleWatchEvent, handleError);
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     // Retain previously seen config sources so a deleted entry is still
     // recognized when the watcher reports its recreation.
@@ -197,14 +220,14 @@ export async function build(_options: CliOptions) {
           queuedEvents.push([type, file]);
           return;
         }
-        void handleWatchEvent(type, file).catch(handleError);
+        void scheduleWatchEvent(type, file);
       },
       watchedFiles,
     );
 
     canHandleEvents = true;
     for (const [type, file] of queuedEvents) {
-      void handleWatchEvent(type, file).catch(handleError);
+      void scheduleWatchEvent(type, file);
     }
     queuedEvents.length = 0;
     await waitForWatcherReady(watcher);
@@ -219,6 +242,9 @@ export async function build(_options: CliOptions) {
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (configSources.has(absolutePath)) {
+        for (const files of fileCache.values()) {
+          for (const entry of files) invalidateFileEntry(entry);
+        }
         await ctx.reloadConfig();
         await applyFallbackPreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
@@ -237,18 +263,26 @@ export async function build(_options: CliOptions) {
           logger.log(`${green(type)} ${dim(file)}`);
           const content = await fs.readFile(absolutePath, "utf8");
 
-          for (const [, files] of fileCache.entries()) {
-            const fileEntry = files.find((f) => f.id === absolutePath);
-            if (fileEntry) {
-              fileEntry.code = content;
+          const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
+          const isSelfWrite = changedEntries.some((fileEntry) => fileEntry.rewrittenCode === content || fileEntry.pendingRewrittenCode === content);
+          if (!isSelfWrite) {
+            for (const fileEntry of changedEntries) {
+              if (fileEntry.code !== content || fileEntry.rewrittenCode !== undefined) {
+                invalidateFileEntry(fileEntry);
+                fileEntry.rewrittenCode = undefined;
+                fileEntry.code = content;
+              }
             }
           }
         } else if (type === "unlink") {
           logger.log(`${green(type)} ${dim(file)}`);
           for (const [, files] of fileCache.entries()) {
-            const index = files.findIndex((f) => f.id === absolutePath);
-            if (index !== -1) {
-              files.splice(index, 1);
+            for (let index = files.length - 1; index >= 0; index--) {
+              const entry = files[index]!;
+              if (entry.id === absolutePath) {
+                invalidateFileEntry(entry);
+                files.splice(index, 1);
+              }
             }
           }
           await ctx.extract("", absolutePath);
@@ -263,47 +297,48 @@ export async function build(_options: CliOptions) {
   }
 }
 
-async function transformFiles(ctx: ReturnType<typeof createContext>, sources: FileEntryItem[]) {
-  return Promise.all(
-    sources.map(async (source) => {
-      const transformsRes = await applyTransformerPipeline(ctx, source.transformedCode ?? source.code, source.id);
-      return {
-        ...source,
-        transformedCode: transformsRes?.code ?? source.transformedCode,
-      };
-    }),
-  );
-}
-
-async function generateSingle(options: ResolvedCliOptions, outFile: string, files: FileEntryItem[]) {
+async function generateSingle(options: ResolvedCliOptions, outFile: string, files: FileEntryItem[], preparedFiles: Map<FileEntryItem, PreparedFileEntry>) {
   const start = performance.now();
   const { ctx } = options;
-  const transformedFiles = await transformFiles(ctx, files);
   const tokens = new Set<string>();
   const rewriter = [];
   const css = [];
   let matchedLen = 0;
 
-  for (const file of transformedFiles) {
-    const input = stripSkippedCode(file.transformedCode || file.code);
+  for (const file of files) {
+    const prepared = preparedFiles.get(file)!;
+    const { input } = prepared;
     if (!input) continue;
 
     if (file.id.endsWith(".css")) {
       const sourcePath = relative(options.cwd, file.id);
       css.push(process.env.CI || process.env.NODE_ENV === "test" || options.minify ? input : `/* Source: ${sourcePath} */\n${input}`.trim());
     } else {
-      (
-        await ctx.generator.generate(input, {
-          preflights: false,
-          safelist: false,
-          minify: true,
-          id: file.id,
-        })
-      ).matched.forEach((i) => tokens.add(i));
+      prepared.tokens.forEach((token) => tokens.add(token));
     }
 
-    if (file.rewrite && file.transformedCode) {
-      rewriter.push(fs.writeFile(file.id, file.transformedCode!, "utf-8"));
+    if (prepared.shouldRewrite) {
+      rewriter.push(
+        (async () => {
+          if (!canRewriteFileEntry(file, prepared)) return;
+          let currentCode: string;
+          try {
+            currentCode = await fs.readFile(file.id, "utf8");
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
+            throw error;
+          }
+          if ((currentCode !== prepared.sourceCode && currentCode !== file.rewrittenCode) || !canRewriteFileEntry(file, prepared)) return;
+          const transformedCode = prepared.transformedCode!;
+          file.pendingRewrittenCode = transformedCode;
+          try {
+            await fs.writeFile(file.id, transformedCode, "utf-8");
+            markFileEntryRewritten(file, prepared);
+          } finally {
+            if (file.pendingRewrittenCode === transformedCode) file.pendingRewrittenCode = undefined;
+          }
+        })(),
+      );
     }
   }
 

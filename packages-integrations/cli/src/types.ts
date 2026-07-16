@@ -85,5 +85,17 @@ export interface FileEntryItem {
   id: string;
   code: string;
   rewrite: boolean;
+  /** Exact source value used to populate the cached fields below. */
+  processedCode?: string;
+  /** Monotonic invalidation marker guarding asynchronous cache commits. */
+  cacheRevision?: number;
+  input?: string;
+  /** Transform output currently being written, used to recognize early watcher events. */
+  pendingRewrittenCode?: string;
+  /** Last transformed source confirmed written by rewrite mode. */
+  rewrittenCode?: string;
+  /** Global transform epoch used to validate the cached matched-token set. */
+  tokenEpoch?: number;
+  tokens?: Set<string>;
   transformedCode?: string;
 }

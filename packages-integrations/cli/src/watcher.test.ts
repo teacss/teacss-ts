@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 setDefaultTimeout(10_000);
 
@@ -163,6 +163,33 @@ it("serializes a trailing build behind the current build", async () => {
   expect(maximumActiveBuilds).toEqual(1);
 });
 
+it("processes every watcher task in arrival order", async () => {
+  const order: string[] = [];
+  let releaseFirst!: () => void;
+  const firstPaused = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  const schedule = createSerialTaskScheduler(
+    async (value: string) => {
+      order.push(`start:${value}`);
+      if (value === "first") await firstPaused;
+      order.push(`end:${value}`);
+    },
+    () => undefined,
+  );
+
+  const first = schedule("first");
+  const second = schedule("second");
+  const third = schedule("third");
+  await Promise.resolve();
+  expect(order).toEqual(["start:first"]);
+
+  releaseFirst();
+  await Promise.all([first, second, third]);
+
+  expect(order).toEqual(["start:first", "end:first", "start:second", "end:second", "start:third", "end:third"]);
+});
+
 async function waitFor(check: () => boolean) {
   for (let attempt = 0; attempt < 100; attempt++) {
     if (check()) return;
@@ -277,6 +304,34 @@ it("retransforms the latest source in watch mode", async () => {
       writeFileSync(source, '<div class=":css: m:2"></div>\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
       expect(readFileSync(output, "utf8")).not.toContain("padding:");
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("keeps compiled-class ownership after a rewrite watcher event", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-rewrite-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class=":css-card: d:flex"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"));
+      watcher.emit("all", "change", source);
+      await new Promise((resolve) => setTimeout(resolve, 250));
+
+      expect(readFileSync(source, "utf8").includes(":css-card:")).toEqual(false);
+      expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
+
+      watcher.emit("all", "addDir", root);
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
     } finally {
       await watcher.close();
     }
