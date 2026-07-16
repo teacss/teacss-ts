@@ -33,15 +33,11 @@ async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset
   });
 }
 
-async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): Promise<ResolvedCliOptions> {
-  const resolvedOptions = {
-    ...options,
-    entries: [],
-    debug: options.debug || false,
-  } as unknown as ResolvedCliOptions;
+function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, ctx: ResolvedCliOptions["ctx"]): ResolvedCliOptions {
+  const entries: ResolvedCliOptions["entries"] = [];
 
   if (options.patterns?.length) {
-    resolvedOptions.entries.push({
+    entries.push({
       patterns: options.patterns,
       outFile: options.outFile ?? resolve(options.cwd!, "tea.css"),
       rewrite: (options.rewrite || options.writeTransformed) ?? false,
@@ -56,17 +52,23 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): 
     rewrite: entry.rewrite !== undefined ? entry.rewrite : ((options.rewrite || options.writeTransformed) ?? false),
     splitCss: entry.splitCss !== undefined ? entry.splitCss : (options.splitCss ?? true),
   }));
-  resolvedOptions.entries.push(...configEntries);
+  entries.push(...configEntries);
 
-  if (!resolvedOptions.entries.length) {
+  if (!entries.length) {
     throw new PrettyError(`No glob patterns provided. Pass them directly, e.g. ${cyan("teacss <path/to/**/*>")}.`);
   }
 
-  if (resolvedOptions.writeTransformed) {
+  if (options.writeTransformed) {
     consola.warn(`--write-transformed is deprecated, please use ${yellow("--rewrite")} instead.`);
   }
 
-  return resolvedOptions;
+  return {
+    ...options,
+    cwd: options.cwd!,
+    entries,
+    ctx,
+    debug: options.debug || false,
+  };
 }
 
 export async function initializeConfig(options: CliOptions) {
@@ -139,8 +141,7 @@ export async function build(_options: CliOptions) {
    */
   const fileCache = new Map<string, FileEntryItem[]>();
   const configResult = await initializeConfig(_options);
-  const options = await resolveOptions(_options, configResult.config);
-  options.ctx = configResult.ctx;
+  const options = resolveOptions(_options, configResult.config, configResult.ctx);
   const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
 
   if (options.stdout && options.outFile) {
@@ -219,7 +220,7 @@ export async function build(_options: CliOptions) {
       if (configSources.has(absolutePath)) {
         await ctx.reloadConfig();
         await applyFallbackPreset(ctx, _options.preset);
-        const newOptions = await resolveOptions(_options, ctx.generator.config);
+        const newOptions = resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);
 

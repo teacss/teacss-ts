@@ -2,6 +2,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commands, type Disposable, type ExtensionContext, type LogOutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
 import { LanguageClient, type LanguageClientOptions, type ServerOptions, TransportKind } from "vscode-languageclient/node";
+import { DOCUMENT_LANGUAGES } from "./document-languages";
 import { activateSyntaxHighlightDecorations } from "./highlight";
 
 /**
@@ -9,7 +10,7 @@ import { activateSyntaxHighlightDecorations } from "./highlight";
  * whether it actually has anything to offer; this only scopes which documents
  * the client forwards.
  */
-const DOCUMENT_SELECTOR = ["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"].map((language) => ({ scheme: "file", language }));
+const DOCUMENT_SELECTOR = DOCUMENT_LANGUAGES.map((language) => ({ scheme: "file", language }));
 
 let client: LanguageClient | undefined;
 let syntaxHighlightDecorations: Disposable | undefined;

@@ -1,7 +1,8 @@
 import { ColorThemeKind, type Disposable, Position, Range, type TextDocument, type TextEditor, type TextEditorDecorationType, window, workspace } from "vscode";
 import type { LanguageClient } from "vscode-languageclient/node";
+import { DOCUMENT_LANGUAGES } from "./document-languages";
 
-const DOCUMENT_LANGUAGES = new Set(["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"]);
+const documentLanguageSet = new Set<string>(DOCUMENT_LANGUAGES);
 
 const TOKEN_TYPES = ["property", "class", "keyword", "number", "enumMember", "string", "operator", "type"] as const;
 const TOKEN_MODIFIERS = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "condition", "teacss"] as const;
@@ -119,7 +120,7 @@ function activePalette(): Palette {
 }
 
 function isSupportedDocument(document: TextDocument): boolean {
-  return document.uri.scheme === "file" && DOCUMENT_LANGUAGES.has(document.languageId);
+  return document.uri.scheme === "file" && documentLanguageSet.has(document.languageId);
 }
 
 function isEnabled(document: TextDocument): boolean {

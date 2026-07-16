@@ -1,0 +1,1 @@
+export const DOCUMENT_LANGUAGES = ["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"] as const;
