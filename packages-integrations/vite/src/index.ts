@@ -62,6 +62,17 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   const moduleOutputs = new Map<string, string>();
   const pendingTransforms = new Set<Promise<void>>();
   let configReplay: Promise<void> | undefined;
+  let generatedCss:
+    | {
+        config: object;
+        promise: Promise<string>;
+        tokens: string[];
+      }
+    | undefined;
+
+  function clearGeneratedCss() {
+    generatedCss = undefined;
+  }
 
   function recordConfigSources(root = ctx.root) {
     const activeSources = ctx.getConfigFileList().map(normalizePath);
@@ -88,11 +99,36 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
   async function generate() {
     await ctx.flushTasks();
-    const { css } = await ctx.generator.generate(ctx.tokens, { minify: false });
-    return css;
+    const cached = generatedCss;
+    if (cached && cached.config === ctx.generator.config && cached.tokens.length === ctx.tokens.size) {
+      let index = 0;
+      let unchanged = true;
+      for (const token of ctx.tokens) {
+        if (cached.tokens[index++] !== token) {
+          unchanged = false;
+          break;
+        }
+      }
+      if (unchanged) return await cached.promise;
+    }
+
+    const tokens = [...ctx.tokens];
+    const snapshot = {
+      config: ctx.generator.config,
+      promise: ctx.generator.generate(tokens, { minify: false }).then(({ css }) => css),
+      tokens,
+    };
+    generatedCss = snapshot;
+    try {
+      return await snapshot.promise;
+    } catch (error) {
+      if (generatedCss === snapshot) generatedCss = undefined;
+      throw error;
+    }
   }
 
   function invalidateEntry() {
+    clearGeneratedCss();
     if (!server) return;
     const mod = server.moduleGraph.getModuleById(resolvedEntry);
     if (!mod) return;
@@ -115,9 +151,18 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   function disposeServerBindings() {
     removeServerCloseListener?.();
     removeServerCloseListener = undefined;
+    server = undefined;
+  }
+
+  function ensureInvalidationBinding() {
+    disposeInvalidation ??= ctx.onInvalidate(invalidateEntry);
+  }
+
+  function disposeBindings() {
+    clearGeneratedCss();
+    disposeServerBindings();
     disposeInvalidation?.();
     disposeInvalidation = undefined;
-    server = undefined;
   }
 
   async function transformModule(code: string, id: string) {
@@ -134,6 +179,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       } else {
         if (ctx.modules.has(id)) await ctx.extract("", id);
       }
+      clearGeneratedCss();
       return transformed ?? null;
     } finally {
       if (latestTransforms.get(id) === request) latestTransforms.delete(id);
@@ -219,9 +265,11 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
       await resolveEntryId();
+      ensureInvalidationBinding();
     },
 
     buildStart() {
+      ensureInvalidationBinding();
       recordConfigSources();
       for (const file of configSources) this.addWatchFile(file);
     },
@@ -230,10 +278,10 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       disposeServerBindings();
       server = _server;
       // Regenerate the virtual stylesheet when the config reloads.
-      disposeInvalidation = ctx.onInvalidate(invalidateEntry);
+      ensureInvalidationBinding();
       if (_server.httpServer) {
         const close = () => {
-          if (server === _server) disposeServerBindings();
+          if (server === _server) disposeBindings();
         };
         _server.httpServer.once("close", close);
         removeServerCloseListener = () => _server.httpServer?.off("close", close);
@@ -241,7 +289,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     closeBundle() {
-      disposeServerBindings();
+      disposeBindings();
     },
 
     transformIndexHtml: {

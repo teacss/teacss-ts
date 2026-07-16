@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from "bun:test";
+import { afterEach, expect, it, spyOn } from "bun:test";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -67,6 +67,9 @@ it("keeps one invalidation listener and releases it when the plugin closes", asy
   await main.closeBundle();
   expect(invalidationListeners.length).toEqual(0);
 
+  main.buildStart.call({ addWatchFile() {} });
+  expect(invalidationListeners.length).toEqual(1);
+
   const third = createServer();
   main.configureServer(third);
   expect(invalidationListeners.length).toEqual(1);
@@ -88,6 +91,73 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   const css = await main.load(resolved);
   expect(css).toContain("padding");
   expect(css).toContain("background-color");
+});
+
+it("reuses a generated CSS snapshot until source extraction invalidates it", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+  const id = join(root, "snapshot.html");
+  const httpServer = new EventEmitter();
+  const server = {
+    httpServer,
+    moduleGraph: { getModuleById: () => undefined },
+    ws: { send() {} },
+  };
+
+  await main.configResolved({ command: "serve", root });
+  main.configureServer(server);
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="p:4"></div>', id);
+  const generate = spyOn(ctx.generator, "generate");
+
+  const first = await main.load(resolved);
+  const repeated = await main.load(resolved);
+  expect(repeated).toEqual(first);
+  expect(generate.mock.calls.length).toEqual(1);
+
+  await main.transform('<div class="p:2"></div>', id);
+  const changed = await main.load(resolved);
+  expect(changed.includes(".p\\:2")).toEqual(true);
+  expect(changed.includes(".p\\:4")).toEqual(false);
+  expect(generate.mock.calls.length).toEqual(2);
+
+  httpServer.emit("close");
+  main.configureServer(server);
+  const rebound = await main.load(resolved);
+  expect(rebound).toEqual(changed);
+  expect(generate.mock.calls.length).toEqual(3);
+  generate.mockRestore();
+});
+
+it("refreshes generated CSS after public context state changes", async () => {
+  const plugins = pluginTeacss({
+    rules: [
+      ["brand", { color: "red" }],
+      ["other", { color: "green" }],
+    ],
+  });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+
+  await main.configResolved({ command: "serve", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  expect(await main.load(resolved)).toEqual("");
+
+  ctx.tokens.add("brand");
+  const added = await main.load(resolved);
+  expect(added.includes("color:red")).toEqual(true);
+
+  ctx.tokens.delete("brand");
+  ctx.tokens.add("other");
+  const replaced = await main.load(resolved);
+  expect(replaced.includes("color:green")).toEqual(true);
+  expect(replaced.includes("color:red")).toEqual(false);
+
+  await ctx.generator.setConfig({ rules: [["other", { color: "blue" }]] });
+  const reconfigured = await main.load(resolved);
+  expect(reconfigured.includes("color:blue")).toEqual(true);
+  expect(reconfigured.includes("color:green")).toEqual(false);
 });
 
 it("removes tokens when a served module no longer contains them", async () => {
@@ -991,4 +1061,30 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   expect(bundle["b.css"].source).toContain("padding");
   expect(bundle["b.css"].source).not.toContain("teacss-placeholder");
   expect(bundle["image.bin"].source).toEqual(binaryAsset);
+});
+
+it("invalidates generated CSS snapshots when the build context changes", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+  const id = join(root, "build-snapshot.html");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  const placeholder = await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', id);
+
+  const firstBundle: Record<string, any> = {
+    "first.css": { type: "asset", fileName: "first.css", source: placeholder },
+  };
+  await main.generateBundle({}, firstBundle);
+  expect(firstBundle["first.css"].source.includes(".p\\:4")).toEqual(true);
+
+  await ctx.extract('<div class="p:2"></div>', id);
+  const secondBundle: Record<string, any> = {
+    "second.css": { type: "asset", fileName: "second.css", source: placeholder },
+  };
+  await main.generateBundle({}, secondBundle);
+  expect(secondBundle["second.css"].source.includes(".p\\:2")).toEqual(true);
+  expect(secondBundle["second.css"].source.includes(".p\\:4")).toEqual(false);
 });
