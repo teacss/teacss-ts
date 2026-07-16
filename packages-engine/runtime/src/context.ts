@@ -236,9 +236,9 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     stagedTransformerTokens: Set<string>,
     stagedRemovedIds: Set<string>,
     releases: readonly (() => void)[],
-  ): Promise<unknown[]> {
+  ): Promise<void> {
+    const cleanupErrors: unknown[] = [];
     try {
-      const cleanupErrors: unknown[] = [];
       const retainedTransformers = new Set(prepared.config.transformers ?? []);
       const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
       for (const module of stagedModules) {
@@ -277,11 +277,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       for (const token of stagedTransformerTokens) tokens.add(token);
       invalidate();
       dispatchReload();
-      return cleanupErrors;
     } finally {
       previousTransformerContext?.detach();
       for (const release of releases) release();
     }
+    reportRuntimeErrors("Post-commit module cleanup failed", cleanupErrors);
   }
 
   async function runReload(version: number, requestRoot: string) {
@@ -350,9 +350,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         return result;
       }
 
-      const cleanupErrors = await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, releases);
-
-      reportRuntimeErrors("Post-commit module cleanup failed", cleanupErrors);
+      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, releases);
 
       return result;
     }

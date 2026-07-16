@@ -162,6 +162,41 @@ describe("defaults", () => {
     expect(observedEvents).toEqual([[1, 1]]);
   });
 
+  it("reports post-commit cleanup errors before reload observer microtasks run", async () => {
+    const order: string[] = [];
+    const report = spyOn(console, "error").mockImplementation((label) => {
+      if (label === "[@teacss/runtime] Post-commit module cleanup failed:") order.push("report");
+    });
+    const config: UserConfig = {
+      transformers: [
+        {
+          name: "failing-cleanup",
+          transform() {},
+          onModuleRemoved() {
+            throw new Error("cleanup failed");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+
+    try {
+      await ctx.ready;
+      await applyTransformerPipeline(ctx, "source", "app.tsx");
+      await ctx.extract("source", "app.tsx");
+      ctx.onReload(() => {
+        queueMicrotask(() => order.push("observer-microtask"));
+      });
+
+      config.transformers = [{ name: "replacement", transform() {} }];
+      await ctx.reloadConfig();
+
+      expect(order).toEqual(["report", "observer-microtask"]);
+    } finally {
+      report.mockRestore();
+    }
+  });
+
   it("keeps committed reload state when observers and old cleanup fail", async () => {
     const report = spyOn(console, "error").mockImplementation(() => {});
     let cleanupCalls = 0;
