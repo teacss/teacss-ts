@@ -1,8 +1,45 @@
 # Baseline results
 
+## Strict literal-only generation — 2026-07-16
+
+_Captured on engine commit `b5ac9ee4` · Apple M2 Max, arm64 · macOS 15.7.5
+(24G624) · Bun 1.3.14 / Node 24.9.0 · Tailwind CSS 4.3.2 · Lightning CSS
+1.32.0 · Storybook development service remained active during capture._
+
+The table reports the median of three independent runner medians. Each runner
+used ten measured samples after two warmups, with an equal 5/5 split of which
+engine ran first. Setup was measured separately at TeaCSS 1.05ms and Tailwind
+0.64ms. All 31,000 candidate pairs passed raw coverage and exact declaration
+validation before timing.
+
+| Utilities | TeaCSS | Tailwind | TeaCSS / Tailwind |
+| ---: | ---: | ---: | ---: |
+| 200 | 5.84ms | 0.66ms | 8.85× |
+| 2,000 | 18.63ms | 6.97ms | 2.67× |
+| 10,000 | 74.48ms | 36.55ms | 2.04× |
+| 31,000 | 339.77ms | 129.27ms | 2.63× |
+
+| 31,000 utilities | TeaCSS | Tailwind | TeaCSS / Tailwind |
+| --- | ---: | ---: | ---: |
+| Minified | 1050.9KB | 994.3KB | 1.06× |
+| Gzip | 148.0KB | 159.0KB | 0.93× |
+
+This result covers complete CSS generation for literal utilities only. It does
+not measure theme aliases, variants, incremental rebuilds, file scanning, or
+browser runtime behavior. Re-run `bun run bench` before citing it on another
+machine.
+
+---
+
+> Historical TeaCSS-versus-Tailwind snapshot: the SIMPLE, EXTREME, and HEAVY
+> corpora below came from the retired permissive harness, which permissively
+> filtered and reported non-emitting pairs rather than treating them as failures.
+> Do not compare these rows with the current strict literal-only benchmark. From
+> the repository root, run `bun run bench` to capture a current result.
+
 _Captured 2026-06-28 · Apple M2 Max (12 cores) · bun 1.3.14 / node v26.3.0 / darwin arm64 · tailwindcss 4.3.1 · lightningcss 1.32.0 · after the generation-hot-path optimizations (#698 sync fast-path · #699 prefix bucketing · #702 GC round 1 · v00.49 condition descriptor cache)_
 
-Three corpora: SIMPLE (common utilities), EXTREME (deep variant stacks, complex arbitrary values, uncommon variants), and HEAVY (SIMPLE + thousands of arbitrary values × depth-≤6 variant stacks, ≈107k utilities, swept to 100k). Methodology + interpretation: see [README.md](README.md). Absolute ms are machine-specific — the ratio is the portable signal. HEAVY uses median-2, so its large-N rows carry run-to-run noise (±~10%); the trend is stable across runs.
+Three corpora: SIMPLE (common utilities), EXTREME (deep variant stacks, complex arbitrary values, uncommon variants), and HEAVY (SIMPLE + thousands of arbitrary values × depth-≤6 variant stacks, ≈107k utilities, swept to 100k). The retired protocol is summarized in this section; the current README documents only its strict replacement. Absolute ms are machine-specific — the ratio is the portable signal. HEAVY uses median-2, so its large-N rows carry run-to-run noise (±~10%); the trend is stable across runs.
 
 ```
 setup-only (one-time config/theme parse): TeaCSS 0.7ms · Tailwind 1.3ms

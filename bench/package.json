@@ -1,11 +1,12 @@
 {
   "name": "teacss-bench",
   "private": true,
-  "description": "Performance + output-size benchmark: TeaCSS vs Tailwind v4. Standalone (not a workspace member); imports TeaCSS from ../packages-* source.",
+  "description": "Performance + output-size benchmark: TeaCSS vs Tailwind v4. Standalone (not a workspace member); imports built TeaCSS packages from ../packages-*.",
   "homepage": "https://css.teasim.com",
   "type": "module",
   "scripts": {
     "bench": "bun run bench.mjs",
+    "bench:validate": "bun run bench.mjs --validate-only",
     "merge-bench": "bun run merge-bench.mjs",
     "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"
   },
