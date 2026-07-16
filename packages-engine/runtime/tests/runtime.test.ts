@@ -80,6 +80,21 @@ describe("defaults", () => {
     expect(eventInvalidations).toEqual(2);
   });
 
+  it("publishes the next pipeline filter before config observer microtasks run", async () => {
+    const config: UserConfig = { content: { pipeline: { include: ["**/*.old"] } } };
+    const ctx = createContext(config);
+    await ctx.ready;
+    const observedFilters: boolean[] = [];
+    ctx.generator.events.on("config", () => {
+      queueMicrotask(() => observedFilters.push(ctx.filter("token", "only.tea")));
+    });
+
+    config.content = { pipeline: { include: ["**/*.tea"] } };
+    await ctx.reloadConfig();
+
+    expect(observedFilters).toEqual([true]);
+  });
+
   it("keeps committed reload state when observers and old cleanup fail", async () => {
     const report = spyOn(console, "error").mockImplementation(() => {});
     let cleanupCalls = 0;

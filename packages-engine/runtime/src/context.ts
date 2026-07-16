@@ -198,9 +198,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     }
   }
 
-  async function commitReloadCandidate(prepared: PreparedGeneratorConfig, nextTransformerContext: TransformerContextController<Config>, stagedLifecycleIds: string[], releases: Array<() => void>): Promise<{ committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined }> {
+  function commitReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, nextFilter: (id: unknown) => boolean, nextTransformerContext: TransformerContextController<Config>): { committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined } {
     const previousTransformerContext = activeTransformerContext;
-    let committed = false;
     try {
       previousTransformerContext?.deactivate();
       nextTransformerContext.activate();
@@ -208,27 +207,22 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       if (!generator.commitConfig(prepared)) {
         previousTransformerContext?.activate();
         setTransformerContext(context, previousTransformerContext?.context);
-        const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-        reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
         return { committed: false };
       }
-      committed = true;
+      activeTransformerContext = nextTransformerContext;
+      rawConfig = result.config;
+      rollupFilter = nextFilter;
+      hasCommittedConfig = true;
       return { committed: true, previousTransformerContext };
     } catch (error) {
       previousTransformerContext?.activate();
       setTransformerContext(context, previousTransformerContext?.context);
-      const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-      if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
       throw error;
-    } finally {
-      if (!committed) for (const release of releases) release();
     }
   }
 
   async function publishReloadCandidate(
     prepared: PreparedGeneratorConfig,
-    result: LoadConfigResult<Config>,
-    nextFilter: (id: unknown) => boolean,
     nextTransformerContext: TransformerContextController<Config>,
     previousTransformerContext: TransformerContextController<Config> | undefined,
     previousTransformers: SourceCodeTransformer[],
@@ -237,11 +231,6 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     stagedTransformerTokens: Set<string>,
     stagedRemovedIds: Set<string>,
   ): Promise<unknown[]> {
-    activeTransformerContext = nextTransformerContext;
-    rawConfig = result.config;
-    rollupFilter = nextFilter;
-    hasCommittedConfig = true;
-
     const cleanupErrors: unknown[] = [];
     const retainedTransformers = new Set(prepared.config.transformers ?? []);
     const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
@@ -327,12 +316,32 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
 
       const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
-      const commit = await commitReloadCandidate(prepared, nextTransformerContext, stagedLifecycleIds, releases);
-      if (!commit.committed) return result;
+      let commit: ReturnType<typeof commitReloadCandidate>;
+      try {
+        commit = commitReloadCandidate(prepared, result, nextFilter, nextTransformerContext);
+      } catch (error) {
+        let cleanupErrors: unknown[];
+        try {
+          cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+        } finally {
+          for (const release of releases) release();
+        }
+        if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
+        throw error;
+      }
+      if (!commit.committed) {
+        try {
+          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+          reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
+        } finally {
+          for (const release of releases) release();
+        }
+        return result;
+      }
 
       let cleanupErrors: unknown[];
       try {
-        cleanupErrors = await publishReloadCandidate(prepared, result, nextFilter, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds);
+        cleanupErrors = await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds);
       } finally {
         commit.previousTransformerContext?.detach();
         for (const release of releases) release();
