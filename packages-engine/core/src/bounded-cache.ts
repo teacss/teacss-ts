@@ -1,23 +1,7 @@
 export const MAX_RUNTIME_CACHE_ENTRIES = 10_000;
 
-const oldestIterators = new WeakMap<object, Iterator<unknown>>();
-
-function createOldestIterator<T>(values: Map<T, unknown> | Set<T>) {
-  const iterator = values.keys();
-  oldestIterators.set(values, iterator as Iterator<unknown>);
-  return iterator;
-}
-
 function deleteOldest<T>(values: Map<T, unknown> | Set<T>) {
-  let iterator = oldestIterators.get(values) as Iterator<T> | undefined;
-  if (!iterator) iterator = createOldestIterator(values);
-
-  let oldest = iterator.next();
-  if (oldest.done) {
-    iterator = createOldestIterator(values);
-    oldest = iterator.next();
-  }
-
+  const oldest = values.keys().next();
   if (!oldest.done) values.delete(oldest.value);
 }
 
