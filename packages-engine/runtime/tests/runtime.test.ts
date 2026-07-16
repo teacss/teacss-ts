@@ -95,6 +95,37 @@ describe("defaults", () => {
     expect(observedFilters).toEqual([true]);
   });
 
+  it("detaches the previous transformer context before reload observer microtasks run", async () => {
+    let capturedContext: ReturnType<typeof getTransformerContext> | undefined;
+    const config: UserConfig = {
+      transformers: [
+        {
+          name: "capture-context",
+          transform(_code, _id, transformerContext) {
+            capturedContext = transformerContext;
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    if (!capturedContext) throw new Error("transformer context was not captured");
+    const previousTransformerContext = capturedContext;
+    const observedTaskCounts: number[] = [];
+    ctx.generator.events.on("config", () => {
+      previousTransformerContext.tasks.push(Promise.resolve());
+    });
+    ctx.onReload(() => {
+      queueMicrotask(() => observedTaskCounts.push(previousTransformerContext.tasks.length));
+    });
+
+    config.transformers = [{ name: "replacement", transform() {} }];
+    await ctx.reloadConfig();
+
+    expect(observedTaskCounts).toEqual([0]);
+  });
+
   it("keeps committed reload state when observers and old cleanup fail", async () => {
     const report = spyOn(console, "error").mockImplementation(() => {});
     let cleanupCalls = 0;

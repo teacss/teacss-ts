@@ -198,7 +198,12 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     }
   }
 
-  function commitReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, nextFilter: (id: unknown) => boolean, nextTransformerContext: TransformerContextController<Config>): { committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined } {
+  function commitReloadCandidate(
+    prepared: PreparedGeneratorConfig,
+    result: LoadConfigResult<Config>,
+    nextFilter: (id: unknown) => boolean,
+    nextTransformerContext: TransformerContextController<Config>,
+  ): { committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined } {
     const previousTransformerContext = activeTransformerContext;
     try {
       previousTransformerContext?.deactivate();
@@ -268,8 +273,6 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
     rebuildTokens();
     for (const token of stagedTransformerTokens) tokens.add(token);
-    invalidate();
-    dispatchReload();
     return cleanupErrors;
   }
 
@@ -342,6 +345,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       let cleanupErrors: unknown[];
       try {
         cleanupErrors = await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds);
+        invalidate();
+        dispatchReload();
       } finally {
         commit.previousTransformerContext?.detach();
         for (const release of releases) release();
