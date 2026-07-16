@@ -96,26 +96,20 @@ export function isDefiniteColor(value: string, theme: Theme): boolean {
 }
 
 /**
- * Build a color-rule handler for any CSS property (`color`, `background-color`,
- * `accent-color`, …). Handles the shared color grammar plus a trailing `/NN`
- * opacity compiled with `color-mix(in oklab, …)`.
+ * Resolve a bare `value` as a color and assign it to `property`.
  */
-export function colorHandler(property: string) {
-  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
-    const [colorPart, opacity] = splitOpacity(value);
-    if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
-    const resolved = resolveColor(colorPart, theme);
-    // Invalid palette reference (e.g. `red-20`) — emit no declaration.
-    if (resolved == null) return undefined;
-    return { [property]: applyOpacity(resolved, opacity) };
-  };
+export function applyColor(property: string, value: string, theme: Theme): Record<string, string> | undefined {
+  const [colorPart, opacity] = splitOpacity(value);
+  if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
+  const resolved = resolveColor(colorPart, theme);
+  // Invalid palette reference (e.g. `red-20`) — emit no declaration.
+  if (resolved == null) return undefined;
+  return { [property]: applyOpacity(resolved, opacity) };
 }
 
 /**
- * Resolve a bare `value` as a color and assign it to `property`. A thin wrapper
- * over {@link colorHandler} for rules that already have a plain value (no regex
- * match), keeping the synthetic-match cast in one place.
+ * Adapt {@link applyColor} to a regex rule handler for any CSS color property.
  */
-export function applyColor(property: string, value: string, theme: Theme): Record<string, string> | undefined {
-  return colorHandler(property)(["", value] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>);
+export function colorHandler(property: string) {
+  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => applyColor(property, value, theme);
 }
