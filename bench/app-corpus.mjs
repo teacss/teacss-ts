@@ -34,7 +34,8 @@ function partitionBalanced(values, fileCount) {
   return files;
 }
 
-export function createAppCorpus({ fileCount, occurrenceCount, uniqueCount }) {
+function materializeAppCorpus({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 }) {
+  const uniqueCount = pairs.length;
   assertPositiveInteger("fileCount", fileCount);
   assertPositiveInteger("occurrenceCount", occurrenceCount);
   assertPositiveInteger("uniqueCount", uniqueCount);
@@ -45,15 +46,29 @@ export function createAppCorpus({ fileCount, occurrenceCount, uniqueCount }) {
     throw new RangeError(`fileCount cannot exceed occurrenceCount; received ${fileCount}/${occurrenceCount}`);
   }
 
-  const valueCount = Math.ceil(uniqueCount / PAIRS_PER_LITERAL_VALUE);
-  const pairs = literalCorpus(valueCount).slice(0, uniqueCount);
   const occurrences = Array.from({ length: occurrenceCount }, (_, index) => pairs[index % pairs.length]);
   const shape = { fileCount, occurrenceCount, uniqueCount };
-  const sha256 = createHash("sha256").update(JSON.stringify({ pairs, shape })).digest("hex");
+  const source = sourceId ? { sourceId, ...(sourceSha256 ? { sourceSha256 } : {}) } : {};
+  const sha256 = createHash("sha256").update(JSON.stringify({ pairs, shape, source })).digest("hex");
 
   return {
     files: partitionBalanced(occurrences, fileCount),
-    manifest: { ...shape, sha256 },
+    manifest: { ...shape, ...source, sha256 },
     pairs,
   };
+}
+
+export function createAppCorpus({ fileCount, occurrenceCount, uniqueCount }) {
+  assertPositiveInteger("uniqueCount", uniqueCount);
+  const valueCount = Math.ceil(uniqueCount / PAIRS_PER_LITERAL_VALUE);
+  const pairs = literalCorpus(valueCount).slice(0, uniqueCount);
+  return materializeAppCorpus({ fileCount, occurrenceCount, pairs });
+}
+
+export function createAppCorpusFromPairs({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 }) {
+  if (!Array.isArray(pairs) || pairs.length === 0) throw new TypeError("pairs must contain at least one semantic pair");
+  if (new Set(pairs.map((pair) => pair.tea)).size !== pairs.length || new Set(pairs.map((pair) => pair.tailwind)).size !== pairs.length) {
+    throw new TypeError("pairs must contain unique TeaCSS and Tailwind tokens");
+  }
+  return materializeAppCorpus({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 });
 }

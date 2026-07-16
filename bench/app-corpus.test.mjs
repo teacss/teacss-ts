@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { APP_BENCHMARK_SCENARIOS, createAppCorpus } from "./app-corpus.mjs";
+import { APP_BENCHMARK_SCENARIOS, createAppCorpus, createAppCorpusFromPairs } from "./app-corpus.mjs";
 
 describe("application benchmark corpus", () => {
   it("builds a deterministic semantic pair corpus with balanced files", () => {
@@ -21,6 +21,20 @@ describe("application benchmark corpus", () => {
     expect(APP_BENCHMARK_SCENARIOS.real).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 });
     expect(APP_BENCHMARK_SCENARIOS["unique-50k"]).toEqual({ fileCount: 100, occurrenceCount: 50_000, uniqueCount: 50_000 });
     expect(APP_BENCHMARK_SCENARIOS["files-1000"]).toEqual({ fileCount: 1_000, occurrenceCount: 50_000, uniqueCount: 1_000 });
+  });
+
+  it("repeats a frozen semantic corpus without changing its pair identities", () => {
+    const pairs = [
+      { declaration: "display:block", tea: "d:block", tailwind: "[display:block]" },
+      { declaration: "position:relative", tea: "position:relative", tailwind: "[position:relative]" },
+    ];
+    const corpus = createAppCorpusFromPairs({ fileCount: 2, occurrenceCount: 5, pairs, sourceId: "semantic-direct-v1", sourceSha256: "abc" });
+
+    expect(corpus.pairs).toEqual(pairs);
+    expect(corpus.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "position:relative", "d:block", "position:relative", "d:block"]);
+    expect(corpus.manifest.sourceId).toEqual("semantic-direct-v1");
+    expect(corpus.manifest.sourceSha256).toEqual("abc");
+    expect(corpus.manifest.uniqueCount).toEqual(2);
   });
 
   it("rejects corpus shapes that cannot preserve their declared counts", () => {

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 import { brotliCompressSync, gzipSync } from "node:zlib";
@@ -44,7 +45,7 @@ function addFile(summary, file) {
   summary.rawBytes += file.rawBytes;
 }
 
-export async function collectOutputMetrics(root) {
+export async function collectOutputMetrics(root, { includeClassSelectors = true } = {}) {
   const paths = await listFiles(root);
   const files = [];
   const cssSources = [];
@@ -79,9 +80,16 @@ export async function collectOutputMetrics(root) {
     });
   }
 
+  const selectorList = [...classSelectors].toSorted();
   return {
     byType,
-    css: { classSelectors: [...classSelectors].toSorted(), declarationCount, ruleCount },
+    css: {
+      classSelectorCount: selectorList.length,
+      classSelectorSha256: createHash("sha256").update(JSON.stringify(selectorList)).digest("hex"),
+      ...(includeClassSelectors ? { classSelectors: selectorList } : {}),
+      declarationCount,
+      ruleCount,
+    },
     files,
     total,
   };

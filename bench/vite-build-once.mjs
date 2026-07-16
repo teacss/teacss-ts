@@ -25,7 +25,7 @@ export async function runBuildOnce(options, dependencies = {}) {
   const wallMs = performance.now() - wallStart;
   const cpu = process.cpuUsage(cpuStart);
   const resource = process.resourceUsage();
-  const output = await analyzeOutput(options.outDir);
+  const output = await analyzeOutput(options.outDir, { includeClassSelectors: options.includeSelectors ?? false });
 
   return {
     memory: { maxRssKiB: resource.maxRSS },
@@ -50,6 +50,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       mode: { type: "string" },
+      "include-selectors": { type: "boolean" },
       "out-dir": { type: "string" },
       root: { type: "string" },
       side: { type: "string" },
@@ -57,6 +58,7 @@ async function main() {
     strict: true,
   });
   const result = await runBuildOnce({
+    includeSelectors: values["include-selectors"] ?? false,
     mode: required(values, "mode"),
     outDir: required(values, "out-dir"),
     root: required(values, "root"),

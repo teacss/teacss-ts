@@ -9,8 +9,8 @@ describe("single-process Vite build measurement", () => {
       { mode: "normalized", outDir: "/tmp/out", root: "/tmp/root", side: "teacss" },
       {
         buildApplication: async (options) => calls.push(["build", options.side]),
-        collectMetrics: async (outDir) => {
-          calls.push(["metrics", outDir]);
+        collectMetrics: async (outDir, options) => {
+          calls.push(["metrics", outDir, options.includeClassSelectors]);
           return output;
         },
       },
@@ -18,7 +18,7 @@ describe("single-process Vite build measurement", () => {
 
     expect(calls).toEqual([
       ["build", "teacss"],
-      ["metrics", "/tmp/out"],
+      ["metrics", "/tmp/out", false],
     ]);
     expect(result.output).toEqual(output);
     expect(result.side).toEqual("teacss");

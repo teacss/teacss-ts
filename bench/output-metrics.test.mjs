@@ -29,5 +29,10 @@ describe("built output metrics", () => {
     expect(metrics.css.ruleCount).toEqual(2);
     expect(metrics.css.declarationCount).toEqual(2);
     expect(metrics.css.classSelectors).toEqual(["p-[1px]", "p:[1px]", "x"]);
+
+    const compact = await collectOutputMetrics(temporaryRoot, { includeClassSelectors: false });
+    expect(compact.css.classSelectors).toEqual(undefined);
+    expect(compact.css.classSelectorCount).toEqual(3);
+    expect(compact.css.classSelectorSha256.length).toEqual(64);
   });
 });
