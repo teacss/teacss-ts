@@ -6,23 +6,8 @@ import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMME
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { deprecationCheck } from "./deprecation";
-import {
-  acquireModuleLifecycle,
-  beginModuleExtraction,
-  forgetModuleContent,
-  forgetModuleOutput,
-  forgetModuleSource,
-  getModuleContent,
-  getModuleContents,
-  getModuleSource,
-  getModuleSources,
-  isModuleCleanupActive,
-  markModuleRemoved,
-  rememberModuleContent,
-  rememberModuleOutput,
-  runModuleCleanup,
-  wasModuleRemoved,
-} from "./module-state";
+import { collectModuleCleanupErrors } from "./module-cleanup";
+import { acquireModuleLifecycle, beginModuleExtraction, forgetModuleContent, forgetModuleOutput, forgetModuleSource, getModuleContent, getModuleContents, getModuleSource, getModuleSources, isModuleCleanupActive, markModuleRemoved, rememberModuleContent, rememberModuleOutput, wasModuleRemoved } from "./module-state";
 import { stripSkippedCode } from "./skip-code";
 import { drainTaskQueue } from "./task-queue";
 import { createTransformerContext, getTransformerContext, setTransformerContext, type TransformerContextController } from "./transformer-context";
@@ -105,16 +90,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     console.error(`[@teacss/runtime] ${label}:`, new AggregateError(errors, label));
   }
 
-  async function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext = getTransformerContext(context)) {
-    const errors: unknown[] = [];
-    for (const transformer of transformers) {
-      try {
-        await runModuleCleanup(context, id, async () => await transformer.onModuleRemoved?.(id, transformerContext));
-      } catch (error) {
-        errors.push(error);
-      }
-    }
-    return errors;
+  function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext = getTransformerContext(context)) {
+    return collectModuleCleanupErrors(transformers, id, transformerContext, context);
   }
 
   function clearTrackedModuleState(id: string): boolean {

@@ -3,6 +3,7 @@ import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformer, SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
 import { IGNORE_COMMENT, restoreSkipCode } from "@teacss/core";
 import MagicString from "magic-string";
+import { collectModuleCleanupErrors } from "./module-cleanup";
 import {
   beginModulePhaseRequest,
   beginModulePipelineRequest,
@@ -19,7 +20,6 @@ import {
   rememberModuleOutput,
   rememberModulePhaseSuccess,
   rememberModuleSource,
-  runModuleCleanup,
   wasModuleRemoved,
 } from "./module-state";
 import { maskSkippedCode } from "./skip-code";
@@ -40,14 +40,7 @@ function unchangedTransformResult(code: string, id: string) {
 }
 
 async function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext, lifecycleContext: TeacssPluginContext) {
-  const errors: unknown[] = [];
-  for (const transformer of transformers) {
-    try {
-      await runModuleCleanup(lifecycleContext, id, async () => await transformer.onModuleRemoved?.(id, transformerContext));
-    } catch (error) {
-      errors.push(error);
-    }
-  }
+  const errors = await collectModuleCleanupErrors(transformers, id, transformerContext, lifecycleContext);
   if (errors.length === 1) throw errors[0];
   if (errors.length > 1) throw new AggregateError(errors, `Failed to clean module "${id}"`);
 }
