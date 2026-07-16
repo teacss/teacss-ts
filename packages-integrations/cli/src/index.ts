@@ -141,7 +141,7 @@ export async function build(_options: CliOptions) {
    */
   const fileCache = new Map<string, FileEntryItem[]>();
   const configResult = await initializeConfig(_options);
-  const options = resolveOptions(_options, configResult.config, configResult.ctx);
+  const options = await resolveOptions(_options, configResult.config, configResult.ctx);
   const logger = options.stdout ? createConsola({ stderr: process.stderr, stdout: process.stderr }) : consola;
 
   if (options.stdout && options.outFile) {
@@ -220,7 +220,7 @@ export async function build(_options: CliOptions) {
       if (configSources.has(absolutePath)) {
         await ctx.reloadConfig();
         await applyFallbackPreset(ctx, _options.preset);
-        const newOptions = resolveOptions(_options, ctx.generator.config, ctx);
+        const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);
 
