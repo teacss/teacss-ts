@@ -58,6 +58,22 @@ describe("audit-standard-stories", () => {
     expect(parseDirectStandardStoryExports(source)).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
   });
 
+  it("parses standard story initializers wrapped by TypeScript operators", () => {
+    const source = `
+      export const Width = standardStory("sizing", "width", WidthDemo) satisfies Story;
+      export const GridColumns = {
+        ...standardStory("grids", "grid-columns", GridColumnsDemo),
+        name: "grid-template-columns",
+      } as Story;
+    `;
+
+    expect(parseStandardStoryExports(source)).toEqual([
+      { exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" },
+      { exportName: "GridColumns", category: "grids", property: "grid-columns", demo: "GridColumnsDemo" },
+    ]);
+    expect(parseDirectStandardStoryExports(source)).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
+  });
+
   it("keeps the first occurrence order for merged property pages", () => {
     const properties = uniqueProperties([
       { property: "width", prefixes: ["w"], values: ["1"] },

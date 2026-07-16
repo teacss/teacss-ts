@@ -14,7 +14,15 @@ type ParsedStandardStoryExport = StandardStoryExport & {
   direct: boolean;
 };
 
+function unwrapExpression(expression: ts.Expression | undefined): ts.Expression | undefined {
+  while (expression && (ts.isParenthesizedExpression(expression) || ts.isAsExpression(expression) || ts.isSatisfiesExpression(expression) || ts.isNonNullExpression(expression) || ts.isTypeAssertionExpression(expression))) {
+    expression = expression.expression;
+  }
+  return expression;
+}
+
 function standardStoryCall(expression: ts.Expression | undefined): StandardStoryCall | null {
+  expression = unwrapExpression(expression);
   if (!expression || !ts.isCallExpression(expression) || !ts.isIdentifier(expression.expression) || expression.expression.text !== "standardStory") return null;
   if (expression.arguments.length < 2 || expression.arguments.length > 3) return null;
 
@@ -28,6 +36,7 @@ function standardStoryCall(expression: ts.Expression | undefined): StandardStory
 }
 
 function standardStoryInitializer(initializer: ts.Expression | undefined): (StandardStoryCall & { direct: boolean }) | null {
+  initializer = unwrapExpression(initializer);
   const directCall = standardStoryCall(initializer);
   if (directCall) return { ...directCall, direct: true };
   if (!initializer || !ts.isObjectLiteralExpression(initializer)) return null;
