@@ -2,7 +2,8 @@ import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
 import { modeSelector } from "../conditions/media";
 import { camelToKebab } from "../helpers/camelToKebab";
-import { decodeCssIdentifier, extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
+import { decodeCssIdentifier } from "../helpers/css-identifier";
+import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 
 type ThemeVariableValue = string | number;
