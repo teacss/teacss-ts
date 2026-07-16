@@ -24,6 +24,7 @@ import {
   wasModuleRemoved,
 } from "./module-state";
 import { stripSkippedCode } from "./skip-code";
+import { drainTaskQueue } from "./task-queue";
 import { createTransformerContext, getTransformerContext, setTransformerContext, type TransformerContextController } from "./transformer-context";
 import { replayTransformerPipeline } from "./transformers";
 
@@ -453,19 +454,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   async function flushTasks() {
-    const errors: unknown[] = [];
-    while (true) {
-      const batch = [...tasks];
-      if (!batch.length) break;
-      const settled = await Promise.allSettled(batch);
-      for (const task of batch) {
-        const index = tasks.indexOf(task);
-        if (index >= 0) tasks.splice(index, 1);
-      }
-      for (const result of settled) if (result.status === "rejected") errors.push(result.reason);
-    }
-    if (errors.length === 1) throw errors[0];
-    if (errors.length > 1) throw new AggregateError(errors, "Failed to settle runtime tasks");
+    await drainTaskQueue(tasks, "Failed to settle runtime tasks");
   }
 
   /**

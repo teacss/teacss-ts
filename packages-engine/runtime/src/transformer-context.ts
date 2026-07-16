@@ -2,6 +2,7 @@ import type { LoadConfigResult } from "@teacss/config";
 import type { PreparedGeneratorConfig, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { BetterMap } from "@teacss/core";
 import { stripSkippedCode } from "./skip-code";
+import { drainTaskQueue } from "./task-queue";
 
 class SwitchableSet<T> extends Set<T> {
   constructor(private target: Set<T>) {
@@ -227,18 +228,7 @@ export function createTransformerContext<Config extends UserConfig>(
   };
   const flushTasks = async () => {
     if (mode === "active") return await liveContext.flushTasks();
-    const errors: unknown[] = [];
-    while (stagedTasks.length) {
-      const batch = [...stagedTasks];
-      const settled = await Promise.allSettled(batch);
-      for (const task of batch) {
-        const index = stagedTasks.indexOf(task);
-        if (index >= 0) stagedTasks.splice(index, 1);
-      }
-      for (const result of settled) if (result.status === "rejected") errors.push(result.reason);
-    }
-    if (errors.length === 1) throw errors[0];
-    if (errors.length > 1) throw new AggregateError(errors, "Failed to settle staged transformer tasks");
+    await drainTaskQueue(stagedTasks, "Failed to settle staged transformer tasks");
   };
   const ready = Promise.resolve(result);
 
