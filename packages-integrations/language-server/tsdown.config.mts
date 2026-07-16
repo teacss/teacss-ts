@@ -10,7 +10,7 @@ export default defineConfig({
   // entry — no unconfig/jiti, no css-tree, nothing with lazy-required data files).
   deps: {
     alwaysBundle: ["@teacss/language-service"],
-    onlyBundle: ["consola", "fzf", "lru-cache"],
+    onlyBundle: ["fzf", "lru-cache"],
     dts: { neverBundle: ["@teacss/language-service"] },
   },
   sourcemap: false,
