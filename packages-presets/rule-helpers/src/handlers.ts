@@ -8,34 +8,40 @@ export type ValueHandler<K extends string, T extends object> = { [S in K]: Value
 };
 
 export function createValueHandler<K extends string, T extends object>(handlers: Record<K, ValueHandlerCallback<T>>): ValueHandler<K, T> {
-  const handler = function (this: ValueHandler<K, T>, str: string, theme?: T): string | number | undefined {
-    const s = this.__options?.sequence || [];
-    this.__options.sequence = [];
-    for (const n of s) {
-      const res = handlers[n](str, theme);
-      if (res != null) return res;
-    }
-  } as unknown as ValueHandler<K, T>;
+  const names = Object.keys(handlers) as K[];
+  const accessorPrototype = Object.create(Function.prototype);
+  const sequences = new WeakMap<ValueHandler<K, T>, K[]>();
 
-  function addProcessor(that: ValueHandler<K, T>, name: K) {
-    if (!that.__options) {
-      that.__options = {
-        sequence: [],
-      };
-    }
-    that.__options.sequence.push(name);
-    return that;
+  function createChain(sequence: K[]): ValueHandler<K, T> {
+    const processors = [...sequence];
+    const chain = ((str: string, theme?: T) => {
+      for (const name of processors) {
+        const result = handlers[name](str, theme);
+        if (result != null) return result;
+      }
+    }) as ValueHandler<K, T>;
+    chain.__options = { sequence: [...processors] };
+    sequences.set(chain, processors);
+    Object.setPrototypeOf(chain, accessorPrototype);
+    return chain;
   }
 
-  for (const name of Object.keys(handlers) as K[]) {
-    Object.defineProperty(handler, name, {
-      enumerable: true,
-      configurable: true,
-      get() {
-        return addProcessor(this, name);
-      },
-    });
+  function defineAccessors(target: object) {
+    for (const name of names) {
+      Object.defineProperty(target, name, {
+        enumerable: true,
+        configurable: true,
+        get(this: ValueHandler<K, T>) {
+          const chain = createChain([...(sequences.get(this) ?? []), name]);
+          Object.defineProperty(this, name, { enumerable: true, configurable: true, value: chain });
+          return chain;
+        },
+      });
+    }
   }
 
+  defineAccessors(accessorPrototype);
+  const handler = createChain([]);
+  defineAccessors(handler);
   return handler;
 }

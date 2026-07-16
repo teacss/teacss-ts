@@ -30,6 +30,26 @@ describe("createValueHandler", () => {
     });
     expect(t.theme("gap", { gap: "8px" })).toBe("8px");
   });
+
+  it("does not let an unfinished chain affect the next invocation", () => {
+    void h.px;
+    expect(h.rem("4px")).toEqual(undefined);
+  });
+
+  it("keeps saved chains independently callable", () => {
+    const length = h.px.rem;
+
+    expect(length("4px")).toEqual("4px");
+    expect(length("4rem")).toEqual("4rem");
+  });
+
+  it("does not let exposed metadata change a saved chain", () => {
+    const rem = h.rem;
+    rem.__options.sequence.push("px");
+
+    expect(rem("4px")).toEqual(undefined);
+    expect(rem("4rem")).toEqual("4rem");
+  });
 });
 
 describe("defineProperty", () => {
