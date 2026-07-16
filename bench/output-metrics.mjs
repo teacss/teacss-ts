@@ -25,7 +25,7 @@ async function listFiles(root, directory = root) {
   return paths;
 }
 
-function decodeCssIdentifier(value) {
+export function decodeCssIdentifier(value) {
   return value.replace(/\\([\dA-Fa-f]{1,6}[\t\n\f\r ]?|[\S\s])/gu, (_match, escaped) => {
     if (escaped.length === 1) return escaped;
     const codePoint = Number.parseInt(escaped.trim(), 16);
