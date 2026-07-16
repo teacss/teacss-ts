@@ -6,7 +6,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import backgroundsGeneratedTable from "../_vocab/tables.generated/backgrounds.json";
 
 const swatchClassName = "box-sizing:border-box d:grid place-items:center font-family:mono";
@@ -341,17 +341,9 @@ function BackgroundRepeatTokenReference() {
       dataValue: "global-keywords",
       rows: referenceRows(backgroundRepeatGlobalKeywordRows),
     },
-    {
-      title: "Compatibility aliases",
-      dataValue: "compatibility-aliases",
-      rows: referenceRows(
-        backgroundRepeatAliasRows.map((row) => {
-          const canonical = backgroundRepeatCanonicalRows.find((candidate) => candidate.css === row.css);
-          return { ...row, guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.className}.` };
-        }),
-      ),
-    },
   ];
+  const aliases = compatibilityAliasGroup(backgroundRepeatAliasRows, backgroundRepeatCanonicalRows);
+  if (aliases) groups.push(aliases);
 
   return <TokenReferenceGroups anchorPrefix="bg-repeat" groups={groups} />;
 }

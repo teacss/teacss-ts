@@ -1,9 +1,11 @@
 import type { ComponentType, CSSProperties } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
+import { groupCssBackedPaletteRows } from "../_shared/PaletteReference";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { compatibilityAliasGroup, globalKeywordValues } from "../_shared/tokenReferenceRows";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import type { VocabRow, VocabTable } from "./types";
 
@@ -16,10 +18,9 @@ const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "b
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
 const sceneAccentBox: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
 const representativeExampleLimit = 18;
-const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const globalKeywordValueSet = new Set(globalKeywordValues);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
 const numericValuePattern = /^-?\d+(?:\.\d+)?(?:\/\d+)?$/;
-const colorVariablePattern = /var\(--color-([a-z0-9-]+)-(\d+)\)/;
 const colorValuePattern = /var\(--color-|currentColor|color-mix\(|#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|lab|lch|oklab|oklch)\(/;
 const lengthValuePattern =
   /-?\d+(?:\.\d+)?%|var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100vw|100vh/;
@@ -95,7 +96,7 @@ function normalizedValue(value: string) {
 }
 
 function isGlobalKeywordRow(row: VocabRow) {
-  return globalKeywordValues.has(normalizedValue(tokenValue(row.class)));
+  return globalKeywordValueSet.has(normalizedValue(tokenValue(row.class)));
 }
 
 function isVariableOrArbitraryRow(row: VocabRow) {
@@ -141,25 +142,6 @@ function semanticGroupKey(row: VocabRow): SemanticReferenceGroupKey {
   return "css-keywords";
 }
 
-type ColorPaletteRow = VocabRow & {
-  family: string;
-  step: string;
-};
-
-function colorPaletteRow(row: VocabRow): ColorPaletteRow | null {
-  const value = normalizedValue(tokenValue(row.class)).replace(/\/\d+$/, "");
-  const dash = value.lastIndexOf("-");
-  if (dash <= 0) return null;
-
-  const family = value.slice(0, dash);
-  const step = value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-
-  const colorVariable = row.css.match(colorVariablePattern);
-  if (!colorVariable || colorVariable[1] !== family || colorVariable[2] !== step) return null;
-  return { ...row, family, step };
-}
-
 function isColorReferenceRow(row: VocabRow) {
   if (isGlobalKeywordRow(row)) return false;
   const value = normalizedValue(tokenValue(row.class));
@@ -179,22 +161,18 @@ function isSupportedColorFormRow(row: VocabRow) {
 }
 
 function colorReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
-  const palettes = new Map<string, ColorPaletteRow[]>();
+  const { palettes, special } = groupCssBackedPaletteRows(
+    rows,
+    (row) => normalizedValue(tokenValue(row.class)).replace(/\/\d+$/, ""),
+    (row) => row.css,
+  );
   const cssKeywords: VocabRow[] = [];
   const supportedForms: VocabRow[] = [];
   const globalKeywords: VocabRow[] = [];
 
-  for (const row of rows) {
+  for (const row of special) {
     if (isGlobalKeywordRow(row)) {
       globalKeywords.push(row);
-      continue;
-    }
-
-    const palette = colorPaletteRow(row);
-    if (palette) {
-      const rowsForFamily = palettes.get(palette.family);
-      if (rowsForFamily) rowsForFamily.push(palette);
-      else palettes.set(palette.family, [palette]);
       continue;
     }
 
@@ -203,7 +181,7 @@ function colorReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
   }
 
   return [
-    ...Array.from(palettes, ([family, paletteRows]) => ({
+    ...palettes.map(({ family, rows: paletteRows }) => ({
       title: family,
       dataValue: family,
       hideTitle: true,
@@ -602,21 +580,6 @@ function VocabPageStatus({ property, metadata }: { property: string; metadata: V
   );
 }
 
-function compatibilityAliasGroup(aliasRows: readonly VocabRow[], canonicalRows: readonly VocabRow[]): RuleReferenceGroup | null {
-  if (aliasRows.length === 0) return null;
-  return {
-    title: "Compatibility aliases",
-    dataValue: "compatibility-aliases",
-    rows: aliasRows.map((row) => {
-      const canonical = canonicalRows.find((candidate) => candidate.css === row.css);
-      return {
-        ...referenceRow(row),
-        guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.class}.`,
-      };
-    }),
-  };
-}
-
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   return (_args?: unknown, context?: { loaded?: Record<string, unknown> }) => {
     const table = context?.loaded?.standardVocabTable as VocabTable | undefined;
@@ -651,7 +614,10 @@ export function GeneratedTokenReference({ category, property, rows }: { category
   const referenceProfile = referenceProfileFor(property, canonicalRows);
   const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, canonicalRows);
   const primaryReferenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
-  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
+  const aliases = compatibilityAliasGroup(
+    aliasRows.map((row) => ({ className: row.class, css: row.css })),
+    canonicalRows.map((row) => ({ className: row.class, css: row.css })),
+  );
   const referenceGroups = aliases == null ? primaryReferenceGroups : [...primaryReferenceGroups, aliases];
   const anchorPrefix = anchorPrefixFor(category, property);
 

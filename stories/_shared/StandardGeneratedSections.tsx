@@ -2,10 +2,10 @@ import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
-import type { PaletteSwatchRow } from "./PaletteReference";
+import { groupCssBackedPaletteRows } from "./PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "./tokenReferenceRows";
+import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "./tokenReferenceRows";
 
 type DataAttribute = `data-${string}`;
 
@@ -301,14 +301,6 @@ function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): Ru
   }));
 }
 
-type PaletteReferenceRow = PaletteSwatchRow<GeneratedGuidanceRow>;
-
-function paletteReferenceRow(row: GeneratedGuidanceRow): PaletteReferenceRow | null {
-  const match = row.css?.match(/var\(--color-([a-z0-9-]+)-(\d+)\)/);
-  if (!match || row.value !== `${match[1]}-${match[2]}`) return null;
-  return { ...row, family: match[1], step: match[2] };
-}
-
 function namedColorRows(rows: readonly GeneratedGuidanceRow[]) {
   const template = rows.find((row) => row.value === "black" && row.css);
   if (!template?.css) return [];
@@ -329,45 +321,19 @@ function namedColorRows(rows: readonly GeneratedGuidanceRow[]) {
     );
 }
 
-function compatibilityAliasGroup(aliasRows: readonly GeneratedGuidanceRow[], canonicalRows: readonly GeneratedGuidanceRow[]): RuleReferenceGroup | null {
-  if (!aliasRows.length) return null;
-
-  return {
-    title: "Compatibility aliases",
-    dataValue: "compatibility-aliases",
-    rows: referenceRows(
-      aliasRows.map((row) => {
-        const canonical = canonicalRows.find((candidate) => candidate.css === row.css);
-        return {
-          ...row,
-          guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.className}.`,
-        };
-      }),
-    ),
-  };
-}
-
 function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute, isSupportedForm, rows }: { anchorPrefix: string; groupDataAttribute?: DataAttribute; isSupportedForm: (row: GeneratedGuidanceRow) => boolean; rows: readonly GeneratedGuidanceRow[] }) {
   const canonicalRows = rows.filter((row) => row.role !== "alias");
   const aliasRows = rows.filter((row) => row.role === "alias");
-  const palettes = new Map<string, PaletteReferenceRow[]>();
-  const nonPaletteRows: GeneratedGuidanceRow[] = [];
-
-  for (const row of canonicalRows) {
-    const palette = paletteReferenceRow(row);
-    if (!palette) {
-      nonPaletteRows.push(row);
-      continue;
-    }
-    const familyRows = palettes.get(palette.family);
-    if (familyRows) familyRows.push(palette);
-    else palettes.set(palette.family, [palette]);
-  }
+  const { palettes, special: nonPaletteRows } = groupCssBackedPaletteRows(
+    canonicalRows,
+    (row) => row.value,
+    (row) => row.css,
+  );
 
   const cssKeywordRows = [...nonPaletteRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value)), ...namedColorRows(nonPaletteRows)];
   const supportedRows = nonPaletteRows.filter((row) => isSupportedForm(row));
   const globalRows = nonPaletteRows.filter((row) => isGlobalKeywordValue(row.value));
-  const paletteGroups: RuleReferenceGroup[] = Array.from(palettes, ([family, familyRows]) => ({
+  const paletteGroups: RuleReferenceGroup[] = palettes.map(({ family, rows: familyRows }) => ({
     title: family,
     adaptiveColumns: true,
     dataValue: family,
@@ -406,8 +372,12 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   const allRows = withAdditionalRows(rows, extraRows);
   const canonicalRows = allRows.filter((row) => row.role !== "alias");
   const aliasRows = allRows.filter((row) => row.role === "alias");
-  const paletteRows = canonicalRows.filter((row) => paletteReferenceRow(row));
-  if (paletteRows.length >= 10) return <StandardGeneratedColorTokenReference anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} isSupportedForm={isSupportedForm} rows={allRows} />;
+  const paletteRowCount = groupCssBackedPaletteRows(
+    canonicalRows,
+    (row) => row.value,
+    (row) => row.css,
+  ).palettes.reduce((count, palette) => count + palette.rows.length, 0);
+  if (paletteRowCount >= 10) return <StandardGeneratedColorTokenReference anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} isSupportedForm={isSupportedForm} rows={allRows} />;
 
   const themeTokenValueSet = new Set(themeTokenValues);
   const themeTokenRows = canonicalRows.filter((row) => themeTokenValueSet.has(row.value));

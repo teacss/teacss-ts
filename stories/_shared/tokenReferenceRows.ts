@@ -1,5 +1,5 @@
 import { globalKeywords } from "@teacss/rule-helpers/constants";
-import type { RuleGuidanceRow, RuleTokenGroup } from "./RuleTokenGallery";
+import type { RuleGuidanceRow, RuleReferenceGroup, RuleTokenGroup } from "./RuleTokenGallery";
 
 type ReferenceLikeRow = {
   className: string;
@@ -59,4 +59,26 @@ export function isGlobalKeywordValue(value: string) {
 
 export function globalKeywordRows<T extends { value: string }>(rows: readonly T[]): T[] {
   return rows.filter((row) => isGlobalKeywordValue(row.value));
+}
+
+type CompatibilityAliasRow = {
+  className: string;
+  css?: string;
+};
+
+export function compatibilityAliasGroup(aliasRows: readonly CompatibilityAliasRow[], canonicalRows: readonly CompatibilityAliasRow[]): RuleReferenceGroup | null {
+  if (aliasRows.length === 0) return null;
+
+  return {
+    title: "Compatibility aliases",
+    dataValue: "compatibility-aliases",
+    rows: aliasRows.map((row) => {
+      const canonical = canonicalRows.find((candidate) => candidate.css === row.css);
+      return {
+        className: row.className,
+        css: row.css,
+        guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.className}.`,
+      };
+    }),
+  };
 }

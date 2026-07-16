@@ -6,7 +6,7 @@ import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
+import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import overflowsTable from "../_vocab/tables.generated/overflows.json";
 import typographyGeneratedTable from "../_vocab/tables.generated/typography.json";
 import { completeTypographyExampleGroups, isSupportedTypographyForm, isThemeTypographyRow, typographyExampleSourceHint } from "./TypographyExamples";
@@ -350,21 +350,8 @@ function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRo
     });
   }
 
-  if (aliasRows.length) {
-    groups.push({
-      title: "Compatibility aliases",
-      dataValue: "compatibility-aliases",
-      rows: referenceRows(
-        aliasRows.map((row) => {
-          const canonical = canonicalRows.find((candidate) => candidate.css === row.css);
-          return {
-            ...row,
-            guidance: canonical == null ? "Compatibility spelling; prefer the canonical value for new code." : `Prefer ${canonical.className}.`,
-          };
-        }),
-      ),
-    });
-  }
+  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
+  if (aliases) groups.push(aliases);
 
   return <TokenReferenceGroups anchorPrefix={`typography-${title}`} groups={groups} />;
 }
