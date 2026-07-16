@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "bench": "bun run bench.mjs",
+    "bench:teacss": "bun run teacss-hot.mjs",
     "bench:validate": "bun run bench.mjs --validate-only",
     "merge-bench": "bun run merge-bench.mjs",
     "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"

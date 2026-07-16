@@ -25,6 +25,26 @@ committed report:
 bun run bench > /tmp/teacss-vs-tailwind-results.txt
 ```
 
+To diagnose TeaCSS cold-cache and repeat generation around the 10,000-entry
+cache boundary, without mixing those lifecycle measurements into the Tailwind
+comparison:
+
+```sh
+bun run bench:teacss
+```
+
+That runner measures 9,000, 10,000, 10,001, 12,000, and 31,000 strict literal
+tokens. Generation and first CSS materialization are reported separately, every
+cold and repeat result must match the full input, and a checksum consumes the
+materialized output.
+
+The CPU profiler uses the same strict corpus and applies the same matched/output
+checks:
+
+```sh
+bun run profile
+```
+
 ## TeaCSS versus Tailwind protocol
 
 - The corpus contains 31,000 unique candidate pairs using current TeaCSS syntax.

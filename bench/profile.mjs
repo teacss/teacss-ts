@@ -1,70 +1,57 @@
-// CPU-profile TeaCSS generation on the HEAVY corpus (~21k utilities) to find the
-// hot path. Run under node's sampling profiler:
+// CPU-profile TeaCSS generation on the same strict literal corpus as bench.mjs.
+// Run under Node's sampling profiler:
 //
 //   node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs
 //   node analyze-prof.mjs tea.cpuprofile
 //
+import { createHash } from "node:crypto";
 import { createGenerator } from "../packages-engine/core/dist/index.js";
 import { presetStandard } from "../packages-presets/preset-standard/dist/index.js";
+import { LITERAL_CORPUS_SIZE, literalCorpusSlice } from "./literal-corpus.mjs";
 
-// Rebuild the HEAVY tea-token list (mirror of bench.mjs heavyCorpus, tea side only).
-function heavyTeaTokens() {
-  const COLORS = ["slate", "gray", "red", "orange", "amber", "yellow", "green", "emerald", "teal", "cyan", "blue", "indigo", "violet", "purple", "pink", "rose"];
-  const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
-  const SP = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80, 96];
-  const FRAC = ["1/2", "1/3", "2/3", "1/4", "3/4", "full"];
-  const base = [];
-  const add = (t) => base.push(t);
-  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-column", "gap-row"]) for (const n of SP) add(`${p}:${n}`);
-  for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) for (const n of SP) add(`${p}:${n}`);
-  for (const p of ["w", "h"]) for (const f of FRAC) add(`${p}:${f}`);
-  for (const tea of ["bg-color", "text-color", "border-color"]) for (const c of COLORS) for (const s of STEPS) add(`${tea}:${c}-${s}`);
-  for (const k of ["flex", "grid", "block", "inline", "inline-block", "inline-flex", "inline-grid", "hidden", "contents", "flow-root", "table", "absolute", "relative", "fixed", "sticky", "static", "italic", "underline", "uppercase", "lowercase", "capitalize", "truncate"]) add(k);
-  for (const v of ["start", "end", "center", "between", "around", "evenly"]) add(`justify-content:${v}`);
-  for (const v of ["start", "end", "center", "stretch", "baseline"]) add(`align-items:${v}`);
-  for (const v of ["sm", "md", "lg", "xl", "2xl", "3xl", "full"]) add(`radius:${v}`);
-  for (const v of [0, 5, 10, 20, 25, 50, 75, 90, 100]) add(`opacity:${v}`);
-  for (const v of [0, 10, 20, 30, 40, 50]) add(`z:${v}`);
+const GENERATE_OPTIONS = { preflights: false, safelist: false };
 
-  const V = { hover: ["@hover", 1], focus: ["@focus", 1], active: ["@active", 1], "group-hover": ["@group-hover", 1], disabled: ["@disabled", 1], checked: ["@checked", 1], dark: ["@dark", 2], md: ["@md", 2], lg: ["@lg", 2], xl: ["@xl", 2], before: ["@::before", 0], after: ["@::after", 0] };
-  const condsFor = (r) =>
-    r
-      .map((k) => V[k])
-      .sort((a, b) => a[1] - b[1])
-      .map((x) => x[0])
-      .join("");
-  const RECIPES = [
-    [],
-    ["hover"],
-    ["focus"],
-    ["active"],
-    ["md"],
-    ["lg"],
-    ["xl"],
-    ["dark"],
-    ["group-hover"],
-    ["disabled"],
-    ["checked"],
-    ["md", "hover"],
-    ["lg", "focus"],
-    ["dark", "hover"],
-    ["xl", "active"],
-    ["dark", "md", "hover"],
-    ["lg", "group-hover", "focus"],
-    ["before", "hover"],
-    ["after", "group-hover", "md"],
-    ["dark", "lg", "md", "hover"],
-  ];
-  const tokens = [];
-  for (const b of base) for (const r of RECIPES) tokens.push(`${b}${condsFor(r)}`);
-  return tokens;
+function positiveIntegerOption(name, fallback) {
+  const prefix = `--${name}=`;
+  const argument = process.argv.find((value) => value.startsWith(prefix));
+  const value = Number(argument ? argument.slice(prefix.length) : fallback);
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new Error(`--${name} must be a positive integer; received ${argument?.slice(prefix.length) ?? fallback}`);
+  }
+  return value;
 }
 
-const tokens = heavyTeaTokens();
-console.error(`profiling ${tokens.length} tokens × ${process.env.ITERS || 6} cold generations…`);
-const ITERS = Number(process.env.ITERS || 6);
-for (let i = 0; i < ITERS; i++) {
-  const g = await createGenerator({ presets: [presetStandard()] });
-  await g.generate(tokens, { preflights: false });
+const count = positiveIntegerOption("count", LITERAL_CORPUS_SIZE);
+const iterations = positiveIntegerOption("iterations", process.env.ITERS ?? 6);
+const tokens = literalCorpusSlice(count).map(({ tea }) => tea);
+const uniqueTokenCount = new Set(tokens).size;
+if (tokens.length !== count || uniqueTokenCount !== count) {
+  throw new Error(`strict literal profile received ${tokens.length} tokens (${uniqueTokenCount} unique); expected ${count}`);
 }
-console.error("done");
+const checksum = createHash("sha256");
+let generateMilliseconds = 0;
+let cssMilliseconds = 0;
+let cssBytes = 0;
+
+console.log(`strict literal profile: tokens=${tokens.length} iterations=${iterations}`);
+
+for (let iteration = 0; iteration < iterations; iteration++) {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+
+  const generateStart = performance.now();
+  const result = await generator.generate(tokens, GENERATE_OPTIONS);
+  generateMilliseconds += performance.now() - generateStart;
+  if (result.matched.size !== tokens.length) {
+    throw new Error(`strict literal profile matched ${result.matched.size}/${tokens.length} tokens in iteration ${iteration + 1}`);
+  }
+
+  const cssStart = performance.now();
+  const css = result.css;
+  cssMilliseconds += performance.now() - cssStart;
+  if (!css) throw new Error(`strict literal profile emitted empty CSS in iteration ${iteration + 1}`);
+
+  cssBytes += Buffer.byteLength(css);
+  checksum.update(css);
+}
+
+console.log(`matched=${tokens.length} generate=${generateMilliseconds.toFixed(2)}ms css=${cssMilliseconds.toFixed(2)}ms cssBytes=${cssBytes} checksum=${checksum.digest("hex")}`);
