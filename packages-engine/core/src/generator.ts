@@ -103,6 +103,32 @@ function sameStringifiedUtils<Theme extends object>(left: readonly StringifiedUt
   );
 }
 
+function mergeIdenticalRuleBodies(descendingRules: PreparedRule[]) {
+  const merged = new Set<PreparedRule>();
+  const targetsWithSelectors = new Map<string, PreparedRule>();
+  const targetsWithoutSelectors = new Map<string, PreparedRule>();
+
+  // Start at the earliest rule so every body keeps its source position while
+  // later selectors fold into that target.
+  for (let index = descendingRules.length - 1; index >= 0; index--) {
+    const current = descendingRules[index];
+    const [selectorSortPair, body, noMerge] = current;
+    if (noMerge) continue;
+
+    const targets = selectorSortPair == null ? targetsWithoutSelectors : targetsWithSelectors;
+    const target = targets.get(body);
+    if (!target) {
+      targets.set(body, current);
+      continue;
+    }
+
+    if (selectorSortPair && target[0]) target[0].push(...selectorSortPair);
+    merged.add(current);
+  }
+
+  return merged;
+}
+
 /**
  * Order two parent (at-rule) selectors for the emitted sheet: an explicit
  * `parentOrders` delta wins; otherwise width media queries cascade numerically
@@ -149,7 +175,6 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     let css = Array.from(sheet)
       .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
       .map(([parent, items]) => {
-        const size = items.length;
         const sorted: PreparedRule[] = items
           .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
           .sort((a, b) => {
@@ -167,19 +192,12 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
             return [[[scopedSelector ?? "", meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
           });
         if (!sorted.length) return undefined;
+        sorted.reverse();
+        const mergedRules = config.mergeSelectors ? mergeIdenticalRuleBodies(sorted) : undefined;
         const ruleLines = sorted
-          .reverse()
-          .map(([selectorSortPair, body, noMerge], idx) => {
-            if (!noMerge && config.mergeSelectors) {
-              // search for rules that has exact same body, and merge them
-              for (let i = idx + 1; i < size; i++) {
-                const current = sorted[i];
-                if (current && !current[2] && ((selectorSortPair && current[0]) || (selectorSortPair == null && current[0] == null)) && current[1] === body) {
-                  if (selectorSortPair && current[0]) current[0].push(...selectorSortPair);
-                  return null;
-                }
-              }
-            }
+          .map((rule) => {
+            if (mergedRules?.has(rule)) return null;
+            const [selectorSortPair, body] = rule;
 
             const selectors = selectorSortPair
               ? uniq(

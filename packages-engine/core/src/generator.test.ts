@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { createGenerator, hasScopePlaceholder } from "./generator";
+import { createGenerator, hasScopePlaceholder, symbols } from "./generator";
 import type { Rule } from "./types";
 
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
@@ -223,6 +223,21 @@ test("generated results retain the config used to create them", async () => {
   });
 
   expect(delayed.css).toEqual(expected);
+});
+
+test("selector merging keeps the earliest rule position and excludes no-merge rules", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["first", { color: "red" }],
+      ["no-merge", { color: "red", [symbols.noMerge]: true }],
+      ["second", { color: "red" }],
+      ["third", { color: "red" }],
+    ],
+  });
+
+  const result = await generator.generate(["third", "no-merge", "first", "second"], { preflights: false });
+
+  expect(result.css).toEqual("/* layer: utilities */\n.first,\n.second,\n.third{color:red;}\n.no-merge{color:red;}");
 });
 
 test("generated results retain their resolved parent ordering", async () => {
