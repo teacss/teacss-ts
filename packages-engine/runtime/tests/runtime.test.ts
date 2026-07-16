@@ -152,7 +152,8 @@ describe("defaults", () => {
       {
         name: "replacement",
         transform(code) {
-          code.append(" new");
+          const source = code.toString();
+          code.update(0, source.length, `${source} new`);
         },
       },
     ];
