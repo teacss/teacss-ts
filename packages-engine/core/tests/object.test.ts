@@ -136,17 +136,58 @@ describe("clone", () => {
     expect(src[0][0]).toBe(1);
   });
 
+  it("densifies sparse arrays while cloning their values", () => {
+    const src = new Array<{ value: number } | undefined>(3);
+    src[1] = { value: 1 };
+
+    const out = clone(src);
+    out[1]!.value = 99;
+
+    expect(Object.keys(out)).toEqual(["0", "1", "2"]);
+    expect(out).toEqual([undefined, { value: 99 }, undefined]);
+    expect(src[1]).toEqual({ value: 1 });
+  });
+
   it("returns primitives as-is", () => {
     expect(clone(5)).toBe(5);
     expect(clone("x")).toBe("x");
   });
 
+  it("returns non-plain objects as-is", () => {
+    const date = new Date("2026-07-16T00:00:00.000Z");
+    const map = new Map([["key", { value: 1 }]]);
+
+    expect(clone(date) === date).toEqual(true);
+    expect(clone(map) === map).toEqual(true);
+  });
+
   it("copies only own enumerable properties", () => {
-    const src = Object.assign(Object.create({ inherited: { value: 1 } }), { own: { value: 2 } });
+    const symbol = Symbol("symbol");
+    const src = Object.assign(Object.create({ inherited: { value: 1 } }), { own: { value: 2 }, [symbol]: { value: 3 } });
+    Object.defineProperty(src, "hidden", { value: { value: 4 } });
     const out = clone(src);
 
-    expect(Object.keys(out)).toEqual(["own"]);
+    expect(Reflect.ownKeys(out)).toEqual(["own"]);
     expect(out.own).toEqual({ value: 2 });
+  });
+
+  it("deep clones an own __proto__ data property without changing the output prototype", () => {
+    const src = Object.create(null) as { __proto__: { nested: { value: number } } };
+    Object.defineProperty(src, "__proto__", {
+      value: { nested: { value: 1 } },
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    });
+
+    const out = clone(src);
+    const clonedProto = Object.getOwnPropertyDescriptor(out, "__proto__")?.value as { nested: { value: number } };
+    clonedProto.nested.value = 99;
+
+    expect(Object.getPrototypeOf(out) === Object.prototype).toEqual(true);
+    expect(Object.hasOwn(out, "__proto__")).toEqual(true);
+    expect(clonedProto).toEqual({ nested: { value: 99 } });
+    expect(Object.getOwnPropertyDescriptor(src, "__proto__")?.value).toEqual({ nested: { value: 1 } });
   });
 });
 

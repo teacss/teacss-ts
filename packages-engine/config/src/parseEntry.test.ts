@@ -103,6 +103,10 @@ describe("parseEntry — @custom", () => {
     const out = parseEntry(`@custom { color: var(--not-a-declaration: red); --spacing: 0.25rem; }`);
     expect(out.custom[0].declarations).toEqual([{ property: "--spacing", value: "0.25rem" }]);
   });
+  test("comments in declaration values are replaced with one space", () => {
+    const out = parseEntry(`@custom { --x: 1 /*note*/ 2; }`);
+    expect(out.custom[0].declarations).toEqual([{ property: "--x", value: "1   2" }]);
+  });
 });
 
 describe("parseEntry — @teacss", () => {
@@ -125,6 +129,15 @@ describe("parseEntry — @teacss", () => {
 });
 
 describe("parseEntry — ignores non-TeaCSS CSS", () => {
+  test("directive-shaped text inside comments is ignored", () => {
+    const out = parseEntry(`/*
+@preset "ignored";
+@source "./ignored/**";
+@custom { --spacing: 9rem; }
+@teacss;
+*/`);
+    expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+  });
   test("native @import and plain rules are ignored", () => {
     const out = parseEntry(`@import "./reset.css";\n.foo { color: red }\n@media (min-width: 600px) { .bar { display: flex } }`);
     expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });

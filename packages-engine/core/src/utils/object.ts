@@ -116,34 +116,23 @@ function stripReset(value: any): any {
   return value;
 }
 
-export function clone<T>(val: T): T {
-  let k: any;
-  let out: any;
-  let tmp: any;
+function cloneNested<T>(value: T): T {
+  if (value == null || typeof value !== "object") return value;
+  return clone(value);
+}
 
+export function clone<T>(val: T): T {
   if (Array.isArray(val)) {
-    out = Array.from({ length: (k = val.length) });
-    // eslint-disable-next-line no-cond-assign
-    while (k--) out[k] = (tmp = val[k]) && typeof tmp === "object" ? clone(tmp) : tmp;
-    return out as any;
+    const out = Array.from({ length: val.length });
+    for (let index = val.length - 1; index >= 0; index--) out[index] = cloneNested(val[index]);
+    return out as T;
   }
 
   if (Object.prototype.toString.call(val) === "[object Object]") {
-    out = {}; // null
-    for (k of Object.keys(val as object)) {
-      if (k === "__proto__") {
-        Object.defineProperty(out, k, {
-          value: clone((val as any)[k]),
-          configurable: true,
-          enumerable: true,
-          writable: true,
-        });
-      } else {
-        // eslint-disable-next-line no-cond-assign
-        out[k] = (tmp = (val as any)[k]) && typeof tmp === "object" ? clone(tmp) : tmp;
-      }
-    }
-    return out;
+    const source = val as Record<string, any>;
+    const out: Record<PropertyKey, any> = {};
+    for (const key of Object.keys(source)) setOwn(out, key, cloneNested(source[key]));
+    return out as T;
   }
 
   return val;
