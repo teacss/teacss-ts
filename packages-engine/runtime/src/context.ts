@@ -88,6 +88,19 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return errors;
   }
 
+  function clearTrackedModuleState(id: string): boolean {
+    const moduleVersion = (moduleVersions.get(id) ?? 0) + 1;
+    moduleVersions.set(id, moduleVersion);
+    modules.delete(id);
+    const tokensChanged = moduleTokens.delete(id);
+    latestModuleExtractions.delete(id);
+    forgetModuleContent(context, id);
+    forgetModuleOutput(context, id);
+    forgetModuleSource(context, id);
+    if (moduleVersions.get(id) === moduleVersion) moduleVersions.delete(id);
+    return tokensChanged;
+  }
+
   async function runReload(version: number, requestRoot: string) {
     await _generator;
     const result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
@@ -240,15 +253,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         for (const module of stagedTransformerModules) {
           if (!module.code) {
             markModuleRemoved(context, module.id);
-            const moduleVersion = (moduleVersions.get(module.id) ?? 0) + 1;
-            moduleVersions.set(module.id, moduleVersion);
-            modules.delete(module.id);
-            moduleTokens.delete(module.id);
-            latestModuleExtractions.delete(module.id);
-            forgetModuleContent(context, module.id);
-            forgetModuleOutput(context, module.id);
-            forgetModuleSource(context, module.id);
-            if (moduleVersions.get(module.id) === moduleVersion) moduleVersions.delete(module.id);
+            clearTrackedModuleState(module.id);
             cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
             continue;
           }
@@ -370,15 +375,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       if (!code) {
         const release = await deletionLock!;
         try {
-          const moduleVersion = (moduleVersions.get(id) ?? 0) + 1;
-          moduleVersions.set(id, moduleVersion);
-          modules.delete(id);
-          const changed = moduleTokens.delete(id);
-          latestModuleExtractions.delete(id);
-          if (moduleVersions.get(id) === moduleVersion) moduleVersions.delete(id);
-          forgetModuleContent(context, id);
-          forgetModuleOutput(context, id);
-          forgetModuleSource(context, id);
+          const changed = clearTrackedModuleState(id);
           if (changed) {
             rebuildTokens();
             invalidate();
