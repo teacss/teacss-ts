@@ -80,16 +80,28 @@ function renderEngineCss(side, mode) {
     const entry = mode === "normalized" ? "tailwindcss/utilities.css" : "tailwindcss";
     return `@import "${entry}" source(none);\n@source "./generated/**/*.tsx";\n`;
   }
-  const preset = mode === "normalized" ? "../benchmark-preset.mjs" : "@teacss/preset-standard";
-  return `@preset "${preset}";\n@teacss;\n`;
+  return `@preset "../benchmark-preset.mjs";\n@source "./generated/**/*.tsx";\n@teacss;\n`;
 }
 
-const NORMALIZED_TEACSS_PRESET = `import { presetStandard } from "@teacss/preset-standard";
+function renderTeacssPreset(mode) {
+  const invocation = mode === "normalized" ? "presetStandard({ compileClass: false, preflight: false })" : "presetStandard()";
+  const normalized = mode === "normalized" ? "\n  preflights: [],\n  safelist: []," : "";
+  return `import { presetStandard } from "@teacss/preset-standard";
 
-const standard = presetStandard({ compileClass: false, preflight: false });
+const standard = ${invocation};
 
-export default { ...standard, preflights: [], safelist: [] };
+export default {
+  ...standard,
+  content: {
+    ...standard.content,
+    pipeline: {
+      ...standard.content?.pipeline,
+      include: [/(?:^|[/\\\\])generated[/\\\\].*[.]tsx$/],
+    },
+  },${normalized}
+};
 `;
+}
 
 const INDEX_HTML = `<!doctype html>
 <html lang="en">
@@ -140,8 +152,8 @@ async function materializeSide({ corpus, fixtureRoot, manifest, mode, side }) {
     writeFile(join(sourceRoot, "index.css"), renderEngineCss(side, mode)),
     writeFile(join(sourceRoot, "main.tsx"), renderMain(side)),
   ];
-  if (side === "teacss" && mode === "normalized") {
-    fixtureWrites.push(writeFile(join(root, "benchmark-preset.mjs"), NORMALIZED_TEACSS_PRESET));
+  if (side === "teacss") {
+    fixtureWrites.push(writeFile(join(root, "benchmark-preset.mjs"), renderTeacssPreset(mode)));
   }
   await Promise.all(fixtureWrites);
 

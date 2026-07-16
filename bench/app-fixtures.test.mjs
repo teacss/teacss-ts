@@ -45,9 +45,14 @@ describe("application benchmark fixtures", () => {
     expect(tailwindManifest).toEqual(teacssManifest);
     expect(tailwindManifest.corpus).toEqual(corpus.manifest);
     expect(tailwindCss.includes('@import "tailwindcss/utilities.css" source(none);')).toEqual(true);
+    expect(tailwindCss.includes('@source "./generated/**/*.tsx";')).toEqual(true);
     expect(teacssCss.includes('@preset "../benchmark-preset.mjs";')).toEqual(true);
+    expect(teacssCss.includes('@source "./generated/**/*.tsx";')).toEqual(true);
     expect(teacssPreset.includes("presetStandard({ compileClass: false, preflight: false })")).toEqual(true);
-    expect(teacssPreset.includes("preflights: [], safelist: []")).toEqual(true);
+    expect(teacssPreset.includes("preflights: [],")).toEqual(true);
+    expect(teacssPreset.includes("safelist: [],")).toEqual(true);
+    expect(teacssPreset.includes("content:")).toEqual(true);
+    expect(teacssPreset.includes("pipeline:")).toEqual(true);
     expect(tailwindMain.includes('import "./index.css";')).toEqual(true);
     expect(teacssMain.includes('import "virtual:teacss.css";')).toEqual(true);
     expect(teacssMain.includes('import "./index.css";')).toEqual(true);
@@ -55,6 +60,11 @@ describe("application benchmark fixtures", () => {
 
     const defaults = await prepareAppFixtures({ corpus, fixtureRoot: temporaryRoot, mode: "defaults" });
     const defaultTeacssCss = await readFile(join(defaults.teacss.root, "src", "index.css"), "utf8");
-    expect(defaultTeacssCss.includes('@preset "@teacss/preset-standard";')).toEqual(true);
+    const defaultTeacssPreset = await readFile(join(defaults.teacss.root, "benchmark-preset.mjs"), "utf8");
+    expect(defaultTeacssCss.includes('@preset "../benchmark-preset.mjs";')).toEqual(true);
+    expect(defaultTeacssPreset.includes("presetStandard();")).toEqual(true);
+    expect(defaultTeacssPreset.includes("preflights: [],")).toEqual(false);
+    expect(defaultTeacssPreset.includes("safelist: [],")).toEqual(false);
+    expect(defaultTeacssPreset.includes("pipeline:")).toEqual(true);
   });
 });
