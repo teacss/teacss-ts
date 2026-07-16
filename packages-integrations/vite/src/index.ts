@@ -20,6 +20,12 @@ const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 /** A build-time marker the generated CSS replaces in `generateBundle`. */
 const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
 
+/** Collapse the initial module crawl and bursty source transforms into one CSS update. */
+const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
+
+/** Sent by the transformed virtual stylesheet after its HMR context exists. */
+const ENTRY_READY_EVENT = "teacss:css-ready";
+
 export interface TeacssVitePluginAPI {
   getContext: () => TeacssPluginContext<TeacssVitePluginConfig>;
   getMode: () => "global";
@@ -52,6 +58,8 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let isDev = false;
   let server: ViteDevServer | undefined;
   let disposeInvalidation: (() => void) | undefined;
+  let entryClientReady = false;
+  let removeEntryReadyListener: (() => void) | undefined;
   let removeServerCloseListener: (() => void) | undefined;
   // The runtime config list retains recovery candidates from the latest load.
   // Replace this snapshot after every reload so obsolete graph nodes cannot
@@ -61,6 +69,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   const moduleSources = new Map<string, string>();
   const moduleOutputs = new Map<string, string>();
   const pendingTransforms = new Set<Promise<void>>();
+  let entryInvalidationTimer: ReturnType<typeof setTimeout> | undefined;
+  let entryInvalidationTask: Promise<void> | undefined;
+  let entryInvalidationVersion = 0;
+  // Cache invalidation and browser HMR settle independently: middleware-only
+  // consumers never report readiness, while a ready client still needs reload.
+  let processedEntryInvalidationVersion = 0;
+  let reloadedEntryInvalidationVersion = 0;
   let configReplay: Promise<void> | undefined;
   let generatedCss:
     | {
@@ -127,13 +142,63 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     }
   }
 
+  function scheduleEntryInvalidation() {
+    if (!server) return;
+    const activeServer = server;
+    if (entryInvalidationTimer) clearTimeout(entryInvalidationTimer);
+    entryInvalidationTimer = setTimeout(() => {
+      entryInvalidationTimer = undefined;
+      const previous = entryInvalidationTask;
+      const task = (async () => {
+        if (previous) await previous.catch(() => {});
+        const settledVersion = entryClientReady ? reloadedEntryInvalidationVersion : processedEntryInvalidationVersion;
+        if (server !== activeServer || settledVersion >= entryInvalidationVersion) return;
+        await waitForTransforms();
+        await activeServer.waitForRequestsIdle?.();
+        const processedVersion = entryClientReady ? reloadedEntryInvalidationVersion : processedEntryInvalidationVersion;
+        if (server !== activeServer || processedVersion >= entryInvalidationVersion) return;
+        const version = entryInvalidationVersion;
+        const mod = activeServer.moduleGraph.getModuleById(resolvedEntry);
+        // No loaded client currently consumes the virtual entry. Treat this
+        // version as settled: a later request loads fresh CSS directly, while
+        // a later source invalidation advances the version and retries.
+        if (!mod) {
+          processedEntryInvalidationVersion = version;
+          if (entryClientReady) reloadedEntryInvalidationVersion = version;
+          return;
+        }
+        if (entryClientReady) {
+          await activeServer.reloadModule(mod);
+          reloadedEntryInvalidationVersion = version;
+          processedEntryInvalidationVersion = version;
+        } else {
+          // Keep transformRequest consumers fresh without broadcasting HMR to a
+          // client whose virtual stylesheet context is not ready (or absent).
+          activeServer.moduleGraph.invalidateModule(mod);
+          processedEntryInvalidationVersion = version;
+        }
+      })();
+      entryInvalidationTask = task;
+      task.then(
+        () => {
+          if (entryInvalidationTask !== task) return;
+          entryInvalidationTask = undefined;
+          const settledVersion = entryClientReady ? reloadedEntryInvalidationVersion : processedEntryInvalidationVersion;
+          if (server === activeServer && settledVersion < entryInvalidationVersion) scheduleEntryInvalidation();
+        },
+        (error) => {
+          if (entryInvalidationTask === task) entryInvalidationTask = undefined;
+          activeServer.config.logger.error("TeaCSS failed to invalidate its virtual stylesheet", { error });
+        },
+      );
+    }, ENTRY_INVALIDATION_DEBOUNCE_MS);
+  }
+
   function invalidateEntry() {
     clearGeneratedCss();
     if (!server) return;
-    const mod = server.moduleGraph.getModuleById(resolvedEntry);
-    if (!mod) return;
-    server.moduleGraph.invalidateModule(mod);
-    server.ws.send({ type: "update", updates: [{ type: "css-update", path: mod.url ?? resolvedEntry, acceptedPath: mod.url ?? resolvedEntry, timestamp: Date.now() }] });
+    entryInvalidationVersion++;
+    scheduleEntryInvalidation();
   }
 
   function invalidateChangedModules(ids: string[]) {
@@ -149,9 +214,15 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   }
 
   function disposeServerBindings() {
+    if (entryInvalidationTimer) clearTimeout(entryInvalidationTimer);
+    entryInvalidationTimer = undefined;
+    entryClientReady = false;
+    removeEntryReadyListener?.();
+    removeEntryReadyListener = undefined;
     removeServerCloseListener?.();
     removeServerCloseListener = undefined;
     server = undefined;
+    entryInvalidationTask = undefined;
   }
 
   function ensureInvalidationBinding() {
@@ -279,6 +350,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       server = _server;
       // Regenerate the virtual stylesheet when the config reloads.
       ensureInvalidationBinding();
+      const entryReady = () => {
+        if (server !== _server) return;
+        entryClientReady = true;
+        if (reloadedEntryInvalidationVersion < entryInvalidationVersion) scheduleEntryInvalidation();
+      };
+      _server.hot?.on(ENTRY_READY_EVENT, entryReady);
+      removeEntryReadyListener = () => _server.hot?.off(ENTRY_READY_EVENT, entryReady);
       if (_server.httpServer) {
         const close = () => {
           if (server === _server) disposeBindings();
@@ -303,6 +381,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     async resolveId(id) {
       if (ENTRY_IDS.has(id) || ENTRY_IDS.has(id.replace(/^\//, ""))) return resolvedEntry;
+      if (id.startsWith(`${resolvedEntry}?`)) return resolvedEntry;
       return null;
     },
 
@@ -367,10 +446,15 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
   const api: Plugin = {
     name: "teacss:api",
+    enforce: "post",
     api: {
       getContext: () => ctx,
       getMode: () => "global",
     } satisfies TeacssVitePluginAPI,
+    transform(code, id) {
+      if (!isDev || id !== resolvedEntry || !code.includes("import.meta.hot")) return null;
+      return `${code}\nimport.meta.hot.send(${JSON.stringify(ENTRY_READY_EVENT)});`;
+    },
   };
 
   return [main, api];

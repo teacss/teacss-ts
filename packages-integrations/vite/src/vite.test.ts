@@ -3,10 +3,12 @@ import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
+import { createServer } from "vite";
 import { pluginTeacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
 const tempDirs: string[] = [];
+const waitForEntryInvalidation = () => new Promise((resolve) => setTimeout(resolve, 30));
 
 function configTempDir(prefix: string) {
   const base = join(import.meta.dir, ".tmp");
@@ -29,7 +31,7 @@ it("exposes the plugin pair with a global-mode api", () => {
   expect(api.getContext()).toBeTruthy();
 });
 
-it("keeps one invalidation listener and releases it when the plugin closes", async () => {
+it("keeps one invalidation binding per active server and releases it when the plugin closes", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
   const ctx = (plugins[1] as any).api.getContext();
@@ -48,24 +50,31 @@ it("keeps one invalidation listener and releases it when the plugin closes", asy
   const createServer = () => {
     let updates = 0;
     return {
+      hot: new EventEmitter(),
       httpServer: new EventEmitter(),
-      moduleGraph: { getModuleById: () => ({ url: "/__tea.css" }), invalidateModule() {} },
-      ws: { send: () => updates++ },
+      moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }) },
+      reloadModule: () => updates++,
       updates: () => updates,
+      waitForRequestsIdle: async () => {},
     };
   };
   const first = createServer();
   const second = createServer();
   main.configureServer(first);
   main.configureServer(second);
+  expect(first.hot.listenerCount("teacss:css-ready")).toEqual(0);
+  expect(second.hot.listenerCount("teacss:css-ready")).toEqual(1);
+  second.hot.emit("teacss:css-ready");
 
   expect(invalidationListeners.length).toEqual(1);
   for (const listener of invalidationListeners) listener();
+  await waitForEntryInvalidation();
   expect(first.updates()).toEqual(0);
   expect(second.updates()).toEqual(1);
 
   await main.closeBundle();
   expect(invalidationListeners.length).toEqual(0);
+  expect(second.hot.listenerCount("teacss:css-ready")).toEqual(0);
 
   main.buildStart.call({ addWatchFile() {} });
   expect(invalidationListeners.length).toEqual(1);
@@ -73,8 +82,76 @@ it("keeps one invalidation listener and releases it when the plugin closes", asy
   const third = createServer();
   main.configureServer(third);
   expect(invalidationListeners.length).toEqual(1);
+  expect(second.hot.listenerCount("teacss:css-ready")).toEqual(0);
+  expect(third.hot.listenerCount("teacss:css-ready")).toEqual(1);
   third.httpServer.emit("close");
   expect(invalidationListeners.length).toEqual(0);
+  expect(third.hot.listenerCount("teacss:css-ready")).toEqual(0);
+});
+
+it("stops retrying when the ready virtual stylesheet is absent from the module graph", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+  const invalidationListeners: Array<() => void> = [];
+  const hot = new EventEmitter();
+  const httpServer = new EventEmitter();
+  let lookups = 0;
+  ctx.onInvalidate = (listener: () => void) => {
+    invalidationListeners.push(listener);
+    return () => {};
+  };
+
+  await main.configResolved({ command: "serve", root });
+  main.configureServer({
+    config: { logger: { error() {} } },
+    hot,
+    httpServer,
+    moduleGraph: {
+      getModuleById() {
+        lookups++;
+        return undefined;
+      },
+    },
+    reloadModule: async () => {},
+    waitForRequestsIdle: async () => {},
+  });
+  hot.emit("teacss:css-ready");
+  invalidationListeners[0]();
+
+  await new Promise((resolve) => setTimeout(resolve, 120));
+
+  expect(lookups).toEqual(1);
+  httpServer.emit("close");
+});
+
+it("coalesces concurrent dev extractions before reloading the virtual stylesheet", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const hot = new EventEmitter();
+  const httpServer = new EventEmitter();
+  let invalidations = 0;
+  let reloads = 0;
+
+  await main.configResolved({ command: "serve", root });
+  main.configureServer({
+    hot,
+    httpServer,
+    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => invalidations++ },
+    reloadModule: async () => reloads++,
+    waitForRequestsIdle: async () => {},
+  });
+
+  await Promise.all([main.transform('<div class="p:[11.125px]"></div>', join(root, "first.tsx")), main.transform('<div class="p:[12.25px]"></div>', join(root, "second.tsx"))]);
+  await waitForEntryInvalidation();
+  expect(invalidations).toEqual(1);
+  expect(reloads).toEqual(0);
+
+  hot.emit("teacss:css-ready");
+  await waitForEntryInvalidation();
+
+  expect(reloads).toEqual(1);
+  httpServer.emit("close");
 });
 
 it("scans source and serves generated CSS from the virtual entry", async () => {
@@ -128,6 +205,109 @@ it("reuses a generated CSS snapshot until source extraction invalidates it", asy
   expect(rebound).toEqual(changed);
   expect(generate.mock.calls.length).toEqual(3);
   generate.mockRestore();
+});
+
+it("invalidates cached middleware CSS after source transforms without a ready client", async () => {
+  const projectRoot = configTempDir("middleware-css-cache-");
+  const moduleId = join(projectRoot, "target.tsx");
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const server = await createServer({
+    configFile: false,
+    logLevel: "silent",
+    plugins,
+    root: projectRoot,
+    server: { middlewareMode: true },
+  });
+  const send = spyOn(server.ws, "send");
+  try {
+    const main = plugins[0] as any;
+    await main.transform('<div class="p:4"></div>', moduleId);
+    const initial = await server.transformRequest("/__tea.css");
+    expect(initial?.code.includes(".p\\\\:4")).toEqual(true);
+    const broadcastsBeforeUpdate = send.mock.calls.length;
+
+    await main.transform('<div class="p:2"></div>', moduleId);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+
+    const updated = await server.transformRequest("/__tea.css");
+    expect(updated?.code.includes(".p\\\\:2")).toEqual(true);
+    expect(updated?.code.includes(".p\\\\:4")).toEqual(false);
+    expect(send.mock.calls.length).toEqual(broadcastsBeforeUpdate);
+  } finally {
+    send.mockRestore();
+    await server.close();
+  }
+});
+
+it("serves the resolved virtual stylesheet as a self-accepted ready-reporting module", async () => {
+  const projectRoot = configTempDir("real-vite-hmr-");
+  const moduleId = join(projectRoot, "target.tsx");
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const server = await createServer({
+    configFile: false,
+    logLevel: "silent",
+    plugins,
+    root: projectRoot,
+    server: { middlewareMode: true },
+  });
+  try {
+    const main = plugins[0] as any;
+    await main.transform('<div class="p:[11.125px]"></div>', moduleId);
+    const initial = await server.transformRequest("/__tea.css");
+    expect(initial?.code.includes('import.meta.hot.send("teacss:css-ready")')).toEqual(true);
+    await server.waitForRequestsIdle();
+    await waitForEntryInvalidation();
+    const virtualModule = server.moduleGraph.getModuleById("/__tea.css");
+    expect(virtualModule?.id).toEqual("/__tea.css");
+
+    await main.transform('<div class="p:[13.375px]"></div>', moduleId);
+    const added = await main.load("/__tea.css");
+    expect(added.includes(".p\\:\\[13\\.375px\\]")).toEqual(true);
+    expect(added.includes(".p\\:\\[11\\.125px\\]")).toEqual(false);
+    server.moduleGraph.invalidateModule(virtualModule!);
+    const transformedAdded = await server.transformRequest("/__tea.css?t=1");
+    expect(transformedAdded?.code.includes("13\\\\.375px")).toEqual(true);
+    expect(transformedAdded?.code.includes('import.meta.hot.send("teacss:css-ready")')).toEqual(true);
+
+    await main.transform("<div></div>", moduleId);
+    const removed = await main.load("/__tea.css");
+    expect(removed.includes(".p\\:\\[13\\.375px\\]")).toEqual(false);
+    server.moduleGraph.invalidateModule(virtualModule!);
+    const transformedRemoved = await server.transformRequest("/__tea.css?t=2");
+    expect(transformedRemoved?.code.includes("13\\\\.375px")).toEqual(false);
+  } finally {
+    await server.close();
+  }
+});
+
+it("releases context invalidation state when a middleware Vite server closes", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const ctx = (plugins[1] as any).api.getContext();
+  const onInvalidate = ctx.onInvalidate.bind(ctx);
+  let activeInvalidationBindings = 0;
+  ctx.onInvalidate = (listener: () => void) => {
+    activeInvalidationBindings++;
+    const dispose = onInvalidate(listener);
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      activeInvalidationBindings--;
+      dispose();
+    };
+  };
+  const projectRoot = configTempDir("middleware-close-");
+  const server = await createServer({
+    configFile: false,
+    logLevel: "silent",
+    plugins,
+    root: projectRoot,
+    server: { middlewareMode: true },
+  });
+
+  expect(activeInvalidationBindings).toEqual(1);
+  await server.close();
+  expect(activeInvalidationBindings).toEqual(0);
 });
 
 it("refreshes generated CSS after public context state changes", async () => {
