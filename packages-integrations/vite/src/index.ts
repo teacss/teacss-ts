@@ -121,17 +121,15 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     server = undefined;
   }
 
-  async function transformModule(code: string, id: string, recordSource: boolean) {
+  async function transformModule(code: string, id: string) {
     const request = {};
     latestTransforms.set(id, request);
-    if (recordSource) moduleSources.set(id, code);
+    moduleSources.set(id, code);
     try {
       const transformed = await applyTransformerPipeline(ctx, code, id);
       if (latestTransforms.get(id) !== request) return transformed ?? null;
-      if (recordSource) {
-        if (transformed) moduleOutputs.set(id, transformed.code);
-        else moduleOutputs.delete(id);
-      }
+      if (transformed) moduleOutputs.set(id, transformed.code);
+      else moduleOutputs.delete(id);
       if (ctx.filter(code, id)) {
         await ctx.extract(transformed?.code ?? code, id);
       } else {
@@ -145,7 +143,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
   async function trackTransform(code: string, id: string) {
     if (configReplay) await configReplay;
-    const task = transformModule(code, id, true);
+    const task = transformModule(code, id);
     const settled = task.then(
       () => {},
       () => {},
