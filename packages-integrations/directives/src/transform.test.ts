@@ -68,6 +68,28 @@ it("splits a mixed @apply: plain decls inline, conditioned token to a sibling ru
   expect(out).not.toContain("@apply");
 });
 
+it("expands scoped utilities once for each selector in a host list", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".a,.b{@apply space-x:2x;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString().replace(/\s+/g, "");
+
+  expect(out.includes(":where(.a>:not(:last-child)),:where(.b>:not(:last-child)){")).toEqual(true);
+  expect(out.split(":where(.a>:not(:last-child))").length - 1).toEqual(1);
+  expect(out.split(":where(.b>:not(:last-child))").length - 1).toEqual(1);
+});
+
+it("preserves functional selector lists while expanding scoped utilities", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".a,.b:is(.c,.d){@apply space-x:2x;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString().replace(/\s+/g, "");
+
+  expect(out.includes(":where(.a>:not(:last-child)),:where(.b:is(.c,.d)>:not(:last-child)){")).toEqual(true);
+});
+
 it("preserves source order when conditioned @apply tokens resolve out of order", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const parseToken = generator.parseToken.bind(generator);

@@ -1,7 +1,7 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { notNull, regexScopePlaceholder } from "@teacss/core";
-import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
-import { clone, generate, List, parse } from "css-tree";
+import type { Rule, Selector, SelectorList } from "css-tree";
+import { clone, generate, parse, walk } from "css-tree";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 type MergedApplyUtility = Writeable<StringifiedUtil>;
@@ -64,23 +64,7 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
   if (utility.noMerge) {
     newSelector = utility.selector!;
   } else if (utility.selector && utility.selector !== ".\\-") {
-    const ruleAST = parse(`${utility.selector}{}`, {
-      context: "rule",
-    }) as Rule;
-    const prelude = clone(host.prelude) as SelectorList;
-
-    prelude.children.forEach((child) => {
-      const selectorListAst = clone(ruleAST.prelude) as SelectorList;
-      const classSelectors: List<CssNode> = new List();
-
-      selectorListAst.children.forEach((selectorAst) => {
-        classSelectors.appendList((selectorAst as Selector).children.filter((item) => item.type === "ClassSelector" && item.name === "\\-"));
-      });
-      classSelectors.forEach((item) => Object.assign(item, clone(child)));
-
-      Object.assign(child, selectorListAst);
-    });
-    newSelector = generate(prelude);
+    newSelector = renderScopedSelector(host.prelude, utility.selector);
   }
 
   let css = `${
@@ -104,4 +88,28 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
   }
 
   return css;
+}
+
+function renderScopedSelector(hostPrelude: SelectorList, selector: string): string {
+  const rule = parse(`${selector}{}`, { context: "rule" }) as Rule;
+  const templatePrelude = rule.prelude as SelectorList;
+  if (!selector.includes(".\\-")) return generate(templatePrelude);
+
+  const expandedPrelude = clone(templatePrelude) as SelectorList;
+  expandedPrelude.children.clear();
+
+  hostPrelude.children.forEach((hostSelector) => {
+    templatePrelude.children.forEach((templateSelector) => {
+      const expandedSelector = clone(templateSelector) as Selector;
+      walk(expandedSelector, {
+        visit: "ClassSelector",
+        enter(node, item, list) {
+          if (node.name === "\\-") list.replace(item, (clone(hostSelector) as Selector).children);
+        },
+      });
+      expandedPrelude.children.appendData(expandedSelector);
+    });
+  });
+
+  return generate(expandedPrelude);
 }

@@ -576,4 +576,13 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
       expect(norm(a)).not.toContain("@apply");
     });
   }
+
+  it("agrees on scoped utilities applied to complex selector lists", async () => {
+    const input = ".a,.b:is(.c,.d){@apply space-x:2x;}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+    const expectedSelector = ":where(.a>:not(:last-child)),:where(.b:is(.c,.d)>:not(:last-child)){";
+
+    expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
+    expect(norm(postcssResult).includes(expectedSelector)).toEqual(true);
+  });
 });
