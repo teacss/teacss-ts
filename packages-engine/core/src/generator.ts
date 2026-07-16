@@ -118,6 +118,134 @@ function compareParents(parentOrders: Map<string, number>, a: string, b: string)
   return a.localeCompare(b) || 0;
 }
 
+interface GenerateResultOptions<Theme extends object, Matched> {
+  config: ResolvedConfig<Theme>;
+  layerSet: Set<string>;
+  matched: Matched;
+  minify: boolean;
+  parentOrders: Map<string, number>;
+  preflights: boolean;
+  preflightsMap: Record<string, string>;
+  scope: string | undefined;
+  sheet: Map<string, StringifiedUtil<Theme>[]>;
+}
+
+function createGenerateResult<Theme extends object, Matched>({ config, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
+  const nl = minify ? "" : "\n";
+  const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
+  const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
+  const layers = sortLayers(Array.from(layerSet));
+  const layerCache: Record<string, string> = Object.create(null);
+  const outputCssLayers = config.outputToCssLayers;
+  const getLayerAlias = (layer: string) => {
+    let alias: string | undefined | null = layer;
+    if (typeof outputCssLayers === "object") alias = outputCssLayers.cssLayerName?.(layer);
+    return alias === null ? null : (alias ?? layer);
+  };
+
+  const getLayer = (layer: string = LAYER_UTILITIES) => {
+    if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
+
+    let css = Array.from(sheet)
+      .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
+      .map(([parent, items]) => {
+        const size = items.length;
+        const sorted: PreparedRule[] = items
+          .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
+          .sort((a, b) => {
+            return (
+              a[0] - b[0] || // rule index
+              (a[4]?.sort || 0) - (b[4]?.sort || 0) || // sort context
+              a[5]?.currentSelector?.localeCompare(b[5]?.currentSelector ?? "") || // shortcuts
+              a[1]?.localeCompare(b[1] || "") || // selector
+              a[2]?.localeCompare(b[2] || "") || // body
+              0
+            );
+          })
+          .map(([, selector, body, , meta, , variantNoMerge]) => {
+            const scopedSelector = selector && !meta?.noScope ? applyScope(selector, scope) : selector;
+            return [[[scopedSelector ?? "", meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
+          });
+        if (!sorted.length) return undefined;
+        const ruleLines = sorted
+          .reverse()
+          .map(([selectorSortPair, body, noMerge], idx) => {
+            if (!noMerge && config.mergeSelectors) {
+              // search for rules that has exact same body, and merge them
+              for (let i = idx + 1; i < size; i++) {
+                const current = sorted[i];
+                if (current && !current[2] && ((selectorSortPair && current[0]) || (selectorSortPair == null && current[0] == null)) && current[1] === body) {
+                  if (selectorSortPair && current[0]) current[0].push(...selectorSortPair);
+                  return null;
+                }
+              }
+            }
+
+            const selectors = selectorSortPair
+              ? uniq(
+                  selectorSortPair
+                    .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
+                    .map((pair) => pair[0])
+                    .filter(Boolean),
+                )
+              : [];
+
+            return selectors.length ? `${selectors.join(`,${nl}`)}{${body}}` : body;
+          })
+          .filter(Boolean);
+
+        const rules = Array.from(new Set(ruleLines)).reverse().join(nl);
+        if (!parent) return rules;
+
+        const parents = parent.split(" $$ ");
+        return `${parents.join("{")}{${nl}${rules}${nl}${"}".repeat(parents.length)}`;
+      })
+      .filter(Boolean)
+      .join(nl);
+
+    if (preflights) css = [preflightsMap[layer], css].filter(Boolean).join(nl);
+
+    let alias;
+    if (outputCssLayers && css) {
+      alias = getLayerAlias(layer);
+      if (alias !== null) css = `@layer ${alias}{${nl}${css}${nl}}`;
+    }
+
+    const layerMark = minify ? "" : `/* layer: ${layer}${alias && alias !== layer ? `, alias: ${alias}` : ""} */${nl}`;
+    return (layerCache[layer] = css ? layerMark + css : "");
+  };
+
+  const getLayers = (includes = layers, excludes?: string[]) => {
+    const selectedLayers = includes.filter((layer) => !excludes?.includes(layer));
+    const css = selectedLayers.map(getLayer).filter(Boolean);
+
+    if (outputCssLayers) {
+      let layerNames = selectedLayers;
+      if (typeof outputCssLayers === "object" && outputCssLayers.allLayers) layerNames = sortLayers(Object.keys(config.layers));
+      const cssLayerNames = uniq(layerNames.map(getLayerAlias).filter(notNull));
+      if (cssLayerNames.length > 0) css.unshift(`@layer ${cssLayerNames.join(", ")};`);
+    }
+    return css.join(nl);
+  };
+
+  const setLayer = async (layer: string, callback: (content: string) => Promise<string>) => {
+    const content = await callback(getLayer(layer));
+    layerCache[layer] = content;
+    return content;
+  };
+
+  return {
+    get css() {
+      return getLayers();
+    },
+    layers,
+    matched,
+    getLayers,
+    getLayer,
+    setLayer,
+  };
+}
+
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
   public readonly events = createNanoEvents<{
@@ -423,128 +551,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     })();
     if (this.config !== config) return retry();
 
-    const parentOrders = new Map(this.parentOrders);
-    const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
-    const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
-    const layers = sortLayers(Array.from(layerSet));
-    const layerCache: Record<string, string> = Object.create(null);
-    const outputCssLayers = config.outputToCssLayers;
-    const getLayerAlias = (layer: string) => {
-      let alias: string | undefined | null = layer;
-      if (typeof outputCssLayers === "object") {
-        alias = outputCssLayers.cssLayerName?.(layer);
-      }
-      return alias === null ? null : (alias ?? layer);
-    };
-
-    const getLayer = (layer: string = LAYER_UTILITIES) => {
-      if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
-
-      let css = Array.from(sheet)
-        .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
-        .map(([parent, items]) => {
-          const size = items.length;
-          const sorted: PreparedRule[] = items
-            .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
-            .sort((a, b) => {
-              return (
-                a[0] - b[0] || // rule index
-                (a[4]?.sort || 0) - (b[4]?.sort || 0) || // sort context
-                a[5]?.currentSelector?.localeCompare(b[5]?.currentSelector ?? "") || // shortcuts
-                a[1]?.localeCompare(b[1] || "") || // selector
-                a[2]?.localeCompare(b[2] || "") || // body
-                0
-              );
-            })
-            .map(([, selector, body, , meta, , variantNoMerge]) => {
-              const scopedSelector = selector && !meta?.noScope ? applyScope(selector, scope) : selector;
-              return [[[scopedSelector ?? "", meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
-            });
-          if (!sorted.length) return undefined;
-          const ruleLines = sorted
-            .reverse()
-            .map(([selectorSortPair, body, noMerge], idx) => {
-              if (!noMerge && config.mergeSelectors) {
-                // search for rules that has exact same body, and merge them
-                for (let i = idx + 1; i < size; i++) {
-                  const current = sorted[i];
-                  if (current && !current[2] && ((selectorSortPair && current[0]) || (selectorSortPair == null && current[0] == null)) && current[1] === body) {
-                    if (selectorSortPair && current[0]) current[0].push(...selectorSortPair);
-                    return null;
-                  }
-                }
-              }
-
-              const selectors = selectorSortPair
-                ? uniq(
-                    selectorSortPair
-                      .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
-                      .map((pair) => pair[0])
-                      .filter(Boolean),
-                  )
-                : [];
-
-              return selectors.length ? `${selectors.join(`,${nl}`)}{${body}}` : body;
-            })
-            .filter(Boolean);
-
-          const rules = Array.from(new Set(ruleLines)).reverse().join(nl);
-
-          if (!parent) return rules;
-
-          const parents = parent.split(" $$ ");
-          return `${parents.join("{")}{${nl}${rules}${nl}${"}".repeat(parents.length)}`;
-        })
-        .filter(Boolean)
-        .join(nl);
-
-      if (preflights) {
-        css = [preflightsMap[layer], css].filter(Boolean).join(nl);
-      }
-
-      let alias;
-      if (outputCssLayers && css) {
-        alias = getLayerAlias(layer);
-        if (alias !== null) {
-          css = `@layer ${alias}{${nl}${css}${nl}}`;
-        }
-      }
-
-      const layerMark = minify ? "" : `/* layer: ${layer}${alias && alias !== layer ? `, alias: ${alias}` : ""} */${nl}`;
-      return (layerCache[layer] = css ? layerMark + css : "");
-    };
-
-    const getLayers = (includes = layers, excludes?: string[]) => {
-      const layers = includes.filter((i) => !excludes?.includes(i));
-      const css = layers.map(getLayer).filter(Boolean);
-
-      if (outputCssLayers) {
-        let layerNames = layers;
-        if (typeof outputCssLayers === "object" && outputCssLayers.allLayers) {
-          layerNames = sortLayers(Object.keys(config.layers));
-        }
-        const cssLayerNames = uniq(layerNames.map(getLayerAlias).filter(notNull));
-        if (cssLayerNames.length > 0) css.unshift(`@layer ${cssLayerNames.join(", ")};`);
-      }
-      return css.join(nl);
-    };
-
-    const setLayer = async (layer: string, callback: (content: string) => Promise<string>) => {
-      const content = await callback(getLayer(layer));
-      layerCache[layer] = content;
-      return content;
-    };
-
-    return {
-      get css() {
-        return getLayers();
-      },
-      layers,
-      matched,
-      getLayers,
-      getLayer,
-      setLayer,
-    };
+    return createGenerateResult({ config, layerSet, matched, minify, parentOrders: new Map(this.parentOrders), preflights, preflightsMap, scope, sheet });
   }
 
   async matchVariants(raw: string, current?: string): Promise<readonly VariantMatchedResult<Theme>[]> {
