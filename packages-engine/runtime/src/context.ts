@@ -1,7 +1,7 @@
 import process from "node:process";
 import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
 import { createRecoveryConfigLoader } from "@teacss/config";
-import type { SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
+import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
@@ -27,6 +27,35 @@ import { stripSkippedCode } from "./skip-code";
 import { drainTaskQueue } from "./task-queue";
 import { createTransformerContext, getTransformerContext, setTransformerContext, type TransformerContextController } from "./transformer-context";
 import { replayTransformerPipeline } from "./transformers";
+
+interface RuntimeModuleSnapshot {
+  code: string | undefined;
+  content: string | undefined;
+  id: string;
+  source: string | undefined;
+  version: number;
+}
+
+interface StagedRuntimeModule extends RuntimeModuleSnapshot {
+  included: boolean;
+  next: Set<string>;
+  output: string;
+}
+
+interface StagedTransformerModule {
+  code: string;
+  id: string;
+  next: Set<string>;
+}
+
+function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: RuntimeModuleSnapshot[]): boolean {
+  if (current.length !== expected.length) return false;
+  const currentById = new Map(current.map((module) => [module.id, module]));
+  return expected.every((module) => {
+    const latest = currentById.get(module.id);
+    return latest != null && latest.code === module.code && latest.content === module.content && latest.source === module.source && latest.version === module.version;
+  });
+}
 
 export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, extraConfigSources: LoadConfigSource[] = [], resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
   let context: TeacssPluginContext<Config>;
@@ -101,6 +130,160 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return tokensChanged;
   }
 
+  function trackedModuleIds(): Set<string> {
+    return new Set([...modules.keys(), ...Array.from(getModuleSources(context), ([id]) => id), ...Array.from(getModuleContents(context), ([id]) => id)]);
+  }
+
+  function snapshotTrackedModules(): RuntimeModuleSnapshot[] {
+    return Array.from(trackedModuleIds(), (id) => ({
+      code: modules.get(id),
+      content: getModuleContent(context, id),
+      id,
+      source: getModuleSource(context, id),
+      version: moduleVersions.get(id) ?? 0,
+    }));
+  }
+
+  async function stageReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, stagingFilter: (code: string, id: string) => boolean, snapshot: RuntimeModuleSnapshot[]) {
+    const nextTransformerContext = createTransformerContext(
+      context,
+      prepared,
+      result,
+      stagingFilter,
+      snapshot.flatMap(({ code, content, id, source }): Array<readonly [string, string]> => {
+        const input = source ?? content ?? code;
+        return input != null && stagingFilter(input, id) ? [[id, code ?? content ?? input]] : [];
+      }),
+    );
+
+    try {
+      const settledModules = await Promise.allSettled(
+        snapshot.map(async ({ code, content, id, source, version }): Promise<StagedRuntimeModule> => {
+          const input = source ?? content ?? code;
+          if (input == null) throw new Error(`Missing source for tracked module "${id}"`);
+          const included = stagingFilter(input, id);
+          let output = code ?? content ?? input;
+          if (source != null) {
+            const transformed = await replayTransformerPipeline(nextTransformerContext.context, source, id);
+            output = transformed?.code ?? source;
+          }
+          const next = new Set<string>();
+          if (included) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
+          return { code, content, id, included, next, output, source, version };
+        }),
+      );
+      const stagedModules: StagedRuntimeModule[] = [];
+      const stagingErrors: unknown[] = [];
+      for (const settled of settledModules) {
+        if (settled.status === "fulfilled") stagedModules.push(settled.value);
+        else stagingErrors.push(settled.reason);
+      }
+      try {
+        await nextTransformerContext.context.flushTasks();
+      } catch (error) {
+        if (error instanceof AggregateError) stagingErrors.push(...error.errors);
+        else stagingErrors.push(error);
+      }
+      if (stagingErrors.length === 1) throw stagingErrors[0];
+      if (stagingErrors.length > 1) throw new AggregateError(stagingErrors, "Failed to stage modules during config reload");
+      return { nextTransformerContext, stagedModules };
+    } catch (error) {
+      const cleanupErrors = await discardStagedTransformers(
+        prepared.config.transformers ?? [],
+        snapshot.map(({ id }) => id),
+        nextTransformerContext,
+      );
+      if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to stage runtime configuration");
+      throw error;
+    }
+  }
+
+  async function commitReloadCandidate(prepared: PreparedGeneratorConfig, nextTransformerContext: TransformerContextController<Config>, stagedLifecycleIds: string[], releases: Array<() => void>): Promise<{ committed: false } | { committed: true; previousTransformerContext: TransformerContextController<Config> | undefined }> {
+    const previousTransformerContext = activeTransformerContext;
+    let committed = false;
+    try {
+      previousTransformerContext?.deactivate();
+      nextTransformerContext.activate();
+      setTransformerContext(context, nextTransformerContext.context);
+      if (!generator.commitConfig(prepared)) {
+        previousTransformerContext?.activate();
+        setTransformerContext(context, previousTransformerContext?.context);
+        const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+        reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
+        return { committed: false };
+      }
+      committed = true;
+      return { committed: true, previousTransformerContext };
+    } catch (error) {
+      previousTransformerContext?.activate();
+      setTransformerContext(context, previousTransformerContext?.context);
+      const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+      if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
+      throw error;
+    } finally {
+      if (!committed) for (const release of releases) release();
+    }
+  }
+
+  async function publishReloadCandidate(
+    prepared: PreparedGeneratorConfig,
+    result: LoadConfigResult<Config>,
+    nextFilter: (id: unknown) => boolean,
+    nextTransformerContext: TransformerContextController<Config>,
+    previousTransformerContext: TransformerContextController<Config> | undefined,
+    previousTransformers: SourceCodeTransformer[],
+    stagedModules: StagedRuntimeModule[],
+    stagedTransformerModules: StagedTransformerModule[],
+    stagedTransformerTokens: Set<string>,
+    stagedRemovedIds: Set<string>,
+  ): Promise<unknown[]> {
+    activeTransformerContext = nextTransformerContext;
+    rawConfig = result.config;
+    rollupFilter = nextFilter;
+    hasCommittedConfig = true;
+
+    const cleanupErrors: unknown[] = [];
+    const retainedTransformers = new Set(prepared.config.transformers ?? []);
+    const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
+    for (const module of stagedModules) {
+      const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
+      if (!transformers.length) continue;
+      cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context)));
+    }
+
+    for (const module of stagedModules) {
+      if (module.source != null) rememberModuleOutput(context, module.id, module.output, module.source);
+      if (!module.included) {
+        modules.delete(module.id);
+        moduleTokens.delete(module.id);
+        latestModuleExtractions.delete(module.id);
+        if (module.source == null) forgetModuleSource(context, module.id);
+        continue;
+      }
+      modules.set(module.id, module.output);
+      moduleTokens.set(module.id, module.next);
+      rememberModuleContent(context, module.id, module.output);
+    }
+
+    for (const module of stagedTransformerModules) {
+      if (!module.code) {
+        markModuleRemoved(context, module.id);
+        clearTrackedModuleState(module.id);
+        cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
+        continue;
+      }
+      modules.set(module.id, module.code);
+      moduleTokens.set(module.id, module.next);
+      rememberModuleContent(context, module.id, module.code);
+    }
+
+    rebuildTokens();
+    for (const token of stagedTransformerTokens) tokens.add(token);
+    invalidate();
+    dispatchReload();
+    return cleanupErrors;
+  }
+
   async function runReload(version: number, requestRoot: string) {
     await _generator;
     const result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
@@ -120,56 +303,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       if (version !== reloadVersion) return result;
       const nextFilter = createPipelineFilter(prepared.config, requestRoot);
       const stagingFilter = (code: string, id: string) => filterWith(code, id, nextFilter);
-      const snapshotIds = new Set([...modules.keys(), ...Array.from(getModuleSources(context), ([id]) => id), ...Array.from(getModuleContents(context), ([id]) => id)]);
-      const snapshot = Array.from(snapshotIds, (id) => ({ code: modules.get(id), content: getModuleContent(context, id), id, source: getModuleSource(context, id), version: moduleVersions.get(id) ?? 0 }));
-      const nextTransformerContext = createTransformerContext(
-        context,
-        prepared,
-        result,
-        stagingFilter,
-        snapshot.flatMap(({ code, content, id, source }): Array<readonly [string, string]> => {
-          const input = source ?? content ?? code;
-          return input != null && stagingFilter(input, id) ? [[id, code ?? content ?? input]] : [];
-        }),
-      );
-      let stagedModules: Array<{ code: string | undefined; content: string | undefined; id: string; included: boolean; next: Set<string>; output: string; source: string | undefined; version: number }>;
-
-      try {
-        const settledModules = await Promise.allSettled(
-          snapshot.map(async ({ code, content, id, source, version: moduleVersion }) => {
-            const input = source ?? content ?? code;
-            if (input == null) throw new Error(`Missing source for tracked module "${id}"`);
-            const included = stagingFilter(input, id);
-            let output = code ?? content ?? input;
-            if (source != null) {
-              const transformed = await replayTransformerPipeline(nextTransformerContext.context, source, id);
-              output = transformed?.code ?? source;
-            }
-            const next = new Set<string>();
-            if (included) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-            return { code, content, id, included, next, output, source, version: moduleVersion };
-          }),
-        );
-        const replayErrors = settledModules.filter((item): item is PromiseRejectedResult => item.status === "rejected").map(({ reason }) => reason);
-        const stagingErrors = [...replayErrors];
-        try {
-          await nextTransformerContext.context.flushTasks();
-        } catch (error) {
-          if (error instanceof AggregateError) stagingErrors.push(...error.errors);
-          else stagingErrors.push(error);
-        }
-        if (stagingErrors.length === 1) throw stagingErrors[0];
-        if (stagingErrors.length > 1) throw new AggregateError(stagingErrors, "Failed to stage modules during config reload");
-        stagedModules = settledModules.filter((item): item is PromiseFulfilledResult<(typeof stagedModules)[number]> => item.status === "fulfilled").map(({ value }) => value);
-      } catch (error) {
-        const cleanupErrors = await discardStagedTransformers(
-          prepared.config.transformers ?? [],
-          snapshot.map(({ id }) => id),
-          nextTransformerContext,
-        );
-        if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to stage runtime configuration");
-        throw error;
-      }
+      const snapshot = snapshotTrackedModules();
+      const { nextTransformerContext, stagedModules } = await stageReloadCandidate(prepared, result, stagingFilter, snapshot);
 
       const stagedTransformerModules = Array.from(nextTransformerContext.stagedExtractions, ([id, { code, tokens: next }]) => ({ code, id, next: new Set(next) }));
       const stagedLifecycleIds = Array.from(new Set([...stagedModules.map(({ id }) => id), ...stagedTransformerModules.map(({ id }) => id)]));
@@ -182,11 +317,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
 
       const releases = await Promise.all(stagedLifecycleIds.map((id) => acquireModuleLifecycle(context, id)));
-      const currentIds = new Set([...modules.keys(), ...Array.from(getModuleSources(context), ([id]) => id), ...Array.from(getModuleContents(context), ([id]) => id)]);
-      const stable =
-        version === reloadVersion &&
-        currentIds.size === stagedModules.length &&
-        stagedModules.every(({ code, content, id, source, version: moduleVersion }) => currentIds.has(id) && modules.get(id) === code && getModuleContent(context, id) === content && (moduleVersions.get(id) ?? 0) === moduleVersion && getModuleSource(context, id) === source);
+      const stable = version === reloadVersion && sameRuntimeModuleSnapshot(snapshotTrackedModules(), stagedModules);
 
       if (!stable) {
         for (const release of releases) release();
@@ -195,79 +326,15 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         continue;
       }
 
-      const previousTransformerContext = activeTransformerContext;
       const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
-      let committed = false;
+      const commit = await commitReloadCandidate(prepared, nextTransformerContext, stagedLifecycleIds, releases);
+      if (!commit.committed) return result;
+
+      let cleanupErrors: unknown[];
       try {
-        previousTransformerContext?.deactivate();
-        nextTransformerContext.activate();
-        setTransformerContext(context, nextTransformerContext.context);
-        if (!generator.commitConfig(prepared)) {
-          previousTransformerContext?.activate();
-          setTransformerContext(context, previousTransformerContext?.context);
-          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-          reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
-          return result;
-        }
-        committed = true;
-      } catch (error) {
-        previousTransformerContext?.activate();
-        setTransformerContext(context, previousTransformerContext?.context);
-        const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
-        if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to commit runtime configuration");
-        throw error;
+        cleanupErrors = await publishReloadCandidate(prepared, result, nextFilter, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds);
       } finally {
-        if (!committed) for (const release of releases) release();
-      }
-
-      const cleanupErrors: unknown[] = [];
-
-      try {
-        activeTransformerContext = nextTransformerContext;
-        rawConfig = result.config;
-        rollupFilter = nextFilter;
-        hasCommittedConfig = true;
-
-        const retainedTransformers = new Set(prepared.config.transformers ?? []);
-        const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
-        for (const module of stagedModules) {
-          const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
-          if (!transformers.length) continue;
-          cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context)));
-        }
-
-        for (const module of stagedModules) {
-          if (module.source != null) rememberModuleOutput(context, module.id, module.output, module.source);
-          if (!module.included) {
-            modules.delete(module.id);
-            moduleTokens.delete(module.id);
-            latestModuleExtractions.delete(module.id);
-            if (module.source == null) forgetModuleSource(context, module.id);
-            continue;
-          }
-          modules.set(module.id, module.output);
-          moduleTokens.set(module.id, module.next);
-          rememberModuleContent(context, module.id, module.output);
-        }
-
-        for (const module of stagedTransformerModules) {
-          if (!module.code) {
-            markModuleRemoved(context, module.id);
-            clearTrackedModuleState(module.id);
-            cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
-            continue;
-          }
-          modules.set(module.id, module.code);
-          moduleTokens.set(module.id, module.next);
-          rememberModuleContent(context, module.id, module.code);
-        }
-
-        rebuildTokens();
-        for (const token of stagedTransformerTokens) tokens.add(token);
-        invalidate();
-        dispatchReload();
-      } finally {
-        previousTransformerContext?.detach();
+        commit.previousTransformerContext?.detach();
         for (const release of releases) release();
       }
 

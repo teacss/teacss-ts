@@ -1,4 +1,4 @@
-export async function drainTaskQueue(tasks: Promise<void>[], aggregateMessage: string): Promise<void> {
+export async function drainTaskQueue(tasks: Promise<unknown>[], aggregateMessage: string): Promise<void> {
   const errors: unknown[] = [];
   while (tasks.length) {
     const batch = [...tasks];
