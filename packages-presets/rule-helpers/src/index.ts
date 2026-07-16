@@ -1,3 +1,4 @@
+export { decodeArbitraryValue, isBareDashedIdentifier } from "./arbitrary-value";
 export * from "./colors";
 export * from "./constants";
 export * from "./directive";

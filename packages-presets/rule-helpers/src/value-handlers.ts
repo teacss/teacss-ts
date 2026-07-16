@@ -1,6 +1,7 @@
 import { escapeSelector } from "@teacss/core";
+import { decodeArbitraryValue, decodeArbitraryValueWithoutTypeHint } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
-import { bracketTypeRe, numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
+import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
 const cssNumberSource = String.raw`[+-]?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?`;
 const cssNumberRE = new RegExp(`^${cssNumberSource}$`);
@@ -182,109 +183,7 @@ export function fraction(str: string) {
 }
 
 function bracketWithType(str: string, requiredType?: string) {
-  if (str?.startsWith("[") && str.endsWith("]")) {
-    let base: string | undefined;
-    let hintedType: string | undefined;
-
-    const match = str.match(bracketTypeRe);
-    if (!match) {
-      base = str.slice(1, -1);
-    } else {
-      if (!requiredType) hintedType = match[1];
-      base = str.slice(match[0].length, -1);
-    }
-
-    if (!base) return;
-
-    // test/preset-attributify.test.ts > fixture5
-    if (base === '=""') return;
-
-    if (isBareDashedIdentifier(base)) base = `var(${base})`;
-
-    if (!hasBalancedSquareBrackets(base)) return;
-
-    switch (hintedType) {
-      case "string":
-        return base.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
-
-      case "quoted":
-        return base
-          .replace(/(^|[^\\])_/g, "$1 ")
-          .replace(/\\_/g, "_")
-          .replace(/(["\\])/g, "\\$1")
-          .replace(/^(.+)$/, '"$1"');
-    }
-
-    return base
-      .replace(/(url\(.*?\))/g, (v) => v.replace(/_/g, "\\_"))
-      .replace(/(^|[^\\])_/g, "$1 ")
-      .replace(/\\_/g, "_")
-      .replace(/(?:calc|clamp|max|min)\((.*)/g, (match) => {
-        const vars: string[] = [];
-        return match
-          .replace(/var\((--.+?)[,)]/g, (match, g1) => {
-            vars.push(g1);
-            return match.replace(g1, "--calc");
-          })
-          .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
-          .replace(/--calc/g, () => vars.shift()!);
-      });
-  }
-}
-
-function hasBalancedSquareBrackets(value: string): boolean {
-  let depth = 0;
-  let quote: string | undefined;
-  let quoteStart = -1;
-  for (let i = 0; i < value.length; i++) {
-    const ch = value[i];
-    if (quote) {
-      if (ch === "\\") i++;
-      else if (ch === quote) {
-        quote = undefined;
-        quoteStart = -1;
-      }
-      continue;
-    }
-    if (ch === '"' || ch === "'") {
-      quote = ch;
-      quoteStart = i;
-    } else if (ch === "\\") i++;
-    else if (ch === "[") depth++;
-    else if (ch === "]" && --depth < 0) return false;
-  }
-
-  // Preserve the old brackets-only behavior for malformed, unterminated strings:
-  // replay that one trailing region instead of rejecting unrelated `quoted:` data.
-  if (quoteStart >= 0) {
-    for (let i = quoteStart + 1; i < value.length; i++) {
-      if (value[i] === "\\") i++;
-      else if (value[i] === "[") depth++;
-      else if (value[i] === "]" && --depth < 0) return false;
-    }
-  }
-  return depth === 0;
-}
-
-function isBareDashedIdentifier(value: string): boolean {
-  if (!value.startsWith("--") || value.length === 2) return false;
-
-  for (let index = 2; index < value.length; index++) {
-    const character = value[index];
-    if (character === "-" || character === "_" || /[a-z0-9]/i.test(character) || character.charCodeAt(0) >= 0x80) continue;
-    if (character !== "\\" || index + 1 >= value.length || /[\n\r\f]/.test(value[index + 1])) return false;
-
-    index++;
-    if (!/[0-9a-f]/i.test(value[index])) continue;
-    let digits = 1;
-    while (digits < 6 && /[0-9a-f]/i.test(value[index + 1] ?? "")) {
-      index++;
-      digits++;
-    }
-    if (/\s/.test(value[index + 1] ?? "")) index++;
-  }
-
-  return true;
+  return requiredType ? decodeArbitraryValueWithoutTypeHint(str) : decodeArbitraryValue(str);
 }
 
 export function spacing(str: string) {

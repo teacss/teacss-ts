@@ -12,8 +12,10 @@ the standard preset.
 import {
   createValueHandler,
   cssLengthUnits,
+  decodeArbitraryValue,
   getBracket,
   h,
+  isBareDashedIdentifier,
   makeArbitraryValueRule,
   makeGlobalValueRule,
   makeShorthandRules,
@@ -40,7 +42,10 @@ matching handler wins, for example `h.bracket.cssvar.global.positiveInteger(valu
 `valueHandlers` exposes the same parsers individually. Common CSS value types
 include `alpha`, `integer`, `positiveInteger`, `customIdent`, and `url`, alongside
 the existing bracket, variable, global-keyword, number, percentage, length, and
-time handlers.
+time handlers. Use `decodeArbitraryValue` when a helper needs exactly the same
+arbitrary-value decoding as `h.bracket` without constructing a handler chain.
+Use `isBareDashedIdentifier` when validating a CSS dashed identifier before
+wrapping or otherwise interpreting it.
 
 ## Status
 
