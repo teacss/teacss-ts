@@ -1,10 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { categories } from "../stories/_vocab/categories.ts";
+import { parseStandardStories } from "../stories/_vocab/standardStorySource.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
 
-const STANDARD_STORY_RE = /standardStory\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']\s*(?:,\s*([A-Za-z_$][\w$]*))?\s*\)/g;
-const STANDARD_STORY_EXPORT_RE = /export\s+const\s+([A-Za-z_$][\w$]*)[^=]*=\s*(?:\{\s*\.\.\.\s*)?standardStory\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']\s*(?:,\s*([A-Za-z_$][\w$]*))?\s*\)/g;
 const colorCssRe = /(?:^|-)color:|var\(--color-|color-mix\(|currentColor|#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|lab|lch|oklab|oklch)\(/;
 const lengthCssRe =
   /var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-|-?\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|%|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content|stretch)\b/;
@@ -18,31 +17,6 @@ export function uniqueProperties(groups) {
     properties.push(group.property);
   }
   return properties;
-}
-
-export function parseStandardStories(source) {
-  const stories = [];
-  for (const match of source.matchAll(STANDARD_STORY_RE)) {
-    stories.push({
-      category: match[1],
-      property: match[2],
-      demo: match[3] ?? null,
-    });
-  }
-  return stories;
-}
-
-export function parseStandardStoryExports(source) {
-  const stories = [];
-  for (const match of source.matchAll(STANDARD_STORY_EXPORT_RE)) {
-    stories.push({
-      exportName: match[1],
-      category: match[2],
-      property: match[3],
-      demo: match[4] ?? null,
-    });
-  }
-  return stories;
 }
 
 function referenceProfileFor(property, rows) {

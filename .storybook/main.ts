@@ -3,18 +3,13 @@ import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import type { StorybookConfig } from "storybook-react-rsbuild";
 import { storyDisplayName } from "../stories/_vocab/pageMetadata";
-
-const standardStoryCallPattern = /export\s+const\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=\s*standardStory\(\s*"([^"]+)"\s*,\s*"([^"]+)"/g;
-
-function standardStoryNames(code: string): Map<string, string> {
-  return new Map([...code.matchAll(standardStoryCallPattern)].map((match) => [match[1], storyDisplayName(match[2], match[3])]));
-}
+import { parseDirectStandardStoryExports } from "../stories/_vocab/standardStorySource";
 
 const standardStoryIndexer: Indexer = {
   test: /\.stories\.tsx$/,
   async createIndex(fileName, options) {
     const code = await readFile(fileName, "utf8");
-    const names = standardStoryNames(code);
+    const names = new Map(parseDirectStandardStoryExports(code).map((story) => [story.exportName, storyDisplayName(story.category, story.property)]));
     if (code.trim().length === 0) return [];
 
     return loadCsf(code, { ...options, fileName })

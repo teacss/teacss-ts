@@ -1,18 +1,21 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { categories } from "../stories/_vocab/categories.ts";
-import { createStandardStoryAudit, hasStandardStoryAuditFailures, parseStandardStories, parseStandardStoryExports, uniqueProperties } from "./audit-standard-stories.mjs";
+import { parseDirectStandardStoryExports, parseStandardStories, parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
+import { createStandardStoryAudit, hasStandardStoryAuditFailures, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
   it("parses standardStory calls with and without authored demos", () => {
     const stories = parseStandardStories(`
       export const Width = standardStory("sizing", "width", WidthDemo);
       export const Height = standardStory("sizing", "height");
+      export const TextColor = standardStory('colors', 'text-color', TextColorDemo);
     `);
 
     expect(stories).toEqual([
       { category: "sizing", property: "width", demo: "WidthDemo" },
       { category: "sizing", property: "height", demo: null },
+      { category: "colors", property: "text-color", demo: "TextColorDemo" },
     ]);
   });
 
@@ -29,6 +32,16 @@ describe("audit-standard-stories", () => {
       { exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" },
       { exportName: "GridColumns", category: "grids", property: "grid-columns", demo: "GridColumnsDemo" },
     ]);
+
+    expect(
+      parseDirectStandardStoryExports(`
+        export const Width: Story = standardStory("sizing", "width", WidthDemo);
+        export const GridColumns: Story = {
+          ...standardStory("grids", "grid-columns", GridColumnsDemo),
+          name: "grid-template-columns",
+        };
+      `),
+    ).toEqual([{ exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" }]);
   });
 
   it("keeps the first occurrence order for merged property pages", () => {

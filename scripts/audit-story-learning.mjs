@@ -6,9 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { categories } from "../stories/_vocab/categories.ts";
 import { metadataFor } from "../stories/_vocab/pageMetadata.ts";
+import { parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
 import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
-import { parseStandardStoryExports } from "./audit-standard-stories.mjs";
+import { decodeRenderedHtml } from "./rendered-html.mjs";
 import { loadedStoryContext } from "./story-loaders.mjs";
 
 const minimumDescriptionLength = 40;
@@ -66,19 +67,8 @@ const companionStories = [
   { storyPath: "stories/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
 ];
 
-function decodeHtml(value) {
-  return value
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number.parseInt(decimal, 10)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-}
-
 function textContent(value) {
-  return decodeHtml(value.replace(/<[^>]+>/g, " "))
+  return decodeRenderedHtml(value.replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -130,7 +120,7 @@ function countOccurrences(value, marker) {
 function referencedValues(html) {
   const referenceStart = html.indexOf('data-token-reference="collapsed"');
   if (referenceStart === -1) return new Set();
-  return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeHtml(match[1])));
+  return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeRenderedHtml(match[1])));
 }
 
 export function inspectRenderedStory({ category, property, displayName, html, hasDemo, referenceValues, colorReference }) {
