@@ -1043,6 +1043,12 @@ export interface GenerateOptions<T extends boolean> {
   minify?: boolean;
 
   /**
+   * Maximum number of tokens parsed concurrently. Omit to preserve unbounded
+   * scheduling; set a positive integer to cap peak work for large inputs.
+   */
+  tokenConcurrency?: number;
+
+  /**
    * @experimental
    */
   scope?: string;

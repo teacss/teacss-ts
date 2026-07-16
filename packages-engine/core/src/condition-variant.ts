@@ -15,7 +15,7 @@
  * core owns the `@` mechanism, presets own the `@` vocabulary.
  */
 
-import { setBoundedMapValue } from "./bounded-cache";
+import { BoundedMap, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import type { ConditionResolver } from "./condition";
 import { parseConditions, resolveConditions } from "./condition";
 import { parseClassToken } from "./token";
@@ -50,7 +50,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
     const key = theme ?? fallbackTheme;
     let cache = descriptorCache.get(key);
     if (!cache) {
-      cache = new Map();
+      cache = new BoundedMap(MAX_RUNTIME_CACHE_ENTRIES, undefined, true);
       descriptorCache.set(key, cache);
     }
     return cache;

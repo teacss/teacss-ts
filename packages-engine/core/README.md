@@ -23,6 +23,20 @@ const generator = await createGenerator({
 const { css } = await generator.generate("p:4 bg-color:red-500@hover");
 ```
 
+Large direct-input builds can cap concurrent token parsing to reduce peak memory:
+
+```ts
+const { css } = await generator.generate(tokens, {
+  tokenConcurrency: 256,
+});
+```
+
+The limit must be a positive integer. It is opt-in because custom asynchronous
+rules may intentionally coordinate work across tokens; omitting it preserves the
+existing unbounded scheduling behavior. Matched tokens and emitted CSS remain in
+the same deterministic order as default scheduling; matched-token iteration
+continues to follow input order.
+
 Most apps should install `teacss`. Use `@teacss/core` directly when building
 presets, generators, or tooling.
 

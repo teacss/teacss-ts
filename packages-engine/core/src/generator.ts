@@ -1,5 +1,5 @@
 import { version } from "../package.json";
-import { addBoundedSetValue, setBoundedMapValue } from "./bounded-cache";
+import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
@@ -87,6 +87,33 @@ function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
   const copied = new CountableSet<T>();
   for (const key of input) copied.setCount(key, input.getCount(key));
   return copied;
+}
+
+function validateTokenConcurrency(concurrency: number | undefined) {
+  if (concurrency !== undefined && (!Number.isSafeInteger(concurrency) || concurrency < 1)) {
+    throw new RangeError("tokenConcurrency must be a positive integer");
+  }
+}
+
+async function mapWithConcurrency<Input, Output>(values: readonly Input[], concurrency: number | undefined, transform: (value: Input) => Promise<Output>): Promise<Output[]> {
+  if (concurrency === undefined || concurrency >= values.length) return await Promise.all(values.map(transform));
+
+  const results = new Array<Output>(values.length);
+  let nextIndex = 0;
+  let stopped = false;
+  const workers = Array.from({ length: Math.min(concurrency, values.length) }, async () => {
+    while (!stopped && nextIndex < values.length) {
+      const index = nextIndex++;
+      try {
+        results[index] = await transform(values[index]);
+      } catch (error) {
+        stopped = true;
+        throw error;
+      }
+    }
+  });
+  await Promise.all(workers);
+  return results;
 }
 
 function normalizedSelector(selector: string | undefined, raw: string) {
@@ -271,8 +298,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }>();
 
   public config: ResolvedConfig<Theme> = undefined!;
-  public cache = new Map<string, StringifiedUtil<Theme>[] | null>();
-  public blocked = new Set<string>();
+  public cache: Map<string, StringifiedUtil<Theme>[] | null> = new BoundedMap(MAX_RUNTIME_CACHE_ENTRIES, undefined, true);
+  public blocked: Set<string> = new BoundedSet(MAX_RUNTIME_CACHE_ENTRIES, undefined, true);
   public parentOrders = new Map<string, number>();
   public activatedRules = new Set<Rule<Theme>>();
 
@@ -488,7 +515,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const config = this.config;
     const retry = () => (options.extendedInfo ? this.generate(input, options as GenerateOptions<true>) : this.generate(input, options as GenerateOptions<false>));
-    const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false } = options;
+    const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false, tokenConcurrency } = options;
+    validateTokenConcurrency(tokenConcurrency);
 
     const tokens: Set<string> | CountableSet<string> = isString(input) ? await this.applyExtractors(input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(input) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
     if (this.config !== config) return retry();
@@ -516,7 +544,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const sheet = new Map<string, StringifiedUtil<Theme>[]>();
     let preflightsMap: Record<string, string> = {};
 
-    const tokenPayloads = await Promise.all(Array.from(tokens).map(async (raw) => [raw, await this.parseToken(raw)] as const));
+    const tokenValues = Array.from(tokens);
+    const tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, async (raw) => [raw, await this.parseToken(raw)] as const);
     if (this.config !== config) return retry();
 
     // Token handlers may resolve in any order. Commit their results in input

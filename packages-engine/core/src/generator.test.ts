@@ -28,6 +28,22 @@ test("reports cached equivalent tokens without exposing parse cache tuples", asy
   expect(generator.getCachedEquivalentTokens("missing")).toEqual(["missing"]);
 });
 
+test("generator runtime caches keep Map and Set behavior while bounding storage", async () => {
+  const generator = await createGenerator();
+
+  for (let index = 0; index <= 10_000; index++) {
+    generator.cache.set(String(index), null);
+    generator.blocked.add(String(index));
+  }
+
+  expect(generator.cache instanceof Map).toEqual(true);
+  expect(generator.blocked instanceof Set).toEqual(true);
+  expect(generator.cache.size).toEqual(10_000);
+  expect(generator.blocked.size).toEqual(10_000);
+  expect(generator.cache.has("0")).toEqual(false);
+  expect(generator.blocked.has("0")).toEqual(false);
+});
+
 test("generation does not mutate rule result entries", async () => {
   let bodyKey = "";
   let entries: [string, string][] = [];
@@ -160,6 +176,101 @@ test("generation keeps input order across async token completion", async () => {
 
   expect([...result.matched.keys()]).toEqual(["slow", "fast"]);
   expect(generatedBodies).toEqual(["color:red;", "color:blue;"]);
+});
+
+test("token concurrency can be bounded without changing matched order", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["first", { color: "red" }],
+      ["second", { color: "green" }],
+      ["third", { color: "blue" }],
+    ],
+  });
+  const parseToken = generator.parseToken.bind(generator);
+  const started: string[] = [];
+  const releases = new Map<string, () => void>();
+  let notifySecond!: () => void;
+  let notifyThird!: () => void;
+  const secondStarted = new Promise<void>((resolve) => {
+    notifySecond = resolve;
+  });
+  const thirdStarted = new Promise<void>((resolve) => {
+    notifyThird = resolve;
+  });
+
+  generator.parseToken = async (raw, alias) => {
+    started.push(raw);
+    if (started.length === 2) notifySecond();
+    if (started.length === 3) notifyThird();
+    await new Promise<void>((resolve) => releases.set(raw, resolve));
+    return await parseToken(raw, alias);
+  };
+
+  const pending = generator.generate(["first", "second", "third"], {
+    extendedInfo: true,
+    preflights: false,
+    tokenConcurrency: 2,
+  });
+  await secondStarted;
+  const initialWave = [...started];
+
+  releases.get("first")?.();
+  if (initialWave.length === 2) await thirdStarted;
+  releases.get("second")?.();
+  releases.get("third")?.();
+
+  const result = await pending;
+  expect(initialWave).toEqual(["first", "second"]);
+  expect([...result.matched.keys()]).toEqual(["first", "second", "third"]);
+});
+
+test("token concurrency rejects non-positive and fractional limits", async () => {
+  let extractorCalls = 0;
+  const generator = await createGenerator({
+    extractors: [
+      {
+        name: "count-extractor",
+        extract() {
+          extractorCalls++;
+        },
+      },
+    ],
+  });
+
+  await expect(generator.generate("source", { tokenConcurrency: 0 })).rejects.toThrow("tokenConcurrency must be a positive integer");
+  await expect(generator.generate("source", { tokenConcurrency: 1.5 })).rejects.toThrow("tokenConcurrency must be a positive integer");
+  await expect(generator.generate("source", { tokenConcurrency: Number.POSITIVE_INFINITY })).rejects.toThrow("tokenConcurrency must be a positive integer");
+  expect(extractorCalls).toEqual(0);
+});
+
+test("bounded token concurrency stops scheduling after a parse failure", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["failed", { color: "red" }],
+      ["slow", { color: "green" }],
+      ["after", { color: "blue" }],
+    ],
+  });
+  const parseToken = generator.parseToken.bind(generator);
+  const started: string[] = [];
+  let releaseSlow!: () => void;
+  const slow = new Promise<void>((resolve) => {
+    releaseSlow = resolve;
+  });
+
+  generator.parseToken = async (raw, alias) => {
+    started.push(raw);
+    if (raw === "failed") throw new Error("parse failed");
+    if (raw === "slow") await slow;
+    return await parseToken(raw, alias);
+  };
+
+  await expect(generator.generate(["failed", "slow", "after"], { tokenConcurrency: 2 })).rejects.toThrow("parse failed");
+  expect(started).toEqual(["failed", "slow"]);
+
+  releaseSlow();
+  await Bun.sleep(0);
+  expect(started).toEqual(["failed", "slow"]);
 });
 
 test("scope placeholder detection is stable across repeated calls", () => {
