@@ -551,11 +551,9 @@ it("keeps the latest config when concurrent reloads finish out of order", async 
   }
 });
 
-// Conformance: the two parallel `@apply` implementations — `@teacss/directives`
-// (css-tree on a MagicString, used by rsbuild/vite/cli) and this PostCSS plugin
-// — must agree on output so they don't drift. They share `generator.parseToken`,
-// so declarations are identical; PostCSS just leaves a cosmetic empty host rule
-// when every applied token is conditioned (the directives transformer prunes it).
+// Conformance: the two `@apply` adapters share token preparation and rendering,
+// but their MagicString and PostCSS mutations must still agree. PostCSS just
+// leaves a cosmetic empty host rule when every applied token is conditioned.
 describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
   const norm = (s: string) => s.replace(/\s+/g, "");
   const stripEmpty = (s: string) => s.replace(/[^{}]+\{\}/g, "");

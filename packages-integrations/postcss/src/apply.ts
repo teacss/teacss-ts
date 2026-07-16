@@ -1,10 +1,11 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
-import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
-import { clone, generate, List, parse } from "css-tree";
+import { expandVariantGroup } from "@teacss/core";
+import type { Rule, SelectorList } from "css-tree";
+import { generate, parse } from "css-tree";
 import type { AtRule, ChildNode, Root } from "postcss";
 import postcss from "postcss";
-import { missingApplyTokens, prepareApplyUtilities, resolveApplyTokens } from "../../apply-core";
+import type { ApplyHost } from "../../apply-core";
+import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
 
 export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
   const rules: AtRule[] = [];
@@ -23,7 +24,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
         .map((className) => className.trim().replace(/\\/, ""));
       const parsed = await resolveApplyTokens(classNames, generator);
       const missing = missingApplyTokens(parsed);
-      if (missing.length) throw rule.error(`[@teacss] @apply: no rule matched ${missing.map((name) => `"${name}"`).join(", ")}`);
+      if (missing.length) throw rule.error(formatMissingApplyTokens(missing));
       return { parsed, rule };
     }),
   );
@@ -42,67 +43,25 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
     }
 
     const parentAfterNodes: ChildNode[] = [];
+    let applyHost: ApplyHost | undefined;
 
-    for (const i of utils) {
-      const [, _selector, body, parent, meta] = i;
-      const selectorOrGroup = _selector?.replace(regexScopePlaceholder, " ") || _selector;
-
-      if (parent || (selectorOrGroup && selectorOrGroup !== ".\\-") || meta?.noMerge) {
-        const node = parse(hostRule.toString(), {
-          context: "rule",
-        }) as Rule;
-        let newSelector = generate(node.prelude);
-        const className = newSelector;
-
-        if (meta?.noMerge) {
-          newSelector = selectorOrGroup!;
-        } else if (selectorOrGroup && selectorOrGroup !== ".\\-") {
-          const ruleAST = parse(`${selectorOrGroup}{}`, {
+    for (const utility of utils) {
+      if (utility.kind === "standalone") {
+        if (!applyHost) {
+          const node = parse(hostRule.toString(), {
             context: "rule",
           }) as Rule;
-          const prelude = clone(node.prelude) as SelectorList;
-
-          prelude.children.forEach((child) => {
-            const selectorListAst = clone(ruleAST.prelude) as SelectorList;
-            const classSelectors: List<CssNode> = new List();
-
-            selectorListAst.children.forEach((selectorAst) => {
-              classSelectors.appendList((selectorAst as Selector).children.filter((i) => i.type === "ClassSelector" && i.name === "\\-"));
-            });
-            classSelectors.forEach((i) => Object.assign(i, clone(child)));
-
-            Object.assign(child, selectorListAst);
-          });
-          newSelector = generate(prelude);
+          applyHost = { prelude: node.prelude as SelectorList, replacementSelector: generate(node.prelude) };
         }
 
-        let css = `${
-          newSelector.includes(".\\-")
-            ? className
-                .split(",")
-                .map((selector) => newSelector.replace(/\.\\-/g, selector.trim()))
-                .join(",")
-            : newSelector
-        }{${body}}`;
-
-        if (parent) {
-          if (parent.includes(" $$ ")) {
-            const [first, ...parentSelectors] = parent.split(" $$ ").reverse();
-            css = `${parentSelectors.reduce((p, c, i) => (i === parentSelectors.length - 1 ? `${p}{${c}{${css}}}${"}".repeat(i)}` : `${p}{${c}`), first)}`;
-          } else if (parent === ".\\-") {
-            css = `${className}{${css}}`;
-          } else {
-            css = `${parent}{${css}}`;
-          }
-        }
-
+        const css = renderStandaloneApplyUtility(applyHost, utility);
         const parsedCss = postcss.parse(css);
         parsedCss.walkDecls((declaration) => {
           declaration.source = source;
         });
         parentAfterNodes.push(...parsedCss.nodes);
       } else {
-        const css = postcss.parse(body);
+        const css = postcss.parse(utility.body);
         css.walkDecls((declaration) => {
           declaration.source = source;
         });

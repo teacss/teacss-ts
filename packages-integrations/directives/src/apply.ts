@@ -1,7 +1,6 @@
-import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
-import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
-import { clone, generate, List, parse } from "css-tree";
-import { missingApplyTokens, prepareApplyUtilities, resolveApplyTokens } from "../../apply-core";
+import { expandVariantGroup } from "@teacss/core";
+import type { CssNode, Rule, SelectorList } from "css-tree";
+import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesContext } from "./types";
 
@@ -45,7 +44,7 @@ export async function parseApply({ code, generator, applyVariable, options, file
   const parsed = await resolveApplyTokens(classNames, generator);
   const missing = missingApplyTokens(parsed);
   if (missing.length && (options.throwOnMissing ?? true)) {
-    throw new Error(`[@teacss] @apply: no rule matched ${missing.map((m) => `"${m}"`).join(", ")}${filename ? ` in ${filename}` : ""}`);
+    throw new Error(`${formatMissingApplyTokens(missing)}${filename ? ` in ${filename}` : ""}`);
   }
 
   const utils = prepareApplyUtilities(parsed, generator.parentOrders);
@@ -59,63 +58,16 @@ export async function parseApply({ code, generator, applyVariable, options, file
     return;
   }
 
-  for (const i of utils) {
-    const [, _selector, body, parent, meta] = i;
-    const selectorOrGroup = _selector?.replace(regexScopePlaceholder, " ") || _selector;
-
-    if (parent || (selectorOrGroup && selectorOrGroup !== ".\\-") || meta?.noMerge) {
-      let newSelector = generate(node.prelude);
+  for (const utility of utils) {
+    if (utility.kind === "standalone") {
       const className = code.slice(node.prelude.loc!.start.offset, node.prelude.loc!.end.offset);
-      if (meta?.noMerge) {
-        newSelector = selectorOrGroup!;
-      } else if (selectorOrGroup && selectorOrGroup !== ".\\-") {
-        // use rule context since it could be a selector(.foo) or a selector group(.foo, .bar)
-        const ruleAST = parse(`${selectorOrGroup}{}`, {
-          context: "rule",
-        }) as Rule;
-
-        const prelude = clone(node.prelude) as SelectorList;
-
-        prelude.children?.forEach((child) => {
-          const selectorListAst = clone(ruleAST.prelude) as SelectorList;
-          const classSelectors: List<CssNode> = new List();
-
-          selectorListAst?.children?.forEach((selectorAst) => {
-            classSelectors.appendList((selectorAst as Selector)?.children?.filter((i) => i.type === "ClassSelector" && i.name === "\\-"));
-          });
-          classSelectors.forEach((i) => Object.assign(i, clone(child)));
-
-          Object.assign(child, selectorListAst);
-        });
-        newSelector = generate(prelude);
-      }
-
-      let css = `${
-        newSelector.includes(".\\-")
-          ? className
-              .split(",")
-              .map((e) => newSelector.replace(/\.\\-/g, e.trim()))
-              .join(",")
-          : newSelector
-      }{${body}}`;
-
-      if (parent) {
-        if (parent.includes(" $$ ")) {
-          // split '&&'
-          const [first, ...parentSelectors] = parent.split(" $$ ").reverse();
-          css = `${parentSelectors.reduce((p, c, i) => (i === parentSelectors.length - 1 ? `${p}{${c}{${css}}}${"}".repeat(i)}` : `${p}{${c}`), first)}`;
-        } else if (parent === ".\\-") {
-          css = `${className}{${css}}`;
-        } else {
-          css = `${parent}{${css}}`;
-        }
-      }
+      const css = renderStandaloneApplyUtility({ prelude: node.prelude as SelectorList, replacementSelector: className }, utility);
       semicolonOffset = 0;
       code.appendLeft(node.loc!.end.offset, css);
     } else {
       // If nested css was scoped, put them last.
-      if (body.includes("@")) code.appendRight(original.length, body);
-      else code.appendRight(childNode!.loc!.end.offset + semicolonOffset, body);
+      if (utility.body.includes("@")) code.appendRight(original.length, utility.body);
+      else code.appendRight(childNode!.loc!.end.offset + semicolonOffset, utility.body);
     }
   }
   code.remove(childNode!.loc!.start.offset, childNode!.loc!.end.offset + semicolonOffset);
