@@ -34,12 +34,21 @@ describe("application benchmark fixtures", () => {
     const teacssModules = await readdir(join(prepared.teacss.root, "src", "generated"));
     const tailwindManifest = JSON.parse(await readFile(prepared.tailwind.manifestPath, "utf8"));
     const teacssManifest = JSON.parse(await readFile(prepared.teacss.manifestPath, "utf8"));
-    const tailwindCss = await readFile(join(prepared.tailwind.root, "src", "engine.css"), "utf8");
+    const tailwindCss = await readFile(join(prepared.tailwind.root, "src", "index.css"), "utf8");
+    const teacssCss = await readFile(join(prepared.teacss.root, "src", "index.css"), "utf8");
+    const teacssPreset = await readFile(join(prepared.teacss.root, "benchmark-preset.mjs"), "utf8");
+    const tailwindMain = await readFile(join(prepared.tailwind.root, "src", "main.tsx"), "utf8");
+    const teacssMain = await readFile(join(prepared.teacss.root, "src", "main.tsx"), "utf8");
 
     expect(tailwindModules.filter((name) => /^module-\d{4}\.tsx$/.test(name)).length).toEqual(3);
     expect(teacssModules.filter((name) => /^module-\d{4}\.tsx$/.test(name)).length).toEqual(3);
     expect(tailwindManifest).toEqual(teacssManifest);
     expect(tailwindManifest.corpus).toEqual(corpus.manifest);
     expect(tailwindCss.includes('@import "tailwindcss/utilities.css" source(none);')).toEqual(true);
+    expect(teacssCss.includes('@preset "../benchmark-preset.mjs";')).toEqual(true);
+    expect(teacssPreset.includes("presetStandard({ compileClass: false, preflight: false })")).toEqual(true);
+    expect(teacssPreset.includes("preflights: [], safelist: []")).toEqual(true);
+    expect(tailwindMain.includes('import "./index.css";')).toEqual(true);
+    expect(teacssMain.includes('import "virtual:teacss.css";')).toEqual(true);
   });
 });

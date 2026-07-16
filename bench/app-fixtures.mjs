@@ -80,8 +80,16 @@ function renderEngineCss(side, mode) {
     const entry = mode === "normalized" ? "tailwindcss/utilities.css" : "tailwindcss";
     return `@import "${entry}" source(none);\n@source "./generated/**/*.tsx";\n`;
   }
-  return '@preset "teacss/preset-standard";\n@teacss;\n';
+  const preset = mode === "normalized" ? "../benchmark-preset.mjs" : "teacss/preset-standard";
+  return `@preset "${preset}";\n@teacss;\n`;
 }
+
+const NORMALIZED_TEACSS_PRESET = `import { presetStandard } from "@teacss/preset-standard";
+
+const standard = presetStandard({ compileClass: false, preflight: false });
+
+export default { ...standard, preflights: [], safelist: [] };
+`;
 
 const INDEX_HTML = `<!doctype html>
 <html lang="en">
@@ -97,15 +105,18 @@ const INDEX_HTML = `<!doctype html>
 </html>
 `;
 
-const MAIN_TSX = `import { createRoot } from "react-dom/client";
+function renderMain(side) {
+  const engineImport = side === "teacss" ? 'import "virtual:teacss.css";' : 'import "./index.css";';
+  return `import { createRoot } from "react-dom/client";
 import "./base.css";
-import "./engine.css";
+${engineImport}
 import { App } from "./app";
 
 const root = document.querySelector("#root");
 if (!(root instanceof HTMLElement)) throw new Error("Missing #root benchmark mount");
 createRoot(root).render(<App />);
 `;
+}
 
 const BASE_CSS = `:root { color-scheme: light; }
 * { box-sizing: border-box; }
@@ -122,14 +133,18 @@ async function materializeSide({ corpus, fixtureRoot, manifest, mode, side }) {
 
   const moduleWrites = corpus.files.map((pairs, index) => writeFile(join(generatedRoot, `${moduleName(index)}.tsx`), renderComponentModule(side, index, pairs)));
   await Promise.all(moduleWrites);
-  await Promise.all([
+  const fixtureWrites = [
     writeFile(join(root, "index.html"), INDEX_HTML),
     writeFile(join(root, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`),
     writeFile(join(sourceRoot, "app.tsx"), renderApp(corpus)),
     writeFile(join(sourceRoot, "base.css"), BASE_CSS),
-    writeFile(join(sourceRoot, "engine.css"), renderEngineCss(side, mode)),
-    writeFile(join(sourceRoot, "main.tsx"), MAIN_TSX),
-  ]);
+    writeFile(join(sourceRoot, "index.css"), renderEngineCss(side, mode)),
+    writeFile(join(sourceRoot, "main.tsx"), renderMain(side)),
+  ];
+  if (side === "teacss" && mode === "normalized") {
+    fixtureWrites.push(writeFile(join(root, "benchmark-preset.mjs"), NORMALIZED_TEACSS_PRESET));
+  }
+  await Promise.all(fixtureWrites);
 
   return { manifestPath: join(root, "manifest.json"), root, side };
 }
