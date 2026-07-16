@@ -24,7 +24,7 @@ const flexDemoFrameClassName = `d:flex gap:2x ${flexboxFrameClassName} overflow:
 const cascadeExampleCaveat = "These rows demonstrate authored cascade forms; they do not guarantee visual differences. Without an ancestor or layer value, several may compute alike.";
 const gapThemeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const gapValues = ["0", "normal", ...gapThemeValues] as const;
-const gapGlobalValues = ["inherit", "initial", "revert", "revert-layer", "unset"] as const;
+const gapGlobalValues = cssWideKeywords;
 const gapSourceHint = "gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap:2 gap:[10px] gap:$x gap:inherit gap:initial gap:revert gap:revert-layer gap:unset";
 const gapXSourceHint =
   "gap-column:0 gap-column:normal gap-column:1x gap-column:2x gap-column:3x gap-column:4x gap-column:5x gap-column:6x gap-column:7x gap-column:8x gap-column:9x gap-column:2 gap-column:[10px] gap-column:$x gap-column:inherit gap-column:initial gap-column:revert gap-column:revert-layer gap-column:unset";

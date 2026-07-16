@@ -1,6 +1,7 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { RuleGuidanceRow } from "./RuleTokenGallery";
 
-export const cssWideKeywords = ["inherit", "initial", "revert", "revert-layer", "unset"] as const;
+export const cssWideKeywords = globalKeywords;
 
 export type CssWideKeyword = (typeof cssWideKeywords)[number];
 

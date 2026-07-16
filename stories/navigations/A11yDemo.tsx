@@ -5,7 +5,7 @@ import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } f
 import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
-import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
+import { globalKeywordValues, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import adjustmentsTable from "../_vocab/tables.generated/adjustments.json";
 import navigationsTable from "../_vocab/tables.generated/navigations.json";
 
@@ -61,7 +61,7 @@ function ForcedColorAdjustTokenReference() {
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      rows: referenceRows(rowsByValue(rows, ["inherit", "initial", "revert", "revert-layer", "unset"])),
+      rows: referenceRows(rowsByValue(rows, globalKeywordValues)),
     },
   ];
 

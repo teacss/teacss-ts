@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { auditVocabularyMergeTables } from "./vocab-merge-audit.mjs";
@@ -22,7 +23,7 @@ const LEGACY_TABLES_OUT = "stories/_vocab/tables.generated.json";
 const METADATA_OUT = "stories/_vocab/metadata.generated.json";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
-const GLOBAL_KEYWORDS = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const GLOBAL_KEYWORDS = new Set(globalKeywords);
 const FORM_PROBE_VALUES = { arbitrary: "[inherit]", variable: "$__teacss_vocab_probe", global: "inherit" };
 const check = process.argv.includes("--check");
 
