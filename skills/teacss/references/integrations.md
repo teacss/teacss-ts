@@ -131,6 +131,17 @@ teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 The CLI resolves the same CSS entry as integrations. It generates CSS and
 watches files. Class sorting is intentionally editor-owned, not a CLI feature.
 
+## Local Preset Transform Cache
+
+Config loading reuses content-addressed transforms for unchanged local preset
+modules across CLI and build processes. Cache data lives only in the current
+project's nearest `node_modules/.cache/teacss/preset-transform` directory.
+Modules are still evaluated on every load, so module side effects and edited
+CommonJS or JSON dependencies are not hidden by the cache. Set
+`TEACSS_PRESET_TRANSFORM_CACHE=false` when debugging transform behavior or when
+benchmarking the fully uncached path. No cache API is part of TeaCSS's public
+package exports.
+
 ## Icons
 
 Use `@teacss/preset-icons` for pure CSS Iconify utilities:

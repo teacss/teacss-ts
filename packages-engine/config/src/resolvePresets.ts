@@ -5,10 +5,27 @@ import { createRequire } from "node:module";
 import { dirname, extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Preset } from "@teacss/core";
-import { createJiti, type ModuleCache } from "jiti";
+import type { Jiti, ModuleCache } from "jiti";
+import type { PresetTransformDiskCache, PresetTransformDiskCacheFacts, PresetTransformDiskCacheSession } from "./presetTransformDiskCache";
 
 const PRESET_INTEROP_DEFAULT = true;
-const transformer = createJiti(import.meta.url, { fsCache: false, interopDefault: PRESET_INTEROP_DEFAULT, moduleCache: false });
+type CreateJiti = typeof import("jiti").createJiti;
+type PresetTransformOptions = Parameters<Jiti["transform"]>[0];
+
+interface JitiTools {
+  createJiti: CreateJiti;
+  transformer: Jiti;
+}
+
+let jitiToolsPromise: Promise<JitiTools> | undefined;
+
+function loadJitiTools(): Promise<JitiTools> {
+  return (jitiToolsPromise ??= import("jiti").then(({ createJiti }) => ({
+    createJiti,
+    transformer: createJiti(import.meta.url, { fsCache: false, interopDefault: PRESET_INTEROP_DEFAULT, moduleCache: false }),
+  })));
+}
+
 const boundaryStartQueues = new Map<string, Promise<void>>();
 const errorSources = new WeakMap<object, string[]>();
 
@@ -250,7 +267,7 @@ function stableTransformOption(value: unknown, seen = new Set<object>()): string
   }
 }
 
-function normalizePresetTransformOptions(options: Parameters<typeof transformer.transform>[0]): Parameters<typeof transformer.transform>[0] {
+function normalizePresetTransformOptions(transformer: Jiti, options: PresetTransformOptions): PresetTransformOptions {
   return {
     ...options,
     async: false,
@@ -260,9 +277,17 @@ function normalizePresetTransformOptions(options: Parameters<typeof transformer.
   };
 }
 
-function presetTransformMode(options: Parameters<typeof transformer.transform>[0]): string | undefined {
+function presetTransformModeBabel(value: PresetTransformOptions["babel"]): PresetTransformOptions["babel"] | undefined {
+  // Jiti supplies an empty plain object while evaluating modules, whereas the
+  // graph analysis omits Babel options. Both are spread into the same policy
+  // plugin configuration below, so they have one reusable transform identity.
+  if (value && Object.getPrototypeOf(value) === Object.prototype && Reflect.ownKeys(value).length === 0) return;
+  return value;
+}
+
+function presetTransformMode(options: PresetTransformOptions): string | undefined {
   try {
-    return stableTransformOption({ babel: options.babel, interopDefault: options.interopDefault, jsx: options.jsx, retainLines: options.retainLines, ts: options.ts });
+    return stableTransformOption({ babel: presetTransformModeBabel(options.babel), interopDefault: options.interopDefault, jsx: options.jsx, retainLines: options.retainLines, ts: options.ts });
   } catch {
     return;
   }
@@ -293,9 +318,13 @@ function cachePresetTransform(key: string, transformed: Omit<CachedPresetTransfo
   }
 }
 
-function transformPresetModule(options: Parameters<typeof transformer.transform>[0], entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
+function diskCacheFacts(facts: PresetSyntaxFacts): PresetTransformDiskCacheFacts {
+  return { ...facts, dependencies: Array.from(facts.dependencies) };
+}
+
+function transformPresetModule(transformer: Jiti, options: PresetTransformOptions, entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>, diskCache?: PresetTransformDiskCache) {
   const filename = options.filename ? normalizeFile(options.filename) : entry;
-  const normalizedOptions = normalizePresetTransformOptions(options);
+  const normalizedOptions = normalizePresetTransformOptions(transformer, options);
   const mode = presetTransformMode(normalizedOptions);
   const cacheKey = mode === undefined ? undefined : `${filename}\0${mode}`;
   const cached = cacheKey === undefined ? undefined : presetTransformCache.get(cacheKey);
@@ -304,6 +333,15 @@ function transformPresetModule(options: Parameters<typeof transformer.transform>
     presetTransformCache.set(cacheKey, cached);
     if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(cached.facts, filename, entry);
     return { code: cached.code, dependencies: Array.from(cached.facts.dependencies) };
+  }
+
+  const diskIdentity = mode === undefined ? undefined : { filename, mode, source: normalizedOptions.source };
+  const diskCached = diskIdentity === undefined ? undefined : diskCache?.read(diskIdentity);
+  if (cacheKey !== undefined && diskCached) {
+    const facts = { ...diskCached.facts, dependencies: new Set(diskCached.facts.dependencies) };
+    cachePresetTransform(cacheKey, { code: diskCached.code, facts, source: normalizedOptions.source });
+    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
+    return { code: diskCached.code, dependencies: Array.from(facts.dependencies) };
   }
 
   const facts: PresetSyntaxFacts = {
@@ -328,6 +366,7 @@ function transformPresetModule(options: Parameters<typeof transformer.transform>
     });
     if (cacheKey !== undefined) cachePresetTransform(cacheKey, { code, facts, source: normalizedOptions.source });
     if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
+    if (diskIdentity !== undefined) diskCache?.write(diskIdentity, { code, facts: diskCacheFacts(facts) });
     return { code, dependencies: Array.from(facts.dependencies) };
   } finally {
     // Jiti's bundled Babel transformer temporarily installs this global hook.
@@ -339,7 +378,7 @@ function transformPresetModule(options: Parameters<typeof transformer.transform>
 
 const SCRIPT_EXTENSION_RE = /\.[cm]?[jt]sx?$/;
 
-function unresolvedLocalCandidates(jiti: ReturnType<typeof createJiti>, importer: string, specifier: string): string[] {
+function unresolvedLocalCandidates(jiti: Jiti, importer: string, specifier: string): string[] {
   const target = normalizeFile(isAbsolute(specifier) ? specifier : resolve(dirname(importer), specifier));
   if (extname(target)) return [target];
 
@@ -350,7 +389,7 @@ function unresolvedLocalCandidates(jiti: ReturnType<typeof createJiti>, importer
   return candidates;
 }
 
-function resolveAnalyzedDependencies(jiti: ReturnType<typeof createJiti>, importer: string, specifier: string): string[] {
+function resolveAnalyzedDependencies(jiti: Jiti, importer: string, specifier: string): string[] {
   if (specifier.startsWith("node:")) return [];
   try {
     const resolvedSource = isLocalSpecifier(specifier) ? jiti.esmResolve(specifier, { parentURL: pathToFileURL(importer).href, try: true }) : createRequire(importer).resolve(specifier);
@@ -362,7 +401,7 @@ function resolveAnalyzedDependencies(jiti: ReturnType<typeof createJiti>, import
   }
 }
 
-async function analyzePresetGraph(entry: string, jiti: ReturnType<typeof createJiti>, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>, sources: Set<string>) {
+async function analyzePresetGraph(entry: string, jiti: Jiti, transformer: Jiti, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>, sources: Set<string>, diskCache?: PresetTransformDiskCache) {
   const queue = [entry];
   let entrySource: string | undefined;
   for (let index = 0; index < queue.length; index++) {
@@ -377,6 +416,7 @@ async function analyzePresetGraph(entry: string, jiti: ReturnType<typeof createJ
     }
     if (filename === entry) entrySource = source;
     const { dependencies } = transformPresetModule(
+      transformer,
       {
         source,
         filename,
@@ -386,6 +426,7 @@ async function analyzePresetGraph(entry: string, jiti: ReturnType<typeof createJ
       entry,
       boundary,
       packageRoots,
+      diskCache,
     );
     for (const specifier of dependencies) {
       for (const dependency of resolveAnalyzedDependencies(jiti, filename, specifier)) {
@@ -398,6 +439,19 @@ async function analyzePresetGraph(entry: string, jiti: ReturnType<typeof createJ
   return entrySource;
 }
 
+async function loadPresetTransformDiskCache(entry: string, session: PresetTransformDiskCacheSession): Promise<PresetTransformDiskCache | undefined> {
+  try {
+    // Node's strip-types loader needs the source extension, while tsdown keeps
+    // this as a discoverable split point for the published JavaScript chunk.
+    // @ts-expect-error TypeScript only permits source extensions when the
+    // monorepo-wide allowImportingTsExtensions option is enabled.
+    const { createPresetTransformDiskCache } = await import("./presetTransformDiskCache.ts");
+    return createPresetTransformDiskCache(entry, import.meta.url, session);
+  } catch {
+    return;
+  }
+}
+
 export function addPresetSourcesToError(error: unknown, sources: Iterable<string>) {
   if (!error || typeof error !== "object") return;
   const existing = errorSources.get(error) ?? [];
@@ -408,7 +462,7 @@ export function getPresetSourcesFromError(error: unknown): string[] {
   return error && typeof error === "object" ? [...(errorSources.get(error) ?? [])] : [];
 }
 
-async function loadPresetModule(file: string, specifier: string): Promise<{ preset: unknown; sources: string[] }> {
+async function loadPresetModule(file: string, specifier: string, diskCacheSession: PresetTransformDiskCacheSession): Promise<{ preset: unknown; sources: string[] }> {
   const entry = normalizeFile(file);
   const require = createRequire(entry);
 
@@ -419,6 +473,7 @@ async function loadPresetModule(file: string, specifier: string): Promise<{ pres
     packageRoot: findPackageRoot(entry, packageRoots),
     fallbackRoot: dirname(entry),
   };
+  const [{ createJiti, transformer }, diskCache] = await Promise.all([loadJitiTools(), loadPresetTransformDiskCache(entry, diskCacheSession)]);
   const jiti = createJiti(entry, {
     fsCache: false,
     interopDefault: PRESET_INTEROP_DEFAULT,
@@ -427,7 +482,7 @@ async function loadPresetModule(file: string, specifier: string): Promise<{ pres
     // Keep the root async for top-level await, but compile static imports to
     // Jiti's isolated require path so every local dependency is re-evaluated.
     transform: (options) => {
-      const { code } = transformPresetModule(options, entry, boundary, packageRoots);
+      const { code } = transformPresetModule(transformer, options, entry, boundary, packageRoots, diskCache);
       return { code };
     },
   });
@@ -439,7 +494,7 @@ async function loadPresetModule(file: string, specifier: string): Promise<{ pres
   };
 
   try {
-    const source = (await analyzePresetGraph(entry, jiti, boundary, packageRoots, sources)) ?? (await readFile(entry, "utf8"));
+    const source = (await analyzePresetGraph(entry, jiti, transformer, boundary, packageRoots, sources, diskCache)) ?? (await readFile(entry, "utf8"));
     const boundaryKey = boundary.packageRoot ?? boundary.fallbackRoot;
     const { evaluation } = await startInsideBoundary(boundaryKey, () => {
       // Native CommonJS and JSON imports use the process-wide require cache even
@@ -489,13 +544,14 @@ interface ResolvePresetGraphResult<Theme extends object = object> {
 export async function resolvePresetGraph<Theme extends object = object>(specifiers: string[], base: string): Promise<ResolvePresetGraphResult<Theme>> {
   const presets: Preset<Theme>[] = [];
   const sources = new Set<string>();
+  const diskCacheSession: PresetTransformDiskCacheSession = { protectedSlotsByDirectory: new Map() };
 
   for (const spec of specifiers) {
     const file = resolveSpecifier(spec, base);
     try {
       let exp: unknown;
       if (isLocalSpecifier(spec)) {
-        const loaded = await loadPresetModule(file, spec);
+        const loaded = await loadPresetModule(file, spec, diskCacheSession);
         for (const source of loaded.sources) sources.add(source);
         presets.push(loaded.preset as Preset<Theme>);
         continue;

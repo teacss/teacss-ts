@@ -37,6 +37,22 @@ the preset entry or its tracked dependencies take effect on the next load in
 Node and Bun. The lower-level `resolveEntryConfig` API exposes the same graph in
 its `sources` result field.
 
+To avoid repeating the same Jiti transform in fresh CLI or build processes,
+local presets use a content-addressed transform cache under the nearest
+`node_modules/.cache/teacss/preset-transform` directory. The cache stores only
+transformed code and syntax-policy facts; preset modules and their dependencies
+are still evaluated on every config load. Source bytes, transform mode, TeaCSS
+and transformer implementation bytes, and the relevant runtime version all
+participate in cache identity. Missing, untrusted, corrupt, or inaccessible
+cache data is ignored without changing config behavior. The 256 final slots are
+limited to 512 KiB each, for a steady-state maximum of 128 MiB. During one
+config resolution, cache hits and successful writes are protected from
+replacement so a full cache converges to the current preset graph without
+rewriting warm hits. If one resolution needs more than 256 identities, excess
+entries simply remain uncached. Set
+`TEACSS_PRESET_TRANSFORM_CACHE=false` to disable this optimization, including
+when measuring uncached transform performance.
+
 Local preset entries may use top-level `await`. Transitive modules must remain
 synchronous, and every local dependency must use static `import` / `export` or a
 top-level literal CommonJS `require`. A literal `require` inside a function, a

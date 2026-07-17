@@ -61,6 +61,57 @@ describe("resolvePresets", () => {
     expect(await resolvePresets([], here)).toEqual([]);
   });
 
+  test("resolves bare package presets without importing Jiti", () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-bare-no-jiti-"));
+    const loaderFile = join(directory, "block-jiti-loader.mjs");
+
+    try {
+      writeFileSync(loaderFile, 'export async function resolve(specifier, context, nextResolve) {\n  if (specifier === "jiti") throw new Error("runtime Jiti import blocked");\n  return nextResolve(specifier, context);\n}\n');
+      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
+      const script = `
+        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+        const [preset] = await resolvePresets(["@teacss/preset-standard"], ${JSON.stringify(here)});
+        if (preset.name !== "@teacss/preset-standard") process.exit(1);
+      `;
+      const result = spawnSync("node", ["--experimental-strip-types", "--experimental-loader", pathToFileURL(loaderFile).href, "--input-type=module", "--eval", script], { encoding: "utf8" });
+
+      expect(result.status).toEqual(0);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("reuses equivalent graph-analysis transforms during evaluation", () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
+    const dependencyFile = join(directory, "dependency.mjs");
+    const presetFile = join(directory, "preset.mjs");
+
+    try {
+      mkdirSync(join(directory, "node_modules"));
+      writeFileSync(dependencyFile, 'export const name = "shared-transform";\n');
+      writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
+      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
+      const script = `
+        import { readdirSync } from "node:fs";
+        import { join } from "node:path";
+        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+        const [preset] = await resolvePresets([${JSON.stringify(presetFile)}], ${JSON.stringify(directory)});
+        const cacheDirectory = join(${JSON.stringify(directory)}, "node_modules/.cache/teacss/preset-transform");
+        const cacheEntries = readdirSync(cacheDirectory).filter((file) => file.endsWith(".json")).length;
+        console.log(JSON.stringify({ cacheEntries, name: preset.name }));
+      `;
+      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], {
+        encoding: "utf8",
+        env: { ...process.env, TEACSS_PRESET_TRANSFORM_CACHE: "true" },
+      });
+
+      expect(result.status).toEqual(0);
+      expect(JSON.parse(result.stdout.trim())).toEqual({ cacheEntries: 2, name: "shared-transform" });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("missing default export → throws a clear error", async () => {
     expect(resolvePresets(["./__fixtures__/no-such-preset.ts"], here)).rejects.toThrow();
   });
