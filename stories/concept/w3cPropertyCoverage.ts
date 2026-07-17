@@ -4380,9 +4380,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-m-y:"
+          "overflow-m-c:"
         ],
-        "note": "Supported because `overflow-clip-margin-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-y:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-c:` so public syntax follows the logical block-axis direction code while emitting the CSS overflow-clip-margin-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-block-end",
@@ -4420,9 +4420,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-m-x:"
+          "overflow-m-a:"
         ],
-        "note": "Supported because `overflow-clip-margin-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-x:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-a:` so public syntax follows the logical inline-axis direction code while emitting the CSS overflow-clip-margin-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-inline-end",
@@ -4889,9 +4889,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "scroll-m-y:"
+          "scroll-m-c:"
         ],
-        "note": "Supported because `scroll-margin-block` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-m-y:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-margin-block` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-m-c:` so public syntax follows the logical block-axis direction code while emitting the CSS scroll-margin-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-margin-block-end",
@@ -4929,9 +4929,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "scroll-m-x:"
+          "scroll-m-a:"
         ],
-        "note": "Supported because `scroll-margin-inline` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-m-x:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-margin-inline` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-m-a:` so public syntax follows the logical inline-axis direction code while emitting the CSS scroll-margin-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-margin-inline-end",
@@ -4999,9 +4999,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "scroll-p-y:"
+          "scroll-p-c:"
         ],
-        "note": "Supported because `scroll-padding-block` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-p-y:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-padding-block` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-p-c:` so public syntax follows the logical block-axis direction code while emitting the CSS scroll-padding-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-padding-block-end",
@@ -5039,9 +5039,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "scroll-p-x:"
+          "scroll-p-a:"
         ],
-        "note": "Supported because `scroll-padding-inline` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-p-x:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-padding-inline` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-p-a:` so public syntax follows the logical inline-axis direction code while emitting the CSS scroll-padding-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-padding-inline-end",

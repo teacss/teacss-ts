@@ -23,6 +23,26 @@ describe("W3C cascade coverage", () => {
   });
 });
 
+describe("W3C logical-axis coverage", () => {
+  const row = (property: string) => w3cPropertyCoverageGroups.flatMap((group) => group.rows).find((candidate) => candidate.property === property);
+
+  it("uses a/c for logical inline/block shorthands instead of physical x/y pairs", () => {
+    expect(row("overflow-clip-margin-inline")?.syntax).toEqual(["overflow-m-a:"]);
+    expect(row("overflow-clip-margin-block")?.syntax).toEqual(["overflow-m-c:"]);
+    expect(row("scroll-margin-inline")?.syntax).toEqual(["scroll-m-a:"]);
+    expect(row("scroll-margin-block")?.syntax).toEqual(["scroll-m-c:"]);
+    expect(row("scroll-padding-inline")?.syntax).toEqual(["scroll-p-a:"]);
+    expect(row("scroll-padding-block")?.syntax).toEqual(["scroll-p-c:"]);
+
+    expect(row("overflow-clip-margin-inline")?.note.includes("`overflow-m-a:`")).toEqual(true);
+    expect(row("overflow-clip-margin-block")?.note.includes("`overflow-m-c:`")).toEqual(true);
+    expect(row("scroll-margin-inline")?.note.includes("`scroll-m-a:`")).toEqual(true);
+    expect(row("scroll-margin-block")?.note.includes("`scroll-m-c:`")).toEqual(true);
+    expect(row("scroll-padding-inline")?.note.includes("`scroll-p-a:`")).toEqual(true);
+    expect(row("scroll-padding-block")?.note.includes("`scroll-p-c:`")).toEqual(true);
+  });
+});
+
 describe("W3C coverage counter invariants", () => {
   it("covers exactly the properties in the local W3C index snapshot", () => {
     const coverageProperties = w3cPropertyCoverageGroups.flatMap((group) => group.rows.map((row) => row.property)).sort();
