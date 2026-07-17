@@ -6,15 +6,15 @@ function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
 }
 
-function expectNoDeprecatedLogicalSizingAliases(html: string) {
-  expect(html.includes("inline-size:1c")).toEqual(false);
-  expect(html.includes("inline-size:2c")).toEqual(false);
-  expect(html.includes("min-inline-size:6x")).toEqual(false);
-  expect(html.includes("max-inline-size:1c")).toEqual(false);
-  expect(html.includes("block-size:4x")).toEqual(false);
-  expect(html.includes("block-size:8x")).toEqual(false);
-  expect(html.includes("min-block-size:6x")).toEqual(false);
-  expect(html.includes("max-block-size:4x")).toEqual(false);
+function expectNoRemovedLogicalSizingAliases(html: string) {
+  expect(html.includes("a-size:1c")).toEqual(false);
+  expect(html.includes("a-size:2c")).toEqual(false);
+  expect(html.includes("min-a-size:6x")).toEqual(false);
+  expect(html.includes("max-a-size:1c")).toEqual(false);
+  expect(html.includes("c-size:4x")).toEqual(false);
+  expect(html.includes("c-size:8x")).toEqual(false);
+  expect(html.includes("min-c-size:6x")).toEqual(false);
+  expect(html.includes("max-c-size:4x")).toEqual(false);
 }
 
 describe("WidthDemo", () => {
@@ -61,27 +61,27 @@ describe("InlineSizeDemo", () => {
     expect(html.includes(">Maximum inline size</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
-    expect(html.includes("a-size:[120px]")).toEqual(true);
-    expect(html.includes("a-size:$size")).toEqual(true);
+    expect(html.includes("inline-size:[120px]")).toEqual(true);
+    expect(html.includes("inline-size:$size")).toEqual(true);
     expect(html.includes('data-logical-axis="inline-horizontal"')).toEqual(true);
     expect(html.includes('data-logical-axis="inline-vertical"')).toEqual(true);
     expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
-    expect(html.includes("c-size:[44px]")).toEqual(true);
+    expect(html.includes("block-size:[44px]")).toEqual(true);
     expect(html.includes("white-space:normal overflow-wrap:anywhere word-break:break-word")).toEqual(true);
     expect(html.includes(' style="')).toEqual(false);
     expect(html.includes("<style")).toEqual(false);
   });
 
-  it("uses a-size logical tokens in examples", () => {
+  it("uses inline-size logical tokens in examples", () => {
     const html = renderDemo(InlineSizeDemo);
 
-    expect(html.includes("a-size:1c")).toEqual(true);
-    expect(html.includes("a-size:2c")).toEqual(true);
-    expect(html.includes("min-a-size:6x")).toEqual(true);
-    expect(html.includes("min-a-size:9x")).toEqual(true);
-    expect(html.includes("max-a-size:1c")).toEqual(true);
-    expect(html.includes("max-a-size:2c")).toEqual(true);
-    expectNoDeprecatedLogicalSizingAliases(html);
+    expect(html.includes("inline-size:1c")).toEqual(true);
+    expect(html.includes("inline-size:2c")).toEqual(true);
+    expect(html.includes("min-inline-size:6x")).toEqual(true);
+    expect(html.includes("min-inline-size:9x")).toEqual(true);
+    expect(html.includes("max-inline-size:1c")).toEqual(true);
+    expect(html.includes("max-inline-size:2c")).toEqual(true);
+    expectNoRemovedLogicalSizingAliases(html);
   });
 });
 
@@ -95,25 +95,25 @@ describe("BlockSizeDemo", () => {
     expect(html.includes(">Maximum block size</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
-    expect(html.includes("c-size:[72px]")).toEqual(true);
-    expect(html.includes("c-size:$size")).toEqual(true);
+    expect(html.includes("block-size:[72px]")).toEqual(true);
+    expect(html.includes("block-size:$size")).toEqual(true);
     expect(html.includes('data-logical-axis="block-horizontal"')).toEqual(true);
     expect(html.includes('data-logical-axis="block-vertical"')).toEqual(true);
     expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
-    expect(html.includes("a-size:[44px]")).toEqual(true);
+    expect(html.includes("inline-size:[44px]")).toEqual(true);
     expect(html.includes(' style="')).toEqual(false);
     expect(html.includes("<style")).toEqual(false);
   });
 
-  it("uses c-size logical tokens in examples", () => {
+  it("uses block-size logical tokens in examples", () => {
     const html = renderDemo(BlockSizeDemo);
 
-    expect(html.includes("c-size:4x")).toEqual(true);
-    expect(html.includes("c-size:8x")).toEqual(true);
-    expect(html.includes("min-c-size:6x")).toEqual(true);
-    expect(html.includes("min-c-size:9x")).toEqual(true);
-    expect(html.includes("max-c-size:4x")).toEqual(true);
-    expect(html.includes("max-c-size:8x")).toEqual(true);
-    expectNoDeprecatedLogicalSizingAliases(html);
+    expect(html.includes("block-size:4x")).toEqual(true);
+    expect(html.includes("block-size:8x")).toEqual(true);
+    expect(html.includes("min-block-size:6x")).toEqual(true);
+    expect(html.includes("min-block-size:9x")).toEqual(true);
+    expect(html.includes("max-block-size:4x")).toEqual(true);
+    expect(html.includes("max-block-size:8x")).toEqual(true);
+    expectNoRemovedLogicalSizingAliases(html);
   });
 });

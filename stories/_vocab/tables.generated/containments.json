@@ -177,45 +177,45 @@
   ],
   "contain-intrinsic-block-size": [
     {
-      "class": "contain-intrinsic-c-size:none",
+      "class": "contain-intrinsic-block-size:none",
       "css": "contain-intrinsic-block-size:none;"
     },
     {
-      "class": "contain-intrinsic-c-size:2c",
+      "class": "contain-intrinsic-block-size:2c",
       "css": "contain-intrinsic-block-size:var(--container-2c);"
     },
     {
-      "class": "contain-intrinsic-c-size:3x",
+      "class": "contain-intrinsic-block-size:3x",
       "css": "contain-intrinsic-block-size:var(--spacing-3x);"
     },
     {
-      "class": "contain-intrinsic-c-size:100px",
+      "class": "contain-intrinsic-block-size:100px",
       "css": "contain-intrinsic-block-size:100px;"
     },
     {
-      "class": "contain-intrinsic-c-size:[auto_100px]",
+      "class": "contain-intrinsic-block-size:[auto_100px]",
       "css": "contain-intrinsic-block-size:auto 100px;"
     }
   ],
   "contain-intrinsic-inline-size": [
     {
-      "class": "contain-intrinsic-a-size:none",
+      "class": "contain-intrinsic-inline-size:none",
       "css": "contain-intrinsic-inline-size:none;"
     },
     {
-      "class": "contain-intrinsic-a-size:2c",
+      "class": "contain-intrinsic-inline-size:2c",
       "css": "contain-intrinsic-inline-size:var(--container-2c);"
     },
     {
-      "class": "contain-intrinsic-a-size:3x",
+      "class": "contain-intrinsic-inline-size:3x",
       "css": "contain-intrinsic-inline-size:var(--spacing-3x);"
     },
     {
-      "class": "contain-intrinsic-a-size:50px",
+      "class": "contain-intrinsic-inline-size:50px",
       "css": "contain-intrinsic-inline-size:50px;"
     },
     {
-      "class": "contain-intrinsic-a-size:[auto_50px]",
+      "class": "contain-intrinsic-inline-size:[auto_50px]",
       "css": "contain-intrinsic-inline-size:auto 50px;"
     }
   ],

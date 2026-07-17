@@ -12,9 +12,9 @@ const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
 const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const horizontalBarClassName = "d:inline-grid align-items:center c-size:[24px] p-a:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
-const verticalRailClassName = `${ruleFrameClassName} a-size:[74px] c-size:[136px] p:[6px] d:flex align-items:end justify-content:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const verticalBarClassName = "d:block a-size:[42px] bg-color:#0f766e box-sizing:border-box overflow:hidden";
+const horizontalBarClassName = "d:inline-grid align-items:center block-size:[24px] p-a:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
+const verticalRailClassName = `${ruleFrameClassName} inline-size:[74px] block-size:[136px] p:[6px] d:flex align-items:end justify-content:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const verticalBarClassName = "d:block inline-size:[42px] bg-color:#0f766e box-sizing:border-box overflow:hidden";
 const clippedFillClassName = "bg-image:[repeating-linear-gradient(180deg,#0f766e_0_10px,#0d9488_10px_20px)]";
 const sizingCardsClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,170px),1fr))] gap:[8px] min-w:0";
 const logicalAxisSurfaceClassName = `${ruleFrameClassName} min-h:[118px] p:[12px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
@@ -157,7 +157,7 @@ function VerticalSizeSample({ className, baseClassName }: { className: string; b
 
 function LogicalAxisSample({ axis, className, vertical = false }: { axis: "block" | "inline"; className: string; vertical?: boolean }) {
   const context = vertical ? "vertical" : "horizontal";
-  const crossSizeClassName = axis === "inline" ? "c-size:[44px]" : "a-size:[44px]";
+  const crossSizeClassName = axis === "inline" ? "block-size:[44px]" : "inline-size:[44px]";
   return (
     <div className={sampleColumnClassName}>
       <PreviewLabel>{`${className} / ${vertical ? "vertical-rl" : "horizontal-tb"}`}</PreviewLabel>
@@ -294,12 +294,12 @@ function HeightValueFormsPreview() {
 function InlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="a-size:1c" />
-      <HorizontalSizeSample className="a-size:9x" />
-      <HorizontalSizeSample className="a-size:1/2" />
-      <HorizontalSizeSample className="a-size:2c" />
-      <LogicalAxisSample axis="inline" className="a-size:[72px]" />
-      <LogicalAxisSample axis="inline" className="a-size:[72px]" vertical />
+      <HorizontalSizeSample className="inline-size:1c" />
+      <HorizontalSizeSample className="inline-size:9x" />
+      <HorizontalSizeSample className="inline-size:1/2" />
+      <HorizontalSizeSample className="inline-size:2c" />
+      <LogicalAxisSample axis="inline" className="inline-size:[72px]" />
+      <LogicalAxisSample axis="inline" className="inline-size:[72px]" vertical />
     </>
   );
 }
@@ -307,12 +307,12 @@ function InlineSizePreview() {
 function BlockSizePreview() {
   return (
     <>
-      <VerticalSizeSample className="c-size:4x" />
-      <VerticalSizeSample className="c-size:6x" />
-      <VerticalSizeSample className="c-size:8x" />
-      <VerticalSizeSample className="c-size:1/2" />
-      <LogicalAxisSample axis="block" className="c-size:[72px]" />
-      <LogicalAxisSample axis="block" className="c-size:[72px]" vertical />
+      <VerticalSizeSample className="block-size:4x" />
+      <VerticalSizeSample className="block-size:6x" />
+      <VerticalSizeSample className="block-size:8x" />
+      <VerticalSizeSample className="block-size:1/2" />
+      <LogicalAxisSample axis="block" className="block-size:[72px]" />
+      <LogicalAxisSample axis="block" className="block-size:[72px]" vertical />
     </>
   );
 }
@@ -320,8 +320,8 @@ function BlockSizePreview() {
 function MinInlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="min-a-size:6x" baseClassName="a-size:[12px]" />
-      <HorizontalSizeSample className="min-a-size:9x" baseClassName="a-size:[12px]" />
+      <HorizontalSizeSample className="min-inline-size:6x" baseClassName="inline-size:[12px]" />
+      <HorizontalSizeSample className="min-inline-size:9x" baseClassName="inline-size:[12px]" />
     </>
   );
 }
@@ -329,8 +329,8 @@ function MinInlineSizePreview() {
 function MaxInlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="max-a-size:1c" baseClassName="a-size:full" />
-      <HorizontalSizeSample className="max-a-size:2c" baseClassName="a-size:full" />
+      <HorizontalSizeSample className="max-inline-size:1c" baseClassName="inline-size:full" />
+      <HorizontalSizeSample className="max-inline-size:2c" baseClassName="inline-size:full" />
     </>
   );
 }
@@ -338,10 +338,10 @@ function MaxInlineSizePreview() {
 function InlineSizeValueFormsPreview() {
   return (
     <>
-      <HorizontalSizeSample className="a-size:auto" label="auto" />
-      <HorizontalSizeSample className="a-size:fit" label="fit-content" />
-      <HorizontalSizeSample className="a-size:[120px]" label="120px" />
-      <HorizontalSizeSample className="a-size:$size" baseClassName="$size:9rem" label="var(--size)" />
+      <HorizontalSizeSample className="inline-size:auto" label="auto" />
+      <HorizontalSizeSample className="inline-size:fit" label="fit-content" />
+      <HorizontalSizeSample className="inline-size:[120px]" label="120px" />
+      <HorizontalSizeSample className="inline-size:$size" baseClassName="$size:9rem" label="var(--size)" />
     </>
   );
 }
@@ -349,8 +349,8 @@ function InlineSizeValueFormsPreview() {
 function MinBlockSizePreview() {
   return (
     <>
-      <VerticalSizeSample className="min-c-size:6x" baseClassName="c-size:[12px]" />
-      <VerticalSizeSample className="min-c-size:9x" baseClassName="c-size:[12px]" />
+      <VerticalSizeSample className="min-block-size:6x" baseClassName="block-size:[12px]" />
+      <VerticalSizeSample className="min-block-size:9x" baseClassName="block-size:[12px]" />
     </>
   );
 }
@@ -358,8 +358,8 @@ function MinBlockSizePreview() {
 function MaxBlockSizePreview() {
   return (
     <>
-      <VerticalSizeSample className="max-c-size:4x overflow:hidden" baseClassName={`c-size:[112px] ${clippedFillClassName}`} />
-      <VerticalSizeSample className="max-c-size:8x overflow:hidden" baseClassName={`c-size:[112px] ${clippedFillClassName}`} />
+      <VerticalSizeSample className="max-block-size:4x overflow:hidden" baseClassName={`block-size:[112px] ${clippedFillClassName}`} />
+      <VerticalSizeSample className="max-block-size:8x overflow:hidden" baseClassName={`block-size:[112px] ${clippedFillClassName}`} />
     </>
   );
 }
@@ -367,10 +367,10 @@ function MaxBlockSizePreview() {
 function BlockSizeValueFormsPreview() {
   return (
     <>
-      <VerticalSizeSample className="c-size:screen" />
-      <VerticalSizeSample className="c-size:dvh" />
-      <VerticalSizeSample className="c-size:[72px]" />
-      <VerticalSizeSample className="c-size:$size" baseClassName="$size:5rem" />
+      <VerticalSizeSample className="block-size:screen" />
+      <VerticalSizeSample className="block-size:dvh" />
+      <VerticalSizeSample className="block-size:[72px]" />
+      <VerticalSizeSample className="block-size:$size" baseClassName="$size:5rem" />
     </>
   );
 }
@@ -386,14 +386,14 @@ const heightGroups = sizeGroups("height", [
   { title: "max-height", prefix: "max-h" },
 ]);
 const inlineSizeGroups = sizeGroups("inline-size", [
-  { title: "inline-size", prefix: "a-size" },
-  { title: "min-inline-size", prefix: "min-a-size" },
-  { title: "max-inline-size", prefix: "max-a-size" },
+  { title: "inline-size", prefix: "inline-size" },
+  { title: "min-inline-size", prefix: "min-inline-size" },
+  { title: "max-inline-size", prefix: "max-inline-size" },
 ]);
 const blockSizeGroups = sizeGroups("block-size", [
-  { title: "block-size", prefix: "c-size" },
-  { title: "min-block-size", prefix: "min-c-size" },
-  { title: "max-block-size", prefix: "max-c-size" },
+  { title: "block-size", prefix: "block-size" },
+  { title: "min-block-size", prefix: "min-block-size" },
+  { title: "max-block-size", prefix: "max-block-size" },
 ]);
 
 export function WidthDemo() {
@@ -435,9 +435,9 @@ export function InlineSizeDemo() {
       intro="Inline-size groups the logical inline-size controls, following the element's writing mode."
       groups={inlineSizeGroups}
       exampleGroups={[
-        sizingExample("Preferred inline size", "a-size:* sets the element's preferred logical inline size, so the same class follows writing mode instead of hard-coding a physical width.", <InlineSizePreview />, "cards"),
-        sizingExample("Minimum inline size", "min-a-size:* keeps enough logical inline space for readable content while still allowing the element to grow.", <MinInlineSizePreview />, "cards"),
-        sizingExample("Maximum inline size", "max-a-size:* caps logical inline growth for text, cards, and media without assuming horizontal writing.", <MaxInlineSizePreview />, "cards"),
+        sizingExample("Preferred inline size", "inline-size:* sets the element's preferred logical inline size, so the same class follows writing mode instead of hard-coding a physical width.", <InlineSizePreview />, "cards"),
+        sizingExample("Minimum inline size", "min-inline-size:* keeps enough logical inline space for readable content while still allowing the element to grow.", <MinInlineSizePreview />, "cards"),
+        sizingExample("Maximum inline size", "max-inline-size:* caps logical inline growth for text, cards, and media without assuming horizontal writing.", <MaxInlineSizePreview />, "cards"),
         sizingExample("Supported value forms", "Inline-size accepts browser keywords, intrinsic sizing aliases, exact bracket values, and CSS variables in addition to theme scales.", <InlineSizeValueFormsPreview />, "cards"),
       ]}
     />
@@ -451,9 +451,9 @@ export function BlockSizeDemo() {
       intro="Block-size groups the logical block-size controls, following the element's writing mode."
       groups={blockSizeGroups}
       exampleGroups={[
-        sizingExample("Preferred block size", "c-size:* sets the element's preferred logical block size, keeping vertical and horizontal writing modes predictable.", <BlockSizePreview />, "cards"),
-        sizingExample("Minimum block size", "min-c-size:* gives components a logical block-size floor when they need stable depth but can still expand.", <MinBlockSizePreview />, "cards"),
-        sizingExample("Maximum block size", "max-c-size:* caps logical block growth when overflow, clipping, or scroll behavior should begin after a limit.", <MaxBlockSizePreview />, "cards"),
+        sizingExample("Preferred block size", "block-size:* sets the element's preferred logical block size, keeping vertical and horizontal writing modes predictable.", <BlockSizePreview />, "cards"),
+        sizingExample("Minimum block size", "min-block-size:* gives components a logical block-size floor when they need stable depth but can still expand.", <MinBlockSizePreview />, "cards"),
+        sizingExample("Maximum block size", "max-block-size:* caps logical block growth when overflow, clipping, or scroll behavior should begin after a limit.", <MaxBlockSizePreview />, "cards"),
         sizingExample("Supported value forms", "Block-size accepts viewport aliases, dynamic viewport units, exact bracket values, and CSS variables in addition to theme scales.", <BlockSizeValueFormsPreview />, "cards"),
       ]}
     />

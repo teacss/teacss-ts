@@ -6,7 +6,7 @@ import { compareHmrSummaries, summarizeHmrSamples } from "./hmr-bench.mjs";
 import { createRepositoryState } from "./repository-state.mjs";
 import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
 import { assertSuitePresetTransformDiskCache, assertSuiteRepositoryContract, createSuitePlan, defaultSuiteOutputPath, executeSuitePlan } from "./suite-bench.mjs";
-import { compareBuildSummaries, summarizeBuildSamples } from "./vite-bench.mjs";
+import { compareBuildSummaries, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
 
 const HMR_PRESET_SHA256 = "c".repeat(64);
 const VITE_PRESET_SHA256 = "d".repeat(64);
@@ -23,9 +23,9 @@ const NATIVE_CORPUS = Object.freeze({
 const SEMANTIC_CORPUS = Object.freeze({
   fileCount: 100,
   occurrenceCount: 50_000,
-  sha256: "59bcf83fd93a985d538107006dae75a5af83efad01d4b9e1d485153176cad949",
+  sha256: "47ec25a5af5fed2bb0cc5629bafc14fbf69b06fe34841cbfc4d62a33b5438382",
   sourceId: "semantic-direct-v1",
-  sourceSha256: "dfe1a3d7f4e1100444657695823e4c7c792ee264b68e866625d2a92f63a00e20",
+  sourceSha256: "efbdf33c13505f038e97f39f897c6e44cb7154732e823ddbdb35d9c797775466",
   uniqueCount: 1_000,
 });
 const CLASS_TARGET_COUNT = 5_000;
@@ -398,6 +398,10 @@ it("recomputes aggregate preset-transform cache provenance from child reports", 
 });
 
 describe("aggregate benchmark suite", () => {
+  it("pins the semantic benchmark contract to the committed corpus", async () => {
+    expect((await loadScenarioCorpus("semantic-direct")).manifest).toEqual(SEMANTIC_CORPUS);
+  });
+
   it("runs correctness first and gives every measurement a private JSON output", () => {
     const plan = createSuitePlan({
       artifactsDirectory: "/tmp/teacss-suite-run",

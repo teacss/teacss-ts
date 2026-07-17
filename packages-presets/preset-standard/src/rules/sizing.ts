@@ -61,14 +61,9 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
 }
 
 const SIZE_PROP = { w: "width", h: "height" } as const;
-const LOGICAL_SIZE_PROP = { a: "inline-size", c: "block-size" } as const;
 
 function sizeProp(minmax: string, axis: "w" | "h"): string {
   return `${minmax}${SIZE_PROP[axis]}`;
-}
-
-function logicalSizeProp(minmax: string, axis: "a" | "c"): string {
-  return `${minmax}${LOGICAL_SIZE_PROP[axis]}`;
 }
 
 export const sizing: Rule<Theme>[] = [
@@ -86,14 +81,14 @@ export const sizing: Rule<Theme>[] = [
   ],
 
   [
-    /^(?:(min|max)-)?([ac])-size:(.+)$/,
+    /^(?:(min|max)-)?(inline|block)-size:(.+)$/,
     ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const logicalAxis = axis as "a" | "c";
+      const logicalAxis = axis as "inline" | "block";
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
-      const v = resolveSize(theme, logicalAxis === "a" ? "w" : "h", s, kind);
+      const v = resolveSize(theme, logicalAxis === "inline" ? "w" : "h", s, kind);
       if (v == null) return;
-      return [[logicalSizeProp(mm ? `${mm}-` : "", logicalAxis), v]];
+      return [[`${mm ? `${mm}-` : ""}${logicalAxis}-size`, v]];
     },
-    { autocomplete: ["(a|c)-size:<num>", "min-(a|c)-size:<num>", "max-(a|c)-size:<num>"] },
+    { autocomplete: ["(inline|block)-size:<num>", "min-(inline|block)-size:<num>", "max-(inline|block)-size:<num>"] },
   ],
 ];

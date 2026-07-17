@@ -56,7 +56,7 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
-| sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `a-size:full`, `min-c-size:auto` |
+| sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `inline-size:full`, `min-block-size:auto` |
 | layouts | `d:flex`, `d:none`, `box-sizing:border-box`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `flex-basis:1/2`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:$alignment`, `place-content:[center_space-between]`, `place-self:end` |
@@ -221,7 +221,7 @@ p:4 p-x:4 p-y:2 p-a:4 p-c:2 p-t:1 p-b:1 p-s:2 p-n:2
 m:4 m-x:auto m-a:auto m-t:-2 m-s:4
 space-x:4 space-y:2 space-a:4 space-c:2 space-x:reverse
 i:4 i-x:4 i-y:2 i-a:4 i-c:2 i-s:1x i-t:4
-w:4 w:1/2 w:full h:screen a-size:full c-size:screen
+w:4 w:1/2 w:full h:screen inline-size:full block-size:screen
 ```
 
 Padding is nonnegative: `p:*`, its axis forms, and its edge forms reject
@@ -258,9 +258,10 @@ through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
 
 `x` / `y` mean physical x / y pairs across this surface. `p-x:` / `m-x:`
-write left + right, while `p-y:` / `m-y:` write top + bottom. `a` / `c`
-mean logical inline / block axes: use `p-a:` / `p-c:`, `m-a:` / `m-c:`,
-`i-a:` / `i-c:`, and `a-size:` / `c-size:` for logical-axis output.
+write left + right, while `p-y:` / `m-y:` write top + bottom. In paired
+spacing and inset families, `a` / `c` mean logical inline / block axes: use
+`p-a:` / `p-c:`, `m-a:` / `m-c:`, and `i-a:` / `i-c:`. Logical sizing keeps
+the complete CSS property names: `inline-size:` and `block-size:`.
 Logical edges use `s` /
 `e` / `u` / `n` for inline-start / inline-end / block-start / block-end:
 `p-s:`, `p-e:`, `p-u:`, `p-n:`, `m-s:`, `m-e:`,

@@ -3692,9 +3692,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "c-size:"
+          "block-size:"
         ],
-        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `c-size:` so the public token follows the global logical axis contract while emitting the CSS block-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `block-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inline-size",
@@ -3702,9 +3702,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "a-size:"
+          "inline-size:"
         ],
-        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `a-size:` so the public token follows the global logical axis contract while emitting the CSS inline-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `inline-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset",
@@ -3842,9 +3842,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-c-size:"
+          "max-block-size:"
         ],
-        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-c-size:` so public syntax follows the logical axis contract while emitting max-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `max-block-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "max-inline-size",
@@ -3852,9 +3852,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-a-size:"
+          "max-inline-size:"
         ],
-        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-a-size:` so public syntax follows the logical axis contract while emitting max-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `max-inline-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-block-size",
@@ -3862,9 +3862,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-c-size:"
+          "min-block-size:"
         ],
-        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-c-size:` so public syntax follows the logical axis contract while emitting min-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `min-block-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-inline-size",
@@ -3872,9 +3872,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-a-size:"
+          "min-inline-size:"
         ],
-        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-a-size:` so public syntax follows the logical axis contract while emitting min-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `min-inline-size:`, so the public token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block",
@@ -5294,9 +5294,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "contain-intrinsic-c-size:"
+          "contain-intrinsic-block-size:"
         ],
-        "note": "Supported because `contain-intrinsic-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-c-size:` because c is the project vocabulary for the logical block axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `contain-intrinsic-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `contain-intrinsic-block-size:`, so the placeholder token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "contain-intrinsic-height",
@@ -5314,9 +5314,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "contain-intrinsic-a-size:"
+          "contain-intrinsic-inline-size:"
         ],
-        "note": "Supported because `contain-intrinsic-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-a-size:` because a is the project vocabulary for the logical inline axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `contain-intrinsic-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the complete CSS property spelling as `contain-intrinsic-inline-size:`, so the placeholder token and emitted declaration stay directly aligned. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "contain-intrinsic-size",
@@ -5324,7 +5324,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because TeaCSS keeps contain-intrinsic placeholders explicit by axis: use `contain-intrinsic-w:` and `contain-intrinsic-h:` for physical axes, or `contain-intrinsic-a-size:` and `contain-intrinsic-c-size:` for logical axes. Avoiding the aggregate shorthand preserves predictable override behavior between width and height placeholders."
+        "note": "Not provided because TeaCSS keeps contain-intrinsic placeholders explicit by axis: use `contain-intrinsic-w:` and `contain-intrinsic-h:` for physical axes, or `contain-intrinsic-inline-size:` and `contain-intrinsic-block-size:` for logical axes. Avoiding the aggregate shorthand preserves predictable override behavior between width and height placeholders."
       },
       {
         "property": "contain-intrinsic-width",

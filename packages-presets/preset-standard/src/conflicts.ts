@@ -93,8 +93,8 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
   return {
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
-    [`${prefix}a-size`]: [`${atomPrefix}inline-size`],
-    [`${prefix}c-size`]: [`${atomPrefix}block-size`],
+    [`${prefix}inline-size`]: [`${atomPrefix}inline-size`],
+    [`${prefix}block-size`]: [`${atomPrefix}block-size`],
   };
 }
 
@@ -520,8 +520,8 @@ const overlaps: Overlaps = {
 
   "contain-intrinsic-w": ["contain-intrinsic-width"],
   "contain-intrinsic-h": ["contain-intrinsic-height"],
-  "contain-intrinsic-a-size": ["contain-intrinsic-inline-size"],
-  "contain-intrinsic-c-size": ["contain-intrinsic-block-size"],
+  "contain-intrinsic-inline-size": ["contain-intrinsic-inline-size"],
+  "contain-intrinsic-block-size": ["contain-intrinsic-block-size"],
 };
 
 const keywords: Record<string, ConflictAtoms> = {};

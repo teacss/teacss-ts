@@ -7,8 +7,8 @@ import type { Theme } from "../types";
 const containIntrinsicProperties = {
   w: "contain-intrinsic-width",
   h: "contain-intrinsic-height",
-  "a-size": "contain-intrinsic-inline-size",
-  "c-size": "contain-intrinsic-block-size",
+  "inline-size": "contain-intrinsic-inline-size",
+  "block-size": "contain-intrinsic-block-size",
 } as const;
 
 function resolveContainIntrinsicValue(theme: Theme | undefined, value: string): string | number | undefined {
@@ -53,16 +53,16 @@ export const containments: Rule<Theme>[] = [
   makeGlobalValueRule(/^content-vis:(.+)$/, "content-visibility", "content-vis:[]"),
   makeGlobalValueRule(/^min-intrinsic-sizing:(.+)$/, "min-intrinsic-sizing", ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"]),
   makeGlobalValueRule(/^interpolate-size:(.+)$/, "interpolate-size", ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"]),
-  // contain-intrinsic-w / -h / -a-size / -c-size: W3C `auto? [ none | <length> ]`.
+  // contain-intrinsic-w / -h / -inline-size / -block-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [
-    /^contain-intrinsic-(w|h|a-size|c-size):(.+)$/,
+    /^contain-intrinsic-(w|h|inline-size|block-size):(.+)$/,
     ([, k, v]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const value = resolveContainIntrinsicValue(theme, v);
       if (value == null) return;
       return [[containIntrinsicProperties[k as keyof typeof containIntrinsicProperties], value]];
     },
-    { autocomplete: ["contain-intrinsic-(w|h|a-size|c-size):none", "contain-intrinsic-(w|h|a-size|c-size):$container", "contain-intrinsic-(w|h|a-size|c-size):$spacing", "contain-intrinsic-(w|h|a-size|c-size):<num>", "contain-intrinsic-(w|h|a-size|c-size):[auto_300px]"] },
+    { autocomplete: ["contain-intrinsic-(w|h|inline-size|block-size):none", "contain-intrinsic-(w|h|inline-size|block-size):$container", "contain-intrinsic-(w|h|inline-size|block-size):$spacing", "contain-intrinsic-(w|h|inline-size|block-size):<num>", "contain-intrinsic-(w|h|inline-size|block-size):[auto_300px]"] },
   ],
   makeGlobalValueRule(/^container-type:(.+)$/, "container-type", "container-type:[]"),
   [/^container-name:(.+)$/, ([, v]) => ({ "container-name": resolveContainerName(v) }), { autocomplete: ["container-name:none", "container-name:[]"] }],

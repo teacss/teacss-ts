@@ -368,17 +368,17 @@
         "global": true
       },
       "prefixForms": {
-        "a-size": {
+        "inline-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "min-a-size": {
+        "min-inline-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "max-a-size": {
+        "max-inline-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -396,17 +396,17 @@
         "global": true
       },
       "prefixForms": {
-        "c-size": {
+        "block-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "min-c-size": {
+        "min-block-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "max-c-size": {
+        "max-block-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4971,7 +4971,7 @@
         "global": true
       },
       "prefixForms": {
-        "contain-intrinsic-c-size": {
+        "contain-intrinsic-block-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4989,7 +4989,7 @@
         "global": true
       },
       "prefixForms": {
-        "contain-intrinsic-a-size": {
+        "contain-intrinsic-inline-size": {
           "arbitrary": true,
           "variable": true,
           "global": true

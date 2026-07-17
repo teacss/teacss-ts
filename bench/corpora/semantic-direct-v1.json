@@ -6,7 +6,7 @@
     "metadata": "stories/_vocab/metadata.generated.json",
     "tailwindVersion": "4.3.2",
     "selectionVersion": 1,
-    "sourceSha256": "23dab834ec88748fcf295d40add6586ca32a4ad86f33fc0ac837980c20d4abed"
+    "sourceSha256": "6e2c240e36cd48707a67e50a485cd5e335678ee2dc74f6ec8d194b87a8db4112"
   },
   "statistics": {
     "categories": 34,
@@ -14,7 +14,7 @@
     "pages": 333,
     "pairs": 1000
   },
-  "pairsSha256": "dfe1a3d7f4e1100444657695823e4c7c792ee264b68e866625d2a92f63a00e20",
+  "pairsSha256": "efbdf33c13505f038e97f39f897c6e44cb7154732e823ddbdb35d9c797775466",
   "pairs": [
     {
       "category": "spacing",
@@ -54,14 +54,14 @@
     {
       "category": "sizing",
       "page": "inline-size",
-      "tea": "a-size:auto",
+      "tea": "inline-size:auto",
       "tailwind": "[inline-size:auto]",
       "declaration": "inline-size:auto"
     },
     {
       "category": "sizing",
       "page": "block-size",
-      "tea": "c-size:auto",
+      "tea": "block-size:auto",
       "tailwind": "[block-size:auto]",
       "declaration": "block-size:auto"
     },
@@ -656,14 +656,14 @@
     {
       "category": "containments",
       "page": "contain-intrinsic-block-size",
-      "tea": "contain-intrinsic-c-size:none",
+      "tea": "contain-intrinsic-block-size:none",
       "tailwind": "[contain-intrinsic-block-size:none]",
       "declaration": "contain-intrinsic-block-size:none"
     },
     {
       "category": "containments",
       "page": "contain-intrinsic-inline-size",
-      "tea": "contain-intrinsic-a-size:none",
+      "tea": "contain-intrinsic-inline-size:none",
       "tailwind": "[contain-intrinsic-inline-size:none]",
       "declaration": "contain-intrinsic-inline-size:none"
     },
@@ -2385,14 +2385,14 @@
     {
       "category": "sizing",
       "page": "inline-size",
-      "tea": "a-size:full",
+      "tea": "inline-size:full",
       "tailwind": "[inline-size:100%]",
       "declaration": "inline-size:100%"
     },
     {
       "category": "sizing",
       "page": "block-size",
-      "tea": "c-size:full",
+      "tea": "block-size:full",
       "tailwind": "[block-size:100%]",
       "declaration": "block-size:100%"
     },
@@ -2987,14 +2987,14 @@
     {
       "category": "containments",
       "page": "contain-intrinsic-block-size",
-      "tea": "contain-intrinsic-c-size:2c",
+      "tea": "contain-intrinsic-block-size:2c",
       "tailwind": "[contain-intrinsic-block-size:var(--container-2c)]",
       "declaration": "contain-intrinsic-block-size:var(--container-2c)"
     },
     {
       "category": "containments",
       "page": "contain-intrinsic-inline-size",
-      "tea": "contain-intrinsic-a-size:2c",
+      "tea": "contain-intrinsic-inline-size:2c",
       "tailwind": "[contain-intrinsic-inline-size:var(--container-2c)]",
       "declaration": "contain-intrinsic-inline-size:var(--container-2c)"
     },
@@ -4702,14 +4702,14 @@
     {
       "category": "sizing",
       "page": "inline-size",
-      "tea": "a-size:1c",
+      "tea": "inline-size:1c",
       "tailwind": "[inline-size:var(--container-1c)]",
       "declaration": "inline-size:var(--container-1c)"
     },
     {
       "category": "sizing",
       "page": "block-size",
-      "tea": "c-size:1c",
+      "tea": "block-size:1c",
       "tailwind": "[block-size:var(--container-1c)]",
       "declaration": "block-size:var(--container-1c)"
     },
@@ -5276,14 +5276,14 @@
     {
       "category": "containments",
       "page": "contain-intrinsic-block-size",
-      "tea": "contain-intrinsic-c-size:3x",
+      "tea": "contain-intrinsic-block-size:3x",
       "tailwind": "[contain-intrinsic-block-size:var(--spacing-3x)]",
       "declaration": "contain-intrinsic-block-size:var(--spacing-3x)"
     },
     {
       "category": "containments",
       "page": "contain-intrinsic-inline-size",
-      "tea": "contain-intrinsic-a-size:3x",
+      "tea": "contain-intrinsic-inline-size:3x",
       "tailwind": "[contain-intrinsic-inline-size:var(--spacing-3x)]",
       "declaration": "contain-intrinsic-inline-size:var(--spacing-3x)"
     },
@@ -6739,14 +6739,14 @@
     {
       "category": "sizing",
       "page": "inline-size",
-      "tea": "a-size:2c",
+      "tea": "inline-size:2c",
       "tailwind": "[inline-size:var(--container-2c)]",
       "declaration": "inline-size:var(--container-2c)"
     },
     {
       "category": "sizing",
       "page": "block-size",
-      "tea": "c-size:2c",
+      "tea": "block-size:2c",
       "tailwind": "[block-size:var(--container-2c)]",
       "declaration": "block-size:var(--container-2c)"
     },
