@@ -297,39 +297,39 @@
   ],
   "marker-side": [
     {
-      "class": "list-marker-side:match-self",
+      "class": "marker-side:match-self",
       "css": "marker-side:match-self;"
     },
     {
-      "class": "list-marker-side:match-parent",
+      "class": "marker-side:match-parent",
       "css": "marker-side:match-parent;"
     },
     {
-      "class": "list-marker-side:inherit",
+      "class": "marker-side:inherit",
       "css": "marker-side:inherit;"
     },
     {
-      "class": "list-marker-side:initial",
+      "class": "marker-side:initial",
       "css": "marker-side:initial;"
     },
     {
-      "class": "list-marker-side:revert",
+      "class": "marker-side:revert",
       "css": "marker-side:revert;"
     },
     {
-      "class": "list-marker-side:revert-layer",
+      "class": "marker-side:revert-layer",
       "css": "marker-side:revert-layer;"
     },
     {
-      "class": "list-marker-side:unset",
+      "class": "marker-side:unset",
       "css": "marker-side:unset;"
     },
     {
-      "class": "list-marker-side:[match-parent]",
+      "class": "marker-side:[match-parent]",
       "css": "marker-side:match-parent;"
     },
     {
-      "class": "list-marker-side:$markerSide",
+      "class": "marker-side:$markerSide",
       "css": "marker-side:var(--markerSide);"
     }
   ],

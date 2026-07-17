@@ -209,31 +209,31 @@
   ],
   "empty-cells": [
     {
-      "class": "cells-empty:show",
+      "class": "empty-cells:show",
       "css": "empty-cells:show;"
     },
     {
-      "class": "cells-empty:hide",
+      "class": "empty-cells:hide",
       "css": "empty-cells:hide;"
     },
     {
-      "class": "cells-empty:inherit",
+      "class": "empty-cells:inherit",
       "css": "empty-cells:inherit;"
     },
     {
-      "class": "cells-empty:initial",
+      "class": "empty-cells:initial",
       "css": "empty-cells:initial;"
     },
     {
-      "class": "cells-empty:revert",
+      "class": "empty-cells:revert",
       "css": "empty-cells:revert;"
     },
     {
-      "class": "cells-empty:revert-layer",
+      "class": "empty-cells:revert-layer",
       "css": "empty-cells:revert-layer;"
     },
     {
-      "class": "cells-empty:unset",
+      "class": "empty-cells:unset",
       "css": "empty-cells:unset;"
     }
   ]

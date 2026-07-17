@@ -101,9 +101,9 @@ const captionSideRows = [
 ];
 
 const emptyCellsRows = [
-  { className: "cells-empty:show", guidance: "Use when empty cells should still preserve the visible grid.", css: "empty-cells:show;" },
-  { className: "cells-empty:hide", guidance: "Use when blank cells should disappear from the table's visual grid.", css: "empty-cells:hide;" },
-  ...cssWideGuidanceRows("cells-empty", "empty-cells"),
+  { className: "empty-cells:show", guidance: "Use when empty cells should still preserve the visible grid.", css: "empty-cells:show;" },
+  { className: "empty-cells:hide", guidance: "Use when blank cells should disappear from the table's visual grid.", css: "empty-cells:hide;" },
+  ...cssWideGuidanceRows("empty-cells", "empty-cells"),
 ];
 
 const borderSpacingSourceHint = [
@@ -398,15 +398,15 @@ export function EmptyCellsDemo() {
             title: "CSS keywords",
             note: "The second row has an intentionally empty cell so the property has something to affect.",
             samples: [
-              <TableSample key="show" label="cells-empty:show">
-                <table className="border-collapse:separate border-spacing:2x cells-empty:show">
+              <TableSample key="show" label="empty-cells:show">
+                <table className="border-collapse:separate border-spacing:2x empty-cells:show">
                   <tbody>
                     <GappyRows />
                   </tbody>
                 </table>
               </TableSample>,
-              <TableSample key="hide" label="cells-empty:hide">
-                <table className="border-collapse:separate border-spacing:2x cells-empty:hide">
+              <TableSample key="hide" label="empty-cells:hide">
+                <table className="border-collapse:separate border-spacing:2x empty-cells:hide">
                   <tbody>
                     <GappyRows />
                   </tbody>

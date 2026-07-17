@@ -400,7 +400,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-collapse", prefixes: ["border-collapse"], values: c.borderCollapseValues },
     { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues, kind: "composer" },
     { property: "caption-side", prefixes: ["caption-side"], values: c.captionSideValues },
-    { property: "empty-cells", prefixes: ["cells-empty"], values: c.emptyCellsValues },
+    { property: "empty-cells", prefixes: ["empty-cells"], values: c.emptyCellsValues },
   ],
 
   publishing: [
@@ -605,7 +605,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "list-style-type", prefixes: ["list-style-type"], values: [...c.listStyleTypeValues, "[katakana]", "$listStyleType", ...c.globalKeywords] },
     { property: "list-style-position", prefixes: ["list-style-position"], values: [...c.listStylePositionValues, "[inside]", "$listStylePosition", ...c.globalKeywords] },
     { property: "list-style-image", prefixes: ["list-style-image"], values: ["none", "[url(checkmark.png)]", "$markerImage", ...c.globalKeywords] },
-    { property: "marker-side", prefixes: ["list-marker-side"], values: [...c.markerSideValues, "[match-parent]", "$markerSide"] },
+    { property: "marker-side", prefixes: ["marker-side"], values: [...c.markerSideValues, "[match-parent]", "$markerSide"] },
     { property: "counter-increment", prefixes: ["counter-increment"], values: ["none", "section", "[section_2]", "$counterIncrement", ...c.globalKeywords] },
     { property: "counter-reset", prefixes: ["counter-reset"], values: ["none", "section", "[section_4]", "$counterReset", ...c.globalKeywords] },
     { property: "counter-set", prefixes: ["counter-set"], values: ["none", "section", "[section_9]", "$counterSet", ...c.globalKeywords] },

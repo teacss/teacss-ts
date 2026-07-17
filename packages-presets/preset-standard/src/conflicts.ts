@@ -292,7 +292,7 @@ const overlaps: Overlaps = {
   "scroll-target-group": ["scroll-target-group"],
   "scroll-start-target": ["scroll-start-target"],
   "scroll-initial-target": ["scroll-initial-target"],
-  "list-marker-side": ["marker-side"],
+  "marker-side": ["marker-side"],
   "string-set": ["string-set"],
   "bookmark-level": ["bookmark-level"],
   "bookmark-label": ["bookmark-label"],

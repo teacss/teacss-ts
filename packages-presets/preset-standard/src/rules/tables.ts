@@ -53,12 +53,11 @@ export const tables: Rule<Theme>[] = [
   ...makeStaticRules("table-layout", constants.tableLayoutValues),
   // Full name only — no `caption:` abbrev (reads as a `caption` shorthand, not a CSS property).
   ...makeStaticRules("caption-side", constants.captionSideValues),
-  // The current TeaCSS prefix for the CSS `empty-cells` property is `cells-empty:`.
-  ...makeStaticRules("cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),
+  ...makeStaticRules("empty-cells", constants.emptyCellsValues),
   makeGlobalValueRule(/^border-collapse:(.+)$/, "border-collapse", "border-collapse:[]"),
   makeGlobalValueRule(/^table-layout:(.+)$/, "table-layout", "table-layout:[]"),
   makeGlobalValueRule(/^caption-side:(.+)$/, "caption-side", "caption-side:[]"),
-  makeGlobalValueRule(/^cells-empty:(.+)$/, "empty-cells", "cells-empty:[]"),
+  makeGlobalValueRule(/^empty-cells:(.+)$/, "empty-cells", "empty-cells:[]"),
 
   // border-spacing / bsp (spacing scale, x/y axes)
   [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],

@@ -44,12 +44,13 @@ describe("list-style-image", () => {
 });
 
 describe("marker-side", () => {
-  assertRule("list-marker-side:match-self", ".list-marker-side\\:match-self{marker-side:match-self;}");
-  assertRule("list-marker-side:match-parent", ".list-marker-side\\:match-parent{marker-side:match-parent;}");
-  assertRule("list-marker-side:$side", ".list-marker-side\\:\\$side{marker-side:var(--side);}");
-  assertRule("list-marker-side:[match-parent]", ".list-marker-side\\:\\[match-parent\\]{marker-side:match-parent;}");
-  assertRule("list-marker-side:inherit", ".list-marker-side\\:inherit{marker-side:inherit;}");
+  assertRule("marker-side:match-self", ".marker-side\\:match-self{marker-side:match-self;}");
+  assertRule("marker-side:match-parent", ".marker-side\\:match-parent{marker-side:match-parent;}");
+  assertRule("marker-side:$side", ".marker-side\\:\\$side{marker-side:var(--side);}");
+  assertRule("marker-side:[match-parent]", ".marker-side\\:\\[match-parent\\]{marker-side:match-parent;}");
+  assertRule("marker-side:inherit", ".marker-side\\:inherit{marker-side:inherit;}");
   assertRule("marker-side:left", "");
+  assertRule("list-marker-side:match-self", "");
 });
 
 describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
@@ -155,7 +156,8 @@ describe("merge behavior", () => {
   assertMerge(["list-style-position:inside", "list-style-position:outside"], "list-style-position:outside");
   assertMerge(["list-style-type:disc", "list-style-type:decimal"], "list-style-type:decimal");
   assertMerge(["list-style-image:none", "list-style-image:[url(x.png)]"], "list-style-image:[url(x.png)]");
-  assertMerge(["list-marker-side:match-self", "list-marker-side:match-parent"], "list-marker-side:match-parent");
+  assertMerge(["marker-side:match-self", "marker-side:match-parent"], "marker-side:match-parent");
+  assertMerge(["marker-side:match-self", "marker-start:none", "marker-mid:none", "marker-end:none"], "marker-side:match-self marker-start:none marker-mid:none marker-end:none");
   assertMerge(["content:normal", "content:empty"], "content:empty");
   assertMerge(["counter-reset:section", "counter-reset:[section_1]"], "counter-reset:[section_1]");
   assertMerge(["counter-increment:[c_1]", "counter-increment:[c_2]"], "counter-increment:[c_2]");

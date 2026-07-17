@@ -39,8 +39,8 @@ export const contents: Rule<Theme>[] = [
   ...makeStaticRules("list-style-position", constants.listStylePositionValues),
   // list-style-type — W3C `<counter-style> | <string> | none`.
   ...makeStaticRules("list-style-type", constants.listStyleTypeValues),
-  // marker-side — W3C `match-self | match-parent`; `list-marker-side:` avoids the existing `marker-*` token family.
-  ...makeStaticRules("list-marker-side", constants.markerSideValues, { property: "marker-side" }),
+  // marker-side — W3C `match-self | match-parent`.
+  ...makeStaticRules("marker-side", constants.markerSideValues),
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
   // quotes: W3C `none | auto | [<string> <string>]+`. `none`/`auto` enums direct. Custom quote-pair strings need
@@ -54,7 +54,7 @@ export const contents: Rule<Theme>[] = [
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
-  makeGlobalValueRule(/^list-marker-side:(.+)$/, "marker-side", ["list-marker-side:match-self", "list-marker-side:match-parent", "list-marker-side:[]"]),
+  makeGlobalValueRule(/^marker-side:(.+)$/, "marker-side", ["marker-side:match-self", "marker-side:match-parent", "marker-side:[]"]),
 
   // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
   // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.

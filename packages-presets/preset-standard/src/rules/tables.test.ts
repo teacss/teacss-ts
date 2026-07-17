@@ -51,15 +51,15 @@ describe("caption-side (full name only — no `caption:` abbrev)", () => {
   assertRule("caption:bottom", "");
 });
 
-describe("empty-cells (cells-empty:)", () => {
-  assertRule("cells-empty:show", ".cells-empty\\:show{empty-cells:show;}");
-  assertRule("cells-empty:hide", ".cells-empty\\:hide{empty-cells:hide;}");
+describe("empty-cells", () => {
+  assertRule("empty-cells:show", ".empty-cells\\:show{empty-cells:show;}");
+  assertRule("empty-cells:hide", ".empty-cells\\:hide{empty-cells:hide;}");
 
-  assertRule("cells-empty:[show]", ".cells-empty\\:\\[show\\]{empty-cells:show;}");
-  assertRule("cells-empty:$x", ".cells-empty\\:\\$x{empty-cells:var(--x);}");
-  assertRule("cells-empty:foo", "");
+  assertRule("empty-cells:[show]", ".empty-cells\\:\\[show\\]{empty-cells:show;}");
+  assertRule("empty-cells:$x", ".empty-cells\\:\\$x{empty-cells:var(--x);}");
+  assertRule("empty-cells:foo", "");
 
-  assertRule("empty-cells:show", "");
+  assertRule("cells-empty:show", "");
 });
 
 describe("border-spacing (bsp, x/y axes)", () => {
@@ -97,6 +97,6 @@ describe("border-spacing (bsp, x/y axes)", () => {
 describe("W3C: global keywords", () => {
   assertRule("table-layout:inherit", ".table-layout\\:inherit{table-layout:inherit;}");
   assertRule("caption-side:initial", ".caption-side\\:initial{caption-side:initial;}");
-  assertRule("cells-empty:revert", ".cells-empty\\:revert{empty-cells:revert;}");
+  assertRule("empty-cells:revert", ".empty-cells\\:revert{empty-cells:revert;}");
   assertRule("border-spacing:inherit", ".border-spacing\\:inherit{border-spacing:inherit;}");
 });

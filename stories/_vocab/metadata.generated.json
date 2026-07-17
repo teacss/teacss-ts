@@ -5127,7 +5127,7 @@
         "global": true
       },
       "prefixForms": {
-        "cells-empty": {
+        "empty-cells": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -8387,7 +8387,7 @@
         "global": true
       },
       "prefixForms": {
-        "list-marker-side": {
+        "marker-side": {
           "arbitrary": true,
           "variable": true,
           "global": true

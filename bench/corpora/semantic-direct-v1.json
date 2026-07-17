@@ -6,7 +6,7 @@
     "metadata": "stories/_vocab/metadata.generated.json",
     "tailwindVersion": "4.3.2",
     "selectionVersion": 1,
-    "sourceSha256": "dc719bd11e200036006fb209abe4668a0193ce65c0b69337ff19d9f249bd84b6"
+    "sourceSha256": "3425657d33df43253ebe66f027e5ec736bde3fd8ad69932c3efabddb507a42d4"
   },
   "statistics": {
     "categories": 34,
@@ -14,7 +14,7 @@
     "pages": 333,
     "pairs": 1000
   },
-  "pairsSha256": "efbdf33c13505f038e97f39f897c6e44cb7154732e823ddbdb35d9c797775466",
+  "pairsSha256": "4a39fda1c74c2cbb0bb1b5580c310b4cfc153a992669d634f47219edba4bf2fe",
   "pairs": [
     {
       "category": "spacing",
@@ -705,7 +705,7 @@
     {
       "category": "tables",
       "page": "empty-cells",
-      "tea": "cells-empty:show",
+      "tea": "empty-cells:show",
       "tailwind": "[empty-cells:show]",
       "declaration": "empty-cells:show"
     },
@@ -1664,7 +1664,7 @@
     {
       "category": "contents",
       "page": "marker-side",
-      "tea": "list-marker-side:match-self",
+      "tea": "marker-side:match-self",
       "tailwind": "[marker-side:match-self]",
       "declaration": "marker-side:match-self"
     },
@@ -3036,7 +3036,7 @@
     {
       "category": "tables",
       "page": "empty-cells",
-      "tea": "cells-empty:hide",
+      "tea": "empty-cells:hide",
       "tailwind": "[empty-cells:hide]",
       "declaration": "empty-cells:hide"
     },
@@ -3995,7 +3995,7 @@
     {
       "category": "contents",
       "page": "marker-side",
-      "tea": "list-marker-side:match-parent",
+      "tea": "marker-side:match-parent",
       "tailwind": "[marker-side:match-parent]",
       "declaration": "marker-side:match-parent"
     },

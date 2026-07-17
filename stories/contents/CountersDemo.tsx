@@ -266,12 +266,12 @@ export function MarkerSideDemo() {
     >
       <DemoSection label={tokenReferenceTitles.cssKeywords} note="The two marker-side keywords are applied to mixed-direction list items.">
         <div className={demoSampleGridClassName}>
-          <BidiMarkerSideSample className="list-marker-side:match-self" />
-          <BidiMarkerSideSample className="list-marker-side:match-parent" />
+          <BidiMarkerSideSample className="marker-side:match-self" />
+          <BidiMarkerSideSample className="marker-side:match-parent" />
         </div>
       </DemoSection>
       <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracket syntax preserves an explicit marker-side value; variables and global keywords remain in Token reference.">
-        <BidiMarkerSideSample className="list-marker-side:[match-parent]" />
+        <BidiMarkerSideSample className="marker-side:[match-parent]" />
         <BrowserGatedCssNote property="marker-side" value="match-self" effect="a visible marker-side comparison" />
       </DemoSection>
     </CounterCanvas>
