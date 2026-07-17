@@ -162,7 +162,7 @@ describe("getPlainClassMatchedPositionsForPug", () => {
   });
 
   it("matches variant classes only on an exact token", () => {
-    expect(getPlainClassMatchedPositionsForPug("hover:scale-100", new Set(["hover:scale-100"]), 5)).toEqual([[5, 20, "hover:scale-100"]]);
-    expect(getPlainClassMatchedPositionsForPug("div.hover:scale-100", new Set(["hover:scale-100"]), 0)).toEqual([]);
+    expect(getPlainClassMatchedPositionsForPug("scale:100@hover", new Set(["scale:100@hover"]), 5)).toEqual([[5, 20, "scale:100@hover"]]);
+    expect(getPlainClassMatchedPositionsForPug("div.scale:100@hover", new Set(["scale:100@hover"]), 0)).toEqual([]);
   });
 });

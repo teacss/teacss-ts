@@ -33,6 +33,9 @@ Generation rules:
 - Put negative values on the value side: `m:-4`, not `-m:4`.
 - Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback: `m:$gap|1rem`. Do not use `$name,fallback`.
 - Use `!` after the value for important output: `bg-color:red-500!`.
+- Put conditions after the utility: `p:4@hover` and
+  `content:empty@::before`; property-side forms such as `hover:p:4` and
+  `before:content:empty` are unsupported.
 - Use `@!disabled` for condition negation.
 - Treat multiple `@cond` segments as AND conditions.
 - Treat `{…}` grouping as local expansion only; it does not emit CSS itself.

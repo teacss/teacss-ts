@@ -3,7 +3,6 @@ import type { ConditionResolverOptions } from "../conditions";
 import type { PresetStandardOptions, Theme } from "../types";
 import { variantAtCondition } from "./at-condition";
 import { importantVariant } from "./important";
-import { variantPartClasses, variantPseudoClassesAndElements, variantPseudoClassFunctions, variantTaggedPseudoClasses } from "./pseudo";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
   // `@dark` / `@light` are always class-triggered; pass through any custom mode selectors.
@@ -19,9 +18,5 @@ export function variants(options: PresetStandardOptions): Variant<Theme>[] {
     importantVariant,
     // The `@` condition axis runs first to strip + resolve @cond into selector parts.
     variantAtCondition(conditionOptions),
-    ...variantPseudoClassesAndElements(),
-    variantPseudoClassFunctions(),
-    ...variantTaggedPseudoClasses(),
-    variantPartClasses,
   ].flat();
 }

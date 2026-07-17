@@ -27,13 +27,13 @@ export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPl
     // end with space : div.p1 content
     // end with ( :  div.p1(text="red")
 
-    // complex case: match for hover:scale-100
-    // such as [div.hover:scale-100] will not be parsed correctly by pug
-    // should use [div(class='hover:scale-100')]
+    // complex case: match for scale:100@hover
+    // such as [div.scale:100@hover] will not be parsed correctly by pug
+    // should use [div(class='scale:100@hover')]
 
     // combine both cases will be 2 syntax
-    // div.p1(class='hover:scale-100')
-    // div(class='hover:scale-100 p1') -> p1 should be parsing as well
+    // div.p1(class='scale:100@hover')
+    // div(class='scale:100@hover p1') -> p1 should be parsing as well
     if (plainClassName.includes(":")) {
       if (plainClassName === codeSplit) result.push([start, start + plainClassName.length, plainClassName]);
     } else {
@@ -43,7 +43,7 @@ export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPl
         // keep [.] not include -> .p1 will only show underline on [p1]
         result.push([start + match.index + 1, start + match.index + plainClassName.length + 1, plainClassName]);
       } else {
-        // div(class='hover:scale-100 p1') -> parsing p1
+        // div(class='scale:100@hover p1') -> parsing p1
         // this will only be triggered if normal case fails
         if (plainClassName === codeSplit) result.push([start, start + plainClassName.length, plainClassName]);
       }

@@ -165,10 +165,11 @@ describe("transformerCompileClass — variant groups", () => {
     expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("p:4@hover m:2@hover");
   });
 
-  it("expands variant groups inside the compiled body", async () => {
+  it("does not compile legacy property-side pseudo groups", async () => {
     const { out, shortcuts } = await run('<div class=":css: hover:(p:4 m:2)">');
-    const body = shortcuts.find((s) => s[0] === compiledName(out))?.[1];
-    expect(body).toBe("hover:p:4 hover:m:2");
+
+    expect(out).toEqual('<div class="hover:p:4 hover:m:2">');
+    expect(shortcuts.some(([name]) => name.startsWith("css-"))).toEqual(false);
   });
 });
 

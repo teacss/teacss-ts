@@ -288,19 +288,19 @@ export function ContentDemo() {
     >
       <DemoSection label={tokenReferenceTitles.cssKeywords} note="All CSS content keywords are applied on generated pseudo-elements; paired quote samples make nesting behavior visible where possible.">
         <div className={demoSampleGridClassName}>
-          <ContentValueSample className="before:content:normal">normal leaves ::before at its default generated-content behavior</ContentValueSample>
-          <ContentValueSample className="before:content:none">none suppresses the ::before generated box</ContentValueSample>
-          <ContentValueSample className="before:content:open-quote">open-quote draws the current opening glyph</ContentValueSample>
-          <ContentValueSample className="before:content:open-quote after:content:close-quote">close-quote draws the paired closing glyph</ContentValueSample>
-          <ContentValueSample className="before:content:no-open-quote after:content:close-quote">no-open-quote advances nesting without drawing the opening glyph</ContentValueSample>
-          <ContentValueSample className="before:content:open-quote after:content:no-close-quote">no-close-quote closes nesting without drawing the closing glyph</ContentValueSample>
+          <ContentValueSample className="content:normal@::before">normal leaves ::before at its default generated-content behavior</ContentValueSample>
+          <ContentValueSample className="content:none@::before">none suppresses the ::before generated box</ContentValueSample>
+          <ContentValueSample className="content:open-quote@::before">open-quote draws the current opening glyph</ContentValueSample>
+          <ContentValueSample className="content:open-quote@::before content:close-quote@::after">close-quote draws the paired closing glyph</ContentValueSample>
+          <ContentValueSample className="content:no-open-quote@::before content:close-quote@::after">no-open-quote advances nesting without drawing the opening glyph</ContentValueSample>
+          <ContentValueSample className="content:open-quote@::before content:no-close-quote@::after">no-close-quote closes nesting without drawing the closing glyph</ContentValueSample>
         </div>
       </DemoSection>
       <DemoSection label={tokenReferenceTitles.supportedForms} note="TeaCSS supports the empty alias and bracketed strings or functions for generated pseudo-element content.">
         <div className={demoSampleGridClassName}>
-          <ContentValueSample className="before:content:empty">empty creates an empty ::before box</ContentValueSample>
-          <ContentValueSample className="before:content:['+_']">generated prefix</ContentValueSample>
-          <ContentValueSample className="before:content:[attr(data-label)]" dataLabel="attribute prefix · ">
+          <ContentValueSample className="content:empty@::before">empty creates an empty ::before box</ContentValueSample>
+          <ContentValueSample className="content:['+_']@::before">generated prefix</ContentValueSample>
+          <ContentValueSample className="content:[attr(data-label)]@::before" dataLabel="attribute prefix · ">
             generated from data-label
           </ContentValueSample>
         </div>
@@ -320,15 +320,15 @@ export function CounterIncrementDemo() {
       <DemoSection label={tokenReferenceTitles.cssKeywords} note="none is shown after a normal increment so the unchanged counter value is visible.">
         <LabeledSample label="counter-increment:none">
           <ul className={`counter-reset:section ${counterListClassName}`}>
-            <li className="counter-increment:section before:content:[counter(section)_'.'_]">baseline increment</li>
-            <li className="counter-increment:none before:content:[counter(section)_'.'_]">keeps the current value</li>
+            <li className="counter-increment:section content:[counter(section)_'.'_]@::before">baseline increment</li>
+            <li className="counter-increment:none content:[counter(section)_'.'_]@::before">keeps the current value</li>
           </ul>
         </LabeledSample>
       </DemoSection>
       <DemoSection label={tokenReferenceTitles.supportedForms} note="A bare counter name uses the default increment of 1; bracket syntax carries an explicit increment amount.">
         <ul className={`counter-reset:section ${counterListClassName}`}>
-          <li className="counter-increment:section before:content:[counter(section)_'.'_]">increments section by one</li>
-          <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
+          <li className="counter-increment:section content:[counter(section)_'.'_]@::before">increments section by one</li>
+          <li className="counter-increment:[section_2] content:[counter(section)_'.'_]@::before">increments section by two</li>
         </ul>
       </DemoSection>
     </CounterCanvas>
@@ -342,7 +342,7 @@ export function CounterResetDemo() {
         <LabeledSample label="counter-reset:none">
           <div className="counter-reset:[section_4]">
             <ul className={`counter-reset:none ${counterListClassName}`}>
-              <li className="counter-increment:section before:content:[counter(section)_'.'_]">continues the parent scope at five</li>
+              <li className="counter-increment:section content:[counter(section)_'.'_]@::before">continues the parent scope at five</li>
             </ul>
           </div>
         </LabeledSample>
@@ -351,14 +351,14 @@ export function CounterResetDemo() {
         <div className={demoSampleGridClassName}>
           <LabeledSample label="counter-reset:section">
             <ul className={`counter-reset:section ${counterListClassName}`}>
-              <li className="counter-increment:section before:content:[counter(section)_'.'_]">starts at one</li>
-              <li className="counter-increment:section before:content:[counter(section)_'.'_]">then two</li>
+              <li className="counter-increment:section content:[counter(section)_'.'_]@::before">starts at one</li>
+              <li className="counter-increment:section content:[counter(section)_'.'_]@::before">then two</li>
             </ul>
           </LabeledSample>
           <LabeledSample label="counter-reset:[section_4]">
             <ul className={`counter-reset:[section_4] ${counterListClassName}`}>
-              <li className="counter-increment:section before:content:[counter(section)_'.'_]">starts at five</li>
-              <li className="counter-increment:section before:content:[counter(section)_'.'_]">then six</li>
+              <li className="counter-increment:section content:[counter(section)_'.'_]@::before">starts at five</li>
+              <li className="counter-increment:section content:[counter(section)_'.'_]@::before">then six</li>
             </ul>
           </LabeledSample>
         </div>
@@ -373,8 +373,8 @@ export function CounterSetDemo() {
       <DemoSection label={tokenReferenceTitles.cssKeywords} note="none is applied midway through an existing sequence so it visibly preserves the current counter before the next increment.">
         <LabeledSample label="counter-set:none">
           <ul className={`counter-reset:[section_4] ${counterListClassName}`} data-counter-set-scope="none">
-            <li className="counter-increment:section before:content:[counter(section)_'.'_]">existing counter reaches five</li>
-            <li className="counter-set:none counter-increment:section before:content:[counter(section)_'.'_]">none preserves five, then increment displays six</li>
+            <li className="counter-increment:section content:[counter(section)_'.'_]@::before">existing counter reaches five</li>
+            <li className="counter-set:none counter-increment:section content:[counter(section)_'.'_]@::before">none preserves five, then increment displays six</li>
           </ul>
         </LabeledSample>
       </DemoSection>
@@ -383,14 +383,14 @@ export function CounterSetDemo() {
           <LabeledSample label="counter-set:section">
             <div className="counter-reset:[section_4]" data-counter-set-scope="section">
               <ul className={counterListClassName}>
-                <li className="counter-set:section counter-increment:section before:content:[counter(section)_'.'_]">sets zero, then increment displays one</li>
+                <li className="counter-set:section counter-increment:section content:[counter(section)_'.'_]@::before">sets zero, then increment displays one</li>
               </ul>
             </div>
           </LabeledSample>
           <LabeledSample label="counter-set:[section_9]">
             <div className="counter-reset:[section_4]" data-counter-set-scope="section-9">
               <ul className={counterListClassName}>
-                <li className="counter-set:[section_9] counter-increment:section before:content:[counter(section)_'.'_]">sets nine, then increment displays ten</li>
+                <li className="counter-set:[section_9] counter-increment:section content:[counter(section)_'.'_]@::before">sets nine, then increment displays ten</li>
               </ul>
             </div>
           </LabeledSample>

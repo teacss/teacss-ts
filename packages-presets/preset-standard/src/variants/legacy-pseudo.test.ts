@@ -1,0 +1,29 @@
+import { describe } from "bun:test";
+import { assertRule } from "../../tests/testers";
+
+describe("legacy property-side pseudo syntax", () => {
+  assertRule("hover:cursor:pointer", "");
+  assertRule("hover-cursor:pointer", "");
+  assertRule("before:content:normal", "");
+  assertRule("selection:text-color:red-500", "");
+  assertRule("nth-[2n+1]:cursor:pointer", "");
+  assertRule("not-hover:cursor:pointer", "");
+  assertRule("is-hover:cursor:pointer", "");
+  assertRule("where-hover:cursor:pointer", "");
+  assertRule("has-hover:cursor:pointer", "");
+  assertRule("group-hover:cursor:pointer", "");
+  assertRule("peer-checked:cursor:pointer", "");
+  assertRule("parent-focus:cursor:pointer", "");
+  assertRule("previous-disabled:cursor:pointer", "");
+  assertRule("part-[header]:cursor:pointer", "");
+});
+
+describe("trailing condition syntax", () => {
+  assertRule("cursor:pointer@hover", ".cursor\\:pointer\\@hover:hover{cursor:pointer;}");
+  assertRule("content:normal@::before", ".content\\:normal\\@\\:\\:before::before{content:normal;}");
+  assertRule("cursor:pointer@nth-[2n+1]", ".cursor\\:pointer\\@nth-\\[2n\\+1\\]:nth-child(2n+1){cursor:pointer;}");
+  assertRule("cursor:pointer@!hover", ".cursor\\:pointer\\@\\!hover:not(:hover){cursor:pointer;}");
+  assertRule("cursor:pointer@group-hover", ".group:hover .cursor\\:pointer\\@group-hover{cursor:pointer;}");
+  assertRule("cursor:pointer@peer-checked", ".peer:checked ~ .cursor\\:pointer\\@peer-checked{cursor:pointer;}");
+  assertRule("cursor:pointer@::part(header)", ".cursor\\:pointer\\@\\:\\:part\\(header\\)::part(header){cursor:pointer;}");
+});

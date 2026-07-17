@@ -12,7 +12,7 @@ TeaCSS keeps three principles in view:
 
 * **Predictability over brevity.** A model should be able to infer the emitted CSS from the source token.
 * **Clarity over cleverness.** Classes should be readable first, compact only when that does not hide intent.
-* **One model over exceptions.** State, responsive behavior, relations, and arbitrary selectors all use the same `@` condition axis.
+* **One model over exceptions.** State, responsive behavior, relations, and arbitrary selectors all use the same trailing `@` condition axis. Write `p:4@hover`, never `hover:p:4`.
 
 ## Usage
 

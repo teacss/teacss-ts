@@ -53,8 +53,7 @@ export const tables: Rule<Theme>[] = [
   ...makeStaticRules("table-layout", constants.tableLayoutValues),
   // Full name only — no `caption:` abbrev (reads as a `caption` shorthand, not a CSS property).
   ...makeStaticRules("caption-side", constants.captionSideValues),
-  // `cells-empty:` (not `empty-cells:`) — the `empty` token is consumed by the `:empty` pseudo variant,
-  // so the full CSS name can't be a prefix; `cells-empty:` is the canonical prefix for `empty-cells`.
+  // The current TeaCSS prefix for the CSS `empty-cells` property is `cells-empty:`.
   ...makeStaticRules("cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),
   makeGlobalValueRule(/^border-collapse:(.+)$/, "border-collapse", "border-collapse:[]"),
   makeGlobalValueRule(/^table-layout:(.+)$/, "table-layout", "table-layout:[]"),

@@ -35,6 +35,9 @@ conditions, values, grouping, theme variables, or directives.
 
 The `@` axis represents every condition relative to the styled element.
 Multiple conditions are AND conditions.
+Conditions are suffix-only: write `p:4@hover` or `content:empty@::before`.
+Property-side forms such as `hover:p:4` and `before:content:empty` are not
+supported.
 
 | Pattern | Meaning |
 | --- | --- |

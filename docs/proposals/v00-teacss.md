@@ -47,9 +47,10 @@ Current syntax rules:
   values stay on the value side: `m:-4`.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback, and
   `$name:value` defines a CSS variable.
-- A trailing `!` before conditions requests important output. Every condition
-  begins with `@`; multiple conditions are ordered AND conditions, and
-  `@!disabled` is negation.
+- A trailing `!` before conditions requests important output. Conditions are
+  suffix-only and every condition begins with `@`: write `p:4@hover` or
+  `content:empty@::before`, never `hover:p:4` or `before:content:empty`.
+  Multiple conditions are ordered AND conditions, and `@!disabled` is negation.
 - `()` and `[]` are literal regions. At parenthesis depth 0 inside `[]`, `_`
   means a space and `\_` means a literal underscore.
 - `{decl;decl}@cond` expands locally before generation; the group itself emits

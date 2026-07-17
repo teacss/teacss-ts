@@ -72,12 +72,14 @@ describe("semantic contents examples", () => {
   it("applies content values to generated pseudo-elements", () => {
     const html = renderDemo(ContentDemo);
 
-    expect(html.includes("before:content:normal")).toEqual(true);
-    expect(html.includes("before:content:none")).toEqual(true);
-    expect(html.includes("before:content:open-quote")).toEqual(true);
-    expect(html.includes("after:content:close-quote")).toEqual(true);
-    expect(html.includes("before:content:no-open-quote")).toEqual(true);
-    expect(html.includes("after:content:no-close-quote")).toEqual(true);
+    expect(html.includes("content:normal@::before")).toEqual(true);
+    expect(html.includes("content:none@::before")).toEqual(true);
+    expect(html.includes("content:open-quote@::before")).toEqual(true);
+    expect(html.includes("content:close-quote@::after")).toEqual(true);
+    expect(html.includes("content:no-open-quote@::before")).toEqual(true);
+    expect(html.includes("content:no-close-quote@::after")).toEqual(true);
+    expect(html.includes("before:content:")).toEqual(false);
+    expect(html.includes("after:content:")).toEqual(false);
     expect(html.includes('class="content:normal ')).toEqual(false);
   });
 

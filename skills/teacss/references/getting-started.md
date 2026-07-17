@@ -109,6 +109,8 @@ p:4@md                      responsive condition
 ## Common First Mistakes
 
 - Do not write Tailwind dash utilities like `p-4`.
+- Do not put pseudo conditions before the utility; write `p:4@hover` or
+  `content:empty@::before`, not `hover:p:4` or `before:content:empty`.
 - Do not write `-m-t:2`; write `m-t:-2`.
 - Do not write compact edge tokens like `pt:2` or `mt:2`; write `p-t:2`
   or `m-t:2`.
