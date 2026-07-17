@@ -17,7 +17,28 @@ batch passed selector and declaration parity, fixed-corpus, Vite output-hash,
 same-poll HMR DOM/CSS, and browser DOM/CSSOM/geometry gates before it was
 accepted.
 
-All three aggregate reports were independently audited as citable. They record
+**Historical preset-loading label:** this snapshot predates the split
+benchmark protocol. Its TeaCSS Vite, HMR, and production browser fixtures all
+loaded the relative `benchmark-preset.mjs` (`local-preset`). These rows must not
+be presented as `bare-package-preset` results or combined with either variant.
+The historical TeaCSS fixture also imported its configuration entry into the
+runtime bundle; the current fixture follows the documented virtual-stylesheet
+usage and does not. Consequently, the historical TeaCSS CSS size and hash rows
+are not directly comparable with the current fixture or attributable solely to
+preset loading. Re-run the current suite to obtain the primary bare-package
+reports and the separate local-preset diagnostics.
+
+This capture also predates the explicit preset-transform disk-cache protocol.
+It records neither an isolated empty cache nor a dedicated prime, so its local
+preset rows have an unknown cache state. Do not relabel them `empty-cold`,
+`warm-prime`, or `disabled`, and do not use them to quantify the current cache.
+Current cache diagnostics keep those three states in separate raw reports and
+never average or ratio them together.
+
+All three aggregate reports were independently audited as citable under the
+then-current contract. They predate the current exact runtime, raw-comparison,
+and preset-transform telemetry gates and therefore must not be described as
+passing the current citable schema. They record
 one repository fingerprint (`7c8fe001...38f05`), one composite dependency hash
 (`016678dd...f03e`), and one 84-file TeaCSS build hash
 (`43cb04a5...5ae5`). The commit, worktree, both lockfiles, 1,086 installed
@@ -32,7 +53,7 @@ Every batch-spread value is
 `(maximum batch median - minimum batch median) / median of the three batch medians`;
 it is not a per-sample standard deviation.
 
-### Production Vite build
+### Production Vite build — historical `local-preset`
 
 Wall time covers fresh-process framework loading, scanning, generation,
 transforms, minification, bundling, and output writes. CPU is the summed child
@@ -55,7 +76,7 @@ byte-identical across all measured samples and batches.
 | `semantic-direct` | defaults | 60,036 / 86,268 | 1.44× | 11,608 / 19,453 | 1.68× |
 | `semantic-direct` | normalized | 55,732 / 49,147 | 0.88× | 10,326 / 9,987 | 0.97× |
 
-### Vite HMR
+### Vite HMR — historical `local-preset`
 
 These are edit-to-browser-acknowledgement totals. Each sample starts a fresh
 development server, loads the full fixture in Chrome, applies one edit, and
@@ -81,7 +102,7 @@ by 44.76% and 92.36%, respectively. The direction was consistent in these
 three batches, but the exact HMR ratios should not be treated as stable point
 estimates.
 
-### Browser class application
+### Browser class application — historical `local-preset` fixture build
 
 Only normalized mode passed cross-framework baseline and terminal geometry
 equivalence. These metrics isolate restoring all 50,000 class occurrences on

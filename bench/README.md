@@ -10,7 +10,10 @@ single number is presented as universal framework performance.
 ## Run from the repository root
 
 Build the local packages and validate every frozen corpus and generated CSS
-contract before collecting timings:
+contract before collecting timings. This also proves that the byte-identical
+bare-package and local TeaCSS presets emit identical validated Vite output and
+runs one real fresh-process sample through each preset-transform disk-cache
+state (`disabled`, `empty-cold`, and `warm-prime`):
 
 ```sh
 bun run bench:validate
@@ -23,6 +26,7 @@ bun run bench          # direct engine generation
 bun run bench:vite     # fresh production Vite builds, both pipeline modes
 bun run bench:hmr      # Vite development updates in Chrome
 bun run bench:browser  # production-page and isolated class-application metrics
+bun run bench:preset-cache # local-preset transform cache states; no Tailwind ratio
 ```
 
 Run the complete validation and measurement sequence:
@@ -36,9 +40,11 @@ isolated benchmark project. It records the workspace `bun.lockb` fingerprint and
 attests every installed benchmark dependency file and executable symlink, then
 rebuilds the local TeaCSS workspaces and attests every emitted `dist` file. It
 then runs the
-correctness suite, direct diagnostic, Vite
-`native-literal`, Vite `semantic-direct`, HMR in both pipeline modes, and the
-browser suite. It writes one
+correctness suite, direct diagnostic, the primary bare-package Vite
+`native-literal` and `semantic-direct` workloads, a supplemental local-preset
+Vite `native-literal` workload, primary bare-package HMR in both pipeline
+modes, supplemental local-preset configuration HMR in both modes, and the
+bare-package browser suite. It writes one
 aggregate JSON artifact under the operating-system temporary directory and
 prints only that path to stdout. The artifact embeds every child report,
 including all raw Vite, HMR, and browser samples; the legacy direct benchmark is
@@ -60,6 +66,12 @@ bun run bench:all --quick --output /tmp/teacss-tailwind-suite-quick.json
 
 Quick artifacts remain non-citable diagnostics. Omitting `--output` never
 writes benchmark results into a version-controlled directory.
+
+The aggregate contract accepts only the declared formal `20 + 2` or quick
+`3 + 1` protocol, recomputes every Vite, HMR, and browser summary and
+comparison from raw samples, and checks the complete workload/mode matrix.
+Only a clean formal artifact whose suite runner and all eight measurement
+children report a self-consistent Node runtime can be marked citable.
 
 The HMR and browser suites require local Google Chrome. Set an explicit binary
 when the Chrome channel is not discoverable:
@@ -120,6 +132,20 @@ Timing starts only after the applicable correctness checks pass:
 - Every warmup and measured Vite output hash must equal the already validated
   correctness build, and measured hashes must remain identical to one another.
   Stable but incorrect timing output therefore cannot pass.
+- Bare-package and local-preset variants must report byte-identical preset
+  source hashes. For every Vite mode, complete output hashes, generated CSS
+  hashes, selector coverage, and declaration validation must match before the
+  variants can be reported. HMR configuration variants must likewise match
+  preset hashes, retain exactly the declared measured sample count, prove the
+  generated configuration target rule, and match every sample's pre/post
+  live-corpus validation. Missing evidence fails closed rather than comparing
+  absent values.
+- Local-preset fixtures own an initially empty `node_modules` directory, so a
+  cache observation cannot inherit `bench/node_modules/.cache`. Vite validation
+  must prove the transition from zero entries to a populated cache before any
+  measured build may be labelled `warm-prime`. `bench:validate` also executes
+  one real fresh-process sample in every standalone cache state; transform
+  misses/hits, cache entries, and per-state summaries all fail closed.
 - Browser samples must match the fixture hash, DOM count, class-application
   target count, all 50,000 class occurrences, the exact 1,000-token frequency
   map, exact ordered target-id/class-name sequence, viewport, device scale,
@@ -160,6 +186,62 @@ CSS transform/minification pipeline. The aggregate suite reports both modes for
 Vite build, HMR, and browser runtime; they answer different questions and
 should not be averaged together.
 
+## TeaCSS preset loading
+
+Application benchmarks separate two ways of loading the exact same generated
+TeaCSS preset source:
+
+- `bare-package-preset` resolves `@teacss-bench/preset` from a synthetic
+  fixture-local package. This is the primary Vite, HMR, and browser workload;
+  it avoids charging TeaCSS for an editable relative configuration module when
+  Tailwind has no equivalent local module in the mirrored fixture.
+- `local-preset` resolves the byte-identical `benchmark-preset.mjs` file by a
+  relative specifier. It is a supplemental diagnostic for the cost of an
+  editable local preset graph.
+
+TeaCSS configuration CSS is a discovery/watch input and is not imported into
+the application at runtime. Generated TeaCSS utility output enters through
+`virtual:teacss.css`, matching the documented Vite integration; the mirrored
+fixtures also import their shared base and runtime stylesheets. HMR's stable
+runtime custom property lives in that shared `runtime.css`, so changing the
+configuration entry still measures regeneration without leaking its control
+directives into production CSS.
+
+The local preset transform cache is reported independently from preset-loading
+parity. The aggregate suite explicitly enables it for supplemental
+`local-preset` Vite and HMR children, and each generated local fixture starts
+with an isolated empty cache. The Vite correctness build is the dedicated
+prime, so measured fresh build processes are labelled `warm-prime`; they are
+never described as fresh-cold builds. HMR normally uses its first scenario
+warmup as the prime, but all fresh development servers run inside one benchmark
+runner process (Node under the canonical scripts), so a later transform may be
+satisfied by either the populated
+disk cache or the process-local transform cache. Reports preserve that
+distinction. A zero-warmup HMR smoke run records a dedicated untimed prime
+instead of silently mixing cache states. Bare-package primary workloads report
+the disk cache as `not-applicable`; browser cache activity, if a local preset is
+requested directly, belongs only to the untimed production-build setup.
+
+The variants are never averaged. Existing aggregate paths remain the primary
+bare-package reports: `measurements.vite.nativeLiteral`,
+`measurements.vite.semanticDirect`, `measurements.hmr.defaults`,
+`measurements.hmr.normalized`, and `measurements.browser`. Supplemental reports
+live at `measurements.vite.localPreset.nativeLiteral` and
+`measurements.hmr.localPreset.{defaults,normalized}`. Every child records its
+preset-loading label and source SHA-256; the aggregate report records the
+successful parity gate, and its repository contract recomputes that gate from
+the embedded child reports, pins each workload's scenario identity, and binds
+the semantic and browser bare-package metadata to the primary native workload
+before the artifact can be marked citable.
+The same aggregate contract recomputes the cache state from every embedded
+child report and rejects inherited, unprimed, or unlocked local-cache metadata.
+It also binds every child to the exact frozen `native-literal` or
+`semantic-direct` manifest, including source hashes, and locks each raw sample's
+index, side, mode, and HMR scenario. Vite outputs must equal their correctness
+build, every HMR sample must retain before/after live-corpus and update-policy
+evidence, and every browser sample must retain the complete metric, page,
+layout, CSSOM, validation, and fresh-context evidence.
+
 ## Measurement protocols
 
 ### Direct engine generation
@@ -170,13 +252,63 @@ framework startup, Vite, browser work, correctness parsing, minification, and
 compression are outside its timed generation section. Keep its claim limited
 to direct utility generation.
 
+### Local preset transform disk cache
+
+`preset-cache-bench.mjs` is a TeaCSS-only diagnostic for the transform cache;
+it does not calculate a Tailwind ratio and must not be presented as a real-app
+or `preset-standard` comparison. Its fixture is one synthetic editable local
+`.mjs` preset exporting a minimal object. That one file currently produces one
+transform-cache identity. Each state independently locks its own observed entry
+count
+rather than assuming cache entries equal source files or equal another root.
+
+Every raw sample launches a fresh process using the runtime recorded in the
+report; the canonical scripts use Node. Importing `@teacss/config` is
+outside `resolveMs`; `processWallMs` includes process launch and module import.
+The three state paths use byte-identical source but separate fixture roots and
+are summarized separately:
+
+- `disabled` sets `TEACSS_PRESET_TRANSFORM_CACHE=false`, clears its cache before
+  every sample, requires a transform miss, and requires zero cache entries.
+- `empty-cold` enables the cache and clears it before every warmup and measured
+  sample. Every sample must transform and repopulate a stable state-local entry
+  count.
+- `warm-prime` clears once, performs one dedicated unmeasured prime in a fresh
+  process, then requires every warmup and measured fresh process to perform no
+  transform. Its entry count must remain equal to the dedicated prime.
+
+Reports retain the dedicated prime, all warmup samples, all measured samples,
+and per-state `resolveMs` / `processWallMs` summaries. Exact top-level and
+per-state result schemas reject cross-state summaries, comparisons, ratios, or
+renamed extension fields. The one-sample JSON printed
+by `bench:validate` is only a live protocol gate; its timings are not a
+performance result and must never be cited. Run a full diagnostic or a
+non-citable quick smoke from the repository root:
+
+```sh
+bun run bench:preset-cache
+cd bench && node preset-cache-bench.mjs --quick --output /tmp/teacss-preset-cache-quick.json
+```
+
 ### Production Vite build
 
-Every sample launches a fresh Node process with a fresh Vite cache and output
-directory. Internal build wall time includes Vite and framework module loading,
+Every sample launches a fresh child of the runtime recorded in the report (Node
+under the canonical scripts), with a fresh Vite cache and output directory.
+Internal build wall time includes Vite and framework module loading,
 source scanning, generation, transforms, minification, bundling, and writes.
 Parent process launch and post-build correctness/size analysis are recorded or
 performed outside that timer.
+
+For a supplemental `local-preset` run, “fresh process” does not mean “empty
+preset-transform disk cache”: the fixture-local correctness validation starts
+empty and is the explicit unmeasured prime. Measured child processes therefore
+report `warm-prime`. The validation child must record a transform miss that
+populates the isolated cache; every fresh TeaCSS warmup and measured child must
+then record zero transform-hook writes while the cache entry count remains
+unchanged. Observer setup and teardown are outside internal build timing, and
+the raw samples retain the evidence. Set `TEACSS_PRESET_TRANSFORM_CACHE=false`
+only for an independent disabled diagnostic; the aggregate suite fixes it to
+`true`.
 
 The standard protocol uses two warmups and twenty measured samples, alternating
 which framework runs first. Reports retain raw samples and summarize median,
@@ -186,8 +318,9 @@ three samples only for smoke testing; never cite quick numbers.
 Capture full JSON from inside `bench` when reviewing a run:
 
 ```sh
-node vite-bench.mjs --mode both --scenario native-literal --output /tmp/vite-native.json
-node vite-bench.mjs --mode both --scenario semantic-direct --output /tmp/vite-semantic.json
+node vite-bench.mjs --mode both --scenario native-literal --preset-loading bare-package-preset --output /tmp/vite-native.json
+node vite-bench.mjs --mode both --scenario semantic-direct --preset-loading bare-package-preset --output /tmp/vite-semantic.json
+node vite-bench.mjs --mode both --scenario native-literal --preset-loading local-preset --output /tmp/vite-native-local-preset.json
 ```
 
 ### Vite HMR
@@ -208,10 +341,11 @@ TeaCSS 20ms virtual-stylesheet coalescing on those paths remains inside the
 edit-to-applied result.
 
 The configuration scenario keeps the DOM, target class, and explicit `:root`
-runtime variable unchanged. Initially the target theme key is absent and the
-element is transparent; the edit adds the key through `@theme` or `@custom`.
-Acknowledgement requires both the generated selector and the new computed
-color, so plain CSS mutation cannot satisfy the check.
+runtime variable in the shared runtime stylesheet unchanged. Initially the
+target theme key is absent and the element is transparent; the edit adds the
+key through `@theme` or `@custom`. Acknowledgement requires both the generated
+selector and the new computed color, so plain CSS mutation cannot satisfy the
+check.
 
 The delete scenario intentionally verifies each engine's current cache policy:
 TeaCSS removes the obsolete selector while Tailwind retains it. Raw timings are
@@ -219,8 +353,10 @@ kept as a policy-inclusive diagnostic, but the report sets its cross-framework
 ratio to `null` because the terminal work is not equivalent.
 
 ```sh
-node hmr-bench.mjs --mode defaults --scenario all --output /tmp/hmr-defaults.json
-node hmr-bench.mjs --mode normalized --scenario all --output /tmp/hmr-normalized.json
+node hmr-bench.mjs --mode defaults --scenario all --preset-loading bare-package-preset --output /tmp/hmr-defaults.json
+node hmr-bench.mjs --mode normalized --scenario all --preset-loading bare-package-preset --output /tmp/hmr-normalized.json
+node hmr-bench.mjs --mode defaults --scenario config --preset-loading local-preset --output /tmp/hmr-defaults-local-preset.json
+node hmr-bench.mjs --mode normalized --scenario config --preset-loading local-preset --output /tmp/hmr-normalized-local-preset.json
 ```
 
 ### Browser runtime
@@ -255,7 +391,7 @@ ratio. Normalized mode requires both endpoints to be equivalent and aborts on
 divergence.
 
 ```sh
-node browser-bench.mjs --mode both --scenario native-literal --output /tmp/browser.json
+node browser-bench.mjs --mode both --scenario native-literal --preset-loading bare-package-preset --output /tmp/browser.json
 ```
 
 ## Interpreting results

@@ -5,21 +5,45 @@ import { dirname, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
+import { assertPageContract, BROWSER_METRICS, BROWSER_VIEWPORT, createBrowserComparison, summarizeBrowserSamples } from "./browser-bench.mjs";
 import { assertBuildArtifactsUnchanged, assertDependencyArtifactsUnchanged, assertDependencyLocksUnchanged, captureBuildArtifactAttestation, captureDependencyArtifactAttestation, captureDependencyLockAttestation, createDependencySetAttestation } from "./build-provenance.mjs";
+import { compareHmrSummaries, summarizeHmrSamples } from "./hmr-bench.mjs";
+import { assertHmrPresetLoadingParity, assertVitePresetLoadingParity, requireHmrValidation, requireViteValidation } from "./preset-loading-parity.mjs";
 import { assertRepositoryUnchanged, captureRepositoryState } from "./repository-state.mjs";
+import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
+import { compareBuildSummaries, summarizeBuildSamples } from "./vite-bench.mjs";
 
 const BENCH_DIRECTORY = dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = dirname(BENCH_DIRECTORY);
 const BENCH_DEPENDENCY_ROOT = join(BENCH_DIRECTORY, "node_modules");
 const BENCH_LOCKFILE = join(BENCH_DIRECTORY, "bun.lock");
 const WORKSPACE_LOCKFILE = join(REPOSITORY_ROOT, "bun.lockb");
+const MODES = ["defaults", "normalized"];
+const SIDES = ["tailwind", "teacss"];
+const PRIMARY_HMR_SCENARIOS = ["noop", "existing-token", "new-token", "delete-token", "config"];
+const NATIVE_LITERAL_CORPUS = Object.freeze({
+  fileCount: 100,
+  occurrenceCount: 50_000,
+  sha256: "9671e933d9ed26b6e88c0bbc919874fd02dd11ee2b662de52fd7246767ecfad6",
+  uniqueCount: 1_000,
+});
+const SEMANTIC_DIRECT_CORPUS = Object.freeze({
+  fileCount: 100,
+  occurrenceCount: 50_000,
+  sha256: "59bcf83fd93a985d538107006dae75a5af83efad01d4b9e1d485153176cad949",
+  sourceId: "semantic-direct-v1",
+  sourceSha256: "dfe1a3d7f4e1100444657695823e4c7c792ee264b68e866625d2a92f63a00e20",
+  uniqueCount: 1_000,
+});
+const NATIVE_LITERAL_CLASS_TARGET_COUNT = 5_000;
 
-function reportStep({ args, artifactsDirectory, command, filename, id, quick, reportId }) {
+function reportStep({ args, artifactsDirectory, command, env, filename, id, quick, reportId }) {
   const reportPath = join(artifactsDirectory, filename);
   return {
     args: [...args, ...(quick ? ["--quick"] : []), "--output", reportPath],
     command,
+    ...(env ? { env } : {}),
     id,
     reportId,
     reportPath,
@@ -70,7 +94,7 @@ export function createSuitePlan({ artifactsDirectory, bunBinary = "bun", nodeBin
       type: "diagnostic",
     },
     reportStep({
-      args: [join(BENCH_DIRECTORY, "vite-bench.mjs"), "--mode", "both", "--scenario", "native-literal"],
+      args: [join(BENCH_DIRECTORY, "vite-bench.mjs"), "--mode", "both", "--scenario", "native-literal", "--preset-loading", "bare-package-preset"],
       artifactsDirectory,
       command: nodeBinary,
       filename: "vite-native-literal.json",
@@ -79,7 +103,7 @@ export function createSuitePlan({ artifactsDirectory, bunBinary = "bun", nodeBin
       reportId: "viteNativeLiteral",
     }),
     reportStep({
-      args: [join(BENCH_DIRECTORY, "vite-bench.mjs"), "--mode", "both", "--scenario", "semantic-direct"],
+      args: [join(BENCH_DIRECTORY, "vite-bench.mjs"), "--mode", "both", "--scenario", "semantic-direct", "--preset-loading", "bare-package-preset"],
       artifactsDirectory,
       command: nodeBinary,
       filename: "vite-semantic-direct.json",
@@ -88,7 +112,17 @@ export function createSuitePlan({ artifactsDirectory, bunBinary = "bun", nodeBin
       reportId: "viteSemanticDirect",
     }),
     reportStep({
-      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "defaults", "--scenario", "all"],
+      args: [join(BENCH_DIRECTORY, "vite-bench.mjs"), "--mode", "both", "--scenario", "native-literal", "--preset-loading", "local-preset"],
+      artifactsDirectory,
+      command: nodeBinary,
+      env: { TEACSS_PRESET_TRANSFORM_CACHE: "true" },
+      filename: "vite-native-literal-local-preset.json",
+      id: "vite-native-literal-local-preset",
+      quick,
+      reportId: "viteLocalPresetNativeLiteral",
+    }),
+    reportStep({
+      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "defaults", "--scenario", "all", "--preset-loading", "bare-package-preset"],
       artifactsDirectory,
       command: nodeBinary,
       filename: "hmr-defaults.json",
@@ -97,7 +131,7 @@ export function createSuitePlan({ artifactsDirectory, bunBinary = "bun", nodeBin
       reportId: "hmrDefaults",
     }),
     reportStep({
-      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "normalized", "--scenario", "all"],
+      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "normalized", "--scenario", "all", "--preset-loading", "bare-package-preset"],
       artifactsDirectory,
       command: nodeBinary,
       filename: "hmr-normalized.json",
@@ -106,7 +140,27 @@ export function createSuitePlan({ artifactsDirectory, bunBinary = "bun", nodeBin
       reportId: "hmrNormalized",
     }),
     reportStep({
-      args: [join(BENCH_DIRECTORY, "browser-bench.mjs"), "--mode", "both", "--scenario", "native-literal"],
+      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "defaults", "--scenario", "config", "--preset-loading", "local-preset"],
+      artifactsDirectory,
+      command: nodeBinary,
+      env: { TEACSS_PRESET_TRANSFORM_CACHE: "true" },
+      filename: "hmr-defaults-local-preset.json",
+      id: "hmr-defaults-local-preset",
+      quick,
+      reportId: "hmrLocalPresetDefaults",
+    }),
+    reportStep({
+      args: [join(BENCH_DIRECTORY, "hmr-bench.mjs"), "--mode", "normalized", "--scenario", "config", "--preset-loading", "local-preset"],
+      artifactsDirectory,
+      command: nodeBinary,
+      env: { TEACSS_PRESET_TRANSFORM_CACHE: "true" },
+      filename: "hmr-normalized-local-preset.json",
+      id: "hmr-normalized-local-preset",
+      quick,
+      reportId: "hmrLocalPresetNormalized",
+    }),
+    reportStep({
+      args: [join(BENCH_DIRECTORY, "browser-bench.mjs"), "--mode", "both", "--scenario", "native-literal", "--preset-loading", "bare-package-preset"],
       artifactsDirectory,
       command: nodeBinary,
       filename: "browser.json",
@@ -123,6 +177,427 @@ function commandMetadata(step, durationMs) {
 
 async function readJsonReport(path) {
   return JSON.parse(await readFile(path, "utf8"));
+}
+
+export function assertSuitePresetLoadingParity(reports) {
+  return {
+    hmr: {
+      defaults: assertHmrPresetLoadingParity({ bare: reports.hmrDefaults, label: "HMR/defaults", local: reports.hmrLocalPresetDefaults }),
+      normalized: assertHmrPresetLoadingParity({ bare: reports.hmrNormalized, label: "HMR/normalized", local: reports.hmrLocalPresetNormalized }),
+    },
+    vite: {
+      nativeLiteral: assertVitePresetLoadingParity({ bare: reports.viteNativeLiteral, label: "Vite/native-literal", local: reports.viteLocalPresetNativeLiteral }),
+    },
+  };
+}
+
+function assertPresetTransformCacheState(value, { access, label, preparation, processState, runtimeImpact, state }) {
+  if (value?.scope !== "local-preset-transform-disk-cache" || value.state !== state || value.controlled !== true) {
+    throw new Error(`${label} has invalid preset-transform disk-cache state`);
+  }
+  if (state === "not-applicable") {
+    if (value.applicable !== false || value.measurement !== "not-applicable") throw new Error(`${label} must report the preset-transform disk cache as not-applicable`);
+  } else {
+    if (value.applicable !== true || value.fixtureCache !== "isolated" || value.measurement !== "warm-prime" || value.preparation !== preparation) {
+      throw new Error(`${label} must report an isolated ${preparation} warm-prime`);
+    }
+    if (value.cacheEntriesBeforePreparation !== 0) throw new Error(`${label} fixture-local preset-transform disk cache must start empty`);
+    if (!Number.isSafeInteger(value.cacheEntriesAfterPreparation) || value.cacheEntriesAfterPreparation < 1) throw new Error(`${label} did not prime its fixture-local preset-transform disk cache`);
+    if (value.environment !== "TEACSS_PRESET_TRANSFORM_CACHE=true") throw new Error(`${label} did not lock the enabled preset-transform disk-cache environment`);
+    if (preparation === "first-scenario-warmup" && Object.hasOwn(value, "dedicatedPrime")) throw new Error(`${label} standard/quick report must not contain a zero-warmup dedicated prime`);
+  }
+  if (access !== undefined && value.access !== access) throw new Error(`${label} has invalid preset-transform cache access provenance`);
+  if (processState !== undefined && value.process !== processState) throw new Error(`${label} has invalid preset-transform cache process provenance`);
+  if (runtimeImpact !== undefined && value.runtimeImpact !== runtimeImpact) throw new Error(`${label} has invalid preset-transform cache runtime provenance`);
+  return state;
+}
+
+function assertPresetTransformCacheMap(report, { label, preparation, runtimeImpact, state }) {
+  const protocol = report?.protocol?.presetTransformDiskCache;
+  return Object.fromEntries(["defaults", "normalized"].map((mode) => [mode, assertPresetTransformCacheState(protocol?.[mode], { label: `${label}/${mode}`, preparation, runtimeImpact, state })]));
+}
+
+function expectedSharedHmrProcess(report, label) {
+  const runtimeName = report?.environment?.runtime?.name;
+  if (runtimeName !== "node" && runtimeName !== "bun") throw new Error(`${label} is missing a valid HMR child runtime`);
+  return `shared-${runtimeName}-process-across-fresh-servers`;
+}
+
+export function assertSuitePresetTransformDiskCache(reports) {
+  return {
+    browser: assertPresetTransformCacheMap(reports.browser, { label: "browser", runtimeImpact: "untimed-production-build-only", state: "not-applicable" }),
+    hmr: {
+      defaults: {
+        bare: assertPresetTransformCacheState(reports.hmrDefaults?.protocol?.presetTransformDiskCache, { access: "not-applicable", label: "HMR/defaults/bare", processState: expectedSharedHmrProcess(reports.hmrDefaults, "HMR/defaults/bare"), state: "not-applicable" }),
+        local: assertPresetTransformCacheState(reports.hmrLocalPresetDefaults?.protocol?.presetTransformDiskCache, {
+          access: "disk-or-process-local-transform-cache",
+          label: "HMR/defaults/local",
+          preparation: "first-scenario-warmup",
+          processState: expectedSharedHmrProcess(reports.hmrLocalPresetDefaults, "HMR/defaults/local"),
+          state: "warm-prime",
+        }),
+      },
+      normalized: {
+        bare: assertPresetTransformCacheState(reports.hmrNormalized?.protocol?.presetTransformDiskCache, { access: "not-applicable", label: "HMR/normalized/bare", processState: expectedSharedHmrProcess(reports.hmrNormalized, "HMR/normalized/bare"), state: "not-applicable" }),
+        local: assertPresetTransformCacheState(reports.hmrLocalPresetNormalized?.protocol?.presetTransformDiskCache, {
+          access: "disk-or-process-local-transform-cache",
+          label: "HMR/normalized/local",
+          preparation: "first-scenario-warmup",
+          processState: expectedSharedHmrProcess(reports.hmrLocalPresetNormalized, "HMR/normalized/local"),
+          state: "warm-prime",
+        }),
+      },
+    },
+    vite: {
+      nativeLiteral: {
+        bare: assertPresetTransformCacheMap(reports.viteNativeLiteral, { label: "Vite/native-literal/bare", state: "not-applicable" }),
+        local: assertPresetTransformCacheMap(reports.viteLocalPresetNativeLiteral, { label: "Vite/native-literal/local", preparation: "correctness-validation", state: "warm-prime" }),
+      },
+      semanticDirect: assertPresetTransformCacheMap(reports.viteSemanticDirect, { label: "Vite/semantic-direct/bare", state: "not-applicable" }),
+    },
+  };
+}
+
+function assertBarePresetMap(report, label) {
+  for (const mode of ["defaults", "normalized"]) {
+    const preset = report?.teacssPresets?.[mode];
+    if (preset?.loading !== "bare-package-preset") {
+      throw new Error(`${label}/${mode} must use bare-package-preset; received ${preset?.loading ?? "missing"}`);
+    }
+    if (!/^[a-f0-9]{64}$/.test(preset.sourceSha256 ?? "")) {
+      throw new Error(`${label}/${mode} is missing a preset source hash`);
+    }
+  }
+  return report.teacssPresets;
+}
+
+function assertScenario(report, expected, label) {
+  if (report?.scenario !== expected) {
+    throw new Error(`${label} must use scenario ${expected}; received ${report?.scenario ?? "missing"}`);
+  }
+}
+
+function assertExactKeys(value, expected, label) {
+  const actual = Object.keys(value ?? {}).toSorted();
+  const locked = expected.toSorted();
+  if (!isDeepStrictEqual(actual, locked)) {
+    throw new Error(`${label} must contain exactly ${locked.join(", ")}; received ${actual.length > 0 ? actual.join(", ") : "none"}`);
+  }
+}
+
+function assertCitableCorpus(corpus, expected, label) {
+  if (!isDeepStrictEqual(corpus, expected)) {
+    throw new Error(`${label} does not match the frozen citable corpus manifest`);
+  }
+  return corpus;
+}
+
+function assertRawSampleIdentity(sample, { index, indexKey = "index", label, mode, side, scenario }) {
+  const actualIndex = sample?.[indexKey];
+  if (actualIndex !== index || sample?.side !== side || sample?.mode !== mode || (scenario !== undefined && sample?.scenario !== scenario)) {
+    throw new Error(`${label} raw sample identity must be index ${index}, side ${side}, mode ${mode}${scenario === undefined ? "" : `, scenario ${scenario}`}`);
+  }
+}
+
+function expectedSuiteRunCounts(quick) {
+  if (quick === false) return { label: "standard", measuredRuns: 20, warmupRuns: 2 };
+  if (quick === true) return { label: "quick", measuredRuns: 3, warmupRuns: 1 };
+  throw new Error("benchmark suite protocol.quick must be a boolean");
+}
+
+function assertChildProtocol(report, benchmark, counts, label) {
+  if (report?.benchmark !== benchmark || report.schemaVersion !== 1) {
+    throw new Error(`${label} has invalid benchmark identity or schema`);
+  }
+  if (report.protocol?.measuredRuns !== counts.measuredRuns || report.protocol?.warmupRuns !== counts.warmupRuns) {
+    throw new Error(`${label} ${counts.label} benchmark suite must use ${counts.measuredRuns} measured runs and ${counts.warmupRuns} warmup runs`);
+  }
+  if (report.protocol.order !== "alternating") throw new Error(`${label} must use alternating engine order`);
+}
+
+function assertPresetLoading(report, mode, expected, label) {
+  const loading = report?.teacssPresets?.[mode]?.loading;
+  if (loading !== expected) throw new Error(`${label}/${mode} must use ${expected}; received ${loading ?? "missing"}`);
+}
+
+function assertRawSamples(result, measuredRuns, summarize, label) {
+  assertExactKeys(result?.samples, SIDES, `${label} sample sides`);
+  assertExactKeys(result?.summary, SIDES, `${label} summary sides`);
+  const summary = {};
+  for (const side of SIDES) {
+    const samples = result?.samples?.[side];
+    if (!Array.isArray(samples) || samples.length !== measuredRuns) {
+      throw new Error(`${label}/${side} sample count must equal measuredRuns (${measuredRuns}); received ${Array.isArray(samples) ? samples.length : "missing"}`);
+    }
+    let recomputed;
+    try {
+      recomputed = summarize(samples);
+    } catch (error) {
+      throw new Error(`${label}/${side} raw samples cannot be summarized: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+    }
+    if (!isDeepStrictEqual(result?.summary?.[side], recomputed)) {
+      throw new Error(`${label}/${side} summary does not match raw samples`);
+    }
+    summary[side] = recomputed;
+  }
+  return summary;
+}
+
+function assertViteTransformEvidence(evidence, { expectedCacheEntries, label, state }) {
+  if (evidence?.mechanism !== "error-prepare-stack-trace-write-observer" || evidence.scope !== "timed-vite-build" || evidence.setupAndTeardown !== "outside-build-timing") {
+    throw new Error(`${label} has invalid preset-transform telemetry identity`);
+  }
+  if (!Number.isSafeInteger(evidence.transformHookWrites) || evidence.transformHookWrites < 0) throw new Error(`${label} has invalid preset-transform write count`);
+  if (state === "empty-cold") {
+    if (evidence.state !== state || evidence.cacheAccess !== "transform-miss-populated-disk-cache" || evidence.cacheEntriesBefore !== 0 || evidence.cacheEntriesAfter !== expectedCacheEntries || evidence.transformHookWrites === 0) {
+      throw new Error(`${label} must prove an empty-cold transform miss that populated the fixture-local cache`);
+    }
+    return;
+  }
+  if (evidence.state !== "warm-prime" || evidence.cacheAccess !== "disk-cache-transform-hit" || evidence.cacheEntriesBefore !== expectedCacheEntries || evidence.cacheEntriesAfter !== expectedCacheEntries || evidence.transformHookWrites !== 0) {
+    throw new Error(`${label} must prove a cardinality-stable warm-prime transform hit`);
+  }
+}
+
+function assertViteTransformTelemetry(report, mode, loading, counts, label) {
+  const cache = report.protocol.presetTransformDiskCache?.[mode];
+  const telemetry = cache?.transformTelemetry;
+  const result = report.results[mode];
+  const samples = result.samples.teacss;
+  if (loading === "bare-package-preset") {
+    if (telemetry?.applicable !== false || telemetry.reason !== "bare-package preset does not transform a fixture-local preset") {
+      throw new Error(`${label}/${mode} must report preset-transform telemetry as not applicable`);
+    }
+    if (samples.some((sample) => Object.hasOwn(sample, "presetTransformTelemetry"))) {
+      throw new Error(`${label}/${mode} bare-package samples must not report local preset-transform telemetry`);
+    }
+    if (Object.hasOwn(result.validation?.teacss ?? {}, "presetTransformTelemetry")) {
+      throw new Error(`${label}/${mode} bare-package validation must not report local preset-transform telemetry`);
+    }
+    return;
+  }
+  if (telemetry?.applicable !== true || !Array.isArray(telemetry.warmups) || telemetry.warmups.length !== counts.warmupRuns || !Array.isArray(telemetry.measured) || telemetry.measured.length !== counts.measuredRuns) {
+    throw new Error(`${label}/${mode} preset-transform telemetry counts must match warmupRuns and measuredRuns`);
+  }
+  const expectedCacheEntries = cache.cacheEntriesAfterPreparation;
+  if (!Number.isSafeInteger(expectedCacheEntries) || expectedCacheEntries < 1) throw new Error(`${label}/${mode} has invalid prepared cache cardinality`);
+  assertViteTransformEvidence(telemetry.validationPrime, { expectedCacheEntries, label: `${label}/${mode} validation prime`, state: "empty-cold" });
+  const rawValidationPrime = {
+    mechanism: telemetry.validationPrime.mechanism,
+    scope: telemetry.validationPrime.scope,
+    setupAndTeardown: telemetry.validationPrime.setupAndTeardown,
+    transformHookWrites: telemetry.validationPrime.transformHookWrites,
+  };
+  if (!isDeepStrictEqual(result.validation?.teacss?.presetTransformTelemetry, rawValidationPrime)) {
+    throw new Error(`${label}/${mode} validation telemetry does not match the cache prime evidence`);
+  }
+  for (const [index, evidence] of telemetry.warmups.entries()) {
+    assertViteTransformEvidence(evidence, { expectedCacheEntries, label: `${label}/${mode} warmup ${index + 1}`, state: "warm-prime" });
+  }
+  for (const [index, evidence] of telemetry.measured.entries()) {
+    assertViteTransformEvidence(evidence, { expectedCacheEntries, label: `${label}/${mode} measured ${index + 1}`, state: "warm-prime" });
+  }
+  if (
+    !isDeepStrictEqual(
+      samples.map((sample) => sample.presetTransformTelemetry),
+      telemetry.measured,
+    )
+  ) {
+    throw new Error(`${label}/${mode} raw TeaCSS sample telemetry does not match measured cache evidence`);
+  }
+}
+
+function assertViteChild(report, { corpus, counts, label, loading, scenario }) {
+  assertChildProtocol(report, "mirrored-react-vite", counts, label);
+  assertScenario(report, scenario, label);
+  assertCitableCorpus(report.corpus, corpus, `${scenario} corpus`);
+  const runtimeName = report.environment?.runtime?.name;
+  if ((runtimeName !== "node" && runtimeName !== "bun") || report.protocol.process !== `fresh-${runtimeName}-process-per-sample`) {
+    throw new Error(`${label} is missing the runtime-bound fresh process protocol`);
+  }
+  assertExactKeys(report?.results, MODES, `${label} modes`);
+  assertExactKeys(report?.teacssPresets, MODES, `${label} preset modes`);
+  for (const mode of MODES) {
+    assertPresetLoading(report, mode, loading, label);
+    const result = report.results[mode];
+    const summary = assertRawSamples(result, counts.measuredRuns, summarizeBuildSamples, `${label}/${mode}`);
+    assertExactKeys(result.validation, SIDES, `${label}/${mode} validation sides`);
+    for (const side of SIDES) {
+      const validation = requireViteValidation(result.validation[side], corpus, `${label}/${mode}/${side}`, "correctness");
+      for (const [index, sample] of result.samples[side].entries()) {
+        assertRawSampleIdentity(sample, { index, label: `${label}/${mode}/${side}`, mode, side });
+        if (!isDeepStrictEqual(sample.output, validation.output)) {
+          throw new Error(`${label}/${mode}/${side} sample ${index + 1} output does not match correctness validation`);
+        }
+      }
+    }
+    if (!isDeepStrictEqual(report.results[mode].comparison, compareBuildSummaries(summary))) {
+      throw new Error(`${label}/${mode} comparison does not match raw samples`);
+    }
+    assertViteTransformTelemetry(report, mode, loading, counts, label);
+  }
+}
+
+function summarizeHmrScenario(samples, scenario) {
+  const summary = summarizeHmrSamples(samples);
+  if (scenario === "delete-token") summary.cssCompacted = samples.map((sample) => sample.cssCompacted);
+  return summary;
+}
+
+function assertHmrChild(report, { counts, label, loading, mode, scenarios }) {
+  assertChildProtocol(report, "mirrored-vite-hmr", counts, label);
+  assertCitableCorpus(report.corpus, NATIVE_LITERAL_CORPUS, "native-literal corpus");
+  if (report.mode !== mode) throw new Error(`${label} must use mode ${mode}; received ${report.mode ?? "missing"}`);
+  if (report.teacssPreset?.loading !== loading) throw new Error(`${label} must use ${loading}; received ${report.teacssPreset?.loading ?? "missing"}`);
+  if (report.protocol.server !== "fresh-and-warmed-per-sample") throw new Error(`${label} is missing the fresh server protocol`);
+  const actualScenarios = Object.keys(report.results ?? {}).toSorted();
+  const expectedScenarios = scenarios.toSorted();
+  if (!isDeepStrictEqual(actualScenarios, expectedScenarios)) {
+    throw new Error(`${label} must contain exactly HMR scenarios ${expectedScenarios.join(", ")}; received ${actualScenarios.length > 0 ? actualScenarios.join(", ") : "none"}`);
+  }
+  for (const scenario of scenarios) {
+    const result = report.results[scenario];
+    const summary = assertRawSamples(result, counts.measuredRuns, (samples) => summarizeHmrScenario(samples, scenario), `${label}/${scenario}`);
+    for (const side of SIDES) {
+      const expectedCssCompaction = scenario === "delete-token" ? side === "teacss" : null;
+      const expectedGeneratedRule = scenario === "config" ? true : null;
+      for (const [index, sample] of result.samples[side].entries()) {
+        assertRawSampleIdentity(sample, { index, indexKey: "runIndex", label: `${label}/${scenario}/${side}`, mode, scenario, side });
+        const initialValidation = requireHmrValidation(sample.initialValidation, NATIVE_LITERAL_CORPUS, `${label}/${scenario}/${side} sample ${index + 1} initial validation`);
+        const finalValidation = requireHmrValidation(sample.finalValidation, NATIVE_LITERAL_CORPUS, `${label}/${scenario}/${side} sample ${index + 1} final validation`);
+        if (initialValidation.classTargetCount !== NATIVE_LITERAL_CLASS_TARGET_COUNT || finalValidation.classTargetCount !== NATIVE_LITERAL_CLASS_TARGET_COUNT) {
+          throw new Error(`${label}/${scenario}/${side} sample ${index + 1} validation classTargetCount does not match native-literal corpus`);
+        }
+        if (sample.generatedRulePresent !== expectedGeneratedRule) {
+          throw new Error(`${label}/${scenario}/${side} sample ${index + 1} generated-rule policy mismatch`);
+        }
+        if (sample.cssCompacted !== expectedCssCompaction || sample.cssCompactionExpected !== expectedCssCompaction) {
+          throw new Error(`${label}/${scenario}/${side} sample ${index + 1} CSS compaction policy mismatch`);
+        }
+      }
+    }
+    if (!isDeepStrictEqual(report.results[scenario].comparison, compareHmrSummaries(summary, scenario))) {
+      throw new Error(`${label}/${scenario} comparison does not match raw samples`);
+    }
+  }
+}
+
+function recomputeBrowserGeometry(result, label) {
+  const geometryFingerprints = {};
+  const unclassedGeometryFingerprints = {};
+  for (const side of SIDES) {
+    const geometry = new Set(result.samples[side].map((sample) => sample.identity?.geometryFingerprint));
+    const unclassedGeometry = new Set(result.samples[side].map((sample) => sample.identity?.unclassedGeometryFingerprint));
+    if (geometry.size !== 1 || typeof geometry.values().next().value !== "string" || unclassedGeometry.size !== 1 || typeof unclassedGeometry.values().next().value !== "string") {
+      throw new Error(`${label}/${side} raw samples have unstable or missing geometry fingerprints`);
+    }
+    geometryFingerprints[side] = geometry.values().next().value;
+    unclassedGeometryFingerprints[side] = unclassedGeometry.values().next().value;
+  }
+  const geometryEquivalent = geometryFingerprints.teacss === geometryFingerprints.tailwind;
+  const unclassedGeometryEquivalent = unclassedGeometryFingerprints.teacss === unclassedGeometryFingerprints.tailwind;
+  if (!isDeepStrictEqual(result.geometryFingerprints, geometryFingerprints) || result.geometryEquivalent !== geometryEquivalent || !isDeepStrictEqual(result.unclassedGeometryFingerprints, unclassedGeometryFingerprints) || result.unclassedGeometryEquivalent !== unclassedGeometryEquivalent) {
+    throw new Error(`${label} reported geometry evidence does not match raw samples`);
+  }
+  return { geometryFingerprints, unclassedGeometryFingerprints };
+}
+
+function assertBrowserEvidence(report, result, mode, label) {
+  assertExactKeys(result.validation, SIDES, `${label} validation sides`);
+  assertExactKeys(result.layoutChecksums, SIDES, `${label} layout checksum sides`);
+  const expectedCorpusShape = {
+    classTargetCount: NATIVE_LITERAL_CLASS_TARGET_COUNT,
+    fileCount: NATIVE_LITERAL_CORPUS.fileCount,
+    occurrenceCount: NATIVE_LITERAL_CORPUS.occurrenceCount,
+    uniqueCount: NATIVE_LITERAL_CORPUS.uniqueCount,
+  };
+  if (!isDeepStrictEqual(result.corpusShape, expectedCorpusShape) || result.expectedClassTargetCount !== NATIVE_LITERAL_CLASS_TARGET_COUNT) {
+    throw new Error(`${label} corpus shape does not match native-literal corpus`);
+  }
+  if (!Number.isSafeInteger(result.expectedNodeCount) || result.expectedNodeCount < 1) throw new Error(`${label} has invalid expected DOM node count`);
+
+  for (const side of SIDES) {
+    const validation = requireViteValidation(result.validation[side], NATIVE_LITERAL_CORPUS, `${label}/${side}`, "browser");
+    const layoutChecksums = new Set();
+    for (const [index, sample] of result.samples[side].entries()) {
+      assertRawSampleIdentity(sample, { index, label: `${label}/${side}`, mode, side });
+      if (!isDeepStrictEqual(sample.failures, [])) throw new Error(`${label}/${side} sample ${index + 1} contains browser runtime failures`);
+      assertExactKeys(sample.metrics, BROWSER_METRICS, `${label}/${side} sample ${index + 1} browser metrics`);
+      if (BROWSER_METRICS.some((name) => !Number.isFinite(sample.metrics[name]) || sample.metrics[name] < 0)) {
+        throw new Error(`${label}/${side} sample ${index + 1} has missing or invalid browser metrics`);
+      }
+      try {
+        assertPageContract({ expectedNodeCount: result.expectedNodeCount, expectedSignature: report.corpus.sha256, identity: sample.identity, viewport: report.protocol.viewport });
+      } catch (error) {
+        throw new Error(`${label}/${side} sample ${index + 1} page contract failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+      }
+      if (sample.identity.moduleCount !== NATIVE_LITERAL_CORPUS.fileCount || sample.identity.occurrenceCount !== NATIVE_LITERAL_CORPUS.occurrenceCount || sample.identity.classTargetCount !== result.expectedClassTargetCount || sample.identity.liveDeclarations !== validation.declarations.declarations) {
+        throw new Error(`${label}/${side} sample ${index + 1} identity does not match corpus and correctness validation`);
+      }
+      layoutChecksums.add(sample.identity.layoutChecksum);
+    }
+    if (layoutChecksums.size !== 1 || layoutChecksums.values().next().value !== result.layoutChecksums[side]) {
+      throw new Error(`${label}/${side} layout checksum evidence does not match raw samples`);
+    }
+  }
+}
+
+function assertBrowserChild(report, counts) {
+  const label = "browser report";
+  assertChildProtocol(report, "mirrored-react-vite-browser-runtime", counts, label);
+  assertScenario(report, "native-literal", label);
+  assertCitableCorpus(report.corpus, NATIVE_LITERAL_CORPUS, "native-literal corpus");
+  if (report.protocol.context !== "fresh context per sample" || report.protocol.runtime !== "production build + Vite preview" || !isDeepStrictEqual(report.protocol.viewport, BROWSER_VIEWPORT)) {
+    throw new Error("browser report is missing the locked browser timing protocol");
+  }
+  assertExactKeys(report?.results, MODES, "browser modes");
+  assertExactKeys(report?.teacssPresets, MODES, "browser preset modes");
+  for (const mode of MODES) {
+    assertPresetLoading(report, mode, "bare-package-preset", "browser");
+    const result = report.results[mode];
+    const summary = assertRawSamples(result, counts.measuredRuns, summarizeBrowserSamples, `browser/${mode}`);
+    assertBrowserEvidence(report, result, mode, `browser/${mode}`);
+    const geometry = recomputeBrowserGeometry(result, `browser/${mode}`);
+    const comparison = createBrowserComparison({ ...geometry, summary });
+    if (!isDeepStrictEqual(result.comparison, comparison)) throw new Error(`browser/${mode} comparison does not match raw samples`);
+  }
+}
+
+function isNodeRuntime(runtime) {
+  return runtime?.name === "node" && typeof runtime.executable === "string" && runtime.executable.length > 0 && typeof runtime.version === "string" && runtime.version.length > 0;
+}
+
+function isNodeChildEnvironment(environment) {
+  return isNodeRuntime(environment?.runtime) && environment.node === environment.runtime.version && environment.nodeBinary === environment.runtime.executable && !Object.hasOwn(environment, "bun") && !Object.hasOwn(environment, "bunBinary");
+}
+
+function assertSuiteMeasurementContract(report) {
+  if (report?.benchmark !== "teacss-tailwind-benchmark-suite" || report.schemaVersion !== 1) {
+    throw new Error("benchmark suite has invalid aggregate benchmark identity or schema");
+  }
+  if (report.protocol?.correctnessFirst !== true || report.validation?.status !== "passed" || typeof report.validation.stdout !== "string") {
+    throw new Error("benchmark suite is missing passed correctness validation");
+  }
+  const counts = expectedSuiteRunCounts(report.protocol.quick);
+  const reports = {
+    browser: report.measurements?.browser,
+    hmrDefaults: report.measurements?.hmr?.defaults,
+    hmrLocalPresetDefaults: report.measurements?.hmr?.localPreset?.defaults,
+    hmrLocalPresetNormalized: report.measurements?.hmr?.localPreset?.normalized,
+    hmrNormalized: report.measurements?.hmr?.normalized,
+    viteLocalPresetNativeLiteral: report.measurements?.vite?.localPreset?.nativeLiteral,
+    viteNativeLiteral: report.measurements?.vite?.nativeLiteral,
+    viteSemanticDirect: report.measurements?.vite?.semanticDirect,
+  };
+  assertViteChild(reports.viteNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, label: "Vite native report", loading: "bare-package-preset", scenario: "native-literal" });
+  assertViteChild(reports.viteSemanticDirect, { corpus: SEMANTIC_DIRECT_CORPUS, counts, label: "Vite semantic report", loading: "bare-package-preset", scenario: "semantic-direct" });
+  assertViteChild(reports.viteLocalPresetNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, label: "Vite local report", loading: "local-preset", scenario: "native-literal" });
+  assertHmrChild(reports.hmrDefaults, { counts, label: "HMR/defaults/bare", loading: "bare-package-preset", mode: "defaults", scenarios: PRIMARY_HMR_SCENARIOS });
+  assertHmrChild(reports.hmrNormalized, { counts, label: "HMR/normalized/bare", loading: "bare-package-preset", mode: "normalized", scenarios: PRIMARY_HMR_SCENARIOS });
+  assertHmrChild(reports.hmrLocalPresetDefaults, { counts, label: "HMR/defaults/local", loading: "local-preset", mode: "defaults", scenarios: ["config"] });
+  assertHmrChild(reports.hmrLocalPresetNormalized, { counts, label: "HMR/normalized/local", loading: "local-preset", mode: "normalized", scenarios: ["config"] });
+  assertBrowserChild(reports.browser, counts);
+  return { counts, nodeOnly: isNodeRuntime(report.protocol.runtime) && Object.values(reports).every((child) => isNodeChildEnvironment(child?.environment)), reports };
 }
 
 export async function executeSuitePlan(plan, { onStepCompleted = async () => {}, readReport = readJsonReport, runCommand = runChildCommand, timestamp = new Date().toISOString() } = {}) {
@@ -142,6 +617,9 @@ export async function executeSuitePlan(plan, { onStepCompleted = async () => {},
     logProgress(`completed ${step.id}`);
   }
 
+  const presetLoadingParity = assertSuitePresetLoadingParity(reports);
+  const presetTransformDiskCache = assertSuitePresetTransformDiskCache(reports);
+
   return {
     benchmark: "teacss-tailwind-benchmark-suite",
     diagnostics: {
@@ -156,16 +634,26 @@ export async function executeSuitePlan(plan, { onStepCompleted = async () => {},
       browser: reports.browser,
       hmr: {
         defaults: reports.hmrDefaults,
+        localPreset: {
+          defaults: reports.hmrLocalPresetDefaults,
+          normalized: reports.hmrLocalPresetNormalized,
+        },
         normalized: reports.hmrNormalized,
       },
       vite: {
+        localPreset: {
+          nativeLiteral: reports.viteLocalPresetNativeLiteral,
+        },
         nativeLiteral: reports.viteNativeLiteral,
         semanticDirect: reports.viteSemanticDirect,
       },
     },
     protocol: {
       correctnessFirst: true,
+      presetLoadingParity,
+      presetTransformDiskCache,
       quick: plan.some((step) => step.type === "measurement" && step.args.includes("--quick")),
+      runtime: currentRuntimeMetadata(),
     },
     schemaVersion: 1,
     timestamp,
@@ -177,6 +665,7 @@ export async function executeSuitePlan(plan, { onStepCompleted = async () => {},
 }
 
 export function assertSuiteRepositoryContract(report, repositoryStart, repositoryEnd) {
+  const measurementContract = assertSuiteMeasurementContract(report);
   const repository = assertRepositoryUnchanged(repositoryStart, repositoryEnd, "benchmark suite");
   const build = report.protocol?.build;
   if (build?.completedBeforeMeasurements !== true || build.unchangedThroughout !== true || !Number.isSafeInteger(build.fileCount) || build.fileCount < 1 || !/^[a-f0-9]{64}$/.test(build.sha256 ?? "")) {
@@ -206,7 +695,66 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
   ) {
     throw new Error("benchmark suite is missing unchanged dependency provenance");
   }
-  const environments = [report.measurements.vite.nativeLiteral?.environment, report.measurements.vite.semanticDirect?.environment, report.measurements.hmr.defaults?.environment, report.measurements.hmr.normalized?.environment, report.measurements.browser?.environment];
+  const childReports = measurementContract.reports;
+  let recomputedPresetParity;
+  try {
+    recomputedPresetParity = assertSuitePresetLoadingParity(childReports);
+  } catch (error) {
+    throw new Error(`benchmark suite preset-loading parity validation failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+  }
+  const presetParity = report.protocol?.presetLoadingParity;
+  if (!isDeepStrictEqual(presetParity, recomputedPresetParity)) {
+    throw new Error("benchmark suite preset-loading parity provenance does not match child reports");
+  }
+  let recomputedPresetTransformDiskCache;
+  try {
+    recomputedPresetTransformDiskCache = assertSuitePresetTransformDiskCache(childReports);
+  } catch (error) {
+    throw new Error(`benchmark suite preset-transform disk-cache validation failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
+  }
+  if (!isDeepStrictEqual(report.protocol?.presetTransformDiskCache, recomputedPresetTransformDiskCache)) {
+    throw new Error("benchmark suite preset-transform disk-cache provenance does not match child reports");
+  }
+  const viteParity = presetParity?.vite?.nativeLiteral;
+  const hmrDefaultsParity = presetParity?.hmr?.defaults;
+  const hmrNormalizedParity = presetParity?.hmr?.normalized;
+  if (
+    !Array.isArray(viteParity?.modes) ||
+    viteParity.modes.length !== 2 ||
+    viteParity.modes[0] !== "defaults" ||
+    viteParity.modes[1] !== "normalized" ||
+    !/^[a-f0-9]{64}$/.test(viteParity.sourceSha256ByMode?.defaults ?? "") ||
+    !/^[a-f0-9]{64}$/.test(viteParity.sourceSha256ByMode?.normalized ?? "") ||
+    hmrDefaultsParity?.mode !== "defaults" ||
+    !/^[a-f0-9]{64}$/.test(hmrDefaultsParity.sourceSha256 ?? "") ||
+    hmrNormalizedParity?.mode !== "normalized" ||
+    !/^[a-f0-9]{64}$/.test(hmrNormalizedParity.sourceSha256 ?? "")
+  ) {
+    throw new Error("benchmark suite is missing preset-loading parity provenance");
+  }
+  const nativePresetMap = report.measurements?.vite?.nativeLiteral?.teacssPresets;
+  const semanticPresetMap = assertBarePresetMap(report.measurements?.vite?.semanticDirect, "semantic-direct");
+  const browserPresetMap = assertBarePresetMap(report.measurements?.browser, "browser");
+  if (!isDeepStrictEqual(semanticPresetMap, nativePresetMap)) {
+    throw new Error("semantic-direct preset metadata does not match native-literal");
+  }
+  if (!isDeepStrictEqual(browserPresetMap, nativePresetMap)) {
+    throw new Error("browser preset metadata does not match native-literal");
+  }
+  assertScenario(report.measurements?.vite?.nativeLiteral, "native-literal", "Vite native report");
+  assertScenario(report.measurements?.vite?.localPreset?.nativeLiteral, "native-literal", "Vite local report");
+  assertScenario(report.measurements?.vite?.semanticDirect, "semantic-direct", "Vite semantic report");
+  assertScenario(report.measurements?.browser, "native-literal", "browser report");
+  const environments = [
+    report.measurements.vite.nativeLiteral?.environment,
+    report.measurements.vite.semanticDirect?.environment,
+    report.measurements.vite.localPreset?.nativeLiteral?.environment,
+    report.measurements.hmr.defaults?.environment,
+    report.measurements.hmr.normalized?.environment,
+    report.measurements.hmr.localPreset?.defaults?.environment,
+    report.measurements.hmr.localPreset?.normalized?.environment,
+    report.measurements.browser?.environment,
+  ];
   for (const environment of environments) {
     if (environment?.gitUnchangedThroughout !== true) throw new Error("benchmark child did not prove an unchanged repository state");
     if (environment.buildArtifactsSha256 !== build.sha256) throw new Error("benchmark child build provenance does not match the aggregate suite");
@@ -216,7 +764,7 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
     }
   }
   return {
-    citable: report.protocol?.quick === false && !repository.dirty,
+    citable: report.protocol.quick === false && measurementContract.counts.measuredRuns === 20 && measurementContract.counts.warmupRuns === 2 && measurementContract.nodeOnly && !repository.dirty,
     clean: !repository.dirty,
     commit: repository.commit,
     dirty: repository.dirty,

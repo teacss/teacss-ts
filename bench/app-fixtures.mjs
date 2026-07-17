@@ -1,12 +1,85 @@
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const SIDES = ["tailwind", "teacss"];
+export const TEACSS_PRESET_LOADINGS = Object.freeze(["bare-package-preset", "local-preset"]);
+export const DEFAULT_TEACSS_PRESET_LOADING = "local-preset";
 const TOKENS_PER_ELEMENT = 10;
 
 function assertSide(side) {
   if (!SIDES.includes(side)) {
     throw new TypeError(`side must be tailwind or teacss; received ${side}`);
+  }
+}
+
+function assertPresetLoading(presetLoading) {
+  if (!TEACSS_PRESET_LOADINGS.includes(presetLoading)) {
+    throw new TypeError(`presetLoading must be ${TEACSS_PRESET_LOADINGS.join(" or ")}; received ${presetLoading}`);
+  }
+}
+
+export function presetTransformDiskCacheProtocol(presetLoading, environment = process.env) {
+  assertPresetLoading(presetLoading);
+  if (presetLoading === "bare-package-preset") {
+    return { applicable: false, controlled: true, state: "not-applicable" };
+  }
+  const configured = environment.TEACSS_PRESET_TRANSFORM_CACHE;
+  const value = configured ?? "<default-enabled>";
+  if (/^(?:0|false)$/i.test(configured ?? "")) {
+    return { applicable: true, controlled: true, environment: `TEACSS_PRESET_TRANSFORM_CACHE=${value}`, state: "disabled" };
+  }
+  return { applicable: true, controlled: false, environment: `TEACSS_PRESET_TRANSFORM_CACHE=${value}`, state: "enabled-uncontrolled" };
+}
+
+export function createPresetTransformDiskCacheMeasurementProtocol({ cacheEntriesAfterPreparation, cacheEntriesBeforePreparation, environment = process.env, measurementsRun, preparation, presetLoading }) {
+  const inherited = presetTransformDiskCacheProtocol(presetLoading, environment);
+  const scope = "local-preset-transform-disk-cache";
+  if (!inherited.applicable) return { ...inherited, measurement: "not-applicable", scope };
+  if (!Number.isSafeInteger(cacheEntriesBeforePreparation) || cacheEntriesBeforePreparation < 0 || !Number.isSafeInteger(cacheEntriesAfterPreparation) || cacheEntriesAfterPreparation < 0) {
+    throw new TypeError("preset transform disk-cache entry counts must be non-negative integers");
+  }
+  if (cacheEntriesBeforePreparation !== 0) throw new Error("fixture-local preset transform disk cache must start empty");
+  if (typeof preparation !== "string" || preparation.length === 0) throw new TypeError("preset transform disk-cache preparation must be named");
+  if (typeof measurementsRun !== "boolean") throw new TypeError("measurementsRun must be a boolean");
+
+  if (inherited.state === "disabled") {
+    if (cacheEntriesAfterPreparation !== 0) throw new Error("disabled cache wrote preset transform entries");
+    return {
+      ...inherited,
+      cacheEntriesAfterPreparation,
+      cacheEntriesBeforePreparation,
+      fixtureCache: "isolated",
+      measurement: measurementsRun ? "disabled" : "not-run",
+      preparation,
+      scope,
+    };
+  }
+  if (cacheEntriesAfterPreparation === 0) throw new Error("empty fixture-local cache did not prime during preparation");
+  return {
+    ...inherited,
+    cacheEntriesAfterPreparation,
+    cacheEntriesBeforePreparation,
+    controlled: true,
+    fixtureCache: "isolated",
+    measurement: measurementsRun ? "warm-prime" : "not-run",
+    preparation,
+    scope,
+    state: "warm-prime",
+  };
+}
+
+export function presetTransformDiskCacheDirectory(root) {
+  return join(root, "node_modules", ".cache", "teacss", "preset-transform");
+}
+
+export async function presetTransformDiskCacheEntryCount(root) {
+  try {
+    const entries = await readdir(presetTransformDiskCacheDirectory(root), { withFileTypes: true });
+    return entries.filter((entry) => entry.isFile() && /^[a-f0-9]{2}[.]json$/u.test(entry.name)).length;
+  } catch (error) {
+    if (error?.code === "ENOENT") return 0;
+    throw error;
   }
 }
 
@@ -140,15 +213,15 @@ ${components}
 `;
 }
 
-function renderEngineCss(side, mode) {
+function renderEngineCss(side, mode, presetLoading) {
   if (side === "tailwind") {
     const entry = mode === "normalized" ? "tailwindcss/utilities.css" : "tailwindcss";
     return `@import "${entry}" source(none);\n@source "./generated/**/*.tsx";\n`;
   }
-  return `@preset "../benchmark-preset.mjs";\n@source "./generated/**/*.tsx";\n@teacss;\n`;
+  return `@preset "${teacssPresetSpecifier(presetLoading)}";\n@source "./generated/**/*.tsx";\n@teacss;\n`;
 }
 
-function renderTeacssPreset(mode) {
+export function renderTeacssPreset(mode) {
   const invocation = mode === "normalized" ? "presetStandard({ compileClass: false, preflight: false })" : "presetStandard()";
   const normalized = mode === "normalized" ? "\n  preflights: [],\n  safelist: []," : "";
   return `import { presetStandard } from "@teacss/preset-standard";
@@ -168,6 +241,31 @@ export default {
 `;
 }
 
+export function teacssPresetSpecifier(presetLoading) {
+  assertPresetLoading(presetLoading);
+  return presetLoading === "bare-package-preset" ? "@teacss-bench/preset" : "../benchmark-preset.mjs";
+}
+
+function teacssPresetSourceSha256(source) {
+  return createHash("sha256").update(source).digest("hex");
+}
+
+export async function materializeTeacssPreset({ presetLoading, root, source }) {
+  assertPresetLoading(presetLoading);
+  if (presetLoading === "local-preset") {
+    // The local transform cache resolves to the nearest node_modules. Keep it
+    // fixture-local so preparing a fixture also starts from an auditable empty
+    // cache instead of inheriting the benchmark project's cache.
+    await mkdir(join(root, "node_modules"), { recursive: true });
+    await writeFile(join(root, "benchmark-preset.mjs"), source);
+  } else {
+    const packageRoot = join(root, "node_modules", "@teacss-bench", "preset");
+    await mkdir(packageRoot, { recursive: true });
+    await Promise.all([writeFile(join(packageRoot, "index.mjs"), source), writeFile(join(packageRoot, "package.json"), `${JSON.stringify({ exports: "./index.mjs", name: "@teacss-bench/preset", private: true, type: "module" }, null, 2)}\n`)]);
+  }
+  return { loading: presetLoading, sourceSha256: teacssPresetSourceSha256(source) };
+}
+
 const INDEX_HTML = `<!doctype html>
 <html lang="en">
   <head>
@@ -183,7 +281,7 @@ const INDEX_HTML = `<!doctype html>
 `;
 
 function renderMain(side) {
-  const styleImports = side === "teacss" ? 'import "virtual:teacss.css";\nimport "./base.css";\nimport "./index.css";' : 'import "./base.css";\nimport "./index.css";';
+  const styleImports = side === "teacss" ? 'import "virtual:teacss.css";\nimport "./base.css";' : 'import "./base.css";\nimport "./index.css";';
   return `import { createRoot } from "react-dom/client";
 ${styleImports}
 import { App } from "./app";
@@ -200,7 +298,7 @@ html, body { margin: 0; min-height: 100%; }
 body { font-family: system-ui, sans-serif; }
 `;
 
-async function materializeSide({ corpus, fixtureRoot, manifest, mode, side }) {
+async function materializeSide({ corpus, fixtureRoot, manifest, mode, presetLoading, presetSource, side }) {
   const root = join(fixtureRoot, `react-${side}`);
   const sourceRoot = join(root, "src");
   const generatedRoot = join(sourceRoot, "generated");
@@ -214,22 +312,27 @@ async function materializeSide({ corpus, fixtureRoot, manifest, mode, side }) {
     writeFile(join(root, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`),
     writeFile(join(sourceRoot, "app.tsx"), renderApp(corpus)),
     writeFile(join(sourceRoot, "base.css"), BASE_CSS),
-    writeFile(join(sourceRoot, "index.css"), renderEngineCss(side, mode)),
+    writeFile(join(sourceRoot, "index.css"), renderEngineCss(side, mode, presetLoading)),
     writeFile(join(sourceRoot, "main.tsx"), renderMain(side)),
   ];
   if (side === "teacss") {
-    fixtureWrites.push(writeFile(join(root, "benchmark-preset.mjs"), renderTeacssPreset(mode)));
+    fixtureWrites.push(materializeTeacssPreset({ presetLoading, root, source: presetSource }));
   }
   await Promise.all(fixtureWrites);
 
   return { manifestPath: join(root, "manifest.json"), root, side };
 }
 
-export async function prepareAppFixtures({ corpus, fixtureRoot, mode = "defaults" }) {
+export async function prepareAppFixtures({ corpus, fixtureRoot, mode = "defaults", presetLoading = DEFAULT_TEACSS_PRESET_LOADING, teacssPresetSource }) {
   if (mode !== "defaults" && mode !== "normalized") {
     throw new TypeError(`mode must be defaults or normalized; received ${mode}`);
   }
-  const manifest = { corpus: corpus.manifest, fixtureVersion: 1, mode };
-  const [tailwind, teacss] = await Promise.all(SIDES.map((side) => materializeSide({ corpus, fixtureRoot, manifest, mode, side })));
+  assertPresetLoading(presetLoading);
+  const presetSource = teacssPresetSource ?? renderTeacssPreset(mode);
+  if (typeof presetSource !== "string" || presetSource.length === 0) {
+    throw new TypeError("teacssPresetSource must be a non-empty string");
+  }
+  const manifest = { corpus: corpus.manifest, fixtureVersion: 2, mode, teacssPreset: { loading: presetLoading, sourceSha256: teacssPresetSourceSha256(presetSource) } };
+  const [tailwind, teacss] = await Promise.all(SIDES.map((side) => materializeSide({ corpus, fixtureRoot, manifest, mode, presetLoading, presetSource, side })));
   return { manifest, tailwind, teacss };
 }

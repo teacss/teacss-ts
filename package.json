@@ -23,6 +23,7 @@
     "bench:all": "cd bench && bun run bench:all",
     "bench:browser": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:browser",
     "bench:hmr": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:hmr",
+    "bench:preset-cache": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:preset-cache",
     "bench:validate": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:validate",
     "bench:vite": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:vite --mode both",
     "build": "node scripts/build.mjs",

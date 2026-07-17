@@ -4,11 +4,12 @@ import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { assertRenderedCorpusShape, expectedRenderedTargetClasses, prepareAppFixtures } from "./app-fixtures.mjs";
+import { assertRenderedCorpusShape, createPresetTransformDiskCacheMeasurementProtocol, expectedRenderedTargetClasses, prepareAppFixtures, presetTransformDiskCacheEntryCount, TEACSS_PRESET_LOADINGS } from "./app-fixtures.mjs";
 import { createRunSchedule, summarizeSamples } from "./benchmark-statistics.mjs";
 import { validateBuiltCssDeclarations } from "./built-css-parity.mjs";
 import { collectOutputMetrics } from "./output-metrics.mjs";
 import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
+import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
 import { auditSelectorCoverage } from "./selector-coverage.mjs";
 import { loadScenarioCorpus } from "./vite-bench.mjs";
 import { createViteConfig } from "./vite-config.mjs";
@@ -16,9 +17,16 @@ import { createViteConfig } from "./vite-config.mjs";
 const BENCH_DIRECTORY = dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = dirname(BENCH_DIRECTORY);
 const SIDES = ["teacss", "tailwind"];
-const VIEWPORT = Object.freeze({ deviceScaleFactor: 1, height: 900, width: 1_440 });
+export const BROWSER_VIEWPORT = Object.freeze({ deviceScaleFactor: 1, height: 900, width: 1_440 });
+export const DEFAULT_BROWSER_PRESET_LOADING = "bare-package-preset";
 
-const BROWSER_METRICS = [
+function assertPresetLoading(presetLoading) {
+  if (!TEACSS_PRESET_LOADINGS.includes(presetLoading)) {
+    throw new TypeError(`presetLoading must be ${TEACSS_PRESET_LOADINGS.join(" or ")}; received ${presetLoading}`);
+  }
+}
+
+export const BROWSER_METRICS = Object.freeze([
   "classApplyWallMs",
   "classApplyRecalcStyleMs",
   "classApplyRecalcStyleCount",
@@ -37,7 +45,7 @@ const BROWSER_METRICS = [
   "taskMs",
   "jsHeapUsedBytes",
   "nodes",
-];
+]);
 const COMPARABLE_BROWSER_METRICS = ["classApplyWallMs", "classApplyRecalcStyleMs", "classApplyRecalcStyleCount", "classApplyLayoutMs", "classApplyLayoutCount", "classApplyTaskMs"];
 
 function availableSummary(samples, name) {
@@ -458,8 +466,9 @@ export async function measureProductionPage({ browser, expectedTargetClasses, ur
   }
 }
 
-export async function runBrowserSamples({ browser, corpus, endpoints, expectedSignature, measure = measureProductionPage, measuredRuns = 20, requireMirroredGeometry = true, viewport, warmupRuns = 2 }) {
+export async function runBrowserSamples({ browser, corpus, endpoints, expectedSignature, measure = measureProductionPage, measuredRuns = 20, mode, requireMirroredGeometry = true, viewport, warmupRuns = 2 }) {
   if (!corpus) throw new TypeError("corpus is required");
+  if (mode !== "defaults" && mode !== "normalized") throw new TypeError(`mode must be defaults or normalized; received ${mode ?? "missing"}`);
   const samples = { tailwind: [], teacss: [] };
   const expectedTargetClasses = Object.fromEntries(SIDES.map((side) => [side, expectedRenderedTargetClasses(corpus, side)]));
   let expectedClassTargetCount;
@@ -502,7 +511,7 @@ export async function runBrowserSamples({ browser, corpus, endpoints, expectedSi
       if (run.phase === "measured") {
         const { classCounts: _classCounts, liveCssSources: _liveCssSources, targetClasses: _targetClasses, ...identity } = result.identity;
         identity.liveDeclarations = liveDeclarations.declarations;
-        samples[side].push({ ...result, identity, index: run.index, side });
+        samples[side].push({ ...result, identity, index: run.index, mode, side });
       }
     }
   }
@@ -532,7 +541,7 @@ async function packageVersion(path) {
   return JSON.parse(await readFile(path, "utf8")).version;
 }
 
-async function environmentMetadata(browserVersion, repository) {
+async function environmentMetadata(browserVersion, repository, runtime = currentRuntimeMetadata()) {
   const [playwrightCore, react, tailwind, teacss, vite] = await Promise.all([
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "playwright-core", "package.json")),
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "react", "package.json")),
@@ -548,9 +557,9 @@ async function environmentMetadata(browserVersion, repository) {
     ...repositoryEnvironment(repository),
     machine: machine(),
     memoryBytes: totalmem(),
-    node: process.version,
-    nodeBinary: process.execPath,
     platform: `${platform()} ${release()}`,
+    runtime,
+    ...(runtime.name === "node" ? { node: runtime.version, nodeBinary: runtime.executable } : { bun: runtime.version, bunBinary: runtime.executable }),
     versions: { playwrightCore, react, tailwind, teacss, vite },
   };
 }
@@ -578,12 +587,13 @@ async function closePreviewServers(servers) {
   await Promise.allSettled(servers.toReversed().map((server) => server.close()));
 }
 
-async function runBrowserMode({ browser, corpus, measuredRuns, mode, warmupRuns }) {
-  const temporaryRoot = await mkdtemp(join(tmpdir(), `teacss-browser-${mode}-`));
-  const fixtureRoot = join(BENCH_DIRECTORY, "fixtures", ".generated", `browser-${process.pid}-${mode}`);
+async function runBrowserMode({ browser, corpus, measuredRuns, mode, presetLoading, warmupRuns }) {
+  const temporaryRoot = await mkdtemp(join(tmpdir(), `teacss-browser-${mode}-${presetLoading}-`));
+  const fixtureRoot = join(BENCH_DIRECTORY, "fixtures", ".generated", `browser-${process.pid}-${mode}-${presetLoading}`);
   const servers = [];
   try {
-    const fixtures = await prepareAppFixtures({ corpus, fixtureRoot, mode });
+    const fixtures = await prepareAppFixtures({ corpus, fixtureRoot, mode, presetLoading });
+    const cacheEntriesBeforeBuild = await presetTransformDiskCacheEntryCount(fixtures.teacss.root);
     const { build, preview } = await import("vite");
     const outDirs = {
       tailwind: join(temporaryRoot, "tailwind-dist"),
@@ -592,12 +602,22 @@ async function runBrowserMode({ browser, corpus, measuredRuns, mode, warmupRuns 
     const validation = {};
 
     for (const side of SIDES) {
-      logProgress(`${mode}: production build — ${side}`);
+      logProgress(`${mode}/${presetLoading}: production build — ${side}`);
       await build(await createViteConfig({ mode, outDir: outDirs[side], root: fixtures[side].root, side }));
       await prepareBrowserOutput(outDirs[side]);
       validation[side] = await validateBrowserOutput({ corpus, mode, outDir: outDirs[side], side });
-      logProgress(`${mode}: ${side} CSS ${validation[side].coverage.actualCount}/${validation[side].coverage.expectedCount} selectors`);
+      logProgress(`${mode}/${presetLoading}: ${side} CSS ${validation[side].coverage.actualCount}/${validation[side].coverage.expectedCount} selectors`);
     }
+    const presetTransformDiskCache = {
+      ...createPresetTransformDiskCacheMeasurementProtocol({
+        cacheEntriesAfterPreparation: await presetTransformDiskCacheEntryCount(fixtures.teacss.root),
+        cacheEntriesBeforePreparation: cacheEntriesBeforeBuild,
+        measurementsRun: false,
+        preparation: "untimed-production-build",
+        presetLoading,
+      }),
+      runtimeImpact: "untimed-production-build-only",
+    };
 
     const endpoints = {};
     for (const side of SIDES) {
@@ -612,22 +632,27 @@ async function runBrowserMode({ browser, corpus, measuredRuns, mode, warmupRuns 
       endpoints,
       expectedSignature: corpus.manifest.sha256,
       measuredRuns,
+      mode,
       requireMirroredGeometry: mode === "normalized",
       measure: async (sample) => {
-        logProgress(`${mode}: ${sample.phase} ${sample.index + 1} — ${sample.side}`);
+        logProgress(`${mode}/${presetLoading}: ${sample.phase} ${sample.index + 1} — ${sample.side}`);
         return measureProductionPage(sample);
       },
-      viewport: VIEWPORT,
+      viewport: BROWSER_VIEWPORT,
       warmupRuns,
     });
     return {
-      ...result,
-      comparison: createBrowserComparison({
-        geometryFingerprints: result.geometryFingerprints,
-        summary: result.summary,
-        unclassedGeometryFingerprints: result.unclassedGeometryFingerprints,
-      }),
-      validation,
+      presetTransformDiskCache,
+      result: {
+        ...result,
+        comparison: createBrowserComparison({
+          geometryFingerprints: result.geometryFingerprints,
+          summary: result.summary,
+          unclassedGeometryFingerprints: result.unclassedGeometryFingerprints,
+        }),
+        validation,
+      },
+      teacssPreset: fixtures.manifest.teacssPreset,
     };
   } finally {
     await closePreviewServers(servers);
@@ -635,35 +660,44 @@ async function runBrowserMode({ browser, corpus, measuredRuns, mode, warmupRuns 
   }
 }
 
-export async function runBrowserBenchmark({ measuredRuns = 20, mode = "normalized", scenario = "native-literal", warmupRuns = 2 } = {}) {
+export async function runBrowserBenchmark({ measuredRuns = 20, mode = "normalized", presetLoading = DEFAULT_BROWSER_PRESET_LOADING, scenario = "native-literal", warmupRuns = 2 } = {}) {
   const repositoryStart = captureRepositoryState(REPOSITORY_ROOT);
+  const runtime = currentRuntimeMetadata();
   const modes = mode === "both" ? ["defaults", "normalized"] : [mode];
   if (modes.some((entry) => entry !== "defaults" && entry !== "normalized")) {
     throw new TypeError(`mode must be defaults, normalized, or both; received ${mode}`);
   }
+  assertPresetLoading(presetLoading);
   const corpus = await loadScenarioCorpus(scenario);
   const browser = await launchChrome();
   try {
     const results = {};
+    const presetTransformDiskCache = {};
+    const teacssPresets = {};
     for (const currentMode of modes) {
-      results[currentMode] = await runBrowserMode({ browser, corpus, measuredRuns, mode: currentMode, warmupRuns });
+      const modeReport = await runBrowserMode({ browser, corpus, measuredRuns, mode: currentMode, presetLoading, warmupRuns });
+      results[currentMode] = modeReport.result;
+      presetTransformDiskCache[currentMode] = modeReport.presetTransformDiskCache;
+      teacssPresets[currentMode] = modeReport.teacssPreset;
     }
     const repository = assertRepositoryUnchanged(repositoryStart, captureRepositoryState(REPOSITORY_ROOT), "browser benchmark");
     return {
       benchmark: "mirrored-react-vite-browser-runtime",
       corpus: corpus.manifest,
-      environment: await environmentMetadata(browser.version(), repository),
+      environment: await environmentMetadata(browser.version(), repository, runtime),
       protocol: {
         context: "fresh context per sample",
         measuredRuns,
         order: "alternating",
+        presetTransformDiskCache,
         runtime: "production build + Vite preview",
-        viewport: VIEWPORT,
+        viewport: BROWSER_VIEWPORT,
         warmupRuns,
       },
       results,
       scenario,
       schemaVersion: 1,
+      teacssPresets,
       timestamp: new Date().toISOString(),
     };
   } finally {
@@ -676,13 +710,14 @@ async function main() {
     options: {
       mode: { default: "normalized", type: "string" },
       output: { type: "string" },
+      "preset-loading": { default: DEFAULT_BROWSER_PRESET_LOADING, type: "string" },
       quick: { default: false, type: "boolean" },
       scenario: { default: "native-literal", type: "string" },
     },
     strict: true,
   });
   const counts = browserRunCounts(values.quick);
-  const report = await runBrowserBenchmark({ ...counts, mode: values.mode, scenario: values.scenario });
+  const report = await runBrowserBenchmark({ ...counts, mode: values.mode, presetLoading: values["preset-loading"], scenario: values.scenario });
   if (values.output) {
     const output = resolve(values.output);
     await mkdir(dirname(output), { recursive: true });

@@ -6,10 +6,11 @@ import { performance } from "node:perf_hooks";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { assertRenderedCorpusShape, expectedRenderedTargetClasses, prepareAppFixtures } from "./app-fixtures.mjs";
+import { assertRenderedCorpusShape, createPresetTransformDiskCacheMeasurementProtocol, expectedRenderedTargetClasses, prepareAppFixtures, presetTransformDiskCacheEntryCount, presetTransformDiskCacheProtocol, TEACSS_PRESET_LOADINGS, teacssPresetSpecifier } from "./app-fixtures.mjs";
 import { createRunSchedule, summarizeSamples } from "./benchmark-statistics.mjs";
 import { validateBuiltCssDeclarations } from "./built-css-parity.mjs";
 import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
+import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
 import { loadScenarioCorpus } from "./vite-bench.mjs";
 import { createViteConfig } from "./vite-config.mjs";
 
@@ -20,6 +21,7 @@ const HOST = "127.0.0.1";
 export const HMR_SCENARIOS = ["noop", "existing-token", "new-token", "delete-token", "config"];
 export const DEFAULT_HMR_CORPUS = "native-literal";
 export const DEFAULT_HMR_MEASURED_RUNS = 20;
+export const DEFAULT_HMR_PRESET_LOADING = "bare-package-preset";
 export const DEFAULT_HMR_WARMUP_RUNS = 2;
 
 const SIDES = ["tailwind", "teacss"];
@@ -41,6 +43,14 @@ const TOKENS = {
   },
 };
 
+export function hmrPresetTransformCachePreparation({ environment = process.env, presetLoading, warmupRuns }) {
+  if (!Number.isSafeInteger(warmupRuns) || warmupRuns < 0) throw new TypeError("warmupRuns must be a non-negative integer");
+  const inherited = presetTransformDiskCacheProtocol(presetLoading, environment);
+  if (!inherited.applicable) return "not-applicable";
+  if (inherited.state === "disabled") return "cache-disabled-no-prime";
+  return warmupRuns === 0 ? "dedicated-untimed-prime" : "first-scenario-warmup";
+}
+
 function assertChoice(name, value, choices) {
   if (!choices.includes(value)) throw new TypeError(`${name} must be ${choices.join(" or ")}; received ${value}`);
 }
@@ -54,16 +64,19 @@ function renderSeed(side) {
   return `export function HmrSeed() {\n  return <div hidden data-hmr-seed className="${tokens.existingA} ${tokens.existingB}" />;\n}\n`;
 }
 
-function renderEntryCss(side, mode, configured) {
+function renderEntryCss(side, mode, configured, presetLoading) {
   const sources = '@source "./generated/**/*.tsx";\n@source "./hmr-seed.tsx";\n@source "./hmr-target.tsx";';
-  const runtimeVariable = ":root { --color-benchmark-500: rgb(4 5 6); }";
   if (side === "tailwind") {
     const entry = mode === "normalized" ? "tailwindcss/utilities.css" : "tailwindcss";
     const theme = configured ? "\n@theme { --color-benchmark-500: rgb(4 5 6); }" : "";
-    return `@import "${entry}" source(none);\n${sources}${theme}\n${runtimeVariable}\n`;
+    return `@import "${entry}" source(none);\n${sources}${theme}\n`;
   }
   const custom = configured ? "\n@custom { --color-benchmark-500: rgb(4 5 6); }" : "";
-  return `@preset "../benchmark-preset.mjs";${custom}\n@teacss;\n${runtimeVariable}\n`;
+  return `@preset "${teacssPresetSpecifier(presetLoading)}";${custom}\n@teacss;\n`;
+}
+
+export function renderHmrRuntimeCss() {
+  return ":root { --color-benchmark-500: rgb(4 5 6); }\n";
 }
 
 export function renderHmrTeacssPreset(mode) {
@@ -104,14 +117,15 @@ export function renderHmrIndex() {
 `;
 }
 
-export function createHmrScenario({ mode = "normalized", name, side }) {
+export function createHmrScenario({ mode = "normalized", name, presetLoading = DEFAULT_HMR_PRESET_LOADING, side }) {
   assertChoice("side", side, SIDES);
   assertChoice("mode", mode, MODES);
   assertChoice("name", name, HMR_SCENARIOS);
+  assertChoice("presetLoading", presetLoading, TEACSS_PRESET_LOADINGS);
 
   const tokens = TOKENS[side];
-  const initialEntryCss = renderEntryCss(side, mode, false);
-  const updatedEntryCss = renderEntryCss(side, mode, name === "config");
+  const initialEntryCss = renderEntryCss(side, mode, false, presetLoading);
+  const updatedEntryCss = renderEntryCss(side, mode, name === "config", presetLoading);
   let initialClass = tokens.existingA;
   let updatedClass = tokens.existingA;
   let initialExpectation = { className: initialClass, paddingTop: "11.125px", revision: "0" };
@@ -151,6 +165,7 @@ export function createHmrScenario({ mode = "normalized", name, side }) {
     mode,
     mutatedFile,
     name,
+    presetLoading,
     removedToken,
     expectedCssCompaction: name === "delete-token" ? side === "teacss" : null,
     expectedGeneratedToken,
@@ -324,17 +339,18 @@ if (import.meta.hot) {
 `;
 }
 
-function renderHmrMain(side) {
-  const styles = side === "teacss" ? 'import "virtual:teacss.css";\nimport "./base.css";\nimport "./index.css";' : 'import "./base.css";\nimport "./index.css";';
+export function renderHmrMain(side) {
+  assertChoice("side", side, SIDES);
+  const styles = side === "teacss" ? 'import "virtual:teacss.css";\nimport "./base.css";\nimport "./runtime.css";' : 'import "./base.css";\nimport "./runtime.css";\nimport "./index.css";';
   return `${styles}\nimport "./hmr-entry";\n`;
 }
 
-async function prepareHmrFixtures({ corpus, fixtureRoot, mode }) {
-  const fixtures = await prepareAppFixtures({ corpus, fixtureRoot, mode });
+async function prepareHmrFixtures({ corpus, fixtureRoot, mode, presetLoading }) {
+  const fixtures = await prepareAppFixtures({ corpus, fixtureRoot, mode, presetLoading, teacssPresetSource: renderHmrTeacssPreset(mode) });
   await Promise.all(
     SIDES.flatMap((side) => {
       const fixture = fixtures[side];
-      const scenario = createHmrScenario({ mode, name: "noop", side });
+      const scenario = createHmrScenario({ mode, name: "noop", presetLoading, side });
       const sourceRoot = join(fixture.root, "src");
       return [
         writeFile(join(fixture.root, "index.html"), renderHmrIndex()),
@@ -343,7 +359,7 @@ async function prepareHmrFixtures({ corpus, fixtureRoot, mode }) {
         writeFile(join(sourceRoot, "hmr-target.tsx"), scenario.initialTarget),
         writeFile(join(sourceRoot, "index.css"), scenario.initialEntryCss),
         writeFile(join(sourceRoot, "main.tsx"), renderHmrMain(side)),
-        ...(side === "teacss" ? [writeFile(join(fixture.root, "benchmark-preset.mjs"), renderHmrTeacssPreset(mode))] : []),
+        writeFile(join(sourceRoot, "runtime.css"), renderHmrRuntimeCss()),
       ];
     }),
   );
@@ -587,8 +603,10 @@ async function runHmrSample({ browser, corpus, fixture, mode, runIndex, scenario
       generatedRulePresent: applied.generatedRulePresent,
       initialValidation,
       listenMs,
+      mode,
       port,
       runIndex,
+      scenario: scenario.name,
       side,
       totalMs,
       updateCount: applied.updateCount,
@@ -647,7 +665,7 @@ async function packageVersion(path) {
   return JSON.parse(await readFile(path, "utf8")).version;
 }
 
-export async function environmentMetadata(browserVersion, repository = { ...captureRepositoryState(REPOSITORY_ROOT), unchangedThroughout: false }) {
+export async function environmentMetadata(browserVersion, repository = { ...captureRepositoryState(REPOSITORY_ROOT), unchangedThroughout: false }, runtime = currentRuntimeMetadata()) {
   const [playwrightCore, react, tailwind, teacss, vite] = await Promise.all([
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "playwright-core", "package.json")),
     packageVersion(join(BENCH_DIRECTORY, "node_modules", "react", "package.json")),
@@ -663,45 +681,77 @@ export async function environmentMetadata(browserVersion, repository = { ...capt
     ...repositoryEnvironment(repository),
     machine: machine(),
     memoryBytes: totalmem(),
-    node: process.version,
-    nodeBinary: process.execPath,
     platform: `${platform()} ${release()}`,
+    runtime,
+    ...(runtime.name === "node" ? { node: runtime.version, nodeBinary: runtime.executable } : { bun: runtime.version, bunBinary: runtime.executable }),
     versions: { playwrightCore, react, tailwind, teacss, vite },
   };
 }
 
-export async function runHmrBenchmark({ corpusScenario = DEFAULT_HMR_CORPUS, measuredRuns = DEFAULT_HMR_MEASURED_RUNS, mode = "normalized", scenarios = HMR_SCENARIOS, timeoutMs = 30_000, warmupRuns = DEFAULT_HMR_WARMUP_RUNS } = {}) {
+export async function runHmrBenchmark({ corpusScenario = DEFAULT_HMR_CORPUS, measuredRuns = DEFAULT_HMR_MEASURED_RUNS, mode = "normalized", presetLoading = DEFAULT_HMR_PRESET_LOADING, scenarios = HMR_SCENARIOS, timeoutMs = 30_000, warmupRuns = DEFAULT_HMR_WARMUP_RUNS } = {}) {
   const repositoryStart = captureRepositoryState(REPOSITORY_ROOT);
+  const runtime = currentRuntimeMetadata();
   assertChoice("mode", mode, MODES);
+  assertChoice("presetLoading", presetLoading, TEACSS_PRESET_LOADINGS);
   for (const scenario of scenarios) assertChoice("scenario", scenario, HMR_SCENARIOS);
+  if (scenarios.length === 0) throw new TypeError("scenarios must contain at least one HMR scenario");
+  const cachePreparation = hmrPresetTransformCachePreparation({ presetLoading, warmupRuns });
   const corpus = await loadScenarioCorpus(corpusScenario);
-  const fixtureRoot = join(BENCH_DIRECTORY, "fixtures", ".generated", `hmr-${corpusScenario}-${mode}`);
-  const fixtures = await prepareHmrFixtures({ corpus, fixtureRoot, mode });
+  const fixtureRoot = join(BENCH_DIRECTORY, "fixtures", ".generated", `hmr-${corpusScenario}-${mode}-${presetLoading}`);
+  const fixtures = await prepareHmrFixtures({ corpus, fixtureRoot, mode, presetLoading });
+  const cacheEntriesBeforeWarmup = await presetTransformDiskCacheEntryCount(fixtures.teacss.root);
   const browser = await launchChrome();
   try {
+    let dedicatedPrime;
+    if (cachePreparation === "dedicated-untimed-prime") {
+      const name = scenarios[0];
+      logProgress(`${name}/${presetLoading}: dedicated unmeasured preset-transform cache prime — teacss`);
+      const scenario = createHmrScenario({ mode, name, presetLoading, side: "teacss" });
+      const sample = await runHmrSample({ browser, corpus, fixture: fixtures.teacss, mode, runIndex: -1, scenario, side: "teacss", timeoutMs });
+      const cacheEntriesAfter = await presetTransformDiskCacheEntryCount(fixtures.teacss.root);
+      if (cacheEntriesAfter === 0) throw new Error("dedicated HMR preset-transform cache prime did not populate the fixture-local cache");
+      dedicatedPrime = { cacheEntriesAfter, sample, scenario: name };
+    }
     const results = {};
+    let presetTransformDiskCache;
     for (const name of scenarios) {
       const samples = { tailwind: [], teacss: [] };
       for (const run of createRunSchedule({ measuredRuns, warmupRuns })) {
+        if (run.phase === "measured" && presetTransformDiskCache === undefined) {
+          presetTransformDiskCache = {
+            ...createPresetTransformDiskCacheMeasurementProtocol({
+              cacheEntriesAfterPreparation: await presetTransformDiskCacheEntryCount(fixtures.teacss.root),
+              cacheEntriesBeforePreparation: cacheEntriesBeforeWarmup,
+              measurementsRun: true,
+              preparation: cachePreparation,
+              presetLoading,
+            }),
+            access: presetLoading === "local-preset" ? "disk-or-process-local-transform-cache" : "not-applicable",
+            ...(dedicatedPrime ? { dedicatedPrime } : {}),
+            process: `shared-${runtime.name}-process-across-fresh-servers`,
+          };
+        }
         for (const side of run.order) {
-          logProgress(`${name}: ${run.phase} ${run.index + 1} — ${side}`);
-          const scenario = createHmrScenario({ mode, name, side });
+          logProgress(`${name}/${presetLoading}: ${run.phase} ${run.index + 1} — ${side}`);
+          const scenario = createHmrScenario({ mode, name, presetLoading, side });
           const sample = await runHmrSample({ browser, corpus, fixture: fixtures[side], mode, runIndex: run.index, scenario, side, timeoutMs });
           if (run.phase === "measured") samples[side].push(sample);
         }
       }
       results[name] = summarizeScenario(samples, name);
     }
+    if (presetTransformDiskCache === undefined) throw new Error("HMR benchmark produced no measured cache state");
     const repository = assertRepositoryUnchanged(repositoryStart, captureRepositoryState(REPOSITORY_ROOT), "HMR benchmark");
     return {
       benchmark: "mirrored-vite-hmr",
       browser: browser.version(),
       corpus: corpus.manifest,
-      environment: await environmentMetadata(browser.version(), repository),
+      environment: await environmentMetadata(browser.version(), repository, runtime),
       mode,
-      protocol: { measuredRuns, order: "alternating", server: "fresh-and-warmed-per-sample", timeoutMs, warmupRuns },
+      protocol: { measuredRuns, order: "alternating", presetTransformDiskCache, server: "fresh-and-warmed-per-sample", timeoutMs, warmupRuns },
       results,
       schemaVersion: 1,
+      teacssPreset: fixtures.manifest.teacssPreset,
       timestamp: new Date().toISOString(),
     };
   } finally {
@@ -721,6 +771,7 @@ async function main() {
       corpus: { default: DEFAULT_HMR_CORPUS, type: "string" },
       mode: { default: "normalized", type: "string" },
       output: { type: "string" },
+      "preset-loading": { default: DEFAULT_HMR_PRESET_LOADING, type: "string" },
       quick: { default: false, type: "boolean" },
       scenario: { default: "all", type: "string" },
       smoke: { default: false, type: "boolean" },
@@ -732,6 +783,7 @@ async function main() {
     corpusScenario: values.corpus,
     measuredRuns: values.smoke ? 1 : values.quick ? 3 : DEFAULT_HMR_MEASURED_RUNS,
     mode: values.mode,
+    presetLoading: values["preset-loading"],
     scenarios: parseScenarioOption(values.scenario),
     timeoutMs: Number(values["timeout-ms"]),
     warmupRuns: values.smoke ? 0 : values.quick ? 1 : DEFAULT_HMR_WARMUP_RUNS,

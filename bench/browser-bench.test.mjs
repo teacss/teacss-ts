@@ -11,6 +11,7 @@ import {
   createBrowserComparison,
   createBrowserContextOptions,
   createPreviewConfig,
+  DEFAULT_BROWSER_PRESET_LOADING,
   diffClassApplicationMetrics,
   extractCdpMetrics,
   measureProductionPage,
@@ -102,6 +103,10 @@ function sample({ cls, fcpMs, heapBytes, layoutMs, lcpMs, navigationMs, nodes, s
 }
 
 describe("browser benchmark reporting", () => {
+  it("uses the bare-package preset for production browser builds", () => {
+    expect(DEFAULT_BROWSER_PRESET_LOADING).toEqual("bare-package-preset");
+  });
+
   it("summarizes every available browser and CDP metric", () => {
     const summary = summarizeBrowserSamples([sample({ cls: 0, fcpMs: 8, heapBytes: 1_000, layoutMs: 2, lcpMs: 10, navigationMs: 10, nodes: 100, styleMs: 3, taskMs: 4 }), sample({ cls: 0.2, fcpMs: 18, heapBytes: 3_000, layoutMs: 4, lcpMs: 20, navigationMs: 20, nodes: 100, styleMs: 5, taskMs: 8 })]);
 
@@ -381,6 +386,7 @@ describe("browser sample protocol", () => {
       expectedSignature: "abc",
       measure,
       measuredRuns: 3,
+      mode: "normalized",
       viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
       warmupRuns: 1,
     });
@@ -389,7 +395,11 @@ describe("browser sample protocol", () => {
     expect(result.samples.teacss.length).toEqual(3);
     expect(result.samples.tailwind.length).toEqual(3);
     expect(result.samples.teacss[0].index).toEqual(0);
+    expect(result.samples.teacss[0].mode).toEqual("normalized");
+    expect(result.samples.teacss[0].side).toEqual("teacss");
     expect(result.samples.tailwind[1].index).toEqual(1);
+    expect(result.samples.tailwind[1].mode).toEqual("normalized");
+    expect(result.samples.tailwind[1].side).toEqual("tailwind");
     expect(result.summary.teacss.navigationMs.median).toEqual(10);
     expect(result.summary.tailwind.navigationMs.median).toEqual(10);
     expect(result.expectedNodeCount).toEqual(106);
@@ -419,6 +429,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure,
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -440,6 +451,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure,
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -462,6 +474,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure: divergentLayout,
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -474,6 +487,7 @@ describe("browser sample protocol", () => {
       expectedSignature: "abc",
       measure: divergentLayout,
       measuredRuns: 1,
+      mode: "normalized",
       requireMirroredGeometry: false,
       viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
       warmupRuns: 0,
@@ -494,6 +508,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure: divergentBaseline,
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -507,6 +522,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure: async ({ side }) => ({ failures: [], identity: browserIdentity(side, { classEffectObserved: false }), metrics }),
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -520,6 +536,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure: async ({ side }) => ({ failures: [], identity: browserIdentity(side, { targetClasses: [["0-0", side === "teacss" ? "w:[2px] p:[1px]" : "w-[2px] p-[1px]"]] }), metrics }),
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),
@@ -533,6 +550,7 @@ describe("browser sample protocol", () => {
         expectedSignature: "abc",
         measure: async ({ side }) => ({ failures: [], identity: browserIdentity(side, { liveCssSources: [":root{}"] }), metrics }),
         measuredRuns: 1,
+        mode: "normalized",
         viewport: { deviceScaleFactor: 1, height: 900, width: 1_440 },
         warmupRuns: 0,
       }),

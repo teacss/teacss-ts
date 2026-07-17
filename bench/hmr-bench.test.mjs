@@ -6,11 +6,15 @@ import {
   createHmrScenario,
   DEFAULT_HMR_CORPUS,
   DEFAULT_HMR_MEASURED_RUNS,
+  DEFAULT_HMR_PRESET_LOADING,
   DEFAULT_HMR_WARMUP_RUNS,
   environmentMetadata,
   findFreePort,
+  hmrPresetTransformCachePreparation,
   renderHmrEntry,
   renderHmrIndex,
+  renderHmrMain,
+  renderHmrRuntimeCss,
   renderHmrTeacssPreset,
   summarizeHmrSamples,
   waitForDevelopmentCorpus,
@@ -25,12 +29,26 @@ it("uses the formal 20 measured plus 2 warmup protocol by default", () => {
   expect(DEFAULT_HMR_WARMUP_RUNS).toEqual(2);
 });
 
-it("records the executable, browser, host, repository, and dependency versions", async () => {
+it("uses the bare-package preset as the primary HMR workload", () => {
+  expect(DEFAULT_HMR_PRESET_LOADING).toEqual("bare-package-preset");
+});
+
+it("uses a reported dedicated cache prime when smoke has no warmup", () => {
+  expect(hmrPresetTransformCachePreparation({ environment: { TEACSS_PRESET_TRANSFORM_CACHE: "true" }, presetLoading: "local-preset", warmupRuns: 0 })).toEqual("dedicated-untimed-prime");
+  expect(hmrPresetTransformCachePreparation({ environment: { TEACSS_PRESET_TRANSFORM_CACHE: "true" }, presetLoading: "local-preset", warmupRuns: 1 })).toEqual("first-scenario-warmup");
+  expect(hmrPresetTransformCachePreparation({ environment: { TEACSS_PRESET_TRANSFORM_CACHE: "false" }, presetLoading: "local-preset", warmupRuns: 0 })).toEqual("cache-disabled-no-prime");
+  expect(hmrPresetTransformCachePreparation({ environment: {}, presetLoading: "bare-package-preset", warmupRuns: 0 })).toEqual("not-applicable");
+});
+
+it("records the true executable runtime, browser, host, repository, and dependency versions", async () => {
   const environment = await environmentMetadata("Chrome benchmark-test");
 
   expect(environment.browser).toEqual("Chrome benchmark-test");
-  expect(environment.node).toEqual(process.version);
-  expect(environment.nodeBinary).toEqual(process.execPath);
+  expect(environment.runtime).toEqual({ executable: process.execPath, name: "bun", nodeCompatibilityVersion: process.version, version: process.versions.bun });
+  expect(environment.bun).toEqual(process.versions.bun);
+  expect(environment.bunBinary).toEqual(process.execPath);
+  expect(environment.node).toEqual(undefined);
+  expect(environment.nodeBinary).toEqual(undefined);
   expect(typeof environment.cpu).toEqual("string");
   expect(environment.gitClean).toEqual(!environment.gitDirty);
   expect(environment.gitUnchangedThroughout).toEqual(false);
@@ -90,15 +108,17 @@ describe("createHmrScenario", () => {
     const teacss = createHmrScenario({ mode: "defaults", name: "config", side: "teacss" });
 
     expect(tailwind.mutatedFile).toEqual("src/index.css");
-    expect(tailwind.initialMutation).toContain(":root { --color-benchmark-500: rgb(4 5 6); }");
+    expect(tailwind.initialMutation.includes(":root { --color-benchmark-500")).toEqual(false);
     expect(tailwind.initialMutation.includes("@theme { --color-benchmark-500")).toEqual(false);
     expect(tailwind.updatedMutation).toContain("@theme { --color-benchmark-500: rgb(4 5 6); }");
-    expect(tailwind.updatedMutation).toContain(":root { --color-benchmark-500: rgb(4 5 6); }");
+    expect(renderHmrRuntimeCss()).toContain(":root { --color-benchmark-500: rgb(4 5 6); }");
     expect(teacss.mutatedFile).toEqual("src/index.css");
-    expect(teacss.initialMutation).toContain(":root { --color-benchmark-500: rgb(4 5 6); }");
+    expect(teacss.initialMutation.includes(":root { --color-benchmark-500")).toEqual(false);
     expect(teacss.initialMutation.includes("@custom { --color-benchmark-500")).toEqual(false);
     expect(teacss.updatedMutation).toContain("@custom { --color-benchmark-500: rgb(4 5 6); }");
-    expect(teacss.updatedMutation).toContain(":root { --color-benchmark-500: rgb(4 5 6); }");
+    expect(renderHmrMain("teacss").includes('import "./index.css";')).toEqual(false);
+    expect(renderHmrMain("teacss")).toContain('import "./runtime.css";');
+    expect(renderHmrMain("tailwind")).toContain('import "./index.css";');
     expect(teacss.initialExpectation.backgroundColor).toEqual("rgba(0, 0, 0, 0)");
     expect(teacss.expectation.backgroundColor).toEqual("rgb(4, 5, 6)");
     expect(teacss.expectedGeneratedToken).toEqual("bg-color:benchmark-500");
@@ -108,12 +128,14 @@ describe("createHmrScenario", () => {
   it("limits both engines to equivalent generated and HMR target sources", () => {
     const tailwind = createHmrScenario({ mode: "normalized", name: "noop", side: "tailwind" });
     const teacss = createHmrScenario({ mode: "defaults", name: "noop", side: "teacss" });
+    const localTeacss = createHmrScenario({ mode: "defaults", name: "noop", presetLoading: "local-preset", side: "teacss" });
     const teacssPreset = renderHmrTeacssPreset("normalized");
 
     expect(tailwind.initialEntryCss).toContain('@source "./generated/**/*.tsx";');
     expect(tailwind.initialEntryCss).toContain('@source "./hmr-target.tsx";');
     expect(tailwind.initialEntryCss.includes('@source "./**/*.tsx"')).toEqual(false);
-    expect(teacss.initialEntryCss).toContain('@preset "../benchmark-preset.mjs";');
+    expect(teacss.initialEntryCss).toContain('@preset "@teacss-bench/preset";');
+    expect(localTeacss.initialEntryCss).toContain('@preset "../benchmark-preset.mjs";');
     expect(teacss.initialEntryCss.includes("@source")).toEqual(false);
     expect(teacssPreset).toContain("generated");
     expect(teacssPreset).toContain("hmr-(?:seed|target)");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertBuildOutputMatchesValidation, compareBuildSummaries, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
+import { assertBuildOutputMatchesValidation, assertViteBuildSampleIdentity, assertVitePresetTransformTelemetry, compareBuildSummaries, createViteFreshProcessProtocol, DEFAULT_VITE_PRESET_LOADING, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
 
 function sample({ cssBytes, maxRssKiB, outputSha256 = "stable", systemCpuMs, userCpuMs, wallMs }) {
   return {
@@ -18,6 +18,10 @@ function sample({ cssBytes, maxRssKiB, outputSha256 = "stable", systemCpuMs, use
 }
 
 describe("Vite build benchmark reporting", () => {
+  it("uses the bare-package preset as the primary Vite workload", () => {
+    expect(DEFAULT_VITE_PRESET_LOADING).toEqual("bare-package-preset");
+  });
+
   it("uses the frozen diverse semantic corpus only for the semantic-direct scenario", async () => {
     const corpus = await loadScenarioCorpus("semantic-direct");
 
@@ -49,6 +53,21 @@ describe("Vite build benchmark reporting", () => {
     expect(summary.totalRawBytes.median).toEqual(310);
   });
 
+  it("requires exact index, side, and mode identity on every scheduled raw sample", () => {
+    const measured = { ...sample({ cssBytes: 200, maxRssKiB: 1_000, systemCpuMs: 2, userCpuMs: 8, wallMs: 10 }), index: 1, mode: "normalized", side: "teacss" };
+
+    expect(assertViteBuildSampleIdentity(measured, { index: 1, mode: "normalized", side: "teacss" })).toEqual(measured);
+    expect(() => assertViteBuildSampleIdentity({ ...measured, index: 0 }, { index: 1, mode: "normalized", side: "teacss" })).toThrow("index");
+    expect(() => assertViteBuildSampleIdentity({ ...measured, side: "tailwind" }, { index: 1, mode: "normalized", side: "teacss" })).toThrow("side");
+    expect(() => assertViteBuildSampleIdentity({ ...measured, mode: "defaults" }, { index: 1, mode: "normalized", side: "teacss" })).toThrow("mode");
+  });
+
+  it("derives the fresh-process protocol from the actual executable runtime", () => {
+    expect(createViteFreshProcessProtocol({ executable: "/bin/node", name: "node", version: "v24.9.0" })).toEqual("fresh-node-process-per-sample");
+    expect(createViteFreshProcessProtocol({ executable: "/bin/bun", name: "bun", nodeCompatibilityVersion: "v24.3.0", version: "1.3.14" })).toEqual("fresh-bun-process-per-sample");
+    expect(() => createViteFreshProcessProtocol({ executable: "/bin/deno", name: "deno", version: "2.0.0" })).toThrow("runtime");
+  });
+
   it("rejects non-deterministic output across measured build samples", () => {
     const first = sample({ cssBytes: 200, maxRssKiB: 1_000, outputSha256: "first", systemCpuMs: 2, userCpuMs: 8, wallMs: 10 });
     const second = sample({ cssBytes: 200, maxRssKiB: 1_000, outputSha256: "second", systemCpuMs: 2, userCpuMs: 8, wallMs: 10 });
@@ -75,5 +94,42 @@ describe("Vite build benchmark reporting", () => {
       cssRawBytes: 0.5,
       maxRssKiB: 2,
     });
+  });
+
+  it("accepts only an observed cold prime followed by a cardinality-stable transform hit", () => {
+    const cold = assertVitePresetTransformTelemetry({
+      cacheEntriesAfter: 1,
+      cacheEntriesBefore: 0,
+      expectedCacheEntries: 1,
+      label: "validation prime",
+      result: { presetTransformTelemetry: { mechanism: "error-prepare-stack-trace-write-observer", scope: "timed-vite-build", setupAndTeardown: "outside-build-timing", transformHookWrites: 2 } },
+      state: "empty-cold",
+    });
+    const warm = assertVitePresetTransformTelemetry({
+      cacheEntriesAfter: 1,
+      cacheEntriesBefore: 1,
+      expectedCacheEntries: 1,
+      label: "measured 1",
+      result: { presetTransformTelemetry: { mechanism: "error-prepare-stack-trace-write-observer", scope: "timed-vite-build", setupAndTeardown: "outside-build-timing", transformHookWrites: 0 } },
+      state: "warm-prime",
+    });
+
+    expect(cold.cacheAccess).toEqual("transform-miss-populated-disk-cache");
+    expect(warm.cacheAccess).toEqual("disk-cache-transform-hit");
+  });
+
+  it("rejects a transform miss or cache-cardinality change in a warm-prime Vite child", () => {
+    const input = {
+      cacheEntriesAfter: 1,
+      cacheEntriesBefore: 1,
+      expectedCacheEntries: 1,
+      label: "measured 1",
+      result: { presetTransformTelemetry: { mechanism: "error-prepare-stack-trace-write-observer", scope: "timed-vite-build", setupAndTeardown: "outside-build-timing", transformHookWrites: 0 } },
+      state: "warm-prime",
+    };
+
+    expect(() => assertVitePresetTransformTelemetry({ ...input, result: { presetTransformTelemetry: { ...input.result.presetTransformTelemetry, transformHookWrites: 2 } } })).toThrow("must not transform");
+    expect(() => assertVitePresetTransformTelemetry({ ...input, cacheEntriesAfter: 2 })).toThrow("cache entry count changed");
+    expect(() => assertVitePresetTransformTelemetry({ ...input, result: {} })).toThrow("missing preset-transform telemetry");
   });
 });
