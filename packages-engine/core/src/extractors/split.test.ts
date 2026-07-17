@@ -33,6 +33,10 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
   it("expands a brace group and distributes its trailing @cond", () => {
     expect(splitCode("{p:4;m:2}@hover")).toEqual(["p:4@hover", "m:2@hover"]);
   });
+
+  it("keeps bracket boundaries atomic while distributing a group condition", () => {
+    expect(splitCode('{content:["a;b}"];m:[1px]}@hover')).toEqual(['content:["a;b}"]@hover', "m:[1px]@hover"]);
+  });
 });
 
 describe("splitCode — bracket regions survive the split", () => {
@@ -97,6 +101,36 @@ describe("splitCode — bracket regions survive the split", () => {
 
   it("keeps an arbitrary-selector bracket token whole", () => {
     expect(splitCode("[&>li]:p:4")).toEqual(["[&>li]:p:4"]);
+  });
+
+  it("keeps boundary-free and boundary-bearing bracket tokens together", () => {
+    expect(splitCode('m:[1px] grid:[repeat(3,1fr)] content:["hello world"] [&>li]:p:4')).toEqual(["m:[1px]", "grid:[repeat(3,1fr)]", 'content:["hello world"]', "[&>li]:p:4"]);
+  });
+
+  it("keeps escaped and Unicode whitespace inside arbitrary values", () => {
+    expect(splitCode("m:[a\\ b] p:[a\u00a0b]")).toEqual(["m:[a\\ b]", "p:[a\u00a0b]"]);
+  });
+
+  it("keeps nested quoted selectors and arbitrary values whole", () => {
+    expect(splitCode('[&[data-x="y"]]:content:["a b"]')).toEqual(['[&[data-x="y"]]:content:["a b"]']);
+  });
+
+  it("keeps deeply nested boundary-free brackets on a linear-time path", () => {
+    const depth = 256_000;
+    const token = `m:[${"[".repeat(depth)}x${"]".repeat(depth)}]`;
+    const startedAt = performance.now();
+
+    expect(splitCode(token)).toEqual([token]);
+    // The linear path completes in tens of milliseconds locally. A one-second
+    // budget leaves ample CI headroom while catching the former quadratic scan.
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  it("keeps authored placeholders when an unmasked and a masked bracket coexist", () => {
+    const bracket = "[1px]";
+    const placeholder = `@teacss-skip-bracket-${hash(bracket)}`;
+
+    expect(tokens(`${placeholder} m:${bracket} content:["hello world"]`)).toEqual([placeholder, `m:${bracket}`, 'content:["hello world"]']);
   });
 
   it("restores multiple distinct bracket tokens in one string", () => {

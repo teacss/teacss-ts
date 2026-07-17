@@ -22,6 +22,28 @@ const bracketSkipFlag = "@teacss-skip-bracket-";
 const bracketSkipRE = /@teacss-skip-bracket-[\da-z]{6}/g;
 const splitBoundaryRE = /[\s'"`;{}]/;
 
+function isSplitBoundary(char: string | undefined): boolean {
+  if (!char) return false;
+  const charCode = char.charCodeAt(0);
+  switch (charCode) {
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 32:
+    case 34:
+    case 39:
+    case 59:
+    case 96:
+    case 123:
+    case 125:
+      return true;
+    default:
+      return charCode > 127 && splitBoundaryRE.test(char);
+  }
+}
+
 // A compact host object value such as `active:["p:4"]` has the same local
 // `:[…]` shape as an arbitrary value. Keep quoted string arrays visible to the
 // normal source split when an enclosing host-expression boundary disambiguates
@@ -71,6 +93,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
   let quotedRanges: Array<readonly [number, number]> = [];
   let quote: string | undefined;
   let quoteStart = -1;
+  let lastSplitBoundary = -1;
   for (let i = 0; i < code.length; i++) {
     const ch = code[i];
     if (stack.length === 0) {
@@ -80,6 +103,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       }
       continue;
     }
+    if (isSplitBoundary(ch)) lastSplitBoundary = i;
     if (ch === "\n" || ch === "\r") {
       stack.length = 0;
       quotedRanges = [];
@@ -88,8 +112,10 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       continue;
     }
     if (quote) {
-      if (ch === "\\") i++;
-      else if (ch === quote) {
+      if (ch === "\\") {
+        if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
+        i++;
+      } else if (ch === quote) {
         quotedRanges.push([quoteStart + 1, i]);
         quote = undefined;
         quoteStart = -1;
@@ -106,6 +132,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
         quote = undefined;
         quoteStart = -1;
       }
+      if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
       i++;
     } else if (ch === "[") {
       stack.push(i);
@@ -113,7 +140,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       const start = stack.pop()!;
       const end = i + 1;
       let candidate = false;
-      if (end !== start + 2) {
+      if (end !== start + 2 && lastSplitBoundary > start) {
         const attachedToValue = code[start - 1] === ":" || code[start - 1] === "@";
         const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
         candidate = (attachedToValue && !isHostStringArrayValue(code, start, end)) || attachedToDeclaration;
@@ -142,12 +169,13 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
 }
 
 function maskBracketRegions(code: string, map: Map<string, string>): string {
+  const ranges = bracketRanges(code);
+  if (!ranges.length) return code;
   const sourceKeys = new Set([...code.matchAll(bracketSkipRE)].map((match) => match[0]));
   const occupied = new Set([...map.keys(), ...sourceKeys]);
-
   const out: string[] = [];
   let cursor = 0;
-  for (const [start, end] of bracketRanges(code)) {
+  for (const [start, end] of ranges) {
     const matched = code.slice(start, end);
     let salt = 0;
     let key: string;
@@ -181,7 +209,9 @@ export function splitCode(code: string): string[] {
 
   const skipMap = new Map<string, string>();
   code = maskBracketRegions(code, skipMap);
-  return code.split(defaultSplitRE).map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));
+  const tokens = code.split(defaultSplitRE);
+  if (!skipMap.size) return tokens;
+  return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));
 }
 
 export const extractorSplit: Extractor = {
