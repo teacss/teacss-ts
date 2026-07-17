@@ -79,14 +79,15 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("d:block", "all:unset"); // "d:block all:unset"
+cn("d:block", "reset:unset"); // "d:block reset:unset"
 ```
 
 The default `cn` is one direct merger composed from `standardMergePlugin` and
 `iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
-validate values, so an unsupported winner may emit no CSS. `all:*` conflicts
-only with another `all:*` and never deletes an unrelated utility.
+validate values, so an unsupported winner may emit no CSS. `reset:*` emits CSS
+`all`, conflicts only with another `reset:*`, and never deletes an unrelated
+utility.
 
 Generic class merging is a separate package for custom conflict metadata:
 
@@ -101,7 +102,7 @@ import { createMerger } from "@teacss/merge";
 ## v02.01 Merge Migration
 
 Generator-invalid and empty values no longer preserve an earlier valid class;
-they merge by parsed shape. `all:*` no longer performs cross-property cleanup.
+they merge by parsed shape. `reset:*` no longer performs cross-property cleanup.
 Review component fallbacks that depended on either old behavior.
 
 ## Status

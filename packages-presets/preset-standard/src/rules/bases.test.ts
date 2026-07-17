@@ -29,50 +29,52 @@ describe("theme variables (#14)", () => {
 });
 
 describe("reset cascade-wide all", () => {
-  assertRule("all:initial", ".all\\:initial{all:initial;}");
-  assertRule("all:inherit", ".all\\:inherit{all:inherit;}");
-  assertRule("all:unset", ".all\\:unset{all:unset;}");
-  assertRule("all:revert", ".all\\:revert{all:revert;}");
-  assertRule("all:revert-layer", ".all\\:revert-layer{all:revert-layer;}");
-  assertRule("all:$reset", ".all\\:\\$reset{all:var(--reset);}");
-  assertRule("all:none", "");
+  assertRule("reset:initial", ".reset\\:initial{all:initial;}");
+  assertRule("reset:inherit", ".reset\\:inherit{all:inherit;}");
+  assertRule("reset:unset", ".reset\\:unset{all:unset;}");
+  assertRule("reset:revert", ".reset\\:revert{all:revert;}");
+  assertRule("reset:revert-layer", ".reset\\:revert-layer{all:revert-layer;}");
+  assertRule("reset:$reset", ".reset\\:\\$reset{all:var(--reset);}");
+  assertRule("reset:none", "");
+  assertRule("all:initial", "");
+  assertRule("all:$reset", "");
 
-  assertMerge(["all:initial", "all:unset"], "all:unset");
-  assertMerge(["p:4", "all:unset"], "p:4 all:unset");
-  assertMerge(["all:unset", "p:4"], "all:unset p:4");
-  assertMerge(["p:4!", "all:unset"], "p:4! all:unset");
-  assertMerge(["all:unset!", "p:4"], "all:unset! p:4");
-  assertMerge(["p:4@hover", "all:unset"], "p:4@hover all:unset");
-  assertMerge(["p:4@hover", "all:unset@hover"], "p:4@hover all:unset@hover");
-  assertMerge(["all:unset", "p:4", "all:initial"], "p:4 all:initial");
-  assertMerge(["all:unset", "p:4!", "all:initial"], "p:4! all:initial");
+  assertMerge(["reset:initial", "reset:unset"], "reset:unset");
+  assertMerge(["p:4", "reset:unset"], "p:4 reset:unset");
+  assertMerge(["reset:unset", "p:4"], "reset:unset p:4");
+  assertMerge(["p:4!", "reset:unset"], "p:4! reset:unset");
+  assertMerge(["reset:unset!", "p:4"], "reset:unset! p:4");
+  assertMerge(["p:4@hover", "reset:unset"], "p:4@hover reset:unset");
+  assertMerge(["p:4@hover", "reset:unset@hover"], "p:4@hover reset:unset@hover");
+  assertMerge(["reset:unset", "p:4", "reset:initial"], "p:4 reset:initial");
+  assertMerge(["reset:unset", "p:4!", "reset:initial"], "p:4! reset:initial");
 
-  assertMerge(["direction:rtl", "all:unset"], "direction:rtl all:unset");
-  assertMerge(["unicode-bidi:isolate", "all:unset"], "unicode-bidi:isolate all:unset");
-  assertMerge(["$brand:red", "all:unset"], "$brand:red all:unset");
-  assertMerge(["space-x:4", "all:unset"], "space-x:4 all:unset");
-  assertMerge(["shadow:2x", "all:unset"], "shadow:2x all:unset");
-  assertMerge(["translate:1", "all:unset"], "translate:1 all:unset");
+  assertMerge(["direction:rtl", "reset:unset"], "direction:rtl reset:unset");
+  assertMerge(["unicode-bidi:isolate", "reset:unset"], "unicode-bidi:isolate reset:unset");
+  assertMerge(["$brand:red", "reset:unset"], "$brand:red reset:unset");
+  assertMerge(["space-x:4", "reset:unset"], "space-x:4 reset:unset");
+  assertMerge(["shadow:2x", "reset:unset"], "shadow:2x reset:unset");
+  assertMerge(["translate:1", "reset:unset"], "translate:1 reset:unset");
 
-  assertMerge(["shadow:inherit", "all:unset"], "shadow:inherit all:unset");
-  assertMerge(["translate:none", "all:unset"], "translate:none all:unset");
-  assertMerge(["animation:spin", "all:unset"], "animation:spin all:unset");
-  assertMerge(["animation:spin", "all:unset", "animation-name:spin"], "animation:spin all:unset animation-name:spin");
-  assertMerge(["bg-g:linear", "all:unset"], "bg-g:linear all:unset");
-  assertMerge(["animation:flip-in-x", "all:unset"], "animation:flip-in-x all:unset");
-  assertMerge(["animation:flip-in-x", "all:unset!"], "animation:flip-in-x all:unset!");
-  assertMerge(["animation:[spin_1s!important]", "all:unset"], "animation:[spin_1s!important] all:unset");
-  assertMerge(["d:[block!important]", "all:unset"], "d:[block!important] all:unset");
-  assertMerge(["d:foo", "all:unset"], "d:foo all:unset");
-  assertMerge(["float:foo", "all:unset"], "float:foo all:unset");
-  assertMerge(["caption-side:foo", "all:unset"], "caption-side:foo all:unset");
-  assertMerge(["bg-attachment:foo", "all:unset"], "bg-attachment:foo all:unset");
-  assertMerge(["sr:foo", "all:unset"], "sr:foo all:unset");
-  assertMerge(["w:foo", "all:unset"], "w:foo all:unset");
-  assertMerge(["text-shadow:2x/30", "all:unset"], "text-shadow:2x/30 all:unset");
-  assertMerge(["p:4", "all:foo"], "p:4 all:foo");
-  assertMerge(["p:4", "all:$reset"], "p:4 all:$reset");
-  assertMerge(["p:4", "all:$reset!"], "p:4 all:$reset!");
+  assertMerge(["shadow:inherit", "reset:unset"], "shadow:inherit reset:unset");
+  assertMerge(["translate:none", "reset:unset"], "translate:none reset:unset");
+  assertMerge(["animation:spin", "reset:unset"], "animation:spin reset:unset");
+  assertMerge(["animation:spin", "reset:unset", "animation-name:spin"], "animation:spin reset:unset animation-name:spin");
+  assertMerge(["bg-g:linear", "reset:unset"], "bg-g:linear reset:unset");
+  assertMerge(["animation:flip-in-x", "reset:unset"], "animation:flip-in-x reset:unset");
+  assertMerge(["animation:flip-in-x", "reset:unset!"], "animation:flip-in-x reset:unset!");
+  assertMerge(["animation:[spin_1s!important]", "reset:unset"], "animation:[spin_1s!important] reset:unset");
+  assertMerge(["d:[block!important]", "reset:unset"], "d:[block!important] reset:unset");
+  assertMerge(["d:foo", "reset:unset"], "d:foo reset:unset");
+  assertMerge(["float:foo", "reset:unset"], "float:foo reset:unset");
+  assertMerge(["caption-side:foo", "reset:unset"], "caption-side:foo reset:unset");
+  assertMerge(["bg-attachment:foo", "reset:unset"], "bg-attachment:foo reset:unset");
+  assertMerge(["sr:foo", "reset:unset"], "sr:foo reset:unset");
+  assertMerge(["w:foo", "reset:unset"], "w:foo reset:unset");
+  assertMerge(["text-shadow:2x/30", "reset:unset"], "text-shadow:2x/30 reset:unset");
+  assertMerge(["p:4", "reset:foo"], "p:4 reset:foo");
+  assertMerge(["p:4", "reset:$reset"], "p:4 reset:$reset");
+  assertMerge(["p:4", "reset:$reset!"], "p:4 reset:$reset!");
 
   it("preserves dynamic and static rules with conservative all merging", async () => {
     const generator = await createGenerator({
@@ -83,8 +85,8 @@ describe("reset cascade-wide all", () => {
 
     expect(css.includes(".columns\\:auto{columns:7px;--survivor:1;}")).toEqual(true);
     expect(css.includes(".column-width\\:auto{column-width:auto;}")).toEqual(true);
-    expect(cn("columns:auto", "all:unset")).toEqual("columns:auto all:unset");
-    expect(cn("column-width:auto", "all:unset")).toEqual("column-width:auto all:unset");
+    expect(cn("columns:auto", "reset:unset")).toEqual("columns:auto reset:unset");
+    expect(cn("column-width:auto", "reset:unset")).toEqual("column-width:auto reset:unset");
   });
 
   it("preserves named animation resources and declarations from public theme", async () => {
@@ -102,15 +104,15 @@ describe("reset cascade-wide all", () => {
 
     expect(css.includes("@keyframes proof{from{opacity:0}to{opacity:1}}")).toEqual(true);
     expect(css.includes("animation:proof 1s 7;--survivor:1;")).toEqual(true);
-    expect(cn("animation:proof", "all:unset")).toEqual("animation:proof all:unset");
+    expect(cn("animation:proof", "reset:unset")).toEqual("animation:proof reset:unset");
   });
 
   it("keeps generator-important output with conservative all merging", async () => {
     const generator = await createGenerator({ presets: [presetStandard({ important: true })] });
-    const css = (await generator.generate(["d:block", "all:unset"], { preflights: false })).css;
+    const css = (await generator.generate(["d:block", "reset:unset"], { preflights: false })).css;
 
     expect(css.includes("display:block !important;")).toEqual(true);
     expect(css.includes("all:unset !important;")).toEqual(true);
-    expect(cn("d:block", "all:unset")).toEqual("d:block all:unset");
+    expect(cn("d:block", "reset:unset")).toEqual("d:block reset:unset");
   });
 });

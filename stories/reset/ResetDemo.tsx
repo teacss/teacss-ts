@@ -90,22 +90,22 @@ const resetExampleGroups = [
   {
     title: "Inherited reset",
     note: "inherit makes every resettable property inherit from the parent, including normally non-inherited properties.",
-    samples: [<ResetSample key="all:inherit" className="all:inherit" />],
+    samples: [<ResetSample key="reset:inherit" className="reset:inherit" />],
   },
   {
     title: "Initial and unset",
     note: "initial returns properties to their CSS initial values. unset inherits inherited properties and initializes the rest.",
-    samples: [<ResetSample key="all:initial" className="all:initial" />, <ResetSample key="all:unset" className="all:unset" />],
+    samples: [<ResetSample key="reset:initial" className="reset:initial" />, <ResetSample key="reset:unset" className="reset:unset" />],
   },
   {
     title: "Cascade rollback",
     note: "revert and revert-layer roll properties back through the cascade instead of choosing a literal initial value.",
-    samples: [<ResetSample key="all:revert" className="all:revert" />, <ResetSample key="all:revert-layer" className="all:revert-layer" />],
+    samples: [<ResetSample key="reset:revert" className="reset:revert" />, <ResetSample key="reset:revert-layer" className="reset:revert-layer" />],
   },
   {
     title: "Variable reset value",
-    note: "Use all:$reset when the reset keyword is supplied by a component or runtime custom property.",
-    samples: [<ResetSample key="all:$reset" className="all:$reset" resetValue="unset" />],
+    note: "Use reset:$reset when the reset keyword is supplied by a component or runtime custom property.",
+    samples: [<ResetSample key="reset:$reset" className="reset:$reset" resetValue="unset" />],
   },
 ] as const satisfies readonly CoreExampleGroup<ReactNode>[];
 
@@ -133,7 +133,7 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="Resets nearly all CSS properties on the element through the CSS all property. TeaCSS exposes it through the all: token prefix. Hover tokens for exact CSS."
+      intro="Resets nearly all CSS properties on the element through the CSS all property. TeaCSS exposes it through the reset: token prefix. Hover tokens for exact CSS."
       examplesNote="Each example focuses on one reset authoring form: inheritance, initial/unset behavior, cascade rollback, and a variable-driven reset value."
       reference={<ResetTokenReference />}
       referenceNote={resetReferenceNote}

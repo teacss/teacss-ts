@@ -14,6 +14,8 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
+    expect(await autocomplete.suggest("reset:")).toEqual(["reset:inherit", "reset:initial", "reset:revert", "reset:revert-layer", "reset:unset"]);
+    expect(await autocomplete.suggest("all:")).toEqual([]);
   });
 
   it("documents every emitted completion prefix in the generated vocabulary", async () => {

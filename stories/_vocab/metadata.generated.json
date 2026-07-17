@@ -23,7 +23,7 @@
         "global": true
       },
       "prefixForms": {
-        "all": {
+        "reset": {
           "arbitrary": false,
           "variable": true,
           "global": true

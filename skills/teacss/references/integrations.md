@@ -214,10 +214,11 @@ and then emit no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`all:*` is conservative and conflicts only with another `all:*`:
+`reset:*` emits CSS `all`, is conservative, and conflicts only with another
+`reset:*`:
 
 ```ts
-cn("d:block", "all:unset"); // "d:block all:unset"
+cn("d:block", "reset:unset"); // "d:block reset:unset"
 ```
 
 Advanced users who need the standard preset merger directly can import it from

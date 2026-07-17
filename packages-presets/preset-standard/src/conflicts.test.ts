@@ -13,7 +13,8 @@ describe("standard conflict metadata", () => {
     expect(conflicts.overlaps["border-image"]).toEqual(["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"]);
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
-    expect(conflicts.overlaps.all).toEqual(["all"]);
+    expect(conflicts.overlaps.reset).toEqual(["all"]);
+    expect(Object.hasOwn(conflicts.overlaps, "all")).toEqual(false);
   });
 
   it("namespaces every standard-only composer footprint", () => {
@@ -246,18 +247,18 @@ describe("standard sequence finalizer", () => {
   });
 });
 
-describe("conservative all property", () => {
-  it("merges all only with all under normal importance and condition rules", () => {
-    expect(cn("all:initial", "all:invalid")).toEqual("all:invalid");
-    expect(cn("all:initial", "all:")).toEqual("all:");
-    expect(cn("all:unset!", "all:invalid")).toEqual("all:unset!");
-    expect(cn("all:unset@hover", "all:invalid")).toEqual("all:unset@hover all:invalid");
+describe("conservative reset prefix for the all property", () => {
+  it("merges reset only with reset under normal importance and condition rules", () => {
+    expect(cn("reset:initial", "reset:invalid")).toEqual("reset:invalid");
+    expect(cn("reset:initial", "reset:")).toEqual("reset:");
+    expect(cn("reset:unset!", "reset:invalid")).toEqual("reset:unset!");
+    expect(cn("reset:unset@hover", "reset:invalid")).toEqual("reset:unset@hover reset:invalid");
   });
 
   it("never removes or is removed by another prefix", () => {
-    expect(cn("d:block", "all:unset")).toEqual("d:block all:unset");
-    expect(cn("all:unset", "d:block")).toEqual("all:unset d:block");
-    expect(cn("p:4!", "all:unset")).toEqual("p:4! all:unset");
-    expect(cn("all:unset!", "p:4")).toEqual("all:unset! p:4");
+    expect(cn("d:block", "reset:unset")).toEqual("d:block reset:unset");
+    expect(cn("reset:unset", "d:block")).toEqual("reset:unset d:block");
+    expect(cn("p:4!", "reset:unset")).toEqual("p:4! reset:unset");
+    expect(cn("reset:unset!", "p:4")).toEqual("reset:unset! p:4");
   });
 });

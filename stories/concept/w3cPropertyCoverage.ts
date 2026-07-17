@@ -1984,9 +1984,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "all:"
+          "reset:"
         ],
-        "note": "Supported because `all` is a focused foundation-level cascade feature with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `all:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It shapes how other utilities resolve rather than adding decorative sugar, so explicit coverage makes the generated CSS model easier to reason about. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `all` is a focused foundation-level cascade feature with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through the intent-focused `reset:` prefix while emitting the CSS `all` property. It shapes how other utilities resolve rather than adding decorative sugar, so explicit coverage makes the generated CSS model easier to reason about. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
   },

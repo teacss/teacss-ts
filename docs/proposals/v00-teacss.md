@@ -109,14 +109,14 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("d:block", "all:unset"); // "d:block all:unset"
+cn("d:block", "reset:unset"); // "d:block reset:unset"
 ```
 
 - Different ordered condition sequences do not merge. Importance, source
   order, and precise footprint overlap determine same-condition winners.
 - Claimed unsupported or empty values still participate by shape; the merger
   does not restore an earlier token when the winner emits no CSS.
-- `all:*` conflicts only with another `all:*`.
+- `reset:*` emits CSS `all` and conflicts only with another `reset:*`.
 - Canonical `icon:*` tokens share the icon footprint; non-canonical forms stay
   opaque.
 - The standard and icon presets export local `cn` functions and merge plugins.

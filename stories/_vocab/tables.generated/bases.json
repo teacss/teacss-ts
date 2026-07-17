@@ -27,27 +27,27 @@
   ],
   "reset": [
     {
-      "class": "all:inherit",
+      "class": "reset:inherit",
       "css": "all:inherit;"
     },
     {
-      "class": "all:initial",
+      "class": "reset:initial",
       "css": "all:initial;"
     },
     {
-      "class": "all:revert",
+      "class": "reset:revert",
       "css": "all:revert;"
     },
     {
-      "class": "all:revert-layer",
+      "class": "reset:revert-layer",
       "css": "all:revert-layer;"
     },
     {
-      "class": "all:unset",
+      "class": "reset:unset",
       "css": "all:unset;"
     },
     {
-      "class": "all:$reset",
+      "class": "reset:$reset",
       "css": "all:var(--reset);"
     }
   ]

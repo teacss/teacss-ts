@@ -180,11 +180,11 @@ function addPageRecords(records, property, rows, vocabularyTokens) {
 
 function addAllBoundaryRecords(records, vocabularyTokens) {
   const approvedBaselines = new Map(ALL_BOUNDARY_ALLOWLIST.map((entry) => [allowlistInputKey(entry.input), entry.before]));
-  const tokens = [...vocabularyTokens].filter((token) => !token.startsWith("all:")).sort(compareText);
+  const tokens = [...vocabularyTokens].filter((token) => !token.startsWith("reset:")).sort(compareText);
 
   for (const token of tokens) {
     for (const keyword of GLOBAL_KEYWORDS) {
-      const allToken = `all:${keyword}`;
+      const allToken = `reset:${keyword}`;
       const input = [token, allToken];
       addRecord(records, { relation: "all-boundary", input, baselineOutput: approvedBaselines.get(allowlistInputKey(input)) ?? `${token} ${allToken}` });
       addRecord(records, { relation: "all-boundary", input: [allToken, token], baselineOutput: `${allToken} ${token}` });
@@ -232,7 +232,7 @@ export function validateVocabularyMergeAllowlist(allowlist, corpus) {
     if (typeof token === "string") acceptedTokens.add(token);
     if (entry?.reason !== "v02-all-boundary") errors.push(`allowlist entry ${index} must use reason "v02-all-boundary"`);
     if (input.some((raw) => typeof raw === "string" && raw.includes("*"))) errors.push(`allowlist entry ${index} contains a forbidden wildcard token`);
-    if (typeof token !== "string" || typeof allToken !== "string" || !GLOBAL_KEYWORD_SET.has(allToken.slice(4)) || !allToken.startsWith("all:") || token.startsWith("all:")) errors.push(`allowlist entry ${index} must describe one vocabulary token followed by one CSS-wide all:* token`);
+    if (typeof token !== "string" || typeof allToken !== "string" || !GLOBAL_KEYWORD_SET.has(allToken.slice(6)) || !allToken.startsWith("reset:") || token.startsWith("reset:")) errors.push(`allowlist entry ${index} must describe one vocabulary token followed by one reset:* token emitting CSS all`);
     if (entry?.before !== allToken || entry?.after !== `${token} ${allToken}`) errors.push(`allowlist entry ${index} must record the exact before and after output`);
 
     const inputKey = allowlistInputKey(input);

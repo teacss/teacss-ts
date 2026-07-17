@@ -22,15 +22,15 @@ import { cn } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("float:left", "all:unset"); // "float:left all:unset"
-cn("all:unset", "float:left"); // "all:unset float:left"
+cn("float:left", "reset:unset"); // "float:left reset:unset"
+cn("reset:unset", "float:left"); // "reset:unset float:left"
 ```
 
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value
-can therefore replace an earlier token and then emit no CSS. `all:*` has only
-the `all` footprint and conflicts only with another `all:*`; it never removes an
-unrelated utility.
+can therefore replace an earlier token and then emit no CSS. `reset:*` emits CSS
+`all`, has only the `all` footprint, and conflicts only with another `reset:*`; it
+never removes an unrelated utility.
 
 The `/merge` entry exports the self-contained `standardMergePlugin`, a lazy
 standard-only `cn`, and the compatibility `createStandardMerger()` factory.
@@ -57,8 +57,8 @@ from `teacss` includes the official icon plugin by default.
 ## v02.01 Migration
 
 Remove assumptions that generator-invalid values preserve an earlier class.
-Also replace any reliance on `all:*` deleting other standard utilities; it now
-merges only with `all:*`. Conditions and important markers still participate in
+Also replace any reliance on `reset:*` deleting other standard utilities; it now
+merges only with `reset:*`. Conditions and important markers still participate in
 normal cascade resolution.
 
 ## Vocabulary

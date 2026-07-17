@@ -12,6 +12,17 @@ describe("W3C display coverage", () => {
   });
 });
 
+describe("W3C cascade coverage", () => {
+  it("uses reset: as the public prefix for the CSS all property", () => {
+    const all = w3cPropertyCoverageGroups.find((group) => group.module === "css-cascade-5")?.rows.find((row) => row.property === "all");
+
+    expect(all?.syntax).toEqual(["reset:"]);
+    expect(all?.relation).toEqual("direct");
+    expect(all?.note.includes("`reset:`")).toEqual(true);
+    expect(all?.note.includes("CSS `all` property")).toEqual(true);
+  });
+});
+
 describe("W3C coverage counter invariants", () => {
   it("covers exactly the properties in the local W3C index snapshot", () => {
     const coverageProperties = w3cPropertyCoverageGroups.flatMap((group) => group.rows.map((row) => row.property)).sort();

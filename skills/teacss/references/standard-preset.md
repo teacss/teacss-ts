@@ -55,6 +55,7 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
+| reset | `reset:initial`, `reset:unset`, `reset:revert-layer`, `reset:$value` |
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
 | sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `inline-size:full`, `min-block-size:auto` |
 | layouts | `d:flex`, `d:none`, `box-sizing:border-box`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
@@ -66,6 +67,9 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | shadows/graphics/svgs/filters/transforms | `shadow:3x`, `inset-shadow:2x`, `inset-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse:collapse`, `cursor:pointer`, `sr:only` |
+
+`reset:<keyword>` emits the CSS `all` property. The former `all:*` token
+prefix is not a compatibility alias.
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
 `flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit

@@ -277,7 +277,7 @@ const overlaps: Overlaps = {
   page: ["page"],
   orphans: ["orphans"],
   widows: ["widows"],
-  all: ["all"],
+  reset: ["all"],
   "shape-inside": ["shape-inside"],
   "border-boundary": ["border-boundary"],
   "wrap-flow": ["wrap-flow"],
