@@ -361,8 +361,8 @@ post-implementation aggregate must not exceed `125,713` raw bytes or `37,791`
 gzip bytes. Against this baseline, cache-disabled aggregate throughput must
 improve by more than `19.7491607721%`, cache-hit throughput may regress by at
 most 5%, each all-overlap size may not regress beyond the same noise threshold
-without proposal review, and all correctness comparisons must remain at zero
-mismatches.
+without explicit change review, and all correctness comparisons must remain at
+zero mismatches.
 
 ---
 

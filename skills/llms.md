@@ -6,7 +6,7 @@ TeaCSS is an LLM-friendly atomic CSS toolkit with a unified `@` condition axis.
 
 TeaCSS is pre-1.0 and under active development. Syntax, package APIs, CLI behavior, and preset vocabulary may change before a stable release.
 
-Document and generate only behavior that is implemented, covered by the current docs, or explicitly marked as proposal or pending work.
+Present behavior as current only when it is implemented, and update the current docs in the same change. Approved future behavior belongs in an active spec and must not be presented as implemented.
 
 ## Core Syntax Contract
 
@@ -57,9 +57,9 @@ Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merg
 ## Documentation Contract
 
 - Read `AGENTS.md` before modifying the repository.
-- Read `docs/proposals/v00-teacss.md` for implemented core syntax and design intent.
+- Read `docs/proposals/v00-teacss.md` for the consolidated current syntax, design, package boundaries, and runtime behavior.
 - Read the relevant rule and test files plus `stories/_vocab/categories.ts` before changing `@teacss/preset-standard` rules.
-- Read `docs/proposals/index.md` and `docs/proposals/v00-teacss.md` before changing language direction or locked behavior.
+- Read `docs/proposals/v00-teacss.md` before changing language direction or locked behavior; define approved future behavior in a spec and update v00 only after implementation.
 - Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
 - When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.
 

@@ -4,9 +4,9 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 
 ## Documentation conventions
 
-- `docs/**` is classified by kind: `knowledge/` (background, rationale, reference), `memory/` (durable rules), `proposals/` (direction + current design/status records), `specs/` (future behavior contracts), `guides/` (this folder). Put new material in the matching folder.
+- `docs/**` is classified by kind: `knowledge/` (background, rationale, reference), `memory/` (durable rules), `proposals/v00-teacss.md` (the single current design/status record), `specs/` (executable behavior contracts), and `guides/` (this folder). Put new material in the matching folder.
 - Filenames: ASCII lowercase kebab-case — Chinese is fine in content, not in filenames.
-- **Proposals**: `v<NN>-<slug>.md` (`<NN>` is a stable, never-renumbered identity). **Specs**: `v<NN>.<seq>-<slug>.md`, tracing back to proposal `<NN>`. Status/priority live in the body and the folder's `index.md`, not the filename.
+- **Current state**: keep only `docs/proposals/v00-teacss.md`; update it when implemented behavior changes and rely on Git for proposal history. **Specs**: use `v<NN>.<seq>-<slug>.md` as a stable identity for an approved behavior contract. Status/priority live in the body and the folder's `index.md`, not the filename.
 - Every folder has an `index.md` (preferred over `README.md`). When adding, moving, or removing a doc, update that `index.md` in the same change and fix any links broken by the move.
 
 ## Verify before submitting

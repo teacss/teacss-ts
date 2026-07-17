@@ -25,8 +25,9 @@ TeaCSS keeps three principles in view:
 │   │   └── index.md
 │   ├── memory/
 │   │   └── index.md
-│   ├── proposals/
-│   │   └── index.md
+│   ├── proposals/             # single v0 current-state record
+│   │   ├── index.md
+│   │   └── v00-teacss.md
 │   ├── specs/
 │   │   └── index.md
 │   └── guides/
@@ -102,9 +103,9 @@ unrelated utility. Review components that relied on either previous behavior.
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.
 - `packages-engine/` owns mechanisms, `packages-presets/` owns vocabulary, and `packages-integrations/` owns public tooling surfaces.
-- Use `docs/proposals/` for direction, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
+- Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.
-- Document only implemented behavior, approved proposals, or clearly marked pending decisions.
+- Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.
 
 ## Status
 

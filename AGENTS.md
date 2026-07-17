@@ -9,7 +9,7 @@ TeaCSS is a Bun workspace for an LLM-friendly atomic CSS toolkit. `CLAUDE.md` po
 - Keep rule tests explicit and direct. Prefer individual `assertRule` / `assertMerge` / `assertMatched` assertions over `for`, `forEach`, or `map` loops; when coverage can be simplified, choose representative direct assertions instead of generated matrices inside the test file.
 - Inspect relevant files first and make the smallest correct change. Avoid unrelated refactors and broad renames.
 - Do not silently change public syntax, emitted CSS, exports, CLI flags, config shape, dependencies, or release defaults.
-- Document only real behavior, approved proposals, or clearly marked pending decisions. Do not invent aliases, utilities, flags, exports, or config fields.
+- Keep `docs/proposals/v00-teacss.md` as the single current-state record. Put approved future behavior in `docs/specs/`, and update v00 only when that behavior is implemented. Do not invent aliases, utilities, flags, exports, or config fields.
 - Keep pipeline boundaries clear: parse -> condition resolution -> normalization -> rule matching -> generation -> tooling. Keep package-local work local unless cross-package behavior requires otherwise.
 - TeaCSS optimizes for LLM predictability over brevity. When convenience conflicts with predictable output, predictability wins; then prioritize correctness, syntax consistency, low mental overhead, and maintainable boundaries.
 - `skills/teacss` is published external-user guidance. Keep repo maintenance and contribution internals out.
