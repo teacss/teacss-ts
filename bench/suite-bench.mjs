@@ -31,9 +31,9 @@ const NATIVE_LITERAL_CORPUS = Object.freeze({
 const SEMANTIC_DIRECT_CORPUS = Object.freeze({
   fileCount: 100,
   occurrenceCount: 50_000,
-  sha256: "0d1518b0f14abb1d2c824fddcf848cf08de99ba50004244cc13cfe3f900106e1",
+  sha256: "3818aa78a54e23a6e2ae584ddddda96d358ba543a254bda22bc4aefb27500c6f",
   sourceId: "semantic-direct-v1",
-  sourceSha256: "4a39fda1c74c2cbb0bb1b5580c310b4cfc153a992669d634f47219edba4bf2fe",
+  sourceSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   uniqueCount: 1_000,
 });
 const NATIVE_LITERAL_CLASS_TARGET_COUNT = 5_000;

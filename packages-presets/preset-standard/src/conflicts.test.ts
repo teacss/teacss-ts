@@ -37,7 +37,10 @@ describe("standard conflict metadata", () => {
     expect(conflicts.overlaps.translate).toEqual([`${S}translate:x`]);
     expect(conflicts.overlaps.scale).toEqual([`${S}scale:x`, `${S}scale:y`]);
     expect(conflicts.overlaps.transform).toEqual(["transform", `${S}transform:rotate-x`, `${S}transform:rotate-y`, `${S}transform:rotate-z`, `${S}transform:skew`, `${S}transform:skew-x`, `${S}transform:skew-y`]);
-    expect(conflicts.keywords.grayscale).toEqual(`${S}filter:grayscale`);
+    expect(Object.hasOwn(conflicts.keywords, "grayscale")).toEqual(false);
+    expect(Object.hasOwn(conflicts.keywords, "invert")).toEqual(false);
+    expect(Object.hasOwn(conflicts.keywords, "sepia")).toEqual(false);
+    expect(conflicts.keywords["backdrop-grayscale"]).toEqual(`${S}backdrop-filter:grayscale`);
   });
 });
 
@@ -186,7 +189,7 @@ describe("standard pair resolvers", () => {
   it("makes raw filter and component utilities mutually replacing for every value", () => {
     expect(cn("blur:2", "filter:none")).toEqual("filter:none");
     expect(cn("filter:invalid", "blur:2")).toEqual("blur:2");
-    expect(cn("filter:none", "grayscale")).toEqual("grayscale");
+    expect(cn("filter:none", "grayscale")).toEqual("filter:none grayscale");
     expect(cn("brightness:50", "filter:")).toEqual("filter:");
     expect(cn("filter:none!", "blur:2")).toEqual("filter:none!");
     expect(cn("backdrop-blur:2", "backdrop-filter:invalid")).toEqual("backdrop-filter:invalid");
@@ -223,7 +226,7 @@ describe("standard sequence finalizer", () => {
     expect(cn("filter:!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("brightness:20", "filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("backdrop-filter:invalid!", "backdrop-brightness:50", "backdrop-blur:2!")).toEqual("backdrop-brightness:50 backdrop-blur:2!");
-    expect(cn("filter:none!", "grayscale!")).toEqual("grayscale!");
+    expect(cn("filter:none!", "grayscale:100!")).toEqual("grayscale:100!");
     expect(cn("filter:none!", "blur!")).toEqual("filter:none! blur!");
   });
 

@@ -103,7 +103,7 @@ function resolveFontPalette(value: string): string | undefined {
 
 export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` longhand (keeps its full W3C name) — enum; combinations via `[…]`.
-  ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
+  ...makeStaticRules("font-variant-numeric", constants.fontNumericValues),
   // `font-variant-caps:` longhand — small-caps family keyword; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("font-variant-caps", constants.fontVariantCapsValues),
   // `font-variant-ligatures:` longhand — ligature toggle keyword; combinations via `[common-ligatures_no-contextual]`; `$var`/globals.

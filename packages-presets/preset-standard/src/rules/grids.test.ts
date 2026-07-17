@@ -41,6 +41,8 @@ describe("grid-column", () => {
   assertRule("grid-column:0", "");
   assertRule("grid-column:1.5", "");
   assertRule("grid-column:auto", ".grid-column\\:auto{grid-column:auto;}");
+  assertRule("grid-column:a", "");
+  assertRule("grid-column-start:a", "");
   assertRule("grid-column:$x", ".grid-column\\:\\$x{grid-column:var(--x);}");
   assertRule("grid-column:inherit", ".grid-column\\:inherit{grid-column:inherit;}");
 
@@ -87,6 +89,8 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row:0", "");
   assertRule("grid-row:1.5", "");
   assertRule("grid-row:auto", ".grid-row\\:auto{grid-row:auto;}");
+  assertRule("grid-row:a", "");
+  assertRule("grid-row-end:a", "");
   assertRule("grid-row:$x", ".grid-row\\:\\$x{grid-row:var(--x);}");
   assertRule("grid-row:inherit", ".grid-row\\:inherit{grid-row:inherit;}");
   assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
@@ -187,6 +191,7 @@ describe("CSS Grid 3 item flow controls", () => {
 
 describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:auto", ".grid-auto-columns\\:auto{grid-auto-columns:auto;}");
+  assertRule("grid-auto-columns:a", "");
   assertRule("grid-auto-columns:min", ".grid-auto-columns\\:min{grid-auto-columns:min-content;}");
   assertRule("grid-auto-columns:max", ".grid-auto-columns\\:max{grid-auto-columns:max-content;}");
   assertRule("grid-auto-columns:fr", ".grid-auto-columns\\:fr{grid-auto-columns:minmax(0,1fr);}");
@@ -206,6 +211,7 @@ describe("grid-auto-columns", () => {
 
 describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:auto", ".grid-auto-rows\\:auto{grid-auto-rows:auto;}");
+  assertRule("grid-auto-rows:a", "");
   assertRule("grid-auto-rows:min", ".grid-auto-rows\\:min{grid-auto-rows:min-content;}");
   assertRule("grid-auto-rows:max", ".grid-auto-rows\\:max{grid-auto-rows:max-content;}");
   assertRule("grid-auto-rows:fr", ".grid-auto-rows\\:fr{grid-auto-rows:minmax(0,1fr);}");
@@ -224,6 +230,7 @@ describe("grid-auto-rows", () => {
 
 describe("grid-area", () => {
   assertRule("grid-area:auto", ".grid-area\\:auto{grid-area:auto;}");
+  assertRule("grid-area:a", "");
   assertRule("grid-area:[a]", ".grid-area\\:\\[a\\]{grid-area:a;}");
   assertRule("grid-area:[1/1/3/3]", ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}");
   assertRule("grid-area:$x", ".grid-area\\:\\$x{grid-area:var(--x);}");

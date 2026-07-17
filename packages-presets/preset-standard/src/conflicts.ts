@@ -533,9 +533,6 @@ function keyword(name: string, atoms: ConflictAtoms): void {
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 
-keyword("grayscale", filterComponentAtoms.grayscale);
-keyword("invert", filterComponentAtoms.invert);
-keyword("sepia", filterComponentAtoms.sepia);
 keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
 keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
 keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);

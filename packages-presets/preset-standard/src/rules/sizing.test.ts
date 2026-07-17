@@ -5,6 +5,7 @@ import { presetStandard } from "../index";
 
 describe("width sizing rules", () => {
   assertRule("w:auto", ".w\\:auto{width:auto;}");
+  assertRule("w:a", "");
   assertRule("w:full", ".w\\:full{width:100%;}");
   assertRule("w:1c", ".w\\:1c{width:var(--container-1c);}");
   assertRule("w:1x", ".w\\:1x{width:var(--spacing-1x);}");
@@ -74,6 +75,7 @@ describe("logical inline-size rules", () => {
 
   assertRule("min-inline-size:4", ".min-inline-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
   assertRule("min-inline-size:none", "");
+  assertRule("min-inline-size:a", "");
   assertRule("max-inline-size:9c", ".max-inline-size\\:9c{max-inline-size:var(--container-9c);}");
   assertRule("max-inline-size:none", ".max-inline-size\\:none{max-inline-size:none;}");
   assertRule("max-inline-size:auto", "");

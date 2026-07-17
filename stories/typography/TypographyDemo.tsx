@@ -132,7 +132,7 @@ function wordSpacingGuidance(value: string) {
 }
 
 function lineHeightGuidance(value: string) {
-  if (value === "none") return "Uses a tight line-height of 1 for compact single-line UI text.";
+  if (value === "1") return "Uses a tight unitless line-height of 1 for compact single-line UI text.";
   if (value === "normal") return "Uses the browser and font's normal line height.";
   if (/^\d+x$/.test(value)) return `Uses TeaCSS line-height theme token ${value} to control leading between wrapped lines.`;
   if (/^-?\d+(\.\d+)?$/.test(value)) return `Uses the unitless CSS line-height ${value}, relative to the element's font size.`;
@@ -731,7 +731,7 @@ export function LineHeightDemo() {
   return (
     <GuidedTypographyDemo title="line-height" intro="Controls leading: the distance from one text baseline to the next." note="Use line-height to make wrapped copy readable before reaching for margins between lines." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="line-height:none" className="line-height:none" layoutClassName="w:[240px]">
+        <TextSample label="line-height:1" className="line-height:1" layoutClassName="w:[240px]">
           {textBlock}
         </TextSample>
         <TextSample label="line-height:3x" className="line-height:3x" layoutClassName="w:[240px]">

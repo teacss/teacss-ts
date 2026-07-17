@@ -28,7 +28,6 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
     case "contain":
       return "contain";
     case "auto":
-    case "a":
       return kind === "maximum" ? undefined : "auto";
     case "none":
       return kind === "maximum" ? "none" : undefined;

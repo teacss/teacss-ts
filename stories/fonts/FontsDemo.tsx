@@ -23,7 +23,7 @@ const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family
 const fontSampleStatusListClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
 const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
 const generatedFontCssKeywordSourceHint =
-  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis83 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:lining-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
+  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis83 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal font-variant-numeric:ordinal font-variant-numeric:lining-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
 
 function fontSizeGuidance(value: string) {
   if (/^[1-9]x$/.test(value)) return `Uses TeaCSS type scale step ${value}; larger steps create stronger text hierarchy.`;
@@ -64,8 +64,8 @@ function fontStretchGuidance(value: string) {
 function fontVariantNumericGuidance(value: string) {
   const cascade = cascadeGuidance("font-variant-numeric", value);
   if (cascade) return cascade;
-  if (value === "normal-nums") return "Uses the font's normal numeric glyph behavior.";
-  if (value === "ordinal-nums") return "Requests ordinal markers, such as the small letters in 1st or 2nd.";
+  if (value === "normal") return "Uses the font's normal numeric glyph behavior.";
+  if (value === "ordinal") return "Requests ordinal markers, such as the small letters in 1st or 2nd.";
   if (value === "slashed-zero") return "Adds a slash to zero when the font supports it, helping distinguish 0 from O.";
   if (value === "lining-nums") return "Uses numbers aligned to capital-letter height.";
   if (value === "oldstyle-nums") return "Uses numbers with ascenders and descenders that blend into running text.";

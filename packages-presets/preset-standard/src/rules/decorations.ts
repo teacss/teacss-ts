@@ -54,8 +54,8 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
 
   // ── text decoration uses the focused `decoration-{line,style,color,thickness}:` prefixes. No `decoration:` family overload (v00.01). ──
-  // `decoration-line:` emits text-decoration-line; `strikeline` maps to the CSS `line-through` value.
-  ...makeStaticRules("decoration-line", constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line" }),
+  // `decoration-line:` emits text-decoration-line using CSS values directly.
+  ...makeStaticRules("decoration-line", constants.decorationLineValues, { property: "text-decoration-line" }),
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
   // text-decoration-thickness: `decoration-thickness:`; enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),

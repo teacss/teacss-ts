@@ -64,6 +64,7 @@ describe("flex-basis (flex-basis)", () => {
   assertRule("flex-basis:1x", ".flex-basis\\:1x{flex-basis:var(--spacing-1x);}");
   assertRule("flex-basis:2", ".flex-basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
   assertRule("flex-basis:auto", ".flex-basis\\:auto{flex-basis:auto;}");
+  assertRule("flex-basis:a", "");
   assertRule("flex-basis:full", ".flex-basis\\:full{flex-basis:100%;}");
   assertRule("flex-basis:1/2", ".flex-basis\\:1\\/2{flex-basis:50%;}");
   assertRule("flex-basis:2/3", ".flex-basis\\:2\\/3{flex-basis:66.6666666667%;}");

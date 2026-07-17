@@ -29,8 +29,8 @@ function resolveInitialLetter(value: string): string | undefined {
 }
 
 function resolveLineHeight(value: string, theme: Theme): string | number | undefined {
-  if (value === "none") return "1";
-  if (value === "normal") return value;
+  if (value === "none") return;
+  if (value === "1" || value === "normal") return value;
   const themed = resolveThemeVariable(theme, "lineHeight", value);
   if (themed != null) return themed;
   const resolved = h.bracket.cssvar.global.number.rem(value);

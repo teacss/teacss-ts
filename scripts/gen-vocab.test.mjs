@@ -174,11 +174,12 @@ describe("gen-vocab script", () => {
     expect(offsetClasses.includes("underline-offset:4")).toEqual(true);
   });
 
-  it("keeps strikeline as a prefixed value mapping without bare decoration-line utilities", () => {
+  it("keeps line-through as a direct CSS value without bare decoration-line utilities", () => {
     const rows = tables.decorations["text-decoration-line"];
     const classes = rows.map((row) => row.class);
 
-    expect(rows.find((row) => row.class === "decoration-line:strikeline")?.css).toEqual("text-decoration-line:line-through;");
+    expect(rows.find((row) => row.class === "decoration-line:line-through")?.css).toEqual("text-decoration-line:line-through;");
+    expect(classes.includes("decoration-line:strikeline")).toEqual(false);
     expect(classes.includes("underline")).toEqual(false);
     expect(classes.includes("overline")).toEqual(false);
     expect(classes.includes("strikeline")).toEqual(false);

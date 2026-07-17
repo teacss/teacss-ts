@@ -142,7 +142,8 @@ describe("text-indent", () => {
 describe("text-decoration-line (text-decoration-line / decoration-line)", () => {
   assertRule("decoration-line:underline", ".decoration-line\\:underline{text-decoration-line:underline;}");
   assertRule("decoration-line:overline", ".decoration-line\\:overline{text-decoration-line:overline;}");
-  assertRule("decoration-line:strikeline", ".decoration-line\\:strikeline{text-decoration-line:line-through;}");
+  assertRule("decoration-line:line-through", ".decoration-line\\:line-through{text-decoration-line:line-through;}");
+  assertRule("decoration-line:strikeline", "");
   assertRule("decoration-line:blink", ".decoration-line\\:blink{text-decoration-line:blink;}");
   assertRule("decoration-line:spelling-error", ".decoration-line\\:spelling-error{text-decoration-line:spelling-error;}");
   assertRule("decoration-line:grammar-error", ".decoration-line\\:grammar-error{text-decoration-line:grammar-error;}");

@@ -142,9 +142,11 @@ describe("font-stretch (font-stretch / fsr)", () => {
   assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
 });
 
-describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, no bare values)", () => {
-  assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
-  assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
+describe("font-variant-numeric (full prefix, no bare values)", () => {
+  assertRule("font-variant-numeric:normal", ".font-variant-numeric\\:normal{font-variant-numeric:normal;}");
+  assertRule("font-variant-numeric:ordinal", ".font-variant-numeric\\:ordinal{font-variant-numeric:ordinal;}");
+  assertRule("font-variant-numeric:normal-nums", "");
+  assertRule("font-variant-numeric:ordinal-nums", "");
   assertRule("font-variant-numeric:slashed-zero", ".font-variant-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");
   assertRule("font-variant-numeric:lining-nums", ".font-variant-numeric\\:lining-nums{font-variant-numeric:lining-nums;}");
   assertRule("font-variant-numeric:oldstyle-nums", ".font-variant-numeric\\:oldstyle-nums{font-variant-numeric:oldstyle-nums;}");
@@ -163,10 +165,10 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
   assertRule("tabular-nums", "");
   assertRule("slashed-zero", "");
 
-  assertMerge(["font-variant-numeric:normal-nums", "font-variant-numeric:tabular-nums"], "font-variant-numeric:tabular-nums");
-  assertMerge(["font-variant-numeric:tabular-nums!", "font-variant-numeric:normal-nums"], "font-variant-numeric:tabular-nums!");
-  assertMerge(["font-variant-numeric:normal-nums@hover", "font-variant-numeric:tabular-nums"], "font-variant-numeric:normal-nums@hover font-variant-numeric:tabular-nums");
-  assertMerge(["font-variant-numeric:normal-nums@hover", "font-variant-numeric:tabular-nums@hover"], "font-variant-numeric:tabular-nums@hover");
+  assertMerge(["font-variant-numeric:normal", "font-variant-numeric:tabular-nums"], "font-variant-numeric:tabular-nums");
+  assertMerge(["font-variant-numeric:tabular-nums!", "font-variant-numeric:normal"], "font-variant-numeric:tabular-nums!");
+  assertMerge(["font-variant-numeric:normal@hover", "font-variant-numeric:tabular-nums"], "font-variant-numeric:normal@hover font-variant-numeric:tabular-nums");
+  assertMerge(["font-variant-numeric:normal@hover", "font-variant-numeric:tabular-nums@hover"], "font-variant-numeric:tabular-nums@hover");
 });
 
 describe("font-feature (prefix → font-feature-settings)", () => {

@@ -37,18 +37,18 @@ describe("filter explicit values + globals", () => {
   assertMerge(["brightness:50", "filter:none"], "filter:none");
   assertMerge(["filter:none", "contrast:50"], "contrast:50");
   assertMerge(["contrast:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "grayscale"], "grayscale");
-  assertMerge(["grayscale", "filter:none"], "filter:none");
+  assertMerge(["filter:none", "grayscale:100"], "grayscale:100");
+  assertMerge(["grayscale:100", "filter:none"], "filter:none");
   assertMerge(["filter:none", "hue-rotate:90"], "hue-rotate:90");
   assertMerge(["hue-rotate:90", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "invert"], "invert");
-  assertMerge(["invert", "filter:none"], "filter:none");
+  assertMerge(["filter:none", "invert:100"], "invert:100");
+  assertMerge(["invert:100", "filter:none"], "filter:none");
   assertMerge(["filter:none", "filter-opacity:50"], "filter-opacity:50");
   assertMerge(["filter-opacity:50", "filter:none"], "filter:none");
   assertMerge(["filter:none", "saturate:50"], "saturate:50");
   assertMerge(["saturate:50", "filter:none"], "filter:none");
-  assertMerge(["filter:none", "sepia"], "sepia");
-  assertMerge(["sepia", "filter:none"], "filter:none");
+  assertMerge(["filter:none", "sepia:100"], "sepia:100");
+  assertMerge(["sepia:100", "filter:none"], "filter:none");
   assertMerge(["filter:none", "drop-shadow:2x"], "drop-shadow:2x");
   assertMerge(["drop-shadow:2x", "filter:none"], "filter:none");
 
@@ -145,7 +145,7 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("saturate:-1", "");
   assertRule("saturate:-1e2", "");
 
-  assertRule("grayscale", `.grayscale{--T-grayscale:grayscale(100%);filter:${F};}`);
+  assertRule("grayscale", "");
   assertRule("grayscale:0", `.grayscale\\:0{--T-grayscale:grayscale(0%);filter:${F};}`);
   assertRule("grayscale:50", `.grayscale\\:50{--T-grayscale:grayscale(50%);filter:${F};}`);
   assertRule("grayscale:100", `.grayscale\\:100{--T-grayscale:grayscale(100%);filter:${F};}`);
@@ -156,7 +156,7 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("grayscale:$x", `.grayscale\\:\\$x{--T-grayscale:grayscale(var(--x));filter:${F};}`);
   assertRule("grayscale:-1", "");
   assertRule("grayscale:[-0.5]", "");
-  assertRule("invert", `.invert{--T-invert:invert(100%);filter:${F};}`);
+  assertRule("invert", "");
   assertRule("invert:0", `.invert\\:0{--T-invert:invert(0%);filter:${F};}`);
   assertRule("invert:25", `.invert\\:25{--T-invert:invert(25%);filter:${F};}`);
   assertRule("invert:100", `.invert\\:100{--T-invert:invert(100%);filter:${F};}`);
@@ -166,7 +166,8 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("invert:[0.3]", `.invert\\:\\[0\\.3\\]{--T-invert:invert(0.3);filter:${F};}`);
   assertRule("invert:$x", `.invert\\:\\$x{--T-invert:invert(var(--x));filter:${F};}`);
   assertRule("invert:-1", "");
-  assertRule("sepia", `.sepia{--T-sepia:sepia(100%);filter:${F};}`);
+  assertRule("sepia", "");
+  assertRule("sepia:100", `.sepia\\:100{--T-sepia:sepia(100%);filter:${F};}`);
   assertRule("sepia:50", `.sepia\\:50{--T-sepia:sepia(50%);filter:${F};}`);
   assertRule("sepia:150", `.sepia\\:150{--T-sepia:sepia(150%);filter:${F};}`);
   assertRule("sepia:.5", `.sepia\\:\\.5{--T-sepia:sepia(.5);filter:${F};}`);
@@ -218,9 +219,9 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("filter-opacity:-.5", "");
   assertMerge(["blur:2", "blur:4"], "blur:4");
   assertMerge(["filter-opacity:50", "filter-opacity:75"], "filter-opacity:75");
-  assertMerge(["grayscale", "grayscale:50"], "grayscale:50");
+  assertMerge(["grayscale:100", "grayscale:50"], "grayscale:50");
   assertMerge(["blur:2", "brightness:50"], "blur:2 brightness:50");
-  assertMerge(["grayscale", "invert", "sepia"], "grayscale invert sepia");
+  assertMerge(["grayscale:100", "invert:100", "sepia:100"], "grayscale:100 invert:100 sepia:100");
 });
 
 describe("backdrop sub-filters (colon syntax)", () => {

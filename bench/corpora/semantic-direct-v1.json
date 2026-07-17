@@ -6,7 +6,7 @@
     "metadata": "stories/_vocab/metadata.generated.json",
     "tailwindVersion": "4.3.2",
     "selectionVersion": 1,
-    "sourceSha256": "3425657d33df43253ebe66f027e5ec736bde3fd8ad69932c3efabddb507a42d4"
+    "sourceSha256": "5da655dd28b1ef89afe1ed4f36ce9ccafc055cc98dd8e4fd5d6b47e677100a39"
   },
   "statistics": {
     "categories": 34,
@@ -14,7 +14,7 @@
     "pages": 333,
     "pairs": 1000
   },
-  "pairsSha256": "4a39fda1c74c2cbb0bb1b5580c310b4cfc153a992669d634f47219edba4bf2fe",
+  "pairsSha256": "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   "pairs": [
     {
       "category": "spacing",
@@ -1069,7 +1069,7 @@
     {
       "category": "fonts",
       "page": "font-variant-numeric",
-      "tea": "font-variant-numeric:normal-nums",
+      "tea": "font-variant-numeric:normal",
       "tailwind": "[font-variant-numeric:normal]",
       "declaration": "font-variant-numeric:normal"
     },
@@ -1167,7 +1167,7 @@
     {
       "category": "typography",
       "page": "line-height",
-      "tea": "line-height:none",
+      "tea": "line-height:1",
       "tailwind": "[line-height:1]",
       "declaration": "line-height:1"
     },
@@ -3400,7 +3400,7 @@
     {
       "category": "fonts",
       "page": "font-variant-numeric",
-      "tea": "font-variant-numeric:ordinal-nums",
+      "tea": "font-variant-numeric:ordinal",
       "tailwind": "[font-variant-numeric:ordinal]",
       "declaration": "font-variant-numeric:ordinal"
     },
@@ -6004,7 +6004,7 @@
     {
       "category": "decorations",
       "page": "text-decoration-line",
-      "tea": "decoration-line:strikeline",
+      "tea": "decoration-line:line-through",
       "tailwind": "[text-decoration-line:line-through]",
       "declaration": "text-decoration-line:line-through"
     },

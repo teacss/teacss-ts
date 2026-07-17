@@ -92,7 +92,8 @@ describe("value handlers (individual)", () => {
   it("keyword handlers", () => {
     expect(v.global("inherit")).toBe("inherit");
     expect(v.global("nope")).toBeUndefined();
-    expect(v.auto("a")).toBe("auto");
+    expect(v.auto("auto")).toBe("auto");
+    expect(v.auto("a")).toBeUndefined();
     expect(v.none("none")).toBe("none");
     expect(v.zero("zero")).toBe("0");
     expect(v.position("top")).toBe("top");

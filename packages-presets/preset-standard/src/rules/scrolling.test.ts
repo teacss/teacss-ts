@@ -120,6 +120,7 @@ describe("scroll-margin", () => {
   assertRule("scroll-m:-4", ".scroll-m\\:-4{scroll-margin:calc(var(--spacing) * -4);}");
   assertRule("scroll-m:1/2", ".scroll-m\\:1\\/2{scroll-margin:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-m:auto", ".scroll-m\\:auto{scroll-margin:auto;}");
+  assertRule("scroll-m:a", "");
   assertRule("scroll-m:[10px]", ".scroll-m\\:\\[10px\\]{scroll-margin:10px;}");
   assertRule("scroll-m:[calc(1rem+2px)]", ".scroll-m\\:\\[calc\\(1rem\\+2px\\)\\]{scroll-margin:calc(1rem + 2px);}");
   assertRule("scroll-m:$x", ".scroll-m\\:\\$x{scroll-margin:var(--x);}");
@@ -155,6 +156,7 @@ describe("scroll-padding", () => {
   assertRule("scroll-p-d:4", "");
   assertRule("scroll-p:0", ".scroll-p\\:0{scroll-padding:0;}");
   assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
+  assertRule("scroll-p:a", "");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
   assertRule("scroll-p:-4", "");
@@ -249,6 +251,7 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline-axis:inline", ".view-timeline-axis\\:inline{view-timeline-axis:inline;}");
   assertRule("scroll-timeline-axis:foo", "");
   assertRule("view-timeline-inset:auto", ".view-timeline-inset\\:auto{view-timeline-inset:auto;}");
+  assertRule("view-timeline-inset:a", "");
   assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
   assertRule("scroll-timeline:--t", "");

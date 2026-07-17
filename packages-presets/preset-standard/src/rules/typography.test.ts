@@ -1,8 +1,11 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("line-height (full name only)", () => {
-  assertRule("line-height:none", ".line-height\\:none{line-height:1;}");
+  assertRule("line-height:1", ".line-height\\:1{line-height:1;}");
+  assertRule("line-height:none", "");
   assertRule("line-height:normal", ".line-height\\:normal{line-height:normal;}");
   assertRule("line-height:1x", ".line-height\\:1x{line-height:var(--line-height-1x);}");
   assertRule("line-height:1.5", ".line-height\\:1\\.5{line-height:1.5;}");
@@ -15,6 +18,15 @@ describe("line-height (full name only)", () => {
   assertRule("line-height:[-1px]", "");
   assertRule("line-height:[1_2]", "");
   assertRule("line-h:none", "");
+
+  it("keeps direct and retired values independent of custom theme keys", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], theme: { lineHeight: { "1": "7", none: "2" } } });
+    const direct = await generator.generate("line-height:1", { minify: true, preflights: false });
+    const retired = await generator.generate("line-height:none", { minify: true, preflights: false });
+
+    expect(direct.getLayer("utilities")).toEqual(".line-height\\:1{line-height:1;}");
+    expect(retired.getLayer("utilities")).toEqual("");
+  });
 });
 
 describe("CSS Line Grid properties", () => {

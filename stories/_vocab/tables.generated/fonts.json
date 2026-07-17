@@ -491,11 +491,11 @@
   ],
   "font-variant-numeric": [
     {
-      "class": "font-variant-numeric:normal-nums",
+      "class": "font-variant-numeric:normal",
       "css": "font-variant-numeric:normal;"
     },
     {
-      "class": "font-variant-numeric:ordinal-nums",
+      "class": "font-variant-numeric:ordinal",
       "css": "font-variant-numeric:ordinal;"
     },
     {

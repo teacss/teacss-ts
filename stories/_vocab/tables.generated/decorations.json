@@ -9,7 +9,7 @@
       "css": "text-decoration-line:overline;"
     },
     {
-      "class": "decoration-line:strikeline",
+      "class": "decoration-line:line-through",
       "css": "text-decoration-line:line-through;"
     },
     {

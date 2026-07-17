@@ -51,6 +51,13 @@ Current syntax rules:
   suffix-only and every condition begins with `@`: write `p:4@hover` or
   `content:empty@::before`, never `hover:p:4` or `before:content:empty`.
   Multiple conditions are ordered AND conditions, and `@!disabled` is negation.
+- `line-height`, `font-variant-numeric`, and `decoration-line` keep standard CSS
+  value spellings, such as `line-height:1`, `font-variant-numeric:ordinal`, and
+  `decoration-line:line-through`. Theme keys such as `line-height:2x` remain
+  preset-owned vocabulary.
+- Built-in `auto` values use the complete `auto` spelling; there is no `:a`
+  alias. Full-strength foreground filters are explicit too: use
+  `grayscale:100`, `invert:100`, and `sepia:100`, not bare filter tokens.
 - `()` and `[]` are literal regions. At parenthesis depth 0 inside `[]`, `_`
   means a space and `\_` means a literal underscore.
 - `{decl;decl}@cond` expands locally before generation; the group itself emits

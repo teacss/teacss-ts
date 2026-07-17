@@ -49,11 +49,12 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="white-space:break-spaces"')).toEqual(true);
   });
 
-  it("lists every line-height theme token before every CSS keyword", () => {
+  it("lists every line-height theme token before CSS keywords and direct numeric forms", () => {
     const html = coreExamples(renderDemo(LineHeightDemo));
 
-    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(2);
+    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(3);
     expect(html.indexOf(">Theme tokens</h4>") < html.indexOf(">CSS keywords</h4>")).toEqual(true);
+    expect(html.indexOf(">CSS keywords</h4>") < html.indexOf(">Supported forms</h4>")).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:1x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:2x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:3x"')).toEqual(true);
@@ -63,7 +64,9 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="line-height:7x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:8x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:9x"')).toEqual(true);
-    expect(html.includes('data-typography-core-token="line-height:none"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:1"')).toEqual(true);
+    expect(html.indexOf(">Supported forms</h4>") < html.indexOf('data-typography-core-token="line-height:1"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:none"')).toEqual(false);
     expect(html.includes('data-typography-core-token="line-height:normal"')).toEqual(true);
   });
 

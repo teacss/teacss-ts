@@ -91,10 +91,7 @@ function percentDefaultFilterValue(name: (typeof percentDefaultFilterNames)[numb
 }
 
 function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[number]): Rule<Theme>[] {
-  return [
-    [name, percentDefaultFilterValue(name)],
-    [`backdrop-${name}`, percentDefaultFilterValue(name, "backdrop")],
-  ];
+  return [[`backdrop-${name}`, percentDefaultFilterValue(name, "backdrop")]];
 }
 
 const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
@@ -120,12 +117,12 @@ export const filters: Rule<Theme>[] = [
   [/^(backdrop-)?blur:(.+)$/, filterMatcher("blur", (value, theme) => (value && theme.blur?.[value] != null ? `var(--blur-${value})` : nonnegativeLength(value)), "0"), { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
   [/^(backdrop-)?brightness:(.+)$/, filterMatcher("brightness", filterAmount), { autocomplete: ["brightness:<percent>"] }],
   [/^(backdrop-)?contrast:(.+)$/, filterMatcher("contrast", filterAmount), { autocomplete: ["contrast:<percent>"] }],
-  [/^(backdrop-)?grayscale:(.+)$/, filterMatcher("grayscale", filterAmount), { autocomplete: ["grayscale", "grayscale:<percent>"] }],
+  [/^(backdrop-)?grayscale:(.+)$/, filterMatcher("grayscale", filterAmount), { autocomplete: "grayscale:<percent>" }],
   [/^(backdrop-)?hue-rotate:(.+)$/, filterMatcher("hue-rotate", hueRotateValue), { autocomplete: ["hue-rotate:<degree>"] }],
-  [/^(backdrop-)?invert:(.+)$/, filterMatcher("invert", filterAmount), { autocomplete: ["invert", "invert:<percent>"] }],
+  [/^(backdrop-)?invert:(.+)$/, filterMatcher("invert", filterAmount), { autocomplete: "invert:<percent>" }],
   [/^(filter-|backdrop-)opacity:(.+)$/, filterMatcher("opacity", filterAmount), { autocomplete: ["filter-opacity:<percent>", "backdrop-opacity:<percent>"] }],
   [/^(backdrop-)?saturate:(.+)$/, filterMatcher("saturate", filterAmount), { autocomplete: ["saturate:<percent>"] }],
-  [/^(backdrop-)?sepia:(.+)$/, filterMatcher("sepia", filterAmount), { autocomplete: ["sepia", "sepia:<percent>"] }],
+  [/^(backdrop-)?sepia:(.+)$/, filterMatcher("sepia", filterAmount), { autocomplete: "sepia:<percent>" }],
 
   // drop-shadow (filter only): theme scale (joined drop-shadow() layers) or arbitrary.
   [/^drop-shadow:(.+)$/, dropShadowMatcher, { autocomplete: ["drop-shadow:$dropShadow", "drop-shadow:[]"] }],

@@ -207,6 +207,7 @@ describe("margin spacing rules", () => {
   assertRule("m:$value", ".m\\:\\$value{margin:var(--value);}");
   assertRule("m:$x|2px", ".m\\:\\$x\\|2px{margin:var(--x, 2px);}");
   assertRule("m:auto", ".m\\:auto{margin:auto;}");
+  assertRule("m:a", "");
   assertRule("m:-4", ".m\\:-4{margin:calc(var(--spacing) * -4);}");
   assertRule("m:-0.5", ".m\\:-0\\.5{margin:calc(var(--spacing) * -0.5);}");
   assertRule("m:4!", ".m\\:4\\!{margin:calc(var(--spacing) * 4) !important;}");
@@ -254,6 +255,7 @@ describe("margin merge conflicts", () => {
 
 describe("inset spacing rules", () => {
   assertRule("i:4", ".i\\:4{inset:calc(var(--spacing) * 4);}");
+  assertRule("i:a", "");
   assertRule("i-x:4", ".i-x\\:4{left:calc(var(--spacing) * 4);right:calc(var(--spacing) * 4);}");
   assertRule("i-y:auto", ".i-y\\:auto{top:auto;bottom:auto;}");
   assertRule("i-a:4", ".i-a\\:4{inset-inline:calc(var(--spacing) * 4);}");

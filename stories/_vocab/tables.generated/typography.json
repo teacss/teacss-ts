@@ -349,7 +349,7 @@
   ],
   "line-height": [
     {
-      "class": "line-height:none",
+      "class": "line-height:1",
       "css": "line-height:1;"
     },
     {

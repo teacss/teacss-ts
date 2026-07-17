@@ -87,7 +87,7 @@ export function numberWithUnit(str: string) {
 }
 
 export function auto(str: string) {
-  if (str === "auto" || str === "a") return "auto";
+  if (str === "auto") return "auto";
 }
 
 export function full(str: string) {

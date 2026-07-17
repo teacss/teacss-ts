@@ -12,14 +12,14 @@ const decorationsTable = decorationsGeneratedTable as GeneratedVocabTable;
 // Generated Core examples apply these classes dynamically. Keep every CSS
 // keyword literal beside the decorations renderer so TeaCSS can discover it.
 const decorationsExampleSourceHint =
-  "decoration-line:underline decoration-line:overline decoration-line:strikeline decoration-line:blink decoration-line:spelling-error decoration-line:grammar-error decoration-line:none decoration-color:transparent decoration-color:current decoration-color:black decoration-color:white decoration-style:solid decoration-style:double decoration-style:dotted decoration-style:dashed decoration-style:wavy decoration-thickness:auto decoration-thickness:from-font decoration-skip-ink:auto decoration-skip-ink:none decoration-skip-ink:all decoration-skip-box:none decoration-skip-box:all decoration-skip-self:auto decoration-skip-self:skip-all decoration-skip-self:skip-underline decoration-skip-self:skip-overline decoration-skip-self:skip-line-through decoration-skip-self:no-skip decoration-skip-spaces:none decoration-skip-spaces:all decoration-skip-spaces:start decoration-skip-spaces:end underline-offset:auto underline-position:auto underline-position:under underline-position:left underline-position:right text-emphasis:none text-emphasis:filled text-emphasis:open text-emphasis:dot text-emphasis:circle text-emphasis:double-circle text-emphasis:triangle text-emphasis:sesame text-emphasis-style:none text-emphasis-style:filled text-emphasis-style:open text-emphasis-style:dot text-emphasis-style:circle text-emphasis-style:double-circle text-emphasis-style:triangle text-emphasis-style:sesame text-emphasis-color:transparent text-emphasis-color:current text-emphasis-color:black text-emphasis-color:white text-emphasis-position:over text-emphasis-position:under text-emphasis-skip:spaces text-emphasis-skip:punctuation text-emphasis-skip:symbols text-emphasis-skip:narrow text-stroke-width:0 text-stroke-width:1 text-stroke-width:2 text-stroke-width:3 text-stroke-width:4 text-stroke-width:5 text-stroke-width:6 text-stroke-width:7 text-stroke-width:8 text-stroke-width:9 text-stroke-color:transparent text-stroke-color:current text-stroke-color:black text-stroke-color:white";
+  "decoration-line:underline decoration-line:overline decoration-line:line-through decoration-line:blink decoration-line:spelling-error decoration-line:grammar-error decoration-line:none decoration-color:transparent decoration-color:current decoration-color:black decoration-color:white decoration-style:solid decoration-style:double decoration-style:dotted decoration-style:dashed decoration-style:wavy decoration-thickness:auto decoration-thickness:from-font decoration-skip-ink:auto decoration-skip-ink:none decoration-skip-ink:all decoration-skip-box:none decoration-skip-box:all decoration-skip-self:auto decoration-skip-self:skip-all decoration-skip-self:skip-underline decoration-skip-self:skip-overline decoration-skip-self:skip-line-through decoration-skip-self:no-skip decoration-skip-spaces:none decoration-skip-spaces:all decoration-skip-spaces:start decoration-skip-spaces:end underline-offset:auto underline-position:auto underline-position:under underline-position:left underline-position:right text-emphasis:none text-emphasis:filled text-emphasis:open text-emphasis:dot text-emphasis:circle text-emphasis:double-circle text-emphasis:triangle text-emphasis:sesame text-emphasis-style:none text-emphasis-style:filled text-emphasis-style:open text-emphasis-style:dot text-emphasis-style:circle text-emphasis-style:double-circle text-emphasis-style:triangle text-emphasis-style:sesame text-emphasis-color:transparent text-emphasis-color:current text-emphasis-color:black text-emphasis-color:white text-emphasis-position:over text-emphasis-position:under text-emphasis-skip:spaces text-emphasis-skip:punctuation text-emphasis-skip:symbols text-emphasis-skip:narrow text-stroke-width:0 text-stroke-width:1 text-stroke-width:2 text-stroke-width:3 text-stroke-width:4 text-stroke-width:5 text-stroke-width:6 text-stroke-width:7 text-stroke-width:8 text-stroke-width:9 text-stroke-color:transparent text-stroke-color:current text-stroke-color:black text-stroke-color:white";
 
 function decorationGuidance(property: string, value: string): ReactNode {
   const supportedValue = supportedValueGuidance(property, value);
   if (supportedValue) return supportedValue;
 
   if (property === "text-decoration-line") {
-    if (value === "strikeline") return "Draws a line through the text; TeaCSS maps this readable alias to line-through.";
+    if (value === "line-through") return "Draws a line through the text.";
     if (value === "blink") return "The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.";
     if (value === "none") return "Removes text decoration lines.";
     if (value === "spelling-error") return "Uses the browser's spelling-error decoration, whose color and style are user-agent defined.";
@@ -88,7 +88,7 @@ function decorationGuidance(property: string, value: string): ReactNode {
 }
 
 function isDecorationLineSupportedForm(row: GeneratedGuidanceRow) {
-  return row.value === "strikeline" || row.value.startsWith("$") || row.value.startsWith("[");
+  return row.value.startsWith("$") || row.value.startsWith("[");
 }
 
 function decorationGeneratedContext(property: string) {
@@ -180,21 +180,15 @@ function AncestorDecorationSamples({ property, samples }: { property: "text-deco
 
 export function TextDecorationLineDemo() {
   return (
-    <DecorationTextCanvas
-      title="text-decoration-line"
-      intro="Adds a CSS text-decoration-line through the explicit decoration-line: utility prefix."
-      property="text-decoration-line"
-      label="decoration-line:"
-      note="Use CSS keyword values through decoration-line:; strikeline is the TeaCSS value mapped to the standard line-through output."
-    >
+    <DecorationTextCanvas title="text-decoration-line" intro="Adds a CSS text-decoration-line through the explicit decoration-line: utility prefix." property="text-decoration-line" label="decoration-line:" note="Use CSS text-decoration-line keyword values directly through decoration-line:.">
       <DemoSection label="decoration-line:underline" note="Draws an underline decoration line.">
         <p className={`decoration-line:underline ${textFrameClassName}`}>underlined</p>
       </DemoSection>
       <DemoSection label="decoration-line:overline" note="Draws an overline decoration line.">
         <p className={`decoration-line:overline ${textFrameClassName}`}>overlined</p>
       </DemoSection>
-      <DemoSection label="decoration-line:strikeline" note="Adds a line through the text.">
-        <p className={`decoration-line:strikeline ${textFrameClassName}`}>struck through</p>
+      <DemoSection label="decoration-line:line-through" note="Adds a line through the text.">
+        <p className={`decoration-line:line-through ${textFrameClassName}`}>struck through</p>
       </DemoSection>
       <DemoSection label="decoration-line:spelling-error" note="Uses the browser's spelling-error decoration; its color and style are user-agent defined.">
         <p className={`decoration-line:spelling-error ${textFrameClassName}`}>spelling error</p>
