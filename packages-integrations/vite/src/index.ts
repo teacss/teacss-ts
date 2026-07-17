@@ -3,9 +3,9 @@ import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
-import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
 import { type LightningCSSOptions, normalizePath, type Plugin, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
+import { createLazyDirectivesTransformer } from "./lazy-directives";
 import type { TeacssVitePluginConfig } from "./types";
 
 export * from "./types";
@@ -51,7 +51,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     // Register the directives transformer so `@apply` (+ `@screen`/`theme()`/
     // `icon()`) is inlined in `.css` files. The transformer's idFilter gates it
     // to CSS and it fast-bails when none are present; build-only, never the LSP.
-    transformers: [...(defaults.transformers ?? []), transformerDirectives()],
+    transformers: [...(defaults.transformers ?? []), createLazyDirectivesTransformer()],
   });
 
   let resolvedEntry = "/__tea.css";
