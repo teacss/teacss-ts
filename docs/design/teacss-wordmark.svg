@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 305" width="1335" height="305" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" role="img" aria-labelledby="title desc">
+  <title id="title">Teacss wordmark</title>
+  <desc id="desc">Clean geometric Teacss wordmark drawn entirely with vector paths; no font dependency.</desc>
+  <g fill="none" stroke="#00663A" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 32 H241 M136 32 V273"/>
+    <path d="M418 189 H258 V151 C258 126 278 107 304 107 H374 C400 107 418 125 418 150 V189"/>
+    <path d="M258 189 V231 C258 256 278 273 303 273 H418"/>
+    <path d="M496 107 H594 C625 107 647 129 647 159 V273 H550 C512 273 486 252 486 221 C486 203 499 189 521 189 H647"/>
+    <path d="M880 107 H767 C737 107 720 124 720 149 V231 C720 256 738 273 767 273 H880"/>
+    <path d="M1090 107 H977 C947 107 930 124 930 149 C930 173 948 189 977 189 H1039 C1069 189 1086 207 1086 231 C1086 256 1068 273 1039 273 H926"/>
+    <path d="M1300 107 H1187 C1157 107 1140 124 1140 149 C1140 173 1158 189 1187 189 H1249 C1279 189 1296 207 1296 231 C1296 256 1278 273 1249 273 H1136"/>
+  </g>
+</svg>
