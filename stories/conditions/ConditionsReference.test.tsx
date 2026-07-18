@@ -1,15 +1,93 @@
 import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
 import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { ConditionsReference } from "./ConditionsReference";
 
+const walkthroughToken = "bg-color:red-500@group-hover@hover@md";
+const walkthroughCss = "@media (min-width: 1024px){.group:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
+
 describe("ConditionsReference", () => {
-  it("applies the representative condition chain to a real control", () => {
+  it("parses one complete utility from token parts through normalized output", () => {
     const html = renderToStaticMarkup(<ConditionsReference />);
 
-    expect(html.includes('data-condition-live=""')).toEqual(true);
-    expect(/<button(?=[^>]*data-condition-live="")(?=[^>]*type="button")[^>]*>/.test(html)).toEqual(true);
-    expect(html.includes("bg-color:red-500@hover@md")).toEqual(true);
-    expect(html.includes("bg-color:red-500@focus-visible@md")).toEqual(true);
-    expect(html.includes('data-source="bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md"')).toEqual(true);
+    expect(html.includes('data-condition-anatomy=""')).toEqual(true);
+    expect(html.includes('data-condition-part="property"')).toEqual(true);
+    expect(html.includes('data-condition-part="value"')).toEqual(true);
+    expect(html.includes('data-condition-value="group-hover"')).toEqual(true);
+    expect(html.includes('data-condition-value="hover"')).toEqual(true);
+    expect(html.includes('data-condition-value="md"')).toEqual(true);
+    expect(html.includes('data-condition-resolution-role="prefix"')).toEqual(true);
+    expect(html.includes('data-condition-resolution-role="suffix"')).toEqual(true);
+    expect(html.includes('data-condition-resolution-role="parent"')).toEqual(true);
+    expect(html.includes('data-condition-normalized-selector=".group:hover &amp;:hover"')).toEqual(true);
+    expect(html.includes(`data-condition-generated-css="${walkthroughCss}"`)).toEqual(true);
+    expect(html.includes("classed subject")).toEqual(true);
+    expect(html.includes("as the styled element")).toEqual(false);
+  });
+
+  it("keeps the displayed walkthrough aligned with the real standard generator", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate(walkthroughToken, { minify: true, preflights: false });
+
+    expect(result.css).toEqual(walkthroughCss);
+  });
+
+  it("distinguishes target state from subject state and documents composition boundaries", () => {
+    const html = renderToStaticMarkup(<ConditionsReference />);
+
+    expect(html.includes('data-condition-target-compare=""')).toEqual(true);
+    expect(html.includes("@&gt;li:hover")).toEqual(true);
+    expect(html.includes("@&gt;li@hover")).toEqual(true);
+    expect(html.includes("&amp; &gt; li:hover")).toEqual(true);
+    expect(html.includes("&amp;:hover &gt; li")).toEqual(true);
+    expect(html.includes("Every condition must match")).toEqual(true);
+    expect(html.includes("Unknown conditions emit no CSS")).toEqual(true);
+    expect(html.includes("At most one pseudo-element")).toEqual(true);
+    expect(html.includes("Negation is defined for subject conditions and query wrappers")).toEqual(true);
+  });
+
+  it("provides a deterministic keyboard-operable relation demo", () => {
+    const html = renderToStaticMarkup(<ConditionsReference />);
+
+    expect(/<button(?=[^>]*data-condition-toggle="")(?=[^>]*type="button")(?=[^>]*aria-pressed="false")[^>]*>/.test(html)).toEqual(true);
+    expect(html.includes('aria-live="polite"')).toEqual(true);
+    expect(html.includes('data-condition-relation-state="inactive"')).toEqual(true);
+    expect(html.includes("bg-color:$color-foreground@group-data-active")).toEqual(true);
+    expect(html.includes("text-color:$color-background@group-data-active")).toEqual(true);
+    expect(html.includes("border-color:$color-foreground@group-data-active")).toEqual(true);
+    expect(html.includes("text-color:white@group-data-active")).toEqual(false);
+  });
+
+  it("labels each reference row by resolver effect with semantic token-output pairs", () => {
+    const html = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <ConditionsReference />
+      </DemoAuditModeProvider>,
+    );
+
+    expect(html.includes('data-condition-reference=""')).toEqual(true);
+    expect(html.includes("<dl")).toEqual(true);
+    expect(html.includes("<dt")).toEqual(true);
+    expect(html.includes("<dd")).toEqual(true);
+    expect(html.includes('data-condition-effect="suffix"')).toEqual(true);
+    expect(html.includes('data-condition-effect="prefix"')).toEqual(true);
+    expect(html.includes('data-condition-effect="target"')).toEqual(true);
+    expect(html.includes('data-condition-effect="pseudo-element"')).toEqual(true);
+    expect(html.includes('data-condition-effect="parent"')).toEqual(true);
+    expect(html.includes('data-condition-effect="relative-selector"')).toEqual(false);
+    expect(html.includes("content before it contributes a prefix; content after it contributes a suffix")).toEqual(true);
+    expect(html.includes("All named standard conditions plus representative parameterized patterns")).toEqual(true);
+    expect(html.includes("<h4")).toEqual(true);
+  });
+
+  it("keeps the Story authored with TeaCSS utilities and source-scannable live classes", () => {
+    const html = renderToStaticMarkup(<ConditionsReference />);
+
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes(' style="')).toEqual(false);
+    expect(html.includes('data-source="')).toEqual(true);
+    expect(html.includes("bg-color:$color-foreground@group-data-active")).toEqual(true);
   });
 });
