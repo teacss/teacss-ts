@@ -142,14 +142,15 @@ function mergeIdenticalRuleBodies(descendingRules: PreparedRule[]) {
     const [selectorSortPair, body, noMerge] = current;
     if (noMerge) continue;
 
-    const targets = selectorSortPair == null ? targetsWithoutSelectors : targetsWithSelectors;
+    const hasSelectors = selectorSortPair.length > 0;
+    const targets = hasSelectors ? targetsWithSelectors : targetsWithoutSelectors;
     const target = targets.get(body);
     if (!target) {
       targets.set(body, current);
       continue;
     }
 
-    if (selectorSortPair && target[0]) target[0].push(...selectorSortPair);
+    if (hasSelectors) target[0].push(...selectorSortPair);
     merged.add(current);
   }
 
@@ -189,6 +190,7 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
   const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
   const layers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
+  let sortedSheet: [string, StringifiedUtil<Theme>[]][] | undefined;
   const outputCssLayers = config.outputToCssLayers;
   const getLayerAlias = (layer: string) => {
     let alias: string | undefined | null = layer;
@@ -199,8 +201,8 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
   const getLayer = (layer: string = LAYER_UTILITIES) => {
     if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
 
-    let css = Array.from(sheet)
-      .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
+    sortedSheet ??= Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
+    let css = sortedSheet
       .map(([parent, items]) => {
         const sorted: PreparedRule[] = items
           .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
@@ -216,7 +218,8 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
           })
           .map(([, selector, body, , meta, , variantNoMerge]) => {
             const scopedSelector = selector && !meta?.noScope ? applyScope(selector, scope) : selector;
-            return [[[scopedSelector ?? "", meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
+            const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, meta?.sort ?? 0]];
+            return [selectorSortPair, body, !!(variantNoMerge ?? meta?.noMerge)];
           });
         if (!sorted.length) return undefined;
         sorted.reverse();
@@ -226,7 +229,7 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
             if (mergedRules?.has(rule)) return null;
             const [selectorSortPair, body] = rule;
 
-            const selectors = selectorSortPair
+            const selectors = selectorSortPair.length
               ? uniq(
                   selectorSortPair
                     .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
@@ -447,8 +450,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const cacheKey = `${raw}${alias ? ` ${alias}` : ""}`;
 
     // use caches if possible
-    if (this.cache.has(cacheKey)) {
-      const cached = this.cache.get(cacheKey)!;
+    const cached = this.cache.get(cacheKey);
+    if (cached !== undefined || this.cache.has(cacheKey)) {
       setBoundedMapValue(this.cache, cacheKey, cached);
       return cached;
     }
@@ -545,12 +548,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let preflightsMap: Record<string, string> = {};
 
     const tokenValues = Array.from(tokens);
-    const tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, async (raw) => [raw, await this.parseToken(raw)] as const);
+    const tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseToken(raw));
     if (this.config !== config) return retry();
 
     // Token handlers may resolve in any order. Commit their results in input
     // order so matched iteration and the preflight context stay deterministic.
-    for (const [raw, payload] of tokenPayloads) {
+    for (let index = 0; index < tokenValues.length; index++) {
+      const raw = tokenValues[index];
+      const payload = tokenPayloads[index];
       if (payload == null) continue;
 
       if (matched instanceof Map) {

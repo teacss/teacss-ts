@@ -414,6 +414,19 @@ test("selector merging keeps the earliest rule position and excludes no-merge ru
   expect(result.css).toEqual("/* layer: utilities */\n.first,\n.second,\n.third{color:red;}\n.no-merge{color:red;}");
 });
 
+test("selector merging does not consume raw CSS with an identical body", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["normal", { color: "red" }],
+      [/^raw$/, () => "color:red;"],
+    ],
+  });
+
+  const result = await generator.generate(["normal", "raw"], { preflights: false, minify: true });
+
+  expect(result.css).toEqual(".normal{color:red;}color:red;");
+});
+
 test("generated results retain their resolved parent ordering", async () => {
   const rule: Rule = ["stable", { color: "red" }];
   const generator = await createGenerator({
@@ -441,6 +454,39 @@ test("generated results retain their resolved parent ordering", async () => {
   await generator.setConfig({ rules: [rule] });
 
   expect(delayed.css).toEqual(expected);
+});
+
+test("parent blocks keep explicit, numeric media-width, and lexical ordering", async () => {
+  const parents: Record<string, string | [string, number]> = {
+    "max-wide": "@media (max-width: 1200px)",
+    "max-narrow": "@media (max-width: 800px)",
+    "min-rem": "@media (min-width: 100rem)",
+    "min-px": "@media (min-width: 900px)",
+    "supports-b": "@supports (display: b)",
+    "supports-a": "@supports (display: a)",
+    "ordered-last": ["@media (min-width: 1px)", 100],
+  };
+  const generator = await createGenerator({
+    rules: [["stable", { color: "red" }]],
+    variants: [
+      (matcher) => {
+        const separator = matcher.indexOf(":");
+        const parent = parents[matcher.slice(0, separator)];
+        return parent ? { matcher: matcher.slice(separator + 1), parent } : undefined;
+      },
+    ],
+  });
+
+  const result = await generator.generate(["supports-b:stable", "min-rem:stable", "max-narrow:stable", "ordered-last:stable", "min-px:stable", "max-wide:stable", "supports-a:stable"], {
+    preflights: false,
+    minify: true,
+  });
+  const css = result.css;
+
+  expect(css.indexOf("@media (max-width: 1200px)") < css.indexOf("@media (max-width: 800px)")).toEqual(true);
+  expect(css.indexOf("@media (min-width: 900px)") < css.indexOf("@media (min-width: 100rem)")).toEqual(true);
+  expect(css.indexOf("@supports (display: a)") < css.indexOf("@supports (display: b)")).toEqual(true);
+  expect(css.indexOf("@media (min-width: 100rem)") < css.indexOf("@media (min-width: 1px)")).toEqual(true);
 });
 
 test("generation retries when the config changes during an async phase", async () => {

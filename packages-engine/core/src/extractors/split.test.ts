@@ -111,6 +111,13 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(splitCode("m:[a\\ b] p:[a\u00a0b]")).toEqual(["m:[a\\ b]", "p:[a\u00a0b]"]);
   });
 
+  it("does not mask arbitrary values across Unicode line separators", () => {
+    expect(splitCode("m:[a\u2028b] p:4")).toEqual(["m:[a", "b]", "p:4"]);
+    expect(splitCode("m:[a\u2029b] p:4")).toEqual(["m:[a", "b]", "p:4"]);
+    expect(splitCode('content:["a\\\nb"] p:4')).toEqual(["content:[", "a", "b", "]", "p:4"]);
+    expect(splitCode('content:["a\\\u2028b"] p:4')).toEqual(["content:[", "a", "b", "]", "p:4"]);
+  });
+
   it("keeps nested quoted selectors and arbitrary values whole", () => {
     expect(splitCode('[&[data-x="y"]]:content:["a b"]')).toEqual(['[&[data-x="y"]]:content:["a b"]']);
   });

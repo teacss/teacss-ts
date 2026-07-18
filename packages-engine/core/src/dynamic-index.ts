@@ -42,7 +42,11 @@ function enumeratePrefix(source: string): string[] | null {
   const seq = parseSequence(source, 1, ":");
   // Must have stopped at a real, top-level, mandatory `:`.
   if (!seq || source[seq.end] !== ":") return null;
-  const keys = [...new Set(seq.combos.filter((k) => k.length > 0))];
+  // Dispatch uses the text before the first colon. Empty alternatives and keys
+  // containing a colon cannot be represented by that lookup, so the entire
+  // rule must stay on the fallback path.
+  if (seq.combos.some((key) => key.length === 0 || key.includes(":"))) return null;
+  const keys = [...new Set(seq.combos)];
   return keys.length ? keys : null;
 }
 
@@ -128,6 +132,9 @@ export function dynamicRuleKeys<Theme extends object>(rule: DynamicRule<Theme>):
   if (rule[2]?.prefix) return null; // prefix-stripping rules: keep in the fallback
   const [matcher] = rule;
   if (!(matcher instanceof RegExp)) return null;
+  // Flags can change reachability (`i` changes case, `m` changes where `^`
+  // matches). Keep flagged user rules on the conservative full-scan path.
+  if (matcher.flags) return null;
   return enumeratePrefix(matcher.source);
 }
 

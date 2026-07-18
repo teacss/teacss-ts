@@ -44,6 +44,11 @@ function isSplitBoundary(char: string | undefined): boolean {
   }
 }
 
+function isLineBreak(char: string | undefined): boolean {
+  const charCode = char?.charCodeAt(0);
+  return charCode === 10 || charCode === 13 || charCode === 0x2028 || charCode === 0x2029;
+}
+
 // A compact host object value such as `active:["p:4"]` has the same local
 // `:[…]` shape as an arbitrary value. Keep quoted string arrays visible to the
 // normal source split when an enclosing host-expression boundary disambiguates
@@ -104,7 +109,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       continue;
     }
     if (isSplitBoundary(ch)) lastSplitBoundary = i;
-    if (ch === "\n" || ch === "\r") {
+    if (isLineBreak(ch)) {
       stack.length = 0;
       quotedRanges = [];
       quote = undefined;
@@ -113,7 +118,12 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
     }
     if (quote) {
       if (ch === "\\") {
-        if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
+        if (isLineBreak(code[i + 1])) {
+          stack.length = 0;
+          quotedRanges = [];
+          quote = undefined;
+          quoteStart = -1;
+        } else if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
         i++;
       } else if (ch === quote) {
         quotedRanges.push([quoteStart + 1, i]);
@@ -126,7 +136,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       quote = ch;
       quoteStart = i;
     } else if (ch === "\\") {
-      if (code[i + 1] === "\n" || code[i + 1] === "\r") {
+      if (isLineBreak(code[i + 1])) {
         stack.length = 0;
         quotedRanges = [];
         quote = undefined;

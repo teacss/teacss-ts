@@ -59,8 +59,8 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
   const getDescriptor = (conditionsRaw: string[], theme?: object): ConditionDescriptor | null => {
     const key = conditionsRaw.join("\0");
     const cache = cacheOf(theme);
-    if (cache.has(key)) {
-      const hit = cache.get(key)!;
+    const hit = cache.get(key);
+    if (hit !== undefined) {
       setBoundedMapValue(cache, key, hit);
       return hit;
     }

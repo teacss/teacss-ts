@@ -63,6 +63,9 @@ test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the
   expect(keys("^w(\\d+):(.+)$")).toBeNull(); // `\d` in the prefix → not enumerable
   expect(keys("^a+:(.+)$")).toBeNull(); // repetition → unbounded
   expect(keys(`^${"(a|b)".repeat(9)}:(.+)$`)).toBeNull(); // exponential prefix sets → safe fallback
+  expect(dynamicRuleKeys([/^P:(.+)$/i, () => ({})])).toEqual(null); // flags can change which prefix reaches the rule
+  expect(keys("^(?:foo)?:.*$")).toEqual(null); // an empty prefix must remain reachable for `:value`
+  expect(dynamicRuleKeys([/^[:a]:(.+)$/, () => ({})])).toEqual(null); // a key containing `:` cannot be reached by first-colon dispatch
   // meta.prefix rules stay in the fallback regardless of shape
   expect(dynamicRuleKeys([/^p:(.+)$/, () => ({}), { prefix: "x-" }])).toBeNull();
 });
@@ -108,4 +111,30 @@ test("a `meta.prefix` rule still matches (lives in the fallback bucket)", async 
   // no clean-prefix bucket, so it falls through to the fallback where this lives.
   expect(body(await gen.parseToken("x-p:4"))).toContain("padding:4");
   expect(await gen.parseToken("p:4")).toBeFalsy(); // without the prefix → no match
+});
+
+test("flagged dynamic rules remain reachable outside their literal-case bucket", async () => {
+  const gen = await createGenerator({
+    rules: [[/^P:(.+)$/i, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await gen.parseToken("p:red"))).toEqual("color:red;");
+});
+
+test("dynamic rules with an empty prefix alternative match colon-leading tokens", async () => {
+  const gen = await createGenerator({
+    rules: [[/^(?:foo)?:([a-z]+)$/, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await gen.parseToken(":red"))).toEqual("color:red;");
+  expect(body(await gen.parseToken("foo:blue"))).toEqual("color:blue;");
+});
+
+test("dynamic rules whose prefix contains a colon remain on the fallback path", async () => {
+  const gen = await createGenerator({
+    rules: [[/^[:a]:(.+)$/, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await gen.parseToken("::red"))).toEqual("color:red;");
+  expect(body(await gen.parseToken("a:blue"))).toEqual("color:blue;");
 });
