@@ -531,6 +531,90 @@ describe("defaults", () => {
     expect(ctx.tasks).toEqual([]);
   });
 
+  it("settles every copy of a duplicate task reference appended during a flush", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    const taskError = new Error("duplicate task failed");
+    let rejectTask!: (error: Error) => void;
+    const task = new Promise<void>((_resolve, reject) => {
+      rejectTask = reject;
+    });
+
+    ctx.tasks.push(task, task);
+    const flush = ctx.flushTasks();
+    ctx.tasks.push(task);
+
+    await Promise.resolve();
+    expect(ctx.tasks).toEqual([task, task, task]);
+
+    rejectTask(taskError);
+    let caught: unknown;
+    try {
+      await flush;
+    } catch (error) {
+      caught = error;
+    }
+
+    expect(caught).toBeInstanceOf(AggregateError);
+    expect((caught as AggregateError).errors).toEqual([taskError, taskError, taskError]);
+    expect(ctx.tasks).toEqual([]);
+  });
+
+  it("keeps newly prepended tasks when overlapping flushes remove the same batch", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let resolveFirst!: () => void;
+    let resolveLate!: () => void;
+    const first = new Promise<void>((resolve) => {
+      resolveFirst = resolve;
+    });
+    const late = new Promise<void>((resolve) => {
+      resolveLate = resolve;
+    });
+    first.then(() => ctx.tasks.unshift(late));
+    ctx.tasks.push(first);
+    let firstFlushSettled = false;
+    let secondFlushSettled = false;
+    const firstFlush = ctx.flushTasks().finally(() => {
+      firstFlushSettled = true;
+    });
+    const secondFlush = ctx.flushTasks().finally(() => {
+      secondFlushSettled = true;
+    });
+
+    resolveFirst();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(ctx.tasks).toEqual([late]);
+    expect(firstFlushSettled).toEqual(false);
+    expect(secondFlushSettled).toEqual(false);
+
+    resolveLate();
+    await Promise.all([firstFlush, secondFlush]);
+    expect(ctx.tasks).toEqual([]);
+  });
+
+  it("reports task failures in queue order after draining every task", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    const firstError = new Error("first task failed");
+    const secondError = new Error("second task failed");
+    ctx.tasks.push(Promise.reject(firstError), Promise.resolve(), Promise.reject(secondError));
+    let caught: unknown;
+
+    try {
+      await ctx.flushTasks();
+    } catch (error) {
+      caught = error;
+    }
+
+    expect(caught).toBeInstanceOf(AggregateError);
+    expect((caught as AggregateError).errors).toEqual([firstError, secondError]);
+    expect(ctx.tasks).toEqual([]);
+  });
+
   it("matches custom virtual module prefixes literally", async () => {
     const ctx = createContext({ virtualModulePrefix: "tea+dev" });
     await ctx.ready;
@@ -2618,6 +2702,48 @@ describe("applyTransformers", () => {
     const ctx = ctxWith([{ transform: (s: any) => s.append("/*x*/") }]);
     const res = await applyTransformers(ctx, "a{}", "a.ts");
     expect(res?.code).toBe("a{}/*x*/");
+  });
+
+  it("uses id filters directly and filters later transformers against current code", async () => {
+    const filteredCodes: string[] = [];
+    const calls: string[] = [];
+    const ctx = {
+      generator: {
+        config: {
+          transformers: [
+            {
+              idFilter: () => true,
+              transform(s: any) {
+                calls.push("first");
+                s.append(" ready");
+              },
+            },
+            {
+              transform(s: any) {
+                calls.push("second");
+                s.append("!");
+              },
+            },
+            {
+              idFilter: () => false,
+              transform() {
+                calls.push("missed");
+              },
+            },
+          ],
+        },
+      },
+      filter(code: string) {
+        filteredCodes.push(code);
+        return code.includes("ready");
+      },
+    } as any;
+
+    const res = await applyTransformers(ctx, "a", "a.ts");
+
+    expect(res?.code).toEqual("a ready!");
+    expect(filteredCodes).toEqual(["a ready"]);
+    expect(calls).toEqual(["first", "second"]);
   });
 
   it("composes multiple transformer maps back to the original source", async () => {

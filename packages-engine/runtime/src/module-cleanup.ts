@@ -5,6 +5,7 @@ export async function collectModuleCleanupErrors(transformers: readonly SourceCo
   const errors: unknown[] = [];
   for (const transformer of transformers) {
     try {
+      if (!("onModuleRemoved" in transformer)) continue;
       await runModuleCleanup(lifecycleContext, id, async () => {
         await transformer.onModuleRemoved?.(id, transformerContext);
       });

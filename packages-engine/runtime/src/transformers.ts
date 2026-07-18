@@ -65,10 +65,10 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
   const transformers = (transformerContext.generator.config.transformers || []).filter((i) => (i.enforce || "default") === enforce);
   if (!transformers.length) return;
 
-  const skipMap = new Map<string, string>();
   let code = original;
-  let s = new MagicString(maskSkippedCode(code, skipMap));
-  const maps: EncodedSourceMap[] = [];
+  let skipMap: Map<string, string> | undefined;
+  let s: MagicString | undefined;
+  let maps: EncodedSourceMap[] | undefined;
 
   for (const t of transformers) {
     if (t.idFilter) {
@@ -76,12 +76,17 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
     } else if (!transformerContext.filter(code, id)) {
       continue;
     }
+    if (!s) {
+      skipMap ??= new Map<string, string>();
+      s = new MagicString(maskSkippedCode(code, skipMap));
+    }
+    const activeSkipMap = skipMap!;
     await t.transform(s, id, transformerContext);
     if (s.hasChanged()) {
-      code = restoreSkipCode(s.toString(), skipMap);
-      maps.push(s.generateMap({ hires: true, source: id }) as EncodedSourceMap);
-      skipMap.clear();
-      s = new MagicString(maskSkippedCode(code, skipMap));
+      code = restoreSkipCode(s.toString(), activeSkipMap);
+      (maps ??= []).push(s.generateMap({ hires: true, source: id }) as EncodedSourceMap);
+      activeSkipMap.clear();
+      s = undefined;
     }
   }
 
@@ -89,7 +94,7 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
     // ctx.affectedModules.add(id)
     return {
       code,
-      map: composeSourceMaps(maps, original),
+      map: composeSourceMaps(maps!, original),
     };
   }
 }
