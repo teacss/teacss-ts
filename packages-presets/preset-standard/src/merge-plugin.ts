@@ -9,6 +9,7 @@ const transitionShorthandAtoms = [...transitionPresetAtoms, "transition-delay", 
 const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
 const filterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "filter-opacity", "saturate", "sepia", "drop-shadow"]);
 const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
+const scrollbarColorHalfPrefixes = new Set(["scrollbar-thumb", "scrollbar-track"]);
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
@@ -302,6 +303,20 @@ function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): Res
   return replacementVerdictByImportance(earlier, later);
 }
 
+function isScrollbarColorHalf(token: MergerTokenView): boolean {
+  return !token.keyword && scrollbarColorHalfPrefixes.has(token.prefix);
+}
+
+function resolveScrollbarColorComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  if (earlier.keyword || later.keyword) return null;
+  const earlierIsComplete = earlier.prefix === "scrollbar-color";
+  const laterIsComplete = later.prefix === "scrollbar-color";
+  const earlierIsHalf = isScrollbarColorHalf(earlier);
+  const laterIsHalf = isScrollbarColorHalf(later);
+  if (!(earlierIsComplete && laterIsHalf) && !(earlierIsHalf && laterIsComplete)) return null;
+  return replacementVerdictByImportance(earlier, later);
+}
+
 function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
   const family = (token: MergerTokenView) => (token.keyword ? undefined : token.prefix.match(/^(translate|scale)(?:-[xyz])?$/)?.[1]);
   const earlierFamily = family(earlier);
@@ -332,14 +347,22 @@ function isShadowReset(token: MergerTokenView): boolean {
 function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): readonly number[] | null {
   const dropped = new Set<number>();
 
+  for (const occurrence of tokens) {
+    const token = occurrence.view;
+    if (token.keyword || token.important || token.prefix !== "scrollbar-color") continue;
+    const defeatedByImportantHalf = tokens.some(({ view: candidate }) => candidate.important && isScrollbarColorHalf(candidate) && sameConditions(token.conditions, candidate.conditions));
+    if (defeatedByImportantHalf) dropped.add(occurrence.id);
+  }
+
   for (let barrierIndex = 0; barrierIndex < tokens.length; barrierIndex++) {
     const barrier = tokens[barrierIndex].view;
     if (!barrier.important || barrier.keyword) continue;
 
     const surface = ownedFilterSurface(barrier);
     const filterBarrier = surface != null && barrier.prefix === surface;
+    const scrollbarColorBarrier = barrier.prefix === "scrollbar-color";
     const shadowBarrier = isShadowReset(barrier);
-    if (!filterBarrier && !shadowBarrier) continue;
+    if (!filterBarrier && !scrollbarColorBarrier && !shadowBarrier) continue;
 
     let superseded = false;
     for (let laterIndex = barrierIndex + 1; laterIndex < tokens.length; laterIndex++) {
@@ -347,6 +370,11 @@ function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): 
       if (!later.important || !sameConditions(barrier.conditions, later.conditions)) continue;
       if (filterBarrier) {
         if (ownedFilterSurface(later) === surface && later.prefix !== surface) {
+          superseded = true;
+          break;
+        }
+      } else if (scrollbarColorBarrier) {
+        if (isScrollbarColorHalf(later)) {
           superseded = true;
           break;
         }
@@ -362,6 +390,7 @@ function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): 
       const earlier = tokens[earlierIndex].view;
       if (!sameConditions(barrier.conditions, earlier.conditions)) continue;
       if (filterBarrier && ownedFilterSurface(earlier) === surface) dropped.add(tokens[earlierIndex].id);
+      if (scrollbarColorBarrier && !earlier.keyword && (earlier.prefix === "scrollbar-color" || isScrollbarColorHalf(earlier))) dropped.add(tokens[earlierIndex].id);
       if (shadowBarrier && isShadowComposer(earlier)) dropped.add(tokens[earlierIndex].id);
     }
   }
@@ -398,6 +427,8 @@ export const standardMergePlugin: MergerPlugin = {
     if (shadow != null) return shadow;
     const filter = resolveRawFilter(earlier, later);
     if (filter != null) return filter;
+    const scrollbarColor = resolveScrollbarColorComposition(earlier, later);
+    if (scrollbarColor != null) return scrollbarColor;
     const individualTransform = resolveDirectIndividualTransform(earlier, later);
     if (individualTransform != null) return individualTransform;
     const transform = resolveRawTransform(earlier, later);

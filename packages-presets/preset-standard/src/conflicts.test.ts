@@ -14,6 +14,9 @@ describe("standard conflict metadata", () => {
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
     expect(conflicts.overlaps.reset).toEqual(["all"]);
+    expect(conflicts.overlaps["scrollbar-color"]).toEqual([S + "scrollbar-color:thumb", S + "scrollbar-color:track"]);
+    expect(conflicts.overlaps["scrollbar-thumb"]).toEqual([S + "scrollbar-color:thumb"]);
+    expect(conflicts.overlaps["scrollbar-track"]).toEqual([S + "scrollbar-color:track"]);
     expect(Object.hasOwn(conflicts.overlaps, "all")).toEqual(false);
   });
 
@@ -186,6 +189,16 @@ describe("gradient and image footprints", () => {
 });
 
 describe("standard pair resolvers", () => {
+  it("makes complete scrollbar colors and composed halves mutually replacing", () => {
+    expect(cn("scrollbar-color:invalid", "scrollbar-thumb:black")).toEqual("scrollbar-thumb:black");
+    expect(cn("scrollbar-track:white", "scrollbar-color:")).toEqual("scrollbar-color:");
+    expect(cn("scrollbar-thumb:black", "scrollbar-track:white")).toEqual("scrollbar-thumb:black scrollbar-track:white");
+    expect(cn("scrollbar-color:auto!", "scrollbar-thumb:black")).toEqual("scrollbar-color:auto!");
+    expect(cn("scrollbar-color:auto", "scrollbar-thumb:black!")).toEqual("scrollbar-thumb:black!");
+    expect(cn("scrollbar-color:auto@hover", "scrollbar-thumb:black")).toEqual("scrollbar-color:auto@hover scrollbar-thumb:black");
+    expect(cn("scrollbar-color:auto@hover", "scrollbar-thumb:black@hover")).toEqual("scrollbar-thumb:black@hover");
+  });
+
   it("makes raw filter and component utilities mutually replacing for every value", () => {
     expect(cn("blur:2", "filter:none")).toEqual("filter:none");
     expect(cn("filter:invalid", "blur:2")).toEqual("blur:2");
@@ -220,6 +233,12 @@ describe("standard pair resolvers", () => {
 });
 
 describe("standard sequence finalizer", () => {
+  it("preserves scrollbar halves after an important complete-color barrier is replaced", () => {
+    expect(cn("scrollbar-color:auto!", "scrollbar-thumb:black", "scrollbar-track:white!")).toEqual("scrollbar-thumb:black scrollbar-track:white!");
+    expect(cn("scrollbar-thumb:black", "scrollbar-color:auto!", "scrollbar-track:white!")).toEqual("scrollbar-track:white!");
+    expect(cn("scrollbar-thumb:black!", "scrollbar-track:white", "scrollbar-color:auto")).toEqual("scrollbar-thumb:black! scrollbar-track:white");
+  });
+
   it("removes an important raw filter barrier when a later important component exists", () => {
     expect(cn("filter:none!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");

@@ -118,6 +118,8 @@ function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readon
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
+const scrollbarThumbAtom = standardAtom("scrollbar-color", "thumb");
+const scrollbarTrackAtom = standardAtom("scrollbar-color", "track");
 const flexAtoms = ["flex-grow", "flex-shrink", "flex-basis"];
 const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
@@ -404,6 +406,9 @@ const overlaps: Overlaps = {
   "border-spacing-y": ["border-spacing-y"],
   "divide-x-width": ["divide-x-width"],
   "divide-y-width": ["divide-y-width"],
+  "scrollbar-color": [scrollbarThumbAtom, scrollbarTrackAtom],
+  "scrollbar-thumb": [scrollbarThumbAtom],
+  "scrollbar-track": [scrollbarTrackAtom],
 
   filter: filterComponentAtomList,
   "backdrop-filter": backdropComponentAtomList,
