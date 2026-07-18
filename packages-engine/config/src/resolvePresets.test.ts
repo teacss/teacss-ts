@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -489,6 +489,35 @@ describe("resolvePresets", () => {
       expect(result.sources).toEqual([realpathSync(presetFile), realpathSync(dependencyFile)]);
     } finally {
       rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("canonicalizes package-local symlinks without tracking symlinks outside the package", async () => {
+    if (process.platform === "win32") return;
+
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-symlink-boundary-"));
+    const outsideDirectory = mkdtempSync(join(tmpdir(), "teacss-preset-symlink-outside-"));
+    const presetFile = join(directory, "preset.mjs");
+    const insideFile = join(directory, "inside.mjs");
+    const outsideFile = join(outsideDirectory, "outside.mjs");
+    const insideLink = join(directory, "inside-link.mjs");
+    const outsideLink = join(directory, "outside-link.mjs");
+
+    try {
+      writeFileSync(join(directory, "package.json"), `{ "type": "module" }\n`);
+      writeFileSync(insideFile, `export const inside = "inside";\n`);
+      writeFileSync(outsideFile, `export const outside = "outside";\n`);
+      symlinkSync(insideFile, insideLink);
+      symlinkSync(outsideFile, outsideLink);
+      writeFileSync(presetFile, `import { inside } from "./inside-link.mjs";\nimport { outside } from "./outside-link.mjs";\nexport default { name: inside + ":" + outside };\n`);
+
+      const result = await resolvePresetGraph([presetFile], directory);
+
+      expect(result.presets[0]?.name).toEqual("inside:outside");
+      expect(result.sources).toEqual([realpathSync(presetFile), realpathSync(insideFile)]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+      rmSync(outsideDirectory, { recursive: true, force: true });
     }
   });
 

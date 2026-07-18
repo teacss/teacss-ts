@@ -1,4 +1,4 @@
-import { createGenerator, type UserConfig } from "@teacss/core";
+import { resolveConfig, type UserConfig } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
 import { parseEntry } from "./parseEntry";
 import { resolvePresetGraph } from "./resolvePresets";
@@ -35,8 +35,8 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
 
   // Discover the theme's scale namespaces from the resolved presets, then map
   // @custom into a theme patch (deep-merged by the generator).
-  const probe = await createGenerator({ presets });
-  const themeKeys = scaleKeys(probe.config.theme as Record<string, unknown>);
+  const probe = await resolveConfig({ presets });
+  const themeKeys = scaleKeys(probe.theme as Record<string, unknown>);
   const { theme, unknown } = customToTheme(entry.custom, themeKeys);
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];

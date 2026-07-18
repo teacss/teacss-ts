@@ -12,6 +12,10 @@ describe("parseEntry — @preset", () => {
   test("single quotes work too", () => {
     expect(parseEntry(`@preset '@teacss/preset-standard';`).presets).toEqual(["@teacss/preset-standard"]);
   });
+  test("preserves escaped quoted text and rejects trailing prelude content", () => {
+    const out = parseEntry(String.raw`@preset "quoted\"preset"; @preset "ignored" layer;`);
+    expect(out.presets).toEqual([String.raw`quoted\"preset`]);
+  });
   test("no @preset → empty", () => {
     expect(parseEntry(`@teacss;`).presets).toEqual([]);
   });

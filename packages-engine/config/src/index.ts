@@ -6,6 +6,7 @@ import { consola } from "consola";
 import { parseEntry } from "./parseEntry";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 import { addPresetSourcesToError, getPresetSourcesFromError } from "./resolvePresets";
+import { scanTopLevelAtRules } from "./scanCustom";
 
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
 // consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
@@ -43,7 +44,12 @@ function mergeDefinedConfig<U extends UserConfig>(defaults: UserConfigDefaults, 
 
 function hasTeacssDirective(file: string): boolean {
   try {
-    return parseEntry(fs.readFileSync(file, "utf8")).hasTeacss;
+    const css = fs.readFileSync(file, "utf8");
+    if (!css.includes("@teacss")) return false;
+    if (scanTopLevelAtRules(css).some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return true;
+    // parseEntry strips comments first, preserving the accepted EOF form
+    // `@teacss /* comment */` without slowing the common statement form.
+    return parseEntry(css).hasTeacss;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
     throw error;

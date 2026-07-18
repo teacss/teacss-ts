@@ -1,4 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const here = import.meta.dir;
@@ -57,5 +60,37 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const gen = await createGenerator(config);
     expect((await gen.generate("flex", { preflights: false })).matched.size).toBe(0);
+  });
+
+  test("runs preset theme and config hooks with and without @custom", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-config-hooks-"));
+    const preset = join(directory, "preset.mjs");
+    const events: string[] = [];
+    (globalThis as any).__teacssConfigHookEvents = events;
+
+    try {
+      writeFileSync(
+        preset,
+        `export default {
+  name: "config-hook-probe",
+  extendTheme(theme) {
+    globalThis.__teacssConfigHookEvents.push("extendTheme");
+    return { ...theme, spacing: { base: "1rem" } };
+  },
+  configResolved() {
+    globalThis.__teacssConfigHookEvents.push("configResolved");
+  },
+};\n`,
+      );
+
+      await resolveEntryConfig(`@preset "./preset.mjs"; @teacss;`, directory);
+      const withCustom = await resolveEntryConfig(`@preset "./preset.mjs"; @custom { --spacing-card: 2rem; } @teacss;`, directory);
+
+      expect(events).toEqual(["extendTheme", "configResolved", "extendTheme", "configResolved"]);
+      expect((withCustom.config.theme as any).spacing.card).toEqual("2rem");
+    } finally {
+      delete (globalThis as any).__teacssConfigHookEvents;
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 });

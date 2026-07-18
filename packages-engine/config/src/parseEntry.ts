@@ -1,4 +1,4 @@
-import { scanCustomBlocks, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
+import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
@@ -37,26 +37,35 @@ export interface EntryConfig {
  * `"./src/**\/*.{ts,tsx}"` (whose `/**\/` looks like a comment) is preserved.
  */
 function stripComments(css: string): string {
-  let out = "";
+  let chunks: string[] | undefined;
+  let chunkStart = 0;
   let quote: string | null = null;
   for (let i = 0; i < css.length; i++) {
     const c = css[i];
     if (quote) {
-      out += c;
-      if (c === "\\") out += css[++i] ?? "";
+      if (c === "\\") i++;
       else if (c === quote) quote = null;
     } else if (c === '"' || c === "'") {
       quote = c;
-      out += c;
     } else if (c === "/" && css[i + 1] === "*") {
       const end = css.indexOf("*/", i + 2);
-      out += " ";
-      i = end < 0 ? css.length : end + 1;
-    } else {
-      out += c;
+      const commentEnd = end < 0 ? css.length : end + 2;
+      (chunks ??= []).push(css.slice(chunkStart, i), " ");
+      chunkStart = commentEnd;
+      i = commentEnd - 1;
     }
   }
-  return out;
+  return chunks ? `${chunks.join("")}${css.slice(chunkStart)}` : css;
+}
+
+function quotedPrelude(prelude: string): string | undefined {
+  const quote = prelude[0];
+  if (quote !== '"' && quote !== "'") return;
+  for (let index = 1; index < prelude.length; index++) {
+    const char = prelude[index];
+    if (char === "\\") index++;
+    else if (char === quote) return index === prelude.length - 1 ? prelude.slice(1, index) : undefined;
+  }
 }
 
 /**
@@ -69,24 +78,33 @@ function stripComments(css: string): string {
 export function parseEntry(css: string): EntryConfig {
   const clean = stripComments(css);
   const topLevelAtRules = scanTopLevelAtRules(clean);
-
-  const presets = scanQuotedDirectives(clean, "@preset")
-    .map((spec) => spec.trim())
-    .filter(Boolean);
-
+  const presets: string[] = [];
   const sources: EntrySource[] = [];
-  for (const source of scanQuotedDirectives(clean, "@source")) {
-    let glob = source.trim();
-    const exclude = glob.startsWith("!");
-    if (exclude) glob = glob.slice(1);
+  let hasCustom = false;
+  let hasTeacss = false;
+
+  for (const rule of topLevelAtRules) {
+    if (rule.name === "custom" && rule.terminator === "block") hasCustom = true;
+    else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
+
+    if (rule.terminator !== ";" || (rule.name !== "preset" && rule.name !== "source")) continue;
+    const value = quotedPrelude(rule.prelude)?.trim();
+    if (!value) continue;
+    if (rule.name === "preset") {
+      presets.push(value);
+      continue;
+    }
+    const exclude = value.startsWith("!");
+    const glob = exclude ? value.slice(1) : value;
     if (glob) sources.push({ glob, exclude });
   }
 
-  const custom: EntryCustomBlock[] = scanCustomBlocks(clean).map(({ mode, declarations }) => ({
-    mode,
-    declarations: declarations.map(({ property, value }) => ({ property, value })),
-  }));
+  const custom: EntryCustomBlock[] = hasCustom
+    ? scanCustomBlocks(clean).map(({ mode, declarations }) => ({
+        mode,
+        declarations: declarations.map(({ property, value }) => ({ property, value })),
+      }))
+    : [];
 
-  const hasTeacss = topLevelAtRules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block");
   return { presets, sources, custom, hasTeacss };
 }

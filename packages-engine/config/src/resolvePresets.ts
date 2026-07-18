@@ -90,8 +90,8 @@ function normalizeFile(file: string): string {
   }
 }
 
-function findPackageRoot(file: string, cache: Map<string, string | undefined>): string | undefined {
-  let directory = dirname(normalizeFile(file));
+function findPackageRootFromNormalizedFile(file: string, cache: Map<string, string | undefined>): string | undefined {
+  let directory = dirname(file);
   const traversed: string[] = [];
 
   while (true) {
@@ -119,11 +119,14 @@ function isInsideFallbackRoot(file: string, root: string): boolean {
   return path === "" || (!isAbsolute(path) && path !== ".." && !path.startsWith(`..${sep}`));
 }
 
-function isInsideBoundary(file: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>): boolean {
-  const filename = normalizeFile(file);
-  const packageRoot = findPackageRoot(filename, packageRoots);
+function isNormalizedFileInsideBoundary(filename: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>): boolean {
+  const packageRoot = findPackageRootFromNormalizedFile(filename, packageRoots);
   if (boundary.packageRoot !== undefined) return packageRoot === boundary.packageRoot;
   return packageRoot === undefined && isInsideFallbackRoot(filename, boundary.fallbackRoot);
+}
+
+function isInsideBoundary(file: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>): boolean {
+  return isNormalizedFileInsideBoundary(normalizeFile(file), boundary, packageRoots);
 }
 
 function addModuleSources(module: ModuleLike | undefined, sources: Set<string>, seen: Set<ModuleLike>, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
@@ -133,7 +136,7 @@ function addModuleSources(module: ModuleLike | undefined, sources: Set<string>, 
   const filename = normalizeFile(module.filename);
   // A local preset may import large runtime packages. They are stable package
   // dependencies, not editable config sources, so stop at the package boundary.
-  if (!isInsideBoundary(filename, boundary, packageRoots)) return;
+  if (!isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) return;
   sources.add(filename);
   for (const child of module.children) addModuleSources(child, sources, seen, boundary, packageRoots);
 }
@@ -331,7 +334,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
   if (cacheKey !== undefined && cached?.source === normalizedOptions.source) {
     presetTransformCache.delete(cacheKey);
     presetTransformCache.set(cacheKey, cached);
-    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(cached.facts, filename, entry);
+    if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(cached.facts, filename, entry);
     return { code: cached.code, dependencies: Array.from(cached.facts.dependencies) };
   }
 
@@ -340,7 +343,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
   if (cacheKey !== undefined && diskCached) {
     const facts = { ...diskCached.facts, dependencies: new Set(diskCached.facts.dependencies) };
     cachePresetTransform(cacheKey, { code: diskCached.code, facts, source: normalizedOptions.source });
-    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
+    if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
     return { code: diskCached.code, dependencies: Array.from(facts.dependencies) };
   }
 
@@ -365,7 +368,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
       },
     });
     if (cacheKey !== undefined) cachePresetTransform(cacheKey, { code, facts, source: normalizedOptions.source });
-    if (isInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
+    if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
     if (diskIdentity !== undefined) diskCache?.write(diskIdentity, { code, facts: diskCacheFacts(facts) });
     return { code, dependencies: Array.from(facts.dependencies) };
   } finally {
@@ -470,7 +473,7 @@ async function loadPresetModule(file: string, specifier: string, diskCacheSessio
   const sources = new Set<string>([entry]);
   const packageRoots = new Map<string, string | undefined>();
   const boundary: SourceBoundary = {
-    packageRoot: findPackageRoot(entry, packageRoots),
+    packageRoot: findPackageRootFromNormalizedFile(entry, packageRoots),
     fallbackRoot: dirname(entry),
   };
   const [{ createJiti, transformer }, diskCache] = await Promise.all([loadJitiTools(), loadPresetTransformDiskCache(entry, diskCacheSession)]);

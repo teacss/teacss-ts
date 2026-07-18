@@ -73,6 +73,22 @@ it("does not discover a convention file with @teacss text only inside CSS conten
   expect(findEntry(dir)).toEqual(undefined);
 });
 
+it("discovers only an empty top-level @teacss statement", () => {
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, `@teacss utilities;\n@teacss { color: red; }\n`);
+  expect(findEntry(dir)).toEqual(undefined);
+
+  writeFileSync(entry, `@teacss /* comment */;\n`);
+  expect(findEntry(dir)).toEqual(entry);
+
+  writeFileSync(entry, `@teacss /* trailing comment */\n`);
+  expect(findEntry(dir)).toEqual(entry);
+
+  writeFileSync(entry, `@teacss /* unterminated comment\n`);
+  expect(findEntry(dir)).toEqual(entry);
+});
+
 it("surfaces errors while reading an existing convention entry", () => {
   if (process.platform === "win32") return;
 
