@@ -112,9 +112,25 @@ interface ComposedConflicts {
 }
 
 interface RankedOccurrence extends MergerTokenOccurrence {
-  readonly atomSet: ReadonlySet<string>;
+  readonly atomSet: ReadonlySet<string> | null;
   readonly opaque: boolean;
 }
+
+interface ConditionPostingNode {
+  children?: Map<string, ConditionPostingNode>;
+  postings?: Map<string, number[]>;
+}
+
+interface PairCandidateIndex {
+  readonly postingMaps: readonly ReadonlyMap<string, readonly number[]>[];
+  readonly positions: readonly (readonly number[])[];
+  readonly postingPairVisits: number;
+}
+
+// Below the measured crossover, the straight pair loop has lower setup cost.
+const PAIR_INDEX_THRESHOLD = 16;
+// Small-array scans beat per-occurrence Set allocation for common footprints.
+const ATOM_SET_THRESHOLD = 4;
 
 function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
@@ -279,18 +295,18 @@ function classifyOccurrence(raw: string, id: number, plugins: readonly CompiledP
     const result: unknown = hook(view);
     if (result === null) continue;
     if (result === MERGE_OPAQUE) {
-      return { id, view, atoms: [], atomSet: new Set(), opaque: true };
+      return { id, view, atoms: [], atomSet: null, opaque: true };
     }
     const atoms = normalizeAtoms(result, false);
     if (atoms === null) {
       throw new MergerProtocolError("INVALID_GROUP_RESULT", `plugin "${plugin.name}" group() must return null, MERGE_OPAQUE, or at least one non-empty atom`, plugin.name, "group");
     }
-    return { id, view, atoms, atomSet: new Set(atoms), opaque: false };
+    return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, opaque: false };
   }
 
   const entry = view.keyword ? conflicts.keywords.get(view.prefix) : conflicts.overlaps.get(view.prefix);
   const atoms = entry?.atoms ?? [view.keyword ? `@teacss/merge:keyword:${view.prefix}` : `@teacss/merge:declaration:${view.prefix}`];
-  return { id, view, atoms, atomSet: new Set(atoms), opaque: false };
+  return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, opaque: false };
 }
 
 function exactDedupeOpaque(occurrences: readonly RankedOccurrence[], dropped: Set<number>): void {
@@ -334,17 +350,34 @@ function runFinalizers(occurrences: readonly RankedOccurrence[], plugins: readon
   }
 }
 
-function covers(left: ReadonlySet<string>, right: ReadonlySet<string>, overlap: OverlapMode): boolean {
-  if (overlap === "symmetric") return intersects(left, right);
-  for (const atom of right) {
-    if (!left.has(atom)) return false;
+function hasAtom(occurrence: RankedOccurrence, atom: string): boolean {
+  return occurrence.atomSet?.has(atom) ?? occurrence.atoms.includes(atom);
+}
+
+function covers(left: RankedOccurrence, right: RankedOccurrence, overlap: OverlapMode): boolean {
+  if (overlap === "symmetric") return true;
+  if (left.atoms.length < right.atoms.length) return false;
+  for (const atom of right.atoms) {
+    if (!hasAtom(left, atom)) return false;
   }
   return true;
 }
 
-function intersects(left: ReadonlySet<string>, right: ReadonlySet<string>): boolean {
-  for (const atom of right) {
-    if (left.has(atom)) return true;
+function intersects(left: RankedOccurrence, right: RankedOccurrence): boolean {
+  if (left.atomSet !== null) {
+    for (const atom of right.atoms) {
+      if (left.atomSet.has(atom)) return true;
+    }
+    return false;
+  }
+  if (right.atomSet !== null) {
+    for (const atom of left.atoms) {
+      if (right.atomSet.has(atom)) return true;
+    }
+    return false;
+  }
+  for (const atom of right.atoms) {
+    if (left.atoms.includes(atom)) return true;
   }
   return false;
 }
@@ -363,7 +396,7 @@ function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, late
 }
 
 function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, plugins: readonly CompiledPlugin[]): ResolveVerdict {
-  const laterCoversEarlier = covers(later.atomSet, earlier.atomSet, overlap);
+  const laterCoversEarlier = covers(later, earlier, overlap);
   const defaultDrop = defaultVerdict(earlier, later, laterCoversEarlier);
 
   for (const plugin of plugins) {
@@ -378,22 +411,130 @@ function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap
   return defaultDrop;
 }
 
+function resolveAndDrop(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
+  const verdict = resolvePair(earlier, later, overlap, plugins);
+  if (verdict === "earlier") dropped.add(earlier.id);
+  else if (verdict === "later") dropped.add(later.id);
+}
+
+function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly RankedOccurrence[], overlap: OverlapMode, plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
+  const earlier = survivors[earlierIndex];
+  for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
+    const later = survivors[laterIndex];
+    if (!equalConditions(earlier.view.conditions, later.view.conditions)) continue;
+    if (!intersects(earlier, later)) continue;
+    resolveAndDrop(earlier, later, overlap, plugins, dropped);
+  }
+}
+
+function conditionPostings(root: ConditionPostingNode, conditions: readonly string[]): Map<string, number[]> {
+  let node = root;
+  for (const condition of conditions) {
+    const children = node.children ?? (node.children = new Map());
+    let child = children.get(condition);
+    if (child === undefined) {
+      child = {};
+      children.set(condition, child);
+    }
+    node = child;
+  }
+  return node.postings ?? (node.postings = new Map());
+}
+
+function buildPairCandidateIndex(survivors: readonly RankedOccurrence[]): PairCandidateIndex {
+  const root: ConditionPostingNode = {};
+  const postingMaps: Map<string, number[]>[] = [];
+  const positions: number[][] = [];
+  let postingPairVisits = 0;
+
+  for (let occurrenceIndex = 0; occurrenceIndex < survivors.length; occurrenceIndex++) {
+    const occurrence = survivors[occurrenceIndex];
+    const postingMap = conditionPostings(root, occurrence.view.conditions);
+    const occurrencePositions: number[] = [];
+    postingMaps.push(postingMap);
+    positions.push(occurrencePositions);
+
+    for (const atom of occurrence.atoms) {
+      let posting = postingMap.get(atom);
+      if (posting === undefined) {
+        posting = [];
+        postingMap.set(atom, posting);
+      }
+      postingPairVisits += posting.length;
+      occurrencePositions.push(posting.length);
+      posting.push(occurrenceIndex);
+    }
+  }
+
+  return { postingMaps, positions, postingPairVisits };
+}
+
+function resolveQuadraticPairs(survivors: readonly RankedOccurrence[], overlap: OverlapMode, plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
+  for (let earlierIndex = 0; earlierIndex < survivors.length; earlierIndex++) {
+    resolveQuadraticLaterPairs(earlierIndex, survivors, overlap, plugins, dropped);
+  }
+}
+
 function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, plugins: readonly CompiledPlugin[], dropped: Set<number>): void {
   const survivors: RankedOccurrence[] = [];
   for (const occurrence of occurrences) {
     if (!occurrence.opaque && !dropped.has(occurrence.id)) survivors.push(occurrence);
   }
 
+  if (survivors.length < PAIR_INDEX_THRESHOLD) {
+    resolveQuadraticPairs(survivors, overlap, plugins, dropped);
+    return;
+  }
+
+  const candidateIndex = buildPairCandidateIndex(survivors);
+  // Wide footprints can repeat pairs across postings more often than a direct scan.
+  if (candidateIndex.postingPairVisits > (survivors.length * (survivors.length - 1)) / 2) {
+    resolveQuadraticPairs(survivors, overlap, plugins, dropped);
+    return;
+  }
+  const candidateMarks = new Uint32Array(survivors.length);
+  const candidates: number[] = [];
+
+  // Resolve hooks observe pair order. Keep earlier-major/later-major traversal,
+  // and leave pair-dropped occurrences in the immutable candidate index.
   for (let earlierIndex = 0; earlierIndex < survivors.length; earlierIndex++) {
     const earlier = survivors[earlierIndex];
-    for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
-      const later = survivors[laterIndex];
-      if (!equalConditions(earlier.view.conditions, later.view.conditions)) continue;
-      if (!intersects(earlier.atomSet, later.atomSet)) continue;
+    const postingMap = candidateIndex.postingMaps[earlierIndex];
+    const positions = candidateIndex.positions[earlierIndex];
 
-      const verdict = resolvePair(earlier, later, overlap, plugins);
-      if (verdict === "earlier") dropped.add(earlier.id);
-      else if (verdict === "later") dropped.add(later.id);
+    if (earlier.atoms.length === 1) {
+      const posting = postingMap.get(earlier.atoms[0]) as readonly number[];
+      for (let cursor = positions[0] + 1; cursor < posting.length; cursor++) {
+        resolveAndDrop(earlier, survivors[posting[cursor]], overlap, plugins, dropped);
+      }
+      continue;
+    }
+
+    let postingVisits = 0;
+    for (let atomIndex = 0; atomIndex < earlier.atoms.length; atomIndex++) {
+      const posting = postingMap.get(earlier.atoms[atomIndex]) as readonly number[];
+      postingVisits += posting.length - positions[atomIndex] - 1;
+    }
+
+    if (postingVisits >= survivors.length - earlierIndex - 1) {
+      resolveQuadraticLaterPairs(earlierIndex, survivors, overlap, plugins, dropped);
+      continue;
+    }
+
+    candidates.length = 0;
+    const mark = earlierIndex + 1;
+    for (let atomIndex = 0; atomIndex < earlier.atoms.length; atomIndex++) {
+      const posting = postingMap.get(earlier.atoms[atomIndex]) as readonly number[];
+      for (let cursor = positions[atomIndex] + 1; cursor < posting.length; cursor++) {
+        const laterIndex = posting[cursor];
+        if (candidateMarks[laterIndex] === mark) continue;
+        candidateMarks[laterIndex] = mark;
+        candidates.push(laterIndex);
+      }
+    }
+    candidates.sort((left, right) => left - right);
+    for (const laterIndex of candidates) {
+      resolveAndDrop(earlier, survivors[laterIndex], overlap, plugins, dropped);
     }
   }
 }

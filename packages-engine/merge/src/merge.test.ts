@@ -920,6 +920,73 @@ describe("shape-driven pair resolution", () => {
 
     expect(merge("a b c")).toEqual("a");
   });
+
+  it("keeps intersecting pair traversal in occurrence order", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "ordered-traversal",
+          group(token) {
+            if (token.prefix === "a" || token.prefix === "e") return ["x", "y"];
+            if (token.prefix === "b" || token.prefix === "d") return "x";
+            if (token.prefix === "c") return "y";
+            return null;
+          },
+          resolve(earlier, later) {
+            calls.push(`${earlier.raw}>${later.raw}`);
+            return "none";
+          },
+        },
+      ],
+    });
+
+    const input = "a:1 b:1@hover c:1 d:1@hover e:1 f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10";
+
+    expect(merge(input)).toEqual(input);
+    expect(calls).toEqual(["a:1>c:1", "a:1>e:1", "b:1@hover>d:1@hover", "c:1>e:1"]);
+  });
+
+  it("keeps an earlier dropped occurrence in pair traversal", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "earlier-dropped-traversal",
+          group: (token) => (token.raw === "a" || token.raw === "b" || token.raw === "c" ? "shared" : null),
+          resolve(earlier, later) {
+            calls.push(`${earlier.raw}>${later.raw}`);
+            if (earlier.raw === "a" && later.raw === "b") return "earlier";
+            if (earlier.raw === "a" && later.raw === "c") return "later";
+            return "none";
+          },
+        },
+      ],
+    });
+
+    expect(merge("a b c f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12")).toEqual("b f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12");
+    expect(calls).toEqual(["a>b", "a>c", "b>c"]);
+  });
+
+  it("excludes occurrences dropped by finalizers from pair traversal", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "finalized-traversal",
+          group: (token) => (token.raw === "a" || token.raw === "b" || token.raw === "c" ? "shared" : null),
+          finalize: () => [1],
+          resolve(earlier, later) {
+            calls.push(`${earlier.raw}>${later.raw}`);
+            return "none";
+          },
+        },
+      ],
+    });
+
+    expect(merge("a b c f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13")).toEqual("a c f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13");
+    expect(calls).toEqual(["a>c"]);
+  });
 });
 
 describe("hook invocation and failure atomicity", () => {
