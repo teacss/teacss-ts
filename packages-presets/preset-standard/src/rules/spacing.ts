@@ -25,12 +25,6 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
   const { directions, reverseProperty } = spaceDirectionMap[direction as SpaceAxis];
   const selector = notLastChildSelector;
 
-  if (size === "reverse") {
-    yield { [symbols.selector]: selector, [reverseProperty]: "1" };
-    yield defineProperty(reverseProperty, { initialValue: 0 });
-    return;
-  }
-
   // Negative named scale key (`space-x:-1x` → `calc(var(--spacing-1x) * -1)`);
   // numeric negatives (`-4`, `-0.5`) are handled by the `.spacing` resolver below.
   let value: string | number | undefined;
@@ -58,6 +52,12 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
     [reverseProperty]: "0",
     ...Object.fromEntries(directions.map((item, index): [string, string] => [`margin${item}`, ` calc(${value} * ${index === 0 ? `var(${reverseProperty})` : `calc(1 - var(${reverseProperty}))`})`])),
   };
+  yield defineProperty(reverseProperty, { initialValue: 0 });
+}
+
+function* handlerSpaceReverse([, direction]: string[], { symbols }: RuleContext<Theme>) {
+  const { reverseProperty } = spaceDirectionMap[direction as SpaceAxis];
+  yield { [symbols.selector]: notLastChildSelector, [reverseProperty]: "1" };
   yield defineProperty(reverseProperty, { initialValue: 0 });
 }
 
@@ -109,5 +109,6 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^m(?:-(s|e|u|n|x|y|a|c|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|a|c|s|e|u|n|t|r|b|l):auto", "m:0", "m-(x|y|a|c|s|e|u|n|t|r|b|l):0", "m:<num>", "m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"]),
   createSpacingRule(/^i(?:-(s|e|u|n|x|y|a|c|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<num>", "i:auto", "i-(x|y|a|c|s|e|u|n|t|r|b|l):auto"]),
 
-  [/^space-(x|y|a|c):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|a|c):$spacing", "space-(x|y|a|c):reverse"] }],
+  [/^space-(x|y|a|c):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|a|c):$spacing"] }],
+  [/^space-(x|y|a|c)-reverse$/, handlerSpaceReverse, { autocomplete: ["space-(x|y|a|c)-reverse"] }],
 ];

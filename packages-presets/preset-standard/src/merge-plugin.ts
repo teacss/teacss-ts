@@ -126,10 +126,13 @@ function individualTransformGroup(token: MergerTokenView): readonly string[] | n
 }
 
 function childSpacingGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword) return null;
+  if (token.keyword) {
+    const reverseAxis = token.prefix.match(/^space-(x|y|a|c)-reverse$/)?.[1];
+    return reverseAxis == null ? null : [standardAtom("space", reverseAxis, "reverse")];
+  }
   const axis = token.prefix.match(/^space-(x|y|a|c)$/)?.[1];
   if (axis == null) return null;
-  return [standardAtom("space", axis, token.value === "reverse" ? "reverse" : "value")];
+  return [standardAtom("space", axis, "value")];
 }
 
 function transitionGroup(token: MergerTokenView): readonly string[] | null {

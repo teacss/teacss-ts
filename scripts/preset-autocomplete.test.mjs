@@ -33,6 +33,11 @@ describe("preset-standard autocomplete", () => {
     expect(sepiaValues.includes("sepia")).toEqual(false);
     expect(sepiaValues.includes("sepia:100")).toEqual(true);
     expect((await autocomplete.suggest("line-height:1")).includes("line-height:1")).toEqual(true);
+    expect(await autocomplete.suggest("space-x-r")).toEqual(["space-x-reverse"]);
+    expect(await autocomplete.suggest("space-y-r")).toEqual(["space-y-reverse"]);
+    expect(await autocomplete.suggest("space-a-r")).toEqual(["space-a-reverse"]);
+    expect(await autocomplete.suggest("space-c-r")).toEqual(["space-c-reverse"]);
+    expect(await autocomplete.suggest("space-x:rev")).toEqual([]);
     expect(await autocomplete.suggest("line-height:none")).toEqual([]);
     expect(await autocomplete.suggest("all:")).toEqual([]);
     expect(await autocomplete.suggest("hover:")).toEqual([]);

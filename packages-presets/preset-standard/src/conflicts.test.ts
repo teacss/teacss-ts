@@ -117,8 +117,10 @@ describe("shape-driven standard merge", () => {
     expect(cn("space-x:1", "space-x:2")).toEqual("space-x:2");
     expect(cn("space-x:1", "space-x:auto")).toEqual("space-x:auto");
     expect(cn("space-x:1", "space-x:")).toEqual("space-x:");
-    expect(cn("space-x:1", "space-x:reverse")).toEqual("space-x:1 space-x:reverse");
-    expect(cn("space-x:reverse", "space-x:reverse")).toEqual("space-x:reverse");
+    expect(cn("space-x:1", "space-x-reverse")).toEqual("space-x:1 space-x-reverse");
+    expect(cn("space-x-reverse", "space-x-reverse")).toEqual("space-x-reverse");
+    expect(cn("space-x:1", "space-x:reverse")).toEqual("space-x:reverse");
+    expect(cn("space-x:reverse", "space-x:1")).toEqual("space-x:1");
   });
 
   it("uses the complete transition shorthand as the unmatched default", () => {

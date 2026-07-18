@@ -223,7 +223,7 @@ Spacing and many size rules consume the spacing scale:
 ```txt
 p:4 p-x:4 p-y:2 p-a:4 p-c:2 p-t:1 p-b:1 p-s:2 p-n:2
 m:4 m-x:auto m-a:auto m-t:-2 m-s:4
-space-x:4 space-y:2 space-a:4 space-c:2 space-x:reverse
+space-x:4 space-y:2 space-a:4 space-c:2 space-x-reverse
 i:4 i-x:4 i-y:2 i-a:4 i-c:2 i-s:1x i-t:4
 w:4 w:1/2 w:full h:screen inline-size:full block-size:screen
 ```
@@ -279,7 +279,7 @@ standard preset.
 
 `space-x:` and `space-y:` are physical child-spacing shorthands for x and y
 pairs. `space-a:` and `space-c:` are the logical child-spacing shorthands for
-inline and block axes. Use `space-*:reverse` for reversed child flow on the
+inline and block axes. Use `space-*-reverse` for reversed child flow on the
 same axis.
 
 Inside the inset spacing family, logical tokens use compact `i` syntax with the same axis contract:
