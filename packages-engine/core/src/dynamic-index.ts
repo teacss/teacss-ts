@@ -138,19 +138,26 @@ export function dynamicRuleKeys<Theme extends object>(rule: DynamicRule<Theme>):
  */
 export function buildDynamicIndex<Theme extends object>(rulesDynamic: readonly DynamicRule<Theme>[]): DynamicRuleIndex<Theme> {
   const keyed = rulesDynamic.map((rule) => [rule, dynamicRuleKeys(rule)] as const);
-  const fallback = keyed.filter(([, keys]) => keys === null).map(([rule]) => rule);
 
-  const allKeys = new Set<string>();
-  for (const [, keys] of keyed) if (keys) for (const k of keys) allKeys.add(k);
-
+  // Allocate every bucket once, then stream rules into the relevant buckets.
+  // This preserves scan order without filtering the full rule list per key.
   const map = new Map<string, DynamicRule<Theme>[]>();
-  for (const key of allKeys) {
-    // A bucket holds every rule that could match a `key:…` token — the rules whose
-    // prefix set includes `key`, plus the fallback — in the original scan order.
-    map.set(
-      key,
-      keyed.filter(([, keys]) => keys === null || keys.includes(key)).map(([rule]) => rule),
-    );
+  for (const [, keys] of keyed) {
+    if (keys === null) continue;
+    for (const key of keys) {
+      if (!map.has(key)) map.set(key, []);
+    }
   }
+
+  const fallback: DynamicRule<Theme>[] = [];
+  for (const [rule, keys] of keyed) {
+    if (keys === null) {
+      fallback.push(rule);
+      for (const bucket of map.values()) bucket.push(rule);
+      continue;
+    }
+    for (const key of keys) map.get(key)!.push(rule);
+  }
+
   return { map, fallback };
 }

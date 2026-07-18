@@ -24,6 +24,20 @@ test("buildDynamicIndex keeps per-token scan depth bounded (perf invariant)", ()
   expect(index.map.get("b-x")?.length).toBe(2); // its other branch buckets too
 });
 
+test("buildDynamicIndex preserves interleaved keyed and fallback scan order", () => {
+  const fallbackFirst: Rule = [/^bare(?::(.+))?$/, () => ({})];
+  const keyedFirst: Rule = [/^p:(first)$/, () => ({})];
+  const fallbackMiddle: Rule = [/^.*$/, () => ({})];
+  const otherKey: Rule = [/^m:(.+)$/, () => ({})];
+  const keyedLast: Rule = [/^p:(last)$/, () => ({})];
+
+  const index = buildDynamicIndex([fallbackFirst, keyedFirst, fallbackMiddle, otherKey, keyedLast]);
+
+  expect(index.fallback).toEqual([fallbackFirst, fallbackMiddle]);
+  expect(index.map.get("p")).toEqual([fallbackFirst, keyedFirst, fallbackMiddle, keyedLast]);
+  expect(index.map.get("m")).toEqual([fallbackFirst, fallbackMiddle, otherKey]);
+});
+
 test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the fallback", () => {
   const keys = (source: string) => dynamicRuleKeys([new RegExp(source), () => ({})]);
 
