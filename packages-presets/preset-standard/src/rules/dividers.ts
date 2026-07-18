@@ -17,12 +17,12 @@ const DIVIDE_PROPERTIES: CSSValueInput[] = [
   defineProperty("--T-divide-color", { syntax: "<color>", initialValue: "currentColor" }),
 ];
 const DIVIDE_COMPOSITION = {
-  "border-inline-end-width": "var(--T-divide-x-width)",
-  "border-block-end-width": "var(--T-divide-y-width)",
-  "border-inline-end-style": "var(--T-divide-style)",
-  "border-block-end-style": "var(--T-divide-style)",
-  "border-inline-end-color": "var(--T-divide-color)",
-  "border-block-end-color": "var(--T-divide-color)",
+  "border-right-width": "var(--T-divide-x-width)",
+  "border-bottom-width": "var(--T-divide-y-width)",
+  "border-right-style": "var(--T-divide-style)",
+  "border-bottom-style": "var(--T-divide-style)",
+  "border-right-color": "var(--T-divide-color)",
+  "border-bottom-color": "var(--T-divide-color)",
 } as const;
 
 function divideWidthValue(value: string): string | number | undefined {

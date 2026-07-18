@@ -232,13 +232,16 @@ Padding is nonnegative: `p:*`, its axis forms, and its edge forms reject
 `auto`, negative literals, and negative fractions. Margin and inset retain
 their own grammars, including supported `auto` and negative forms. Typed CSS
 math functions in arbitrary values remain available; CSS applies a property's
-nonnegative range restriction after evaluating the math expression.
+nonnegative range restriction after evaluating the math expression. Retiring
+the built-in `:a` alias does not reserve the theme key: a custom
+`--spacing-a` remains usable as `p:a`, `m:a`, or `i:a` where valid.
 
 Preferred and minimum sizes accept `auto`; maximum sizes accept `none` instead.
 All size families reject definite negative literals and fractions. The
 intrinsic keyword `contain` passes through as CSS `contain`, and
 `flex-basis:1/2` emits `flex-basis: 50%` rather than multiplying the spacing
-scale.
+scale. `w:screen` / `h:screen` resolve to `100vw` / `100vh`, while logical
+`inline-size:screen` / `block-size:screen` resolve to `100vi` / `100vb`.
 
 `flex:*`, `flex-grow:*`, and `flex-shrink:*` accept nonnegative numeric forms;
 definite negative numeric components are rejected. `order:*` and `z-index:*`
@@ -286,13 +289,19 @@ Inside the inset spacing family, logical tokens use compact `i` syntax with the 
 `bottom:`, and `left:` are not supported.
 
 The same direction contract is used by helper-backed directional families such
-as border lines, overflow clip margin, scroll margin, and scroll padding:
+as border lines, dividers, overflow clip margin, scroll margin, and scroll padding:
 `border-a-width:`, `border-c-style:`, `border-s-width:`, `border-e-style:`,
 `border-u-color:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-s:`,
 `overflow-m-n:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-s:`, `scroll-m-e:`,
 `scroll-p-a:`, `scroll-p-c:`, `scroll-p-s:`, and `scroll-p-n:`. Older helper-level logical abbreviations such
 as `border-is:`, `overflow-mie:`, `overflow-ms:`, `scroll-mis:`, and `scroll-pbe:` are not
 standard preset aliases.
+
+Divider axes are physical: `divide-x` / `divide-x-width:*` write right-side
+separators, and `divide-y` / `divide-y-width:*` write bottom-side separators.
+Scroll margin accepts lengths, including negative lengths, but not `auto` or
+percentages. `scroll-m:[…]` accepts one to four lengths; the logical `-a` / `-c`
+forms accept one or two, while physical axis and edge forms accept one.
 
 CSS Borders 4 `corner` and `corner-shape` use the same direction contract as
 radius. Use `corner-t:` / `corner-t-shape:` for `corner-top` /

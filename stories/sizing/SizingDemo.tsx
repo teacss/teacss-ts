@@ -59,7 +59,7 @@ function sizeValueGuidance(value: string, target: string) {
   if (/^\d+px$/.test(value)) return `Sets ${target} to the fixed pixel length ${value}.`;
   if (value === "auto") return `Lets the browser calculate ${target}.`;
   if (value === "full") return `Sets ${target} to 100% of the corresponding containing-block dimension.`;
-  if (value === "screen") return `Sets ${target} to the corresponding full viewport size.`;
+  if (value === "screen") return `Sets ${target} to the corresponding full viewport axis: vw/vh for physical width/height and vi/vb for logical inline/block size.`;
   if (value === "dvw" || value === "dvh") return `Uses the dynamic viewport ${value.endsWith("w") ? "width" : "height"} unit, which follows browser UI changes.`;
   if (value === "lvw" || value === "lvh") return `Uses the large viewport ${value.endsWith("w") ? "width" : "height"} unit.`;
   if (value === "svw" || value === "svh") return `Uses the small viewport ${value.endsWith("w") ? "width" : "height"} unit.`;

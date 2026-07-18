@@ -102,7 +102,7 @@ describe("vocabulary merge audit", () => {
     const output = `${result.stdout}${result.stderr}`;
 
     expect(result.status).toEqual(0);
-    expect(output.includes("all-boundary=197970")).toEqual(true);
+    expect(output.includes("all-boundary=198100")).toEqual(true);
     expect(output.includes("allowlist entries=16150 accepted-tokens=3230 used=16150 unused=0")).toEqual(true);
     expect(output.includes("mismatches=0 unallowlisted=0 repeat-mismatches=0")).toEqual(true);
   }, 15_000);

@@ -6,11 +6,11 @@
     "metadata": "stories/_vocab/metadata.generated.json",
     "tailwindVersion": "4.3.2",
     "selectionVersion": 1,
-    "sourceSha256": "5da655dd28b1ef89afe1ed4f36ce9ccafc055cc98dd8e4fd5d6b47e677100a39"
+    "sourceSha256": "512267562aee02ccb3ad9de38a921edcb6b7d30ef8e5a893a4ab7087fcc5722c"
   },
   "statistics": {
     "categories": 34,
-    "eligible": 8642,
+    "eligible": 8653,
     "pages": 333,
     "pairs": 1000
   },

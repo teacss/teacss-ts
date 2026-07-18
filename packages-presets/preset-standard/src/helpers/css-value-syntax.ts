@@ -16,16 +16,16 @@ export const cssLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|p
 export const nonnegativeCssLengthPercentageRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
 const cssWideKeywords = new Set(["default", "inherit", "initial", "revert", "revert-layer", "unset"]);
 
-function startsCssIdentifier(value: string): boolean {
-  if (isCssNameStartCharacter(value[0])) return true;
-  if (value[0] === "\\") return consumeCssEscape(value, 0) != null;
-  if (value[0] !== "-") return false;
-  return value[1] === "-" || isCssNameStartCharacter(value[1]) || (value[1] === "\\" && consumeCssEscape(value, 1) != null);
+function startsCssIdentifier(value: string, index = 0): boolean {
+  if (isCssNameStartCharacter(value[index])) return true;
+  if (value[index] === "\\") return consumeCssEscape(value, index) != null;
+  if (value[index] !== "-") return false;
+  return value[index + 1] === "-" || isCssNameStartCharacter(value[index + 1]) || (value[index + 1] === "\\" && consumeCssEscape(value, index + 1) != null);
 }
 
-function consumeCssIdentifier(value: string): number | undefined {
-  if (!startsCssIdentifier(value)) return;
-  return consumeCssName(value, 0);
+function consumeCssIdentifier(value: string, index = 0): number | undefined {
+  if (!startsCssIdentifier(value, index)) return;
+  return consumeCssName(value, index);
 }
 
 function isCssIdentifier(value: string): boolean {
@@ -159,6 +159,135 @@ function parseCompleteFunction(value: string): { args: string; name: string } | 
   return { name: decodeCssIdentifier(value.slice(0, openIndex)).toLowerCase(), args: value.slice(openIndex + 1, -1).trim() };
 }
 
+/** True when a complete value is a syntactically valid unresolved var() or env() substitution. */
+export function isCssVariableSubstitutionValue(value: string): boolean {
+  const call = parseCompleteFunction(value.trim());
+  return call != null && (call.name === "var" || call.name === "env") && isValidSubstitutionFunction(call.name, call.args);
+}
+
+interface CssSubstitutionFallbackSite {
+  end: number;
+  fallback: string;
+  start: number;
+}
+
+const MAX_CSS_SUBSTITUTION_FALLBACK_STATES = 64;
+
+interface CssBlockFrame {
+  activeSubstitution?: boolean;
+  close: ")" | "]" | "}";
+  comma?: number;
+  name?: string;
+  open: number;
+  start: number;
+}
+
+function collectCssSubstitutionFallbacks(value: string): CssSubstitutionFallbackSite[] | undefined {
+  const frames: CssBlockFrame[] = [];
+  const sites: CssSubstitutionFallbackSite[] = [];
+  let substitutionDepth = 0;
+
+  for (let index = 0; index < value.length; ) {
+    const char = value[index];
+    if (char === "/" && value[index + 1] === "*") {
+      const close = value.indexOf("*/", index + 2);
+      if (close < 0) return;
+      index = close + 2;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      const quote = char;
+      index++;
+      while (index < value.length && value[index] !== quote) {
+        index = value[index] === "\\" ? (consumeCssEscape(value, index) ?? index + 2) : index + 1;
+      }
+      if (index >= value.length) return;
+      index++;
+      continue;
+    }
+    const nameEnd = consumeCssIdentifier(value, index);
+    if (nameEnd != null) {
+      if (value[nameEnd] !== "(") {
+        index = nameEnd;
+        continue;
+      }
+      const name = decodeCssIdentifier(value.slice(index, nameEnd)).toLowerCase();
+      const substitution = name === "var" || name === "env";
+      frames.push({ start: index, open: nameEnd, close: ")", name, activeSubstitution: substitution && substitutionDepth === 0 });
+      if (substitution) substitutionDepth++;
+      index = nameEnd + 1;
+      continue;
+    }
+    if (char === "\\") {
+      index = consumeCssEscape(value, index) ?? index + 2;
+      continue;
+    }
+
+    if (char === "(" || char === "[" || char === "{") {
+      frames.push({ start: index, open: index, close: char === "(" ? ")" : char === "[" ? "]" : "}" });
+      index++;
+      continue;
+    }
+    if (char === ",") {
+      const frame = frames.at(-1);
+      if (frame != null && frame.comma == null) frame.comma = index;
+      index++;
+      continue;
+    }
+    if (char === ")" || char === "]" || char === "}") {
+      const frame = frames.pop();
+      if (frame == null || frame.close !== char) return;
+      if (frame.name === "var" || frame.name === "env") {
+        substitutionDepth--;
+        const head = value.slice(frame.open + 1, frame.comma ?? index).trim();
+        if (!isValidSubstitutionHead(frame.name, head)) return;
+        if (frame.activeSubstitution && frame.comma != null) {
+          if (sites.length >= MAX_CSS_SUBSTITUTION_FALLBACK_STATES - 1) return;
+          sites.push({ start: frame.start, end: index + 1, fallback: value.slice(frame.comma + 1, index).trim() });
+        }
+      }
+      index++;
+      continue;
+    }
+    index++;
+  }
+
+  return frames.length === 0 && substitutionDepth === 0 ? sites : undefined;
+}
+
+/**
+ * Validate the unresolved value and every complete value reachable by taking
+ * an explicit var() / env() fallback. State expansion is bounded so deeply
+ * nested or branching substitutions fail closed instead of consuming
+ * unbounded work.
+ */
+export function areCssSubstitutionFallbacksValid(value: string, validateValue: (candidate: string) => boolean): boolean {
+  const pending = [value];
+  const queued = new Set(pending);
+  const seen = new Set<string>();
+
+  while (pending.length > 0) {
+    const candidate = pending.pop() as string;
+    queued.delete(candidate);
+    if (seen.has(candidate)) continue;
+    if (seen.size >= MAX_CSS_SUBSTITUTION_FALLBACK_STATES) return false;
+    seen.add(candidate);
+    if (!validateValue(candidate)) return false;
+
+    const sites = collectCssSubstitutionFallbacks(candidate);
+    if (sites == null) return false;
+    for (const site of sites) {
+      const expanded = candidate.slice(0, site.start) + site.fallback + candidate.slice(site.end);
+      if (seen.has(expanded) || queued.has(expanded)) continue;
+      if (seen.size + queued.size >= MAX_CSS_SUBSTITUTION_FALLBACK_STATES) return false;
+      pending.push(expanded);
+      queued.add(expanded);
+    }
+  }
+
+  return true;
+}
+
 /** True only for an explicit negative numeric literal; math functions keep CSS's computed-value clamping behavior. */
 export function isNegativeNumericLiteral(value: string): boolean {
   const candidate = value.trim();
@@ -169,12 +298,15 @@ export function hasDefiniteNegativeComponent(value: string): boolean {
   return splitTopLevelWhitespace(value).some(isNegativeNumericLiteral);
 }
 
-function isValidSubstitutionFunction(name: string, args: string): boolean {
-  const parts = splitTopLevelCommas(args);
-  if (name === "var") return isCssDashedIdentifier(parts[0]);
+function isValidSubstitutionHead(name: string, head: string): boolean {
+  if (name === "var") return isCssDashedIdentifier(head);
   if (name !== "env") return false;
-  const head = splitTopLevelWhitespace(parts[0]);
-  return head.length > 0 && isCssCustomIdentifier(head[0]) && head.slice(1).every((part) => /^\+?\d+$/.test(part));
+  const tokens = splitTopLevelWhitespace(head);
+  return tokens.length > 0 && isCssCustomIdentifier(tokens[0]) && tokens.slice(1).every((part) => /^\+?\d+$/.test(part));
+}
+
+function isValidSubstitutionFunction(name: string, args: string): boolean {
+  return isValidSubstitutionHead(name, splitTopLevelCommas(args)[0] ?? "");
 }
 
 type CssBaseDimension = "angle" | "flex" | "frequency" | "length" | "resolution" | "time";

@@ -163,7 +163,7 @@ function boxSnapGuidance(value: string) {
   if (value === "block-start") return "Snaps the block-start edge to the nearest line grid position.";
   if (value === "block-end") return "Snaps the block-end edge to the nearest line grid position.";
   if (value === "center") return "Centers the block between grid positions.";
-  if (value === "first-baseline") return "Snaps the first line's dominant baseline to the line grid.";
+  if (value === "baseline") return "Snaps the first line's dominant baseline to the line grid.";
   if (value === "last-baseline") return "Snaps the last line's dominant baseline to the line grid.";
   return cascadeGuidance("box-snap", value);
 }
@@ -844,8 +844,8 @@ export function BoxSnapDemo() {
         <GridRhythmSample label="box-snap:center" className="line-grid:create line-height:3x">
           <section className={`box-snap:center ${rhythmBlockClassName}`}>block is centered on rhythm</section>
         </GridRhythmSample>
-        <GridRhythmSample label="box-snap:first-baseline" className="line-grid:create line-height:3x">
-          <section className={`box-snap:first-baseline ${rhythmBlockClassName}`}>first baseline aligns</section>
+        <GridRhythmSample label="box-snap:baseline" className="line-grid:create line-height:3x">
+          <section className={`box-snap:baseline ${rhythmBlockClassName}`}>first baseline aligns</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>

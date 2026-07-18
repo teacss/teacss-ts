@@ -1,19 +1,114 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter } from "../helpers/css-identifier";
+import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
-const decibelRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)dB$/i;
+const cssNumberPrefixRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/i;
 const frequencyRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:Hz|kHz)$/i;
 const semitoneRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)st$/i;
 const numberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)%?$/;
+const voiceVolumeKeywords = new Set(["x-soft", "soft", "medium", "loud", "x-loud"]);
+const voiceVolumeSingleKeywords = new Set(["silent", ...voiceVolumeKeywords, ...constants.globalKeywords]);
 
 type SpeechValueResolver = (value: string) => string | number | undefined;
 
 function arbitraryCssVarGlobal(value: string) {
   return h.bracket.cssvar.global(value);
+}
+
+function startsCssIdentifier(value: string, index: number): boolean {
+  const first = value[index];
+  const second = value[index + 1];
+  if (isCssNameStartCharacter(first)) return true;
+  if (first === "-") return second === "-" || isCssNameStartCharacter(second) || (second === "\\" && consumeCssEscape(value, index + 1) != null);
+  return first === "\\" && consumeCssEscape(value, index) != null;
+}
+
+function startsCssNumber(value: string, index: number): boolean {
+  const first = value[index];
+  const second = value[index + 1];
+  const third = value[index + 2];
+  if (first != null && /\d/.test(first)) return true;
+  if (first === ".") return second != null && /\d/.test(second);
+  if (first !== "+" && first !== "-") return false;
+  return (second != null && /\d/.test(second)) || (second === "." && third != null && /\d/.test(third));
+}
+
+function cssDimensionAt(value: string, start: number): { end: number; unit: string } | undefined {
+  if (!startsCssNumber(value, start)) return;
+  const number = cssNumberPrefixRe.exec(value.slice(start))?.[0];
+  if (number == null) return;
+  const unitStart = start + number.length;
+  if (!startsCssIdentifier(value, unitStart)) return;
+  const end = consumeCssName(value, unitStart);
+  return { end, unit: decodeCssIdentifier(value.slice(unitStart, end)).toLowerCase() };
+}
+
+function containsDecibel(value: string): boolean {
+  for (let index = 0; index < value.length; ) {
+    if (value[index] === "/" && value[index + 1] === "*") {
+      const close = value.indexOf("*/", index + 2);
+      if (close < 0) return false;
+      index = close + 2;
+      continue;
+    }
+    if (value[index] === '"' || value[index] === "'") {
+      const quote = value[index++];
+      while (index < value.length && value[index] !== quote) {
+        index = value[index] === "\\" ? (consumeCssEscape(value, index) ?? index + 2) : index + 1;
+      }
+      index = Math.min(index + 1, value.length);
+      continue;
+    }
+    if (startsCssNumber(value, index)) {
+      const dimension = cssDimensionAt(value, index);
+      if (dimension?.unit === "db") return true;
+      if (dimension != null) {
+        index = dimension.end;
+        continue;
+      }
+      index += cssNumberPrefixRe.exec(value.slice(index))?.[0].length ?? 1;
+      continue;
+    }
+    if (startsCssIdentifier(value, index)) {
+      index = consumeCssName(value, index);
+      continue;
+    }
+    index++;
+  }
+  return false;
+}
+
+function isDecibelValue(value: string): boolean {
+  const dimension = cssDimensionAt(value, 0);
+  return dimension?.end === value.length && dimension.unit === "db";
+}
+
+function isUnresolvedSubstitution(value: string): boolean {
+  return isCssVariableSubstitutionValue(value);
+}
+
+function isVoiceVolumeSyntax(value: string): boolean {
+  const components = splitTopLevelWhitespace(value);
+  if (components.length === 1) {
+    const component = components[0];
+    return voiceVolumeSingleKeywords.has(normalizedCssIdentifier(component)) || isDecibelValue(component) || isUnresolvedSubstitution(component);
+  }
+  if (components.length !== 2) return false;
+  const [first, second] = components;
+  const firstIsKeyword = voiceVolumeKeywords.has(normalizedCssIdentifier(first));
+  const secondIsKeyword = voiceVolumeKeywords.has(normalizedCssIdentifier(second));
+  const firstIsSubstitution = isUnresolvedSubstitution(first);
+  const secondIsSubstitution = isUnresolvedSubstitution(second);
+  return ((firstIsKeyword || firstIsSubstitution) && (isDecibelValue(second) || secondIsSubstitution)) || ((secondIsKeyword || secondIsSubstitution) && (isDecibelValue(first) || firstIsSubstitution));
+}
+
+function isVoiceVolumeValue(value: string): boolean {
+  return areCssSubstitutionFallbacksValid(value, isVoiceVolumeSyntax);
 }
 
 function nonNegativeTime(value: string) {
@@ -40,14 +135,20 @@ function voiceBalance(value: string) {
 
 function signedAcousticValue(value: string) {
   const fallback = arbitraryCssVarGlobal(value);
-  if (fallback != null) return fallback;
-  return decibelRe.test(value) || frequencyRe.test(value) || semitoneRe.test(value) || signedPercentRe.test(value) ? value : undefined;
+  if (fallback != null) return containsDecibel(fallback) ? undefined : fallback;
+  return frequencyRe.test(value) || semitoneRe.test(value) || signedPercentRe.test(value) ? value : undefined;
 }
 
 function signedDecibelValue(value: string) {
-  const fallback = arbitraryCssVarGlobal(value);
-  if (fallback != null) return fallback;
-  return decibelRe.test(value) ? value : undefined;
+  const variable = h.cssvar(value);
+  if (variable != null) {
+    const separator = value.indexOf("|");
+    return separator < 0 || isVoiceVolumeValue(value.slice(separator + 1)) ? variable : undefined;
+  }
+  const global = h.global(value);
+  if (global != null) return global;
+  const candidate = h.bracket(value) ?? value;
+  return isVoiceVolumeValue(candidate) ? candidate : undefined;
 }
 
 function voiceRate(value: string) {

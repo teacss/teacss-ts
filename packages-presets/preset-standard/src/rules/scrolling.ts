@@ -1,7 +1,8 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { directionSize, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveSpacingValue } from "../helpers";
-import { isNegativeNumericLiteral } from "../helpers/css-value-syntax";
+import { areCssSubstitutionFallbacksValid, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import type { DirectionKey } from "../helpers/mappings";
 import type { Theme } from "../types";
 
 /**
@@ -41,6 +42,38 @@ function resolveScrollPaddingValue(value: string, { theme }: RuleContext<Theme>)
   return resolveSpacingValue(value, theme);
 }
 
+function isScrollMarginSyntax(value: string, maximumComponents: number): boolean {
+  if (h.global(value.trim()) != null) return true;
+  const components = splitTopLevelWhitespace(value);
+  return components.length >= 1 && components.length <= maximumComponents && components.every(isCssLengthValue);
+}
+
+function isScrollMarginValue(value: string, maximumComponents: number): boolean {
+  return areCssSubstitutionFallbacksValid(value, (candidate) => isScrollMarginSyntax(candidate, maximumComponents));
+}
+
+function resolveScrollMarginValue(value: string, { theme }: RuleContext<Theme>, direction: DirectionKey): string | number | undefined {
+  if (value === "auto" || value === "full") return;
+
+  const maximumComponents = direction === "" ? 4 : direction === "a" || direction === "c" ? 2 : 1;
+  const variable = h.cssvar(value);
+  if (variable != null) {
+    const separator = value.indexOf("|");
+    if (separator < 0) return variable;
+    const fallback = value.slice(separator + 1);
+    return h.global(fallback) != null || isScrollMarginValue(fallback, maximumComponents) ? variable : undefined;
+  }
+
+  const global = h.global(value);
+  if (global != null) return global;
+
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isScrollMarginValue(arbitrary, maximumComponents) ? arbitrary : undefined;
+
+  const resolved = resolveSpacingValue(value, theme);
+  return resolved != null && isScrollMarginValue(String(resolved), maximumComponents) ? resolved : undefined;
+}
+
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
 const snapTypeMap: Record<string, string> = {};
@@ -70,7 +103,7 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
-  [/^scroll-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
+  [/^scroll-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-margin", resolveScrollMarginValue), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
   [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding", resolveScrollPaddingValue), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).

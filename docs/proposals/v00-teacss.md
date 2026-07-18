@@ -56,8 +56,16 @@ Current syntax rules:
   `decoration-line:line-through`. Theme keys such as `line-height:2x` remain
   preset-owned vocabulary.
 - Built-in `auto` values use the complete `auto` spelling; there is no `:a`
-  alias. Full-strength foreground filters are explicit too: use
-  `grayscale:100`, `invert:100`, and `sepia:100`, not bare filter tokens.
+  alias. A user-defined theme key named `a` remains available where the
+  property's CSS grammar permits the resolved value. Full-strength foreground
+  filters are explicit too: use `grayscale:100`, `invert:100`, and `sepia:100`,
+  not bare filter tokens.
+- Standard directional rules keep `x` / `y` physical and `a` / `c` logical.
+  Physical `w:screen` / `h:screen` use `vw` / `vh`; logical
+  `inline-size:screen` / `block-size:screen` use `vi` / `vb`.
+- Property-specific value boundaries are explicit: scroll margin rejects `auto`
+  and percentages, and pitch/range reject decibels while voice volume accepts
+  them.
 - `()` and `[]` are literal regions. At parenthesis depth 0 inside `[]`, `_`
   means a space and `\_` means a literal underscore.
 - `{decl;decl}@cond` expands locally before generation; the group itself emits

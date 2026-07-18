@@ -1,9 +1,9 @@
 import type { CSSEntries, DynamicMatcher, RuleContext } from "@teacss/core";
 import type { Theme } from "../types";
 import { handler } from "./index";
-import { directionMap, isDirectionKey } from "./mappings";
+import { type DirectionKey, directionMap, isDirectionKey } from "./mappings";
 
-type DirectionSizeResolver = (size: string, context: RuleContext<Theme>) => string | number | undefined;
+type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, direction: DirectionKey) => string | number | undefined;
 
 export function numberResolver(size: string, defaultValue?: string | number): number | undefined {
   const v = handler.fraction.number(size) ?? defaultValue;
@@ -51,7 +51,7 @@ export function resolveSpacingValue(size: string, theme: Theme): string | number
 export function directionSize(propertyPrefix: string, resolveValue: DirectionSizeResolver = (size, { theme }) => resolveSpacingValue(size, theme)): DynamicMatcher<Theme> {
   return (([_, direction = "", size]: string[], context): CSSEntries | undefined => {
     if (!isDirectionKey(direction)) return;
-    const v = resolveValue(size, context);
+    const v = resolveValue(size, context, direction);
     if (v == null) return;
     return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, v]);
   }) as DynamicMatcher<Theme>;

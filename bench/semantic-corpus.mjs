@@ -7,7 +7,7 @@ import { parse } from "css-tree";
 const BENCH_ROOT = dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = dirname(BENCH_ROOT);
 const GLOBAL_KEYWORDS = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
-const CORPUS_CONTRACT = Object.freeze({ categories: 34, eligible: 8_642, pages: 333, pairs: 1_000 });
+const CORPUS_CONTRACT = Object.freeze({ categories: 34, eligible: 8_653, pages: 333, pairs: 1_000 });
 
 export const DEFAULT_SEMANTIC_CORPUS_PATH = join(BENCH_ROOT, "corpora", "semantic-direct-v1.json");
 

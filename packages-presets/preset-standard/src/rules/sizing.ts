@@ -84,7 +84,7 @@ export const sizing: Rule<Theme>[] = [
     ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const logicalAxis = axis as "inline" | "block";
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
-      const v = resolveSize(theme, logicalAxis === "inline" ? "w" : "h", s, kind);
+      const v = s === "screen" ? (logicalAxis === "inline" ? "100vi" : "100vb") : resolveSize(theme, logicalAxis === "inline" ? "w" : "h", s, kind);
       if (v == null) return;
       return [[`${mm ? `${mm}-` : ""}${logicalAxis}-size`, v]];
     },

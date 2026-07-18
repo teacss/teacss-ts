@@ -67,16 +67,18 @@ describe("height sizing rules", () => {
 
 describe("logical inline-size rules", () => {
   assertRule("inline-size:4", ".inline-size\\:4{inline-size:calc(var(--spacing) * 4);}");
-  assertRule("inline-size:screen", ".inline-size\\:screen{inline-size:100vw;}");
+  assertRule("inline-size:screen", ".inline-size\\:screen{inline-size:100vi;}");
   assertRule("inline-size:$x|2px", ".inline-size\\:\\$x\\|2px{inline-size:var(--x, 2px);}");
   assertRule("inline-size:4!", ".inline-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
   assertRule("inline-size:contain", ".inline-size\\:contain{inline-size:contain;}");
   assertRule("inline-size:none", "");
 
   assertRule("min-inline-size:4", ".min-inline-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
+  assertRule("min-inline-size:screen", ".min-inline-size\\:screen{min-inline-size:100vi;}");
   assertRule("min-inline-size:none", "");
   assertRule("min-inline-size:a", "");
   assertRule("max-inline-size:9c", ".max-inline-size\\:9c{max-inline-size:var(--container-9c);}");
+  assertRule("max-inline-size:screen", ".max-inline-size\\:screen{max-inline-size:100vi;}");
   assertRule("max-inline-size:none", ".max-inline-size\\:none{max-inline-size:none;}");
   assertRule("max-inline-size:auto", "");
 
@@ -88,13 +90,15 @@ describe("logical inline-size rules", () => {
 
 describe("logical block-size rules", () => {
   assertRule("block-size:4", ".block-size\\:4{block-size:calc(var(--spacing) * 4);}");
-  assertRule("block-size:screen", ".block-size\\:screen{block-size:100vh;}");
+  assertRule("block-size:screen", ".block-size\\:screen{block-size:100vb;}");
   assertRule("block-size:dvh", ".block-size\\:dvh{block-size:100dvh;}");
   assertRule("block-size:none", "");
 
   assertRule("min-block-size:4", ".min-block-size\\:4{min-block-size:calc(var(--spacing) * 4);}");
+  assertRule("min-block-size:screen", ".min-block-size\\:screen{min-block-size:100vb;}");
   assertRule("min-block-size:none", "");
   assertRule("max-block-size:full", ".max-block-size\\:full{max-block-size:100%;}");
+  assertRule("max-block-size:screen", ".max-block-size\\:screen{max-block-size:100vb;}");
   assertRule("max-block-size:none", ".max-block-size\\:none{max-block-size:none;}");
   assertRule("max-block-size:auto", "");
   assertRule("max-block-size:contain", ".max-block-size\\:contain{max-block-size:contain;}");

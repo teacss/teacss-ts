@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertProperties, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("padding spacing rules", () => {
   assertRule("p:1x", ".p\\:1x{padding:var(--spacing-1x);}");
@@ -70,6 +72,7 @@ describe("padding spacing rules", () => {
   assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
   assertRule("p:$value", ".p\\:\\$value{padding:var(--value);}");
   assertRule("p:$x|2px", ".p\\:\\$x\\|2px{padding:var(--x, 2px);}");
+  assertRule("p:a", "");
   assertRule("p:auto", "");
   assertRule("p:-4", "");
   assertRule("p:-1x", "");
@@ -125,6 +128,23 @@ describe("padding merge conflicts", () => {
   assertMerge(["p:4", "p:8!"], "p:8!");
   assertMerge(["p:4@hover", "p:8"], "p:4@hover p:8");
   assertMerge(["p:4@hover", "p:8@hover"], "p:8@hover");
+});
+
+describe("custom spacing theme keys", () => {
+  it("uses spacing.a consistently for padding, margin, and inset", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: { spacing: { a: "7px" } },
+    });
+
+    const padding = await generator.generate("p:a", { minify: true, preflights: false });
+    const margin = await generator.generate("m:a", { minify: true, preflights: false });
+    const inset = await generator.generate("i:a", { minify: true, preflights: false });
+
+    expect(padding.getLayer("utilities")).toEqual(".p\\:a{padding:var(--spacing-a);}");
+    expect(margin.getLayer("utilities")).toEqual(".m\\:a{margin:var(--spacing-a);}");
+    expect(inset.getLayer("utilities")).toEqual(".i\\:a{inset:var(--spacing-a);}");
+  });
 });
 
 describe("margin spacing rules", () => {

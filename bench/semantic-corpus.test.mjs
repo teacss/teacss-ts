@@ -21,7 +21,7 @@ describe("semantic direct benchmark corpus", () => {
   it("freezes the expected coverage counts", () => {
     expect(manifest.schemaVersion).toEqual(1);
     expect(manifest.id).toEqual("semantic-direct-v1");
-    expect(manifest.statistics).toEqual({ categories: 34, eligible: 8_642, pages: 333, pairs: 1_000 });
+    expect(manifest.statistics).toEqual({ categories: 34, eligible: 8_653, pages: 333, pairs: 1_000 });
     expect(manifest.pairs.length).toEqual(1_000);
     expect(new Set(manifest.pairs.map((pair) => pair.category)).size).toEqual(34);
     expect(new Set(manifest.pairs.map((pair) => `${pair.category}/${pair.page}`)).size).toEqual(333);

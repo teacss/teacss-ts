@@ -49,12 +49,23 @@ describe("CSS Line Grid properties", () => {
   assertRule("box-snap:block-start", ".box-snap\\:block-start{box-snap:block-start;}");
   assertRule("box-snap:block-end", ".box-snap\\:block-end{box-snap:block-end;}");
   assertRule("box-snap:center", ".box-snap\\:center{box-snap:center;}");
-  assertRule("box-snap:first-baseline", ".box-snap\\:first-baseline{box-snap:first-baseline;}");
+  assertRule("box-snap:baseline", ".box-snap\\:baseline{box-snap:baseline;}");
   assertRule("box-snap:last-baseline", ".box-snap\\:last-baseline{box-snap:last-baseline;}");
   assertRule("box-snap:$snap", ".box-snap\\:\\$snap{box-snap:var(--snap);}");
-  assertRule("box-snap:[first-baseline]", ".box-snap\\:\\[first-baseline\\]{box-snap:first-baseline;}");
+  assertRule("box-snap:$snap|baseline", ".box-snap\\:\\$snap\\|baseline{box-snap:var(--snap, baseline);}");
+  assertRule("box-snap:$snap|var(--fallback)", ".box-snap\\:\\$snap\\|var\\(--fallback\\){box-snap:var(--snap, var(--fallback));}");
+  assertRule("box-snap:$snap|var(--fallback,first-baseline)", "");
+  assertRule("box-snap:$snap|first-baseline", "");
+  assertRule("box-snap:$snap|[first-baseline]", "");
+  assertRule("box-snap:$snap|garbage", "");
+  assertRule("box-snap:[baseline]", ".box-snap\\:\\[baseline\\]{box-snap:baseline;}");
+  assertRule("box-snap:[var(--snap)]", ".box-snap\\:\\[var\\(--snap\\)\\]{box-snap:var(--snap);}");
+  assertRule("box-snap:[var(--snap,_baseline)]", ".box-snap\\:\\[var\\(--snap\\,_baseline\\)\\]{box-snap:var(--snap, baseline);}");
+  assertRule("box-snap:[var(--snap,_first-baseline)]", "");
+  assertRule("box-snap:[\\76_ar(--snap,_first-baseline)]", "");
+  assertRule("box-snap:[first-baseline]", "");
   assertRule("box-snap:inherit", ".box-snap\\:inherit{box-snap:inherit;}");
-  assertRule("box-snap:baseline", "");
+  assertRule("box-snap:first-baseline", "");
 
   assertMerge(["line-grid:match-parent", "line-grid:create"], "line-grid:create");
   assertMerge(["line-snap:none", "line-snap:baseline"], "line-snap:baseline");

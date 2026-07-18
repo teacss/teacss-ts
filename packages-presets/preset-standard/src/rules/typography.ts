@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
-import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { areCssSubstitutionFallbacksValid, cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 function nonNegativeLength(value: string): string | undefined {
@@ -72,6 +72,27 @@ function resolveLinePadding(value: string): string | undefined {
   if (indirect != null) return indirect;
   const candidate = h.px(value);
   return candidate != null && isCssLengthValue(candidate) ? candidate : undefined;
+}
+
+function isBoxSnapSyntax(value: string): boolean {
+  if ((constants.boxSnapValues as readonly string[]).includes(normalizedCssIdentifier(value))) return true;
+  return isCssVariableSubstitutionValue(value);
+}
+
+function isBoxSnapValue(value: string): boolean {
+  return areCssSubstitutionFallbacksValid(value, isBoxSnapSyntax);
+}
+
+function resolveBoxSnap(value: string): string | undefined {
+  const variable = h.cssvar(value);
+  if (variable != null) {
+    const separator = value.indexOf("|");
+    return separator < 0 || isBoxSnapValue(value.slice(separator + 1)) ? variable : undefined;
+  }
+  const global = h.global(value);
+  if (global != null) return global;
+  const arbitrary = h.bracket(value);
+  return arbitrary != null && isBoxSnapValue(arbitrary) ? arbitrary : undefined;
 }
 
 function resolveTextCombineUpright(value: string): string | undefined {
@@ -159,7 +180,7 @@ export const typography: Rule<Theme>[] = [
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": resolveInitialLetter(s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<integer>", "initial-letter:[2_1]"] }],
   makeGlobalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
   makeGlobalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
-  makeGlobalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
+  [/^box-snap:(.+)$/, ([, s]) => ({ "box-snap": resolveBoxSnap(s) }), { autocomplete: ["box-snap:none", "box-snap:block-start", "box-snap:baseline", "box-snap:[]"] }],
   makeGlobalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
   [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
   makeGlobalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),

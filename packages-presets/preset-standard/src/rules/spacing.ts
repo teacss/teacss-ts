@@ -86,7 +86,7 @@ function resolvePaddingValue(size: string, theme: Theme): string | number | unde
     const components = splitTopLevelWhitespace(arbitrary);
     return components.length >= 1 && components.length <= 4 && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
   }
-  if (size === "auto" || size === "a" || size.startsWith("-")) return;
+  if (size === "auto" || size.startsWith("-")) return;
   const fraction = h.fraction(size);
   if (typeof fraction === "string" && fraction.startsWith("-")) return;
   return resolveSpacingValue(size, theme);

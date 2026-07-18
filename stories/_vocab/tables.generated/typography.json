@@ -3895,8 +3895,8 @@
       "css": "box-snap:center;"
     },
     {
-      "class": "box-snap:first-baseline",
-      "css": "box-snap:first-baseline;"
+      "class": "box-snap:baseline",
+      "css": "box-snap:baseline;"
     },
     {
       "class": "box-snap:last-baseline",
@@ -3923,8 +3923,8 @@
       "css": "box-snap:unset;"
     },
     {
-      "class": "box-snap:[first-baseline]",
-      "css": "box-snap:first-baseline;"
+      "class": "box-snap:[baseline]",
+      "css": "box-snap:baseline;"
     },
     {
       "class": "box-snap:$snap",

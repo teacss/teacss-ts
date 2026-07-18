@@ -537,7 +537,7 @@ export function ScrollMarginDemo() {
           <ScrollMarginSample className="scroll-m-l:4x" />
         </div>
       </DemoSection>
-      <DemoSection label="Supported value forms" note="Numeric scale values, zero, negative values, auto, and bracketed lengths all resolve through the spacing value handler.">
+      <DemoSection label="Supported value forms" note="Numeric scale values, zero, negative lengths, CSS variables, and bracketed lengths are supported; scroll margin does not accept auto or percentages.">
         <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m:0" />
           <ScrollMarginSample className="scroll-m:[24px]" />

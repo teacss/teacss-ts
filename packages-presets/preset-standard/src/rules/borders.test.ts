@@ -287,7 +287,7 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
 });
 
-const DIVIDE_COMPOSITION = "border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);";
+const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
 
 describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
   assertRule("divide-x", `:where(.divide-x>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);

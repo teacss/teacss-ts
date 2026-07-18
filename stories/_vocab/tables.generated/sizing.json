@@ -1182,7 +1182,7 @@
     },
     {
       "class": "inline-size:screen",
-      "css": "inline-size:100vw;"
+      "css": "inline-size:100vi;"
     },
     {
       "class": "inline-size:dvw",
@@ -1366,7 +1366,7 @@
     },
     {
       "class": "min-inline-size:screen",
-      "css": "min-inline-size:100vw;"
+      "css": "min-inline-size:100vi;"
     },
     {
       "class": "min-inline-size:dvw",
@@ -1546,7 +1546,7 @@
     },
     {
       "class": "max-inline-size:screen",
-      "css": "max-inline-size:100vw;"
+      "css": "max-inline-size:100vi;"
     },
     {
       "class": "max-inline-size:dvw",
@@ -1732,7 +1732,7 @@
     },
     {
       "class": "block-size:screen",
-      "css": "block-size:100vh;"
+      "css": "block-size:100vb;"
     },
     {
       "class": "block-size:dvw",
@@ -1916,7 +1916,7 @@
     },
     {
       "class": "min-block-size:screen",
-      "css": "min-block-size:100vh;"
+      "css": "min-block-size:100vb;"
     },
     {
       "class": "min-block-size:dvw",
@@ -2096,7 +2096,7 @@
     },
     {
       "class": "max-block-size:screen",
-      "css": "max-block-size:100vh;"
+      "css": "max-block-size:100vb;"
     },
     {
       "class": "max-block-size:dvw",

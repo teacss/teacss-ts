@@ -1,7 +1,7 @@
 import { describe } from "bun:test";
 import { assertMerge, assertProperties, assertRule } from "../../tests/testers";
 
-const DIVIDE_COMPOSITION = "border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);";
+const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
 const DIVIDE_PROPERTIES =
   '@property --T-divide-color{syntax:"<color>";inherits:false;initial-value:currentColor;}@property --T-divide-style{syntax:"*";inherits:false;initial-value:solid;}@property --T-divide-x-width{syntax:"<length>";inherits:false;initial-value:0px;}@property --T-divide-y-width{syntax:"<length>";inherits:false;initial-value:0px;}';
 
