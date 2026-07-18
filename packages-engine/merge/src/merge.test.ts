@@ -116,6 +116,18 @@ describe("creation-time composition", () => {
     expect(error.plugin).toEqual("shape");
   });
 
+  it("rejects a static atom list when any element is invalid", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { broken: ["valid", ""] } },
+    } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] }));
+
+    expect(error.code).toEqual("INVALID_STATIC_CONFLICT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_STATIC_CONFLICT] "shape" declaration "broken" must contain at least one non-empty atom');
+    expect(error.plugin).toEqual("shape");
+  });
+
   it("deduplicates identical normalized static atom sets", () => {
     const plugin = {
       name: "shape",
@@ -172,6 +184,32 @@ describe("creation-time composition", () => {
     plugins.push({ name: "late", tokens: () => [] });
 
     expect(merge("a:1", "b:2")).toEqual("a:1 b:2");
+  });
+
+  it("captures plugin fields once in declaration order", () => {
+    const reads: string[] = [];
+    const capture =
+      <Value>(field: string, value: Value) =>
+      () => {
+        reads.push(field);
+        return value;
+      };
+    const plugin = Object.defineProperties(
+      {},
+      {
+        name: { get: capture("name", "accessors") },
+        conflicts: { get: capture("conflicts", undefined) },
+        tokens: { get: capture("tokens", (tokens: readonly string[]) => tokens) },
+        group: { get: capture("group", () => null) },
+        finalize: { get: capture("finalize", () => null) },
+        resolve: { get: capture("resolve", () => null) },
+      },
+    ) as MergerPlugin;
+    const merge = createMerger({ plugins: [plugin] });
+
+    expect(reads).toEqual(["name", "conflicts", "tokens", "group", "finalize", "resolve"]);
+    expect(merge("p:1 p:2")).toEqual("p:2");
+    expect(reads).toEqual(["name", "conflicts", "tokens", "group", "finalize", "resolve"]);
   });
 
   it("snapshots top-level metadata records and atom arrays", () => {
@@ -268,6 +306,24 @@ describe("semantic merge — precise (default)", () => {
 
     expect(merge("overflow-x:auto", "text-overflow:clip", "truncate")).toEqual("truncate");
     expect(merge("truncate", "overflow-x:auto")).toEqual("truncate overflow-x:auto");
+  });
+
+  it("reuses wide static footprints without changing precise coverage", () => {
+    const merge = createMerger({
+      cache: false,
+      conflicts: {
+        keywords: {},
+        overlaps: {
+          narrow: "a",
+          wide: ["a", "b", "c", "d", "e"],
+        },
+      },
+    });
+
+    expect(merge("narrow:1 wide:2")).toEqual("wide:2");
+    expect(merge("wide:1 narrow:2")).toEqual("wide:1 narrow:2");
+    expect(merge("wide:1 wide:2")).toEqual("wide:2");
+    expect(merge("narrow:1 wide:2")).toEqual("wide:2");
   });
 
   it("does not split arbitrary values", () => {
@@ -489,9 +545,47 @@ describe("cache", () => {
     expect(render("a", "b")).toEqual("a x b");
     expect(render("a b", "")).toEqual("a b x");
   });
+
+  it("executes hooks for every repeated input when caching is disabled", () => {
+    let calls = 0;
+    const merge = createMerger({
+      cache: false,
+      plugins: [
+        {
+          name: "count",
+          tokens(tokens) {
+            calls++;
+            return tokens;
+          },
+        },
+      ],
+    });
+
+    expect(merge("p:1")).toEqual("p:1");
+    expect(merge("p:1")).toEqual("p:1");
+    expect(calls).toEqual(2);
+  });
 });
 
 describe("token transform protocol", () => {
+  it("receives group-expanded input tokens", () => {
+    let seen: readonly string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "inspect-expanded",
+          tokens(tokens) {
+            seen = tokens;
+            return tokens;
+          },
+        },
+      ],
+    });
+
+    expect(merge("{p:1;m:2}@hover")).toEqual("p:1@hover m:2@hover");
+    expect(seen).toEqual(["p:1@hover", "m:2@hover"]);
+  });
+
   it("runs readonly transforms in order and requires separate output elements", () => {
     let secondInput: readonly string[] = [];
     const merge = createMerger({
@@ -744,6 +838,16 @@ describe("finalizer protocol", () => {
     expect(merge("a:1 b:1")).toEqual("a:1 b:1");
   });
 
+  it("rejects an undefined finalizer result", () => {
+    const plugin = { name: "invalid", finalize: () => undefined } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id undefined');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("finalize");
+  });
+
   it("rejects a non-integer occurrence id", () => {
     const plugin = { name: "invalid", finalize: () => [1.5] } as unknown as MergerPlugin;
     const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
@@ -945,6 +1049,32 @@ describe("shape-driven pair resolution", () => {
 
     expect(merge(input)).toEqual(input);
     expect(calls).toEqual(["a:1>c:1", "a:1>e:1", "b:1@hover>d:1@hover", "c:1>e:1"]);
+  });
+
+  it("keeps pair order when dense wide footprints fall back to a direct scan", () => {
+    const calls: string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "wide-fallback",
+          group: () => ["a", "b", "c", "d", "e"],
+          resolve(earlier, later) {
+            calls.push(`${earlier.raw}>${later.raw}`);
+            return "none";
+          },
+        },
+      ],
+    });
+    const input = "a b c d e f g h i j k l m n o p";
+
+    expect(merge(input)).toEqual(input);
+    expect(calls.length).toEqual(120);
+    expect(calls.slice(0, 4)).toEqual(["a>b", "a>c", "a>d", "a>e"]);
+    expect(calls[14]).toEqual("a>p");
+    expect(calls[15]).toEqual("b>c");
+    expect(calls[28]).toEqual("b>p");
+    expect(calls[29]).toEqual("c>d");
+    expect(calls[119]).toEqual("o>p");
   });
 
   it("keeps an earlier dropped occurrence in pair traversal", () => {
