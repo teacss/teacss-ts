@@ -11,6 +11,25 @@ describe("standard conflict metadata", () => {
     expect(conflicts.overlaps["p-x"]).toEqual(["padding-left", "padding-right"]);
     expect(conflicts.overlaps.gap).toEqual(["column-gap", "row-gap"]);
     expect(conflicts.overlaps["border-image"]).toEqual(["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"]);
+    expect(conflicts.overlaps["corner-shape"]).toEqual(["corner-top-left-shape", "corner-top-right-shape", "corner-bottom-right-shape", "corner-bottom-left-shape", "corner-start-start-shape", "corner-start-end-shape", "corner-end-start-shape", "corner-end-end-shape"]);
+    expect(conflicts.overlaps.corner).toEqual([
+      "border-top-left-radius",
+      "border-top-right-radius",
+      "border-bottom-right-radius",
+      "border-bottom-left-radius",
+      "border-start-start-radius",
+      "border-start-end-radius",
+      "border-end-start-radius",
+      "border-end-end-radius",
+      "corner-top-left-shape",
+      "corner-top-right-shape",
+      "corner-bottom-right-shape",
+      "corner-bottom-left-shape",
+      "corner-start-start-shape",
+      "corner-start-end-shape",
+      "corner-end-start-shape",
+      "corner-end-end-shape",
+    ]);
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
     expect(conflicts.overlaps.reset).toEqual(["all"]);

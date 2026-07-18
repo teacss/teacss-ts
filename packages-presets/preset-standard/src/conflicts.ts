@@ -62,11 +62,12 @@ function radiusAtoms(key: RadiusConflictKey): string[] {
 }
 
 function cornerRadiusAtoms(key: RadiusConflictKey): string[] {
-  return radiusCornersByConflict[key].map((corner) => `border-${corner}-radius`);
+  return radiusAtoms(key);
 }
 
 function cornerShapeAtoms(key: RadiusConflictKey): string[] {
-  return radiusCornersByConflict[key].map((corner) => `corner-${corner}-shape`);
+  const corners = key === "" ? allRadiusCorners : radiusCornersByConflict[key];
+  return corners.map((corner) => `corner-${corner}-shape`);
 }
 
 function radiusOverlaps(): Overlaps {

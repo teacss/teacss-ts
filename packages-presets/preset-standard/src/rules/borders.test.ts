@@ -282,6 +282,12 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertMerge(["radius-tl:2x", "corner-tl:bevel"], "corner-tl:bevel");
   assertMerge(["corner-ss:bevel", "radius-ss:2x"], "corner-ss:bevel radius-ss:2x");
   assertMerge(["radius-ss:2x", "corner-ss:bevel"], "corner-ss:bevel");
+  assertMerge(["corner-shape:bevel", "corner-ss-shape:scoop"], "corner-shape:bevel corner-ss-shape:scoop");
+  assertMerge(["corner-ss-shape:scoop", "corner-shape:bevel"], "corner-shape:bevel");
+  assertMerge(["corner:bevel", "radius-ss:2x"], "corner:bevel radius-ss:2x");
+  assertMerge(["radius-ss:2x", "corner:bevel"], "corner:bevel");
+  assertMerge(["corner:bevel", "corner-ss:2x"], "corner:bevel corner-ss:2x");
+  assertMerge(["corner-ss:2x", "corner:bevel"], "corner:bevel");
   assertMerge(["corner-tl:2x", "corner-shape:bevel"], "corner-tl:2x corner-shape:bevel");
   assertMerge(["corner-shape:bevel", "corner-tl:2x"], "corner-shape:bevel corner-tl:2x");
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
