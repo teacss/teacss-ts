@@ -3,7 +3,7 @@
 // scripts/gen-syntax.mjs). Each example is decomposed into its grammatical parts
 // and colored by role, matching the TeaCSS VS Code extension's active light/dark palette.
 import type { ReactNode } from "react";
-import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import data from "./segments.generated.json";
 import { SYNTAX_BACKGROUND_CLASS_NAMES, SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "./syntaxColors";
 
@@ -11,7 +11,6 @@ type Role = SyntaxColorRole;
 type Segment = { text: string; role: Role };
 type Token = { text: string; segments: Segment[] };
 type Section = { label: string; tokens: Token[] };
-type WalkthroughPart = { label: string; value: ReactNode; copy: string };
 
 const LEGEND: { role: Role; label: string; example: string }[] = [
   { role: "property", label: "property", example: "bg-color" },
@@ -47,16 +46,6 @@ const sectionDescriptionClassName = "m:0 font-family:sans font-size:[11.5px] lin
 const sectionCountClassName = "text-color:$syntax-count-color";
 const tokenRowClassName = "d:flex flex-wrap:wrap gap:[6px_18px] min-w:0 max-w:full overflow-x:auto";
 const tokenClassName = "d:inline-block max-w:full overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.5] white-space:nowrap";
-const walkthroughClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid min-w:0 max-w:full border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
-const walkthroughHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_12px] min-w:0 p-y:[9px] p-x:[14px] border-b-width:1 border-b-style:solid border-b-color:$syntax-section-border";
-const walkthroughTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$syntax-label-color";
-const walkthroughFormulaClassName = "font-family:mono font-size:[10.5px] text-color:$syntax-count-color";
-const walkthroughTokenClassName = "box-sizing:border-box d:block max-w:full overflow-x:auto p:[14px] font-family:mono font-size:[15px] line-height:[1.65] white-space:nowrap";
-const walkthroughPartsClassName = "d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:3x min-w:0 p-y:[11px] p-x:[14px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
-const walkthroughPartClassName = "d:grid align-content:start gap:[3px] min-w:0 p-t:[7px] border-t-width:1 border-t-style:solid border-t-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_38%,transparent)]";
-const walkthroughPartLabelClassName = "font-size:[10px] font-weight:7x letter-spacing:[0.035em] text-transform:uppercase text-color:$syntax-label-color";
-const walkthroughPartValueClassName = "d:block max-w:full overflow-x:auto font-family:mono font-size:[11.5px] white-space:nowrap";
-const walkthroughPartCopyClassName = "m:0 font-size:[11.5px] line-height:[1.4] text-color:$syntax-count-color";
 const w3cLinkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2";
 
 const SECTION_DESCRIPTIONS: Record<string, string> = {
@@ -125,43 +114,6 @@ function Chip({ token, className = tokenClassName }: { token: Token; className?:
     <code className={className} data-syntax-token={token.text}>
       <ColoredSegments segments={token.segments} />
     </code>
-  );
-}
-
-function TokenFragment({ segments }: { segments: Segment[] }): ReactNode {
-  return (
-    <code className={walkthroughPartValueClassName} data-syntax-fragment={segments.map((segment) => segment.text).join("")}>
-      <ColoredSegments segments={segments} />
-    </code>
-  );
-}
-
-function tokenByText(sections: Section[], text: string): Token {
-  const token = sections.flatMap((section) => section.tokens).find((candidate) => candidate.text === text);
-  if (!token) throw new Error(`Missing generated syntax example: ${text}`);
-  return token;
-}
-
-function SyntaxWalkthrough({ kind, step, title, formula, token, parts }: { kind: string; step: number; title: string; formula: string; token: Token; parts: WalkthroughPart[] }) {
-  return (
-    <section className={walkthroughClassName} data-syntax-anatomy={kind} aria-labelledby={`syntax-walkthrough-${kind}`}>
-      <header className={walkthroughHeaderClassName}>
-        <h5 className={walkthroughTitleClassName} id={`syntax-walkthrough-${kind}`}>
-          {step} · {title}
-        </h5>
-        <code className={walkthroughFormulaClassName}>{formula}</code>
-      </header>
-      <Chip token={token} className={walkthroughTokenClassName} />
-      <div className={walkthroughPartsClassName}>
-        {parts.map((part) => (
-          <div className={walkthroughPartClassName} data-syntax-part={part.label} key={part.label}>
-            <span className={walkthroughPartLabelClassName}>{part.label}</span>
-            {part.value}
-            <p className={walkthroughPartCopyClassName}>{part.copy}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -251,14 +203,10 @@ function SyntaxCatalog({ sections, total }: { sections: Section[]; total: number
 export function SyntaxReference(): ReactNode {
   const sections = data as Section[];
   const total = sections.reduce((n, s) => n + s.tokens.length, 0);
-  const declaration = tokenByText(sections, "bg-color:red-500");
-  const stacked = tokenByText(sections, "bg-color:red-500@hover@md");
-  const group = tokenByText(sections, "{p:4;text-color:red-500}@hover");
 
   return (
     <DemoCanvasWithReference
       title="syntax"
-      inlineExamples
       intro={
         <>
           TeaCSS utilities use a predictable declaration-shaped grammar. The editor tokenizer separates property, value, importance, conditions, selector pieces, and groups using the same color roles shown below. This model is grounded in the{" "}
@@ -270,49 +218,6 @@ export function SyntaxReference(): ReactNode {
       }
       reference={<SyntaxCatalog sections={sections} total={total} />}
       referenceNote={`All ${total} generated syntax examples, organized into declaration forms, condition suffixes, and composition. Colors come from the real language-service tokenizer.`}
-    >
-      <DemoSection label={declaration.text} note="Begin with the declaration body. Its property always comes first, followed by one colon and the value that the rule resolves.">
-        <SyntaxWalkthrough
-          kind="declaration"
-          step={1}
-          title="Form one declaration"
-          formula="property : value"
-          token={declaration}
-          parts={[
-            { label: "property", value: <TokenFragment segments={declaration.segments.slice(0, 1)} />, copy: "Selects the background-color rule." },
-            { label: "separator", value: <TokenFragment segments={declaration.segments.slice(1, 2)} />, copy: "Joins the property to its value." },
-            { label: "value", value: <TokenFragment segments={declaration.segments.slice(2)} />, copy: "Resolves the red-500 theme color." },
-          ]}
-        />
-      </DemoSection>
-      <DemoSection label={stacked.text} note="Append each condition after the complete declaration. The suffixes stay in authored order and combine with AND semantics.">
-        <SyntaxWalkthrough
-          kind="condition-chain"
-          step={2}
-          title="Append ordered conditions"
-          formula="declaration @ condition @ condition"
-          token={stacked}
-          parts={[
-            { label: "declaration", value: <TokenFragment segments={stacked.segments.slice(0, 3)} />, copy: "The rule matcher receives this complete body." },
-            { label: "subject state", value: <TokenFragment segments={stacked.segments.slice(3, 5)} />, copy: "Requires :hover on the classed element." },
-            { label: "environment", value: <TokenFragment segments={stacked.segments.slice(5)} />, copy: "Requires the md viewport query too." },
-          ]}
-        />
-      </DemoSection>
-      <DemoSection label={group.text} note="Use braces only when several declarations share the same suffix chain. Semicolons separate declarations inside the group.">
-        <SyntaxWalkthrough
-          kind="variant-group"
-          step={3}
-          title="Share one condition chain"
-          formula="{ declaration ; declaration } @ condition"
-          token={group}
-          parts={[
-            { label: "first declaration", value: <TokenFragment segments={group.segments.slice(0, 4)} />, copy: "The opening brace starts the shared group." },
-            { label: "second declaration", value: <TokenFragment segments={group.segments.slice(4, 9)} />, copy: "A semicolon separates it; the closing brace ends the group." },
-            { label: "shared condition", value: <TokenFragment segments={group.segments.slice(9)} />, copy: "The suffix applies to every declaration inside." },
-          ]}
-        />
-      </DemoSection>
-    </DemoCanvasWithReference>
+    />
   );
 }

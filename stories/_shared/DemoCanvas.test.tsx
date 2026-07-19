@@ -54,4 +54,12 @@ describe("DemoCanvas", () => {
     expect(forced.includes('data-token="p:4"')).toEqual(true);
     expect(suppressed.includes("data-token-reference")).toEqual(false);
   });
+
+  it("renders a reference without an empty examples region", () => {
+    const html = renderToStaticMarkup(<DemoCanvasWithReference title="syntax" reference={<div>reference</div>} />);
+
+    expect(html.includes("dc-sections")).toEqual(false);
+    expect(html.includes("data-examples-reference")).toEqual(false);
+    expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
+  });
 });

@@ -54,13 +54,13 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
   );
 }
 
-export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; children: ReactNode }) {
+export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; children?: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
   return (
     <section className={canvasClassName}>
       <PropertyIntro title={title} intro={intro} />
-      {inlineExamples ? (
+      {children == null ? null : inlineExamples ? (
         <StandardExamplesContent suppressInlineReferences={Boolean(ruleReferenceContent)}>{children}</StandardExamplesContent>
       ) : (
         <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
@@ -76,7 +76,7 @@ export function RuleReferenceProvider({ reference, referenceNote, children }: { 
   return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote }}>{children}</RuleReferenceContext.Provider>;
 }
 
-export function DemoCanvasWithReference({ title, intro, examplesNote, inlineExamples, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
+export function DemoCanvasWithReference({ title, intro, examplesNote, inlineExamples, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; reference: RuleReferenceContent; referenceNote?: ReactNode; children?: ReactNode }) {
   return (
     <RuleReferenceProvider reference={reference} referenceNote={referenceNote}>
       <DemoCanvas title={title} intro={intro} examplesNote={examplesNote} inlineExamples={inlineExamples}>
