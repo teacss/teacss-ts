@@ -4,12 +4,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ColorsPalette, copyToken } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
-  it("shows its teaching content without Core examples chrome", () => {
+  it("shows the palette matrix by default without example or reference chrome", () => {
     const html = renderToStaticMarkup(createElement(ColorsPalette));
 
     expect(html.includes('data-examples-reference="open"')).toEqual(false);
-    expect((html.match(/data-demo-section-row=""/g) ?? []).length).toEqual(3);
-    expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
+    expect(html.includes("data-demo-section-row")).toEqual(false);
+    expect(html.includes("data-token-reference")).toEqual(false);
+    expect(html.includes('aria-label="palette totals"')).toEqual(false);
+    expect(html.includes('aria-label="palette usage bands"')).toEqual(false);
+    expect(html.includes('aria-label="palette matrix"')).toEqual(true);
+    expect((html.match(/data-token="/g) ?? []).length).toEqual(372);
   });
 });
 

@@ -147,6 +147,20 @@ describe("inspectRenderedCompanionStory", () => {
     ).toEqual([]);
   });
 
+  it("accepts an always-visible reference without collapsible chrome", () => {
+    const visibleHtml = completeHtml.replace('data-examples-reference="open"', 'data-visible-examples=""').replace('data-token-reference="collapsed"', 'data-visible-reference=""');
+
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "palette",
+        html: visibleHtml.replaceAll("display", "palette"),
+        profile: "reference",
+        requiresCoreExamples: false,
+        requiresTokenReference: false,
+      }),
+    ).toEqual([]);
+  });
+
   it("reports missing concept learning structure", () => {
     expect(
       inspectRenderedCompanionStory({
