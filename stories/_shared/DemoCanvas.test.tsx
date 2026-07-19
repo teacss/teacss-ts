@@ -30,6 +30,8 @@ describe("DemoCanvas", () => {
     expect(summaries?.[1]?.includes("<p")).toEqual(false);
     expect(summaries?.[0]?.includes('role="heading" aria-level="3"')).toEqual(true);
     expect(summaries?.[1]?.includes('role="heading" aria-level="3"')).toEqual(true);
+    expect(summaries?.[0]?.includes("content:normal@::marker")).toEqual(true);
+    expect(summaries?.[1]?.includes("content:normal@::marker")).toEqual(true);
     expect(summaries?.[0]?.includes("Compare the core examples.")).toEqual(true);
     expect(summaries?.[1]?.includes("Look up every token.")).toEqual(true);
   });

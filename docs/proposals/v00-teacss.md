@@ -95,6 +95,12 @@ Application configuration comes from CSS. TeaCSS does not use a
 Rules, variants, vocabulary, and default theme behavior belong to presets, not
 app-level JavaScript configuration.
 
+The standard preset emits a low-specificity HTML reset and theme CSS variables
+through its default preflight. Its programmatic `preflight: "on-demand"` mode
+keeps the document reset and filters only the theme variables; setting
+`preflight: false` disables both. This document baseline is separate from the
+element-local `reset:*` utility family, which emits CSS `all`.
+
 ## Boundaries
 
 > **Core owns mechanisms; presets own vocabulary.**

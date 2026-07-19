@@ -19,6 +19,10 @@ afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 const cssFrom = async (out: Awaited<ReturnType<typeof Bun.build>>) => (await Promise.all(out.outputs.filter((o) => o.path.endsWith(".css")).map((o) => o.text()))).join("\n");
 
+function hasBrandColor(css: string, shortHex: "#111" | "#222") {
+  return new RegExp(`--color-brand-500:\\s*${shortHex}(?:${shortHex.slice(1)})?(?:;|})`).test(css);
+}
+
 function pluginHarness(root: string) {
   let start: OnStartCallback | undefined;
   let virtualLoad: OnLoadCallback | undefined;
@@ -134,14 +138,14 @@ describe("@teacss/bun plugin", () => {
 
     try {
       const first = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
-      expect((await cssFrom(first)).includes("#111")).toEqual(true);
+      expect(hasBrandColor(await cssFrom(first), "#111")).toEqual(true);
 
       writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       const second = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
       const css = await cssFrom(second);
 
-      expect(css.includes("#222")).toEqual(true);
-      expect(css.includes("#111")).toEqual(false);
+      expect(hasBrandColor(css, "#222")).toEqual(true);
+      expect(hasBrandColor(css, "#111")).toEqual(false);
     } finally {
       rmSync(configRoot, { recursive: true, force: true });
     }
@@ -165,10 +169,10 @@ describe("@teacss/bun plugin", () => {
       await Promise.all([buildA.start(), buildB.start()]);
       const [cssA, cssB] = await Promise.all([buildA.loadVirtual(), buildB.loadVirtual()]);
 
-      expect(cssA.includes("#111")).toEqual(true);
-      expect(cssA.includes("#222")).toEqual(false);
-      expect(cssB.includes("#222")).toEqual(true);
-      expect(cssB.includes("#111")).toEqual(false);
+      expect(hasBrandColor(cssA, "#111")).toEqual(true);
+      expect(hasBrandColor(cssA, "#222")).toEqual(false);
+      expect(hasBrandColor(cssB, "#222")).toEqual(true);
+      expect(hasBrandColor(cssB, "#111")).toEqual(false);
     } finally {
       rmSync(rootA, { recursive: true, force: true });
       rmSync(rootB, { recursive: true, force: true });
@@ -189,14 +193,14 @@ describe("@teacss/bun plugin", () => {
       await plugin.setup(build.builder);
       await build.start();
       const first = await build.loadVirtual();
-      expect(first.includes("#111")).toEqual(true);
+      expect(hasBrandColor(first, "#111")).toEqual(true);
 
       writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       await build.start();
       const second = await build.loadVirtual();
 
-      expect(second.includes("#222")).toEqual(true);
-      expect(second.includes("#111")).toEqual(false);
+      expect(hasBrandColor(second, "#222")).toEqual(true);
+      expect(hasBrandColor(second, "#111")).toEqual(false);
     } finally {
       rmSync(rebuildRoot, { recursive: true, force: true });
     }

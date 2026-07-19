@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../index";
+import { resetPreflightCSS } from "./reset";
+
+function themePreflightCSS(css: string | undefined): string {
+  return css?.startsWith(resetPreflightCSS) ? css.slice(resetPreflightCSS.length) : (css ?? "");
+}
 
 async function generateOnDemandPreflight(tokens: string, theme?: object): Promise<string> {
   const generator = await createGenerator({
@@ -8,7 +13,7 @@ async function generateOnDemandPreflight(tokens: string, theme?: object): Promis
     ...(theme ? { theme } : {}),
   });
   const result = await generator.generate(tokens, { preflights: true, minify: true });
-  return result.getLayer("preflights") ?? "";
+  return themePreflightCSS(result.getLayer("preflights"));
 }
 
 describe("on-demand theme preflight", () => {
@@ -78,12 +83,12 @@ describe("on-demand theme preflight", () => {
     const empty = await generator.generate("", { preflights: true, minify: true, safelist: false });
     const [parallelA, parallelB] = await Promise.all([generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false }), generator.generate("text-color:$audit-b", { preflights: true, minify: true, safelist: false })]);
 
-    expect(first.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
-    expect(second.getLayer("preflights")).toEqual(":where(:root){--audit-b:blue;}");
-    expect(cached.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
-    expect(empty.getLayer("preflights") ?? "").toEqual("");
-    expect(parallelA.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
-    expect(parallelB.getLayer("preflights")).toEqual(":where(:root){--audit-b:blue;}");
+    expect(themePreflightCSS(first.getLayer("preflights"))).toEqual(":where(:root){--audit-a:red;}");
+    expect(themePreflightCSS(second.getLayer("preflights"))).toEqual(":where(:root){--audit-b:blue;}");
+    expect(themePreflightCSS(cached.getLayer("preflights"))).toEqual(":where(:root){--audit-a:red;}");
+    expect(themePreflightCSS(empty.getLayer("preflights"))).toEqual("");
+    expect(themePreflightCSS(parallelA.getLayer("preflights"))).toEqual(":where(:root){--audit-a:red;}");
+    expect(themePreflightCSS(parallelB.getLayer("preflights"))).toEqual(":where(:root){--audit-b:blue;}");
   });
 
   it("maps the configured output prefix back to canonical theme variables", async () => {
@@ -93,6 +98,6 @@ describe("on-demand theme preflight", () => {
     });
     const result = await generator.generate("text-color:[var(--my-brand)]", { preflights: true, minify: true, safelist: false });
 
-    expect(result.getLayer("preflights")).toEqual(":where(:root){--my-brand:red;}");
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(":where(:root){--my-brand:red;}");
   });
 });

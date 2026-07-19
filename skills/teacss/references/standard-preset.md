@@ -41,6 +41,14 @@ A shadow theme-step opacity modifier such as `shadow:2x/20` keeps the selected
 step's default color and applies TeaCSS's 20% opacity mix to it. The same
 behavior applies to `inset-shadow:` and `text-shadow:` theme steps.
 
+## Preflight Reset
+
+The standard preset emits a low-specificity HTML reset through its default
+preflight. Programmatic `preflight: "on-demand"` keeps that document reset and
+filters only theme variables; `preflight: false` disables both reset and theme
+preflights. This baseline is separate from `reset:*`, which emits CSS `all` for
+one matched element.
+
 The box-shadow-based outline component uses only the explicit
 `shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
 `shadow-outline` and bare `inset-shadow-outline` are not utilities. Colors remain

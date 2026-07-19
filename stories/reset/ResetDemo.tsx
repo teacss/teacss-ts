@@ -133,7 +133,7 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="Resets nearly all CSS properties on the element through the CSS all property. TeaCSS exposes it through the reset: token prefix. Hover tokens for exact CSS."
+      intro="The standard preset applies a low-specificity HTML reset through its preflight. Separately, reset:* maps to the CSS all property for one element. Hover tokens for exact CSS."
       examplesNote="Each example focuses on one reset authoring form: inheritance, initial/unset behavior, cascade rollback, and a variable-driven reset value."
       reference={<ResetTokenReference />}
       referenceNote={resetReferenceNote}

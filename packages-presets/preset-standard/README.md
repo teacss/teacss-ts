@@ -26,6 +26,16 @@ cn("float:left", "reset:unset"); // "float:left reset:unset"
 cn("reset:unset", "float:left"); // "reset:unset float:left"
 ```
 
+## Preflight
+
+The standard preset emits a low-specificity HTML reset and its theme CSS
+variables by default. In the programmatic preset API, `preflight: false`
+disables both. `preflight: "on-demand"` keeps the HTML reset while limiting
+theme variables to keys referenced by generated utilities.
+
+This document-level baseline is separate from the `reset:*` utility family.
+`reset:*` emits the CSS `all` property for one matched element.
+
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value
 can therefore replace an earlier token and then emit no CSS. `reset:*` emits CSS

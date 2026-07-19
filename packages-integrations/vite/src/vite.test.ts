@@ -1237,7 +1237,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
 
   expect(bundle["a.css"].source).toContain("padding");
   expect(bundle["a.css"].source).not.toContain("teacss-placeholder");
-  expect(bundle["a.css"].source.match(/padding/g)?.length).toEqual(2);
+  expect(bundle["a.css"].source.match(/\.p\\:4\{/g)?.length).toEqual(2);
   expect(bundle["b.css"].source).toContain("padding");
   expect(bundle["b.css"].source).not.toContain("teacss-placeholder");
   expect(bundle["image.bin"].source).toEqual(binaryAsset);

@@ -22,6 +22,9 @@ make output easy to infer from the token text.
 - Treat runtime `cn` as shape-driven: unsupported values can replace earlier
   tokens, while `reset:*` emits CSS `all` and conflicts only with another
   `reset:*`.
+- Distinguish the standard preset's document-level reset preflight from
+  element-local `reset:*` utilities. On-demand preflight mode filters theme
+  variables but keeps the document reset.
 - Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ResetDemo } from "./ResetDemo";
 
 describe("ResetDemo", () => {
-  it("documents the reset prefix while explaining that it emits CSS all", () => {
+  it("distinguishes the document preflight from the reset prefix that emits CSS all", () => {
     const html = renderToStaticMarkup(<ResetDemo />);
 
     expect(html.includes(">reset:initial</code>")).toEqual(true);
@@ -12,5 +12,7 @@ describe("ResetDemo", () => {
     expect(html.includes(">all:initial</code>")).toEqual(false);
     expect(html.includes("all:initial;")).toEqual(true);
     expect(html.includes("CSS all property")).toEqual(true);
+    expect(html.includes("HTML reset through its preflight")).toEqual(true);
+    expect(html.includes("for one element")).toEqual(true);
   });
 });
