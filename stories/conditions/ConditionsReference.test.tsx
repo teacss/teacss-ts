@@ -34,6 +34,25 @@ describe("ConditionsReference", () => {
     expect(result.css).toEqual(walkthroughCss);
   });
 
+  it("groups visible examples by CSS condition family instead of generated selector role", () => {
+    const html = renderToStaticMarkup(<ConditionsReference />);
+
+    expect(html.includes('aria-label="Condition families"')).toEqual(true);
+    expect(html.includes('data-condition-family="pseudo-class"')).toEqual(true);
+    expect(html.includes('data-condition-family="pseudo-element"')).toEqual(true);
+    expect(html.includes('data-condition-family="selector"')).toEqual(true);
+    expect(html.includes('data-condition-family="query"')).toEqual(true);
+    expect(/<h5[^>]*>Pseudo-classes/.test(html)).toEqual(true);
+    expect(/<h5[^>]*>Pseudo-elements/.test(html)).toEqual(true);
+    expect(/<h5[^>]*>Selector conditions/.test(html)).toEqual(true);
+    expect(/<h5[^>]*>Query &amp; at-rule conditions/.test(html)).toEqual(true);
+    expect(html.includes("Combining conditions")).toEqual(true);
+    expect(html.includes('aria-label="Condition resolver effects"')).toEqual(false);
+    expect(html.includes(">Subject suffix<")).toEqual(false);
+    expect(html.includes(">Context prefix<")).toEqual(false);
+    expect(html.includes(">Parent wrapper<")).toEqual(false);
+  });
+
   it("distinguishes target state from subject state and documents composition boundaries", () => {
     const html = renderToStaticMarkup(<ConditionsReference />);
 
@@ -60,7 +79,7 @@ describe("ConditionsReference", () => {
     expect(html.includes("text-color:white@group-data-active")).toEqual(false);
   });
 
-  it("labels each reference row by resolver effect with semantic token-output pairs", () => {
+  it("groups the reference by condition family and labels each compiled output", () => {
     const html = renderToStaticMarkup(
       <DemoAuditModeProvider mode="force-token-reference">
         <ConditionsReference />
@@ -68,6 +87,10 @@ describe("ConditionsReference", () => {
     );
 
     expect(html.includes('data-condition-reference=""')).toEqual(true);
+    expect(html.includes('data-condition-reference-family="pseudo-class"')).toEqual(true);
+    expect(html.includes('data-condition-reference-family="pseudo-element"')).toEqual(true);
+    expect(html.includes('data-condition-reference-family="selector"')).toEqual(true);
+    expect(html.includes('data-condition-reference-family="query"')).toEqual(true);
     expect(html.includes("<dl")).toEqual(true);
     expect(html.includes("<dt")).toEqual(true);
     expect(html.includes("<dd")).toEqual(true);

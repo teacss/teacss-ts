@@ -51,11 +51,12 @@ const resolutionCodeClassName = "font-family:mono font-size:[11.5px] overflow-wr
 const normalizedSelectorClassName = "m:0 min-w:0 p-y:[9px] p-x:3x border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
 const generatedCssClassName =
   "m:0 max-w:full overflow-x:auto p:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[#2d2a2e] text-color:[#e7e4e8] font-family:mono font-size:[11.5px] line-height:[1.6] white-space:pre text-color:[#A1A1AA]@_.syntax-comment text-color:[#D2A3FF]@_.syntax-string text-color:[#67C7C9]@_.syntax-at-rule text-color:[#C5BDF0]@_.syntax-variable text-color:[#BFA3E6]@_.syntax-selector text-color:[#AFCEF6]@_.syntax-property text-color:[#DFAE5E]@_.syntax-number text-color:[#67C7C9]@_.syntax-function text-color:[#BDBDC2]@_.syntax-punctuation";
-const effectGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:2x";
-const effectCardClassName = "min-w:0 d:grid align-content:start gap:[4px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const effectCardTitleClassName = "m:0 font-size:[11px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
-const effectCardCodeClassName = "font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
-const effectCardCopyClassName = "m:0 font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const familyGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
+const familyCardClassName = "min-w:0 d:grid align-content:start gap:[4px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const familyCardTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
+const familyCardCodeClassName = "font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
+const familyCardCopyClassName = "m:0 font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const familyExamplesClassName = "d:grid gap:3x min-w:0";
 const targetCompareClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
 const targetCompareCardClassName = "min-w:0 d:grid gap:[6px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const guardrailListClassName = "m:0 p-l:[18px] d:grid gap:[4px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -69,7 +70,10 @@ const relationResultTitleClassName = "m:0 font-size:[13px] font-weight:7x";
 const relationResultCopyClassName = "m:0 font-family:mono font-size:[11.5px] overflow-wrap:anywhere word-break:break-word";
 
 type ConditionEffect = "parent" | "prefix" | "pseudo-element" | "suffix" | "target";
+type ConditionFamilyId = "pseudo-class" | "pseudo-element" | "query" | "selector";
 type Row = { token: string; out: string; effect: ConditionEffect; note?: string };
+type ReferenceSection = { title: string; intro: string; rows: Row[] };
+type ReferenceFamily = { id: ConditionFamilyId; title: string; intro: string; sections: ReferenceSection[] };
 
 const effectLabels: Record<ConditionEffect, string> = {
   parent: "at-rule wrapper",
@@ -106,16 +110,16 @@ const directionRows = entriesToRows(
   (v) => `${v.trim()} &`,
   "prefix",
 );
-const mediaRows: Row[] = [
+const modeRows: Row[] = [
   { token: "@dark", out: ".dark &", effect: "prefix", note: "class-triggered; OS preference via @os-dark" },
   { token: "@light", out: ".light &", effect: "prefix" },
-  ...entriesToRows(
-    MEDIA_FEATURES,
-    (k) => `@${k}`,
-    (v) => v,
-    "parent",
-  ),
 ];
+const mediaRows = entriesToRows(
+  MEDIA_FEATURES,
+  (k) => `@${k}`,
+  (v) => v,
+  "parent",
+);
 const breakpointRows: Row[] = [
   ...Object.entries(DEFAULT_BREAKPOINTS).map(([k, v]) => ({ token: `@${k}`, out: `@media (min-width: ${v})`, effect: "parent" as const })),
   ...Object.entries(DEFAULT_BREAKPOINTS).map(([k, v]) => ({ token: `@max-${k}`, out: `@media (max-width: ${v})`, effect: "parent" as const })),
@@ -152,38 +156,81 @@ const negationRows: Row[] = [
   { token: "@!forced-colors", out: "@media not (forced-colors: active)", effect: "parent", note: "negate a query wrapper" },
   { token: "@!supports(display:grid)", out: "@supports not (display:grid)", effect: "parent" },
 ];
-const selectorRows: Row[] = [
+const pseudoElementRows: Row[] = [
+  { token: "@::before", out: "&::before", effect: "pseudo-element", note: "one pseudo-element may appear on a token" },
+  { token: "@::after", out: "&::after", effect: "pseudo-element" },
+  { token: "@::marker", out: "&::marker", effect: "pseudo-element" },
+  { token: "@::placeholder", out: "&::placeholder", effect: "pseudo-element" },
+  { token: "@::selection", out: "&::selection", effect: "pseudo-element" },
+  { token: "@::backdrop", out: "&::backdrop", effect: "pseudo-element" },
+];
+const selfSelectorRows: Row[] = [
   { token: "@.is-active", out: "&.is-active", effect: "suffix", note: "own class / id" },
   { token: "@#main", out: "&#main", effect: "suffix" },
-  { token: "@::before", out: "&::before", effect: "pseudo-element", note: "one pseudo-element may appear on a token" },
+];
+const targetSelectorRows: Row[] = [
   { token: "@>li", out: "& > li", effect: "target", note: "child target (the target receives the declaration)" },
   { token: "@_p", out: "& p", effect: "target", note: "descendant" },
   { token: "@+span", out: "& + span", effect: "target", note: "next sibling" },
   { token: "@~span", out: "& ~ span", effect: "target", note: "subsequent sibling" },
   { token: "@>*", out: "& > *", effect: "target", note: "all direct children" },
   { token: "@_*", out: "& *", effect: "target", note: "all descendants" },
-  { token: "@[.parent_&]", out: ".parent &", effect: "prefix", note: "explicit & places the classed subject; content before it contributes a prefix; content after it contributes a suffix" },
 ];
+const arbitrarySelectorRows: Row[] = [{ token: "@[.parent_&]", out: ".parent &", effect: "prefix", note: "explicit & places the classed subject; content before it contributes a prefix; content after it contributes a suffix" }];
 const atRuleRows: Row[] = [
   { token: "@media(min-width:600px)", out: "@media (min-width:600px)", effect: "parent", note: "query passed through verbatim" },
   { token: "@supports(display:grid)", out: "@supports (display:grid)", effect: "parent" },
   { token: "@container(min-width:30rem)", out: "@container (min-width:30rem)", effect: "parent" },
 ];
 
-const SECTIONS: { title: string; intro: string; rows: Row[] }[] = [
-  { title: "Pseudo-classes", intro: "Interaction / form / structural state on the element itself.", rows: pseudoRows },
-  { title: "Pseudo-class functions", intro: "Take an arg in [ ] — e.g. @nth-[2n+1].", rows: pseudoFnRows },
-  { title: "Element state", intro: "Attribute-presence states.", rows: stateRows },
-  { title: "Relations (group / peer / in)", intro: "An ancestor or sibling contributes a context prefix before the classed subject.", rows: relationRows },
-  { title: "Attributes (aria / data)", intro: "Attribute selectors on the subject.", rows: attributeRows },
-  { title: "Direction", intro: "Ancestor [dir].", rows: directionRows },
-  { title: "Media features", intro: "Mode classes add a context prefix; environment features add an @media or @starting-style wrapper.", rows: mediaRows },
-  { title: "Responsive breakpoints", intro: "Viewport min/max-width. Bare = viewport (container uses @container-*).", rows: breakpointRows },
-  { title: "Container queries", intro: "Size relative to the nearest query container.", rows: containerRows },
-  { title: "At-rules", intro: "Functional media, supports, and container queries pass through as parent wrappers.", rows: atRuleRows },
-  { title: "Negation (@!)", intro: "Supported subject suffixes become :not(); query wrappers receive not. Prefixes and targets are not inverted.", rows: negationRows },
-  { title: "Selector pieces", intro: "Own class/id, pseudo-elements, target combinators, arbitrary selectors.", rows: selectorRows },
+const REFERENCE_FAMILIES: ReferenceFamily[] = [
+  {
+    id: "pseudo-class",
+    title: "Pseudo-classes",
+    intro: "CSS pseudo-class states on the classed subject, including functional structural forms.",
+    sections: [
+      { title: "Named pseudo-classes", intro: "Interaction, form, and structural state.", rows: pseudoRows },
+      { title: "Functional pseudo-classes", intro: "Take an argument in [ ] — for example @nth-[2n+1].", rows: pseudoFnRows },
+    ],
+  },
+  {
+    id: "pseudo-element",
+    title: "Pseudo-elements",
+    intro: "A ::pseudo-element on the final styled element. These entries are representative patterns.",
+    sections: [{ title: "Pseudo-elements", intro: "At most one may appear on a complete utility token.", rows: pseudoElementRows }],
+  },
+  {
+    id: "selector",
+    title: "Selector conditions",
+    intro: "Subject selectors, relationships, modes, directions, targets, and arbitrary selector fragments.",
+    sections: [
+      { title: "Element state", intro: "Attribute-presence aliases on the subject.", rows: stateRows },
+      { title: "Attributes (aria / data)", intro: "Attribute selectors on the subject.", rows: attributeRows },
+      { title: "Subject class / id", intro: "A class or id added to the classed subject.", rows: selfSelectorRows },
+      { title: "Relations (group / peer / in)", intro: "Ancestor or sibling context before the classed subject.", rows: relationRows },
+      { title: "Mode and direction", intro: "Class or [dir] context on an ancestor; these are selectors, not media queries.", rows: [...modeRows, ...directionRows] },
+      { title: "Target selectors", intro: "A combinator moves the declaration to a related target.", rows: targetSelectorRows },
+      { title: "Arbitrary selectors", intro: "Place the classed subject explicitly with & when it does not belong at the front.", rows: arbitrarySelectorRows },
+    ],
+  },
+  {
+    id: "query",
+    title: "Query & at-rule conditions",
+    intro: "Media, viewport, and container queries plus explicit at-rule wrappers around the generated rule.",
+    sections: [
+      { title: "Environment and starting styles", intro: "Media queries for the environment, plus the @starting-style wrapper.", rows: mediaRows },
+      { title: "Responsive breakpoints", intro: "Viewport min/max-width. Bare = viewport; containers use @container-*.", rows: breakpointRows },
+      { title: "Container queries", intro: "Size relative to the nearest query container.", rows: containerRows },
+      { title: "Explicit at-rules", intro: "Functional media, supports, and container queries pass through as wrappers.", rows: atRuleRows },
+    ],
+  },
 ];
+
+const COMBINING_REFERENCE: ReferenceSection = {
+  title: "Negation modifier (@!)",
+  intro: "Negation modifies a supported selector or query condition; it is not a separate condition family.",
+  rows: negationRows,
+};
 
 const WALKTHROUGH_TOKEN = "bg-color:red-500@group-hover@hover@md";
 const WALKTHROUGH_CSS = "@media (min-width: 1024px){.group:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
@@ -191,17 +238,16 @@ const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  .group:hover
 
 const anatomyLegend = [
   { label: "declaration", value: "bg-color:red-500", copy: "The rule matcher receives this body." },
-  { label: "context", value: "@group-hover", copy: "Adds an ancestor prefix before the subject." },
-  { label: "subject state", value: "@hover", copy: "Adds :hover directly to the subject." },
-  { label: "environment", value: "@md", copy: "Wraps the finished rule in a media query." },
+  { label: "selector condition", value: "@group-hover", copy: "A relation to an ancestor .group." },
+  { label: "pseudo-class", value: "@hover", copy: "The :hover state on the subject." },
+  { label: "query condition", value: "@md", copy: "A viewport query around the rule." },
 ] as const;
 
-const resolutionEffects = [
-  { title: "Subject suffix", token: "@hover", output: "&:hover", copy: "State on the element carrying the class." },
-  { title: "Context prefix", token: "@group-hover", output: ".group:hover &", copy: "Ancestor or sibling context before the subject." },
-  { title: "Target", token: "@>li", output: "& > li", copy: "Moves the declaration to a related element." },
-  { title: "Pseudo-element", token: "@::before", output: "&::before", copy: "Places one pseudo-element at the right edge." },
-  { title: "Parent wrapper", token: "@md", output: "@media (…) { & }", copy: "Wraps the complete selector in an at-rule." },
+const conditionFamilies = [
+  { id: "pseudo-class", title: "Pseudo-classes", token: "@hover", output: "&:hover", copy: "Named and functional states on the classed subject, such as @disabled and @nth-[2n+1]." },
+  { id: "pseudo-element", title: "Pseudo-elements", token: "@::before", output: "&::before", copy: "A ::pseudo-element on the final styled element. A token may contain at most one." },
+  { id: "selector", title: "Selector conditions", token: "@group-hover", output: ".group:hover &", copy: "Subject attributes, relations, modes, directions, targets, and arbitrary selectors." },
+  { id: "query", title: "Query & at-rule conditions", token: "@md", output: "@media (…) { & }", copy: "Media, viewport, and container queries plus explicit at-rule wrappers around the rule." },
 ] as const;
 
 function ConditionAnatomy() {
@@ -262,7 +308,7 @@ function ConditionAnatomy() {
 function ConditionResolution() {
   return (
     <div className={teachingPanelClassName}>
-      <p className={teachingEyebrowClassName}>2 · resolve into canonical slots</p>
+      <p className={teachingEyebrowClassName}>2 · assemble generated CSS roles</p>
       <div className={resolutionGridClassName}>
         <div className={resolutionCardClassName} data-condition-resolution-role="parent">
           <span className={resolutionLabelClassName}>parent</span>
@@ -277,7 +323,9 @@ function ConditionResolution() {
           <code className={resolutionCodeClassName}>:hover</code>
         </div>
       </div>
-      <p className={teachingCopyClassName}>The escaped full token remains the classed subject. Cross-role pieces assemble as context prefix → subject → subject suffix → target → pseudo-element, then parent at-rules wrap the result.</p>
+      <p className={teachingCopyClassName}>
+        The escaped full token remains the classed subject. Prefix, suffix, target, pseudo-element, and parent are generated CSS roles—not condition categories. They assemble as context prefix → subject → subject suffix → target → pseudo-element, then parent at-rules wrap the result.
+      </p>
       <p className={normalizedSelectorClassName} data-condition-normalized-selector=".group:hover &:hover">
         normalized selector · <code>.group:hover &amp;:hover</code>
       </p>
@@ -290,15 +338,15 @@ function ConditionResolution() {
   );
 }
 
-function ConditionEffectOverview() {
+function ConditionFamilyOverview() {
   return (
-    <section className={effectGridClassName} aria-label="Condition resolver effects">
-      {resolutionEffects.map((effect) => (
-        <div key={effect.title} className={effectCardClassName} data-condition-overview-effect={effect.title}>
-          <p className={effectCardTitleClassName}>{effect.title}</p>
-          <code className={effectCardCodeClassName}>{effect.token}</code>
-          <code className={effectCardCodeClassName}>→ {effect.output}</code>
-          <p className={effectCardCopyClassName}>{effect.copy}</p>
+    <section className={familyGridClassName} aria-label="Condition families">
+      {conditionFamilies.map((family) => (
+        <div key={family.id} className={familyCardClassName} data-condition-family={family.id}>
+          <h5 className={familyCardTitleClassName}>{family.title}</h5>
+          <code className={familyCardCodeClassName}>{family.token}</code>
+          <code className={familyCardCodeClassName}>→ {family.output}</code>
+          <p className={familyCardCopyClassName}>{family.copy}</p>
         </div>
       ))}
     </section>
@@ -311,16 +359,24 @@ function TargetConditionComparison() {
       <p className={teachingEyebrowClassName}>target state stays inside the target segment</p>
       <div className={targetCompareClassName}>
         <div className={targetCompareCardClassName}>
-          <code className={effectCardCodeClassName}>text-color:red-500@&gt;li:hover</code>
-          <code className={effectCardCodeClassName}>&amp; &gt; li:hover</code>
-          <p className={effectCardCopyClassName}>The child li owns :hover.</p>
+          <code className={familyCardCodeClassName}>text-color:red-500@&gt;li:hover</code>
+          <code className={familyCardCodeClassName}>&amp; &gt; li:hover</code>
+          <p className={familyCardCopyClassName}>The child li owns :hover.</p>
         </div>
         <div className={targetCompareCardClassName}>
-          <code className={effectCardCodeClassName}>text-color:red-500@&gt;li@hover</code>
-          <code className={effectCardCodeClassName}>&amp;:hover &gt; li</code>
-          <p className={effectCardCopyClassName}>The classed subject owns :hover; li is only the target.</p>
+          <code className={familyCardCodeClassName}>text-color:red-500@&gt;li@hover</code>
+          <code className={familyCardCodeClassName}>&amp;:hover &gt; li</code>
+          <p className={familyCardCopyClassName}>The classed subject owns :hover; li is only the target.</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ConditionGuardrails() {
+  return (
+    <div className={teachingPanelClassName}>
+      <p className={teachingEyebrowClassName}>3 · composition rules</p>
       <ul className={guardrailListClassName}>
         <li>Every condition must match; a chain has AND semantics, not OR.</li>
         <li>Cross-role pieces normalize by slot; conditions in the same slot and nested wrappers keep authored order.</li>
@@ -355,13 +411,13 @@ function RelationConditionDemo() {
   );
 }
 
-function Section({ title, intro, rows }: { title: string; intro: string; rows: Row[] }) {
+function Section({ title, intro, rows }: ReferenceSection) {
   return (
     <section className={sectionClassName}>
       <div className={sectionHeaderClassName}>
-        <h4 className={sectionTitleClassName}>
+        <h5 className={sectionTitleClassName}>
           {title} <span className={sectionCountClassName}>· {rows.length}</span>
-        </h4>
+        </h5>
         <p className={sectionIntroClassName}>{intro}</p>
       </div>
       <dl className={rowsClassName}>
@@ -386,13 +442,34 @@ function Section({ title, intro, rows }: { title: string; intro: string; rows: R
   );
 }
 
+function ReferenceGroup({ title, intro, sections, family, syntax }: { title: string; intro: string; sections: ReferenceSection[]; family?: ConditionFamilyId; syntax?: "combining" }) {
+  const total = sections.reduce((count, section) => count + section.rows.length, 0);
+
+  return (
+    <section className={sectionClassName} data-condition-reference-family={family} data-condition-reference-syntax={syntax}>
+      <div className={sectionHeaderClassName}>
+        <h4 className={sectionTitleClassName}>
+          {title} <span className={sectionCountClassName}>· {total}</span>
+        </h4>
+        <p className={sectionIntroClassName}>{intro}</p>
+      </div>
+      <div className={familyExamplesClassName}>
+        {sections.map((section) => (
+          <Section key={section.title} {...section} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ConditionsReference(): ReactNode {
-  const total = SECTIONS.reduce((n, s) => n + s.rows.length, 0);
+  const total = REFERENCE_FAMILIES.reduce((familyCount, family) => familyCount + family.sections.reduce((sectionCount, section) => sectionCount + section.rows.length, 0), negationRows.length);
   const reference = (
     <section className={referenceClassName} data-condition-reference="">
-      {SECTIONS.map((s) => (
-        <Section key={s.title} {...s} />
+      {REFERENCE_FAMILIES.map((family) => (
+        <ReferenceGroup key={family.id} family={family.id} title={family.title} intro={family.intro} sections={family.sections} />
       ))}
+      <ReferenceGroup syntax="combining" title="Combining conditions" intro="Cross-family syntax that controls how conditions compose; this is not another condition family." sections={[COMBINING_REFERENCE]} />
     </section>
   );
 
@@ -401,8 +478,8 @@ export function ConditionsReference(): ReactNode {
       title="condition"
       intro={
         <>
-          Conditions are suffixes on a complete utility. Each depth-0 <code className={introCodeClassName}>@</code> starts one ordered AND condition, contributing to one or more of five roles: subject suffix, context prefix, target, pseudo-element, and at-rule wrapper. <code className={introCodeClassName}>&</code>{" "}
-          names the classed subject; target conditions can move the declaration to a related element. Selector conditions follow the matching model in{" "}
+          Conditions follow a complete utility and belong to four user-facing families: pseudo-classes, pseudo-elements, selector conditions, and query / at-rule conditions. Each depth-0 <code className={introCodeClassName}>@</code> adds one ordered AND condition. <code className={introCodeClassName}>&</code> names the
+          classed subject; selector conditions can move the declaration to a related element. They follow the matching model in{" "}
           <a href="https://www.w3.org/TR/selectors-4/" target="_blank" rel="noreferrer" className={introLinkClassName}>
             W3C Selectors Level 4
           </a>
@@ -410,22 +487,25 @@ export function ConditionsReference(): ReactNode {
         </>
       }
       reference={reference}
-      referenceNote={`All named standard conditions plus representative parameterized patterns · ${total} rows across ${SECTIONS.length} groups. Open this index after the parsing walkthrough.`}
-      examplesNote="Read one complete utility in four passes: split its condition suffixes, resolve their output slots, compare subject and target state, then try a deterministic relation."
+      referenceNote={`All named standard conditions plus representative parameterized patterns · ${total} rows across four condition families, plus combining syntax.`}
+      examplesNote="Start with the four CSS-facing condition families. Then inspect selector behavior and see how different families combine into one generated rule."
     >
-      <DemoSection label={WALKTHROUGH_TOKEN} note="Start with the complete utility. The first depth-0 @ ends the declaration; every later @ adds another condition to the same AND chain.">
+      <DemoSection label="Condition families" note="Classify a condition by what it means in CSS. Resolver roles such as prefix and suffix only explain how the final selector is assembled.">
         <span hidden data-source={conditionsReferenceSourceHint} />
-        <ConditionAnatomy />
-        <ConditionResolution />
+        <ConditionFamilyOverview />
       </DemoSection>
-      <DemoSection label="text-color:teal-700@hover" note="A resolved condition contributes to one or more of five slots. This is the stable mental model behind pseudo states, relations, selector targets, and environment queries.">
-        <ConditionEffectOverview />
+      <DemoSection label="Selector conditions" note="Relations and target selectors describe where a rule applies. Keep target-local state inside the target segment; a later @ condition returns to the classed subject.">
+        <div className={familyExamplesClassName}>
+          <TargetConditionComparison />
+          <RelationConditionDemo />
+        </div>
       </DemoSection>
-      <DemoSection label="text-color:red-500@>li:hover" note="A target condition changes which element receives the declaration. Keep target-local state inside the same @ segment.">
-        <TargetConditionComparison />
-      </DemoSection>
-      <DemoSection label="bg-color:$color-foreground@group-data-active" note="Toggle a real data attribute on the .group ancestor. The child styles resolve from a context prefix, so the state is deterministic on keyboard, touch, and narrow screens.">
-        <RelationConditionDemo />
+      <DemoSection label="Combining conditions" note={`Read ${WALKTHROUGH_TOKEN} after the families are clear: relation + pseudo-class + viewport query, all joined with AND semantics.`}>
+        <div className={familyExamplesClassName}>
+          <ConditionAnatomy />
+          <ConditionResolution />
+          <ConditionGuardrails />
+        </div>
       </DemoSection>
     </DemoCanvasWithReference>
   );

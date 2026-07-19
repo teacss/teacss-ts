@@ -20,7 +20,7 @@ const companionStories = [
     exportName: "Condition",
     displayName: "condition",
     profile: "reference",
-    requiredText: ["Pseudo-classes", "Relations (group / peer / in)", "Responsive breakpoints", "Container queries", "Negation (@!)", "Selector pieces"],
+    requiredText: ["Pseudo-classes", "Pseudo-elements", "Selector conditions", "at-rule conditions", "Combining conditions"],
   },
   {
     storyPath: "stories/bases/bases.stories.tsx",
