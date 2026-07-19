@@ -22,7 +22,7 @@ const ASSERTION = /\bexpect\(|\bassert[A-Z]\w*\(/;
 // because a `.` sits between the name and the paren), or an assert helper call.
 const LIVE_TEST = /\b(?:it|test)\(|\bassert[A-Z]\w*\(/g;
 const SKIPPED = /\b(?:it|test|describe)\.(?:skip|todo)\(|\bxit\(|\bxdescribe\(/g;
-const ONLY = /\b(?:it|test|describe)\.only\(/g;
+const ONLY = /\b(?:it|test|describe)\.only(?:\.each)?\(/g;
 
 function testFiles(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
