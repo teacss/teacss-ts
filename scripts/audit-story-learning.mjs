@@ -44,6 +44,7 @@ const companionStories = [
     displayName: "syntax",
     profile: "reference",
     requiresCoreExamples: false,
+    requiresTokenReference: false,
     minimumMarkers: [
       { marker: 'data-syntax-section=""', count: 19 },
       { marker: 'data-syntax-description=""', count: 19 },

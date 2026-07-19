@@ -62,4 +62,12 @@ describe("DemoCanvas", () => {
     expect(html.includes("data-examples-reference")).toEqual(false);
     expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
   });
+
+  it("renders an inline reference without collapsible chrome", () => {
+    const html = renderToStaticMarkup(<DemoCanvasWithReference title="syntax" reference={<div data-inline-reference="">reference</div>} inlineReference />);
+
+    expect(html.includes('data-inline-reference=""')).toEqual(true);
+    expect(html.includes("data-token-reference")).toEqual(false);
+    expect(html.includes("dc-sections")).toEqual(false);
+  });
 });

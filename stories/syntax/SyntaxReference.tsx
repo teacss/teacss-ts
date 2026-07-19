@@ -207,6 +207,7 @@ export function SyntaxReference(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="syntax"
+      inlineReference
       intro={
         <>
           TeaCSS utilities use a predictable declaration-shaped grammar. The editor tokenizer separates property, value, importance, conditions, selector pieces, and groups using the same color roles shown below. This model is grounded in the{" "}
@@ -217,7 +218,6 @@ export function SyntaxReference(): ReactNode {
         </>
       }
       reference={<SyntaxCatalog sections={sections} total={total} />}
-      referenceNote={`All ${total} generated syntax examples, organized into declaration forms, condition suffixes, and composition. Colors come from the real language-service tokenizer.`}
     />
   );
 }

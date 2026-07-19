@@ -6,7 +6,7 @@ import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 type RuleReferenceContent = ReactNode | (() => ReactNode);
 
-const RuleReferenceContext = createContext<{ content: RuleReferenceContent; note?: ReactNode } | null>(null);
+const RuleReferenceContext = createContext<{ content: RuleReferenceContent; note?: ReactNode; inlineReference: boolean } | null>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 export type DemoAuditMode = "default" | "force-token-reference" | "suppress-token-reference";
 const DemoAuditModeContext = createContext<DemoAuditMode>("default");
@@ -57,6 +57,12 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
 export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; children?: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
+  let renderedRuleReference: ReactNode = null;
+  if (ruleReference && ruleReferenceContent) {
+    if (ruleReference.inlineReference) renderedRuleReference = typeof ruleReferenceContent === "function" ? ruleReferenceContent() : ruleReferenceContent;
+    else renderedRuleReference = <TokenReferenceSection note={ruleReference.note}>{ruleReferenceContent}</TokenReferenceSection>;
+  }
+
   return (
     <section className={canvasClassName}>
       <PropertyIntro title={title} intro={intro} />
@@ -67,18 +73,36 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
           {children}
         </CoreExamplesSection>
       )}
-      {ruleReferenceContent ? <TokenReferenceSection note={ruleReference.note}>{ruleReferenceContent}</TokenReferenceSection> : null}
+      {renderedRuleReference}
     </section>
   );
 }
 
-export function RuleReferenceProvider({ reference, referenceNote, children }: { reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
-  return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote }}>{children}</RuleReferenceContext.Provider>;
+export function RuleReferenceProvider({ reference, referenceNote, inlineReference = false, children }: { reference: RuleReferenceContent; referenceNote?: ReactNode; inlineReference?: boolean; children: ReactNode }) {
+  return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote, inlineReference }}>{children}</RuleReferenceContext.Provider>;
 }
 
-export function DemoCanvasWithReference({ title, intro, examplesNote, inlineExamples, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; reference: RuleReferenceContent; referenceNote?: ReactNode; children?: ReactNode }) {
+export function DemoCanvasWithReference({
+  title,
+  intro,
+  examplesNote,
+  inlineExamples,
+  reference,
+  referenceNote,
+  inlineReference,
+  children,
+}: {
+  title: ReactNode;
+  intro?: ReactNode;
+  examplesNote?: ReactNode;
+  inlineExamples?: boolean;
+  reference: RuleReferenceContent;
+  referenceNote?: ReactNode;
+  inlineReference?: boolean;
+  children?: ReactNode;
+}) {
   return (
-    <RuleReferenceProvider reference={reference} referenceNote={referenceNote}>
+    <RuleReferenceProvider reference={reference} referenceNote={referenceNote} inlineReference={inlineReference}>
       <DemoCanvas title={title} intro={intro} examplesNote={examplesNote} inlineExamples={inlineExamples}>
         {children}
       </DemoCanvas>
