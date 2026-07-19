@@ -26,42 +26,34 @@ const LEGEND: { role: Role; label: string; example: string }[] = [
   { role: "group", label: "variant group", example: "{  ;  }" },
 ];
 
-const rootClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:5x min-w:0 max-w:[980px] font-family:sans text-color:$color-foreground`;
-const catalogHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:end gap:3x min-w:0";
-const catalogIntroClassName = "m:0 max-w:[66ch] font-size:[12.5px] line-height:[1.55] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const catalogStatsClassName = "d:flex flex:none gap:2x m:0";
-const catalogStatClassName = "d:grid gap:[1px] min-w:[88px] m:0 p-y:2x p-x:3x border-width:1 border-style:solid border-color:$syntax-panel-border radius:1x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const catalogStatLabelClassName = "font-size:[10px] font-weight:7x letter-spacing:[0.04em] text-transform:uppercase text-color:$syntax-count-color";
-const catalogStatValueClassName = "m:0 font-family:mono font-size:[15px] font-weight:7x text-color:$color-foreground";
-const legendWrapClassName = "d:grid gap:2x min-w:0";
-const legendTitleClassName = "m:0 font-size:[11px] font-weight:7x letter-spacing:[0.04em] text-transform:uppercase text-color:$syntax-label-color";
-const legendClassName = "d:grid grid-columns:[repeat(5,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[700px] grid-columns:[minmax(0,1fr)]@max-[360px] gap:2x min-w:0";
-const legendKeyClassName = "d:grid grid-columns:[10px_minmax(0,1fr)] align-items:center gap:2x min-w:0 p:2x border-width:1 border-style:solid border-color:$syntax-section-border radius:1x bg-color:[color-mix(in_oklab,currentColor_2%,transparent)]";
-const legendSwatchClassName = "w:[10px] h:[10px] radius:full";
-const legendTextClassName = "d:grid gap:[1px] min-w:0";
+const rootClassName = `${SYNTAX_THEME_CLASS_NAME} min-w:0 max-w:[920px] font-family:sans text-color:$color-foreground`;
+const catalogIntroClassName = "m-t:0 m-x:0 m-b:3x font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const legendClassName = "d:flex flex-wrap:wrap gap:[8px_16px] m-t:0 m-x:0 m-b:3x min-w:0";
+const legendKeyClassName = "d:inline-flex align-items:baseline gap:[6px] min-w:0 text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
+const legendSwatchClassName = "w:[10px] h:[10px] flex:none";
 const legendLabelClassName = "font-size:[10.5px] font-weight:7x text-color:$syntax-label-color";
 const legendExampleClassName = "max-w:full overflow-x:auto font-family:mono font-size:[11px] white-space:pre";
-const panelClassName = "d:grid gap:6x min-w:0 max-w:full";
-const catalogGroupClassName = "d:grid gap:3x min-w:0";
-const catalogGroupHeaderClassName = "d:grid gap:[3px] min-w:0 p-b:2x border-b-width:1 border-b-style:solid border-b-color:$syntax-panel-border";
+const panelClassName = "box-sizing:border-box d:grid min-w:0 max-w:full p-t:[2px] p-x:[18px] p-b:[14px] border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background";
+const catalogGroupClassName = "d:grid min-w:0";
+const catalogGroupHeaderClassName = "d:grid gap:[3px] min-w:0 p-y:[13px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
+const firstCatalogGroupHeaderClassName = "d:grid gap:[3px] min-w:0 p-y:[13px] border-t-width:0";
 const catalogGroupEyebrowClassName = "m:0 font-family:mono font-size:[10px] font-weight:7x letter-spacing:[0.04em] text-transform:uppercase text-color:$teacss-accent";
 const catalogGroupTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:$color-foreground";
 const catalogGroupDescriptionClassName = "m:0 max-w:[70ch] font-size:[12px] line-height:[1.5] text-color:$syntax-count-color";
-const catalogGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[640px] gap:2x min-w:0";
-const sectionClassName = "box-sizing:border-box d:grid align-content:start gap:2x min-w:0 p:3x border-width:1 border-style:solid border-color:$syntax-section-border radius:2x bg-color:$syntax-panel-background";
+const catalogGridClassName = "d:grid min-w:0";
+const sectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
 const sectionLabelClassName = "m:0 font-family:sans font-size:[12px] font-weight:7x text-color:$syntax-label-color";
 const sectionDescriptionClassName = "m:0 font-family:sans font-size:[11.5px] line-height:[1.45] text-color:$syntax-count-color";
 const sectionCountClassName = "text-color:$syntax-count-color";
-const tokenRowClassName = "d:flex flex-wrap:wrap align-items:start gap:[7px] min-w:0 max-w:full";
-const tokenClassName = "box-sizing:border-box d:inline-block max-w:full overflow-x:auto p-y:[3px] p-x:[7px] radius:1x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-family:mono font-size:[11.5px] line-height:[1.5] white-space:nowrap";
-const walkthroughClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:full p:4x border-width:1 border-style:solid border-color:$syntax-panel-border radius:2x bg-color:$syntax-panel-background`;
-const walkthroughHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_12px] min-w:0";
+const tokenRowClassName = "d:flex flex-wrap:wrap gap:[6px_18px] min-w:0 max-w:full overflow-x:auto";
+const tokenClassName = "d:inline-block max-w:full overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.5] white-space:nowrap";
+const walkthroughClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid min-w:0 max-w:full border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
+const walkthroughHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_12px] min-w:0 p-y:[9px] p-x:[14px] border-b-width:1 border-b-style:solid border-b-color:$syntax-section-border";
 const walkthroughTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$syntax-label-color";
 const walkthroughFormulaClassName = "font-family:mono font-size:[10.5px] text-color:$syntax-count-color";
-const walkthroughTokenClassName =
-  "box-sizing:border-box d:block max-w:full overflow-x:auto p-y:[11px] p-x:3x border-width:1 border-style:solid border-color:$syntax-section-border radius:1x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[15px] line-height:[1.65] white-space:nowrap";
-const walkthroughPartsClassName = "d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:2x min-w:0";
-const walkthroughPartClassName = "d:grid align-content:start gap:[3px] min-w:0 p-t:2x border-t-width:2 border-t-style:solid border-t-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_46%,transparent)]";
+const walkthroughTokenClassName = "box-sizing:border-box d:block max-w:full overflow-x:auto p:[14px] font-family:mono font-size:[15px] line-height:[1.65] white-space:nowrap";
+const walkthroughPartsClassName = "d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:3x min-w:0 p-y:[11px] p-x:[14px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
+const walkthroughPartClassName = "d:grid align-content:start gap:[3px] min-w:0 p-t:[7px] border-t-width:1 border-t-style:solid border-t-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_38%,transparent)]";
 const walkthroughPartLabelClassName = "font-size:[10px] font-weight:7x letter-spacing:[0.035em] text-transform:uppercase text-color:$syntax-label-color";
 const walkthroughPartValueClassName = "d:block max-w:full overflow-x:auto font-family:mono font-size:[11.5px] white-space:nowrap";
 const walkthroughPartCopyClassName = "m:0 font-size:[11.5px] line-height:[1.4] text-color:$syntax-count-color";
@@ -202,39 +194,24 @@ function SyntaxCatalog({ sections, total }: { sections: Section[]; total: number
 
   return (
     <div className={rootClassName}>
-      <header className={catalogHeaderClassName}>
-        <p className={catalogIntroClassName}>Every example below is generated from the language-service tokenizer. Read the three reference families in order, or use the color key to identify one segment in a complete token.</p>
-        <dl className={catalogStatsClassName} aria-label="Syntax reference totals">
-          <div className={catalogStatClassName}>
-            <dt className={catalogStatLabelClassName}>examples</dt>
-            <dd className={catalogStatValueClassName}>{total}</dd>
-          </div>
-          <div className={catalogStatClassName}>
-            <dt className={catalogStatLabelClassName}>grammar groups</dt>
-            <dd className={catalogStatValueClassName}>{sections.length}</dd>
-          </div>
-        </dl>
-      </header>
-      <aside className={legendWrapClassName} aria-label="syntax color legend">
-        <p className={legendTitleClassName}>Tokenizer color key</p>
-        <div className={legendClassName}>
-          {LEGEND.map(({ role, label, example }) => (
-            <div className={legendKeyClassName} key={role}>
-              <span aria-hidden="true" className={`${legendSwatchClassName} ${SYNTAX_BACKGROUND_CLASS_NAMES[role]}`} />
-              <span className={legendTextClassName}>
-                <span className={legendLabelClassName}>{label}</span>
-                <code className={`${legendExampleClassName} ${SYNTAX_TEXT_CLASS_NAMES[role]}`}>{example}</code>
-              </span>
-            </div>
-          ))}
-        </div>
+      <p className={catalogIntroClassName}>
+        {total} generated examples across {sections.length} grammar groups. Read the three reference families in order, or use the color key to identify one segment in a complete token.
+      </p>
+      <aside className={legendClassName} aria-label="syntax color legend">
+        {LEGEND.map(({ role, label, example }) => (
+          <span className={legendKeyClassName} key={role}>
+            <span aria-hidden="true" className={`${legendSwatchClassName} ${SYNTAX_BACKGROUND_CLASS_NAMES[role]}`} />
+            <span className={legendLabelClassName}>{label}</span>
+            <code className={`${legendExampleClassName} ${SYNTAX_TEXT_CLASS_NAMES[role]}`}>{example}</code>
+          </span>
+        ))}
       </aside>
       <div className={panelClassName}>
         {groups.map((group, groupIndex) => {
           const groupTotal = group.sections.reduce((count, section) => count + section.tokens.length, 0);
           return (
             <section className={catalogGroupClassName} data-syntax-reference-group={group.id} aria-labelledby={`syntax-reference-${group.id}`} key={group.id}>
-              <header className={catalogGroupHeaderClassName}>
+              <header className={groupIndex === 0 ? firstCatalogGroupHeaderClassName : catalogGroupHeaderClassName}>
                 <p className={catalogGroupEyebrowClassName}>{String(groupIndex + 1).padStart(2, "0")} · reference family</p>
                 <h4 className={catalogGroupTitleClassName} id={`syntax-reference-${group.id}`}>
                   {group.title}{" "}

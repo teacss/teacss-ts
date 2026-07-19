@@ -48,4 +48,24 @@ describe("SyntaxReference", () => {
     expect(tokens.includes("text:[var(--x)]")).toEqual(false);
     expect(html.includes("$syntax-count-color:[color-mix(in_oklab,currentColor_68%,transparent)]")).toEqual(true);
   });
+
+  it("keeps the expanded teaching structure in the original flat reference style", () => {
+    const html = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <SyntaxReference />
+      </DemoAuditModeProvider>,
+    );
+    const walkthroughClassName = html.match(/class="([^"]*)" data-syntax-anatomy="declaration"/)?.[1] ?? "";
+    const sectionClassName = html.match(/class="([^"]*)" data-syntax-section=""/)?.[1] ?? "";
+    const tokenClassName = html.match(/class="([^"]*)" data-syntax-token="p:4"/)?.[1] ?? "";
+    const total = segments.reduce((count, section) => count + section.tokens.length, 0);
+
+    expect(html.includes('aria-label="Syntax reference totals"')).toEqual(false);
+    expect(html.includes(`${total} generated examples across ${segments.length} grammar groups`)).toEqual(true);
+    expect(walkthroughClassName.includes("radius:")).toEqual(false);
+    expect(sectionClassName.includes("radius:")).toEqual(false);
+    expect(sectionClassName.includes("bg-color:$syntax-panel-background")).toEqual(false);
+    expect(tokenClassName.includes("radius:")).toEqual(false);
+    expect(tokenClassName.includes("bg-color:")).toEqual(false);
+  });
 });
