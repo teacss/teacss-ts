@@ -4,7 +4,7 @@
   "source": {
     "tables": "stories/_vocab/tables.generated/*.json",
     "metadata": "stories/_vocab/metadata.generated.json",
-    "tailwindVersion": "4.3.2",
+    "tailwindVersion": "4.3.3",
     "selectionVersion": 1,
     "sourceSha256": "512267562aee02ccb3ad9de38a921edcb6b7d30ef8e5a893a4ab7087fcc5722c"
   },

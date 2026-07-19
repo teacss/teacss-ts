@@ -53,6 +53,6 @@
   },
   "inlinedDependencies": {
     "fzf": "0.5.2",
-    "lru-cache": "11.5.1"
+    "lru-cache": "11.5.2"
   }
 }

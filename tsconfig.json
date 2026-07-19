@@ -6,7 +6,6 @@
     "module": "ES2022",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
-    "ignoreDeprecations": "6.0",
     "paths": {
       "*": ["./../*"],
       "@teacss/core": ["./packages-engine/core/src/index.ts"],

@@ -154,7 +154,7 @@ export function assertSemanticCorpusManifest(manifest) {
   if (!Array.isArray(manifest.pairs)) throw new TypeError("Semantic corpus manifest pairs must be an array");
   assertEqual(manifest.schemaVersion, 1, "Semantic corpus schemaVersion");
   assertEqual(manifest.id, "semantic-direct-v1", "Semantic corpus id");
-  assertEqual(manifest.source?.tailwindVersion, "4.3.2", "Semantic corpus Tailwind version");
+  assertEqual(manifest.source?.tailwindVersion, "4.3.3", "Semantic corpus Tailwind version");
   assertEqual(manifest.source?.selectionVersion, 1, "Semantic corpus selectionVersion");
   assertEqual(manifest.statistics?.categories, CORPUS_CONTRACT.categories, "Semantic corpus category count");
   assertEqual(manifest.statistics?.eligible, CORPUS_CONTRACT.eligible, "Semantic corpus eligible count");

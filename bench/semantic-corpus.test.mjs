@@ -30,7 +30,7 @@ describe("semantic direct benchmark corpus", () => {
   it("freezes auditable source and pair hashes", () => {
     expect(manifest.source.metadata).toEqual("stories/_vocab/metadata.generated.json");
     expect(manifest.source.tables).toEqual("stories/_vocab/tables.generated/*.json");
-    expect(manifest.source.tailwindVersion).toEqual("4.3.2");
+    expect(manifest.source.tailwindVersion).toEqual("4.3.3");
     expect(manifest.source.selectionVersion).toEqual(1);
     expect(manifest.source.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
     expect(manifest.pairsSha256).toMatch(/^[a-f0-9]{64}$/);

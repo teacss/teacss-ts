@@ -302,7 +302,8 @@ it("renders hover CSS for the token under the cursor", async () => {
   const offset = code.indexOf("bg-color:red-500") + 2;
   const hover = await service.getHover(doc, doc.positionAt(offset));
   expect(hover).not.toBeNull();
-  expect(String((hover?.contents as any).value)).toContain("background");
+  if (hover === null) throw new Error("Expected a hover result");
+  expect(String((hover.contents as any).value)).toContain("background");
 });
 
 it("does not render hover or references at a token's exclusive end", async () => {

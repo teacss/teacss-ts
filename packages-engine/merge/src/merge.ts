@@ -548,7 +548,7 @@ function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: Overlap
   for (let earlierIndex = 0; earlierIndex < survivors.length; earlierIndex++) {
     const earlier = survivors[earlierIndex];
     const postingMap = candidateIndex.postingMaps[earlierIndex];
-    const positions = candidateIndex.positions[earlierIndex];
+    const positions: readonly number[] = candidateIndex.positions[earlierIndex];
 
     if (earlier.atoms.length === 1) {
       const posting = postingMap.get(earlier.atoms[0]) as readonly number[];

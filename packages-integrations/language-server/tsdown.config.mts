@@ -18,7 +18,7 @@ export default defineConfig({
   exports: true,
   minify: true,
   clean: true,
-  // tsdown 0.22.3 forwards this entry filter to rolldown-plugin-dts. The
+  // tsdown forwards this entry filter to rolldown-plugin-dts. The
   // side-effect-only server entry is executable code, not a typed API.
   dts: { entry: ["src/index.ts"] },
   fixedExtension: false,

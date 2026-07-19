@@ -17,15 +17,15 @@
     "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"
   },
   "dependencies": {
-    "@tailwindcss/node": "4.3.2",
-    "@tailwindcss/vite": "4.3.2",
+    "@tailwindcss/node": "4.3.3",
+    "@tailwindcss/vite": "4.3.3",
     "clsx": "2.1.1",
     "css-tree": "3.2.1",
     "lightningcss": "1.32.0",
     "playwright-core": "1.61.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "tailwindcss": "4.3.2",
-    "vite": "8.1.3"
+    "tailwindcss": "4.3.3",
+    "vite": "8.1.5"
   }
 }
