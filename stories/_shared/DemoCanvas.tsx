@@ -54,15 +54,19 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
   );
 }
 
-export function DemoCanvas({ title, intro, examplesNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; children: ReactNode }) {
+export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; children: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
   return (
     <section className={canvasClassName}>
       <PropertyIntro title={title} intro={intro} />
-      <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
-        {children}
-      </CoreExamplesSection>
+      {inlineExamples ? (
+        <StandardExamplesContent suppressInlineReferences={Boolean(ruleReferenceContent)}>{children}</StandardExamplesContent>
+      ) : (
+        <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
+          {children}
+        </CoreExamplesSection>
+      )}
       {ruleReferenceContent ? <TokenReferenceSection note={ruleReference.note}>{ruleReferenceContent}</TokenReferenceSection> : null}
     </section>
   );
@@ -72,10 +76,10 @@ export function RuleReferenceProvider({ reference, referenceNote, children }: { 
   return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote }}>{children}</RuleReferenceContext.Provider>;
 }
 
-export function DemoCanvasWithReference({ title, intro, examplesNote, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
+export function DemoCanvasWithReference({ title, intro, examplesNote, inlineExamples, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
   return (
     <RuleReferenceProvider reference={reference} referenceNote={referenceNote}>
-      <DemoCanvas title={title} intro={intro} examplesNote={examplesNote}>
+      <DemoCanvas title={title} intro={intro} examplesNote={examplesNote} inlineExamples={inlineExamples}>
         {children}
       </DemoCanvas>
     </RuleReferenceProvider>
@@ -84,6 +88,14 @@ export function DemoCanvasWithReference({ title, intro, examplesNote, reference,
 
 export function useStandardExamplesContext() {
   return useContext(StandardExamplesContext);
+}
+
+function StandardExamplesContent({ suppressInlineReferences, children }: { suppressInlineReferences: boolean; children: ReactNode }) {
+  return (
+    <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
+      <div className="dc-sections">{children}</div>
+    </StandardExamplesContext.Provider>
+  );
 }
 
 export function CoreExamplesSection({ note = "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught.", suppressInlineReferences = false, children }: { note?: ReactNode; suppressInlineReferences?: boolean; children: ReactNode }) {
@@ -101,9 +113,7 @@ export function CoreExamplesSection({ note = "Representative authored examples f
         <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-examples-reference-body="">
-        <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
-          <div className="dc-sections">{children}</div>
-        </StandardExamplesContext.Provider>
+        <StandardExamplesContent suppressInlineReferences={suppressInlineReferences}>{children}</StandardExamplesContent>
       </div>
     </details>
   );

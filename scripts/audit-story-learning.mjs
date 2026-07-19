@@ -43,6 +43,7 @@ const companionStories = [
     exportName: "Syntax",
     displayName: "syntax",
     profile: "reference",
+    requiresCoreExamples: false,
     minimumMarkers: [
       { marker: "data-demo-section-row", count: 3 },
       { marker: 'data-syntax-section=""', count: 19 },
@@ -54,6 +55,7 @@ const companionStories = [
     exportName: "Palette",
     displayName: "palette",
     profile: "reference",
+    requiresCoreExamples: false,
     minimumMarkers: [
       { marker: "data-demo-section-row", count: 3 },
       { marker: "data-band=", count: 5 },
@@ -145,7 +147,7 @@ export function inspectRenderedStory({ displayName, html, hasDemo, referenceValu
   return issues;
 }
 
-export function inspectRenderedCompanionStory({ displayName, html, profile, minimumSections = 0, minimumCodeSamples = 0, minimumMarkers = [], requiredText = [] }) {
+export function inspectRenderedCompanionStory({ displayName, html, profile, requiresCoreExamples = true, minimumSections = 0, minimumCodeSamples = 0, minimumMarkers = [], requiredText = [] }) {
   const issues = [];
 
   if (firstLearningTitle(html) !== displayName) issues.push("title does not match the Storybook sidebar name");
@@ -153,8 +155,8 @@ export function inspectRenderedCompanionStory({ displayName, html, profile, mini
   if (!hasW3cLink(html)) issues.push("W3C learning link is missing");
 
   if (profile === "reference") {
-    if (!html.includes('data-examples-reference="open"')) issues.push("Core examples section is missing");
-    else if (!hasExplainedCoreGroups(html)) issues.push("Core examples lack titled explanations");
+    if (requiresCoreExamples && !html.includes('data-examples-reference="open"')) issues.push("Core examples section is missing");
+    else if (requiresCoreExamples && !hasExplainedCoreGroups(html)) issues.push("Core examples lack titled explanations");
     if (!html.includes('data-token-reference="collapsed"')) issues.push("Token reference section is missing");
   }
 

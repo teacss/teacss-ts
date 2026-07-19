@@ -183,6 +183,7 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
     <section style={{ display: "grid", gap: 20, fontFamily: sans, color: tone.foreground, width: "100%", minWidth: 0, background: tone.background, padding: "8px 0 0" }}>
       <DemoCanvasWithReference
         title="palette"
+        inlineExamples
         intro={
           <>
             TeaCSS provides 31 named color families with 12 purpose-oriented steps each. Reuse the same family-step token after any color property prefix, and choose a step by its intended role rather than by memorizing a hex value. Color values follow the{" "}
@@ -192,7 +193,6 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
             .
           </>
         }
-        examplesNote="Learn the palette in two dimensions: the property prefix decides what is colored, while the family and numbered step choose the color and intended contrast role."
         reference={reference}
         referenceNote={`All ${swatchCount} theme tokens grouped by ${familyCount} color families and the shared 12-step usage bands. Click any swatch to copy its bg-color class.`}
       >

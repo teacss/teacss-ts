@@ -134,6 +134,19 @@ describe("inspectRenderedCompanionStory", () => {
     ).toEqual([]);
   });
 
+  it("accepts a concept reference with inline examples", () => {
+    const inlineHtml = completeHtml.replace('<details data-examples-reference="open">', "<section>").replace("</article></details>", "</article></section>");
+
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "responsive",
+        html: inlineHtml.replaceAll("display", "responsive"),
+        profile: "reference",
+        requiresCoreExamples: false,
+      }),
+    ).toEqual([]);
+  });
+
   it("reports missing concept learning structure", () => {
     expect(
       inspectRenderedCompanionStory({

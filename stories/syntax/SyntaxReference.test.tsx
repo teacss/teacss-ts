@@ -5,6 +5,14 @@ import { SyntaxReference } from "./SyntaxReference";
 import segments from "./segments.generated.json";
 
 describe("SyntaxReference", () => {
+  it("shows its walkthrough without Core examples chrome", () => {
+    const html = renderToStaticMarkup(<SyntaxReference />);
+
+    expect(html.includes('data-examples-reference="open"')).toEqual(false);
+    expect((html.match(/data-syntax-anatomy=/g) ?? []).length).toEqual(3);
+    expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
+  });
+
   it("presents the grammar as an ordered walkthrough and grouped reference", () => {
     const html = renderToStaticMarkup(
       <DemoAuditModeProvider mode="force-token-reference">
