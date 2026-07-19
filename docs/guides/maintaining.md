@@ -20,6 +20,19 @@ Run the narrowest useful set:
 
 If you can't run verification, say so explicitly.
 
+## TypeScript 7 transition
+
+The root workspace intentionally installs two TypeScript lines side by side:
+
+- `@typescript/native` aliases TypeScript 7 and owns `node_modules/.bin/tsc`, so
+  `bun run typecheck` runs the 7.x compiler.
+- `typescript` aliases TypeScript 6 for tools that still import the legacy
+  JavaScript compiler API, such as `createProgram`.
+
+Do not replace the TypeScript 6 alias with a plain 7.x `typescript` dependency
+until every programmatic consumer supports the TypeScript 7 API. Keep the CLI
+and library roles explicit when updating either version.
+
 ## Docs site (Cloudflare Pages)
 
 `bun run docs:build` builds the Storybook site (`storybook-static/`). CI runs it in parallel with `verify` so gallery-only failures are caught before merging without extending the critical path; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.

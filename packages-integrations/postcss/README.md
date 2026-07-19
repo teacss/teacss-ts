@@ -22,7 +22,7 @@ export default {
 @teacss;
 ```
 
-Use `/* @teacss-placeholder */` when you need a fixed injection point.
+Use `@teacss;` to choose where generated utilities are injected.
 Use `@custom {}` to define theme values in the CSS entry; PostCSS resolves
 `theme("...")` in declaration values but does not provide an `@theme` at-rule.
 

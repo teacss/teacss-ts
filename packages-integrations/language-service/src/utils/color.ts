@@ -14,13 +14,9 @@ const cssColorSource = String.raw`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}
 const cssColorRE = new RegExp(cssColorSource, "g");
 const varFnRE = /var\((--[^,|)]+)(?:,([^)]+))?\)/;
 // Matches any CSS property ended with `-color`, includes `color`, `fill`, `stroke`.
-// Covers all wind4 CSS custom properties like `--un-shadow-color`, `--un-ring-color`, etc.
+// This also covers custom properties such as `--shadow-color` and `--ring-color`.
 const cssColorPropertyRE = /(?:^|[;{]\s*)(?:[\w-]+-color|color|fill|stroke)\s*:\s*(?<value>[^;}{]+)/gm;
-const colorMixWithWeightRE = new RegExp(
-  // eslint-disable-next-line regexp/no-useless-assertions
-  String.raw`color-mix\([^,]+,\s*(?<color>${cssColorSource})\s+(?<weight>\d+(?:\.\d+)?%)\s*,\s*transparent\s*\)`,
-  "i",
-);
+const colorMixWithWeightRE = new RegExp(String.raw`color-mix\([^,]+,\s*(?<color>${cssColorSource})\s+(?<weight>\d+(?:\.\d+)?%)\s*,\s*transparent\s*\)`, "i");
 
 function getCssVariables(code: string) {
   const regex = /(?:^|[;{])\s*(?<key>--[^\s:;{}]+)\s*:\s*(?<value>[^;{}]+)(?=;|})/gm;
@@ -79,8 +75,7 @@ function resolveCssVars(value: string, cssVars: Map<string, string>) {
 function getColorStringFromValue(value: string, cssVars: Map<string, string>) {
   const resolvedValue = resolveCssVars(value, cssVars);
 
-  // wind4 often emits `color-mix(..., <color> <weight>, transparent)`.
-  // Keep the resolved color and carry through an explicit percentage weight as alpha.
+  // Keep the resolved color and carry an explicit color-mix percentage through as alpha.
   const colorMixMatch = resolvedValue.match(colorMixWithWeightRE);
   if (colorMixMatch?.groups?.color) {
     const colorFromMix = colorMixMatch.groups.color;
@@ -108,8 +103,8 @@ function getColorStringFromValue(value: string, cssVars: Map<string, string>) {
  * @example Input with CSS var
  * ```css
  *.dark [border="dark\:gray-700"] {
- *  --un-border-opacity: 1;
- *  border-color: rgb(55 65 81 / var(--un-border-opacity));
+ *  --border-opacity: 1;
+ *  border-color: rgb(55 65 81 / var(--border-opacity));
  *}
  * ```
  * return `rgb(55 65 81 / 1)`

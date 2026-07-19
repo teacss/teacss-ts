@@ -297,10 +297,10 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
 }
 
 function mergeFilterPatterns(...filterPatterns: FilterPattern[]): Array<string | RegExp> {
-  return filterPatterns.flatMap(flatternFilterPattern);
+  return filterPatterns.flatMap(flattenFilterPattern);
 }
 
-function flatternFilterPattern(pattern?: FilterPattern): Array<string | RegExp> {
+function flattenFilterPattern(pattern?: FilterPattern): Array<string | RegExp> {
   return Array.isArray(pattern) ? pattern : pattern ? ([pattern] as Array<string | RegExp>) : [];
 }
 

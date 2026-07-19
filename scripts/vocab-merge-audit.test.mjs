@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { auditVocabularyMergeCorpus, buildVocabularyMergeCorpus, validateVocabularyMergeAllowlist } from "./vocab-merge-audit.mjs";
+import { auditVocabularyMergeCorpus, buildVocabularyMergeCorpus } from "./vocab-merge-audit.mjs";
 
 const tables = {
   sample: {
@@ -48,7 +48,7 @@ describe("vocabulary merge corpus", () => {
   it("includes explicit all, sequence, and icon audit records", () => {
     const corpus = buildVocabularyMergeCorpus(tables);
 
-    expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "d:block reset:unset")).toEqual({ relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "reset:unset" });
+    expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "d:block reset:unset")).toEqual({ relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" });
     expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "future:token reset:unset")).toEqual({ relation: "all-boundary", input: ["future:token", "reset:unset"], baselineOutput: "future:token reset:unset" });
     expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "reset:unset future:token")).toEqual({ relation: "all-boundary", input: ["reset:unset", "future:token"], baselineOutput: "reset:unset future:token" });
     expect(corpus.find((record) => record.relation === "sequence" && record.input[0] === "filter:invalid!")).toEqual({ relation: "sequence", input: ["filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" });
@@ -59,42 +59,32 @@ describe("vocabulary merge corpus", () => {
 });
 
 describe("vocabulary merge audit", () => {
-  it("accepts an exact all-boundary change across local, cached, and repeated calls", () => {
-    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "reset:unset" };
-    const allowlist = [{ input: ["d:block", "reset:unset"], before: "reset:unset", after: "d:block reset:unset", reason: "v02-all-boundary" }];
+  it("checks the current baseline across local, cached, and repeated calls", () => {
+    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" };
     const current = () => "d:block reset:unset";
-    const result = auditVocabularyMergeCorpus(
-      [record],
-      {
-        standardLocal: current,
-        iconLocal: current,
-        variants: [{ name: "cache-enabled", merge: current }],
-      },
-      allowlist,
-    );
+    const result = auditVocabularyMergeCorpus([record], {
+      standardLocal: current,
+      iconLocal: current,
+      variants: [{ name: "cache-enabled", merge: current }],
+    });
 
     expect(result).toEqual({
       corpusCount: 1,
       comparisonCount: 4,
-      baselineChangeCount: 1,
       mismatchCount: 0,
-      unallowlistedChangeCount: 0,
       repeatMismatchCount: 0,
-      allowlist: { entryCount: 1, acceptedTokenCount: 1, usedEntryCount: 1, errors: [] },
       details: [],
     });
   });
 
-  it("rejects wildcard and stale allowlist entries", () => {
-    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "reset:unset" };
-    const invalidAllowlist = [{ input: ["d:*", "reset:unset"], before: "reset:unset", after: "d:* reset:unset", reason: "v02 changes" }];
+  it("reports output that differs from the current baseline", () => {
+    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" };
+    const stale = () => "reset:unset";
+    const result = auditVocabularyMergeCorpus([record], { standardLocal: stale, iconLocal: stale, variants: [] });
 
-    expect(validateVocabularyMergeAllowlist(invalidAllowlist, [record])).toEqual({
-      entryCount: 1,
-      acceptedTokenCount: 1,
-      usedEntryCount: 0,
-      errors: ['allowlist entry 0 must use reason "v02-all-boundary"', "allowlist entry 0 contains a forbidden wildcard token", "allowlist entry 0 does not match a generated all-boundary corpus record"],
-    });
+    expect(result.mismatchCount).toEqual(2);
+    expect(result.repeatMismatchCount).toEqual(0);
+    expect(result.details).toEqual(['standard-local first returned "reset:unset" for d:block reset:unset; expected "d:block reset:unset"', 'standard-local repeat returned "reset:unset" for d:block reset:unset; expected "d:block reset:unset"']);
   });
 
   it("checks the full corpus without importing it into the test process", () => {
@@ -103,7 +93,7 @@ describe("vocabulary merge audit", () => {
 
     expect(result.status).toEqual(0);
     expect(output.includes("all-boundary=198100")).toEqual(true);
-    expect(output.includes("allowlist entries=16150 accepted-tokens=3230 used=16150 unused=0")).toEqual(true);
-    expect(output.includes("mismatches=0 unallowlisted=0 repeat-mismatches=0")).toEqual(true);
+    expect(output.includes("comparisons=5644520")).toEqual(true);
+    expect(output.includes("mismatches=0 repeat-mismatches=0")).toEqual(true);
   }, 15_000);
 });

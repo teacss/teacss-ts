@@ -124,25 +124,6 @@ cn("p:4", "p:invalid"); // "p:invalid"
 cn("p:4", "p:"); // "p:"
 ```
 
-## Migration from Core
-
-Import `createMerger` and all merger-owned types from `@teacss/merge`. The old
-Core root exports, `@teacss/core/merge` subpath, `generator.merge`, and Core
-`conflicts` / `mergePlugins` config fields have been removed without forwarding
-aliases. For the standard vocabulary, replace `generator.merge(...)` with the
-pre-bound `cn` from `@teacss/preset-standard/merge`. The all-in-one `cn` from
-`teacss` also composes official preset-specific metadata such as the canonical
-icon grammar.
-
-## v02.01 Migration
-
-Remove plugin-side value-validity guards and synthetic invalid-token atoms.
-Unsupported values now participate in normal shape conflicts, and important
-tokens win every intersecting candidate pair even when their footprint is
-narrower. Plugins must have unique non-empty names and must return values that
-match the public hook protocol; violations now throw `MergerProtocolError`
-synchronously.
-
 ## Status
 
 Pre-1.0. Public merge APIs may change before the stable release.

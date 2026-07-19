@@ -1,3 +1,4 @@
+import { COLOR_STEP_SET } from "./color-steps";
 import type { EntryCustomBlock } from "./parseEntry";
 
 export interface CustomToThemeResult {
@@ -8,12 +9,9 @@ export interface CustomToThemeResult {
    * CSS from this, so no separate emission is needed.
    */
   theme: Record<string, any>;
-  /** Var names whose prefix matched no namespace, or an illegal color step — decision 11: diagnose, don't register. */
+  /** Var names whose prefix matched no namespace or used an illegal color step. */
   unknown: string[];
 }
-
-/** The 12 canonical palette steps (v00.32). A color step outside this set is treated as unknown. */
-const COLOR_STEPS = new Set(["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"]);
 
 /** camelCase theme key → its kebab-case var prefix. */
 function kebab(s: string): string {
@@ -78,7 +76,7 @@ export function classifyCustomVar(name: string, namespaces: Namespace[]): Custom
     const dash = rest.lastIndexOf("-");
     const colorName = dash > 0 ? rest.slice(0, dash) : "";
     const step = dash > 0 ? rest.slice(dash + 1) : "";
-    if (colorName && COLOR_STEPS.has(step)) return { ok: true, nsKey: paletteColor.key, twoLevel: true, rest, colorName, step };
+    if (colorName && COLOR_STEP_SET.has(step)) return { ok: true, nsKey: paletteColor.key, twoLevel: true, rest, colorName, step };
     if (colorName && /^\d+$/.test(step)) return { ok: false, reason: "illegal-color-step" };
     if (rest) return { ok: true, nsKey: semanticColor.key, twoLevel: false, rest };
     return { ok: false, reason: "unknown-prefix" };
@@ -92,7 +90,7 @@ export function classifyCustomVar(name: string, namespaces: Namespace[]): Custom
     const dash = rest.lastIndexOf("-");
     const colorName = dash > 0 ? rest.slice(0, dash) : "";
     const step = dash > 0 ? rest.slice(dash + 1) : "";
-    if (!colorName || !COLOR_STEPS.has(step)) return { ok: false, reason: "illegal-color-step" };
+    if (!colorName || !COLOR_STEP_SET.has(step)) return { ok: false, reason: "illegal-color-step" };
     return { ok: true, nsKey: ns.key, twoLevel: true, rest, colorName, step };
   }
   return { ok: true, nsKey: ns.key, twoLevel: false, rest };

@@ -7,7 +7,7 @@ import { isValidOpacityModifier } from "./opacity";
 export { cssNamedColors };
 
 /**
- * Shared color grammar (#13), reused by every color-valued rule (`text-color:`,
+ * Shared color grammar, reused by every color-valued rule (`text-color:`,
  * `bg-color:`, `accent:`, `caret:`, …): palette `name-NN`, arbitrary `[…]`, `$x` css-var,
  * `current` alias, raw passthrough, and a trailing `/NN` opacity compiled with
  * `color-mix(in oklab, …)`.
@@ -53,7 +53,7 @@ export function splitOpacity(value: string): [color: string, opacity?: string] {
  * than bogus raw CSS like `color: red-20`.
  */
 export function resolveColor(color: string, theme: Theme): string | undefined {
-  // arbitrary value `[…]` (#27): strip brackets + expand `_`→space via the shared
+  // Arbitrary value `[…]`: strip brackets + expand `_`→space via the shared
   // bracket handler, so space-separated color syntaxes work (`[oklch(0.7_0.1_200)]`
   // → `oklch(0.7 0.1 200)`, `[#fff]` → `#fff`, `[var(--x)]` → `var(--x)`).
   if (color.startsWith("[") && color.endsWith("]")) return h.bracket(color);

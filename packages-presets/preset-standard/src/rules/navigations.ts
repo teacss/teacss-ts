@@ -2,19 +2,13 @@ import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import { inferNumericFunction, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isCssString, resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
 const readingFlowValues = new Set(constants.readingFlowValues);
 const spatialNavigationContainValues = new Set(constants.spatialNavigationContainValues);
 const spatialNavigationActionValues = new Set(constants.spatialNavigationActionValues);
 const spatialNavigationFunctionValues = new Set(constants.spatialNavigationFunctionValues);
-
-function resolveKeyword(value: string, allowed: ReadonlySet<string>): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
-  if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  return allowed.has(candidate) ? candidate : undefined;
-}
 
 function keywordRule(property: string, allowed: ReadonlySet<string>) {
   return ([, value]: RegExpMatchArray) => ({ [property]: resolveKeyword(value, allowed) });
@@ -28,10 +22,6 @@ function resolveReadingOrder(value: string): string | undefined {
   if (h.integer(arbitrary) != null) return arbitrary;
   const type = inferNumericFunction(arbitrary, new Set());
   return type === "number" || type === "unknown" ? arbitrary : undefined;
-}
-
-function isCssString(value: string): boolean {
-  return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
 }
 
 function resolveNavigationTarget(value: string): string | undefined {

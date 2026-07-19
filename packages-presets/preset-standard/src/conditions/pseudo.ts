@@ -1,14 +1,14 @@
 /**
- * Pseudo-class vocabulary for the `@` condition axis (feature #05).
+ * Pseudo-class vocabulary for the `@` condition axis.
  *
- * A `ConditionResolver` (see `@teacss/core` #02): it translates a *named* condition
+ * A `ConditionResolver` translates a *named* condition
  * (`hover`, `checked`, `first`, `nth-[2n+1]`, …) into the structured `ResolvedCondition`
  * the core assembler consumes. Pseudo-*elements* (`@::after`) arrive as a separate
  * `ConditionKind` ("pseudo-element") already resolved by core, so this file only owns
  * the *named* (letter-first) pseudo-class vocabulary.
  *
- * Variant names follow v00 §条件词汇. Negation (`@!x`) is
- * applied generically by `withNot` (#07), so this resolver ignores `cond.negate`.
+ * Negation (`@!x`) is applied generically by `withNot`, so this resolver
+ * ignores `cond.negate`.
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
@@ -80,7 +80,7 @@ function splitArbitraryArg(value: string): { name: string; arg?: string } {
 /**
  * Resolve a named pseudo-class / state / functional-pseudo condition.
  * Returns `undefined` for anything not in this vocabulary (so other resolvers run).
- * Negation is handled upstream by `withNot` (#07); this ignores `cond.negate`.
+ * Negation is handled upstream by `withNot`; this resolver ignores `cond.negate`.
  */
 export const pseudoConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;

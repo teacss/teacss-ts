@@ -1,5 +1,5 @@
 /**
- * Shadow scales (#15). Each entry is a list of shadow layers (pure literal values)
+ * Shadow theme scales. Each entry is a list of shadow layers (pure literal values)
  * joined into one `box-shadow` / `text-shadow`. A themed shadow utility writes the layers on
  * the target element and wraps each trailing color in its element-local color variable, so a
  * matching `*-shadow-color:` utility can recolor it without root-level variable resolution.

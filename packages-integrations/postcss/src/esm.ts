@@ -1,4 +1,4 @@
-// ESM-entry, lazy loaded the actual the plugin entry.
+// ESM implementation, loaded lazily by the dual-format public entry.
 
 import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";

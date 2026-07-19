@@ -110,7 +110,7 @@ describe("parseClassToken — conditions", () => {
     expect(t.conditions).toEqual([".is-dragging", "md"]);
   });
 
-  test("NOT prefix is preserved verbatim in the condition (interpreted in #02)", () => {
+  test("NOT prefix is preserved verbatim for condition resolution", () => {
     const t = parseClassToken("bg:red@!disabled");
     expect(t.conditions).toEqual(["!disabled"]);
     expect(t.important).toBe(false);

@@ -40,20 +40,11 @@ When configuring `presetIcons()` with `cdn`, `customFetch` can replace the
 default CDN loader. It receives the complete collection URL and must resolve
 to parsed `IconifyJSON` collection data, not a raw `Response` object.
 
-## Migration
-
-The former `i-<collection>-<icon>` and `i-<collection>:<icon>` utilities are
-removed without compatibility aliases. Migrate `i-carbon-sun` to
-`icon:carbon-sun`, `i-test:tea` to `icon:test-tea`, and
-`icon("i-carbon-sun")` to `icon("carbon-sun")`. The configurable `prefix`
-option is removed; every project uses the canonical `icon:` property.
-
 Programmatic integrations should use the preset's `api.resolveIcon(name)` so
-they share its environment-specific loader and cache. The Node-only
-`createNodeLoader` export is removed. The low-level `parseIconWithLoader()`
-helper now accepts the same hyphen-qualified name, and `createCDNFetchLoader()`
-performs only the CDN step; use `combineLoaders()` when composing it with a
-separate local loader.
+they share its configured loader and cache. For lower-level composition,
+`parseIconWithLoader()` resolves a qualified name with one loader,
+`createCDNFetchLoader()` creates the CDN step, and `combineLoaders()` composes
+multiple sources.
 
 For runtime class merging, the `/merge` entry exports both a lazy icon-only
 `cn` and the self-contained plugin:
@@ -81,13 +72,6 @@ whether a collection or icon is installed. Canonical nonexistent resources
 merge normally; non-canonical `icon:*` declarations are opaque, so different
 raw strings survive and exact duplicates keep their last position. The bare
 keyword `icon` has no canonical value and is opaque as well.
-
-## v02.01 Merge Migration
-
-Use the icon-local `cn` when no other vocabulary is needed, or compose
-`iconMergePlugin` directly with other named plugins. Non-canonical icon tokens
-and the bare `icon` keyword are preserved as opaque input rather than assigned
-synthetic conflict atoms.
 
 ## Status
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { expandGroups } from "./group";
 
-describe("expandGroups (#24)", () => {
+describe("expandGroups", () => {
   test("basic expansion into space-separated atomic tokens", () => {
     expect(expandGroups("{bg:red;c:white;p:4}")).toBe("bg:red c:white p:4");
   });

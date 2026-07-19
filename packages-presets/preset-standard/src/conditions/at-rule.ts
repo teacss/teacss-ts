@@ -1,13 +1,13 @@
 /**
- * Arbitrary at-rule conditions for the `@` condition axis (feature #10).
+ * Arbitrary at-rule conditions for the `@` condition axis.
  *
  * `@media(...)` / `@supports(...)` pass the parenthesized query through verbatim,
- * so it reads like CSS (v00 §结构规则 3). Produces an at-rule `parent`:
+ * so the condition reads like CSS and produces an at-rule `parent` wrapper:
  *   media(min-width:600px) -> @media (min-width:600px)
  *   supports(display:grid) -> @supports (display:grid)
  *
- * The query is taken literally (it is a `()` literal region per #01/#03), so an
- * inner `:` is never re-parsed.
+ * Parenthesized queries are literal regions, so an inner `:` is never
+ * re-parsed as TeaCSS syntax.
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";

@@ -91,7 +91,6 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
   }
 
   if (code !== original) {
-    // ctx.affectedModules.add(id)
     return {
       code,
       map: composeSourceMaps(maps!, original),

@@ -1,5 +1,5 @@
 /**
- * Grouping `{decl;decl;…}@cond` (feature #24, v00 §Structure Rules 5).
+ * Grouping `{decl;decl;…}@cond`.
  *
  * A pure, textual expansion run before the whitespace split: a `{ }` group is
  * local DRY sugar that expands to individual atomic tokens and itself emits no
@@ -9,7 +9,7 @@
  *   {bg:red;c:white;p:4}@hover   →   bg:red@hover c:white@hover p:4@hover
  *   {bg:red;c:white}            →   bg:red c:white
  *
- * `()` and `[]` inside the group are literal regions (#03): `;`, `}`, `@` inside
+ * `()` and `[]` inside the group are literal regions: `;`, `}`, `@` inside
  * them do not terminate the group or a declaration. Text outside groups is kept
  * verbatim, so this is safe to run over whole source strings.
  */

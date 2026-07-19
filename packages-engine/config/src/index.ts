@@ -17,7 +17,10 @@ export * from "./resolveEntryConfig";
 export { getPresetSourcesFromError as getConfigSourcesFromError, resolvePresets } from "./resolvePresets";
 export * from "./scanCustom";
 
-/** Legacy parameter shape, kept for call-site compatibility — ignored. */
+/**
+ * @deprecated CSS-entry configuration ignores additional config sources. This
+ * type remains exported only for call-site compatibility.
+ */
 export type LoadConfigSource = unknown;
 
 export interface LoadConfigResult<U> {

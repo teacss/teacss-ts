@@ -53,8 +53,8 @@ export async function activate(context: ExtensionContext): Promise<void> {
 }
 
 async function startClient(): Promise<void> {
-  // The server is bundled next to this file as `dist/server.mjs`, so the packaged
-  // extension is self-contained — nothing needs to be installed in the project.
+  // The build emits `server.mjs` beside `extension.js` in `dist`, so the
+  // packaged extension is self-contained.
   const serverModule = join(dirname(fileURLToPath(import.meta.url)), "server.mjs");
 
   const serverOptions: ServerOptions = {

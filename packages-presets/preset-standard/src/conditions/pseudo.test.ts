@@ -42,7 +42,7 @@ describe("pseudo conditions — forms", () => {
     expect(build("x@in-range", ".x").selector).toBe(".x:in-range");
     expect(build("x@read-only", ".x").selector).toBe(".x:read-only");
   });
-  test("user-valid / user-invalid (v00.34)", () => {
+  test("user-valid and user-invalid conditions", () => {
     expect(build("x@user-valid", ".x").selector).toBe(".x:user-valid");
     expect(build("x@user-invalid", ".x").selector).toBe(".x:user-invalid");
   });
@@ -78,7 +78,7 @@ describe("pseudo conditions — state aliases", () => {
   });
 });
 
-describe("pseudo-element (#02 core) integrates with named pseudo", () => {
+describe("pseudo-elements compose with named pseudo-class conditions", () => {
   test('content:[""]@::after -> ::after (resolved by core, not this resolver)', () => {
     const { selector } = build('content:[""]@::after', ".content\\:x");
     expect(selector).toBe(".content\\:x::after");
@@ -90,7 +90,7 @@ describe("pseudo-element (#02 core) integrates with named pseudo", () => {
   });
 });
 
-describe("NOT prefix (#07) negates named conditions", () => {
+describe("condition negation for named conditions", () => {
   test("@!disabled -> :not(:disabled)", () => {
     expect(build("bg:gray@!disabled", ".bg\\:gray").selector).toBe(".bg\\:gray:not(:disabled)");
   });
@@ -104,7 +104,7 @@ describe("NOT prefix (#07) negates named conditions", () => {
   test("NOT stacks with other conditions, normalized", () => {
     expect(build("x@!disabled@hover", ".x").selector).toBe(".x:not(:disabled):hover");
   });
-  test("important + NOT coexist: bg:red!@!disabled (important parsed by #01, NOT by #07)", () => {
+  test("important parsing and condition negation coexist: bg:red!@!disabled", () => {
     const parsed = parseClassToken("bg:red!@!disabled");
     expect(parsed.important).toBe(true);
     expect(parsed.value).toBe("red");

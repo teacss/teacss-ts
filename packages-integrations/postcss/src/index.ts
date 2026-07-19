@@ -1,4 +1,4 @@
-// This file will be compile to dual formats, while the rest of files are ESM-only.
+// This entry is emitted in both module formats; the implementation is ESM-only.
 
 import type { Result, Root } from "postcss";
 import type { TeacssPostcssPluginOptions } from "./types";

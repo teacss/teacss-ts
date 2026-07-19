@@ -6,8 +6,8 @@ export default defineConfig({
     server: "src/server.ts",
   },
   format: ["esm"],
-  // Application bundle: inline everything (config now resolves from the CSS
-  // entry — no unconfig/jiti, no css-tree, nothing with lazy-required data files).
+  // Bundle the language service into the executable server entry. Keep its
+  // declaration reference external for the public library entry.
   deps: {
     alwaysBundle: ["@teacss/language-service"],
     onlyBundle: ["fzf", "lru-cache"],
@@ -18,8 +18,7 @@ export default defineConfig({
   exports: true,
   minify: true,
   clean: true,
-  // tsdown forwards this entry filter to rolldown-plugin-dts. The
-  // side-effect-only server entry is executable code, not a typed API.
+  // The side-effect-only server entry is executable code, not a typed API.
   dts: { entry: ["src/index.ts"] },
   fixedExtension: false,
   outExtensions: () => ({

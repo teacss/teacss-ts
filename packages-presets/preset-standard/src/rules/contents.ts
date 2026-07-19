@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 
 /**
  * List & counter utilities (CSS Lists module): the `list-style-*` longhands
- * (position / type / image — no `list-style:` shorthand, v00.01), the
+ * (position / type / image, with no `list-style:` shorthand), the
  * `marker-side`, `counter-reset` / `counter-increment` / `counter-set` properties, `content`,
  * generated-content named strings/bookmarks, running elements, and paged-media footnotes.
  */
@@ -33,7 +33,7 @@ function resolveCounterValue(value: string): string | undefined {
 }
 
 export const contents: Rule<Theme>[] = [
-  // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
+  // ── list-style: each sub-property maps 1:1 to its own prefix; there is no `list-style:` shorthand or overload.
   //   Set position / type / image via their explicit `list-style-*:` prefixes.
   // list-style-position — W3C `inside | outside`.
   ...makeStaticRules("list-style-position", constants.listStylePositionValues),

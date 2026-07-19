@@ -354,7 +354,7 @@ describe("SVG marker presentation attributes", () => {
   assertRule("svg-marker-end:none", "");
 });
 
-describe("v00.02: 裸 fill/stroke 删除(改名为 fill-color/stroke-color)", () => {
+describe("fill and stroke shorthand utilities are unsupported", () => {
   assertRule("fill:red-800", "");
   assertRule("stroke:red-800", "");
 });

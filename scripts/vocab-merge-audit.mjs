@@ -1,5 +1,4 @@
 import { cssLearningDeclarations } from "../stories/_shared/cssValueLearning.ts";
-import ALL_BOUNDARY_ALLOWLIST from "./vocab-merge-allowlist.json" with { type: "json" };
 
 const GLOBAL_KEYWORDS = ["inherit", "initial", "revert", "revert-layer", "unset"];
 const GLOBAL_KEYWORD_SET = new Set(GLOBAL_KEYWORDS);
@@ -179,14 +178,12 @@ function addPageRecords(records, property, rows, vocabularyTokens) {
 }
 
 function addAllBoundaryRecords(records, vocabularyTokens) {
-  const approvedBaselines = new Map(ALL_BOUNDARY_ALLOWLIST.map((entry) => [allowlistInputKey(entry.input), entry.before]));
   const tokens = [...vocabularyTokens].filter((token) => !token.startsWith("reset:")).sort(compareText);
 
   for (const token of tokens) {
     for (const keyword of GLOBAL_KEYWORDS) {
       const allToken = `reset:${keyword}`;
-      const input = [token, allToken];
-      addRecord(records, { relation: "all-boundary", input, baselineOutput: approvedBaselines.get(allowlistInputKey(input)) ?? `${token} ${allToken}` });
+      addRecord(records, { relation: "all-boundary", input: [token, allToken], baselineOutput: `${token} ${allToken}` });
       addRecord(records, { relation: "all-boundary", input: [allToken, token], baselineOutput: `${allToken} ${token}` });
     }
   }
@@ -208,48 +205,6 @@ export function buildVocabularyMergeCorpus(tables) {
   return [...records.values()].sort((left, right) => compareText(left.relation, right.relation) || compareText(left.input.join(" "), right.input.join(" ")) || compareText(left.baselineOutput, right.baselineOutput));
 }
 
-function allowlistInputKey(input) {
-  return input.join("\0");
-}
-
-/** Validate exact, sorted all-boundary approvals against a generated corpus. */
-export function validateVocabularyMergeAllowlist(allowlist, corpus) {
-  if (!Array.isArray(allowlist)) return { entryCount: 0, acceptedTokenCount: 0, usedEntryCount: 0, errors: ["vocabulary merge allowlist must be an array"] };
-
-  const errors = [];
-  const acceptedTokens = new Set();
-  const corpusRecords = new Map(corpus.filter((record) => record.relation === "all-boundary").map((record) => [allowlistInputKey(record.input), record]));
-  const seen = new Set();
-  let previousSortKey;
-  let usedEntryCount = 0;
-
-  for (const [index, entry] of allowlist.entries()) {
-    const keys = entry != null && typeof entry === "object" && !Array.isArray(entry) ? Object.keys(entry) : [];
-    if (keys.join("\0") !== "input\0before\0after\0reason") errors.push(`allowlist entry ${index} must use stable keys input, before, after, reason`);
-    const input = Array.isArray(entry?.input) ? entry.input : [];
-    if (input.length !== 2 || !input.every((token) => typeof token === "string")) errors.push(`allowlist entry ${index} must contain exactly two raw input tokens`);
-    const [token, allToken] = input;
-    if (typeof token === "string") acceptedTokens.add(token);
-    if (entry?.reason !== "v02-all-boundary") errors.push(`allowlist entry ${index} must use reason "v02-all-boundary"`);
-    if (input.some((raw) => typeof raw === "string" && raw.includes("*"))) errors.push(`allowlist entry ${index} contains a forbidden wildcard token`);
-    if (typeof token !== "string" || typeof allToken !== "string" || !GLOBAL_KEYWORD_SET.has(allToken.slice(6)) || !allToken.startsWith("reset:") || token.startsWith("reset:")) errors.push(`allowlist entry ${index} must describe one vocabulary token followed by one reset:* token emitting CSS all`);
-    if (entry?.before !== allToken || entry?.after !== `${token} ${allToken}`) errors.push(`allowlist entry ${index} must record the exact before and after output`);
-
-    const inputKey = allowlistInputKey(input);
-    const sortKey = input.join(" ");
-    if (previousSortKey != null && compareText(previousSortKey, sortKey) > 0) errors.push(`allowlist entry ${index} is not sorted by joined raw input`);
-    previousSortKey = sortKey;
-    if (seen.has(inputKey)) errors.push(`allowlist entry ${index} duplicates ${input.join(" ")}`);
-    seen.add(inputKey);
-
-    const record = corpusRecords.get(inputKey);
-    if (record == null || record.baselineOutput !== entry?.before) errors.push(`allowlist entry ${index} does not match a generated all-boundary corpus record`);
-    else usedEntryCount++;
-  }
-
-  return { entryCount: allowlist.length, acceptedTokenCount: acceptedTokens.size, usedEntryCount, errors };
-}
-
 function mergerOutput(merge, input) {
   try {
     const output = merge(...input);
@@ -260,17 +215,13 @@ function mergerOutput(merge, input) {
 }
 
 /** Compare a corpus across local and composed mergers, including repeat calls. */
-export function auditVocabularyMergeCorpus(corpus, mergers, allowlist = ALL_BOUNDARY_ALLOWLIST) {
-  const allowlistSummary = validateVocabularyMergeAllowlist(allowlist, corpus);
-  const approvals = new Map(allowlist.map((entry) => [allowlistInputKey(entry.input), entry]));
+export function auditVocabularyMergeCorpus(corpus, mergers) {
   const details = [];
   let comparisonCount = 0;
-  let baselineChangeCount = 0;
   let mismatchCount = 0;
-  let unallowlistedChangeCount = 0;
   let repeatMismatchCount = 0;
 
-  function compareOutput(record, variant, phase, result, expected, approval, firstOutput) {
+  function compareOutput(record, variant, phase, result, firstOutput) {
     comparisonCount++;
     const label = `${variant.name} ${phase}`;
     if (result.error != null) {
@@ -278,13 +229,9 @@ export function auditVocabularyMergeCorpus(corpus, mergers, allowlist = ALL_BOUN
       if (details.length < 50) details.push(`${label} threw/failed for ${record.input.join(" ")}: ${result.error}`);
       return;
     }
-    if (result.output !== expected) {
+    if (result.output !== record.baselineOutput) {
       mismatchCount++;
-      if (details.length < 50) details.push(`${label} returned ${JSON.stringify(result.output)} for ${record.input.join(" ")}; expected ${JSON.stringify(expected)}`);
-    }
-    if (result.output !== record.baselineOutput && (approval == null || result.output !== approval.after)) {
-      unallowlistedChangeCount++;
-      if (details.length < 50) details.push(`${label} produced unallowlisted baseline change for ${record.input.join(" ")}`);
+      if (details.length < 50) details.push(`${label} returned ${JSON.stringify(result.output)} for ${record.input.join(" ")}; expected ${JSON.stringify(record.baselineOutput)}`);
     }
     if (phase === "repeat" && result.output !== firstOutput) {
       repeatMismatchCount++;
@@ -293,30 +240,22 @@ export function auditVocabularyMergeCorpus(corpus, mergers, allowlist = ALL_BOUN
   }
 
   for (const record of corpus) {
-    const inputKey = allowlistInputKey(record.input);
-    const candidateApproval = approvals.get(inputKey);
-    const approval = candidateApproval?.before === record.baselineOutput ? candidateApproval : undefined;
-    const expected = approval?.after ?? record.baselineOutput;
-    if (expected !== record.baselineOutput) baselineChangeCount++;
     const local = record.relation.startsWith("icon-") ? { name: "icon-local", merge: mergers.iconLocal } : { name: "standard-local", merge: mergers.standardLocal };
     const variants = [local, ...mergers.variants];
 
     for (const variant of variants) {
       const first = mergerOutput(variant.merge, record.input);
-      compareOutput(record, variant, "first", first, expected, approval);
+      compareOutput(record, variant, "first", first);
       const repeat = mergerOutput(variant.merge, record.input);
-      compareOutput(record, variant, "repeat", repeat, expected, approval, first.output);
+      compareOutput(record, variant, "repeat", repeat, first.output);
     }
   }
 
   return {
     corpusCount: corpus.length,
     comparisonCount,
-    baselineChangeCount,
     mismatchCount,
-    unallowlistedChangeCount,
     repeatMismatchCount,
-    allowlist: allowlistSummary,
     details,
   };
 }
@@ -353,19 +292,15 @@ export async function runVocabularyMergeAuditCheck() {
     .sort(([left], [right]) => compareText(left, right))
     .map(([relation, count]) => `${relation}=${count}`)
     .join(" ");
-  const unusedAllowlistEntries = result.allowlist.entryCount - result.allowlist.usedEntryCount;
-
   console.log(`vocabulary merge corpus records=${result.corpusCount} ${relations}`);
-  console.log(`allowlist entries=${result.allowlist.entryCount} accepted-tokens=${result.allowlist.acceptedTokenCount} used=${result.allowlist.usedEntryCount} unused=${unusedAllowlistEntries}`);
-  console.log(`comparisons=${result.comparisonCount} baseline-changes=${result.baselineChangeCount} mismatches=${result.mismatchCount} unallowlisted=${result.unallowlistedChangeCount} repeat-mismatches=${result.repeatMismatchCount}`);
+  console.log(`comparisons=${result.comparisonCount} mismatches=${result.mismatchCount} repeat-mismatches=${result.repeatMismatchCount}`);
 
-  const failed = result.allowlist.errors.length > 0 || result.mismatchCount > 0 || result.unallowlistedChangeCount > 0 || result.repeatMismatchCount > 0 || unusedAllowlistEntries !== 0;
+  const failed = result.mismatchCount > 0 || result.repeatMismatchCount > 0;
   if (failed) {
-    for (const error of result.allowlist.errors) console.error(`  - ${error}`);
     for (const detail of result.details) console.error(`  - ${detail}`);
     return false;
   }
-  console.log("✓ vocabulary merge audit: every local/composed/order/cache/repeat comparison matches its approved baseline");
+  console.log("✓ vocabulary merge audit: every local/composed/order/cache/repeat comparison matches its current baseline");
   return true;
 }
 

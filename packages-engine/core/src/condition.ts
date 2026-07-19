@@ -1,22 +1,19 @@
 /**
- * The `@` condition axis (feature #02) — the spine of the v0 language.
+ * The `@` condition axis — the spine of the v0 language.
  *
  * In TeaCSS, `@` unifies every "selector / condition relative to `&` (the classed
  * element)": pseudo-classes, pseudo-elements, target combinators, relations, media,
  * and arbitrary selectors are all the same axis. A token may carry many `@cond`
  * segments; they are always AND (there is no OR), and the rightmost element is the
- * one styled. See `v00-atomic-language.md` §Structure Rules 3 / §Symbol Responsibilities.
+ * one styled. See `docs/proposals/v00-teacss.md` for the current language contract.
  *
- * This module is the **core parsing primitive**, consistent with `parseClassToken`
- * (#01): it classifies each condition by first-character dispatch, resolves the
+ * This module is the **core parsing primitive**, consistent with `parseClassToken`:
+ * it classifies each condition by first-character dispatch, resolves the
  * purely-structural kinds (self-class/id, pseudo-element, target combinator) itself,
  * and routes everything it cannot resolve — named conditions (`hover`, `md`,
  * `group-hover`, `media(...)`) and arbitrary selectors (`[…]`) — through a
- * **resolver hook** so later features extend the vocabulary:
- *   - #05 pseudo-classes/elements, #06 relations/attributes/direction/media,
- *     #07 NOT, #08 breakpoints, #10 arbitrary at-rules, #11 container queries
- *     register named resolvers;
- *   - #09 registers the arbitrary-selector resolver.
+ * **resolver hook** so presets can register named and arbitrary-selector
+ * vocabulary without moving that vocabulary into core.
  *
  * Core owns the mechanism (classification, the hook registry, canonical assembly);
  * presets own the vocabulary.
@@ -30,9 +27,9 @@ export type ConditionKind =
   | "pseudo-element"
   /** `@>li` `@_p` `@+span` `@~span` `@>*` — a combinator + target; the target is styled. */
   | "target"
-  /** `@[…]` — an arbitrary selector (`&` implicit). Resolved by a hook (#09). */
+  /** `@[…]` — an arbitrary selector (`&` implicit). Resolved by a hook. */
   | "arbitrary"
-  /** Letter-first: a named condition (pseudo-class / media / relation / breakpoint / at-rule). Resolved by hooks (#05–#11). */
+  /** Letter-first: a named condition (pseudo-class / media / relation / breakpoint / at-rule). Resolved by hooks. */
   | "named";
 
 /** A single `@cond` segment parsed into structured form (no CSS resolved yet). */
@@ -40,7 +37,7 @@ export interface ParsedCondition {
   /** The segment without its leading `@`, exactly as written (e.g. `hover`, `.is-dragging`, `>li:hover`, `!disabled`). */
   raw: string;
   kind: ConditionKind;
-  /** True when the segment began with `!` (NOT). The `!` is stripped from `value`. Refined in #07. */
+  /** True when the segment began with `!` (NOT). The `!` is stripped from `value`. */
   negate: boolean;
   /** The classification payload, after stripping a leading `!` (e.g. `hover`, `.is-dragging`, `>li:hover`, `[…]`). */
   value: string;
@@ -58,7 +55,7 @@ const COMBINATORS: Record<string, string> = {
  * Classify a single condition segment (without its leading `@`).
  *
  * Pure and total. A leading `!` sets `negate` and is stripped before dispatch.
- * First-character dispatch follows v00 §Structure Rules 3:
+ * First-character dispatch follows the current condition grammar:
  *   `::` → pseudo-element · `.`/`#` → self · `> _ + ~` → target · `[` → arbitrary · else → named.
  */
 export function parseCondition(raw: string): ParsedCondition {
@@ -86,7 +83,7 @@ export function parseConditions(conditions: string[]): ParsedCondition[] {
  * order conditions were written in.
  */
 export interface ResolvedCondition {
-  /** Ancestor prepended before the subject, e.g. `.group:hover ` (relational variants, #06). */
+  /** Ancestor prepended before the subject, e.g. `.group:hover `. */
   prefix?: string;
   /** Combinator + target appended after the subject, shifting the styled element, e.g. ` > li`. */
   combinator?: string;
@@ -94,7 +91,7 @@ export interface ResolvedCondition {
   suffix?: string;
   /** Pseudo-element on the styled element, e.g. `::after`. At most one per token. */
   pseudoElement?: string;
-  /** At-rule wrapping the whole rule, e.g. `@media (min-width: 48rem)` (media/container, #08/#10/#11). */
+  /** At-rule wrapping the whole rule, e.g. `@media (min-width: 48rem)`. */
   parent?: string;
 }
 
@@ -108,8 +105,8 @@ export interface ConditionResolveContext {
 
 /**
  * A resolver hook. Returns a {@link ResolvedCondition} when it handles `cond`,
- * or `undefined` to defer to the next hook. Registered by later features
- * (#05–#11 for named, #09 for arbitrary).
+ * or `undefined` to defer to the next hook. Presets register hooks for named
+ * and arbitrary conditions.
  */
 export type ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveContext) => ResolvedCondition | undefined;
 
@@ -149,7 +146,7 @@ export interface ResolveConditionsResult {
  * Anything left over is returned in `unresolved` (it stays unresolved until a
  * feature registers a hook for it).
  *
- * Enforces "at most one pseudo-element per token" (v00 §Structure Rules 3).
+ * Enforces at most one pseudo-element per token.
  */
 export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = [], theme?: object): ResolveConditionsResult {
   const ctx: ConditionResolveContext = { conditions, theme };

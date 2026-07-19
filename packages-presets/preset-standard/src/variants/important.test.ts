@@ -7,7 +7,7 @@ async function css(input: string) {
   return (await gen.generate(input, { preflights: false, minify: true })).css;
 }
 
-describe("!important suffix (v00 §结构规则 2)", () => {
+describe("!important utility suffix", () => {
   test("scale value: p:4! → padding !important", async () => {
     expect(await css("p:4!")).toBe(".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
 /**
- * #18 Shortcuts — confirm TeaCSS shortcut behavior: a shortcut compiles to a
+ * Confirm TeaCSS shortcut behavior: a shortcut compiles to a
  * same-named class (merged styles), not inlined atomic utilities. Uses small
  * inline rules so the assertions don't depend on the preset's evolving ruleset.
  */
@@ -10,7 +10,7 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
   return createGenerator(config);
 }
 
-describe("shortcuts (#18)", () => {
+describe("shortcut generation", () => {
   it("static shortcut compiles to a same-named class with merged styles", async () => {
     const g = await gen({
       rules: [
@@ -44,7 +44,7 @@ describe("shortcuts (#18)", () => {
     expect(css).toBe(".boxed{color:red;background-color:gray;}");
   });
 
-  it("a utility with a condition inside a shortcut generates an extra rule (#18 + @ axis)", async () => {
+  it("a utility with a condition inside a shortcut generates an extra rule", async () => {
     // The condition rides the utility, producing a conditioned selector for the shortcut class.
     const g = await gen({
       rules: [["text:red", { color: "red" }]],

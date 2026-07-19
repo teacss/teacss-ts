@@ -3,6 +3,7 @@ import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isCssString, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -46,16 +47,6 @@ const animationFillValues = new Set(["none", "forwards", "backwards", "both"]);
 const animationPlayValues = new Set(["paused", "running"]);
 const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 
-function resolveKeywordList(value: string, allowed: ReadonlySet<string>): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
-  if (indirect != null) return indirect;
-  if (allowed.has(value)) return value;
-  const arbitrary = h.bracket(value);
-  if (arbitrary == null) return;
-  const items = splitTopLevelCommas(arbitrary);
-  return items.length > 0 && items.every((item) => allowed.has(item)) ? arbitrary : undefined;
-}
-
 function resolveAnimationIteration(value: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null) return indirect;
@@ -79,10 +70,6 @@ function resolveAnimationTimeline(value: string): string | undefined {
   const items = splitTopLevelCommas(candidate);
   const valid = items.length > 0 && items.every((item) => item === "auto" || item === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) || /^(?:scroll|view)\(.*\)$/.test(item));
   return valid ? candidate : undefined;
-}
-
-function isCssString(value: string): boolean {
-  return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
 }
 
 function isKeyframesName(value: string): boolean {

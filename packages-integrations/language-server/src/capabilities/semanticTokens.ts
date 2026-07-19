@@ -6,7 +6,7 @@ const empty: SemanticTokens = { data: [] };
 
 /**
  * Thin LSP adapter: forwards a `textDocument/semanticTokens/full` request to the
- * language service, which produces Master-CSS-style token highlighting.
+ * language service, which produces TeaCSS token-part highlighting.
  */
 export function registerSemanticTokens(connection: Connection, documents: TextDocuments<TextDocument>, getService: () => TeacssLanguageService | undefined) {
   connection.languages.semanticTokens.on(async (params): Promise<SemanticTokens> => {

@@ -237,7 +237,7 @@ describe("scrollbar-thumb / scrollbar-track (composable halves of scrollbar-colo
   assertRule(["scrollbar-thumb:red-500", "scrollbar-track:gray-150"], `.scrollbar-thumb\\:red-500{--T-scrollbar-thumb:var(--color-red-500);${COMPOSITE}}.scrollbar-track\\:gray-150{--T-scrollbar-track:var(--color-gray-150);${COMPOSITE}}`);
 });
 
-describe("scrollbar: overload removed (v00.01) — every value now emits nothing", () => {
+describe("scrollbar shorthand values are unsupported", () => {
   assertRule("scrollbar:thin", "");
 });
 

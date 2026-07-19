@@ -1,8 +1,8 @@
 /**
- * Media-feature & direction conditions for the `@` condition axis (feature #06).
+ * Media-feature and direction conditions for the `@` condition axis.
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
- * attribute (`prefix`), per v00 §条件词汇:
+ * attribute selector (`prefix`):
  *   dark / light       -> .dark / .light ancestor (class)   [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)

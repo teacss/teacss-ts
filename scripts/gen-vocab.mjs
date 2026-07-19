@@ -106,9 +106,8 @@ for (const [category, groups] of Object.entries(categories)) {
 
 if (emptyTokens.length === 0 && overlongTokens.length === 0 && manifestErrors.length === 0) {
   const { result: mergeAudit } = await auditVocabularyMergeTables(out);
-  manifestErrors.push(...mergeAudit.allowlist.errors, ...mergeAudit.details);
+  manifestErrors.push(...mergeAudit.details);
   if (mergeAudit.mismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.mismatchCount} mismatches`);
-  if (mergeAudit.unallowlistedChangeCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.unallowlistedChangeCount} unallowlisted baseline changes`);
   if (mergeAudit.repeatMismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.repeatMismatchCount} repeated-call mismatches`);
 }
 

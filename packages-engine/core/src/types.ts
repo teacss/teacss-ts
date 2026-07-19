@@ -719,7 +719,7 @@ export interface UserOnlyOptions<Theme extends object = object> {
   theme?: Theme;
 
   /**
-   * Layout name of shortcuts
+   * Layer name for shortcuts
    *
    * @default 'shortcuts'
    */
@@ -733,7 +733,8 @@ export interface UserOnlyOptions<Theme extends object = object> {
   envMode?: "dev" | "build";
 
   /**
-   * legacy.renderModernChunks need to be consistent with @vitejs/plugin-legacy
+   * @deprecated TeaCSS does not read this option, so it has no effect. It is
+   * retained only for configuration compatibility.
    */
   legacy?: {
     renderModernChunks: boolean;
@@ -770,7 +771,7 @@ export interface TeacssPluginContext<Config extends UserConfig = UserConfig> {
    */
   tokens: Set<string>;
   /**
-   * Map for all module's raw content
+   * Current transformed or extracted content keyed by module ID
    */
   modules: BetterMap<string, string>;
   /**
@@ -864,7 +865,7 @@ export interface ContentOptions {
   /**
    * Filters to determine whether to extract certain modules from the build tools' transformation pipeline.
    *
-   * Currently only works for Vite and Webpack integration.
+   * Used by integrations that receive source modules from a build pipeline.
    *
    * Set `false` to disable.
    */
@@ -900,14 +901,14 @@ export interface ContentOptions {
  */
 export interface PluginOptions {
   /**
-   * Load from configs files
-   *
-   * set `false` to disable
+   * @deprecated TeaCSS resolves configuration from the CSS entry. This option
+   * is retained for configuration compatibility and has no effect.
    */
   configFile?: string | false;
 
   /**
-   * List of files that will also trigger config reloads
+   * @deprecated TeaCSS tracks the CSS entry and its preset graph directly.
+   * This option is retained for configuration compatibility and has no effect.
    */
   configDeps?: string[];
 
@@ -922,7 +923,7 @@ export interface PluginOptions {
    * Supported sources:
    * - `filesystem` - extract from file system
    * - `inline` - extract from plain inline text
-   * - `pipeline` - extract from build tools' transformation pipeline, such as Vite and Webpack
+   * - `pipeline` - extract from a build tool's transformation pipeline
    *
    * The usage extracted from each source will be **merged** together.
    */

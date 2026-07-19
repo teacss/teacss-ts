@@ -4,9 +4,6 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
   },
-  deps: {
-    neverBundle: ["magic-string"],
-  },
   format: ["esm"],
   sourcemap: false,
   treeshake: true,

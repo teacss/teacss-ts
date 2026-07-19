@@ -27,11 +27,11 @@
   "dependencies": {
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/preset-icons": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
     "css-tree": "catalog:"
   },
   "devDependencies": {
+    "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
     "magic-string": "catalog:"

@@ -10,7 +10,7 @@ describe("border bare defaults removed", () => {
   assertPrimitives("border-d", "");
 });
 
-describe("border: shorthand escape — only []/$var/global resolve (v00.01, no value overload)", () => {
+describe("border shorthand accepts only bracketed, variable, or global-keyword values", () => {
   assertRule("border:[1px_solid_red]", ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
   assertRule("border:[3px]", ".border\\:\\[3px\\]{border:3px;}");
   assertRule("border:$x", ".border\\:\\$x{border:var(--x);}");
@@ -30,7 +30,7 @@ describe("border: shorthand escape — only []/$var/global resolve (v00.01, no v
   assertMerge(["border-t-color:blue-800@hover", "border:[1px_solid_red]@hover"], "border:[1px_solid_red]@hover");
 });
 
-describe("border-<dir>: directional shorthand escape — only []/$var/global resolve (v00.01)", () => {
+describe("directional border shorthands accept only bracketed, variable, or global-keyword values", () => {
   assertRule("border-t:[2px_solid_red]", ".border-t\\:\\[2px_solid_red\\]{border-top:2px solid red;}");
   assertRule("border-r:[1px_dashed]", ".border-r\\:\\[1px_dashed\\]{border-right:1px dashed;}");
   assertRule("border-x:$x", ".border-x\\:\\$x{border-left:var(--x);border-right:var(--x);}");
@@ -295,7 +295,7 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
 
 const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
 
-describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
+describe("bare divide-axis utilities use 1px and reject value overloads", () => {
   assertRule("divide-x", `:where(.divide-x>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-y", `:where(.divide-y>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x:2", "");

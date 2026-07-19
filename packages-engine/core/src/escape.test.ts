@@ -3,15 +3,15 @@ import { toEscapedSelector } from "./generator";
 import { escapeSelector } from "./utils/escape";
 
 /**
- * Feature #04 — selector escaping.
+ * Selector escaping.
  *
  * A whole token is used as the class name; when emitting CSS every special char
  * (`: @ / [ ] ! . #` …) must be escaped so the result is a valid CSS selector.
  * This feature owns ONLY the class-name escaping; assembling the real selector
- * (`@hover` → `:hover`, `@>li` → ` > li`) is #02 + the #05–#11 variant handlers.
+ * (`@hover` → `:hover`, `@>li` → ` > li`) belongs to condition resolution.
  *
  * These assertions lock the complete escaped output string for the spec tokens.
- * The existing escape implementation already satisfies #04; this guards it.
+ * These tests guard the existing escape implementation.
  */
 
 describe("toEscapedSelector — complete class-name escaping (spec acceptance)", () => {
@@ -19,7 +19,7 @@ describe("toEscapedSelector — complete class-name escaping (spec acceptance)",
     expect(toEscapedSelector("bg:red")).toBe(".bg\\:red");
   });
 
-  test("bg:red@hover -> .bg\\:red\\@hover (class name only; :hover appended by #02/#05)", () => {
+  test("bg:red@hover -> .bg\\:red\\@hover (class name only; :hover is appended during condition resolution)", () => {
     expect(toEscapedSelector("bg:red@hover")).toBe(".bg\\:red\\@hover");
   });
 

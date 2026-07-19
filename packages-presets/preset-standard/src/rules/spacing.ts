@@ -62,7 +62,7 @@ function* handlerSpaceReverse([, direction]: string[], { symbols }: RuleContext<
 }
 
 function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocomplete: string[]): Rule<Theme> {
-  // Negative is written in the value (`m:-4`), per v00 §值 4 — there is no
+  // Negative spacing is written in the value (`m:-4`); there is no
   // property-side `-m:4`. The value may therefore start with `-`.
   return [
     matcher,

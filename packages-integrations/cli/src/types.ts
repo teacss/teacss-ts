@@ -66,7 +66,7 @@ export interface CliOptions extends CliGenericOptions {
    * - 'multi': Output each CSS file separately with filename format `${originFile}-[hash]`
    * - 'single': Merge multiple CSS files into one output file named `outFile-merged.css`
    *
-   * @default false
+   * @default true
    */
   splitCss?: boolean | "multi" | "single";
 

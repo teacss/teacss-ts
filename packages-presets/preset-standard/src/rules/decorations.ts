@@ -28,7 +28,7 @@ function resolveDecorationLength(value: string, keywords: ReadonlySet<string>, a
 }
 
 export const decorations: Rule<Theme>[] = [
-  // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
+  // ── text-* longhands — each maps 1:1 to its property; there is no `text:` overload. ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
   // text-align-all / text-group-align: CSS Text L4 alignment controls; combinations or strings use `[…]`.
@@ -53,7 +53,7 @@ export const decorations: Rule<Theme>[] = [
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
 
-  // ── text decoration uses the focused `decoration-{line,style,color,thickness}:` prefixes. No `decoration:` family overload (v00.01). ──
+  // ── Text decoration uses focused `decoration-{line,style,color,thickness}:` prefixes, with no `decoration:` family overload. ──
   // `decoration-line:` emits text-decoration-line using CSS values directly.
   ...makeStaticRules("decoration-line", constants.decorationLineValues, { property: "text-decoration-line" }),
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
@@ -91,7 +91,7 @@ export const decorations: Rule<Theme>[] = [
   makeGlobalValueRule(/^text-spacing-trim:(.+)$/, "text-spacing-trim", ["text-spacing-trim:(space-all|normal|space-first|trim-start|trim-both|trim-all|auto)"]),
   makeGlobalValueRule(/^text-spacing:(.+)$/, "text-spacing", ["text-spacing:(none|auto)", "text-spacing:[]"]),
   makeGlobalValueRule(/^text-orientation:(.+)$/, "text-orientation", "text-orientation:[]"),
-  // color: `text-color:` only (no `text:` overload — v00.01); set alignment via `text-align:`, transform via `text-transform:`, etc.
+  // Color uses `text-color:` only; set alignment via `text-align:`, transform via `text-transform:`, and so on.
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
   makeGlobalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),

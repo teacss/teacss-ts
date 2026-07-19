@@ -35,7 +35,7 @@ describe("parseCondition — first-char dispatch", () => {
   });
 });
 
-describe("parseConditions — integrates with parseClassToken (#01)", () => {
+describe("parseConditions — integrates with parseClassToken", () => {
   test("classifies the condition list from a parsed token", () => {
     const token = parseClassToken("bg:red@.is-dragging@md");
     const conds = parseConditions(token.conditions);
@@ -95,7 +95,7 @@ describe("resolveConditions — core resolves structural kinds", () => {
 });
 
 describe("resolveConditions — resolver hooks (vocabulary lives outside core)", () => {
-  // Minimal stand-in for what #05/#06/#08 will register.
+  // Minimal stand-in for preset-provided condition resolvers.
   const vocab: ConditionResolver = (cond) => {
     if (cond.kind !== "named") return undefined;
     if (cond.value === "hover") return { suffix: cond.negate ? ":not(:hover)" : ":hover" };

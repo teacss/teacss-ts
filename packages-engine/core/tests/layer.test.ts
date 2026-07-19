@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator, DEFAULT_LAYERS, LAYER_PRIMITIVES, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
 
-describe("layers (#17)", () => {
+describe("layers", () => {
   it("DEFAULT_LAYERS matches the proposal order", () => {
     expect(DEFAULT_LAYERS).toEqual({
       imports: -200,

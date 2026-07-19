@@ -1,10 +1,11 @@
 /**
- * Token parsing skeleton (feature #01).
+ * Token parsing primitives.
  *
  * Splits a single TeaCSS class token into its stable structural parts so every
  * later stage (the `@` condition axis, escaping, rules) can build on one source
  * of truth. This module is pure structure: it does not resolve rules, variants,
- * or CSS — see `v00-atomic-language.md` §Core / §Token Shape / §Structure Rules 1–2.
+ * or CSS. The current token shape is documented in
+ * `docs/proposals/v00-teacss.md`.
  *
  * Token shape:
  *
@@ -20,7 +21,7 @@
  * - The value extends up to the first depth-0 `!` or `@`.
  * - Zero or more `@cond` segments follow; each is captured verbatim (without its
  *   leading `@`). Interpreting a condition (pseudo / target / media / NOT `!…` …)
- *   is feature #02's job.
+ *   belongs to the condition pipeline.
  */
 
 export interface ParsedClassToken {

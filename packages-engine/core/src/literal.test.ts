@@ -127,7 +127,7 @@ describe("normalizeArbitraryValue — spec acceptance criteria", () => {
   });
 
   test("literal operator chars survive inside [] (not parsed as @ / ! / /)", () => {
-    // The depth-0 parser (#01/#02) keeps these inside [], and normalization keeps them verbatim.
+    // The depth-0 parser keeps these inside [], and normalization keeps them verbatim.
     expect(normalizeArbitraryValue("[a@b!c/d]")).toBe("a@b!c/d");
   });
 

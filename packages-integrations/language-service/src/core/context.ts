@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { findEntry } from "@teacss/config";
-import type { TeacssPluginContext, UserConfig } from "@teacss/core";
+import type { TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { createNanoEvents, isCssId, notNull } from "@teacss/core";
 import { createContext } from "@teacss/runtime";
 import { setBoundedMapValue } from "../utils/bounded-map";
@@ -241,7 +241,6 @@ export class ContextManager {
       const pnpPath = path.join(dir, file);
       if (existsSync(pnpPath)) {
         try {
-          // eslint-disable-next-line ts/no-require-imports
           require(pnpPath).setup();
           this.yarnPnpSetupFailures.delete(pnpPath);
         } catch (error) {
@@ -283,10 +282,10 @@ export class ContextManager {
     return (lifecycleVersion === undefined || lifecycleVersion === this.lifecycleVersion) && loadVersion === (this.contextLoadVersions.get(dir) ?? 0);
   }
 
-  private logConfigInfo(sources: string[], uno: any) {
+  private logConfigInfo(sources: string[], generator: TeacssGenerator) {
     const sourcesStr = sources.length === 1 ? sources[0] : `\n${sources.map((s) => `  - ${s}`).join("\n")}`;
     this.log(`🛠 New configuration loaded from ${sourcesStr}`);
-    this.log(`ℹ️ ${uno.config.presets.length} presets, ${uno.config.rulesSize} rules, ${uno.config.shortcuts.length} shortcuts, ${uno.config.variants.length} variants, ${uno.config.transformers?.length || 0} transformers loaded`);
+    this.log(`ℹ️ ${generator.config.presets.length} presets, ${generator.config.rulesSize} rules, ${generator.config.shortcuts.length} shortcuts, ${generator.config.variants.length} variants, ${generator.config.transformers?.length || 0} transformers loaded`);
   }
 
   private finishLoading(dir: string, context: UnoContext, lifecycleVersion: number | undefined, loadVersion: number) {

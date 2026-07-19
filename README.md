@@ -92,13 +92,6 @@ cn("p:4", "p:invalid"); // "p:invalid"
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 
-## v02.01 Merge Migration
-
-Unsupported and empty values no longer receive runtime merge protection;
-tokens with the same parsed shape now conflict normally. `reset:*` emits CSS `all`
-and deliberately conflicts only with another `reset:*`, so it never removes an
-unrelated utility. Review components that relied on either previous behavior.
-
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.

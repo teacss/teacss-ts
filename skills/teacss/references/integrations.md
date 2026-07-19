@@ -117,8 +117,8 @@ export default {
 ```
 
 The PostCSS plugin injects generated utilities into the current stylesheet and
-transforms `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Use
-`/* @teacss-placeholder */` only when a fixed injection point is needed.
+transforms `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Use `@teacss;`
+to choose the injection point.
 
 ## CLI
 
@@ -172,8 +172,8 @@ preset's icon mode. CSS helpers receive the raw qualified value:
 }
 ```
 
-Do not generate the former `i-carbon-sun`, `i-carbon:sun`, custom-prefix, or
-`icon:carbon:sun` spellings; they are not compatibility aliases.
+Do not generate `i-carbon-sun`, `i-carbon:sun`, custom-prefix, or
+`icon:carbon:sun`; these spellings are unsupported.
 
 ## Inspector
 

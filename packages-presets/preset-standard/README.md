@@ -54,13 +54,6 @@ same direct plugin composition without hidden transforms or metadata. The
 zero-config `cn` from this package remains standard-only. The all-in-one `cn`
 from `teacss` includes the official icon plugin by default.
 
-## v02.01 Migration
-
-Remove assumptions that generator-invalid values preserve an earlier class.
-Also replace any reliance on `reset:*` deleting other standard utilities; it now
-merges only with `reset:*`. Conditions and important markers still participate in
-normal cascade resolution.
-
 ## Vocabulary
 
 The preset covers layout, spacing, sizing, positioning, typography, color,

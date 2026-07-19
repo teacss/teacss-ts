@@ -4,7 +4,7 @@ import { assertMerge, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 import { cn } from "../merge";
 
-describe("theme variables (#14)", () => {
+describe("theme variables", () => {
   assertRule("m:$gap", ".m\\:\\$gap{margin:var(--gap);}");
   assertRule("p:$my-var", ".p\\:\\$my-var{padding:var(--my-var);}");
 

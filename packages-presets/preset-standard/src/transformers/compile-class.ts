@@ -1,5 +1,5 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
-import { escapeRegExp, expandGroups, expandVariantGroup } from "@teacss/core";
+import { escapeRegExp, expandGroups, expandVariantGroup, hash } from "@teacss/core";
 
 interface RegisteredCompileClass {
   body: string;
@@ -99,8 +99,8 @@ export interface CompileClassOptions {
    * the global flag `/g`.
    *
    * @note
-   * This parameter is backwards compatible. It accepts string only trigger
-   * words, like `:css:` or a regex literal.
+   * Accepts either a literal trigger string, such as `:css:`, or a regular
+   * expression.
    *
    * @default `/(["'`])\s*:css-?(?<name>\S+)?:\s([\s\S]*?)\1/g`
    */
@@ -159,8 +159,7 @@ export default function transformerCompileClass(options: CompileClassOptions = {
     return current;
   };
 
-  // Provides backwards compatibility. We either accept a trigger string which
-  // gets turned into a regexp (like previously) or a regex literal directly.
+  // Normalize literal trigger strings once; regular expressions are used as-is.
   const regexp = typeof trigger === "string" ? new RegExp(`(["'\`])\\s*${escapeRegExp(trigger)}\\s([\\s\\S]*?)\\1`, "g") : trigger;
 
   return {
@@ -223,16 +222,4 @@ export default function transformerCompileClass(options: CompileClassOptions = {
       if (replaceModuleDefinitions(stateOf(generator), generator, id, new Map(), options.layer)) invalidate();
     },
   };
-}
-
-function hash(str: string) {
-  let i;
-  let l;
-  let hval = 0x811c9dc5;
-
-  for (i = 0, l = str.length; i < l; i++) {
-    hval ^= str.charCodeAt(i);
-    hval += (hval << 1) + (hval << 4) + (hval << 7) + (hval << 8) + (hval << 24);
-  }
-  return `00000${(hval >>> 0).toString(36)}`.slice(-6);
 }

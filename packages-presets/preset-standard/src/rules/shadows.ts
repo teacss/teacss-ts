@@ -163,7 +163,7 @@ function shadowOutlineRules(): Rule<Theme>[] {
 }
 
 // Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
-// globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
+// globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
 function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
@@ -184,7 +184,7 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     if (scale?.[value]) return [shadowDeclaration(property, layerVar, themedShadowValue(scale[value], colorVar)), ...properties];
 
     const arbitrary = h.bracket.cssvar(value);
-    // a bare color no longer dispatches here (v00.01) — use the explicit *-color: prefix.
+    // A bare color does not dispatch here; use the explicit *-color: prefix.
     if (arbitrary == null) return;
     if (scaleKey === "textShadow" && hasInvalidTextShadowRadius(arbitrary)) return;
     // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.

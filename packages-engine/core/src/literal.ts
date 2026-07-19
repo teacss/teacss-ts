@@ -1,18 +1,18 @@
 /**
- * Literal regions — `()` and `[]` (feature #03).
+ * Literal regions — `()` and `[]`.
  *
  * Inside `()` (a CSS function) and `[]` (an arbitrary value / selector), characters
  * are taken literally and operators do not participate in symbol parsing — they only
- * act at depth 0 (handled by #01 / #02). This module turns the *contents* of those
- * regions into their final CSS form, per v00 §Structure Rules 4 / §Values 6:
+ * act at depth 0 in the token and condition parsers. This module turns the
+ * *contents* of those regions into their final CSS form:
  *
  * - `()` = CSS function: `_` stays literal (`var(--my_var)`), and `calc` / `clamp` /
  *   `min` / `max` operators get surrounding spaces the engine fills in.
  * - `[]` = arbitrary value / selector: `_` means a space, `\_` means a literal
  *   underscore (`|` is NOT used for spaces). `_` inside a nested `()` stays literal.
  *
- * These are pure string utilities (consistent with #01 `parseClassToken` and #02
- * `condition`). They do not resolve rules, theme, or bracket *type hints*
+ * These are pure string utilities, consistent with `parseClassToken` and the
+ * condition parser. They do not resolve rules, theme, or bracket *type hints*
  * (`[color:red]` etc.) — that interpretation belongs to the rule/preset layer.
  */
 
@@ -246,7 +246,7 @@ export interface NormalizeArbitraryOptions {
 }
 
 /**
- * Normalize a value's literal regions to final CSS, per v0 §Structure Rules 4 / §Values 6.
+ * Normalize a value's literal regions to final CSS.
  *
  * - A `[…]` arbitrary value has its brackets stripped and underscores expanded
  *   (`_`→space, `\_`→`_`, `_` inside `()` kept).

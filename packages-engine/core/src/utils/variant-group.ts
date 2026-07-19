@@ -1,6 +1,6 @@
 import type { HighlightAnnotation, MagicStringLike } from "../types";
-import { notNull } from ".";
 import { escapeRegExp } from "./escape";
+import { notNull } from "./helpers";
 
 const regexCache: Record<string, RegExp> = {};
 

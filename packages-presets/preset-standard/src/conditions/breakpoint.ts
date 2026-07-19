@@ -1,11 +1,11 @@
 /**
- * Breakpoint conditions for the `@` condition axis (feature #08).
+ * Breakpoint conditions for the `@` condition axis.
  *
  * Mobile-first viewport breakpoints. A bare `@sm` is the viewport (container
- * queries use the `@container-*` prefix, #11). Named breakpoints come from
+ * queries use the `@container-*` prefix). Named breakpoints come from
  * `theme.breakpoint` — read from the resolve context, so user overrides apply;
  * the preset default (`themes/breakpoint.ts`) is the single source for the
- * shipped scale. Each produces an at-rule `parent`, per v00 §结构规则 3:
+ * shipped scale. Each produces an at-rule `parent` wrapper:
  *   sm … xl     -> @media (min-width: <value>)
  *   max-sm …    -> @media (max-width: <value>)
  *   min-[600px] -> @media (min-width: 600px)

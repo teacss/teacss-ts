@@ -1,7 +1,7 @@
 import { parseClassToken } from "@teacss/core";
 
 /**
- * Token-level syntax highlighting (Master-CSS-style), preset-aware.
+ * Preset-aware token-level syntax highlighting.
  *
  * Decomposes a single TeaCSS class token into its grammatical parts so an editor
  * can color each part distinctly. The structural split follows the documented

@@ -9,7 +9,7 @@ function build(token: string, subject: string, theme?: object) {
   return { ...built, unresolved };
 }
 
-describe("#08 breakpoints (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
+describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
   test("d:flex@md -> @media (min-width: 1024px)", () => {
     expect(build("d:flex@md", ".d\\:flex").parents).toEqual(["@media (min-width: 1024px)"]);
   });
@@ -40,7 +40,7 @@ describe("#08 breakpoints (theme.breakpoint: sm 768px · md 1024px · lg 1280px 
   });
 });
 
-describe("#11 container queries", () => {
+describe("container-query conditions", () => {
   test("d:flex@container-sm -> @container (min-width: 24rem)", () => {
     expect(build("d:flex@container-sm", ".d\\:flex").parents).toEqual(["@container (min-width: 24rem)"]);
   });
@@ -62,7 +62,7 @@ describe("#11 container queries", () => {
   });
 });
 
-describe("#10 arbitrary at-rules", () => {
+describe("arbitrary at-rule conditions", () => {
   test("d:flex@media(min-width:600px) -> @media (min-width:600px)", () => {
     expect(build("d:flex@media(min-width:600px)", ".d\\:flex").parents).toEqual(["@media (min-width:600px)"]);
   });
@@ -83,7 +83,7 @@ describe("#10 arbitrary at-rules", () => {
   });
 });
 
-describe("#09 arbitrary selector @[…]", () => {
+describe("arbitrary selector conditions (@[…])", () => {
   test("implicit leading & : @[>li.active] -> subject>li.active", () => {
     expect(build("text:red@[>li.active]", ".text\\:red").selector).toBe(".text\\:red>li.active");
   });

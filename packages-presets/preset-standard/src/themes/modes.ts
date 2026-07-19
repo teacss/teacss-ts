@@ -1,9 +1,9 @@
 import type { Theme } from "../types";
 
 /**
- * Non-default mode color overrides (#16). `theme.colors` is the default
+ * Non-default mode color overrides. `theme.colors` is the default
  * (light) mode; `dark` provides the full dark ramp for every palette. Users
- * extend or replace via `theme.modes` (deep-merged, #15).
+ * extend or replace these values via the deep-merged `theme.modes` configuration.
  *
  * Source: Radix UI dark style in OKLCH, as computed and published on
  * supacolors.studio (community system "Radix UI", dark style), aligned

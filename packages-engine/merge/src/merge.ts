@@ -190,7 +190,7 @@ function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null
   return atoms;
 }
 
-function sameAtoms(left: readonly string[], right: readonly string[]): boolean {
+function sameOrderedStrings(left: readonly string[], right: readonly string[]): boolean {
   if (left.length !== right.length) return false;
   for (let index = 0; index < left.length; index++) {
     if (left[index] !== right[index]) return false;
@@ -210,7 +210,7 @@ function addStaticMeta(target: Map<string, StaticEntry>, record: Readonly<Record
       target.set(key, { atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, source });
       continue;
     }
-    if (sameAtoms(previous.atoms, atoms)) continue;
+    if (sameOrderedStrings(previous.atoms, atoms)) continue;
 
     throw new MergerProtocolError("STATIC_CONFLICT_COLLISION", `static ${kind} "${key}" has conflicting atom sets from "${previous.source}" and "${source}"`, plugin);
   }
@@ -421,14 +421,6 @@ function intersects(left: RankedOccurrence, right: RankedOccurrence): boolean {
   return false;
 }
 
-function equalConditions(left: readonly string[], right: readonly string[]): boolean {
-  if (left.length !== right.length) return false;
-  for (let index = 0; index < left.length; index++) {
-    if (left[index] !== right[index]) return false;
-  }
-  return true;
-}
-
 function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, laterCoversEarlier: boolean): ResolveVerdict {
   if (earlier.view.important !== later.view.important) return later.view.important ? "earlier" : "later";
   return laterCoversEarlier ? "earlier" : "none";
@@ -462,7 +454,7 @@ function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly Ra
   const earlier = survivors[earlierIndex];
   for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
     const later = survivors[laterIndex];
-    if (!equalConditions(earlier.view.conditions, later.view.conditions)) continue;
+    if (!sameOrderedStrings(earlier.view.conditions, later.view.conditions)) continue;
     if (!intersects(earlier, later)) continue;
     resolveAndDrop(earlier, later, overlap, hooks, dropped);
   }

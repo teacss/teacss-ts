@@ -224,7 +224,7 @@ export class TeacssLanguageService {
     return { ctx, id, code };
   }
 
-  /** Master-CSS-style token highlighting as LSP semantic tokens. */
+  /** TeaCSS token-part highlighting as LSP semantic tokens. */
   async getSemanticTokens(doc: TextDocument): Promise<SemanticTokens> {
     const empty: SemanticTokens = { data: [] };
     const feature = "semantic tokens";

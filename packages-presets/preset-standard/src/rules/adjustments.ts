@@ -2,6 +2,7 @@ import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, hyphenToSpace, isCssTimeValue, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
 const appearanceValues = new Set(constants.appearanceValues);
@@ -16,13 +17,6 @@ const windowDragValues = new Set(constants.windowDragValues);
 const forcedColorAdjustValues = new Set(constants.forcedColorAdjustValues);
 const caretShapeValues = new Set(constants.caretShapeValues);
 const printColorAdjustValues = new Set(constants.printColorAdjustValues);
-
-function resolveKeyword(value: string, allowed: ReadonlySet<string>): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
-  if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  return allowed.has(candidate) ? candidate : undefined;
-}
 
 function resolveColorScheme(value: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);

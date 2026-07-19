@@ -67,7 +67,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
     }
   }
 
-  // Named color palette -> `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
+  // The named color palette becomes `--color-<name>-<step>` in the default mode.
   if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
 
   // Semantic color roles -> `--color-<role>`.
@@ -77,7 +77,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
 }
 
 /**
- * Mode override CSS (#16). `theme.colors` and `theme.semanticColors` are
+ * Mode override CSS. `theme.colors` and `theme.semanticColors` are
  * the default mode (emitted into the base `:root`); each entry in `theme.modes`
  * overrides color variables under the mode's class ancestor (`dark`/`light` use
  * the configured selectors). The default mode itself is skipped (it is already

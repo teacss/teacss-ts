@@ -1,14 +1,14 @@
 /**
- * Attribute conditions for the `@` condition axis (feature #06, attributes).
+ * Attribute conditions for the `@` condition axis.
  *
- * `aria-*` and `data-*` compile to attribute selectors on the subject (`suffix`),
- * per v00 §条件词汇:
+ * `aria-*` and `data-*` compile to attribute selectors appended to the classed
+ * subject (`suffix`):
  *   data-active          -> [data-active]           (boolean presence)
  *   data-[size=large]    -> [data-size="large"]     (arbitrary key=value)
  *   aria-checked         -> [aria-checked="true"]    (known aria booleans)
  *   aria-[expanded=true] -> [aria-expanded="true"]  (arbitrary)
  *
- * Because these are suffixes, NOT (#07) negates them as `:not([...])`.
+ * Because these are suffixes, `@!` negation wraps them as `:not([...])`.
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";

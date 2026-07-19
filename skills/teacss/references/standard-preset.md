@@ -34,8 +34,8 @@ shadow outlines: `inset-shadow:`, `inset-shadow-color:`,
 composition variables use the same spelling, including `--T-inset-shadow`,
 `--T-inset-shadow-color`, `--T-inset-shadow-outline-shadow`, and
 `--T-inset-shadow-outline-color`. Custom inset-shadow theme steps use
-`theme.insetShadow` and the `--inset-shadow-*` namespace. The former
-`i-shadow*` and `inset-ring*` spellings are not compatibility aliases.
+`theme.insetShadow` and the `--inset-shadow-*` namespace. `i-shadow*` and
+`inset-ring*` are not supported spellings.
 
 A shadow theme-step opacity modifier such as `shadow:2x/20` keeps the selected
 step's default color and applies TeaCSS's 20% opacity mix to it. The same
@@ -46,9 +46,8 @@ The box-shadow-based outline component uses only the explicit
 `shadow-outline` and bare `inset-shadow-outline` are not utilities. Colors remain
 separate through `shadow-outline-color:` and `inset-shadow-outline-color:`, while
 an outside gap uses `shadow-outline-offset:` and
-`shadow-outline-offset-color:`. The former `ring-*`, `i-ring-*`, `boxrim-*`,
-and `i-boxrim-*` utility spellings are not compatibility aliases; migrate them
-directly to `shadow-outline-*` or `inset-shadow-outline-*`.
+`shadow-outline-offset-color:`. `ring-*`, `i-ring-*`, `boxrim-*`, and
+`i-boxrim-*` are not supported utility spellings.
 
 ## Major Utility Families
 
@@ -68,8 +67,8 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse:collapse`, `cursor:pointer`, `sr:only` |
 
-`reset:<keyword>` emits the CSS `all` property. The former `all:*` token
-prefix is not a compatibility alias.
+`reset:<keyword>` emits the CSS `all` property. `all:*` is not a supported
+token prefix.
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
 `flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit

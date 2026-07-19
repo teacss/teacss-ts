@@ -122,9 +122,10 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
         case "/overview": {
           const v = store.version();
           if (overviewCache?.version === v) return send(overviewCache.data);
-          const tokens = allTokens(tokenView(modules));
+          const moduleTokens = tokenView(modules);
+          const tokens = allTokens(moduleTokens);
           const input = tokens.size ? tokens : ctx.tokens;
-          const dto = await generateDTO(generator, input, { moduleTokens: tokenView(modules) });
+          const dto = await generateDTO(generator, input, { moduleTokens });
           const data: OverviewInfo = { ...dto, gzipSize: gzipLen(dto.css) };
           overviewCache = { version: v, data };
           return send(data);
@@ -136,9 +137,9 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
           return send(await generateDTO(generator, token, { safelist }));
         }
         case "/module": {
-          const entry = modules.get(url.searchParams.get("id") ?? "");
-          if (!entry) return send({ error: "module not found" }, 404);
           const id = url.searchParams.get("id") ?? "";
+          const entry = modules.get(id);
+          if (!entry) return send({ error: "module not found" }, 404);
           const dto = await generateDTO(generator, entry.tokens, { id, moduleTokens: tokenView(modules) });
           return send({ ...dto, id, code: entry.code, gzipSize: gzipLen(dto.css) });
         }
@@ -203,9 +204,9 @@ export function pluginInspector(): Plugin {
     for (const pendingId of latestModuleTransforms.keys()) {
       if (cleanId(pendingId) === key) latestModuleTransforms.delete(pendingId);
     }
-    const changed = moduleParts.delete(key) || modules.delete(key);
-    modules.delete(key);
-    if (changed) bump();
+    const hadParts = moduleParts.delete(key);
+    const hadModule = modules.delete(key);
+    if (hadParts || hadModule) bump();
   }
 
   function disposeServerBindings() {

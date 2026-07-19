@@ -241,7 +241,7 @@ describe("vertical-align (full name only)", () => {
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
 });
 
-describe("v00.52 CSS Inline 3 baseline controls", () => {
+describe("CSS Inline Layout Level 3 baseline controls", () => {
   assertRule("dominant-baseline:auto", ".dominant-baseline\\:auto{dominant-baseline:auto;}");
   assertRule("dominant-baseline:central", ".dominant-baseline\\:central{dominant-baseline:central;}");
   assertRule("dominant-baseline:$x", ".dominant-baseline\\:\\$x{dominant-baseline:var(--x);}");
@@ -272,7 +272,7 @@ describe("v00.52 CSS Inline 3 baseline controls", () => {
   assertMerge(["alignment-baseline:text-top", "vertical-align:baseline"], "vertical-align:baseline");
 });
 
-describe("v00.52 CSS Inline 3 text edge controls", () => {
+describe("CSS Inline Layout Level 3 text-edge controls", () => {
   assertRule("line-fit-edge:leading", ".line-fit-edge\\:leading{line-fit-edge:leading;}");
   assertRule("line-fit-edge:text", ".line-fit-edge\\:text{line-fit-edge:text;}");
   assertRule("line-fit-edge:ideographic-ink", ".line-fit-edge\\:ideographic-ink{line-fit-edge:ideographic-ink;}");
@@ -298,7 +298,7 @@ describe("v00.52 CSS Inline 3 text edge controls", () => {
   assertRule("inline-sizing:unset", ".inline-sizing\\:unset{inline-sizing:unset;}");
 });
 
-describe("v00.52 CSS Inline 3 initial letter controls", () => {
+describe("CSS Inline Layout Level 3 initial-letter controls", () => {
   assertRule("initial-letter-align:alphabetic", ".initial-letter-align\\:alphabetic{initial-letter-align:alphabetic;}");
   assertRule("initial-letter-align:ideographic", ".initial-letter-align\\:ideographic{initial-letter-align:ideographic;}");
   assertRule("initial-letter-align:hanging", ".initial-letter-align\\:hanging{initial-letter-align:hanging;}");
@@ -402,7 +402,7 @@ describe("white-space-collapse", () => {
   assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve@hover"], "white-space-collapse:preserve@hover");
 });
 
-describe("v00.52 white-space trim and text wrapping controls", () => {
+describe("white-space trimming and text-wrapping controls", () => {
   assertRule("white-space-trim:none", ".white-space-trim\\:none{white-space-trim:none;}");
   assertRule("white-space-trim:discard-before", ".white-space-trim\\:discard-before{white-space-trim:discard-before;}");
   assertRule("white-space-trim:[discard-before_discard-after]", ".white-space-trim\\:\\[discard-before_discard-after\\]{white-space-trim:discard-before discard-after;}");
@@ -436,7 +436,7 @@ describe("hyphenate-character", () => {
   assertRule("hyphenate-character:unset", ".hyphenate-character\\:unset{hyphenate-character:unset;}");
 });
 
-describe("v00.52 hyphenate limit controls", () => {
+describe("hyphenation limit controls", () => {
   assertRule("hyphenate-limit-zone:2", ".hyphenate-limit-zone\\:2{hyphenate-limit-zone:2px;}");
   assertRule("hyphenate-limit-zone:25%", ".hyphenate-limit-zone\\:25\\%{hyphenate-limit-zone:25%;}");
   assertRule("hyphenate-limit-zone:[4em]", ".hyphenate-limit-zone\\:\\[4em\\]{hyphenate-limit-zone:4em;}");
@@ -484,7 +484,7 @@ describe("text-combine-upright", () => {
   assertMerge(["text-combine-upright:none", "text-combine-upright:digits"], "text-combine-upright:digits");
 });
 
-describe("v00.52 ruby and bidi typography controls", () => {
+describe("ruby annotation and bidirectional text controls", () => {
   assertRule("unicode-bidi:normal", ".unicode-bidi\\:normal{unicode-bidi:normal;}");
   assertRule("unicode-bidi:isolate-override", ".unicode-bidi\\:isolate-override{unicode-bidi:isolate-override;}");
   assertRule("unicode-bidi:$x", ".unicode-bidi\\:\\$x{unicode-bidi:var(--x);}");

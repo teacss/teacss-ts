@@ -63,7 +63,7 @@ describe("unsupported background-position longhands", () => {
   assertRule("bg-position-c:$c", "");
 });
 
-describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
+describe("background shorthand is unsupported; bg:<value> emits no CSS", () => {
   assertRule("bg:red-500", "");
 });
 

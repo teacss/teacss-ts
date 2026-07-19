@@ -99,12 +99,6 @@ bun add @teacss/merge
 import { createMerger } from "@teacss/merge";
 ```
 
-## v02.01 Merge Migration
-
-Generator-invalid and empty values no longer preserve an earlier valid class;
-they merge by parsed shape. `reset:*` no longer performs cross-property cleanup.
-Review component fallbacks that depended on either old behavior.
-
 ## Status
 
 TeaCSS is currently pre-1.0 and under active development.

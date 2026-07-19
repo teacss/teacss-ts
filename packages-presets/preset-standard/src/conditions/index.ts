@@ -1,10 +1,10 @@
 /**
  * Condition-axis vocabulary for preset-standard.
  *
- * These `ConditionResolver`s extend the core `@` condition axis (#02) with the
- * standard preset vocabulary: pseudo-classes (#05), NOT (#07), relations /
- * attributes / direction / media features (#06), breakpoints (#08), arbitrary
- * selectors (#09), arbitrary at-rules (#10), and container queries (#11).
+ * These `ConditionResolver`s extend the core `@` condition axis with the
+ * standard preset vocabulary: pseudo-classes, negation, relations, attributes,
+ * direction and media features, breakpoints, arbitrary selectors, arbitrary
+ * at-rules, and container queries.
  *
  * `conditionResolvers(options)` returns the ordered list to pass to the core
  * `resolveConditions(parsed, resolvers)`; first match wins.

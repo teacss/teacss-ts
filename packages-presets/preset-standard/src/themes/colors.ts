@@ -1,11 +1,11 @@
 import type { Theme } from "../types";
 
 /**
- * Named color palette (v00 §值 2, renumbered in v00.32): named colors, each a
- * 12-step scale whose step names encode their visual role (Radix 1–12 mapped
- * to `100…950`). Compiled to namespaced CSS variables `--color-<name>-<step>` by
- * the theme preflight (#15), referenced via `bg-color:red-500` (#13). The default
- * (light) ramp; `dark` overrides live in `modes.ts` (#16).
+ * Named color palette. Each color has a 12-step `100…950` scale whose step
+ * names encode its visual role. The theme preflight compiles the palette to
+ * namespaced CSS variables such as `--color-<name>-<step>`, referenced by
+ * utilities such as `bg-color:red-500`. This is the default light ramp;
+ * dark-mode overrides live in `modes.ts`.
  *
  *   100,150           Backgrounds          (app bg / subtle bg)
  *   200,300,400       Interactive          (UI element / hovered / active-selected)
@@ -15,8 +15,8 @@ import type { Theme } from "../types";
  *
  * `150` and `850` are the two half-steps (Radix 2 and 10). Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
- * UI", light style). Users override or extend via `theme.colors`
- * (deep-merged, #15) and may reset a color with `$reset`.
+ * UI", light style). Users override or extend the palette through the
+ * deep-merged `theme.colors` configuration and may reset a color with `$reset`.
  */
 export const colors = {
   gray: {

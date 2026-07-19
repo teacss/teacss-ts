@@ -9,7 +9,7 @@ function build(token: string, subject: string, options = {}) {
   return { ...built, unresolved };
 }
 
-describe("#06 relations", () => {
+describe("relational conditions", () => {
   test("text:red@group-hover -> .group:hover .…", () => {
     const { selector } = build("text:red@group-hover", ".text\\:red");
     expect(selector).toBe(".group:hover .text\\:red");
@@ -36,7 +36,7 @@ describe("#06 relations", () => {
   });
 });
 
-describe("#06 attributes", () => {
+describe("attribute conditions", () => {
   test("@data-active -> [data-active]", () => {
     expect(build("x@data-active", ".x").selector).toBe(".x[data-active]");
   });
@@ -58,7 +58,7 @@ describe("#06 attributes", () => {
   });
 });
 
-describe("#06 direction", () => {
+describe("writing-direction conditions", () => {
   test('@rtl -> [dir="rtl"] ancestor', () => {
     expect(build("x@rtl", ".x").selector).toBe('[dir="rtl"] .x');
   });
@@ -67,7 +67,7 @@ describe("#06 direction", () => {
   });
 });
 
-describe("#06 media features", () => {
+describe("media and environment conditions", () => {
   test("@dark / @light -> class ancestor (.dark / .light); OS preference is @os-dark", () => {
     const dark = build("x@dark", ".x");
     expect(dark.selector).toBe(".dark .x");
@@ -92,7 +92,7 @@ describe("#06 media features", () => {
   });
 });
 
-describe("#06 media features — v00.33 common additions", () => {
+describe("OS color-scheme, transparency, and pointer media conditions", () => {
   test("@os-dark / @os-light (always OS media, distinct from @dark/@light)", () => {
     expect(build("x@os-dark", ".x").parents).toEqual(["@media (prefers-color-scheme: dark)"]);
     expect(build("x@os-light", ".x").parents).toEqual(["@media (prefers-color-scheme: light)"]);
@@ -109,7 +109,7 @@ describe("#06 media features — v00.33 common additions", () => {
     expect(build("x@touch", ".x").parents).toEqual(["@media (hover: none) and (pointer: coarse)"]);
     expect(build("x@stylus", ".x").parents).toEqual(["@media (hover: none) and (pointer: fine)"]);
   });
-  // (NOT-negation of media features now works — covered in the v00.34 "#07 NOT" block.)
+  // Media-feature negation is covered by the at-rule negation block below.
   test("stacks with a pseudo suffix (media parent + :hover)", () => {
     const b = build("x@os-dark@hover", ".x");
     expect(b.parents).toEqual(["@media (prefers-color-scheme: dark)"]);
@@ -117,13 +117,13 @@ describe("#06 media features — v00.33 common additions", () => {
   });
 });
 
-describe("#10 functional @supports / @media / @container", () => {
+describe("functional @supports, @media, and @container conditions", () => {
   test("@supports(...) passes the query through verbatim", () => {
     expect(build("x@supports(display:flex)", ".x").parents).toEqual(["@supports (display:flex)"]);
   });
 });
 
-describe("#07 NOT negates at-rule parents (v00.34, Tailwind not-* parity)", () => {
+describe("condition negation for at-rule parents", () => {
   test("@!forced-colors / @!motion-reduce -> @media not (…)", () => {
     expect(build("x@!forced-colors", ".x").parents).toEqual(["@media not (forced-colors: active)"]);
     expect(build("x@!motion-reduce", ".x").parents).toEqual(["@media not (prefers-reduced-motion: reduce)"]);
@@ -145,7 +145,7 @@ describe("#07 NOT negates at-rule parents (v00.34, Tailwind not-* parity)", () =
   });
 });
 
-describe("#06 media features — v00.34 additions", () => {
+describe("inversion, scripting, and additional pointer media conditions", () => {
   test("inverted-colors / noscript", () => {
     expect(build("x@inverted-colors", ".x").parents).toEqual(["@media (inverted-colors: inverted)"]);
     expect(build("x@noscript", ".x").parents).toEqual(["@media (scripting: none)"]);
@@ -158,7 +158,7 @@ describe("#06 media features — v00.34 additions", () => {
   });
 });
 
-describe("#06 group/peer/in + aria & data (v00.34)", () => {
+describe("relational ARIA and data conditions", () => {
   test("group-aria-* / peer-aria-* compose the attribute onto the marker", () => {
     expect(build("x@group-aria-checked", ".x").selector).toBe('.group[aria-checked="true"] .x');
     expect(build("x@peer-aria-[expanded=true]", ".x").selector).toBe('.peer[aria-expanded="true"] ~ .x');
@@ -169,7 +169,7 @@ describe("#06 group/peer/in + aria & data (v00.34)", () => {
   });
 });
 
-describe("#06 stacking with #05 (selector-first normalization)", () => {
+describe("selector-first normalization across relational and pseudo-class conditions", () => {
   test("relation prefix + pseudo suffix + media parent compose regardless of order", () => {
     const a = build("x@group-hover@hover@os-dark", ".x");
     const b = build("x@os-dark@hover@group-hover", ".x");

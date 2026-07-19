@@ -211,7 +211,7 @@ function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): 
 }
 
 export function splitCode(code: string): string[] {
-  // Expand `{decl;decl}@cond` grouping (#24) before splitting; the default split
+  // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
   code = expandGroups(code);
 

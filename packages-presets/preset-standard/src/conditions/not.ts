@@ -1,8 +1,8 @@
 /**
- * NOT prefix `@!x` for the `@` condition axis (feature #07).
+ * Negation prefix `@!x` for the `@` condition axis.
  *
- * Per v00, negation is the `!` prefix after `@` (positionally distinct from
- * the value-suffix `!` = `!important`). The core parser (#02) already strips the
+ * Negation is the `!` prefix after `@`, positionally distinct from the value
+ * suffix `!` that emits `!important`. The core parser already strips the
  * leading `!` into `cond.negate`; this module turns that flag into `:not(…)` around
  * whatever a vocabulary resolver produced — so every named/self condition is
  * negatable without each resolver knowing about negation.

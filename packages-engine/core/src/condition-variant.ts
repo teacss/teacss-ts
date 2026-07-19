@@ -1,6 +1,6 @@
 /**
  * The `@` condition axis variant — the generic bridge from the pure condition
- * primitives (#02) into the live generator.
+ * primitives into the live generator.
  *
  * The primitives in `./condition` are pure: they classify and resolve `@cond`
  * segments into {@link ResolvedCondition} parts, but do not touch the generator.

@@ -16,7 +16,7 @@ describe("aspect-ratio", () => {
   assertRule("aspect-ratio:-1/2", "");
 });
 
-describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
+describe("object-fit and object-position utilities; the object shorthand is unsupported", () => {
   assertRule("object-fit:contain", ".object-fit\\:contain{object-fit:contain;}");
   assertRule("object-fit:cover", ".object-fit\\:cover{object-fit:cover;}");
   assertRule("object-fit:fill", ".object-fit\\:fill{object-fit:fill;}");

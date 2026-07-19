@@ -53,7 +53,7 @@ describe("marker-side", () => {
   assertRule("list-marker-side:match-self", "");
 });
 
-describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
+describe("list-style shorthand values are unsupported", () => {
   assertRule("list-style:inside", "");
 });
 

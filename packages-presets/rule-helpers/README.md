@@ -3,8 +3,11 @@
 **Helpers for writing TeaCSS presets and directive transforms.**
 
 This package provides value parsers, bracket helpers, CSS color utilities,
-theme-function transforms, pseudo/variant helpers, and shared constants used by
-the standard preset.
+theme-function transforms, and shared constants used by the standard preset.
+
+Property-side pseudo and variant helpers remain exported for compatibility but
+model retired syntax such as `hover:p:4`. Do not use them for new presets; use
+TeaCSS's suffix condition model, such as `p:4@hover`, instead.
 
 ## Usage
 

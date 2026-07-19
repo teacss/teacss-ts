@@ -5,7 +5,6 @@ import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, T
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
-import { deprecationCheck } from "./deprecation";
 import { collectModuleCleanupErrors } from "./module-cleanup";
 import { acquireModuleLifecycle, beginModuleExtraction, forgetModuleContent, forgetModuleOutput, forgetModuleSource, getModuleContent, getModuleContents, getModuleSource, getModuleSources, isModuleCleanupActive, markModuleRemoved, rememberModuleContent, rememberModuleOutput, wasModuleRemoved } from "./module-state";
 import { stripSkippedCode } from "./skip-code";
@@ -368,7 +367,6 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     // transformer or extractor staging fails later.
     configFileList = result.sources;
     resolveConfigResult(result);
-    deprecationCheck(result.config);
 
     const previousTransformers = [...(generator.config.transformers ?? [])];
 

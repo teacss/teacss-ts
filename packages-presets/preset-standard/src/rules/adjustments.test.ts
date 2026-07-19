@@ -188,7 +188,7 @@ describe("forced-color-adjust", () => {
   assertMerge(["forced-color-adjust:none", "sr:only"], "forced-color-adjust:none sr:only");
 });
 
-describe("v00.52 UI interaction properties", () => {
+describe("CSS UI interaction properties", () => {
   assertRule("caret-animation:auto", ".caret-animation\\:auto{caret-animation:auto;}");
   assertRule("caret-animation:manual", ".caret-animation\\:manual{caret-animation:manual;}");
   assertRule("caret-animation:$mode", ".caret-animation\\:\\$mode{caret-animation:var(--mode);}");

@@ -2,6 +2,7 @@ import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { resolveKeyword, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
 // `transition:colors` etc → the property list it animates.
@@ -17,23 +18,6 @@ const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color
 const TRANSITION_PRESET_MAP: Record<string, string> = { full: DEFAULT_TRANSITION, ...PROPERTY_MAP };
 const transitionBehaviorValues = new Set(["normal", "allow-discrete"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
-
-function resolveKeywordList(value: string, allowed: ReadonlySet<string>): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
-  if (indirect != null) return indirect;
-  if (allowed.has(value)) return value;
-  const arbitrary = h.bracket(value);
-  if (arbitrary == null) return;
-  const items = splitTopLevelCommas(arbitrary);
-  return items.length > 0 && items.every((item) => allowed.has(item)) ? arbitrary : undefined;
-}
-
-function resolveSingleKeyword(value: string, allowed: ReadonlySet<string>): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
-  if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  return allowed.has(candidate) ? candidate : undefined;
-}
 
 function resolveTransitionProperty(value: string): string | undefined {
   const mapped = PROPERTY_MAP[value];
@@ -105,5 +89,5 @@ export const transitions: Rule<Theme>[] = [
   [/^view-transition-name:(.+)$/, ([, v]) => ({ "view-transition-name": resolveSingleCustomIdent(v, new Set(["none"])) }), { autocomplete: ["view-transition-name:none", "view-transition-name:auto", "view-transition-name:match-element", "view-transition-name:[]"] }],
   [/^view-transition-class:(.+)$/, ([, v]) => ({ "view-transition-class": resolveCustomIdentSequence(v) }), { autocomplete: ["view-transition-class:none", "view-transition-class:[]"] }],
   [/^view-transition-group:(.+)$/, ([, v]) => ({ "view-transition-group": resolveSingleCustomIdent(v) }), { autocomplete: ["view-transition-group:normal", "view-transition-group:contain", "view-transition-group:nearest", "view-transition-group:[]"] }],
-  [/^view-transition-scope:(.+)$/, ([, v]) => ({ "view-transition-scope": resolveSingleKeyword(v, viewTransitionScopeValues) }), { autocomplete: ["view-transition-scope:none", "view-transition-scope:all"] }],
+  [/^view-transition-scope:(.+)$/, ([, v]) => ({ "view-transition-scope": resolveKeyword(v, viewTransitionScopeValues) }), { autocomplete: ["view-transition-scope:none", "view-transition-scope:all"] }],
 ];

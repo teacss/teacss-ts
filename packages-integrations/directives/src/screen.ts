@@ -2,8 +2,7 @@ import type { Atrule } from "css-tree";
 import { resolveScreenQuery } from "../../screen-core";
 import type { TransformerDirectivesContext } from "./types";
 
-// eslint-disable-next-line regexp/no-misleading-capturing-group
-const screenRuleRE = /(@screen [^{]+)(.+)/g;
+const screenRuleRE = /(@screen [^{]+).+/g;
 
 export function handleScreen({ code, generator }: TransformerDirectivesContext, node: Atrule) {
   if (node.prelude?.type !== "Raw") return;

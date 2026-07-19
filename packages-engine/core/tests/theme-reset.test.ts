@@ -1,7 +1,7 @@
 import { expect, it } from "bun:test";
 import { mergeDeep } from "@teacss/core";
 
-// #15 — theme category replacement via `$reset`.
+// Theme category replacement via `$reset`.
 
 it("mergeDeep $reset: deep-merges a category by default (other shades preserved)", () => {
   const base = { colors: { red: { "06": "#a00", "07": "#900" } } };

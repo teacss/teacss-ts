@@ -1,3 +1,4 @@
+import { COLOR_STEPS } from "./color-steps";
 import { buildNamespaces, classifyCustomVar } from "./customToTheme";
 import { scanCustomBlocks } from "./scanCustom";
 
@@ -11,7 +12,7 @@ export interface CustomDiagnostic {
   message: string;
 }
 
-const PALETTE_STEPS = "100 150 200 300 400 500 600 700 800 850 900 950";
+const PALETTE_STEPS = COLOR_STEPS.join(" ");
 
 function messageFor(property: string, reason: CustomDiagnostic["reason"]): string {
   return reason === "unknown-prefix" ? `@custom var "${property}" matches no theme namespace — not registered (emitted as a plain :root var).` : `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
@@ -20,7 +21,7 @@ function messageFor(property: string, reason: CustomDiagnostic["reason"]): strin
 /**
  * Position-aware `@custom` diagnostics: for every `--x` declaration inside a
  * `@custom {}` block that won't register (unknown namespace prefix, or an
- * illegal color step — decision 11), return its source range + a message.
+ * illegal color step), return its source range + a message.
  * `themeKeys` are the scale-namespace keys of the resolved preset theme.
  *
  * Shares the classification with `customToTheme`, so the editor and the build

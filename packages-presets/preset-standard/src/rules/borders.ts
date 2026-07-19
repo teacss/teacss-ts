@@ -269,7 +269,7 @@ function resolveBorderImageRepeat(value: string): string | undefined {
 export const borders: Rule<Theme>[] = [
   ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
   ...borderStaticRules("style", constants.borderStyleValues),
-  // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
+  // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeStaticRules("border-shape", constants.borderShapeValues),
   ...makeStaticRules("corner-shape", constants.cornerShapeValues),

@@ -2,10 +2,10 @@ import { defineConfig } from "tsdown";
 
 // Two outputs, emitted side by side so the .vsix is self-contained:
 // - the extension client, CommonJS because the VS Code host loads it with require()
-// - the language server, a fully-bundled ESM module run as its own forked process
+// - the language server, a self-contained ESM application run as its own process
 //
-// Only `vscode` is external (provided by the host). The server bundle inlines the
-// whole @teacss/language-server stack, so nothing needs installing in the project.
+// Only `vscode` is external because the host provides it. The server output
+// bundles its runtime dependencies for a self-contained extension package.
 export default defineConfig([
   {
     entry: { extension: "src/extension.ts" },
@@ -22,9 +22,7 @@ export default defineConfig([
     entry: { server: "src/server.ts" },
     format: ["esm"],
     platform: "node",
-    // Only `vscode` is external (provided by the host). Config now resolves from
-    // the CSS entry, so the server bundle has no unconfig/jiti and no css-tree —
-    // nothing with lazy-required data files that break once inlined.
+    // Keep only the host-provided `vscode` module external.
     deps: { neverBundle: ["vscode"], onlyBundle: false },
     // The server entry is a side-effect-only import; the language-server package
     // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —

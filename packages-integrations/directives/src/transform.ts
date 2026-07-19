@@ -16,10 +16,10 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   }
   applyVariable = toArray(applyVariable || []);
 
-  const isHasApply = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
+  const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
 
   const parseCode = originalCode || code.original;
-  const hasApply = isHasApply(parseCode);
+  const hasApply = containsApplySyntax(parseCode);
   const hasScreen = parseCode.includes("@screen");
   const hasFn = hasThemeFn(parseCode) || hasIconFn(parseCode);
 
@@ -59,7 +59,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   const oldCode = code.toString();
   // Recursive calls share the outer MagicString. Only the outer call may
   // replace the whole document after every async node transform has settled.
-  if (originalCode === undefined && !isHasApply(oldCode)) {
+  if (originalCode === undefined && !containsApplySyntax(oldCode)) {
     const newCode = oldCode.replace(/([^{}]+)\{\s*\}\s*/g, (m, selector) => {
       // Only remove empty rules with valid selectors
       if (/^[\s\w\-.,#:[\]=*"'>~+^$|()\\]+$/.test(selector.trim())) return "";

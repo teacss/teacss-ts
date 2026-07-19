@@ -37,11 +37,9 @@
     "chokidar": "catalog:",
     "colorette": "catalog:",
     "consola": "catalog:",
-    "magic-string": "catalog:",
     "pathe": "catalog:",
     "perfect-debounce": "catalog:",
-    "tinyglobby": "catalog:",
-    "unplugin-utils": "catalog:"
+    "tinyglobby": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"

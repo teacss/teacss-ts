@@ -1,9 +1,9 @@
 /**
- * Container-query conditions for the `@` condition axis (feature #11).
+ * Container-query conditions for the `@` condition axis.
  *
  * The `container-` prefix distinguishes container queries from viewport
- * breakpoints (#08, bare `@sm`). Values come from `theme.container`. Each produces
- * an `@container` at-rule `parent`, per v00 §结构规则 3:
+ * breakpoints such as bare `@sm`. Values come from `theme.container`. Each
+ * produces an `@container` at-rule `parent` wrapper:
  *   container-sm          -> @container (min-width: <value>)
  *   container-max-sm      -> @container (max-width: <value>)
  *   container-min-[475px] -> @container (min-width: 475px)

@@ -1,10 +1,10 @@
 /**
- * Relational conditions for the `@` condition axis (feature #06, relations).
+ * Relational conditions for the `@` condition axis.
  *
  * Cross-element relations where an ancestor / sibling state drives the styled
  * element: `group-*`, `peer-*`, and the marker-less `in-*`. These produce a
- * `prefix` (ancestor/sibling selector placed before the subject), per v00
- * §条件词汇. Pseudo-state names reuse the #05 pseudo vocabulary.
+ * `prefix` (an ancestor or sibling selector placed before the subject).
+ * Pseudo-state names reuse the shared pseudo-class vocabulary.
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";

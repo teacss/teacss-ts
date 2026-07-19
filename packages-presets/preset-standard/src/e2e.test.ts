@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
 
 /**
- * #26 — end-to-end suite locking the v0 + v1 contract through the real preset.
+ * End-to-end coverage of the current contract through the real preset.
  * Exercises the full pipeline (extract → group → variants/@ axis → rules →
  * layers) so a regression anywhere surfaces here.
  */
@@ -31,8 +31,8 @@ describe("v0 — utilities & values", () => {
   });
 });
 
-// v00.32: palette steps renumbered 01–12 → 100…950 (hard cut, no compat aliases).
-describe("v00.32 — color step renumbering", () => {
+// Only canonical palette steps 100…950 are accepted; two-digit steps are rejected.
+describe("canonical color palette steps", () => {
   // every new step resolves (the 12 canonical numbers, light ramp)
   for (const step of ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"]) {
     test(`new step bg-color:red-${step} → var(--color-red-${step})`, async () => {
@@ -84,7 +84,7 @@ describe("v0 — @ condition axis", () => {
   });
 });
 
-describe("v0 — grouping (#24)", () => {
+describe("condition grouping", () => {
   test("{p:4;text-color:red-500}@hover distributes @hover to each", async () => {
     const out = await css("{p:4;text-color:red-500}@hover");
     expect(out).toContain(".p\\:4\\@hover:hover{padding:calc(var(--spacing) * 4);}");
@@ -92,7 +92,7 @@ describe("v0 — grouping (#24)", () => {
   });
 });
 
-describe("v1 — shortcuts (#18)", () => {
+describe("shortcut generation", () => {
   test("static shortcut compiles to a same-named class in the shortcuts layer", async () => {
     const gen = await createGenerator({ presets: [presetStandard()], shortcuts: { card: "p:4 bg-color:red-500" } });
     const res = await gen.generate("card", { preflights: false, minify: true });
@@ -100,7 +100,7 @@ describe("v1 — shortcuts (#18)", () => {
   });
 });
 
-describe("modes (#16)", () => {
+describe("color mode preflights", () => {
   test("default palette in :root + .dark override (class trigger)", async () => {
     const gen = await createGenerator({ presets: [presetStandard()] });
     const pf = (await gen.generate("bg-color:slate-950", { preflights: true, minify: true })).getLayer("preflights") ?? "";

@@ -48,7 +48,7 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:unset", ".text-transform\\:unset{text-transform:unset;}");
 });
 
-describe("v00.52 text level 4 alignment and spacing", () => {
+describe("CSS Text Level 4 alignment and spacing controls", () => {
   assertRule("text-align-all:start", ".text-align-all\\:start{text-align-all:start;}");
   assertRule("text-align-all:match-parent", ".text-align-all\\:match-parent{text-align-all:match-parent;}");
   assertRule("text-align-all:[center]", ".text-align-all\\:\\[center\\]{text-align-all:center;}");
@@ -202,7 +202,7 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration:auto", "");
 });
 
-describe("v00.52 text decoration level 3/4 controls", () => {
+describe("CSS Text Decoration Levels 3 and 4 controls", () => {
   assertRule("underline-position:auto", ".underline-position\\:auto{text-underline-position:auto;}");
   assertRule("underline-position:under", ".underline-position\\:under{text-underline-position:under;}");
   assertRule("underline-position:[under_left]", ".underline-position\\:\\[under_left\\]{text-underline-position:under left;}");

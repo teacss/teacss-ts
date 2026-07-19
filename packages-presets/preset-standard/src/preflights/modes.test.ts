@@ -12,7 +12,7 @@ async function preflightCss(themeOverride?: object, options?: object) {
   return res.getLayer("preflights") ?? res.css;
 }
 
-describe("modes (#16)", () => {
+describe("color mode preflights", () => {
   test("default mode palette is emitted into :root", async () => {
     const css = await preflightCss();
     expect(css).toContain(":where(:root)");

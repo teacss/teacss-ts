@@ -16,7 +16,7 @@ export interface ThemeAnimation {
 }
 
 export interface Theme {
-  /** Named color palette; each color is a 12-step scale `100...950` (#13, v00.32). */
+  /** Named color palette; each color is a 12-step `100...950` scale. */
   colors?: ColorPalette;
   /** Semantic color roles such as `background`, `foreground`, `border`, and `emphasis`. */
   semanticColors?: SemanticColors;
@@ -25,24 +25,24 @@ export interface Theme {
   spacing?: Record<string, string>;
   radius?: Record<string, string>;
   animation?: ThemeAnimation;
-  /** Typography scales (#15) — camelCase keys; emitted vars kebab-case (`fontWeight` → `--font-weight-5x`). */
+  /** Typography scales use camelCase keys and emit kebab-case variables (`fontWeight` → `--font-weight-5x`). */
   fontFamily?: Record<string, string>;
   fontWeight?: Record<string, string>;
   fontSize?: Record<string, string>;
   lineHeight?: Record<string, string>;
   letterSpacing?: Record<string, string>;
   wordSpacing?: Record<string, string>;
-  /** Shadow scales (#15): each entry is a list of shadow layers, emitted as `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` vars. */
+  /** Shadow scales contain layer lists emitted as `--shadow-*`, `--inset-shadow-*`, or `--text-shadow-*` variables. */
   shadow?: Record<string, string[]>;
   insetShadow?: Record<string, string[]>;
   textShadow?: Record<string, string[]>;
-  /** Filter scales (#15). */
+  /** Filter theme scales. */
   blur?: Record<string, string>;
   dropShadow?: Record<string, string[]>;
-  /** Animation/transition timing scale (#15). Durations/delays use the time handler, no theme scale. */
+  /** Animation/transition timing scale. Durations and delays use the time handler instead of a theme scale. */
   timing?: Record<string, string>;
   /**
-   * Non-default mode color overrides (#16). `theme.colors` and
+   * Non-default mode color overrides. `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
    * overrides color variables under the mode's class ancestor (`.<mode>`, or the
    * configured `dark`/`light` selector). Only declare values that differ. OS
