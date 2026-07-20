@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../packages-presets/preset-standard/src/themes/modes";
 import { PropertyIntro } from "../_shared/DemoCanvas";
@@ -58,18 +58,6 @@ export async function copyToken(text: string, onCopied: (text: string) => void, 
   } catch {}
 }
 
-function CompactHeader({ tone, title, note, aside }: { tone: Tone; title: string; note: ReactNode; aside?: ReactNode }) {
-  return (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "end", flexWrap: "wrap" }}>
-      <div style={{ display: "grid", gap: 3 }}>
-        <h3 style={{ margin: 0, fontSize: 13, fontWeight: 650, color: tone.foreground }}>{title}</h3>
-        <p style={{ margin: 0, color: tone.muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "72ch" }}>{note}</p>
-      </div>
-      {aside ? <span style={{ fontFamily: mono, fontSize: 11.5, color: tone.faint, whiteSpace: "nowrap" }}>{aside}</span> : null}
-    </div>
-  );
-}
-
 function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; tone: Tone; copiedToken: string; onCopied: (token: string) => void }) {
   const grid: CSSProperties = { display: "grid", gridTemplateColumns: "76px repeat(12, minmax(40px, 1fr))", gap: 4, alignItems: "stretch", minWidth: 620 };
   const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.faint, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
@@ -79,7 +67,9 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
 
   return (
     <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label="palette matrix">
-      <CompactHeader tone={tone} title="Palette matrix" note="Every named family is shown in source order." aside={copiedToken ? `copied ${copiedToken}` : undefined} />
+      <span className="sr:only" aria-live="polite" aria-atomic="true">
+        {copiedToken ? `copied ${copiedToken}` : ""}
+      </span>
       <div style={{ width: "100%", minWidth: 0, overflowX: "auto", overflowY: "hidden", paddingBottom: 1 }}>
         <div style={grid}>
           <div style={famLabel} />

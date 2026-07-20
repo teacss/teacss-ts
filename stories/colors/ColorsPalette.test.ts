@@ -13,6 +13,9 @@ describe("ColorsPalette", () => {
     expect(html.includes('aria-label="palette totals"')).toEqual(false);
     expect(html.includes('aria-label="palette usage bands"')).toEqual(false);
     expect(html.includes('aria-label="palette matrix"')).toEqual(true);
+    expect(html.includes("Palette matrix")).toEqual(false);
+    expect(html.includes("Every named family is shown in source order.")).toEqual(false);
+    expect(html.includes('aria-live="polite"')).toEqual(true);
     expect((html.match(/data-token="/g) ?? []).length).toEqual(372);
   });
 });
