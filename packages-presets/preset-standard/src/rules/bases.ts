@@ -3,6 +3,7 @@ import { h } from "../helpers";
 import type { Theme } from "../types";
 
 export const bases: Rule<Theme>[] = [
+  // reset rules
   [
     "reset:html",
     {
@@ -31,5 +32,6 @@ export const bases: Rule<Theme>[] = [
   ["reset:ol", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
   ["reset:ul", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
   ["reset:menu", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
+  // variable rules
   [/^\$([\w-]+):(.+)$/, ([, name, value]) => ({ [`--${name}`]: h.bracket.cssvar(value) ?? value })],
 ];

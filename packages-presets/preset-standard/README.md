@@ -29,14 +29,17 @@ cn("reset:li", "float:left"); // "reset:li float:left"
 
 ## Preflight
 
-The standard preset emits a low-specificity HTML reset and its theme CSS
-variables by default. In the programmatic preset API, `preflight: false`
-disables both. `preflight: "on-demand"` keeps the HTML reset while limiting
-theme variables to keys referenced by generated utilities.
+The standard preset emits a low-specificity foundational reset and its theme
+CSS variables by default. The reset applies `border-box` sizing to every
+element and its `::before` and `::after` pseudo-elements, then sets every
+element's margin and padding to zero and establishes a zero-width solid border.
+In the programmatic preset API,
+`preflight: false` disables both. `preflight: "on-demand"` keeps the foundational
+reset while limiting theme variables to keys referenced by generated utilities.
 
 The `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu`
-utilities reapply named pieces of that baseline to the current element. They
-mirror the corresponding document-preflight declarations and still generate when
+utilities apply explicit element reset profiles to the current element. These
+element-specific rules are not emitted by the preflight and still generate when
 `preflight: false` disables the automatic baseline.
 
 The merger uses parsed utility shape and declared footprints; it does not ask

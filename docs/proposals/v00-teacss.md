@@ -95,12 +95,16 @@ Application configuration comes from CSS. TeaCSS does not use a
 Rules, variants, vocabulary, and default theme behavior belong to presets, not
 app-level JavaScript configuration.
 
-The standard preset emits a low-specificity HTML reset and theme CSS variables
-through its default preflight. Its programmatic `preflight: "on-demand"` mode
-keeps the document reset and filters only the theme variables; setting
+The standard preset emits a low-specificity foundational reset and theme CSS
+variables through its default preflight. The reset applies `border-box` sizing
+to every element and its `::before` and `::after` pseudo-elements, then sets
+every element's margin and padding to zero and establishes a zero-width solid
+border. Its programmatic
+`preflight: "on-demand"` mode keeps that universal baseline and filters only the
+theme variables; setting
 `preflight: false` disables both. The element-local `reset:html`, `reset:li`,
-`reset:ol`, `reset:ul`, and `reset:menu` utilities reapply named portions of
-that baseline to the current element and remain available when preflights are
+`reset:ol`, `reset:ul`, and `reset:menu` utilities are explicit opt-in rules,
+are not emitted by the preflight, and remain available when preflights are
 disabled.
 
 ## Boundaries

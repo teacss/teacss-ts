@@ -43,12 +43,15 @@ behavior applies to `inset-shadow:` and `text-shadow:` theme steps.
 
 ## Preflight Reset
 
-The standard preset emits a low-specificity HTML reset through its default
-preflight. Programmatic `preflight: "on-demand"` keeps that document reset and
+The standard preset emits a low-specificity universal box-model reset through
+its default preflight: every element and its `::before` and `::after`
+pseudo-elements use `border-box`, and every element starts with zero margin,
+zero padding, and a zero-width solid border. Programmatic
+`preflight: "on-demand"` keeps that foundational reset and
 filters only theme variables; `preflight: false` disables both reset and theme
 preflights. `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu`
-reapply named portions of the same baseline to the current element. These
-profiles remain available when preflights are disabled.
+are explicit element reset profiles rather than automatic preflight styles.
+They remain available when preflights are disabled.
 
 The box-shadow-based outline component uses only the explicit
 `shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
@@ -81,6 +84,12 @@ it does not create a tag or descendant selector. The reset profiles form one
 opaque merge family, so one `reset:*` replaces another without claiming
 conflicts against ordinary utilities. CSS-wide reset keywords and variables are
 not reset profiles, and `all:*` is not a supported token prefix.
+
+Every reset profile includes `box-sizing:border-box`, zero margin and padding,
+and a zero-width solid border. `reset:html` also applies the document typography
+and text-rendering baseline; `reset:li` adds `display:block` and
+`text-align:unset`; `reset:ol`, `reset:ul`, and `reset:menu` add
+`list-style:none`.
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
 `flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit

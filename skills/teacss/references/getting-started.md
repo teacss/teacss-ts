@@ -60,8 +60,9 @@ Then write TeaCSS utilities in class strings.
 - `@custom dark {}` and other mode blocks define mode-specific overrides.
 - `@teacss;` marks where generated CSS is injected.
 - Native `@import` remains native CSS and is preserved by the entry splice.
-- The standard preset's default preflight applies a low-specificity HTML reset
-  and emits theme CSS variables.
+- The standard preset's default preflight applies a low-specificity universal
+  box-model reset and emits theme CSS variables. Element-specific resets are
+  opt-in through `reset:html|li|ol|ul|menu`.
 
 Entry discovery checks `package.json` field `"teacss": { "entry": "..." }`
 first, then `./index.css`, then `./src/index.css`.

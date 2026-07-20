@@ -90,8 +90,8 @@ earlier token when the winner emits no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` reapply
-named HTML reset profiles to the current element. The merger treats `reset:*`
+`reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` apply
+explicit HTML reset profiles to the current element. The merger treats `reset:*`
 as one opaque family: reset profiles replace one another, but their declarations
 do not conflict with ordinary property utilities.
 

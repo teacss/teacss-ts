@@ -262,6 +262,11 @@ for (const [token, location] of renderedClassTokens) {
 }
 
 const invalidDownstreamCss = [];
+const foundationalResetRE = /:where\(\*\),\s*:where\(\*\):before,\s*:where\(\*\):after\s*\{\s*box-sizing:\s*border-box;\s*\}/;
+if (!foundationalResetRE.test(downstreamCss)) {
+  invalidDownstreamCss.push("universal pseudo-element box sizing   missing after downstream CSS processing");
+}
+
 for (const [label, needle] of [
   ["font-family:sans", "font-family: var(--font-family-sans)"],
   ["font-size:[14px]", "font-size: 14px"],
@@ -288,4 +293,4 @@ console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CS
 console.log("✓ generated Token references are intentionally skipped here and validated by gen:vocab plus audit:learning");
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
 console.log("✓ generated Token reference tooltips are intentionally skipped here and validated by their focused render tests");
-console.log("✓ Storybook downstream CSS keeps shared text utilities and mask stop registrations");
+console.log("✓ Storybook downstream CSS keeps the foundational reset, shared text utilities, and mask stop registrations");

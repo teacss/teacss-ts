@@ -14,9 +14,9 @@ const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 104, display: "g
 const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
 
 function resetGuidance(value: string) {
-  if (value === "html") return "Reapplies the standard document-root baseline to the current html element.";
-  if (value === "li") return "Reapplies the standard list-item baseline to the current li element.";
-  return `Reapplies the standard ${value} list-container baseline to the current element.`;
+  if (value === "html") return "Applies the explicit document-root reset profile to the current html element.";
+  if (value === "li") return "Applies the explicit list-item reset profile to the current li element.";
+  return `Applies the explicit ${value} list-container reset profile to the current element.`;
 }
 
 const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance);
@@ -104,7 +104,7 @@ function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
 const resetExampleGroups = [
   {
     title: "Document root",
-    note: "Put reset:html on the html element when the document-root baseline needs to be reapplied explicitly.",
+    note: "Put reset:html on the html element when its element-specific defaults need to be reset explicitly.",
     samples: [<HtmlProfileSample key="reset:html" />],
   },
   {
@@ -138,8 +138,8 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="The standard preset applies a document preflight automatically. Use reset:<profile> to reapply a named HTML baseline to the current element without targeting descendants."
-      examplesNote="The list samples use the real reset profile classes; the document-root sample shows the required html placement. Every profile remains available when document preflights are disabled."
+      intro="The standard preset's reset preflight only normalizes the universal box model. Use reset:<profile> to apply an opt-in element reset bundle to the current element without targeting descendants."
+      examplesNote="The list samples use the real reset profile classes; the document-root sample shows the required html placement. Element profiles are not emitted by the preflight and remain available when preflights are disabled."
       reference={<ResetTokenReference />}
       referenceNote="All supported current-element profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
     >

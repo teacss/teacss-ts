@@ -18,6 +18,7 @@ describe("ResetDemo", () => {
     expect(html.includes(">reset:$reset</code>")).toEqual(false);
     expect(html.includes("CSS all property")).toEqual(false);
     expect(html.includes("current element")).toEqual(true);
-    expect(html.includes("document preflight")).toEqual(true);
+    expect(html.includes("reset preflight only normalizes the universal box model")).toEqual(true);
+    expect(html.includes("opt-in element reset bundle")).toEqual(true);
   });
 });

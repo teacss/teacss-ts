@@ -61,9 +61,11 @@ describe("check-demo-classes script", () => {
     expect(source).not.toContain("__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__");
   });
 
-  it("keeps generated conic stop registrations in the downstream CSS guard", () => {
+  it("keeps the foundational reset and generated conic stop registrations in the downstream CSS guard", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
+    expect(source.includes(":where\\(\\*\\):before,\\s*:where\\(\\*\\):after")).toEqual(true);
+    expect(source.includes("box-sizing:\\s*border-box")).toEqual(true);
     expect(source.includes("@property --T-g-1-at-angle")).toEqual(true);
     expect(source.includes("@property --T-g-5-at-angle")).toEqual(true);
     expect(source.includes("@property --T-g-9-at-angle")).toEqual(true);
