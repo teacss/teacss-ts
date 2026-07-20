@@ -27,6 +27,50 @@
   ],
   "reset": [
     {
+      "class": "reset:h1",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:h2",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:h3",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:h4",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:h5",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:h6",
+      "css": "box-sizing:border-box;font:unset;margin:0;"
+    },
+    {
+      "class": "reset:a",
+      "css": "box-sizing:border-box;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;"
+    },
+    {
+      "class": "reset:button",
+      "css": "box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;-webkit-tap-highlight-color:transparent;"
+    },
+    {
+      "class": "reset:select",
+      "css": "box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;"
+    },
+    {
+      "class": "reset:textarea",
+      "css": "box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;white-space:pre-wrap;"
+    },
+    {
+      "class": "reset:input-text",
+      "css": "box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;"
+    },
+    {
       "class": "reset:li",
       "css": "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;"
     },

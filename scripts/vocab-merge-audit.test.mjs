@@ -101,9 +101,9 @@ describe("vocabulary merge audit", () => {
     const output = `${result.stdout}${result.stderr}`;
 
     expect(result.status).toEqual(0);
-    expect(output.includes("reset-boundary=158480")).toEqual(true);
-    expect(output.includes("reset-family=12")).toEqual(true);
-    expect(output.includes("comparisons=5089756")).toEqual(true);
+    expect(output.includes("reset-boundary=594300")).toEqual(true);
+    expect(output.includes("reset-family=210")).toEqual(true);
+    expect(output.includes("comparisons=11194008")).toEqual(true);
     expect(output.includes("mismatches=0 repeat-mismatches=0")).toEqual(true);
-  }, 15_000);
+  }, 30_000);
 });

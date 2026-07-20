@@ -41,11 +41,23 @@ the programmatic preset API,
 reset while limiting theme variables to keys referenced by generated utilities
 or by the reset itself.
 
-The `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` utilities apply explicit
-list-element reset profiles to the current element. These element-specific rules
-are not emitted by the preflight and still generate when `preflight: false`
-disables the automatic baseline. Root and shadow-host defaults are
-preflight-only.
+The `reset:*` utilities apply explicit profiles to the current element. They
+cover headings (`reset:h1` through `reset:h6`), links and controls
+(`reset:a|button|select|input-text|textarea`), and lists
+(`reset:li|ol|ul|menu`). The profiles remove selected browser defaults with
+explicit declarations; they do not expose a generic CSS `all` reset, emit
+focus/state/placeholder selector rules, or reset `outline`. Use
+`reset:input-text` only on text-like inputs, and use `reset:button` for
+button-like input types. A generic `reset:input` is intentionally unsupported so
+callers do not apply one broad profile across checkboxes, radios, file inputs,
+and other specialized controls.
+
+This is a TeaCSS-specific subset inspired by the
+[Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
+adapted to named atomic profiles and TeaCSS merge semantics rather than copied
+as a component class. These element-specific rules are not emitted by the
+preflight and still generate when `preflight: false` disables the automatic
+baseline. Root and shadow-host defaults are preflight-only.
 
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value

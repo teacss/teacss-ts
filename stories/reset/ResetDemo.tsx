@@ -11,15 +11,39 @@ const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "any
 const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 180px", minWidth: 0 };
 const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 104, display: "grid", placeItems: "center", padding: 16, overflow: "hidden" };
 const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
+const resetControlStack: CSSProperties = { display: "grid", gap: 10, width: "min(100%, 320px)" };
 
 function resetGuidance(value: string) {
+  if (/^h[1-6]$/.test(value)) return "Removes the default font and margin from the current " + value + " heading.";
+  if (value === "a") return "Removes the default link color and decoration from the current anchor.";
+  if (value === "button") return "Neutralizes the current button or button-like input without setting outline.";
+  if (value === "input-text") return "Neutralizes a text-like input. Use this profile only on text-like input types; generic reset:input is not provided.";
+  if (value === "select") return "Neutralizes the current select without resetting its outline or adding state selectors.";
+  if (value === "textarea") return "Neutralizes the current textarea without setting resize or overflow.";
   if (value === "li") return "Applies the explicit list-item reset profile to the current li element.";
   return `Applies the explicit ${value} list-container reset profile to the current element.`;
 }
 
 const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance);
 
-const hostileListCss = `
+const hostileResetCss = `
+:where([data-reset-profile="h2"]) {
+  margin: 24px;
+  font: bold 2rem serif;
+}
+:where([data-reset-profile="a"]) {
+  color: #2563eb;
+  text-decoration: underline;
+}
+:where([data-reset-profile="button"], [data-reset-profile="input-text"], [data-reset-profile="select"], [data-reset-profile="textarea"]) {
+  appearance: auto;
+  margin: 8px;
+  padding: 8px 12px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: #e5e7eb;
+  font: menu;
+}
 :where([data-reset-profile="ol"], [data-reset-profile="ul"], [data-reset-profile="menu"]) {
   box-sizing: content-box;
   margin: 20px;
@@ -40,13 +64,54 @@ const hostileListCss = `
 function ResetTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "List reset profiles",
+      title: "Element reset profiles",
       dataValue: "element-profiles",
       rows: resetRows,
     },
   ];
 
   return <TokenReferenceGroups groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
+}
+
+function HeadingProfileSample() {
+  return (
+    <div style={resetSample}>
+      <p style={resetSampleLabel}>
+        <TokenLabel>reset:h2</TokenLabel>
+      </p>
+      <div style={resetPreviewFrame}>
+        <h2 className="reset:h2" data-reset-profile="h2" role="presentation">
+          Heading primitive
+        </h2>
+      </div>
+    </div>
+  );
+}
+
+function ControlProfileSample() {
+  return (
+    <div style={resetSample}>
+      <p style={resetSampleLabel}>
+        <TokenLabel>reset:a</TokenLabel> · <TokenLabel>reset:button</TokenLabel> · <TokenLabel>reset:input-text</TokenLabel>
+      </p>
+      <div id="reset-interactive-sample" style={resetPreviewFrame}>
+        <div style={resetControlStack}>
+          <a className="reset:a" data-reset-profile="a" href="#reset-interactive-sample">
+            Anchor primitive
+          </a>
+          <button className="reset:button" data-reset-profile="button" type="button">
+            Button primitive
+          </button>
+          <input className="reset:input-text" data-reset-profile="input-text" aria-label="Text input primitive" placeholder="Text input primitive" type="text" />
+          <select className="reset:select" data-reset-profile="select" aria-label="Select primitive" defaultValue="one">
+            <option value="one">Select primitive</option>
+            <option value="two">Second option</option>
+          </select>
+          <textarea className="reset:textarea" data-reset-profile="textarea" aria-label="Textarea primitive" defaultValue="Textarea primitive" />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
@@ -88,6 +153,11 @@ function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
 
 const resetExampleGroups = [
   {
+    title: "Text and controls",
+    note: "The profiles remove selected browser defaults from the current element. reset:input-text is only for text-like inputs; button-like input types use reset:button.",
+    samples: [<HeadingProfileSample key="reset:h2" />, <ControlProfileSample key="reset:controls" />],
+  },
+  {
     title: "List elements",
     note: "Each profile resets only the current element. Apply reset:li to each list item and the matching container profile to its list.",
     samples: [<ListProfileSample key="reset:ul" profile="ul" />, <ListProfileSample key="reset:ol" profile="ol" />, <ListProfileSample key="reset:menu" profile="menu" />],
@@ -109,7 +179,7 @@ function ResetExamplesSection() {
         )}
         rowAttribute="data-reset-example-row"
       />
-      <style>{hostileListCss}</style>
+      <style>{hostileResetCss}</style>
     </>
   );
 }
@@ -118,10 +188,10 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="The standard preset's reset preflight automatically establishes the universal box model and the document-root and shadow-host baseline. Use reset:<profile> to apply an opt-in list-element reset bundle to the current element without targeting descendants."
-      examplesNote="The list samples use the real reset profile classes. Element profiles are not emitted by the preflight and remain available when preflights are disabled."
+      intro="The standard preset's reset preflight automatically establishes the universal box model and the document-root and shadow-host baseline. Use reset:<profile> to remove selected browser defaults from the current element without exposing a generic all reset."
+      examplesNote="These Radix Themes-inspired profiles use explicit TeaCSS declarations, do not reset outlines or add focus selectors, and remain available when preflights are disabled. reset:input-text applies only to text-like inputs."
       reference={<ResetTokenReference />}
-      referenceNote="All supported list-element profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
+      referenceNote="All supported element-local profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
     >
       <ResetExamplesSection />
     </DemoCanvasWithReference>

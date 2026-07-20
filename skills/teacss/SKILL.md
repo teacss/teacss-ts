@@ -20,11 +20,15 @@ make output easy to infer from the token text.
 - Use `@!disabled` for condition negation; multiple `@cond` segments are AND conditions.
 - Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
 - Treat runtime `cn` as shape-driven: unsupported values can replace earlier
-  tokens, while current-element `reset:li|ol|ul|menu` profiles form one
-  opaque family that conflicts only with another `reset:*`.
+  tokens, while current-element heading (`reset:h1` through `reset:h6`),
+  link/control (`reset:a|button|select|input-text|textarea`), and list
+  (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
+  with another `reset:*`.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
-  model and root environments; list profiles are explicit opt-in rules.
+  model and root environments; element profiles are explicit opt-in rules that
+  remove selected browser defaults without a generic CSS `all` reset. Use
+  `reset:input-text` only for text-like inputs; `reset:input` is unsupported.
   On-demand mode keeps variables referenced by either generated utilities or
   the foundational reset.
 - Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Do not introduce `teacss.config.*`.

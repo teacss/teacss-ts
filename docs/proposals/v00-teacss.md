@@ -104,9 +104,19 @@ text-size and tab normalization, configurable sans family, normal font feature
 and variation settings, and transparent tap highlight. Its programmatic
 `preflight: "on-demand"` mode keeps that baseline and emits theme variables
 referenced by generated utilities or by the reset itself; setting
-`preflight: false` disables both. The element-local `reset:li`, `reset:ol`,
-`reset:ul`, and `reset:menu` utilities are explicit opt-in list rules, are not
-emitted by the preflight, and remain available when preflights are disabled.
+`preflight: false` disables both. Element-local `reset:*` profiles are explicit
+opt-in rules, are not emitted by the preflight, and remain available when
+preflights are disabled. Implemented profiles cover headings (`reset:h1`
+through `reset:h6`), links and controls
+(`reset:a|button|select|input-text|textarea`), and lists
+(`reset:li|ol|ul|menu`). They use explicit declarations instead of a generic
+CSS `all` reset, emit no focus/state/placeholder selector rules, and do not
+reset `outline`. `reset:input-text` is limited to text-like inputs;
+`reset:input` is unsupported so callers do not apply one broad profile across
+specialized input types. This profile set is a
+TeaCSS-specific subset inspired by the
+[Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
+adapted to TeaCSS's named atomic rules and merge contract.
 
 ## Boundaries
 

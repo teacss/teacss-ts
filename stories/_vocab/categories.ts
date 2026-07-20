@@ -116,7 +116,13 @@ const gradientStopAngleValues = ["0%", "10%", "50%", "100%", "0deg", "180deg", "
 export const categories: Record<string, VocabGroup[]> = {
   bases: [
     { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
-    { property: "reset", prefixes: ["reset"], values: ["li", "ol", "ul", "menu"], kind: "recipe", allowEquivalentDeclarations: true },
+    {
+      property: "reset",
+      prefixes: ["reset"],
+      values: ["h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "select", "textarea", "input-text", "li", "ol", "ul", "menu"],
+      kind: "recipe",
+      allowEquivalentDeclarations: true,
+    },
   ],
 
   spacing: [

@@ -35,10 +35,13 @@ describe("gen-vocab script", () => {
     expect(loaderSource.includes('import sizing from "./tables.generated/sizing.json"')).toEqual(false);
   });
 
-  it("keeps distinct element reset profiles even when list declarations match", () => {
+  it("keeps the explicit element reset profiles in authored order", () => {
     const rows = tables.bases.reset;
 
-    expect(rows.map((row) => row.class)).toEqual(["reset:li", "reset:ol", "reset:ul", "reset:menu"]);
+    expect(rows.map((row) => row.class)).toEqual(["reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6", "reset:a", "reset:button", "reset:select", "reset:textarea", "reset:input-text", "reset:li", "reset:ol", "reset:ul", "reset:menu"]);
+    expect(rows.find((row) => row.class === "reset:button")?.css).toEqual(
+      "box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;-webkit-tap-highlight-color:transparent;",
+    );
     expect(rows.find((row) => row.class === "reset:li")?.css).toEqual("box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;");
     expect(rows.find((row) => row.class === "reset:ol")?.css).toEqual(rows.find((row) => row.class === "reset:ul")?.css);
     expect(rows.find((row) => row.class === "reset:ul")?.css).toEqual(rows.find((row) => row.class === "reset:menu")?.css);

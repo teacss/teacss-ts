@@ -29,6 +29,25 @@ describe("theme variables", () => {
 
 describe("element reset profiles", () => {
   assertRule("reset:html", "");
+  assertRule("reset:h1", ".reset\\:h1{box-sizing:border-box;font:unset;margin:0;}");
+  assertRule("reset:h6", ".reset\\:h6{box-sizing:border-box;font:unset;margin:0;}");
+  assertRule("reset:a", ".reset\\:a{box-sizing:border-box;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}");
+  assertRule(
+    "reset:button",
+    ".reset\\:button{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;-webkit-tap-highlight-color:transparent;}",
+  );
+  assertRule(
+    "reset:input-text",
+    ".reset\\:input-text{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;}",
+  );
+  assertRule(
+    "reset:select",
+    ".reset\\:select{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;}",
+  );
+  assertRule(
+    "reset:textarea",
+    ".reset\\:textarea{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;white-space:pre-wrap;}",
+  );
   assertRule("reset:li", ".reset\\:li{box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;}");
   assertRule("reset:ol", ".reset\\:ol{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
   assertRule("reset:ul", ".reset\\:ul{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
@@ -39,6 +58,7 @@ describe("element reset profiles", () => {
   assertRule("reset:revert", "");
   assertRule("reset:revert-layer", "");
   assertRule("reset:$reset", "");
+  assertRule("reset:input", "");
   assertRule("reset:article", "");
   assertRule("all:initial", "");
   assertRule("all:$reset", "");

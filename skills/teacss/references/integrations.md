@@ -214,9 +214,12 @@ and then emit no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:li|ol|ul|menu` applies a named reset profile to the current list element.
-Document-root and shadow-host defaults come from the standard preset's automatic
-preflight.
+`reset:*` applies a named profile to the current element. Supported profiles
+cover headings (`reset:h1` through `reset:h6`), links and controls
+(`reset:a|button|select|input-text|textarea`), and lists
+(`reset:li|ol|ul|menu`). Use `reset:input-text` only for text-like inputs;
+generic `reset:input` is unsupported. Document-root and shadow-host defaults
+come from the standard preset's automatic preflight.
 Reset profiles replace one another but stay independent from ordinary property
 utilities:
 

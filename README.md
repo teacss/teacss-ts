@@ -90,12 +90,14 @@ earlier token when the winner emits no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` apply explicit list-element
-reset profiles to the current element. The merger treats `reset:*` as one opaque
-family: reset profiles replace one another, but their declarations do not
-conflict with ordinary property utilities. Document-root and shadow-host
-defaults come from the standard preset's automatic preflight instead of a reset
-utility.
+`reset:*` applies an explicit profile to the current element. Supported profiles
+cover headings (`reset:h1` through `reset:h6`), links and controls
+(`reset:a|button|select|input-text|textarea`), and lists
+(`reset:li|ol|ul|menu`). Use `reset:input-text` only for text-like inputs;
+`reset:input` is intentionally unsupported. The merger treats the profiles as
+one opaque family: they replace one another without conflicting with ordinary
+property utilities. Document-root and shadow-host defaults come from the
+standard preset's automatic preflight instead of a reset utility.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.

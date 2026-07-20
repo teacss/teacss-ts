@@ -62,7 +62,10 @@ Then write TeaCSS utilities in class strings.
 - Native `@import` remains native CSS and is preserved by the entry splice.
 - The standard preset's default preflight applies a low-specificity universal
   box-model, document-root, and shadow-host reset, then emits theme CSS variables.
-  List-element resets are opt-in through `reset:li|ol|ul|menu`.
+  Element resets are opt-in through heading (`reset:h1` through `reset:h6`),
+  link/control (`reset:a|button|select|input-text|textarea`), and list
+  (`reset:li|ol|ul|menu`) profiles. Use `reset:input-text` only for text-like
+  inputs; generic `reset:input` is unsupported.
 
 Entry discovery checks `package.json` field `"teacss": { "entry": "..." }`
 first, then `./index.css`, then `./src/index.css`.

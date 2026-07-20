@@ -1984,7 +1984,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CR",
         "syntax": [],
-        "note": "Not provided because TeaCSS does not expose the CSS `all` property as a standard utility. The `reset:` list-element profiles instead apply explicit list reset bundles to the current element, so presenting that family as an alias for `all` would teach the wrong syntax and merge model."
+        "note": "Not provided because TeaCSS does not expose the CSS `all` property as a standard utility. The named `reset:` element profiles instead remove selected browser defaults from the current element, so presenting that family as an alias for `all` would teach the wrong syntax and merge model."
       }
     ],
   },

@@ -87,10 +87,13 @@ The default `cn` is one direct merger composed from `standardMergePlugin` and
 `iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
 validate values, so an unsupported winner may emit no CSS. The supported
-`reset:li|ol|ul|menu` profiles apply to the current list element. They replace
-one another as a single opaque family and never delete an unrelated utility.
-Document-root and shadow-host defaults come from the standard preset's automatic
-preflight.
+`reset:*` profiles apply to the current element: headings (`reset:h1` through
+`reset:h6`), links and controls
+(`reset:a|button|select|input-text|textarea`), and lists
+(`reset:li|ol|ul|menu`). `reset:input-text` is only for text-like inputs; there
+is no generic `reset:input`. Profiles replace one another as a single opaque
+family and never delete an unrelated utility. Document-root and shadow-host
+defaults come from the standard preset's automatic preflight.
 
 Generic class merging is a separate package for custom conflict metadata:
 
