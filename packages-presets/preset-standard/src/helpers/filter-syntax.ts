@@ -23,15 +23,39 @@ function classifyComponent(value: string): DropShadowComponent | undefined {
   if (color) return { kind: "color" };
 }
 
-function matchesDropShadowGrammar(components: DropShadowComponent[], index = 0, lengths: boolean[] = [], colorCount = 0): boolean {
-  if (lengths.length > 3 || colorCount > 1) return false;
-  if (index === components.length) return lengths.length >= 2 && lengths.length <= 3 && colorCount <= 1 && lengths[2] !== true;
+function matchesDropShadowGrammar(components: readonly DropShadowComponent[]): boolean {
+  // Each state encodes (length count, has color) as two low-cardinality fields.
+  // Deduplication caps the scan at eight states per component.
+  let states = new Set<number>([0]);
 
-  const component = components[index];
-  if (component.kind === "length") return matchesDropShadowGrammar(components, index + 1, [...lengths, component.negative], colorCount);
-  if (component.kind === "color") return matchesDropShadowGrammar(components, index + 1, lengths, colorCount + 1);
-  const lengthExpansions = [lengths, [...lengths, false], [...lengths, false, false], [...lengths, false, false, false]];
-  return lengthExpansions.some((expanded) => matchesDropShadowGrammar(components, index + 1, expanded, colorCount) || (colorCount === 0 && matchesDropShadowGrammar(components, index + 1, expanded, 1)));
+  for (const component of components) {
+    const nextStates = new Set<number>();
+    for (const state of states) {
+      const lengthCount = state >> 1;
+      const colorBit = state & 1;
+
+      if (component.kind === "length") {
+        if (lengthCount < 3 && !(lengthCount === 2 && component.negative)) nextStates.add(((lengthCount + 1) << 1) | colorBit);
+        continue;
+      }
+      if (component.kind === "color") {
+        if (colorBit === 0) nextStates.add(state | 1);
+        continue;
+      }
+
+      for (let nextLengthCount = lengthCount; nextLengthCount <= 3; nextLengthCount++) {
+        const expanded = (nextLengthCount << 1) | colorBit;
+        nextStates.add(expanded);
+        if (colorBit === 0) nextStates.add(expanded | 1);
+      }
+    }
+
+    if (nextStates.size === 0) return false;
+    states = nextStates;
+  }
+
+  for (const state of states) if (state >> 1 >= 2) return true;
+  return false;
 }
 
 /** Validate the decoded argument of Filter Effects 1 `drop-shadow()`. */
