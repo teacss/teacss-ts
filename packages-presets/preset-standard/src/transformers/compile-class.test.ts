@@ -279,6 +279,26 @@ describe("transformerCompileClass — module ownership", () => {
     expect(compiled.shortcuts.filter(([name]) => name === "css-card")).toEqual([["css-card", "d:flex"]]);
     expect((generator.config.shortcuts as Shortcut[]).filter(([name]) => name === "css-card")).toEqual([["css-card", "d:flex"]]);
   });
+
+  it("uses the first resolved configured shortcut when names are duplicated", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      shortcuts: [
+        ["css-card", "d:flex"],
+        ["css-card", "d:block"],
+      ],
+    });
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    const compiled = await run('<div class=":css-card: d:block">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    expect(compiled.out).toEqual('<div class="css-card">');
+    expect(compiled.shortcuts.filter(([name]) => name === "css-card")).toEqual([
+      ["css-card", "d:block"],
+      ["css-card", "d:flex"],
+    ]);
+  });
 });
 
 describe("transformerCompileClass — enabled by default in presetStandard", () => {

@@ -24,10 +24,20 @@ function duplicateCompileClass(name: string, body: string, existingBody: string)
   return new Error(`Duplicated compile class name "${name}". One is "${body}" and the other is "${existingBody}". Please choose different class name or set 'alwaysHash' to 'true'.`);
 }
 
+function indexStaticShortcuts(shortcuts: CompileClassState["config"]["shortcuts"]): Map<string, StaticShortcut> {
+  const indexed = new Map<string, StaticShortcut>();
+  for (const shortcut of shortcuts) {
+    const name = shortcut[0];
+    if (typeof name === "string" && !indexed.has(name)) indexed.set(name, shortcut as StaticShortcut);
+  }
+  return indexed;
+}
+
 function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGenerator, id: string, next: Map<string, string>, layer: string | undefined) {
   const previous = state.modules.get(id);
   if (sameDefinitions(previous, next)) return false;
 
+  let configuredShortcuts = indexStaticShortcuts(state.config.shortcuts);
   for (const [name, body] of next) {
     const registered = state.classes.get(name);
     if (registered) {
@@ -35,7 +45,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       continue;
     }
 
-    const configured = state.config.shortcuts.find((shortcut): shortcut is StaticShortcut => typeof shortcut[0] === "string" && shortcut[0] === name);
+    const configured = configuredShortcuts.get(name);
     if (configured && configured[1] !== body) throw duplicateCompileClass(name, body, typeof configured[1] === "string" ? configured[1] : "[configured expansion]");
   }
 
@@ -51,6 +61,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       }
       state.classes.delete(name);
     }
+    configuredShortcuts = indexStaticShortcuts(state.config.shortcuts);
   }
 
   if (next.size) state.modules.set(id, new Map(next));
@@ -63,7 +74,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       continue;
     }
 
-    const configured = state.config.shortcuts.find((shortcut): shortcut is StaticShortcut => typeof shortcut[0] === "string" && shortcut[0] === name);
+    const configured = configuredShortcuts.get(name);
     const shortcut: StaticShortcut | undefined = configured ? undefined : layer ? [name, body, { layer }] : [name, body];
     if (shortcut) state.config.shortcuts.push(shortcut);
     state.classes.set(name, { body, owners: new Set([id]), shortcut });
@@ -170,10 +181,9 @@ export default function transformerCompileClass(options: CompileClassOptions = {
       const request = {};
       moduleRequests.set(id, request);
       try {
-        const matches = Array.from(s.original.matchAll(regexp));
         const definitions = new Map<string, string>();
 
-        for (const match of matches) {
+        for (const match of s.original.matchAll(regexp)) {
           const expandedBody = match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim());
           const bodyTokens = expandGroups(expandedBody).split(/\s+/).filter(Boolean);
           let body = bodyTokens.join(" ");
@@ -183,8 +193,9 @@ export default function transformerCompileClass(options: CompileClassOptions = {
 
           if (keepUnknown) {
             const result = await Promise.all(bodyTokens.map(async (i) => [i, !!(await generator.parseToken(i))] as const));
-            const known = result.filter(([, matched]) => matched).map(([i]) => i);
-            const unknown = result.filter(([, matched]) => !matched).map(([i]) => i);
+            const known: string[] = [];
+            const unknown: string[] = [];
+            for (const [token, matched] of result) (matched ? known : unknown).push(token);
             replacements.push(...unknown);
             body = known.join(" ");
           }
