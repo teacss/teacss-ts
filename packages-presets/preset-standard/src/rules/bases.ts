@@ -2,16 +2,6 @@ import type { Rule } from "@teacss/core";
 import { h } from "../helpers";
 import type { Theme } from "../types";
 
-// `$name:value` — name is everything after `$` up to the first `:` (the token
-// parser already split property/value, so `match[1]` is the name, `match[2]` value).
-const variableDefineRE = /^\$([\w-]+):(.+)$/;
-
-function variableDefine([, name, value]: RegExpMatchArray) {
-  // Custom property, verbatim name (no namespace mapping); value runs through the
-  // shared bracket / `$`-ref handler, falling back to the raw value for single tokens.
-  return { [`--${name}`]: h.bracket.cssvar(value) ?? value };
-}
-
 export const bases: Rule<Theme>[] = [
   [
     "reset:html",
@@ -41,5 +31,5 @@ export const bases: Rule<Theme>[] = [
   ["reset:ol", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
   ["reset:ul", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
   ["reset:menu", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
-  [variableDefineRE, variableDefine],
+  [/^\$([\w-]+):(.+)$/, ([, name, value]) => ({ [`--${name}`]: h.bracket.cssvar(value) ?? value })],
 ];
