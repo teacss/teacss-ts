@@ -19,6 +19,12 @@ describe("on-demand theme variable usage", () => {
     expect(extractCssVariableReferences('"var(--string)" /* var(--comment) */ myvar(--function) var(--actual)')).toEqual(["--actual"]);
   });
 
+  it("ignores URL payloads across deep function nesting", () => {
+    const nested = `${"fn(".repeat(128)}url(${"word ".repeat(128)}var(--ignored))${")".repeat(128)} var(--actual)`;
+
+    expect(extractCssVariableReferences(nested)).toEqual(["--actual"]);
+  });
+
   it("records theme variables referenced inside generated keyframes", async () => {
     const generator = await createGenerator({
       presets: [presetStandard({ preflight: "on-demand" })],

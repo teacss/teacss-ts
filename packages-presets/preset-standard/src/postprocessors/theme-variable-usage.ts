@@ -47,6 +47,7 @@ interface CssVariableToken {
 
 function scanCssVariableTokens(value: string, includeDeclarations: boolean, visit: (token: CssVariableToken) => void): void {
   const functions: FunctionFrame[] = [];
+  let urlDepth = 0;
 
   for (let index = 0; index < value.length; index++) {
     const character = value[index];
@@ -64,13 +65,14 @@ function scanCssVariableTokens(value: string, includeDeclarations: boolean, visi
       const rawName = value.slice(index, end);
       const decoded = decodeCssIdentifier(rawName);
       if (value[end] === "(") {
-        functions.push({ name: decoded.toLowerCase(), firstArgument: true });
+        const name = decoded.toLowerCase();
+        functions.push({ name, firstArgument: true });
+        if (name === "url") urlDepth++;
         index = end;
         continue;
       }
 
-      const insideUrl = functions.some((frame) => frame.name === "url");
-      if (!insideUrl && decoded.startsWith("--")) {
+      if (urlDepth === 0 && decoded.startsWith("--")) {
         const currentFunction = functions.at(-1);
         if (currentFunction?.name === "var" && currentFunction.firstArgument) visit({ decoded, start: index, end, kind: "reference" });
         if (includeDeclarations && value[skipWhitespaceAndComments(value, end)] === ":") visit({ decoded, start: index, end, kind: "declaration" });
@@ -80,8 +82,9 @@ function scanCssVariableTokens(value: string, includeDeclarations: boolean, visi
     }
 
     if (character === "(") functions.push({ firstArgument: true });
-    else if (character === ")") functions.pop();
-    else if (character === "," && functions.length > 0) functions[functions.length - 1].firstArgument = false;
+    else if (character === ")") {
+      if (functions.pop()?.name === "url") urlDepth--;
+    } else if (character === "," && functions.length > 0) functions[functions.length - 1].firstArgument = false;
   }
 }
 
