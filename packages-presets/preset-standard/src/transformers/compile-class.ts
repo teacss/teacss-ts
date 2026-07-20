@@ -13,6 +13,8 @@ interface CompileClassState {
   modules: Map<string, Map<string, string>>;
 }
 
+const staticShortcutIndexThreshold = 12;
+
 function sameDefinitions(left: Map<string, string> | undefined, right: Map<string, string>) {
   if (!left) return right.size === 0;
   if (left.size !== right.size) return false;
@@ -33,11 +35,29 @@ function indexStaticShortcuts(shortcuts: CompileClassState["config"]["shortcuts"
   return indexed;
 }
 
+function countUnregisteredDefinitions(definitions: ReadonlyMap<string, string>, classes: CompileClassState["classes"]): number {
+  let count = 0;
+  for (const name of definitions.keys()) if (!classes.has(name)) count++;
+  return count;
+}
+
+function findStaticShortcut(shortcuts: CompileClassState["config"]["shortcuts"], name: string): StaticShortcut | undefined {
+  for (const shortcut of shortcuts) {
+    if (typeof shortcut[0] === "string" && shortcut[0] === name) return shortcut as StaticShortcut;
+  }
+}
+
+function createStaticShortcutLookup(shortcuts: CompileClassState["config"]["shortcuts"], expectedLookups: number): (name: string) => StaticShortcut | undefined {
+  let indexed: Map<string, StaticShortcut> | undefined;
+  return expectedLookups < staticShortcutIndexThreshold ? (name) => findStaticShortcut(shortcuts, name) : (name) => (indexed ??= indexStaticShortcuts(shortcuts)).get(name);
+}
+
 function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGenerator, id: string, next: Map<string, string>, layer: string | undefined) {
   const previous = state.modules.get(id);
   if (sameDefinitions(previous, next)) return false;
 
-  let configuredShortcuts = indexStaticShortcuts(state.config.shortcuts);
+  const initialLookupCount = countUnregisteredDefinitions(next, state.classes);
+  let configuredShortcut = createStaticShortcutLookup(state.config.shortcuts, previous ? initialLookupCount : initialLookupCount * 2);
   for (const [name, body] of next) {
     const registered = state.classes.get(name);
     if (registered) {
@@ -45,7 +65,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       continue;
     }
 
-    const configured = configuredShortcuts.get(name);
+    const configured = configuredShortcut(name);
     if (configured && configured[1] !== body) throw duplicateCompileClass(name, body, typeof configured[1] === "string" ? configured[1] : "[configured expansion]");
   }
 
@@ -61,7 +81,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       }
       state.classes.delete(name);
     }
-    configuredShortcuts = indexStaticShortcuts(state.config.shortcuts);
+    configuredShortcut = createStaticShortcutLookup(state.config.shortcuts, countUnregisteredDefinitions(next, state.classes));
   }
 
   if (next.size) state.modules.set(id, new Map(next));
@@ -74,7 +94,7 @@ function replaceModuleDefinitions(state: CompileClassState, generator: TeacssGen
       continue;
     }
 
-    const configured = configuredShortcuts.get(name);
+    const configured = configuredShortcut(name);
     const shortcut: StaticShortcut | undefined = configured ? undefined : layer ? [name, body, { layer }] : [name, body];
     if (shortcut) state.config.shortcuts.push(shortcut);
     state.classes.set(name, { body, owners: new Set([id]), shortcut });
