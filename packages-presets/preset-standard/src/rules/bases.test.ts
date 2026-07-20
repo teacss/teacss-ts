@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
+import { resetPreflightCSS } from "../preflights/reset";
 
 describe("theme variables", () => {
   assertRule("m:$gap", ".m\\:\\$gap{margin:var(--gap);}");
@@ -29,29 +30,17 @@ describe("theme variables", () => {
 
 describe("element reset profiles", () => {
   assertRule("reset:html", "");
-  assertRule("reset:h1", ".reset\\:h1{box-sizing:border-box;font:unset;margin:0;}");
-  assertRule("reset:h6", ".reset\\:h6{box-sizing:border-box;font:unset;margin:0;}");
-  assertRule("reset:a", ".reset\\:a{box-sizing:border-box;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}");
-  assertRule(
-    "reset:button",
-    ".reset\\:button{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;-webkit-tap-highlight-color:transparent;}",
-  );
-  assertRule(
-    "reset:input-text",
-    ".reset\\:input-text{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;}",
-  );
-  assertRule(
-    "reset:select",
-    ".reset\\:select{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:inline-block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;}",
-  );
-  assertRule(
-    "reset:textarea",
-    ".reset\\:textarea{box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;-webkit-tap-highlight-color:transparent;cursor:text;white-space:pre-wrap;}",
-  );
-  assertRule("reset:li", ".reset\\:li{box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;}");
-  assertRule("reset:ol", ".reset\\:ol{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
-  assertRule("reset:ul", ".reset\\:ul{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
-  assertRule("reset:menu", ".reset\\:menu{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
+  assertRule("reset:h1", ".reset\\:h1{font:unset;}");
+  assertRule("reset:h6", ".reset\\:h6{font:unset;}");
+  assertRule("reset:a", ".reset\\:a{color:inherit;text-decoration:none;}");
+  assertRule("reset:button", ".reset\\:button{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;}");
+  assertRule("reset:input-text", ".reset\\:input-text{-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;}");
+  assertRule("reset:select", ".reset\\:select{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;}");
+  assertRule("reset:textarea", ".reset\\:textarea{-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;white-space:pre-wrap;}");
+  assertRule("reset:li", ".reset\\:li{display:block;text-align:unset;}");
+  assertRule("reset:ol", ".reset\\:ol{list-style:none;}");
+  assertRule("reset:ul", ".reset\\:ul{list-style:none;}");
+  assertRule("reset:menu", ".reset\\:menu{list-style:none;}");
   assertRule("reset:initial", "");
   assertRule("reset:inherit", "");
   assertRule("reset:unset", "");
@@ -73,10 +62,18 @@ describe("element reset profiles", () => {
   assertMerge(["d:list-item", "reset:li"], "d:list-item reset:li");
   assertMerge(["reset:li", "d:list-item"], "reset:li d:list-item");
 
-  it("emits a complete reset profile when document preflights are disabled", async () => {
+  it("composes element-specific declarations with the foundational preflight", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
+    const result = await generator.generate("reset:li", { preflights: true, minify: true, safelist: false });
+
+    expect((result.getLayer("preflights") ?? "").startsWith(resetPreflightCSS)).toEqual(true);
+    expect(result.getLayer("utilities")).toEqual(".reset\\:li{display:block;text-align:unset;}");
+  });
+
+  it("emits only the element-specific delta when preflights are disabled", async () => {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
     const css = (await generator.generate("reset:li", { preflights: true, minify: true })).css;
 
-    expect(css).toEqual(".reset\\:li{box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;}");
+    expect(css).toEqual(".reset\\:li{display:block;text-align:unset;}");
   });
 });

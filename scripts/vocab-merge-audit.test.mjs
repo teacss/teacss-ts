@@ -12,8 +12,8 @@ const tables = {
       { class: "p:1", css: "padding:0.25rem;" },
     ],
     reset: [
-      { class: "reset:ul", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;" },
-      { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
+      { class: "reset:ul", css: "list-style:none;" },
+      { class: "reset:li", css: "display:block;text-align:unset;" },
     ],
   },
 };
@@ -44,8 +44,8 @@ describe("vocabulary merge corpus", () => {
           { class: "p:2", css: "padding:0.5rem;" },
         ],
         reset: [
-          { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
-          { class: "reset:ul", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;" },
+          { class: "reset:li", css: "display:block;text-align:unset;" },
+          { class: "reset:ul", css: "list-style:none;" },
         ],
       },
     };

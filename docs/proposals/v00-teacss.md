@@ -105,8 +105,11 @@ and variation settings, and transparent tap highlight. Its programmatic
 `preflight: "on-demand"` mode keeps that baseline and emits theme variables
 referenced by generated utilities or by the reset itself; setting
 `preflight: false` disables both. Element-local `reset:*` profiles are explicit
-opt-in rules, are not emitted by the preflight, and remain available when
-preflights are disabled. Implemented profiles cover headings (`reset:h1`
+opt-in deltas layered on that baseline and are not emitted by the preflight.
+They still generate when preflights are disabled, but then omit the shared
+box-model, spacing, border, and inherited tap-highlight normalization; provide
+an equivalent baseline when a complete reset is required. Implemented profiles
+cover headings (`reset:h1`
 through `reset:h6`), links and controls
 (`reset:a|button|select|input-text|textarea`), and lists
 (`reset:li|ol|ul|menu`). They use explicit declarations instead of a generic

@@ -52,9 +52,10 @@ tab normalization, the configurable `--font-family-sans` stack, normal font
 feature and variation settings, and a transparent tap highlight. Programmatic
 `preflight: "on-demand"` keeps the reset and only emits variables referenced by
 generated utilities or the reset itself; `preflight: false` disables both reset
-and theme preflights. Element-local `reset:*` profiles are explicit opt-in rules
-rather than automatic preflight styles. They remain available when preflights
-are disabled.
+and theme preflights. Element-local `reset:*` profiles are explicit opt-in
+deltas layered on that baseline rather than automatic preflight styles. They
+still generate when preflights are disabled, but then contain only the
+element-specific declarations.
 
 The box-shadow-based outline component uses only the explicit
 `shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
@@ -88,21 +89,28 @@ opaque merge family, so one `reset:*` replaces another without claiming
 conflicts against ordinary utilities. CSS-wide reset keywords and variables are
 not reset profiles, and `all:*` is not a supported token prefix.
 
-Every profile includes `box-sizing:border-box` and then removes defaults needed
-by its element family:
+Profiles do not repeat the preflight's shared `box-sizing:border-box`, zero
+margin and padding, zero-width solid border, or inherited transparent tap
+highlight. Each profile contains only the declarations needed by its element
+family:
 
-- `reset:h1` through `reset:h6` remove heading font and margin defaults.
-- `reset:a` inherits color, removes text decoration, and clears the tap
-  highlight.
+- `reset:h1` through `reset:h6` remove heading typography defaults; the
+  preflight clears their margins.
+- `reset:a` inherits color and removes text decoration.
 - `reset:button`, `reset:select`, `reset:input-text`, and `reset:textarea`
-  neutralize native appearance, spacing, borders, backgrounds, and control
-  typography. They emit no focus, placeholder, or state selector rules, and do
-  not reset `outline`. Use `reset:input-text` only for text-like inputs and
+  neutralize native appearance, border radius, backgrounds, and control
+  typography. The preflight supplies their shared spacing and zero-width solid
+  border. They emit no focus, placeholder, or state selector rules, and do not
+  reset `outline`. Use `reset:input-text` only for text-like inputs and
   `reset:button` for button-like input types. Generic `reset:input` is
   unsupported so callers do not apply one broad profile across specialized
   controls.
-- `reset:li` additionally uses `display:block` and `text-align:unset`;
-  `reset:ol`, `reset:ul`, and `reset:menu` additionally remove list markers.
+- `reset:li` uses `display:block` and `text-align:unset`; `reset:ol`,
+  `reset:ul`, and `reset:menu` remove list markers.
+
+With `preflight: false`, provide an equivalent shared baseline when a complete
+reset is required; the named profiles still emit only their element-specific
+deltas.
 
 These profiles are a TeaCSS-specific subset inspired by the
 [Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),

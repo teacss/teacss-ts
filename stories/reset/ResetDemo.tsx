@@ -14,7 +14,7 @@ const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
 const resetControlStack: CSSProperties = { display: "grid", gap: 10, width: "min(100%, 320px)" };
 
 function resetGuidance(value: string) {
-  if (/^h[1-6]$/.test(value)) return "Removes the default font and margin from the current " + value + " heading.";
+  if (/^h[1-6]$/.test(value)) return "Resets the current " + value + " heading typography; the reset preflight already clears its margin.";
   if (value === "a") return "Removes the default link color and decoration from the current anchor.";
   if (value === "button") return "Neutralizes the current button or button-like input without setting outline.";
   if (value === "input-text") return "Neutralizes a text-like input. Use this profile only on text-like input types; generic reset:input is not provided.";
@@ -28,7 +28,6 @@ const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance);
 
 const hostileResetCss = `
 :where([data-reset-profile="h2"]) {
-  margin: 24px;
   font: bold 2rem serif;
 }
 :where([data-reset-profile="a"]) {
@@ -37,25 +36,14 @@ const hostileResetCss = `
 }
 :where([data-reset-profile="button"], [data-reset-profile="input-text"], [data-reset-profile="select"], [data-reset-profile="textarea"]) {
   appearance: auto;
-  margin: 8px;
-  padding: 8px 12px;
-  border: 2px solid currentColor;
   border-radius: 8px;
   background: #e5e7eb;
   font: menu;
 }
 :where([data-reset-profile="ol"], [data-reset-profile="ul"], [data-reset-profile="menu"]) {
-  box-sizing: content-box;
-  margin: 20px;
-  padding: 20px;
-  border: 4px dashed currentColor;
   list-style: disc outside;
 }
 :where([data-reset-profile="li"]) {
-  box-sizing: content-box;
-  margin: 8px;
-  padding: 8px;
-  border: 3px dotted currentColor;
   display: list-item;
   text-align: center;
 }
@@ -154,12 +142,12 @@ function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
 const resetExampleGroups = [
   {
     title: "Text and controls",
-    note: "The profiles remove selected browser defaults from the current element. reset:input-text is only for text-like inputs; button-like input types use reset:button.",
+    note: "The element-specific deltas remove selected browser defaults from the current element on top of the reset preflight. reset:input-text is only for text-like inputs; button-like input types use reset:button.",
     samples: [<HeadingProfileSample key="reset:h2" />, <ControlProfileSample key="reset:controls" />],
   },
   {
     title: "List elements",
-    note: "Each profile resets only the current element. Apply reset:li to each list item and the matching container profile to its list.",
+    note: "Each delta affects only the current element. Apply reset:li to each list item and the matching container profile to its list.",
     samples: [<ListProfileSample key="reset:ul" profile="ul" />, <ListProfileSample key="reset:ol" profile="ol" />, <ListProfileSample key="reset:menu" profile="menu" />],
   },
 ] as const satisfies readonly CoreExampleGroup<ReactNode>[];
@@ -188,10 +176,10 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="The standard preset's reset preflight automatically establishes the universal box model and the document-root and shadow-host baseline. Use reset:<profile> to remove selected browser defaults from the current element without exposing a generic all reset."
-      examplesNote="These Radix Themes-inspired profiles use explicit TeaCSS declarations, do not reset outlines or add focus selectors, and remain available when preflights are disabled. reset:input-text applies only to text-like inputs."
+      intro="The standard preset's reset preflight automatically establishes shared box sizing, zero margin, zero padding, a zero-width solid border, and the document-root and shadow-host baseline. reset:<profile> utilities layer on top of the standard reset preflight as element-specific deltas that remove selected browser defaults from the current element without exposing a generic all reset."
+      examplesNote="These Radix Themes-inspired profiles use explicit TeaCSS declarations and do not reset outlines or add focus selectors. With preflights disabled, only the element-specific declarations are emitted, so provide an equivalent baseline when a complete reset is required. reset:input-text applies only to text-like inputs."
       reference={<ResetTokenReference />}
-      referenceNote="All supported element-local profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
+      referenceNote="All supported element-local deltas. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
     >
       <ResetExamplesSection />
     </DemoCanvasWithReference>
