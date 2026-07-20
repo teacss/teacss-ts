@@ -25,6 +25,14 @@ describe("propsToValueMap", () => {
     expect(Object.hasOwn(record, "__proto__")).toEqual(true);
     expect(Reflect.get(record, "__proto__")).toEqual("__proto__");
   });
+
+  it("keeps ordinary and constructor-shaped keys as writable own properties", () => {
+    const record = propsToValueMap(["color", "constructor"]) as Record<string, unknown>;
+
+    expect(Object.getOwnPropertyDescriptor(record, "color")).toEqual({ configurable: true, enumerable: true, value: "color", writable: true });
+    expect(Object.hasOwn(record, "constructor")).toEqual(true);
+    expect(record.constructor).toEqual("constructor");
+  });
 });
 
 describe("hyphenToSpace", () => {

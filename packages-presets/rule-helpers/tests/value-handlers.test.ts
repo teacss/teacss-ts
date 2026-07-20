@@ -25,6 +25,11 @@ describe("value handlers (individual)", () => {
     expect(v.percent("1..2%")).toEqual(undefined);
     expect(v.fraction("1/0")).toEqual(undefined);
     expect(v.fraction("1/2/3")).toEqual(undefined);
+    expect(v.fraction("1")).toEqual(undefined);
+    expect(v.fraction("1/")).toEqual(undefined);
+    expect(v.fraction("/2")).toEqual(undefined);
+    expect(v.fraction("-1/2")).toEqual("-50%");
+    expect(v.fraction("1e2/4e1")).toEqual("250%");
   });
 
   it("alpha: decimals stay unitless while integer scale values become percentages", () => {
@@ -91,6 +96,12 @@ describe("value handlers (individual)", () => {
 
   it("keyword handlers", () => {
     expect(v.global("inherit")).toBe("inherit");
+    expect(v.global("initial")).toBe("initial");
+    expect(v.global("revert")).toBe("revert");
+    expect(v.global("revert-layer")).toBe("revert-layer");
+    expect(v.global("unset")).toBe("unset");
+    expect(v.global("INHERIT")).toBeUndefined();
+    expect(v.global("inherited")).toBeUndefined();
     expect(v.global("nope")).toBeUndefined();
     expect(v.auto("auto")).toBe("auto");
     expect(v.auto("a")).toBeUndefined();

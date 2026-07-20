@@ -78,7 +78,9 @@ export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (ke
     if (ignoreSet?.has(key)) continue;
     if (dedupe && seen.has(key)) continue;
     seen.add(key);
-    setOwn(record, key, fn(key));
+    const value = fn(key);
+    if (key === "__proto__") setOwn(record, key, value);
+    else record[key] = value;
   }
   return record;
 }

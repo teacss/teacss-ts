@@ -16,7 +16,7 @@ function toThemeKey(props: Arrayable<string>): string {
   return typeof props === "string" ? props : props.join("-");
 }
 
-export function resolveThemeVariable<Theme extends object, GroupKey extends ThemeVariableGroupKey<Theme>>(theme: Theme | undefined, groupKey: GroupKey, props: Arrayable<string>, variablePrefix: string = camelToKebab(groupKey), passthrough: ReadonlySet<string> = defaultPassthroughSet): string | undefined {
+export function resolveThemeVariable<Theme extends object, GroupKey extends ThemeVariableGroupKey<Theme>>(theme: Theme | undefined, groupKey: GroupKey, props: Arrayable<string>, variablePrefix?: string, passthrough: ReadonlySet<string> = defaultPassthroughSet): string | undefined {
   const group = theme?.[groupKey] as ThemeVariableGroup | undefined;
   if (!group) return;
 
@@ -28,5 +28,5 @@ export function resolveThemeVariable<Theme extends object, GroupKey extends Them
     return Array.isArray(rawValue) ? rawValue.join(" ") : rawValue;
   }
 
-  return `var(--${variablePrefix}-${key})`;
+  return `var(--${variablePrefix ?? camelToKebab(groupKey)}-${key})`;
 }

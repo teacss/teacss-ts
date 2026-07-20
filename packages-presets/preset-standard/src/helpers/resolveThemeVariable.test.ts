@@ -38,4 +38,16 @@ describe("resolveThemeVariable", () => {
 
     expect(resolveThemeVariable(theme, "spacing", "1x", "theme")).toEqual("var(--theme-1x)");
   });
+
+  it("derives camel-case prefixes only for emitted variable references", () => {
+    const theme = {
+      lineHeight: {
+        compact: "1.25",
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "lineHeight", "compact")).toEqual("var(--line-height-compact)");
+    expect(resolveThemeVariable(theme, "lineHeight", "missing")).toEqual(undefined);
+    expect(resolveThemeVariable<typeof theme, "lineHeight">(undefined, "lineHeight", "compact")).toEqual(undefined);
+  });
 });

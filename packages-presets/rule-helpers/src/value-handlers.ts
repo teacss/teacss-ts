@@ -3,6 +3,7 @@ import { decodeArbitraryValue, decodeArbitraryValueWithoutTypeHint } from "./arb
 import { globalKeywords } from "./constants";
 import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
+const globalKeywordSet = new Set<string>(globalKeywords);
 const cssNumberSource = String.raw`[+-]?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?`;
 const cssNumberRE = new RegExp(`^${cssNumberSource}$`);
 const cssPercentageRE = new RegExp(`^${cssNumberSource}%$`);
@@ -144,7 +145,7 @@ export function positiveInteger(str: string) {
 
 export function customIdent(str: string) {
   const keyword = str.toLowerCase();
-  if (keyword === "default" || (globalKeywords as readonly string[]).includes(keyword)) return;
+  if (keyword === "default" || globalKeywordSet.has(keyword)) return;
   if (/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(str)) return str;
 }
 
@@ -169,9 +170,10 @@ export function alpha(str: string) {
 export function fraction(str: string) {
   if (!str) return;
   if (str === "full") return "100%";
-  const parts = str.split("/");
-  if (parts.length !== 2) return;
-  const [left, right] = parts;
+  const separator = str.indexOf("/");
+  if (separator <= 0 || separator !== str.lastIndexOf("/") || separator === str.length - 1) return;
+  const left = str.slice(0, separator);
+  const right = str.slice(separator + 1);
   if (!cssNumberRE.test(left) || !cssNumberRE.test(right)) return;
   const denominator = Number(right);
   if (denominator === 0) return;
@@ -245,7 +247,7 @@ export function degree(str: string) {
 }
 
 export function global(str: string) {
-  if ((globalKeywords as readonly string[]).includes(str)) return str;
+  if (globalKeywordSet.has(str)) return str;
 }
 
 export function properties(str: string) {
