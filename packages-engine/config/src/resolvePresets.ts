@@ -125,10 +125,6 @@ function isNormalizedFileInsideBoundary(filename: string, boundary: SourceBounda
   return packageRoot === undefined && isInsideFallbackRoot(filename, boundary.fallbackRoot);
 }
 
-function isInsideBoundary(file: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>): boolean {
-  return isNormalizedFileInsideBoundary(normalizeFile(file), boundary, packageRoots);
-}
-
 function addModuleSources(module: ModuleLike | undefined, sources: Set<string>, seen: Set<ModuleLike>, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>) {
   if (!module || seen.has(module)) return;
   seen.add(module);
@@ -433,7 +429,7 @@ async function analyzePresetGraph(entry: string, jiti: Jiti, transformer: Jiti, 
     );
     for (const specifier of dependencies) {
       for (const dependency of resolveAnalyzedDependencies(jiti, filename, specifier)) {
-        if (!isInsideBoundary(dependency, boundary, packageRoots) || sources.has(dependency)) continue;
+        if (sources.has(dependency) || !isNormalizedFileInsideBoundary(dependency, boundary, packageRoots)) continue;
         sources.add(dependency);
         queue.push(dependency);
       }
@@ -523,7 +519,7 @@ async function loadPresetModule(file: string, specifier: string, diskCacheSessio
   } catch (error) {
     collectSources();
     const missing = sourceFromError(error);
-    const boundedSources = missing && isInsideBoundary(missing, boundary, packageRoots) ? [...sources, missing] : Array.from(sources);
+    const boundedSources = missing && isNormalizedFileInsideBoundary(missing, boundary, packageRoots) ? [...sources, missing] : Array.from(sources);
     addPresetSourcesToError(error, boundedSources);
     throw error;
   }
