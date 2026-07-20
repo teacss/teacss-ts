@@ -149,8 +149,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   });
   let rollupFilter = createFilter(defaultPipelineInclude, defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : root });
 
-  const invalidations: Array<() => void> = [];
-  const reloadListeners: Array<() => void> = [];
+  const invalidations = new Set<() => void>();
+  const reloadListeners = new Set<() => void>();
 
   const modules = new BetterMap<string, string>();
   const moduleTokens = new BetterMap<string, Set<string>>();
@@ -493,12 +493,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     reportRuntimeErrors("Reload observer failed", errors);
   }
 
-  function subscribe(listeners: Array<() => void>, fn: () => void) {
+  function subscribe(listeners: Set<() => void>, fn: () => void) {
     const listener = () => fn();
-    listeners.push(listener);
+    listeners.add(listener);
     return () => {
-      const index = listeners.indexOf(listener);
-      if (index >= 0) listeners.splice(index, 1);
+      listeners.delete(listener);
     };
   }
 

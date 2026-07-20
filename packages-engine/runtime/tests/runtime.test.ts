@@ -439,6 +439,23 @@ describe("defaults", () => {
     expect(calls).toEqual(1);
   });
 
+  it("disposes large listener registries without quadratic work", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let calls = 0;
+    const listener = () => {
+      calls++;
+    };
+    const disposers = Array.from({ length: 100_000 }, () => ctx.onInvalidate(listener));
+    const startedAt = performance.now();
+
+    for (const dispose of disposers) dispose();
+
+    expect(performance.now() - startedAt < 250).toEqual(true);
+    ctx.invalidate();
+    expect(calls).toEqual(0);
+  });
+
   it("settles an empty task flush without an extra microtask gap", async () => {
     const ctx = createContext();
     await ctx.ready;
