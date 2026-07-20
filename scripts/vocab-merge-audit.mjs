@@ -137,11 +137,13 @@ function addRecord(records, record) {
 
 function addPageRecords(records, property, rows, vocabularyTokens) {
   const sortedRows = [...rows].sort((left, right) => compareText(left.class, right.class));
+  for (const row of sortedRows) vocabularyTokens.add(row.class);
+  if (property === "reset") return;
+
   const pageProperties = [...new Set(sortedRows.flatMap((row) => declarationProperties(row.css)))].sort(compareText);
   const groups = new Map();
 
   for (const row of sortedRows) {
-    vocabularyTokens.add(row.class);
     const token = tokenParts(row.class);
     const ownProperties = declarationProperties(row.css);
     const footprint = ownProperties.includes(property) ? [...new Set([...ownProperties, ...pageProperties])].sort(compareText) : ownProperties;
@@ -177,14 +179,20 @@ function addPageRecords(records, property, rows, vocabularyTokens) {
   }
 }
 
-function addAllBoundaryRecords(records, vocabularyTokens) {
-  const tokens = [...vocabularyTokens].filter((token) => !token.startsWith("reset:")).sort(compareText);
+function addResetRecords(records, vocabularyTokens) {
+  const resetTokens = [...vocabularyTokens].filter((token) => token.startsWith("reset:")).sort(compareText);
+  const otherTokens = [...vocabularyTokens].filter((token) => !token.startsWith("reset:")).sort(compareText);
 
-  for (const token of tokens) {
-    for (const keyword of GLOBAL_KEYWORDS) {
-      const allToken = `reset:${keyword}`;
-      addRecord(records, { relation: "all-boundary", input: [token, allToken], baselineOutput: `${token} ${allToken}` });
-      addRecord(records, { relation: "all-boundary", input: [allToken, token], baselineOutput: `${allToken} ${token}` });
+  for (const earlier of resetTokens) {
+    for (const later of resetTokens) {
+      if (earlier !== later) addRecord(records, { relation: "reset-family", input: [earlier, later], baselineOutput: later });
+    }
+  }
+
+  for (const resetToken of resetTokens) {
+    for (const token of otherTokens) {
+      addRecord(records, { relation: "reset-boundary", input: [token, resetToken], baselineOutput: `${token} ${resetToken}` });
+      addRecord(records, { relation: "reset-boundary", input: [resetToken, token], baselineOutput: `${resetToken} ${token}` });
     }
   }
 }
@@ -200,7 +208,7 @@ export function buildVocabularyMergeCorpus(tables) {
     const orderedPages = Object.entries(pages).sort(([left], [right]) => compareText(left, right));
     for (const [property, rows] of orderedPages) addPageRecords(records, property, rows, vocabularyTokens);
   }
-  addAllBoundaryRecords(records, vocabularyTokens);
+  addResetRecords(records, vocabularyTokens);
 
   return [...records.values()].sort((left, right) => compareText(left.relation, right.relation) || compareText(left.input.join(" "), right.input.join(" ")) || compareText(left.baselineOutput, right.baselineOutput));
 }

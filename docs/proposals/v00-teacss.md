@@ -98,8 +98,10 @@ app-level JavaScript configuration.
 The standard preset emits a low-specificity HTML reset and theme CSS variables
 through its default preflight. Its programmatic `preflight: "on-demand"` mode
 keeps the document reset and filters only the theme variables; setting
-`preflight: false` disables both. This document baseline is separate from the
-element-local `reset:*` utility family, which emits CSS `all`.
+`preflight: false` disables both. The element-local `reset:html`, `reset:li`,
+`reset:ol`, `reset:ul`, and `reset:menu` utilities reapply named portions of
+that baseline to the current element and remain available when preflights are
+disabled.
 
 ## Boundaries
 
@@ -131,14 +133,17 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("d:block", "reset:unset"); // "d:block reset:unset"
+cn("reset:li", "reset:ul"); // "reset:ul"
+cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 - Different ordered condition sequences do not merge. Importance, source
   order, and precise footprint overlap determine same-condition winners.
 - Claimed unsupported or empty values still participate by shape; the merger
   does not restore an earlier token when the winner emits no CSS.
-- `reset:*` emits CSS `all` and conflicts only with another `reset:*`.
+- `reset:*` is one opaque profile family: reset profiles replace one another,
+  but their emitted declarations do not conflict with ordinary property
+  utilities.
 - Canonical `icon:*` tokens share the icon footprint; non-canonical forms stay
   opaque.
 - The standard and icon presets export local `cn` functions and merge plugins.

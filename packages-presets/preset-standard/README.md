@@ -22,8 +22,9 @@ import { cn } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("float:left", "reset:unset"); // "float:left reset:unset"
-cn("reset:unset", "float:left"); // "reset:unset float:left"
+cn("reset:li", "reset:ul"); // "reset:ul"
+cn("float:left", "reset:li"); // "float:left reset:li"
+cn("reset:li", "float:left"); // "reset:li float:left"
 ```
 
 ## Preflight
@@ -33,14 +34,16 @@ variables by default. In the programmatic preset API, `preflight: false`
 disables both. `preflight: "on-demand"` keeps the HTML reset while limiting
 theme variables to keys referenced by generated utilities.
 
-This document-level baseline is separate from the `reset:*` utility family.
-`reset:*` emits the CSS `all` property for one matched element.
+The `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu`
+utilities reapply named pieces of that baseline to the current element. They
+mirror the corresponding document-preflight declarations and still generate when
+`preflight: false` disables the automatic baseline.
 
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value
-can therefore replace an earlier token and then emit no CSS. `reset:*` emits CSS
-`all`, has only the `all` footprint, and conflicts only with another `reset:*`; it
-never removes an unrelated utility.
+can therefore replace an earlier token and then emit no CSS. Reset profiles form
+one opaque merge family: one `reset:*` can replace another, but the merger does
+not expand their declarations into conflicts with unrelated utilities.
 
 The `/merge` entry exports the self-contained `standardMergePlugin`, a lazy
 standard-only `cn`, and the compatibility `createStandardMerger()` factory.

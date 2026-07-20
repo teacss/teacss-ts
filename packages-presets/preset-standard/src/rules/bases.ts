@@ -1,6 +1,5 @@
 import type { Rule } from "@teacss/core";
-import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h } from "../helpers";
 import type { Theme } from "../types";
 
 // `$name:value` — name is everything after `$` up to the first `:` (the token
@@ -13,4 +12,34 @@ function variableDefine([, name, value]: RegExpMatchArray) {
   return { [`--${name}`]: h.bracket.cssvar(value) ?? value };
 }
 
-export const bases: Rule<Theme>[] = [...makeStaticRules("reset", constants.allValues, { property: "all" }), [variableDefineRE, variableDefine], [/^reset:(.+)$/, ([, v]) => ({ all: h.cssvar(v) }), { autocomplete: ["reset:initial", "reset:unset", "reset:revert-layer"] }]];
+export const bases: Rule<Theme>[] = [
+  [
+    "reset:html",
+    {
+      "box-sizing": "border-box",
+      margin: 0,
+      padding: 0,
+      border: "0 solid",
+      color: "var(--default-font-color, #111827)",
+      "font-family": "var(--font-family-sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji')",
+      "font-size": "var(--default-font-size, 16px)",
+      "font-weight": 400,
+      "font-style": "normal",
+      "line-height": 1.5,
+      "letter-spacing": 0,
+      "tab-size": 4,
+      "overflow-wrap": "break-word",
+      "-webkit-text-size-adjust": "100%",
+      "-webkit-tap-highlight-color": "transparent",
+      "-webkit-font-smoothing": "antialiased",
+      "-moz-osx-font-smoothing": "grayscale",
+      "font-feature-settings": "normal",
+      "font-variation-settings": "normal",
+    },
+  ],
+  ["reset:li", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", display: "block", "text-align": "unset" }],
+  ["reset:ol", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
+  ["reset:ul", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
+  ["reset:menu", { "box-sizing": "border-box", margin: 0, padding: 0, border: "0 solid", "list-style": "none" }],
+  [variableDefineRE, variableDefine],
+];

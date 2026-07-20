@@ -1,86 +1,101 @@
 import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame, TokenLabel } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 import basesGeneratedTable from "../_vocab/tables.generated/bases.json";
 
 const basesTable = basesGeneratedTable as GeneratedVocabTable;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-
 const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "anywhere", wordBreak: "break-word" };
-const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 150px", minWidth: 0 };
-const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 86, display: "grid", placeItems: "center", padding: 12, overflow: "hidden" };
-
-type ResetRow = GeneratedGuidanceRow & { css: string };
+const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 180px", minWidth: 0 };
+const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 104, display: "grid", placeItems: "center", padding: 16, overflow: "hidden" };
+const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
 
 function resetGuidance(value: string) {
-  if (value === "$reset") return "Reads a CSS custom property so the reset behavior can be supplied at runtime.";
-  return cascadeGuidance("all", value);
+  if (value === "html") return "Reapplies the standard document-root baseline to the current html element.";
+  if (value === "li") return "Reapplies the standard list-item baseline to the current li element.";
+  return `Reapplies the standard ${value} list-container baseline to the current element.`;
 }
 
-function hasCss(row: GeneratedGuidanceRow): row is ResetRow {
-  return typeof row.css === "string";
+const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance);
+
+const hostileListCss = `
+:where([data-reset-profile="ol"], [data-reset-profile="ul"], [data-reset-profile="menu"]) {
+  box-sizing: content-box;
+  margin: 20px;
+  padding: 20px;
+  border: 4px dashed currentColor;
+  list-style: disc outside;
 }
-
-const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance).filter(hasCss);
-const resetRowByClass = new Map(resetRows.map((row) => [row.className, row]));
-
-function cssForExample(css: string) {
-  return css.replace(/\}+$/g, "");
+:where([data-reset-profile="li"]) {
+  box-sizing: content-box;
+  margin: 8px;
+  padding: 8px;
+  border: 3px dotted currentColor;
+  display: list-item;
+  text-align: center;
 }
-
-const resetSubjectCss = [
-  `[data-reset-subject] {
-  box-sizing: border-box;
-  min-width: 64px;
-  min-height: 44px;
-  display: inline-grid;
-  place-items: center;
-  padding: 8px 10px;
-  border: 1px solid color-mix(in oklab, currentColor 18%, transparent);
-  background: Canvas;
-  color: CanvasText;
-  font: 600 12px/1.2 ${mono};
-}`,
-  ...resetRows.map((row, index) => `[data-reset-subject="${index}"] { ${cssForExample(row.css)} }`),
-].join("\n");
-
-const resetReferenceNote = "Complete list of CSS-wide reset keywords and supported variable forms. Open when you need the generated surface.";
+`;
 
 function ResetTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: resetRows.filter((row) => !row.className.includes("$")),
-    },
-    {
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: resetRows.filter((row) => row.className.includes("$")),
+      title: "Element reset profiles",
+      dataValue: "element-profiles",
+      rows: resetRows,
     },
   ];
 
   return <TokenReferenceGroups groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
 }
 
-function ResetSample({ className, resetValue }: { className: string; resetValue?: string }) {
-  const row = resetRowByClass.get(className);
-  if (!row) return null;
-  const index = resetRows.indexOf(row);
-  const variableStyle = resetValue ? ({ "--reset": resetValue } as CSSProperties) : undefined;
+function HtmlProfileSample() {
+  return (
+    <div style={resetSample} data-reset-placement="html">
+      <p style={resetSampleLabel}>
+        <TokenLabel>reset:html</TokenLabel>
+      </p>
+      <div style={resetPreviewFrame}>
+        <code style={{ fontFamily: mono, fontSize: 12 }}>{'<html class="reset:html">'}</code>
+      </div>
+    </div>
+  );
+}
+
+function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
+  const className = profile === "ol" ? "reset:ol" : profile === "ul" ? "reset:ul" : "reset:menu";
+  const items = (
+    <>
+      <li className="reset:li" data-reset-profile="li">
+        First item
+      </li>
+      <li className="reset:li" data-reset-profile="li">
+        Second item
+      </li>
+    </>
+  );
 
   return (
     <div style={resetSample}>
       <p style={resetSampleLabel}>
-        <TokenLabel>{row.className}</TokenLabel>
+        <TokenLabel>{className}</TokenLabel> + <TokenLabel>reset:li</TokenLabel>
       </p>
       <div style={resetPreviewFrame}>
-        <span data-reset-subject={index} style={variableStyle}>
-          Reset target
-        </span>
+        {profile === "ol" ? (
+          <ol className="reset:ol" data-reset-profile="ol" style={resetList}>
+            {items}
+          </ol>
+        ) : profile === "ul" ? (
+          <ul className="reset:ul" data-reset-profile="ul" style={resetList}>
+            {items}
+          </ul>
+        ) : (
+          <menu className="reset:menu" data-reset-profile="menu" style={resetList}>
+            {items}
+          </menu>
+        )}
       </div>
     </div>
   );
@@ -88,24 +103,14 @@ function ResetSample({ className, resetValue }: { className: string; resetValue?
 
 const resetExampleGroups = [
   {
-    title: "Inherited reset",
-    note: "inherit makes every resettable property inherit from the parent, including normally non-inherited properties.",
-    samples: [<ResetSample key="reset:inherit" className="reset:inherit" />],
+    title: "Document root",
+    note: "Put reset:html on the html element when the document-root baseline needs to be reapplied explicitly.",
+    samples: [<HtmlProfileSample key="reset:html" />],
   },
   {
-    title: "Initial and unset",
-    note: "initial returns properties to their CSS initial values. unset inherits inherited properties and initializes the rest.",
-    samples: [<ResetSample key="reset:initial" className="reset:initial" />, <ResetSample key="reset:unset" className="reset:unset" />],
-  },
-  {
-    title: "Cascade rollback",
-    note: "revert and revert-layer roll properties back through the cascade instead of choosing a literal initial value.",
-    samples: [<ResetSample key="reset:revert" className="reset:revert" />, <ResetSample key="reset:revert-layer" className="reset:revert-layer" />],
-  },
-  {
-    title: "Variable reset value",
-    note: "Use reset:$reset when the reset keyword is supplied by a component or runtime custom property.",
-    samples: [<ResetSample key="reset:$reset" className="reset:$reset" resetValue="unset" />],
+    title: "List elements",
+    note: "Each profile resets only the current element. Apply reset:li to each list item and the matching container profile to its list.",
+    samples: [<ListProfileSample key="reset:ul" profile="ul" />, <ListProfileSample key="reset:ol" profile="ol" />, <ListProfileSample key="reset:menu" profile="menu" />],
   },
 ] as const satisfies readonly CoreExampleGroup<ReactNode>[];
 
@@ -124,7 +129,7 @@ function ResetExamplesSection() {
         )}
         rowAttribute="data-reset-example-row"
       />
-      <style>{resetSubjectCss}</style>
+      <style>{hostileListCss}</style>
     </>
   );
 }
@@ -133,10 +138,10 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="The standard preset applies a low-specificity HTML reset through its preflight. Separately, reset:* maps to the CSS all property for one element. Hover tokens for exact CSS."
-      examplesNote="Each example focuses on one reset authoring form: inheritance, initial/unset behavior, cascade rollback, and a variable-driven reset value."
+      intro="The standard preset applies a document preflight automatically. Use reset:<profile> to reapply a named HTML baseline to the current element without targeting descendants."
+      examplesNote="The list samples use the real reset profile classes; the document-root sample shows the required html placement. Every profile remains available when document preflights are disabled."
       reference={<ResetTokenReference />}
-      referenceNote={resetReferenceNote}
+      referenceNote="All supported current-element profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
     >
       <ResetExamplesSection />
     </DemoCanvasWithReference>

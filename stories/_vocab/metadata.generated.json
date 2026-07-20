@@ -14,19 +14,19 @@
     },
     "reset": {
       "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
+      "kind": "recipe",
+      "kinds": ["recipe"],
       "aliases": [],
       "forms": {
         "arbitrary": false,
-        "variable": true,
-        "global": true
+        "variable": false,
+        "global": false
       },
       "prefixForms": {
         "reset": {
           "arbitrary": false,
-          "variable": true,
-          "global": true
+          "variable": false,
+          "global": false
         }
       }
     }

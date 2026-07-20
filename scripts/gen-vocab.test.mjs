@@ -35,6 +35,18 @@ describe("gen-vocab script", () => {
     expect(loaderSource.includes('import sizing from "./tables.generated/sizing.json"')).toEqual(false);
   });
 
+  it("keeps distinct element reset profiles even when list declarations match", () => {
+    const rows = tables.bases.reset;
+
+    expect(rows.map((row) => row.class)).toEqual(["reset:html", "reset:li", "reset:ol", "reset:ul", "reset:menu"]);
+    expect(rows.find((row) => row.class === "reset:li")?.css).toEqual("box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;");
+    expect(rows.find((row) => row.class === "reset:ol")?.css).toEqual(rows.find((row) => row.class === "reset:ul")?.css);
+    expect(rows.find((row) => row.class === "reset:ul")?.css).toEqual(rows.find((row) => row.class === "reset:menu")?.css);
+    expect(rows.some((row) => row.role === "alias")).toEqual(false);
+    expect(metadata.bases.reset.kind).toEqual("recipe");
+    expect(metadata.bases.reset.prefixForms.reset).toEqual({ arbitrary: false, variable: false, global: false });
+  });
+
   it("keeps the aggregate table entry out of browser story modules", () => {
     const aggregateImporters = [...new Bun.Glob("stories/**/*.tsx").scanSync(".")].filter((file) => !file.includes(".test.")).filter((file) => readFileSync(file, "utf8").includes("tables.generated.ts"));
 
@@ -286,11 +298,12 @@ describe("gen-vocab script", () => {
     expect(tables.tables["border-collapse"].find((row) => row.class === "border-collapse")).toEqual(undefined);
   });
 
-  it("does not publish duplicate non-escape tokens with identical CSS", () => {
+  it("does not publish unapproved duplicate non-escape tokens with identical CSS", () => {
     const duplicateGroups = [];
 
     for (const [category, pages] of Object.entries(tables)) {
       for (const [property, rows] of Object.entries(pages)) {
+        if (categories[category].some((group) => group.property === property && group.allowEquivalentDeclarations === true)) continue;
         const byCss = new Map();
         for (const row of rows) {
           const value = row.class.includes(":") ? row.class.slice(row.class.indexOf(":") + 1) : row.class;

@@ -1981,12 +1981,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "all",
         "url": "https://www.w3.org/TR/css-cascade-5/#propdef-all",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "CR",
-        "syntax": [
-          "reset:"
-        ],
-        "note": "Supported because `all` is a focused foundation-level cascade feature with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through the intent-focused `reset:` prefix while emitting the CSS `all` property. It shapes how other utilities resolve rather than adding decorative sugar, so explicit coverage makes the generated CSS model easier to reason about. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Not provided because TeaCSS does not expose the CSS `all` property as a standard utility. The `reset:` element profiles instead reapply named HTML reset bundles to the current element, so presenting that family as an alias for `all` would teach the wrong syntax and merge model."
       }
     ],
   },

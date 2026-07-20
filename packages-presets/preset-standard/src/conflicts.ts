@@ -280,7 +280,7 @@ const overlaps: Overlaps = {
   page: ["page"],
   orphans: ["orphans"],
   widows: ["widows"],
-  reset: ["all"],
+  reset: [standardAtom("reset")],
   "shape-inside": ["shape-inside"],
   "border-boundary": ["border-boundary"],
   "wrap-flow": ["wrap-flow"],

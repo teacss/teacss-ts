@@ -78,7 +78,8 @@ vocabularies:
 import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
-cn("d:block", "reset:unset"); // "d:block reset:unset"
+cn("reset:li", "reset:ul"); // "reset:ul"
+cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
@@ -88,6 +89,11 @@ earlier token when the winner emits no CSS:
 ```ts
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
+
+`reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` reapply
+named HTML reset profiles to the current element. The merger treats `reset:*`
+as one opaque family: reset profiles replace one another, but their declarations
+do not conflict with ordinary property utilities.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.

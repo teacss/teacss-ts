@@ -38,6 +38,57 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
+  it("accepts an explicitly non-W3C TeaCSS recipe without a property link", () => {
+    const resetHtml = completeHtml.replaceAll("display", "reset").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
+
+    expect(
+      inspectRenderedStory({
+        category: "bases",
+        property: "reset",
+        kind: "recipe",
+        displayName: "reset",
+        html: resetHtml,
+        hasDemo: true,
+        referenceValues: ["reset:block"],
+        colorReference: false,
+      }),
+    ).toEqual([]);
+  });
+
+  it("still requires a property link for recipes with a W3C property mapping", () => {
+    const screenReaderHtml = completeHtml.replaceAll("display", "screen-reader").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
+
+    expect(
+      inspectRenderedStory({
+        category: "navigations",
+        property: "screen-reader",
+        kind: "recipe",
+        displayName: "screen-reader",
+        html: screenReaderHtml,
+        hasDemo: true,
+        referenceValues: ["screen-reader:block"],
+        colorReference: false,
+      }),
+    ).toEqual(["W3C property link is missing"]);
+  });
+
+  it("does not exempt a direct utility merely because its W3C alias is explicitly null", () => {
+    const resetHtml = completeHtml.replaceAll("display", "reset").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
+
+    expect(
+      inspectRenderedStory({
+        category: "bases",
+        property: "reset",
+        kind: "direct",
+        displayName: "reset",
+        html: resetHtml,
+        hasDemo: true,
+        referenceValues: ["reset:block"],
+        colorReference: false,
+      }),
+    ).toEqual(["W3C property link is missing"]);
+  });
+
   it("keeps the CSS property as both the page title and sidebar name", () => {
     expect(
       inspectRenderedStory({

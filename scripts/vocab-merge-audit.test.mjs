@@ -11,6 +11,10 @@ const tables = {
       { class: "p-t:1", css: "padding-top:0.25rem;" },
       { class: "p:1", css: "padding:0.25rem;" },
     ],
+    reset: [
+      { class: "reset:html", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;color:#111827;" },
+      { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
+    ],
   },
 };
 
@@ -39,18 +43,23 @@ describe("vocabulary merge corpus", () => {
           { class: "p-t:1", css: "padding-top:0.25rem;" },
           { class: "p:2", css: "padding:0.5rem;" },
         ],
+        reset: [
+          { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
+          { class: "reset:html", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;color:#111827;" },
+        ],
       },
     };
 
     expect(buildVocabularyMergeCorpus(reversedTables)).toEqual(buildVocabularyMergeCorpus(tables));
   });
 
-  it("includes explicit all, sequence, and icon audit records", () => {
+  it("includes reset family, reset boundary, sequence, and icon audit records", () => {
     const corpus = buildVocabularyMergeCorpus(tables);
 
-    expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "d:block reset:unset")).toEqual({ relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" });
-    expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "future:token reset:unset")).toEqual({ relation: "all-boundary", input: ["future:token", "reset:unset"], baselineOutput: "future:token reset:unset" });
-    expect(corpus.find((record) => record.relation === "all-boundary" && record.input.join(" ") === "reset:unset future:token")).toEqual({ relation: "all-boundary", input: ["reset:unset", "future:token"], baselineOutput: "reset:unset future:token" });
+    expect(corpus.find((record) => record.relation === "reset-family" && record.input.join(" ") === "reset:html reset:li")).toEqual({ relation: "reset-family", input: ["reset:html", "reset:li"], baselineOutput: "reset:li" });
+    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "d:block reset:li")).toEqual({ relation: "reset-boundary", input: ["d:block", "reset:li"], baselineOutput: "d:block reset:li" });
+    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "future:token reset:html")).toEqual({ relation: "reset-boundary", input: ["future:token", "reset:html"], baselineOutput: "future:token reset:html" });
+    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "reset:html future:token")).toEqual({ relation: "reset-boundary", input: ["reset:html", "future:token"], baselineOutput: "reset:html future:token" });
     expect(corpus.find((record) => record.relation === "sequence" && record.input[0] === "filter:invalid!")).toEqual({ relation: "sequence", input: ["filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" });
     expect(corpus.find((record) => record.relation === "icon-canonical" && record.input[0] === "icon:not-real-name")).toEqual({ relation: "icon-canonical", input: ["icon:not-real-name", "icon:also-not-real"], baselineOutput: "icon:also-not-real" });
     expect(corpus.find((record) => record.relation === "icon-opaque" && record.input[1] === "icon:test:tea")).toEqual({ relation: "icon-opaque", input: ["icon:carbon-sun", "icon:test:tea"], baselineOutput: "icon:carbon-sun icon:test:tea" });
@@ -60,8 +69,8 @@ describe("vocabulary merge corpus", () => {
 
 describe("vocabulary merge audit", () => {
   it("checks the current baseline across local, cached, and repeated calls", () => {
-    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" };
-    const current = () => "d:block reset:unset";
+    const record = { relation: "reset-boundary", input: ["d:block", "reset:li"], baselineOutput: "d:block reset:li" };
+    const current = () => "d:block reset:li";
     const result = auditVocabularyMergeCorpus([record], {
       standardLocal: current,
       iconLocal: current,
@@ -78,13 +87,13 @@ describe("vocabulary merge audit", () => {
   });
 
   it("reports output that differs from the current baseline", () => {
-    const record = { relation: "all-boundary", input: ["d:block", "reset:unset"], baselineOutput: "d:block reset:unset" };
-    const stale = () => "reset:unset";
+    const record = { relation: "reset-boundary", input: ["d:block", "reset:li"], baselineOutput: "d:block reset:li" };
+    const stale = () => "reset:li";
     const result = auditVocabularyMergeCorpus([record], { standardLocal: stale, iconLocal: stale, variants: [] });
 
     expect(result.mismatchCount).toEqual(2);
     expect(result.repeatMismatchCount).toEqual(0);
-    expect(result.details).toEqual(['standard-local first returned "reset:unset" for d:block reset:unset; expected "d:block reset:unset"', 'standard-local repeat returned "reset:unset" for d:block reset:unset; expected "d:block reset:unset"']);
+    expect(result.details).toEqual(['standard-local first returned "reset:li" for d:block reset:li; expected "d:block reset:li"', 'standard-local repeat returned "reset:li" for d:block reset:li; expected "d:block reset:li"']);
   });
 
   it("checks the full corpus without importing it into the test process", () => {
@@ -92,8 +101,9 @@ describe("vocabulary merge audit", () => {
     const output = `${result.stdout}${result.stderr}`;
 
     expect(result.status).toEqual(0);
-    expect(output.includes("all-boundary=198100")).toEqual(true);
-    expect(output.includes("comparisons=5644520")).toEqual(true);
+    expect(output.includes("reset-boundary=198100")).toEqual(true);
+    expect(output.includes("reset-family=20")).toEqual(true);
+    expect(output.includes("comparisons=5644548")).toEqual(true);
     expect(output.includes("mismatches=0 repeat-mismatches=0")).toEqual(true);
   }, 15_000);
 });

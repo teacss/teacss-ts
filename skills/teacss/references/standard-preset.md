@@ -46,8 +46,9 @@ behavior applies to `inset-shadow:` and `text-shadow:` theme steps.
 The standard preset emits a low-specificity HTML reset through its default
 preflight. Programmatic `preflight: "on-demand"` keeps that document reset and
 filters only theme variables; `preflight: false` disables both reset and theme
-preflights. This baseline is separate from `reset:*`, which emits CSS `all` for
-one matched element.
+preflights. `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu`
+reapply named portions of the same baseline to the current element. These
+profiles remain available when preflights are disabled.
 
 The box-shadow-based outline component uses only the explicit
 `shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
@@ -62,7 +63,7 @@ an outside gap uses `shadow-outline-offset:` and
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| reset | `reset:initial`, `reset:unset`, `reset:revert-layer`, `reset:$value` |
+| reset | `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, `reset:menu` |
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
 | sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `inline-size:full`, `min-block-size:auto` |
 | layouts | `d:flex`, `d:none`, `box-sizing:border-box`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
@@ -75,8 +76,11 @@ an outside gap uses `shadow-outline-offset:` and
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse:collapse`, `cursor:pointer`, `sr:only` |
 
-`reset:<keyword>` emits the CSS `all` property. `all:*` is not a supported
-token prefix.
+`reset:<profile>` applies its declarations to the element carrying that class;
+it does not create a tag or descendant selector. The reset profiles form one
+opaque merge family, so one `reset:*` replaces another without claiming
+conflicts against ordinary utilities. CSS-wide reset keywords and variables are
+not reset profiles, and `all:*` is not a supported token prefix.
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
 `flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit

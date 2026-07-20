@@ -34,7 +34,7 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   invert: "filter",
   "mask-edges": "mask-image",
   "mask-gradient": "mask-image",
-  reset: "all",
+  reset: null,
   "shadow-outline-color": "box-shadow",
   "shadow-outline-offset": "box-shadow",
   "shadow-outline-offset-color": "box-shadow",

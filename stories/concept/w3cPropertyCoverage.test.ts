@@ -13,13 +13,13 @@ describe("W3C display coverage", () => {
 });
 
 describe("W3C cascade coverage", () => {
-  it("uses reset: as the public prefix for the CSS all property", () => {
+  it("does not present element reset profiles as the CSS all property", () => {
     const all = w3cPropertyCoverageGroups.find((group) => group.module === "css-cascade-5")?.rows.find((row) => row.property === "all");
 
-    expect(all?.syntax).toEqual(["reset:"]);
-    expect(all?.relation).toEqual("direct");
-    expect(all?.note.includes("`reset:`")).toEqual(true);
-    expect(all?.note.includes("CSS `all` property")).toEqual(true);
+    expect(all?.teacss).toEqual("unsupported");
+    expect(all?.syntax).toEqual([]);
+    expect(all?.relation).toEqual("not-provided");
+    expect(all?.note.includes("`reset:` element profiles")).toEqual(true);
   });
 });
 
@@ -224,9 +224,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(581);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(580);
     expect(w3cPropertyCoverageSummary.planned).toEqual(6);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(137);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(138);
   });
 });
 
@@ -387,14 +387,14 @@ describe("W3C coverage statistics", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       alias: 0,
       compatibility: 1,
-      direct: 578,
+      direct: 577,
       groups: 85,
       pending: 1,
       planned: 6,
       recipe: 2,
-      supported: 581,
+      supported: 580,
       total: 725,
-      unsupported: 137,
+      unsupported: 138,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

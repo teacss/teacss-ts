@@ -79,15 +79,16 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("d:block", "reset:unset"); // "d:block reset:unset"
+cn("reset:li", "reset:ul"); // "reset:ul"
+cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 The default `cn` is one direct merger composed from `standardMergePlugin` and
 `iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
-validate values, so an unsupported winner may emit no CSS. `reset:*` emits CSS
-`all`, conflicts only with another `reset:*`, and never deletes an unrelated
-utility.
+validate values, so an unsupported winner may emit no CSS. The supported
+`reset:html|li|ol|ul|menu` profiles apply to the current element. They replace
+one another as a single opaque family and never delete an unrelated utility.
 
 Generic class merging is a separate package for custom conflict metadata:
 

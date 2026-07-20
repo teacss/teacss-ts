@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
+import { w3cCssPropertyAliases } from "../stories/_shared/w3cCssPropertyAliases.ts";
 import { categories } from "../stories/_vocab/categories.ts";
 import { parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
@@ -105,6 +106,11 @@ function hasW3cLink(html) {
   return /href="https:\/\/(?:www\.w3\.org|drafts\.csswg\.org)\//.test(html);
 }
 
+function requiresW3cPropertyLink(property, kind) {
+  const explicitlyHasNoW3cProperty = Object.hasOwn(w3cCssPropertyAliases, property) && w3cCssPropertyAliases[property] === null;
+  return kind !== "recipe" || !explicitlyHasNoW3cProperty;
+}
+
 function hasExplainedCoreGroups(html) {
   const core = coreExamplesHtml(html);
   return /<h4\b/.test(core) && /<p\b/.test(core);
@@ -124,7 +130,7 @@ function referencedValues(html) {
   return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeRenderedHtml(match[1])));
 }
 
-export function inspectRenderedStory({ displayName, html, hasDemo, referenceValues, colorReference }) {
+export function inspectRenderedStory({ property, kind = "direct", displayName, html, hasDemo, referenceValues, colorReference }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
   const hasTokenReference = html.includes('data-token-reference="collapsed"');
@@ -132,7 +138,7 @@ export function inspectRenderedStory({ displayName, html, hasDemo, referenceValu
 
   if (displayName !== title) issues.push("page title does not match the Storybook sidebar name");
   if (pageDescription(html).length < minimumDescriptionLength) issues.push("description is missing or too short");
-  if (!hasW3cLink(html)) issues.push("W3C property link is missing");
+  if (requiresW3cPropertyLink(property, kind) && !hasW3cLink(html)) issues.push("W3C property link is missing");
   if (!hasCoreExamples) issues.push("Core examples section is missing");
   else if (!hasExplainedCoreGroups(html)) issues.push("Core examples lack titled explanations");
   if (!hasTokenReference) issues.push("Token reference section is missing");
@@ -224,12 +230,14 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
     for (const storyExport of storyExports) {
       const story = module[storyExport.exportName];
       const rows = tablesInput[category]?.[storyExport.property] ?? [];
+      const kind = categoriesInput[category].find((page) => page.property === storyExport.property)?.kind ?? "direct";
       const displayName = story?.name ?? storyExport.property;
       const html = story?.render ? await renderStory(story) : "";
       const referenceValues = directReferenceRows(rows).map((row) => row.class);
       const issues = inspectRenderedStory({
         category,
         property: storyExport.property,
+        kind,
         displayName,
         html,
         hasDemo: Boolean(storyExport.demo),

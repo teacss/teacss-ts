@@ -32,7 +32,7 @@ describe("standard conflict metadata", () => {
     ]);
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
-    expect(conflicts.overlaps.reset).toEqual(["all"]);
+    expect(conflicts.overlaps.reset).toEqual([`${S}reset`]);
     expect(conflicts.overlaps["scrollbar-color"]).toEqual([S + "scrollbar-color:thumb", S + "scrollbar-color:track"]);
     expect(conflicts.overlaps["scrollbar-thumb"]).toEqual([S + "scrollbar-color:thumb"]);
     expect(conflicts.overlaps["scrollbar-track"]).toEqual([S + "scrollbar-color:track"]);
@@ -290,18 +290,18 @@ describe("standard sequence finalizer", () => {
   });
 });
 
-describe("conservative reset prefix for the all property", () => {
+describe("element reset profile family", () => {
   it("merges reset only with reset under normal importance and condition rules", () => {
-    expect(cn("reset:initial", "reset:invalid")).toEqual("reset:invalid");
-    expect(cn("reset:initial", "reset:")).toEqual("reset:");
-    expect(cn("reset:unset!", "reset:invalid")).toEqual("reset:unset!");
-    expect(cn("reset:unset@hover", "reset:invalid")).toEqual("reset:unset@hover reset:invalid");
+    expect(cn("reset:html", "reset:li")).toEqual("reset:li");
+    expect(cn("reset:html!", "reset:li")).toEqual("reset:html!");
+    expect(cn("reset:html@hover", "reset:li")).toEqual("reset:html@hover reset:li");
+    expect(cn("reset:html@hover", "reset:li@hover")).toEqual("reset:li@hover");
   });
 
   it("never removes or is removed by another prefix", () => {
-    expect(cn("d:block", "reset:unset")).toEqual("d:block reset:unset");
-    expect(cn("reset:unset", "d:block")).toEqual("reset:unset d:block");
-    expect(cn("p:4!", "reset:unset")).toEqual("p:4! reset:unset");
-    expect(cn("reset:unset!", "p:4")).toEqual("reset:unset! p:4");
+    expect(cn("d:block", "reset:li")).toEqual("d:block reset:li");
+    expect(cn("reset:li", "d:block")).toEqual("reset:li d:block");
+    expect(cn("p:4!", "reset:li")).toEqual("p:4! reset:li");
+    expect(cn("reset:li!", "p:4")).toEqual("reset:li! p:4");
   });
 });

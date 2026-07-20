@@ -48,10 +48,11 @@ for (const [category, groups] of Object.entries(categories)) {
   const seen = new Set();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
-    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {} });
+    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {}, allowEquivalentDeclarations: false });
     if (group.tier != null) pageState.tiers.add(group.tier);
     if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
+    if (group.allowEquivalentDeclarations === true) pageState.allowEquivalentDeclarations = true;
     for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
     for (const [token, tier] of Object.entries(group.tokenTiers ?? {})) {
       const previous = pageState.tokenTiers.get(token);
@@ -198,12 +199,14 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
       else if (!canonicalCss.has(row.css)) errors.push(`${category}/${property} alias ${alias} has no canonical token with the same CSS`);
     }
 
-    const canonicalByCss = new Map();
-    for (const row of rows) {
-      if (row.role === "alias" || isEscapeToken(row.class)) continue;
-      const canonical = canonicalByCss.get(row.css);
-      if (canonical == null) canonicalByCss.set(row.css, row.class);
-      else errors.push(`${category}/${property} publishes duplicate canonical tokens ${canonical} and ${row.class} with identical CSS`);
+    if (!state.allowEquivalentDeclarations) {
+      const canonicalByCss = new Map();
+      for (const row of rows) {
+        if (row.role === "alias" || isEscapeToken(row.class)) continue;
+        const canonical = canonicalByCss.get(row.css);
+        if (canonical == null) canonicalByCss.set(row.css, row.class);
+        else errors.push(`${category}/${property} publishes duplicate canonical tokens ${canonical} and ${row.class} with identical CSS`);
+      }
     }
 
     const tokenStatuses = {};

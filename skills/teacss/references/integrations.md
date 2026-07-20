@@ -214,11 +214,13 @@ and then emit no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:*` emits CSS `all`, is conservative, and conflicts only with another
-`reset:*`:
+`reset:html|li|ol|ul|menu` applies a named reset profile to the current element.
+Reset profiles replace one another but stay independent from ordinary property
+utilities:
 
 ```ts
-cn("d:block", "reset:unset"); // "d:block reset:unset"
+cn("reset:li", "reset:ul"); // "reset:ul"
+cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 Advanced users who need the standard preset merger directly can import it from

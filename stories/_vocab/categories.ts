@@ -33,6 +33,8 @@ export type VocabGroup = {
   tokenBrowserGates?: Readonly<Record<string, string>>;
   /** Duplicate public spellings retained for compatibility, expressed as complete class tokens. */
   aliases?: readonly string[];
+  /** Distinct semantic recipes on this page may intentionally emit the same declarations. */
+  allowEquivalentDeclarations?: boolean;
   /** Concise browser-support warning shown for gated pages. */
   browserGate?: string;
 };
@@ -114,7 +116,7 @@ const gradientStopAngleValues = ["0%", "10%", "50%", "100%", "0deg", "180deg", "
 export const categories: Record<string, VocabGroup[]> = {
   bases: [
     { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
-    { property: "reset", prefixes: ["reset"], values: [...c.allValues, "$reset"] },
+    { property: "reset", prefixes: ["reset"], values: ["html", "li", "ol", "ul", "menu"], kind: "recipe", allowEquivalentDeclarations: true },
   ],
 
   spacing: [
