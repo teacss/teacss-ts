@@ -12,6 +12,7 @@ const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brig
 const scrollbarColorHalfPrefixes = new Set(["scrollbar-thumb", "scrollbar-track"]);
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
+const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -331,14 +332,6 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
   return replacementVerdictByImportance(earlier, later);
 }
 
-function sameConditions(left: readonly string[], right: readonly string[]): boolean {
-  if (left.length !== right.length) return false;
-  for (let index = 0; index < left.length; index++) {
-    if (left[index] !== right[index]) return false;
-  }
-  return true;
-}
-
 function isShadowComposer(token: MergerTokenView): boolean {
   return !token.keyword && shadowComposerPrefixes.has(token.prefix);
 }
@@ -347,57 +340,121 @@ function isShadowReset(token: MergerTokenView): boolean {
   return isShadowComposer(token) && shadowRootPrefixes.has(token.prefix) && token.value != null && cssWideKeywords.has(token.value);
 }
 
-function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): readonly number[] | null {
-  const dropped = new Set<number>();
+type FilterSurface = "filter" | "backdrop-filter";
 
-  for (const occurrence of tokens) {
-    const token = occurrence.view;
-    if (token.keyword || token.important || token.prefix !== "scrollbar-color") continue;
-    const defeatedByImportantHalf = tokens.some(({ view: candidate }) => candidate.important && isScrollbarColorHalf(candidate) && sameConditions(token.conditions, candidate.conditions));
-    if (defeatedByImportantHalf) dropped.add(occurrence.id);
-  }
+function isSequenceFinalizerCandidate(token: MergerTokenView): boolean {
+  if (!sequenceFinalizerPrefixes.has(token.prefix)) return false;
+  return !token.keyword || ownedFilterSurface(token) != null;
+}
 
-  for (let barrierIndex = 0; barrierIndex < tokens.length; barrierIndex++) {
-    const barrier = tokens[barrierIndex].view;
-    if (!barrier.important || barrier.keyword) continue;
+// This condition-agnostic scan may overestimate work, but it lets the common
+// no-barrier path return without allocating condition groups.
+function mayNeedSequenceFinalization(tokens: readonly MergerTokenOccurrence[]): boolean {
+  let filterBarrier = false;
+  let backdropFilterBarrier = false;
+  let scrollbarBarrier = false;
+  let shadowBarrier = false;
+  let ordinaryScrollbarColor = false;
+  let importantScrollbarHalf = false;
 
-    const surface = ownedFilterSurface(barrier);
-    const filterBarrier = surface != null && barrier.prefix === surface;
-    const scrollbarColorBarrier = barrier.prefix === "scrollbar-color";
-    const shadowBarrier = isShadowReset(barrier);
-    if (!filterBarrier && !scrollbarColorBarrier && !shadowBarrier) continue;
-
-    let superseded = false;
-    for (let laterIndex = barrierIndex + 1; laterIndex < tokens.length; laterIndex++) {
-      const later = tokens[laterIndex].view;
-      if (!later.important || !sameConditions(barrier.conditions, later.conditions)) continue;
-      if (filterBarrier) {
-        if (ownedFilterSurface(later) === surface && later.prefix !== surface) {
-          superseded = true;
-          break;
-        }
-      } else if (scrollbarColorBarrier) {
-        if (isScrollbarColorHalf(later)) {
-          superseded = true;
-          break;
-        }
-      } else if (isShadowComposer(later) && !isShadowReset(later)) {
-        superseded = true;
-        break;
+  for (const { view: token } of tokens) {
+    if (!token.important) {
+      if (!token.keyword && token.prefix === "scrollbar-color") {
+        if (importantScrollbarHalf) return true;
+        ordinaryScrollbarColor = true;
       }
+      continue;
     }
-    if (!superseded) continue;
+    if (!sequenceFinalizerPrefixes.has(token.prefix)) continue;
 
-    dropped.add(tokens[barrierIndex].id);
-    for (let earlierIndex = 0; earlierIndex < barrierIndex; earlierIndex++) {
-      const earlier = tokens[earlierIndex].view;
-      if (!sameConditions(barrier.conditions, earlier.conditions)) continue;
-      if (filterBarrier && ownedFilterSurface(earlier) === surface) dropped.add(tokens[earlierIndex].id);
-      if (scrollbarColorBarrier && !earlier.keyword && (earlier.prefix === "scrollbar-color" || isScrollbarColorHalf(earlier))) dropped.add(tokens[earlierIndex].id);
-      if (shadowBarrier && isShadowComposer(earlier)) dropped.add(tokens[earlierIndex].id);
+    if (!token.keyword && token.prefix === "scrollbar-color") {
+      scrollbarBarrier = true;
+      continue;
     }
+
+    if (isScrollbarColorHalf(token)) {
+      if (scrollbarBarrier || ordinaryScrollbarColor) return true;
+      importantScrollbarHalf = true;
+      continue;
+    }
+
+    const surface = ownedFilterSurface(token);
+    if (surface === "filter") {
+      if (!token.keyword && token.prefix === surface) filterBarrier = true;
+      else if (token.prefix !== surface && filterBarrier) return true;
+      continue;
+    }
+    if (surface === "backdrop-filter") {
+      if (!token.keyword && token.prefix === surface) backdropFilterBarrier = true;
+      else if (token.prefix !== surface && backdropFilterBarrier) return true;
+      continue;
+    }
+
+    if (isShadowReset(token)) shadowBarrier = true;
+    else if (shadowBarrier && isShadowComposer(token)) return true;
   }
 
+  return false;
+}
+
+function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], dropped: Set<number>): void {
+  const seenFilterComponents = new Set<FilterSurface>();
+  const filterCutoffs = new Map<FilterSurface, number>();
+  let seenImportantScrollbarHalf = false;
+  let seenImportantShadowComposer = false;
+  let scrollbarCutoff = -1;
+  let shadowCutoff = -1;
+
+  // Scan right-to-left so each barrier can see whether an important component
+  // from its own family occurs later in the same ordered condition group.
+  for (let index = tokens.length - 1; index >= 0; index--) {
+    const token = tokens[index].view;
+    if (!token.important) continue;
+
+    const surface = ownedFilterSurface(token);
+    const filterBarrier = !token.keyword && surface != null && token.prefix === surface;
+    const scrollbarBarrier = !token.keyword && token.prefix === "scrollbar-color";
+    const shadowBarrier = isShadowReset(token);
+
+    if (filterBarrier && seenFilterComponents.has(surface)) filterCutoffs.set(surface, Math.max(index, filterCutoffs.get(surface) ?? -1));
+    if (scrollbarBarrier && seenImportantScrollbarHalf) scrollbarCutoff = Math.max(scrollbarCutoff, index);
+    if (shadowBarrier && seenImportantShadowComposer) shadowCutoff = Math.max(shadowCutoff, index);
+
+    if (surface != null && token.prefix !== surface) seenFilterComponents.add(surface);
+    if (isScrollbarColorHalf(token)) seenImportantScrollbarHalf = true;
+    if (isShadowComposer(token) && !shadowBarrier) seenImportantShadowComposer = true;
+  }
+
+  // A superseded barrier removes matching occurrences up to that barrier, but
+  // never removes later ordinary components. The scrollbar half rule is the
+  // one order-independent exception preserved from the merge contract.
+  for (let index = 0; index < tokens.length; index++) {
+    const occurrence = tokens[index];
+    const token = occurrence.view;
+    if (seenImportantScrollbarHalf && !token.keyword && !token.important && token.prefix === "scrollbar-color") dropped.add(occurrence.id);
+
+    const surface = ownedFilterSurface(token);
+    if (surface != null && index <= (filterCutoffs.get(surface) ?? -1)) dropped.add(occurrence.id);
+    if (index <= scrollbarCutoff && !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token))) dropped.add(occurrence.id);
+    if (index <= shadowCutoff && isShadowComposer(token)) dropped.add(occurrence.id);
+  }
+}
+
+function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): readonly number[] | null {
+  if (!mayNeedSequenceFinalization(tokens)) return null;
+
+  const groups = new Map<string, MergerTokenOccurrence[]>();
+  for (const occurrence of tokens) {
+    if (!isSequenceFinalizerCandidate(occurrence.view)) continue;
+    const { conditions } = occurrence.view;
+    const key = conditions.length === 0 ? "" : JSON.stringify(conditions);
+    const group = groups.get(key);
+    if (group) group.push(occurrence);
+    else groups.set(key, [occurrence]);
+  }
+
+  const dropped = new Set<number>();
+  for (const group of groups.values()) finalizeConditionGroup(group, dropped);
   return dropped.size === 0 ? null : [...dropped].sort((left, right) => left - right);
 }
 

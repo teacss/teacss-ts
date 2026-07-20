@@ -288,6 +288,22 @@ describe("standard sequence finalizer", () => {
     expect(cn("shadow:foo!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("shadow:foo! inset-shadow:1x shadow-outline-width:1!");
     expect(cn("shadow:inherit!@hover", "shadow-outline-width:1!")).toEqual("shadow:inherit!@hover shadow-outline-width:1!");
   });
+
+  it("isolates barrier replacement by ordered conditions", () => {
+    expect(cn("filter:none!@hover", "blur:1!@focus", "brightness:2!@hover")).toEqual("blur:1!@focus brightness:2!@hover");
+  });
+
+  it("tracks filter, scrollbar, and shadow barriers independently", () => {
+    expect(cn("filter:none!", "scrollbar-color:auto!", "shadow:inherit!", "blur:1!", "scrollbar-thumb:black!", "shadow-outline-width:1!")).toEqual("blur:1! scrollbar-thumb:black! shadow-outline-width:1!");
+  });
+
+  it("drops through the latest superseded barrier without removing later values", () => {
+    expect(cn("filter:none!", "brightness:1", "filter:none!", "blur:2!", "contrast:3")).toEqual("blur:2! contrast:3");
+  });
+
+  it("preserves composer-only sequences without a superseded barrier", () => {
+    expect(cn("blur:1", "brightness:2!", "scrollbar-thumb:black!", "shadow-outline-width:1!")).toEqual("blur:1 brightness:2! scrollbar-thumb:black! shadow-outline-width:1!");
+  });
 });
 
 describe("element reset profile family", () => {
