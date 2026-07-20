@@ -14,7 +14,7 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
-    expect(await autocomplete.suggest("reset:")).toEqual(["reset:html", "reset:li", "reset:menu", "reset:ol", "reset:ul"]);
+    expect(await autocomplete.suggest("reset:")).toEqual(["reset:li", "reset:menu", "reset:ol", "reset:ul"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
     expect(numericVariants.includes("font-variant-numeric:ordinal")).toEqual(true);

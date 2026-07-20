@@ -20,12 +20,13 @@ make output easy to infer from the token text.
 - Use `@!disabled` for condition negation; multiple `@cond` segments are AND conditions.
 - Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
 - Treat runtime `cn` as shape-driven: unsupported values can replace earlier
-  tokens, while current-element `reset:html|li|ol|ul|menu` profiles form one
+  tokens, while current-element `reset:li|ol|ul|menu` profiles form one
   opaque family that conflicts only with another `reset:*`.
-- Distinguish the standard preset's universal reset preflight from element-local
-  `reset:*` profiles. The reset portion only normalizes the box model; the
-  profiles are explicit opt-in rules. On-demand preflight mode filters theme
-  variables but keeps the universal reset.
+- Distinguish the standard preset's foundational reset preflight from
+  element-local `reset:*` profiles. The preflight normalizes the universal box
+  model and root environments; list profiles are explicit opt-in rules.
+  On-demand mode keeps variables referenced by either generated utilities or
+  the foundational reset.
 - Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 

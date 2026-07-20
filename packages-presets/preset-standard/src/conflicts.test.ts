@@ -292,10 +292,10 @@ describe("standard sequence finalizer", () => {
 
 describe("element reset profile family", () => {
   it("merges reset only with reset under normal importance and condition rules", () => {
-    expect(cn("reset:html", "reset:li")).toEqual("reset:li");
-    expect(cn("reset:html!", "reset:li")).toEqual("reset:html!");
-    expect(cn("reset:html@hover", "reset:li")).toEqual("reset:html@hover reset:li");
-    expect(cn("reset:html@hover", "reset:li@hover")).toEqual("reset:li@hover");
+    expect(cn("reset:ul", "reset:li")).toEqual("reset:li");
+    expect(cn("reset:ul!", "reset:li")).toEqual("reset:ul!");
+    expect(cn("reset:ul@hover", "reset:li")).toEqual("reset:ul@hover reset:li");
+    expect(cn("reset:ul@hover", "reset:li@hover")).toEqual("reset:li@hover");
   });
 
   it("never removes or is removed by another prefix", () => {

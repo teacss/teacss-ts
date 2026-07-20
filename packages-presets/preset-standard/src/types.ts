@@ -69,7 +69,7 @@ export interface ModeSelectors {
 export interface PresetStandardOptions extends PresetOptions {
   /** Override the `dark` / `light` ancestor selectors, e.g. `{ dark: "[data-theme=dark]" }`. */
   modeSelectors?: ModeSelectors;
-  /** Emit the theme/reset preflight. `"on-demand"` emits only referenced theme vars. @default true */
+  /** Emit the theme/reset preflight. `"on-demand"` emits vars referenced by utilities or the reset itself. @default true */
   preflight?: boolean | "on-demand";
   /** Namespace for the engine's internal CSS variables. @default "T-" */
   variablePrefix?: string;

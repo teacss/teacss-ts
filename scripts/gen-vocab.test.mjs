@@ -38,7 +38,7 @@ describe("gen-vocab script", () => {
   it("keeps distinct element reset profiles even when list declarations match", () => {
     const rows = tables.bases.reset;
 
-    expect(rows.map((row) => row.class)).toEqual(["reset:html", "reset:li", "reset:ol", "reset:ul", "reset:menu"]);
+    expect(rows.map((row) => row.class)).toEqual(["reset:li", "reset:ol", "reset:ul", "reset:menu"]);
     expect(rows.find((row) => row.class === "reset:li")?.css).toEqual("box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;");
     expect(rows.find((row) => row.class === "reset:ol")?.css).toEqual(rows.find((row) => row.class === "reset:ul")?.css);
     expect(rows.find((row) => row.class === "reset:ul")?.css).toEqual(rows.find((row) => row.class === "reset:menu")?.css);

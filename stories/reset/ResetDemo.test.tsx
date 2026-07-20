@@ -6,8 +6,7 @@ describe("ResetDemo", () => {
   it("presents reset values as current-element profiles", () => {
     const html = renderToStaticMarkup(<ResetDemo />);
 
-    expect(html.includes('data-reset-placement="html"')).toEqual(true);
-    expect(html.includes('class="reset:html"')).toEqual(false);
+    expect(html.includes("reset:html")).toEqual(false);
     expect(html.includes('class="reset:li"')).toEqual(true);
     expect(html.includes('class="reset:ol"')).toEqual(true);
     expect(html.includes('class="reset:ul"')).toEqual(true);
@@ -18,7 +17,7 @@ describe("ResetDemo", () => {
     expect(html.includes(">reset:$reset</code>")).toEqual(false);
     expect(html.includes("CSS all property")).toEqual(false);
     expect(html.includes("current element")).toEqual(true);
-    expect(html.includes("reset preflight only normalizes the universal box model")).toEqual(true);
-    expect(html.includes("opt-in element reset bundle")).toEqual(true);
+    expect(html.includes("reset preflight automatically establishes the universal box model and the document-root and shadow-host baseline")).toEqual(true);
+    expect(html.includes("opt-in list-element reset bundle")).toEqual(true);
   });
 });

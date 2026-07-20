@@ -214,7 +214,9 @@ and then emit no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:html|li|ol|ul|menu` applies a named reset profile to the current element.
+`reset:li|ol|ul|menu` applies a named reset profile to the current list element.
+Document-root and shadow-host defaults come from the standard preset's automatic
+preflight.
 Reset profiles replace one another but stay independent from ordinary property
 utilities:
 

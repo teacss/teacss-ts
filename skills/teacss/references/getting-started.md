@@ -61,8 +61,8 @@ Then write TeaCSS utilities in class strings.
 - `@teacss;` marks where generated CSS is injected.
 - Native `@import` remains native CSS and is preserved by the entry splice.
 - The standard preset's default preflight applies a low-specificity universal
-  box-model reset and emits theme CSS variables. Element-specific resets are
-  opt-in through `reset:html|li|ol|ul|menu`.
+  box-model, document-root, and shadow-host reset, then emits theme CSS variables.
+  List-element resets are opt-in through `reset:li|ol|ul|menu`.
 
 Entry discovery checks `package.json` field `"teacss": { "entry": "..." }`
 first, then `./index.css`, then `./src/index.css`.

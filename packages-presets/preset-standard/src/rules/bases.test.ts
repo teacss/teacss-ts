@@ -28,10 +28,7 @@ describe("theme variables", () => {
 });
 
 describe("element reset profiles", () => {
-  assertRule(
-    "reset:html",
-    ".reset\\:html{box-sizing:border-box;margin:0;padding:0;border:0 solid;color:var(--default-font-color, #111827);font-family:var(--font-family-sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--default-font-size, 16px);font-weight:400;font-style:normal;line-height:1.5;letter-spacing:0;tab-size:4;overflow-wrap:break-word;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:normal;font-variation-settings:normal;}",
-  );
+  assertRule("reset:html", "");
   assertRule("reset:li", ".reset\\:li{box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;}");
   assertRule("reset:ol", ".reset\\:ol{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");
   assertRule("reset:ul", ".reset\\:ul{box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;}");

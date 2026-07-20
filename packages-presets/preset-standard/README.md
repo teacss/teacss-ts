@@ -31,16 +31,21 @@ cn("reset:li", "float:left"); // "reset:li float:left"
 
 The standard preset emits a low-specificity foundational reset and its theme
 CSS variables by default. The reset applies `border-box` sizing to every
-element and its `::before` and `::after` pseudo-elements, then sets every
-element's margin and padding to zero and establishes a zero-width solid border.
-In the programmatic preset API,
+element, its `::before` and `::after` pseudo-elements, and `::backdrop`; it also
+sets every element's margin and padding to zero and establishes a zero-width
+solid border. The document root and shadow host receive a `1.5` line height,
+text-size and tab normalization, the configurable `--font-family-sans` stack,
+normal font feature and variation settings, and a transparent tap highlight. In
+the programmatic preset API,
 `preflight: false` disables both. `preflight: "on-demand"` keeps the foundational
-reset while limiting theme variables to keys referenced by generated utilities.
+reset while limiting theme variables to keys referenced by generated utilities
+or by the reset itself.
 
-The `reset:html`, `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu`
-utilities apply explicit element reset profiles to the current element. These
-element-specific rules are not emitted by the preflight and still generate when
-`preflight: false` disables the automatic baseline.
+The `reset:li`, `reset:ol`, `reset:ul`, and `reset:menu` utilities apply explicit
+list-element reset profiles to the current element. These element-specific rules
+are not emitted by the preflight and still generate when `preflight: false`
+disables the automatic baseline. Root and shadow-host defaults are
+preflight-only.
 
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value

@@ -12,7 +12,7 @@ const tables = {
       { class: "p:1", css: "padding:0.25rem;" },
     ],
     reset: [
-      { class: "reset:html", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;color:#111827;" },
+      { class: "reset:ul", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;" },
       { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
     ],
   },
@@ -45,7 +45,7 @@ describe("vocabulary merge corpus", () => {
         ],
         reset: [
           { class: "reset:li", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;display:block;text-align:unset;" },
-          { class: "reset:html", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;color:#111827;" },
+          { class: "reset:ul", css: "box-sizing:border-box;margin:0;padding:0;border:0 solid;list-style:none;" },
         ],
       },
     };
@@ -56,10 +56,10 @@ describe("vocabulary merge corpus", () => {
   it("includes reset family, reset boundary, sequence, and icon audit records", () => {
     const corpus = buildVocabularyMergeCorpus(tables);
 
-    expect(corpus.find((record) => record.relation === "reset-family" && record.input.join(" ") === "reset:html reset:li")).toEqual({ relation: "reset-family", input: ["reset:html", "reset:li"], baselineOutput: "reset:li" });
+    expect(corpus.find((record) => record.relation === "reset-family" && record.input.join(" ") === "reset:ul reset:li")).toEqual({ relation: "reset-family", input: ["reset:ul", "reset:li"], baselineOutput: "reset:li" });
     expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "d:block reset:li")).toEqual({ relation: "reset-boundary", input: ["d:block", "reset:li"], baselineOutput: "d:block reset:li" });
-    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "future:token reset:html")).toEqual({ relation: "reset-boundary", input: ["future:token", "reset:html"], baselineOutput: "future:token reset:html" });
-    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "reset:html future:token")).toEqual({ relation: "reset-boundary", input: ["reset:html", "future:token"], baselineOutput: "reset:html future:token" });
+    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "future:token reset:ul")).toEqual({ relation: "reset-boundary", input: ["future:token", "reset:ul"], baselineOutput: "future:token reset:ul" });
+    expect(corpus.find((record) => record.relation === "reset-boundary" && record.input.join(" ") === "reset:ul future:token")).toEqual({ relation: "reset-boundary", input: ["reset:ul", "future:token"], baselineOutput: "reset:ul future:token" });
     expect(corpus.find((record) => record.relation === "sequence" && record.input[0] === "filter:invalid!")).toEqual({ relation: "sequence", input: ["filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" });
     expect(corpus.find((record) => record.relation === "icon-canonical" && record.input[0] === "icon:not-real-name")).toEqual({ relation: "icon-canonical", input: ["icon:not-real-name", "icon:also-not-real"], baselineOutput: "icon:also-not-real" });
     expect(corpus.find((record) => record.relation === "icon-opaque" && record.input[1] === "icon:test:tea")).toEqual({ relation: "icon-opaque", input: ["icon:carbon-sun", "icon:test:tea"], baselineOutput: "icon:carbon-sun icon:test:tea" });
@@ -101,9 +101,9 @@ describe("vocabulary merge audit", () => {
     const output = `${result.stdout}${result.stderr}`;
 
     expect(result.status).toEqual(0);
-    expect(output.includes("reset-boundary=198100")).toEqual(true);
-    expect(output.includes("reset-family=20")).toEqual(true);
-    expect(output.includes("comparisons=5644548")).toEqual(true);
+    expect(output.includes("reset-boundary=158480")).toEqual(true);
+    expect(output.includes("reset-family=12")).toEqual(true);
+    expect(output.includes("comparisons=5089756")).toEqual(true);
     expect(output.includes("mismatches=0 repeat-mismatches=0")).toEqual(true);
   }, 15_000);
 });

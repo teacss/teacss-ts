@@ -13,13 +13,13 @@ describe("W3C display coverage", () => {
 });
 
 describe("W3C cascade coverage", () => {
-  it("does not present element reset profiles as the CSS all property", () => {
+  it("does not present list-element reset profiles as the CSS all property", () => {
     const all = w3cPropertyCoverageGroups.find((group) => group.module === "css-cascade-5")?.rows.find((row) => row.property === "all");
 
     expect(all?.teacss).toEqual("unsupported");
     expect(all?.syntax).toEqual([]);
     expect(all?.relation).toEqual("not-provided");
-    expect(all?.note.includes("`reset:` element profiles")).toEqual(true);
+    expect(all?.note.includes("`reset:` list-element profiles")).toEqual(true);
   });
 });
 

@@ -65,7 +65,17 @@ describe("check-demo-classes script", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
     expect(source.includes(":where\\(\\*\\):before,\\s*:where\\(\\*\\):after")).toEqual(true);
+    expect(source.includes("::backdrop")).toEqual(true);
     expect(source.includes("box-sizing:\\s*border-box")).toEqual(true);
+    expect(source.includes("margin:\\s*0")).toEqual(true);
+    expect(source.includes("padding:\\s*0")).toEqual(true);
+    expect(source.includes("border:\\s*0(?:px)?\\s+solid")).toEqual(true);
+    expect(source.includes(":where\\(html,\\s*:host\\)")).toEqual(true);
+    expect(source.includes("-webkit-text-size-adjust:\\s*100%")).toEqual(true);
+    expect(source.includes("font-family:\\s*var\\(--font-family-sans")).toEqual(true);
+    expect(source.includes("font-feature-settings:\\s*normal")).toEqual(true);
+    expect(source.includes("font-variation-settings:\\s*normal")).toEqual(true);
+    expect(source.includes("-webkit-tap-highlight-color:\\s*transparent")).toEqual(true);
     expect(source.includes("@property --T-g-1-at-angle")).toEqual(true);
     expect(source.includes("@property --T-g-5-at-angle")).toEqual(true);
     expect(source.includes("@property --T-g-9-at-angle")).toEqual(true);

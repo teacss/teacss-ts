@@ -266,6 +266,19 @@ const foundationalResetRE = /:where\(\*\),\s*:where\(\*\):before,\s*:where\(\*\)
 if (!foundationalResetRE.test(downstreamCss)) {
   invalidDownstreamCss.push("universal pseudo-element box sizing   missing after downstream CSS processing");
 }
+const backdropResetRE = /::backdrop\s*\{\s*box-sizing:\s*border-box;\s*\}/;
+if (!backdropResetRE.test(downstreamCss)) {
+  invalidDownstreamCss.push("backdrop box sizing   missing after downstream CSS processing");
+}
+const universalSpacingResetRE = /:where\(\*\)\s*\{(?=[^}]*margin:\s*0;)(?=[^}]*padding:\s*0;)(?=[^}]*border:\s*0(?:px)?\s+solid;)[^}]*\}/;
+if (!universalSpacingResetRE.test(downstreamCss)) {
+  invalidDownstreamCss.push("universal margin, padding, and border reset   missing after downstream CSS processing");
+}
+const documentRootResetRE =
+  /:where\(html,\s*:host\)\s*\{(?=[^}]*line-height:\s*1\.5;)(?=[^}]*-webkit-text-size-adjust:\s*100%;)(?=[^}]*tab-size:\s*4;)(?=[^}]*font-family:\s*var\(--font-family-sans)(?=[^}]*font-feature-settings:\s*normal;)(?=[^}]*font-variation-settings:\s*normal;)(?=[^}]*-webkit-tap-highlight-color:\s*transparent;)[^}]*\}/;
+if (!documentRootResetRE.test(downstreamCss)) {
+  invalidDownstreamCss.push("document-root typography baseline   missing after downstream CSS processing");
+}
 
 for (const [label, needle] of [
   ["font-family:sans", "font-family: var(--font-family-sans)"],
@@ -293,4 +306,4 @@ console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CS
 console.log("✓ generated Token references are intentionally skipped here and validated by gen:vocab plus audit:learning");
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
 console.log("✓ generated Token reference tooltips are intentionally skipped here and validated by their focused render tests");
-console.log("✓ Storybook downstream CSS keeps the foundational reset, shared text utilities, and mask stop registrations");
+console.log("✓ Storybook downstream CSS keeps the foundational and root-environment resets, shared text utilities, and mask stop registrations");

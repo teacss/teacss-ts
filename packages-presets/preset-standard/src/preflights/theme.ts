@@ -5,6 +5,7 @@ import { camelToKebab } from "../helpers/camelToKebab";
 import { decodeCssIdentifier } from "../helpers/css-identifier";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
+import { resetPreflightCSS } from "./reset";
 
 type ThemeVariableValue = string | number;
 
@@ -12,6 +13,8 @@ interface ModeBlock {
   selector: string;
   entries: [string, ThemeVariableValue][];
 }
+
+const resetPreflightVariableReferences = extractCssVariableReferences(resetPreflightCSS);
 
 /** Flatten a color palette to `--color-<name>-<step>` entries. */
 function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, string> {
@@ -164,7 +167,7 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       if (options.preflight === "on-demand") {
         const generatedReferences = generated.flatMap((utility) => extractCssVariableReferences(utility[2]));
         const generatedMetaKeys = generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? []);
-        includedKeys = referencedVariableClosure([...generatedReferences, ...generatedMetaKeys], entries, modeBlocks, variablePrefix);
+        includedKeys = referencedVariableClosure([...resetPreflightVariableReferences, ...generatedReferences, ...generatedMetaKeys], entries, modeBlocks, variablePrefix);
         entries = entries.filter(([key]) => includedKeys?.has(decodeCssIdentifier(key)));
       }
 

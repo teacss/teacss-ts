@@ -97,15 +97,16 @@ app-level JavaScript configuration.
 
 The standard preset emits a low-specificity foundational reset and theme CSS
 variables through its default preflight. The reset applies `border-box` sizing
-to every element and its `::before` and `::after` pseudo-elements, then sets
-every element's margin and padding to zero and establishes a zero-width solid
-border. Its programmatic
-`preflight: "on-demand"` mode keeps that universal baseline and filters only the
-theme variables; setting
-`preflight: false` disables both. The element-local `reset:html`, `reset:li`,
-`reset:ol`, `reset:ul`, and `reset:menu` utilities are explicit opt-in rules,
-are not emitted by the preflight, and remain available when preflights are
-disabled.
+to every element, its `::before` and `::after` pseudo-elements, and `::backdrop`,
+then sets every element's margin and padding to zero and establishes a zero-width
+solid border. It also establishes the document-root and shadow-host line height,
+text-size and tab normalization, configurable sans family, normal font feature
+and variation settings, and transparent tap highlight. Its programmatic
+`preflight: "on-demand"` mode keeps that baseline and emits theme variables
+referenced by generated utilities or by the reset itself; setting
+`preflight: false` disables both. The element-local `reset:li`, `reset:ol`,
+`reset:ul`, and `reset:menu` utilities are explicit opt-in list rules, are not
+emitted by the preflight, and remain available when preflights are disabled.
 
 ## Boundaries
 

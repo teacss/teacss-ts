@@ -7,14 +7,12 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "
 import basesGeneratedTable from "../_vocab/tables.generated/bases.json";
 
 const basesTable = basesGeneratedTable as GeneratedVocabTable;
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "anywhere", wordBreak: "break-word" };
 const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 180px", minWidth: 0 };
 const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 104, display: "grid", placeItems: "center", padding: 16, overflow: "hidden" };
 const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
 
 function resetGuidance(value: string) {
-  if (value === "html") return "Applies the explicit document-root reset profile to the current html element.";
   if (value === "li") return "Applies the explicit list-item reset profile to the current li element.";
   return `Applies the explicit ${value} list-container reset profile to the current element.`;
 }
@@ -42,26 +40,13 @@ const hostileListCss = `
 function ResetTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "Element reset profiles",
+      title: "List reset profiles",
       dataValue: "element-profiles",
       rows: resetRows,
     },
   ];
 
   return <TokenReferenceGroups groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
-}
-
-function HtmlProfileSample() {
-  return (
-    <div style={resetSample} data-reset-placement="html">
-      <p style={resetSampleLabel}>
-        <TokenLabel>reset:html</TokenLabel>
-      </p>
-      <div style={resetPreviewFrame}>
-        <code style={{ fontFamily: mono, fontSize: 12 }}>{'<html class="reset:html">'}</code>
-      </div>
-    </div>
-  );
 }
 
 function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
@@ -103,11 +88,6 @@ function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
 
 const resetExampleGroups = [
   {
-    title: "Document root",
-    note: "Put reset:html on the html element when its element-specific defaults need to be reset explicitly.",
-    samples: [<HtmlProfileSample key="reset:html" />],
-  },
-  {
     title: "List elements",
     note: "Each profile resets only the current element. Apply reset:li to each list item and the matching container profile to its list.",
     samples: [<ListProfileSample key="reset:ul" profile="ul" />, <ListProfileSample key="reset:ol" profile="ol" />, <ListProfileSample key="reset:menu" profile="menu" />],
@@ -138,10 +118,10 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvasWithReference
       title="reset"
-      intro="The standard preset's reset preflight only normalizes the universal box model. Use reset:<profile> to apply an opt-in element reset bundle to the current element without targeting descendants."
-      examplesNote="The list samples use the real reset profile classes; the document-root sample shows the required html placement. Element profiles are not emitted by the preflight and remain available when preflights are disabled."
+      intro="The standard preset's reset preflight automatically establishes the universal box model and the document-root and shadow-host baseline. Use reset:<profile> to apply an opt-in list-element reset bundle to the current element without targeting descendants."
+      examplesNote="The list samples use the real reset profile classes. Element profiles are not emitted by the preflight and remain available when preflights are disabled."
       reference={<ResetTokenReference />}
-      referenceNote="All supported current-element profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
+      referenceNote="All supported list-element profiles. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
     >
       <ResetExamplesSection />
     </DemoCanvasWithReference>
