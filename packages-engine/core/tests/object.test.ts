@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { clearIdenticalEntries, clone, entriesToCss, isObject, isStaticRule, isStaticShortcut, normalizeCSSEntries, normalizeCSSValues } from "../src/utils";
+import { clearIdenticalEntries, clone, entriesToCss, isObject, isStaticRule, isStaticShortcut, normalizeCSSEntries, normalizeCSSValues, VirtualKey } from "../src/utils";
 
 describe("normalizeCSSEntries", () => {
   it("returns strings unchanged", () => {
@@ -78,6 +78,37 @@ describe("clearIdenticalEntries", () => {
       ["a", "2"],
     ]);
   });
+
+  it("uses strict equality when deduplicating numeric edge cases", () => {
+    const prefix = Array.from({ length: 128 }, (_, index): [string, string] => [`property-${index}`, `value-${index}`]);
+    const result = clearIdenticalEntries([...prefix, ["value", Number.NaN], ["value", Number.NaN], ["value", 0], ["value", -0]]);
+    const negativeFirst = clearIdenticalEntries([...prefix, ["value", -0], ["value", 0]]);
+
+    expect(result.slice(prefix.length)).toEqual([
+      ["value", Number.NaN],
+      ["value", Number.NaN],
+      ["value", 0],
+    ]);
+    expect(Object.is(negativeFirst.at(-1)?.[1], -0)).toEqual(true);
+  });
+
+  it("keeps large unique declaration lists on a linear-access path", () => {
+    const entries = Array.from({ length: 1_024 }, (_, index): [string, string] => [`property-${index}`, `value-${index}`]);
+    let indexedReads = 0;
+    const trackedEntries = new Proxy(entries, {
+      get(target, property, receiver) {
+        if (typeof property === "string" && /^\d+$/.test(property)) indexedReads++;
+        return Reflect.get(target, property, receiver);
+      },
+    });
+
+    expect(clearIdenticalEntries(trackedEntries).length).toEqual(entries.length);
+    expect(indexedReads <= entries.length * 2).toEqual(true);
+  });
+
+  it("preserves sparse-array filtering on the indexed path", () => {
+    expect(clearIdenticalEntries(new Array(128) as [string, string][])).toEqual([]);
+  });
 });
 
 describe("entriesToCss", () => {
@@ -101,6 +132,15 @@ describe("entriesToCss", () => {
 
   it("returns empty string for null", () => {
     expect(entriesToCss(undefined)).toBe("");
+  });
+
+  it("returns empty string for a sparse single-entry array", () => {
+    expect(entriesToCss(new Array(1) as [string, string][])).toEqual("");
+  });
+
+  it("preserves virtual and filtered-entry serialization semantics", () => {
+    const controls = Array.from({ length: 128 }, (_, index): [string, string] => [`$$control-${index}`, "ignored"]);
+    expect(entriesToCss([...controls, ["color", "red"], ["color", "red"], ["opacity", 0], [VirtualKey, "raw{}"], [VirtualKey, ""], [VirtualKey, 0], ["missing", undefined], ["callback", (() => "ignored") as never]])).toEqual("color:red;opacity:0;raw{}");
   });
 });
 

@@ -15,25 +15,83 @@ export function normalizeCSSValues(obj: CSSValueInput | string | (CSSValueInput 
   }
 }
 
-export function clearIdenticalEntries(entry: CSSEntries): CSSEntries {
-  return entry.filter(([k, v], idx) => {
-    // remove control keys
-    if (k.startsWith("$$")) return false;
-    // remove identical entries
-    for (let i = idx - 1; i >= 0; i--) {
-      if (entry[i][0] === k && entry[i][1] === v) return false;
+const INDEXED_DEDUPE_THRESHOLD = 128;
+
+function clearIdenticalEntriesByScan(entry: CSSEntries): CSSEntries {
+  return entry.filter(([key, value], index) => {
+    if (key.startsWith("$$")) return false;
+    for (let previous = index - 1; previous >= 0; previous--) {
+      if (entry[previous][0] === key && entry[previous][1] === value) return false;
     }
     return true;
   });
 }
 
+export function clearIdenticalEntries(entry: CSSEntries): CSSEntries {
+  if (entry.length < INDEXED_DEDUPE_THRESHOLD) return clearIdenticalEntriesByScan(entry);
+
+  // Array#filter skips empty slots. Keep sparse arrays on the original path so
+  // the indexed implementation does not turn those slots into undefined items.
+  for (let index = 0; index < entry.length; index++) {
+    if (!(index in entry)) return clearIdenticalEntriesByScan(entry);
+  }
+
+  const result: CSSEntries = [];
+  const firstValueByKey = new Map<string, unknown>();
+  const additionalValuesByKey = new Map<string, Set<unknown>>();
+  for (const item of entry) {
+    const [key, value] = item;
+    if (key.startsWith("$$")) continue;
+
+    // Set uses SameValueZero, while the original scan used strict equality.
+    // Keep each NaN because NaN !== NaN; every other supported value has the
+    // same equality behavior in both algorithms.
+    if (typeof value === "number" && Number.isNaN(value)) {
+      result.push(item);
+      continue;
+    }
+
+    if (!firstValueByKey.has(key)) {
+      firstValueByKey.set(key, value);
+      result.push(item);
+      continue;
+    }
+
+    const additionalValues = additionalValuesByKey.get(key);
+    if (additionalValues) {
+      if (!additionalValues.has(value)) {
+        additionalValues.add(value);
+        result.push(item);
+      }
+      continue;
+    }
+
+    const firstValue = firstValueByKey.get(key);
+    if (firstValue === value) continue;
+    additionalValuesByKey.set(key, new Set([firstValue, value]));
+    result.push(item);
+  }
+  return result;
+}
+
 export const VirtualKey = "__virtual_key__";
+function entryToCss(key: string, value: unknown): string {
+  if (value == null || typeof value === "function") return "";
+  if (key === VirtualKey) return value ? String(value) : "";
+  return `${key}:${value};`;
+}
+
 export function entriesToCss(arr?: CSSEntries) {
-  if (arr == null) return "";
-  return clearIdenticalEntries(arr)
-    .map(([key, value]) => (value != null && typeof value !== "function" ? (key !== VirtualKey ? `${key}:${value};` : value) : undefined))
-    .filter(Boolean)
-    .join("");
+  if (arr == null || arr.length === 0) return "";
+  if (arr.length === 1) {
+    if (!(0 in arr)) return "";
+    const [key, value] = arr[0];
+    return key.startsWith("$$") ? "" : entryToCss(key, value);
+  }
+
+  let css = "";
+  for (const [key, value] of clearIdenticalEntries(arr)) css += entryToCss(key, value);
+  return css;
 }
 
 export function isObject(item: any): item is Record<string, any> {
