@@ -33,6 +33,7 @@ function isCssIdentifier(value: string): boolean {
 }
 
 export function normalizedCssIdentifier(value: string): string {
+  if (!value.includes("\\")) return value.toLowerCase();
   return isCssIdentifier(value) ? decodeCssIdentifier(value).toLowerCase() : value.toLowerCase();
 }
 
@@ -127,8 +128,9 @@ export function splitTopLevelWhitespace(value: string): string[] {
 }
 
 function parseCompleteFunction(value: string): { args: string; name: string } | undefined {
+  if (!value.endsWith(")")) return undefined;
   const openIndex = consumeCssIdentifier(value);
-  if (openIndex == null || value[openIndex] !== "(" || !value.endsWith(")")) return undefined;
+  if (openIndex == null || value[openIndex] !== "(") return undefined;
 
   let depth = 0;
   let quote: string | undefined;
