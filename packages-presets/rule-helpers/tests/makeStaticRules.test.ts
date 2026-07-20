@@ -31,7 +31,7 @@ describe("propsToValueMap", () => {
 
     expect(Object.getOwnPropertyDescriptor(record, "color")).toEqual({ configurable: true, enumerable: true, value: "color", writable: true });
     expect(Object.hasOwn(record, "constructor")).toEqual(true);
-    expect(record.constructor).toEqual("constructor");
+    expect(Reflect.get(record, "constructor")).toEqual("constructor");
   });
 });
 
