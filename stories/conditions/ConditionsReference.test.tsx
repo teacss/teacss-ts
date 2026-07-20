@@ -37,11 +37,25 @@ describe("ConditionsReference", () => {
   it("groups visible examples by CSS condition family instead of generated selector role", () => {
     const html = renderToStaticMarkup(<ConditionsReference />);
 
+    expect(html.includes('data-condition-learning-path=""')).toEqual(true);
+    expect(html.includes('data-condition-learning-step="families"')).toEqual(true);
+    expect(html.includes('data-condition-learning-step="compile"')).toEqual(true);
+    expect(html.includes('data-condition-learning-step="selector"')).toEqual(true);
+    expect(html.includes('data-condition-learning-step="guardrails"')).toEqual(true);
+    expect(/data-condition-learning-path="">\s*<article[^>]*data-condition-learning-step="families"/.test(html)).toEqual(true);
+    expect(html.indexOf('data-condition-learning-step="families"') < html.indexOf('data-condition-learning-step="compile"')).toEqual(true);
+    expect(html.indexOf('data-condition-learning-step="compile"') < html.indexOf('data-condition-learning-step="selector"')).toEqual(true);
+    expect(html.indexOf('data-condition-learning-step="selector"') < html.indexOf('data-condition-learning-step="guardrails"')).toEqual(true);
+    expect(html.includes('data-demo-section-row=""')).toEqual(false);
     expect(html.includes('aria-label="Condition families"')).toEqual(true);
     expect(html.includes('data-condition-family="pseudo-class"')).toEqual(true);
     expect(html.includes('data-condition-family="pseudo-element"')).toEqual(true);
     expect(html.includes('data-condition-family="selector"')).toEqual(true);
     expect(html.includes('data-condition-family="query"')).toEqual(true);
+    expect((html.match(/data-condition-family-input=/g) ?? []).length).toEqual(4);
+    expect((html.match(/data-condition-family-output=/g) ?? []).length).toEqual(4);
+    expect((html.match(/>TeaCSS condition</g) ?? []).length).toEqual(4);
+    expect((html.match(/>CSS effect</g) ?? []).length).toEqual(4);
     expect(/<h5[^>]*>Pseudo-classes/.test(html)).toEqual(true);
     expect(/<h5[^>]*>Pseudo-elements/.test(html)).toEqual(true);
     expect(/<h5[^>]*>Selector conditions/.test(html)).toEqual(true);
@@ -57,6 +71,12 @@ describe("ConditionsReference", () => {
     const html = renderToStaticMarkup(<ConditionsReference />);
 
     expect(html.includes('data-condition-target-compare=""')).toEqual(true);
+    expect(html.includes('aria-labelledby="condition-target-comparison-title"')).toEqual(true);
+    expect(html.includes('id="condition-target-comparison-title"')).toEqual(true);
+    expect(html.includes('data-condition-state-owner="target"')).toEqual(true);
+    expect(html.includes('data-condition-state-owner="subject"')).toEqual(true);
+    expect(html.includes("Target owns :hover")).toEqual(true);
+    expect(html.includes("Subject owns :hover")).toEqual(true);
     expect(html.includes("@&gt;li:hover")).toEqual(true);
     expect(html.includes("@&gt;li@hover")).toEqual(true);
     expect(html.includes("&amp; &gt; li:hover")).toEqual(true);
@@ -70,6 +90,14 @@ describe("ConditionsReference", () => {
   it("provides a deterministic keyboard-operable relation demo", () => {
     const html = renderToStaticMarkup(<ConditionsReference />);
 
+    expect(html.includes('aria-labelledby="condition-relation-heading"')).toEqual(true);
+    expect(html.includes('aria-describedby="condition-relation-description"')).toEqual(true);
+    expect(html.includes('id="condition-relation-heading"')).toEqual(true);
+    expect(html.includes('id="condition-relation-description"')).toEqual(true);
+    expect(html.includes(".group[data-active] &amp;")).toEqual(true);
+    expect(/<button(?=[^>]*data-condition-toggle="")(?=[^>]*aria-controls="condition-relation-result")(?=[^>]*aria-describedby="condition-relation-status")[^>]*>/.test(html)).toEqual(true);
+    expect(/<span(?=[^>]*id="condition-relation-status")(?=[^>]*aria-live="polite")[^>]*>/.test(html)).toEqual(true);
+    expect(/<section(?=[^>]*id="condition-relation-result")(?=[^>]*aria-labelledby="condition-relation-result-title")[^>]*>/.test(html)).toEqual(true);
     expect(/<button(?=[^>]*data-condition-toggle="")(?=[^>]*type="button")(?=[^>]*aria-pressed="false")[^>]*>/.test(html)).toEqual(true);
     expect(html.includes('aria-live="polite"')).toEqual(true);
     expect(html.includes('data-condition-relation-state="inactive"')).toEqual(true);

@@ -7,7 +7,7 @@ import { DEFAULT_CONTAINERS } from "../../packages-presets/preset-standard/src/c
 import { DIRECTIONS, MEDIA_FEATURES } from "../../packages-presets/preset-standard/src/conditions/media";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/pseudo";
 import { HighlightedCode } from "../_shared/CodeHighlight";
-import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "../syntax/syntaxColors";
 import { conditionsReferenceSourceHint } from "./ConditionsReference.source";
 
@@ -34,6 +34,15 @@ const outputValueClassName = "overflow-wrap:anywhere word-break:break-word";
 const outputNoteClassName = "d:block font-family:sans font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
 const introCodeClassName = "font-family:mono";
 const introLinkClassName = "text-color:$teacss-accent";
+const learningPathClassName = "d:grid gap:0 min-w:0";
+const learningStepClassName = "d:grid gap:4x min-w:0 p-y:5x p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
+const learningHeaderClassName = "d:grid grid-columns:[auto_minmax(0,1fr)] gap:3x align-items:start min-w:0";
+const learningNumberClassName =
+  "d:inline-flex align-items:center justify-content:center w:[30px] h:[30px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_42%,transparent)] bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_8%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] font-weight:7x";
+const learningHeaderCopyClassName = "d:grid gap:[3px] min-w:0";
+const learningTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:$color-foreground";
+const learningNoteClassName = "m:0 max-w:[72ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const learningContentClassName = "min-w:0";
 const teachingPanelClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:full p:4x border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
 const teachingEyebrowClassName = "m:0 font-family:mono font-size:[10.5px] font-weight:7x letter-spacing:[0.04em] text-color:$syntax-label-color";
 const teachingCopyClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_66%,transparent)] font-family:mono@_code";
@@ -56,11 +65,21 @@ const familyCardClassName = "min-w:0 d:grid align-content:start gap:[4px] p:3x b
 const familyCardTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
 const familyCardCodeClassName = "font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
 const familyCardCopyClassName = "m:0 font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const familyMappingClassName = "m:0 d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:2x p-y:2x";
+const familyMappingItemClassName = "d:grid align-content:start gap:[3px] min-w:0";
+const familyMappingLabelClassName = "font-size:[10px] font-weight:7x letter-spacing:[0.04em] text-transform:uppercase text-color:$syntax-label-color";
+const familyMappingValueClassName = "m:0 min-w:0";
 const familyExamplesClassName = "d:grid gap:3x min-w:0";
 const targetCompareClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
-const targetCompareCardClassName = "min-w:0 d:grid gap:[6px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
+const targetCompareCardClassName = "min-w:0 d:grid align-content:start gap:[6px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
+const targetCompareTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
 const guardrailListClassName = "m:0 p-l:[18px] d:grid gap:[4px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationDemoClassName = "group d:grid gap:3x min-w:0 p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_2%,transparent)]";
+const relationIntroClassName = "d:grid gap:[3px] min-w:0";
+const relationHeadingClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
+const relationDescriptionClassName = "m:0 max-w:[68ch] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const relationSyntaxClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:2x";
+const relationSyntaxItemClassName = "d:grid gap:[3px] min-w:0 p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_10%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const relationControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
 const relationButtonClassName = "appearance:none min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground font-family:mono font-size:[12px] cursor:pointer outline-offset:3";
 const relationStatusClassName = "font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -250,10 +269,35 @@ const conditionFamilies = [
   { id: "query", title: "Query & at-rule conditions", token: "@md", output: "@media (…) { & }", copy: "Media, viewport, and container queries plus explicit at-rule wrappers around the rule." },
 ] as const;
 
+type ConditionLearningStepId = "compile" | "families" | "guardrails" | "selector";
+
+function ConditionLearningStep({ children, id, note, number, title }: { children: ReactNode; id: ConditionLearningStepId; note: ReactNode; number: string; title: string }) {
+  const headingId = `condition-learning-${id}`;
+
+  return (
+    <article className={learningStepClassName} data-condition-learning-step={id} aria-labelledby={headingId}>
+      <header className={learningHeaderClassName}>
+        <span className={learningNumberClassName} aria-hidden="true">
+          {number}
+        </span>
+        <div className={learningHeaderCopyClassName}>
+          <h4 id={headingId} className={learningTitleClassName}>
+            {title}
+          </h4>
+          <p className={learningNoteClassName}>{note}</p>
+        </div>
+      </header>
+      <div className={learningContentClassName} data-condition-learning-content="">
+        {children}
+      </div>
+    </article>
+  );
+}
+
 function ConditionAnatomy() {
   return (
     <div className={teachingPanelClassName} data-condition-anatomy="">
-      <p className={teachingEyebrowClassName}>1 · split at each depth-0 @</p>
+      <p className={teachingEyebrowClassName}>parse · split at each depth-0 @</p>
       <code className={anatomyTokenClassName} data-condition-token={WALKTHROUGH_TOKEN}>
         <span className={SYNTAX_TEXT_CLASS_NAMES.property} data-condition-part="property">
           bg-color
@@ -308,7 +352,7 @@ function ConditionAnatomy() {
 function ConditionResolution() {
   return (
     <div className={teachingPanelClassName}>
-      <p className={teachingEyebrowClassName}>2 · assemble generated CSS roles</p>
+      <p className={teachingEyebrowClassName}>generate · assemble CSS roles</p>
       <div className={resolutionGridClassName}>
         <div className={resolutionCardClassName} data-condition-resolution-role="parent">
           <span className={resolutionLabelClassName}>parent</span>
@@ -344,8 +388,20 @@ function ConditionFamilyOverview() {
       {conditionFamilies.map((family) => (
         <div key={family.id} className={familyCardClassName} data-condition-family={family.id}>
           <h5 className={familyCardTitleClassName}>{family.title}</h5>
-          <code className={familyCardCodeClassName}>{family.token}</code>
-          <code className={familyCardCodeClassName}>→ {family.output}</code>
+          <dl className={familyMappingClassName}>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>TeaCSS condition</dt>
+              <dd className={familyMappingValueClassName} data-condition-family-input={family.token}>
+                <code className={familyCardCodeClassName}>{family.token}</code>
+              </dd>
+            </div>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>CSS effect</dt>
+              <dd className={familyMappingValueClassName} data-condition-family-output={family.output}>
+                <code className={familyCardCodeClassName}>{family.output}</code>
+              </dd>
+            </div>
+          </dl>
           <p className={familyCardCopyClassName}>{family.copy}</p>
         </div>
       ))}
@@ -355,28 +411,56 @@ function ConditionFamilyOverview() {
 
 function TargetConditionComparison() {
   return (
-    <div className={teachingPanelClassName} data-condition-target-compare="">
-      <p className={teachingEyebrowClassName}>target state stays inside the target segment</p>
+    <section className={teachingPanelClassName} data-condition-target-compare="" aria-labelledby="condition-target-comparison-title">
+      <h5 id="condition-target-comparison-title" className={teachingEyebrowClassName}>
+        Where does :hover apply?
+      </h5>
       <div className={targetCompareClassName}>
-        <div className={targetCompareCardClassName}>
-          <code className={familyCardCodeClassName}>text-color:red-500@&gt;li:hover</code>
-          <code className={familyCardCodeClassName}>&amp; &gt; li:hover</code>
-          <p className={familyCardCopyClassName}>The child li owns :hover.</p>
+        <div className={targetCompareCardClassName} data-condition-state-owner="target">
+          <h6 className={targetCompareTitleClassName}>Target owns :hover</h6>
+          <dl className={familyMappingClassName}>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>TeaCSS utility</dt>
+              <dd className={familyMappingValueClassName}>
+                <code className={familyCardCodeClassName}>text-color:red-500@&gt;li:hover</code>
+              </dd>
+            </div>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>CSS selector</dt>
+              <dd className={familyMappingValueClassName}>
+                <code className={familyCardCodeClassName}>&amp; &gt; li:hover</code>
+              </dd>
+            </div>
+          </dl>
+          <p className={familyCardCopyClassName}>The declaration reaches the child only while that li is hovered.</p>
         </div>
-        <div className={targetCompareCardClassName}>
-          <code className={familyCardCodeClassName}>text-color:red-500@&gt;li@hover</code>
-          <code className={familyCardCodeClassName}>&amp;:hover &gt; li</code>
-          <p className={familyCardCopyClassName}>The classed subject owns :hover; li is only the target.</p>
+        <div className={targetCompareCardClassName} data-condition-state-owner="subject">
+          <h6 className={targetCompareTitleClassName}>Subject owns :hover</h6>
+          <dl className={familyMappingClassName}>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>TeaCSS utility</dt>
+              <dd className={familyMappingValueClassName}>
+                <code className={familyCardCodeClassName}>text-color:red-500@&gt;li@hover</code>
+              </dd>
+            </div>
+            <div className={familyMappingItemClassName}>
+              <dt className={familyMappingLabelClassName}>CSS selector</dt>
+              <dd className={familyMappingValueClassName}>
+                <code className={familyCardCodeClassName}>&amp;:hover &gt; li</code>
+              </dd>
+            </div>
+          </dl>
+          <p className={familyCardCopyClassName}>The declaration reaches each li while the classed subject is hovered.</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function ConditionGuardrails() {
   return (
     <div className={teachingPanelClassName}>
-      <p className={teachingEyebrowClassName}>3 · composition rules</p>
+      <p className={teachingEyebrowClassName}>composition rules</p>
       <ul className={guardrailListClassName}>
         <li>Every condition must match; a chain has AND semantics, not OR.</li>
         <li>Cross-role pieces normalize by slot; conditions in the same slot and nested wrappers keep authored order.</li>
@@ -392,22 +476,42 @@ function RelationConditionDemo() {
   const [active, setActive] = useState(false);
 
   return (
-    <div className={relationDemoClassName} data-active={active ? "" : undefined} data-condition-relation-state={active ? "active" : "inactive"}>
+    <section className={relationDemoClassName} data-active={active ? "" : undefined} data-condition-relation-state={active ? "active" : "inactive"} aria-labelledby="condition-relation-heading" aria-describedby="condition-relation-description">
+      <div className={relationIntroClassName}>
+        <h5 id="condition-relation-heading" className={relationHeadingClassName}>
+          Ancestor state controls a descendant
+        </h5>
+        <p id="condition-relation-description" className={relationDescriptionClassName}>
+          Toggle <code>data-active</code> on the ancestor group to make the relation condition match.
+        </p>
+      </div>
+      <div className={relationSyntaxClassName}>
+        <div className={relationSyntaxItemClassName}>
+          <span className={familyMappingLabelClassName}>Condition token</span>
+          <code className={familyCardCodeClassName}>@group-data-active</code>
+        </div>
+        <div className={relationSyntaxItemClassName}>
+          <span className={familyMappingLabelClassName}>CSS context</span>
+          <code className={familyCardCodeClassName}>.group[data-active] &amp;</code>
+        </div>
+      </div>
       <div className={relationControlsClassName}>
-        <button type="button" className={relationButtonClassName} data-condition-toggle="" aria-controls="condition-relation-result" aria-pressed={active} onClick={() => setActive((current) => !current)}>
+        <button type="button" className={relationButtonClassName} data-condition-toggle="" aria-controls="condition-relation-result" aria-describedby="condition-relation-status" aria-pressed={active} onClick={() => setActive((current) => !current)}>
           {active ? "Remove data-active" : "Add data-active"}
         </button>
-        <span className={relationStatusClassName} aria-live="polite">
+        <span id="condition-relation-status" className={relationStatusClassName} aria-live="polite">
           {active ? "Context matches: .group[data-active]" : "Context does not match yet"}
         </span>
       </div>
-      <div id="condition-relation-result" className={relationResultClassName}>
-        <p className={relationResultTitleClassName}>Relation target</p>
+      <section id="condition-relation-result" className={relationResultClassName} aria-labelledby="condition-relation-result-title">
+        <h6 id="condition-relation-result-title" className={relationResultTitleClassName}>
+          Relation target
+        </h6>
         <p className={relationResultCopyClassName}>border-color:$color-foreground@group-data-active</p>
         <p className={relationResultCopyClassName}>bg-color:$color-foreground@group-data-active</p>
         <p className={relationResultCopyClassName}>text-color:$color-background@group-data-active</p>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }
 
@@ -488,25 +592,29 @@ export function ConditionsReference(): ReactNode {
       }
       reference={reference}
       referenceNote={`All named standard conditions plus representative parameterized patterns · ${total} rows across four condition families, plus combining syntax.`}
-      examplesNote="Start with the four CSS-facing condition families. Then inspect selector behavior and see how different families combine into one generated rule."
+      examplesNote="Follow the learning path from the four CSS-facing families to generated CSS, selector ownership, and the rules for composing conditions."
     >
-      <DemoSection label="Condition families" note="Classify a condition by what it means in CSS. Resolver roles such as prefix and suffix only explain how the final selector is assembled.">
-        <span hidden data-source={conditionsReferenceSourceHint} />
-        <ConditionFamilyOverview />
-      </DemoSection>
-      <DemoSection label="Selector conditions" note="Relations and target selectors describe where a rule applies. Keep target-local state inside the target segment; a later @ condition returns to the classed subject.">
-        <div className={familyExamplesClassName}>
-          <TargetConditionComparison />
-          <RelationConditionDemo />
-        </div>
-      </DemoSection>
-      <DemoSection label="Combining conditions" note={`Read ${WALKTHROUGH_TOKEN} after the families are clear: relation + pseudo-class + viewport query, all joined with AND semantics.`}>
-        <div className={familyExamplesClassName}>
-          <ConditionAnatomy />
-          <ConditionResolution />
+      <div className={learningPathClassName} data-condition-learning-path="">
+        <ConditionLearningStep id="families" number="01" title="Choose a condition family" note="Classify a condition by what it means in CSS. Generated roles such as prefix and suffix only explain how the final selector is assembled.">
+          <ConditionFamilyOverview />
+        </ConditionLearningStep>
+        <ConditionLearningStep id="compile" number="02" title="Follow one token into CSS" note={`Read ${WALKTHROUGH_TOKEN} as relation + pseudo-class + viewport query. Each condition must match, so the chain has AND semantics.`}>
+          <div className={familyExamplesClassName}>
+            <ConditionAnatomy />
+            <ConditionResolution />
+          </div>
+        </ConditionLearningStep>
+        <ConditionLearningStep id="selector" number="03" title="Track selector ownership" note="Keep target-local state inside the target segment. A later @ condition returns to the classed subject; relation conditions instead describe ancestor or sibling context.">
+          <div className={familyExamplesClassName}>
+            <TargetConditionComparison />
+            <RelationConditionDemo />
+          </div>
+        </ConditionLearningStep>
+        <ConditionLearningStep id="guardrails" number="04" title="Combining conditions safely" note="Use these boundaries when several conditions share one utility token.">
           <ConditionGuardrails />
-        </div>
-      </DemoSection>
+        </ConditionLearningStep>
+        <span hidden data-source={conditionsReferenceSourceHint} />
+      </div>
     </DemoCanvasWithReference>
   );
 }
