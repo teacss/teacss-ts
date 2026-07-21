@@ -141,6 +141,19 @@ describe("creation-time composition", () => {
     expect(merge("x:1", "x:2")).toEqual("x:2");
   });
 
+  it("deduplicates a repeated single static atom", () => {
+    const plugin = {
+      name: "shape",
+      conflicts: { keywords: {}, overlaps: { x: ["shared", "shared"] } },
+    } as MergerPlugin;
+    const merge = createMerger({
+      conflicts: { keywords: {}, overlaps: { x: "shared" } },
+      plugins: [plugin],
+    });
+
+    expect(merge("x:1", "x:2")).toEqual("x:2");
+  });
+
   it("rejects divergent static atom sets with exact collision provenance", () => {
     const plugin = {
       name: "shape",
@@ -801,6 +814,25 @@ describe("classification protocol", () => {
 
     expect(merge("a:1", "b:2")).toEqual("b:2");
     expect(calls).toEqual(["first", "second", "first", "second"]);
+  });
+
+  it("deduplicates dynamic atoms without changing their order", () => {
+    let atoms: readonly string[] = [];
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "ordered",
+          group: () => ["b", "a", "b"],
+          finalize(tokens) {
+            atoms = tokens[0].atoms;
+            return null;
+          },
+        },
+      ],
+    });
+
+    expect(merge("x:1")).toEqual("x:1");
+    expect(atoms).toEqual(["b", "a"]);
   });
 
   it("rejects an empty string group result", () => {

@@ -229,19 +229,12 @@ function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null
   let unique: Set<string> | null = null;
   for (const atom of value) {
     if (typeof atom !== "string" || atom.length === 0) return null;
-    if (atoms.length === 0) {
-      atoms.push(atom);
-    } else if (unique === null) {
-      if (atom === atoms[0]) continue;
-      unique = new Set(atoms);
-      unique.add(atom);
-      atoms.push(atom);
-    } else if (!unique.has(atom)) {
-      unique.add(atom);
-      atoms.push(atom);
-    }
+    if (unique === null ? atoms.includes(atom) : unique.has(atom)) continue;
+    atoms.push(atom);
+    if (unique !== null) unique.add(atom);
+    else if (!sort && atoms.length === ATOM_SET_THRESHOLD) unique = new Set(atoms);
   }
-  if (sort) atoms.sort();
+  if (sort && atoms.length > 1) atoms.sort();
   return atoms;
 }
 
