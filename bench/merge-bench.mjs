@@ -125,6 +125,8 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
     structuralDiscriminator: [mergers.standardCold, corpora.structuralDiscriminator],
     exactGroup: [mergers.standardCold, corpora.exactGroup],
     gradientStopResolve: [mergers.standardCold, corpora.gradientStopResolve],
+    imageResolve: [mergers.standardCold, corpora.imageResolve],
+    individualTransformResolve: [mergers.standardCold, corpora.individualTransformResolve],
     sequenceReset: [mergers.standardCold, corpora.sequenceReset],
     finalizerNull: [mergers.finalizerNullCold, corpora.finalizerNull],
     directSparse: [mergers.directCold, corpora.directSparse],
@@ -233,6 +235,8 @@ function buildCorpora(size) {
     structuralDiscriminator: [],
     exactGroup: [],
     gradientStopResolve: [],
+    imageResolve: [],
+    individualTransformResolve: [],
     sequenceReset: [],
     finalizerNull: [],
     directSparse: [],
@@ -290,6 +294,42 @@ function buildCorpora(size) {
         break;
       default:
         corpora.gradientStopResolve.push(["mask-g-conic-9:red", "mask-g-conic-9-angle:90"]);
+        break;
+    }
+
+    switch (index % 6) {
+      case 0:
+        corpora.imageResolve.push(["bg-image:none", "bg-g:linear"]);
+        break;
+      case 1:
+        corpora.imageResolve.push(["bg-g:linear", "bg-image:none"]);
+        break;
+      case 2:
+        corpora.imageResolve.push(["border-image-source:none", "border-g:linear"]);
+        break;
+      case 3:
+        corpora.imageResolve.push(["border-g:linear", "border-image-source:none"]);
+        break;
+      case 4:
+        corpora.imageResolve.push(["mask-image:none", "mask-g-linear"]);
+        break;
+      default:
+        corpora.imageResolve.push(["mask-g-linear", "mask-image:none"]);
+        break;
+    }
+
+    switch (index % 4) {
+      case 0:
+        corpora.individualTransformResolve.push(["translate:none", `translate-x:${a}`]);
+        break;
+      case 1:
+        corpora.individualTransformResolve.push([`translate-y:${a}`, "translate:none"]);
+        break;
+      case 2:
+        corpora.individualTransformResolve.push(["scale:none", `scale-z:${100 + a}`]);
+        break;
+      default:
+        corpora.individualTransformResolve.push([`scale-x:${100 + a}`, "scale:none"]);
         break;
     }
 
