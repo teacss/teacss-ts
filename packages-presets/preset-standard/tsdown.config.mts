@@ -7,6 +7,12 @@ export default defineConfig({
     // table / pre-bound `cn`, not the preset's rules/theme/transformers.
     merge: "src/merge.ts",
   },
+  deps: {
+    // The lightweight merge entry uses a tree-shaken rule helper at runtime.
+    // Inline it so the browser-safe merger never reaches the authoring package.
+    alwaysBundle: ["@teacss/rule-helpers"],
+    dts: { neverBundle: ["@teacss/rule-helpers"] },
+  },
   format: ["esm"],
   sourcemap: false,
   treeshake: true,
