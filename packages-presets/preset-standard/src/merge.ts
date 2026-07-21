@@ -5,8 +5,8 @@ import { conflicts } from "./conflicts";
 const STANDARD_ATOM_PREFIX = "@teacss/preset-standard:";
 const cssWideKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const transitionPresetValues = new Set(["full", "none", "all", "colors", "opacity", "shadow", "transform"]);
-const transitionPresetAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
-const transitionShorthandAtoms = [...transitionPresetAtoms, "transition-delay", "transition-behavior"];
+const transitionPresetAtoms = atomGroup("transition-property", "transition-timing-function", "transition-duration");
+const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
 const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
 const filterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "filter-opacity", "saturate", "sepia", "drop-shadow"]);
 const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
@@ -15,33 +15,6 @@ const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outlin
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
 const individualTransformPrefixes = new Set(["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]);
 const imageResolverPrefixes = new Set(["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]);
-// Conservative exact-prefix index for group(). Pattern-shaped gradient and
-// mask-edge candidates are added by mayHaveDynamicGroup below.
-const dynamicGroupPrefixes = new Set([
-  "space-x",
-  "space-y",
-  "space-a",
-  "space-c",
-  "space-x-reverse",
-  "space-y-reverse",
-  "space-a-reverse",
-  "space-c-reverse",
-  "transition",
-  ...individualTransformPrefixes,
-  "text-overflow",
-  "bg-image",
-  "border-image",
-  "border-image-source",
-  "mask-image",
-  "mask-composite",
-  "bg-g",
-  "border-g",
-  "mask-g",
-  "mask-g-linear",
-  "mask-g-radial",
-  "mask-g-conic",
-  ...shadowRootPrefixes,
-]);
 const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
@@ -55,7 +28,56 @@ const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
 const shadowValueAtom = standardAtom("shadow", "value");
 const shadowOutlineWidthAtom = standardAtom("shadow", "outline-width");
 const shadowInsetOutlineWidthAtom = standardAtom("shadow", "inset-outline-width");
-const fullShadowFootprint = [shadowValueAtom, shadowOutlineWidthAtom, shadowInsetOutlineWidthAtom];
+const fullShadowFootprint = atomGroup(shadowValueAtom, shadowOutlineWidthAtom, shadowInsetOutlineWidthAtom);
+const translateXAtom = standardAtom("translate", "x");
+const translateYAtom = standardAtom("translate", "y");
+const translateZAtom = standardAtom("translate", "z");
+const translateXFootprint = atomGroup(translateXAtom);
+const translateXYFootprint = atomGroup(translateXAtom, translateYAtom);
+const translateXYZFootprint = atomGroup(translateXAtom, translateYAtom, translateZAtom);
+const scaleXAtom = standardAtom("scale", "x");
+const scaleYAtom = standardAtom("scale", "y");
+const scaleZAtom = standardAtom("scale", "z");
+const scaleXFootprint = atomGroup(scaleXAtom);
+const scaleXYFootprint = atomGroup(scaleXAtom, scaleYAtom);
+const scaleXYZFootprint = atomGroup(scaleXAtom, scaleYAtom, scaleZAtom);
+const truncateFootprint = atomGroup("overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim");
+const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "source");
+const declarationGroups = nullRecord<readonly string[] | null>({
+  "space-x": atomGroup(standardAtom("space", "x", "value")),
+  "space-y": atomGroup(standardAtom("space", "y", "value")),
+  "space-a": atomGroup(standardAtom("space", "a", "value")),
+  "space-c": atomGroup(standardAtom("space", "c", "value")),
+  "translate-x": translateXFootprint,
+  "translate-y": atomGroup(translateYAtom),
+  "translate-z": atomGroup(translateZAtom),
+  "scale-x": scaleXFootprint,
+  "scale-y": atomGroup(scaleYAtom),
+  "scale-z": atomGroup(scaleZAtom),
+  "bg-image": atomGroup("background-image"),
+  "border-image": atomGroup("border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"),
+  "border-image-source": atomGroup("border-image-source"),
+  "mask-image": atomGroup("mask-image"),
+  "mask-composite": atomGroup("mask-composite"),
+  "bg-g": atomGroup("background-image", standardAtom("gradient", "bg", "source"), standardAtom("gradient", "bg", "type")),
+  "border-g": atomGroup("border-image-source", standardAtom("gradient", "border", "source"), standardAtom("gradient", "border", "type")),
+  "mask-g": atomGroup("mask-image", standardAtom("gradient", "mask", "source"), standardAtom("gradient", "mask", "type")),
+  transition: null,
+  translate: null,
+  scale: null,
+  "text-overflow": null,
+  shadow: null,
+  "inset-shadow": null,
+});
+const exactKeywordGroups = nullRecord({
+  "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
+  "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
+  "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),
+  "space-c-reverse": atomGroup(standardAtom("space", "c", "reverse")),
+  "mask-g-linear": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "linear")),
+  "mask-g-radial": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "radial")),
+  "mask-g-conic": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "conic")),
+});
 
 interface ImageInfo {
   namespace: "bg" | "border" | "mask";
@@ -83,16 +105,20 @@ function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
 }
 
+function atomGroup(...atoms: string[]): readonly string[] {
+  return Object.freeze(atoms);
+}
+
+function nullRecord<Value>(entries: Record<string, Value>): Readonly<Record<string, Value>> {
+  return Object.freeze(Object.assign(Object.create(null), entries));
+}
+
 function isGradientDetailCandidate(prefix: string): boolean {
   return prefix.startsWith("g-") || prefix.startsWith("bg-g-") || prefix.startsWith("border-g-") || prefix.startsWith("mask-g-");
 }
 
 function isMaskEdgeCandidate(prefix: string): boolean {
   return prefix.startsWith("mask-") && "xytblr".includes(prefix[5] ?? "") && prefix[6] === "-";
-}
-
-function mayHaveDynamicGroup(prefix: string): boolean {
-  return dynamicGroupPrefixes.has(prefix) || isGradientDetailCandidate(prefix) || isMaskEdgeCandidate(prefix);
 }
 
 function resolverFamily(prefix: string): ResolverFamily | null {
@@ -162,32 +188,19 @@ function directIndividualRoot(token: MergerTokenView): boolean {
 
 function individualTransformGroup(token: MergerTokenView): readonly string[] | null {
   if (token.keyword) return null;
-  const axisMatch = token.prefix.match(/^(translate|scale)-([xyz])$/);
-  if (axisMatch) return [standardAtom(axisMatch[1], axisMatch[2])];
   if (token.prefix !== "translate" && token.prefix !== "scale") return null;
 
   if (directIndividualRoot(token)) {
-    return [standardAtom(token.prefix, "x"), standardAtom(token.prefix, "y"), standardAtom(token.prefix, "z")];
+    return token.prefix === "translate" ? translateXYZFootprint : scaleXYZFootprint;
   }
 
   const count = token.value == null ? null : bracketComponentCount(token.value);
   if (token.prefix === "translate") {
-    if (count != null && count >= 3) return [standardAtom("translate", "x"), standardAtom("translate", "y"), standardAtom("translate", "z")];
-    if (count === 2) return [standardAtom("translate", "x"), standardAtom("translate", "y")];
-    return [standardAtom("translate", "x")];
+    if (count != null && count >= 3) return translateXYZFootprint;
+    if (count === 2) return translateXYFootprint;
+    return translateXFootprint;
   }
-  if (count != null && count >= 3) return [standardAtom("scale", "x"), standardAtom("scale", "y"), standardAtom("scale", "z")];
-  return [standardAtom("scale", "x"), standardAtom("scale", "y")];
-}
-
-function childSpacingGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword) {
-    const reverseAxis = token.prefix.match(/^space-(x|y|a|c)-reverse$/)?.[1];
-    return reverseAxis == null ? null : [standardAtom("space", reverseAxis, "reverse")];
-  }
-  const axis = token.prefix.match(/^space-(x|y|a|c)$/)?.[1];
-  if (axis == null) return null;
-  return [standardAtom("space", axis, "value")];
+  return count != null && count >= 3 ? scaleXYZFootprint : scaleXYFootprint;
 }
 
 function transitionGroup(token: MergerTokenView): readonly string[] | null {
@@ -198,24 +211,6 @@ function transitionGroup(token: MergerTokenView): readonly string[] | null {
 function maskGradientFamily(token: MergerTokenView): string | null {
   if (!token.keyword) return null;
   return token.prefix.match(/^mask-g-(linear|radial|conic)$/)?.[1] ?? null;
-}
-
-function imageAndGradientGroup(token: MergerTokenView): readonly string[] | null {
-  const maskFamily = maskGradientFamily(token);
-  if (maskFamily != null) {
-    return ["mask-image", "mask-composite", standardAtom("gradient", "mask", "generated", "source"), standardAtom("gradient", "mask", "generated", maskFamily)];
-  }
-  if (token.keyword) return null;
-
-  if (token.prefix === "bg-image") return ["background-image"];
-  if (token.prefix === "border-image") return ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
-  if (token.prefix === "border-image-source") return ["border-image-source"];
-  if (token.prefix === "mask-image") return ["mask-image"];
-  if (token.prefix === "mask-composite") return ["mask-composite"];
-  if (token.prefix === "bg-g") return ["background-image", standardAtom("gradient", "bg", "source"), standardAtom("gradient", "bg", "type")];
-  if (token.prefix === "border-g") return ["border-image-source", standardAtom("gradient", "border", "source"), standardAtom("gradient", "border", "type")];
-  if (token.prefix === "mask-g") return ["mask-image", standardAtom("gradient", "mask", "source"), standardAtom("gradient", "mask", "type")];
-  return null;
 }
 
 function gradientComponentName(raw: string): string {
@@ -516,19 +511,21 @@ export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   conflicts,
   group(token) {
-    if (!mayHaveDynamicGroup(token.prefix)) return null;
+    if (token.keyword) return exactKeywordGroups[token.prefix] ?? null;
 
-    const childSpacing = childSpacingGroup(token);
-    if (childSpacing != null) return childSpacing;
+    const declaration = declarationGroups[token.prefix];
+    if (declaration !== undefined) {
+      if (declaration !== null) return declaration;
+    } else if (!isGradientDetailCandidate(token.prefix) && !isMaskEdgeCandidate(token.prefix)) {
+      return null;
+    }
     const transition = transitionGroup(token);
     if (transition != null) return transition;
     const individualTransform = individualTransformGroup(token);
     if (individualTransform != null) return individualTransform;
     if (!token.keyword && token.prefix === "text-overflow" && token.value === "truncate") {
-      return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];
+      return truncateFootprint;
     }
-    const image = imageAndGradientGroup(token);
-    if (image != null) return image;
     const gradientComponent = gradientComponentGroup(token);
     if (gradientComponent != null) return gradientComponent;
     const maskEdge = maskEdgeGroup(token);

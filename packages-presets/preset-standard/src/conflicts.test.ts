@@ -91,6 +91,43 @@ describe("standard merge plugin", () => {
 
     expect(merge("p:4", "p:8", "keep:first", "keep:second")).toEqual("p:8 keep:first keep:second");
   });
+
+  it("keeps standard dynamic groups ahead of additional plugins", () => {
+    const merge = createStandardMerger({
+      plugins: [
+        {
+          name: "shared-axis",
+          group: (token) => (token.prefix === "translate-x" || token.prefix === "custom" ? "shared-axis" : null),
+        },
+      ],
+    });
+
+    expect(merge("translate-x:1", "custom:1")).toEqual("translate-x:1 custom:1");
+  });
+
+  it("leaves unowned gradient stop pairs to additional resolvers", () => {
+    let calls = 0;
+    const merge = createStandardMerger({
+      plugins: [
+        {
+          name: "keep-gradient-pair",
+          resolve: (earlier, later) => {
+            if (!earlier.prefix.includes("g-") || !later.prefix.includes("g-")) return null;
+            calls++;
+            return "none";
+          },
+        },
+      ],
+    });
+
+    expect(merge("g-1-color:red", "g-1-color:blue")).toEqual("g-1-color:red g-1-color:blue");
+    expect(calls).toEqual(1);
+    calls = 0;
+    expect(merge("g-1:red", "g-1-color:blue")).toEqual("g-1-color:blue");
+    expect(calls).toEqual(0);
+    expect(merge("mask-g-linear-1-angle:45", "mask-g-linear-1-angle:90")).toEqual("mask-g-linear-1-angle:45 mask-g-linear-1-angle:90");
+    expect(calls).toEqual(1);
+  });
 });
 
 describe("shape-driven standard merge", () => {
@@ -111,6 +148,9 @@ describe("shape-driven standard merge", () => {
     expect(cn("filter", "filter:foo")).toEqual("filter filter:foo");
     expect(cn("filter:none", "blur")).toEqual("filter:none blur");
     expect(cn("transform:none", "rotate-x")).toEqual("transform:none rotate-x");
+    expect(cn("space-x-reverse", "space-x-reverse:foo")).toEqual("space-x-reverse space-x-reverse:foo");
+    expect(cn("mask-g-linear", "mask-g-linear:foo")).toEqual("mask-g-linear mask-g-linear:foo");
+    expect(cn("bg-image", "bg-image:none")).toEqual("bg-image bg-image:none");
   });
 
   it("uses child-spacing reverse and value footprints for every value", () => {
@@ -200,6 +240,8 @@ describe("gradient and image footprints", () => {
     expect(cn("g-1-color:red", "g-1-position:20")).toEqual("g-1-color:red g-1-position:20");
     expect(cn("mask-g-linear-1-color:red", "mask-g-linear-1:foo")).toEqual("mask-g-linear-1:foo");
     expect(cn("mask-g-conic-1:foo", "mask-g-conic-1-angle:45")).toEqual("mask-g-conic-1-angle:45");
+    expect(cn("g-1:red!", "g-1-color:blue")).toEqual("g-1:red!");
+    expect(cn("g-1:red", "g-1-color:blue!")).toEqual("g-1-color:blue!");
   });
 
   it("classifies explicit mask-edge stops only from prefix shape", () => {
@@ -258,6 +300,8 @@ describe("standard sequence finalizer", () => {
     expect(cn("scrollbar-color:auto!", "scrollbar-thumb:black", "scrollbar-track:white!")).toEqual("scrollbar-thumb:black scrollbar-track:white!");
     expect(cn("scrollbar-thumb:black", "scrollbar-color:auto!", "scrollbar-track:white!")).toEqual("scrollbar-track:white!");
     expect(cn("scrollbar-thumb:black!", "scrollbar-track:white", "scrollbar-color:auto")).toEqual("scrollbar-thumb:black! scrollbar-track:white");
+    expect(cn("scrollbar-color:auto", "scrollbar-color:auto!", "scrollbar-thumb:black!")).toEqual("scrollbar-thumb:black!");
+    expect(cn("scrollbar-color:auto@hover", "scrollbar-thumb:black!@focus")).toEqual("scrollbar-color:auto@hover scrollbar-thumb:black!@focus");
   });
 
   it("removes an important raw filter barrier when a later important component exists", () => {
@@ -266,8 +310,10 @@ describe("standard sequence finalizer", () => {
     expect(cn("filter:!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("brightness:20", "filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("backdrop-filter:invalid!", "backdrop-brightness:50", "backdrop-blur:2!")).toEqual("backdrop-brightness:50 backdrop-blur:2!");
+    expect(cn("backdrop-filter:none!", "backdrop-grayscale!")).toEqual("backdrop-grayscale!");
     expect(cn("filter:none!", "grayscale:100!")).toEqual("grayscale:100!");
     expect(cn("filter:none!", "blur!")).toEqual("filter:none! blur!");
+    expect(cn("blur:2!", "filter:none!")).toEqual("filter:none!");
   });
 
   it("preserves filter occurrences after the barrier and respects conditions", () => {
