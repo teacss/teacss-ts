@@ -172,6 +172,17 @@ describe("creation-time composition", () => {
     expect(merge("x", "x:1")).toEqual("x x:1");
   });
 
+  it("composes shared atoms across sources and token namespaces", () => {
+    const merge = createMerger({
+      conflicts: { keywords: { hidden: "display" }, overlaps: {} },
+      plugins: [{ name: "display", conflicts: { keywords: {}, overlaps: { d: "display" } } }],
+      cache: false,
+    });
+
+    expect(merge("hidden", "d:block")).toEqual("d:block");
+    expect(merge("d:block", "hidden")).toEqual("hidden");
+  });
+
   it("snapshots the plugin array and captured hook references", () => {
     const plugin = {
       name: "stable",
@@ -391,6 +402,33 @@ describe("zero-config merge", () => {
     expect(merge("p:4", "p:8")).toEqual("p:8");
     expect(merge("flex", "hidden")).toEqual("flex hidden");
     expect(merge("p:4", "px:8")).toEqual("p:4 px:8");
+  });
+
+  it("keys direct conflicts by namespace, prefix, and ordered conditions", () => {
+    const merge = createMerger({ cache: false });
+
+    expect(merge("tone:warm", "tone:cool")).toEqual("tone:cool");
+    expect(merge("tone:warm!", "tone:cool")).toEqual("tone:warm!");
+    expect(merge("tone:warm! tone:cool tone:cold!")).toEqual("tone:cold!");
+    expect(merge("tone:warm tone:cool! tone:cold")).toEqual("tone:cool!");
+    expect(merge("tone:warm@hover", "tone:cool@hover")).toEqual("tone:cool@hover");
+    expect(merge("tone:warm@hover", "tone:cool@focus")).toEqual("tone:warm@hover tone:cool@focus");
+    expect(merge("tone:warm@hover@md", "tone:cool@md@hover")).toEqual("tone:warm@hover@md tone:cool@md@hover");
+    expect(merge("tone", "tone:value")).toEqual("tone tone:value");
+  });
+
+  it("promotes a singleton atom when composed metadata shares it", () => {
+    const merge = createMerger({
+      conflicts: { keywords: {}, overlaps: { edge: "edge" } },
+      plugins: [{ name: "box", conflicts: { keywords: {}, overlaps: { box: ["edge", "other"] } } }],
+      cache: false,
+    });
+
+    expect(merge("edge:1", "edge:2")).toEqual("edge:2");
+    expect(merge("edge:1", "box:2")).toEqual("box:2");
+    expect(merge("box:1", "edge:2")).toEqual("box:1 edge:2");
+    expect(merge("edge:1!", "box:2")).toEqual("edge:1!");
+    expect(merge("edge:1@hover", "box:2")).toEqual("edge:1@hover box:2");
   });
 });
 
@@ -1009,6 +1047,37 @@ describe("shape-driven pair resolution", () => {
     expect(precise("narrow:1", "broad:2")).toEqual("broad:2");
     expect(symmetric("broad:1", "narrow:2")).toEqual("narrow:2");
     expect(symmetric("narrow:1", "broad:2")).toEqual("broad:2");
+  });
+
+  it("keeps dynamic and reserved singleton identities on the linear path", () => {
+    const plugin = {
+      name: "singleton-identities",
+      group(token: MergerTokenView) {
+        if (token.prefix === "alias") return "@teacss/merge:declaration:x";
+        if (token.prefix === "shared-a" || token.prefix === "shared-b") return "shared";
+        return null;
+      },
+    } as MergerPlugin;
+    const precise = createMerger({ plugins: [plugin], cache: false });
+    const symmetric = createMerger({ overlap: "symmetric", plugins: [plugin], cache: false });
+
+    expect(precise("x:1", "alias:2")).toEqual("alias:2");
+    expect(precise("alias:1", "x:2")).toEqual("x:2");
+    expect(precise("x:0 alias:1 x:2 alias:3 x:4 alias:5 x:6 alias:7 x:8 alias:9 x:10 alias:11 x:12 alias:13 x:14 alias:15")).toEqual("alias:15");
+    expect(precise("shared-a:1!", "shared-b:2")).toEqual("shared-a:1!");
+    expect(precise("shared-a:1@hover", "shared-b:2@focus")).toEqual("shared-a:1@hover shared-b:2@focus");
+    expect(precise("shared-a:0! shared-b:1 shared-a:2! a:0 b:0 c:0 d:0 e:0 f:0 g:0 h:0 i:0 j:0 k:0 l:0 m:0")).toEqual("shared-a:2! a:0 b:0 c:0 d:0 e:0 f:0 g:0 h:0 i:0 j:0 k:0 l:0 m:0");
+    expect(precise("shared-a:0@hover@md shared-b:1@md@hover shared-a:2@hover@md shared-b:3@md@hover a:0 b:0 c:0 d:0 e:0 f:0 g:0 h:0 i:0 j:0 k:0 l:0")).toEqual("shared-a:2@hover@md shared-b:3@md@hover a:0 b:0 c:0 d:0 e:0 f:0 g:0 h:0 i:0 j:0 k:0 l:0");
+    expect(symmetric("shared-a:1", "shared-b:2")).toEqual("shared-b:2");
+  });
+
+  it("resolves singleton winners after finalizer drops", () => {
+    const merge = createMerger({
+      cache: false,
+      plugins: [{ name: "drop-first", finalize: (tokens) => (tokens.length === 16 ? [tokens[0].id] : null) }],
+    });
+
+    expect(merge("x:0 x:1 x:2 x:3 x:4 x:5 x:6 x:7 x:8 x:9 x:10 x:11 x:12 x:13 x:14 x:15")).toEqual("x:15");
   });
 
   it("rejects an invalid resolver verdict", () => {

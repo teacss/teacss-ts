@@ -12,6 +12,35 @@ const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brig
 const scrollbarColorHalfPrefixes = new Set(["scrollbar-thumb", "scrollbar-track"]);
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
+const individualTransformPrefixes = new Set(["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]);
+const imageResolverPrefixes = new Set(["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]);
+// Conservative exact-prefix index for group(). Pattern-shaped gradient and
+// mask-edge candidates are added by mayHaveDynamicGroup below.
+const dynamicGroupPrefixes = new Set([
+  "space-x",
+  "space-y",
+  "space-a",
+  "space-c",
+  "space-x-reverse",
+  "space-y-reverse",
+  "space-a-reverse",
+  "space-c-reverse",
+  "transition",
+  ...individualTransformPrefixes,
+  "text-overflow",
+  "bg-image",
+  "border-image",
+  "border-image-source",
+  "mask-image",
+  "mask-composite",
+  "bg-g",
+  "border-g",
+  "mask-g",
+  "mask-g-linear",
+  "mask-g-radial",
+  "mask-g-conic",
+  ...shadowRootPrefixes,
+]);
 const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
@@ -47,8 +76,32 @@ interface MaskEdgeStopInfo {
   field: "color" | "position";
 }
 
+type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
+
 function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
+}
+
+function isGradientDetailCandidate(prefix: string): boolean {
+  return prefix.startsWith("g-") || prefix.startsWith("bg-g-") || prefix.startsWith("border-g-") || prefix.startsWith("mask-g-");
+}
+
+function isMaskEdgeCandidate(prefix: string): boolean {
+  return prefix.startsWith("mask-") && "xytblr".includes(prefix[5] ?? "") && prefix[6] === "-";
+}
+
+function mayHaveDynamicGroup(prefix: string): boolean {
+  return dynamicGroupPrefixes.has(prefix) || isGradientDetailCandidate(prefix) || isMaskEdgeCandidate(prefix);
+}
+
+function resolverFamily(prefix: string): ResolverFamily | null {
+  if (shadowComposerPrefixes.has(prefix)) return "shadow";
+  if (prefix === "filter" || filterComponentPrefixes.has(prefix) || prefix === "backdrop-filter" || backdropFilterComponentPrefixes.has(prefix)) return "filter";
+  if (prefix === "scrollbar-color" || scrollbarColorHalfPrefixes.has(prefix)) return "scrollbar";
+  if (individualTransformPrefixes.has(prefix)) return "individual-transform";
+  if (prefix === "transform" || transformFunctionPrefixes.has(prefix)) return "raw-transform";
+  if (imageResolverPrefixes.has(prefix) || isMaskEdgeCandidate(prefix)) return "image";
+  return isGradientDetailCandidate(prefix) ? "gradient-stop" : null;
 }
 
 function replacementVerdictByImportance(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict {
@@ -462,6 +515,8 @@ export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   conflicts,
   group(token) {
+    if (!mayHaveDynamicGroup(token.prefix)) return null;
+
     const childSpacing = childSpacingGroup(token);
     if (childSpacing != null) return childSpacing;
     const transition = transitionGroup(token);
@@ -483,18 +538,15 @@ export const standardMergePlugin: MergerPlugin = {
     return finalizeStandardOccurrences(tokens);
   },
   resolve(earlier, later, context) {
-    const shadow = resolveShadowComposition(earlier, later);
-    if (shadow != null) return shadow;
-    const filter = resolveRawFilter(earlier, later);
-    if (filter != null) return filter;
-    const scrollbarColor = resolveScrollbarColorComposition(earlier, later);
-    if (scrollbarColor != null) return scrollbarColor;
-    const individualTransform = resolveDirectIndividualTransform(earlier, later);
-    if (individualTransform != null) return individualTransform;
-    const transform = resolveRawTransform(earlier, later);
-    if (transform != null) return transform;
-    const stop = resolveGradientStop(earlier, later);
-    if (stop != null) return stop;
+    const family = resolverFamily(earlier.prefix);
+    if (family == null || family !== resolverFamily(later.prefix)) return null;
+
+    if (family === "shadow") return resolveShadowComposition(earlier, later);
+    if (family === "filter") return resolveRawFilter(earlier, later);
+    if (family === "scrollbar") return resolveScrollbarColorComposition(earlier, later);
+    if (family === "individual-transform") return resolveDirectIndividualTransform(earlier, later);
+    if (family === "raw-transform") return resolveRawTransform(earlier, later);
+    if (family === "gradient-stop") return resolveGradientStop(earlier, later);
     return resolveImage(earlier, later, context.defaultDrop);
   },
 };

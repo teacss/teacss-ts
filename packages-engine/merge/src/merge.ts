@@ -123,12 +123,16 @@ interface ComposedConflicts {
 
 interface RankedOccurrence extends MergerTokenOccurrence {
   readonly atomSet: ReadonlySet<string> | null;
+  readonly dynamic?: true;
   readonly opaque: boolean;
 }
 
-interface ConditionPostingNode {
-  children?: Map<string, ConditionPostingNode>;
+interface ConditionNode {
+  children?: Map<string, ConditionNode>;
   postings?: Map<string, number[]>;
+  winners?: Map<string, number>;
+  declarations?: Map<string, number>;
+  keywords?: Map<string, number>;
 }
 
 interface PairCandidateIndex {
@@ -164,6 +168,57 @@ function resolveValue(input: ClassValue): string {
     return value;
   }
   return "";
+}
+
+function conditionNode(root: ConditionNode, conditions: readonly string[]): ConditionNode {
+  let node = root;
+  for (const condition of conditions) {
+    const children = node.children ?? (node.children = new Map());
+    let child = children.get(condition);
+    if (child === undefined) {
+      child = {};
+      children.set(condition, child);
+    }
+    node = child;
+  }
+  return node;
+}
+
+function directWinnerMap(root: ConditionNode, conditions: readonly string[], keyword: boolean): Map<string, number> {
+  const node = conditionNode(root, conditions);
+  if (keyword) return node.keywords ?? (node.keywords = new Map());
+  return node.declarations ?? (node.declarations = new Map());
+}
+
+function mergeDirectTokens(tokens: readonly string[]): string {
+  if (tokens.length < 2) return tokens[0] ?? "";
+
+  const conditions: ConditionNode = {};
+  const important = new Uint8Array(tokens.length);
+  const dropped = new Uint8Array(tokens.length);
+
+  for (let id = 0; id < tokens.length; id++) {
+    const token = parseClassToken(tokens[id]);
+    const winners = directWinnerMap(conditions, token.conditions, token.keyword);
+    const prefix = token.property ?? token.body;
+    const previousId = winners.get(prefix);
+    important[id] = token.important ? 1 : 0;
+
+    if (previousId === undefined) {
+      winners.set(prefix, id);
+    } else if (important[previousId] !== 0 && important[id] === 0) {
+      dropped[id] = 1;
+    } else {
+      dropped[previousId] = 1;
+      winners.set(prefix, id);
+    }
+  }
+
+  const output: string[] = [];
+  for (let id = 0; id < tokens.length; id++) {
+    if (dropped[id] === 0) output.push(tokens[id]);
+  }
+  return output.join(" ");
 }
 
 function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null {
@@ -324,13 +379,13 @@ function classifyOccurrence(raw: string, id: number, hooks: readonly NamedHook<G
     const result: unknown = hook(view);
     if (result === null) continue;
     if (result === MERGE_OPAQUE) {
-      return { id, view, atoms: [], atomSet: null, opaque: true };
+      return { id, view, atoms: [], atomSet: null, dynamic: true, opaque: true };
     }
     const atoms = normalizeAtoms(result, false);
     if (atoms === null) {
       throw new MergerProtocolError("INVALID_GROUP_RESULT", `plugin "${plugin.name}" group() must return null, MERGE_OPAQUE, or at least one non-empty atom`, plugin.name, "group");
     }
-    return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, opaque: false };
+    return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, dynamic: true, opaque: false };
   }
 
   const entry = view.keyword ? conflicts.keywords.get(view.prefix) : conflicts.overlaps.get(view.prefix);
@@ -396,7 +451,12 @@ function hasAtom(occurrence: RankedOccurrence, atom: string): boolean {
   return occurrence.atomSet?.has(atom) ?? occurrence.atoms.includes(atom);
 }
 
+function sameStaticPrefix(left: RankedOccurrence, right: RankedOccurrence): boolean {
+  return left.dynamic !== true && right.dynamic !== true && left.view.keyword === right.view.keyword && left.view.prefix === right.view.prefix;
+}
+
 function covers(left: RankedOccurrence, right: RankedOccurrence, overlap: OverlapMode): boolean {
+  if (sameStaticPrefix(left, right)) return true;
   if (overlap === "symmetric") return true;
   if (left.atoms.length < right.atoms.length) return false;
   for (const atom of right.atoms) {
@@ -422,6 +482,33 @@ function intersects(left: RankedOccurrence, right: RankedOccurrence): boolean {
     if (left.atoms.includes(atom)) return true;
   }
   return false;
+}
+
+function singletonWinnerMap(root: ConditionNode, conditions: readonly string[]): Map<string, number> {
+  const node = conditionNode(root, conditions);
+  return node.winners ?? (node.winners = new Map());
+}
+
+function resolveSingletonWinners(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): void {
+  const conditions: ConditionNode = {};
+  for (const occurrence of occurrences) {
+    if (occurrence.opaque || dropped[occurrence.id] !== 0) continue;
+
+    const winners = singletonWinnerMap(conditions, occurrence.view.conditions);
+    const previousId = winners.get(occurrence.atoms[0]);
+    if (previousId === undefined) {
+      winners.set(occurrence.atoms[0], occurrence.id);
+      continue;
+    }
+
+    const previous = occurrences[previousId];
+    if (previous.view.important && !occurrence.view.important) {
+      dropped[occurrence.id] = 1;
+    } else {
+      dropped[previousId] = 1;
+      winners.set(occurrence.atoms[0], occurrence.id);
+    }
+  }
 }
 
 function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, laterCoversEarlier: boolean): ResolveVerdict {
@@ -463,22 +550,13 @@ function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly Ra
   }
 }
 
-function conditionPostings(root: ConditionPostingNode, conditions: readonly string[]): Map<string, number[]> {
-  let node = root;
-  for (const condition of conditions) {
-    const children = node.children ?? (node.children = new Map());
-    let child = children.get(condition);
-    if (child === undefined) {
-      child = {};
-      children.set(condition, child);
-    }
-    node = child;
-  }
+function conditionPostings(root: ConditionNode, conditions: readonly string[]): Map<string, number[]> {
+  const node = conditionNode(root, conditions);
   return node.postings ?? (node.postings = new Map());
 }
 
 function buildPairCandidateIndex(survivors: readonly RankedOccurrence[]): PairCandidateIndex | null {
-  const root: ConditionPostingNode = {};
+  const root: ConditionNode = {};
   const postingMaps: Map<string, number[]>[] = [];
   const positions: number[][] = [];
   const postingPairBudget = (survivors.length * (survivors.length - 1)) / 2;
@@ -513,7 +591,12 @@ function resolveQuadraticPairs(survivors: readonly RankedOccurrence[], overlap: 
   }
 }
 
-function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array, filterSurvivors: boolean): void {
+function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array, filterSurvivors: boolean, linearSingletons: boolean): void {
+  if (linearSingletons) {
+    resolveSingletonWinners(occurrences, dropped);
+    return;
+  }
+
   let survivors = occurrences;
   if (filterSurvivors) {
     const active: RankedOccurrence[] = [];
@@ -590,16 +673,27 @@ function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConfli
 
   const occurrences: RankedOccurrence[] = [];
   let hasOpaque = false;
+  // Below the pair-index crossover, direct scans remain faster than building a
+  // second condition index. Stop tracking as soon as one wide footprint appears.
+  const trackSingletons = plugins.resolvers.length === 0 && rawTokens.length >= PAIR_INDEX_THRESHOLD;
+  let allSingletons = trackSingletons;
+  let nonOpaqueCount = 0;
   for (let id = 0; id < rawTokens.length; id++) {
     const occurrence = classifyOccurrence(rawTokens[id], id, plugins.groups, conflicts, viewToken);
-    if (occurrence.opaque) hasOpaque = true;
+    if (occurrence.opaque) {
+      hasOpaque = true;
+    } else if (allSingletons) {
+      nonOpaqueCount++;
+      if (occurrence.atoms.length !== 1) allSingletons = false;
+    }
     occurrences.push(occurrence);
   }
 
   const dropped = new Uint8Array(occurrences.length);
   if (hasOpaque) exactDedupeOpaque(occurrences, dropped);
   const hasFinalizerDrops = runFinalizers(occurrences, plugins.finalizers, dropped);
-  resolvePairs(occurrences, overlap, plugins.resolvers, dropped, hasOpaque || hasFinalizerDrops);
+  const linearSingletons = allSingletons && nonOpaqueCount >= PAIR_INDEX_THRESHOLD;
+  resolvePairs(occurrences, overlap, plugins.resolvers, dropped, hasOpaque || hasFinalizerDrops, linearSingletons);
 
   const output: string[] = [];
   for (const occurrence of occurrences) {
@@ -628,6 +722,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
   const plugins = compilePlugins(pluginInput);
   const conflicts = composeConflicts(options.conflicts, plugins.metadata);
   const hooksObserveViews = plugins.tokens.length !== 0 || plugins.groups.length !== 0 || plugins.finalizers.length !== 0 || plugins.resolvers.length !== 0;
+  const directOnly = !hooksObserveViews && conflicts.keywords.size === 0 && conflicts.overlaps.size === 0;
   const overlap = options.overlap ?? "precise";
   const cacheOptions = options.cache;
   const max = cacheOptions === false ? 0 : (cacheOptions?.max ?? 1500);
@@ -645,8 +740,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
     }
 
     const initialTokens = expandGroups(input).split(/\s+/).filter(Boolean);
-    const viewToken = hooksObserveViews ? createRunViewToken() : parseTokenView;
-    const output = mergeTokens(initialTokens, conflicts, overlap, plugins, viewToken);
+    const output = directOnly ? mergeDirectTokens(initialTokens) : mergeTokens(initialTokens, conflicts, overlap, plugins, hooksObserveViews ? createRunViewToken() : parseTokenView);
 
     if (cache !== null) {
       cache.set(input, output);
