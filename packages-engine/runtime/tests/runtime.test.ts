@@ -117,6 +117,60 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens)).toEqual(["base"]);
   });
 
+  it("reextracts changed modules after staged tasks change the candidate extractors", async () => {
+    let stageMutation = false;
+    let releaseTask = () => {};
+    let markExtractionFinished = () => {};
+    const taskRelease = new Promise<void>((resolve) => {
+      releaseTask = resolve;
+    });
+    const extractionFinished = new Promise<void>((resolve) => {
+      markExtractionFinished = resolve;
+    });
+    const transformer: SourceCodeTransformer = {
+      name: "task-extractor-mutation",
+      transform(code, _id, { generator, tasks }) {
+        if (!stageMutation) return;
+        code.overwrite(0, code.original.length, "changed");
+        tasks.push(
+          taskRelease.then(() => {
+            generator.config.extractors.push({
+              name: "broken",
+              extract() {
+                throw new Error("broken committed");
+              },
+            });
+          }),
+        );
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    const transformed = await applyTransformerPipeline(ctx, "base", "app.tsx");
+    await ctx.extract(transformed?.code ?? "base", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    const prepareConfig = ctx.generator.prepareConfig.bind(ctx.generator);
+    ctx.generator.prepareConfig = async (...args) => {
+      const prepared = await prepareConfig(...args);
+      const applyExtractors = prepared.generator.applyExtractors.bind(prepared.generator);
+      prepared.generator.applyExtractors = (async (...extractorArgs: Parameters<typeof applyExtractors>) => {
+        const extracted = await applyExtractors(...extractorArgs);
+        if (extractorArgs[0] === "changed") markExtractionFinished();
+        return extracted;
+      }) as typeof prepared.generator.applyExtractors;
+      return prepared;
+    };
+    stageMutation = true;
+    const reload = ctx.reloadConfig();
+    await extractionFinished;
+    releaseTask();
+
+    await expect(reload).rejects.toThrow("broken committed");
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(ctx.modules.get("app.tsx")).toEqual("base");
+    expect(Array.from(ctx.tokens)).toEqual(["base"]);
+  });
+
   it("reextracts tokens that were produced by a temporary default extractor override", async () => {
     const ctx = createContext();
     await ctx.ready;

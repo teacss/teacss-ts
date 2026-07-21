@@ -20,11 +20,13 @@ interface RuntimeModuleSnapshot {
   version: number;
 }
 
+type ExtractorSnapshot = ReadonlyArray<readonly [Extractor, Extractor["extract"]]>;
+
 interface StagedRuntimeModule extends RuntimeModuleSnapshot {
+  extractors: ExtractorSnapshot | undefined;
   included: boolean;
   next: Set<string>;
   output: string;
-  reused: boolean;
 }
 
 interface StagedTransformerModule {
@@ -41,6 +43,14 @@ const defaultExtractor = extractorSplit.extract;
 
 function usesDefaultExtractor(extractors: readonly Extractor[]): boolean {
   return extractorSplit.extract === defaultExtractor && extractors.length === 1 && extractors[0] === extractorSplit;
+}
+
+function snapshotExtractors(extractors: readonly Extractor[]): ExtractorSnapshot {
+  return extractors.map((extractor) => [extractor, extractor.extract] as const);
+}
+
+function matchesExtractorSnapshot(snapshot: ExtractorSnapshot | undefined, extractors: readonly Extractor[]): boolean {
+  return snapshot !== undefined && snapshot.length === extractors.length && snapshot.every(([extractor, extract], index) => extractor === extractors[index] && extract === extractor.extract);
 }
 
 class AddedTokenSet extends Set<string> {
@@ -238,13 +248,18 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           const previousTokens = moduleTokens.get(id);
           const canReuseTokens = included && previousTokens !== undefined && defaultTokenOutputs.get(previousTokens) === output && usesDefaultExtractor(prepared.generator.config.extractors);
           const next = canReuseTokens ? previousTokens : new Set<string>();
+          let extractors = canReuseTokens ? snapshotExtractors(prepared.generator.config.extractors) : undefined;
           if (included && !canReuseTokens) {
             const candidateConfig = prepared.generator.config;
             const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
+            const candidateExtractors = snapshotExtractors(candidateConfig.extractors);
             await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-            if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
+            if (prepared.generator.config === candidateConfig && matchesExtractorSnapshot(candidateExtractors, candidateConfig.extractors)) {
+              extractors = candidateExtractors;
+              if (startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
+            }
           }
-          return { code, content, id, included, next, output, reused: canReuseTokens, source, version };
+          return { code, content, extractors, id, included, next, output, source, version };
         }),
       );
       const stagedModules: StagedRuntimeModule[] = [];
@@ -260,16 +275,19 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         else stagingErrors.push(error);
       }
       if (!stagingErrors.length) {
-        const finalUsesDefaultExtractor = usesDefaultExtractor(prepared.generator.config.extractors);
-        const staleReuses = stagedModules.filter((module) => module.included && module.reused && (!finalUsesDefaultExtractor || defaultTokenOutputs.get(module.next) !== module.output));
+        const staleExtractions = stagedModules.filter((module) => module.included && !matchesExtractorSnapshot(module.extractors, prepared.generator.config.extractors));
         const settledReextractions = await Promise.allSettled(
-          staleReuses.map(async (module) => {
+          staleExtractions.map(async (module) => {
             const next = new Set<string>();
             const candidateConfig = prepared.generator.config;
             const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
+            const candidateExtractors = snapshotExtractors(candidateConfig.extractors);
             await prepared.generator.applyExtractors(stripSkippedCode(module.output), module.id, next);
+            if (prepared.generator.config !== candidateConfig || !matchesExtractorSnapshot(candidateExtractors, candidateConfig.extractors)) {
+              throw new Error(`Candidate extractors changed while reextracting tracked module "${module.id}"`);
+            }
             module.next = next;
-            module.reused = false;
+            module.extractors = candidateExtractors;
             if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, module.output);
           }),
         );
