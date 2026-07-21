@@ -19,7 +19,7 @@ const ENTRY_PATHS = {
 };
 const SOURCE_PATHS = {
   conflicts: join(ROOT, "packages-presets/preset-standard/src/conflicts.ts"),
-  standardPlugin: join(ROOT, "packages-presets/preset-standard/src/merge-plugin.ts"),
+  standardPlugin: join(ROOT, "packages-presets/preset-standard/src/merge.ts"),
 };
 
 const EXACT_COUNTS = {
