@@ -1,4 +1,4 @@
-import { parseEntry, resolveEntryConfig } from "@teacss/config";
+import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { generateSources } from "../../source-generation";
 
@@ -39,15 +39,24 @@ export interface GenerateEntryResult {
  */
 export async function generateEntry(entryCss: string, options: GenerateEntryOptions): Promise<GenerateEntryResult> {
   const { base, readSources, contents } = options;
-  const entry = parseEntry(entryCss);
-
   const resolved = await resolveEntryConfig(entryCss, base);
   const generator = await createGenerator(resolved.config);
 
-  const includes = entry.sources.filter((s) => !s.exclude).map((s) => s.glob);
-  const excludes = entry.sources.filter((s) => s.exclude).map((s) => s.glob);
+  const includes: string[] = [];
+  const excludes: string[] = [];
+  for (const glob of resolved.config.content?.filesystem ?? []) {
+    if (glob.startsWith("!")) excludes.push(glob.slice(1));
+    else includes.push(glob);
+  }
   const { files, sources } = contents ? { files: [], sources: contents } : readSources ? await readSources(includes, excludes) : { files: [], sources: [] };
 
   const result = await generateSources(generator, files, sources);
-  return { layers: result.getLayers() || "", files, unknown: resolved.unknown, matched: result.matched.size, hasTeacss: resolved.hasTeacss, hasPreset: Boolean(resolved.config.presets?.length) };
+  return {
+    layers: result.getLayers() || "",
+    files,
+    unknown: resolved.unknown,
+    matched: result.matched.size,
+    hasTeacss: resolved.hasTeacss,
+    hasPreset: Boolean(resolved.config.presets?.length),
+  };
 }

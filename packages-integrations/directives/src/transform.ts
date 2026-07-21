@@ -1,7 +1,7 @@
 import type { MagicStringLike, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
-import type { CssNode, List, ListItem } from "css-tree";
+import type { Rule } from "css-tree";
 import { parse, walk } from "css-tree";
 import { handleApply } from "./apply";
 import { handleFunction } from "./functions";
@@ -36,6 +36,8 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   if (ast.type !== "StyleSheet") return;
 
   const stack: Promise<void>[] = [];
+  const applyRules = new WeakSet<Rule>();
+  const scheduledRawRules = new WeakSet<Rule>();
 
   const ctx: TransformerDirectivesContext = {
     options,
@@ -46,13 +48,23 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
     offset,
   };
 
-  const processNode = async (node: CssNode, _item: ListItem<CssNode>, _list: List<CssNode>) => {
-    if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
-    else if (node.type === "Function") await handleFunction(ctx, node);
-    else if (node.type === "Rule") await handleApply(ctx, node);
+  const transformRawChildren = async (rule: Rule) => {
+    for (const child of rule.block.children) {
+      if (child.type === "Raw") await transformDirectives(code, generator, options, filename, child.value, child.loc!.start.offset);
+    }
   };
 
-  walk(ast, (...args) => stack.push(processNode(...args)));
+  walk(ast, function (node) {
+    if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
+    else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) stack.push(handleFunction(ctx, node));
+    else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
+      applyRules.add(node);
+      stack.push(handleApply(ctx, node));
+    } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
+      scheduledRawRules.add(this.rule);
+      stack.push(transformRawChildren(this.rule));
+    }
+  });
 
   await Promise.all(stack);
 

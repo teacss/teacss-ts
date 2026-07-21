@@ -316,6 +316,28 @@ it("keeps async function replacements inside their rule while nested @apply reso
   expect(out).not.toContain("icon(");
 });
 
+it("processes async functions in one nested rule in source order", async () => {
+  const requestedCollections: string[] = [];
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        cdn: "invalid:///",
+        iconifyCollectionsNames: ["aa", "bb"],
+        customFetch: async (url) => {
+          const collection = url.includes("/aa/") ? "aa" : "bb";
+          requestedCollections.push(collection);
+          await new Promise((resolve) => setTimeout(resolve, collection === "aa" ? 20 : 1));
+          throw new Error(`${collection} failed`);
+        },
+      }),
+    ],
+  });
+  const code = new MagicString('.outer{.a{background:icon("aa-one")};color:red;.b{background:icon("bb-two")}}');
+
+  await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow("aa failed");
+  expect(requestedCollections).toEqual(["aa"]);
+});
+
 it("resolves the theme() function from the config theme", async () => {
   const generator = await createGenerator({ theme: { colors: { brand: "#abcdef" } } });
   const code = new MagicString(".x{ color: theme('colors.brand'); }");
@@ -345,4 +367,47 @@ it("keeps a missing theme() value when throwOnMissing is disabled", async () => 
   await transformDirectives(code, generator, { throwOnMissing: false }, "test.css");
 
   expect(code.toString()).toEqual(".x{color:theme('colors.missing')}");
+});
+
+it("does not compare apply variables against declarations when no apply syntax exists", async () => {
+  const generator = await createGenerator<object>({ theme: { colors: { brand: "#abcdef" } } });
+  let applyVariableReads = 0;
+  const applyVariable = new Proxy(["--at-apply"], {
+    get(target, property, receiver) {
+      if (property === "0") applyVariableReads++;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const code = new MagicString(".a{color:red}.b{padding:1rem}.x{color:theme('colors.brand')}");
+
+  await transformDirectives(code, generator, { applyVariable }, "test.css");
+
+  expect(code.toString()).toEqual(".a{color:red}.b{padding:1rem}.x{color:#abcdef}");
+  expect(applyVariableReads).toEqual(2);
+});
+
+it("checks apply variables once per candidate rule instead of once per declaration", async () => {
+  const generator = await createGenerator<object>({ presets: [presetStandard()] });
+  let applyVariableReads = 0;
+  const applyVariable = new Proxy(["--at-apply"], {
+    get(target, property, receiver) {
+      if (property === "0") applyVariableReads++;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const code = new MagicString(".a{color:red;padding:1rem}.b{margin:0;border:0}.x{@apply p:4;}");
+
+  await transformDirectives(code, generator, { applyVariable }, "test.css");
+
+  expect(code.toString()).toContain("padding:calc(var(--spacing) * 4)");
+  expect(applyVariableReads).toEqual(3);
+});
+
+it("processes nested raw functions when another rule contains apply syntax", async () => {
+  const generator = await createGenerator<object>({ presets: [presetStandard()], theme: { colors: { brand: "#abcdef" } } });
+  const code = new MagicString('.outer{.nested{color:theme("colors.brand")}}.x{@apply p:4;}');
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".outer{.nested{color:#abcdef}}.x{padding:calc(var(--spacing) * 4);}");
 });

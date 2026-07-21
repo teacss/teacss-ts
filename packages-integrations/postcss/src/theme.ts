@@ -35,7 +35,7 @@ async function transformDeclarationValue(value: string, generator: TeacssGenerat
   });
 
   walk(ast, (node) => {
-    if (node.type !== "Function" || !node.loc) return;
+    if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon") || !node.loc) return;
     tasks.push(
       resolveCssFunction(generator, node, (start, end) => value.slice(start, end)).then((replacement) => {
         if (!replacement) return;
@@ -54,5 +54,9 @@ async function transformDeclarationValue(value: string, generator: TeacssGenerat
 }
 
 function applyReplacements(value: string, replacements: Replacement[]) {
-  return replacements.sort((a, b) => b.start - a.start).reduce((output, replacement) => `${output.slice(0, replacement.start)}${replacement.value}${output.slice(replacement.end)}`, value);
+  let output = value;
+  for (const replacement of replacements.sort((a, b) => b.start - a.start)) {
+    output = `${output.slice(0, replacement.start)}${replacement.value}${output.slice(replacement.end)}`;
+  }
+  return output;
 }

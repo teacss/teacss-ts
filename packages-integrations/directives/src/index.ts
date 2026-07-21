@@ -14,10 +14,8 @@ export * from "./types";
 export default function transformerDirectives(options: TransformerDirectivesOptions = {}): SourceCodeTransformer {
   return {
     name: "@teacss/directives",
-    enforce: options?.enforce,
+    enforce: options.enforce,
     idFilter: (id) => cssIdRE.test(id),
-    transform: (code, id, ctx) => {
-      return transformDirectives(code, ctx.generator, options, id);
-    },
+    transform: (code, id, ctx) => transformDirectives(code, ctx.generator, options, id),
   };
 }

@@ -11,11 +11,7 @@ export function handleScreen({ code, generator }: TransformerDirectivesContext, 
 
   const offset = node.loc!.start.offset;
   const str = code.original.slice(offset, node.loc!.end.offset);
-  const matches = Array.from(str.matchAll(screenRuleRE));
-
-  if (!matches.length) return;
-
-  for (const match of matches) {
+  for (const match of str.matchAll(screenRuleRE)) {
     code.overwrite(offset + match.index!, offset + match.index! + match[1].length, `@media ${query}`);
   }
 }

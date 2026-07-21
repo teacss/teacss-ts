@@ -23,9 +23,10 @@ function fileSignature({ mtimeMs, ctimeMs, size, ino }: Stats) {
   return `${mtimeMs}:${ctimeMs}:${size}:${ino}`;
 }
 
-async function readScannedFile(file: string): Promise<{ content: string; signature: string } | undefined> {
+async function readChangedFile(file: string, previousSignature: string | undefined): Promise<{ content: string; signature: string } | null | undefined> {
   try {
     const signature = fileSignature(await stat(file));
+    if (signature === previousSignature) return null;
     const content = await readFile(file, "utf8");
     return { content, signature };
   } catch (error) {
@@ -155,27 +156,21 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   return async function plugin(root: Root, result: Result) {
     const from = result.opts.from?.split("?")[0] || join(cwd, "__teacss_postcss_input.css");
 
-    const source = root.toString();
-    const mayContainDirective = [...directiveNames].some((name) => source.includes(`@${name}`));
-    const mayContainFunction = hasThemeFn(source) || hasIconFn(source);
     let isTarget = false;
     let isScanTarget = false;
 
-    if (mayContainDirective) {
-      root.walkAtRules((rule) => {
-        if (rule.name === directiveMap.teacss) isScanTarget = true;
-        if (directiveNames.has(rule.name)) isTarget = true;
-      });
-    }
-
-    if (!isTarget && mayContainFunction) {
-      root.walkDecls((decl) => {
-        if (hasThemeFn(decl.value) || hasIconFn(decl.value)) {
+    root.walk((node) => {
+      if (node.type === "atrule") {
+        if (node.name === directiveMap.teacss) {
           isTarget = true;
+          isScanTarget = true;
           return false;
         }
-      });
-    }
+        if (directiveNames.has(node.name)) isTarget = true;
+      } else if (!isTarget && node.type === "decl" && (hasThemeFn(node.value) || hasIconFn(node.value))) {
+        isTarget = true;
+      }
+    });
 
     if (!isTarget) return;
 
@@ -240,36 +235,30 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       for (const candidate of matched) classes.add(candidate);
     }
 
-    let promises: Promise<void>[] = [];
-
     const BATCH_SIZE = 500;
+    const scanFile = async (file: string) => {
+      addDependency(file);
+
+      const source = await readChangedFile(file, fileMap.get(file));
+      if (source === undefined) {
+        fileMap.delete(file);
+        fileClassMap.delete(file);
+        return;
+      }
+      if (source === null) return;
+
+      const { matched } = await generator.generate(source.content, {
+        id: file,
+        preflights: false,
+        safelist: false,
+      });
+
+      fileClassMap.set(file, matched);
+      fileMap.set(file, source.signature);
+    };
 
     for (let i = 0; i < entries.length; i += BATCH_SIZE) {
-      const batch = entries.slice(i, i + BATCH_SIZE);
-      promises.push(
-        ...batch.map(async (file) => {
-          addDependency(file);
-
-          const source = await readScannedFile(file);
-          if (!source) {
-            fileMap.delete(file);
-            fileClassMap.delete(file);
-            return;
-          }
-          if (fileMap.get(file) === source.signature) return;
-
-          const { matched } = await generator.generate(source.content, {
-            id: file,
-            preflights: false,
-            safelist: false,
-          });
-
-          fileClassMap.set(file, matched);
-          fileMap.set(file, source.signature);
-        }),
-      );
-      await Promise.all(promises);
-      promises = [];
+      await Promise.all(entries.slice(i, i + BATCH_SIZE).map(scanFile));
     }
 
     for (const file of [...fileClassMap.keys()].sort()) {
@@ -277,7 +266,6 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       for (const candidate of set) classes.add(candidate);
     }
     const c = await generator.generate(classes);
-    classes.clear();
     const excludes: string[] = [];
     root.walkAtRules(directiveMap.teacss, (rule) => {
       const source = rule.source;
@@ -302,20 +290,20 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
           console.warn(`Warning: Mixing normal and negated layer names in "@${directiveMap.teacss} ${rule.params}" is not recommended.`);
         }
 
-        let result = "";
+        let generatedCss = "";
 
         if (includeLayers.length > 0) {
-          result = includeLayers
+          generatedCss = includeLayers
             .map((i) => (i === "all" ? c.getLayers() : c.getLayer(i)) || "")
             .filter(Boolean)
             .join("\n");
           excludes.push(...includeLayers);
         } else if (excludeLayers.length > 0) {
-          result = c.getLayers(undefined, excludeLayers) || "";
+          generatedCss = c.getLayers(undefined, excludeLayers) || "";
           excludes.push(...excludeLayers);
         }
 
-        const css = postcss.parse(result);
+        const css = postcss.parse(generatedCss);
         css.walkDecls((declaration) => {
           declaration.source = source;
         });

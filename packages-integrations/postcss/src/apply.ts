@@ -10,6 +10,7 @@ import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, re
 export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
   const rules: AtRule[] = [];
   const lastParentAfterNode = new Map<object, ChildNode>();
+  const applyHosts = new Map<object, ApplyHost>();
   root.walkAtRules(directiveName, (rule) => {
     rules.push(rule);
   });
@@ -48,10 +49,18 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
     for (const utility of utils) {
       if (utility.kind === "standalone") {
         if (!applyHost) {
-          const node = parse(hostRule.toString(), {
-            context: "rule",
-          }) as Rule;
-          applyHost = { prelude: node.prelude as SelectorList, replacementSelector: generate(node.prelude) };
+          applyHost = applyHosts.get(hostRule);
+          if (!applyHost) {
+            let prelude: SelectorList;
+            if (hostRule.type === "rule") {
+              prelude = parse(hostRule.selector, { context: "selectorList" }) as SelectorList;
+            } else {
+              prelude = (parse(hostRule.toString(), { context: "rule" }) as Rule).prelude as SelectorList;
+            }
+            const selector = generate(prelude);
+            applyHost = { prelude, selector, replacementSelector: selector };
+            applyHosts.set(hostRule, applyHost);
+          }
         }
 
         const css = renderStandaloneApplyUtility(applyHost, utility);

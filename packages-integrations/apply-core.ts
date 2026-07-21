@@ -5,6 +5,8 @@ import { clone, generate, parse, walk } from "css-tree";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 type MergedApplyUtility = Writeable<StringifiedUtil>;
+type ApplyGroupIndex = Map<string | undefined, Map<string | undefined, MergedApplyUtility>>;
+const APPLY_GROUP_INDEX_THRESHOLD = 64;
 
 export type ResolvedApplyToken = readonly [name: string, utilities: Awaited<ReturnType<TeacssGenerator["parseToken"]>>];
 export type PreparedApplyUtility =
@@ -20,6 +22,7 @@ export type StandaloneApplyUtility = Extract<PreparedApplyUtility, { kind: "stan
 
 export interface ApplyHost {
   readonly prelude: SelectorList;
+  readonly selector: string;
   readonly replacementSelector: string;
 }
 
@@ -36,17 +39,38 @@ export function formatMissingApplyTokens(missing: readonly string[]): string {
 }
 
 export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>): PreparedApplyUtility[] {
-  const merged = tokens
+  const utilities = tokens
     .flatMap(([, utilities]) => utilities ?? [])
     .filter(notNull)
-    .sort((a, b) => a[0] - b[0])
-    .sort((a, b) => (a[3] ? (parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (parentOrders.get(b[3]) ?? 0) : 0))
-    .reduce<MergedApplyUtility[]>((prepared, utility) => {
-      const target = prepared.find((candidate) => candidate[1] === utility[1] && candidate[3] === utility[3]);
-      if (target) target[2] += utility[2];
-      else prepared.push([...utility]);
-      return prepared;
-    }, []);
+    .sort((a, b) => {
+      const parentOrder = (a[3] ? (parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (parentOrders.get(b[3]) ?? 0) : 0);
+      return parentOrder || a[0] - b[0];
+    });
+  if (!utilities.length) return [];
+
+  const merged: MergedApplyUtility[] = [];
+  let groupIndex: ApplyGroupIndex | undefined;
+  for (const utility of utilities) {
+    if (!groupIndex && merged.length === APPLY_GROUP_INDEX_THRESHOLD) {
+      // A few repeated groups are cheaper to scan. Index only after the
+      // number of distinct selector/parent pairs makes scanning expensive.
+      groupIndex = new Map();
+      for (const group of merged) addApplyGroup(groupIndex, group);
+    }
+
+    const selector = utility[1];
+    const parent = utility[3];
+    const target = groupIndex ? groupIndex.get(parent)?.get(selector) : merged.find((candidate) => candidate[1] === selector && candidate[3] === parent);
+    if (target) {
+      target[2] += utility[2];
+      continue;
+    }
+
+    const prepared: MergedApplyUtility = [...utility];
+    merged.push(prepared);
+
+    if (groupIndex) addApplyGroup(groupIndex, prepared);
+  }
 
   return merged.map(([, rawSelector, body, parent, meta]): PreparedApplyUtility => {
     const selector = rawSelector?.replace(regexScopePlaceholder, " ") || rawSelector;
@@ -58,8 +82,18 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
   });
 }
 
+function addApplyGroup(index: ApplyGroupIndex, group: MergedApplyUtility): void {
+  const parent = group[3];
+  let selectors = index.get(parent);
+  if (!selectors) {
+    selectors = new Map();
+    index.set(parent, selectors);
+  }
+  selectors.set(group[1], group);
+}
+
 export function renderStandaloneApplyUtility(host: ApplyHost, utility: StandaloneApplyUtility): string {
-  let newSelector = generate(host.prelude);
+  let newSelector = host.selector;
   const className = host.replacementSelector;
 
   if (utility.noMerge) {

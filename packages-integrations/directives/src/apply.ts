@@ -1,6 +1,7 @@
 import { expandVariantGroup } from "@teacss/core";
 import type { CssNode, Rule, SelectorList } from "css-tree";
-import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
+import { generate } from "css-tree";
+import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesContext } from "./types";
 
@@ -58,10 +59,18 @@ export async function parseApply({ code, generator, applyVariable, options, file
     return;
   }
 
+  let applyHost: ApplyHost | undefined;
   for (const utility of utils) {
     if (utility.kind === "standalone") {
-      const className = code.slice(node.prelude.loc!.start.offset, node.prelude.loc!.end.offset);
-      const css = renderStandaloneApplyUtility({ prelude: node.prelude as SelectorList, replacementSelector: className }, utility);
+      if (!applyHost) {
+        const prelude = node.prelude as SelectorList;
+        applyHost = {
+          prelude,
+          selector: generate(prelude),
+          replacementSelector: code.slice(node.prelude.loc!.start.offset, node.prelude.loc!.end.offset),
+        };
+      }
+      const css = renderStandaloneApplyUtility(applyHost, utility);
       semicolonOffset = 0;
       code.appendLeft(node.loc!.end.offset, css);
     } else {

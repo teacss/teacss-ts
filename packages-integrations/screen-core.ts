@@ -18,13 +18,18 @@ export function resolveScreenQuery(rawBreakpoint: string, theme: object): string
   }
 
   const { breakpoint, breakpoints } = theme as ScreenTheme;
-  const entries = Object.entries(breakpoint ?? breakpoints ?? {}).sort((left, right) => Number.parseFloat(left[1]) - Number.parseFloat(right[1]));
+  const sizes = breakpoint ?? breakpoints ?? {};
+  if (prefix !== "at") {
+    if (!Object.hasOwn(sizes, breakpointName)) throw new Error(`breakpoint ${breakpointName} not found`);
+    const size = sizes[breakpointName];
+    if (prefix === "lt") return `(max-width: ${calcMaxWidthBySize(size)})`;
+    return `(min-width: ${size})`;
+  }
+
+  const entries = Object.entries(sizes).sort((left, right) => Number.parseFloat(left[1]) - Number.parseFloat(right[1]));
   const index = entries.findIndex(([name]) => name === breakpointName);
   if (index < 0) throw new Error(`breakpoint ${breakpointName} not found`);
 
   const size = entries[index][1];
-  if (prefix === "lt") return `(max-width: ${calcMaxWidthBySize(size)})`;
-  if (prefix === "at") return `(min-width: ${size})${entries[index + 1] ? ` and (max-width: ${calcMaxWidthBySize(entries[index + 1][1])})` : ""}`;
-  if (prefix) throw new Error(`breakpoint variant not supported: ${prefix}`);
-  return `(min-width: ${size})`;
+  return `(min-width: ${size})${entries[index + 1] ? ` and (max-width: ${calcMaxWidthBySize(entries[index + 1][1])})` : ""}`;
 }

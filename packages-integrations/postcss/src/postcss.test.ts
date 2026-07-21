@@ -8,6 +8,8 @@ import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
 import MagicString from "magic-string";
 import postcss from "postcss";
+import { parseApply as parsePostcssApply } from "./apply";
+import { createPlugin } from "./esm";
 import { pluginTeacss } from "./index";
 import type { TeacssPostcssPluginOptions } from "./types";
 
@@ -131,6 +133,23 @@ it("preserves source order when conditioned @apply tokens resolve out of order",
   expect(result.css.indexOf("color:red")).toBeLessThan(result.css.indexOf("color:blue"));
 });
 
+it("parses a shared @apply selector without serializing the host rule", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const root = postcss.parse(".btn{@apply p:4@hover;@apply m:2@hover;}");
+  const hostRule = root.first!;
+  const stringify = hostRule.toString.bind(hostRule);
+  let hostSerializations = 0;
+  hostRule.toString = () => {
+    hostSerializations++;
+    return stringify();
+  };
+
+  await parsePostcssApply(root, generator, "apply");
+
+  expect(hostSerializations).toEqual(0);
+  expect(root.toString()).toContain(".btn:hover");
+});
+
 it("rewrites @screen from the standard singular theme.breakpoint map", async () => {
   const result = await run(".a{ @screen md { color: red; } }");
 
@@ -212,6 +231,25 @@ it("resolves icon() functions through the preset CDN loader", async () => {
 
   expect(result.css).toContain("data:image/svg+xml");
   expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+});
+
+it("detects target syntax from the PostCSS tree without serializing the whole stylesheet", async () => {
+  const root = postcss.parse('.x{color:theme("colors.brand")}');
+  const stringify = root.toString.bind(root);
+  let wholeStylesheetSerializations = 0;
+  root.toString = () => {
+    wholeStylesheetSerializations++;
+    return stringify();
+  };
+  const plugin = createPlugin({
+    configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } },
+  });
+  const result = { opts: { from: "input.css" }, messages: [] } as unknown as Parameters<typeof plugin>[1];
+
+  await plugin(root, result);
+
+  expect(stringify()).toEqual(".x{color:#abcdef}");
+  expect(wholeStylesheetSerializations).toEqual(0);
 });
 
 it("drops cached target state when a file no longer contains TeaCSS syntax", async () => {
@@ -584,6 +622,14 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
 
     expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
     expect(norm(postcssResult).includes(expectedSelector)).toEqual(true);
+  });
+
+  it("keeps canonical host selector spacing for conditioned utilities", async () => {
+    const input = ".a, .b{@apply m:2@md;}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+    expect(stripEmpty(postcssResult)).toEqual(directives);
+    expect(directives).toContain(".a,.b{");
   });
 
   it("preserves multiple parent conditions in declaration order", async () => {

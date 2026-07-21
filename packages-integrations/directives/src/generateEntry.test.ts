@@ -60,4 +60,20 @@ describe("generateEntry (e2e)", () => {
 
     expect(layers.includes(".source\\:matched")).toEqual(true);
   });
+
+  test("passes entry source includes and excludes to the scanner", async () => {
+    const entry = `@source "./src/**";\n@source "!./src/generated/**";\n@teacss;`;
+    let receivedIncludes: string[] = [];
+    let receivedExcludes: string[] = [];
+    const readSources = async (includes: string[], excludes: string[]) => {
+      receivedIncludes = includes;
+      receivedExcludes = excludes;
+      return { files: [], sources: [] };
+    };
+
+    await generateEntry(entry, { base: here, readSources });
+
+    expect(receivedIncludes).toEqual(["./src/**"]);
+    expect(receivedExcludes).toEqual(["./src/generated/**"]);
+  });
 });
