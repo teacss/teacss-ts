@@ -2,16 +2,9 @@ import type { ConflictAtoms, ConflictMeta } from "@teacss/merge";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
-type RadiusConflictKey = (typeof radiusConflictKeys)[number];
 
 function standardAtom(...parts: string[]): string {
   return `@teacss/preset-standard:${parts.join(":")}`;
-}
-
-function aliases(atom: string, prefixes: readonly string[]): Overlaps {
-  const out: Overlaps = {};
-  for (const prefix of prefixes) out[prefix] = [atom];
-  return out;
 }
 
 function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): string[] {
@@ -52,43 +45,25 @@ function borderShorthand(): Overlaps {
   return out;
 }
 
-const radiusCornersByConflict = {} as Record<RadiusConflictKey, string[]>;
-for (const key of radiusConflictKeys) radiusCornersByConflict[key] = radiusCornersForConflict(key);
 const allRadiusCorners = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
 
-function radiusAtoms(key: RadiusConflictKey): string[] {
-  const corners = key === "" ? allRadiusCorners : radiusCornersByConflict[key];
-  return corners.map((corner) => `border-${corner}-radius`);
+function radiusAndCornerOverlaps(): [Overlaps, Overlaps, Overlaps] {
+  const radii: Overlaps = {};
+  const shapes: Overlaps = {};
+  const corners: Overlaps = {};
+  for (const key of radiusConflictKeys) {
+    const source = key === "" ? allRadiusCorners : radiusCornersForConflict(key);
+    const radiusAtoms = source.map((corner) => `border-${corner}-radius`);
+    const shapeAtoms = source.map((corner) => `corner-${corner}-shape`);
+    const corner = prefixDirection("corner", key);
+    radii[prefixDirection("radius", key)] = radiusAtoms;
+    shapes[`${corner}-shape`] = shapeAtoms;
+    corners[corner] = [...radiusAtoms, ...shapeAtoms];
+  }
+  return [radii, shapes, corners];
 }
 
-function cornerRadiusAtoms(key: RadiusConflictKey): string[] {
-  return radiusAtoms(key);
-}
-
-function cornerShapeAtoms(key: RadiusConflictKey): string[] {
-  const corners = key === "" ? allRadiusCorners : radiusCornersByConflict[key];
-  return corners.map((corner) => `corner-${corner}-shape`);
-}
-
-function radiusOverlaps(): Overlaps {
-  const out: Overlaps = {};
-  for (const key of radiusConflictKeys) out[prefixDirection("radius", key)] = radiusAtoms(key);
-  return out;
-}
-
-const cornerKeys = radiusConflictKeys.filter((key) => key !== "");
-
-function cornerShapeOverlaps(): Overlaps {
-  const out: Overlaps = { "corner-shape": cornerShapeAtoms("") };
-  for (const key of cornerKeys) out[`corner-${key}-shape`] = cornerShapeAtoms(key);
-  return out;
-}
-
-function cornerOverlaps(): Overlaps {
-  const out: Overlaps = { corner: [...cornerRadiusAtoms(""), ...cornerShapeAtoms("")] };
-  for (const key of cornerKeys) out[`corner-${key}`] = [...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)];
-  return out;
-}
+const [radiusOverlaps, cornerShapeOverlaps, cornerOverlaps] = radiusAndCornerOverlaps();
 
 function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
   return {
@@ -258,8 +233,8 @@ const overlaps: Overlaps = {
   "align-self": ["align-self"],
   "justify-self": ["justify-self"],
 
-  ...aliases("grid-template-columns", ["grid-columns"]),
-  ...aliases("grid-template-rows", ["grid-rows"]),
+  "grid-columns": ["grid-template-columns"],
+  "grid-rows": ["grid-template-rows"],
   "grid-column": ["grid-column-start", "grid-column-end"],
   "grid-column-span": ["grid-column-start", "grid-column-end"],
   "grid-column-start": ["grid-column-start"],
@@ -269,8 +244,10 @@ const overlaps: Overlaps = {
   "grid-row-start": ["grid-row-start"],
   "grid-row-end": ["grid-row-end"],
   "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
-  ...aliases("item-direction", ["item-direction", "item-track"]),
-  ...aliases("item-wrap", ["item-wrap", "item-cross"]),
+  "item-direction": ["item-direction"],
+  "item-track": ["item-direction"],
+  "item-wrap": ["item-wrap"],
+  "item-cross": ["item-wrap"],
   "item-pack": ["item-pack"],
 
   columns: columnAtoms,
@@ -363,13 +340,13 @@ const overlaps: Overlaps = {
   "font-synthesis-weight": ["font-synthesis-weight"],
   "font-synthesis-style": ["font-synthesis-style"],
   "font-synthesis-small-caps": ["font-synthesis-small-caps"],
-  ...aliases("font-variant-caps", ["font-variant-caps"]),
-  ...aliases("font-variant-emoji", ["font-variant-emoji"]),
-  ...aliases("font-variant-ligatures", ["font-variant-ligatures"]),
-  ...aliases("font-variant-numeric", ["font-variant-numeric"]),
-  ...aliases("font-variant-east-asian", ["font-variant-east-asian"]),
-  ...aliases("font-variant-alternates", ["font-variant-alternates"]),
-  ...aliases("font-variant-position", ["font-variant-position"]),
+  "font-variant-caps": ["font-variant-caps"],
+  "font-variant-emoji": ["font-variant-emoji"],
+  "font-variant-ligatures": ["font-variant-ligatures"],
+  "font-variant-numeric": ["font-variant-numeric"],
+  "font-variant-east-asian": ["font-variant-east-asian"],
+  "font-variant-alternates": ["font-variant-alternates"],
+  "font-variant-position": ["font-variant-position"],
   "text-stroke": ["-webkit-text-stroke-width", "-webkit-text-stroke-color"],
   "text-stroke-width": ["-webkit-text-stroke-width"],
   "text-stroke-color": ["-webkit-text-stroke-color"],
@@ -388,9 +365,9 @@ const overlaps: Overlaps = {
   ...borderLonghand("style"),
   ...borderLonghand("color"),
   ...borderShorthand(),
-  ...radiusOverlaps(),
-  ...cornerShapeOverlaps(),
-  ...cornerOverlaps(),
+  ...radiusOverlaps,
+  ...cornerShapeOverlaps,
+  ...cornerOverlaps,
   "border-shape": ["border-shape"],
   outline: ["outline-width", "outline-style", "outline-color"],
   "outline-width": ["outline-width"],
@@ -413,25 +390,25 @@ const overlaps: Overlaps = {
 
   filter: filterComponentAtomList,
   "backdrop-filter": backdropComponentAtomList,
-  ...aliases(filterComponentAtoms.blur, ["blur"]),
-  ...aliases(filterComponentAtoms.brightness, ["brightness"]),
-  ...aliases(filterComponentAtoms.contrast, ["contrast"]),
-  ...aliases(filterComponentAtoms.grayscale, ["grayscale"]),
-  ...aliases(filterComponentAtoms["hue-rotate"], ["hue-rotate"]),
-  ...aliases(filterComponentAtoms.invert, ["invert"]),
-  ...aliases(filterComponentAtoms["filter-opacity"], ["filter-opacity"]),
-  ...aliases(filterComponentAtoms.saturate, ["saturate"]),
-  ...aliases(filterComponentAtoms.sepia, ["sepia"]),
-  ...aliases(filterComponentAtoms["drop-shadow"], ["drop-shadow"]),
-  ...aliases(backdropComponentAtoms["backdrop-blur"], ["backdrop-blur"]),
-  ...aliases(backdropComponentAtoms["backdrop-brightness"], ["backdrop-brightness"]),
-  ...aliases(backdropComponentAtoms["backdrop-contrast"], ["backdrop-contrast"]),
-  ...aliases(backdropComponentAtoms["backdrop-grayscale"], ["backdrop-grayscale"]),
-  ...aliases(backdropComponentAtoms["backdrop-hue-rotate"], ["backdrop-hue-rotate"]),
-  ...aliases(backdropComponentAtoms["backdrop-invert"], ["backdrop-invert"]),
-  ...aliases(backdropComponentAtoms["backdrop-opacity"], ["backdrop-opacity"]),
-  ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
-  ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
+  blur: [filterComponentAtoms.blur],
+  brightness: [filterComponentAtoms.brightness],
+  contrast: [filterComponentAtoms.contrast],
+  grayscale: [filterComponentAtoms.grayscale],
+  "hue-rotate": [filterComponentAtoms["hue-rotate"]],
+  invert: [filterComponentAtoms.invert],
+  "filter-opacity": [filterComponentAtoms["filter-opacity"]],
+  saturate: [filterComponentAtoms.saturate],
+  sepia: [filterComponentAtoms.sepia],
+  "drop-shadow": [filterComponentAtoms["drop-shadow"]],
+  "backdrop-blur": [backdropComponentAtoms["backdrop-blur"]],
+  "backdrop-brightness": [backdropComponentAtoms["backdrop-brightness"]],
+  "backdrop-contrast": [backdropComponentAtoms["backdrop-contrast"]],
+  "backdrop-grayscale": [backdropComponentAtoms["backdrop-grayscale"]],
+  "backdrop-hue-rotate": [backdropComponentAtoms["backdrop-hue-rotate"]],
+  "backdrop-invert": [backdropComponentAtoms["backdrop-invert"]],
+  "backdrop-opacity": [backdropComponentAtoms["backdrop-opacity"]],
+  "backdrop-saturate": [backdropComponentAtoms["backdrop-saturate"]],
+  "backdrop-sepia": [backdropComponentAtoms["backdrop-sepia"]],
 
   shadow: [shadowValueAtom],
   "inset-shadow": [shadowValueAtom],
@@ -530,16 +507,11 @@ const overlaps: Overlaps = {
   "contain-intrinsic-block-size": ["contain-intrinsic-block-size"],
 };
 
-const keywords: Record<string, ConflictAtoms> = {};
-
-function keyword(name: string, atoms: ConflictAtoms): void {
-  keywords[name] = atoms;
-}
-
-keyword("divide-x", "divide-x-width");
-keyword("divide-y", "divide-y-width");
-
-keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
-keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
-keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
+const keywords: Record<string, ConflictAtoms> = {
+  "divide-x": "divide-x-width",
+  "divide-y": "divide-y-width",
+  "backdrop-grayscale": backdropComponentAtoms["backdrop-grayscale"],
+  "backdrop-invert": backdropComponentAtoms["backdrop-invert"],
+  "backdrop-sepia": backdropComponentAtoms["backdrop-sepia"],
+};
 export const conflicts: ConflictMeta = { keywords, overlaps };
