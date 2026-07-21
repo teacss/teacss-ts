@@ -10,22 +10,26 @@ export function categoryOf(token: string): string {
   const base = at >= 0 ? token.slice(0, at) : token;
   const colon = base.indexOf(":");
   if (colon >= 0) return base.slice(0, colon);
-  return base.split("-")[0] || "misc";
+  const dash = base.indexOf("-");
+  return (dash >= 0 ? base.slice(0, dash) : base) || "misc";
 }
 
-/** Invert id → tokens into token → ids, for per-token module attribution. */
-function invertModuleTokens(moduleTokens: ModuleTokens): Map<string, Set<string>> {
-  const out = new Map<string, Set<string>>();
+/** Collect sorted source-module ids for tokens the generator matched. */
+function matchedModules(moduleTokens: ModuleTokens, matchedTokens: ReadonlyMap<string, unknown>): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (!matchedTokens.size) return out;
   for (const [id, tokens] of moduleTokens) {
     for (const token of tokens) {
+      if (!matchedTokens.has(token)) continue;
       let ids = out.get(token);
       if (!ids) {
-        ids = new Set();
+        ids = [];
         out.set(token, ids);
       }
-      ids.add(id);
+      ids.push(id);
     }
   }
+  for (const ids of out.values()) if (ids.length > 1) ids.sort();
   return out;
 }
 
@@ -59,16 +63,17 @@ export async function generateDTO(generator: TeacssGenerator, input: Set<string>
     id: options.id,
   });
 
-  const tokenToModules = options.moduleTokens ? invertModuleTokens(options.moduleTokens) : undefined;
+  const tokenToModules = options.moduleTokens ? matchedModules(options.moduleTokens, result.matched) : undefined;
 
   const matched: MatchedToken[] = [];
   for (const [token, info] of result.matched) {
     // StringifiedUtil tuple: [index, selector, body, parent, meta, context, noMerge].
-    const css = info.data
-      .map((util) => util[2])
-      .filter(Boolean)
-      .join(" ");
-    const modules = tokenToModules ? [...(tokenToModules.get(token) ?? [])].sort() : [];
+    let css = "";
+    for (const util of info.data) {
+      const body = util[2];
+      if (body) css += css ? ` ${body}` : body;
+    }
+    const modules = tokenToModules?.get(token) ?? [];
     matched.push({
       token,
       css,

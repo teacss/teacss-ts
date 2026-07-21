@@ -1,7 +1,7 @@
 import { expect, it } from "bun:test";
 import { EventEmitter } from "node:events";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { createGenerator, type TeacssPluginContext } from "@teacss/core";
+import { createGenerator, type TeacssGenerator, type TeacssPluginContext } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { allTokens, categoryOf, generateDTO } from "./analyzer";
 import { API_BASE, createInspectorApi, pluginInspector } from "./index";
@@ -34,10 +34,85 @@ it("generateDTO accepts a raw string (REPL path) and auto-extracts", async () =>
   expect(dto.matched.every((m) => m.modules.length === 0)).toBe(true); // no module attribution for REPL
 });
 
+it("filters module attribution to generator matches during one source scan", async () => {
+  const moduleTokens = new Map([
+    ["z.tsx", new Set(["p:4", "unknown:z"])],
+    ["a.tsx", new Set(["p:4", "unknown:a"])],
+  ]);
+  const input = allTokens(moduleTokens);
+  const matched = new Map([["p:4", { data: [[0, ".p\\:4", "padding:1rem;"]] }]]);
+  const has = matched.has.bind(matched);
+  let membershipChecks = 0;
+  matched.has = (token) => {
+    membershipChecks++;
+    return has(token);
+  };
+  const generator = {
+    generate: async () => ({
+      css: ".p\\:4{padding:1rem;}",
+      layers: [],
+      matched,
+      getLayer: () => undefined,
+    }),
+  };
+
+  const dto = await generateDTO(generator as unknown as TeacssGenerator, input, { moduleTokens });
+
+  expect(dto.matched[0]?.modules).toEqual(["a.tsx", "z.tsx"]);
+  expect(membershipChecks).toEqual(4);
+});
+
+it("skips module attribution scans when the generator matched no tokens", async () => {
+  let iterations = 0;
+  class CountedTokens extends Set<string> {
+    override *[Symbol.iterator](): SetIterator<string> {
+      iterations++;
+      yield* super[Symbol.iterator]();
+    }
+  }
+  const moduleTokens = new Map([["a.tsx", new CountedTokens(["unknown:a"])]]);
+  const generator = {
+    generate: async () => ({ css: "", layers: [], matched: new Map(), getLayer: () => undefined }),
+  };
+
+  const dto = await generateDTO(generator as unknown as TeacssGenerator, new Set(), { moduleTokens });
+
+  expect(dto.matched).toEqual([]);
+  expect(iterations).toEqual(0);
+});
+
+it("collects matched declaration bodies without intermediate array mapping", async () => {
+  let mapCalls = 0;
+  const data = [
+    [0, ".p\\:4", "padding:1rem;"],
+    [1, ".p\\:4", ""],
+    [2, ".p\\:4", "color:red;"],
+  ];
+  const arrayMap = data.map;
+  data.map = ((...args: Parameters<typeof arrayMap>) => {
+    mapCalls++;
+    return arrayMap.apply(data, args);
+  }) as typeof data.map;
+  const generator = {
+    generate: async () => ({
+      css: ".p\\:4{padding:1rem;color:red;}",
+      layers: [],
+      matched: new Map([["p:4", { data }]]),
+      getLayer: () => undefined,
+    }),
+  };
+
+  const dto = await generateDTO(generator as unknown as TeacssGenerator, new Set());
+
+  expect(dto.matched[0]?.css).toEqual("padding:1rem; color:red;");
+  expect(mapCalls).toEqual(0);
+});
+
 it("categoryOf groups by property prefix / keyword stem", () => {
   expect(categoryOf("bg-color:red-500")).toBe("bg-color");
   expect(categoryOf("p:4@hover")).toBe("p");
   expect(categoryOf("flex")).toBe("flex");
+  expect(categoryOf("flex-row-reverse@hover")).toBe("flex");
 });
 
 it("pluginInspector is a serve-only Vite plugin", () => {
@@ -303,6 +378,26 @@ it("aggregates tokens from query submodules under their source module", async ()
   expect((await inspector.call("/")).body.modules).toEqual(["/a.vue"]);
   const overview = await inspector.call("/overview");
   expect(overview.body.matched.map((item: { token: string }) => item.token).sort()).toEqual(["d:flex", "p:4"]);
+});
+
+it("stores a single module part without copying its extracted tokens", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  let iterations = 0;
+  class CountedTokens extends Set<string> {
+    override *[Symbol.iterator](): SetIterator<string> {
+      iterations++;
+      yield* super[Symbol.iterator]();
+    }
+  }
+  const tokens = new CountedTokens(["p:4"]);
+  Object.defineProperty(generator, "applyExtractors", { value: () => Promise.resolve(tokens) });
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  await inspector.transform("template", "/a.tsx");
+
+  expect(iterations).toEqual(0);
+  expect((await inspector.call("/")).body.modules).toEqual(["/a.tsx"]);
 });
 
 it("keeps populated query submodules when another part becomes empty", async () => {

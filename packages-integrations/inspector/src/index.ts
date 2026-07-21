@@ -39,7 +39,11 @@ const cleanId = (id: string) => id.split("?")[0];
 const modulePartId = (id: string) => id.replace(/([?&])(?:t|v)=[^&]+$/, "").replace(/\?$/, "");
 
 /** `id → tokens` view of the store, for the analyzer's module attribution. */
-const tokenView = (modules: Map<string, ModuleEntry>): ModuleTokens => new Map([...modules].map(([id, m]) => [id, m.tokens]));
+function tokenView(modules: Map<string, ModuleEntry>): ModuleTokens {
+  const view: ModuleTokens = new Map();
+  for (const [id, entry] of modules) view.set(id, entry.tokens);
+  return view;
+}
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 const MAX_REPL_INPUT = 50_000;
@@ -177,6 +181,10 @@ export function pluginInspector(): Plugin {
     if (!parts?.size) {
       moduleParts.delete(key);
       modules.delete(key);
+      return;
+    }
+    if (parts.size === 1) {
+      modules.set(key, parts.values().next().value as ModuleEntry);
       return;
     }
 
