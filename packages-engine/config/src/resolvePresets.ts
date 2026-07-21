@@ -67,6 +67,11 @@ interface CachedPresetTransform {
   source: string;
 }
 
+interface PresetTransformResult {
+  code: string;
+  dependencies: ReadonlySet<string>;
+}
+
 const MAX_PRESET_TRANSFORM_CACHE_ENTRIES = 256;
 const MAX_PRESET_TRANSFORM_CACHE_BYTES = 16 * 1024 * 1024;
 const presetTransformCache = new Map<string, CachedPresetTransform>();
@@ -293,7 +298,9 @@ function presetTransformMode(options: PresetTransformOptions): string | undefine
 }
 
 function presetTransformBytes(key: string, source: string, code: string, facts: PresetSyntaxFacts): number {
-  return Buffer.byteLength(key) + Buffer.byteLength(source) + Buffer.byteLength(code) + Array.from(facts.dependencies, (dependency) => Buffer.byteLength(dependency)).reduce((total, bytes) => total + bytes, 0);
+  let bytes = Buffer.byteLength(key) + Buffer.byteLength(source) + Buffer.byteLength(code);
+  for (const dependency of facts.dependencies) bytes += Buffer.byteLength(dependency);
+  return bytes;
 }
 
 function cachePresetTransform(key: string, transformed: Omit<CachedPresetTransform, "bytes">) {
@@ -321,7 +328,7 @@ function diskCacheFacts(facts: PresetSyntaxFacts): PresetTransformDiskCacheFacts
   return { ...facts, dependencies: Array.from(facts.dependencies) };
 }
 
-function transformPresetModule(transformer: Jiti, options: PresetTransformOptions, entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>, diskCache?: PresetTransformDiskCache) {
+function transformPresetModule(transformer: Jiti, options: PresetTransformOptions, entry: string, boundary: SourceBoundary, packageRoots: Map<string, string | undefined>, diskCache?: PresetTransformDiskCache): PresetTransformResult {
   const filename = options.filename ? normalizeFile(options.filename) : entry;
   const normalizedOptions = normalizePresetTransformOptions(transformer, options);
   const mode = presetTransformMode(normalizedOptions);
@@ -331,7 +338,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
     presetTransformCache.delete(cacheKey);
     presetTransformCache.set(cacheKey, cached);
     if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(cached.facts, filename, entry);
-    return { code: cached.code, dependencies: Array.from(cached.facts.dependencies) };
+    return { code: cached.code, dependencies: cached.facts.dependencies };
   }
 
   const diskIdentity = mode === undefined ? undefined : { filename, mode, source: normalizedOptions.source };
@@ -340,7 +347,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
     const facts = { ...diskCached.facts, dependencies: new Set(diskCached.facts.dependencies) };
     cachePresetTransform(cacheKey, { code: diskCached.code, facts, source: normalizedOptions.source });
     if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
-    return { code: diskCached.code, dependencies: Array.from(facts.dependencies) };
+    return { code: diskCached.code, dependencies: facts.dependencies };
   }
 
   const facts: PresetSyntaxFacts = {
@@ -366,7 +373,7 @@ function transformPresetModule(transformer: Jiti, options: PresetTransformOption
     if (cacheKey !== undefined) cachePresetTransform(cacheKey, { code, facts, source: normalizedOptions.source });
     if (isNormalizedFileInsideBoundary(filename, boundary, packageRoots)) validatePresetPolicy(facts, filename, entry);
     if (diskIdentity !== undefined) diskCache?.write(diskIdentity, { code, facts: diskCacheFacts(facts) });
-    return { code, dependencies: Array.from(facts.dependencies) };
+    return { code, dependencies: facts.dependencies };
   } finally {
     // Jiti's bundled Babel transformer temporarily installs this global hook.
     // Always restore the caller's hook, including transform failures.

@@ -169,7 +169,7 @@ export function scanTopLevelAtRules(css: string): ScannedTopLevelAtRule[] {
       }
     }
 
-    if (!found && css.slice(nameEnd).trim() === "") {
+    if (!found && cleanPrelude(css, nameEnd, css.length) === "") {
       rules.push({ name, prelude: "", start, end: css.length, terminator: "eof" });
       break;
     }

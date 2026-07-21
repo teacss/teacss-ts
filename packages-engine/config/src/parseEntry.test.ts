@@ -111,6 +111,13 @@ describe("parseEntry — @custom", () => {
     const out = parseEntry(`@custom { --x: 1 /*note*/ 2; }`);
     expect(out.custom[0].declarations).toEqual([{ property: "--x", value: "1   2" }]);
   });
+  test("comment-like text inside a declaration string remains literal", () => {
+    const out = parseEntry(`@custom { --x: before /*drop*/ after; --image-logo: url("/*keep*/"); }`);
+    expect(out.custom[0].declarations).toEqual([
+      { property: "--x", value: "before   after" },
+      { property: "--image-logo", value: `url("/*keep*/")` },
+    ]);
+  });
 });
 
 describe("parseEntry — @teacss", () => {

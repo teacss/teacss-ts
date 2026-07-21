@@ -3,7 +3,6 @@ import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import { consola } from "consola";
-import { parseEntry } from "./parseEntry";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 import { addPresetSourcesToError, getPresetSourcesFromError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
@@ -49,10 +48,7 @@ function hasTeacssDirective(file: string): boolean {
   try {
     const css = fs.readFileSync(file, "utf8");
     if (!css.includes("@teacss")) return false;
-    if (scanTopLevelAtRules(css).some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return true;
-    // parseEntry strips comments first, preserving the accepted EOF form
-    // `@teacss /* comment */` without slowing the common statement form.
-    return parseEntry(css).hasTeacss;
+    return scanTopLevelAtRules(css).some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
     throw error;

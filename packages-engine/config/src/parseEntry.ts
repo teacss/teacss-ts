@@ -31,11 +31,7 @@ export interface EntryConfig {
   hasTeacss: boolean;
 }
 
-/**
- * Replace `/* … *\/` comments with a space, but never inside a string — so a
- * `@preset`/`@source` mentioned in a comment is dropped, while a glob like
- * `"./src/**\/*.{ts,tsx}"` (whose `/**\/` looks like a comment) is preserved.
- */
+/** Replace `/* … *\/` comments with a space, but never inside a string. */
 function stripComments(css: string): string {
   let chunks: string[] | undefined;
   let chunkStart = 0;
@@ -70,14 +66,13 @@ function quotedPrelude(prelude: string): string | undefined {
 
 /**
  * Parse the TeaCSS entry directives out of an entry CSS file. Pure and css-tree-free.
- * Comments are stripped first so
- * a `@preset`/`@source` mentioned in a comment isn't picked up. Native `@import`
- * and other CSS are ignored. Resolving the returned data (loading presets,
- * scanning sources, registering `@custom`) lives in the config/integration layer.
+ * The scanner ignores directive-shaped comments while declaration comments are
+ * removed only from returned `@custom` values. Native `@import` and other CSS
+ * are ignored. Resolving the returned data (loading presets, scanning sources,
+ * registering `@custom`) lives in the config/integration layer.
  */
 export function parseEntry(css: string): EntryConfig {
-  const clean = stripComments(css);
-  const topLevelAtRules = scanTopLevelAtRules(clean);
+  const topLevelAtRules = scanTopLevelAtRules(css);
   const presets: string[] = [];
   const sources: EntrySource[] = [];
   let hasCustom = false;
@@ -100,9 +95,9 @@ export function parseEntry(css: string): EntryConfig {
   }
 
   const custom: EntryCustomBlock[] = hasCustom
-    ? scanCustomBlocks(clean).map(({ mode, declarations }) => ({
+    ? scanCustomBlocks(css).map(({ mode, declarations }) => ({
         mode,
-        declarations: declarations.map(({ property, value }) => ({ property, value })),
+        declarations: declarations.map(({ property, value }) => ({ property, value: stripComments(value).trim() })),
       }))
     : [];
 
