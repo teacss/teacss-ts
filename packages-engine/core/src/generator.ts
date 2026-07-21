@@ -267,15 +267,19 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
         const ruleLines: string[] = [];
         for (let index = sorted.length - 1; index >= 0; index--) {
           const [selectorSortPair, body] = sorted[index];
-          const selectors = selectorSortPair.length
-            ? uniq(
-                selectorSortPair
-                  .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
-                  .map((pair) => pair[0])
-                  .filter(Boolean),
-              )
-            : [];
-          const line = selectors.length ? `${selectors.join(`,${nl}`)}{${body}}` : body;
+          let selectorText = selectorSortPair.length === 1 ? selectorSortPair[0][0] : "";
+          if (selectorSortPair.length > 1) {
+            selectorSortPair.sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0);
+            const seen = new Set<string>();
+            const selectors: string[] = [];
+            for (const [selector] of selectorSortPair) {
+              if (seen.has(selector)) continue;
+              seen.add(selector);
+              selectors.push(selector);
+            }
+            selectorText = selectors.join(`,${nl}`);
+          }
+          const line = selectorText ? `${selectorText}{${body}}` : body;
           if (line) ruleLines.push(line);
         }
 
