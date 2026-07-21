@@ -11,6 +11,8 @@ import { createPresetTransformDiskCacheMeasurementProtocol, prepareAppFixtures, 
 import { createRunSchedule, summarizeSamples } from "./benchmark-statistics.mjs";
 import { validateBuiltCssDeclarations } from "./built-css-parity.mjs";
 import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
+import { createRepresentativeAppCorpus } from "./representative-corpus.mjs";
+import { loadValidatedRepresentativePairSourceManifest } from "./representative-pair-source.mjs";
 import { inspectRuntime } from "./runtime-metadata.mjs";
 import { auditSelectorCoverage } from "./selector-coverage.mjs";
 import { loadSemanticCorpusManifest } from "./semantic-corpus.mjs";
@@ -231,10 +233,14 @@ function logProgress(message) {
   process.stderr.write(`[vite-bench] ${message}\n`);
 }
 
-export async function loadScenarioCorpus(scenario) {
+export async function loadScenarioCorpus(scenario, representativeValidation = {}) {
   const shape = APP_BENCHMARK_SCENARIOS[scenario];
   if (!shape) throw new TypeError(`unknown scenario ${scenario}; choose ${Object.keys(APP_BENCHMARK_SCENARIOS).join(", ")}`);
-  if (scenario !== "semantic-direct") return createAppCorpus(shape);
+  if (scenario === "native-literal" || scenario.startsWith("unique-") || scenario.startsWith("files-")) return createAppCorpus(shape);
+  if (scenario === "representative-app") {
+    const representative = await loadValidatedRepresentativePairSourceManifest(representativeValidation);
+    return createRepresentativeAppCorpus({ fileCount: shape.fileCount, occurrenceCount: shape.occurrenceCount, pairs: representative.pairs, sourceSha256: representative.pairsSha256 });
+  }
   const semantic = await loadSemanticCorpusManifest();
   return createAppCorpusFromPairs({
     fileCount: shape.fileCount,
@@ -248,6 +254,7 @@ export async function loadScenarioCorpus(scenario) {
 async function runMode({ corpus, measuredRuns, mode, nodeBinary, presetLoading, scenario, validateOnly, warmupRuns }) {
   const fixtureRoot = join(BENCH_DIRECTORY, "fixtures", ".generated", `${scenario}-${mode}-${presetLoading}`);
   const fixtures = await prepareAppFixtures({ corpus, fixtureRoot, mode, presetLoading });
+  const fixtureSources = Object.fromEntries(SIDES.map((side) => [side, fixtures[side].sourceAudit]));
   const cacheEntriesBeforeValidation = await presetTransformDiskCacheEntryCount(fixtures.teacss.root);
   logProgress(`${scenario}/${mode}/${presetLoading}: validating emitted selectors`);
   const validation = {};
@@ -285,6 +292,7 @@ async function runMode({ corpus, measuredRuns, mode, nodeBinary, presetLoading, 
   if (validateOnly) {
     return {
       presetTransformDiskCache,
+      fixtureSources,
       result: { comparison: null, samples: { tailwind: [], teacss: [] }, summary: null, validation },
       teacssPreset: fixtures.manifest.teacssPreset,
     };
@@ -319,6 +327,7 @@ async function runMode({ corpus, measuredRuns, mode, nodeBinary, presetLoading, 
     teacss: summarizeBuildSamples(samples.teacss),
   };
   return {
+    fixtureSources,
     presetTransformDiskCache,
     result: { comparison: compareBuildSummaries(summary), samples, summary, validation },
     teacssPreset: fixtures.manifest.teacssPreset,
@@ -336,10 +345,12 @@ export async function runViteBenchmark({ measuredRuns = 20, mode = "normalized",
   const corpus = await loadScenarioCorpus(scenario);
   const results = {};
   const presetTransformDiskCache = {};
+  const fixtureSources = {};
   const teacssPresets = {};
   for (const currentMode of modes) {
     const modeReport = await runMode({ corpus, measuredRuns, mode: currentMode, nodeBinary: resolvedNodeBinary, presetLoading, scenario, validateOnly, warmupRuns });
     results[currentMode] = modeReport.result;
+    fixtureSources[currentMode] = modeReport.fixtureSources;
     presetTransformDiskCache[currentMode] = modeReport.presetTransformDiskCache;
     teacssPresets[currentMode] = modeReport.teacssPreset;
   }
@@ -349,6 +360,7 @@ export async function runViteBenchmark({ measuredRuns = 20, mode = "normalized",
     benchmark: "mirrored-react-vite",
     corpus: corpus.manifest,
     environment,
+    fixtureSources,
     protocol: {
       measuredRuns: validateOnly ? 0 : measuredRuns,
       order: "alternating",
@@ -368,6 +380,7 @@ function conciseReport(report) {
   return {
     benchmark: report.benchmark,
     environment: report.environment,
+    fixtureSources: report.fixtureSources,
     protocol: report.protocol,
     results: Object.fromEntries(
       Object.entries(report.results).map(([mode, result]) => [

@@ -23,12 +23,16 @@ export function hashSemanticPairs(pairs) {
   return hashJson(pairs);
 }
 
+export function hashSemanticSources(metadata, tables) {
+  return hashJson({ metadata, tables });
+}
+
 function tokenValue(token) {
   const separator = token.indexOf(":");
   return separator < 0 ? token : token.slice(separator + 1);
 }
 
-function isSingleDeclaration(css) {
+export function isSingleSemanticDeclaration(css) {
   if (typeof css !== "string" || !css.endsWith(";")) return false;
   try {
     const declarations = [...parse(css, { context: "declarationList" }).children];
@@ -38,15 +42,24 @@ function isSingleDeclaration(css) {
   }
 }
 
-function isEligibleRow(category, page, row) {
+export function hasSemanticPairEligibility(category, page, row) {
   const status = page.tokenStatuses?.[row.class];
   const tier = row.tier ?? status?.tier ?? page.tier;
-  const kind = row.kind ?? page.kind;
   const browserGate = row.browserGate ?? status?.browserGate ?? page.browserGate;
-  return category !== "bases" && row.role !== "alias" && isSingleDeclaration(row.css) && tier === "stable" && kind === "direct" && browserGate == null && !GLOBAL_KEYWORDS.has(tokenValue(row.class)) && !row.css.includes('"');
+  return category !== "bases" && row.role !== "alias" && isSingleSemanticDeclaration(row.css) && tier === "stable" && browserGate == null && !GLOBAL_KEYWORDS.has(tokenValue(row.class)) && !row.css.includes('"');
 }
 
-function tailwindArbitraryProperty(css) {
+export function isEligibleSemanticDirectRow(category, page, row) {
+  return hasSemanticPairEligibility(category, page, row) && (row.kind ?? page.kind) === "direct";
+}
+
+export function isEligibleSemanticSingleDeclarationRow(category, page, row) {
+  if (!hasSemanticPairEligibility(category, page, row)) return false;
+  const kind = row.kind ?? (page.kind === "mixed" ? "direct" : page.kind);
+  return kind !== "composer" && kind !== "recipe";
+}
+
+export function tailwindArbitraryProperty(css) {
   const separator = css.indexOf(":");
   const property = css.slice(0, separator);
   const value = css.slice(separator + 1, -1);
@@ -54,7 +67,7 @@ function tailwindArbitraryProperty(css) {
   return `[${property}:${encodedValue}]`;
 }
 
-function pairFromRow(category, page, row) {
+export function createSemanticPair(category, page, row) {
   return {
     category,
     page,
@@ -64,7 +77,7 @@ function pairFromRow(category, page, row) {
   };
 }
 
-function eligiblePageBuckets(metadata, tables) {
+export function createSemanticPairBuckets(metadata, tables, { isEligibleRow = isEligibleSemanticDirectRow } = {}) {
   const buckets = [];
   for (const [category, pages] of Object.entries(metadata)) {
     const table = tables[category];
@@ -79,8 +92,10 @@ function eligiblePageBuckets(metadata, tables) {
   return buckets;
 }
 
-function selectPairsRoundRobin(buckets, pairCount) {
+export function selectSemanticPairsRoundRobin(buckets, pairCount) {
   const pairs = [];
+  const seenDeclarations = new Set();
+  const seenTea = new Set();
   const seenTailwind = new Set();
   const maximumDepth = Math.max(...buckets.map(({ rows }) => rows.length));
 
@@ -88,8 +103,10 @@ function selectPairsRoundRobin(buckets, pairCount) {
     for (const bucket of buckets) {
       const row = bucket.rows[depth];
       if (row == null) continue;
-      const pair = pairFromRow(bucket.category, bucket.page, row);
-      if (seenTailwind.has(pair.tailwind)) continue;
+      const pair = createSemanticPair(bucket.category, bucket.page, row);
+      if (seenDeclarations.has(pair.declaration) || seenTea.has(pair.tea) || seenTailwind.has(pair.tailwind)) continue;
+      seenDeclarations.add(pair.declaration);
+      seenTea.add(pair.tea);
       seenTailwind.add(pair.tailwind);
       pairs.push(pair);
       if (pairs.length === pairCount) break;
@@ -120,9 +137,9 @@ export async function readSemanticCorpusSources() {
 
 export async function buildSemanticCorpusManifest() {
   const { metadata, tables, tailwindVersion } = await readSemanticCorpusSources();
-  const buckets = eligiblePageBuckets(metadata, tables);
+  const buckets = createSemanticPairBuckets(metadata, tables);
   const eligible = buckets.reduce((total, bucket) => total + bucket.rows.length, 0);
-  const pairs = selectPairsRoundRobin(buckets, CORPUS_CONTRACT.pairs);
+  const pairs = selectSemanticPairsRoundRobin(buckets, CORPUS_CONTRACT.pairs);
   const manifest = {
     schemaVersion: 1,
     id: "semantic-direct-v1",
@@ -131,7 +148,7 @@ export async function buildSemanticCorpusManifest() {
       metadata: "stories/_vocab/metadata.generated.json",
       tailwindVersion,
       selectionVersion: 1,
-      sourceSha256: hashJson({ metadata, tables }),
+      sourceSha256: hashSemanticSources(metadata, tables),
     },
     statistics: {
       categories: new Set(buckets.map((bucket) => bucket.category)).size,

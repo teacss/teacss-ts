@@ -2,9 +2,11 @@ import { createHash } from "node:crypto";
 import { literalCorpus } from "./literal-corpus.mjs";
 
 const PAIRS_PER_LITERAL_VALUE = literalCorpus(1).length;
+const UNIFORM_DISTRIBUTION = Object.freeze({ id: "uniform-round-robin", version: 1 });
 
 export const APP_BENCHMARK_SCENARIOS = Object.freeze({
   "native-literal": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
+  "representative-app": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
   "semantic-direct": { fileCount: 100, occurrenceCount: 50_000, uniqueCount: 1_000 },
   "unique-1k": { fileCount: 10, occurrenceCount: 1_000, uniqueCount: 1_000 },
   "unique-10k": { fileCount: 100, occurrenceCount: 10_000, uniqueCount: 10_000 },
@@ -35,11 +37,50 @@ function partitionBalanced(values, fileCount) {
   return files;
 }
 
-function materializeAppCorpus({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 }) {
+function hashJson(value) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+function assertDistribution(distribution) {
+  if (distribution == null || typeof distribution !== "object" || Array.isArray(distribution)) {
+    throw new TypeError("distribution must be an object");
+  }
+  if (typeof distribution.id !== "string" || distribution.id.length === 0) {
+    throw new TypeError("distribution.id must be a non-empty string");
+  }
+  assertPositiveInteger("distribution.version", distribution.version);
+  if (distribution.seed !== undefined && (!Number.isSafeInteger(distribution.seed) || distribution.seed < 0)) {
+    throw new TypeError(`distribution.seed must be a non-negative safe integer; received ${distribution.seed}`);
+  }
+}
+
+function assertUniquePairs(pairs) {
+  if (!Array.isArray(pairs) || pairs.length === 0) throw new TypeError("pairs must contain at least one semantic pair");
+  if (new Set(pairs.map((pair) => pair.tea)).size !== pairs.length || new Set(pairs.map((pair) => pair.tailwind)).size !== pairs.length) {
+    throw new TypeError("pairs must contain unique TeaCSS and Tailwind tokens");
+  }
+}
+
+function assertOccurrencePairIndexes(indexes, pairCount) {
+  if (!Array.isArray(indexes) || indexes.length === 0) throw new TypeError("occurrencePairIndexes must contain at least one pair index");
+  const seen = new Set();
+  for (const index of indexes) {
+    if (!Number.isSafeInteger(index) || index < 0 || index >= pairCount) {
+      throw new RangeError(`occurrence pair index must be between 0 and ${pairCount - 1}; received ${index}`);
+    }
+    seen.add(index);
+  }
+  if (seen.size !== pairCount) throw new RangeError(`occurrencePairIndexes must include every pair; received ${seen.size}/${pairCount}`);
+}
+
+function materializeAppCorpus({ distribution = UNIFORM_DISTRIBUTION, fileCount, occurrencePairIndexes, pairs, sourceId, sourceSha256 }) {
   const uniqueCount = pairs.length;
+  const occurrenceCount = occurrencePairIndexes.length;
   assertPositiveInteger("fileCount", fileCount);
   assertPositiveInteger("occurrenceCount", occurrenceCount);
   assertPositiveInteger("uniqueCount", uniqueCount);
+  assertDistribution(distribution);
+  assertOccurrencePairIndexes(occurrencePairIndexes, uniqueCount);
   if (uniqueCount > occurrenceCount) {
     throw new RangeError(`uniqueCount cannot exceed occurrenceCount; received ${uniqueCount}/${occurrenceCount}`);
   }
@@ -47,14 +88,17 @@ function materializeAppCorpus({ fileCount, occurrenceCount, pairs, sourceId, sou
     throw new RangeError(`fileCount cannot exceed occurrenceCount; received ${fileCount}/${occurrenceCount}`);
   }
 
-  const occurrences = Array.from({ length: occurrenceCount }, (_, index) => pairs[index % pairs.length]);
+  const filePairIndexes = partitionBalanced(occurrencePairIndexes, fileCount);
+  const files = filePairIndexes.map((indexes) => indexes.map((index) => pairs[index]));
   const shape = { fileCount, occurrenceCount, uniqueCount };
   const source = sourceId ? { sourceId, ...(sourceSha256 ? { sourceSha256 } : {}) } : {};
-  const sha256 = createHash("sha256").update(JSON.stringify({ pairs, shape, source })).digest("hex");
+  const pairsSha256 = hashJson(pairs);
+  const layoutSha256 = hashJson(filePairIndexes);
+  const identity = { distribution, layoutSha256, pairsSha256, schemaVersion: 2, shape, source };
 
   return {
-    files: partitionBalanced(occurrences, fileCount),
-    manifest: { ...shape, ...source, sha256 },
+    files,
+    manifest: { ...shape, ...source, distribution, layoutSha256, pairsSha256, schemaVersion: 2, sha256: hashJson(identity) },
     pairs,
   };
 }
@@ -63,13 +107,18 @@ export function createAppCorpus({ fileCount, occurrenceCount, uniqueCount }) {
   assertPositiveInteger("uniqueCount", uniqueCount);
   const valueCount = Math.ceil(uniqueCount / PAIRS_PER_LITERAL_VALUE);
   const pairs = literalCorpus(valueCount).slice(0, uniqueCount);
-  return materializeAppCorpus({ fileCount, occurrenceCount, pairs });
+  const occurrencePairIndexes = Array.from({ length: occurrenceCount }, (_, index) => index % pairs.length);
+  return materializeAppCorpus({ fileCount, occurrencePairIndexes, pairs });
 }
 
 export function createAppCorpusFromPairs({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 }) {
-  if (!Array.isArray(pairs) || pairs.length === 0) throw new TypeError("pairs must contain at least one semantic pair");
-  if (new Set(pairs.map((pair) => pair.tea)).size !== pairs.length || new Set(pairs.map((pair) => pair.tailwind)).size !== pairs.length) {
-    throw new TypeError("pairs must contain unique TeaCSS and Tailwind tokens");
-  }
-  return materializeAppCorpus({ fileCount, occurrenceCount, pairs, sourceId, sourceSha256 });
+  assertUniquePairs(pairs);
+  assertPositiveInteger("occurrenceCount", occurrenceCount);
+  const occurrencePairIndexes = Array.from({ length: occurrenceCount }, (_, index) => index % pairs.length);
+  return materializeAppCorpus({ fileCount, occurrencePairIndexes, pairs, sourceId, sourceSha256 });
+}
+
+export function createAppCorpusFromOccurrences({ distribution, fileCount, occurrencePairIndexes, pairs, sourceId, sourceSha256 }) {
+  assertUniquePairs(pairs);
+  return materializeAppCorpus({ distribution, fileCount, occurrencePairIndexes, pairs, sourceId, sourceSha256 });
 }

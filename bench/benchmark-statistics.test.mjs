@@ -32,4 +32,11 @@ describe("benchmark statistics", () => {
     expect(schedule[3]).toEqual({ index: 1, order: ["tailwind", "teacss"], phase: "measured" });
     expect(schedule[4]).toEqual({ index: 2, order: ["teacss", "tailwind"], phase: "measured" });
   });
+
+  it("balances first position across the formal twenty measured runs", () => {
+    const measured = createRunSchedule({ measuredRuns: 20, warmupRuns: 2 }).filter((run) => run.phase === "measured");
+
+    expect(measured.filter((run) => run.order[0] === "teacss").length).toEqual(10);
+    expect(measured.filter((run) => run.order[0] === "tailwind").length).toEqual(10);
+  });
 });

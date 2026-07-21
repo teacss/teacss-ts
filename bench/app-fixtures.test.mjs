@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createAppCorpus } from "./app-corpus.mjs";
-import { createPresetTransformDiskCacheMeasurementProtocol, prepareAppFixtures, presetTransformDiskCacheEntryCount, presetTransformDiskCacheProtocol, renderComponentModule } from "./app-fixtures.mjs";
+import { auditGeneratedFixtureCorpus, createPresetTransformDiskCacheMeasurementProtocol, prepareAppFixtures, presetTransformDiskCacheEntryCount, presetTransformDiskCacheProtocol, renderComponentModule } from "./app-fixtures.mjs";
 
 let temporaryRoot;
 
@@ -106,6 +106,9 @@ describe("application benchmark fixtures", () => {
     expect(tailwindManifest).toEqual(teacssManifest);
     expect(tailwindManifest.corpus).toEqual(corpus.manifest);
     expect(tailwindManifest.fixtureVersion).toEqual(2);
+    expect(prepared.tailwind.sourceAudit).toEqual({ classTargetCount: 3, fileCount: 3, occurrenceCount: 10, sha256: prepared.tailwind.sourceAudit.sha256, uniqueCount: 4 });
+    expect(prepared.teacss.sourceAudit).toEqual({ classTargetCount: 3, fileCount: 3, occurrenceCount: 10, sha256: prepared.teacss.sourceAudit.sha256, uniqueCount: 4 });
+    expect(prepared.tailwind.sourceAudit.sha256 === prepared.teacss.sourceAudit.sha256).toEqual(false);
     expect(tailwindCss.includes('@import "tailwindcss/utilities.css" source(none);')).toEqual(true);
     expect(tailwindCss.includes('@source "./generated/**/*.tsx";')).toEqual(true);
     expect(teacssCss.includes('@preset "../benchmark-preset.mjs";')).toEqual(true);
@@ -130,6 +133,19 @@ describe("application benchmark fixtures", () => {
     expect(defaultTeacssPreset.includes("preflights: [],")).toEqual(false);
     expect(defaultTeacssPreset.includes("safelist: [],")).toEqual(false);
     expect(defaultTeacssPreset.includes("pipeline:")).toEqual(true);
+  });
+
+  it("rejects a generated fixture whose class order changes without changing its manifest", async () => {
+    temporaryRoot = await mkdtemp(join(tmpdir(), "teacss-app-fixture-audit-"));
+    const corpus = createAppCorpus({ fileCount: 1, occurrenceCount: 4, uniqueCount: 4 });
+    const prepared = await prepareAppFixtures({ corpus, fixtureRoot: temporaryRoot, mode: "normalized" });
+    const generatedRoot = join(prepared.teacss.root, "src", "generated");
+    const modulePath = join(generatedRoot, "module-0000.tsx");
+    const source = await readFile(modulePath, "utf8");
+
+    await writeFile(modulePath, source.replace("p:[1px] p-a:[1px]", "p-a:[1px] p:[1px]"));
+
+    await expect(auditGeneratedFixtureCorpus({ corpus, generatedRoot, side: "teacss" })).rejects.toThrow("class sequence mismatch");
   });
 
   it("materializes byte-identical local and bare-package TeaCSS presets", async () => {

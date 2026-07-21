@@ -15,20 +15,36 @@ const CSS_SHA256 = "f".repeat(64);
 const OUTPUT_SHA256 = "a".repeat(64);
 const HMR_SCENARIOS = ["noop", "existing-token", "new-token", "delete-token", "config"];
 const NATIVE_CORPUS = Object.freeze({
+  distribution: { id: "uniform-round-robin", version: 1 },
   fileCount: 100,
+  layoutSha256: "b75efb2321043a2f3a0f89f1ffdd19fbd74606dc71cc0c4779a0647c0b9653c2",
   occurrenceCount: 50_000,
-  sha256: "9671e933d9ed26b6e88c0bbc919874fd02dd11ee2b662de52fd7246767ecfad6",
+  pairsSha256: "75ed636d67c3db56d47a4e2aa93470a825d3905f3107aef88ee201d8a1335d3c",
+  schemaVersion: 2,
+  sha256: "1f387c385dcdf09bcdd86bdb9f312605410b957c71e23c630603d2c48f5ab0ee",
   uniqueCount: 1_000,
 });
 const SEMANTIC_CORPUS = Object.freeze({
+  distribution: { id: "uniform-round-robin", version: 1 },
   fileCount: 100,
+  layoutSha256: "b75efb2321043a2f3a0f89f1ffdd19fbd74606dc71cc0c4779a0647c0b9653c2",
   occurrenceCount: 50_000,
-  sha256: "3818aa78a54e23a6e2ae584ddddda96d358ba543a254bda22bc4aefb27500c6f",
+  pairsSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
+  schemaVersion: 2,
+  sha256: "12c9be2268d78133f5cd40ad3273a41f06434827be0eee3de075d167ad9254c3",
   sourceId: "semantic-direct-v1",
   sourceSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   uniqueCount: 1_000,
 });
 const CLASS_TARGET_COUNT = 5_000;
+const NATIVE_FIXTURE_SOURCE_AUDITS = Object.freeze({
+  tailwind: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "5ecc53621a3becd69233b16073aa757dc12329c8ba156a0959e3d60c8d768844", uniqueCount: 1_000 },
+  teacss: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "0f6eccbad24959e2c86965c2705dd6ab8a846ace557348901c721ee57650ec06", uniqueCount: 1_000 },
+});
+const SEMANTIC_FIXTURE_SOURCE_AUDITS = Object.freeze({
+  tailwind: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "d6b2cd21468d924f6c945bba4f32cc1cf38a6481172b03eb79681d6f55787f19", uniqueCount: 1_000 },
+  teacss: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "78dcf83f1c3d3073060632b4b64bac6166c5c6aaf6939eb00999afc3aaa08628", uniqueCount: 1_000 },
+});
 
 function cacheNotApplicable(extra = {}) {
   return { applicable: false, controlled: true, measurement: "not-applicable", scope: "local-preset-transform-disk-cache", state: "not-applicable", ...extra };
@@ -166,6 +182,7 @@ function viteCacheProtocol({ loading, measuredRuns, warmupRuns }) {
 }
 
 function viteReport({ includeDefaults = false, loading, measuredRuns = 20, runtimeName = "node", scenario = "native-literal", timing, warmupRuns = 2 }) {
+  const fixtureSourceAudits = scenario === "semantic-direct" ? SEMANTIC_FIXTURE_SOURCE_AUDITS : NATIVE_FIXTURE_SOURCE_AUDITS;
   const modeReport = (mode) => {
     const presetTransformDiskCache = viteCacheProtocol({ loading, measuredRuns, warmupRuns });
     const samples = {
@@ -188,6 +205,7 @@ function viteReport({ includeDefaults = false, loading, measuredRuns = 20, runti
   const report = {
     benchmark: "mirrored-react-vite",
     corpus: { ...(scenario === "semantic-direct" ? SEMANTIC_CORPUS : NATIVE_CORPUS) },
+    fixtureSources: { normalized: structuredClone(fixtureSourceAudits) },
     protocol: { measuredRuns, order: "alternating", presetTransformDiskCache: { normalized: normalized.presetTransformDiskCache }, process: `fresh-${runtimeName}-process-per-sample`, warmupRuns },
     results: { normalized: normalized.result },
     scenario,
@@ -196,6 +214,7 @@ function viteReport({ includeDefaults = false, loading, measuredRuns = 20, runti
   };
   if (includeDefaults) {
     const defaults = modeReport("defaults");
+    report.fixtureSources.defaults = structuredClone(fixtureSourceAudits);
     report.protocol.presetTransformDiskCache.defaults = defaults.presetTransformDiskCache;
     report.results.defaults = defaults.result;
     report.teacssPresets.defaults = { loading, sourceSha256: VITE_PRESET_SHA256 };
@@ -754,6 +773,17 @@ describe("aggregate benchmark suite", () => {
     const swappedMode = createAggregateReport({ start });
     swappedMode.measurements.vite.nativeLiteral.results.defaults.samples.teacss[0].mode = "normalized";
     expect(() => assertSuiteRepositoryContract(swappedMode, start, start)).toThrow("raw sample identity");
+  });
+
+  it("rejects missing or tampered generated fixture source evidence", () => {
+    const start = createRepositoryState({ commit: "abc123" });
+    const missingFixtureSources = createAggregateReport({ start });
+    delete missingFixtureSources.measurements.vite.nativeLiteral.fixtureSources;
+    expect(() => assertSuiteRepositoryContract(missingFixtureSources, start, start)).toThrow("fixture source audits");
+
+    const tamperedFixtureSources = createAggregateReport({ start });
+    tamperedFixtureSources.measurements.vite.semanticDirect.fixtureSources.defaults.teacss.sha256 = "9".repeat(64);
+    expect(() => assertSuiteRepositoryContract(tamperedFixtureSources, start, start)).toThrow("fixture source audits");
   });
 
   it("rejects missing browser metrics, page identity, and correctness validation", () => {

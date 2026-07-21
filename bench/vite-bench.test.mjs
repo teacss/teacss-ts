@@ -1,4 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { assertBuildOutputMatchesValidation, assertViteBuildSampleIdentity, assertVitePresetTransformTelemetry, compareBuildSummaries, createViteFreshProcessProtocol, DEFAULT_VITE_PRESET_LOADING, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
 
 function sample({ cssBytes, maxRssKiB, outputSha256 = "stable", systemCpuMs, userCpuMs, wallMs }) {
@@ -38,6 +41,36 @@ describe("Vite build benchmark reporting", () => {
     expect(corpus.manifest.uniqueCount).toEqual(1_000);
     expect(corpus.files.flat()[0]).toEqual({ declaration: "padding:1px", tailwind: "p-[1px]", tea: "p:[1px]" });
     expect(corpus.files.flat().length).toEqual(50_000);
+  });
+
+  it("loads the representative application workload with its frozen frequency model", async () => {
+    const corpus = await loadScenarioCorpus("representative-app");
+
+    expect(corpus.manifest.sourceId).toEqual("representative-direct-v1");
+    expect(corpus.manifest.distribution.id).toEqual("observed-repo-direct-v1");
+    expect(corpus.manifest.distribution.calibrationId).toEqual("representative-observed-v1");
+    expect(corpus.manifest.distribution.calibrationSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(corpus.manifest.distribution.model).toEqual("baseline-one-capped-hamilton-v1");
+    expect(corpus.manifest.sourceSha256).toEqual(corpus.manifest.pairsSha256);
+    expect(corpus.manifest.distribution.observedSelectedTokens).toEqual(996);
+    expect(corpus.manifest.distribution.familyOccurrences.layout).toEqual(7_929);
+    expect(corpus.manifest.distribution.familyOccurrences.longTail).toEqual(12_468);
+    expect(corpus.files.length).toEqual(100);
+    expect(corpus.files.flat().length).toEqual(50_000);
+  });
+
+  it("validates frozen representative evidence before materializing the timed workload", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "teacss-vite-representative-validation-"));
+    try {
+      await expect(
+        loadScenarioCorpus("representative-app", {
+          calibrationPath: join(directory, "missing-calibration.json"),
+          manifestPath: join(directory, "missing-pairs.json"),
+        }),
+      ).rejects.toThrow("calibration manifest is missing");
+    } finally {
+      await rm(directory, { force: true, recursive: true });
+    }
   });
 
   it("summarizes timing, memory, and emitted output from raw samples", () => {

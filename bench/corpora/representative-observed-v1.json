@@ -1,0 +1,9669 @@
+{
+  "schemaVersion": 1,
+  "id": "representative-observed-v1",
+  "extraction": {
+    "extractor": "@teacss/core/extractor-split",
+    "match": "generated catalog token or parsed modifier body",
+    "modifierParser": "@teacss/core#parseClassToken",
+    "normalization": "A token with conditions and/or !important contributes to its catalog declaration body; other non-catalog outputs are not inferred.",
+    "scopes": {
+      "examples": {
+        "excludedFilenameFragments": [],
+        "excludedPathSegments": [".astro", ".cache", ".vite-temp", "dist", "node_modules"],
+        "extensions": [".astro", ".css", ".html", ".ts", ".tsx"],
+        "roots": ["examples/astro-basic", "examples/react-rsbuild", "examples/react-vite"]
+      },
+      "storybook": {
+        "excludedFilenameFragments": [".generated.", ".test."],
+        "excludedPathSegments": ["_vocab", "dist", "fixtures", "node_modules"],
+        "extensions": [".css", ".ts", ".tsx"],
+        "roots": ["stories"]
+      }
+    },
+    "version": 1,
+    "vocabulary": "stories/_vocab/metadata.generated.json + stories/_vocab/tables.generated/*.json"
+  },
+  "source": {
+    "examplesSha256": "c21829f0fd3b9455516cb390ad227d1b2faee89b2f87bd6a90164ab0cb9f7f28",
+    "storybookSha256": "05b7190107bd7caf9af7d10b141572d7af84a4df9c4babd681ba073b97921ab7",
+    "toolingSha256": "77bfb951ec0ece3d4c7d2bfe055705844b9e2e0a2de1cf2d6d37f794fc0ba92a",
+    "vocabularySha256": "1b4fa113da30189dfa1f142e9d607cda563da2e2f348a25267ffc9acfafab959",
+    "sourceSha256": "23c94a40b75e5f96864c7d88486155acf601bc0221bb34399684d963f37bd71a"
+  },
+  "statistics": {
+    "eligibleTokens": 8815,
+    "examples": {
+      "catalogExactOccurrences": 80,
+      "catalogIneligibleOccurrences": 7,
+      "catalogMatchedOccurrences": 80,
+      "conditionedOccurrences": 0,
+      "extractorOutputs": 658,
+      "files": 16,
+      "importantOccurrences": 0,
+      "parsedModifierBodyOccurrences": 0,
+      "representedEligibleOccurrences": 73,
+      "nonCatalogExtractorOutputs": 578
+    },
+    "observedEligibleTokens": 1921,
+    "storybook": {
+      "catalogExactOccurrences": 9200,
+      "catalogIneligibleOccurrences": 2175,
+      "catalogMatchedOccurrences": 9365,
+      "conditionedOccurrences": 161,
+      "extractorOutputs": 268849,
+      "files": 125,
+      "importantOccurrences": 8,
+      "parsedModifierBodyOccurrences": 165,
+      "representedEligibleOccurrences": 7190,
+      "nonCatalogExtractorOutputs": 259484
+    }
+  },
+  "tokenCounts": {
+    "accent-color:pink-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "accent-color:teal-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "align-content:baseline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-content:center": {
+      "examples": 0,
+      "storybook": 13,
+      "total": 13
+    },
+    "align-content:end": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "align-content:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-content:space-around": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-content:space-between": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "align-content:space-evenly": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-content:start": {
+      "examples": 0,
+      "storybook": 25,
+      "total": 25
+    },
+    "align-content:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-items:baseline": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "align-items:center": {
+      "examples": 2,
+      "storybook": 62,
+      "total": 64
+    },
+    "align-items:end": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "align-items:last": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-items:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-items:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-items:start": {
+      "examples": 0,
+      "storybook": 23,
+      "total": 23
+    },
+    "align-items:stretch": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "align-self:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:baseline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:center": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "align-self:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:last": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "align-self:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "alignment-baseline:baseline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "alignment-baseline:mathematical": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "alignment-baseline:middle": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "anchor-name:$anchor": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "anchor-name:--anchor": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "anchor-name:--tooltip": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "anchor-name:[--anchor,_--tooltip]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "anchor-name:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "anchor-scope:$scope": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "anchor-scope:--anchor": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "anchor-scope:[--anchor,_--tooltip]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "anchor-scope:all": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "anchor-scope:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-composition:accumulate": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-composition:add": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-composition:replace": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-delay:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-delay:1000": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-delay:200": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-delay:300": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-delay:500": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "animation-delay:700": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-direction:alternate": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation-direction:alternate-reverse": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-direction:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-direction:reverse": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-duration:1000": {
+      "examples": 0,
+      "storybook": 25,
+      "total": 25
+    },
+    "animation-duration:200": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-duration:300": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-duration:500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation-duration:700": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-duration:[2s]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-duration:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-fill:backwards": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-fill:both": {
+      "examples": 0,
+      "storybook": 18,
+      "total": 18
+    },
+    "animation-fill:forwards": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-fill:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-iteration:1": {
+      "examples": 0,
+      "storybook": 18,
+      "total": 18
+    },
+    "animation-iteration:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-iteration:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-iteration:infinite": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "animation-name:fade-in": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "animation-name:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-name:ping": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation-name:pulse": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-name:slide-in-up": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "animation-name:spin": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "animation-play:paused": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "animation-play:running": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:[exit_80%]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-range-end:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:cover": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:entry": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:entry-crossing": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:exit": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation-range-end:exit-crossing": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-end:scroll": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:10%": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:[entry_20%]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-range-start:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:cover": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:entry": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation-range-start:entry-crossing": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:exit": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:exit-crossing": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-range-start:scroll": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timeline:--reveal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-timeline:[scroll()]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timeline:[view()]": {
+      "examples": 0,
+      "storybook": 19,
+      "total": 19
+    },
+    "animation-timeline:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timeline:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:[cubic-bezier(.2,0,.1,1)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation-timing:accelerate": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:decelerate": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:ease": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:ease-in": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:ease-in-out": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:ease-out": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:linear": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "animation-timing:smooth": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:step-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:step-start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation-timing:tooltip": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "animation:back-in-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-in-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-out-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-out-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-out-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:back-out-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-in": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-in-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-in-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-out-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-out-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-out-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:bounce-out-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "animation:fade-in-bottom-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-bottom-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-down-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-left-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-right-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-top-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-top-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-in-up-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-bottom-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-bottom-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-down-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-left-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-right-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-top-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-top-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:fade-out-up-big": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:flash": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "animation:head-shake": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:heart-beat": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:jack-in-the-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:light-speed-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:light-speed-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:light-speed-out-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:light-speed-out-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:ping": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "animation:pulse": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "animation:pulse-alt": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:roll-in": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:roll-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:rubber-band": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:shake-x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:shake-y": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:skeleton": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-in-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-in-up": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "animation:slide-out-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-out-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-out-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:slide-out-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:spin": {
+      "examples": 0,
+      "storybook": 16,
+      "total": 16
+    },
+    "animation:spinner": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:tada": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:wobble": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-in": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-in-down": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-in-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-in-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-in-up": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "animation:zoom-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "appearance:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "appearance:base": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "appearance:base-select": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "appearance:checkbox": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "appearance:none": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "appearance:searchfield": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "aspect-ratio:[auto_16/9]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "aspect-ratio:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "aspect-ratio:square": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "aspect-ratio:video": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "backdrop-filter:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "backface-vis:hidden": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "backface-vis:visible": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-shift:10px": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-shift:sub": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-shift:super": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-source:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-source:first": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "baseline-source:last": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-attachment:fixed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-attachment:local": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-attachment:scroll": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-blend-mode:color": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:color-burn": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:color-dodge": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:darken": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:difference": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:exclusion": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:hard-light": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:hue": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:lighten": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:luminosity": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:multiply": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:overlay": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:plus-lighter": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:saturation": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:screen": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-blend-mode:soft-light": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-clip:border-box": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-clip:content-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-clip:padding-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-clip:text": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:[#abc]/30": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:[lab(50%_40_59.5)]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:amber-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:black": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:blue-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-color:current": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:cyan-400": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:gray-100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:green-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:green-600": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:pink-100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:pink-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:pink-600": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:red-500": {
+      "examples": 0,
+      "storybook": 70,
+      "total": 70
+    },
+    "bg-color:red-500/50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:red-600": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:rgb(0,0,0)": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:sky-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:slate-100": {
+      "examples": 3,
+      "storybook": 0,
+      "total": 3
+    },
+    "bg-color:slate-200": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-color:slate-900": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:slate-950": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:teal-100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "bg-color:teal-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-color:teal-700": {
+      "examples": 0,
+      "storybook": 57,
+      "total": 57
+    },
+    "bg-color:transparent": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-color:white": {
+      "examples": 3,
+      "storybook": 12,
+      "total": 15
+    },
+    "bg-image:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-origin:border-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-origin:content-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-origin:padding-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:bottom-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:bottom-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:center": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "bg-position:left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:top": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:top-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-position:top-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-repeat:no-repeat": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "bg-repeat:repeat": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-repeat:repeat-x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-repeat:repeat-y": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-repeat:round": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-repeat:space": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-size:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-size:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "bg-size:cover": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "bg-size:full": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-size:$size": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:1/2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:dvh": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-size:screen": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "block-step-align:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-align:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-align:start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-insert:content-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-insert:margin-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-insert:padding-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-round:down": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-round:nearest": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-round:up": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-size:24px": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step-size:6": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "block-step-size:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step:$value": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "block-step:[24px_padding-box_start_nearest]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-a-color:red-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-a-style:solid": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "border-a-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-a-width:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-b-style:solid": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "border-b-width:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-b-width:1": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "border-boundary:display": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-boundary:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-boundary:parent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-c-style:solid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-c-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-collapse:collapse": {
+      "examples": 0,
+      "storybook": 13,
+      "total": 13
+    },
+    "border-collapse:separate": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "border-color:$color": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:$color|white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:[#abc]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:black": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:blue-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "border-color:current": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "border-color:gray-200": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:gray-300": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:jade-500": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "border-color:pink-500": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "border-color:red-500/50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-color:slate-500": {
+      "examples": 5,
+      "storybook": 0,
+      "total": 5
+    },
+    "border-color:teal-500": {
+      "examples": 0,
+      "storybook": 16,
+      "total": 16
+    },
+    "border-color:teal-700": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "border-color:transparent": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-color:white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-e-style:solid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-e-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-image-outset:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image-outset:[7px]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image-slice:1": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "border-image-slice:[30_fill]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image-source:[linear-gradient(red,blue)]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image-source:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image-width:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-image:[linear-gradient(red,blue)_1]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-l-style:solid": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "border-l-width:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-l-width:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-l-width:3": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "border-l-width:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-n-style:solid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-n-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-r-style:solid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-r-width:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-r-width:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-repeat:repeat": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-repeat:round": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-repeat:space": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-repeat:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-s-color:red-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-s-style:solid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-s-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:dashed": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "border-style:dotted": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:double": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:groove": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:hidden": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:inset": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:outset": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:ridge": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-style:solid": {
+      "examples": 5,
+      "storybook": 84,
+      "total": 89
+    },
+    "border-t-color:red-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-t-color:red-500/50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-t-style:dashed": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "border-t-style:solid": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "border-t-width:0": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "border-t-width:1": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "border-t-width:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-t-width:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-u-color:$color": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-u-color:red-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-u-style:solid": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border-u-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-u-width:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-width:0": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "border-width:1": {
+      "examples": 5,
+      "storybook": 70,
+      "total": 75
+    },
+    "border-width:2": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "border-width:3": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "border-width:4": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "border-width:6": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "border-width:8": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "border-width:[3px]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "border:[1px_solid_red]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "box-decoration-break:clone": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "box-decoration-break:slice": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "box-sizing:border-box": {
+      "examples": 0,
+      "storybook": 111,
+      "total": 111
+    },
+    "box-sizing:content-box": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "break-after:all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:always": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:avoid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:avoid-column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "break-after:avoid-page": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:avoid-region": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "break-after:left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:page": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:recto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:region": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-after:verso": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:always": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:avoid": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:avoid-column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "break-before:avoid-page": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:avoid-region": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "break-before:left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:page": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:recto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:region": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-before:verso": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-inside:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-inside:avoid": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "break-inside:avoid-column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "break-inside:avoid-page": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "break-inside:avoid-region": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "caption-side:bottom": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "caption-side:inline-end": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "caption-side:inline-start": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "caption-side:top": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "caret-animation:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "caret-animation:manual": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "caret-color:[black_white]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "caret-color:pink-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "caret-color:teal-500": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "caret-shape:bar": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "caret-shape:block": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "caret-shape:underscore": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "clear:both": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "clear:inline-end": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "clear:inline-start": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "clear:left": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clear:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clear:right": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clip-path:[circle(50%)]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clip-path:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clip-rule:evenodd": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "clip-rule:nonzero": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "color-interpolation-filters:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "color-interpolation-filters:linearRGB": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "color-interpolation-filters:sRGB": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "color-scheme:dark": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "color-scheme:light": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "color-scheme:light-dark": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-count:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-count:2": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "column-count:3": {
+      "examples": 0,
+      "storybook": 23,
+      "total": 23
+    },
+    "column-count:4": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-count:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-count:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-fill:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-fill:balance": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "column-fill:balance-all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-height:$height": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-height:12": {
+      "examples": 0,
+      "storybook": 13,
+      "total": 13
+    },
+    "column-height:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-height:[20ch]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-height:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-span:all": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "column-span:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "column-width:$measure": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-width:12": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "column-width:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-width:[20ch]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-width:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-wrap:$wrap": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-wrap:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "column-wrap:nowrap": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "column-wrap:wrap": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "columns:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "columns:2": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "columns:3": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "columns:3c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "columns:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "columns:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "contain-intrinsic-block-size:100px": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-block-size:2c": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-block-size:3x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-block-size:[auto_100px]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-block-size:none": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "contain-intrinsic-h:1c": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-h:200px": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-h:4x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-h:[auto_200px]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-h:none": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "contain-intrinsic-inline-size:2c": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-inline-size:3x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-inline-size:50px": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-inline-size:[auto_50px]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-inline-size:none": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "contain-intrinsic-w:1c": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-w:300px": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-w:4x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-w:[auto_300px]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain-intrinsic-w:none": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "contain:content": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "contain:inline-size": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "contain:layout": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain:paint": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "contain:size": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "contain:strict": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "contain:style": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "container-name:card": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "container-name:main": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "container-name:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "container-name:sidebar": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "container-type:inline-size": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "container-type:normal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "container-type:size": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "content-vis:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "content-vis:hidden": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "content-vis:visible": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "content:[attr(data-label)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "content:close-quote": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "content:no-close-quote": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "content:no-open-quote": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "content:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "content:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "content:open-quote": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "corner-n:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "corner:$corner": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "corner:2x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "corner:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "counter-increment:[section_2]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "counter-increment:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "counter-increment:section": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "counter-reset:[section_4]": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "counter-reset:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "counter-reset:section": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "counter-set:[section_9]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "counter-set:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "counter-set:section": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "cue-after:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "cue-before:url(#chime)": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "cursor:col-resize": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "cursor:grab": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "cursor:help": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "cursor:not-allowed": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "cursor:pointer": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "cursor:text": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "d:block": {
+      "examples": 0,
+      "storybook": 47,
+      "total": 47
+    },
+    "d:contents": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "d:flex": {
+      "examples": 0,
+      "storybook": 154,
+      "total": 154
+    },
+    "d:grid": {
+      "examples": 3,
+      "storybook": 364,
+      "total": 367
+    },
+    "d:inline": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "d:inline-block": {
+      "examples": 0,
+      "storybook": 37,
+      "total": 37
+    },
+    "d:inline-flex": {
+      "examples": 2,
+      "storybook": 13,
+      "total": 15
+    },
+    "d:inline-grid": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "d:none": {
+      "examples": 0,
+      "storybook": 18,
+      "total": 18
+    },
+    "decoration-color:black": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-color:current": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-color:pink-500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-color:red-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-color:teal-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-color:transparent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-color:white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-line:blink": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-line:grammar-error": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-line:line-through": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-line:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-line:overline": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-line:spelling-error": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-line:underline": {
+      "examples": 0,
+      "storybook": 28,
+      "total": 28
+    },
+    "decoration-skip-box:all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-skip-box:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-skip-ink:all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-ink:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-skip-ink:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-skip-self:[skip-underline_skip-overline]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-self:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-skip-self:no-skip": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-self:skip-all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-self:skip-line-through": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-self:skip-overline": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-self:skip-underline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-skip-spaces:[start_end]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-skip-spaces:all": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-skip-spaces:end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-skip-spaces:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-skip-spaces:start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-style:dashed": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-style:dotted": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-style:double": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-style:solid": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-style:wavy": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "decoration-thickness:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-thickness:4": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "decoration-thickness:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "decoration-thickness:from-font": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "direction:ltr": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "direction:rtl": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "dominant-baseline:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "dominant-baseline:central": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "dominant-baseline:hanging": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "dynamic-range-limit:constrained": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "dynamic-range-limit:no-limit": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "dynamic-range-limit:standard": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "empty-cells:hide": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "empty-cells:show": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "field-sizing:content": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "field-sizing:fixed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "fill-opacity:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:10": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:20": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:25": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:30": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:40": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:60": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:70": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:80": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:90": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-opacity:95": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "fill-rule:evenodd": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "fill-rule:nonzero": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "filter:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex-basis:1/2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:1c": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:1x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:2c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:3c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:4c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:5c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:6c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:7c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:8c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flex-basis:9c": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex-basis:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:content": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:fit": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:full": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "flex-basis:max": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:min": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:px": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-basis:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "flex-direction:column": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "flex-direction:column-reverse": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "flex-direction:row": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "flex-direction:row-reverse": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "flex-grow:0": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "flex-grow:1": {
+      "examples": 0,
+      "storybook": 42,
+      "total": 42
+    },
+    "flex-grow:2": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex-shrink:0": {
+      "examples": 0,
+      "storybook": 14,
+      "total": 14
+    },
+    "flex-shrink:1": {
+      "examples": 0,
+      "storybook": 40,
+      "total": 40
+    },
+    "flex-wrap:nowrap": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex-wrap:wrap": {
+      "examples": 0,
+      "storybook": 70,
+      "total": 70
+    },
+    "flex-wrap:wrap-reverse": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex:$x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex:1": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "flex:2": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex:[2_2_0%]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "flex:auto": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "flex:none": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "float:inline-end": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "float:inline-start": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "float:left": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "float:none": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "float:right": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "flood-color:amber-400": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-color:sky-500": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "flood-color:transparent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-opacity:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-opacity:100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-opacity:25": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-opacity:50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "flood-opacity:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:$family": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:[Inter]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:classic": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:cursive": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:emoji": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:fangsong": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:fantasy": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:math": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:mono": {
+      "examples": 0,
+      "storybook": 72,
+      "total": 72
+    },
+    "font-family:monospace": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:sans": {
+      "examples": 3,
+      "storybook": 23,
+      "total": 26
+    },
+    "font-family:sans-serif": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:serif": {
+      "examples": 0,
+      "storybook": 14,
+      "total": 14
+    },
+    "font-family:system-ui": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:ui-monospace": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:ui-rounded": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:ui-sans-serif": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-family:ui-serif": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-feature:$features": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-feature:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-kerning:$kerning": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-kerning:[auto]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-kerning:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-kerning:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-kerning:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-language-override:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-optical-sizing:$opticalSizing": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-optical-sizing:[none]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-optical-sizing:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-optical-sizing:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-palette:[--brand]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-palette:dark": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-palette:light": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-palette:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-size-adjust:$adjust": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size-adjust:0.5": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-size-adjust:from-font": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-size-adjust:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-size:$size": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:1.5em": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:1x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:20px": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:2rem": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:50%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:7x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:[20px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:large": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:larger": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:medium": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:small": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:smaller": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:x-large": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:x-small": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:xx-large": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:xx-small": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-size:xxx-large": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:$stretch": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:[75%]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:condensed": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:expanded": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:extra-condensed": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:extra-expanded": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:semi-condensed": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:semi-expanded": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:ultra-condensed": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-stretch:ultra-expanded": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-style:$style": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-style:[oblique_14deg]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-style:italic": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "font-style:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-style:oblique": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-small-caps:$synthesisSmallCaps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-synthesis-small-caps:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-small-caps:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-style:$synthesisStyle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-synthesis-style:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-style:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-style:oblique-only": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-weight:$synthesisWeight": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-synthesis-weight:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-synthesis-weight:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-alternates:$alternates": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-alternates:[styleset(my-set)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-alternates:historical-forms": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-alternates:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:$caps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:[all-small-caps]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:all-petite-caps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:all-small-caps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-caps:petite-caps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:small-caps": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "font-variant-caps:titling-caps": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-caps:unicase": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:$eastAsian": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:[jis83_full-width]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:full-width": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:jis04": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:jis78": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:jis83": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:jis90": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:proportional-width": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:ruby": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:simplified": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-east-asian:traditional": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-emoji:$emoji": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-emoji:emoji": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-emoji:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-emoji:text": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-emoji:unicode": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-ligatures:$ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:[common-ligatures_no-contextual]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:common-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:contextual": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:discretionary-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:historical-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:no-common-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:no-contextual": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:no-discretionary-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:no-historical-ligatures": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-ligatures:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:$numeric": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:[lining-nums_tabular-nums]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:diagonal-fractions": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:lining-nums": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:oldstyle-nums": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:ordinal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:proportional-nums": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:slashed-zero": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:stacked-fractions": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-numeric:tabular-nums": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-variant-position:$position": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-position:[sub]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-position:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-position:sub": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variant-position:super": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variation:$axes": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-variation:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-weight:$weight": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:1x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:4x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-weight:5x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-weight:600": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:6x": {
+      "examples": 3,
+      "storybook": 6,
+      "total": 9
+    },
+    "font-weight:7x": {
+      "examples": 3,
+      "storybook": 64,
+      "total": 67
+    },
+    "font-weight:8x": {
+      "examples": 3,
+      "storybook": 1,
+      "total": 4
+    },
+    "font-weight:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:[350]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:bold": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "font-weight:bolder": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:lighter": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "font-weight:normal": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "forced-color-adjust:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "forced-color-adjust:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "gap-column:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:1x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:2x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "gap-column:3x": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "gap-column:4x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "gap-column:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:7x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-column:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:1x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:7x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap-row:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap:0": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "gap:1x": {
+      "examples": 0,
+      "storybook": 25,
+      "total": 25
+    },
+    "gap:2x": {
+      "examples": 0,
+      "storybook": 248,
+      "total": 248
+    },
+    "gap:3x": {
+      "examples": 0,
+      "storybook": 33,
+      "total": 33
+    },
+    "gap:4x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "gap:5x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "gap:6x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "gap:7x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "gap:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-area:[1/1/2/3]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-area:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-areas:$layout": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "grid-areas:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-columns:$track": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-columns:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-columns:fr": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-columns:max": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-columns:min": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-flow:column": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "grid-auto-flow:column-dense": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-flow:dense": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-flow:row": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-flow:row-dense": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-rows:$track": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-rows:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-rows:fr": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-rows:max": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-auto-rows:min": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-column-end:-1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-column-span:2": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "grid-column-span:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-column-span:full": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-column-start:1": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "grid-column-start:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-column:[1/3]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "grid-column:[span_2/auto]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-columns:$tracks": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-columns:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-columns:2": {
+      "examples": 0,
+      "storybook": 19,
+      "total": 19
+    },
+    "grid-columns:3": {
+      "examples": 0,
+      "storybook": 60,
+      "total": 60
+    },
+    "grid-columns:4": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "grid-columns:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-columns:6": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-columns:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-columns:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-columns:9": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-columns:[1fr_2fr]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-row-end:-1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-row-span:2": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "grid-row-span:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-row-span:full": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-row-start:1": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "grid-row-start:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-row:[1/3]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-row:[span_2/auto]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-rows:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "grid-rows:2": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "grid-rows:3": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "grid-rows:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-rows:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-rows:6": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-rows:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-rows:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "grid-rows:9": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "h:$size": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:1/2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "h:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:dvh": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "h:full": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "h:screen": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "hyphenate-character:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-chars:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-chars:6": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-chars:[auto_3_4]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-chars:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-last:always": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-last:column": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-last:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-lines:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-lines:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-lines:no-limit": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-zone:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-zone:25%": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphenate-limit-zone:[4em]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphens:auto": {
+      "examples": 0,
+      "storybook": 16,
+      "total": 16
+    },
+    "hyphens:manual": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "hyphens:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-a:4x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-b:2x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "i-c:4x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-e:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-l:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-l:2x": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "i-l:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "i-n:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-r:2x": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "i-s:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-t:-2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-t:0": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "i-t:1x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-t:2x": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "i-t:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "i-t:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i-u:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "i:0": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "i:4x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "image-rendering:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-rendering:crisp-edges": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-rendering:high-quality": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-rendering:pixelated": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-rendering:smooth": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-resolution:1dppx": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-resolution:2dppx": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-resolution:300dpi": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "image-resolution:96dpi": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "image-resolution:from-image": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "initial-letter-align:alphabetic": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter-align:border-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter-align:ideographic": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter-wrap:-40%": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter-wrap:all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter-wrap:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter:2": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "initial-letter:3": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "initial-letter:[2_1]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "initial-letter:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "inline-size:$size": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:1/2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:2c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:fit": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "inline-size:full": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "inline-sizing:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "inline-sizing:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interactivity:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interactivity:inert": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interest-delay-end:100": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interest-delay-end:[0.4s]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interest-delay-start:100": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interest-delay-start:200": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interpolate-size:allow-keywords": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "interpolate-size:numeric-only": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "isolation:auto": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "isolation:isolate": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "justify-content:center": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "justify-content:end": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "justify-content:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-content:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-content:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-content:space-around": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-content:space-between": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "justify-content:space-evenly": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-content:start": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "justify-content:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-items:center": {
+      "examples": 0,
+      "storybook": 19,
+      "total": 19
+    },
+    "justify-items:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-items:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-items:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-items:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-items:start": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "justify-items:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-self:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-self:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-self:end": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "justify-self:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-self:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "justify-self:start": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "justify-self:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "letter-spacing:2x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "letter-spacing:5x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "letter-spacing:9x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "letter-spacing:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "lighting-color:amber-300": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "lighting-color:sky-300": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "lighting-color:white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "line-break:anywhere": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-break:loose": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-break:strict": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-fit-edge:[cap_alphabetic]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-fit-edge:leading": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-fit-edge:text": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height-step:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height-step:24px": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height-step:6": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height:1": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "line-height:3x": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "line-height:4x": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "line-height:6x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height:9x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-height:[1.4]": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "line-padding:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-padding:0.5em": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "line-padding:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "list-style-image:$markerImage": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "list-style-image:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-position:[inside]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-position:inside": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "list-style-position:outside": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "list-style-type:[katakana]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:armenian": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:circle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:decimal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:decimal-leading-zero": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "list-style-type:disc": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "list-style-type:georgian": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:lower-alpha": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:lower-greek": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:lower-latin": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:lower-roman": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "list-style-type:square": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:upper-alpha": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:upper-greek": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:upper-latin": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "list-style-type:upper-roman": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-a:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-b:1x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "m-b:2x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "m-b:3x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "m-b:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-c:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-e:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-e:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-e:6x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "m-l:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-n:6x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "m-r:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-s:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-s:6x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "m-t:1x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "m-t:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-t:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-t:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m-u:6x": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "m:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "m:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "marker-end:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "marker-mid:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "marker-side:[match-parent]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "marker-side:match-parent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "marker-side:match-self": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "marker-start:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "mask-clip:border-box": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "mask-clip:content-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-composite:add": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-composite:exclude": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "mask-composite:intersect": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "mask-composite:subtract": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-image:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "mask-mode:alpha": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-mode:luminance": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-mode:match-source": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "mask-origin:border-box": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "mask-origin:content-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-position:center": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "mask-position:top-left": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "mask-repeat:[repeat_space]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-repeat:no-repeat": {
+      "examples": 0,
+      "storybook": 21,
+      "total": 21
+    },
+    "mask-repeat:space": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-size:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-size:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-size:cover": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mask-size:full": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "mask-type:alpha": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mask-type:luminance": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-block-size:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-block-size:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-h:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-h:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-inline-size:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-inline-size:2c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-w:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "max-w:2c": {
+      "examples": 3,
+      "storybook": 1,
+      "total": 4
+    },
+    "max-w:full": {
+      "examples": 0,
+      "storybook": 160,
+      "total": 160
+    },
+    "min-block-size:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-block-size:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-h:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-h:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-h:screen": {
+      "examples": 4,
+      "storybook": 0,
+      "total": 4
+    },
+    "min-inline-size:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-inline-size:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-inline-size:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-intrinsic-sizing:legacy": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-intrinsic-sizing:zero-if-extrinsic": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-intrinsic-sizing:zero-if-scroll": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-w:0": {
+      "examples": 0,
+      "storybook": 188,
+      "total": 188
+    },
+    "min-w:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "min-w:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:color": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:color-burn": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:color-dodge": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:darken": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:difference": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:exclusion": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:hard-light": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:hue": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:lighten": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:luminosity": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:multiply": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "mix-blend-mode:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:overlay": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:plus-lighter": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:saturation": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:screen": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "mix-blend-mode:soft-light": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "object-fit:[cover_scale-down]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-fit:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-fit:cover": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "object-fit:fill": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-fit:none": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "object-fit:scale-down": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:[25%_75%]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:bottom-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:bottom-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:top": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:top-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "object-position:top-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-anchor:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-anchor:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-anchor:top-left": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "offset-distance:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-distance:100%": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-distance:50%": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "offset-path:[circle(32px_at_center)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "offset-path:[ray(90deg_farthest-side)]": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "offset-path:border-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "offset-path:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-position:[16px_16px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "offset-position:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-position:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-rotate:[auto_90deg]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "offset-rotate:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "offset-rotate:reverse": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "opacity:0": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "opacity:10": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:100": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "opacity:20": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:25": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "opacity:30": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:40": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:50": {
+      "examples": 0,
+      "storybook": 16,
+      "total": 16
+    },
+    "opacity:60": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:70": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "opacity:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:80": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:90": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "opacity:95": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "order:-2": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "order:0": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "order:1": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "order:[3]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "order:first": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "order:last": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "orphans:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "orphans:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-color:[#abc]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-color:current": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "outline-color:pink-500": {
+      "examples": 0,
+      "storybook": 14,
+      "total": 14
+    },
+    "outline-color:red-600": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-color:teal-500": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "outline-color:teal-700": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-offset:0": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-offset:2": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "outline-offset:3": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "outline-offset:4": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "outline-style:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:dashed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-style:dotted": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:double": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:groove": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:inset": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:outset": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:ridge": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-style:solid": {
+      "examples": 0,
+      "storybook": 34,
+      "total": 34
+    },
+    "outline-width:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "outline-width:1": {
+      "examples": 0,
+      "storybook": 28,
+      "total": 28
+    },
+    "outline-width:2": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "outline-width:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "outline-width:4": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "outline:[2px_solid_red]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-anchor:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "overflow-anchor:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "overflow-m-a:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-b:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-c:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-e:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-l:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-n:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-r:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-s:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-t:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m-u:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m:[1rem]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m:[content-box_2px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-m:content-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-wrap:anywhere": {
+      "examples": 0,
+      "storybook": 37,
+      "total": 37
+    },
+    "overflow-wrap:break-word": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "overflow-wrap:normal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "overflow-x:auto": {
+      "examples": 0,
+      "storybook": 30,
+      "total": 30
+    },
+    "overflow-x:hidden": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "overflow-x:scroll": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow-y:auto": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "overflow-y:hidden": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "overflow-y:scroll": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overflow:auto": {
+      "examples": 0,
+      "storybook": 24,
+      "total": 24
+    },
+    "overflow:clip": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "overflow:hidden": {
+      "examples": 0,
+      "storybook": 40,
+      "total": 40
+    },
+    "overflow:visible": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "overlay:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "overlay:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "overscroll-a:contain": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overscroll-c:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overscroll-x:contain": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "overscroll-y:contain": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "overscroll-y:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "overscroll:contain": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "p-a:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-b:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-b:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-b:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-b:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-c:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-e:8x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "p-l:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-l:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-l:6x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "p-n:8x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "p-r:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-r:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-s:8x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "p-t:0": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "p-t:2x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "p-t:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-t:6x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p-t:[2px]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "p-u:8x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "p:$padding|2px": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p:0": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "p:2x": {
+      "examples": 0,
+      "storybook": 38,
+      "total": 38
+    },
+    "p:3x": {
+      "examples": 0,
+      "storybook": 35,
+      "total": 35
+    },
+    "p:4x": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "p:5x": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "p:6x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "p:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "p:[2px_4px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "paint-order:fill": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "paint-order:markers": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "paint-order:normal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "paint-order:stroke": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "pause-after:strong": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "pause-before:strong": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "perspective-origin:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:bottom-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:bottom-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:top": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective-origin:top-left": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "perspective-origin:top-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "perspective:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "place-content:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:space-around": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:space-between": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:space-evenly": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-content:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-items:baseline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-items:center": {
+      "examples": 3,
+      "storybook": 75,
+      "total": 78
+    },
+    "place-items:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-items:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-items:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-items:start": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "place-items:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:safe-center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:safe-end": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "place-self:stretch": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "pointer-events:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "pointer-events:none": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "pointer-events:stroke": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "position-anchor:$anchor": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-anchor:--anchor": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "position-anchor:--tooltip": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "position-anchor:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-anchor:match-parent": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-anchor:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-anchor:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-area:$area": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-area:[bottom_right]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:[top_left]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-area:block-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:block-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-area:center": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:inline-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:inline-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-area:right": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "position-area:self-block-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-block-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-inline-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-inline-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-x-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-x-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-y-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:self-y-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-block-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-block-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-bottom": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-inline-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-inline-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-block-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-block-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-inline-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-inline-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-x-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-x-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-y-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-self-y-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-top": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-x-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-x-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-y-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:span-y-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:top": {
+      "examples": 0,
+      "storybook": 11,
+      "total": 11
+    },
+    "position-area:x-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:x-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:y-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-area:y-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:$try": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:--fallback": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-try:[most-height_flip-block]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:[most-width_flip-inline,_--fallback]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:flip-block": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-try:top": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-vis:$visibility": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-vis:[anchor-valid_no-overflow]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-vis:always": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position-vis:anchor-valid": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-vis:anchor-visible": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position-vis:no-overflow": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "position:absolute": {
+      "examples": 0,
+      "storybook": 38,
+      "total": 38
+    },
+    "position:fixed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position:relative": {
+      "examples": 0,
+      "storybook": 34,
+      "total": 34
+    },
+    "position:static": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "position:sticky": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "print-color-adjust:economy": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "print-color-adjust:exact": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "quotes:$q": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "quotes:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "quotes:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-bl:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-br:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-ee:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-es:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-se:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-ss:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-tl:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius-tr:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius:$edgeRadius": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "radius:1x": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "radius:2x": {
+      "examples": 2,
+      "storybook": 15,
+      "total": 17
+    },
+    "radius:3x": {
+      "examples": 3,
+      "storybook": 1,
+      "total": 4
+    },
+    "radius:4x": {
+      "examples": 3,
+      "storybook": 1,
+      "total": 4
+    },
+    "radius:full": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "radius:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-flow:flex-visual": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-flow:grid-columns": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-flow:grid-rows": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-flow:source-order": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "reading-order:$order": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-order:-1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "reading-order:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "resize:block": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "resize:both": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "resize:horizontal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "resize:inline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "resize:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "resize:vertical": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "rotate:-45": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "rotate:180": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "rotate:45": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "rotate:90": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "rotate:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "ruby-align:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-align:space-between": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-align:start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-merge:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-merge:merge": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-merge:separate": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-overhang:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-overhang:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-overhang:spaces": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-position:[alternate_under]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-position:over": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "ruby-position:under": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scale:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-m-a:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-c:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-l:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-s:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-t:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-t:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m-u:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-m:[24px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:[before_tabs]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:after": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:before": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:links": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-marker-group:tabs": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-a:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-c:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-l:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-s:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-t:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p-u:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p:4x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-p:8x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-snap-align:center": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-snap-align:start": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "scroll-snap-stop:always": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-snap-stop:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-snap-type:x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-snap-type:x-mandatory": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "scroll-snap-type:y": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-snap-type:y-mandatory": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-snap-type:y-proximity": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-target-group:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-target-group:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scroll-timeline-axis:block": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-timeline-axis:inline": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "scroll-timeline-name:--reveal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "scroll:smooth": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-gutter:[stable_both-edges]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-gutter:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-gutter:stable": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-width:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-width:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "scrollbar-width:thin": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "shape-image-threshold:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-image-threshold:0.5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-image-threshold:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-image-threshold:50%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-inside:[circle(50%)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-inside:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-inside:display": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-margin:10%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-margin:1rem": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-margin:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-margin:[2px]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-outside:[circle(50%)]": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "shape-outside:border-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "shape-outside:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "speak:always": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "speak:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "speak:never": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "string-set:$strings": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "string-set:[chapter_'_'counter(chapter)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "string-set:[heading_content(text)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "string-set:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:6": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "stroke-dasharray:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dasharray:9": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:6": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-dashoffset:9": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-linecap:butt": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linecap:round": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "stroke-linecap:square": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linejoin:[miter_round]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "stroke-linejoin:arcs": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linejoin:bevel": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linejoin:crop": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linejoin:fallback": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-linejoin:miter": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "stroke-linejoin:round": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "stroke-miterlimit:1": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-miterlimit:10": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-miterlimit:2": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-miterlimit:4": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "stroke-opacity:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:10": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:100": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:20": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:25": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:30": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:40": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:50": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:60": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:70": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:80": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:90": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-opacity:95": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:1": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:2": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:4": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:5": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "stroke-width:6": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "stroke-width:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:8": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "stroke-width:9": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:medium": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:thick": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "stroke-width:thin": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "tab-size:1": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "tab-size:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "tab-size:4": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "tab-size:8": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "table-layout:auto": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "table-layout:fixed": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "text-align:center": {
+      "examples": 0,
+      "storybook": 41,
+      "total": 41
+    },
+    "text-align:end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-align:justify": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "text-align:justify-all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-align:left": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "text-align:match-parent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-align:right": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-align:start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-autospace:[ideograph-alpha_ideograph-numeric_replace]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-autospace:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-autospace:no-autospace": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-box-edge:[cap_alphabetic]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-box-edge:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-box-edge:text": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-box-trim:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-box-trim:trim-both": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "text-box-trim:trim-start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-color:blue-600": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-color:current": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-color:gray-900": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-color:green-700": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "text-color:green-900": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-color:pink-500": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "text-color:pink-900": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-color:red-500": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "text-color:red-900": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-color:slate-850": {
+      "examples": 5,
+      "storybook": 0,
+      "total": 5
+    },
+    "text-color:slate-950": {
+      "examples": 3,
+      "storybook": 0,
+      "total": 3
+    },
+    "text-color:teal-700": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "text-color:teal-900": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-color:transparent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-color:white": {
+      "examples": 7,
+      "storybook": 85,
+      "total": 92
+    },
+    "text-combine-upright:all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-combine-upright:digits": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-combine-upright:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-emphasis-color:black": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-color:blue-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-emphasis-color:current": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-color:red-500": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "text-emphasis-color:transparent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-color:white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-position:[over_right]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-emphasis-position:over": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis-position:under": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis-style:circle": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis-style:dot": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "text-emphasis-style:double-circle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-style:filled": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "text-emphasis-style:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis-style:open": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis-style:sesame": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis-style:triangle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:$value": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-emphasis:[filled_red]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-emphasis:circle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:dot": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:double-circle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:filled": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-emphasis:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:open": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:sesame": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-emphasis:triangle": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-indent:16": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-indent:8": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-justify:inter-word": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-justify:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-orientation:mixed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-orientation:sideways-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-orientation:upright": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-overflow:clip": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-overflow:ellipsis": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-rendering:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-rendering:geometricPrecision": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-rendering:optimizeLegibility": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-rendering:optimizeSpeed": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-shadow:1x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-shadow:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-shadow:3x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-shadow:4x": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-shadow:5x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-shadow:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-spacing-trim:space-all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-spacing-trim:trim-both": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-spacing-trim:trim-start": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-spacing:[trim-both_ideograph-alpha]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-spacing:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-spacing:trim-both": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-stroke-color:black": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-color:current": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-color:red-500": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "text-stroke-color:teal-500": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "text-stroke-color:transparent": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-color:white": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:1": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-stroke-width:2": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "text-stroke-width:3": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:4": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "text-stroke-width:5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:6": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:7": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:8": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-stroke-width:9": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:capitalize": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:full-size-kana": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:full-width": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:lowercase": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-transform:uppercase": {
+      "examples": 0,
+      "storybook": 10,
+      "total": 10
+    },
+    "text-wrap:balance": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-wrap:nowrap": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "text-wrap:pretty": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-wrap:stable": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "text-wrap:wrap": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "timeline-scope:--reveal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "touch-action:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "touch-action:manipulation": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "touch-action:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "touch-action:pan-x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "touch-action:pan-y": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-box:border-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-box:content-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transform-box:fill-box": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-box:stroke-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transform-box:view-box": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transform-origin:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-origin:bottom-left": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-origin:bottom-right": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "transform-origin:center": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-origin:left": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "transform-origin:right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-origin:top": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-origin:top-left": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "transform-origin:top-right": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-style:flat": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "transform-style:preserve-3d": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "transform:[translateX(6px)_rotate(12deg)_scale(1.1)]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transform:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "transition-behavior:allow-discrete": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-behavior:normal": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:1000": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:150": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:300": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:700": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-delay:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-duration:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-duration:1000": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-duration:150": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-duration:300": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "transition-duration:500": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-duration:700": {
+      "examples": 0,
+      "storybook": 12,
+      "total": 12
+    },
+    "transition-duration:75": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-property:all": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-property:colors": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "transition-property:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-property:opacity": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-property:shadow": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-property:transform": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:accelerate": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:decelerate": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:ease": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:ease-in": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:ease-in-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:ease-out": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:linear": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:smooth": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:step-end": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:step-start": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition-timing:tooltip": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "transition:[opacity_200ms_ease]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "underline-offset:2": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "underline-offset:4": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "underline-offset:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "underline-position:[under_left]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "underline-position:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "underline-position:left": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "underline-position:right": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "underline-position:under": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "unicode-bidi:isolate": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "unicode-bidi:normal": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "unicode-bidi:plaintext": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "user-select:all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "user-select:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "user-select:text": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:baseline": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "vertical-align:bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:middle": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:sub": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:super": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:text-bottom": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:text-top": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vertical-align:top": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "view-timeline-axis:block": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-timeline-inset:[10%]": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "view-timeline-name:--reveal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-class:[card_featured]": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-class:card": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-class:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-group:contain": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-group:gallery": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "view-transition-group:normal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-name:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-name:header": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-name:match-element": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-name:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-scope:all": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "view-transition-scope:none": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "vis:collapse": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "vis:hidden": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "vis:visible": {
+      "examples": 0,
+      "storybook": 4,
+      "total": 4
+    },
+    "w:$size": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:0": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:1/2": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "w:1c": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:2x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:9x": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:fit": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "w:full": {
+      "examples": 0,
+      "storybook": 33,
+      "total": 33
+    },
+    "w:max": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "w:min": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "white-space:break-spaces": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "white-space:normal": {
+      "examples": 0,
+      "storybook": 9,
+      "total": 9
+    },
+    "white-space:nowrap": {
+      "examples": 0,
+      "storybook": 15,
+      "total": 15
+    },
+    "white-space:pre": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "white-space:pre-wrap": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "widows:2": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "widows:3": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "will-change:[transform,opacity]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "will-change:auto": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "will-change:contents": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "will-change:scroll-position": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "will-change:transform": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "word-break:auto-phrase": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-break:break-all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-break:break-word": {
+      "examples": 0,
+      "storybook": 23,
+      "total": 23
+    },
+    "word-break:keep-all": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-break:normal": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "word-space-transform:[ideographic-space_auto-phrase]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-space-transform:ideographic-space": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-space-transform:none": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-spacing:1x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-spacing:5x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "word-spacing:9x": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-after:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-after:avoid": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-after:line": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-before:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-before:avoid": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-before:line": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-flow:auto": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "wrap-flow:both": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "wrap-flow:clear": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "wrap-inside:auto": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-inside:avoid": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "wrap-through:none": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "wrap-through:wrap": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "writing-mode:horizontal-tb": {
+      "examples": 0,
+      "storybook": 8,
+      "total": 8
+    },
+    "writing-mode:sideways-rl": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "writing-mode:vertical-lr": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "writing-mode:vertical-rl": {
+      "examples": 0,
+      "storybook": 19,
+      "total": 19
+    },
+    "z-index:$layer": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "z-index:-1": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "z-index:1": {
+      "examples": 0,
+      "storybook": 6,
+      "total": 6
+    },
+    "z-index:10": {
+      "examples": 0,
+      "storybook": 7,
+      "total": 7
+    },
+    "z-index:100": {
+      "examples": 0,
+      "storybook": 3,
+      "total": 3
+    },
+    "z-index:5": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "z-index:[5]": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "z-index:auto": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
+    "zoom:1.5": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "zoom:100%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "zoom:150%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    },
+    "zoom:50%": {
+      "examples": 0,
+      "storybook": 1,
+      "total": 1
+    }
+  },
+  "calibrationSha256": "dc127582d5363ff93670c822f2699800ad716a01bb5e2c36d2872d3a6fc4faeb"
+}

@@ -31,6 +31,7 @@ bun run bench:vite     # fresh production Vite builds, both pipeline modes
 bun run bench:hmr      # Vite development updates in Chrome
 bun run bench:browser  # production-page and isolated class-application metrics
 bun run bench:preset-cache # local-preset transform cache states; no Tailwind ratio
+bun run bench:representative # observed authored-source frequency Vite workload
 ```
 
 Run the complete validation and measurement sequence:
@@ -102,6 +103,66 @@ paths without requiring either framework's theme. It remains a controlled
 synthetic workload: its frequency is deterministic and it is not a trace of a
 production application.
 
+### `representative-app`
+
+This supplemental production-build workload keeps the same 100 modules,
+50,000 class occurrences, and 1,000 unique single-declaration utilities, but
+replaces the uniform repetition with a frozen authored-source frequency prior.
+It scans 125 non-test, non-generated Storybook source files and 16 source files
+from the three TeaCSS examples (`astro-basic`, `react-rsbuild`, and
+`react-vite`). Tests, generated vocabulary files, built output, fixtures,
+dependency directories, and the Tailwind mirror examples are excluded.
+
+The calibration uses TeaCSS's real source splitter. Exact catalog tokens count
+directly; conditions and `!important` are parsed structurally and attributed to
+their declaration body. Non-catalog splitter outputs are recorded but are not
+guessed to be valid utilities. The frozen evidence currently contains 9,200
+exact Storybook occurrences plus 165 parsed modifier forms, and 80 exact
+example occurrences. Of those, 7,190 Storybook and 73 example occurrences map
+to the 8,815 stable, single-declaration, non-recipe, non-composer candidates
+used by this workload. There are 1,921 observed candidate tokens.
+
+Candidate selection and frequency allocation contain no hand-authored family
+weights or class hotlist:
+
+- The most-observed eligible token from each of 345 vocabulary pages forms a
+  breadth floor. Equal counts use a versioned SHA-256 rank, not source order.
+- Remaining candidates are ranked globally by observed count and the same
+  stable tie-break until the pair source contains exactly 1,000 unique TeaCSS
+  tokens, Tailwind arbitrary-property tokens, and CSS declarations. Of those,
+  996 were observed in authored source; four are breadth-only fillers.
+- Every selected token receives one occurrence. A capped Hamilton allocation
+  distributes the remaining 49,000 occurrences in proportion to its raw
+  observed count. The per-token cap is 5,000, so a 10-token element never needs
+  a duplicate class.
+- A fixed seed distributes and shuffles the result into 5,000 unique-token
+  bundles across 100 files.
+
+The resulting family shares below are outputs of that process, not inputs:
+
+| Family | Occurrences | Share |
+| --- | ---: | ---: |
+| Typography | 8,721 | 17.44% |
+| Layout | 7,929 | 15.86% |
+| Borders | 4,336 | 8.67% |
+| Sizing | 3,263 | 6.53% |
+| Alignment | 3,092 | 6.18% |
+| Gutters | 2,630 | 5.26% |
+| Flexbox | 2,319 | 4.64% |
+| Backgrounds | 1,886 | 3.77% |
+| Spacing | 1,758 | 3.52% |
+| Grid | 1,598 | 3.20% |
+| Remaining long tail | 12,468 | 24.94% |
+
+This is a transparent, versioned synthetic model informed by this repository;
+it is not production-user telemetry, rendered-DOM telemetry, or a trace of an
+external application. Modifier occurrences influence the direct declaration
+body's frequency, but the generated benchmark classes remain unconditioned, so
+this workload does not measure condition parsing. Tailwind uses equivalent
+arbitrary-property syntax rather than idiomatic aliases. Keep `native-literal`
+for native-literal diagnostics and `semantic-direct` for breadth; do not
+average the three workloads.
+
 ### `semantic-direct`
 
 This breadth workload freezes 1,000 unique stable, direct, single-declaration
@@ -123,6 +184,14 @@ Timing starts only after the applicable correctness checks pass:
 
 - The committed semantic corpus must regenerate byte-for-byte from the current
   Storybook vocabulary sources.
+- The representative calibration and pair-source manifests must regenerate
+  byte-for-byte from their declared authored files, TeaCSS extractor/parser
+  sources, vocabulary, selection seed, and observed token counts.
+- Every application corpus manifest binds the complete pair set and exact
+  occurrence/file topology with separate SHA-256 hashes. Changing only a
+  frequency, order, or file assignment therefore changes workload identity.
+- Generated TSX modules are read back before timing and must retain the exact
+  per-target class sequence, frequency map, file count, and source hash.
 - Direct engine output must contain all 1,000 semantic pairs. Each declaration
   is normalized through the same Lightning CSS version and compared pair by
   pair. Explicit `@property` resources are audited separately.
@@ -323,6 +392,7 @@ Capture full JSON from inside `bench` when reviewing a run:
 
 ```sh
 node vite-bench.mjs --mode both --scenario native-literal --preset-loading bare-package-preset --output /tmp/vite-native.json
+node vite-bench.mjs --mode both --scenario representative-app --preset-loading bare-package-preset --output /tmp/vite-representative.json
 node vite-bench.mjs --mode both --scenario semantic-direct --preset-loading bare-package-preset --output /tmp/vite-semantic.json
 node vite-bench.mjs --mode both --scenario native-literal --preset-loading local-preset --output /tmp/vite-native-local-preset.json
 ```

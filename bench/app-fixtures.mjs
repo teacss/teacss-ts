@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const SIDES = ["tailwind", "teacss"];
@@ -191,6 +191,41 @@ ${articles}
 `;
 }
 
+export async function auditGeneratedFixtureCorpus({ corpus, generatedRoot, side }) {
+  assertSide(side);
+  const expectedNames = corpus.files.map((_, index) => `${moduleName(index)}.tsx`);
+  const actualNames = (await readdir(generatedRoot)).filter((name) => name.endsWith(".tsx")).toSorted();
+  if (actualNames.length !== expectedNames.length || actualNames.some((name, index) => name !== expectedNames[index])) {
+    throw new Error(`${side} generated fixture module set mismatch`);
+  }
+
+  const sourceHash = createHash("sha256");
+  const tokens = [];
+  let classTargetCount = 0;
+  for (const [fileIndex, name] of actualNames.entries()) {
+    const source = await readFile(join(generatedRoot, name), "utf8");
+    const actualClasses = [...source.matchAll(/\bclassName="([^"]*)"/gu)].map((match) => match[1]);
+    const expectedClasses = chunk(corpus.files[fileIndex], TOKENS_PER_ELEMENT).map((pairs) => pairs.map((pair) => tokenFor(side, pair)).join(" "));
+    if (actualClasses.length !== expectedClasses.length || actualClasses.some((className, index) => className !== expectedClasses[index])) {
+      throw new Error(`${side} generated fixture class sequence mismatch in ${name}`);
+    }
+    for (const className of actualClasses) tokens.push(...className.split(" "));
+    classTargetCount += actualClasses.length;
+    sourceHash.update(name).update("\0").update(source).update("\0");
+  }
+
+  if (tokens.length !== corpus.manifest.occurrenceCount || new Set(tokens).size !== corpus.manifest.uniqueCount) {
+    throw new Error(`${side} generated fixture class frequencies do not match the corpus manifest`);
+  }
+  return {
+    classTargetCount,
+    fileCount: actualNames.length,
+    occurrenceCount: tokens.length,
+    sha256: sourceHash.digest("hex"),
+    uniqueCount: new Set(tokens).size,
+  };
+}
+
 function renderApp(corpus) {
   const imports = corpus.files
     .map((_, index) => {
@@ -319,8 +354,9 @@ async function materializeSide({ corpus, fixtureRoot, manifest, mode, presetLoad
     fixtureWrites.push(materializeTeacssPreset({ presetLoading, root, source: presetSource }));
   }
   await Promise.all(fixtureWrites);
+  const sourceAudit = await auditGeneratedFixtureCorpus({ corpus, generatedRoot, side });
 
-  return { manifestPath: join(root, "manifest.json"), root, side };
+  return { manifestPath: join(root, "manifest.json"), root, side, sourceAudit };
 }
 
 export async function prepareAppFixtures({ corpus, fixtureRoot, mode = "defaults", presetLoading = DEFAULT_TEACSS_PRESET_LOADING, teacssPresetSource }) {

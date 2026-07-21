@@ -23,20 +23,49 @@ const MODES = ["defaults", "normalized"];
 const SIDES = ["tailwind", "teacss"];
 const PRIMARY_HMR_SCENARIOS = ["noop", "existing-token", "new-token", "delete-token", "config"];
 const NATIVE_LITERAL_CORPUS = Object.freeze({
+  distribution: { id: "uniform-round-robin", version: 1 },
   fileCount: 100,
+  layoutSha256: "b75efb2321043a2f3a0f89f1ffdd19fbd74606dc71cc0c4779a0647c0b9653c2",
   occurrenceCount: 50_000,
-  sha256: "9671e933d9ed26b6e88c0bbc919874fd02dd11ee2b662de52fd7246767ecfad6",
+  pairsSha256: "75ed636d67c3db56d47a4e2aa93470a825d3905f3107aef88ee201d8a1335d3c",
+  schemaVersion: 2,
+  sha256: "1f387c385dcdf09bcdd86bdb9f312605410b957c71e23c630603d2c48f5ab0ee",
   uniqueCount: 1_000,
 });
 const SEMANTIC_DIRECT_CORPUS = Object.freeze({
+  distribution: { id: "uniform-round-robin", version: 1 },
   fileCount: 100,
+  layoutSha256: "b75efb2321043a2f3a0f89f1ffdd19fbd74606dc71cc0c4779a0647c0b9653c2",
   occurrenceCount: 50_000,
-  sha256: "3818aa78a54e23a6e2ae584ddddda96d358ba543a254bda22bc4aefb27500c6f",
+  pairsSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
+  schemaVersion: 2,
+  sha256: "12c9be2268d78133f5cd40ad3273a41f06434827be0eee3de075d167ad9254c3",
   sourceId: "semantic-direct-v1",
   sourceSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   uniqueCount: 1_000,
 });
 const NATIVE_LITERAL_CLASS_TARGET_COUNT = 5_000;
+
+function createFixtureSourceAudits(corpus, { tailwind, teacss }) {
+  const audit = (sha256) =>
+    Object.freeze({
+      classTargetCount: NATIVE_LITERAL_CLASS_TARGET_COUNT,
+      fileCount: corpus.fileCount,
+      occurrenceCount: corpus.occurrenceCount,
+      sha256,
+      uniqueCount: corpus.uniqueCount,
+    });
+  return Object.freeze({ tailwind: audit(tailwind), teacss: audit(teacss) });
+}
+
+const NATIVE_LITERAL_FIXTURE_SOURCE_AUDITS = createFixtureSourceAudits(NATIVE_LITERAL_CORPUS, {
+  tailwind: "5ecc53621a3becd69233b16073aa757dc12329c8ba156a0959e3d60c8d768844",
+  teacss: "0f6eccbad24959e2c86965c2705dd6ab8a846ace557348901c721ee57650ec06",
+});
+const SEMANTIC_DIRECT_FIXTURE_SOURCE_AUDITS = createFixtureSourceAudits(SEMANTIC_DIRECT_CORPUS, {
+  tailwind: "d6b2cd21468d924f6c945bba4f32cc1cf38a6481172b03eb79681d6f55787f19",
+  teacss: "78dcf83f1c3d3073060632b4b64bac6166c5c6aaf6939eb00999afc3aaa08628",
+});
 
 function reportStep({ args, artifactsDirectory, command, env, filename, id, quick, reportId }) {
   const reportPath = join(artifactsDirectory, filename);
@@ -292,6 +321,13 @@ function assertCitableCorpus(corpus, expected, label) {
   return corpus;
 }
 
+function assertFixtureSourceAudits(actual, expected, label) {
+  const expectedByMode = Object.fromEntries(MODES.map((mode) => [mode, expected]));
+  if (!isDeepStrictEqual(actual, expectedByMode)) {
+    throw new Error(`${label} fixture source audits do not match the frozen generated fixture corpus`);
+  }
+}
+
 function assertRawSampleIdentity(sample, { index, indexKey = "index", label, mode, side, scenario }) {
   const actualIndex = sample?.[indexKey];
   if (actualIndex !== index || sample?.side !== side || sample?.mode !== mode || (scenario !== undefined && sample?.scenario !== scenario)) {
@@ -407,10 +443,11 @@ function assertViteTransformTelemetry(report, mode, loading, counts, label) {
   }
 }
 
-function assertViteChild(report, { corpus, counts, label, loading, scenario }) {
+function assertViteChild(report, { corpus, counts, fixtureSourceAudits, label, loading, scenario }) {
   assertChildProtocol(report, "mirrored-react-vite", counts, label);
   assertScenario(report, scenario, label);
   assertCitableCorpus(report.corpus, corpus, `${scenario} corpus`);
+  assertFixtureSourceAudits(report.fixtureSources, fixtureSourceAudits, label);
   const runtimeName = report.environment?.runtime?.name;
   if ((runtimeName !== "node" && runtimeName !== "bun") || report.protocol.process !== `fresh-${runtimeName}-process-per-sample`) {
     throw new Error(`${label} is missing the runtime-bound fresh process protocol`);
@@ -589,9 +626,9 @@ function assertSuiteMeasurementContract(report) {
     viteNativeLiteral: report.measurements?.vite?.nativeLiteral,
     viteSemanticDirect: report.measurements?.vite?.semanticDirect,
   };
-  assertViteChild(reports.viteNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, label: "Vite native report", loading: "bare-package-preset", scenario: "native-literal" });
-  assertViteChild(reports.viteSemanticDirect, { corpus: SEMANTIC_DIRECT_CORPUS, counts, label: "Vite semantic report", loading: "bare-package-preset", scenario: "semantic-direct" });
-  assertViteChild(reports.viteLocalPresetNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, label: "Vite local report", loading: "local-preset", scenario: "native-literal" });
+  assertViteChild(reports.viteNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, fixtureSourceAudits: NATIVE_LITERAL_FIXTURE_SOURCE_AUDITS, label: "Vite native report", loading: "bare-package-preset", scenario: "native-literal" });
+  assertViteChild(reports.viteSemanticDirect, { corpus: SEMANTIC_DIRECT_CORPUS, counts, fixtureSourceAudits: SEMANTIC_DIRECT_FIXTURE_SOURCE_AUDITS, label: "Vite semantic report", loading: "bare-package-preset", scenario: "semantic-direct" });
+  assertViteChild(reports.viteLocalPresetNativeLiteral, { corpus: NATIVE_LITERAL_CORPUS, counts, fixtureSourceAudits: NATIVE_LITERAL_FIXTURE_SOURCE_AUDITS, label: "Vite local report", loading: "local-preset", scenario: "native-literal" });
   assertHmrChild(reports.hmrDefaults, { counts, label: "HMR/defaults/bare", loading: "bare-package-preset", mode: "defaults", scenarios: PRIMARY_HMR_SCENARIOS });
   assertHmrChild(reports.hmrNormalized, { counts, label: "HMR/normalized/bare", loading: "bare-package-preset", mode: "normalized", scenarios: PRIMARY_HMR_SCENARIOS });
   assertHmrChild(reports.hmrLocalPresetDefaults, { counts, label: "HMR/defaults/local", loading: "local-preset", mode: "defaults", scenarios: ["config"] });
