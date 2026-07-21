@@ -18,6 +18,12 @@ Run the narrowest useful set:
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
 
+The dependency audit temporarily ignores only `GHSA-3jxr-9vmj-r5cp` because Nx
+23.1.0 pins the affected `brace-expansion` 5.0.6 release. Do not replace it
+with a root `brace-expansion` override: the workspace still has legacy
+Minimatch/Glob paths that require the 1.x line. Remove the audit exception as
+soon as Nx no longer resolves the affected release.
+
 If you can't run verification, say so explicitly.
 
 ## TypeScript 7 transition
