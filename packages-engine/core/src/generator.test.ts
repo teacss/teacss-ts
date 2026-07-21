@@ -654,6 +654,16 @@ test("duplicate rendered lines retain their last source position", async () => {
   expect(result.css).toEqual(".middle{color:blue;}.normal{color:red;}");
 });
 
+test("selector merging omits empty selectors", async () => {
+  const generator = await createGenerator();
+  generator.cache.set("empty-selector", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
+  generator.cache.set("valid-selector", [[1, ".valid", "color:red;", undefined, undefined, undefined, undefined]]);
+
+  const result = await generator.generate(["empty-selector", "valid-selector"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".valid{color:red;}");
+});
+
 test("CSS materialization partitions cached utilities by layer once", async () => {
   let layerReads = 0;
   const cached = (selector: string, body: string, layer: string): StringifiedUtil => {
