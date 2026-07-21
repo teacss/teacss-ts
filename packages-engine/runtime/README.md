@@ -46,7 +46,25 @@ own shorter-lived contexts should call it when that context is released.
 
 It is used by the CLI, Vite, PostCSS, language-service, and related tooling.
 
+## Source generation
+
+Node-based integrations can use the public source-generation subpath to share
+TeaCSS's file reading, extraction, and token aggregation behavior:
+
+```ts
+import {
+  DEFAULT_SOURCE_IGNORE,
+  generateSources,
+  readSourceFile,
+} from "@teacss/runtime/source-generation";
+```
+
+`readSourceFile` treats a missing file as empty content, while other file-system
+errors are preserved. `generateSources` applies configured extractors when file
+paths are present and otherwise generates directly from the provided source
+content.
+
 ## Status
 
-Internal pre-1.0 package. Prefer public integrations unless you are extending the
-TeaCSS pipeline.
+Pre-1.0 public API for build integration authors. Prefer a TeaCSS integration
+unless you are extending the pipeline.

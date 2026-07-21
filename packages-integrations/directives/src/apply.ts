@@ -1,7 +1,7 @@
 import { expandVariantGroup } from "@teacss/core";
 import type { CssNode, Rule, SelectorList } from "css-tree";
 import { generate } from "css-tree";
-import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
+import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesContext } from "./types";
 

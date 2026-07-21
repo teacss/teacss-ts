@@ -139,6 +139,10 @@ parse -> condition resolution -> normalization -> rule matching -> generation ->
 
 Standard vocabulary is not hard-coded into Core parsing. Package-local behavior
 stays local unless a public cross-package contract requires composition.
+Integration authors can reuse adapter-neutral directive semantics from
+`@teacss/directives/core` and Node source aggregation from
+`@teacss/runtime/source-generation`; ordinary applications should use the
+matching integration package.
 
 ## Runtime Class Merging
 

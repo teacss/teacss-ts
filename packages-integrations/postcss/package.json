@@ -28,6 +28,7 @@
   "dependencies": {
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
+    "@teacss/directives": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "css-tree": "catalog:",
@@ -35,7 +36,6 @@
     "tinyglobby": "catalog:"
   },
   "devDependencies": {
-    "@teacss/directives": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
     "magic-string": "catalog:"

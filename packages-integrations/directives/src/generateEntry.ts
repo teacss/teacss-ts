@@ -1,6 +1,6 @@
 import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
-import { generateSources } from "../../source-generation";
+import { generateSources } from "@teacss/runtime/source-generation";
 
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */

@@ -1,5 +1,5 @@
 import type { Atrule } from "css-tree";
-import { resolveScreenQuery } from "../../screen-core";
+import { resolveScreenQuery } from "./screen-core";
 import type { TransformerDirectivesContext } from "./types";
 
 const screenRuleRE = /(@screen [^{]+).+/g;

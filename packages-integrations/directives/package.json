@@ -12,6 +12,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./core": "./dist/core.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -28,12 +29,13 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
+    "@teacss/runtime": "workspace:*",
+    "@types/css-tree": "catalog:",
     "css-tree": "catalog:"
   },
   "devDependencies": {
     "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
-    "@types/css-tree": "catalog:",
     "magic-string": "catalog:"
   },
   "engines": {

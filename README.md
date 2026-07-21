@@ -69,6 +69,11 @@ TeaCSS keeps three principles in view:
 └── scripts/
 ```
 
+Advanced integration authors can reuse adapter-neutral directive behavior from
+`@teacss/directives/core` and Node source aggregation from
+`@teacss/runtime/source-generation`. Applications should normally use the
+matching `teacss/*` integration instead.
+
 ## Runtime Class Merging
 
 The all-in-one package exports a merger composed from the standard and icon

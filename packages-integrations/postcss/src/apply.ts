@@ -1,11 +1,11 @@
 import type { TeacssGenerator } from "@teacss/core";
 import { expandVariantGroup } from "@teacss/core";
+import type { ApplyHost } from "@teacss/directives/core";
+import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "@teacss/directives/core";
 import type { Rule, SelectorList } from "css-tree";
 import { generate, parse } from "css-tree";
 import type { AtRule, ChildNode, Root } from "postcss";
 import postcss from "postcss";
-import type { ApplyHost } from "../../apply-core";
-import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "../../apply-core";
 
 export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
   const rules: AtRule[] = [];

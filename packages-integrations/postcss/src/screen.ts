@@ -1,6 +1,6 @@
 import type { TeacssGenerator } from "@teacss/core";
+import { resolveScreenQuery } from "@teacss/directives/core";
 import type { Root } from "postcss";
-import { resolveScreenQuery } from "../../screen-core";
 
 export async function parseScreen(root: Root, generator: TeacssGenerator, directiveName: string) {
   root.walkAtRules(directiveName, (rule) => {

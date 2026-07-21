@@ -2,6 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: {
+    core: "src/core.ts",
     index: "src/index.ts",
   },
   format: ["esm"],

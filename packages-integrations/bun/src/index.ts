@@ -3,9 +3,9 @@ import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
+import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { BunPlugin } from "bun";
 import { glob } from "tinyglobby";
-import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "../../source-generation";
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;

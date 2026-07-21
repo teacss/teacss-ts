@@ -13,8 +13,8 @@ import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
+import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { Targets } from "lightningcss";
-import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "../../source-generation";
 
 // Matches any file the bundler treats as CSS (incl. `.module.css`, `x.css?inline`)
 // — the default scope for the `@apply` pass. Mirrors core's `cssIdRE` (kept local

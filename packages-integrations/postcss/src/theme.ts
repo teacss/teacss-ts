@@ -1,8 +1,8 @@
 import type { TeacssGenerator } from "@teacss/core";
+import { resolveCssFunction } from "@teacss/directives/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { parse, walk } from "css-tree";
 import type { Root } from "postcss";
-import { resolveCssFunction } from "../../function-core";
 
 interface Replacement {
   end: number;

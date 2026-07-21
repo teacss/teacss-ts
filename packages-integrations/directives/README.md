@@ -26,6 +26,25 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
 
+## Integration-author API
+
+CSS adapters can reuse the same directive semantics through the public core
+subpath:
+
+```ts
+import {
+  prepareApplyUtilities,
+  resolveApplyTokens,
+  resolveCssFunction,
+  resolveScreenQuery,
+} from "@teacss/directives/core";
+```
+
+The subpath also exports the apply rendering helpers and their public types.
+It does not parse or mutate an adapter's stylesheet; callers provide the host
+AST and source-range operations needed by their CSS implementation.
+
 ## Status
 
-Pre-1.0. This package is mainly for integration authors.
+Pre-1.0 public API for integration authors. Most applications should use a
+TeaCSS build integration instead.

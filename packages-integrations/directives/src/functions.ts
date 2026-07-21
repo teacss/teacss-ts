@@ -1,5 +1,5 @@
 import type { FunctionNode } from "css-tree";
-import { resolveCssFunction } from "../../function-core";
+import { resolveCssFunction } from "./function-core";
 import type { TransformerDirectivesContext } from "./types";
 
 export async function handleFunction({ code, generator, options }: TransformerDirectivesContext, node: FunctionNode) {

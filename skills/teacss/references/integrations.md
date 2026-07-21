@@ -38,6 +38,32 @@ import { pluginTeacss } from "teacss/postcss";
 Use scoped packages such as `@teacss/core` only for advanced tooling or
 when a guide explicitly requires them.
 
+### Integration-author APIs
+
+Custom CSS adapters can reuse directive semantics without importing package
+source files:
+
+```ts
+import {
+  resolveApplyTokens,
+  resolveCssFunction,
+  resolveScreenQuery,
+} from "@teacss/directives/core";
+```
+
+Node-based build integrations can reuse source reading and aggregation:
+
+```ts
+import {
+  DEFAULT_SOURCE_IGNORE,
+  generateSources,
+  readSourceFile,
+} from "@teacss/runtime/source-generation";
+```
+
+These subpaths are for integration authors. Applications should continue to
+use the matching `teacss/*` integration entry.
+
 ## Vite
 
 ```ts
