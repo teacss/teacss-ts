@@ -12,10 +12,10 @@ import { ContextManager } from "./core/context";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { setBoundedMapValue } from "./utils/bounded-map";
 import { createSegmentClassifier } from "./utils/classifier";
-import { getColorString, parseColorToRGBA } from "./utils/color";
-import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
+import { getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
 import { isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
 import { getTokenSegments, type SegmentClassifier, type TokenSegmentType, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
+import { getUtilityColor } from "./utils/utility-color";
 
 /**
  * Marker modifier carried by *every* TeaCSS token. It lets editors color TeaCSS
@@ -396,14 +396,8 @@ export class TeacssLanguageService {
       let hadFailure = false;
       for (const [start, end, className] of positions) {
         try {
-          const css = await getCSS(ctx.generator, className);
-          const colorString = getColorString(css);
-          if (!colorString) continue;
-
-          const rgba = parseColorToRGBA(colorString);
-          if (!rgba) continue;
-
-          colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color: rgba });
+          const { color } = await getUtilityColor(ctx.generator, className);
+          if (color) colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color });
         } catch (error) {
           hadFailure = true;
           this.reportFeatureFailure(feature, doc.uri, error);
@@ -496,7 +490,7 @@ export class TeacssLanguageService {
       }
 
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
-      const colorStrings = await mapLimit(suggestions, 32, async ([value]) => getColorString(await getCSS(ctx.generator, value)));
+      const colorStrings = await mapLimit(suggestions, 32, async ([value]) => (await getUtilityColor(ctx.generator, value)).colorString);
       const items: CompletionItem[] = [];
 
       for (let i = 0; i < suggestions.length; i++) {
