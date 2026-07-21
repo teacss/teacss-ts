@@ -141,31 +141,30 @@ function lastShortcutNoMergeValue(entries: CSSEntries): unknown {
   }
 }
 
-function mergeIdenticalRuleBodies(descendingRules: PreparedRule[]) {
-  const merged = new Set<PreparedRule>();
+function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
   const targetsWithSelectors = new Map<string, PreparedRule>();
   const targetsWithoutSelectors = new Map<string, PreparedRule>();
+  let writeIndex = 0;
 
-  // Start at the earliest rule so every body keeps its source position while
-  // later selectors fold into that target.
-  for (let index = descendingRules.length - 1; index >= 0; index--) {
-    const current = descendingRules[index];
+  for (const current of ascendingRules) {
     const [selectorSortPair, body, noMerge] = current;
-    if (noMerge) continue;
+    if (noMerge) {
+      ascendingRules[writeIndex++] = current;
+      continue;
+    }
 
     const hasSelectors = selectorSortPair.length > 0;
     const targets = hasSelectors ? targetsWithSelectors : targetsWithoutSelectors;
     const target = targets.get(body);
     if (!target) {
       targets.set(body, current);
+      ascendingRules[writeIndex++] = current;
       continue;
     }
 
     if (hasSelectors) target[0].push(...selectorSortPair);
-    merged.add(current);
   }
-
-  return merged;
+  ascendingRules.length = writeIndex;
 }
 
 /**
@@ -201,7 +200,7 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
   const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
   const layers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
-  let sortedSheet: [string, StringifiedUtil<Theme>[]][] | undefined;
+  let sheetByLayer: Map<string, [string, StringifiedUtil<Theme>[]][]> | undefined;
   const outputCssLayers = config.outputToCssLayers;
   const getLayerAlias = (layer: string) => {
     let alias: string | undefined | null = layer;
@@ -209,14 +208,32 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     return alias === null ? null : (alias ?? layer);
   };
 
+  const getSheetByLayer = () => {
+    if (sheetByLayer) return sheetByLayer;
+
+    const indexed = new Map<string, [string, StringifiedUtil<Theme>[]][]>();
+    const sortedSheet = Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
+    for (const [parent, items] of sortedSheet) {
+      for (const item of items) {
+        const layer = item[4]?.layer || LAYER_UTILITIES;
+        const parents = indexed.get(layer);
+        const latest = parents?.[parents.length - 1];
+        if (latest?.[0] === parent) latest[1].push(item);
+        else if (parents) parents.push([parent, [item]]);
+        else indexed.set(layer, [[parent, [item]]]);
+      }
+    }
+    sheet.clear();
+    sheetByLayer = indexed;
+    return indexed;
+  };
+
   const getLayer = (layer: string = LAYER_UTILITIES) => {
     if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
 
-    sortedSheet ??= Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
-    let css = sortedSheet
+    let css = (getSheetByLayer().get(layer) || [])
       .map(([parent, items]) => {
         const sorted: PreparedRule[] = items
-          .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
           .sort((a, b) => {
             return (
               a[0] - b[0] || // rule index
@@ -233,25 +250,21 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
             return [selectorSortPair, body, !!(variantNoMerge ?? meta?.noMerge)];
           });
         if (!sorted.length) return undefined;
-        sorted.reverse();
-        const mergedRules = config.mergeSelectors ? mergeIdenticalRuleBodies(sorted) : undefined;
-        const ruleLines = sorted
-          .map((rule) => {
-            if (mergedRules?.has(rule)) return null;
-            const [selectorSortPair, body] = rule;
-
-            const selectors = selectorSortPair.length
-              ? uniq(
-                  selectorSortPair
-                    .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
-                    .map((pair) => pair[0])
-                    .filter(Boolean),
-                )
-              : [];
-
-            return selectors.length ? `${selectors.join(`,${nl}`)}{${body}}` : body;
-          })
-          .filter(Boolean);
+        if (config.mergeSelectors) mergeIdenticalRuleBodies(sorted);
+        const ruleLines: string[] = [];
+        for (let index = sorted.length - 1; index >= 0; index--) {
+          const [selectorSortPair, body] = sorted[index];
+          const selectors = selectorSortPair.length
+            ? uniq(
+                selectorSortPair
+                  .sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0)
+                  .map((pair) => pair[0])
+                  .filter(Boolean),
+              )
+            : [];
+          const line = selectors.length ? `${selectors.join(`,${nl}`)}{${body}}` : body;
+          if (line) ruleLines.push(line);
+        }
 
         const rules = Array.from(new Set(ruleLines)).reverse().join(nl);
         if (!parent) return rules;

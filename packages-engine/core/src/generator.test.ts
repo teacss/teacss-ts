@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { createGenerator, hasScopePlaceholder, symbols } from "./generator";
-import type { CSSEntries, CSSObjectInput, Rule, VariantMatchedResult } from "./types";
+import type { CSSEntries, CSSObjectInput, Rule, StringifiedUtil, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
 test("does not merge an extractor accumulator into itself", async () => {
@@ -638,6 +638,70 @@ test("selector merging does not consume raw CSS with an identical body", async (
   const result = await generator.generate(["normal", "raw"], { preflights: false, minify: true });
 
   expect(result.css).toEqual(".normal{color:red;}color:red;");
+});
+
+test("duplicate rendered lines retain their last source position", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["normal", { color: "red" }],
+      ["middle", { color: "blue" }],
+      [/^raw-selector$/, () => ".normal{color:red;}"],
+    ],
+  });
+
+  const result = await generator.generate(["normal", "middle", "raw-selector"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".middle{color:blue;}.normal{color:red;}");
+});
+
+test("CSS materialization partitions cached utilities by layer once", async () => {
+  let layerReads = 0;
+  const cached = (selector: string, body: string, layer: string): StringifiedUtil => {
+    const meta = {
+      get layer() {
+        layerReads++;
+        return layer;
+      },
+    };
+    return [0, selector, body, undefined, meta, undefined, undefined];
+  };
+  const generator = await createGenerator({ layers: { a: 1, b: 2, c: 3 } });
+  generator.cache.set("a", [cached(".a", "color:red;", "a")]);
+  generator.cache.set("b", [cached(".b", "color:green;", "b")]);
+  generator.cache.set("c", [cached(".c", "color:blue;", "c")]);
+
+  const result = await generator.generate(["a", "b", "c"], { minify: true, preflights: false });
+
+  expect(layerReads).toEqual(3);
+  expect(result.css).toEqual(".a{color:red;}.b{color:green;}.c{color:blue;}");
+  expect(layerReads).toEqual(6);
+});
+
+test("CSS materialization retries layer partitioning after a getter failure", async () => {
+  let layerReads = 0;
+  const generator = await createGenerator({ layers: { custom: 1 } });
+  generator.cache.set("unstable", [
+    [
+      0,
+      ".unstable",
+      "color:red;",
+      undefined,
+      {
+        get layer() {
+          layerReads++;
+          if (layerReads === 2) throw new Error("layer failed");
+          return "custom";
+        },
+      },
+      undefined,
+      undefined,
+    ],
+  ]);
+  const result = await generator.generate(["unstable"], { minify: true, preflights: false });
+
+  expect(() => result.css).toThrow("layer failed");
+  expect(result.css).toEqual(".unstable{color:red;}");
+  expect(layerReads).toEqual(3);
 });
 
 test("generated results retain their resolved parent ordering", async () => {
