@@ -76,6 +76,15 @@ describe("Storybook preview config", () => {
     expect(buildSource).toContain('["run", "audit:learning"]');
   });
 
+  it("accepts sentinels only after Storybook reports a successful build", () => {
+    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
+
+    expect(buildSource).toContain('child.on("exit", (code) => finish(code === 0 && complete() ? 0 : code || 1))');
+    expect(buildSource).toContain("const fallback = setTimeout(() => finish(1)");
+    expect(buildSource).not.toContain('child.on("exit", (code) => finish(complete() ? 0');
+    expect(buildSource).not.toContain("const fallback = setTimeout(() => finish(complete() ? 0");
+  });
+
   it("places visual surface groups immediately before containments in the standard sidebar", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 

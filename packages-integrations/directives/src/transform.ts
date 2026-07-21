@@ -56,8 +56,10 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 
   walk(ast, function (node) {
     if (hasScreen && node.type === "Atrule" && node.name === "screen") handleScreen(ctx, node);
-    else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) stack.push(handleFunction(ctx, node));
-    else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
+    else if (hasFn && node.type === "Function" && (node.name === "theme" || node.name === "icon")) {
+      stack.push(handleFunction(ctx, node));
+      return this.skip;
+    } else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
       applyRules.add(node);
       stack.push(handleApply(ctx, node));
     } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {

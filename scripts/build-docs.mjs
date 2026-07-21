@@ -78,9 +78,10 @@ function watch(stream, sink) {
 watch(child.stdout, process.stdout);
 watch(child.stderr, process.stderr);
 
-// If the build exits on its own, trust the artifact for the status.
-child.on("exit", (code) => finish(complete() ? 0 : (code ?? 1)));
+// A normal exit must be successful and complete. Existing sentinels must never
+// hide a failed Storybook process.
+child.on("exit", (code) => finish(code === 0 && complete() ? 0 : code || 1));
 child.on("error", () => finish(1));
 
 // Absolute safety net: never hang forever if the success line never appears.
-const fallback = setTimeout(() => finish(complete() ? 0 : 1), 10 * 60 * 1000);
+const fallback = setTimeout(() => finish(1), 10 * 60 * 1000);

@@ -34,11 +34,11 @@ async function transformDeclarationValue(value: string, generator: TeacssGenerat
     positions: true,
   });
 
-  walk(ast, (node) => {
+  walk(ast, function (node) {
     if (node.type !== "Function" || (node.name !== "theme" && node.name !== "icon") || !node.loc) return;
     tasks.push(
       resolveCssFunction(generator, node, (start, end) => value.slice(start, end)).then((replacement) => {
-        if (!replacement) return;
+        if (replacement === undefined) return;
         replacements.push({
           start: node.loc!.start.offset,
           end: node.loc!.end.offset,
@@ -46,6 +46,7 @@ async function transformDeclarationValue(value: string, generator: TeacssGenerat
         });
       }),
     );
+    return this.skip;
   });
 
   await Promise.all(tasks);

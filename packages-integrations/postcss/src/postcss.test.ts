@@ -180,6 +180,34 @@ it("resolves theme() fallback arguments in declaration values", async () => {
   expect(result.css).not.toContain("theme(");
 });
 
+it("does not run whole-project generation for declaration-only directives", async () => {
+  let preflightCalls = 0;
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        presets: [
+          {
+            name: "declaration-only-test",
+            preflights: [
+              {
+                getCSS: () => {
+                  preflightCalls++;
+                  return "";
+                },
+              },
+            ],
+          },
+        ],
+        theme: { colors: { brand: "#abcdef" } },
+        content: { filesystem: [] },
+      } as any,
+    }),
+  ]).process('.x{color:theme("colors.brand")}', { from: "input.css" });
+
+  expect(result.css).toEqual(".x{color:#abcdef}");
+  expect(preflightCalls).toEqual(0);
+});
+
 it("keeps theme() as a function when at-rule directive names are customized", async () => {
   const result = await postcss([
     pluginTeacss({
@@ -766,6 +794,24 @@ describe("CSS function conformance: @teacss/directives vs @teacss/postcss", () =
     const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
 
     expect(directives).toEqual(".x{color:var(--fallback,red);border-color:#abcdef}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("resolves nested theme fallbacks from the inside out", async () => {
+    const input = '.x{color:theme("colors.missing",theme("colors.brand"))}';
+    const config = { theme: { colors: { brand: "#abcdef" } } } satisfies GeneratorConfig;
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+
+    expect(directives).toEqual(".x{color:#abcdef}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("keeps resolved empty theme values instead of using the fallback", async () => {
+    const input = '.x{--value:theme("empty",fallback)}';
+    const config = { theme: { empty: "" } } satisfies GeneratorConfig;
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+
+    expect(directives).toEqual(".x{--value:}");
     expect(postcssResult).toEqual(directives);
   });
 

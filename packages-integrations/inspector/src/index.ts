@@ -128,8 +128,8 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
           if (overviewCache?.version === v) return send(overviewCache.data);
           const moduleTokens = tokenView(modules);
           const tokens = allTokens(moduleTokens);
-          const input = tokens.size ? tokens : ctx.tokens;
-          const dto = await generateDTO(generator, input, { moduleTokens });
+          for (const token of ctx.tokens) tokens.add(token);
+          const dto = await generateDTO(generator, tokens, { moduleTokens });
           const data: OverviewInfo = { ...dto, gzipSize: gzipLen(dto.css) };
           overviewCache = { version: v, data };
           return send(data);

@@ -269,6 +269,17 @@ it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guar
   expect((await call(`/repl?token=${"x".repeat(50_001)}`)).status).toBe(413);
 });
 
+it("/overview retains context tokens without inventing module attribution", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const store = { modules: new Map([["a.tsx", { code: '<div class="d:flex" />', tokens: new Set(["d:flex"]) }]]), version: () => 1 };
+  const call = caller(createInspectorApi(fakeCtx(generator), store));
+
+  const overview = (await call("/overview")).body;
+  expect(overview.matched.map((item: { token: string }) => item.token).sort()).toEqual(["d:flex", "p:4"]);
+  expect(overview.matched.find((item: { token: string }) => item.token === "d:flex").modules).toEqual(["a.tsx"]);
+  expect(overview.matched.find((item: { token: string }) => item.token === "p:4").modules).toEqual([]);
+});
+
 it("/overview is recomputed only when the store version changes (cache)", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   let version = 1;
@@ -284,7 +295,7 @@ it("/overview is recomputed only when the store version changes (cache)", async 
   version = 2;
   const fresh = await call("/overview");
   expect(fresh.body.matched.some((m: { token: string }) => m.token === "d:flex")).toBe(true);
-  expect(fresh.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(false);
+  expect(fresh.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
 });
 
 it("keeps the newest inspector transform when extraction finishes out of order", async () => {
