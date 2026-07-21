@@ -373,15 +373,18 @@ function runFinalizers(occurrences: readonly RankedOccurrence[], hooks: readonly
     const result: unknown = hook(input);
     if (result === null) continue;
     if (!Array.isArray(result)) throw invalidFinalizerId(plugin.name, result);
+    if (result.length === 0) continue;
 
-    const valid = new Set<number>();
-    for (const occurrence of input) valid.add(occurrence.id);
     const returned = new Set<number>();
     for (const value of result) {
-      if (!Number.isInteger(value) || !valid.has(value as number) || returned.has(value as number)) {
+      if (!Number.isInteger(value)) throw invalidFinalizerId(plugin.name, value);
+
+      const id = value as number;
+      const occurrence = occurrences[id];
+      if (occurrence === undefined || occurrence.opaque || dropped[id] !== 0 || returned.has(id)) {
         throw invalidFinalizerId(plugin.name, value);
       }
-      returned.add(value as number);
+      returned.add(id);
     }
     for (const id of returned) dropped[id] = 1;
     if (returned.size !== 0) hasDrops = true;
@@ -583,6 +586,8 @@ function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: Overlap
 
 function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConflicts, overlap: OverlapMode, plugins: CompiledPlugins, viewToken: (raw: string) => MergerTokenView): string {
   const rawTokens = transformTokens(initialTokens, plugins.tokens, viewToken);
+  if (rawTokens.length < 2 && plugins.groups.length === 0 && plugins.finalizers.length === 0) return rawTokens[0] ?? "";
+
   const occurrences: RankedOccurrence[] = [];
   let hasOpaque = false;
   for (let id = 0; id < rawTokens.length; id++) {

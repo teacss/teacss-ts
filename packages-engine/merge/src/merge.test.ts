@@ -568,6 +568,25 @@ describe("cache", () => {
 });
 
 describe("token transform protocol", () => {
+  it("runs a singleton transform before returning its raw token", () => {
+    let calls = 0;
+    const merge = createMerger({
+      cache: false,
+      plugins: [
+        {
+          name: "singleton",
+          tokens() {
+            calls++;
+            return ["p:2@hover"];
+          },
+        },
+      ],
+    });
+
+    expect(merge("source")).toEqual("p:2@hover");
+    expect(calls).toEqual(1);
+  });
+
   it("receives group-expanded input tokens", () => {
     let seen: readonly string[] = [];
     const merge = createMerger({
@@ -806,6 +825,33 @@ describe("classification protocol", () => {
 });
 
 describe("finalizer protocol", () => {
+  it("keeps singleton classification and finalization observable", () => {
+    let grouped: MergerTokenView | undefined;
+    let finalized: readonly MergerTokenOccurrence[] = [];
+    const merge = createMerger({
+      cache: false,
+      plugins: [
+        {
+          name: "singleton",
+          group(token) {
+            grouped = token;
+            return "shared";
+          },
+          finalize(tokens) {
+            finalized = tokens;
+            return [tokens[0].id];
+          },
+        },
+      ],
+    });
+
+    expect(merge("p:1")).toEqual("");
+    expect(grouped?.raw).toEqual("p:1");
+    expect(finalized.length).toEqual(1);
+    expect(finalized[0].id).toEqual(0);
+    expect(finalized[0].atoms).toEqual(["shared"]);
+  });
+
   it("runs finalizers in order over current non-opaque survivors", () => {
     let firstInput: readonly number[] = [];
     let secondInput: readonly number[] = [];
