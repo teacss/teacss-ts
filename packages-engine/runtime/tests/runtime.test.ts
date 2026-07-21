@@ -2,10 +2,11 @@ import { describe, expect, it, spyOn } from "bun:test";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { SourceCodeTransformer, UserConfig } from "@teacss/core";
+import { IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
 import { acquireModuleLifecycle, getModuleContent, getModulePhaseVersion, getModulePipelineVersion, getModuleRemovalVersion, getModuleSource } from "../src/module-state";
 import { getTransformerContext } from "../src/transformer-context";
+import { replayTransformerPipeline } from "../src/transformers";
 
 describe("defaults", () => {
   it("pipeline include matches common source files", () => {
@@ -41,6 +42,28 @@ describe("defaults", () => {
 
     expect(ctx.filter("token", "app.tsx")).toEqual(false);
     expect(ctx.filter("token", "only.tea")).toEqual(true);
+  });
+
+  it("evaluates each tracked module filter once while staging a reload", async () => {
+    const include = /[.]tsx$/;
+    const test = include.test.bind(include);
+    let filterChecks = 0;
+    include.test = (id) => {
+      filterChecks++;
+      return test(id);
+    };
+    const ctx = createContext({ content: { pipeline: { include: [include] } } });
+    await ctx.ready;
+    await ctx.extract("first-token", "first.tsx");
+    await ctx.extract("second-token", "second.tsx");
+    await ctx.extract("third-token", "third.tsx");
+    filterChecks = 0;
+
+    await ctx.reloadConfig();
+
+    expect(filterChecks).toEqual(3);
+    expect(Array.from(ctx.modules.keys())).toEqual(["first.tsx", "second.tsx", "third.tsx"]);
+    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token", "third-token"]);
   });
 
   it("tracks an explicit reload through the ready promise", async () => {
@@ -2711,8 +2734,38 @@ describe("applyTransformers", () => {
   // Minimal stand-in for TeacssPluginContext — only the fields applyTransformers reads.
   const ctxWith = (transformers: any[]): any => ({ generator: { config: { transformers } }, filter: () => true });
 
+  it("returns before selecting phases when no transformers are configured", async () => {
+    let lengthReads = 0;
+    const transformers = new Proxy([], {
+      get(target, property, receiver) {
+        if (property === "length") lengthReads++;
+        return Reflect.get(target, property, receiver);
+      },
+    });
+
+    expect(await replayTransformerPipeline(ctxWith(transformers), "a{}", "a.ts")).toEqual(undefined);
+    expect(lengthReads).toEqual(1);
+  });
+
   it("returns undefined when there are no transformers", async () => {
     expect(await applyTransformers(ctxWith([]), "a{}", "a.ts")).toBeUndefined();
+  });
+
+  it("selects a transformer phase with one list pass", async () => {
+    const transformerCount = 1_024;
+    let indexedReads = 0;
+    const transformers = new Proxy(
+      Array.from({ length: transformerCount }, () => ({ idFilter: () => false, transform() {} })),
+      {
+        get(target, property, receiver) {
+          if (typeof property === "string" && /^\d+$/.test(property)) indexedReads++;
+          return Reflect.get(target, property, receiver);
+        },
+      },
+    );
+
+    expect(await applyTransformers(ctxWith(transformers), "a{}", "a.ts")).toEqual(undefined);
+    expect(indexedReads <= transformerCount + 1).toEqual(true);
   });
 
   it("applies a matching default-enforce transformer", async () => {
@@ -2869,6 +2922,32 @@ describe("applyTransformers", () => {
     ]);
     const res = await applyTransformerPipeline(ctx, "a", "a.ts");
     expect(res?.code).toBe("aPDS");
+  });
+
+  it("stops after a transformer introduces the ignore marker", async () => {
+    const calls: string[] = [];
+    const result = await replayTransformerPipeline(
+      ctxWith([
+        {
+          enforce: "pre",
+          transform(code: any) {
+            calls.push("pre");
+            code.append(`/* ${IGNORE_COMMENT} */`);
+          },
+        },
+        {
+          enforce: "post",
+          transform() {
+            calls.push("post");
+          },
+        },
+      ]),
+      "a{}",
+      "a.ts",
+    );
+
+    expect(calls).toEqual(["pre"]);
+    expect(result?.code).toEqual(`a{}/* ${IGNORE_COMMENT} */`);
   });
 
   it("composes pre, default, and post maps back to the pipeline input", async () => {

@@ -59,10 +59,11 @@ function throwTransformFailure(error: unknown, secondaryErrors: readonly unknown
   throw error;
 }
 
-async function runTransformers(transformerContext: TeacssPluginContext, original: string, id: string, enforce: SourceCodeTransformerEnforce = "default") {
-  if (original.includes(IGNORE_COMMENT)) return;
+function selectTransformers(transformerContext: TeacssPluginContext, enforce: SourceCodeTransformerEnforce): SourceCodeTransformer[] {
+  return (transformerContext.generator.config.transformers ?? []).filter((transformer) => (transformer.enforce || "default") === enforce);
+}
 
-  const transformers = (transformerContext.generator.config.transformers || []).filter((i) => (i.enforce || "default") === enforce);
+async function runSelectedTransformers(transformerContext: TeacssPluginContext, transformers: readonly SourceCodeTransformer[], original: string, id: string) {
   if (!transformers.length) return;
 
   let code = original;
@@ -98,6 +99,11 @@ async function runTransformers(transformerContext: TeacssPluginContext, original
   }
 }
 
+function runTransformers(transformerContext: TeacssPluginContext, transformers: readonly SourceCodeTransformer[], original: string, id: string) {
+  if (original.includes(IGNORE_COMMENT)) return;
+  return runSelectedTransformers(transformerContext, transformers, original, id);
+}
+
 export async function applyTransformers(ctx: TeacssPluginContext, original: string, id: string, enforce: SourceCodeTransformerEnforce = "default") {
   const request = beginModulePhaseRequest(ctx, id, enforce, original);
   const operation = await beginModuleTransform(ctx, id);
@@ -105,10 +111,10 @@ export async function applyTransformers(ctx: TeacssPluginContext, original: stri
   try {
     if (wasModuleRemoved(ctx, id, request.removalVersion)) return;
     while (true) {
-      const transformers = [...(transformerContext.generator.config.transformers ?? [])].filter((transformer) => (transformer.enforce ?? "default") === enforce);
+      const transformers = selectTransformers(transformerContext, enforce);
       let result: Awaited<ReturnType<typeof runTransformers>>;
       try {
-        result = await runTransformers(transformerContext, original, id, enforce);
+        result = await runTransformers(transformerContext, transformers, original, id);
       } catch (error) {
         const secondaryErrors = await cleanupTransformFailure(transformers, id, transformerContext, ctx);
         if (getModulePhaseVersion(ctx, id, enforce) !== request.version) {
@@ -160,10 +166,10 @@ async function restoreLatestTransformerPhaseState(ctx: TeacssPluginContext, id: 
     const phaseVersion = getModulePhaseVersion(ctx, id, enforce);
     const removalVersion = getModuleRemovalVersion(ctx, id);
     const transformerContext = getTransformerContext(ctx);
-    const transformers = [...(transformerContext.generator.config.transformers ?? [])].filter((transformer) => (transformer.enforce ?? "default") === enforce);
+    const transformers = selectTransformers(transformerContext, enforce);
     let result: Awaited<ReturnType<typeof runTransformers>>;
     try {
-      result = await runTransformers(transformerContext, source, id, enforce);
+      result = await runTransformers(transformerContext, transformers, source, id);
     } catch (error) {
       const cleanupErrors = await cleanupTransformFailure(transformers, id, transformerContext, ctx);
       throwTransformFailure(error, cleanupErrors, `Failed to restore transformer phase for module "${id}"`);
@@ -187,10 +193,10 @@ async function restoreSuccessfulTransformerPhaseState(ctx: TeacssPluginContext, 
     if (source == null) return;
     const removalVersion = getModuleRemovalVersion(ctx, id);
     const transformerContext = getTransformerContext(ctx);
-    const transformers = [...(transformerContext.generator.config.transformers ?? [])].filter((transformer) => (transformer.enforce ?? "default") === enforce);
+    const transformers = selectTransformers(transformerContext, enforce);
     let result: Awaited<ReturnType<typeof runTransformers>>;
     try {
-      result = await runTransformers(transformerContext, source, id, enforce);
+      result = await runTransformers(transformerContext, transformers, source, id);
     } catch (error) {
       const cleanupErrors = await cleanupTransformFailure(transformers, id, transformerContext, ctx);
       throwTransformFailure(error, cleanupErrors, `Failed to restore last successful transformer phase for module "${id}"`);
@@ -205,16 +211,19 @@ async function restoreSuccessfulTransformerPhaseState(ctx: TeacssPluginContext, 
 }
 
 async function runTransformerPipeline(transformerContext: TeacssPluginContext, original: string, id: string) {
+  if (!transformerContext.generator.config.transformers?.length || original.includes(IGNORE_COMMENT)) return;
+
   let code = original;
   let result: Awaited<ReturnType<typeof runTransformers>>;
   const maps: EncodedSourceMap[] = [];
 
   for (const enforce of ["pre", "default", "post"] as const) {
-    const next = await runTransformers(transformerContext, code, id, enforce);
+    const next = await runSelectedTransformers(transformerContext, selectTransformers(transformerContext, enforce), code, id);
     if (!next) continue;
     code = next.code;
     maps.push(next.map);
     result = next;
+    if (enforce !== "post" && code.includes(IGNORE_COMMENT)) break;
   }
 
   return result ? { ...result, map: composeSourceMaps(maps, original) } : undefined;

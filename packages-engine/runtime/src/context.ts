@@ -51,7 +51,6 @@ class AddedTokenSet extends Set<string> {
 }
 
 class RuntimeTokenSet extends Set<string> {
-  private internalMutation = false;
   private canonical = true;
   private publication: RuntimeTokenPublication | undefined;
 
@@ -60,27 +59,21 @@ class RuntimeTokenSet extends Set<string> {
   }
 
   override add(token: string): this {
-    if (!this.internalMutation) {
-      this.canonical = false;
-      this.publication?.pendingAdds.add(token);
-    }
+    this.canonical = false;
+    this.publication?.pendingAdds.add(token);
     return super.add(token);
   }
 
   override clear(): void {
-    if (!this.internalMutation) {
-      this.canonical = false;
-      this.publication?.pendingAdds.clear();
-    }
+    this.canonical = false;
+    this.publication?.pendingAdds.clear();
     super.clear();
   }
 
   override delete(token: string): boolean {
     const deleted = super.delete(token);
-    if (!this.internalMutation) {
-      if (deleted) this.canonical = false;
-      this.publication?.pendingAdds.delete(token);
-    }
+    if (deleted) this.canonical = false;
+    this.publication?.pendingAdds.delete(token);
     return deleted;
   }
 
@@ -97,7 +90,7 @@ class RuntimeTokenSet extends Set<string> {
 
   finishPublication(publication: RuntimeTokenPublication, moduleTokens: Iterable<Set<string>>, stagedTokens: Iterable<string>): void {
     if (this.publication !== publication) throw new Error("The runtime token publication is no longer active");
-    const pendingAdds = new Set(publication.pendingAdds);
+    const pendingAdds = publication.pendingAdds;
     this.publication = undefined;
     this.replaceOwned(moduleTokens);
     for (const token of stagedTokens) this.add(token);
@@ -105,26 +98,16 @@ class RuntimeTokenSet extends Set<string> {
   }
 
   appendOwned(tokens: Iterable<string>): void {
-    this.internalMutation = true;
-    try {
-      for (const token of tokens) this.add(token);
-    } finally {
-      this.internalMutation = false;
-    }
+    for (const token of tokens) super.add(token);
   }
 
   replaceOwned(moduleTokens: Iterable<Set<string>>): void {
     this.publication?.pendingAdds.clear();
-    this.internalMutation = true;
-    try {
-      this.clear();
-      for (const owned of moduleTokens) {
-        for (const token of owned) this.add(token);
-      }
-      this.canonical = true;
-    } finally {
-      this.internalMutation = false;
+    super.clear();
+    for (const owned of moduleTokens) {
+      for (const token of owned) super.add(token);
     }
+    this.canonical = true;
   }
 }
 
@@ -217,23 +200,27 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   async function stageReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, stagingFilter: (code: string, id: string) => boolean, snapshot: RuntimeModuleSnapshot[]) {
+    const includedByIndex = snapshot.map(({ code, content, id, source }) => {
+      const input = source ?? content ?? code;
+      return input != null && stagingFilter(input, id);
+    });
     const nextTransformerContext = createTransformerContext(
       context,
       prepared,
       result,
       stagingFilter,
-      snapshot.flatMap(({ code, content, id, source }): Array<readonly [string, string]> => {
+      snapshot.flatMap(({ code, content, id, source }, index): Array<readonly [string, string]> => {
         const input = source ?? content ?? code;
-        return input != null && stagingFilter(input, id) ? [[id, code ?? content ?? input]] : [];
+        return input != null && includedByIndex[index] ? [[id, code ?? content ?? input]] : [];
       }),
     );
 
     try {
       const settledModules = await Promise.allSettled(
-        snapshot.map(async ({ code, content, id, source, version }): Promise<StagedRuntimeModule> => {
+        snapshot.map(async ({ code, content, id, source, version }, index): Promise<StagedRuntimeModule> => {
           const input = source ?? content ?? code;
           if (input == null) throw new Error(`Missing source for tracked module "${id}"`);
-          const included = stagingFilter(input, id);
+          const included = includedByIndex[index]!;
           let output = code ?? content ?? input;
           if (source != null) {
             const transformed = await replayTransformerPipeline(nextTransformerContext.context, source, id);
