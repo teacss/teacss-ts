@@ -654,6 +654,19 @@ test("duplicate rendered lines retain their last source position", async () => {
   expect(result.css).toEqual(".middle{color:blue;}.normal{color:red;}");
 });
 
+test("selector merging deduplicates lines with different selector-body boundaries", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["first", [{ [symbols.selector]: () => ".a", [symbols.body]: "color:red}.b{color:blue;" }]],
+      ["second", [{ [symbols.selector]: () => ".a{color:red}.b", [symbols.body]: "color:blue;" }]],
+    ],
+  });
+
+  const result = await generator.generate(["first", "second"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".a{color:red}.b{color:blue;}");
+});
+
 test("selector merging omits empty selectors", async () => {
   const generator = await createGenerator();
   generator.cache.set("empty-selector", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
