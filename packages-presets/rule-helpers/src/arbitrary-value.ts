@@ -55,7 +55,35 @@ function hasBalancedSquareBrackets(value: string): boolean {
   return depth === 0;
 }
 
+/** @internal Return a plain bracket body only when decoding cannot change it. */
+function decodePlainArbitraryValue(value: string): string | undefined {
+  if (!value) return;
+  const end = value.length - 1;
+  if (end < 2 || value.charCodeAt(0) !== 91 || value.charCodeAt(end) !== 93) return;
+  if (value.charCodeAt(1) === 45 && value.charCodeAt(2) === 45) return;
+
+  for (let index = 1; index < end; index++) {
+    switch (value.charCodeAt(index)) {
+      case 34: // "
+      case 39: // '
+      case 40: // (
+      case 41: // )
+      case 58: // :
+      case 91: // [
+      case 92: // \
+      case 93: // ]
+      case 95: // _
+      case 96: // `
+        return;
+    }
+  }
+
+  return value.slice(1, end);
+}
+
 function decode(value: string, useTypeHint: boolean): string | undefined {
+  const plain = decodePlainArbitraryValue(value);
+  if (plain !== undefined) return plain;
   if (!value?.startsWith("[") || !value.endsWith("]")) return;
 
   const type = value.match(bracketTypeRe);
