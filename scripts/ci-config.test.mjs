@@ -9,6 +9,13 @@ describe("CI configuration", () => {
     expect(source).toContain("bun run verify");
   });
 
+  it("pins the minimum supported Node version in every CI job", () => {
+    const source = readFileSync(".github/workflows/ci.yml", "utf8");
+
+    expect(source.match(/actions\/setup-node@820762786026740c76f36085b0efc47a31fe5020/g)?.length).toEqual(2);
+    expect(source.match(/node-version: 22\.12\.0/g)?.length).toEqual(2);
+  });
+
   it("builds the deployable Storybook artifact", () => {
     const source = readFileSync(".github/workflows/ci.yml", "utf8");
     const docsJobStart = source.indexOf("\n  docs:\n");

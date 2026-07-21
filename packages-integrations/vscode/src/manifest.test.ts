@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { DOCUMENT_LANGUAGES } from "./document-languages";
 
 const manifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8"));
+const workspaceManifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "..", "package.json"), "utf8"));
+const nxConfig = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "..", "nx.json"), "utf8"));
 const defaults = manifest.contributes.configurationDefaults;
 const settings = manifest.contributes.configuration.properties;
 const colors = defaults["editor.semanticTokenColorCustomizations"];
@@ -11,6 +13,12 @@ const semanticTokenScopes = manifest.contributes.semanticTokenScopes[0].scopes;
 
 test("activates only for supported documents", () => {
   expect(manifest.activationEvents).toEqual(DOCUMENT_LANGUAGES.map((language) => `onLanguage:${language}`));
+});
+
+test("participates in fixed workspace versioning without becoming an npm package", () => {
+  expect(nxConfig.release.projects.includes("@teacss/vscode")).toEqual(true);
+  expect(manifest.version).toEqual(workspaceManifest.version);
+  expect(manifest.private).toEqual(true);
 });
 
 function colorDistance(a: string, b: string): number {

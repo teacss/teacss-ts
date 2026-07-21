@@ -41,7 +41,7 @@
     "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
-    "typecheck": "bunx tsc -p tsconfig.json --noEmit",
+    "typecheck": "bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
     "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {

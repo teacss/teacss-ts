@@ -1,34 +1,24 @@
 // Package the VS Code extension.
 //
-// The workspace package name is the scoped `@teacss/vscode` (consistent with the
-// other `@teacss/*` packages), but VS Code / `@vscode/vsce` reject scoped
-// extension names. Temporarily rewrite the manifest to the unscoped marketplace
-// name (`teacss`,
-// giving the extension id `yiqilaitech.teacss`) for the `vsce package` run, then
-// restore the scoped name.
+// The workspace package name is the scoped `@teacss/vscode`, but VS Code / vsce
+// require the unscoped marketplace name. Build in place, then package an isolated
+// staging copy so interruption can never leave the tracked manifest rewritten.
 //
 // We also build ourselves and drop `vscode:prepublish`: vsce runs that hook via
 // `npm run …`, which breaks in this bun workspace.
-import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createExtensionStage } from "./pack-stage.mjs";
 
-const MARKETPLACE_NAME = "teacss";
 const pkgDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const manifest = join(pkgDir, "package.json");
-const original = readFileSync(manifest, "utf8");
+const workspaceRoot = join(pkgDir, "..", "..");
 
+execFileSync("bun", ["run", "build"], { cwd: pkgDir, stdio: "inherit" });
+const stage = createExtensionStage(pkgDir, workspaceRoot);
 try {
-  execSync("bun run build", { cwd: pkgDir, stdio: "inherit" });
-
-  const pkg = JSON.parse(original);
-  pkg.name = MARKETPLACE_NAME;
-  delete pkg.scripts["vscode:prepublish"];
-  writeFileSync(manifest, `${JSON.stringify(pkg, null, 2)}\n`);
-
-  execSync("bunx @vscode/vsce package --no-dependencies --out teacss.vsix", { cwd: pkgDir, stdio: "inherit" });
+  execFileSync("bunx", ["@vscode/vsce", "package", "--no-dependencies", "--out", join(pkgDir, "teacss.vsix")], { cwd: stage, stdio: "inherit" });
 } finally {
-  // Always restore the original (scoped-name) manifest, even if packaging fails.
-  writeFileSync(manifest, original);
+  rmSync(stage, { recursive: true, force: true });
 }

@@ -28,6 +28,7 @@
       "@teacss/rule-helpers",
       "@teacss/runtime",
       "@teacss/vite",
+      "@teacss/vscode",
       "teacss"
     ],
     "projectsRelationship": "fixed",

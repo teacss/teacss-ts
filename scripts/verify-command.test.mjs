@@ -5,6 +5,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 describe("verify command", () => {
+  it("typechecks both workspace sources and the Inspector browser client", () => {
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+
+    expect(manifest.scripts.typecheck).toEqual("bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit");
+  });
+
   it("runs the full test command once and keeps rule tests as a focused shortcut", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const verifySteps = manifest.scripts.verify.split(" && ");

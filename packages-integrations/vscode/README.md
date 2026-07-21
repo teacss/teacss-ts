@@ -30,6 +30,10 @@ code --extensionDevelopmentPath=packages-integrations/vscode packages-integratio
 
 Disable built-in token coloring with `teacss.syntaxHighlight: false`.
 
+`bun run --filter @teacss/vscode package` builds the extension and packages an
+isolated staging copy. Workspace releases keep its version aligned with the
+fixed TeaCSS package version while the extension remains private on npm.
+
 ## Status
 
 Pre-1.0. The extension only colors ranges confirmed by the language server.
