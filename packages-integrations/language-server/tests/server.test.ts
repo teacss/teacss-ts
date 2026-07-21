@@ -186,3 +186,41 @@ it("registers fallback watchers for CSS entry sources before an entry exists", a
     rmSync(dir, { recursive: true, force: true });
   }
 }, 10000);
+
+it("asks semantic-token clients to refresh after a manual config reload", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-refresh-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const rootUri = pathToFileURL(dir).href;
+  let refreshRequests = 0;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { semanticTokens: { refreshSupport: true } } },
+        });
+        api.notify("initialized", {});
+        setTimeout(() => api.request(2, "teacss/reloadConfig", {}), 100);
+      },
+      [1, 2],
+      {
+        onServerRequest(message) {
+          if (message.method === "workspace/semanticTokens/refresh") refreshRequests++;
+        },
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ success: true });
+    expect(refreshRequests).toEqual(1);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);

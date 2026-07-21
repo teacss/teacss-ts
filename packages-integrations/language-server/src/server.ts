@@ -41,6 +41,7 @@ let settings: ServerSettings = { ...defaultSettings };
 let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let hasConfigurationCapability = false;
+let hasSemanticTokensRefreshCapability = false;
 let serverInitialized = false;
 const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
 const fallbackConfigSourceWatchers = [
@@ -124,6 +125,11 @@ function reportServerError(action: string, error: unknown) {
   connection.console.error(`[teacss] ${action}: ${error instanceof Error ? error.message : String(error)}`);
 }
 
+async function refreshSemanticTokens(): Promise<void> {
+  if (!serverInitialized || !hasSemanticTokensRefreshCapability) return;
+  await connection.languages.semanticTokens.refresh().catch((error) => reportServerError("Failed to refresh semantic tokens", error));
+}
+
 const diagnosticPublisher = createDiagnosticPublisher<TextDocument, Diagnostic>({
   async getDiagnostics(document) {
     return (await service?.getDiagnostics(document)) ?? [];
@@ -149,6 +155,7 @@ function getService() {
 connection.onInitialize((params) => {
   hasWatchedFilesCapability = !!params.capabilities.workspace?.didChangeWatchedFiles?.dynamicRegistration;
   hasConfigurationCapability = !!params.capabilities.workspace?.configuration;
+  hasSemanticTokensRefreshCapability = !!params.capabilities.workspace?.semanticTokens?.refreshSupport;
   const initializationOptions = params.initializationOptions as WorkspaceInitializationOptions | undefined;
 
   const workspaceFolders = params.workspaceFolders;
@@ -217,6 +224,7 @@ async function reloadConfigSources() {
   await service.contextManager.reload();
   connection.console.log("🔵 Reloaded.");
   await updateConfigWatchers();
+  await refreshSemanticTokens();
 }
 
 connection.onDidChangeConfiguration(async (change) => {
@@ -225,6 +233,7 @@ connection.onDidChangeConfiguration(async (change) => {
     mergeSettings(nextSettings);
     await applyConfiguredRoots();
     await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+    await refreshSemanticTokens();
   }
 });
 
@@ -233,6 +242,7 @@ async function handleReloadConfig() {
     // Clear all document caches before reloading
     clearAllCache();
     await service.contextManager.reload();
+    await refreshSemanticTokens();
     return { success: true };
   }
   return { success: false };
