@@ -69,8 +69,27 @@ class SwitchableSet<T> extends Set<T> {
 type StagedTokenAction = { extraction: StagedSourceExtraction; type: "extract" } | { token: string; type: "add" } | { token: string; type: "delete" } | { type: "clear" };
 
 class StagedTokenSet extends SwitchableSet<string> {
+  private anonymousExtractions = 0;
+  private interleavedAnonymousOperations = false;
   private recording = true;
   private readonly actions: StagedTokenAction[] = [];
+
+  beginAnonymousExtraction() {
+    if (this.anonymousExtractions > 0) this.interleavedAnonymousOperations = true;
+    this.anonymousExtractions++;
+  }
+
+  endAnonymousExtraction() {
+    this.anonymousExtractions--;
+  }
+
+  hasInterleavedAnonymousOperations() {
+    return this.interleavedAnonymousOperations;
+  }
+
+  private recordInterleavedMutation() {
+    if (this.anonymousExtractions > 0) this.interleavedAnonymousOperations = true;
+  }
 
   override use(target: Set<string>) {
     this.recording = false;
@@ -78,17 +97,26 @@ class StagedTokenSet extends SwitchableSet<string> {
   }
 
   override add(token: string) {
-    if (this.recording) this.actions.push({ token, type: "add" });
+    if (this.recording) {
+      this.recordInterleavedMutation();
+      this.actions.push({ token, type: "add" });
+    }
     return super.add(token);
   }
 
   override clear() {
-    if (this.recording) this.actions.push({ type: "clear" });
+    if (this.recording) {
+      this.recordInterleavedMutation();
+      this.actions.push({ type: "clear" });
+    }
     super.clear();
   }
 
   override delete(token: string) {
-    if (this.recording) this.actions.push({ token, type: "delete" });
+    if (this.recording) {
+      this.recordInterleavedMutation();
+      this.actions.push({ token, type: "delete" });
+    }
     return super.delete(token);
   }
 
@@ -266,7 +294,12 @@ export function createTransformerContext<Config extends UserConfig>(
     if (mode === "detached") return;
     if (!id) {
       const stagedExtraction: StagedSourceExtraction = { code, extraction: undefined, id };
-      stagedExtraction.extraction = await extractStaged(code, id, stagedTokens);
+      tokens.beginAnonymousExtraction();
+      try {
+        stagedExtraction.extraction = await extractStaged(code, id, stagedTokens);
+      } finally {
+        tokens.endAnonymousExtraction();
+      }
       stagedAnonymousExtractions.push(stagedExtraction);
       tokens.recordExtraction(stagedExtraction);
       return;
@@ -377,6 +410,9 @@ export function createTransformerContext<Config extends UserConfig>(
       if (errors.length === 1) throw errors[0];
       if (errors.length > 1) throw new AggregateError(errors, "Failed to reextract transformer-owned content");
       if (stagedAnonymousExtractions.some(({ extraction }) => !matchesExtractionSnapshot(extraction, candidateGenerator.config))) {
+        if (tokens.hasInterleavedAnonymousOperations()) {
+          throw new Error("Cannot safely replay an anonymous extraction with interleaved token mutations");
+        }
         await tokens.rebuildStagedTokens(async (stagedExtraction, extracted) => {
           const extraction = await extractStaged(stagedExtraction.code, stagedExtraction.id, extracted);
           if (!extraction) throw new Error("Candidate extractors changed while reextracting anonymous transformer-owned content");

@@ -291,11 +291,9 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       if (stagingErrors.length > 1) throw new AggregateError(stagingErrors, "Failed to stage modules during config reload");
       return { nextTransformerContext, stagedModules };
     } catch (error) {
-      const cleanupErrors = await discardStagedTransformers(
-        prepared.config.transformers ?? [],
-        snapshot.map(({ id }) => id),
-        nextTransformerContext,
-      );
+      const stagedIds = new Set(snapshot.map(({ id }) => id));
+      for (const id of nextTransformerContext.stagedExtractions.keys()) stagedIds.add(id);
+      const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], [...stagedIds], nextTransformerContext);
       if (cleanupErrors.length) throw new AggregateError([error, ...cleanupErrors], "Failed to stage runtime configuration");
       throw error;
     }

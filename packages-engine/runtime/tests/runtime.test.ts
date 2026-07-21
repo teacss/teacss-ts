@@ -1289,6 +1289,69 @@ describe("defaults", () => {
     expect(ctx.tokens.has("manual-token")).toEqual(true);
   });
 
+  it("rolls back when token mutations overlap an anonymous extraction that needs replay", async () => {
+    let markEarlyAdded = () => {};
+    let releaseLate = () => {};
+    let stageAnonymousSource = false;
+    const stagedOwners = new Set<string>();
+    const earlyAdded = new Promise<void>((resolve) => {
+      markEarlyAdded = resolve;
+    });
+    const lateRelease = new Promise<void>((resolve) => {
+      releaseLate = resolve;
+    });
+    const transformer: SourceCodeTransformer = {
+      name: "interleaved-anonymous-extraction",
+      async transform(_code, id, transformerContext) {
+        if (!stageAnonymousSource || id !== "app.tsx") return;
+        await transformerContext.extract("virtual", "virtual.tsx");
+        stagedOwners.add("virtual.tsx");
+        const extraction = transformerContext.extract("anonymous");
+        await earlyAdded;
+        transformerContext.tokens.delete("early");
+        releaseLate();
+        await extraction;
+        transformerContext.tasks.push(
+          Promise.resolve().then(() => {
+            transformerContext.generator.config.extractors.push({ name: "extra", extract: ({ code }) => [`extra:${code}`] });
+          }),
+        );
+      },
+      onModuleRemoved(id) {
+        stagedOwners.delete(id);
+      },
+    };
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "delayed-anonymous",
+          async extract({ code, extracted }) {
+            if (code === "anonymous") {
+              extracted.add("early");
+              markEarlyAdded();
+              await lateRelease;
+              extracted.add("late");
+              return;
+            }
+            extracted.add(code);
+          },
+        },
+      ],
+      transformers: [transformer],
+    });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app", "app.tsx");
+    await ctx.extract("app", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    stageAnonymousSource = true;
+
+    await expect(ctx.reloadConfig()).rejects.toThrow("Cannot safely replay an anonymous extraction with interleaved token mutations");
+
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["app"]);
+    expect(stagedOwners.size).toEqual(0);
+  });
+
   it("removes skip-marked regions from staged transformer extractions", async () => {
     let extractVirtualModule = false;
     const anonymousSource = "anonymous-visible /* @teacss-skip-start */ anonymous-hidden /* @teacss-skip-end */ anonymous-tail";
