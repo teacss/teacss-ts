@@ -1,10 +1,12 @@
 import type { TeacssLanguageService } from "@teacss/language-service";
 import type { ColorInformation, ColorPresentation, ColorPresentationParams, Connection, DocumentColorParams, TextDocuments } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
+import { alreadyInitialized, type WaitUntilInitialized } from "./initialization";
 
 /** Thin LSP adapter: forwards document-color requests to the language service. */
-export function registerColorProvider(connection: Connection, documents: TextDocuments<TextDocument>, getService: () => TeacssLanguageService | undefined) {
+export function registerColorProvider(connection: Connection, documents: TextDocuments<TextDocument>, getService: () => TeacssLanguageService | undefined, waitUntilInitialized: WaitUntilInitialized = alreadyInitialized) {
   connection.onDocumentColor(async (params: DocumentColorParams): Promise<ColorInformation[]> => {
+    await waitUntilInitialized();
     const service = getService();
     if (!service) return [];
 
@@ -14,7 +16,8 @@ export function registerColorProvider(connection: Connection, documents: TextDoc
     return service.getDocumentColors(doc);
   });
 
-  connection.onColorPresentation((params: ColorPresentationParams): ColorPresentation[] => {
+  connection.onColorPresentation(async (params: ColorPresentationParams): Promise<ColorPresentation[]> => {
+    await waitUntilInitialized();
     const service = getService();
     if (!service) return [];
 

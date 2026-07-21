@@ -27,6 +27,7 @@ interface TeacssSettingsInput extends Partial<Omit<ServerSettings, "autocomplete
 }
 
 interface WorkspaceInitializationOptions {
+  semanticTokens?: "native" | "overlay";
   workspaceFileDir?: string;
   workspaceFolderPaths?: string[];
 }
@@ -42,7 +43,12 @@ let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let hasConfigurationCapability = false;
 let hasSemanticTokensRefreshCapability = false;
+let usesSemanticTokenOverlay = false;
 let serverInitialized = false;
+let resolveInitialSetup: (() => void) | undefined;
+const initialSetupReady = new Promise<void>((resolve) => {
+  resolveInitialSetup = resolve;
+});
 const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
 const fallbackConfigSourceWatchers = [
   { globPattern: "**/*.css", kind: configSourceWatchKind },
@@ -126,12 +132,17 @@ function reportServerError(action: string, error: unknown) {
 }
 
 async function refreshSemanticTokens(): Promise<void> {
-  if (!serverInitialized || !hasSemanticTokensRefreshCapability) return;
-  await connection.languages.semanticTokens.refresh().catch((error) => reportServerError("Failed to refresh semantic tokens", error));
+  if (!serverInitialized) return;
+  if (usesSemanticTokenOverlay) {
+    await connection.sendNotification("teacss/semanticTokens/refresh").catch((error) => reportServerError("Failed to refresh semantic token decorations", error));
+  } else if (hasSemanticTokensRefreshCapability) {
+    await connection.languages.semanticTokens.refresh().catch((error) => reportServerError("Failed to refresh semantic tokens", error));
+  }
 }
 
 const diagnosticPublisher = createDiagnosticPublisher<TextDocument, Diagnostic>({
   async getDiagnostics(document) {
+    await waitForInitialSetup();
     return (await service?.getDiagnostics(document)) ?? [];
   },
   sendDiagnostics(uri, diagnostics) {
@@ -152,11 +163,16 @@ function getService() {
   return service;
 }
 
+function waitForInitialSetup() {
+  return initialSetupReady;
+}
+
 connection.onInitialize((params) => {
   hasWatchedFilesCapability = !!params.capabilities.workspace?.didChangeWatchedFiles?.dynamicRegistration;
   hasConfigurationCapability = !!params.capabilities.workspace?.configuration;
   hasSemanticTokensRefreshCapability = !!params.capabilities.workspace?.semanticTokens?.refreshSupport;
   const initializationOptions = params.initializationOptions as WorkspaceInitializationOptions | undefined;
+  usesSemanticTokenOverlay = initializationOptions?.semanticTokens === "overlay";
 
   const workspaceFolders = params.workspaceFolders;
   const rootUri = workspaceFolders?.[0]?.uri || params.rootUri;
@@ -167,11 +183,11 @@ connection.onInitialize((params) => {
   }
 
   // Register all LSP capabilities (thin adapters over the language service).
-  registerCompletion(connection, documents, getService);
-  registerHover(connection, documents, getService);
-  registerColorProvider(connection, documents, getService);
-  registerReferences(connection, documents, getService);
-  registerSemanticTokens(connection, documents, getService);
+  registerCompletion(connection, documents, getService, waitForInitialSetup);
+  registerHover(connection, documents, getService, waitForInitialSetup);
+  registerColorProvider(connection, documents, getService, waitForInitialSetup);
+  registerReferences(connection, documents, getService, waitForInitialSetup);
+  registerSemanticTokens(connection, documents, getService, waitForInitialSetup);
 
   return {
     capabilities: {
@@ -183,29 +199,35 @@ connection.onInitialize((params) => {
       hoverProvider: true,
       referencesProvider: true,
       colorProvider: true,
-      semanticTokensProvider: {
-        legend: semanticTokensLegend,
-        full: true,
-      },
+      ...(usesSemanticTokenOverlay ? {} : { semanticTokensProvider: { legend: semanticTokensLegend, full: true } }),
     },
   };
 });
 
 connection.onInitialized(async () => {
-  const initialSettings = await readWorkspaceConfiguration(
-    hasConfigurationCapability,
-    () => connection.workspace.getConfiguration("teacss"),
-    (error) => reportServerError("Failed to read workspace configuration", error),
-  );
-  if (initialSettings !== undefined) mergeSettings(initialSettings);
+  try {
+    const initialSettings = await readWorkspaceConfiguration(
+      hasConfigurationCapability,
+      () => connection.workspace.getConfiguration("teacss"),
+      (error) => reportServerError("Failed to read workspace configuration", error),
+    );
+    if (initialSettings !== undefined) mergeSettings(initialSettings);
 
-  if (service) {
-    await service.ready;
-    await applyConfiguredRoots();
+    if (service) {
+      await service.ready;
+      await applyConfiguredRoots();
+    }
+  } catch (error) {
+    reportServerError("Failed to complete initial setup", error);
+  } finally {
+    serverInitialized = true;
+    resolveInitialSetup?.();
+    resolveInitialSetup = undefined;
   }
-  serverInitialized = true;
+
   connection.console.log("✅ TeaCSS Language Server initialized");
   await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+  await refreshSemanticTokens();
 });
 
 let configReloadTimer: ReturnType<typeof setTimeout> | undefined;
@@ -218,16 +240,18 @@ connection.onDidChangeWatchedFiles((_change) => {
 });
 
 async function reloadConfigSources() {
+  await waitForInitialSetup();
   if (!service) return;
   connection.console.log("🔄 Config source changed, reloading TeaCSS...");
   clearAllCache();
   await service.contextManager.reload();
   connection.console.log("🔵 Reloaded.");
-  await updateConfigWatchers();
+  await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
   await refreshSemanticTokens();
 }
 
 connection.onDidChangeConfiguration(async (change) => {
+  await waitForInitialSetup();
   const nextSettings = change.settings?.teacss;
   if (nextSettings) {
     mergeSettings(nextSettings);
@@ -238,6 +262,7 @@ connection.onDidChangeConfiguration(async (change) => {
 });
 
 async function handleReloadConfig() {
+  await waitForInitialSetup();
   if (service) {
     // Clear all document caches before reloading
     clearAllCache();
@@ -249,6 +274,7 @@ async function handleReloadConfig() {
 }
 
 async function handleGetMatchedCount(params: { uri: string }) {
+  await waitForInitialSetup();
   if (!service) return { count: 0 };
 
   const doc = documents.get(params.uri);
@@ -264,6 +290,7 @@ async function handleGetMatchedCount(params: { uri: string }) {
 }
 
 async function handleGetMatchedPositions(params: { uri: string }) {
+  await waitForInitialSetup();
   if (!service) return { positions: [] };
 
   const doc = documents.get(params.uri);

@@ -32,7 +32,7 @@ export function createDiagnosticPublisher<TDocument extends DiagnosticDocument, 
         if (latestRequests.get(document.uri) !== request) return;
 
         await options.sendDiagnostics(document.uri, diagnostics);
-        reportedFailures.delete(document.uri);
+        if (latestRequests.get(document.uri) === request) reportedFailures.delete(document.uri);
       } catch (error) {
         if (latestRequests.get(document.uri) !== request) return;
 

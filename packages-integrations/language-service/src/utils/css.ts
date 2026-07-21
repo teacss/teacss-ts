@@ -1,15 +1,20 @@
 import type { TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
+import { setBoundedMapValue } from "./bounded-map";
 
 const remUnitRE = /(-?[\d.]+)rem(\s+!important)?;/;
 const CSS_CACHE_LIMIT = 1000;
 const cssCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["config"]; values: Map<string, Promise<string>> }>();
 let formatterModules: Promise<{ parserCSS: typeof import("prettier/parser-postcss"); prettier: typeof import("prettier/standalone") }> | undefined;
 
+function unwrapDefault<T>(module: T): T {
+  return (module as T & { default?: T }).default ?? module;
+}
+
 function loadFormatter() {
   return (formatterModules ??= Promise.all([import("prettier/standalone"), import("prettier/parser-postcss")]).then(([prettier, parserCSS]) => ({
-    prettier,
-    parserCSS,
+    prettier: unwrapDefault(prettier),
+    parserCSS: unwrapDefault(parserCSS),
   })));
 }
 
@@ -53,18 +58,17 @@ export async function getCSS(generator: TeacssGenerator, utilName: string | stri
 
   const key = cssCacheKey(utilName, preflights);
   const cached = generatorCache.get(key);
-  if (cached) return cached;
+  if (cached) {
+    setBoundedMapValue(generatorCache, key, cached, CSS_CACHE_LIMIT);
+    return cached;
+  }
 
   const result = generator.generate(new Set(toArray(utilName)), { preflights, safelist: false }).then(({ css }) => css);
-  if (generatorCache.size >= CSS_CACHE_LIMIT) {
-    const oldest = generatorCache.keys().next().value;
-    if (oldest) generatorCache.delete(oldest);
-  }
-  generatorCache.set(key, result);
+  setBoundedMapValue(generatorCache, key, result, CSS_CACHE_LIMIT);
   try {
     return await result;
   } catch (error) {
-    generatorCache.delete(key);
+    if (generatorCache.get(key) === result) generatorCache.delete(key);
     throw error;
   }
 }

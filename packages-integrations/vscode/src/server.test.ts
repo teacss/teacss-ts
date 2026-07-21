@@ -1,41 +1,50 @@
 import { expect, it } from "bun:test";
 import { type ChildProcess, spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
+const extension = join(here, "..", "dist", "extension.js");
 const server = join(here, "..", "dist", "server.mjs");
 
-function buildServer() {
-  ensureFreshBuild({
-    command: ["bun", "run", "--filter", "@teacss/vscode", "build"],
-    cwd: repoRoot,
-    output: server,
-    inputs: [
-      join(here, "server.ts"),
-      join(here, "..", "package.json"),
-      join(here, "..", "tsdown.config.mts"),
-      join(repoRoot, "packages-integrations", "language-service", "src"),
-      join(repoRoot, "packages-engine", "autocomplete", "src"),
-      join(repoRoot, "packages-engine", "config", "src"),
-      join(repoRoot, "packages-engine", "core", "src"),
-      join(repoRoot, "packages-engine", "runtime", "src"),
-      join(repoRoot, "packages-presets", "preset-standard", "src"),
-      join(repoRoot, "packages-presets", "rule-helpers", "src"),
-    ],
-    missingMessage: "[server.test] dist/server.mjs missing after `bun run --filter @teacss/vscode build`",
-  });
-  if (!existsSync(server)) throw new Error("[server.test] dist/server.mjs missing");
+function buildExtension() {
+  const command = ["bun", "run", "--filter", "@teacss/vscode", "build"];
+  const inputs = [
+    join(here, "server.ts"),
+    join(here, "extension.ts"),
+    join(here, "highlight.ts"),
+    join(here, "document-languages.ts"),
+    join(here, "..", "package.json"),
+    join(here, "..", "tsdown.config.mts"),
+    join(repoRoot, "packages-integrations", "language-server", "src"),
+    join(repoRoot, "packages-integrations", "language-server", "package.json"),
+    join(repoRoot, "packages-integrations", "language-service", "src"),
+    join(repoRoot, "packages-engine", "autocomplete", "src"),
+    join(repoRoot, "packages-engine", "config", "src"),
+    join(repoRoot, "packages-engine", "core", "src"),
+    join(repoRoot, "packages-engine", "runtime", "src"),
+    join(repoRoot, "packages-presets", "preset-standard", "src"),
+    join(repoRoot, "packages-presets", "rule-helpers", "src"),
+  ];
+  for (const output of [extension, server]) {
+    ensureFreshBuild({
+      command,
+      cwd: repoRoot,
+      output,
+      inputs,
+      missingMessage: `[server.test] ${output} missing after \`bun run --filter @teacss/vscode build\``,
+    });
+  }
 }
 
-buildServer();
+buildExtension();
 
 it("keeps the production bundles lean without dropping the side-effect server entry", () => {
   const languageServerManifest = JSON.parse(readFileSync(join(repoRoot, "packages-integrations", "language-server", "package.json"), "utf8"));
-  const extensionBytes = statSync(join(here, "..", "dist", "extension.js")).size;
+  const extensionBytes = statSync(extension).size;
   const serverBytes = readdirSync(join(here, "..", "dist"))
     .filter((file) => file.endsWith(".mjs"))
     .reduce((total, file) => total + statSync(join(here, "..", "dist", file)).size, 0);

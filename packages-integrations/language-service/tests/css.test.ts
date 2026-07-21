@@ -1,6 +1,16 @@
 import { expect, it } from "bun:test";
 import { addRemToPxComment, getCSS, getPrettiedCSS } from "../src/utils/css";
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
+  });
+  return { promise, resolve, reject };
+}
+
 it("adds a pixel comment when the rem value starts at index zero", () => {
   expect(addRemToPxComment("1rem;", 16)).toEqual("1rem; /* 16px */");
 });
@@ -51,6 +61,40 @@ it("does not reuse generated CSS after the generator config changes", async () =
 
   expect(await getCSS(generator as never, "state")).toEqual(".state{color:blue;}");
   expect(generateCalls).toEqual(2);
+});
+
+it("does not let an evicted rejection delete a newer request for the same utility", async () => {
+  const targetRequests: ReturnType<typeof deferred<{ css: string }>>[] = [];
+  const generator = {
+    generate(tokens: Set<string>) {
+      const token = tokens.values().next().value;
+      if (token === "target") {
+        const request = deferred<{ css: string }>();
+        targetRequests.push(request);
+        return request.promise;
+      }
+      return Promise.resolve({ css: `.${token}{display:block;}` });
+    },
+  };
+
+  const stale = getCSS(generator as never, "target");
+  await Promise.all(Array.from({ length: 1000 }, (_, index) => getCSS(generator as never, `filler-${index}`)));
+  const current = getCSS(generator as never, "target");
+
+  targetRequests[0].reject(new Error("stale failed"));
+  let staleFailure = "";
+  try {
+    await stale;
+  } catch (error) {
+    staleFailure = error instanceof Error ? error.message : String(error);
+  }
+  targetRequests[1].resolve({ css: ".target{display:block;}" });
+  await current;
+
+  const cached = getCSS(generator as never, "target");
+  expect(staleFailure).toEqual("stale failed");
+  expect(targetRequests.length).toEqual(2);
+  expect(await cached).toEqual(".target{display:block;}");
 });
 
 it("shares the formatter load across concurrent formatting requests", async () => {

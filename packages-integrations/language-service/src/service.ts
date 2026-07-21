@@ -398,7 +398,7 @@ export class TeacssLanguageService {
       for (const [start, end, className] of positions) {
         try {
           const { color } = await getUtilityColor(ctx.generator, className);
-          if (color) colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color });
+          if (color) colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color: { ...color } });
         } catch (error) {
           hadFailure = true;
           this.reportFeatureFailure(feature, doc.uri, error);

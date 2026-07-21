@@ -197,6 +197,19 @@ describe("getMatchedPositions", () => {
     expect(performance.now() - started < 100).toEqual(true);
   });
 
+  it("matches many Pug shorthand classes without scanning every candidate per token", () => {
+    const matched = Array.from({ length: 2_000 }, (_, index) => `token${index}`);
+    const code = matched.map((token) => `div.${token}`).join(" ");
+    const started = performance.now();
+
+    const result = getMatchedPositions(code, matched, [], { isPug: true });
+
+    expect(result.length).toEqual(matched.length);
+    expect(result[0]?.[2]).toEqual(matched[0]);
+    expect(result.at(-1)?.[2]).toEqual(matched.at(-1));
+    expect(performance.now() - started < 250).toEqual(true);
+  });
+
   it("keeps highlighting TeaCSS variant groups with function values", () => {
     const code = '<div class="{w:calc(100%-1rem);p:4}@md" />';
     const group = "{w:calc(100%-1rem);p:4}@md";

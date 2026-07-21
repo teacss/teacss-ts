@@ -4,12 +4,58 @@ import { DOCUMENT_LANGUAGES } from "./document-languages";
 const registered: string[] = [];
 const commandHandlers = new Map<string, () => void | Promise<void>>();
 const requests: string[] = [];
+const visibleTextEditors: any[] = [];
 let clientOptions: any;
 let serverModule = "";
 let starts = 0;
 let stops = 0;
+let startFailures: Error[] = [];
+let startDelays: Promise<void>[] = [];
+let stopDelays: Promise<void>[] = [];
+let invalidStops = 0;
+const runningClients = new Set<object>();
+const notificationHandlers = new Map<string, () => void>();
+let configurationHandler: ((event: { affectsConfiguration(section: string): boolean }) => void) | undefined;
+let visibleEditorsHandler: (() => void) | undefined;
+let semanticResponses: { data: number[] }[] = [];
+
+class Position {
+  constructor(
+    readonly line: number,
+    readonly character: number,
+  ) {}
+}
+
+class Range {
+  constructor(
+    readonly start: Position,
+    readonly end: Position,
+  ) {}
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
+  });
+  return { promise, resolve, reject };
+}
+
+async function waitFor(predicate: () => boolean, timeoutMs = 750) {
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < timeoutMs) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  expect(predicate()).toEqual(true);
+}
 
 mock.module("vscode", () => ({
+  ColorThemeKind: { Light: 1, Dark: 2, HighContrast: 3, HighContrastLight: 4 },
+  Position,
+  Range,
   StatusBarAlignment: { Right: 2 },
   commands: {
     registerCommand: (id: string, handler: () => void | Promise<void>) => {
@@ -23,11 +69,34 @@ mock.module("vscode", () => ({
     },
   },
   window: {
+    activeColorTheme: { kind: 2 },
     createOutputChannel: () => ({ appendLine() {}, dispose() {} }),
     createStatusBarItem: () => ({ show() {}, dispose() {}, text: "", tooltip: "" }),
+    createTextEditorDecorationType: (options: { color: string }) => ({ color: options.color, dispose() {} }),
+    onDidChangeActiveColorTheme: () => ({ dispose() {} }),
+    onDidChangeVisibleTextEditors: (handler: typeof visibleEditorsHandler) => {
+      visibleEditorsHandler = handler;
+      return {
+        dispose() {
+          if (visibleEditorsHandler === handler) visibleEditorsHandler = undefined;
+        },
+      };
+    },
     showInformationMessage: () => {},
+    visibleTextEditors,
   },
   workspace: {
+    getConfiguration: () => ({ get: (_key: string, fallback: unknown) => fallback }),
+    onDidChangeConfiguration: (handler: typeof configurationHandler) => {
+      configurationHandler = handler;
+      return {
+        dispose() {
+          if (configurationHandler === handler) configurationHandler = undefined;
+        },
+      };
+    },
+    onDidChangeTextDocument: () => ({ dispose() {} }),
+    onDidCloseTextDocument: () => ({ dispose() {} }),
     workspaceFolders: [{ uri: { fsPath: "/workspace/app" } }],
   },
 }));
@@ -35,18 +104,46 @@ mock.module("vscode", () => ({
 mock.module("vscode-languageclient/node", () => ({
   TransportKind: { ipc: 1 },
   LanguageClient: class {
+    private state: "initial" | "starting" | "running" | "failed" | "stopping" | "stopped" = "initial";
+
     constructor(_id: string, _name: string, serverOptions: any, options: any) {
       serverModule = serverOptions.run.module;
       clientOptions = options;
     }
     async start() {
       starts++;
+      this.state = "starting";
+      await startDelays.shift();
+      const failure = startFailures.shift();
+      if (failure) {
+        this.state = "failed";
+        throw failure;
+      }
+      this.state = "running";
+      runningClients.add(this);
     }
     async stop() {
       stops++;
+      if (this.state !== "running") {
+        invalidStops++;
+        throw new Error(`Cannot stop a client while it is ${this.state}`);
+      }
+      this.state = "stopping";
+      await stopDelays.shift();
+      this.state = "stopped";
+      runningClients.delete(this);
     }
     async sendRequest(method: string) {
       requests.push(method);
+      if (method === "textDocument/semanticTokens/full") return semanticResponses.shift() ?? { data: [] };
+    }
+    onNotification(method: string, handler: () => void) {
+      notificationHandlers.set(method, handler);
+      return {
+        dispose() {
+          if (notificationHandlers.get(method) === handler) notificationHandlers.delete(method);
+        },
+      };
     }
   },
 }));
@@ -59,9 +156,19 @@ function resetState() {
   serverModule = "";
   starts = 0;
   stops = 0;
+  notificationHandlers.clear();
+  visibleTextEditors.length = 0;
+  configurationHandler = undefined;
+  visibleEditorsHandler = undefined;
+  semanticResponses = [];
+  startFailures = [];
+  startDelays = [];
+  stopDelays = [];
+  invalidStops = 0;
+  runningClients.clear();
 }
 
-it("starts one native language client for the supported document languages", async () => {
+it("starts one language client with overlay semantic tokens for supported documents", async () => {
   const { activate, deactivate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
   await deactivate();
@@ -74,7 +181,8 @@ it("starts one native language client for the supported document languages", asy
     expect(starts).toEqual(1);
     expect(serverModule.endsWith("server.mjs")).toEqual(true);
     expect(clientOptions.documentSelector).toEqual(DOCUMENT_LANGUAGES.map((language) => ({ scheme: "file", language })));
-    expect(clientOptions.initializationOptions).toEqual({ workspaceFolderPaths: ["/workspace/app"] });
+    expect(clientOptions.initializationOptions).toEqual({ semanticTokens: "overlay", workspaceFolderPaths: ["/workspace/app"] });
+    expect([...notificationHandlers.keys()]).toEqual(["teacss/semanticTokens/refresh"]);
     expect(requests).toEqual([]);
   } finally {
     await deactivate();
@@ -103,5 +211,255 @@ it("keeps extension-owned subscriptions stable across reload and restart", async
   } finally {
     await deactivate();
     for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("recovers through Restart after the initial client fails to start", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  startFailures = [new Error("start failed")];
+
+  try {
+    let activationError = "";
+    try {
+      await activate({ subscriptions } as any);
+    } catch (error) {
+      activationError = error instanceof Error ? error.message : String(error);
+    }
+    expect(activationError).toEqual("start failed");
+    await commandHandlers.get("teacss.restart")?.();
+
+    expect({ starts, stops }).toEqual({ starts: 2, stops: 0 });
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("serializes concurrent Restart commands without orphaning a client", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const firstStop = deferred<void>();
+  await deactivate();
+  resetState();
+
+  try {
+    await activate({ subscriptions } as any);
+    stopDelays = [firstStop.promise];
+    const first = commandHandlers.get("teacss.restart")?.();
+    await waitFor(() => stops === 1);
+    const second = commandHandlers.get("teacss.restart")?.();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    firstStop.resolve();
+    await Promise.all([first, second]);
+
+    expect({ starts, stops }).toEqual({ starts: 3, stops: 2 });
+  } finally {
+    firstStop.resolve();
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("serializes Restart with the initial client start without orphaning a client", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const firstStart = deferred<void>();
+  await deactivate();
+  resetState();
+  startDelays = [firstStart.promise];
+  const activation = activate({ subscriptions } as any);
+  let restart = Promise.resolve();
+
+  try {
+    await waitFor(() => starts === 1 && commandHandlers.has("teacss.restart"));
+    restart = Promise.resolve(commandHandlers.get("teacss.restart")?.());
+    const restartResult = restart.then(
+      () => undefined,
+      (error) => error,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    expect({ starts, stops, invalidStops }).toEqual({ starts: 1, stops: 0, invalidStops: 0 });
+
+    firstStart.resolve();
+    await activation;
+    expect(await restartResult).toEqual(undefined);
+    await commandHandlers.get("teacss.reload")?.();
+    expect(requests).toEqual(["teacss/reloadConfig"]);
+
+    await deactivate();
+    expect({ starts, stops, invalidStops, runningClients: runningClients.size }).toEqual({ starts: 2, stops: 2, invalidStops: 0, runningClients: 0 });
+  } finally {
+    firstStart.resolve();
+    await Promise.allSettled([activation, restart]);
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("does not start a new client after deactivation begins", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const finalStop = deferred<void>();
+  await deactivate();
+  resetState();
+
+  try {
+    await activate({ subscriptions } as any);
+    stopDelays = [finalStop.promise];
+    const deactivation = deactivate();
+    await waitFor(() => stops === 1);
+
+    await commandHandlers.get("teacss.restart")?.();
+    expect({ starts, stops, invalidStops }).toEqual({ starts: 1, stops: 1, invalidStops: 0 });
+
+    finalStop.resolve();
+    await deactivation;
+    expect(runningClients.size).toEqual(0);
+  } finally {
+    finalStop.resolve();
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("retries an initial empty overlay result and refreshes it on server notification", async () => {
+  const { __setSyntaxHighlightTimingsForTest } = await import("./highlight");
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  const decoratedColors = new Map<string, number>();
+  const document = {
+    languageId: "typescriptreact",
+    uri: { scheme: "file", toString: () => "file:///demo/App.tsx" },
+    version: 1,
+  };
+  visibleTextEditors.push({
+    document,
+    setDecorations(type: { color: string }, ranges: Range[]) {
+      decoratedColors.set(type.color, ranges.length);
+    },
+  });
+  semanticResponses = [{ data: [] }, { data: [0, 0, 3, 0, 1 << 10] }, { data: [0, 0, 3, 2, 1 << 10] }];
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRetryMs: 0 });
+
+  try {
+    await activate({ subscriptions } as any);
+    await waitFor(() => requests.filter((method) => method === "textDocument/semanticTokens/full").length === 2);
+    expect(decoratedColors.get("#AFCEF6")).toEqual(1);
+
+    notificationHandlers.get("teacss/semanticTokens/refresh")?.();
+    await waitFor(() => requests.filter((method) => method === "textDocument/semanticTokens/full").length === 3);
+    expect({ property: decoratedColors.get("#AFCEF6"), keyword: decoratedColors.get("#D2A3FF") }).toEqual({ property: 0, keyword: 1 });
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRetryMs: 2500 });
+    resetState();
+  }
+});
+
+it("maps condition and combinator operators to distinct decoration colors", async () => {
+  const { __getPaletteKeyForTest } = await import("./highlight");
+
+  expect(__getPaletteKeyForTest("operator", (1 << 9) | (1 << 10))).toEqual("operator.condition.teacss");
+  expect(__getPaletteKeyForTest("operator", (1 << 6) | (1 << 10))).toEqual("operator.combinator.teacss");
+});
+
+it("does not apply stale overlay results after a configuration refresh", async () => {
+  const { __setSyntaxHighlightTimingsForTest, activateSyntaxHighlightDecorations } = await import("./highlight");
+  resetState();
+  const firstResponse = deferred<{ data: number[] }>();
+  const appliedColors: string[] = [];
+  let requestCount = 0;
+  const document = {
+    languageId: "typescriptreact",
+    uri: { scheme: "file", toString: () => "file:///demo/Stale.tsx" },
+    version: 1,
+  };
+  visibleTextEditors.push({
+    document,
+    setDecorations(type: { color: string }, ranges: Range[]) {
+      if (ranges.length) appliedColors.push(type.color);
+    },
+  });
+  const client = {
+    sendRequest() {
+      requestCount++;
+      if (requestCount === 1) return firstResponse.promise;
+      return Promise.resolve({ data: [0, 0, 1, 2, 1 << 10] });
+    },
+    onNotification() {
+      return { dispose() {} };
+    },
+  };
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRetryMs: 60_000 });
+  const disposable = activateSyntaxHighlightDecorations(client as any);
+
+  try {
+    await waitFor(() => requestCount === 1);
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
+    await waitFor(() => requestCount === 2 && appliedColors.length === 1);
+
+    firstResponse.resolve({ data: [0, 0, 1, 0, 1 << 10] });
+    await firstResponse.promise;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(appliedColors).toEqual(["#D2A3FF"]);
+  } finally {
+    disposable.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRetryMs: 2500 });
+    resetState();
+  }
+});
+
+it("clears decorations when an editor hides before its token cache refreshes", async () => {
+  const { __setSyntaxHighlightTimingsForTest, activateSyntaxHighlightDecorations } = await import("./highlight");
+  resetState();
+  const decoratedColors = new Map<string, number>();
+  const responses = [{ data: [0, 0, 1, 0, 1 << 10, 0, 2, 1, 2, 1 << 10] }, { data: [0, 0, 1, 0, 1 << 10] }];
+  const document = {
+    languageId: "typescriptreact",
+    uri: { scheme: "file", toString: () => "file:///demo/Hidden.tsx" },
+    version: 1,
+  };
+  const editor = {
+    document,
+    setDecorations(type: { color: string }, ranges: Range[]) {
+      decoratedColors.set(type.color, ranges.length);
+    },
+  };
+  let refresh: (() => void) | undefined;
+  const client = {
+    sendRequest() {
+      return Promise.resolve(responses.shift() ?? { data: [] });
+    },
+    onNotification(_method: string, handler: () => void) {
+      refresh = handler;
+      return { dispose() {} };
+    },
+  };
+  visibleTextEditors.push(editor);
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRetryMs: 60_000 });
+  const disposable = activateSyntaxHighlightDecorations(client as any);
+
+  try {
+    await waitFor(() => decoratedColors.get("#AFCEF6") === 1 && decoratedColors.get("#D2A3FF") === 1);
+    visibleTextEditors.length = 0;
+    visibleEditorsHandler?.();
+    refresh?.();
+    visibleTextEditors.push(editor);
+    visibleEditorsHandler?.();
+    await waitFor(() => decoratedColors.get("#AFCEF6") === 1 && decoratedColors.get("#D2A3FF") === 0);
+
+    expect({ property: decoratedColors.get("#AFCEF6"), keyword: decoratedColors.get("#D2A3FF") }).toEqual({ property: 1, keyword: 0 });
+  } finally {
+    disposable.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRetryMs: 2500 });
+    resetState();
   }
 });

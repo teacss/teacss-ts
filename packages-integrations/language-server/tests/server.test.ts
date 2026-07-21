@@ -34,8 +34,11 @@ function buildServer() {
 buildServer();
 
 interface LspSessionOptions {
-  onServerRequest?: (message: any) => void;
+  onServerNotification?: (message: any, api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void;
+  onServerRequest?: (message: any, api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void;
   ready?: (responses: Map<number, any>) => boolean;
+  respondToServerRequest?: (message: any) => { delayMs?: number; error?: { code: number; message: string }; result?: unknown; skipResponse?: boolean };
+  timeoutMs?: number;
 }
 
 function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[], options: LspSessionOptions = {}): Promise<Map<number, any>> {
@@ -44,6 +47,12 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
     let settled = false;
     let buf = Buffer.alloc(0);
     const stdin = child.stdin!;
+    const timeout = options.timeoutMs
+      ? setTimeout(() => {
+          settled = true;
+          reject(new Error(`LSP session timed out after ${options.timeoutMs}ms`));
+        }, options.timeoutMs)
+      : undefined;
     const frame = (msg: unknown) => {
       const json = Buffer.from(JSON.stringify(msg), "utf8");
       stdin.write(`Content-Length: ${json.length}\r\n\r\n`);
@@ -53,6 +62,7 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
       if (settled) return;
       if (wantIds.every((id) => out.has(id)) && (options.ready?.(out) ?? true)) {
         settled = true;
+        clearTimeout(timeout);
         resolve(out);
       }
     };
@@ -80,8 +90,18 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
         buf = buf.slice(start + len);
         // Answer any server→client request so the server never blocks.
         if (msg.method && msg.id !== undefined) {
-          options.onServerRequest?.(msg);
-          frame({ jsonrpc: "2.0", id: msg.id, result: msg.method === "workspace/configuration" ? (msg.params?.items ?? []).map(() => ({})) : null });
+          const response = options.respondToServerRequest?.(msg);
+          const responseMessage = response?.error ? { jsonrpc: "2.0", id: msg.id, error: response.error } : { jsonrpc: "2.0", id: msg.id, result: response && "result" in response ? response.result : msg.method === "workspace/configuration" ? (msg.params?.items ?? []).map(() => ({})) : null };
+          if (!response?.skipResponse) {
+            if (response?.delayMs) setTimeout(() => frame(responseMessage), response.delayMs);
+            else frame(responseMessage);
+          }
+          options.onServerRequest?.(msg, api);
+          maybeResolve();
+          continue;
+        }
+        if (msg.method) {
+          options.onServerNotification?.(msg, api);
           maybeResolve();
           continue;
         }
@@ -91,7 +111,12 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
         }
       }
     });
-    child.on("error", reject);
+    child.on("error", (error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      reject(error);
+    });
     send(api);
   });
 }
@@ -110,36 +135,243 @@ it("resolves config from the index.css entry and emits semantic tokens", async (
   const rootUri = pathToFileURL(dir).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
-  const semanticRequestIds: number[] = [];
-  let nextRequestId = 2;
-  let semanticRetryTimer: ReturnType<typeof setInterval> | undefined;
+  let requestedTokens = false;
   try {
     const responses = await lspSession(
       child,
       (api) => {
-        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: { workspace: { configuration: true } } });
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { configuration: true, semanticTokens: { refreshSupport: true } } },
+        });
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
-        const requestSemanticTokens = () => {
-          const id = nextRequestId++;
-          semanticRequestIds.push(id);
-          api.request(id, "textDocument/semanticTokens/full", { textDocument: { uri } });
-        };
-        requestSemanticTokens();
-        semanticRetryTimer = setInterval(requestSemanticTokens, 50);
+      },
+      [1, 2],
+      {
+        onServerRequest(message, api) {
+          if (message.method !== "workspace/semanticTokens/refresh" || requestedTokens) return;
+          requestedTokens = true;
+          api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        },
+      },
+    );
+
+    expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
+    const data: number[] = responses.get(2).result?.data ?? [];
+    expect(data.length).toBeGreaterThan(0);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 20000);
+
+it("waits for a slow initial context before serving semantic tokens", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-slow-"));
+  writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default () => ({ name: "slow", rules: [["p:4", { padding: "1rem" }]] });\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./preset.mjs";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+      },
+      [1, 2],
+    );
+
+    expect(((responses.get(2).result?.data ?? []) as number[]).length > 0).toEqual(true);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("applies delayed workspace settings without waiting for watcher registration", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-settings-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let followupTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { configuration: true, didChangeWatchedFiles: { dynamicRegistration: true } } },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        followupTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 450);
+      },
+      [1, 2, 3],
+      {
+        respondToServerRequest(message) {
+          if (message.method === "workspace/configuration") return { delayMs: 300, result: [{ syntaxHighlight: false }] };
+          if (message.method === "client/registerCapability") return { skipResponse: true };
+          return {};
+        },
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ data: [] });
+  } finally {
+    clearTimeout(followupTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("waits for a slow initial context before publishing diagnostics", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-diagnostics-"));
+  writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default { name: "slow" };\n');
+  const file = join(dir, "index.css");
+  const code = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let diagnostics: unknown[] | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "css", version: 1, text: code } });
       },
       [1],
       {
-        ready: (responses) => semanticRequestIds.some((id) => ((responses.get(id)?.result?.data ?? []) as number[]).length > 0),
+        onServerNotification(message) {
+          if (message.method === "textDocument/publishDiagnostics") diagnostics = message.params.diagnostics;
+        },
+        ready: () => diagnostics !== undefined,
       },
     );
-    clearInterval(semanticRetryTimer);
 
-    expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
-    const data: number[] = semanticRequestIds.map((id) => responses.get(id)?.result?.data ?? []).find((item) => item.length > 0) ?? [];
-    expect(data.length).toBeGreaterThan(0);
+    expect(diagnostics?.length).toEqual(1);
   } finally {
-    clearInterval(semanticRetryTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("settles initialization and reports an error when workspace setup fails", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-invalid-settings-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let initializationError = "";
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { configuration: true } },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+      },
+      [1, 2],
+      {
+        onServerNotification(message) {
+          if (message.method === "window/logMessage" && message.params.message.includes("Failed to complete initial setup")) initializationError = message.params.message;
+        },
+        ready: () => !!initializationError,
+        respondToServerRequest(message) {
+          if (message.method === "workspace/configuration") return { result: [{ root: 42 }] };
+          return {};
+        },
+        timeoutMs: 1500,
+      },
+    );
+
+    expect(((responses.get(2).result?.data ?? []) as number[]).length > 0).toEqual(true);
+    expect(initializationError.includes("Failed to complete initial setup")).toEqual(true);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("serves overlay semantic tokens without replacing the host language provider", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-overlay-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.tsx");
+  const code = '<div className="p:4" />\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  let requestedTokens = false;
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: {},
+          initializationOptions: { semanticTokens: "overlay" },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "typescriptreact", version: 1, text: code } });
+      },
+      [1, 2],
+      {
+        onServerNotification(message, api) {
+          if (message.method !== "teacss/semanticTokens/refresh" || requestedTokens) return;
+          requestedTokens = true;
+          api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        },
+      },
+    );
+
+    expect(responses.get(1).result.capabilities.semanticTokensProvider).toEqual(undefined);
+    expect(((responses.get(2).result?.data ?? []) as number[]).length > 0).toEqual(true);
+  } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }
@@ -187,13 +419,14 @@ it("registers fallback watchers for CSS entry sources before an entry exists", a
   }
 }, 10000);
 
-it("asks semantic-token clients to refresh after a manual config reload", async () => {
+it("asks semantic-token clients to refresh after initialization and a manual config reload", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-refresh-"));
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
   const rootUri = pathToFileURL(dir).href;
   let refreshRequests = 0;
+  let reloadRequested = false;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
   try {
@@ -207,18 +440,81 @@ it("asks semantic-token clients to refresh after a manual config reload", async 
           capabilities: { workspace: { semanticTokens: { refreshSupport: true } } },
         });
         api.notify("initialized", {});
-        setTimeout(() => api.request(2, "teacss/reloadConfig", {}), 100);
       },
       [1, 2],
       {
-        onServerRequest(message) {
-          if (message.method === "workspace/semanticTokens/refresh") refreshRequests++;
+        onServerRequest(message, api) {
+          if (message.method !== "workspace/semanticTokens/refresh") return;
+          refreshRequests++;
+          if (!reloadRequested) {
+            reloadRequested = true;
+            api.request(2, "teacss/reloadConfig", {});
+          }
         },
+        ready: () => refreshRequests === 2,
       },
     );
 
     expect(responses.get(2).result).toEqual({ success: true });
-    expect(refreshRequests).toEqual(1);
+    expect(refreshRequests).toEqual(2);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("refreshes semantic tokens when watcher replacement fails after a config reload", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-watch-refresh-"));
+  const entry = join(dir, "index.css");
+  const rootUri = pathToFileURL(dir).href;
+  let registrations = 0;
+  let refreshRequests = 0;
+  let watcherReplacementFailed = false;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: {
+            workspace: {
+              configuration: true,
+              didChangeWatchedFiles: { dynamicRegistration: true },
+              semanticTokens: { refreshSupport: true },
+            },
+          },
+        });
+        api.notify("initialized", {});
+      },
+      [1],
+      {
+        respondToServerRequest(message) {
+          if (message.method !== "client/registerCapability") return {};
+          registrations++;
+          if (registrations === 2) {
+            watcherReplacementFailed = true;
+            return { error: { code: -32_603, message: "watcher registration rejected" } };
+          }
+          return {};
+        },
+        onServerRequest(message, api) {
+          if (message.method === "client/registerCapability" && registrations === 1) {
+            writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+            api.notify("workspace/didChangeWatchedFiles", { changes: [{ uri: pathToFileURL(entry).href, type: 1 }] });
+          }
+          if (message.method === "workspace/semanticTokens/refresh") refreshRequests++;
+        },
+        ready: () => watcherReplacementFailed && refreshRequests === 2,
+      },
+    );
+
+    expect({ registrations, refreshRequests }).toEqual({ registrations: 2, refreshRequests: 2 });
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });

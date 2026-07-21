@@ -399,6 +399,22 @@ it("provides document colors only when color preview is enabled", async () => {
   expect(onColors[0].color).toHaveProperty("red");
 });
 
+it("returns independent document color values when cached utilities repeat", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const document = makeDoc(root, '<div class="bg-color:#3b82f6 bg-color:#3b82f6" />\n');
+  const first = await service.getDocumentColors(document);
+  const originalRed = first[0].color.red;
+
+  Object.assign(first[0].color, { red: 0 });
+  const second = await service.getDocumentColors(document);
+
+  expect({ sameOccurrence: first[0].color === first[1].color, sameRequest: first[0].color === second[0].color, red: second[0].color.red }).toEqual({
+    sameOccurrence: false,
+    sameRequest: false,
+    red: originalRed,
+  });
+});
+
 it("preserves alpha in color picker presentations", async () => {
   const { service } = await createWorkspace();
 

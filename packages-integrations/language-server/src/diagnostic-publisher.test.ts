@@ -133,3 +133,31 @@ it("handles rejected asynchronous deliveries and reports them again after recove
 
   expect(reports).toEqual(["file:///app.tsx: delivery failed", "file:///app.tsx: delivery failed"]);
 });
+
+it("does not let a stale delivery clear the latest failure state", async () => {
+  const delivery = deferred<void>();
+  const deliveryStarted = deferred<void>();
+  const reports: string[] = [];
+  const publisher = createDiagnosticPublisher<TestDocument, string>({
+    async getDiagnostics(document) {
+      if (document.version > 1) throw new Error("latest failed");
+      return ["stale"];
+    },
+    sendDiagnostics() {
+      deliveryStarted.resolve();
+      return delivery.promise;
+    },
+    reportError(_uri, error) {
+      reports.push(error instanceof Error ? error.message : String(error));
+    },
+  });
+
+  const stalePublication = publisher.publish({ uri: "file:///app.tsx", version: 1 });
+  await deliveryStarted.promise;
+  await publisher.publish({ uri: "file:///app.tsx", version: 2 });
+  delivery.resolve();
+  await stalePublication;
+  await publisher.publish({ uri: "file:///app.tsx", version: 3 });
+
+  expect(reports).toEqual(["latest failed"]);
+});

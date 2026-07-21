@@ -18,37 +18,21 @@ export async function isPug(generator: TeacssGenerator, code: string, id = "") {
 
 export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPlain: Set<string>, start: number) {
   const result: [number, number, string][] = [];
-  matchedPlain.forEach((plainClassName) => {
-    // normal case: match for 'p1'
-    // end with EOL : div.p1
-    // end with . : div.p1.ma
-    // end with # : div.p1#id
-    // end with = : div.p1= content
-    // end with space : div.p1 content
-    // end with ( :  div.p1(text="red")
+  if (matchedPlain.has(codeSplit)) result.push([start, start + codeSplit.length, codeSplit]);
 
-    // complex case: match for scale:100@hover
-    // such as [div.scale:100@hover] will not be parsed correctly by pug
-    // should use [div(class='scale:100@hover')]
+  // Pug shorthand uses dots as class delimiters. Scan the fragment once and
+  // check each candidate in the matched set instead of building one regex per
+  // matched utility. Conditioned utilities must use class attributes because
+  // Pug does not parse colons in shorthand class names reliably.
+  const seen = new Set<string>();
+  for (const match of codeSplit.matchAll(/\.([^.#=\s(]+)(?=[.#=\s(]|$)/g)) {
+    const className = match[1];
+    if (className.includes(":") || seen.has(className) || !matchedPlain.has(className)) continue;
 
-    // combine both cases will be 2 syntax
-    // div.p1(class='scale:100@hover')
-    // div(class='scale:100@hover p1') -> p1 should be parsing as well
-    if (plainClassName.includes(":")) {
-      if (plainClassName === codeSplit) result.push([start, start + plainClassName.length, plainClassName]);
-    } else {
-      const regex = new RegExp(`\\.(${escapeRegExp(plainClassName)})(?=[.#=\\s(]|$)`);
-      const match = regex.exec(codeSplit);
-      if (match) {
-        // keep [.] not include -> .p1 will only show underline on [p1]
-        result.push([start + match.index + 1, start + match.index + plainClassName.length + 1, plainClassName]);
-      } else {
-        // div(class='scale:100@hover p1') -> parsing p1
-        // this will only be triggered if normal case fails
-        if (plainClassName === codeSplit) result.push([start, start + plainClassName.length, plainClassName]);
-      }
-    }
-  });
+    seen.add(className);
+    const classStart = start + match.index! + 1;
+    result.push([classStart, classStart + className.length, className]);
+  }
 
   return result;
 }
