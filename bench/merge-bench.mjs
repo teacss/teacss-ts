@@ -127,6 +127,9 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
     finalizerNull: [mergers.finalizerNullCold, corpora.finalizerNull],
     directSparse: [mergers.directCold, corpora.directSparse],
     directConflict: [mergers.directCold, corpora.directConflict],
+    singleStringCacheHit: [mergers.unifiedCached, [["p:4 p:8"]]],
+    taggedCold: [mergers.taggedCold, [["p:8"]]],
+    taggedCacheHit: [mergers.taggedCached, [["p:8"]]],
     aggregate: [mergers.unifiedCold, corpora.aggregate],
   };
   for (const [name, [merger, corpus]] of Object.entries(scenarios)) {
@@ -205,11 +208,16 @@ function createBenchmarkMergers(runtime) {
   const standardOptions = runtime.standardMergePlugin.conflicts == null ? { conflicts: runtime.conflicts } : {};
   const standardPlugins = [runtime.standardMergePlugin];
   const unifiedPlugins = [runtime.standardMergePlugin, runtime.iconMergePlugin];
+  const standardCold = runtime.createMerger({ ...standardOptions, plugins: standardPlugins, cache: false });
+  const taggedCached = (value) => runtime.unifiedCn`p:4 ${value} flex`;
+  const taggedCold = (value) => standardCold`p:4 ${value} flex`;
   return {
     directCold: runtime.createMerger({ cache: false }),
     finalizerNullCold: runtime.createMerger({ cache: false, plugins: [{ name: "benchmark-finalizer-null", finalize: () => null }] }),
     overlapCold: runtime.createMerger({ conflicts: { overlaps: { overlap: "overlap" }, keywords: {} }, cache: false }),
-    standardCold: runtime.createMerger({ ...standardOptions, plugins: standardPlugins, cache: false }),
+    standardCold,
+    taggedCached,
+    taggedCold,
     unifiedCached: runtime.createMerger({ ...standardOptions, plugins: unifiedPlugins }),
     unifiedCold: runtime.createMerger({ ...standardOptions, plugins: unifiedPlugins, cache: false }),
   };
