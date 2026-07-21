@@ -113,7 +113,7 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
 
   progress("collecting fresh-process module/construction/first-call samples");
   const fresh = {};
-  for (const scenario of ["moduleEvaluation", "standardModuleEvaluation", "constructionSnapshot", "standardLocalFirstCall", "iconLocalFirstCall", "unifiedFirstCall"]) {
+  for (const scenario of ["moduleEvaluation", "standardModuleEvaluation", "constructionSnapshot", "largeStaticConstruction", "standardLocalFirstCall", "iconLocalFirstCall", "unifiedFirstCall"]) {
     fresh[scenario] = measureFreshScenario(scenario, counts);
   }
 
@@ -128,6 +128,7 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
     imageResolve: [mergers.standardCold, corpora.imageResolve],
     individualTransformResolve: [mergers.standardCold, corpora.individualTransformResolve],
     sequenceReset: [mergers.standardCold, corpora.sequenceReset],
+    standardFinalizerNull: [mergers.standardCold, corpora.standardFinalizerNull],
     finalizerNull: [mergers.finalizerNullCold, corpora.finalizerNull],
     directSparse: [mergers.directCold, corpora.directSparse],
     directConflict: [mergers.directCold, corpora.directConflict],
@@ -238,12 +239,14 @@ function buildCorpora(size) {
     imageResolve: [],
     individualTransformResolve: [],
     sequenceReset: [],
+    standardFinalizerNull: [],
     finalizerNull: [],
     directSparse: [],
     directConflict: [],
   };
   const widths = [8, 32, 128];
   const finalizerInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `bench-${index}:1`).join(" ")]);
+  const standardFinalizerInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `unrelated-${index}:1!`).join(" ")]);
   const directSparseInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `sparse-${index}:${index}`).join(" ")]);
   const directConflictInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `shared:${index}${index % 7 === 0 ? "!" : ""}`).join(" ")]);
   const base = "inline-flex align-items:center justify-content:center p:4 px:6 py:2 m:2 bg-color:slate-100 text-color:slate-900 radius:2x border-width:1 border-color:slate-300 gap:2 shadow:1x transition:colors opacity:100";
@@ -255,6 +258,7 @@ function buildCorpora(size) {
     corpora.long.push([base, `p:${a} px:${b} m:${index % 13} bg-color:blue-${(index % 9) + 1}00 text-color:white radius:${(index % 4) + 1}x`]);
     corpora.multiPlugin.push([base, `icon:carbon-sun-${index % 29} p:${a}`, `icon:carbon-moon-${index % 31}?${index % 2 === 0 ? "mask" : "bg"} px:${b}`]);
     corpora.finalizerNull.push(finalizerInputs[index % finalizerInputs.length]);
+    corpora.standardFinalizerNull.push(standardFinalizerInputs[index % standardFinalizerInputs.length]);
     corpora.directSparse.push(directSparseInputs[index % directSparseInputs.length]);
     corpora.directConflict.push(directConflictInputs[index % directConflictInputs.length]);
 
@@ -457,6 +461,13 @@ async function runFreshWorker(scenario) {
     const options = runtime.standardMergePlugin.conflicts == null ? { conflicts: runtime.conflicts } : {};
     const start = nowNs();
     const merger = runtime.createMerger({ ...options, plugins: [runtime.standardMergePlugin, runtime.iconMergePlugin] });
+    if (typeof merger !== "function") throw new Error("createMerger() did not return a function");
+    return { ns: nowNs() - start };
+  }
+  if (scenario === "largeStaticConstruction") {
+    const atoms = Array.from({ length: 10_000 }, (_, index) => `atom-${index}`);
+    const start = nowNs();
+    const merger = runtime.createMerger({ conflicts: { keywords: {}, overlaps: { wide: atoms } } });
     if (typeof merger !== "function") throw new Error("createMerger() did not return a function");
     return { ns: nowNs() - start };
   }
