@@ -66,10 +66,14 @@ export function markFileEntryRewritten(source: FileEntryItem, prepared: Prepared
   if (canRewriteFileEntry(source, prepared)) source.rewrittenCode = prepared.transformedCode;
 }
 
-async function prepareFileInput(ctx: CliContext, source: FileEntryItem): Promise<PreparedFileInput> {
+function prepareFileInput(ctx: CliContext, source: FileEntryItem): PreparedFileInput | Promise<PreparedFileInput> {
   const cached = cachedFileInput(source);
   if (cached) return cached;
 
+  return transformFileInput(ctx, source);
+}
+
+async function transformFileInput(ctx: CliContext, source: FileEntryItem): Promise<PreparedFileInput> {
   const code = source.code;
   const revision = source.cacheRevision ?? 0;
   const transformsResult = await applyTransformerPipeline(ctx, code, source.id);
@@ -99,7 +103,7 @@ async function matchFileInput(ctx: CliContext, source: FileEntryItem, prepared: 
     return { ...prepared, tokens: source.tokens };
   }
 
-  const tokens = new Set<string>();
+  let tokens = new Set<string>();
   if (prepared.input && !source.id.endsWith(".css")) {
     const result = await ctx.generator.generate(prepared.input, {
       preflights: false,
@@ -107,7 +111,7 @@ async function matchFileInput(ctx: CliContext, source: FileEntryItem, prepared: 
       minify: true,
       id: source.id,
     });
-    result.matched.forEach((token) => tokens.add(token));
+    tokens = result.matched;
   }
 
   if (isPreparedCurrent(source, prepared)) {
@@ -146,15 +150,22 @@ async function prepareInputWave(ctx: CliContext, sources: readonly FileEntryItem
 
 export async function prepareFileEntries(ctx: CliContext, sources: readonly FileEntryItem[], state: FileEntryCacheState): Promise<Map<FileEntryItem, PreparedFileEntry>> {
   bindInvalidationState(ctx, state);
-  const uniqueSources = [...new Set(sources)];
-  const nextEntries = new Set(uniqueSources);
-  const removedEntry = state.initialized && [...state.entries].some((entry) => !nextEntries.has(entry));
+  const nextEntries = new Set(sources);
+  const uniqueSources = nextEntries.size === sources.length ? sources : [...nextEntries];
+  let removedEntry = false;
+  if (state.initialized) {
+    for (const entry of state.entries) {
+      if (nextEntries.has(entry)) continue;
+      removedEntry = true;
+      break;
+    }
+  }
   const invalidatedBeforeWave = state.invalidated;
   if (removedEntry || invalidatedBeforeWave) {
     for (const source of uniqueSources) invalidateFileEntry(source);
   }
 
-  let inputs: PreparedFileInput[] | undefined;
+  let inputs: PreparedFileInput[] = [];
   let transformGraphChanged = false;
   for (let pass = 1; pass <= MAX_TRANSFORM_STABILIZATION_PASSES; pass++) {
     state.invalidated = false;
@@ -179,11 +190,12 @@ export async function prepareFileEntries(ctx: CliContext, sources: readonly File
   state.entries = nextEntries;
   state.initialized = true;
 
-  const prepared: PreparedFileEntry[] = [];
-  for (let index = 0; index < inputs!.length; index++) {
-    prepared.push(await matchFileInput(ctx, uniqueSources[index]!, inputs![index]!, state.tokenEpoch));
+  const prepared = new Map<FileEntryItem, PreparedFileEntry>();
+  for (let index = 0; index < inputs.length; index++) {
+    const source = uniqueSources[index]!;
+    prepared.set(source, await matchFileInput(ctx, source, inputs[index]!, state.tokenEpoch));
   }
-  return new Map(uniqueSources.map((source, index) => [source, prepared[index]!]));
+  return prepared;
 }
 
 export async function releaseRemovedFileEntries(ctx: CliContext, previousIds: Iterable<string>, nextIds: Iterable<string>) {

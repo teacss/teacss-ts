@@ -15,6 +15,20 @@ import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, ma
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
 import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
 
+const FILE_READ_BATCH_SIZE = 32;
+
+async function readFilesInOrder(files: readonly string[], consume: (file: string, code: string) => void) {
+  for (let offset = 0; offset < files.length; offset += FILE_READ_BATCH_SIZE) {
+    const batch = files.slice(offset, offset + FILE_READ_BATCH_SIZE);
+    const results = await Promise.allSettled(batch.map((file) => fs.readFile(file, "utf-8")));
+    for (let index = 0; index < results.length; index++) {
+      const result = results[index]!;
+      if (result.status === "rejected") throw result.reason;
+      consume(batch[index]!, result.value);
+    }
+  }
+}
+
 async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
   if (ctx.getConfigFileList().length || !preset) return;
 
@@ -86,9 +100,12 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   for (const item of cache.values()) {
     for (const entry of item) {
       previousIds.add(entry.id);
-      const existing = reusableEntries.get(entry.id) || [];
+      let existing = reusableEntries.get(entry.id);
+      if (!existing) {
+        existing = [];
+        reusableEntries.set(entry.id, existing);
+      }
       existing.push(entry);
-      reusableEntries.set(entry.id, existing);
     }
   }
 
@@ -98,29 +115,26 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const resolvedOutFile = resolve(options.cwd, outFile);
     const resolvedSingleFile = resolve(options.cwd, singleKey);
-    const multiOutputFiles = new Set(files.filter((file) => file.endsWith(".css")).map((file) => file.replace(/(\.css)?$/, `-${hash(file)}.css`)));
-    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && (entry.splitCss !== "multi" || !multiOutputFiles.has(file)));
+    const multiOutputFiles = entry.splitCss === "multi" ? new Set(files.filter((file) => file.endsWith(".css")).map((file) => file.replace(/(\.css)?$/, `-${hash(file)}.css`))) : undefined;
+    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && !multiOutputFiles?.has(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
     const addToCache = (file: string, code: string, key: string) => {
-      const existing = newCache.get(key) || [];
+      let existing = newCache.get(key);
+      if (!existing) {
+        existing = [];
+        newCache.set(key, existing);
+      }
       const reusable = reusableEntries.get(file);
       const reusableIndex = reusable?.findIndex((item) => (item.code === code || item.rewrittenCode === code || item.pendingRewrittenCode === code) && item.rewrite === rewrite) ?? -1;
       const item = reusableIndex >= 0 ? reusable!.splice(reusableIndex, 1)[0]! : { id: file, code, rewrite };
       if (reusable?.length === 0) reusableEntries.delete(file);
       existing.push(item);
-      newCache.set(key, existing);
     };
 
-    for (const file of otherFiles) {
-      const code = await fs.readFile(file, "utf-8");
-      addToCache(file, code, outFile);
-    }
-
-    for (const file of cssFiles) {
-      const code = await fs.readFile(file, "utf-8");
-
+    await readFilesInOrder(otherFiles, (file, code) => addToCache(file, code, outFile));
+    await readFilesInOrder(cssFiles, (file, code) => {
       if (entry.splitCss === true) {
         addToCache(file, code, outFile);
       } else if (entry.splitCss === "single") {
@@ -131,13 +145,16 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
         addToCache(file, code, sourceFiles.length > 1 ? currentOutFile : outFile);
       }
       // false: discard CSS files
-    }
+    });
   }
 
   for (const entries of reusableEntries.values()) {
     for (const entry of entries) invalidateFileEntry(entry);
   }
-  const nextIds = new Set(Array.from(newCache.values()).flatMap((entries) => entries.map((entry) => entry.id)));
+  const nextIds = new Set<string>();
+  for (const entries of newCache.values()) {
+    for (const entry of entries) nextIds.add(entry.id);
+  }
   await releaseRemovedFileEntries(options.ctx, previousIds, nextIds);
   cache.clear();
   for (const [key, value] of newCache) {
@@ -303,7 +320,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   const tokens = new Set<string>();
   const rewriter = [];
   const css = [];
-  let matchedLen = 0;
+  const annotateCssSources = !process.env.CI && process.env.NODE_ENV !== "test" && !options.minify;
 
   for (const file of files) {
     const prepared = preparedFiles.get(file)!;
@@ -311,8 +328,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     if (!input) continue;
 
     if (file.id.endsWith(".css")) {
-      const sourcePath = relative(options.cwd, file.id);
-      css.push(process.env.CI || process.env.NODE_ENV === "test" || options.minify ? input : `/* Source: ${sourcePath} */\n${input}`.trim());
+      css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${input}`.trim() : input);
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
     }
@@ -353,7 +369,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   });
 
   if (result.css) css.push(result.css);
-  matchedLen = result.matched.size;
+  const matchedLen = result.matched.size;
 
   const finalCss = css.join("\n");
 

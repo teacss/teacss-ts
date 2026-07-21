@@ -82,6 +82,38 @@ it("does not run utility generation for cached CSS inputs", async () => {
   generate.mockRestore();
 });
 
+it("reuses the generator matched-token set without copying it", async () => {
+  const ctx = createContext({ rules: [["plain", { color: "red" }]] });
+  await ctx.ready;
+  const generate = spyOn(ctx.generator, "generate");
+  const source: FileEntryItem = {
+    id: "/repo/index.html",
+    code: "plain",
+    rewrite: false,
+  };
+
+  const prepared = await prepareFileEntry(ctx, source);
+  const generated = await Promise.resolve(generate.mock.results[0]!.value);
+  if (typeof generated !== "object" || generated === null || !("matched" in generated)) throw new Error("Expected generator result");
+
+  expect(Object.is(prepared.tokens, generated.matched)).toEqual(true);
+  generate.mockRestore();
+});
+
+it("deduplicates repeated file entries in first-seen order", async () => {
+  const ctx = createContext({ rules: [["plain", { color: "red" }]] });
+  await ctx.ready;
+  const generate = spyOn(ctx.generator, "generate");
+  const first: FileEntryItem = { id: "/repo/first.html", code: "plain", rewrite: false };
+  const second: FileEntryItem = { id: "/repo/second.html", code: "plain", rewrite: false };
+
+  const prepared = await prepareFileEntries(ctx, [first, first, second, first], createFileEntryCacheState());
+
+  expect([...prepared.keys()]).toEqual([first, second]);
+  expect(generate.mock.calls.length).toEqual(2);
+  generate.mockRestore();
+});
+
 it("retries a rewrite until the transformed source is written successfully", async () => {
   const ctx = createContext({
     transformers: [
