@@ -7,15 +7,20 @@ const cssWideKeywords = new Set(["inherit", "initial", "revert", "revert-layer",
 const transitionPresetValues = new Set(["full", "none", "all", "colors", "opacity", "shadow", "transform"]);
 const transitionPresetAtoms = atomGroup("transition-property", "transition-timing-function", "transition-duration");
 const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
-const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
 const filterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "filter-opacity", "saturate", "sepia", "drop-shadow"]);
 const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
 const scrollbarColorHalfPrefixes = new Set(["scrollbar-thumb", "scrollbar-track"]);
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
-const individualTransformPrefixes = new Set(["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]);
-const imageResolverPrefixes = new Set(["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]);
 const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
+const resolverFamilies = resolverIndex([
+  ["shadow", shadowComposerPrefixes],
+  ["filter", ["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes]],
+  ["scrollbar", ["scrollbar-color", ...scrollbarColorHalfPrefixes]],
+  ["individual-transform", ["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]],
+  ["raw-transform", ["transform", "rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]],
+  ["image", ["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]],
+]);
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -78,14 +83,6 @@ const exactKeywordGroups = nullRecord({
   "mask-g-radial": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "radial")),
   "mask-g-conic": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "conic")),
 });
-
-interface ImageInfo {
-  namespace: "bg" | "border" | "mask";
-  kind: "image" | "gradient" | "generated-gradient" | "edge-gradient";
-  generic?: boolean;
-  family?: string;
-}
-
 interface MaskEdgeStopInfo {
   sides: readonly string[];
   index: string;
@@ -94,6 +91,7 @@ interface MaskEdgeStopInfo {
 
 type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
 const gradientStopPattern = /^(?:mask-g-(linear|radial|conic)|(?:(bg|border|mask)-)?g)-([1-9])(?:-(color|position|angle))?$/;
+const maskEdgeStopPattern = /^mask-(x|y|t|b|l|r)-(1|9)-(color|position)$/;
 
 function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
@@ -107,6 +105,14 @@ function nullRecord<Value>(entries: Record<string, Value>): Readonly<Record<stri
   return Object.freeze(Object.assign(Object.create(null), entries));
 }
 
+function resolverIndex(groups: readonly (readonly [ResolverFamily, Iterable<string>])[]): Readonly<Record<string, ResolverFamily>> {
+  const index: Record<string, ResolverFamily> = Object.create(null);
+  for (const [family, prefixes] of groups) {
+    for (const prefix of prefixes) index[prefix] = family;
+  }
+  return Object.freeze(index);
+}
+
 function isGradientDetailCandidate(prefix: string): boolean {
   return prefix.startsWith("g-") || prefix.startsWith("bg-g-") || prefix.startsWith("border-g-") || prefix.startsWith("mask-g-");
 }
@@ -116,12 +122,9 @@ function isMaskEdgeCandidate(prefix: string): boolean {
 }
 
 function resolverFamily(prefix: string): ResolverFamily | null {
-  if (shadowComposerPrefixes.has(prefix)) return "shadow";
-  if (prefix === "filter" || filterComponentPrefixes.has(prefix) || prefix === "backdrop-filter" || backdropFilterComponentPrefixes.has(prefix)) return "filter";
-  if (prefix === "scrollbar-color" || scrollbarColorHalfPrefixes.has(prefix)) return "scrollbar";
-  if (individualTransformPrefixes.has(prefix)) return "individual-transform";
-  if (prefix === "transform" || transformFunctionPrefixes.has(prefix)) return "raw-transform";
-  if (imageResolverPrefixes.has(prefix) || isMaskEdgeCandidate(prefix)) return "image";
+  const family = resolverFamilies[prefix];
+  if (family != null) return family;
+  if (isMaskEdgeCandidate(prefix)) return "image";
   return isGradientDetailCandidate(prefix) ? "gradient-stop" : null;
 }
 
@@ -202,11 +205,6 @@ function transitionGroup(token: MergerTokenView): readonly string[] | null {
   return token.value != null && transitionPresetValues.has(token.value) ? transitionPresetAtoms : transitionShorthandAtoms;
 }
 
-function maskGradientFamily(token: MergerTokenView): string | null {
-  if (!token.keyword) return null;
-  return token.prefix.match(/^mask-g-(linear|radial|conic)$/)?.[1] ?? null;
-}
-
 function gradientComponentName(raw: string): string {
   if (raw === "to" || raw === "angle") return "linear-direction";
   if (raw === "from") return "conic-start";
@@ -254,7 +252,7 @@ function gradientComponentGroup(token: MergerTokenView): readonly string[] | nul
 
 function maskEdgeStopInfo(token: MergerTokenView): MaskEdgeStopInfo | null {
   if (token.keyword) return null;
-  const match = token.prefix.match(/^mask-(x|y|t|b|l|r)-(1|9)-(color|position)$/);
+  const match = token.prefix.match(maskEdgeStopPattern);
   if (!match) return null;
   return { sides: maskEdgeSides[match[1]], index: match[2], field: match[3] as "color" | "position" };
 }
@@ -270,31 +268,32 @@ function shadowGroup(token: MergerTokenView): readonly string[] | null {
   return fullShadowFootprint;
 }
 
-function imageInfo(token: MergerTokenView): ImageInfo | null {
+function imageInfo(token: MergerTokenView): string | null {
   if (!token.keyword) {
-    if (token.prefix === "bg-image") return { namespace: "bg", kind: "image", generic: true };
-    if (token.prefix === "bg-g") return { namespace: "bg", kind: "gradient" };
-    if (token.prefix === "border-image" || token.prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
-    if (token.prefix === "border-g") return { namespace: "border", kind: "gradient" };
-    if (token.prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
-    if (token.prefix === "mask-g") return { namespace: "mask", kind: "gradient" };
-    if (maskEdgeStopInfo(token) != null) return { namespace: "mask", kind: "edge-gradient" };
+    if (token.prefix === "bg-image") return "bi";
+    if (token.prefix === "bg-g") return "bg";
+    if (token.prefix === "border-image" || token.prefix === "border-image-source") return "ri";
+    if (token.prefix === "border-g") return "rg";
+    if (token.prefix === "mask-image") return "mi";
+    if (token.prefix === "mask-g") return "mg";
+    return maskEdgeStopPattern.test(token.prefix) ? "me" : null;
   }
-  const family = maskGradientFamily(token);
-  return family == null ? null : { namespace: "mask", kind: "generated-gradient", family };
+  if (token.prefix === "mask-g-linear") return "mfl";
+  if (token.prefix === "mask-g-radial") return "mfr";
+  return token.prefix === "mask-g-conic" ? "mfc" : null;
 }
 
 function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
   const a = imageInfo(earlier);
   const b = imageInfo(later);
-  if (a == null || b == null || a.namespace !== b.namespace) return null;
+  if (a == null || b == null || a[0] !== b[0]) return null;
   if (earlier.prefix === "border-image" && later.prefix === "border-image-source") {
     return earlier.important && !later.important ? "later" : "none";
   }
-  if (a.generic || b.generic || a.kind !== b.kind) {
+  if (a[1] === "i" || b[1] === "i" || a[1] !== b[1]) {
     return replacementVerdictByImportance(earlier, later);
   }
-  if (a.kind === "generated-gradient" && b.kind === "generated-gradient" && a.family !== b.family) return "none";
+  if (a[1] === "f" && a !== b) return "none";
   return fallback === "none" ? "none" : null;
 }
 
@@ -311,11 +310,10 @@ function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): 
 }
 
 function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  const earlierIsRaw = !earlier.keyword && earlier.prefix === "transform";
-  const laterIsRaw = !later.keyword && later.prefix === "transform";
-  const earlierIsFunction = !earlier.keyword && transformFunctionPrefixes.has(earlier.prefix);
-  const laterIsFunction = !later.keyword && transformFunctionPrefixes.has(later.prefix);
-  if (!(earlierIsRaw && laterIsFunction) && !(earlierIsFunction && laterIsRaw)) return null;
+  if (earlier.keyword || later.keyword) return null;
+  const earlierIsRaw = earlier.prefix === "transform";
+  const laterIsRaw = later.prefix === "transform";
+  if (earlierIsRaw === laterIsRaw) return null;
   return replacementVerdictByImportance(earlier, later);
 }
 
@@ -365,10 +363,10 @@ function resolveScrollbarColorComposition(earlier: MergerTokenView, later: Merge
 }
 
 function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  const family = (token: MergerTokenView) => (token.keyword ? undefined : token.prefix.match(/^(translate|scale)(?:-[xyz])?$/)?.[1]);
-  const earlierFamily = family(earlier);
-  const laterFamily = family(later);
-  if (earlierFamily == null || earlierFamily !== laterFamily) return null;
+  if (earlier.keyword || later.keyword) return null;
+  const earlierFamily = earlier.prefix[0] === "t" ? "translate" : "scale";
+  const laterFamily = later.prefix[0] === "t" ? "translate" : "scale";
+  if (earlierFamily !== laterFamily) return null;
   const earlierDirect = earlier.prefix === earlierFamily && directIndividualRoot(earlier);
   const laterDirect = later.prefix === laterFamily && directIndividualRoot(later);
   if (earlierDirect === laterDirect) return null;
