@@ -1,12 +1,17 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DOCUMENT_LANGUAGES } from "./document-languages";
 
 const manifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8"));
 const defaults = manifest.contributes.configurationDefaults;
 const settings = manifest.contributes.configuration.properties;
 const colors = defaults["editor.semanticTokenColorCustomizations"];
 const semanticTokenScopes = manifest.contributes.semanticTokenScopes[0].scopes;
+
+test("activates only for supported documents", () => {
+  expect(manifest.activationEvents).toEqual(DOCUMENT_LANGUAGES.map((language) => `onLanguage:${language}`));
+});
 
 function colorDistance(a: string, b: string): number {
   const left = Number.parseInt(a.slice(1), 16);

@@ -256,7 +256,24 @@
     ]
   },
   "activationEvents": [
-    "onStartupFinished"
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:astro",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:jsx",
+    "onLanguage:tsx",
+    "onLanguage:php",
+    "onLanguage:css",
+    "onLanguage:postcss",
+    "onLanguage:scss",
+    "onLanguage:sass",
+    "onLanguage:less",
+    "onLanguage:markdown",
+    "onLanguage:mdx"
   ],
   "devDependencies": {
     "@teacss/language-server": "workspace:*",
