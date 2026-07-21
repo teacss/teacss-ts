@@ -275,6 +275,13 @@ describe("clsx input", () => {
     expect(cn`p:4 ${off && "p:8"} flex`).toEqual("p:4 flex");
   });
 
+  it("preserves forged tagged-template expression bounds", () => {
+    const strings = Object.assign(["a", "", "c"], { raw: ["a", "", "c"] }) as unknown as TemplateStringsArray;
+
+    expect(cn(strings, "b")).toEqual("a b c");
+    expect(cn(strings, "b", "d", "e", "ignored")).toEqual("a b d c e");
+  });
+
   it("handles empty and single inputs", () => {
     expect(cn()).toEqual("");
     expect(cn("flex")).toEqual("flex");

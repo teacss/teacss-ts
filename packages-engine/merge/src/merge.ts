@@ -699,11 +699,11 @@ function isTemplateStringsArray(value: unknown): value is TemplateStringsArray {
   return Array.isArray(value) && Object.hasOwn(value, "raw");
 }
 
-function buildTemplateInput(strings: TemplateStringsArray, expressions: readonly ClassValue[]): string {
+function buildTemplateInput(strings: TemplateStringsArray, args: readonly unknown[]): string {
   const inputs: ClassValue[] = [];
   for (let index = 0; index < strings.length; index++) {
     inputs.push(strings[index]);
-    if (index < expressions.length) inputs.push(expressions[index]);
+    if (index + 1 < args.length) inputs.push(args[index + 1] as ClassValue);
   }
   return toClassString(inputs);
 }
@@ -746,7 +746,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
   function merger(...args: unknown[]): string {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
-      const input = buildTemplateInput(first, args.slice(1) as ClassValue[]);
+      const input = buildTemplateInput(first, args);
       if (callSites === null) return run(input);
 
       const existingSite = callSites.get(first);
