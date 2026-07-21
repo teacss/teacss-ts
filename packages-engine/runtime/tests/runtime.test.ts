@@ -67,6 +67,30 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token", "third-token"]);
   });
 
+  it("reuses unchanged default extraction while staging a config reload", async () => {
+    let extractionCalls = 0;
+    const config: UserConfig = { rules: [["first-token", { color: "red" }]] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("first-token second-token", "app.tsx");
+    const prepareConfig = ctx.generator.prepareConfig.bind(ctx.generator);
+    ctx.generator.prepareConfig = async (...args) => {
+      const prepared = await prepareConfig(...args);
+      const applyExtractors = prepared.generator.applyExtractors.bind(prepared.generator);
+      prepared.generator.applyExtractors = (...extractorArgs) => {
+        extractionCalls++;
+        return applyExtractors(...extractorArgs);
+      };
+      return prepared;
+    };
+    config.rules = [["first-token", { color: "blue" }]];
+
+    await ctx.reloadConfig();
+
+    expect(extractionCalls).toEqual(0);
+    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
+  });
+
   it("tracks an explicit reload through the ready promise", async () => {
     const ctx = createContext();
     await ctx.ready;

@@ -1,8 +1,8 @@
 import process from "node:process";
 import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
 import { createRecoveryConfigLoader } from "@teacss/config";
-import type { PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
+import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { collectModuleCleanupErrors } from "./module-cleanup";
@@ -34,6 +34,12 @@ interface StagedTransformerModule {
 
 interface RuntimeTokenPublication {
   pendingAdds: Set<string>;
+}
+
+const defaultExtractor = extractorSplit.extract;
+
+function usesDefaultExtractor(extractors: readonly Extractor[]): boolean {
+  return extractorSplit.extract === defaultExtractor && extractors.length === 1 && extractors[0] === extractorSplit;
 }
 
 class AddedTokenSet extends Set<string> {
@@ -200,6 +206,9 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   async function stageReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, stagingFilter: (code: string, id: string) => boolean, snapshot: RuntimeModuleSnapshot[]) {
+    const currentExtractors = generator.config.extractors;
+    const candidateExtractors = prepared.config.extractors;
+    const canReuseDefaultExtraction = usesDefaultExtractor(currentExtractors) && usesDefaultExtractor(candidateExtractors);
     const includedByIndex = snapshot.map(({ code, content, id, source }) => {
       const input = source ?? content ?? code;
       return input != null && stagingFilter(input, id);
@@ -221,13 +230,16 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           const input = source ?? content ?? code;
           if (input == null) throw new Error(`Missing source for tracked module "${id}"`);
           const included = includedByIndex[index]!;
-          let output = code ?? content ?? input;
+          const previousOutput = code ?? content ?? input;
+          let output = previousOutput;
           if (source != null) {
             const transformed = await replayTransformerPipeline(nextTransformerContext.context, source, id);
             output = transformed?.code ?? source;
           }
-          const next = new Set<string>();
-          if (included) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
+          const previousTokens = moduleTokens.get(id);
+          const canReuseTokens = canReuseDefaultExtraction && included && previousTokens !== undefined && output === previousOutput;
+          const next = canReuseTokens ? previousTokens : new Set<string>();
+          if (included && !canReuseTokens) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
           return { code, content, id, included, next, output, source, version };
         }),
       );
