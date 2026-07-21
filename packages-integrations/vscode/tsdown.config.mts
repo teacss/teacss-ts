@@ -12,6 +12,7 @@ export default defineConfig([
     format: ["cjs"],
     platform: "node",
     deps: { neverBundle: ["vscode"], onlyBundle: false },
+    minify: true,
     sourcemap: true,
     clean: false,
     dts: false,
@@ -24,10 +25,21 @@ export default defineConfig([
     platform: "node",
     // Keep only the host-provided `vscode` module external.
     deps: { neverBundle: ["vscode"], onlyBundle: false },
-    // The server entry is a side-effect-only import; the language-server package
-    // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —
-    // this is an application bundle, not a library.
-    treeshake: false,
+    plugins: [
+      {
+        name: "preserve-language-server-entry",
+        async resolveId(source, importer) {
+          if (source !== "@teacss/language-server/server") return;
+          const resolved = await this.resolve(source, importer, { skipSelf: true });
+          return resolved ? { ...resolved, moduleSideEffects: true } : undefined;
+        },
+      },
+    ],
+    // The package marks its server entry as side-effectful, so the application
+    // can remove unused library code without dropping server startup. Preserve
+    // the flag explicitly while the workspace resolver normalizes that import.
+    treeshake: true,
+    minify: true,
     sourcemap: false,
     clean: false,
     dts: false,

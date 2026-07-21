@@ -1,6 +1,6 @@
 import { expect, it } from "bun:test";
 import { type ChildProcess, spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
@@ -32,6 +32,18 @@ function buildServer() {
 }
 
 buildServer();
+
+it("keeps the production bundles lean without dropping the side-effect server entry", () => {
+  const languageServerManifest = JSON.parse(readFileSync(join(repoRoot, "packages-integrations", "language-server", "package.json"), "utf8"));
+  const extensionBytes = statSync(join(here, "..", "dist", "extension.js")).size;
+  const serverBytes = readdirSync(join(here, "..", "dist"))
+    .filter((file) => file.endsWith(".mjs"))
+    .reduce((total, file) => total + statSync(join(here, "..", "dist", file)).size, 0);
+
+  expect(languageServerManifest.sideEffects).toEqual(["./dist/server.js"]);
+  expect(extensionBytes < 500_000).toEqual(true);
+  expect(serverBytes < 1_050_000).toEqual(true);
+});
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
 function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[], ready: (responses: Map<number, any>) => boolean = () => true): Promise<Map<number, any>> {

@@ -8,7 +8,9 @@
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/server.js"
+  ],
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
