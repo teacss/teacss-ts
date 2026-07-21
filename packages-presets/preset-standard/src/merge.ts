@@ -86,13 +86,6 @@ interface ImageInfo {
   family?: string;
 }
 
-interface GradientStopInfo {
-  family?: string;
-  field: string | undefined;
-  scope: string;
-  index: string;
-}
-
 interface MaskEdgeStopInfo {
   sides: readonly string[];
   index: string;
@@ -100,6 +93,7 @@ interface MaskEdgeStopInfo {
 }
 
 type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
+const gradientStopPattern = /^(?:mask-g-(linear|radial|conic)|(?:(bg|border|mask)-)?g)-([1-9])(?:-(color|position|angle))?$/;
 
 function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
@@ -219,25 +213,20 @@ function gradientComponentName(raw: string): string {
   return raw;
 }
 
-function gradientStopAtoms(stop: GradientStopInfo): readonly string[] {
-  const scope = stop.family == null ? [stop.scope] : [stop.scope, stop.family];
-  return [standardAtom("gradient", ...scope, "stop", stop.index, "active"), standardAtom("gradient", ...scope, "stop", stop.index, stop.field ?? "reset")];
+function ownsGradientStopField(family: string | undefined, field: string | undefined): boolean {
+  return field == null || field === "color" || family == null || field === (family === "conic" ? "angle" : "position");
 }
 
-function parseGradientStop(token: MergerTokenView): GradientStopInfo | null {
+function matchGradientStop(token: MergerTokenView): RegExpMatchArray | null {
   if (token.keyword) return null;
+  const match = token.prefix.match(gradientStopPattern);
+  return match != null && ownsGradientStopField(match[1], match[4]) ? match : null;
+}
 
-  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
-  if (familyStop) {
-    const [, family, index, field] = familyStop;
-    const ownedField = field == null || field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
-    return ownedField ? { family, field, scope: "mask", index } : null;
-  }
-
-  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
-  if (!stop) return null;
-  const scope = stop[1] ?? "g";
-  return { field: stop[3], scope, index: stop[2] };
+function gradientStopAtoms(stop: RegExpMatchArray): readonly string[] {
+  const scope = stop[1] == null ? (stop[2] ?? "g") : `mask:${stop[1]}`;
+  const base = `${STANDARD_ATOM_PREFIX}gradient:${scope}:stop:${stop[3]}`;
+  return [`${base}:active`, `${base}:${stop[4] ?? "reset"}`];
 }
 
 function gradientComponentGroup(token: MergerTokenView): readonly string[] | null {
@@ -251,7 +240,7 @@ function gradientComponentGroup(token: MergerTokenView): readonly string[] | nul
     return owned ? [standardAtom("gradient", "mask", family, name)] : null;
   }
 
-  const stop = parseGradientStop(token);
+  const stop = matchGradientStop(token);
   if (stop != null) return gradientStopAtoms(stop);
 
   const component = token.prefix.match(/^(?:(bg|border|mask)-)?g-(to|angle|from|at|pivot|shape|in)$/);
@@ -310,9 +299,14 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
 }
 
 function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  const a = parseGradientStop(earlier);
-  const b = parseGradientStop(later);
-  if (a == null || b == null || a.scope !== b.scope || a.family !== b.family || a.index !== b.index || (a.field != null && b.field != null)) return null;
+  if (earlier.keyword || later.keyword) return null;
+  const root = earlier.prefix.length <= later.prefix.length ? earlier.prefix : later.prefix;
+  const extended = root === earlier.prefix ? later.prefix : earlier.prefix;
+  if (!extended.startsWith(root)) return null;
+
+  const match = root.match(gradientStopPattern);
+  const field = root.length === extended.length ? undefined : extended.slice(root.length + 1);
+  if (match == null || match[4] != null || (field != null && (extended[root.length] !== "-" || (field !== "color" && field !== "position" && field !== "angle"))) || !ownsGradientStopField(match[1], field)) return null;
   return replacementVerdictByImportance(earlier, later);
 }
 

@@ -127,6 +127,9 @@ describe("standard merge plugin", () => {
     expect(calls).toEqual(0);
     expect(merge("mask-g-linear-1-angle:45", "mask-g-linear-1-angle:90")).toEqual("mask-g-linear-1-angle:45 mask-g-linear-1-angle:90");
     expect(calls).toEqual(1);
+    calls = 0;
+    expect(merge("mask-g-conic-1-position:20", "mask-g-conic-1-position:80")).toEqual("mask-g-conic-1-position:20 mask-g-conic-1-position:80");
+    expect(calls).toEqual(1);
   });
 });
 
@@ -234,6 +237,7 @@ describe("gradient and image footprints", () => {
   });
 
   it("uses reset defaults for every gradient stop root value", () => {
+    expect(cn("g-1:red", "g-1:blue")).toEqual("g-1:blue");
     expect(cn("g-1-color:red", "g-1:foo")).toEqual("g-1:foo");
     expect(cn("g-1-position:20", "g-1:")).toEqual("g-1:");
     expect(cn("g-1:none", "g-1-color:blue")).toEqual("g-1-color:blue");
