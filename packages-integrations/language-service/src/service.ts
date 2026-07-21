@@ -299,17 +299,18 @@ export class TeacssLanguageService {
    */
   async getDiagnostics(doc: TextDocument): Promise<Diagnostic[]> {
     try {
+      if (!isCssId(uriToFsPath(doc.uri))) {
+        this.clearFeatureFailure("diagnostics", doc.uri);
+        return [];
+      }
+
       const target = await this.resolveTargetContext(doc);
       if (!target) {
         this.clearFeatureFailure("diagnostics", doc.uri);
         return [];
       }
 
-      const { ctx, id, code } = target;
-      if (!isCssId(id)) {
-        this.clearFeatureFailure("diagnostics", doc.uri);
-        return [];
-      }
+      const { ctx, code } = target;
 
       const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
       const themeKeys = Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");

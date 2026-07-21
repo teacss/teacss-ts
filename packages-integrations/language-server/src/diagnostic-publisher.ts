@@ -2,9 +2,9 @@ export interface DiagnosticDocument {
   uri: string;
 }
 
-export interface DiagnosticPublisherOptions<TDocument extends DiagnosticDocument> {
-  getDiagnostics(document: TDocument): Promise<readonly unknown[]>;
-  sendDiagnostics(uri: string, diagnostics: readonly unknown[]): void;
+export interface DiagnosticPublisherOptions<TDocument extends DiagnosticDocument, TDiagnostic = unknown> {
+  getDiagnostics(document: TDocument): Promise<readonly TDiagnostic[]>;
+  sendDiagnostics(uri: string, diagnostics: readonly TDiagnostic[]): void | Promise<void>;
   reportError(uri: string, error: unknown): void;
 }
 
@@ -17,7 +17,7 @@ function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
 }
 
-export function createDiagnosticPublisher<TDocument extends DiagnosticDocument>(options: DiagnosticPublisherOptions<TDocument>): DiagnosticPublisher<TDocument> {
+export function createDiagnosticPublisher<TDocument extends DiagnosticDocument, TDiagnostic = unknown>(options: DiagnosticPublisherOptions<TDocument, TDiagnostic>): DiagnosticPublisher<TDocument> {
   const latestRequests = new Map<string, number>();
   const reportedFailures = new Map<string, string>();
   let nextRequest = 0;
@@ -31,7 +31,7 @@ export function createDiagnosticPublisher<TDocument extends DiagnosticDocument>(
         const diagnostics = await options.getDiagnostics(document);
         if (latestRequests.get(document.uri) !== request) return;
 
-        options.sendDiagnostics(document.uri, diagnostics);
+        await options.sendDiagnostics(document.uri, diagnostics);
         reportedFailures.delete(document.uri);
       } catch (error) {
         if (latestRequests.get(document.uri) !== request) return;

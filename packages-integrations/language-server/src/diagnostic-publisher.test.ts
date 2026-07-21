@@ -56,6 +56,33 @@ it("does not publish pending diagnostics after a document is invalidated", async
   expect(sent).toEqual([]);
 });
 
+it("waits for asynchronous diagnostic delivery to finish", async () => {
+  const delivery = deferred<void>();
+  const deliveryStarted = deferred<void>();
+  let finished = false;
+  const publisher = createDiagnosticPublisher<TestDocument>({
+    async getDiagnostics() {
+      return ["diagnostic"];
+    },
+    sendDiagnostics() {
+      deliveryStarted.resolve();
+      return delivery.promise;
+    },
+    reportError() {},
+  });
+
+  const publication = publisher.publish({ uri: "file:///app.tsx", version: 1 }).then(() => {
+    finished = true;
+  });
+  await deliveryStarted.promise;
+  await Promise.resolve();
+
+  expect(finished).toEqual(false);
+  delivery.resolve();
+  await publication;
+  expect(finished).toEqual(true);
+});
+
 it("deduplicates consecutive diagnostic failures and reports them again after recovery", async () => {
   const reports: string[] = [];
   let shouldFail = true;
@@ -79,4 +106,30 @@ it("deduplicates consecutive diagnostic failures and reports them again after re
   await publisher.publish(document);
 
   expect(reports).toEqual(["file:///app.tsx: diagnostics failed", "file:///app.tsx: diagnostics failed"]);
+});
+
+it("handles rejected asynchronous deliveries and reports them again after recovery", async () => {
+  const reports: string[] = [];
+  let shouldFail = true;
+  const publisher = createDiagnosticPublisher<TestDocument, string>({
+    async getDiagnostics() {
+      return ["diagnostic"];
+    },
+    async sendDiagnostics() {
+      if (shouldFail) throw new Error("delivery failed");
+    },
+    reportError(uri, error) {
+      reports.push(`${uri}: ${error instanceof Error ? error.message : String(error)}`);
+    },
+  });
+  const document = { uri: "file:///app.tsx", version: 1 };
+
+  await publisher.publish(document);
+  await publisher.publish(document);
+  shouldFail = false;
+  await publisher.publish(document);
+  shouldFail = true;
+  await publisher.publish(document);
+
+  expect(reports).toEqual(["file:///app.tsx: delivery failed", "file:///app.tsx: delivery failed"]);
 });

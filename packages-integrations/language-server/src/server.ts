@@ -1,8 +1,10 @@
 import process from "node:process";
+import { isCssId } from "@teacss/core";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
+import type { Diagnostic } from "vscode-languageserver-types";
 import { registerColorProvider } from "./capabilities/colorProvider";
 import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
@@ -119,14 +121,12 @@ function reportServerError(action: string, error: unknown) {
   connection.console.error(`[teacss] ${action}: ${error instanceof Error ? error.message : String(error)}`);
 }
 
-const diagnosticPublisher = createDiagnosticPublisher<TextDocument>({
+const diagnosticPublisher = createDiagnosticPublisher<TextDocument, Diagnostic>({
   async getDiagnostics(document) {
     return (await service?.getDiagnostics(document)) ?? [];
   },
   sendDiagnostics(uri, diagnostics) {
-    // `as never` bridges a vscode-languageserver-types version skew between
-    // language-service (3.18) and the server connection (3.17) — same shape.
-    connection.sendDiagnostics({ uri, diagnostics: diagnostics as never });
+    return connection.sendDiagnostics({ uri, diagnostics: [...diagnostics] });
   },
   reportError(uri, error) {
     reportServerError(`Failed to publish diagnostics for ${uri}`, error);
@@ -222,7 +222,6 @@ connection.onDidChangeConfiguration(async (change) => {
     mergeSettings(nextSettings);
     await applyConfiguredRoots();
     await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
-    service?.resetAutoCompleteCache();
   }
 });
 
@@ -274,7 +273,7 @@ connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
 
 /** Compute + push diagnostics (e.g. unregistered `@custom` vars) for a document. */
 async function publishDiagnostics(doc: TextDocument) {
-  if (!service) return;
+  if (!service || !isCssId(uriToFsPath(doc.uri))) return;
   await diagnosticPublisher.publish(doc);
 }
 

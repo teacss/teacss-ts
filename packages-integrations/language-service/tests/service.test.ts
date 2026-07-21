@@ -477,6 +477,22 @@ it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
   expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
 });
 
+it("skips context resolution for diagnostics outside CSS-family documents", async () => {
+  const warnings: string[] = [];
+  const { root, service } = await createWorkspace(defaultSettings, {
+    log: noop,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+  service.contextManager.resolveClosestContext = async () => {
+    throw new Error("context resolution should not run");
+  };
+
+  expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
+  expect(warnings).toEqual([]);
+});
+
 it("warns once on repeated diagnostic failures and reports them again after recovery", async () => {
   const warnings: string[] = [];
   const { root, service } = await createWorkspace(defaultSettings, {
