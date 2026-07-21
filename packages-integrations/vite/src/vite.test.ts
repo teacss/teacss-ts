@@ -193,6 +193,11 @@ it("reuses a generated CSS snapshot until source extraction invalidates it", asy
   expect(repeated).toEqual(first);
   expect(generate.mock.calls.length).toEqual(1);
 
+  await main.transform('<div class="p:4"></div>', id);
+  const unchanged = await main.load(resolved);
+  expect(unchanged).toEqual(first);
+  expect(generate.mock.calls.length).toEqual(1);
+
   await main.transform('<div class="p:2"></div>', id);
   const changed = await main.load(resolved);
   expect(changed.includes(".p\\:2")).toEqual(true);
@@ -204,6 +209,46 @@ it("reuses a generated CSS snapshot until source extraction invalidates it", asy
   const rebound = await main.load(resolved);
   expect(rebound).toEqual(changed);
   expect(generate.mock.calls.length).toEqual(3);
+  generate.mockRestore();
+});
+
+it("reuses generated CSS when an HTML transform extracts the same tokens", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+  const id = join(root, "snapshot-index.html");
+
+  await main.configResolved({ command: "serve", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  const html = '<div class="p:4"></div>';
+  await main.transformIndexHtml.handler(html, { filename: id });
+  const generate = spyOn(ctx.generator, "generate");
+
+  const first = await main.load(resolved);
+  await main.transformIndexHtml.handler(html, { filename: id });
+  const unchanged = await main.load(resolved);
+
+  expect(unchanged).toEqual(first);
+  expect(generate.mock.calls.length).toEqual(1);
+  generate.mockRestore();
+});
+
+it("reuses generated CSS after an unrelated file deletion", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+
+  await main.configResolved({ command: "serve", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="p:4"></div>', join(root, "tracked.html"));
+  const generate = spyOn(ctx.generator, "generate");
+
+  const first = await main.load(resolved);
+  await main.watchChange(join(root, "untracked.html"), { event: "delete" });
+  const unchanged = await main.load(resolved);
+
+  expect(unchanged).toEqual(first);
+  expect(generate.mock.calls.length).toEqual(1);
   generate.mockRestore();
 });
 
@@ -1241,6 +1286,26 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   expect(bundle["b.css"].source).toContain("padding");
   expect(bundle["b.css"].source).not.toContain("teacss-placeholder");
   expect(bundle["image.bin"].source).toEqual(binaryAsset);
+});
+
+it("skips stylesheet generation when no CSS asset contains the build placeholder", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
+
+  await main.configResolved({ command: "build", root });
+  await main.transform('<div class="p:4"></div>', join(root, "no-placeholder.html"));
+  const generate = spyOn(ctx.generator, "generate");
+  const bundle: Record<string, any> = {
+    "app.css": { type: "asset", fileName: "app.css", source: ".app{display:block}" },
+    "app.js": { type: "chunk", fileName: "app.js", code: "export {}" },
+  };
+
+  await main.generateBundle({}, bundle);
+
+  expect(bundle["app.css"].source).toEqual(".app{display:block}");
+  expect(generate.mock.calls.length).toEqual(0);
+  generate.mockRestore();
 });
 
 it("invalidates generated CSS snapshots when the build context changes", async () => {

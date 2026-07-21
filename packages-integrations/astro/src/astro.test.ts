@@ -2,6 +2,7 @@ import { afterEach, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
+import { normalizePath } from "vite";
 import { pluginTeacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
@@ -55,6 +56,44 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
   expect(await inject.resolveId.call({ resolve: () => {} }, "teacss-astro")).toBe("teacss-astro");
   expect(inject.load("teacss-astro")).toContain('import "virtual:teacss.css"');
   expect(inject.load("/project/not-teacss-astro")).toBeUndefined();
+});
+
+it("aligns a custom generated stylesheet id through Vite resolution", async () => {
+  const integration = pluginTeacss({ presets: [presetStandard()], virtualModulePrefix: "tea+dev" });
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const plugins = viteConfig.vite.plugins.flat();
+  const main = plugins.find((plugin: any) => plugin.name === "teacss");
+  const inject = plugins.find((plugin: any) => plugin.name === "teacss:astro");
+  await main.configResolved({ command: "serve", root, plugins });
+  inject.configResolved({ root, plugins });
+  const resolutions: unknown[][] = [];
+  const importer = join(root, "page.astro");
+
+  const resolved = await inject.resolveId.call(
+    {
+      resolve(...args: unknown[]) {
+        resolutions.push(args);
+        return { id: args[0] };
+      },
+    },
+    "/tea+dev.css",
+    importer,
+  );
+
+  expect(resolved).toEqual({ id: normalizePath(join(root, "/tea+dev.css")) });
+  expect(resolutions).toEqual([[normalizePath(join(root, "/tea+dev.css")), importer, { skipSelf: true }]]);
+});
+
+it("reports a missing TeaCSS Vite API during configuration", () => {
+  const integration = pluginTeacss();
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const inject = viteConfig.vite.plugins.flat().find((plugin: any) => plugin.name === "teacss:astro");
+
+  expect(() => inject.configResolved({ root, plugins: [inject] })).toThrow("[@teacss/astro] Unable to find TeaCSS Vite plugin API");
 });
 
 it("uses string injection options as complete module statements", () => {

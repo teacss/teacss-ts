@@ -3,6 +3,7 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
+import MagicString from "magic-string";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
 import { acquireModuleLifecycle, getModuleContent, getModulePhaseVersion, getModulePipelineVersion, getModuleRemovalVersion, getModuleSource } from "../src/module-state";
 import { getTransformerContext } from "../src/transformer-context";
@@ -2922,6 +2923,53 @@ describe("applyTransformers", () => {
     ]);
     const res = await applyTransformerPipeline(ctx, "a", "a.ts");
     expect(res?.code).toBe("aPDS");
+  });
+
+  it("defers source-map generation until a pipeline result map is read", async () => {
+    const generateMap = spyOn(MagicString.prototype, "generateMap");
+    const ctx = ctxWith([
+      { enforce: "pre", transform: (s: any) => s.append("P") },
+      { enforce: "default", transform: (s: any) => s.append("D") },
+      { enforce: "post", transform: (s: any) => s.append("S") },
+    ]);
+
+    const result = await applyTransformerPipeline(ctx, "a", "a.ts");
+    const callsBeforeMapRead = generateMap.mock.calls.length;
+    const map = result?.map;
+    const repeatedMap = result?.map;
+    const callsAfterMapRead = generateMap.mock.calls.length;
+    generateMap.mockRestore();
+
+    expect(result?.code).toEqual("aPDS");
+    expect(callsBeforeMapRead).toEqual(0);
+    expect(callsAfterMapRead).toEqual(3);
+    expect(map?.sourcesContent).toEqual(["a"]);
+    expect(repeatedMap).toBe(map);
+    if (result && map) {
+      const replacement = { ...map, mappings: "replacement" };
+      result.map = replacement;
+      expect(result.map).toBe(replacement);
+    }
+  });
+
+  it("keeps a lazy source map isolated from a transformer reference retained by user code", async () => {
+    let retained!: MagicString;
+    const ctx = ctxWith([
+      {
+        transform(code: MagicString) {
+          retained = code;
+          code.remove(0, 1);
+        },
+      },
+    ]);
+
+    const baseline = await applyTransformerPipeline(ctx, "abc", "baseline.ts");
+    const expectedMappings = baseline?.map.mappings;
+    const result = await applyTransformerPipeline(ctx, "abc", "lazy.ts");
+    retained.prepend("later");
+
+    expect(result?.code).toEqual("bc");
+    expect(result?.map.mappings).toEqual(expectedMappings);
   });
 
   it("stops after a transformer introduces the ignore marker", async () => {

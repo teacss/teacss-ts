@@ -8,6 +8,8 @@
 // workspace ESM packages at config-load — but the functions run under the real
 // runtime, where they resolve. Type-only imports below are erased, so they never
 // hit jiti.
+
+import { statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
@@ -31,6 +33,17 @@ function matches(pattern: RegExp, value: string): boolean {
   const matched = pattern.test(value);
   pattern.lastIndex = 0;
   return matched;
+}
+
+function hasDirectiveSyntax(code: string): boolean {
+  return code.includes("@apply") || code.includes("--at-apply") || code.includes("@screen") || code.includes("theme(") || code.includes("icon(");
+}
+
+function addConfigDependency(source: string, addDependency: (file: string) => void, addMissingDependency: (file: string) => void, addContextDependency: (directory: string) => void) {
+  const stats = statSync(source, { throwIfNoEntry: false });
+  if (!stats) addMissingDependency(source);
+  else if (stats.isDirectory()) addContextDependency(source);
+  else addDependency(source);
 }
 
 export interface TeacssGenerateOptions {
@@ -60,19 +73,19 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   /**
    * Inline `@apply` (plus `@screen` / `theme()` / `icon()`) in `.css` files —
    * `@apply p:4 radius:2x;` inside a rule becomes the resolved declarations,
-   * conditioned tokens (`@apply p:4@hover`) become host-scoped rules. The
-   * transformer fast-bails on files with none of these, so scanning every `.css`
-   * is cheap. `false` disables it; `{ test }` narrows the scope (default: all CSS).
+   * conditioned tokens (`@apply p:4@hover`) become host-scoped rules. A lexical
+   * guard skips config and transformer setup for ordinary CSS. `false` disables
+   * it; `{ test }` narrows the scope (default: all CSS).
    * @default enabled, scope = all `.css`
    */
   apply?: boolean | { test?: RegExp };
 }
 
 /** Read every matched file; tolerate a file deleted between globbing and reading. */
-async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: string[] }> {
+async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: Promise<string>[] }> {
   const { glob } = await import("tinyglobby");
   const files = await glob(globs, { cwd, absolute: true, ignore });
-  const sources = await Promise.all(files.map(readSourceFile));
+  const sources = files.map(readSourceFile);
   return { files, sources };
 }
 
@@ -181,7 +194,6 @@ export async function optimize(css: string, { minify = true, targets, browsersli
     minify,
     errorRecovery: true,
     targets: resolvedTargets,
-    customAtRules: { "position-try": { prelude: "<custom-ident>", body: "declaration-list" } },
   });
   return { css: protectedAll.restore(out.code.toString()), skipped: out.warnings?.length ?? 0 };
 }
@@ -243,6 +255,7 @@ async function applyDirectives(code: string, id: string | undefined, generator: 
  * byte-identical string when the input has none of those directives.
  */
 export async function transformCss(code: string, options: TeacssGenerateOptions = {}, id?: string): Promise<string> {
+  if (!hasDirectiveSyntax(code)) return code;
   return applyDirectives(code, id, await resolveGenerator(options));
 }
 
@@ -287,15 +300,21 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
       // One transform over CSS: all `.css` when @apply is on (a superset that still
       // covers the entry even if `apply.test` narrows the scope), else just the
-      // entry. Every matched file gets the @apply pass (fast-bailed); the entry
-      // additionally gets its `@teacss` spliced with generated utilities.
-      api.transform({ test: applyEnabled ? CSS_FILE_RE : test }, async ({ code, environment, addDependency, resourcePath }) => {
+      // entry. Ordinary non-entry CSS returns before config resolution; directive
+      // candidates get the @apply pass, and the entry also gets `@teacss` spliced.
+      api.transform({ test: applyEnabled ? CSS_FILE_RE : test }, async ({ code, environment, addDependency, addMissingDependency, addContextDependency, resourcePath }) => {
         const path = resourcePath || "";
+        const entryCandidate = matches(test, path);
+        const hasDirectives = applyEnabled && hasDirectiveSyntax(code);
+        const applyCandidate = hasDirectives && matches(applyTest, path);
+        if (!entryCandidate && !applyCandidate) return code;
+
         const { parseEntry } = await import("@teacss/config");
-        const entry = matches(test, path) ? parseEntry(code) : undefined;
+        const entry = entryCandidate ? parseEntry(code) : undefined;
         // Entry = the configured entry file carrying an exact, top-level
         // `@teacss;` placeholder outside comments, strings, and nested CSS.
         const isEntry = entry?.hasTeacss === true;
+        if (!isEntry && !applyCandidate) return code;
         const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         const entryId = resourcePath || resolve(entryBase, "index.css");
@@ -317,7 +336,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
               .catch(async (error) => {
                 const { getConfigSourcesFromError } = await import("@teacss/config");
                 const failureSources = getConfigSourcesFromError(error);
-                for (const source of failureSources) addDependency(source);
+                for (const source of failureSources) addConfigDependency(source, addDependency, addMissingDependency, addContextDependency);
                 const previous = lastEntryGenerators.get(environment.name);
                 if (!previous || previous.id !== entryId) throw error;
                 const sources = Array.from(new Set([...previous.state.sources, ...failureSources]));
@@ -340,13 +359,13 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
           }
         };
 
-        // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
-        // plus the entry itself before its splice. Fast-bail keeps it cheap.
+        // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) in each lexical
+        // candidate, including the entry itself before its splice.
         let working = code;
         let activeGenerator: GeneratorSnapshot | undefined;
-        if (applyEnabled && (isEntry || matches(applyTest, path))) {
+        if (hasDirectives && (isEntry || applyCandidate)) {
           activeGenerator = await getApplyGenerator(environment.name);
-          for (const source of activeGenerator.sources) addDependency(source);
+          for (const source of activeGenerator.sources) addConfigDependency(source, addDependency, addMissingDependency, addContextDependency);
           working = await applyDirectives(code, path, activeGenerator.generator);
         }
 
@@ -388,7 +407,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         for (const file of files) addDependency(file);
         // Presets are loaded outside Rspack's module graph. Register their entry
         // files explicitly so a package rebuild also regenerates the entry CSS.
-        for (const file of presetDependencies) addDependency(file);
+        for (const file of presetDependencies) addConfigDependency(file, addDependency, addMissingDependency, addContextDependency);
 
         const isProd = (environment.config.mode ?? process.env.NODE_ENV) === "production";
 

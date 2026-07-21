@@ -32,11 +32,30 @@ function composeSourceMaps(maps: EncodedSourceMap[], original: string): EncodedS
   }) as EncodedSourceMap;
 }
 
-function unchangedTransformResult(code: string, id: string) {
+function transformResult(code: string, createMap: () => EncodedSourceMap) {
+  let map: EncodedSourceMap | undefined;
+  let mapFactory: (() => EncodedSourceMap) | undefined = createMap;
+  let mapResolved = false;
   return {
     code,
-    map: new MagicString(code).generateMap({ hires: true, includeContent: true, source: id }) as EncodedSourceMap,
+    get map() {
+      if (!mapResolved) {
+        map = mapFactory!();
+        mapFactory = undefined;
+        mapResolved = true;
+      }
+      return map!;
+    },
+    set map(value) {
+      map = value;
+      mapFactory = undefined;
+      mapResolved = true;
+    },
   };
+}
+
+function unchangedTransformResult(code: string, id: string) {
+  return transformResult(code, () => new MagicString(code).generateMap({ hires: true, includeContent: true, source: id }) as EncodedSourceMap);
 }
 
 async function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext, lifecycleContext: TeacssPluginContext) {
@@ -69,7 +88,7 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
   let code = original;
   let skipMap: Map<string, string> | undefined;
   let s: MagicString | undefined;
-  let maps: EncodedSourceMap[] | undefined;
+  let createMaps: Array<() => EncodedSourceMap> | undefined;
 
   for (const t of transformers) {
     if (t.idFilter) {
@@ -85,17 +104,20 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
     await t.transform(s, id, transformerContext);
     if (s.hasChanged()) {
       code = restoreSkipCode(s.toString(), activeSkipMap);
-      (maps ??= []).push(s.generateMap({ hires: true, source: id }) as EncodedSourceMap);
+      const changed = s.clone();
+      (createMaps ??= []).push(() => changed.generateMap({ hires: true, source: id }) as EncodedSourceMap);
       activeSkipMap.clear();
       s = undefined;
     }
   }
 
   if (code !== original) {
-    return {
-      code,
-      map: composeSourceMaps(maps!, original),
-    };
+    return transformResult(code, () =>
+      composeSourceMaps(
+        createMaps!.map((createMap) => createMap()),
+        original,
+      ),
+    );
   }
 }
 
@@ -215,18 +237,25 @@ async function runTransformerPipeline(transformerContext: TeacssPluginContext, o
 
   let code = original;
   let result: Awaited<ReturnType<typeof runTransformers>>;
-  const maps: EncodedSourceMap[] = [];
+  const results: NonNullable<Awaited<ReturnType<typeof runTransformers>>>[] = [];
 
   for (const enforce of ["pre", "default", "post"] as const) {
     const next = await runSelectedTransformers(transformerContext, selectTransformers(transformerContext, enforce), code, id);
     if (!next) continue;
     code = next.code;
-    maps.push(next.map);
+    results.push(next);
     result = next;
     if (enforce !== "post" && code.includes(IGNORE_COMMENT)) break;
   }
 
-  return result ? { ...result, map: composeSourceMaps(maps, original) } : undefined;
+  return result
+    ? transformResult(result.code, () =>
+        composeSourceMaps(
+          results.map(({ map }) => map),
+          original,
+        ),
+      )
+    : undefined;
 }
 
 async function restoreLatestTransformerState(ctx: TeacssPluginContext, id: string) {

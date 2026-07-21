@@ -45,9 +45,10 @@
     "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {
-    "@storybook/react": "10.5.2",
+    "@storybook/react": "10.5.3",
+    "axios": "1.18.1",
     "esbuild": "0.28.1",
-    "storybook": "10.5.2"
+    "storybook": "10.5.3"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.4",
@@ -57,10 +58,10 @@
     "@rsbuild/core": "^2.1.6",
     "@rsbuild/plugin-react": "^2.1.0",
     "@rsbuild/plugin-svgr": "^2.0.5",
-    "@storybook/addon-links": "^10.5.2",
-    "@storybook/addon-themes": "^10.5.2",
-    "@storybook/cli": "^10.5.2",
-    "@storybook/react": "^10.5.2",
+    "@storybook/addon-links": "^10.5.3",
+    "@storybook/addon-themes": "^10.5.3",
+    "@storybook/cli": "^10.5.3",
+    "@storybook/react": "^10.5.3",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
     "@types/css-tree": "catalog:",
@@ -73,10 +74,10 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "sort-package-json": "4.0.0",
-    "storybook": "^10.5.2",
+    "storybook": "^10.5.3",
     "storybook-react-rsbuild": "^3.3.4",
     "tinyglobby": "catalog:",
-    "tsdown": "^0.22.9",
+    "tsdown": "^0.22.12",
     "typescript": "npm:typescript@^6.0.3",
     "unrun": "^0.3.1"
   },
@@ -87,7 +88,7 @@
     "@jridgewell/remapping": "^2.3.5",
     "@tailwindcss/vite": "^4.3.3",
     "@colordx/core": "^5.5.0",
-    "astro": "^7.1.1",
+    "astro": "^7.1.3",
     "tailwindcss": "^4.3.3",
     "vite": "^8.1.5",
     "vscode-languageserver": "^10.1.0",
@@ -100,7 +101,7 @@
     "consola": "^3.4.2",
     "fzf": "^0.5.2",
     "jiti": "^2.7.0",
-    "lightningcss": "^1.32.0",
+    "lightningcss": "^1.33.0",
     "lru-cache": "^11.5.2",
     "magic-string": "^1.0.0",
     "ofetch": "^1.5.1",
@@ -112,6 +113,6 @@
     "unplugin-utils": "^0.3.2"
   },
   "patchedDependencies": {
-    "storybook@10.5.2": "patches/storybook@10.5.2.patch"
+    "storybook@10.5.3": "patches/storybook@10.5.3.patch"
   }
 }

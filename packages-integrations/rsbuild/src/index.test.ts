@@ -8,11 +8,11 @@ import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, tran
 const CONFIG = { config: { presets: [presetStandard()] } };
 
 /** Capture the single `api.transform` handler so it can be invoked directly. */
-function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}) {
-  let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void }) => Promise<string | { code: string }>;
+function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}, addMissingDependency: (file: string) => void = () => {}, addContextDependency: (directory: string) => void = () => {}) {
+  let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void; addMissingDependency: (file: string) => void; addContextDependency: (directory: string) => void }) => Promise<string | { code: string }>;
   let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
   plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), onBeforeEnvironmentCompile: (fn: typeof beforeCompile) => (beforeCompile = fn), logger: { warn() {}, info() {} } } as any);
-  const run = (code: string, resourcePath: string, environmentName = "web") => handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency });
+  const run = (code: string, resourcePath: string, environmentName = "web") => handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency, addMissingDependency, addContextDependency });
   run.beforeCompile = async (environmentName = "web") => {
     await beforeCompile?.({ environment: { name: environmentName } });
   };
@@ -57,6 +57,26 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const runApply = harness(pluginTeacss({ ...CONFIG, apply: { test: /\.css$/g } }));
     expect(text(await runApply(".a{ @apply p:4; }", "/a.css"))).toContain("padding");
     expect(text(await runApply(".b{ @apply p:4; }", "/b.css"))).toContain("padding");
+  });
+
+  it("does not resolve TeaCSS config for ordinary non-entry CSS", async () => {
+    let presetResolutions = 0;
+    const run = harness(
+      pluginTeacss({
+        config: {
+          presets: [
+            () => {
+              presetResolutions++;
+              return presetStandard();
+            },
+          ],
+        },
+      }),
+    );
+    const css = ".button{color:red}";
+
+    expect(text(await run(css, "/proj/button.css"))).toEqual(css);
+    expect(presetResolutions).toEqual(0);
   });
 
   it("registers each @preset entry as a watch dependency", async () => {
@@ -108,7 +128,12 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
-    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+    const missingDependencies: string[] = [];
+    const run = harness(
+      pluginTeacss(),
+      (file) => dependencies.push(file),
+      (file) => missingDependencies.push(file),
+    );
 
     try {
       const first = text(await run(entryCss, entry));
@@ -118,7 +143,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       await run.beforeCompile();
       const recovered = text(await run(entryCss, entry));
       expect(recovered.includes("color:red")).toEqual(true);
-      expect(dependencies.includes(missing)).toEqual(true);
+      expect(missingDependencies.includes(missing)).toEqual(true);
+      expect(dependencies.includes(missing)).toEqual(false);
 
       await writeFile(missing, 'export const color = "blue";\n');
       await run.beforeCompile();
@@ -139,7 +165,12 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     await writeFile(preset, 'import { color } from "./missing.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
-    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+    const missingDependencies: string[] = [];
+    const run = harness(
+      pluginTeacss(),
+      (file) => dependencies.push(file),
+      (file) => missingDependencies.push(file),
+    );
     let rejected = false;
 
     try {
@@ -151,7 +182,43 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     }
 
     expect(rejected).toEqual(true);
-    expect(dependencies.includes(missing)).toEqual(true);
+    expect(missingDependencies.includes(missing)).toEqual(true);
+    expect(dependencies.includes(missing)).toEqual(false);
+  });
+
+  it("registers an existing preset resolution directory as a context dependency", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-directory-"));
+    const entry = join(root, "index.css");
+    const preset = join(root, "preset.mjs");
+    const dependencyDirectory = join(root, "dependency");
+    const entryCss = '@preset "./preset.mjs";\n@teacss;';
+    await mkdir(dependencyDirectory);
+    const resolvedDependencyDirectory = await realpath(dependencyDirectory);
+    await writeFile(preset, 'import { color } from "./dependency";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(entry, entryCss);
+    const dependencies: string[] = [];
+    const missingDependencies: string[] = [];
+    const contextDependencies: string[] = [];
+    const run = harness(
+      pluginTeacss(),
+      (file) => dependencies.push(file),
+      (file) => missingDependencies.push(file),
+      (directory) => contextDependencies.push(directory),
+    );
+    let rejected = false;
+
+    try {
+      await run(entryCss, entry);
+    } catch {
+      rejected = true;
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+
+    expect(rejected).toEqual(true);
+    expect(contextDependencies.includes(resolvedDependencyDirectory)).toEqual(true);
+    expect(dependencies.includes(resolvedDependencyDirectory)).toEqual(false);
+    expect(missingDependencies.includes(resolvedDependencyDirectory)).toEqual(false);
   });
 
   it("evaluates an inline entry preset once per transform", async () => {
@@ -230,7 +297,12 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
     await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
     const dependencies: string[] = [];
-    const run = harness(pluginTeacss({ cwd: root, configPath: entry }), (file) => dependencies.push(file));
+    const missingDependencies: string[] = [];
+    const run = harness(
+      pluginTeacss({ cwd: root, configPath: entry }),
+      (file) => dependencies.push(file),
+      (file) => missingDependencies.push(file),
+    );
 
     try {
       const first = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
@@ -240,7 +312,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       await run.beforeCompile();
       const recovered = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
       expect(recovered.includes("color:red")).toEqual(true);
-      expect(dependencies.includes(missing)).toEqual(true);
+      expect(missingDependencies.includes(missing)).toEqual(true);
+      expect(dependencies.includes(missing)).toEqual(false);
 
       await writeFile(missing, 'export const color = "blue";\n');
       await run.beforeCompile();
@@ -349,6 +422,24 @@ describe("@teacss/rsbuild transformCss (@apply in .css)", () => {
   it("fast-bails: CSS without @apply/@screen/theme()/icon() is byte-identical", async () => {
     const css = ".x{ color: red; margin: 0; }";
     expect(await transformCss(css, CONFIG)).toBe(css);
+  });
+
+  it("fast-bails before resolving config for ordinary CSS", async () => {
+    let presetResolutions = 0;
+    const css = ".x{color:red}";
+    const options = {
+      config: {
+        presets: [
+          () => {
+            presetResolutions++;
+            return presetStandard();
+          },
+        ],
+      },
+    };
+
+    expect(await transformCss(css, options)).toEqual(css);
+    expect(presetResolutions).toEqual(0);
   });
 });
 

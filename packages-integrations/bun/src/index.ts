@@ -42,7 +42,6 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
       });
       const root = build.config.root ?? process.cwd();
       await ctx.updateRoot(root);
-      await ctx.ready;
       const pendingLoads = new Set<Promise<unknown>>();
       const transformedModules = new Set<string>();
       let initialBuild = true;

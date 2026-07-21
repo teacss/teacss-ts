@@ -250,7 +250,6 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       } else {
         if (ctx.modules.has(id)) await ctx.extract("", id);
       }
-      clearGeneratedCss();
       return transformed ?? null;
     } finally {
       if (latestTransforms.get(id) === request) latestTransforms.delete(id);
@@ -375,7 +374,6 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       async handler(html, { filename }) {
         if (ctx.filter(html, filename)) await ctx.extract(html, filename);
         else if (ctx.modules.has(filename)) await ctx.extract("", filename);
-        invalidateEntry();
       },
     },
 
@@ -403,7 +401,6 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     async watchChange(id, change) {
-      let changed = false;
       const configChanged = configSources.has(normalizePath(id));
 
       if (configChanged) {
@@ -412,7 +409,6 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
         } finally {
           for (const file of configSources) this.addWatchFile(file);
         }
-        changed = true;
       } else if (configReplay) await configReplay;
 
       if (change.event === "delete") {
@@ -426,20 +422,19 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
           moduleOutputs.delete(moduleId);
         }
         await Promise.all(Array.from(deletedModuleIds, (moduleId) => ctx.extract("", moduleId)));
-        changed = true;
       }
-
-      if (changed) invalidateEntry();
     },
 
     // Build: replace the marker in any emitted CSS asset with the final CSS.
     async generateBundle(_options, bundle) {
       if (isDev) return;
-      const css = await generate();
+      let css: string | undefined;
       for (const file of Object.values(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
-        if (source.includes(BUILD_PLACEHOLDER)) file.source = source.replaceAll(BUILD_PLACEHOLDER, css);
+        if (!source.includes(BUILD_PLACEHOLDER)) continue;
+        css ??= await generate();
+        file.source = source.replaceAll(BUILD_PLACEHOLDER, css);
       }
     },
   };

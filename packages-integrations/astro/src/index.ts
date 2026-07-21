@@ -27,8 +27,9 @@ export interface AstroIntegrationConfig<Theme extends object = object> extends T
 
 /** A small Vite plugin that serves the per-page injection module for Astro. */
 function AstroInjectPlugin(injects: string[]): Plugin {
+  const injectedCode = injects.join("\n");
   let root: string;
-  let ctx: TeacssPluginContext<TeacssVitePluginConfig> | undefined;
+  let ctx: TeacssPluginContext<TeacssVitePluginConfig>;
 
   return {
     name: "teacss:astro",
@@ -36,17 +37,17 @@ function AstroInjectPlugin(injects: string[]): Plugin {
     configResolved(config) {
       root = config.root;
       const api = config.plugins.find((p) => p.name === "teacss:api")?.api as TeacssVitePluginAPI | undefined;
-      ctx = api?.getContext();
+      if (!api) throw new Error("[@teacss/astro] Unable to find TeaCSS Vite plugin API");
+      ctx = api.getContext();
     },
     async resolveId(id, importer) {
-      if (!ctx) return;
+      if (id === INJECT_ID) return id;
       const { RESOLVED_ID_RE } = await ctx.getVMPRegexes();
       // Align Astro's dev id with the generated stylesheet path.
       if (RESOLVED_ID_RE.test(id)) return this.resolve(normalizePath(join(root, id)), importer, { skipSelf: true });
-      if (id === INJECT_ID) return id;
     },
     load(id) {
-      if (id === INJECT_ID) return injects.join("\n");
+      if (id === INJECT_ID) return injectedCode;
     },
   };
 }
