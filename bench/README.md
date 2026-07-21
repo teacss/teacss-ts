@@ -7,6 +7,10 @@ React, Tailwind, Lightning CSS, Playwright, and CSS parser dependencies do not
 affect package builds. These suites answer separate lifecycle questions; no
 single number is presented as universal framework performance.
 
+The benchmark pins Lightning CSS to the exact version resolved by both the
+Tailwind and Vite pipelines. Validation aborts before correctness checks or
+timing if any of those three installed versions drift apart.
+
 ## Run from the repository root
 
 Build the local packages and validate every frozen corpus and generated CSS

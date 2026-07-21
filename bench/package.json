@@ -11,7 +11,7 @@
     "bench:hmr": "node hmr-bench.mjs",
     "bench:preset-cache": "node preset-cache-bench.mjs",
     "bench:teacss": "bun run teacss-hot.mjs",
-    "bench:validate": "bun run generate-semantic-corpus.mjs && bun run semantic-parity.mjs && bun run bench.mjs --validate-only && node preset-loading-parity.mjs && node preset-cache-bench.mjs --measured-runs 1 --warmup-runs 0",
+    "bench:validate": "bun run dependency-alignment.mjs && bun run generate-semantic-corpus.mjs && bun run semantic-parity.mjs && bun run bench.mjs --validate-only && node preset-loading-parity.mjs && node preset-cache-bench.mjs --measured-runs 1 --warmup-runs 0",
     "bench:vite": "node vite-bench.mjs",
     "merge-bench": "bun run merge-bench.mjs",
     "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"
@@ -21,7 +21,7 @@
     "@tailwindcss/vite": "4.3.3",
     "clsx": "2.1.1",
     "css-tree": "3.2.1",
-    "lightningcss": "1.33.0",
+    "lightningcss": "1.32.0",
     "playwright-core": "1.61.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
