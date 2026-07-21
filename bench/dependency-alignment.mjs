@@ -56,8 +56,17 @@ export async function validateInstalledLightningCssAlignment() {
   });
 }
 
+async function validateInfinityCanonicalization() {
+  const { transform } = await import("lightningcss");
+  const minify = (css) => Buffer.from(transform({ code: Buffer.from(css), filename: "dependency-alignment.css", minify: true }).code).toString();
+  const once = minify(".x{border-radius:calc(infinity * 1px)}");
+  const twice = minify(once);
+  if (twice !== once) throw new Error(`benchmark lightningcss canonicalization is not idempotent: ${once} became ${twice}`);
+}
+
 async function main() {
   const versions = await validateInstalledLightningCssAlignment();
+  await validateInfinityCanonicalization();
   process.stdout.write(`benchmark Lightning CSS aligned: ${versions.benchmark}\n`);
 }
 
