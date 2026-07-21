@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { createGenerator, hasScopePlaceholder, symbols } from "./generator";
-import type { CSSObjectInput, Rule } from "./types";
+import type { CSSEntries, CSSObjectInput, Rule, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
 test("does not merge an extractor accumulator into itself", async () => {
@@ -160,6 +160,101 @@ test("recursive shortcuts still match variants inside an expansion", async () =>
   expect(result.css).toEqual(".outer:hover{color:red;}");
 });
 
+test("shortcut no-merge markers keep last-value and false-marker behavior", async () => {
+  const shortcutNoMerge = (value: boolean) => [symbols.shortcutsNoMerge, value] as unknown as CSSEntries[number];
+  const lastFalse: CSSEntries = [["color", "red"], shortcutNoMerge(true), shortcutNoMerge(false)];
+  const lastTrue: CSSEntries = [["color", "blue"], shortcutNoMerge(false), shortcutNoMerge(true)];
+  const markedFalse: CSSEntries = [["color", "green"], shortcutNoMerge(false)];
+  const generator = await createGenerator({
+    rules: [
+      ["last-false", lastFalse],
+      ["last-true", lastTrue],
+      ["marked-false", markedFalse],
+      ["normal", { "background-color": "black" }],
+    ],
+    shortcuts: {
+      falseLast: "last-false",
+      trueLast: "last-true",
+      falsePresent: "marked-false normal",
+    },
+    variants: [
+      (matcher) =>
+        matcher.startsWith("hover:")
+          ? {
+              matcher: matcher.slice("hover:".length),
+              selector: (selector) => `${selector}:hover`,
+            }
+          : undefined,
+    ],
+  });
+
+  const falseLast = await generator.generate("hover:falseLast", { preflights: false, minify: true });
+  const trueLast = await generator.generate("hover:trueLast", { preflights: false, minify: true });
+  const falsePresent = await generator.generate("hover:falsePresent", { preflights: false, minify: true });
+
+  expect(falseLast.css).toEqual(".hover\\:falseLast:hover{color:red;}");
+  expect(trueLast.css).toEqual(".hover\\:trueLast{color:blue;}");
+  expect(falsePresent.css).toEqual(".hover\\:falsePresent:hover{background-color:black;}.hover\\:falsePresent:hover{color:green;}");
+});
+
+test("shortcut declarations keep four-bucket order and maximum sort", async () => {
+  const utility = (property: string, sort: number, separate: boolean): CSSEntries => {
+    const entries: CSSEntries = [[symbols.variants, [{ sort }]] as unknown as CSSEntries[number], [property, "1"]];
+    if (separate) entries.push([symbols.shortcutsNoMerge, false] as unknown as CSSEntries[number]);
+    return entries;
+  };
+  const rules: Rule[] = [
+    ["merge-separate-1", utility("ms1", 1, true)],
+    ["no-merge-flatten-1", utility("nf1", 2, false), { noMerge: true }],
+    ["merge-flatten-1", utility("mf1", 3, false)],
+    ["no-merge-separate-1", utility("ns1", 4, true), { noMerge: true }],
+    ["merge-separate-2", utility("ms2", 5, true)],
+    ["no-merge-flatten-2", utility("nf2", 6, false), { noMerge: true }],
+    ["merge-flatten-2", utility("mf2", 7, false)],
+    ["no-merge-separate-2", utility("ns2", 8, true), { noMerge: true }],
+  ];
+  const generator = await createGenerator({ rules });
+  const parent: VariantMatchedResult = ["combined", "combined", [], new Set()];
+  const context = generator.makeContext("combined", parent);
+
+  const result = await generator.stringifyShortcuts(
+    parent,
+    context,
+    rules.map(([matcher]) => matcher as string),
+  );
+
+  expect(result?.map((item) => [item[2], item[4]?.noMerge, item[4]?.sort])).toEqual([
+    ["ns1:1;", true, 8],
+    ["ns2:1;", true, 8],
+    ["nf1:1;nf2:1;", true, 6],
+    ["ms1:1;", false, 5],
+    ["ms2:1;", false, 5],
+    ["mf1:1;mf2:1;", false, 7],
+  ]);
+});
+
+test("shortcut marker lookup does not materialize every declaration", async () => {
+  let valueReads = 0;
+  const entries = Array.from({ length: 16 }, (_, index) => {
+    const entry: [string, string] = [`property-${index}`, `${index}`];
+    Object.defineProperty(entry, 1, {
+      get() {
+        valueReads++;
+        return `${index}`;
+      },
+    });
+    return entry;
+  });
+  const generator = await createGenerator({
+    rules: [["probe", entries]],
+    shortcuts: { shortcut: "probe" },
+  });
+
+  await generator.generate("shortcut", { preflights: false, minify: true });
+
+  expect(valueReads).toEqual(32);
+});
+
 test("generation keeps input order across async token completion", async () => {
   let generatedBodies: string[] = [];
   let resumeSlow!: () => void;
@@ -197,6 +292,124 @@ test("generation keeps input order across async token completion", async () => {
 
   expect([...result.matched.keys()]).toEqual(["slow", "fast"]);
   expect(generatedBodies).toEqual(["color:red;", "color:blue;"]);
+});
+
+test("preflights group by first-seen declared layer without changing layer edge cases", async () => {
+  const calls: string[] = [];
+  const record = (value: string) => {
+    calls.push(value);
+    return value;
+  };
+  const generator = await createGenerator({
+    preflights: [
+      { layer: "b", getCSS: () => record("b-1") },
+      { layer: "", getCSS: () => record("empty-1") },
+      { layer: "__proto__", getCSS: () => record("proto") },
+      {
+        layer: "a",
+        async getCSS() {
+          calls.push("a-1");
+          await Promise.resolve();
+          return "a-1";
+        },
+      },
+      {
+        layer: "b",
+        async getCSS() {
+          calls.push("b-2");
+          return "b-2";
+        },
+      },
+      { getCSS: () => record("default") },
+      { layer: "", getCSS: () => record("empty-2") },
+      { layer: "a", getCSS: () => record("a-2") },
+    ],
+  });
+
+  const result = await generator.generate([], { minify: true });
+
+  expect(calls).toEqual(["b-1", "b-2", "proto", "a-1", "a-2", "empty-1", "default", "empty-2"]);
+  expect(result.getLayer("b")).toEqual("b-1b-2");
+  expect(result.getLayer("__proto__")).toEqual("proto");
+  expect(result.getLayer("a")).toEqual("a-1a-2");
+  expect(result.getLayer("preflights")).toEqual("empty-1defaultempty-2");
+  expect(result.getLayer("")).toEqual("");
+});
+
+test("a lone empty preflight layer remains inactive", async () => {
+  let calls = 0;
+  const generator = await createGenerator({
+    preflights: [
+      {
+        layer: "",
+        getCSS() {
+          calls++;
+          return "unexpected";
+        },
+      },
+    ],
+  });
+
+  const result = await generator.generate([], { minify: true });
+
+  expect(calls).toEqual(0);
+  expect(result.layers).toEqual(["", "utilities"]);
+  expect(result.css).toEqual("");
+});
+
+test("preflight grouping keeps synchronous and asynchronous failure scheduling", async () => {
+  const calls: string[] = [];
+  const record = (value: string) => {
+    calls.push(value);
+    return value;
+  };
+  const syncFailure = new Error("sync preflight failure");
+  const generator = await createGenerator({
+    preflights: [
+      {
+        layer: "first",
+        getCSS() {
+          calls.push("sync-failure");
+          throw syncFailure;
+        },
+      },
+      { layer: "first", getCSS: () => record("after-sync") },
+      {
+        layer: "second",
+        async getCSS() {
+          calls.push("async-failure");
+          throw new Error("async preflight failure");
+        },
+      },
+      { layer: "second", getCSS: () => record("after-async") },
+    ],
+  });
+  let failure: unknown;
+
+  try {
+    await generator.generate([], { minify: true });
+  } catch (error) {
+    failure = error;
+  }
+
+  expect(failure).toEqual(syncFailure);
+  expect(calls).toEqual(["sync-failure", "after-sync", "async-failure", "after-async"]);
+});
+
+test("preflight grouping reads each configured layer once", async () => {
+  let layerReads = 0;
+  const preflights = Array.from({ length: 128 }, (_, index) => ({
+    get layer() {
+      layerReads++;
+      return `layer-${index % 32}`;
+    },
+    getCSS: () => "",
+  }));
+  const generator = await createGenerator({ preflights });
+
+  await generator.generate([], { minify: true });
+
+  expect(layerReads).toEqual(preflights.length);
 });
 
 test("token concurrency can be bounded without changing matched order", async () => {

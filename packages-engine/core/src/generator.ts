@@ -130,6 +130,17 @@ function sameStringifiedUtils<Theme extends object>(left: readonly StringifiedUt
   );
 }
 
+function isShortcutNoMergeEntry(entry: CSSEntries[number]): boolean {
+  return (entry as unknown as ControlSymbolsEntry)[0] === symbols.shortcutsNoMerge;
+}
+
+function lastShortcutNoMergeValue(entries: CSSEntries): unknown {
+  for (let index = entries.length - 1; index >= 0; index--) {
+    const entry = entries[index];
+    if (isShortcutNoMergeEntry(entry)) return (entry as unknown as ControlSymbolsEntry)[1];
+  }
+}
+
 function mergeIdenticalRuleBodies(descendingRules: PreparedRule[]) {
   const merged = new Set<PreparedRule>();
   const targetsWithSelectors = new Map<string, PreparedRule>();
@@ -585,16 +596,26 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         theme: config.theme,
       };
 
-      const preflightLayerSet = new Set<string>([]);
-      config.preflights.forEach(({ layer = LAYER_PREFLIGHTS }) => {
-        layerSet.add(layer);
-        preflightLayerSet.add(layer);
-      });
+      const preflightLayerSet = new Set<string>();
+      const preflightsByLayer = new Map<string, typeof config.preflights>();
+      for (const preflight of config.preflights) {
+        const configuredLayer = preflight.layer;
+        // Registration defaults only `undefined`, while CSS routing historically
+        // treats an empty layer as the default. Keep both identities unchanged.
+        const declaredLayer = configuredLayer === undefined ? LAYER_PREFLIGHTS : configuredLayer;
+        layerSet.add(declaredLayer);
+        preflightLayerSet.add(declaredLayer);
+
+        const effectiveLayer = configuredLayer || LAYER_PREFLIGHTS;
+        const grouped = preflightsByLayer.get(effectiveLayer);
+        if (grouped) grouped.push(preflight);
+        else preflightsByLayer.set(effectiveLayer, [preflight]);
+      }
 
       preflightsMap = Object.fromEntries(
         await Promise.all(
           Array.from(preflightLayerSet).map(async (layer) => {
-            const preflights = await Promise.all(config.preflights.filter((i) => (i.layer || LAYER_PREFLIGHTS) === layer).map(async (i) => await i.getCSS(preflightContext)));
+            const preflights = await Promise.all((preflightsByLayer.get(layer) || []).map(async (i) => await i.getCSS(preflightContext)));
             const css = preflights.filter(Boolean).join(nl);
             return [layer, css];
           }),
@@ -1078,8 +1099,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         continue;
       }
 
-      const isNoMerge = Object.fromEntries(item[2])[symbols.shortcutsNoMerge];
-      const variants = [...item[4], ...(!isNoMerge ? parentVariants : [])];
+      const shortcutNoMerge = lastShortcutNoMergeValue(item[2]);
+      const variants = [...item[4], ...(!shortcutNoMerge ? parentVariants : [])];
       for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw, undefined, context)) {
         // find existing layer and merge
         const selectorMap = layerMap.getFallback(layer ?? meta.layer, new TwoKeyMap());
@@ -1090,41 +1111,33 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     }
     return rawStringifiedUtil.concat(
-      layerMap.flatMap(
-        (selectorMap, layer) =>
-          selectorMap
-            .map(([e, index], selector, joinedParents) => {
-              const stringify = (flatten: boolean, noMerge: boolean, entrySortPair: [CSSEntries, number][]): (StringifiedUtil<Theme> | undefined)[] => {
-                const maxSort = Math.max(...entrySortPair.map((e) => e[1]));
-                const entriesList = entrySortPair.map((e) => e[0]);
-                return (flatten ? [entriesList.flat(1)] : entriesList).map((entries: CSSEntries): StringifiedUtil<Theme> | undefined => {
-                  const body = entriesToCss(entries);
-                  if (body) return [index, selector, body, joinedParents, { ...meta, noMerge, sort: maxSort, layer }, context, undefined];
-                  return undefined;
-                });
-              };
+      layerMap.flatMap((selectorMap, layer) => {
+        const grouped = selectorMap.map(([e, index], selector, joinedParents) => {
+          const stringify = (flatten: boolean, noMerge: boolean, entrySortPair: [CSSEntries, number][]): (StringifiedUtil<Theme> | undefined)[] => {
+            if (!entrySortPair.length) return [];
+            const maxSort = Math.max(...entrySortPair.map((e) => e[1]));
+            const entriesList = entrySortPair.map((e) => e[0]);
+            return (flatten ? [entriesList.flat(1)] : entriesList).map((entries: CSSEntries): StringifiedUtil<Theme> | undefined => {
+              const body = entriesToCss(entries);
+              if (body) return [index, selector, body, joinedParents, { ...meta, noMerge, sort: maxSort, layer }, context, undefined];
+              return undefined;
+            });
+          };
 
-              const merges = [
-                [e.filter(([, noMerge]) => noMerge).map(([entries, , sort]) => [entries, sort]), true],
-                [e.filter(([, noMerge]) => !noMerge).map(([entries, , sort]) => [entries, sort]), false],
-              ] as [[CSSEntries, number][], boolean][];
+          const noMergeSeparate: [CSSEntries, number][] = [];
+          const noMergeFlatten: [CSSEntries, number][] = [];
+          const mergeSeparate: [CSSEntries, number][] = [];
+          const mergeFlatten: [CSSEntries, number][] = [];
+          for (const [entries, noMerge, sort] of e) {
+            const separate = entries.some(isShortcutNoMergeEntry);
+            if (noMerge) (separate ? noMergeSeparate : noMergeFlatten).push([entries, sort]);
+            else (separate ? mergeSeparate : mergeFlatten).push([entries, sort]);
+          }
 
-              return merges.map(([e, noMerge]) => [
-                ...stringify(
-                  false,
-                  noMerge,
-                  e.filter(([entries]) => entries.some((entry) => (entry as unknown as ControlSymbolsEntry)[0] === symbols.shortcutsNoMerge)),
-                ),
-                ...stringify(
-                  true,
-                  noMerge,
-                  e.filter(([entries]) => entries.every((entry) => (entry as unknown as ControlSymbolsEntry)[0] !== symbols.shortcutsNoMerge)),
-                ),
-              ]);
-            })
-            .flat(2)
-            .filter(Boolean) as StringifiedUtil<Theme>[],
-      ),
+          return [...stringify(false, true, noMergeSeparate), ...stringify(true, true, noMergeFlatten), ...stringify(false, false, mergeSeparate), ...stringify(true, false, mergeFlatten)];
+        });
+        return grouped.flat(1).filter(Boolean) as StringifiedUtil<Theme>[];
+      }),
     );
   }
 

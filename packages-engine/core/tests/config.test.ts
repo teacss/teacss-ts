@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, type Preset, type Rule, resolveConfig } from "@teacss/core";
+import { createGenerator, type Preset, type Rule, resolveConfig, type SourceCodeTransformer } from "@teacss/core";
 
 describe("resolveConfig content", () => {
   it("keeps filesystem and inline content when pipeline extraction is disabled", async () => {
@@ -61,6 +61,53 @@ describe("resolveConfig defaults", () => {
     expect(config.warn).toEqual(true);
     expect(config.sortLayers(["b", "a"])).toEqual(["b", "a"]);
     expect(inherited.envMode).toEqual("dev");
+  });
+});
+
+describe("resolveConfig transformers", () => {
+  it("keeps the first transformer for each name", async () => {
+    const first: SourceCodeTransformer = { name: "shared", transform() {} };
+    const duplicate: SourceCodeTransformer = { name: "shared", transform() {} };
+    const prototypeNamed: SourceCodeTransformer = { name: "__proto__", transform() {} };
+
+    const config = await resolveConfig({ transformers: [first, duplicate, prototypeNamed] });
+
+    expect(config.transformers).toEqual([first, prototypeNamed]);
+  });
+
+  it("deduplicates transformer names with one name read per entry", async () => {
+    const transformerCount = 1_024;
+    let nameReads = 0;
+    const transformers: SourceCodeTransformer[] = Array.from({ length: transformerCount }, (_, index) => ({
+      get name() {
+        nameReads++;
+        return `transformer-${index}`;
+      },
+      transform() {},
+    }));
+
+    const config = await resolveConfig({ transformers });
+
+    expect(config.transformers?.length).toEqual(transformerCount);
+    expect(nameReads <= transformerCount).toEqual(true);
+  });
+});
+
+describe("resolveConfig presets", () => {
+  it("deduplicates preset names before enforce ordering", async () => {
+    const config = await resolveConfig({
+      presets: [
+        { name: "shared", enforce: "post", rules: [["first", { color: "red" }]] },
+        { name: "shared", enforce: "pre", rules: [["duplicate", { color: "blue" }]] },
+        { name: "__proto__", enforce: "pre", rules: [["prototype", { color: "green" }]] },
+      ],
+    });
+
+    expect(config.presets.map(({ name, enforce }) => ({ name, enforce }))).toEqual([
+      { name: "__proto__", enforce: "pre" },
+      { name: "shared", enforce: "post" },
+    ]);
+    expect(config.rules.map(([matcher]) => matcher)).toEqual(["prototype", "first"]);
   });
 });
 

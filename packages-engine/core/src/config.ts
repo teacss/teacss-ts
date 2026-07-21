@@ -1,7 +1,19 @@
 import { DEFAULT_LAYERS } from "./constants";
 import { extractorSplit } from "./extractors";
 import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
-import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
+import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq } from "./utils";
+
+function uniqueNamed<T extends { readonly name: string }>(entries: readonly T[]): T[] {
+  const names = new Set<string>();
+  const unique: T[] = [];
+  for (const entry of entries) {
+    const name = entry.name;
+    if (names.has(name)) continue;
+    names.add(name);
+    unique.push(entry);
+  }
+  return unique;
+}
 
 function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<Theme>, userConfig: UserConfig<Theme>): UserConfig<Theme> {
   const merged = { ...defaults } as UserConfig<Theme>;
@@ -158,7 +170,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
   const config = mergeDefinedConfig(defaults, userConfig);
-  const rawPresets = uniqueBy((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat(), (a, b) => a.name === b.name);
+  const rawPresets = uniqueNamed((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat());
 
   const sortedPresets = [...rawPresets.filter((p) => p.enforce === "pre"), ...rawPresets.filter((p) => !p.enforce), ...rawPresets.filter((p) => p.enforce === "post")];
 
@@ -221,7 +233,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     separators,
     details: config.details ?? config.envMode === "dev",
     content,
-    transformers: uniqueBy(getMerged("transformers"), (a, b) => a.name === b.name),
+    transformers: uniqueNamed(getMerged("transformers")),
   };
 
   const extendThemes = getMerged("extendTheme");
