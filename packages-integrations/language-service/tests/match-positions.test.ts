@@ -52,6 +52,13 @@ describe("getMatchedPositions", () => {
     expect(result).toEqual([[10, 13, "p:4"]]);
   });
 
+  it("requires one include range to contain the complete token", () => {
+    const code = `<a>p:4</a>`;
+    const result = getMatchedPositions(code, ["p:4"], [], { includeRegex: [/<a>p/, /:4<\/a>/] });
+
+    expect(result).toEqual([]);
+  });
+
   it("blanks out excludeRegex ranges before matching", () => {
     const code = `p:4 <skip>p:4</skip>`;
     const result = getMatchedPositions(code, ["p:4"], [], { excludeRegex: [/<skip>.*?<\/skip>/g] });
@@ -71,6 +78,18 @@ describe("getMatchedPositions", () => {
     const code = `p-4 {p:4;flex}@hover`;
     const result = getMatchedPositions(code, ["p-4", "p:4@hover", "flex@hover"], [], { excludeRanges: [[4, code.length]] });
     expect(result).toEqual([[0, 3, "p-4"]]);
+  });
+
+  it("blanks unsorted and overlapping exclude ranges without shifting offsets", () => {
+    const code = `p:4 m:2 flex`;
+    const result = getMatchedPositions(code, ["p:4", "m:2", "flex"], [], {
+      excludeRanges: [
+        [5, 13],
+        [4, 8],
+      ],
+    });
+
+    expect(result).toEqual([[0, 3, "p:4"]]);
   });
 
   it("appends extra annotations", () => {
@@ -131,11 +150,51 @@ describe("getMatchedPositions", () => {
     expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
   });
 
+  it("keeps UTF-16 offsets for quoted arbitrary values containing emoji", () => {
+    const token = "content:['🔥']";
+    const code = `<div class="${token}"></div>`;
+    const start = code.indexOf(token);
+
+    expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
+  });
+
+  it("keeps UTF-16 offsets for special-syntax fallback tokens", () => {
+    const token = "bg-color:red@media(🔥)";
+    const code = `<div class="${token}"></div>`;
+    const start = code.indexOf(token);
+
+    expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
+  });
+
   it("does not return duplicate ranges for literal fallback tokens", () => {
     const token = "bg-image:[url(example.png)]";
     const code = `<div class="${token}"></div>`;
     const start = code.indexOf(token);
     expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
+  });
+
+  it("locates many special-syntax tokens without rescanning the source for each token", () => {
+    const matched = Array.from({ length: 10_000 }, (_, index) => `bg-color:red@>item${index}`);
+    const code = matched.join(" ");
+    const started = performance.now();
+
+    const result = getMatchedPositions(code, matched);
+
+    expect(result.length).toEqual(matched.length);
+    expect(result[0]).toEqual([0, matched[0].length, matched[0]]);
+    expect(result.at(-1)?.[2]).toEqual(matched.at(-1));
+    expect(performance.now() - started < 250).toEqual(true);
+  });
+
+  it("filters many strict include ranges without scanning every range per token", () => {
+    const count = 10_000;
+    const code = Array.from({ length: count }, () => "p:4").join(" ");
+    const started = performance.now();
+
+    const result = getMatchedPositions(code, ["p:4"], [], { includeRegex: [/p:4/g] });
+
+    expect(result.length).toEqual(count);
+    expect(performance.now() - started < 100).toEqual(true);
   });
 
   it("keeps highlighting TeaCSS variant groups with function values", () => {

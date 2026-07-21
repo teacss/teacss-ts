@@ -58,6 +58,104 @@ function matchAll(regex: RegExp, code: string): IterableIterator<RegExpMatchArra
   return code.matchAll(new RegExp(regex.source, flags));
 }
 
+function maskRanges(code: string, ranges: readonly (readonly [number, number])[]): string {
+  const normalized = ranges
+    .map(([start, end]) => [Math.max(0, start), Math.min(code.length, end)] as const)
+    .filter(([start, end]) => end > start)
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (!normalized.length) return code;
+
+  const merged: [number, number][] = [];
+  for (const [start, end] of normalized) {
+    const previous = merged.at(-1);
+    if (previous && start <= previous[1]) previous[1] = Math.max(previous[1], end);
+    else merged.push([start, end]);
+  }
+
+  const chunks: string[] = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    chunks.push(code.slice(cursor, start), " ".repeat(end - start));
+    cursor = end;
+  }
+  chunks.push(code.slice(cursor));
+  return chunks.join("");
+}
+
+interface RangeIndex {
+  starts: number[];
+  maxEnds: number[];
+}
+
+function indexRanges(ranges: readonly (readonly [number, number])[]): RangeIndex {
+  const sorted = [...ranges].sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const starts: number[] = [];
+  const maxEnds: number[] = [];
+  let maxEnd = -1;
+
+  for (const [start, end] of sorted) {
+    starts.push(start);
+    maxEnd = Math.max(maxEnd, end);
+    maxEnds.push(maxEnd);
+  }
+  return { starts, maxEnds };
+}
+
+function containsRange(index: RangeIndex, start: number, end: number): boolean {
+  let low = 0;
+  let high = index.starts.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (index.starts[middle] <= start) low = middle + 1;
+    else high = middle;
+  }
+  return low > 0 && index.maxEnds[low - 1] >= end;
+}
+
+interface LiteralTrieNode {
+  children: Map<string, LiteralTrieNode>;
+  value?: string;
+}
+
+function isLiteralBoundary(character: string | undefined): boolean {
+  return character === undefined || /[\s'"`;<>]/.test(character);
+}
+
+/** Find every boundary-delimited literal in one source pass. */
+function findLiteralPositions(code: string, literals: ReadonlySet<string>): (readonly [number, number, string])[] {
+  if (!literals.size) return [];
+
+  const root: LiteralTrieNode = { children: new Map() };
+  for (const literal of literals) {
+    let node = root;
+    for (let index = 0; index < literal.length; index++) {
+      const character = literal[index];
+      let child = node.children.get(character);
+      if (!child) {
+        child = { children: new Map() };
+        node.children.set(character, child);
+      }
+      node = child;
+    }
+    node.value = literal;
+  }
+
+  const positions: (readonly [number, number, string])[] = [];
+  for (let start = 0; start < code.length; start++) {
+    if (!isLiteralBoundary(code[start - 1])) continue;
+
+    let node = root;
+    for (let end = start; end < code.length; end++) {
+      const child = node.children.get(code[end]);
+      if (!child) break;
+      node = child;
+
+      if (node.value && isLiteralBoundary(code[end + 1])) positions.push([start, end + 1, node.value]);
+    }
+  }
+  return positions;
+}
+
 function findClosingQuote(code: string, open: number, quote: string): number {
   for (let i = open + 1; i < code.length; i++) {
     if (code[i] === "\\") i++;
@@ -188,22 +286,16 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   const result: (readonly [start: number, end: number, text: string])[] = [];
   const attributify: RegExpMatchArray[] = [];
   const plain = new Set<string>();
+  const literalFallbacks = new Set<string>();
 
   const includeRanges: [number, number][] = [];
 
-  if (options.excludeRanges) {
-    for (const [start, end] of options.excludeRanges) {
-      code = code.slice(0, start) + " ".repeat(Math.max(0, end - start)) + code.slice(end);
-    }
-  }
+  if (options.excludeRanges) code = maskRanges(code, options.excludeRanges);
 
   if (options.excludeRegex) {
     for (const regex of options.excludeRegex) {
-      for (const match of matchAll(regex, code)) {
-        const content = match[0];
-        const index = match.index!;
-        code = code.slice(0, index) + " ".repeat(content.length) + code.slice(index + content.length);
-      }
+      const ranges = Array.from(matchAll(regex, code), (match) => [match.index!, match.index! + match[0].length] as const);
+      code = maskRanges(code, ranges);
     }
   }
 
@@ -214,14 +306,15 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   } else {
     includeRanges.push([0, code.length]);
   }
+  const includeRangeIndex = indexRanges(includeRanges);
 
   Array.from(matched).forEach((v) => {
     const match = isAttributifySelector(v);
     if (!match) {
-      highlightSpecialSyntax(v);
+      if (/[><()]|\[\\?['"`]/.test(v)) literalFallbacks.add(v);
       plain.add(v);
     } else if (!match[2]) {
-      highlightSpecialSyntax(match[1]);
+      if (/[><()]|\[\\?['"`]/.test(match[1])) literalFallbacks.add(match[1]);
       plain.add(match[1]);
     } else {
       attributify.push(match);
@@ -232,17 +325,7 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   // `> <` combinators or `()` at-rule conditions (e.g. `@media(min-width:600px)`).
   // The split discards their boundary punctuation, so the whole-token match never
   // lands — scan the source for the literal token instead.
-  function highlightSpecialSyntax(str: string) {
-    if (/[><()]|\[\\?['"`]/.test(str)) {
-      for (const match of code.matchAll(new RegExp(escapeRegExp(str), "g"))) {
-        const start = match.index!;
-        const end = start + match[0].length;
-        const before = start === 0 || /[\s'"`;<>]/.test(code[start - 1]);
-        const after = end === code.length || /[\s'"`;<>]/.test(code[end]);
-        if (before && after) result.push([start, end, match[0]]);
-      }
-    }
-  }
+  result.push(...findLiteralPositions(code, literalFallbacks));
 
   // highlight for plain classes
   let start = 0;
@@ -264,13 +347,17 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   }
 
   // highlight for arbitrary css properties
+  const matchedRanges = new Set(result.map(([start, end]) => `${start}:${end}`));
   for (const match of code.matchAll(arbitraryPropertyRE)) {
     const start = match.index!;
     const end = start + match[0].length;
     if (plain.has(match[0])) {
       // non-quoted arbitrary properties already highlighted by plain class highlighter
-      const index = result.findIndex(([s, e]) => s === start && e === end);
-      if (index < 0) result.push([start, end, match[0]]);
+      const rangeKey = `${start}:${end}`;
+      if (!matchedRanges.has(rangeKey)) {
+        matchedRanges.add(rangeKey);
+        result.push([start, end, match[0]]);
+      }
     }
   }
 
@@ -302,10 +389,7 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   const seen = new Set<string>();
   return result
-    .filter(([start, end]) => {
-      if (includeRanges.some(([s, e]) => start >= s && end <= e)) return true;
-      return false;
-    })
+    .filter(([start, end]) => containsRange(includeRangeIndex, start, end))
     .filter(([start, end, text]) => {
       const key = `${start}:${end}:${text}`;
       if (seen.has(key)) return false;
