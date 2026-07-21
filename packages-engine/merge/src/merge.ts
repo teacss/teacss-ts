@@ -145,6 +145,7 @@ interface PairCandidateIndex {
 const PAIR_INDEX_THRESHOLD = 16;
 // Small-array scans beat per-occurrence Set allocation for common footprints.
 const ATOM_SET_THRESHOLD = 4;
+const STATIC_ATOM_SET_THRESHOLD = 64;
 
 function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
@@ -232,7 +233,7 @@ function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null
     if (unique === null ? atoms.includes(atom) : unique.has(atom)) continue;
     atoms.push(atom);
     if (unique !== null) unique.add(atom);
-    else if (!sort && atoms.length === ATOM_SET_THRESHOLD) unique = new Set(atoms);
+    else if (atoms.length === (sort ? STATIC_ATOM_SET_THRESHOLD : ATOM_SET_THRESHOLD)) unique = new Set(atoms);
   }
   if (sort && atoms.length > 1) atoms.sort();
   return atoms;
@@ -538,7 +539,7 @@ function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly Ra
   for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
     const later = survivors[laterIndex];
     if (!sameOrderedStrings(earlier.view.conditions, later.view.conditions)) continue;
-    if (!intersects(earlier, later)) continue;
+    if (!sameStaticPrefix(earlier, later) && !intersects(earlier, later)) continue;
     resolveAndDrop(earlier, later, overlap, hooks, dropped);
   }
 }
