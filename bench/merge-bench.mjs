@@ -123,6 +123,8 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
     long: [mergers.standardCold, corpora.long],
     multiPlugin: [mergers.unifiedCold, corpora.multiPlugin],
     structuralDiscriminator: [mergers.standardCold, corpora.structuralDiscriminator],
+    exactGroup: [mergers.standardCold, corpora.exactGroup],
+    gradientStopResolve: [mergers.standardCold, corpora.gradientStopResolve],
     sequenceReset: [mergers.standardCold, corpora.sequenceReset],
     finalizerNull: [mergers.finalizerNullCold, corpora.finalizerNull],
     directSparse: [mergers.directCold, corpora.directSparse],
@@ -229,6 +231,8 @@ function buildCorpora(size) {
     long: [],
     multiPlugin: [],
     structuralDiscriminator: [],
+    exactGroup: [],
+    gradientStopResolve: [],
     sequenceReset: [],
     finalizerNull: [],
     directSparse: [],
@@ -249,6 +253,45 @@ function buildCorpora(size) {
     corpora.finalizerNull.push(finalizerInputs[index % finalizerInputs.length]);
     corpora.directSparse.push(directSparseInputs[index % directSparseInputs.length]);
     corpora.directConflict.push(directConflictInputs[index % directConflictInputs.length]);
+
+    switch (index % 7) {
+      case 0:
+        corpora.exactGroup.push([`translate-x:${a}`, `translate-x:${b}`]);
+        break;
+      case 1:
+        corpora.exactGroup.push([`scale-y:${100 + a}`, `scale-y:${100 + b}`]);
+        break;
+      case 2:
+        corpora.exactGroup.push([`space-x:${a}`, `space-x:${b}`]);
+        break;
+      case 3:
+        corpora.exactGroup.push(["space-x-reverse", "space-x-reverse"]);
+        break;
+      case 4:
+        corpora.exactGroup.push(["bg-image:none", `bg-image:[url(image-${a}.png)]`]);
+        break;
+      case 5:
+        corpora.exactGroup.push(["bg-g:linear", "bg-g:radial"]);
+        break;
+      default:
+        corpora.exactGroup.push(["mask-g-linear", "mask-g-linear"]);
+        break;
+    }
+
+    switch (index % 4) {
+      case 0:
+        corpora.gradientStopResolve.push(["g-1:red", "g-1-color:blue"]);
+        break;
+      case 1:
+        corpora.gradientStopResolve.push(["bg-g-9:red", "bg-g-9-position:50"]);
+        break;
+      case 2:
+        corpora.gradientStopResolve.push(["mask-g-linear-1:red", "mask-g-linear-1-position:50"]);
+        break;
+      default:
+        corpora.gradientStopResolve.push(["mask-g-conic-9:red", "mask-g-conic-9-angle:90"]);
+        break;
+    }
 
     switch (index % 5) {
       case 0:
