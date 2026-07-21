@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { addRemToPxComment, getCSS } from "../src/utils/css";
+import { addRemToPxComment, getCSS, getPrettiedCSS } from "../src/utils/css";
 
 it("adds a pixel comment when the rem value starts at index zero", () => {
   expect(addRemToPxComment("1rem;", 16)).toEqual("1rem; /* 16px */");
@@ -51,4 +51,17 @@ it("does not reuse generated CSS after the generator config changes", async () =
 
   expect(await getCSS(generator as never, "state")).toEqual(".state{color:blue;}");
   expect(generateCalls).toEqual(2);
+});
+
+it("shares the formatter load across concurrent formatting requests", async () => {
+  const generator = {
+    async generate() {
+      return { css: ".p\\:4{padding:1rem;}" };
+    },
+  };
+
+  const [first, second] = await Promise.all([getPrettiedCSS(generator as never, "p:4", -1), getPrettiedCSS(generator as never, "p:4", -1)]);
+
+  expect(first.prettified).toEqual(".p\\:4 {\n  padding: 1rem;\n}\n");
+  expect(second.prettified).toEqual(first.prettified);
 });

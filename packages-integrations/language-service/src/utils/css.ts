@@ -1,11 +1,17 @@
 import type { TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import parserCSS from "prettier/parser-postcss";
-import prettier from "prettier/standalone";
 
 const remUnitRE = /(-?[\d.]+)rem(\s+!important)?;/;
 const CSS_CACHE_LIMIT = 1000;
 const cssCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["config"]; values: Map<string, Promise<string>> }>();
+let formatterModules: Promise<{ parserCSS: typeof import("prettier/parser-postcss"); prettier: typeof import("prettier/standalone") }> | undefined;
+
+function loadFormatter() {
+  return (formatterModules ??= Promise.all([import("prettier/standalone"), import("prettier/parser-postcss")]).then(([prettier, parserCSS]) => ({
+    prettier,
+    parserCSS,
+  })));
+}
 
 function cssCacheKey(utilName: string | string[], preflights: boolean) {
   return `${preflights ? "1" : "0"}:${toArray(utilName).join("\u0000")}`;
@@ -64,7 +70,7 @@ export async function getCSS(generator: TeacssGenerator, utilName: string | stri
 }
 
 export async function getPrettiedCSS(generator: TeacssGenerator, util: string | string[], remToPxRatio: number) {
-  const result = await generator.generate(new Set(toArray(util)), { preflights: false, safelist: false });
+  const [result, { prettier, parserCSS }] = await Promise.all([generator.generate(new Set(toArray(util)), { preflights: false, safelist: false }), loadFormatter()]);
   const css = addRemToPxComment(result.css, remToPxRatio);
   const prettified = await prettier.format(css, {
     parser: "css",
