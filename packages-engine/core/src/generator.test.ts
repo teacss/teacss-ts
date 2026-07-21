@@ -677,6 +677,33 @@ test("CSS materialization partitions cached utilities by layer once", async () =
   expect(layerReads).toEqual(6);
 });
 
+test("CSS materialization does not re-read metadata for a single active layer", async () => {
+  let layerReads = 0;
+  const generator = await createGenerator();
+  generator.cache.set("single", [
+    [
+      0,
+      ".single",
+      "color:red;",
+      undefined,
+      {
+        get layer() {
+          layerReads++;
+          return "utilities";
+        },
+      },
+      undefined,
+      undefined,
+    ],
+  ]);
+
+  const result = await generator.generate(["single"], { minify: true, preflights: false });
+
+  expect(layerReads).toEqual(1);
+  expect(result.css).toEqual(".single{color:red;}");
+  expect(layerReads).toEqual(1);
+});
+
 test("CSS materialization retries layer partitioning after a getter failure", async () => {
   let layerReads = 0;
   const generator = await createGenerator({ layers: { custom: 1 } });

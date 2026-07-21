@@ -200,6 +200,8 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
   const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
   const layers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
+  const singleSheetLayer = layerSet.size === 1 ? layerSet.values().next().value : undefined;
+  let singleLayerSheet: [string, StringifiedUtil<Theme>[]][] | undefined;
   let sheetByLayer: Map<string, [string, StringifiedUtil<Theme>[]][]> | undefined;
   const outputCssLayers = config.outputToCssLayers;
   const getLayerAlias = (layer: string) => {
@@ -228,10 +230,21 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     return indexed;
   };
 
+  const getLayerSheet = (layer: string) => {
+    if (singleSheetLayer === undefined) return getSheetByLayer().get(layer) || [];
+    if (layer !== singleSheetLayer) return [];
+    if (singleLayerSheet) return singleLayerSheet;
+
+    const sorted = Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
+    sheet.clear();
+    singleLayerSheet = sorted;
+    return sorted;
+  };
+
   const getLayer = (layer: string = LAYER_UTILITIES) => {
     if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
 
-    let css = (getSheetByLayer().get(layer) || [])
+    let css = getLayerSheet(layer)
       .map(([parent, items]) => {
         const sorted: PreparedRule[] = items
           .sort((a, b) => {
