@@ -1,7 +1,7 @@
 import type { EncodedSourceMap } from "@jridgewell/remapping";
 import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformer, SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
-import { IGNORE_COMMENT, restoreSkipCode } from "@teacss/core";
+import { IGNORE_COMMENT } from "@teacss/core";
 import MagicString from "magic-string";
 import { collectModuleCleanupErrors } from "./module-cleanup";
 import {
@@ -22,7 +22,7 @@ import {
   rememberModuleSource,
   wasModuleRemoved,
 } from "./module-state";
-import { maskSkippedCode } from "./skip-code";
+import { canResetSkippedRegions, createSkipMagicString, createSkipRestore, findMissingSkipRegions, findRemovedSkipRegions, hasPartialSkipRelocation, hasUnsafeSkipEdits, maskSkippedCode, resetSkippedRegions, restoresEverySkipRegion, type SkipRegion } from "./skip-code";
 import { getTransformerContext } from "./transformer-context";
 
 function composeSourceMaps(maps: EncodedSourceMap[], original: string): EncodedSourceMap {
@@ -87,6 +87,7 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
 
   let code = original;
   let skipMap: Map<string, string> | undefined;
+  let skipRegions: SkipRegion[] | undefined;
   let s: MagicString | undefined;
   let createMaps: Array<() => EncodedSourceMap> | undefined;
 
@@ -98,15 +99,49 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
     }
     if (!s) {
       skipMap ??= new Map<string, string>();
-      s = new MagicString(maskSkippedCode(code, skipMap));
+      const masked = maskSkippedCode(code, skipMap);
+      const prepared = createSkipMagicString(masked, skipMap);
+      s = prepared.s;
+      skipRegions = prepared.regions;
     }
     const activeSkipMap = skipMap!;
     await t.transform(s, id, transformerContext);
     if (s.hasChanged()) {
-      code = restoreSkipCode(s.toString(), activeSkipMap);
+      const activeSkipRegions = skipRegions!;
+      if (hasUnsafeSkipEdits(s, activeSkipRegions)) throw new Error(`Failed to restore skipped source in "${id}"`);
       const changed = s.clone();
-      (createMaps ??= []).push(() => changed.generateMap({ hires: true, source: id }) as EncodedSourceMap);
+      if (hasPartialSkipRelocation(s, activeSkipRegions, activeSkipMap)) throw new Error(`Failed to restore skipped source in "${id}"`);
+      let restored;
+      if (canResetSkippedRegions(s, activeSkipRegions)) {
+        const removed = findRemovedSkipRegions(s, activeSkipRegions);
+        resetSkippedRegions(
+          changed,
+          activeSkipRegions.filter((region) => !removed.has(region)),
+          s,
+        );
+        restored = createSkipRestore(changed.toString(), activeSkipMap);
+        if (restored.anchorsValid && removed.size) {
+          const missing = findMissingSkipRegions(restored, removed, activeSkipRegions);
+          if (missing.length) {
+            resetSkippedRegions(changed, missing, s);
+            restored = createSkipRestore(changed.toString(), activeSkipMap);
+          }
+        }
+      } else {
+        restored = createSkipRestore(changed.toString(), activeSkipMap);
+      }
+      if (!restoresEverySkipRegion(restored, activeSkipRegions)) throw new Error(`Failed to restore skipped source in "${id}"`);
+      code = restored.code;
+      const normalizer = restored.normalizer;
+      createMaps ??= [];
+      createMaps.push(() => {
+        const changedMap = changed.generateMap({ hires: true, source: id }) as EncodedSourceMap;
+        if (!normalizer) return changedMap;
+        const normalizationMap = normalizer.generateMap({ hires: true, source: id }) as EncodedSourceMap;
+        return composeSourceMaps([changedMap, normalizationMap], original);
+      });
       activeSkipMap.clear();
+      skipRegions = undefined;
       s = undefined;
     }
   }

@@ -2,6 +2,7 @@ import { describe, expect, it, spyOn } from "bun:test";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 import { extractorSplit, IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
 import MagicString from "magic-string";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
@@ -3096,6 +3097,611 @@ describe("applyTransformers", () => {
     const res = await applyTransformers(ctx, original, "a.ts");
 
     expect(res?.code).toEqual(`${original}!`);
+  });
+
+  it("maps transformed code after a skipped region to its exact original column", async () => {
+    const original = "/* @teacss-skip-start */inside/* @teacss-skip-end */outside tail";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("outside");
+          s.overwrite(start, start + "outside".length, "changed");
+        },
+      },
+    ]);
+
+    const res = await applyTransformers(ctx, original, "a.ts");
+    const generatedColumn = res!.code.indexOf("changed");
+    const traceMap = new TraceMap(res!.map);
+    const position = originalPositionFor(traceMap, { line: 1, column: generatedColumn });
+    const tailPosition = originalPositionFor(traceMap, { line: 1, column: res!.code.indexOf("tail") });
+
+    expect(res?.code).toEqual("/* @teacss-skip-start */inside/* @teacss-skip-end */changed tail");
+    expect(position).toEqual({ source: "a.ts", line: 1, column: original.indexOf("outside"), name: null });
+    expect(tailPosition).toEqual({ source: "a.ts", line: 1, column: original.indexOf("tail"), name: null });
+  });
+
+  it("restores a skipped region after a transformer trims leading whitespace", async () => {
+    const original = "/* @teacss-skip-start */inside/* @teacss-skip-end */outside";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          s.trimStart();
+          const start = s.toString().indexOf("outside");
+          s.overwrite(start, start + "outside".length, "changed");
+        },
+      },
+    ]);
+
+    const res = await applyTransformers(ctx, original, "a.ts");
+
+    expect(res?.code).toEqual("/* @teacss-skip-start */inside/* @teacss-skip-end */changed");
+  });
+
+  it("restores and maps a multiline skipped region after line indentation", async () => {
+    const original = "head\n/* @teacss-skip-start */\ninside\n/* @teacss-skip-end */\ntail";
+    const ctx = ctxWith([{ transform: (s: MagicString) => s.indent("  ") }]);
+
+    const res = await applyTransformers(ctx, original, "a.ts");
+    const traceMap = new TraceMap(res!.map);
+
+    expect(res?.code).toEqual("  head\n  /* @teacss-skip-start */\ninside\n/* @teacss-skip-end */\n  tail");
+    expect(originalPositionFor(traceMap, { line: 3, column: 0 })).toEqual({ source: "a.ts", line: 3, column: 0, name: null });
+    expect(originalPositionFor(traceMap, { line: 3, column: 3 })).toEqual({ source: "a.ts", line: 3, column: 3, name: null });
+    expect(originalPositionFor(traceMap, { line: 5, column: 2 })).toEqual({ source: "a.ts", line: 5, column: 0, name: null });
+  });
+
+  it("restores skipped code after a comment-removing transformer", async () => {
+    const original = "before /* @teacss-skip-start */inside/* @teacss-skip-end */ after";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const comments = [...s.toString().matchAll(/\/\*[\s\S]*?\*\//g)];
+          for (const comment of comments.reverse()) s.remove(comment.index, comment.index + comment[0].length);
+          s.append("!");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("restores repeated skipped code after one end sentinel is removed", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `${skipped}|${skipped}|${skipped}`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const end = s.toString().indexOf("~*/");
+          s.overwrite(end, end + 3, "~~~");
+          s.append("!");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("restores skipped code after an extra end sentinel is inserted locally", async () => {
+    const original = "before /* @teacss-skip-start */inside/* @teacss-skip-end */ after";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.appendLeft(start + 12, s.toString().slice(end - 9, end));
+          s.append("!");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("fails closed when a whole-file overwrite removes skip anchors", async () => {
+    const original = "before /* @teacss-skip-start */inside/* @teacss-skip-end */ after";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const withoutComments = s.toString().replace(/\/\*[\s\S]*?\*\//g, "");
+          s.overwrite(0, s.original.length, withoutComments);
+        },
+      },
+    ]);
+
+    await expect(applyTransformers(ctx, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("keeps an adjacent outside overwrite while resetting a skipped region", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.overwrite(start, end, "X");
+          s.overwrite(end, end + 2, "YY");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AA${skipped}YY`);
+  });
+
+  it("preserves boundary insertions while resetting a skipped region", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.appendLeft(start, "a");
+          s.prependRight(end, "d");
+          s.overwrite(start, end, "X");
+          s.prependRight(start, "b");
+          s.appendLeft(end, "c");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AAab${skipped}cdZZ`);
+  });
+
+  it("does not replay a skipped boundary insertion cleared by reset", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.overwrite(start, end, "X");
+          s.appendRight(start, "x");
+          s.reset(start, end);
+          s.append("!");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("relocates a removed skipped block copied with boundary insertions", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const appendLeft = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start, end);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+    const appendRight = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start, end);
+          s.appendRight(s.original.length, masked);
+        },
+      },
+    ]);
+    const partial = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start + 1, end);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+    const protectedBodyRemoval = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.remove(start + 12, end - 9);
+          s.append("!");
+        },
+      },
+    ]);
+
+    const appendLeftResult = await applyTransformers(appendLeft, original, "a.ts");
+    const appendRightResult = await applyTransformers(appendRight, original, "a.ts");
+    const appendLeftMap = new TraceMap(appendLeftResult!.map);
+
+    expect(appendLeftResult?.code).toEqual(`AAZZ${skipped}`);
+    expect(appendRightResult?.code).toEqual(`AAZZ${skipped}`);
+    expect(originalPositionFor(appendLeftMap, { line: 1, column: 2 })).toEqual({ source: "a.ts", line: 1, column: original.indexOf("ZZ"), name: null });
+    await expect(applyTransformers(partial, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+    expect((await applyTransformers(protectedBodyRemoval, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("treats adjacent removals covering a skipped block as a complete relocation", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const middle = Math.floor((start + end) / 2);
+          const masked = s.original.slice(start, end);
+          s.remove(start, middle);
+          s.remove(middle, end);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AAZZ${skipped}`);
+  });
+
+  it("fails closed when a partial relocation assembles a complete mask across insertions", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          const middle = Math.floor(masked.length / 2);
+          s.remove(start + 1, end);
+          s.appendLeft(s.original.length, masked.slice(0, middle));
+          s.appendRight(s.original.length, masked.slice(middle));
+        },
+      },
+    ]);
+
+    await expect(applyTransformers(ctx, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("ignores a relocation insertion cleared by a later overwrite", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start + 1, end);
+          s.appendLeft(end, masked);
+          s.overwrite(start, end, "X");
+        },
+      },
+    ]);
+
+    expect(await applyTransformers(ctx, original, "a.ts")).toEqual(undefined);
+  });
+
+  it("clears a partial removal state after a full-region update", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start + 1, end);
+          s.update(start, end, "X");
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+    const matchingRange = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start + 1, end);
+          s.update(start + 1, end, masked.slice(1));
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AA${skipped}ZZ${skipped}`);
+    expect((await applyTransformers(matchingRange, original, "a.ts"))?.code).toEqual(`${original}${skipped}`);
+  });
+
+  it("keeps an exact removal partial after a narrow update", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          s.remove(start, end);
+          s.update(start + 12, start + 13, "X");
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+
+    await expect(applyTransformers(ctx, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("clears a partial removal restored by a matching reset", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          const masked = s.original.slice(start, end);
+          const removedStart = start + 12;
+          const removedEnd = end - 9;
+          s.remove(removedStart, removedEnd);
+          s.reset(removedStart, removedEnd);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}${skipped}`);
+  });
+
+  it("pairs a complete relocation before rejecting partial edits that share its placeholder", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}|BB${skipped}CC`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const starts = [...s.toString().matchAll(/\/\*~/g)].map((match) => match.index);
+          const ends = [...s.toString().matchAll(/~\*\//g)].map((match) => match.index + 3);
+          const masked = s.original.slice(starts[1], ends[1]);
+          s.remove(starts[0] + 12, ends[0] - 9);
+          s.remove(starts[1], ends[1]);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+    const resetExactRemoval = ctxWith([
+      {
+        transform(s: MagicString) {
+          const starts = [...s.toString().matchAll(/\/\*~/g)].map((match) => match.index);
+          const ends = [...s.toString().matchAll(/~\*\//g)].map((match) => match.index + 3);
+          const masked = s.original.slice(starts[1], ends[1]);
+          s.remove(starts[0] + 12, ends[0] - 9);
+          s.remove(starts[1], ends[1]);
+          s.reset(starts[1], ends[1]);
+          s.appendLeft(s.original.length, masked);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AA${skipped}|BBCC${skipped}`);
+    await expect(applyTransformers(resetExactRemoval, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("tracks many disjoint skipped-region edits with bounded work", async () => {
+    const removalCount = 20_000;
+    const skipped = `/* @teacss-skip-start */${"x".repeat(removalCount * 2 + 2)}/* @teacss-skip-end */`;
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const bodyStart = start + 9;
+          for (let index = 0; index < removalCount; index++) {
+            const position = bodyStart + index * 2;
+            s.remove(position, position + 1);
+          }
+          s.append("!");
+        },
+      },
+    ]);
+    const startedAt = performance.now();
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+    expect(performance.now() - startedAt < 750).toEqual(true);
+  }, 3_000);
+
+  it("replays many boundary insertions with bounded work", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const insertionCount = 20_000;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.overwrite(start, end, "X");
+          for (let index = 0; index < insertionCount; index++) s.appendRight(start, "x");
+        },
+      },
+    ]);
+    const startedAt = performance.now();
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`AA${"x".repeat(insertionCount)}${skipped}ZZ`);
+    expect(performance.now() - startedAt < 250).toEqual(true);
+  }, 1_000);
+
+  it("fails closed when a move crosses into a skipped region", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          s.move(0, 2, start + 12);
+        },
+      },
+    ]);
+
+    await expect(applyTransformers(ctx, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("fails closed when a move crosses out of a skipped region", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.move(start + 12, end - 9, 0);
+        },
+      },
+    ]);
+
+    await expect(applyTransformers(ctx, original, "a.ts")).rejects.toThrow('Failed to restore skipped source in "a.ts"');
+  });
+
+  it("allows outside code to move to skip boundaries", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const moveTailBeforeSkip = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.move(end, s.original.length, start);
+        },
+      },
+    ]);
+    const moveHeadAfterSkip = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.move(0, start, end);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(moveTailBeforeSkip, original, "a.ts"))?.code).toEqual(`AAZZ${skipped}`);
+    expect((await applyTransformers(moveHeadAfterSkip, original, "a.ts"))?.code).toEqual(`${skipped}AAZZ`);
+  });
+
+  it("allows a complete skipped region to move as one block", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.move(start, end, 0);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${skipped}AAZZ`);
+  });
+
+  it("ignores a zero-length move near skipped code", async () => {
+    const skipped = "/* @teacss-skip-start */inside/* @teacss-skip-end */";
+    const original = `AA${skipped}ZZ`;
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          s.move(start + 1, start + 1, start + 2);
+          s.append("!");
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual(`${original}!`);
+  });
+
+  it("keeps identity mappings after a local skipped-region collapse", async () => {
+    const original = "head\n/* @teacss-skip-start */\ninside\n/* @teacss-skip-end */\ntail";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.overwrite(start, end, s.toString().slice(start, end).replaceAll("\n", ""));
+          s.append("!");
+        },
+      },
+    ]);
+    const result = await applyTransformers(ctx, original, "a.ts");
+    const traceMap = new TraceMap(result!.map);
+
+    expect(result?.code).toEqual(`${original}!`);
+    expect(originalPositionFor(traceMap, { line: 3, column: 3 })).toEqual({ source: "a.ts", line: 3, column: 3, name: null });
+  });
+
+  it("keeps identity mappings after a no-op overwrite of a skipped region", async () => {
+    const original = "AA/* @teacss-skip-start */inside/* @teacss-skip-end */ZZ";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const start = s.toString().indexOf("/*~");
+          const end = s.toString().indexOf("~*/") + 3;
+          s.overwrite(start, end, s.toString().slice(start, end));
+          s.append("!");
+        },
+      },
+    ]);
+    const result = await applyTransformers(ctx, original, "a.ts");
+    const traceMap = new TraceMap(result!.map);
+    const inside = original.indexOf("inside");
+
+    expect(result?.code).toEqual(`${original}!`);
+    expect(originalPositionFor(traceMap, { line: 1, column: inside })).toEqual({ source: "a.ts", line: 1, column: inside, name: null });
+    expect(originalPositionFor(traceMap, { line: 1, column: inside + 5 })).toEqual({ source: "a.ts", line: 1, column: inside + 5, name: null });
+  });
+
+  it("restores skipped HTML after a formatter collapses its mask", async () => {
+    const original = "<div>\n<!-- @teacss-skip-start -->\n<span>x</span>\n<!-- @teacss-skip-end -->\n</div>";
+    const ctx = ctxWith([
+      {
+        transform(s: MagicString) {
+          const compact = s.toString().replace("<div>\n", "<div>").replace("\n</div>", "</div>\n");
+          s.overwrite(0, s.original.length, compact);
+        },
+      },
+    ]);
+
+    expect((await applyTransformers(ctx, original, "a.html"))?.code).toEqual("<div><!-- @teacss-skip-start -->\n<span>x</span>\n<!-- @teacss-skip-end --></div>\n");
+  });
+
+  it("restores skipped line endings after whole-file newline normalization", async () => {
+    const original = "head\r\n/* @teacss-skip-start */\r\ninside\r\n/* @teacss-skip-end */\r\ntail";
+    const ctx = ctxWith([{ transform: (s: MagicString) => s.overwrite(0, s.original.length, s.toString().replaceAll("\r", "")) }]);
+
+    expect((await applyTransformers(ctx, original, "a.ts"))?.code).toEqual("head\n/* @teacss-skip-start */\r\ninside\r\n/* @teacss-skip-end */\ntail");
+  });
+
+  it("keeps identity mappings inside a single-line skipped region", async () => {
+    const original = "before /* @teacss-skip-start */inside/* @teacss-skip-end */ after";
+    const res = await applyTransformers(ctxWith([{ transform: (s: MagicString) => s.append("!") }]), original, "a.ts");
+    const start = original.indexOf("inside");
+    const traceMap = new TraceMap(res!.map);
+
+    expect(originalPositionFor(traceMap, { line: 1, column: start })).toEqual({ source: "a.ts", line: 1, column: start, name: null });
+    expect(originalPositionFor(traceMap, { line: 1, column: start + 3 })).toEqual({ source: "a.ts", line: 1, column: start + 3, name: null });
+    expect(originalPositionFor(traceMap, { line: 1, column: start + 5 })).toEqual({ source: "a.ts", line: 1, column: start + 5, name: null });
+  });
+
+  it("keeps identity mappings inside a multiline skipped region", async () => {
+    const original = "head\n/* @teacss-skip-start */\ninside\n/* @teacss-skip-end */\ntail";
+    const res = await applyTransformers(ctxWith([{ transform: (s: MagicString) => s.append("!") }]), original, "a.ts");
+    const traceMap = new TraceMap(res!.map);
+
+    expect(originalPositionFor(traceMap, { line: 3, column: 0 })).toEqual({ source: "a.ts", line: 3, column: 0, name: null });
+    expect(originalPositionFor(traceMap, { line: 3, column: 3 })).toEqual({ source: "a.ts", line: 3, column: 3, name: null });
+    expect(originalPositionFor(traceMap, { line: 3, column: 5 })).toEqual({ source: "a.ts", line: 3, column: 5, name: null });
   });
 
   it("keeps repeated unfinished skip regions responsive", async () => {
