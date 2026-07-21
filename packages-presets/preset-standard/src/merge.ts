@@ -408,6 +408,7 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
       if (!token.keyword && token.prefix === "scrollbar-color") ordinaryScrollbarColor = true;
       continue;
     }
+    if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
 
     const surface = ownedFilterSurface(token);
     if (surface === "filter") {
@@ -453,6 +454,7 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
   for (let index = 0; index < tokens.length; index++) {
     const occurrence = tokens[index];
     const token = occurrence.view;
+    if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
     const surface = ownedFilterSurface(token);
     const shouldDrop =
       (dropOrdinaryScrollbarColor && !token.keyword && !token.important && token.prefix === "scrollbar-color") ||
