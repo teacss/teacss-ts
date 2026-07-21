@@ -20,4 +20,9 @@ Used by `@teacss/language-service`.
 
 ## Status
 
-Pre-1.0. Completion output follows the resolved TeaCSS config.
+Pre-1.0. Completion output follows the resolved TeaCSS config. Each public
+completion request is intentionally bounded to at most 1,000 suggestions and
+600,000 suggestion characters, so very large candidate spaces return a
+query-directed result set instead of an exhaustive list. Candidate scanning,
+async template concurrency, and the shared completion cache are bounded
+independently as well.

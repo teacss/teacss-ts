@@ -1,4 +1,4 @@
 export * from "./create";
-export * from "./parse";
+export { AutocompleteParseError, ignoredThemeKeys, parseAutocomplete, shorthands } from "./parse";
 export * from "./types";
 export * from "./utils";
