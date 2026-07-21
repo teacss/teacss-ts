@@ -77,10 +77,10 @@ describe("defaults", () => {
     ctx.generator.prepareConfig = async (...args) => {
       const prepared = await prepareConfig(...args);
       const applyExtractors = prepared.generator.applyExtractors.bind(prepared.generator);
-      prepared.generator.applyExtractors = (...extractorArgs) => {
+      prepared.generator.applyExtractors = ((...extractorArgs: Parameters<typeof applyExtractors>) => {
         extractionCalls++;
         return applyExtractors(...extractorArgs);
-      };
+      }) as typeof prepared.generator.applyExtractors;
       return prepared;
     };
     config.rules = [["first-token", { color: "blue" }]];
