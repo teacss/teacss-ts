@@ -24,6 +24,7 @@ interface StagedRuntimeModule extends RuntimeModuleSnapshot {
   included: boolean;
   next: Set<string>;
   output: string;
+  reused: boolean;
 }
 
 interface StagedTransformerModule {
@@ -143,6 +144,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   const modules = new BetterMap<string, string>();
   const moduleTokens = new BetterMap<string, Set<string>>();
+  const defaultTokenOutputs = new WeakMap<Set<string>, string>();
   const moduleVersions = new Map<string, number>();
   // Request identity prevents slower extraction work from overwriting a newer
   // update (or restoring a module that has since been removed).
@@ -206,9 +208,6 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   async function stageReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, stagingFilter: (code: string, id: string) => boolean, snapshot: RuntimeModuleSnapshot[]) {
-    const currentExtractors = generator.config.extractors;
-    const candidateExtractors = prepared.config.extractors;
-    const canReuseDefaultExtraction = usesDefaultExtractor(currentExtractors) && usesDefaultExtractor(candidateExtractors);
     const includedByIndex = snapshot.map(({ code, content, id, source }) => {
       const input = source ?? content ?? code;
       return input != null && stagingFilter(input, id);
@@ -237,10 +236,15 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
             output = transformed?.code ?? source;
           }
           const previousTokens = moduleTokens.get(id);
-          const canReuseTokens = canReuseDefaultExtraction && included && previousTokens !== undefined && output === previousOutput;
+          const canReuseTokens = included && previousTokens !== undefined && defaultTokenOutputs.get(previousTokens) === output && usesDefaultExtractor(prepared.generator.config.extractors);
           const next = canReuseTokens ? previousTokens : new Set<string>();
-          if (included && !canReuseTokens) await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-          return { code, content, id, included, next, output, source, version };
+          if (included && !canReuseTokens) {
+            const candidateConfig = prepared.generator.config;
+            const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
+            await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
+            if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
+          }
+          return { code, content, id, included, next, output, reused: canReuseTokens, source, version };
         }),
       );
       const stagedModules: StagedRuntimeModule[] = [];
@@ -254,6 +258,24 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       } catch (error) {
         if (error instanceof AggregateError) stagingErrors.push(...error.errors);
         else stagingErrors.push(error);
+      }
+      if (!stagingErrors.length) {
+        const finalUsesDefaultExtractor = usesDefaultExtractor(prepared.generator.config.extractors);
+        const staleReuses = stagedModules.filter((module) => module.included && module.reused && (!finalUsesDefaultExtractor || defaultTokenOutputs.get(module.next) !== module.output));
+        const settledReextractions = await Promise.allSettled(
+          staleReuses.map(async (module) => {
+            const next = new Set<string>();
+            const candidateConfig = prepared.generator.config;
+            const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
+            await prepared.generator.applyExtractors(stripSkippedCode(module.output), module.id, next);
+            module.next = next;
+            module.reused = false;
+            if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, module.output);
+          }),
+        );
+        for (const settled of settledReextractions) {
+          if (settled.status === "rejected") stagingErrors.push(settled.reason);
+        }
       }
       if (stagingErrors.length === 1) throw stagingErrors[0];
       if (stagingErrors.length > 1) throw new AggregateError(stagingErrors, "Failed to stage modules during config reload");
@@ -548,6 +570,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           while (true) {
             const next = new Set<string>();
             const activeConfig = generator.config;
+            const startedWithDefaultExtractor = usesDefaultExtractor(activeConfig.extractors);
             try {
               await generator.applyExtractors(cleaned, id, next);
             } catch (error) {
@@ -560,7 +583,13 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
             modules.set(id, code);
             rememberModuleContent(context, id, code);
             const previous = moduleTokens.get(id);
-            if (sameSet(previous, next)) return;
+            const reusableDefaultExtraction = startedWithDefaultExtractor && usesDefaultExtractor(activeConfig.extractors);
+            if (sameSet(previous, next)) {
+              if (reusableDefaultExtraction) defaultTokenOutputs.set(previous!, code);
+              else defaultTokenOutputs.delete(previous!);
+              return;
+            }
+            if (reusableDefaultExtraction) defaultTokenOutputs.set(next, code);
             moduleTokens.set(id, next);
             if (previous || !tokens.isCanonical) rebuildTokens();
             else tokens.appendOwned(next);

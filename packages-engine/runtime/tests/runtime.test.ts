@@ -2,7 +2,7 @@ import { describe, expect, it, spyOn } from "bun:test";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
+import { extractorSplit, IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
 import MagicString from "magic-string";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
 import { acquireModuleLifecycle, getModuleContent, getModulePhaseVersion, getModulePipelineVersion, getModuleRemovalVersion, getModuleSource } from "../src/module-state";
@@ -89,6 +89,61 @@ describe("defaults", () => {
 
     expect(extractionCalls).toEqual(0);
     expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
+  });
+
+  it("reextracts tracked modules when replay changes the candidate extractors", async () => {
+    let installBrokenExtractor = false;
+    const transformer: SourceCodeTransformer = {
+      name: "candidate-extractor-mutation",
+      transform(_code, _id, { generator }) {
+        if (!installBrokenExtractor) return;
+        generator.config.extractors.push({
+          name: "broken",
+          extract() {
+            throw new Error("extract failed");
+          },
+        });
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    const transformed = await applyTransformerPipeline(ctx, "base", "app.tsx");
+    await ctx.extract(transformed?.code ?? "base", "app.tsx");
+    const previousConfig = ctx.generator.config;
+    installBrokenExtractor = true;
+
+    await expect(ctx.reloadConfig()).rejects.toThrow("extract failed");
+    expect(Object.is(ctx.generator.config, previousConfig)).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["base"]);
+  });
+
+  it("reextracts tokens that were produced by a temporary default extractor override", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    const originalExtract = extractorSplit.extract;
+    try {
+      extractorSplit.extract = ({ code }) => [`mutated:${code}`];
+      await ctx.extract("base", "app.tsx");
+    } finally {
+      extractorSplit.extract = originalExtract;
+    }
+    expect(Array.from(ctx.tokens)).toEqual(["mutated:base"]);
+
+    await ctx.reloadConfig();
+
+    expect(Array.from(ctx.tokens)).toEqual(["base"]);
+  });
+
+  it("reextracts tokens after the public module snapshot changes", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+    ctx.modules.set("app.tsx", "new-token");
+
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("app.tsx")).toEqual("new-token");
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
   });
 
   it("tracks an explicit reload through the ready promise", async () => {
