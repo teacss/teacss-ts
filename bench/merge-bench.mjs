@@ -113,7 +113,7 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
 
   progress("collecting fresh-process module/construction/first-call samples");
   const fresh = {};
-  for (const scenario of ["moduleEvaluation", "constructionSnapshot", "standardLocalFirstCall", "iconLocalFirstCall", "unifiedFirstCall"]) {
+  for (const scenario of ["moduleEvaluation", "standardModuleEvaluation", "constructionSnapshot", "standardLocalFirstCall", "iconLocalFirstCall", "unifiedFirstCall"]) {
     fresh[scenario] = measureFreshScenario(scenario, counts);
   }
 
@@ -262,7 +262,7 @@ function buildCorpora(size) {
   }
 
   const pools = [corpora.short, corpora.long, corpora.multiPlugin, corpora.structuralDiscriminator, corpora.sequenceReset];
-  const aggregate = Array.from({ length: size }, (_, index) => pools[index % pools.length][index]);
+  const aggregate = Array.from({ length: size }, (_, index) => pools[index % pools.length][Math.floor(index / pools.length)]);
   return { ...corpora, aggregate };
 }
 
@@ -339,6 +339,11 @@ async function runFreshWorker(scenario) {
     const start = nowNs();
     await import(moduleUrl(ENTRY_PATHS.teacss));
     return { ns: nowNs() - start, target: "teacss" };
+  }
+  if (scenario === "standardModuleEvaluation") {
+    const start = nowNs();
+    await import(moduleUrl(ENTRY_PATHS.presetStandardMerge));
+    return { ns: nowNs() - start, target: "presetStandardMerge" };
   }
 
   const runtime = await loadRuntime();
