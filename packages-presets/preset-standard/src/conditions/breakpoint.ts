@@ -14,6 +14,7 @@
  */
 
 import type { ConditionResolveContext, ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import { breakpoint } from "../themes/breakpoint";
 
 export type BreakpointMap = Record<string, string>;
@@ -29,7 +30,7 @@ function mediaMax(value: string): string {
 }
 
 /** Named breakpoints come from the resolved `theme.breakpoint`, else the shipped default. */
-const breakpointsOf = (ctx?: ConditionResolveContext): BreakpointMap => (ctx?.theme as { breakpoint?: BreakpointMap } | undefined)?.breakpoint ?? DEFAULT_BREAKPOINTS;
+const breakpointsOf = (ctx?: ConditionResolveContext): BreakpointMap => getOwn(ctx?.theme as Record<string, BreakpointMap> | undefined, "breakpoint") ?? DEFAULT_BREAKPOINTS;
 
 export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveContext): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;
@@ -43,11 +44,11 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
 
   // max-<name>
   if (value.startsWith("max-")) {
-    const bp = breakpoints[value.slice(4)];
+    const bp = getOwn(breakpoints, value.slice(4));
     return bp ? { parent: mediaMax(bp) } : undefined;
   }
 
   // bare <name> = min-width (viewport)
-  const bp = breakpoints[value];
+  const bp = getOwn(breakpoints, value);
   return bp ? { parent: mediaMin(bp) } : undefined;
 };

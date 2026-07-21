@@ -6,6 +6,7 @@ export * from "./handlers";
 export * from "./icon";
 export * from "./makeDynamicRules";
 export * from "./makeStaticRules";
+export * from "./object";
 export * from "./properties";
 export * from "./pseudo";
 export * from "./regex";

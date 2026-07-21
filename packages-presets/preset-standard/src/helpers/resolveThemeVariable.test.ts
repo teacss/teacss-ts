@@ -50,4 +50,16 @@ describe("resolveThemeVariable", () => {
     expect(resolveThemeVariable(theme, "lineHeight", "missing")).toEqual(undefined);
     expect(resolveThemeVariable<typeof theme, "lineHeight">(undefined, "lineHeight", "compact")).toEqual(undefined);
   });
+
+  it("does not resolve inherited or Object prototype keys", () => {
+    const inheritedSpacing = Object.create({ inherited: "1rem" }) as Record<string, string>;
+    const inheritedTheme = Object.create({ spacing: { inherited: "2rem" } }) as { spacing: Record<string, string> };
+
+    expect(resolveThemeVariable({ spacing: inheritedSpacing }, "spacing", "inherited")).toEqual(undefined);
+    expect(resolveThemeVariable(inheritedTheme, "spacing", "inherited")).toEqual(undefined);
+    expect(resolveThemeVariable({ spacing: {} }, "spacing", "constructor")).toEqual(undefined);
+    expect(resolveThemeVariable({ spacing: {} }, "spacing", "toString")).toEqual(undefined);
+    expect(resolveThemeVariable({ spacing: {} }, "spacing", "__proto__")).toEqual(undefined);
+    expect(resolveThemeVariable({ spacing: { constructor: "1rem" } }, "spacing", "constructor")).toEqual("var(--spacing-constructor)");
+  });
 });

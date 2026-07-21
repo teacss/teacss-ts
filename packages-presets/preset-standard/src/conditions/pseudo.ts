@@ -12,6 +12,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 
 /** Named pseudo-classes → their CSS selector suffix. */
 export const PSEUDO_CLASSES: Record<string, string> = {
@@ -85,14 +86,14 @@ function splitArbitraryArg(value: string): { name: string; arg?: string } {
 export const pseudoConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
   if (cond.kind !== "named") return undefined;
 
-  const staticSuffix = PSEUDO_CLASSES[cond.value];
+  const staticSuffix = getOwn(PSEUDO_CLASSES, cond.value);
   if (staticSuffix) return { suffix: staticSuffix };
 
-  const stateAttr = STATE_ATTRS[cond.value];
+  const stateAttr = getOwn(STATE_ATTRS, cond.value);
   if (stateAttr) return { suffix: stateAttr };
 
   const { name, arg } = splitArbitraryArg(cond.value);
-  const fn = PSEUDO_FUNCTIONS[name];
+  const fn = getOwn(PSEUDO_FUNCTIONS, name);
   if (fn && arg != null) return { suffix: `${fn}(${arg})` };
 
   return undefined;

@@ -9,6 +9,7 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { escapeSelector } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import { resolveAttrSuffix } from "./attribute";
 import { PSEUDO_CLASSES } from "./pseudo";
 
@@ -18,7 +19,7 @@ function resolveStateSegment(state: string): string | undefined {
   const has = state.match(/^has-\[([^\]]*)\]$/);
   if (has) return `:has(${has[1]})`;
   // group-hover / peer-checked (pseudo) → group-aria-checked / peer-data-active (attribute)
-  return PSEUDO_CLASSES[state] ?? resolveAttrSuffix(state);
+  return getOwn(PSEUDO_CLASSES, state) ?? resolveAttrSuffix(state);
 }
 
 /**

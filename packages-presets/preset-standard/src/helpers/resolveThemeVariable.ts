@@ -1,4 +1,5 @@
 import type { Arrayable } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import { camelToKebab } from "./camelToKebab";
 
 const passthroughThemeKeys = ["DEFAULT", "none", "auto", "full", "base"];
@@ -17,11 +18,11 @@ function toThemeKey(props: Arrayable<string>): string {
 }
 
 export function resolveThemeVariable<Theme extends object, GroupKey extends ThemeVariableGroupKey<Theme>>(theme: Theme | undefined, groupKey: GroupKey, props: Arrayable<string>, variablePrefix?: string, passthrough: ReadonlySet<string> = defaultPassthroughSet): string | undefined {
-  const group = theme?.[groupKey] as ThemeVariableGroup | undefined;
+  const group = getOwn(theme as unknown as Record<string, ThemeVariableGroup> | undefined, groupKey);
   if (!group) return;
 
   const key = toThemeKey(props);
-  const rawValue = group[key];
+  const rawValue = getOwn(group, key);
   if (rawValue == null) return;
 
   if (passthrough.has(key)) {

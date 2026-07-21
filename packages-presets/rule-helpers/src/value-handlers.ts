@@ -109,7 +109,7 @@ export function video(str: string) {
 
 export function rem(str: string) {
   if (!str) return;
-  if (unitOnlyRE.test(str)) return `${unitOnlyMap[str]}${str}`;
+  if (unitOnlyRE.test(str)) return `${unitOnlyMap[str.toLowerCase()]}${str}`;
   const match = str.match(numberWithUnitRE);
   if (!match) return;
   const [, n, unit] = match;
@@ -121,7 +121,7 @@ export function rem(str: string) {
 }
 
 export function px(str: string) {
-  if (unitOnlyRE.test(str)) return `${unitOnlyMap[str]}${str}`;
+  if (unitOnlyRE.test(str)) return `${unitOnlyMap[str.toLowerCase()]}${str}`;
   const match = str?.match(numberWithUnitRE);
   if (!match) return;
   const [, n, unit] = match;

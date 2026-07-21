@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { gridDirectionMap, h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { getOwn, gridDirectionMap, h, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -29,7 +29,7 @@ function gridAutoTrackValue(value: string): string | undefined {
   const escaped = h.bracket.cssvar.global.auto(value);
   if (escaped != null) return escaped;
 
-  const mapped = gridDirectionMap[value];
+  const mapped = getOwn(gridDirectionMap, value);
   if (mapped != null) return mapped;
 
   const spacing = h.rem(value);

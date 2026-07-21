@@ -1,8 +1,8 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
-import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { getOwn, h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isCssString, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
@@ -18,12 +18,16 @@ import type { Theme } from "../types";
 /** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
 function resolveAnimation(animation: Theme["animation"], name: string) {
   if (animation == null || !isKeyframesName(name)) return undefined;
-  const body = animation.keyframes?.[name];
+  const keyframes = getOwn(animation, "keyframes");
+  const body = getOwn(keyframes, name);
   if (body == null) return undefined;
-  const { durations, timingFns, iterations, properties } = animation;
+  const durations = getOwn(animation, "durations");
+  const timingFns = getOwn(animation, "timingFns");
+  const iterations = getOwn(animation, "iterations");
+  const properties = getOwn(animation, "properties");
   // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
-  const shorthand = [name, durations?.[name] ?? "1s", timingFns?.[name], iterations?.[name]].filter(Boolean).join(" ");
-  return { shorthand, keyframes: body, extra: properties?.[name] as Record<string, string> | undefined };
+  const shorthand = [name, getOwn(durations, name) ?? "1s", getOwn(timingFns, name), getOwn(iterations, name)].filter(Boolean).join(" ");
+  return { shorthand, keyframes: body, extra: getOwn(properties, name) as Record<string, string> | undefined };
 }
 
 /** Keep generated keyframes in the normal utility pipeline so postprocessors can inspect their body. */
@@ -41,7 +45,6 @@ function keyframesRule(name: string, body: string, symbols: RuleContext<Theme>["
 }
 
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
-const bareLengthPercentageRE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:%|px|cm|mm|q|in|pc|pt|em|ex|cap|ch|ic|rem|rex|rcap|rch|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)$/i;
 const animationDirectionValues = new Set(["normal", "reverse", "alternate", "alternate-reverse"]);
 const animationFillValues = new Set(["none", "forwards", "backwards", "both"]);
 const animationPlayValues = new Set(["paused", "running"]);
@@ -98,7 +101,7 @@ function resolveAnimationRangeEndpoint(value: string): string | undefined {
     const items = splitTopLevelCommas(arbitrary);
     return items.length > 0 && items.every((item) => isAnimationRangeEndpoint(splitTopLevelWhitespace(item))) ? arbitrary : undefined;
   }
-  return value === "0" || bareLengthPercentageRE.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined;
+  return value === "0" || simpleCssLengthPercentageRe.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined;
 }
 
 // `animation:<name>` is the primary shorthand rule, not a fallback. Keep it before
@@ -111,7 +114,8 @@ const animationShorthandRule: Rule<Theme> = [
     const raw = h.bracket.cssvar.global(v);
     if (raw != null) return { animation: raw };
     // bare → theme keyframe name → shorthand + on-demand @keyframes.
-    const resolved = resolveAnimation(theme.animation, v);
+    const animation = getOwn(theme as unknown as Record<string, Theme["animation"]>, "animation");
+    const resolved = resolveAnimation(animation, v);
     if (!resolved) return;
     return [{ animation: resolved.shorthand, ...resolved.extra }, keyframesRule(v, resolved.keyframes, symbols)];
   },

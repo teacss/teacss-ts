@@ -1,5 +1,6 @@
 import type { VariantObject } from "@teacss/core";
 import { escapeRegExp, escapeSelector } from "@teacss/core";
+import { getOwn } from "./object";
 import type { getBracket } from "./utilities";
 import { joinSeparators } from "./utilities";
 import type { variantGetBracket } from "./variants";
@@ -162,7 +163,7 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
 
     const [original, fn, pseudoKey] = match;
     const label = match[3] ?? "";
-    let pseudo = PseudoClasses[pseudoKey] || PseudoClassesColon[pseudoKey] || `:${pseudoKey}`;
+    let pseudo = getOwn(PseudoClasses, pseudoKey) || getOwn(PseudoClassesColon, pseudoKey) || `:${pseudoKey}`;
     if (fn) pseudo = `:${fn}(${pseudo})`;
 
     return [label, input.slice(original.length), `${parent}${escapeSelector(label)}${pseudo}`, pseudoKey];
@@ -235,7 +236,7 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
 
         const match = input.match(PseudoClassesAndElementsRE) || input.match(PseudoClassesAndElementsColonRE);
         if (match) {
-          let pseudo = PseudoClasses[match[1]] || PseudoClassesColon[match[1]] || `:${match[1]}`;
+          let pseudo = getOwn(PseudoClasses, match[1]) || getOwn(PseudoClassesColon, match[1]) || `:${match[1]}`;
           if (match[2]) {
             let anPlusB: string | undefined;
             if (match[2].startsWith("[") && match[2].endsWith("]")) {
@@ -291,7 +292,8 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
 
         const match = input.match(PseudoClassesMultiRE);
         if (match) {
-          const pseudos = PseudoClassesMulti[match[1]];
+          const pseudos = getOwn(PseudoClassesMulti, match[1]);
+          if (!pseudos) return;
           return pseudos.map((pseudo) => {
             return {
               matcher: input.slice(match[0].length),
@@ -332,7 +334,7 @@ export function createPseudoClassFunctions<T extends object = object>(utils: Pse
       if (match) {
         const fn = match[1];
         const fnVal = getBracket(match[2], "[", "]");
-        const pseudo = fnVal ? h.bracket(match[2]) : PseudoClasses[match[2]] || PseudoClassesColon[match[2]] || `:${match[2]}`;
+        const pseudo = fnVal ? h.bracket(match[2]) : getOwn(PseudoClasses, match[2]) || getOwn(PseudoClassesColon, match[2]) || `:${match[2]}`;
         return {
           matcher: input.slice(match[0].length),
           selector: (s) => `${s}:${fn}(${pseudo})`,

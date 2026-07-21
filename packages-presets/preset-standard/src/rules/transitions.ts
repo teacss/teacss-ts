@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
+import { getOwn, h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
@@ -20,7 +20,7 @@ const transitionBehaviorValues = new Set(["normal", "allow-discrete"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
 
 function resolveTransitionProperty(value: string): string | undefined {
-  const mapped = PROPERTY_MAP[value];
+  const mapped = getOwn(PROPERTY_MAP, value);
   if (mapped != null) return mapped;
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null) return indirect;
@@ -62,7 +62,7 @@ export const transitions: Rule<Theme>[] = [
   [
     /^transition:(.+)$/,
     ([, v]) => {
-      const property = TRANSITION_PRESET_MAP[v];
+      const property = getOwn(TRANSITION_PRESET_MAP, v);
       if (property != null) return transitionDeclarations(property);
       const raw = h.bracket.cssvar.global(v);
       if (raw != null) return { transition: raw };

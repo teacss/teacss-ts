@@ -1,4 +1,5 @@
 import type { CSSEntries, DynamicMatcher, RuleContext } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
 import { handler } from "./index";
 import { type DirectionKey, directionMap, isDirectionKey } from "./mappings";
@@ -29,17 +30,18 @@ export function numberResolver(size: string, defaultValue?: string | number): nu
  * Returns `undefined` when nothing matches (caller drops the declaration).
  */
 export function resolveSpacingValue(size: string, theme: Theme): string | number | undefined {
+  const spacing = getOwn(theme as unknown as Record<string, Theme["spacing"]>, "spacing");
   // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
   // Numeric negatives (`m:-4`) are handled by numberResolver below; this branch
   // only covers named scale keys, which can't be negated arithmetically.
   if (size.startsWith("-")) {
     const key = size.slice(1);
-    if (theme.spacing?.[key] != null && numberResolver(key) == null) {
+    if (getOwn(spacing, key) != null && numberResolver(key) == null) {
       return `calc(var(--spacing-${key}) * -1)`;
     }
   }
 
-  const v = numberResolver(size, theme.spacing?.[size]);
+  const v = numberResolver(size, getOwn(spacing, size));
   if (v != null) {
     if (!Number.isNaN(v)) return v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
     return `var(--spacing-${size})`;

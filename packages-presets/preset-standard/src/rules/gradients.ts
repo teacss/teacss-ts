@@ -89,7 +89,7 @@ function makeGradientProperties(): CSSValueInput[] {
 
   for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) add(`--T-g-${name}`);
   for (const scope of SURFACES) {
-    for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) addScoped(scope, name);
+    for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) add(scopedName(scope, name));
   }
 
   for (const index of STOP_INDEXES) {

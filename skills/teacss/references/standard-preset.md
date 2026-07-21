@@ -346,6 +346,10 @@ standard preset aliases.
 
 Divider axes are physical: `divide-x` / `divide-x-width:*` write right-side
 separators, and `divide-y` / `divide-y-width:*` write bottom-side separators.
+Direct length tokens recognize the standard preset's shared modern unit set,
+including `q`, root-font-relative units, logical and dynamic viewport units,
+and container-query units; individual properties still enforce their own sign
+and percentage rules.
 Scroll margin accepts lengths, including negative lengths, but not `auto` or
 percentages. `scroll-m:[…]` accepts one to four lengths; the logical `-a` / `-c`
 forms accept one or two, while physical axis and edge forms accept one.

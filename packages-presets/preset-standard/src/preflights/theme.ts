@@ -1,5 +1,6 @@
 import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import { modeSelector } from "../conditions/media";
 import { camelToKebab } from "../helpers/camelToKebab";
 import { decodeCssIdentifier } from "../helpers/css-identifier";
@@ -43,7 +44,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
   const base: NonNullable<Theme["preflightBase"]> = {};
 
   for (const themeKey of ["breakpoint", "container", "radius", "spacing", "fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "wordSpacing", "shadow", "insetShadow", "textShadow", "blur", "timing"] as const) {
-    const values = theme[themeKey];
+    const values = getOwn(theme as unknown as Record<string, Theme[typeof themeKey]>, themeKey);
     if (!values) continue;
 
     for (const [name, value] of Object.entries(values)) {
@@ -63,18 +64,21 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
   // layer list), each drop-shadow layer is wrapped in `drop-shadow()` and space-joined,
   // since the value is composed into the `filter` chain. (Theme key is camelCase
   // `dropShadow`; the emitted var follows the `drop-shadow` utility name.)
-  if (theme.dropShadow) {
-    for (const [name, layers] of Object.entries(theme.dropShadow)) {
+  const dropShadow = getOwn(theme as unknown as Record<string, Theme["dropShadow"]>, "dropShadow");
+  if (dropShadow) {
+    for (const [name, layers] of Object.entries(dropShadow)) {
       if (layers == null) continue;
       base[name === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${name}`] = layers.map((l) => `drop-shadow(${l})`).join(" ");
     }
   }
 
   // The named color palette becomes `--color-<name>-<step>` in the default mode.
-  if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
+  const colors = getOwn(theme as unknown as Record<string, Theme["colors"]>, "colors");
+  if (colors) Object.assign(base, paletteToEntries(colors));
 
   // Semantic color roles -> `--color-<role>`.
-  if (theme.semanticColors) Object.assign(base, semanticColorsToEntries(theme.semanticColors));
+  const semanticColors = getOwn(theme as unknown as Record<string, Theme["semanticColors"]>, "semanticColors");
+  if (semanticColors) Object.assign(base, semanticColorsToEntries(semanticColors));
 
   return base;
 }
@@ -87,15 +91,18 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
  * the base). OS preference uses `@os-dark` / `@os-light` on utilities, not here.
  */
 function createModeBlocks(theme: Theme, selectors?: ModeSelectors): ModeBlock[] {
-  if (!theme.modes) return [];
-  const defaultMode = theme.defaultMode ?? "light";
+  const modes = getOwn(theme as unknown as Record<string, Theme["modes"]>, "modes");
+  if (!modes) return [];
+  const defaultMode = getOwn(theme as unknown as Record<string, Theme["defaultMode"]>, "defaultMode") ?? "light";
 
   const blocks: ModeBlock[] = [];
-  for (const [mode, def] of Object.entries(theme.modes)) {
+  for (const [mode, def] of Object.entries(modes)) {
     if (mode === defaultMode || !def) continue;
+    const modeColors = getOwn(def as Record<string, Theme["colors"]>, "colors");
+    const modeSemanticColors = getOwn(def as Record<string, Theme["semanticColors"]>, "semanticColors");
     const entries = {
-      ...(def.colors ? paletteToEntries(def.colors) : {}),
-      ...(def.semanticColors ? semanticColorsToEntries(def.semanticColors) : {}),
+      ...(modeColors ? paletteToEntries(modeColors) : {}),
+      ...(modeSemanticColors ? semanticColorsToEntries(modeSemanticColors) : {}),
     };
     const pairs = Object.entries(entries);
     if (pairs.length === 0) continue;
@@ -158,7 +165,8 @@ function referencedVariableClosure(initialKeys: Iterable<string>, baseEntries: [
 export function preflightTheme(options: PresetStandardOptions): Preflight<Theme> {
   return {
     getCSS({ generated = [], theme }) {
-      const preflightBase = { ...createPreflightBase(theme), ...theme.preflightBase };
+      const customBase = getOwn(theme as unknown as Record<string, Theme["preflightBase"]>, "preflightBase");
+      const preflightBase = { ...createPreflightBase(theme), ...customBase };
       const modeBlocks = createModeBlocks(theme, options.modeSelectors);
       const variablePrefix = options.variablePrefix ?? "T-";
 
@@ -175,7 +183,7 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
 
       if (entries.length > 0) {
         const css = entriesToCss(prefixedEntries(entries, variablePrefix));
-        const roots = toArray(theme.preflightRoot ?? [":where(:root)"]);
+        const roots = toArray(getOwn(theme as unknown as Record<string, Theme["preflightRoot"]>, "preflightRoot") ?? [":where(:root)"]);
         const rootCSS = roots.map((root) => `${root}{${css}}`).join("");
         return rootCSS + modeCSS;
       }

@@ -81,6 +81,54 @@ function decodePlainArbitraryValue(value: string): string | undefined {
   return value.slice(1, end);
 }
 
+function decodePlainUnderscores(value: string): string {
+  return value.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
+}
+
+/** Convert TeaCSS underscore spaces while keeping complete url() contents literal. */
+function decodeUnderscores(value: string): string {
+  const output: string[] = [];
+  let plainStart = 0;
+  const urlFunctionRe = /url\(/gi;
+
+  let match: RegExpExecArray | null;
+  while ((match = urlFunctionRe.exec(value)) !== null) {
+    const urlStart = match.index;
+
+    output.push(decodePlainUnderscores(value.slice(plainStart, urlStart)));
+    const urlEnd = findUrlEnd(value, urlStart + 4);
+    if (urlEnd === undefined) {
+      output.push(decodePlainUnderscores(value.slice(urlStart)));
+      return output.join("");
+    }
+
+    output.push(value.slice(urlStart, urlEnd));
+    plainStart = urlEnd;
+    urlFunctionRe.lastIndex = urlEnd;
+  }
+
+  output.push(decodePlainUnderscores(value.slice(plainStart)));
+  return output.join("");
+}
+
+function findUrlEnd(value: string, start: number): number | undefined {
+  let depth = 1;
+  let quote: string | undefined;
+
+  for (let index = start; index < value.length; index++) {
+    const character = value[index];
+    if (character === "\\") {
+      index++;
+      continue;
+    }
+    if (quote) {
+      if (character === quote) quote = undefined;
+    } else if (character === '"' || character === "'") quote = character;
+    else if (character === "(") depth++;
+    else if (character === ")" && --depth === 0) return index + 1;
+  }
+}
+
 function decode(value: string, useTypeHint: boolean): string | undefined {
   const plain = decodePlainArbitraryValue(value);
   if (plain !== undefined) return plain;
@@ -99,20 +147,16 @@ function decode(value: string, useTypeHint: boolean): string | undefined {
       .replace(/\\_/g, "_")
       .replace(/(["\\])/g, "\\$1")}"`;
 
-  return fragment
-    .replace(/(url\(.*?\))/g, (url) => url.replace(/_/g, "\\_"))
-    .replace(/(^|[^\\])_/g, "$1 ")
-    .replace(/\\_/g, "_")
-    .replace(/(?:calc|clamp|max|min)\((.*)/g, (calculation) => {
-      const variables: string[] = [];
-      return calculation
-        .replace(/var\((--.+?)[,)]/g, (variable, name) => {
-          variables.push(name);
-          return variable.replace(name, "--calc");
-        })
-        .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
-        .replace(/--calc/g, () => variables.shift()!);
-    });
+  return decodeUnderscores(fragment).replace(/(?:calc|clamp|max|min)\((.*)/g, (calculation) => {
+    const variables: string[] = [];
+    return calculation
+      .replace(/var\((--.+?)[,)]/g, (variable, name) => {
+        variables.push(name);
+        return variable.replace(name, "--calc");
+      })
+      .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
+      .replace(/--calc/g, () => variables.shift()!);
+  });
 }
 
 /** Decode a TeaCSS arbitrary value using the same rules as `h.bracket`. */

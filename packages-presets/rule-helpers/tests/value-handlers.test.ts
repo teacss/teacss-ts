@@ -12,6 +12,11 @@ describe("value handlers (individual)", () => {
   it("px: bare number→px, units kept", () => {
     expect(v.px("4")).toBe("4px");
     expect(v.px("2rem")).toBe("2rem");
+    expect(v.px("PX")).toEqual("1PX");
+    expect(v.px("VW")).toEqual("100VW");
+    expect(v.rem("SVH")).toEqual("100SVH");
+    expect(v.px("1cqi")).toEqual("1cqi");
+    expect(v.px("1Q")).toEqual("1Q");
   });
 
   it("number / percent / fraction", () => {

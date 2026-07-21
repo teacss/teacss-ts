@@ -11,6 +11,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 
 export type ContainerMap = Record<string, string>;
 
@@ -52,13 +53,13 @@ export function createContainerConditionResolver(containers: ContainerMap = DEFA
 
     // container-max-<name>
     if (rest.startsWith("max-")) {
-      const size = containers[rest.slice(4)];
+      const size = getOwn(containers, rest.slice(4));
       if (size) return { parent: atContainer(name, "max-width", size) };
       return undefined;
     }
 
     // container-<name> = min-width
-    const size = containers[rest];
+    const size = getOwn(containers, rest);
     if (size) return { parent: atContainer(name, "min-width", size) };
 
     return undefined;

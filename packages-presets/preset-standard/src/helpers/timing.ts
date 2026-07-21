@@ -1,3 +1,4 @@
+import { getOwn } from "@teacss/rule-helpers";
 import { easingKeywords } from "../constants";
 import type { Theme } from "../types";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
@@ -15,7 +16,8 @@ export function resolveTimingFunction(value: string, theme: Theme): string | und
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssEasingValue(arbitrary) ? arbitrary : undefined;
   if ((easingKeywords as readonly string[]).includes(value)) return value;
-  if (theme.timing?.[value] != null) return `var(--timing-${value})`;
+  const timing = getOwn(theme as unknown as Record<string, Theme["timing"]>, "timing");
+  if (getOwn(timing, value) != null) return `var(--timing-${value})`;
 }
 
 export function resolveNonnegativeTime(value: string, keywords: readonly string[] = []): string | undefined {

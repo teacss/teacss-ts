@@ -1,6 +1,7 @@
+import { cssLengthUnitRESource } from "@teacss/rule-helpers";
 import { isCssColorValue, isCssLengthValue, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
 
-const directLengthRe = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(?:px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
+const directLengthRe = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)${cssLengthUnitRESource}$`, "i");
 
 type DropShadowComponent = { kind: "color" } | { kind: "length"; negative: boolean } | { kind: "unknown" };
 

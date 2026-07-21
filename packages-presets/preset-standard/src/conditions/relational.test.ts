@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
-import { conditionResolvers } from "./index";
+import { conditionResolvers, createMediaConditionResolver, relationalConditionResolver } from "./index";
 
 function build(token: string, subject: string, options = {}) {
   const parsed = parseClassToken(token);
@@ -33,6 +33,14 @@ describe("relational conditions", () => {
   test("@in-focus -> :where(:focus) .…", () => {
     const { selector } = build("x@in-focus", ".x");
     expect(selector).toBe(":where(:focus) .x");
+  });
+
+  test("does not resolve inherited pseudo-state names", () => {
+    const constructor = { raw: "group-constructor", kind: "named" as const, negate: false, value: "group-constructor" };
+    const toString = { raw: "peer-toString", kind: "named" as const, negate: false, value: "peer-toString" };
+
+    expect(relationalConditionResolver(constructor, { conditions: [constructor] })).toEqual(undefined);
+    expect(relationalConditionResolver(toString, { conditions: [toString] })).toEqual(undefined);
   });
 });
 
@@ -89,6 +97,15 @@ describe("media and environment conditions", () => {
     expect(build("x@portrait", ".x").parents).toEqual(["@media (orientation: portrait)"]);
     expect(build("x@print", ".x").parents).toEqual(["@media print"]);
     expect(build("x@starting", ".x").parents).toEqual(["@starting-style"]);
+  });
+
+  test("does not resolve inherited media-map names", () => {
+    const constructor = { raw: "constructor", kind: "named" as const, negate: false, value: "constructor" };
+    const toString = { raw: "toString", kind: "named" as const, negate: false, value: "toString" };
+    const resolveMedia = createMediaConditionResolver();
+
+    expect(resolveMedia(constructor, { conditions: [constructor] })).toEqual(undefined);
+    expect(resolveMedia(toString, { conditions: [toString] })).toEqual(undefined);
   });
 });
 

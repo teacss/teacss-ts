@@ -17,9 +17,15 @@ export type { CustomRule, CustomShortcut, Theme } from "./types";
 function blocksCommaCssVarFallback(raw: string) {
   if (!raw.includes(":$")) return false;
   let bracketDepth = 0;
+  let scanningFallback = false;
 
   for (let i = 0; i < raw.length; i++) {
     const char = raw[i];
+    if (scanningFallback) {
+      if (char === ",") return true;
+      if (char === "|" || char === "@" || char === "!" || /\s/.test(char)) return false;
+      continue;
+    }
     if (char === "\\") {
       i++;
       continue;
@@ -32,12 +38,9 @@ function blocksCommaCssVarFallback(raw: string) {
       bracketDepth = Math.max(0, bracketDepth - 1);
       continue;
     }
-    if (bracketDepth !== 0 || char !== ":" || raw[i + 1] !== "$") continue;
-
-    for (let j = i + 2; j < raw.length; j++) {
-      const valueChar = raw[j];
-      if (valueChar === ",") return true;
-      if (valueChar === "|" || valueChar === "@" || valueChar === "!" || /\s/.test(valueChar)) return false;
+    if (bracketDepth === 0 && char === ":" && raw[i + 1] === "$") {
+      scanningFallback = true;
+      i++;
     }
   }
 

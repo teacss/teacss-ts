@@ -26,6 +26,12 @@ describe("pseudo conditions — interactions", () => {
     expect(build("x@active", ".x").selector).toBe(".x:active");
     expect(build("x@target", ".x").selector).toBe(".x:target");
   });
+
+  test("Object prototype names remain unresolved", () => {
+    expect(build("x@constructor", ".x").unresolved.length).toEqual(1);
+    expect(build("x@toString", ".x").unresolved.length).toEqual(1);
+    expect(pseudoConditionResolver({ raw: "__proto__", kind: "named", negate: false, value: "__proto__" }, { conditions: [] })).toEqual(undefined);
+  });
 });
 
 describe("pseudo conditions — forms", () => {

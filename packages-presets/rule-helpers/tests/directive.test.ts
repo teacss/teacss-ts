@@ -1,8 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { calcMaxWidthBySize, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
+import { calcMaxWidthBySize, hasIconFn, hasThemeFn, themeFnRE, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
 
 const theme = {
   colors: { red: { DEFAULT: "#f00", "06": "#e00" } },
+  empty: "",
   spacing: { 4: "1rem" },
 };
 
@@ -18,6 +19,56 @@ describe("hasThemeFn / hasIconFn", () => {
     expect(hasIconFn("icon(")).toBe(false);
     expect(hasIconFn("no icons here")).toBe(false);
   });
+
+  it("keeps the public theme matcher capture contract", () => {
+    themeFnRE.lastIndex = 0;
+    const quoted = themeFnRE.exec("color: theme('colors.red')");
+    themeFnRE.lastIndex = 0;
+    const bare = themeFnRE.exec("color: theme(spacing.4)");
+    themeFnRE.lastIndex = 0;
+    const empty = themeFnRE.exec("color: theme()");
+    themeFnRE.lastIndex = 0;
+    const whitespaceOnly = themeFnRE.exec("color: theme(   )");
+    themeFnRE.lastIndex = 0;
+    const whitespace = themeFnRE.exec("color: theme(   spacing.4   )");
+    themeFnRE.lastIndex = 0;
+    const embeddedQuote = themeFnRE.exec(`color: theme("brand'red")`);
+    themeFnRE.lastIndex = 0;
+    const escapedQuote = themeFnRE.exec("color: theme('brand\\'red')");
+    themeFnRE.lastIndex = 0;
+    const quotedWhitespace = themeFnRE.exec("color: theme(' colors.red ')");
+
+    expect(quoted?.[1]).toEqual("'");
+    expect(quoted?.[2]).toEqual("colors.red");
+    expect(bare?.[1]).toEqual(undefined);
+    expect(bare?.[2]).toEqual("spacing.4");
+    expect(empty?.[1]).toEqual(undefined);
+    expect(empty?.[2]).toEqual("");
+    expect(whitespaceOnly?.[1]).toEqual(undefined);
+    expect(whitespaceOnly?.[2]).toEqual("");
+    expect(whitespace?.[1]).toEqual(undefined);
+    expect(whitespace?.[2]).toEqual("spacing.4");
+    expect(embeddedQuote?.[1]).toEqual('"');
+    expect(embeddedQuote?.[2]).toEqual("brand'red");
+    expect(escapedQuote?.[1]).toEqual("'");
+    expect(escapedQuote?.[2]).toEqual("brand\\'red");
+    expect(quotedWhitespace?.[1]).toEqual("'");
+    expect(quotedWhitespace?.[2]).toEqual(" colors.red ");
+    themeFnRE.lastIndex = 0;
+  });
+
+  it("keeps the public theme matcher responsive on an unfinished whitespace-heavy call", () => {
+    const whitespace = `)theme(${" ".repeat(2_000)}`;
+    const repeatedCalls = "theme(".repeat(10_000);
+    themeFnRE.lastIndex = 0;
+    const started = performance.now();
+
+    expect(themeFnRE.exec(whitespace)).toEqual(null);
+    themeFnRE.lastIndex = 0;
+    expect(themeFnRE.exec(repeatedCalls)).toEqual(null);
+    expect(performance.now() - started < 250).toEqual(true);
+    themeFnRE.lastIndex = 0;
+  }, 500);
 });
 
 describe("transformThemeString", () => {
@@ -38,6 +89,19 @@ describe("transformThemeString", () => {
     expect(() => transformThemeString("colors.blue", theme)).toThrow();
     expect(transformThemeString("colors.blue", theme, false)).toBeUndefined();
   });
+
+  it("only resolves own theme keys", () => {
+    const inherited = Object.create({ inherited: "1rem" }) as Record<string, string>;
+    const inheritedTheme = Object.create({ spacing: { inherited: "2rem" } }) as typeof theme;
+    const ownReserved = { constructor: { name: "configured" } };
+
+    expect(transformThemeString("inherited", inherited, false)).toEqual(undefined);
+    expect(transformThemeString("spacing.inherited", inheritedTheme, false)).toEqual(undefined);
+    expect(transformThemeString("constructor.name", theme, false)).toEqual(undefined);
+    expect(transformThemeString("toString.name", theme, false)).toEqual(undefined);
+    expect(transformThemeString("__proto__.constructor.name", theme, false)).toEqual(undefined);
+    expect(transformThemeString("constructor.name", ownReserved, false)).toEqual("configured");
+  });
 });
 
 describe("transformThemeFn", () => {
@@ -52,6 +116,12 @@ describe("transformThemeFn", () => {
 
   it("supports quoted arguments", () => {
     expect(transformThemeFn("color: theme('colors.red')", theme)).toBe("color: #f00");
+    expect(transformThemeFn(`color: theme("brand'red")`, { "brand'red": "ok" })).toEqual("color: ok");
+    expect(transformThemeFn("color: theme('brand\\'red')", { "brand\\'red": "escaped" })).toEqual("color: escaped");
+  });
+
+  it("replaces resolved empty-string values", () => {
+    expect(transformThemeFn("before theme(empty) after", theme)).toEqual("before  after");
   });
 
   it("throws on an empty argument", () => {
@@ -63,11 +133,13 @@ describe("transformThemeFn", () => {
     expect(transformThemeFn("color: theme(colors.blue)", theme, false)).toBe("color: theme(colors.blue)");
   });
 
-  it("keeps repeated unfinished calls responsive", () => {
-    const code = "theme(".repeat(20_000);
+  it("keeps an unfinished whitespace-heavy call responsive", () => {
+    const code = `)theme(${" ".repeat(2_000)}`;
+    const repeatedCalls = `)${"theme(".repeat(20_000)}`;
 
     expect(transformThemeFn(code, theme)).toEqual(code);
-  }, 1_000);
+    expect(transformThemeFn(repeatedCalls, theme)).toEqual(repeatedCalls);
+  }, 250);
 });
 
 describe("calcMaxWidthBySize", () => {

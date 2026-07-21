@@ -1,4 +1,4 @@
-import { angleRE, h, hueInterpolationMethods, lengthRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
+import { angleRE, getOwn, h, hueInterpolationMethods, lengthRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
 import { placementMap } from "./mappings";
 
 const HUE_METHODS = new Set(hueInterpolationMethods);
@@ -114,7 +114,7 @@ export function resolveGradientInComponent(value: string): string | undefined {
 }
 
 export function resolvePosition(value: string): string | undefined {
-  const mapped = placementMap[value];
+  const mapped = getOwn(placementMap, value);
   if (mapped != null) return mapped;
 
   const parts = value.split("-");
@@ -143,7 +143,8 @@ export function resolvePosition(value: string): string | undefined {
 }
 
 function resolveSideOrCorner(value: string): string | undefined {
-  if (placementMap[value] != null && value !== "center") return placementMap[value];
+  const placement = getOwn(placementMap, value);
+  if (placement != null && value !== "center") return placement;
 
   const parts = value.split("-");
   if (parts.length === 1 && SIDE_KEYWORDS.has(parts[0])) return parts[0];

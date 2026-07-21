@@ -66,6 +66,10 @@ Current syntax rules:
 - Property-specific value boundaries are explicit: scroll margin rejects `auto`
   and percentages, and pitch/range reject decibels while voice volume accepts
   them.
+- Direct CSS-length values use one modern unit vocabulary across the standard
+  preset, including `q`, root-font-relative units, logical and dynamic viewport
+  units, and container-query units. Each property still keeps its own numeric
+  grammar and sign/percentage restrictions.
 - `()` and `[]` are literal regions. At parenthesis depth 0 inside `[]`, `_`
   means a space and `\_` means a literal underscore.
 - `{decl;decl}@cond` expands locally before generation; the group itself emits

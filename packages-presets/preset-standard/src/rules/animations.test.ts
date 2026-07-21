@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type DynamicMatcher, type RuleContext, symbols } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
+import type { Theme } from "../types";
+import { animations } from "./animations";
 
 describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}");
@@ -34,6 +36,32 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     ["animation:spin", "animation-direction:reverse", "animation-fill:both", "animation-play:paused", "animation-composition:add"],
     "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}",
   );
+
+  it("ignores inherited animation structure fields", async () => {
+    const animation = Object.create({
+      keyframes: { probe: "from{opacity:0}to{opacity:1}" },
+      durations: { probe: "2s" },
+      timingFns: { probe: "linear" },
+      iterations: { probe: "infinite" },
+      properties: { probe: { opacity: "0" } },
+    });
+    const handler = animations[0][1] as DynamicMatcher<Theme>;
+    const match = "animation:probe".match(animations[0][0] as RegExp);
+    const result = match && (await handler(match, { symbols, theme: { animation } } as RuleContext<Theme>));
+    const auxiliaryAnimation = Object.assign(
+      Object.create({
+        durations: { probe: "2s" },
+        timingFns: { probe: "linear" },
+        iterations: { probe: "infinite" },
+        properties: { probe: { opacity: "0" } },
+      }),
+      { keyframes: { probe: "from{opacity:0}to{opacity:1}" } },
+    );
+    const auxiliaryResult = match && (await handler(match, { symbols, theme: { animation: auxiliaryAnimation } } as RuleContext<Theme>));
+
+    expect(result).toEqual(undefined);
+    expect(Array.isArray(auxiliaryResult) ? auxiliaryResult[0] : undefined).toEqual({ animation: "probe 1s" });
+  });
 
   assertMerge(["animation:none", "animation-name:spin"], "animation:none animation-name:spin");
   assertMerge(["animation-name:spin", "animation:none"], "animation:none");
@@ -256,6 +284,8 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-range-start:10%", ".animation-range-start\\:10\\%{animation-range-start:10%;}");
   assertRule("animation-range-start:2rem", ".animation-range-start\\:2rem{animation-range-start:2rem;}");
   assertRule("animation-range-start:1rcap", ".animation-range-start\\:1rcap{animation-range-start:1rcap;}");
+  assertRule("animation-range-start:+2rem", "");
+  assertRule("animation-range-start:1e2px", "");
   assertRule("animation-range-start:foo", "");
   assertRule("animation-range-end:exit", ".animation-range-end\\:exit{animation-range-end:exit;}");
   assertRule("animation-range-end:90%", ".animation-range-end\\:90\\%{animation-range-end:90%;}");

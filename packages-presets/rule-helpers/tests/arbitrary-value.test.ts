@@ -16,6 +16,12 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[calc(100%-1rem)]")).toEqual("calc(100% - 1rem)");
     expect(decodeArbitraryValue("[var(--space)]")).toEqual("var(--space)");
     expect(decodeArbitraryValue("[url(foo_bar.svg)]")).toEqual("url(foo_bar.svg)");
+    expect(decodeArbitraryValue('[url("a)_b.svg")_center]')).toEqual('url("a)_b.svg") center');
+    expect(decodeArbitraryValue("[url(foo\\)_bar.svg)_center]")).toEqual("url(foo\\)_bar.svg) center");
+    expect(decodeArbitraryValue("[image-set(url(foo_(bar).svg)_1x)_center]")).toEqual("image-set(url(foo_(bar).svg) 1x) center");
+    expect(decodeArbitraryValue("[URL(foo_bar.svg)]")).toEqual("URL(foo_bar.svg)");
+    expect(decodeArbitraryValue("[uRl('a)_b.svg')_center]")).toEqual("uRl('a)_b.svg') center");
+    expect(decodeArbitraryValue("[a__b]")).toEqual("a _b");
   });
 
   it("keeps type-hint handling unchanged", () => {

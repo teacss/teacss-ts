@@ -14,9 +14,12 @@ TeaCSS's suffix condition model, such as `p:4@hover`, instead.
 ```ts
 import {
   createValueHandler,
+  cssLengthPercentageUnitRESource,
+  cssLengthUnitRESource,
   cssLengthUnits,
   decodeArbitraryValue,
   getBracket,
+  getOwn,
   h,
   isBareDashedIdentifier,
   makeArbitraryValueRule,
@@ -33,6 +36,14 @@ Use these helpers when a preset needs behavior compatible with TeaCSS's standard
 value and condition model. Use `makeShorthandRules` for bare shorthand rules
 that should emit in TeaCSS's primitives layer by default, e.g.
 `makeShorthandRules("outline", DEFAULT_OUTLINE)`.
+
+Use `getOwn(record, key)` for user-controlled maps such as theme values and
+static rule tables. It returns explicitly configured own properties—including
+names such as `constructor`—while ignoring inherited object properties.
+
+`cssLengthUnitRESource` and `cssLengthPercentageUnitRESource` are derived from
+`cssLengthUnits`; reuse them when several helpers must validate the same modern
+CSS length-unit vocabulary.
 
 Use `makeArbitraryValueRule` for a dynamic fallback that accepts bracket values
 and CSS variables. Use `makeGlobalValueRule` when the same fallback must also

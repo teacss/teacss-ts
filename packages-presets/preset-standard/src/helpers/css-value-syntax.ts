@@ -1,4 +1,4 @@
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { cssLengthPercentageUnitRESource, cssLengthUnitRESource, cssNamedColors } from "@teacss/rule-helpers/constants";
 import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter, isCssWhitespace } from "./css-identifier";
 
 const colorFunctions = new Set(["alpha", "color", "color-hdr", "color-interpolate", "color-layers", "color-mix", "contrast-color", "device-cmyk", "hsl", "hsla", "hwb", "ictcp", "jzazbz", "jzczhz", "lab", "lch", "light-dark", "oklab", "oklch", "rgb", "rgba", "var", "env"]);
@@ -12,8 +12,10 @@ export const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 export const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 export const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
 const cssAngleRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:deg|grad|rad|turn)$/i;
-export const cssLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
-export const nonnegativeCssLengthPercentageRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
+export const cssLengthPercentageRe = new RegExp(`^[+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?${cssLengthPercentageUnitRESource}$`, "i");
+export const cssLengthPercentageWithOptionalUnitRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthPercentageUnitRESource})?$`, "i");
+export const nonnegativeCssLengthPercentageRe = new RegExp(`^\\+?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?${cssLengthPercentageUnitRESource}$`, "i");
+export const simpleCssLengthPercentageRe = new RegExp(`^-?(?:\\d+(?:\\.\\d+)?|\\.\\d+)${cssLengthPercentageUnitRESource}$`, "i");
 const cssWideKeywords = new Set(["default", "inherit", "initial", "revert", "revert-layer", "unset"]);
 
 function startsCssIdentifier(value: string, index = 0): boolean {
@@ -326,7 +328,7 @@ const frequencyUnits = new Set(["hz", "khz"]);
 const resolutionUnits = new Set(["dpcm", "dpi", "dppx", "x"]);
 const timeUnits = new Set(["ms", "s"]);
 const calcConstants = new Set(["e", "infinity", "-infinity", "nan", "pi"]);
-const cssLengthUnitRe = /^(?:px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
+const cssLengthUnitRe = new RegExp(`^${cssLengthUnitRESource}$`, "i");
 
 function cssUnitType(unit: string): CssBaseDimension | undefined {
   if (angleUnits.has(unit)) return "angle";

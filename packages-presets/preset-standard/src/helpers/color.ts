@@ -1,5 +1,5 @@
 import type { RuleContext } from "@teacss/core";
-import { cssNamedColors } from "@teacss/rule-helpers";
+import { cssNamedColors, getOwn } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
 import { h } from "./index";
 import { isValidOpacityModifier } from "./opacity";
@@ -71,10 +71,11 @@ export function resolveColor(color: string, theme: Theme): string | undefined {
   const dash = color.lastIndexOf("-");
   if (dash > 0) {
     const name = color.slice(0, dash);
-    const family = theme.colors?.[name];
+    const colors = getOwn(theme as unknown as Record<string, Theme["colors"]>, "colors");
+    const family = getOwn(colors, name);
     if (family != null && typeof family === "object") {
       const step = color.slice(dash + 1);
-      return (family as Record<string, unknown>)[step] != null ? `var(--color-${name}-${step})` : undefined;
+      return getOwn(family as Record<string, unknown>, step) != null ? `var(--color-${name}-${step})` : undefined;
     }
   }
   // raw CSS value (bare keyword, hex, function, currentColor, transparent, …)

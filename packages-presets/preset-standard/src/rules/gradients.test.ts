@@ -90,6 +90,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-color:red-800", `.mask-t-1-color\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
   assertRule("mask-t-1-color:red/101", "");
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
+  assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
   assertRule("mask-t-9-color:transparent", `.mask-t-9-color\\:transparent{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-color:transparent;}`);
   assertRule("mask-t-9-position:$fade|80%", `.mask-t-9-position\\:\\$fade\\|80\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:var(--fade, 80%);}`);
   assertRule("mask-x-1-color:black", `.mask-x-1-color\\:black{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-color:black;${MASK_EDGE_RIGHT}--T-mask-r-1-color:black;}`);
@@ -216,6 +217,7 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-shape:circle", ".g-shape\\:circle{--T-g-shape:circle;}");
   assertUtilities("g-shape:closest-side", ".g-shape\\:closest-side{--T-g-shape:closest-side;}");
   assertUtilities("g-shape:[40px_60%]", ".g-shape\\:\\[40px_60\\%\\]{--T-g-shape:40px 60%;}");
+  assertUtilities("g-shape:10cqi", ".g-shape\\:10cqi{--T-g-shape:10cqi;}");
   assertUtilities("g-to:$to|[to_right]", ".g-to\\:\\$to\\|\\[to_right\\]{--T-g-linear:var(--to, to right);}");
   assertUtilities("g-angle:$angle|45deg", ".g-angle\\:\\$angle\\|45deg{--T-g-linear:var(--angle, 45deg);}");
   assertUtilities("g-from:$from|[from_45deg]", ".g-from\\:\\$from\\|\\[from_45deg\\]{--T-g-conic:var(--from, from 45deg);}");
@@ -266,6 +268,17 @@ describe("generated gradient shared components", () => {
   assertMatched("g-shape:[circle_at_center]", []);
   assertMatched("g-shape:$shape|[circle_at_center]", []);
   assertMatched("g-shape:$shape|[circle_in_oklab]", []);
+});
+
+describe("gradient custom property registrations", () => {
+  it("registers every mask surface component exactly once", async () => {
+    const css = (await tester.properties("mask-g-to:right")) ?? "";
+
+    expect(css.match(/@property --T-g-mask-linear\{/g)?.length).toEqual(1);
+    expect(css.match(/@property --T-g-mask-conic\{/g)?.length).toEqual(1);
+    expect(css.match(/@property --T-g-mask-linear-direction\{/g)?.length).toEqual(1);
+    expect(css.match(/@property --T-g-mask-conic-start\{/g)?.length).toEqual(1);
+  });
 });
 
 describe("generated gradient indexed stops", () => {

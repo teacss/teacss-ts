@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cssLengthUnits, globalKeywords } from "@teacss/rule-helpers";
+import { cssLengthUnits, globalKeywords, unitOnlyRE } from "@teacss/rule-helpers";
 
 describe("shared constants", () => {
   it("exports global CSS keywords", () => {
@@ -14,6 +14,7 @@ describe("shared constants", () => {
       "in",
       "cm",
       "mm",
+      "q",
       "rpx",
       "%",
       "em",
@@ -59,5 +60,10 @@ describe("shared constants", () => {
       "cqmin",
       "cqmax",
     ]);
+  });
+
+  it("keeps the public unit-only matcher capture", () => {
+    expect(unitOnlyRE.exec("px")?.[1]).toEqual("px");
+    expect(unitOnlyRE.exec("SVH")?.[1]).toEqual("SVH");
   });
 });

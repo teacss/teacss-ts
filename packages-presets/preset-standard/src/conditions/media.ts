@@ -14,6 +14,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { getOwn } from "@teacss/rule-helpers";
 import type { ModeSelectors } from "../types";
 
 /** Static media-feature names → their at-rule parent. */
@@ -65,8 +66,8 @@ export interface MediaConditionOptions {
 
 /** Resolve a mode's ancestor selector. `dark`/`light` honor the configured selector; any other mode uses `.<mode>`. */
 export function modeSelector(mode: string, selectors?: ModeSelectors): string {
-  if (mode === "dark") return selectors?.dark ?? ".dark";
-  if (mode === "light") return selectors?.light ?? ".light";
+  if (mode === "dark") return getOwn(selectors, "dark") ?? ".dark";
+  if (mode === "light") return getOwn(selectors, "light") ?? ".light";
   return `.${mode}`;
 }
 
@@ -78,10 +79,10 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
 
     if (value === "dark" || value === "light") return { prefix: `${modeSelector(value, options.modeSelectors)} ` };
 
-    const feature = MEDIA_FEATURES[value];
+    const feature = getOwn(MEDIA_FEATURES, value);
     if (feature) return { parent: feature };
 
-    const dir = DIRECTIONS[value];
+    const dir = getOwn(DIRECTIONS, value);
     if (dir) return { prefix: dir };
 
     return undefined;

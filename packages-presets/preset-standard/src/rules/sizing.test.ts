@@ -13,6 +13,7 @@ describe("width sizing rules", () => {
   assertRule("w:0.5", ".w\\:0\\.5{width:calc(var(--spacing) * 0.5);}");
   assertRule("w:1/2", ".w\\:1\\/2{width:50%;}");
   assertRule("w:px", ".w\\:px{width:1px;}");
+  assertRule("w:1q", ".w\\:1q{width:1q;}");
   assertRule("w:screen", ".w\\:screen{width:100vw;}");
   assertRule("w:dvw", ".w\\:dvw{width:100dvw;}");
   assertRule("w:min", ".w\\:min{width:min-content;}");

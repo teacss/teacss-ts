@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, defineProperty, h, isValidOpacityModifier, makeGlobalValueRule, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, defineProperty, getOwn, h, isValidOpacityModifier, makeGlobalValueRule, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
@@ -96,8 +96,9 @@ function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[numb
 
 const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
   let value: string | undefined;
+  const dropShadow = getOwn(theme as unknown as Record<string, Theme["dropShadow"]>, "dropShadow");
   // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
-  if (theme.dropShadow?.[input] != null) value = `var(--drop-shadow-${input})`;
+  if (getOwn(dropShadow, input) != null) value = `var(--drop-shadow-${input})`;
   else if (input === "none") value = "";
   else {
     const arbitrary = h.bracket.cssvar(input);
@@ -114,7 +115,18 @@ export const filters: Rule<Theme>[] = [
   ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
 
   // component utilities emit the composed pipeline; explicit property values reset or replace it.
-  [/^(backdrop-)?blur:(.+)$/, filterMatcher("blur", (value, theme) => (value && theme.blur?.[value] != null ? `var(--blur-${value})` : nonnegativeLength(value)), "0"), { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
+  [
+    /^(backdrop-)?blur:(.+)$/,
+    filterMatcher(
+      "blur",
+      (value, theme) => {
+        const blur = getOwn(theme as unknown as Record<string, Theme["blur"]>, "blur");
+        return value && getOwn(blur, value) != null ? `var(--blur-${value})` : nonnegativeLength(value);
+      },
+      "0",
+    ),
+    { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] },
+  ],
   [/^(backdrop-)?brightness:(.+)$/, filterMatcher("brightness", filterAmount), { autocomplete: ["brightness:<percent>"] }],
   [/^(backdrop-)?contrast:(.+)$/, filterMatcher("contrast", filterAmount), { autocomplete: ["contrast:<percent>"] }],
   [/^(backdrop-)?grayscale:(.+)$/, filterMatcher("grayscale", filterAmount), { autocomplete: "grayscale:<percent>" }],

@@ -103,6 +103,9 @@ describe("color utils", () => {
   it("parses the rebeccapurple keyword", () => {
     expect(parseCssColor("rebeccapurple")).toEqual({ type: "rgb", components: [102, 51, 153], alpha: 1 });
     expect(parseCssColor("red")).toBeUndefined(); // named colors are detected elsewhere, not parsed here
+    expect(parseCssColor("constructor")).toEqual(undefined);
+    expect(parseCssColor("toString")).toEqual(undefined);
+    expect(parseCssColor("__proto__")).toEqual(undefined);
   });
 
   it("normalizes opacity, treating alpha placeholders as 1", () => {

@@ -1,10 +1,9 @@
+import { numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
 const PERCENT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const NUMBER_RE = /^-?\d*(?:\.\d+)?$/;
-const NUMBER_WITH_UNIT_RE = /^(-?\d*(?:\.\d+)?)(px|pt|pc|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm|rpx)?$/i;
-const UNIT_ONLY_RE = /^(px|[sld]?v[wh])$/i;
 
 export type MaskStopField = "color" | "position" | "angle";
 export type ResolvedMaskStopField = "color" | "position";
@@ -14,8 +13,8 @@ function isBracketValue(value: string): boolean {
 }
 
 function isRemValue(value: string): boolean {
-  if (UNIT_ONLY_RE.test(value)) return true;
-  const match = value.match(NUMBER_WITH_UNIT_RE);
+  if (unitOnlyRE.test(value)) return true;
+  const match = value.match(numberWithUnitRE);
   return match != null && !Number.isNaN(Number.parseFloat(match[1]));
 }
 

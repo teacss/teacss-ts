@@ -1,4 +1,5 @@
 import type { MergerPlugin, MergerTokenOccurrence, MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import { getOwn } from "@teacss/rule-helpers";
 import { conflicts } from "./conflicts";
 
 const STANDARD_ATOM_PREFIX = "@teacss/preset-standard:";
@@ -346,7 +347,7 @@ function filterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | n
 
 function ownedFilterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
   const surface = filterSurface(token);
-  if (surface == null || (token.keyword && conflicts.keywords[token.prefix] === undefined)) return null;
+  if (surface == null || (token.keyword && getOwn(conflicts.keywords, token.prefix) === undefined)) return null;
   return surface;
 }
 

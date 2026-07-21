@@ -1,10 +1,9 @@
 import type { Rule } from "@teacss/core";
-import { h, placementMap } from "../helpers";
-import { isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { getOwn, h, placementMap } from "../helpers";
+import { cssLengthPercentageWithOptionalUnitRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const coordBoxes = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
-const cssLengthPercentageRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function normalizeNumber(value: string): number | undefined {
   const number = Number(value);
@@ -38,7 +37,7 @@ function offsetDistanceValue(value: string) {
   const existing = h.rem(value);
   if (existing != null) return existing;
 
-  const match = value.match(cssLengthPercentageRe);
+  const match = value.match(cssLengthPercentageWithOptionalUnitRe);
   if (!match) return;
   const number = normalizeNumber(match[1]);
   if (number == null) return;
@@ -51,7 +50,7 @@ function offsetPositionValue(value: string, extraKeywords: readonly string[]) {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
   if (extraKeywords.includes(value)) return value;
-  return placementMap[value];
+  return getOwn(placementMap, value);
 }
 
 export const motions: Rule<Theme>[] = [

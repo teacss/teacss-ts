@@ -1,5 +1,6 @@
 import { LAYER_PRIMITIVES, type RuleMeta, type StaticRule } from "@teacss/core";
 import { globalKeywords } from "./constants";
+import { getOwn } from "./object";
 
 /** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
 const bareGlobalKeywords = new Set<string>(globalKeywords);
@@ -121,7 +122,7 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
   if (typeof valueMap === "function") return valueMap;
   if (valueMap instanceof Map) return (v) => valueMap.get(v);
   const rec = valueMap as Readonly<Record<string, StaticRuleValueMapEntry>>;
-  return (v) => (Object.hasOwn(rec, v) ? rec[v] : undefined);
+  return (v) => getOwn(rec, v);
 }
 
 /**

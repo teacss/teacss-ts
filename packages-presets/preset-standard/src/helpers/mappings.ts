@@ -110,7 +110,7 @@ const radiusConflictMap: Record<string, string[]> = {
 };
 
 export function radiusCornersForConflict(key: string): string[] {
-  const corners = radiusConflictMap[key] ?? radiusConflictOrder;
+  const corners = Object.hasOwn(radiusConflictMap, key) ? radiusConflictMap[key] : radiusConflictOrder;
   return corners.slice().sort((a, b) => radiusConflictOrder.indexOf(a) - radiusConflictOrder.indexOf(b));
 }
 

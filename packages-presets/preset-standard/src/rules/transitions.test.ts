@@ -23,6 +23,9 @@ describe("transition", () => {
   assertRule("transition:revert-layer", ".transition\\:revert-layer{transition:revert-layer;}");
   assertRule("transition:unset", ".transition\\:unset{transition:unset;}");
   assertRule("transition:foo", "");
+  assertRule("transition:constructor", "");
+  assertRule("transition:toString", "");
+  assertRule("transition:__proto__", "");
 
   assertMerge(["transition:full", "transition-property:opacity"], "transition:full transition-property:opacity");
   assertMerge(["transition-property:opacity", "transition:full"], "transition:full");
@@ -72,6 +75,7 @@ describe("transition-property", () => {
   assertRule("transition-property:revert-layer", ".transition-property\\:revert-layer{transition-property:revert-layer;}");
   assertRule("transition-property:unset", ".transition-property\\:unset{transition-property:unset;}");
   assertRule("transition-property:width", "");
+  assertRule("transition-property:constructor", "");
   assertRule("property:transform", "");
 
   assertMerge(["transition-property:opacity", "transition-property:transform"], "transition-property:transform");

@@ -1,4 +1,5 @@
 import { escapeRegExp } from "@teacss/core";
+import { getOwn } from "./object";
 import { getStringComponents } from "./utilities";
 
 export interface CSSColorValue {
@@ -120,7 +121,7 @@ const cssColorKeywords: Record<string, number[]> = {
   rebeccapurple: [102, 51, 153, 1],
 };
 function cssColorKeyword(str: string): CSSColorValue | undefined {
-  const color = cssColorKeywords[str];
+  const color = getOwn(cssColorKeywords, str);
 
   if (color != null) {
     return {

@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
-import { conditionResolvers } from "./index";
+import { type ConditionResolverOptions, conditionResolvers } from "./index";
 
-function build(token: string, subject: string, theme?: object) {
+function build(token: string, subject: string, theme?: object, options?: ConditionResolverOptions) {
   const parsed = parseClassToken(token);
-  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(), theme);
+  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(options), theme);
   const built = buildConditionSelector(subject, resolved);
   return { ...built, unresolved };
 }
@@ -33,6 +33,12 @@ describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024p
     expect(build("x@tablet", ".x", { breakpoint: { tablet: "55rem" } }).parents).toEqual(["@media (min-width: 55rem)"]);
   });
 
+  test("breakpoints ignore inherited names but allow an explicitly configured reserved name", () => {
+    expect(build("x@max-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["max-constructor"]);
+    expect(build("x@constructor", ".x", { breakpoint: { constructor: "60rem" } }).parents).toEqual(["@media (min-width: 60rem)"]);
+    expect(build("x@max-constructor", ".x", { breakpoint: { constructor: "60rem" } }).parents).toEqual(["@media (max-width: 60rem)"]);
+  });
+
   test("at-rule sits outside the selector (subject unchanged)", () => {
     const { selector, parents } = build("d:flex@md", ".d\\:flex");
     expect(selector).toBe(".d\\:flex");
@@ -59,6 +65,13 @@ describe("container-query conditions", () => {
 
   test("bare @sm is still the viewport, not a container", () => {
     expect(build("x@sm", ".x").parents).toEqual(["@media (min-width: 768px)"]);
+  });
+
+  test("containers ignore inherited names but allow an explicitly configured reserved name", () => {
+    expect(build("x@container-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-constructor"]);
+    expect(build("x@container-max-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-max-constructor"]);
+    expect(build("x@container-constructor", ".x", undefined, { containers: { constructor: "48rem" } }).parents).toEqual(["@container (min-width: 48rem)"]);
+    expect(build("x@container-max-constructor", ".x", undefined, { containers: { constructor: "48rem" } }).parents).toEqual(["@container (max-width: 48rem)"]);
   });
 });
 

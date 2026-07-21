@@ -1,5 +1,5 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { defineProperty, directionMap, getOwn, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -30,7 +30,8 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
   let value: string | number | undefined;
   if (size.startsWith("-")) {
     const key = size.slice(1);
-    if (theme.spacing?.[key] != null && numberResolver(key) == null) value = `calc(var(--spacing-${key}) * -1)`;
+    const spacing = getOwn(theme as unknown as Record<string, Theme["spacing"]>, "spacing");
+    if (getOwn(spacing, key) != null && numberResolver(key) == null) value = `calc(var(--spacing-${key}) * -1)`;
   }
   // No `.auto`: the value is always wrapped in `calc(… * reverse)`, and
   // `calc(auto * …)` is invalid CSS — so `space-*:auto` must not resolve.

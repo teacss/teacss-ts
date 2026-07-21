@@ -1,6 +1,6 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
 import { colorToString, parseCssColor } from "@teacss/rule-helpers";
-import { applyOpacity, colorHandler, defineProperty, h, isValidOpacityModifier, splitOpacity } from "../helpers";
+import { applyOpacity, colorHandler, defineProperty, getOwn, h, isValidOpacityModifier, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, normalizeShadowLength, splitShadowLayers } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
@@ -169,19 +169,21 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
   const colorProperty = defineProperty(colorVar);
   const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {
-    const scale = theme[scaleKey] as Record<string, string[] | string> | undefined;
+    const scale = getOwn(theme as unknown as Record<string, Record<string, string[] | string>>, scaleKey);
     // CSS-wide keywords keep one stable meaning even if a custom theme declares a colliding key.
     if (h.global(value) != null) return [{ [property]: value }, ...properties];
     // `shadow:<key>/<NN>` — themed size + opacity modifier: applies TeaCSS opacity mixing to the theme step's default color.
     const [shadowKey, opacity] = splitOpacity(value);
     if (opacity != null && !isValidOpacityModifier(opacity)) return;
-    if (opacity != null && scale?.[shadowKey]) {
-      const layers = scale[shadowKey];
+    const opacityLayers = getOwn(scale, shadowKey);
+    if (opacity != null && opacityLayers) {
+      const layers = opacityLayers;
       const themed = themedShadowValue(layers, colorVar);
       return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: themedShadowOpacityColor(layers, opacity) }, ...properties];
     }
 
-    if (scale?.[value]) return [shadowDeclaration(property, layerVar, themedShadowValue(scale[value], colorVar)), ...properties];
+    const layers = getOwn(scale, value);
+    if (layers) return [shadowDeclaration(property, layerVar, themedShadowValue(layers, colorVar)), ...properties];
 
     const arbitrary = h.bracket.cssvar(value);
     // A bare color does not dispatch here; use the explicit *-color: prefix.

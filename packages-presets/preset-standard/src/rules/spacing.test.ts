@@ -23,6 +23,7 @@ describe("padding spacing rules", () => {
   assertRule("p:10in", ".p\\:10in{padding:10in;}");
   assertRule("p:10cm", ".p\\:10cm{padding:10cm;}");
   assertRule("p:10mm", ".p\\:10mm{padding:10mm;}");
+  assertRule("p:10q", ".p\\:10q{padding:10q;}");
   assertRule("p:10rpx", ".p\\:10rpx{padding:10rpx;}");
   assertRule("p:10%", ".p\\:10\\%{padding:10%;}");
   assertRule("p:10em", ".p\\:10em{padding:10em;}");

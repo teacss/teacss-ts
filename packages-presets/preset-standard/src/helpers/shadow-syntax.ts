@@ -1,11 +1,10 @@
-import { h } from "@teacss/rule-helpers";
-import { globalKeywords } from "@teacss/rule-helpers/constants";
+import { h, unitOnlyRE } from "@teacss/rule-helpers";
+import { cssLengthUnitRESource, globalKeywords } from "@teacss/rule-helpers/constants";
 import { isCssLengthValue } from "./css-value-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
-const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
+const cssLengthRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthUnitRESource})?$`, "i");
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
-const unitOnlyLengthRe = /^(?:px|[sld]?v[wh])$/i;
 const globalKeywordSet = new Set<string>(globalKeywords);
 
 function hasNegativeTopLevelNumber(value: string): boolean {
@@ -39,7 +38,7 @@ function hasNegativeTopLevelNumber(value: string): boolean {
 
 function isDirectLength(value: string): boolean {
   if (/rpx$/i.test(value) || cssPercentageRe.test(value)) return false;
-  return unitOnlyLengthRe.test(value) || cssLengthRe.test(value);
+  return unitOnlyRE.test(value) || cssLengthRe.test(value);
 }
 
 export function normalizeShadowLength(value: string): string | undefined {
