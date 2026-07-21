@@ -125,6 +125,8 @@ async function runSingle({ baseline: requireBaseline, counts, quick: quickMode }
     structuralDiscriminator: [mergers.standardCold, corpora.structuralDiscriminator],
     sequenceReset: [mergers.standardCold, corpora.sequenceReset],
     finalizerNull: [mergers.finalizerNullCold, corpora.finalizerNull],
+    directSparse: [mergers.directCold, corpora.directSparse],
+    directConflict: [mergers.directCold, corpora.directConflict],
     aggregate: [mergers.unifiedCold, corpora.aggregate],
   };
   for (const [name, [merger, corpus]] of Object.entries(scenarios)) {
@@ -204,6 +206,7 @@ function createBenchmarkMergers(runtime) {
   const standardPlugins = [runtime.standardMergePlugin];
   const unifiedPlugins = [runtime.standardMergePlugin, runtime.iconMergePlugin];
   return {
+    directCold: runtime.createMerger({ cache: false }),
     finalizerNullCold: runtime.createMerger({ cache: false, plugins: [{ name: "benchmark-finalizer-null", finalize: () => null }] }),
     overlapCold: runtime.createMerger({ conflicts: { overlaps: { overlap: "overlap" }, keywords: {} }, cache: false }),
     standardCold: runtime.createMerger({ ...standardOptions, plugins: standardPlugins, cache: false }),
@@ -220,8 +223,13 @@ function buildCorpora(size) {
     structuralDiscriminator: [],
     sequenceReset: [],
     finalizerNull: [],
+    directSparse: [],
+    directConflict: [],
   };
-  const finalizerInputs = [8, 32, 128].map((width) => [Array.from({ length: width }, (_, index) => `bench-${index}:1`).join(" ")]);
+  const widths = [8, 32, 128];
+  const finalizerInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `bench-${index}:1`).join(" ")]);
+  const directSparseInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `sparse-${index}:${index}`).join(" ")]);
+  const directConflictInputs = widths.map((width) => [Array.from({ length: width }, (_, index) => `shared:${index}${index % 7 === 0 ? "!" : ""}`).join(" ")]);
   const base = "inline-flex align-items:center justify-content:center p:4 px:6 py:2 m:2 bg-color:slate-100 text-color:slate-900 radius:2x border-width:1 border-color:slate-300 gap:2 shadow:1x transition:colors opacity:100";
   const transitionValues = ["full", "none", "all", "colors", "opacity", "shadow", "transform"];
   for (let index = 0; index < size; index++) {
@@ -231,6 +239,8 @@ function buildCorpora(size) {
     corpora.long.push([base, `p:${a} px:${b} m:${index % 13} bg-color:blue-${(index % 9) + 1}00 text-color:white radius:${(index % 4) + 1}x`]);
     corpora.multiPlugin.push([base, `icon:carbon-sun-${index % 29} p:${a}`, `icon:carbon-moon-${index % 31}?${index % 2 === 0 ? "mask" : "bg"} px:${b}`]);
     corpora.finalizerNull.push(finalizerInputs[index % finalizerInputs.length]);
+    corpora.directSparse.push(directSparseInputs[index % directSparseInputs.length]);
+    corpora.directConflict.push(directConflictInputs[index % directConflictInputs.length]);
 
     switch (index % 5) {
       case 0:
