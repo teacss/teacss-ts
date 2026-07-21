@@ -264,9 +264,11 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
           });
         if (!sorted.length) return undefined;
         if (config.mergeSelectors) mergeIdenticalRuleBodies(sorted);
+        let needsLineDeduplication = !config.mergeSelectors;
         const ruleLines: string[] = [];
         for (let index = sorted.length - 1; index >= 0; index--) {
-          const [selectorSortPair, body] = sorted[index];
+          const [selectorSortPair, body, noMerge] = sorted[index];
+          if (noMerge || selectorSortPair.length === 0) needsLineDeduplication = true;
           let selectorText = selectorSortPair.length === 1 ? selectorSortPair[0][0] : "";
           if (selectorSortPair.length > 1) {
             selectorSortPair.sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0);
@@ -283,7 +285,7 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
           if (line) ruleLines.push(line);
         }
 
-        const rules = Array.from(new Set(ruleLines)).reverse().join(nl);
+        const rules = (needsLineDeduplication ? Array.from(new Set(ruleLines)) : ruleLines).reverse().join(nl);
         if (!parent) return rules;
 
         const parents = parent.split(" $$ ");
