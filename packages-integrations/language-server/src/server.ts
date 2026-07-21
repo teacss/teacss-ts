@@ -10,7 +10,7 @@ import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
-import { createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
+import { type ConfigSourceWatcher, createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
 import { registerProcessErrorMonitor } from "./process-errors";
 import { readWorkspaceConfiguration } from "./workspace-configuration";
@@ -103,18 +103,21 @@ function createService() {
   });
 }
 
-const configWatcherUpdater = createConfigWatcherUpdater(async () => {
+function getConfigSourceWatchers(): ConfigSourceWatcher[] {
   const sourceFiles = service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
   const configRoots = Array.from(service?.contextManager.contextsMap.keys() ?? []);
+  return sourceFiles.length ? createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind) : fallbackConfigSourceWatchers;
+}
 
+const configWatcherUpdater = createConfigWatcherUpdater(async (watchers) => {
   return connection.client.register(DidChangeWatchedFilesNotification.type, {
-    watchers: sourceFiles.length ? createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind) : fallbackConfigSourceWatchers,
+    watchers: [...watchers],
   });
 });
 
 async function updateConfigWatchers(): Promise<void> {
   if (!hasWatchedFilesCapability || !serverInitialized || !service) return;
-  await configWatcherUpdater.update();
+  await configWatcherUpdater.update(getConfigSourceWatchers());
 }
 
 function reportServerError(action: string, error: unknown) {

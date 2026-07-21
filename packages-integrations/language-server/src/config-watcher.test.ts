@@ -19,6 +19,10 @@ function disposable(name: string, disposed: string[]): ConfigWatcherDisposable {
   };
 }
 
+function watchers(name: string) {
+  return [{ globPattern: name, kind: 7 }];
+}
+
 it("watches active entries and entry-discovery topology without duplicates", () => {
   const root = path.resolve("/workspace/app");
   const entry = path.join(root, "index.css");
@@ -28,6 +32,41 @@ it("watches active entries and entry-discovery topology without duplicates", () 
     { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
     { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
   ]);
+});
+
+it("reuses the active registration when the watcher snapshot is unchanged", async () => {
+  const disposed: string[] = [];
+  let registrations = 0;
+  const updater = createConfigWatcherUpdater(async () => {
+    registrations++;
+    return disposable(`watcher-${registrations}`, disposed);
+  });
+
+  await updater.update([...watchers("first"), ...watchers("second")]);
+  await updater.update([...watchers("second"), ...watchers("first")]);
+
+  expect(registrations).toEqual(1);
+  expect(disposed).toEqual([]);
+});
+
+it("coalesces concurrent updates for the same watcher snapshot", async () => {
+  const registration = deferred<ConfigWatcherDisposable>();
+  const registrationStarted = deferred<void>();
+  let registrations = 0;
+  const updater = createConfigWatcherUpdater(() => {
+    registrations++;
+    registrationStarted.resolve();
+    return registration.promise;
+  });
+
+  const first = updater.update(watchers("same"));
+  const second = updater.update(watchers("same"));
+  await registrationStarted.promise;
+
+  expect(first === second).toEqual(true);
+  expect(registrations).toEqual(1);
+  registration.resolve(disposable("watcher", []));
+  await Promise.all([first, second]);
 });
 
 it("disposes a stale registration and keeps only the latest watcher active", async () => {
@@ -50,9 +89,9 @@ it("disposes a stale registration and keeps only the latest watcher active", asy
     return Promise.resolve(disposable("third", disposed));
   });
 
-  const firstUpdate = updater.update();
+  const firstUpdate = updater.update(watchers("first"));
   await firstStarted.promise;
-  const secondUpdate = updater.update();
+  const secondUpdate = updater.update(watchers("second"));
   firstRegistration.resolve(disposable("first", disposed));
   await firstUpdate;
   await secondStarted.promise;
@@ -62,7 +101,7 @@ it("disposes a stale registration and keeps only the latest watcher active", asy
   await secondUpdate;
   expect(disposed).toEqual(["first"]);
 
-  await updater.update();
+  await updater.update(watchers("third"));
   expect(disposed).toEqual(["first", "second"]);
 });
 
@@ -76,10 +115,10 @@ it("keeps the active watcher when replacement registration fails and recovers", 
     return disposable("replacement", disposed);
   });
 
-  await updater.update();
-  await expect(updater.update()).rejects.toThrow("registration failed");
+  await updater.update(watchers("current"));
+  await expect(updater.update(watchers("failed"))).rejects.toThrow("registration failed");
   expect(disposed).toEqual([]);
 
-  await updater.update();
+  await updater.update(watchers("replacement"));
   expect(disposed).toEqual(["current"]);
 });
