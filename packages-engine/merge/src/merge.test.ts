@@ -278,6 +278,8 @@ describe("clsx input", () => {
   it("handles empty and single inputs", () => {
     expect(cn()).toEqual("");
     expect(cn("flex")).toEqual("flex");
+    expect(cn(" \t\n ")).toEqual("");
+    expect(cn("\n p:4\t p:8 \r")).toEqual("p:8");
   });
 
   it("reads only own keys from class dictionaries", () => {

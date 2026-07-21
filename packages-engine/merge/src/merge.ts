@@ -732,7 +732,8 @@ export function createMerger(options: MergerOptions = {}): Merger {
       }
     }
 
-    const initialTokens = expandGroups(input).split(/\s+/).filter(Boolean);
+    const expanded = expandGroups(input).trim();
+    const initialTokens = expanded === "" ? [] : expanded.split(/\s+/);
     const output = directOnly ? mergeDirectTokens(initialTokens) : mergeTokens(initialTokens, conflicts, overlap, plugins, hooksObserveViews ? createRunViewToken() : parseTokenView);
 
     if (cache !== null) {
