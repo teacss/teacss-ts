@@ -1230,6 +1230,65 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens).sort()).toEqual(["app-token", "other-token"]);
   });
 
+  it("reextracts transformer-owned modules after staged tasks change extractors", async () => {
+    let stageVirtualModule = false;
+    const transformer: SourceCodeTransformer = {
+      name: "virtual-extractor-mutation",
+      async transform(_code, id, transformerContext) {
+        if (!stageVirtualModule || id !== "app.tsx") return;
+        await transformerContext.extract("virtual", "virtual.tsx");
+        transformerContext.tasks.push(
+          Promise.resolve().then(() => {
+            transformerContext.generator.config.extractors.push({ name: "extra", extract: ({ code }) => [`extra:${code}`] });
+          }),
+        );
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app", "app.tsx");
+    await ctx.extract("app", "app.tsx");
+    stageVirtualModule = true;
+
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("virtual.tsx")).toEqual("virtual");
+    expect(ctx.tokens.has("virtual")).toEqual(true);
+    expect(ctx.tokens.has("extra:virtual")).toEqual(true);
+  });
+
+  it("replaces anonymous staged extraction tokens after extractors change", async () => {
+    let stageAnonymousSource = false;
+    const transformer: SourceCodeTransformer = {
+      name: "anonymous-extractor-mutation",
+      async transform(_code, id, transformerContext) {
+        if (!stageAnonymousSource || id !== "app.tsx") return;
+        await transformerContext.extract("anonymous");
+        transformerContext.tokens.delete("anonymous");
+        transformerContext.tokens.add("manual-token");
+        transformerContext.tasks.push(
+          Promise.resolve().then(() => {
+            transformerContext.generator.config.extractors.splice(0, transformerContext.generator.config.extractors.length, {
+              name: "replacement",
+              extract: ({ code }) => [`replacement:${code}`],
+            });
+          }),
+        );
+      },
+    };
+    const ctx = createContext({ transformers: [transformer] });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app", "app.tsx");
+    await ctx.extract("app", "app.tsx");
+    stageAnonymousSource = true;
+
+    await ctx.reloadConfig();
+
+    expect(ctx.tokens.has("anonymous")).toEqual(false);
+    expect(ctx.tokens.has("replacement:anonymous")).toEqual(true);
+    expect(ctx.tokens.has("manual-token")).toEqual(true);
+  });
+
   it("removes skip-marked regions from staged transformer extractions", async () => {
     let extractVirtualModule = false;
     const anonymousSource = "anonymous-visible /* @teacss-skip-start */ anonymous-hidden /* @teacss-skip-end */ anonymous-tail";

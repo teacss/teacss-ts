@@ -5,6 +5,7 @@ import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssG
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
+import { type ExtractionSnapshot, matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { collectModuleCleanupErrors } from "./module-cleanup";
 import { acquireModuleLifecycle, beginModuleExtraction, forgetModuleContent, forgetModuleOutput, forgetModuleSource, getModuleContent, getModuleContents, getModuleSource, getModuleSources, isModuleCleanupActive, markModuleRemoved, rememberModuleContent, rememberModuleOutput, wasModuleRemoved } from "./module-state";
 import { stripSkippedCode } from "./skip-code";
@@ -20,10 +21,8 @@ interface RuntimeModuleSnapshot {
   version: number;
 }
 
-type ExtractorSnapshot = ReadonlyArray<readonly [Extractor, Extractor["extract"]]>;
-
 interface StagedRuntimeModule extends RuntimeModuleSnapshot {
-  extractors: ExtractorSnapshot | undefined;
+  extraction: ExtractionSnapshot | undefined;
   included: boolean;
   next: Set<string>;
   output: string;
@@ -43,14 +42,6 @@ const defaultExtractor = extractorSplit.extract;
 
 function usesDefaultExtractor(extractors: readonly Extractor[]): boolean {
   return extractorSplit.extract === defaultExtractor && extractors.length === 1 && extractors[0] === extractorSplit;
-}
-
-function snapshotExtractors(extractors: readonly Extractor[]): ExtractorSnapshot {
-  return extractors.map((extractor) => [extractor, extractor.extract] as const);
-}
-
-function matchesExtractorSnapshot(snapshot: ExtractorSnapshot | undefined, extractors: readonly Extractor[]): boolean {
-  return snapshot !== undefined && snapshot.length === extractors.length && snapshot.every(([extractor, extract], index) => extractor === extractors[index] && extract === extractor.extract);
 }
 
 class AddedTokenSet extends Set<string> {
@@ -248,18 +239,18 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           const previousTokens = moduleTokens.get(id);
           const canReuseTokens = included && previousTokens !== undefined && defaultTokenOutputs.get(previousTokens) === output && usesDefaultExtractor(prepared.generator.config.extractors);
           const next = canReuseTokens ? previousTokens : new Set<string>();
-          let extractors = canReuseTokens ? snapshotExtractors(prepared.generator.config.extractors) : undefined;
+          let extraction = canReuseTokens ? snapshotExtraction(prepared.generator.config) : undefined;
           if (included && !canReuseTokens) {
             const candidateConfig = prepared.generator.config;
             const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
-            const candidateExtractors = snapshotExtractors(candidateConfig.extractors);
+            const candidateExtraction = snapshotExtraction(candidateConfig);
             await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-            if (prepared.generator.config === candidateConfig && matchesExtractorSnapshot(candidateExtractors, candidateConfig.extractors)) {
-              extractors = candidateExtractors;
+            if (prepared.generator.config === candidateConfig && matchesExtractionSnapshot(candidateExtraction, candidateConfig)) {
+              extraction = candidateExtraction;
               if (startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
             }
           }
-          return { code, content, extractors, id, included, next, output, source, version };
+          return { code, content, extraction, id, included, next, output, source, version };
         }),
       );
       const stagedModules: StagedRuntimeModule[] = [];
@@ -275,22 +266,23 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         else stagingErrors.push(error);
       }
       if (!stagingErrors.length) {
-        const staleExtractions = stagedModules.filter((module) => module.included && !matchesExtractorSnapshot(module.extractors, prepared.generator.config.extractors));
-        const settledReextractions = await Promise.allSettled(
-          staleExtractions.map(async (module) => {
+        const staleExtractions = stagedModules.filter((module) => module.included && !matchesExtractionSnapshot(module.extraction, prepared.generator.config));
+        const settledReextractions = await Promise.allSettled([
+          nextTransformerContext.revalidateExtractions(),
+          ...staleExtractions.map(async (module) => {
             const next = new Set<string>();
             const candidateConfig = prepared.generator.config;
             const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
-            const candidateExtractors = snapshotExtractors(candidateConfig.extractors);
+            const candidateExtraction = snapshotExtraction(candidateConfig);
             await prepared.generator.applyExtractors(stripSkippedCode(module.output), module.id, next);
-            if (prepared.generator.config !== candidateConfig || !matchesExtractorSnapshot(candidateExtractors, candidateConfig.extractors)) {
+            if (prepared.generator.config !== candidateConfig || !matchesExtractionSnapshot(candidateExtraction, candidateConfig)) {
               throw new Error(`Candidate extractors changed while reextracting tracked module "${module.id}"`);
             }
             module.next = next;
-            module.extractors = candidateExtractors;
+            module.extraction = candidateExtraction;
             if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, module.output);
           }),
-        );
+        ]);
         for (const settled of settledReextractions) {
           if (settled.status === "rejected") stagingErrors.push(settled.reason);
         }

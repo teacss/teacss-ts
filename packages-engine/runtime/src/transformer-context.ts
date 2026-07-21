@@ -1,11 +1,22 @@
 import type { LoadConfigResult } from "@teacss/config";
 import type { PreparedGeneratorConfig, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { BetterMap } from "@teacss/core";
+import { type ExtractionSnapshot, matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { stripSkippedCode } from "./skip-code";
 import { drainTaskQueue } from "./task-queue";
 
+interface StagedSourceExtraction {
+  code: string;
+  extraction: ExtractionSnapshot | undefined;
+  id: string | undefined;
+}
+
+interface StagedExtraction extends StagedSourceExtraction {
+  tokens: Set<string>;
+}
+
 class SwitchableSet<T> extends Set<T> {
-  constructor(private target: Set<T>) {
+  constructor(protected target: Set<T>) {
     super();
   }
 
@@ -52,6 +63,49 @@ class SwitchableSet<T> extends Set<T> {
 
   override [Symbol.iterator]() {
     return this.target[Symbol.iterator]();
+  }
+}
+
+type StagedTokenAction = { extraction: StagedSourceExtraction; type: "extract" } | { token: string; type: "add" } | { token: string; type: "delete" } | { type: "clear" };
+
+class StagedTokenSet extends SwitchableSet<string> {
+  private recording = true;
+  private readonly actions: StagedTokenAction[] = [];
+
+  override use(target: Set<string>) {
+    this.recording = false;
+    super.use(target);
+  }
+
+  override add(token: string) {
+    if (this.recording) this.actions.push({ token, type: "add" });
+    return super.add(token);
+  }
+
+  override clear() {
+    if (this.recording) this.actions.push({ type: "clear" });
+    super.clear();
+  }
+
+  override delete(token: string) {
+    if (this.recording) this.actions.push({ token, type: "delete" });
+    return super.delete(token);
+  }
+
+  recordExtraction(extraction: StagedSourceExtraction) {
+    this.actions.push({ extraction, type: "extract" });
+  }
+
+  async rebuildStagedTokens(applyExtraction: (extraction: StagedSourceExtraction, tokens: Set<string>) => Promise<void>) {
+    const rebuilt = new Set<string>();
+    for (const action of this.actions) {
+      if (action.type === "add") rebuilt.add(action.token);
+      else if (action.type === "delete") rebuilt.delete(action.token);
+      else if (action.type === "clear") rebuilt.clear();
+      else await applyExtraction(action.extraction, rebuilt);
+    }
+    this.target.clear();
+    for (const token of rebuilt) this.target.add(token);
   }
 }
 
@@ -117,6 +171,7 @@ export interface TransformerContextController<Config extends UserConfig = UserCo
   activate(): void;
   deactivate(): void;
   detach(): void;
+  revalidateExtractions(): Promise<void>;
 }
 
 const activeTransformerContexts = new WeakMap<TeacssPluginContext, TeacssPluginContext>();
@@ -144,11 +199,12 @@ export function createTransformerContext<Config extends UserConfig>(
   const candidateGenerator = prepared.generator;
   const stagedTokens = new Set<string>();
   const stagedModules = new BetterMap<string, string>(initialModules);
-  const stagedExtractions = new Map<string, { code: string; tokens: Set<string> }>();
+  const stagedExtractions = new Map<string, StagedExtraction>();
+  const stagedAnonymousExtractions: StagedSourceExtraction[] = [];
   const stagedExtractionRequests = new Map<string, object>();
   const stagedAffectedModules = new Set<string>();
   const stagedTasks: Promise<unknown>[] = [];
-  const tokens = new SwitchableSet(stagedTokens);
+  const tokens = new StagedTokenSet(stagedTokens);
   const modules = new SwitchableMap(stagedModules);
   const affectedModules = new SwitchableSet(stagedAffectedModules);
   const generatorCache = new SwitchableMap(candidateGenerator.cache);
@@ -199,11 +255,20 @@ export function createTransformerContext<Config extends UserConfig>(
     if (mode === "active") liveContext.invalidate();
   };
   const filter = (code: string, id: string) => (mode === "active" ? liveContext.filter(code, id) : mode === "staging" && pipelineFilter(code, id));
+  const extractStaged = async (code: string, id: string | undefined, extracted: Set<string>) => {
+    const candidateConfig = candidateGenerator.config;
+    const extraction = snapshotExtraction(candidateConfig);
+    await candidateGenerator.applyExtractors(stripSkippedCode(code), id, extracted);
+    return candidateGenerator.config === candidateConfig && matchesExtractionSnapshot(extraction, candidateConfig) ? extraction : undefined;
+  };
   const extract = async (code: string, id?: string) => {
     if (mode === "active") return await liveContext.extract(code, id);
     if (mode === "detached") return;
     if (!id) {
-      await candidateGenerator.applyExtractors(stripSkippedCode(code), id, stagedTokens);
+      const stagedExtraction: StagedSourceExtraction = { code, extraction: undefined, id };
+      stagedExtraction.extraction = await extractStaged(code, id, stagedTokens);
+      stagedAnonymousExtractions.push(stagedExtraction);
+      tokens.recordExtraction(stagedExtraction);
       return;
     }
 
@@ -211,17 +276,17 @@ export function createTransformerContext<Config extends UserConfig>(
     stagedExtractionRequests.set(id, request);
     if (!code) {
       stagedModules.delete(id);
-      stagedExtractions.set(id, { code, tokens: new Set() });
+      stagedExtractions.set(id, { code, extraction: undefined, id, tokens: new Set() });
       stagedExtractionRequests.delete(id);
       return;
     }
 
     const next = new Set<string>();
     try {
-      await candidateGenerator.applyExtractors(stripSkippedCode(code), id, next);
+      const extraction = await extractStaged(code, id, next);
       if (stagedExtractionRequests.get(id) !== request) return;
       stagedModules.set(id, code);
-      stagedExtractions.set(id, { code, tokens: next });
+      stagedExtractions.set(id, { code, extraction, id, tokens: next });
     } finally {
       if (stagedExtractionRequests.get(id) === request) stagedExtractionRequests.delete(id);
     }
@@ -295,6 +360,29 @@ export function createTransformerContext<Config extends UserConfig>(
       for (const subscription of subscriptions) subscription.dispose?.();
       subscriptions.clear();
       stagedTasks.length = 0;
+    },
+    async revalidateExtractions() {
+      if (mode !== "staging") return;
+      const staleExtractions = [...stagedExtractions.values()].filter(({ code, extraction }) => code && !matchesExtractionSnapshot(extraction, candidateGenerator.config));
+      const settled = await Promise.allSettled(
+        staleExtractions.map(async (stagedExtraction) => {
+          const next = new Set<string>();
+          const extraction = await extractStaged(stagedExtraction.code, stagedExtraction.id, next);
+          if (!extraction) throw new Error("Candidate extractors changed while reextracting transformer-owned content");
+          stagedExtraction.extraction = extraction;
+          stagedExtraction.tokens = next;
+        }),
+      );
+      const errors = settled.filter((result): result is PromiseRejectedResult => result.status === "rejected").map(({ reason }) => reason);
+      if (errors.length === 1) throw errors[0];
+      if (errors.length > 1) throw new AggregateError(errors, "Failed to reextract transformer-owned content");
+      if (stagedAnonymousExtractions.some(({ extraction }) => !matchesExtractionSnapshot(extraction, candidateGenerator.config))) {
+        await tokens.rebuildStagedTokens(async (stagedExtraction, extracted) => {
+          const extraction = await extractStaged(stagedExtraction.code, stagedExtraction.id, extracted);
+          if (!extraction) throw new Error("Candidate extractors changed while reextracting anonymous transformer-owned content");
+          stagedExtraction.extraction = extraction;
+        });
+      }
     },
   };
 }
