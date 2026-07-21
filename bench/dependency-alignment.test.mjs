@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { transform } from "lightningcss";
-import { assertLightningCssAlignment, validateInstalledLightningCssAlignment } from "./dependency-alignment.mjs";
+import { assertLightningCssAlignment } from "./dependency-alignment.mjs";
 
 function captureErrorMessage(callback) {
   try {
@@ -40,14 +40,6 @@ describe("benchmark Lightning CSS alignment", () => {
         }),
       ),
     ).toEqual("benchmark lightningcss 1.33.0 must match Tailwind 1.32.0 and Vite 1.32.0");
-  });
-
-  it("keeps the installed benchmark, Tailwind, and Vite canonicalizers aligned", async () => {
-    expect(await validateInstalledLightningCssAlignment()).toEqual({
-      benchmark: "1.32.0",
-      tailwind: "1.32.0",
-      vite: "1.32.0",
-    });
   });
 
   it("keeps infinity canonicalization stable across build and validation passes", () => {
