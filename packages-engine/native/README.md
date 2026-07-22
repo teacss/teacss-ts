@@ -27,6 +27,17 @@ Native inputs must be well-formed UTF-16. Malformed JavaScript strings throw
 instead of being normalized, which prevents distinct source IDs from silently
 colliding at the N-API boundary.
 
+## Package structure
+
+- `src/lib.rs` owns the napi-rs types, validation, and JavaScript exports.
+- `src/extractor.rs` and `src/source_index.rs` contain the N-API-independent
+  extraction and indexing engine.
+- `tests/` contains the binding and engine contract tests while keeping the
+  Rust implementation private.
+
+The napi-rs build generates `index.js`, `index.d.ts`, and the host `.node`
+binary; they are build outputs rather than source files.
+
 ## Release status
 
 This workspace is private because the repository currently creates a binary
