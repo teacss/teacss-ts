@@ -203,4 +203,7 @@ generated-artifact checks, and tests.
 The npm release workflow builds the four declared native targets on matching
 GitHub runners, aggregates and verifies every platform tarball, then publishes
 the fixed-version Nx project graph. Platform packages are dependency-ordered
-before the thin `@teacss/native` loader.
+before the thin `@teacss/native` loader. On Apple Silicon macOS,
+`bun run build:native-release` also cross-compiles, validates, and stages all
+four native platform artifacts locally while keeping the matched-runner
+workflow as the publication gate.

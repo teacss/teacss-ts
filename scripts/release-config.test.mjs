@@ -193,6 +193,7 @@ describe("release configuration", () => {
   it("uses one authenticated command and keeps credentials out of the repository", () => {
     const root = JSON.parse(readFileSync("package.json", "utf8"));
 
+    expect(root.scripts["build:native-release"]).toEqual("node scripts/build-native-release.mjs");
     expect(root.scripts.release).toEqual("node scripts/release.mjs");
     expect(readFileSync(".npmrc", "utf8")).toEqual(`registry=${NPM_REGISTRY}\n`);
   });

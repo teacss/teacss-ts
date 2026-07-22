@@ -56,3 +56,15 @@ The release workflow builds those targets on matching runners, aggregates all
 four artifacts, verifies their tarballs, and publishes platform packages before
 the loader. The package remains experimental and Core does not select it
 automatically.
+
+On Apple Silicon macOS, repository maintainers can build the complete native
+release set locally from the workspace root:
+
+```bash
+bun run build:native-release
+```
+
+The command rejects stale or incomplete output, verifies each binary format and
+the Linux glibc floor, stages the four `.node` files under `npm/`, and keeps only
+the generated root loader and types needed for publication. See the repository
+maintenance guide for the pinned cross-compilation prerequisites.

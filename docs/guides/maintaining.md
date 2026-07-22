@@ -71,6 +71,37 @@ matching `0.3.0` version while packing. npm publication is not transactional;
 if a run fails after publishing some platform packages, preserve the artifacts
 and rerun the same version instead of replacing published binaries.
 
+### Build every native release artifact locally
+
+The formal release continues to use matching GitHub runners. For a complete
+local preflight, an Apple Silicon Mac can cross-compile the same four declared
+targets. Install the pinned build tools once:
+
+```bash
+brew install llvm lld
+cargo install --locked cargo-zigbuild --version 0.23.0
+cargo install --locked cargo-xwin --version 0.23.0
+```
+
+The command also requires Zig 0.16.0. Then run:
+
+```bash
+bun run build:native-release
+```
+
+The script removes stale native output, installs the required Rust 1.95.0
+targets, builds Core, and produces:
+
+- `packages-engine/native/index.js` and `index.d.ts` for the thin loader;
+- one `.node` binary in each of the four `packages-engine/native/npm/*`
+  platform packages.
+
+It verifies the Mach-O, ELF, and PE architectures, enforces a maximum Linux
+glibc requirement of 2.17, and runs the all-platform native tarball gate. Root
+`.node` copies and the temporary `artifacts/` directory are removed after
+staging. The first cargo-xwin build downloads Microsoft CRT and Windows SDK
+files and requires accepting their license terms.
+
 ## TypeScript 7 transition
 
 The root workspace intentionally installs two TypeScript lines side by side:

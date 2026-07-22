@@ -8,6 +8,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractorSplit } from "../packages-engine/core/dist/index.js";
 
+// The generated napi-rs loader supports this development escape hatch, but a
+// release check must exercise the binding packed by this workspace.
+Reflect.deleteProperty(process.env, "NAPI_RS_NATIVE_LIBRARY_PATH");
+
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE_ROOT = join(ROOT, "..");
 const NATIVE_ROOT = join(WORKSPACE_ROOT, "packages-engine/native");

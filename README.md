@@ -117,7 +117,10 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 - Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.
 - Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.
-- Follow `docs/guides/maintaining.md` for the npm release command and authentication setup.
+- On Apple Silicon macOS, `bun run build:native-release` builds and verifies all
+  four native npm platform artifacts locally.
+- Follow `docs/guides/maintaining.md` for local native build prerequisites, the
+  npm release command, and authentication setup.
 
 ## Status
 
