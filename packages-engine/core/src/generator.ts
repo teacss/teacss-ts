@@ -89,6 +89,13 @@ function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
   return copied;
 }
 
+function* positiveTokenPayloads<Theme extends object>(tokens: readonly string[], payloads: readonly (StringifiedUtil<Theme>[] | null | undefined)[]): IterableIterator<readonly [string, StringifiedUtil<Theme>[]]> {
+  for (let index = 0; index < tokens.length; index++) {
+    const payload = payloads[index];
+    if (payload != null) yield [tokens[index], payload];
+  }
+}
+
 function validateTokenConcurrency(concurrency: number | undefined) {
   if (concurrency !== undefined && (!Number.isSafeInteger(concurrency) || concurrency < 1)) {
     throw new RangeError("tokenConcurrency must be a positive integer");
@@ -351,6 +358,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _configVersion = 0;
+  private _collectionGeneration = 0;
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
 
   private dispatchConfig(config: ResolvedConfig<Theme>) {
@@ -558,6 +566,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<true>): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
   async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const config = this.config;
+    const collectionGeneration = isString(input) ? undefined : ++this._collectionGeneration;
+    const generationCache = collectionGeneration === undefined || !(this.cache instanceof BoundedMap) ? undefined : this.cache;
+    const cacheRevision = generationCache?.revision;
     const retry = () => (options.extendedInfo ? this.generate(input, options as GenerateOptions<true>) : this.generate(input, options as GenerateOptions<false>));
     const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false, tokenConcurrency } = options;
     validateTokenConcurrency(tokenConcurrency);
@@ -591,6 +602,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const tokenValues = Array.from(tokens);
     const tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseToken(raw));
     if (this.config !== config) return retry();
+    let positivePayloadCount = 0;
+    let retainedKeysUnchanged = generationCache !== undefined;
 
     // Token handlers may resolve in any order. Commit their results in input
     // order so matched iteration and the preflight context stay deterministic.
@@ -598,6 +611,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const raw = tokenValues[index];
       const payload = tokenPayloads[index];
       if (payload == null) continue;
+      positivePayloadCount++;
+      if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
 
       if (matched instanceof Map) {
         matched.set(raw, {
@@ -653,6 +668,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       );
     })();
     if (this.config !== config) return retry();
+
+    if (generationCache && cacheRevision !== undefined && this.cache === generationCache && collectionGeneration === this._collectionGeneration) {
+      if (!retainedKeysUnchanged || positivePayloadCount !== generationCache.retainedSize) {
+        generationCache.replaceRetained(positiveTokenPayloads(tokenValues, tokenPayloads), cacheRevision);
+      }
+    }
 
     return createGenerateResult({ config, layerSet, matched, minify, parentOrders: new Map(this.parentOrders), preflights, preflightsMap, scope, sheet });
   }

@@ -65,6 +65,225 @@ test("generator runtime caches keep Map and Set behavior while bounding storage"
   expect(generator.blocked.has("0")).toEqual(false);
 });
 
+test("collection generation retains a positive working set beyond the ordinary cache limit", async () => {
+  let ruleCalls = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:(\d+)$/,
+        (match) => {
+          ruleCalls++;
+          return { "--cache-value": match[1] };
+        },
+      ],
+    ],
+  });
+  const tokens = Array.from({ length: 10_001 }, (_, index) => `cache:${index}`);
+  const options = { minify: true, preflights: false, safelist: false, tokenConcurrency: 1 } as const;
+
+  await generator.generate(tokens, options);
+  expect(ruleCalls).toEqual(10_001);
+  expect(generator.cache.size).toEqual(10_001);
+  expect(generator.cache.has("cache:0")).toEqual(true);
+  expect(generator.cache.has("cache:10000")).toEqual(true);
+
+  ruleCalls = 0;
+  await generator.generate(tokens, options);
+  expect(ruleCalls).toEqual(0);
+
+  ruleCalls = 0;
+  await generator.generate([...tokens.slice(1), "cache:10001"], options);
+  expect(ruleCalls).toEqual(1);
+  expect(generator.cache.size).toEqual(10_001);
+  expect(generator.cache.has("cache:0")).toEqual(false);
+  expect(generator.cache.has("cache:10001")).toEqual(true);
+});
+
+test("source generation does not replace the active collection working set", async () => {
+  let ruleCalls = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:(\d+)$/,
+        (match) => {
+          ruleCalls++;
+          return { "--cache-value": match[1] };
+        },
+      ],
+    ],
+  });
+  const tokens = Array.from({ length: 10_001 }, (_, index) => `cache:${index}`);
+  const options = { minify: true, preflights: false, safelist: false, tokenConcurrency: 1 } as const;
+
+  await generator.generate(tokens, options);
+
+  ruleCalls = 0;
+  await generator.generate("cache:10001", options);
+  expect(ruleCalls).toEqual(1);
+
+  ruleCalls = 0;
+  await generator.generate(tokens, options);
+  expect(ruleCalls).toEqual(0);
+});
+
+test("negative cache entries stay bounded beside an active positive working set", async () => {
+  const generator = await createGenerator({
+    rules: [["cache:active", { "--cache-value": "active" }]],
+  });
+  await generator.generate(["cache:active"], { minify: true, preflights: false, safelist: false });
+
+  for (let index = 0; index <= 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.size).toEqual(10_001);
+  expect(generator.cache.has("cache:active")).toEqual(true);
+  expect(generator.cache.has("missing:0")).toEqual(false);
+  expect(generator.cache.has("missing:10000")).toEqual(true);
+});
+
+test("cache clear removes active working-set membership", async () => {
+  let ruleCalls = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:(.+)$/,
+        (match) => {
+          ruleCalls++;
+          return { "--cache-value": match[1] };
+        },
+      ],
+    ],
+  });
+  await generator.generate(["cache:active"], { minify: true, preflights: false, safelist: false });
+  expect(ruleCalls).toEqual(1);
+
+  generator.cache.clear();
+  expect(generator.cache.size).toEqual(0);
+  await generator.parseToken("cache:active");
+  expect(ruleCalls).toEqual(2);
+  for (let index = 0; index < 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.size).toEqual(10_000);
+  expect(generator.cache.has("cache:active")).toEqual(false);
+});
+
+test("cache delete removes active working-set membership", async () => {
+  let ruleCalls = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:(.+)$/,
+        (match) => {
+          ruleCalls++;
+          return { "--cache-value": match[1] };
+        },
+      ],
+    ],
+  });
+  await generator.generate(["cache:active"], { minify: true, preflights: false, safelist: false });
+  expect(ruleCalls).toEqual(1);
+
+  expect(generator.cache.delete("cache:active")).toEqual(true);
+  await generator.parseToken("cache:active");
+  expect(ruleCalls).toEqual(2);
+  for (let index = 0; index < 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.size).toEqual(10_000);
+  expect(generator.cache.has("cache:active")).toEqual(false);
+});
+
+test("an older collection generation cannot replace a newer active working set", async () => {
+  let markSlowStarted!: () => void;
+  let releaseSlow!: () => void;
+  const slowStarted = new Promise<void>((resolve) => {
+    markSlowStarted = resolve;
+  });
+  const slowPaused = new Promise<void>((resolve) => {
+    releaseSlow = resolve;
+  });
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:(slow|fast)$/,
+        async (match) => {
+          if (match[1] === "slow") {
+            markSlowStarted();
+            await slowPaused;
+          }
+          return { "--cache-value": match[1] };
+        },
+      ],
+    ],
+  });
+  const options = { minify: true, preflights: false, safelist: false } as const;
+
+  const older = generator.generate(["cache:slow"], options);
+  await slowStarted;
+  await generator.generate(["cache:fast"], options);
+  releaseSlow();
+  await older;
+  for (let index = 0; index <= 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.has("cache:fast")).toEqual(true);
+  expect(generator.cache.has("cache:slow")).toEqual(false);
+});
+
+test("an in-flight collection cannot restore active membership after cache clear", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^cache:slow$/,
+        async () => {
+          markStarted();
+          await paused;
+          return { "--cache-value": "slow" };
+        },
+      ],
+    ],
+  });
+
+  const pending = generator.generate(["cache:slow"], { minify: true, preflights: false, safelist: false });
+  await started;
+  generator.cache.clear();
+  release();
+  await pending;
+  for (let index = 0; index < 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.size).toEqual(10_000);
+  expect(generator.cache.has("cache:slow")).toEqual(false);
+});
+
+test("a failed collection generation keeps the previous active working set", async () => {
+  let failPreflight = false;
+  const generator = await createGenerator({
+    rules: [[/^cache:(.+)$/, (match) => ({ "--cache-value": match[1] })]],
+    preflights: [
+      {
+        getCSS() {
+          if (failPreflight) throw new Error("preflight failed");
+          return "";
+        },
+      },
+    ],
+  });
+  const options = { minify: true, safelist: false } as const;
+  await generator.generate(["cache:active"], options);
+
+  failPreflight = true;
+  await expect(generator.generate(["cache:failed"], options)).rejects.toThrow("preflight failed");
+  for (let index = 0; index <= 10_000; index++) generator.cache.set(`missing:${index}`, null);
+
+  expect(generator.cache.has("cache:active")).toEqual(true);
+  expect(generator.cache.has("cache:failed")).toEqual(false);
+});
+
 test("generation does not mutate rule result entries", async () => {
   let bodyKey = "";
   let entries: [string, string][] = [];

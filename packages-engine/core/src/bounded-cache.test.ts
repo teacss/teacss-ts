@@ -88,6 +88,24 @@ test("bounded maps preserve Map update, delete, clear, copy, and iteration behav
   expect([...cache]).toEqual([]);
 });
 
+test("bounded maps retain active entries outside the ordinary limit and refresh their values", () => {
+  const cache = new BoundedMap<string, number>(1);
+  cache.set("active", 1);
+  const revision = cache.revision;
+
+  expect(cache.replaceRetained([["active", 1]], revision)).toEqual(true);
+  setBoundedMapValue(cache, "ordinary:first", 2);
+  setBoundedMapValue(cache, "ordinary:second", 3);
+
+  expect([...cache]).toEqual([
+    ["active", 1],
+    ["ordinary:second", 3],
+  ]);
+
+  expect(cache.replaceRetained([["active", 10]], revision)).toEqual(true);
+  expect(cache.get("active")).toEqual(10);
+});
+
 test("bounded map iterators remain live across deletion, promotion, and insertion", () => {
   const cache = new BoundedMap<string, number>(4, [
     ["first", 1],

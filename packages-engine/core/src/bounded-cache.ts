@@ -91,6 +91,8 @@ class LinkedKeyIndex<K> {
 export class BoundedMap<K, V> extends Map<K, V> {
   readonly maxEntries: number;
   private readonly order = new LinkedKeyIndex<K>();
+  private readonly retained = new Set<K>();
+  private _revision = 0;
 
   constructor(
     maxEntries = MAX_RUNTIME_CACHE_ENTRIES,
@@ -104,15 +106,31 @@ export class BoundedMap<K, V> extends Map<K, V> {
     }
   }
 
+  get revision(): number {
+    return this._revision;
+  }
+
+  get retainedSize(): number {
+    return this.retained.size;
+  }
+
+  isRetained(key: K): boolean {
+    return this.retained.has(key);
+  }
+
   override clear(): void {
     super.clear();
     this.order.clear();
+    this.retained.clear();
+    this._revision++;
   }
 
   override delete(key: K): boolean {
     this.reconcileOrder();
     const deleted = super.delete(key);
     this.order.delete(key);
+    this.retained.delete(key);
+    this._revision++;
     return deleted;
   }
 
@@ -120,8 +138,9 @@ export class BoundedMap<K, V> extends Map<K, V> {
     this.reconcileOrder();
     const exists = super.has(key);
     super.set(key, value);
-    if (!exists) this.order.add(key);
-    while (this.size > this.maxEntries && this.size) {
+    if (!exists && !this.retained.has(key)) this.order.add(key);
+    this._revision++;
+    while (this.order.size > this.maxEntries) {
       if (!this.deleteOldest()) break;
     }
     return this;
@@ -150,18 +169,38 @@ export class BoundedMap<K, V> extends Map<K, V> {
     return value;
   }
 
-  /** Update a value and promote it to newest using native Map order. */
+  /** Update a value and promote ordinary entries to newest using native Map order. */
   setAndTouch(key: K, value: V, maxEntries = this.maxEntries): this {
     this.reconcileOrder();
-    if (super.delete(key)) {
+    if (this.retained.has(key)) {
+      super.set(key, value);
+    } else if (super.delete(key)) {
       super.set(key, value);
       this.order.touch(key);
     } else {
       super.set(key, value);
       this.order.add(key);
     }
-    if (this.size > maxEntries) this.deleteOldest();
+    if (this.order.size > maxEntries) this.deleteOldest();
     return this;
+  }
+
+  replaceRetained(entries: Iterable<readonly [K, V]>, expectedRevision: number): boolean {
+    if (this._revision !== expectedRevision) return false;
+
+    const next = new Map(entries);
+    for (const key of this.retained) {
+      if (next.has(key)) continue;
+      super.delete(key);
+      this.retained.delete(key);
+    }
+    for (const [key, value] of next) {
+      this.order.delete(key);
+      super.set(key, value);
+      this.retained.add(key);
+    }
+    this.enforceInstanceLimit();
+    return true;
   }
 
   private deleteOldest(): boolean {
@@ -169,32 +208,48 @@ export class BoundedMap<K, V> extends Map<K, V> {
     let oldest = this.order.shift();
     while (!oldest.done) {
       if (super.delete(oldest.value)) return true;
-      this.order.reset(super.keys());
+      this.resetOrder();
       oldest = this.order.shift();
     }
 
-    const fallback = super.keys().next();
+    const fallback = this.firstOrdinaryKey();
     if (fallback.done) return false;
     return super.delete(fallback.value);
   }
 
   private enforceInstanceLimit(): void {
-    while (this.size > this.maxEntries && this.size) {
+    while (this.order.size > this.maxEntries) {
       if (!this.deleteOldest()) break;
     }
   }
 
   private reconcileOrder(): void {
-    if (this.order.size !== this.size) this.order.reset(super.keys());
+    if (!this.assumeNoPrototypeBypass) {
+      for (const key of this.retained) {
+        if (!super.has(key)) this.retained.delete(key);
+      }
+    }
+    if (this.order.size !== this.size - this.retained.size) this.resetOrder();
   }
 
   private reconcileEvictionOrder(): void {
     if (this.assumeNoPrototypeBypass) return;
     const indexed = this.order.peek();
-    const native = super.keys().next();
+    const native = this.firstOrdinaryKey();
     if (indexed.done !== native.done || (!indexed.done && !native.done && !sameValueZero(indexed.value, native.value))) {
-      this.order.reset(super.keys());
+      this.resetOrder();
     }
+  }
+
+  private firstOrdinaryKey(): IteratorResult<K> {
+    for (const key of super.keys()) {
+      if (!this.retained.has(key)) return { done: false, value: key };
+    }
+    return { done: true, value: undefined };
+  }
+
+  private resetOrder(): void {
+    this.order.reset(Array.from(super.keys()).filter((key) => !this.retained.has(key)));
   }
 }
 
