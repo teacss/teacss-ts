@@ -23,6 +23,10 @@ scanner.getAllCandidates();
 removals from each update, so changing one source does not require rebuilding
 the entire candidate index.
 
+Native inputs must be well-formed UTF-16. Malformed JavaScript strings throw
+instead of being normalized, which prevents distinct source IDs from silently
+colliding at the N-API boundary.
+
 ## Release status
 
 This workspace is private because the repository currently creates a binary

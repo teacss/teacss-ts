@@ -73,7 +73,8 @@ token set -> parse -> condition resolution -> normalization
   vocabulary-neutral source extraction in Rust and exposes a source-aware
   candidate index through napi-rs. Updates use per-source reference counts and
   report global additions and removals without rebuilding the complete index.
-  It is not selected automatically by Core or runtime integrations.
+  The binding validates JavaScript inputs as well-formed UTF-16 before mutating
+  the index. It is not selected automatically by Core or runtime integrations.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. `tokenConcurrency` changes

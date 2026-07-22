@@ -18,3 +18,7 @@ teacss-native-core.workspace = true
 
 [build-dependencies]
 napi-build.workspace = true
+
+[dev-dependencies]
+# Unit tests run outside a Node host, so N-API symbols must resolve dynamically.
+napi = { workspace = true, features = ["dyn-symbols"] }

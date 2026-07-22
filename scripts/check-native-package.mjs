@@ -23,8 +23,16 @@ function checkRuntime() {
   assert.deepEqual(extractCandidates("{p:4;m:2}@hover@md"), expectedCandidates("{p:4;m:2}@hover@md"));
   assert.deepEqual(extractCandidates('content:["a;b"] [&>li]:p:4'), expectedCandidates('content:["a;b"] [&>li]:p:4'));
   assert.deepEqual(extractCandidates('const variants = { active:["p:4", "m:2"] }'), expectedCandidates('const variants = { active:["p:4", "m:2"] }'));
+  assert.deepEqual(extractCandidates('content:["😀 tea"] p:4'), expectedCandidates('content:["😀 tea"] p:4'));
   assert.deepEqual(extractCandidates("m:[a\u2028b] p:4"), expectedCandidates("m:[a\u2028b] p:4"));
   assert.deepEqual(extractCandidates("p:[unterminated flex"), expectedCandidates("p:[unterminated flex"));
+
+  const embeddedNul = "\0";
+  const nulContent = `m:[a${embeddedNul}b] p:4`;
+  assert.deepEqual(extractCandidates(nulContent), expectedCandidates(nulContent));
+
+  const loneSurrogate = String.fromCharCode(0xd800);
+  assert.throws(() => extractCandidates(`p:${loneSurrogate}`), /content must be well-formed UTF-16/);
 
   const depth = 256_000;
   const nested = `m:[${"[".repeat(depth)}x${"]".repeat(depth)}]`;
@@ -45,6 +53,31 @@ function checkRuntime() {
   });
   assert.deepEqual(scanner.getAllCandidates(), ["m:2", "shared", "d:flex"]);
   assert.deepEqual(scanner.removeSource("second"), { added: [], removed: ["d:flex"] });
+
+  const sourceIdScanner = new Scanner();
+  assert.deepEqual(sourceIdScanner.updateSources([{ id: "stable", content: "stable" }]), {
+    added: ["stable"],
+    removed: [],
+  });
+  assert.throws(
+    () =>
+      sourceIdScanner.updateSources([
+        { id: "valid", content: "first" },
+        { id: `source-${loneSurrogate}`, content: "second" },
+      ]),
+    /source id must be well-formed UTF-16/,
+  );
+  assert.throws(() => sourceIdScanner.updateSources([{ id: "stable", content: `p:${loneSurrogate}` }]), /source content must be well-formed UTF-16/);
+  assert.throws(() => sourceIdScanner.removeSource(loneSurrogate), /source id must be well-formed UTF-16/);
+  assert.deepEqual(sourceIdScanner.getAllCandidates(), ["stable"]);
+
+  const nulSourceId = `nul${embeddedNul}id`;
+  assert.deepEqual(sourceIdScanner.updateSources([{ id: nulSourceId, content: "with-nul-id" }]), {
+    added: ["with-nul-id"],
+    removed: [],
+  });
+  assert.deepEqual(sourceIdScanner.removeSource(nulSourceId), { added: [], removed: ["with-nul-id"] });
+  assert.deepEqual(sourceIdScanner.getAllCandidates(), ["stable"]);
 }
 
 function checkTarball() {
