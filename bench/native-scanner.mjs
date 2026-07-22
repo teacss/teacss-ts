@@ -4,7 +4,7 @@ import { extractorSplit } from "../packages-engine/core/dist/index.js";
 import { createAppCorpus } from "./app-corpus.mjs";
 
 const require = createRequire(import.meta.url);
-const { Scanner: TeaCssScanner } = require("../crates/native-node");
+const { Scanner: TeaCssScanner } = require("../packages-engine/native");
 const { Scanner: OxideScanner } = require("./node_modules/@tailwindcss/oxide");
 const { version: oxideVersion } = require("./node_modules/@tailwindcss/oxide/package.json");
 const RUNS = 10;

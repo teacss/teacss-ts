@@ -69,13 +69,13 @@ token set -> parse -> condition resolution -> normalization
 
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
-- The private experimental `@teacss/native` workspace keeps extraction, source
-  indexing, and the napi-rs binding in one Rust crate. It mirrors the default
-  vocabulary-neutral source extraction and reports global additions and
-  removals through per-source reference counts without rebuilding the complete
-  index. The binding validates JavaScript inputs as well-formed UTF-16 before
-  mutating the index. It is not selected automatically by Core or runtime
-  integrations.
+- The private experimental `@teacss/native` workspace at
+  `packages-engine/native` keeps extraction, source indexing, and the napi-rs
+  binding in one Rust crate. It mirrors the default vocabulary-neutral source
+  extraction and reports global additions and removals through per-source
+  reference counts without rebuilding the complete index. The binding validates
+  JavaScript inputs as well-formed UTF-16 before mutating the index. It is not
+  selected automatically by Core or runtime integrations.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. `tokenConcurrency` changes

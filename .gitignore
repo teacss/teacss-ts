@@ -24,9 +24,9 @@ pids/
 build/
 dist/
 /target/
-/crates/native-node/index.d.ts
-/crates/native-node/index.js
-/crates/native-node/*.node
+/packages-engine/native/index.d.ts
+/packages-engine/native/index.js
+/packages-engine/native/*.node
 .astro/
 coverage/
 .nyc_output/

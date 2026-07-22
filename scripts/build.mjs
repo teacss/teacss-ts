@@ -18,7 +18,6 @@ import { join } from "node:path";
 import { createBuildLevels } from "./build-plan.mjs";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
-const STANDALONE_PACKAGE_ROOTS = ["crates/native-node"];
 
 // name -> { name, teacssDeps: Set<string> } for every workspace package.
 const pkgs = new Map();
@@ -38,8 +37,6 @@ for (const group of GROUPS) {
     registerPackage(join(group, entry.name));
   }
 }
-for (const root of STANDALONE_PACKAGE_ROOTS) registerPackage(root);
-
 const targets = [];
 for (let index = 2; index < process.argv.length; index += 1) {
   if (process.argv[index] !== "--to" || !process.argv[index + 1]) {

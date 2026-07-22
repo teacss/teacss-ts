@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verification gate: every workspace package must carry tests that actually assert
+// Verification gate: every TypeScript workspace package must carry tests that actually assert
 // something — not just an empty or all-skipped `*.test.ts(x)`. Fails (exit 1) listing
 // each offending package, so a green `bun test` proves the whole workspace is
 // genuinely exercised.
@@ -14,6 +14,7 @@ import { join } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const IGNORE = new Set(["node_modules", "dist"]);
+const RUST_ONLY_PACKAGES = new Set([join("packages-engine", "native")]);
 
 // An assertion is a raw `expect(` or any `assert<Name>(` helper (assertRule,
 // assertShortcut, assertProperties, … — the preset tests' real assertions).
@@ -39,7 +40,8 @@ const count = (src, re) => (src.match(re) ?? []).length;
 const packages = GROUPS.filter((group) => existsSync(group)).flatMap((group) =>
   readdirSync(group, { withFileTypes: true })
     .filter((e) => e.isDirectory())
-    .map((e) => ({ name: e.name, dir: join(group, e.name) })),
+    .map((e) => ({ name: e.name, dir: join(group, e.name) }))
+    .filter(({ dir }) => !RUST_ONLY_PACKAGES.has(dir)),
 );
 
 const failures = [];
@@ -65,4 +67,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`✓ all ${packages.length} packages have real, asserting tests`);
+console.log(`✓ all ${packages.length} TypeScript packages have real, asserting tests`);

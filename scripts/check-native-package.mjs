@@ -9,7 +9,7 @@ import { extractorSplit } from "../packages-engine/core/dist/index.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE_ROOT = join(ROOT, "..");
-const NATIVE_ROOT = join(WORKSPACE_ROOT, "crates/native-node");
+const NATIVE_ROOT = join(WORKSPACE_ROOT, "packages-engine/native");
 const require = createRequire(import.meta.url);
 
 function expectedCandidates(code) {

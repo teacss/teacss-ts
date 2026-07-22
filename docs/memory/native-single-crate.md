@@ -10,8 +10,9 @@ and no second host needs a reusable core boundary.
 
 ## Decision
 
-Keep extraction, source indexing, and the Node binding in `crates/native-node`.
-Extract a separate core crate only when a second real consumer requires it.
+Keep extraction, source indexing, and the Node binding in
+`packages-engine/native`. Extract a separate core crate only when a second real
+consumer requires it.
 
 ## Consequences
 
