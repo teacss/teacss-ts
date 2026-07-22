@@ -7,3 +7,7 @@ description = "Native source extraction primitives for TeaCSS"
 license.workspace = true
 repository.workspace = true
 publish.workspace = true
+
+[dependencies]
+rayon.workspace = true
+rustc-hash.workspace = true

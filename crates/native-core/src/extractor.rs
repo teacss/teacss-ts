@@ -1,5 +1,34 @@
 use std::borrow::Cow;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct CandidateSpan {
+    pub(crate) start: usize,
+    pub(crate) end: usize,
+}
+
+#[derive(Debug)]
+pub(crate) struct CandidateSpans<'a> {
+    pub(crate) storage: Cow<'a, str>,
+    spans: Vec<CandidateSpan>,
+}
+
+impl<'a> CandidateSpans<'a> {
+    pub(crate) fn iter(&self) -> impl ExactSizeIterator<Item = (CandidateSpan, &str)> {
+        self.spans
+            .iter()
+            .copied()
+            .map(|span| (span, &self.storage[span.start..span.end]))
+    }
+
+    pub(crate) fn candidate(&self, span: CandidateSpan) -> &str {
+        &self.storage[span.start..span.end]
+    }
+
+    pub(crate) fn into_storage(self) -> Cow<'a, str> {
+        self.storage
+    }
+}
+
 #[derive(Default)]
 struct LiteralState {
     closers: Vec<u8>,
@@ -162,6 +191,7 @@ fn expand_groups(code: &str) -> Cow<'_, str> {
     }
 
     let mut output = String::with_capacity(code.len());
+    let mut changed = false;
     let mut index = 0;
     while index < code.len() {
         if code.as_bytes()[index] != b'{' {
@@ -189,6 +219,7 @@ fn expand_groups(code: &str) -> Cow<'_, str> {
             continue;
         }
 
+        changed = true;
         for (declaration_index, declaration) in declarations.iter().enumerate() {
             if declaration_index > 0 {
                 output.push(' ');
@@ -199,7 +230,11 @@ fn expand_groups(code: &str) -> Cow<'_, str> {
         index = after;
     }
 
-    Cow::Owned(output)
+    if changed {
+        Cow::Owned(output)
+    } else {
+        Cow::Borrowed(code)
+    }
 }
 
 fn is_ascii_identifier_byte(character: u8) -> bool {
@@ -283,6 +318,46 @@ fn is_host_string_array_value(code: &str, start: usize, end: usize) -> bool {
         }
         before = position;
     }
+    false
+}
+
+fn needs_bracket_ranges(code: &str) -> bool {
+    let mut depth = 0;
+
+    for &character in code.as_bytes() {
+        if character == b'[' {
+            depth += 1;
+            continue;
+        }
+        if depth == 0 {
+            continue;
+        }
+        if character == b']' {
+            depth -= 1;
+            continue;
+        }
+        if !character.is_ascii()
+            || matches!(
+                character,
+                b'\t'
+                    | b'\n'
+                    | 0x0b
+                    | 0x0c
+                    | b'\r'
+                    | b' '
+                    | b'"'
+                    | b'\''
+                    | b'`'
+                    | b';'
+                    | b'{'
+                    | b'}'
+                    | b'\\'
+            )
+        {
+            return true;
+        }
+    }
+
     false
 }
 
@@ -420,12 +495,16 @@ fn bracket_ranges(code: &str) -> Vec<(usize, usize)> {
     ranges
 }
 
-fn split_candidates(code: &str, protected_ranges: &[(usize, usize)]) -> Vec<String> {
+fn visit_split_candidate_spans(
+    code: &str,
+    protected_ranges: &[(usize, usize)],
+    visitor: &mut impl FnMut(usize, usize),
+) {
     if protected_ranges.is_empty() && code.is_ascii() {
-        return split_ascii_candidates(code);
+        visit_ascii_candidate_spans(code, visitor);
+        return;
     }
 
-    let mut candidates = Vec::new();
     let mut token_start = None;
     let mut range_index = 0;
     let mut index = 0;
@@ -448,7 +527,7 @@ fn split_candidates(code: &str, protected_ranges: &[(usize, usize)]) -> Vec<Stri
             && char_at(code, index + width).is_some_and(|(next, _)| is_split_boundary(next));
         if is_split_boundary(character) || prefixed_boundary {
             if let Some(start) = token_start.take() {
-                candidates.push(code[start..index].to_owned());
+                visitor(start, index);
             }
             if prefixed_boundary {
                 index += width;
@@ -467,12 +546,11 @@ fn split_candidates(code: &str, protected_ranges: &[(usize, usize)]) -> Vec<Stri
     }
 
     if let Some(start) = token_start {
-        candidates.push(code[start..].to_owned());
+        visitor(start, code.len());
     }
-    candidates
 }
 
-fn split_ascii_candidates(code: &str) -> Vec<String> {
+fn visit_ascii_candidate_spans(code: &str, visitor: &mut impl FnMut(usize, usize)) {
     fn is_boundary(character: u8) -> bool {
         matches!(
             character,
@@ -481,7 +559,6 @@ fn split_ascii_candidates(code: &str) -> Vec<String> {
     }
 
     let bytes = code.as_bytes();
-    let mut candidates = Vec::new();
     let mut token_start = None;
     let mut index = 0;
 
@@ -491,7 +568,7 @@ fn split_ascii_candidates(code: &str) -> Vec<String> {
             && bytes.get(index + 1).is_some_and(|next| is_boundary(*next));
         if is_boundary(character) || prefixed_boundary {
             if let Some(start) = token_start.take() {
-                candidates.push(code[start..index].to_owned());
+                visitor(start, index);
             }
             if prefixed_boundary {
                 index += 1;
@@ -507,9 +584,42 @@ fn split_ascii_candidates(code: &str) -> Vec<String> {
     }
 
     if let Some(start) = token_start {
-        candidates.push(code[start..].to_owned());
+        visitor(start, code.len());
     }
-    candidates
+}
+
+fn visit_split_candidates(
+    code: &str,
+    protected_ranges: &[(usize, usize)],
+    visitor: &mut impl FnMut(&str),
+) {
+    visit_split_candidate_spans(code, protected_ranges, &mut |start, end| {
+        visitor(&code[start..end]);
+    });
+}
+
+pub(crate) fn visit_candidates(code: &str, mut visitor: impl FnMut(&str)) {
+    let expanded = expand_groups(code);
+    let ranges = if expanded.contains('[') && needs_bracket_ranges(&expanded) {
+        bracket_ranges(&expanded)
+    } else {
+        Vec::new()
+    };
+    visit_split_candidates(&expanded, &ranges, &mut visitor);
+}
+
+pub(crate) fn extract_candidate_spans(code: &str) -> CandidateSpans<'_> {
+    let storage = expand_groups(code);
+    let ranges = if storage.contains('[') && needs_bracket_ranges(&storage) {
+        bracket_ranges(&storage)
+    } else {
+        Vec::new()
+    };
+    let mut spans = Vec::new();
+    visit_split_candidate_spans(&storage, &ranges, &mut |start, end| {
+        spans.push(CandidateSpan { start, end });
+    });
+    CandidateSpans { storage, spans }
 }
 
 /// Extract non-empty TeaCSS candidate strings in source order.
@@ -517,11 +627,130 @@ fn split_ascii_candidates(code: &str) -> Vec<String> {
 /// The extractor is vocabulary-neutral: it preserves possible candidates and
 /// deliberately does not validate or deduplicate them.
 pub fn extract_candidates(code: &str) -> Vec<String> {
-    let expanded = expand_groups(code);
-    let ranges = if expanded.contains('[') {
-        bracket_ranges(&expanded)
-    } else {
-        Vec::new()
+    let mut candidates = Vec::new();
+    visit_candidates(code, |candidate| candidates.push(candidate.to_owned()));
+    candidates
+}
+
+#[cfg(test)]
+mod tests {
+    use std::borrow::Cow;
+
+    use super::{
+        extract_candidate_spans, extract_candidates, needs_bracket_ranges, visit_candidates,
     };
-    split_candidates(&expanded, &ranges)
+
+    fn visited_candidates(code: &str) -> Vec<String> {
+        let mut candidates = Vec::new();
+        visit_candidates(code, |candidate| candidates.push(candidate.to_owned()));
+        candidates
+    }
+
+    #[test]
+    fn candidate_visitor_matches_public_extractor_for_direct_candidates() {
+        let code = "p:4 m:2 p:4";
+
+        assert_eq!(visited_candidates(code), extract_candidates(code));
+    }
+
+    #[test]
+    fn candidate_visitor_matches_public_extractor_for_groups() {
+        let code = "{p:4;m:2}@hover@md";
+
+        assert_eq!(visited_candidates(code), extract_candidates(code));
+    }
+
+    #[test]
+    fn candidate_visitor_matches_public_extractor_for_unicode() {
+        let code = "p:4\u{3000}m:[å b]";
+
+        assert_eq!(visited_candidates(code), extract_candidates(code));
+    }
+
+    #[test]
+    fn candidate_visitor_matches_public_extractor_for_unclosed_literals() {
+        let code = "p:[unterminated flex";
+
+        assert_eq!(visited_candidates(code), extract_candidates(code));
+    }
+
+    #[test]
+    fn simple_ascii_brackets_do_not_need_full_range_analysis() {
+        assert!(!needs_bracket_ranges("p:[1px]"));
+        assert!(!needs_bracket_ranges("grid:[repeat(3,[1px])]"));
+        assert!(!needs_bracket_ranges("p:[unterminated"));
+    }
+
+    #[test]
+    fn complex_brackets_keep_full_range_analysis() {
+        assert!(needs_bracket_ranges("p:[a b]"));
+        assert!(needs_bracket_ranges(r#"content:["hello"]"#));
+        assert!(needs_bracket_ranges(r#"const values = ["p:4", "m:2"]"#));
+        assert!(needs_bracket_ranges("p:[å]"));
+        assert!(needs_bracket_ranges(r"p:[a\ b]"));
+        assert!(needs_bracket_ranges("p:[unterminated flex"));
+        assert!(needs_bracket_ranges("p:[a\nb]"));
+    }
+
+    #[test]
+    fn candidate_spans_borrow_direct_source_storage() {
+        let extracted = extract_candidate_spans("p:4 m:2 p:4");
+
+        assert!(matches!(extracted.storage, Cow::Borrowed(_)));
+        let candidates = extracted
+            .iter()
+            .map(|(_, candidate)| candidate)
+            .collect::<Vec<_>>();
+        let offsets = extracted
+            .iter()
+            .map(|(span, _)| (span.start, span.end))
+            .collect::<Vec<_>>();
+        assert_eq!(candidates, ["p:4", "m:2", "p:4"]);
+        assert_eq!(offsets, [(0, 3), (4, 7), (8, 11)]);
+    }
+
+    #[test]
+    fn candidate_spans_own_cross_line_group_expansion() {
+        let extracted = extract_candidate_spans("{p:4;\nm:2}@hover");
+
+        assert!(matches!(extracted.storage, Cow::Owned(_)));
+        let candidates = extracted
+            .iter()
+            .map(|(_, candidate)| candidate)
+            .collect::<Vec<_>>();
+        let offsets = extracted
+            .iter()
+            .map(|(span, _)| (span.start, span.end))
+            .collect::<Vec<_>>();
+        assert_eq!(candidates, ["p:4@hover", "m:2@hover"]);
+        assert_eq!(offsets, [(0, 9), (10, 19)]);
+    }
+
+    #[test]
+    fn candidate_spans_borrow_source_when_host_braces_do_not_expand() {
+        let code = "const value = { padding: 4 }; p:4";
+        let extracted = extract_candidate_spans(code);
+
+        assert!(matches!(extracted.storage, Cow::Borrowed(_)));
+        assert_eq!(
+            extracted
+                .iter()
+                .map(|(_, candidate)| candidate)
+                .collect::<Vec<_>>(),
+            extract_candidates(code)
+        );
+    }
+
+    #[test]
+    fn candidate_spans_preserve_unicode_and_complex_brackets() {
+        let extracted = extract_candidate_spans("m:[a\u{00a0}b] content:[\"hello world\"] p:4");
+
+        assert_eq!(
+            extracted
+                .iter()
+                .map(|(_, candidate)| candidate)
+                .collect::<Vec<_>>(),
+            ["m:[a\u{00a0}b]", r#"content:["hello world"]"#, "p:4"]
+        );
+    }
 }

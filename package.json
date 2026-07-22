@@ -24,7 +24,7 @@
     "bench:all": "cd bench && bun run bench:all",
     "bench:browser": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:browser",
     "bench:hmr": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:hmr",
-    "bench:native": "bun run build --to @teacss/core --to @teacss/native && node bench/native-scanner.mjs",
+    "bench:native": "bun run build --to @teacss/core --to @teacss/native && cd bench && bun install --frozen-lockfile && node native-scanner.mjs",
     "bench:preset-cache": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:preset-cache",
     "bench:representative": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:representative",
     "bench:validate": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:validate",

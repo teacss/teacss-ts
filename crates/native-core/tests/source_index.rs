@@ -20,6 +20,38 @@ fn updates_sources_and_returns_global_additions() {
 }
 
 #[test]
+fn cold_initialization_preserves_batch_order_deduplication_and_reference_counts() {
+    let mut index = SourceIndex::new();
+
+    let delta = index.update_sources(&[
+        Source::new("first", "discarded"),
+        Source::new("second", "second-only shared shared"),
+        Source::new("first", "first-only shared first-only"),
+    ]);
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec!["first-only".into(), "shared".into(), "second-only".into()],
+            removed: vec![],
+        }
+    );
+    assert_eq!(
+        index.get_all_candidates(),
+        ["first-only", "shared", "second-only"]
+    );
+
+    assert_eq!(
+        index.remove_source("first"),
+        CandidateDelta {
+            added: vec![],
+            removed: vec!["first-only".into()],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), ["second-only", "shared"]);
+}
+
+#[test]
 fn updating_a_source_preserves_source_order_and_reference_counts() {
     let mut index = SourceIndex::new();
     index.update_sources(&[
@@ -141,4 +173,47 @@ fn the_last_update_for_a_repeated_source_id_wins_within_a_batch() {
         }
     );
     assert_eq!(index.get_all_candidates(), ["final"]);
+}
+
+#[test]
+fn a_large_batch_keeps_complete_sources_ordered_during_parallel_extraction() {
+    let padding = " ".repeat(33 * 1024);
+    let sources = vec![
+        Source::new("first", format!("{{p:4;\nm:2}}@hover{padding}")),
+        Source::new("second", format!("discarded{padding}")),
+        Source::new("third", format!("m:[a\u{00a0}b] p:4{padding}")),
+        Source::new("fourth", format!(r#"content:["hello world"]{padding}"#)),
+        Source::new("fifth", format!("fifth{padding}")),
+        Source::new("sixth", format!("sixth{padding}")),
+        Source::new("seventh", format!("seventh{padding}")),
+        Source::new("eighth", format!("eighth{padding}")),
+        Source::new("second", format!("final final{padding}")),
+    ];
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(2)
+        .build()
+        .expect("a two-thread test pool can be created");
+    let mut index = SourceIndex::new();
+
+    let delta = pool.install(|| index.update_sources(&sources));
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec![
+                "p:4@hover".into(),
+                "m:2@hover".into(),
+                "final".into(),
+                "m:[a\u{00a0}b]".into(),
+                "p:4".into(),
+                r#"content:["hello world"]"#.into(),
+                "fifth".into(),
+                "sixth".into(),
+                "seventh".into(),
+                "eighth".into(),
+            ],
+            removed: vec![],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), delta.added);
 }
