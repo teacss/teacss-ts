@@ -3,7 +3,19 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PACKAGE_GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
-const ADDON_PLATFORM_DIRS = ["darwin-arm64", "darwin-x64", "linux-x64-gnu", "win32-x64-msvc"];
+const ADDON_PLATFORM_DIRS = ["darwin-arm64", "darwin-x64", "freebsd-x64", "linux-arm64-gnu", "linux-arm64-musl", "linux-x64-gnu", "linux-x64-musl", "wasm32-wasi", "win32-x64-msvc"];
+const ADDON_TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-freebsd", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "wasm32-wasip1-threads", "x86_64-pc-windows-msvc"];
+const ADDON_OPTIONAL_DEPENDENCIES = {
+  "@teacss/addon-darwin-arm64": "workspace:*",
+  "@teacss/addon-darwin-x64": "workspace:*",
+  "@teacss/addon-freebsd-x64": "workspace:*",
+  "@teacss/addon-linux-arm64-gnu": "workspace:*",
+  "@teacss/addon-linux-arm64-musl": "workspace:*",
+  "@teacss/addon-linux-x64-gnu": "workspace:*",
+  "@teacss/addon-linux-x64-musl": "workspace:*",
+  "@teacss/addon-wasm32-wasi": "workspace:*",
+  "@teacss/addon-win32-x64-msvc": "workspace:*",
+};
 const NPM_REGISTRY = "https://registry.npmjs.org/";
 
 function readManifest(path) {
@@ -37,17 +49,15 @@ describe("release configuration", () => {
     const nx = JSON.parse(readFileSync("nx.json", "utf8"));
 
     expect(addon.name).toEqual("@teacss/addon");
-    expect(addon.napi).toEqual({
-      binaryName: "teacss-addon",
-      packageName: "@teacss/addon",
-      targets: ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"],
-    });
-    expect(addon.optionalDependencies).toEqual({
-      "@teacss/addon-darwin-arm64": "workspace:*",
-      "@teacss/addon-darwin-x64": "workspace:*",
-      "@teacss/addon-linux-x64-gnu": "workspace:*",
-      "@teacss/addon-win32-x64-msvc": "workspace:*",
-    });
+    expect(addon.napi.binaryName).toEqual("teacss-addon");
+    expect(addon.napi.packageName).toEqual("@teacss/addon");
+    expect(Object.keys(addon.napi).sort()).toEqual(["binaryName", "packageName", "targets"]);
+    expect([...addon.napi.targets].sort()).toEqual([...ADDON_TARGETS].sort());
+    expect(addon.optionalDependencies).toEqual(ADDON_OPTIONAL_DEPENDENCIES);
+    expect(addon.devDependencies["@emnapi/core"]).toEqual("1.11.2");
+    expect(addon.devDependencies["@emnapi/runtime"]).toEqual("1.11.2");
+    expect(addon.browser).toEqual("browser.js");
+    expect(addon.files).toEqual(["index.js", "index.d.ts", "browser.js", "README.md"]);
     expect(root.workspaces).toContain("packages-engine/addon/npm/*");
     expect(root.scripts["build:addon-release"]).toEqual("node scripts/build-addon-release.mjs");
     expect(root.scripts["build:native-release"]).toEqual(undefined);
@@ -65,7 +75,12 @@ describe("release configuration", () => {
     expect(versions).toEqual([
       "@teacss/addon-darwin-arm64@0.3.0",
       "@teacss/addon-darwin-x64@0.3.0",
+      "@teacss/addon-freebsd-x64@0.3.0",
+      "@teacss/addon-linux-arm64-gnu@0.3.0",
+      "@teacss/addon-linux-arm64-musl@0.3.0",
       "@teacss/addon-linux-x64-gnu@0.3.0",
+      "@teacss/addon-linux-x64-musl@0.3.0",
+      "@teacss/addon-wasm32-wasi@0.3.0",
       "@teacss/addon-win32-x64-msvc@0.3.0",
       "@teacss/addon@0.3.0",
       "@teacss/astro@0.3.0",
@@ -102,19 +117,19 @@ describe("release configuration", () => {
     expect(addon.version).toEqual(root.version);
     expect(addon.private).toEqual(undefined);
     expect(addon.publishConfig).toEqual({ access: "public" });
-    expect(addon.optionalDependencies).toEqual({
-      "@teacss/addon-darwin-arm64": "workspace:*",
-      "@teacss/addon-darwin-x64": "workspace:*",
-      "@teacss/addon-linux-x64-gnu": "workspace:*",
-      "@teacss/addon-win32-x64-msvc": "workspace:*",
-    });
+    expect(addon.optionalDependencies).toEqual(ADDON_OPTIONAL_DEPENDENCIES);
     expect(addon.repository.directory).toEqual("packages-engine/addon");
   });
 
   it("describes each supported addon platform package explicitly", () => {
     const darwinArm64 = readManifest("packages-engine/addon/npm/darwin-arm64/package.json").manifest;
     const darwinX64 = readManifest("packages-engine/addon/npm/darwin-x64/package.json").manifest;
+    const freebsdX64 = readManifest("packages-engine/addon/npm/freebsd-x64/package.json").manifest;
+    const linuxArm64Gnu = readManifest("packages-engine/addon/npm/linux-arm64-gnu/package.json").manifest;
+    const linuxArm64Musl = readManifest("packages-engine/addon/npm/linux-arm64-musl/package.json").manifest;
     const linuxX64Gnu = readManifest("packages-engine/addon/npm/linux-x64-gnu/package.json").manifest;
+    const linuxX64Musl = readManifest("packages-engine/addon/npm/linux-x64-musl/package.json").manifest;
+    const wasm32Wasi = readManifest("packages-engine/addon/npm/wasm32-wasi/package.json").manifest;
     const win32X64Msvc = readManifest("packages-engine/addon/npm/win32-x64-msvc/package.json").manifest;
 
     expect(darwinArm64).toEqual({
@@ -157,6 +172,68 @@ describe("release configuration", () => {
       engines: { node: ">=22.12.0" },
       publishConfig: { access: "public" },
     });
+    expect(freebsdX64).toEqual({
+      name: "@teacss/addon-freebsd-x64",
+      version: "0.3.0",
+      description: "Experimental native source scanning addon for TeaCSS.",
+      homepage: "https://css.teasim.com",
+      bugs: "https://github.com/teacss/teacss/issues",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/teacss/teacss.git",
+        directory: "packages-engine/addon",
+      },
+      license: "MIT",
+      author: "Billgo <hi@billgo.me>",
+      main: "teacss-addon.freebsd-x64.node",
+      files: ["teacss-addon.freebsd-x64.node"],
+      os: ["freebsd"],
+      cpu: ["x64"],
+      engines: { node: ">=22.12.0" },
+      publishConfig: { access: "public" },
+    });
+    expect(linuxArm64Gnu).toEqual({
+      name: "@teacss/addon-linux-arm64-gnu",
+      version: "0.3.0",
+      description: "Experimental native source scanning addon for TeaCSS.",
+      homepage: "https://css.teasim.com",
+      bugs: "https://github.com/teacss/teacss/issues",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/teacss/teacss.git",
+        directory: "packages-engine/addon",
+      },
+      license: "MIT",
+      author: "Billgo <hi@billgo.me>",
+      main: "teacss-addon.linux-arm64-gnu.node",
+      files: ["teacss-addon.linux-arm64-gnu.node"],
+      os: ["linux"],
+      cpu: ["arm64"],
+      libc: ["glibc"],
+      engines: { node: ">=22.12.0" },
+      publishConfig: { access: "public" },
+    });
+    expect(linuxArm64Musl).toEqual({
+      name: "@teacss/addon-linux-arm64-musl",
+      version: "0.3.0",
+      description: "Experimental native source scanning addon for TeaCSS.",
+      homepage: "https://css.teasim.com",
+      bugs: "https://github.com/teacss/teacss/issues",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/teacss/teacss.git",
+        directory: "packages-engine/addon",
+      },
+      license: "MIT",
+      author: "Billgo <hi@billgo.me>",
+      main: "teacss-addon.linux-arm64-musl.node",
+      files: ["teacss-addon.linux-arm64-musl.node"],
+      os: ["linux"],
+      cpu: ["arm64"],
+      libc: ["musl"],
+      engines: { node: ">=22.12.0" },
+      publishConfig: { access: "public" },
+    });
     expect(linuxX64Gnu).toEqual({
       name: "@teacss/addon-linux-x64-gnu",
       version: "0.3.0",
@@ -176,6 +253,51 @@ describe("release configuration", () => {
       cpu: ["x64"],
       libc: ["glibc"],
       engines: { node: ">=22.12.0" },
+      publishConfig: { access: "public" },
+    });
+    expect(linuxX64Musl).toEqual({
+      name: "@teacss/addon-linux-x64-musl",
+      version: "0.3.0",
+      description: "Experimental native source scanning addon for TeaCSS.",
+      homepage: "https://css.teasim.com",
+      bugs: "https://github.com/teacss/teacss/issues",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/teacss/teacss.git",
+        directory: "packages-engine/addon",
+      },
+      license: "MIT",
+      author: "Billgo <hi@billgo.me>",
+      main: "teacss-addon.linux-x64-musl.node",
+      files: ["teacss-addon.linux-x64-musl.node"],
+      os: ["linux"],
+      cpu: ["x64"],
+      libc: ["musl"],
+      engines: { node: ">=22.12.0" },
+      publishConfig: { access: "public" },
+    });
+    expect(wasm32Wasi).toEqual({
+      name: "@teacss/addon-wasm32-wasi",
+      version: "0.3.0",
+      description: "Experimental native source scanning addon for TeaCSS.",
+      homepage: "https://css.teasim.com",
+      bugs: "https://github.com/teacss/teacss/issues",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/teacss/teacss.git",
+        directory: "packages-engine/addon",
+      },
+      license: "MIT",
+      author: "Billgo <hi@billgo.me>",
+      main: "teacss-addon.wasi.cjs",
+      browser: "teacss-addon.wasi-browser.js",
+      files: ["teacss-addon.wasm32-wasi.wasm", "teacss-addon.wasi.cjs", "teacss-addon.wasi-browser.js", "wasi-worker.mjs", "wasi-worker-browser.mjs"],
+      engines: { node: ">=22.12.0" },
+      dependencies: {
+        "@napi-rs/wasm-runtime": "^1.1.6",
+        "@emnapi/core": "1.11.2",
+        "@emnapi/runtime": "1.11.2",
+      },
       publishConfig: { access: "public" },
     });
     expect(win32X64Msvc).toEqual({

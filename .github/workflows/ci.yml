@@ -43,8 +43,9 @@ jobs:
         run: bun run verify
 
   addon-platforms:
-    # Linux is covered by the full verify job. Exercise the other host families
-    # declared by @teacss/addon without repeating the entire workspace suite.
+    # Linux x64 GNU is covered by the full verify job. Exercise the native
+    # macOS and Windows hosts here; the heavier cross-target runtime gates live
+    # in the release workflow instead of running twice on every pull request.
     strategy:
       fail-fast: false
       matrix:
