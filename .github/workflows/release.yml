@@ -106,7 +106,7 @@ jobs:
 
       - name: Upload native addon artifact
         if: ${{ matrix.kind == 'native' }}
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: addon-${{ matrix.target }}
           path: packages-engine/addon/teacss-addon.${{ matrix.platform }}.node
@@ -146,7 +146,7 @@ jobs:
           cargo +1.95.0 clean
 
       - name: Upload FreeBSD addon artifact
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: addon-x86_64-unknown-freebsd
           path: packages-engine/addon/teacss-addon.freebsd-x64.node
