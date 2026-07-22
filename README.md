@@ -37,8 +37,7 @@ TeaCSS keeps three principles in view:
 │   └── teacss/
 │       └── SKILL.md
 ├── crates/
-│   ├── native-core/          # Rust extraction + source index
-│   └── native-node/          # private experimental @teacss/native binding
+│   └── native-node/          # private Rust extraction, source index, and NAPI binding
 ├── packages-engine/
 │   ├── core/                 # @teacss/core
 │   ├── config/               # @teacss/config

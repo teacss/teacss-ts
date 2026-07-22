@@ -1,4 +1,4 @@
-use teacss_native_core::extract_candidates;
+use crate::extractor::extract_candidates;
 
 #[test]
 fn extracts_non_empty_candidates_in_source_order_without_deduplicating() {

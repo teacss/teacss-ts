@@ -1,9 +1,13 @@
+//! Native source scanning and Node.js bindings for TeaCSS.
+
+mod extractor;
+mod source_index;
+
 use napi::{Error, Status, bindgen_prelude::Utf16String};
 use napi_derive::napi;
-use teacss_native_core::{
-    CandidateDelta as CoreCandidateDelta, Source, SourceIndex,
-    extract_candidates as extract_core_candidates,
-};
+
+use extractor::extract_candidates as extract_core_candidates;
+use source_index::{CandidateDelta as CoreCandidateDelta, Source, SourceIndex};
 
 #[derive(Debug)]
 #[napi(object)]
@@ -87,6 +91,14 @@ pub fn extract_candidates(content: Utf16String) -> napi::Result<Vec<String>> {
     let content = decode_utf16(content, "content")?;
     Ok(extract_core_candidates(&content))
 }
+
+#[cfg(test)]
+#[path = "tests/extract_candidates.rs"]
+mod extract_candidates_tests;
+
+#[cfg(test)]
+#[path = "tests/source_index.rs"]
+mod source_index_tests;
 
 #[cfg(test)]
 mod tests {

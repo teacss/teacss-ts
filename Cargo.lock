@@ -301,21 +301,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "teacss-native-core"
-version = "0.3.0"
-dependencies = [
- "rayon",
- "rustc-hash",
-]
-
-[[package]]
 name = "teacss-native-node"
 version = "0.3.0"
 dependencies = [
  "napi",
  "napi-build",
  "napi-derive",
- "teacss-native-core",
+ "rayon",
+ "rustc-hash",
 ]
 
 [[package]]

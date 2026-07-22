@@ -1,4 +1,4 @@
-use teacss_native_core::{CandidateDelta, Source, SourceIndex};
+use crate::source_index::{CandidateDelta, Source, SourceIndex};
 
 #[test]
 fn updates_sources_and_returns_global_additions() {

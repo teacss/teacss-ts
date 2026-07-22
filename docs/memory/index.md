@@ -1,3 +1,3 @@
 # Memory
 
-This directory currently contains only its index and has no memory entries.
+- [Keep the native prototype in one Rust crate](native-single-crate.md)
