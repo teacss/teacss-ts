@@ -36,6 +36,9 @@ TeaCSS keeps three principles in view:
 │   ├── llms.md
 │   └── teacss/
 │       └── SKILL.md
+├── crates/
+│   ├── native-core/          # Rust extraction + source index
+│   └── native-node/          # private experimental @teacss/native binding
 ├── packages-engine/
 │   ├── core/                 # @teacss/core
 │   ├── config/               # @teacss/config
@@ -110,7 +113,9 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.
-- `packages-engine/` owns mechanisms, `packages-presets/` owns vocabulary, and `packages-integrations/` owns public tooling surfaces.
+- `packages-engine/` owns mechanisms, `packages-presets/` owns vocabulary,
+  `packages-integrations/` owns public tooling surfaces, and `crates/` owns the
+  private native acceleration boundary.
 - Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.
 - Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.

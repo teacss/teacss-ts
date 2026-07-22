@@ -1,0 +1,45 @@
+{
+  "name": "@teacss/native",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Experimental native source scanning backend for TeaCSS.",
+  "homepage": "https://css.teasim.com",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teacss/teacss.git",
+    "directory": "crates/native-node"
+  },
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "*.node",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test": "cargo test --package teacss-native-node"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "3.7.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "napi": {
+    "binaryName": "teacss-native",
+    "packageName": "@teacss/native",
+    "targets": [
+      "aarch64-apple-darwin",
+      "x86_64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu"
+    ]
+  }
+}

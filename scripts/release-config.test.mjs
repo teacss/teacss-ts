@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PACKAGE_GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
+const STANDALONE_PACKAGE_MANIFESTS = ["crates/native-node/package.json"];
 const NPM_REGISTRY = "https://registry.npmjs.org/";
 
 function readManifest(path) {
@@ -10,7 +11,7 @@ function readManifest(path) {
 }
 
 function readVersionedManifests() {
-  const paths = ["package.json"];
+  const paths = ["package.json", ...STANDALONE_PACKAGE_MANIFESTS];
 
   for (const group of PACKAGE_GROUPS) {
     for (const entry of readdirSync(group, { withFileTypes: true })) {
@@ -39,6 +40,7 @@ describe("release configuration", () => {
       "@teacss/language-server@0.3.0",
       "@teacss/language-service@0.3.0",
       "@teacss/merge@0.3.0",
+      "@teacss/native@0.3.0",
       "@teacss/postcss@0.3.0",
       "@teacss/preset-icons@0.3.0",
       "@teacss/preset-standard@0.3.0",
@@ -50,6 +52,18 @@ describe("release configuration", () => {
       "@teacss/workspace@0.3.0",
       "teacss@0.3.0",
     ]);
+  });
+
+  it("keeps Cargo and npm versions aligned while native is experimental", () => {
+    const root = readManifest("package.json").manifest;
+    const native = readManifest("crates/native-node/package.json").manifest;
+    const cargo = readFileSync("Cargo.toml", "utf8");
+    const cargoVersion = cargo.match(/\[workspace\.package\][\s\S]*?\nversion = "([^"]+)"/)?.[1];
+
+    expect(cargoVersion).toEqual(root.version);
+    expect(native.version).toEqual(root.version);
+    expect(native.private).toEqual(true);
+    expect(native.publishConfig).toEqual(undefined);
   });
 
   it("publishes every public workspace package through Nx", () => {

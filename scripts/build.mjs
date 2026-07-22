@@ -7,31 +7,38 @@
 // silently stale/broken bundle.
 //
 // We derive the build order from each package's declared @teacss/* deps
-// (dependencies + devDependencies — tsdown inlines workspace devDeps, so they
-// must be built first too) via a topological sort, then build each level
-// concurrently. The internal graph is acyclic, so this is total and
-// self-ordering: adding a package or a dep never needs a manual layer edit.
+// (dependencies + devDependencies + optionalDependencies — tsdown inlines
+// workspace devDeps, and optional native backends must exist before their
+// consumers) via a topological sort, then build each level concurrently. The
+// internal graph is acyclic, so this is total and self-ordering: adding a
+// package or a dep never needs a manual layer edit.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, utimesSync } from "node:fs";
 import { join } from "node:path";
 import { createBuildLevels } from "./build-plan.mjs";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
+const STANDALONE_PACKAGE_ROOTS = ["crates/native-node"];
 
 // name -> { name, teacssDeps: Set<string> } for every workspace package.
 const pkgs = new Map();
+function registerPackage(root) {
+  const manifestPath = join(root, "package.json");
+  if (!existsSync(manifestPath)) return;
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const allDeps = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.optionalDependencies };
+  const teacssDeps = new Set(Object.keys(allDeps).filter((dependency) => dependency.startsWith("@teacss/")));
+  pkgs.set(manifest.name, { name: manifest.name, teacssDeps });
+}
+
 for (const group of GROUPS) {
   if (!existsSync(group)) continue;
   for (const entry of readdirSync(group, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    const manifestPath = join(group, entry.name, "package.json");
-    if (!existsSync(manifestPath)) continue;
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    const allDeps = { ...manifest.dependencies, ...manifest.devDependencies };
-    const teacssDeps = new Set(Object.keys(allDeps).filter((d) => d.startsWith("@teacss/")));
-    pkgs.set(manifest.name, { name: manifest.name, teacssDeps });
+    registerPackage(join(group, entry.name));
   }
 }
+for (const root of STANDALONE_PACKAGE_ROOTS) registerPackage(root);
 
 const targets = [];
 for (let index = 2; index < process.argv.length; index += 1) {

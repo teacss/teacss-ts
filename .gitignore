@@ -23,6 +23,10 @@ pids/
 # Build and coverage output
 build/
 dist/
+/target/
+/crates/native-node/index.d.ts
+/crates/native-node/index.js
+/crates/native-node/*.node
 .astro/
 coverage/
 .nyc_output/

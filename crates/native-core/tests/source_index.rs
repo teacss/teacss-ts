@@ -1,0 +1,144 @@
+use teacss_native_core::{CandidateDelta, Source, SourceIndex};
+
+#[test]
+fn updates_sources_and_returns_global_additions() {
+    let mut index = SourceIndex::new();
+
+    let delta = index.update_sources(&[
+        Source::new("a.tsx", "p:4 p:4 m:2"),
+        Source::new("b.tsx", "m:2 d:flex"),
+    ]);
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec!["p:4".into(), "m:2".into(), "d:flex".into()],
+            removed: vec![],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), ["p:4", "m:2", "d:flex"]);
+}
+
+#[test]
+fn updating_a_source_preserves_source_order_and_reference_counts() {
+    let mut index = SourceIndex::new();
+    index.update_sources(&[
+        Source::new("first", "p:4 shared"),
+        Source::new("second", "shared d:flex"),
+    ]);
+
+    let delta = index.update_sources(&[Source::new("first", "m:2 shared")]);
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec!["m:2".into()],
+            removed: vec!["p:4".into()],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), ["m:2", "shared", "d:flex"]);
+}
+
+#[test]
+fn removing_a_source_only_removes_candidates_without_other_references() {
+    let mut index = SourceIndex::new();
+    index.update_sources(&[
+        Source::new("first", "p:4 shared"),
+        Source::new("second", "shared d:flex"),
+    ]);
+
+    let delta = index.remove_source("first");
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec![],
+            removed: vec!["p:4".into()],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), ["shared", "d:flex"]);
+}
+
+#[test]
+fn removing_an_unknown_source_is_a_noop() {
+    let mut index = SourceIndex::new();
+
+    assert_eq!(index.remove_source("missing"), CandidateDelta::default());
+}
+
+#[test]
+fn reinserted_source_is_appended_after_current_sources() {
+    let mut index = SourceIndex::new();
+    index.update_sources(&[Source::new("first", "p:4"), Source::new("second", "m:2")]);
+    index.remove_source("first");
+
+    index.update_sources(&[Source::new("first", "d:flex")]);
+
+    assert_eq!(index.get_all_candidates(), ["m:2", "d:flex"]);
+}
+
+#[test]
+fn a_single_source_update_stays_local_with_ten_thousand_global_candidates() {
+    let bulk = (0..10_000)
+        .map(|index| format!("token:{index}"))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let mut index = SourceIndex::new();
+    index.update_sources(&[
+        Source::new("bulk", bulk),
+        Source::new("changed", "before shared"),
+        Source::new("reference", "shared"),
+    ]);
+
+    let delta = index.update_sources(&[Source::new("changed", "after shared")]);
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec!["after".into()],
+            removed: vec!["before".into()],
+        }
+    );
+    assert_eq!(index.get_all_candidates().len(), 10_002);
+    assert_eq!(index.get_all_candidates().last().unwrap(), "shared");
+}
+
+#[test]
+fn moving_a_candidate_between_sources_in_one_batch_has_no_global_delta() {
+    let mut index = SourceIndex::new();
+    index.update_sources(&[
+        Source::new("first", "shared first-only"),
+        Source::new("second", "second-only"),
+    ]);
+
+    let delta = index.update_sources(&[
+        Source::new("first", "first-only"),
+        Source::new("second", "shared second-only"),
+    ]);
+
+    assert_eq!(delta, CandidateDelta::default());
+    assert_eq!(
+        index.get_all_candidates(),
+        ["first-only", "shared", "second-only"]
+    );
+}
+
+#[test]
+fn the_last_update_for_a_repeated_source_id_wins_within_a_batch() {
+    let mut index = SourceIndex::new();
+    index.update_sources(&[Source::new("entry", "before")]);
+
+    let delta = index.update_sources(&[
+        Source::new("entry", "discarded"),
+        Source::new("entry", "final final"),
+    ]);
+
+    assert_eq!(
+        delta,
+        CandidateDelta {
+            added: vec!["final".into()],
+            removed: vec!["before".into()],
+        }
+    );
+    assert_eq!(index.get_all_candidates(), ["final"]);
+}

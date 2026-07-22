@@ -13,7 +13,7 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 
 Run the narrowest useful set:
 
-- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, dependency-ordered build, packaging checks, example builds, and the root `bun run test` command. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
+- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, Rust formatting/lints/tests, dependency-ordered build, native Node/Bun and tarball checks, packaging checks, example builds, and the root `bun run test` command. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
 - **Behavior changes** — start with the affected test file or `bun run test:rules` for the standard preset; add `bun run build` / `bun run typecheck` when types or build wiring change. Finish with `bun run verify`. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
@@ -55,7 +55,10 @@ The command verifies the npmjs identity, runs the full `verify` gate, and then
 uses Nx to publish every public package to `https://registry.npmjs.org/` with
 the `latest` tag. Nx follows workspace dependency order; Bun replaces
 `workspace:*` dependencies with the matching package version while packing.
-Private workspaces such as `@teacss/vscode` are not published.
+Private workspaces such as `@teacss/vscode` and the experimental
+`@teacss/native` binding are not published. Native stays private because the
+repository currently builds only the executing host's `.node` artifact; a
+public package requires an explicit supported-platform artifact strategy.
 
 ## TypeScript 7 transition
 

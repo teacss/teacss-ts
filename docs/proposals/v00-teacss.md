@@ -69,6 +69,11 @@ token set -> parse -> condition resolution -> normalization
 
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
+- The private experimental `@teacss/native` workspace mirrors the default
+  vocabulary-neutral source extraction in Rust and exposes a source-aware
+  candidate index through napi-rs. Updates use per-source reference counts and
+  report global additions and removals without rebuilding the complete index.
+  It is not selected automatically by Core or runtime integrations.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. `tokenConcurrency` changes
@@ -138,6 +143,7 @@ the suffix-only language contract.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
+| Native (experimental) | `@teacss/native` (private) | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary. |
 | Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
@@ -186,5 +192,6 @@ The inspector exposes live Vite data. Editor features flow from autocomplete
 through the language service and stdio server to VS Code.
 
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
-typecheck, dependency-ordered builds, packaging checks, example builds,
+typecheck, Rust formatting/lints/tests, dependency-ordered builds, native
+Node/Bun and tarball checks, packaging checks, example builds,
 generated-artifact checks, and tests.
