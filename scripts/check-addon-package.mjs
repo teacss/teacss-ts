@@ -144,7 +144,22 @@ function assertDocumentation(files, label) {
 }
 
 function checkRuntime() {
-  const { Scanner, extractCandidates } = require(ADDON_ROOT);
+  const addon = require(ADDON_ROOT);
+  const publicAddonMembers = Object.entries(addon).flatMap(([exportName, value]) => {
+    const methods =
+      typeof value === "function" && value.prototype
+        ? Object.getOwnPropertyNames(value.prototype)
+            .filter((name) => name !== "constructor")
+            .map((name) => `${exportName}.${name}`)
+        : [];
+    return [exportName, ...methods];
+  });
+  assert.deepEqual(
+    publicAddonMembers.filter((name) => /(?:^|\.)(?:cn|createMerger|mergeBuiltIns|.*class.*merge.*|.*merge.*class.*)$/i.test(name)),
+    [],
+    "the native addon must not expose runtime class-merging APIs",
+  );
+  const { Scanner, extractCandidates } = addon;
 
   assert.deepEqual(extractCandidates("p:4 m:2@hover"), expectedCandidates("p:4 m:2@hover"));
   assert.deepEqual(extractCandidates("{p:4;m:2}@hover@md"), expectedCandidates("{p:4;m:2}@hover@md"));

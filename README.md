@@ -78,7 +78,9 @@ matching `teacss/*` integration instead.
 ## Runtime Class Merging
 
 The all-in-one package exports a merger composed from the standard and icon
-vocabularies:
+vocabularies. Every merge API is synchronous, browser-safe TypeScript/JavaScript
+in every environment; it never loads, probes, or depends on the native addon or
+a platform binary:
 
 ```ts
 import { cn } from "teacss";

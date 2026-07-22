@@ -79,7 +79,9 @@ token set -> parse -> condition resolution -> normalization
   removals through per-source reference counts without rebuilding the complete
   index. The binding validates JavaScript inputs as well-formed UTF-16 before
   mutating the index. It is not selected automatically by Core or runtime
-  integrations.
+  integrations. Runtime class merging is outside the addon boundary: every
+  `cn`, merger factory, preset `/merge` entry, and merge plugin executes as
+  synchronous browser-safe TypeScript/JavaScript in every environment.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. `tokenConcurrency` changes
@@ -150,7 +152,7 @@ the suffix-only language contract.
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
 | Addon (experimental) | `@teacss/addon` plus nine optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary, with nine native packages. |
-| Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
+| Merge | `@teacss/merge` | Generator-independent, browser-safe TypeScript/JavaScript class joining, conflict resolution, and plugin APIs; never addon-backed. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
@@ -165,7 +167,10 @@ subpaths.
 
 ## Runtime Class Merging
 
-Merging is shape-driven and independent of CSS generation:
+Merging is shape-driven and independent of CSS generation. All public merge
+methods use the same pure TypeScript/JavaScript runtime in browsers and servers;
+there is no Node-native conditional entry, addon probe, or platform binary on
+their reachable dependency graph:
 
 ```ts
 import { cn } from "teacss";
@@ -200,7 +205,9 @@ through the language service and stdio server to VS Code.
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
 typecheck, Rust formatting/lints/tests, dependency-ordered builds, addon
 Node/Bun and tarball checks, packaging checks, example builds,
-generated-artifact checks, and tests.
+generated-artifact checks, and tests. The packaging gate traverses every export
+condition for all public merge entries and rejects addon, native binary, Node
+builtin, asynchronous, and I/O dependencies.
 
 The npm release workflow builds and aggregates the nine declared addon platform
 packages, verifies every tarball, and requires target-environment native runtime

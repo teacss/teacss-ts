@@ -47,7 +47,8 @@ they share its configured loader and cache. For lower-level composition,
 multiple sources.
 
 For runtime class merging, the `/merge` entry exports both a lazy icon-only
-`cn` and the self-contained plugin:
+`cn` and the self-contained plugin. Both remain browser-safe
+TypeScript/JavaScript in every runtime and never load or probe the native addon:
 
 ```sh
 bun add @teacss/merge

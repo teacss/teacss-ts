@@ -24,6 +24,9 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
+- Keep all runtime merge APIs browser-safe and synchronous. `cn`, merger
+  factories, preset `/merge` entries, and plugin hooks never load, probe,
+  declare, or call `@teacss/addon` or a native platform binary in any runtime.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that
