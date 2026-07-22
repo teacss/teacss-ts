@@ -1,7 +1,7 @@
 # @teacss/addon
 
 Experimental source-scanning primitives for TeaCSS, implemented with Rust and
-napi-rs and distributed as native Node.js addons with a WASI fallback.
+napi-rs and distributed as native Node.js addons.
 
 The package mirrors TeaCSS's vocabulary-neutral default extraction behavior:
 colon utilities, suffix conditions, grouped declarations, arbitrary values,
@@ -35,38 +35,29 @@ colliding at the N-API boundary.
 - `tests/` contains the binding and engine contract tests while keeping the
   Rust implementation private.
 - `npm/` contains the manifests and documentation for nine optional platform
-  packages: eight native packages and one WASI package.
+  packages, each containing one native addon binary.
 - `scripts/move-artifacts.mjs` copies each release output to the platform
   package that declares it.
 
-The release build generates `index.js`, `index.d.ts`, and `browser.js` for the
-root package. Each native package receives one `.node` binary. The WASI package
-receives `teacss-addon.wasm32-wasi.wasm`, `teacss-addon.wasi.cjs`,
-`teacss-addon.wasi-browser.js`, `wasi-worker.mjs`, and
-`wasi-worker-browser.mjs`. These are build outputs rather than source files.
+The release build generates `index.js` and `index.d.ts` for the root package.
+Each platform package receives one `.node` binary. These are build outputs
+rather than source files.
 
 ## Release status
 
 `@teacss/addon` is published as a thin loader with optional packages for:
 
 - macOS arm64 and x64;
-- Windows x64 with the MSVC ABI;
+- Windows arm64 (`win32-arm64-msvc`) and x64 (`win32-x64-msvc`) with the
+  MSVC ABI;
 - FreeBSD x64;
 - Linux arm64 and x64 with glibc 2.17 or newer;
-- Linux arm64 and x64 with musl;
-- WASI (`wasm32-wasip1-threads`).
-
-The loader prefers the matching native package and can fall back to the
-universally installable `@teacss/addon-wasm32-wasi` package in Node when no
-native binding loads. Release tests force that path with
-`NAPI_RS_FORCE_WASI=error`. Browser-named WASI files are
-included in the published package, but browser runtime support is not yet part
-of the verified release contract.
+- Linux arm64 and x64 with musl.
 
 The release workflow aggregates and verifies all nine platform packages. Its
-target-environment jobs provide the native runtime gate, and its WASI job tests
-the forced Node fallback before the platform packages and loader are published.
-The package remains experimental and Core does not select it automatically.
+target-environment jobs provide the native runtime gate before the platform
+packages and loader are published. The package remains experimental and Core
+does not select it automatically.
 
 On Apple Silicon macOS, repository maintainers can build the complete addon
 release set locally from the workspace root:
@@ -76,8 +67,8 @@ bun run build:addon-release
 ```
 
 The command rejects stale or incomplete output, verifies every declared format
-and the Linux glibc floor, stages eight `.node` binaries plus the WASI files
-under `npm/`, and verifies all nine tarballs. It can run the macOS arm64 native
-smoke and forced Node WASI smoke locally; cross-built native binaries still rely
-on the target-environment CI runtime gate. See the repository maintenance guide
-for the pinned cross-compilation prerequisites.
+and the Linux glibc floor, stages nine `.node` binaries under `npm/`, and
+verifies all nine tarballs. It can run the macOS arm64 native smoke locally;
+cross-built native binaries still rely on the target-environment CI runtime
+gate. See the repository maintenance guide for the pinned cross-compilation
+prerequisites.

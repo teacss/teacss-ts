@@ -18,10 +18,9 @@ function createFixture() {
   writeFileSync(
     join(root, "package.json"),
     JSON.stringify({
-      browser: "browser.js",
-      files: ["index.js", "index.d.ts", "browser.js"],
+      files: ["index.js", "index.d.ts", "README.md"],
       napi: { binaryName: "teacss-addon" },
-      optionalDependencies: { "@teacss/addon-wasm32-wasi": "0.3.0" },
+      optionalDependencies: { "@teacss/addon-darwin-arm64": "0.3.0" },
     }),
   );
   writeFileSync(
@@ -39,20 +38,48 @@ describe("addon artifact staging", () => {
   it("copies a built binary into its matching platform package", async () => {
     const { packageRoot, root } = createFixture();
     writeFileSync(join(root, "teacss-addon.darwin-arm64.node"), "addon-binary");
-    writeFileSync(join(root, "teacss-addon.wasi.cjs"), "host-build support file");
-    writeFileSync(join(root, "teacss-addon.wasi-browser.js"), "host-build support file");
-    writeFileSync(join(root, "wasi-worker.mjs"), "host-build support file");
-    writeFileSync(join(root, "wasi-worker-browser.mjs"), "host-build support file");
+    writeFileSync(
+      join(root, "index.js"),
+      `nativeBinding = requireNative()
+
+// NAPI_RS_FORCE_WASI is a tri-state flag:
+const forceWasi = process.env.NAPI_RS_FORCE_WASI === 'true'
+if (!nativeBinding || forceWasi) {
+  nativeBinding = require('@teacss/addon-wasm32-wasi')
+  nativeBinding ||= require('./teacss-addon.wasi.cjs')
+}
+
+if (!nativeBinding) {
+  throw new Error('Failed to load native binding')
+}
+`,
+    );
+    writeFileSync(join(root, "browser.js"), "legacy browser entry");
+    writeFileSync(join(root, "teacss-addon.wasm32-wasi.wasm"), "legacy WASI binary");
+    writeFileSync(join(root, "teacss-addon.wasi.cjs"), "legacy WASI support file");
+    writeFileSync(join(root, "teacss-addon.wasi-browser.js"), "legacy WASI support file");
+    writeFileSync(join(root, "wasi-worker.mjs"), "legacy WASI support file");
+    writeFileSync(join(root, "wasi-worker-browser.mjs"), "legacy WASI support file");
+    mkdirSync(join(root, "npm", "wasm32-wasi"));
+    writeFileSync(join(root, "npm", "wasm32-wasi", "teacss-addon.wasm32-wasi.wasm"), "legacy staged WASI binary");
 
     const staged = await stageAddonArtifacts({ addonRoot: root });
 
     expect(staged).toEqual(["npm/darwin-arm64/teacss-addon.darwin-arm64.node"]);
     expect(readFileSync(join(packageRoot, "teacss-addon.darwin-arm64.node"), "utf8")).toEqual("addon-binary");
-    expect(readFileSync(join(root, "browser.js"), "utf8")).toEqual('export * from "@teacss/addon-wasm32-wasi";\n');
+    expect(readFileSync(join(root, "index.js"), "utf8")).toEqual(`nativeBinding = requireNative()
+
+if (!nativeBinding) {
+  throw new Error('Failed to load native binding')
+}
+`);
+    expect(existsSync(join(root, "browser.js"))).toEqual(false);
+    expect(existsSync(join(root, "teacss-addon.wasm32-wasi.wasm"))).toEqual(false);
     expect(existsSync(join(root, "teacss-addon.wasi.cjs"))).toEqual(false);
     expect(existsSync(join(root, "teacss-addon.wasi-browser.js"))).toEqual(false);
     expect(existsSync(join(root, "wasi-worker.mjs"))).toEqual(false);
     expect(existsSync(join(root, "wasi-worker-browser.mjs"))).toEqual(false);
+    expect(existsSync(join(root, "npm", "wasm32-wasi"))).toEqual(false);
   });
 
   it("stages a downloaded release artifact without relying on an existing root binary", async () => {
@@ -100,50 +127,25 @@ describe("addon artifact staging", () => {
     expect(readFileSync(join(packageRoot, "teacss-addon.linux-x64-musl.node"), "utf8")).toEqual("musl-binary");
   });
 
-  it("stages the complete WASI bundle and root browser entry", async () => {
+  it("stages a Windows ARM64 binary into its platform package", async () => {
     const { root } = createFixture();
-    const packageRoot = join(root, "npm", "wasm32-wasi");
+    const packageRoot = join(root, "npm", "win32-arm64-msvc");
     const artifactRoot = join(root, "artifacts");
     mkdirSync(packageRoot, { recursive: true });
     mkdirSync(artifactRoot);
     writeFileSync(
       join(packageRoot, "package.json"),
       JSON.stringify({
-        name: "@teacss/addon-wasm32-wasi",
-        main: "teacss-addon.wasi.cjs",
-        browser: "teacss-addon.wasi-browser.js",
-        files: ["teacss-addon.wasm32-wasi.wasm", "teacss-addon.wasi.cjs", "teacss-addon.wasi-browser.js", "wasi-worker.mjs", "wasi-worker-browser.mjs"],
+        name: "@teacss/addon-win32-arm64-msvc",
+        main: "teacss-addon.win32-arm64-msvc.node",
+        files: ["teacss-addon.win32-arm64-msvc.node"],
       }),
     );
-    writeFileSync(join(artifactRoot, "browser.js"), "export * from '@teacss/addon-wasm32-wasi'\n");
-    writeFileSync(join(artifactRoot, "teacss-addon.wasm32-wasi.debug.wasm"), "debug-only");
-    writeFileSync(join(artifactRoot, "teacss-addon.wasm32-wasi.wasm"), "wasm-binary");
-    writeFileSync(join(artifactRoot, "teacss-addon.wasi.cjs"), "module.exports = {}\n");
-    writeFileSync(join(artifactRoot, "teacss-addon.wasi-browser.js"), "const worker = new URL('./wasi-worker-browser.mjs', import.meta.url)\n");
-    writeFileSync(join(artifactRoot, "wasi-worker.mjs"), "node-worker");
-    writeFileSync(join(artifactRoot, "wasi-worker-browser.mjs"), "browser-worker");
+    writeFileSync(join(artifactRoot, "teacss-addon.win32-arm64-msvc.node"), "windows-arm64-binary");
 
     const staged = await stageAddonArtifacts({ artifactRoot, addonRoot: root });
 
-    expect(staged).toEqual(["browser.js", "npm/wasm32-wasi/teacss-addon.wasi-browser.js", "npm/wasm32-wasi/teacss-addon.wasi.cjs", "npm/wasm32-wasi/teacss-addon.wasm32-wasi.wasm", "npm/wasm32-wasi/wasi-worker-browser.mjs", "npm/wasm32-wasi/wasi-worker.mjs"]);
-    expect(readFileSync(join(root, "browser.js"), "utf8")).toEqual('export * from "@teacss/addon-wasm32-wasi";\n');
-    expect(readFileSync(join(packageRoot, "teacss-addon.wasi-browser.js"), "utf8")).toEqual("const worker = new URL('./wasi-worker-browser.mjs', import.meta.url)\n");
-  });
-
-  it("rejects a partial WASI bundle", async () => {
-    const { root } = createFixture();
-    const packageRoot = join(root, "npm", "wasm32-wasi");
-    mkdirSync(packageRoot, { recursive: true });
-    writeFileSync(
-      join(packageRoot, "package.json"),
-      JSON.stringify({
-        name: "@teacss/addon-wasm32-wasi",
-        main: "teacss-addon.wasi.cjs",
-        files: ["teacss-addon.wasm32-wasi.wasm", "teacss-addon.wasi.cjs", "teacss-addon.wasi-browser.js", "wasi-worker.mjs", "wasi-worker-browser.mjs"],
-      }),
-    );
-    writeFileSync(join(root, "teacss-addon.wasm32-wasi.wasm"), "partial");
-
-    await expect(stageAddonArtifacts({ addonRoot: root })).rejects.toThrow("@teacss/addon-wasm32-wasi release bundle is incomplete: missing browser.js, teacss-addon.wasi-browser.js, teacss-addon.wasi.cjs, wasi-worker-browser.mjs, wasi-worker.mjs");
+    expect(staged).toEqual(["npm/win32-arm64-msvc/teacss-addon.win32-arm64-msvc.node"]);
+    expect(readFileSync(join(packageRoot, "teacss-addon.win32-arm64-msvc.node"), "utf8")).toEqual("windows-arm64-binary");
   });
 });

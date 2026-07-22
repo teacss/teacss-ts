@@ -20,13 +20,8 @@ const releaseArtifacts = [
   { directory: "linux-arm64-musl", file: "teacss-addon.linux-arm64-musl.node", kind: "linux-arm64-musl" },
   { directory: "linux-x64-gnu", file: "teacss-addon.linux-x64-gnu.node", kind: "linux-x64-gnu" },
   { directory: "linux-x64-musl", file: "teacss-addon.linux-x64-musl.node", kind: "linux-x64-musl" },
+  { directory: "win32-arm64-msvc", file: "teacss-addon.win32-arm64-msvc.node", kind: "win32-arm64-msvc" },
   { directory: "win32-x64-msvc", file: "teacss-addon.win32-x64-msvc.node", kind: "win32-x64-msvc" },
-  { directory: "wasm32-wasi", file: "teacss-addon.wasm32-wasi.wasm", kind: "wasm32-wasi" },
-  { directory: "wasm32-wasi", file: "teacss-addon.wasi.cjs" },
-  { directory: "wasm32-wasi", file: "teacss-addon.wasi-browser.js" },
-  { directory: "wasm32-wasi", file: "wasi-worker.mjs" },
-  { directory: "wasm32-wasi", file: "wasi-worker-browser.mjs" },
-  { file: "browser.js" },
 ];
 
 export function createAddonReleasePlan({ platform = process.platform, arch = process.arch, cargoTargetDirectory = defaultCargoTargetDirectory } = {}) {
@@ -110,6 +105,17 @@ export function createAddonReleasePlan({ platform = process.platform, arch = pro
       target: "x86_64-unknown-linux-musl",
     },
     {
+      args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "aarch64-pc-windows-msvc"],
+      command: "cargo",
+      outputs: [
+        {
+          artifact: "teacss-addon.win32-arm64-msvc.node",
+          source: join(cargoTargetDirectory, "aarch64-pc-windows-msvc/release/teacss_addon_node.dll"),
+        },
+      ],
+      target: "aarch64-pc-windows-msvc",
+    },
+    {
       args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-pc-windows-msvc"],
       command: "cargo",
       outputs: [
@@ -119,19 +125,6 @@ export function createAddonReleasePlan({ platform = process.platform, arch = pro
         },
       ],
       target: "x86_64-pc-windows-msvc",
-    },
-    {
-      args: ["run", "--cwd", "packages-engine/addon", "build:platform", "--", "--target=wasm32-wasip1-threads"],
-      command: "bun",
-      outputs: [
-        { artifact: "teacss-addon.wasm32-wasi.wasm", source: "packages-engine/addon/teacss-addon.wasm32-wasi.wasm" },
-        { artifact: "teacss-addon.wasi.cjs", source: "packages-engine/addon/teacss-addon.wasi.cjs" },
-        { artifact: "teacss-addon.wasi-browser.js", source: "packages-engine/addon/teacss-addon.wasi-browser.js" },
-        { artifact: "wasi-worker.mjs", source: "packages-engine/addon/wasi-worker.mjs" },
-        { artifact: "wasi-worker-browser.mjs", source: "packages-engine/addon/wasi-worker-browser.mjs" },
-        { artifact: "browser.js", source: "packages-engine/addon/browser.js" },
-      ],
-      target: "wasm32-wasip1-threads",
     },
   ];
 }
@@ -165,11 +158,17 @@ async function cleanAddonIntermediates(addonRoot) {
 export async function cleanAddonReleaseOutputs(addonRoot = defaultAddonRoot) {
   const platformDirectories = [...new Set(releaseArtifacts.map(({ directory }) => directory).filter(Boolean))];
   await cleanAddonIntermediates(addonRoot);
-  await Promise.all([rm(join(addonRoot, "index.js"), { force: true }), rm(join(addonRoot, "index.d.ts"), { force: true }), rm(join(addonRoot, "browser.js"), { force: true }), ...platformDirectories.map((directory) => cleanGeneratedAddonArtifacts(join(addonRoot, "npm", directory)))]);
+  await Promise.all([
+    rm(join(addonRoot, "index.js"), { force: true }),
+    rm(join(addonRoot, "index.d.ts"), { force: true }),
+    rm(join(addonRoot, "browser.js"), { force: true }),
+    rm(join(addonRoot, "npm", "wasm32-wasi"), { force: true, recursive: true }),
+    ...platformDirectories.map((directory) => cleanGeneratedAddonArtifacts(join(addonRoot, "npm", directory))),
+  ]);
 }
 
 async function cleanPlannedBuildOutputs(plan) {
-  const sources = plan.flatMap(({ outputs }) => outputs.map(({ source }) => source)).filter((source) => resolve(workspaceRoot, source) !== join(defaultAddonRoot, "browser.js"));
+  const sources = plan.flatMap(({ outputs }) => outputs.map(({ source }) => source));
   await Promise.all(sources.map((source) => rm(resolve(workspaceRoot, source), { force: true })));
 }
 
@@ -184,12 +183,6 @@ function newerThan(left, right) {
 export function validateReleaseArtifact(binary, kind) {
   if (!releaseArtifacts.some((artifact) => artifact.kind === kind)) {
     throw new Error(`unknown addon artifact kind: ${kind}`);
-  }
-
-  if (kind === "wasm32-wasi") {
-    const isWasm = binary.length >= 8 && binary.subarray(0, 8).equals(Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]));
-    if (!isWasm) throw new Error("wasm32-wasi artifact is not a WebAssembly 1.0 module");
-    return;
   }
 
   if (!binary.includes(Buffer.from("napi_register_module_v1"))) {
@@ -227,10 +220,11 @@ export function validateReleaseArtifact(binary, kind) {
     return;
   }
 
-  if (kind === "win32-x64-msvc") {
+  if (kind.startsWith("win32-")) {
+    const expectedMachine = kind === "win32-arm64-msvc" ? 0xaa64 : 0x8664;
     const peOffset = binary.length >= 64 ? binary.readUInt32LE(0x3c) : binary.length;
-    const isPeX64 = binary.length >= peOffset + 6 && binary.subarray(0, 2).equals(Buffer.from("MZ")) && binary.subarray(peOffset, peOffset + 4).equals(Buffer.from([0x50, 0x45, 0, 0])) && binary.readUInt16LE(peOffset + 4) === 0x8664;
-    if (!isPeX64) throw new Error("win32-x64-msvc artifact is not a matching 64-bit PE binary");
+    const isMatchingPe = binary.length >= peOffset + 6 && binary.subarray(0, 2).equals(Buffer.from("MZ")) && binary.subarray(peOffset, peOffset + 4).equals(Buffer.from([0x50, 0x45, 0, 0])) && binary.readUInt16LE(peOffset + 4) === expectedMachine;
+    if (!isMatchingPe) throw new Error(`${kind} artifact is not a matching 64-bit PE binary`);
     return;
   }
 }
@@ -299,7 +293,7 @@ export async function buildAddonRelease() {
 
   await Promise.all([cleanAddonReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
   try {
-    execute("rustup", ["target", "add", "aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-freebsd", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-msvc", "wasm32-wasip1-threads", "--toolchain", "1.95.0"], {
+    execute("rustup", ["target", "add", "aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-freebsd", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "aarch64-pc-windows-msvc", "x86_64-pc-windows-msvc", "--toolchain", "1.95.0"], {
       env: buildEnv,
     });
     execute("bun", ["run", "build", "--to", "@teacss/core"], { env: buildEnv });
@@ -315,7 +309,7 @@ export async function buildAddonRelease() {
     await stageAddonArtifacts({ artifactRoot, addonRoot: defaultAddonRoot });
     await Promise.all([cleanAddonIntermediates(defaultAddonRoot), cleanPlannedBuildOutputs(plan)]);
     execute("bun", ["run", "check:addon-release"], { env: buildEnv });
-    console.log("\n✓ built and verified all nine addon npm release packages");
+    console.log("\n✓ built and verified all nine native addon npm release packages");
   } catch (error) {
     await Promise.all([cleanAddonReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
     throw error;

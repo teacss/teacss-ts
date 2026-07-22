@@ -118,9 +118,9 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 - Keep tests package-local or next to the narrow behavior they verify.
 - Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.
 - On Apple Silicon macOS, `bun run build:addon-release` builds and stages all
-  nine addon npm platform packages. It checks every artifact and tarball, then
-  runs the host-native and forced Node WASI smokes; target-environment runtime
-  jobs remain the publication gate.
+  nine native addon npm platform packages. It checks every artifact and
+  tarball, then runs the host-native smoke; target-environment runtime jobs
+  remain the publication gate for cross-built binaries.
 - Follow `docs/guides/maintaining.md` for local addon build prerequisites, the
   npm release command, and authentication setup.
 

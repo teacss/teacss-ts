@@ -71,15 +71,15 @@ token set -> parse -> condition resolution -> normalization
   static and dynamic rules, preflights, and layered generation.
 - The experimental `@teacss/addon` package at `packages-engine/addon` keeps
   extraction, source indexing, and the napi-rs binding in one Rust crate. A thin
-  JavaScript loader selects one of eight native optional packages: macOS
-  arm64/x64, Windows x64 MSVC, FreeBSD x64, or Linux arm64/x64 with glibc 2.17
-  or musl. When no native binding loads, Node can use the ninth optional package
-  as a WASI fallback. Consumers do not compile Rust or download binaries during
-  installation. The addon mirrors the default vocabulary-neutral source
-  extraction and reports global additions and removals through per-source
-  reference counts without rebuilding the complete index. The binding validates
-  JavaScript inputs as well-formed UTF-16 before mutating the index. It is not
-  selected automatically by Core or runtime integrations.
+  JavaScript loader selects one of nine native optional packages: macOS
+  arm64/x64, Windows `win32-arm64-msvc`/`win32-x64-msvc`, FreeBSD x64, or Linux
+  arm64/x64 with glibc 2.17 or musl. Consumers do not compile Rust or download
+  binaries during installation. The addon mirrors the default
+  vocabulary-neutral source extraction and reports global additions and
+  removals through per-source reference counts without rebuilding the complete
+  index. The binding validates JavaScript inputs as well-formed UTF-16 before
+  mutating the index. It is not selected automatically by Core or runtime
+  integrations.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. `tokenConcurrency` changes
@@ -149,7 +149,7 @@ the suffix-only language contract.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
-| Addon (experimental) | `@teacss/addon` plus nine optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary, with eight native packages and one WASI fallback package. |
+| Addon (experimental) | `@teacss/addon` plus nine optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary, with nine native packages. |
 | Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
@@ -204,9 +204,8 @@ generated-artifact checks, and tests.
 
 The npm release workflow builds and aggregates the nine declared addon platform
 packages, verifies every tarball, and requires target-environment native runtime
-gates plus a forced Node WASI fallback smoke before publishing the fixed-version
-Nx project graph. Platform packages are dependency-ordered before the thin
-`@teacss/addon` loader. On Apple Silicon macOS,
-`bun run build:addon-release` cross-compiles, validates, and stages all nine
-packages locally. It runs only the host-native and forced Node WASI smokes;
-target-environment CI remains the publication gate for cross-built binaries.
+gates before publishing the fixed-version Nx project graph. Platform packages
+are dependency-ordered before the thin `@teacss/addon` loader. On Apple Silicon
+macOS, `bun run build:addon-release` cross-compiles, validates, and stages all
+nine packages locally. It runs only the host-native smoke; target-environment
+CI remains the publication gate for cross-built binaries.

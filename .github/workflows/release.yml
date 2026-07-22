@@ -53,10 +53,10 @@ jobs:
             kind: native
             build-flags: -x
             needs-zig: true
-          - os: ubuntu-latest
-            target: wasm32-wasip1-threads
-            platform: wasm32-wasi
-            kind: wasi
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            platform: win32-arm64-msvc
+            kind: native
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             platform: win32-x64-msvc
@@ -104,40 +104,12 @@ jobs:
         shell: bash
         run: test -f packages-engine/addon/teacss-addon.${{ matrix.platform }}.node
 
-      - name: Verify WASI addon artifacts
-        if: ${{ matrix.kind == 'wasi' }}
-        shell: bash
-        run: |
-          test -f packages-engine/addon/teacss-addon.wasm32-wasi.wasm
-          test -f packages-engine/addon/teacss-addon.wasi.cjs
-          test -f packages-engine/addon/teacss-addon.wasi-browser.js
-          test -f packages-engine/addon/wasi-worker.mjs
-          test -f packages-engine/addon/wasi-worker-browser.mjs
-          test -f packages-engine/addon/browser.js
-          test -f packages-engine/addon/index.js
-
       - name: Upload native addon artifact
         if: ${{ matrix.kind == 'native' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: addon-${{ matrix.target }}
           path: packages-engine/addon/teacss-addon.${{ matrix.platform }}.node
-          if-no-files-found: error
-          compression-level: 0
-
-      - name: Upload WASI addon artifact
-        if: ${{ matrix.kind == 'wasi' }}
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: addon-${{ matrix.target }}
-          path: |
-            packages-engine/addon/teacss-addon.wasm32-wasi.wasm
-            packages-engine/addon/teacss-addon.wasi.cjs
-            packages-engine/addon/teacss-addon.wasi-browser.js
-            packages-engine/addon/wasi-worker.mjs
-            packages-engine/addon/wasi-worker-browser.mjs
-            packages-engine/addon/browser.js
-            packages-engine/addon/index.js
           if-no-files-found: error
           compression-level: 0
 
@@ -194,6 +166,9 @@ jobs:
           - runner: macos-15-intel
             target: x86_64-apple-darwin
             platform: darwin-x64
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            platform: win32-arm64-msvc
           - runner: windows-latest
             target: x86_64-pc-windows-msvc
             platform: win32-x64-msvc
@@ -268,45 +243,6 @@ jobs:
             ${{ matrix.image }} \
             node -e 'const assert = require("node:assert/strict"); const addon = require("./packages-engine/addon/teacss-addon.${{ matrix.platform }}.node"); assert.deepEqual(addon.extractCandidates("p:4 m:2@hover"), ["p:4", "m:2@hover"]);'
 
-  addon-wasi-runtime:
-    name: Load wasm32-wasi with Node
-    needs: addon-platforms
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 22.12.0
-          package-manager-cache: false
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.3.14
-
-      - name: Install
-        run: bun install --frozen-lockfile
-
-      - name: Download WASI addon artifact
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        with:
-          name: addon-wasm32-wasip1-threads
-          path: packages-engine/addon/wasi-artifacts
-
-      - name: Stage WASI platform package
-        run: |
-          cp packages-engine/addon/wasi-artifacts/index.js packages-engine/addon/index.js
-          bun run --cwd packages-engine/addon artifacts -- --from ./wasi-artifacts
-          test ! -f packages-engine/addon/teacss-addon.wasi.cjs
-
-      - name: Load WASI addon with Node
-        run: node -e 'const assert = require("node:assert/strict"); const addon = require("./packages-engine/addon"); assert.deepEqual(addon.extractCandidates("p:4 m:2@hover"), ["p:4", "m:2@hover"]);'
-        env:
-          NAPI_RS_FORCE_WASI: error
-
   release:
     name: Verify and publish npm packages
     if: github.ref == 'refs/heads/master'
@@ -315,7 +251,6 @@ jobs:
       - addon-freebsd
       - addon-native-runtime
       - addon-linux-runtime
-      - addon-wasi-runtime
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

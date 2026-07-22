@@ -1,5 +1,5 @@
 {
-  "name": "@teacss/addon-wasm32-wasi",
+  "name": "@teacss/addon-win32-arm64-msvc",
   "version": "0.3.0",
   "description": "Experimental native source scanning addon for TeaCSS.",
   "homepage": "https://css.teasim.com",
@@ -11,23 +11,19 @@
   },
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
-  "main": "teacss-addon.wasi.cjs",
-  "browser": "teacss-addon.wasi-browser.js",
+  "main": "teacss-addon.win32-arm64-msvc.node",
   "files": [
-    "teacss-addon.wasm32-wasi.wasm",
-    "teacss-addon.wasi.cjs",
-    "teacss-addon.wasi-browser.js",
-    "wasi-worker.mjs",
-    "wasi-worker-browser.mjs"
+    "teacss-addon.win32-arm64-msvc.node"
   ],
-  "dependencies": {
-    "@emnapi/core": "1.11.2",
-    "@emnapi/runtime": "1.11.2",
-    "@napi-rs/wasm-runtime": "^1.1.6"
-  },
   "engines": {
     "node": ">=22.12.0"
   },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "arm64"
+  ],
   "publishConfig": {
     "access": "public"
   }

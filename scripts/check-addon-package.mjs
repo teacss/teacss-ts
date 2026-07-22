@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -24,7 +24,7 @@ export const EXPECTED_OPTIONAL_DEPENDENCIES = {
   "@teacss/addon-linux-arm64-musl": "0.3.0",
   "@teacss/addon-linux-x64-gnu": "0.3.0",
   "@teacss/addon-linux-x64-musl": "0.3.0",
-  "@teacss/addon-wasm32-wasi": "0.3.0",
+  "@teacss/addon-win32-arm64-msvc": "0.3.0",
   "@teacss/addon-win32-x64-msvc": "0.3.0",
 };
 export const ADDON_PLATFORMS = [
@@ -82,24 +82,24 @@ export const ADDON_PLATFORMS = [
     binary: "teacss-addon.linux-x64-musl.node",
   },
   {
+    directory: "win32-arm64-msvc",
+    packageName: "@teacss/addon-win32-arm64-msvc",
+    os: "win32",
+    arch: "arm64",
+    binary: "teacss-addon.win32-arm64-msvc.node",
+  },
+  {
     directory: "win32-x64-msvc",
     packageName: "@teacss/addon-win32-x64-msvc",
     os: "win32",
     arch: "x64",
     binary: "teacss-addon.win32-x64-msvc.node",
   },
-  {
-    arch: "wasm32",
-    directory: "wasm32-wasi",
-    files: ["teacss-addon.wasm32-wasi.wasm", "teacss-addon.wasi.cjs", "teacss-addon.wasi-browser.js", "wasi-worker.mjs", "wasi-worker-browser.mjs"],
-    packageName: "@teacss/addon-wasm32-wasi",
-    runtime: "wasi",
-  },
 ];
 const require = createRequire(import.meta.url);
 
 export function selectHostPlatform({ arch, libc, platform }) {
-  return ADDON_PLATFORMS.find((candidate) => candidate.runtime !== "wasi" && candidate.os === platform && candidate.arch === arch && (candidate.libc === undefined || candidate.libc === libc));
+  return ADDON_PLATFORMS.find((candidate) => candidate.os === platform && candidate.arch === arch && (candidate.libc === undefined || candidate.libc === libc));
 }
 
 function detectHostLibc() {
@@ -209,21 +209,16 @@ function checkRuntime() {
 
 function checkRootTarball() {
   assert.equal(readFileSync(join(ADDON_ROOT, "LICENSE"), "utf8"), readFileSync(join(WORKSPACE_ROOT, "LICENSE"), "utf8"));
+  assert.doesNotMatch(readFileSync(join(ADDON_ROOT, "index.js"), "utf8"), /NAPI_RS_FORCE_WASI|-wasm32-wasi|\.wasi\.cjs/, "addon root loader must not retain the napi-rs WASI fallback");
 
   const files = packageFiles(ADDON_ROOT);
   assert.equal(files.includes("index.js"), true, "addon root tarball is missing index.js");
   assert.equal(files.includes("index.d.ts"), true, "addon root tarball is missing index.d.ts");
-  assert.equal(files.includes("browser.js"), true, "addon root tarball is missing browser.js");
   assertDocumentation(files, "addon root");
   assert.deepEqual(
     files.filter((path) => path.endsWith(".node")),
     [],
     "addon root tarball must not duplicate platform binaries",
-  );
-  assert.deepEqual(
-    files.filter((path) => path.endsWith(".wasm") || path.endsWith(".wasi.cjs") || path.endsWith(".wasi-browser.js")),
-    [],
-    "addon root tarball must not duplicate WASI platform files",
   );
 }
 
@@ -234,65 +229,12 @@ function checkPlatformTarball(platform) {
   const files = packageFiles(packageRoot);
   assertDocumentation(files, platform.packageName);
 
-  if (platform.runtime === "wasi") {
-    const packagedWasiFiles = files.filter((path) => path.endsWith(".wasm") || path.endsWith(".wasi.cjs") || path.endsWith(".wasi-browser.js") || path === "wasi-worker.mjs" || path === "wasi-worker-browser.mjs").sort();
-    assert.deepEqual(packagedWasiFiles, [...platform.files].sort(), `${platform.packageName} must contain its complete WASI distribution`);
-    validateReleaseArtifact(readFileSync(join(packageRoot, "teacss-addon.wasm32-wasi.wasm")), "wasm32-wasi");
-    return;
-  }
-
   assert.deepEqual(
     files.filter((path) => path.endsWith(".node")),
     [platform.binary],
     `${platform.packageName} must contain exactly ${platform.binary}`,
   );
   validateReleaseArtifact(readFileSync(join(packageRoot, platform.binary)), platform.directory);
-}
-
-function checkWasiRuntime() {
-  const localWasiArtifacts = ADDON_PLATFORMS[8].files.filter((file) => existsSync(join(ADDON_ROOT, file)));
-  assert.deepEqual(localWasiArtifacts, [], "WASI verification must load the staged platform package, not root-local build output");
-  const wasiPlatform = ADDON_PLATFORMS[8];
-  const temporaryRoot = mkdtempSync(join(tmpdir(), "teacss-addon-wasi-install-"));
-  try {
-    createTarball(ADDON_ROOT, temporaryRoot, "addon.tgz");
-    createTarball(join(ADDON_ROOT, "npm", wasiPlatform.directory), temporaryRoot, "addon-wasi.tgz");
-    writeFileSync(
-      join(temporaryRoot, "package.json"),
-      `${JSON.stringify(
-        {
-          private: true,
-          dependencies: {
-            "@teacss/addon": "file:./addon.tgz",
-            [wasiPlatform.packageName]: "file:./addon-wasi.tgz",
-          },
-        },
-        null,
-        2,
-      )}\n`,
-    );
-    run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false"], { cwd: temporaryRoot });
-
-    const installedWasiManifest = JSON.parse(readFileSync(join(temporaryRoot, "node_modules/@teacss/addon-wasm32-wasi/package.json"), "utf8"));
-    assert.equal(installedWasiManifest.cpu, undefined, "WASI fallback package must be installable on native Node hosts");
-
-    const smoke = `
-      const assert = require("node:assert/strict");
-      const addon = require("@teacss/addon");
-      assert.deepEqual(addon.extractCandidates("p:4 m:2@hover"), ["p:4", "m:2@hover"]);
-      const scanner = new addon.Scanner();
-      assert.deepEqual(scanner.updateSources([{ id: "wasi", content: "p:4 d:flex" }]), {
-        added: ["p:4", "d:flex"],
-        removed: [],
-      });
-    `;
-    run(process.execPath, ["-e", smoke], {
-      cwd: temporaryRoot,
-      env: { ...process.env, NAPI_RS_ENFORCE_VERSION_CHECK: "1", NAPI_RS_FORCE_WASI: "error" },
-    });
-  } finally {
-    rmSync(temporaryRoot, { force: true, recursive: true });
-  }
 }
 
 function createTarball(packageRoot, destination, filename) {
@@ -353,8 +295,7 @@ function main() {
 
   if (process.argv.includes("--all-platforms")) {
     for (const platform of ADDON_PLATFORMS) checkPlatformTarball(platform);
-    checkWasiRuntime();
-    console.log("✓ @teacss/addon and all nine platform tarballs are complete and publishable");
+    console.log("✓ @teacss/addon and all nine native platform tarballs are complete and publishable");
   } else {
     console.log(`✓ @teacss/addon loads through ${hostPlatform.packageName} in Node and Bun; both tarballs are complete`);
   }

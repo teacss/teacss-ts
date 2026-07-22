@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 
-const RELEASE_TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl", "wasm32-wasip1-threads", "x86_64-unknown-freebsd"];
+const RELEASE_TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-pc-windows-msvc", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl", "x86_64-unknown-freebsd"];
 
 describe("CI configuration", () => {
   it("uses the frozen lockfile and the shared verification gate", () => {
@@ -25,6 +25,7 @@ describe("CI configuration", () => {
     expect(source).toContain("name: Check addon Rust workspace");
     expect(source).toContain("name: Build and load addon package");
     expect(source).toContain("bun run build --to @teacss/core --to @teacss/addon && bun run check:addon-package");
+    expect(source).toContain("windows-11-arm");
   });
 
   it("builds the deployable Storybook artifact", () => {
@@ -63,20 +64,15 @@ describe("CI configuration", () => {
     expect(source).toContain('version: "15.1"');
   });
 
-  it("uploads the complete WASI package artifact", () => {
+  it("builds Windows ARM64 without retaining the WASI release path", () => {
     const source = readFileSync(".github/workflows/release.yml", "utf8");
 
-    expect(source).toContain("name: Upload WASI addon artifact");
-    expect(source).toContain("packages-engine/addon/teacss-addon.wasm32-wasi.wasm");
-    expect(source).toContain("packages-engine/addon/teacss-addon.wasi.cjs");
-    expect(source).toContain("packages-engine/addon/teacss-addon.wasi-browser.js");
-    expect(source).toContain("packages-engine/addon/wasi-worker.mjs");
-    expect(source).toContain("packages-engine/addon/wasi-worker-browser.mjs");
-    expect(source).toContain("packages-engine/addon/browser.js");
-    expect(source).toContain("path: packages-engine/addon/wasi-artifacts");
-    expect(source).toContain("cp packages-engine/addon/wasi-artifacts/index.js packages-engine/addon/index.js");
-    expect(source).toContain("artifacts -- --from ./wasi-artifacts");
-    expect(source).toContain("packages-engine/addon/index.js");
+    expect(source).toContain("target: aarch64-pc-windows-msvc");
+    expect(source).toContain("platform: win32-arm64-msvc");
+    expect(source).toContain("os: windows-11-arm");
+    expect(source).not.toContain("wasm32-wasip1-threads");
+    expect(source).not.toContain("platform: wasm32-wasi");
+    expect(source).not.toContain("NAPI_RS_FORCE_WASI");
   });
 
   it("separates cross builds from matching-environment Node runtime gates", () => {
@@ -93,18 +89,18 @@ describe("CI configuration", () => {
     expect(buildJob.includes("node -e")).toEqual(false);
     expect(source).toContain("\n  addon-native-runtime:\n");
     expect(source).toContain("\n  addon-linux-runtime:\n");
-    expect(source).toContain("\n  addon-wasi-runtime:\n");
-    expect(source.match(/needs: addon-platforms/g)?.length).toEqual(3);
+    expect(source).not.toContain("\n  addon-wasi-runtime:\n");
+    expect(source.match(/needs: addon-platforms/g)?.length).toEqual(2);
     expect(source).toContain("runner: ubuntu-24.04-arm");
+    expect(source).toContain("runner: windows-11-arm");
     expect(source).toContain("node:22.12.0-bookworm-slim");
     expect(source).toContain("node:22.12.0-alpine");
-    expect(source).toContain("NAPI_RS_FORCE_WASI: error");
     expect(source).toContain("shell: cpa.sh {0}");
     expect(source).toContain("name: Build and load FreeBSD addon with Node");
     expect(source.includes("setup-qemu")).toEqual(false);
     expect(releaseJob).toContain("- addon-native-runtime");
     expect(releaseJob).toContain("- addon-linux-runtime");
-    expect(releaseJob).toContain("- addon-wasi-runtime");
+    expect(releaseJob).not.toContain("- addon-wasi-runtime");
     expect(releaseJob).toContain("- addon-freebsd");
   });
 
@@ -135,6 +131,8 @@ describe("CI configuration", () => {
     expect(source).toContain("--target=$" + "{{ matrix.target }} $" + "{{ matrix.build-flags }}");
     expect(source).toContain("target: x86_64-pc-windows-msvc");
     expect(source).toContain("platform: win32-x64-msvc");
+    expect(source).toContain("target: aarch64-pc-windows-msvc");
+    expect(source).toContain("platform: win32-arm64-msvc");
     expect(source).toContain("actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f");
     expect(source).toContain("name: addon-$" + "{{ matrix.target }}");
     expect(source).toContain("if-no-files-found: error");

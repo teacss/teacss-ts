@@ -13,10 +13,10 @@ afterEach(() => {
 });
 
 describe("local addon release build", () => {
-  it("creates all nine release packages on Apple Silicon", () => {
+  it("creates all nine native release packages on Apple Silicon", () => {
     const plan = createAddonReleasePlan({ arch: "arm64", cargoTargetDirectory: "/controlled/addon-release", platform: "darwin" });
 
-    expect(plan.map(({ target }) => target)).toEqual(["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-freebsd", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-msvc", "wasm32-wasip1-threads"]);
+    expect(plan.map(({ target }) => target)).toEqual(["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-freebsd", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "aarch64-pc-windows-msvc", "x86_64-pc-windows-msvc"]);
     expect(plan.flatMap(({ outputs }) => outputs.map(({ artifact }) => artifact))).toEqual([
       "teacss-addon.darwin-arm64.node",
       "teacss-addon.darwin-x64.node",
@@ -25,13 +25,8 @@ describe("local addon release build", () => {
       "teacss-addon.linux-arm64-musl.node",
       "teacss-addon.linux-x64-gnu.node",
       "teacss-addon.linux-x64-musl.node",
+      "teacss-addon.win32-arm64-msvc.node",
       "teacss-addon.win32-x64-msvc.node",
-      "teacss-addon.wasm32-wasi.wasm",
-      "teacss-addon.wasi.cjs",
-      "teacss-addon.wasi-browser.js",
-      "wasi-worker.mjs",
-      "wasi-worker-browser.mjs",
-      "browser.js",
     ]);
     expect(plan[2]).toEqual({
       args: ["zigbuild", "--release", "--package", "teacss-addon-node", "--target", "x86_64-unknown-freebsd"],
@@ -79,18 +74,27 @@ describe("local addon release build", () => {
       rustflags: "-C target-feature=-crt-static",
       target: "x86_64-unknown-linux-musl",
     });
-    expect(plan[8]).toEqual({
-      args: ["run", "--cwd", "packages-engine/addon", "build:platform", "--", "--target=wasm32-wasip1-threads"],
-      command: "bun",
+    expect(plan[7]).toEqual({
+      args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "aarch64-pc-windows-msvc"],
+      command: "cargo",
       outputs: [
-        { artifact: "teacss-addon.wasm32-wasi.wasm", source: "packages-engine/addon/teacss-addon.wasm32-wasi.wasm" },
-        { artifact: "teacss-addon.wasi.cjs", source: "packages-engine/addon/teacss-addon.wasi.cjs" },
-        { artifact: "teacss-addon.wasi-browser.js", source: "packages-engine/addon/teacss-addon.wasi-browser.js" },
-        { artifact: "wasi-worker.mjs", source: "packages-engine/addon/wasi-worker.mjs" },
-        { artifact: "wasi-worker-browser.mjs", source: "packages-engine/addon/wasi-worker-browser.mjs" },
-        { artifact: "browser.js", source: "packages-engine/addon/browser.js" },
+        {
+          artifact: "teacss-addon.win32-arm64-msvc.node",
+          source: "/controlled/addon-release/aarch64-pc-windows-msvc/release/teacss_addon_node.dll",
+        },
       ],
-      target: "wasm32-wasip1-threads",
+      target: "aarch64-pc-windows-msvc",
+    });
+    expect(plan[8]).toEqual({
+      args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-pc-windows-msvc"],
+      command: "cargo",
+      outputs: [
+        {
+          artifact: "teacss-addon.win32-x64-msvc.node",
+          source: "/controlled/addon-release/x86_64-pc-windows-msvc/release/teacss_addon_node.dll",
+        },
+      ],
+      target: "x86_64-pc-windows-msvc",
     });
   });
 
@@ -218,9 +222,25 @@ describe("local addon release build", () => {
     expect(validateReleaseArtifact(binary, "freebsd-x64")).toEqual(undefined);
   });
 
-  it("accepts a WebAssembly release artifact", () => {
-    const binary = Buffer.from([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+  it("accepts a Windows ARM64 PE release artifact", () => {
+    const binary = Buffer.alloc(128);
+    binary.write("MZ", 0, "ascii");
+    binary.writeUInt32LE(64, 0x3c);
+    binary.set([0x50, 0x45, 0x00, 0x00], 64);
+    binary.writeUInt16LE(0xaa64, 68);
+    binary.write("napi_register_module_v1", 80, "ascii");
 
-    expect(validateReleaseArtifact(binary, "wasm32-wasi")).toEqual(undefined);
+    expect(validateReleaseArtifact(binary, "win32-arm64-msvc")).toEqual(undefined);
+  });
+
+  it("rejects a Windows ARM64 artifact labeled as x64", () => {
+    const binary = Buffer.alloc(128);
+    binary.write("MZ", 0, "ascii");
+    binary.writeUInt32LE(64, 0x3c);
+    binary.set([0x50, 0x45, 0x00, 0x00], 64);
+    binary.writeUInt16LE(0xaa64, 68);
+    binary.write("napi_register_module_v1", 80, "ascii");
+
+    expect(() => validateReleaseArtifact(binary, "win32-x64-msvc")).toThrow("win32-x64-msvc artifact is not a matching 64-bit PE binary");
   });
 });

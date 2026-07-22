@@ -13,12 +13,10 @@
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
   "main": "index.js",
-  "browser": "browser.js",
   "types": "index.d.ts",
   "files": [
     "index.js",
     "index.d.ts",
-    "browser.js",
     "README.md"
   ],
   "scripts": {
@@ -29,8 +27,6 @@
     "test": "cargo test --package teacss-addon-node"
   },
   "devDependencies": {
-    "@emnapi/core": "1.11.2",
-    "@emnapi/runtime": "1.11.2",
     "@napi-rs/cli": "3.7.0"
   },
   "optionalDependencies": {
@@ -41,7 +37,7 @@
     "@teacss/addon-linux-arm64-musl": "workspace:*",
     "@teacss/addon-linux-x64-gnu": "workspace:*",
     "@teacss/addon-linux-x64-musl": "workspace:*",
-    "@teacss/addon-wasm32-wasi": "workspace:*",
+    "@teacss/addon-win32-arm64-msvc": "workspace:*",
     "@teacss/addon-win32-x64-msvc": "workspace:*"
   },
   "engines": {
@@ -61,7 +57,7 @@
       "aarch64-unknown-linux-musl",
       "x86_64-unknown-linux-gnu",
       "x86_64-unknown-linux-musl",
-      "wasm32-wasip1-threads",
+      "aarch64-pc-windows-msvc",
       "x86_64-pc-windows-msvc"
     ]
   }

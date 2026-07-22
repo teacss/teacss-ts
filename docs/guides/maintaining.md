@@ -13,7 +13,7 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 
 Run the narrowest useful set:
 
-- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, Rust formatting/lints/tests, dependency-ordered build, addon Node/Bun and host-tarball checks, packaging checks, example builds, and the root `bun run test` command. The npm release workflow adds the nine-platform addon tarball gate after aggregating the release artifacts and requires target-environment native runtime checks plus a forced Node WASI fallback smoke. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
+- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, Rust formatting/lints/tests, dependency-ordered build, addon Node/Bun and host-tarball checks, packaging checks, example builds, and the root `bun run test` command. The npm release workflow adds the nine-platform addon tarball gate after aggregating the release artifacts and requires target-environment native runtime checks. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
 - **Behavior changes** — start with the affected test file or `bun run test:rules` for the standard preset; add `bun run build` / `bun run typecheck` when types or build wiring change. Finish with `bun run verify`. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
@@ -58,11 +58,10 @@ bun run release
 ```
 
 Both commands dispatch `.github/workflows/release.yml` from `master`. The
-workflow covers eight native targets: macOS arm64/x64, Windows x64 MSVC,
-FreeBSD x64, and Linux arm64/x64 for both glibc 2.17 and musl. It also builds
-the `wasm32-wasip1-threads` WASI fallback. Native runtime gates load the addon
-on matching OS, architecture, and libc environments; the WASI gate uses Node
-22.12 with `NAPI_RS_FORCE_WASI=error`. The release job runs the full `verify`
+workflow covers nine native targets: macOS arm64/x64, Windows
+`win32-arm64-msvc`/`win32-x64-msvc`, FreeBSD x64, and Linux arm64/x64 for both
+glibc 2.17 and musl. Native runtime gates load the addon on matching OS,
+architecture, and libc environments. The release job runs the full `verify`
 gate, aggregates the artifacts in an isolated directory, and checks all nine
 platform tarballs before Nx publishes every public package to
 `https://registry.npmjs.org/` with the `latest` tag. `--dry-run` executes the
@@ -95,21 +94,15 @@ bun run build:addon-release
 The script removes stale addon output, installs the required Rust 1.95.0
 targets, builds Core, and produces:
 
-- `packages-engine/addon/index.js`, `index.d.ts`, and `browser.js` for the thin
-  loader;
-- one `.node` binary in each of the eight native
-  `packages-engine/addon/npm/*` platform packages;
-- `teacss-addon.wasm32-wasi.wasm`, `teacss-addon.wasi.cjs`,
-  `teacss-addon.wasi-browser.js`, `wasi-worker.mjs`, and
-  `wasi-worker-browser.mjs` in `packages-engine/addon/npm/wasm32-wasi`.
+- `packages-engine/addon/index.js` and `index.d.ts` for the thin loader;
+- one `.node` binary in each of the nine
+  `packages-engine/addon/npm/*` platform packages.
 
 It verifies the declared artifact formats, enforces a maximum Linux glibc
 requirement of 2.17, and checks all nine platform tarballs. It can load the
-macOS arm64 native package locally and forces the Node WASI fallback with
-`NAPI_RS_FORCE_WASI=error`; it cannot runtime-test the other cross-built native
-binaries. Those matching target-environment jobs remain publication gates.
-The browser-named WASI files are packaging outputs, not a claim of verified
-browser runtime support. Temporary root artifact copies and the `artifacts/`
+macOS arm64 native package locally; it cannot runtime-test the other
+cross-built native binaries. Those matching target-environment jobs remain
+publication gates. Temporary root artifact copies and the `artifacts/`
 directory are removed after staging. The first cargo-xwin build downloads
 Microsoft CRT and Windows SDK files and requires accepting their license terms.
 
