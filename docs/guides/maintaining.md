@@ -26,6 +26,37 @@ soon as Nx no longer resolves the affected release.
 
 If you can't run verification, say so explicitly.
 
+## Publishing to npmjs
+
+All versioned workspace manifests use the root manifest version. Before a
+release, update them together; `bun run verify` checks that the release
+configuration remains valid.
+
+Authenticate once with npmjs before publishing. Keep the credential in your
+user-level npm configuration or secret manager, never in this repository:
+
+```bash
+npm login --registry=https://registry.npmjs.org/
+```
+
+Preview the complete release without publishing:
+
+```bash
+bun run release --dry-run
+```
+
+Publish the current manifest version with one command:
+
+```bash
+bun run release
+```
+
+The command verifies the npmjs identity, runs the full `verify` gate, and then
+uses Nx to publish every public package to `https://registry.npmjs.org/` with
+the `latest` tag. Nx follows workspace dependency order; Bun replaces
+`workspace:*` dependencies with the matching package version while packing.
+Private workspaces such as `@teacss/vscode` are not published.
+
 ## TypeScript 7 transition
 
 The root workspace intentionally installs two TypeScript lines side by side:
