@@ -1,34 +1,30 @@
 # TeaCSS v0 - Current State
 
-Status: current implementation record.
+Status: implemented, workspace version 0.3.0, pre-1.0.
 
-TeaCSS is an **LLM-friendly atomic CSS toolkit**. Its utilities resemble CSS
-declarations so humans and language models can infer the generated output from
-the token text.
+Syntax, package boundaries, integrations, and vocabulary may change before the
+first stable release. Implemented changes update this record.
 
-This is the single consolidated record of TeaCSS v0 as implemented today. It
-contains no roadmap, rejected alternatives, migration history, or open
-questions. Package READMEs and exports define APIs; rules and tests define
-behavior; generated vocabulary and Storybook define the browsable utility
-surface; Git preserves history.
+TeaCSS is an **LLM-friendly atomic CSS toolkit** whose tokens resemble CSS
+declarations and make generated output predictable.
 
-TeaCSS is pre-1.0. Current syntax, APIs, integrations, and vocabulary can change
-before a stable release. Implemented changes must update this record and their
-affected public documentation.
+This is the single current-state record for TeaCSS v0, not an API or utility
+catalog. READMEs and manifests define APIs, code and tests define behavior,
+generated references and Storybook define vocabulary, and Git preserves history.
 
 ## Design
 
-> **TeaCSS's primary audience is large language models. Predictability takes
-> precedence over brevity.**
+> **TeaCSS is designed first for language-model predictability. Brevity is
+> secondary.**
 
-- A token should make its emitted CSS easy to infer.
-- Syntax favors clarity over compressed or value-dependent guessing.
-- State, responsive behavior, relations, selectors, and at-rules share one `@`
-  condition axis.
+- Tokens make emitted CSS easy to infer through explicit CSS-like names.
+- State, responsive behavior, relations, selectors, and at-rules share one
+  suffix-only `@` condition axis.
+- Core owns mechanisms; presets own vocabulary.
 
-## Language
+## Token Language
 
-A TeaCSS token has this shape:
+A token has this shape:
 
 ```txt
 (property:value | keyword)[!](@cond)*
@@ -37,51 +33,58 @@ A TeaCSS token has this shape:
 ```txt
 p:4
 m:-2
-bg-color:red-500@hover
+bg-color:red-500@hover@md
 {p:4;text-color:white}@hover
 ```
 
-Current syntax rules:
+Current language rules:
 
 - Use colon syntax such as `p:4`, never dash syntax such as `p-4`. Negative
   values stay on the value side: `m:-4`.
-- `$name` references a CSS variable, `$name|fallback` adds a fallback, and
-  `$name:value` defines a CSS variable.
-- A trailing `!` before conditions requests important output. Conditions are
-  suffix-only and every condition begins with `@`: write `p:4@hover` or
-  `content:empty@::before`, never `hover:p:4` or `before:content:empty`.
-  Multiple conditions are ordered AND conditions, and `@!disabled` is negation.
-- `line-height`, `font-variant-numeric`, and `decoration-line` keep standard CSS
-  value spellings, such as `line-height:1`, `font-variant-numeric:ordinal`, and
-  `decoration-line:line-through`. Theme keys such as `line-height:2x` remain
-  preset-owned vocabulary.
-- Built-in `auto` values use the complete `auto` spelling; there is no `:a`
-  alias. A user-defined theme key named `a` remains available where the
-  property's CSS grammar permits the resolved value. Full-strength foreground
-  filters are explicit too: use `grayscale:100`, `invert:100`, and `sepia:100`,
-  not bare filter tokens.
-- Standard directional rules keep `x` / `y` physical and `a` / `c` logical.
-  Physical `w:screen` / `h:screen` use `vw` / `vh`; logical
-  `inline-size:screen` / `block-size:screen` use `vi` / `vb`.
-- Property-specific value boundaries are explicit: scroll margin rejects `auto`
-  and percentages, and pitch/range reject decibels while voice volume accepts
-  them.
-- Direct CSS-length values use one modern unit vocabulary across the standard
-  preset, including `q`, root-font-relative units, logical and dynamic viewport
-  units, and container-query units. Each property still keeps its own numeric
-  grammar and sign/percentage restrictions.
-- `()` and `[]` are literal regions. At parenthesis depth 0 inside `[]`, `_`
-  means a space and `\_` means a literal underscore.
-- `{decl;decl}@cond` expands locally before generation; the group itself emits
-  no CSS.
-- Presets own concrete utility names, values, theme defaults, and condition
-  aliases. Icons use `icon:<collection>-<icon-name>`, such as
-  `icon:carbon-sun`.
+- `$name` references a CSS variable, `$name|fallback` adds a fallback,
+  `$name:value` defines one, and a trailing `!` requests important output.
+- Conditions always follow the utility: write `p:4@hover` and
+  `content:empty@::before`, never `hover:p:4` or
+  `before:content:empty`. Multiple conditions are ordered AND conditions;
+  `@!disabled` negates one.
+- Core handles structural conditions on the subject (`@.class`, `@#id`,
+  `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
+  Presets resolve named and arbitrary conditions. An unresolved condition leaves
+  the token unmatched.
+- `()` and `[]` are literal regions. At parenthesis depth zero inside `[]`,
+  `_` means a space and `\_` means a literal underscore.
+- `{decl;decl}@cond` expands locally into atomic tokens and emits no group CSS.
+- Presets own concrete utility names, theme values, condition aliases, and
+  property-specific value grammars. Standard preset values prefer explicit CSS
+  spellings. Icons use `icon:<collection>-<icon-name>`, optionally followed by
+  `?mask`, `?bg`, or `?auto`.
 
-## CSS-entry Configuration
+## Core Model
 
-Application configuration comes from CSS. TeaCSS does not use a
-`teacss.config.*` file.
+```txt
+CSS entry -> resolved config -> transformers/extractors -> token set
+token set -> parse -> condition resolution -> normalization
+          -> rule matching -> generation -> tooling
+```
+
+- `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
+  static and dynamic rules, preflights, and layered generation.
+- Rules may be asynchronous. Matched-token iteration and the generated-utility
+  list exposed to preflights remain in input order; CSS remains deterministic
+  under layer, parent, rule, and configured sorting. `tokenConcurrency` changes
+  scheduling, not results.
+- Configuration candidates are prepared in isolation and committed only while
+  current and valid; successful commits preserve the live generator identity.
+- The default internal layer order is `imports`, `properties`, `preflights`,
+  `shortcuts`, `primitives`, then `utilities`. Equal rule bodies may merge
+  selectors, and internal layers can optionally emit as native CSS
+  `@layer`s.
+- Generation returns layered CSS and matched-token data. Unmatched or
+  unsupported values emit no CSS.
+
+## CSS Entry and Runtime
+
+Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 
 ```css
 @preset "@teacss/preset-standard";
@@ -90,69 +93,67 @@ Application configuration comes from CSS. TeaCSS does not use a
 @teacss;
 ```
 
-- `@preset` selects vocabulary.
-- `@source` declares content to scan.
-- `@custom` declares theme variables and mode overrides; there is no `@theme`
-  at-rule.
-- `@teacss` marks where generated utilities are injected.
+- Entry discovery first accepts an existing file named by `package.json`
+  `teacss.entry`; otherwise `index.css` and `src/index.css` qualify only when
+  they contain a top-level empty `@teacss` statement. No preset is implicit.
+- `@preset` selects vocabulary; `@source` declares include or exclude source
+  globs; `@custom` defines theme variables and mode overrides; `@teacss`
+  marks generated-CSS insertion. There is no `@theme` at-rule.
+- `@teacss/config` resolves the entry and bounded local-preset graph. Watch
+  recovery keeps the last valid config while tracking missing candidates.
+- `@teacss/runtime` owns module, token, transformer, and task state shared by
+  integrations. It runs the `pre -> default -> post` transformer pipeline,
+  stages reloads in isolation, and atomically publishes config, modules, and
+  tokens. Pre-commit failures preserve the active snapshot while watched config
+  sources follow the latest resolved attempt; post-commit lifecycle failures
+  report diagnostics without rolling back.
+- `@teacss/directives` implements shared CSS authoring behavior for `@apply`,
+  `@screen`, `theme()`, and `icon()`; its `/core` subpath exposes
+  adapter-neutral semantics.
 
-Rules, variants, vocabulary, and default theme behavior belong to presets, not
-app-level JavaScript configuration.
+## Official Presets
 
-The standard preset emits a low-specificity foundational reset and theme CSS
-variables through its default preflight. The reset applies `border-box` sizing
-to every element, its `::before` and `::after` pseudo-elements, and `::backdrop`,
-then sets every element's margin and padding to zero and establishes a zero-width
-solid border. It also establishes the document-root and shadow-host line height,
-text-size and tab normalization, configurable sans family, normal font feature
-and variation settings, and transparent tap highlight. Its programmatic
-`preflight: "on-demand"` mode keeps that baseline and emits theme variables
-referenced by generated utilities or by the reset itself; setting
-`preflight: false` disables both. Element-local `reset:*` profiles are explicit
-opt-in deltas layered on that baseline and are not emitted by the preflight.
-They still generate when preflights are disabled, but then omit the shared
-box-model, spacing, border, and inherited tap-highlight normalization; provide
-an equivalent baseline when a complete reset is required. Implemented profiles
-cover headings (`reset:h1`
-through `reset:h6`), links and controls
-(`reset:a|button|select|input-text|textarea`), and lists
-(`reset:li|ol|ul|menu`). They use explicit declarations instead of a generic
-CSS `all` reset, emit no focus/state/placeholder selector rules, and do not
-reset `outline`. `reset:input-text` is limited to text-like inputs;
-`reset:input` is unsupported so callers do not apply one broad profile across
-specialized input types. This profile set is a
-TeaCSS-specific subset inspired by the
-[Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
-adapted to TeaCSS's named atomic rules and merge contract.
+`@teacss/preset-standard` provides the official utilities, theme, conditions,
+shortcuts, preflights, autocomplete data, and merge footprints across common
+layout, typography, visual, animation, SVG, accessibility, and interaction use.
 
-## Boundaries
+The standard preset emits a low-specificity foundational reset and theme
+variables by default. `preflight: "on-demand"` retains the reset and emits only
+variables referenced by generated utilities or the reset itself;
+`preflight: false` disables both. Element-local
+`reset:*` profiles remain explicit utilities and still generate without the
+preflight. Implemented profiles cover `reset:h1`–`reset:h6`,
+`reset:a|button|select|input-text|textarea`, and `reset:li|ol|ul|menu`. There is
+no generic `reset:input` or CSS `all` reset.
 
-> **Core owns mechanisms; presets own vocabulary.**
+`@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
+mask or background utilities with no runtime script.
 
-```txt
-parse -> condition resolution -> normalization -> rule matching -> generation -> tooling
-```
+`@teacss/rule-helpers` supplies framework-neutral builders, value parsers, and
+constants for preset authors. Legacy property-side helper exports do not change
+the suffix-only language contract.
 
-| Layer | Responsibility |
-| --- | --- |
-| `@teacss/core`, `@teacss/config`, `@teacss/runtime` | Parsing, configuration, generation, and shared build runtime. |
-| `@teacss/merge` | Generic class joining, conflict resolution, and plugin APIs. |
-| `@teacss/preset-standard`, `@teacss/preset-icons` | Official vocabulary, themes, rules, and merge footprints. |
-| `teacss` | Unified runtime `cn`; engine APIs are available from `teacss/core`. |
-| integrations / tools | CLI, build integrations, inspector, editor tooling, and Storybook. |
+## Package Boundaries
 
-Standard vocabulary is not hard-coded into Core parsing. Package-local behavior
-stays local unless a public cross-package contract requires composition.
-Integration authors can reuse adapter-neutral directive semantics from
-`@teacss/directives/core` and Node source aggregation from
-`@teacss/runtime/source-generation`; ordinary applications should use the
-matching integration package.
+| Layer | Packages | Responsibility |
+| --- | --- | --- |
+| Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
+| Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
+| Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
+| CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
+| Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
+| Facade | `teacss` | Official `cn` plus `core`, `preset-standard`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+
+Standard vocabulary is never hard-coded into Core. Low-level integration APIs
+stay in their owning packages: `@teacss/directives/core` shares directive
+semantics, and `@teacss/runtime/source-generation` shares Node source
+aggregation. CLI, directives, inspector, language service/server, and the
+separately packaged private VS Code extension are not implied `teacss/*`
+subpaths.
 
 ## Runtime Class Merging
 
-TeaCSS merging is shape-driven. It resolves parsed footprints, ordered
-conditions, importance, and preset-owned sequence semantics without asking the
-generator whether a value is supported.
+Merging is shape-driven and independent of CSS generation:
 
 ```ts
 import { cn } from "teacss";
@@ -163,27 +164,27 @@ cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
-- Different ordered condition sequences do not merge. Importance, source
-  order, and precise footprint overlap determine same-condition winners.
-- Claimed unsupported or empty values still participate by shape; the merger
-  does not restore an earlier token when the winner emits no CSS.
-- `reset:*` is one opaque profile family: reset profiles replace one another,
-  but their emitted declarations do not conflict with ordinary property
-  utilities.
-- Canonical `icon:*` tokens share the icon footprint; non-canonical forms stay
-  opaque.
-- The standard and icon presets export local `cn` functions and merge plugins.
-  The all-in-one `teacss` `cn` composes both official plugins.
+- Only tokens with the same ordered condition sequence can conflict. By default,
+  importance wins first; with equal importance, precise mode removes an earlier
+  footprint only when the later one covers it. Preset plugins refine composite
+  semantics, and surviving tokens keep their original order.
+- Merge does not validate values or restore an earlier token when a winning
+  value emits no CSS.
+- `reset:*` forms one isolated conflict family: profiles replace one another
+  without conflicting with ordinary property utilities.
+- Canonical `icon:*` tokens share the icon footprint. Non-canonical forms are
+  opaque, so different raw strings survive and exact duplicates keep only their
+  last occurrence.
+- The standard and icon presets export preset-local `cn` functions and
+  self-contained merge plugins. The `teacss` `cn` composes both plugins;
+  custom vocabularies compose plugins through `createMerger()`.
 
-## Implemented Surface
+## Tooling and Quality Gate
 
-TeaCSS v0 currently provides:
+Build integrations share the CSS entry, runtime, generator, and directives.
+The inspector exposes live Vite data. Editor features flow from autocomplete
+through the language service and stdio server to VS Code.
 
-- the atomic language, conditions, literal regions, groups, `@apply`, and
-  shortcuts;
-- standard and icon vocabularies with generated references and Storybook pages;
-- CLI and build integrations across the supported workspace packages;
-- inspector and editor features including completion, hover, semantic tokens,
-  document colors, and diagnostics; and
-- the `bun run verify` gate for dependency audit, lint, typecheck, builds,
-  packaging, examples, generated artifacts, and tests.
+`bun run verify` is the shared CI and release gate: dependency audit, lint,
+typecheck, dependency-ordered builds, packaging checks, example builds,
+generated-artifact checks, and tests.
