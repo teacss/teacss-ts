@@ -69,7 +69,7 @@ token set -> parse -> condition resolution -> normalization
 
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
-- The experimental `@teacss/native` package at `packages-engine/native` keeps
+- The experimental `@teacss/addon` package at `packages-engine/addon` keeps
   extraction, source indexing, and the napi-rs binding in one Rust crate. A thin
   JavaScript loader selects one optional platform package for macOS arm64/x64,
   Windows x64 MSVC, or Linux x64 with a glibc 2.17 floor; consumers do not compile
@@ -147,7 +147,7 @@ the suffix-only language contract.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
-| Native (experimental) | `@teacss/native` plus four optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary. |
+| Addon (experimental) | `@teacss/addon` plus four optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary. |
 | Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
@@ -196,14 +196,14 @@ The inspector exposes live Vite data. Editor features flow from autocomplete
 through the language service and stdio server to VS Code.
 
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
-typecheck, Rust formatting/lints/tests, dependency-ordered builds, native
+typecheck, Rust formatting/lints/tests, dependency-ordered builds, addon
 Node/Bun and tarball checks, packaging checks, example builds,
 generated-artifact checks, and tests.
 
-The npm release workflow builds the four declared native targets on matching
+The npm release workflow builds the four declared addon targets on matching
 GitHub runners, aggregates and verifies every platform tarball, then publishes
 the fixed-version Nx project graph. Platform packages are dependency-ordered
-before the thin `@teacss/native` loader. On Apple Silicon macOS,
-`bun run build:native-release` also cross-compiles, validates, and stages all
-four native platform artifacts locally while keeping the matched-runner
+before the thin `@teacss/addon` loader. On Apple Silicon macOS,
+`bun run build:addon-release` also cross-compiles, validates, and stages all
+four addon platform artifacts locally while keeping the matched-runner
 workflow as the publication gate.

@@ -301,7 +301,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "teacss-native-node"
+name = "teacss-addon-node"
 version = "0.3.0"
 dependencies = [
  "napi",

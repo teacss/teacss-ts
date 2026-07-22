@@ -14,7 +14,7 @@ import { join } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const IGNORE = new Set(["node_modules", "dist"]);
-const RUST_ONLY_PACKAGES = new Set([join("packages-engine", "native")]);
+const RUST_ONLY_PACKAGES = new Set([join("packages-engine", "addon")]);
 
 // An assertion is a raw `expect(` or any `assert<Name>(` helper (assertRule,
 // assertShortcut, assertProperties, … — the preset tests' real assertions).

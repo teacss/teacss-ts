@@ -42,7 +42,7 @@ TeaCSS keeps three principles in view:
 │   ├── runtime/              # @teacss/runtime
 │   ├── merge/                # @teacss/merge
 │   ├── autocomplete/         # @teacss/autocomplete
-│   └── native/               # Rust extraction, NAPI loader, and platform npm packages
+│   └── addon/                # Rust extraction, NAPI loader, and platform npm packages
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-icons/         # @teacss/preset-icons
@@ -111,15 +111,15 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.
-- `packages-engine/` owns mechanisms, including the experimental native
+- `packages-engine/` owns mechanisms, including the experimental native addon
   acceleration boundary; `packages-presets/` owns vocabulary, and `packages-integrations/`
   owns public tooling surfaces.
 - Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.
 - Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.
-- On Apple Silicon macOS, `bun run build:native-release` builds and verifies all
-  four native npm platform artifacts locally.
-- Follow `docs/guides/maintaining.md` for local native build prerequisites, the
+- On Apple Silicon macOS, `bun run build:addon-release` builds and verifies all
+  four addon npm platform artifacts locally.
+- Follow `docs/guides/maintaining.md` for local addon build prerequisites, the
   npm release command, and authentication setup.
 
 ## Status

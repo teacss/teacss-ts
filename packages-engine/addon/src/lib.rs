@@ -1,4 +1,4 @@
-//! Native source scanning and Node.js bindings for TeaCSS.
+//! Rust source scanning addon and Node.js bindings for TeaCSS.
 
 mod extractor;
 mod source_index;

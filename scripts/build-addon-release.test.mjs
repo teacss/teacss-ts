@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { cleanNativeReleaseOutputs, createNativeReleasePlan, createReleaseBuildEnvironment, validateReleaseArtifact } from "./build-native-release.mjs";
+import { cleanAddonReleaseOutputs, createAddonReleasePlan, createReleaseBuildEnvironment, validateReleaseArtifact } from "./build-addon-release.mjs";
 
 const temporaryRoots = [];
 
@@ -12,64 +12,64 @@ afterEach(() => {
   }
 });
 
-describe("local native release build", () => {
+describe("local addon release build", () => {
   it("creates all four release artifacts on Apple Silicon", () => {
-    expect(createNativeReleasePlan({ arch: "arm64", cargoTargetDirectory: "/controlled/native-release", platform: "darwin" })).toEqual([
+    expect(createAddonReleasePlan({ arch: "arm64", cargoTargetDirectory: "/controlled/addon-release", platform: "darwin" })).toEqual([
       {
-        artifact: "teacss-native.darwin-arm64.node",
-        args: ["run", "--cwd", "packages-engine/native", "build:platform", "--", "--target=aarch64-apple-darwin"],
+        artifact: "teacss-addon.darwin-arm64.node",
+        args: ["run", "--cwd", "packages-engine/addon", "build:platform", "--", "--target=aarch64-apple-darwin"],
         command: "bun",
-        source: "packages-engine/native/teacss-native.darwin-arm64.node",
+        source: "packages-engine/addon/teacss-addon.darwin-arm64.node",
         target: "aarch64-apple-darwin",
       },
       {
-        artifact: "teacss-native.darwin-x64.node",
-        args: ["build", "--release", "--package", "teacss-native-node", "--target", "x86_64-apple-darwin"],
+        artifact: "teacss-addon.darwin-x64.node",
+        args: ["build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-apple-darwin"],
         command: "cargo",
-        source: "/controlled/native-release/x86_64-apple-darwin/release/libteacss_native_node.dylib",
+        source: "/controlled/addon-release/x86_64-apple-darwin/release/libteacss_addon_node.dylib",
         target: "x86_64-apple-darwin",
       },
       {
-        artifact: "teacss-native.linux-x64-gnu.node",
-        args: ["zigbuild", "--release", "--package", "teacss-native-node", "--target", "x86_64-unknown-linux-gnu.2.17"],
+        artifact: "teacss-addon.linux-x64-gnu.node",
+        args: ["zigbuild", "--release", "--package", "teacss-addon-node", "--target", "x86_64-unknown-linux-gnu.2.17"],
         command: "cargo",
-        source: "/controlled/native-release/x86_64-unknown-linux-gnu/release/libteacss_native_node.so",
+        source: "/controlled/addon-release/x86_64-unknown-linux-gnu/release/libteacss_addon_node.so",
         target: "x86_64-unknown-linux-gnu",
       },
       {
-        artifact: "teacss-native.win32-x64-msvc.node",
-        args: ["xwin", "build", "--release", "--package", "teacss-native-node", "--target", "x86_64-pc-windows-msvc"],
+        artifact: "teacss-addon.win32-x64-msvc.node",
+        args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-pc-windows-msvc"],
         command: "cargo",
-        source: "/controlled/native-release/x86_64-pc-windows-msvc/release/teacss_native_node.dll",
+        source: "/controlled/addon-release/x86_64-pc-windows-msvc/release/teacss_addon_node.dll",
         target: "x86_64-pc-windows-msvc",
       },
     ]);
   });
 
   it("rejects hosts that cannot build both macOS artifacts", () => {
-    expect(() => createNativeReleasePlan({ arch: "x64", platform: "linux" })).toThrow("local native release builds require Apple Silicon macOS");
+    expect(() => createAddonReleasePlan({ arch: "x64", platform: "linux" })).toThrow("local addon release builds require Apple Silicon macOS");
   });
 
-  it("controls Cargo output and ignores external native binding overrides", () => {
+  it("controls Cargo output and ignores external N-API binding overrides", () => {
     const environment = {
       CARGO_TARGET_DIR: "/external/target",
-      NAPI_RS_NATIVE_LIBRARY_PATH: "/external/native.node",
+      NAPI_RS_NATIVE_LIBRARY_PATH: "/external/addon.node",
       PATH: "/usr/bin",
     };
 
-    expect(createReleaseBuildEnvironment(environment, "/controlled/native-release")).toEqual({
-      CARGO_TARGET_DIR: "/controlled/native-release",
+    expect(createReleaseBuildEnvironment(environment, "/controlled/addon-release")).toEqual({
+      CARGO_TARGET_DIR: "/controlled/addon-release",
       PATH: "/usr/bin",
     });
     expect(environment).toEqual({
       CARGO_TARGET_DIR: "/external/target",
-      NAPI_RS_NATIVE_LIBRARY_PATH: "/external/native.node",
+      NAPI_RS_NATIVE_LIBRARY_PATH: "/external/addon.node",
       PATH: "/usr/bin",
     });
   });
 
   it("removes stale generated outputs without touching source files", async () => {
-    const root = mkdtempSync(join(tmpdir(), "teacss-native-release-"));
+    const root = mkdtempSync(join(tmpdir(), "teacss-addon-release-"));
     temporaryRoots.push(root);
     mkdirSync(join(root, "artifacts"));
     mkdirSync(join(root, "npm", "darwin-arm64"), { recursive: true });
@@ -78,23 +78,23 @@ describe("local native release build", () => {
     writeFileSync(join(root, "src", "lib.rs"), "pub fn preserved() {}");
     writeFileSync(join(root, "index.js"), "stale");
     writeFileSync(join(root, "index.d.ts"), "stale");
-    writeFileSync(join(root, "teacss-native.darwin-arm64.node"), "stale");
-    writeFileSync(join(root, "teacss-native.obsolete.node"), "stale");
-    writeFileSync(join(root, "artifacts", "teacss-native.linux-x64-gnu.node"), "stale");
-    writeFileSync(join(root, "npm", "darwin-arm64", "teacss-native.darwin-arm64.node"), "stale");
-    writeFileSync(join(root, "npm", "darwin-arm64", "teacss-native.obsolete.node"), "stale");
+    writeFileSync(join(root, "teacss-addon.darwin-arm64.node"), "stale");
+    writeFileSync(join(root, "teacss-addon.obsolete.node"), "stale");
+    writeFileSync(join(root, "artifacts", "teacss-addon.linux-x64-gnu.node"), "stale");
+    writeFileSync(join(root, "npm", "darwin-arm64", "teacss-addon.darwin-arm64.node"), "stale");
+    writeFileSync(join(root, "npm", "darwin-arm64", "teacss-addon.obsolete.node"), "stale");
 
-    await cleanNativeReleaseOutputs(root);
+    await cleanAddonReleaseOutputs(root);
 
     expect(existsSync(join(root, "package.json"))).toEqual(true);
     expect(existsSync(join(root, "src", "lib.rs"))).toEqual(true);
     expect(existsSync(join(root, "index.js"))).toEqual(false);
     expect(existsSync(join(root, "index.d.ts"))).toEqual(false);
-    expect(existsSync(join(root, "teacss-native.darwin-arm64.node"))).toEqual(false);
-    expect(existsSync(join(root, "teacss-native.obsolete.node"))).toEqual(false);
+    expect(existsSync(join(root, "teacss-addon.darwin-arm64.node"))).toEqual(false);
+    expect(existsSync(join(root, "teacss-addon.obsolete.node"))).toEqual(false);
     expect(existsSync(join(root, "artifacts"))).toEqual(false);
-    expect(existsSync(join(root, "npm", "darwin-arm64", "teacss-native.darwin-arm64.node"))).toEqual(false);
-    expect(existsSync(join(root, "npm", "darwin-arm64", "teacss-native.obsolete.node"))).toEqual(false);
+    expect(existsSync(join(root, "npm", "darwin-arm64", "teacss-addon.darwin-arm64.node"))).toEqual(false);
+    expect(existsSync(join(root, "npm", "darwin-arm64", "teacss-addon.obsolete.node"))).toEqual(false);
   });
 
   it("rejects a Linux artifact above the glibc 2.17 floor", () => {

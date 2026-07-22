@@ -1,11 +1,11 @@
 [package]
-name = "teacss-native-node"
+name = "teacss-addon-node"
 # Root-level test files are included by lib.rs so they can exercise private modules.
 autotests = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "Experimental native source scanning binding for TeaCSS"
+description = "Experimental native source scanning addon for TeaCSS"
 license.workspace = true
 repository.workspace = true
 publish.workspace = true

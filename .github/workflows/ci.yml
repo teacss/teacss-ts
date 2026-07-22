@@ -42,9 +42,9 @@ jobs:
       - name: Verify
         run: bun run verify
 
-  native-platforms:
+  addon-platforms:
     # Linux is covered by the full verify job. Exercise the other host families
-    # declared by @teacss/native without repeating the entire workspace suite.
+    # declared by @teacss/addon without repeating the entire workspace suite.
     strategy:
       fail-fast: false
       matrix:
@@ -68,11 +68,11 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      - name: Check native Rust workspace
-        run: bun run check:native
+      - name: Check addon Rust workspace
+        run: bun run check:addon
 
-      - name: Build and load native package
-        run: bun run build --to @teacss/core --to @teacss/native && bun run check:native-package
+      - name: Build and load addon package
+        run: bun run build --to @teacss/core --to @teacss/addon && bun run check:addon-package
 
   docs:
     runs-on: ubuntu-latest

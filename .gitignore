@@ -24,11 +24,11 @@ pids/
 build/
 dist/
 /target/
-/packages-engine/native/index.d.ts
-/packages-engine/native/index.js
-/packages-engine/native/*.node
-/packages-engine/native/npm/*/*.node
-/packages-engine/native/artifacts/
+/packages-engine/addon/index.d.ts
+/packages-engine/addon/index.js
+/packages-engine/addon/*.node
+/packages-engine/addon/npm/*/*.node
+/packages-engine/addon/artifacts/
 .astro/
 coverage/
 .nyc_output/

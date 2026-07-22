@@ -14,41 +14,41 @@ Reflect.deleteProperty(process.env, "NAPI_RS_NATIVE_LIBRARY_PATH");
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE_ROOT = join(ROOT, "..");
-const NATIVE_ROOT = join(WORKSPACE_ROOT, "packages-engine/native");
+const ADDON_ROOT = join(WORKSPACE_ROOT, "packages-engine/addon");
 const EXPECTED_OPTIONAL_DEPENDENCIES = {
-  "@teacss/native-darwin-arm64": "0.3.0",
-  "@teacss/native-darwin-x64": "0.3.0",
-  "@teacss/native-linux-x64-gnu": "0.3.0",
-  "@teacss/native-win32-x64-msvc": "0.3.0",
+  "@teacss/addon-darwin-arm64": "0.3.0",
+  "@teacss/addon-darwin-x64": "0.3.0",
+  "@teacss/addon-linux-x64-gnu": "0.3.0",
+  "@teacss/addon-win32-x64-msvc": "0.3.0",
 };
 const PLATFORMS = [
   {
     directory: "darwin-arm64",
-    packageName: "@teacss/native-darwin-arm64",
+    packageName: "@teacss/addon-darwin-arm64",
     os: "darwin",
     arch: "arm64",
-    binary: "teacss-native.darwin-arm64.node",
+    binary: "teacss-addon.darwin-arm64.node",
   },
   {
     directory: "darwin-x64",
-    packageName: "@teacss/native-darwin-x64",
+    packageName: "@teacss/addon-darwin-x64",
     os: "darwin",
     arch: "x64",
-    binary: "teacss-native.darwin-x64.node",
+    binary: "teacss-addon.darwin-x64.node",
   },
   {
     directory: "linux-x64-gnu",
-    packageName: "@teacss/native-linux-x64-gnu",
+    packageName: "@teacss/addon-linux-x64-gnu",
     os: "linux",
     arch: "x64",
-    binary: "teacss-native.linux-x64-gnu.node",
+    binary: "teacss-addon.linux-x64-gnu.node",
   },
   {
     directory: "win32-x64-msvc",
-    packageName: "@teacss/native-win32-x64-msvc",
+    packageName: "@teacss/addon-win32-x64-msvc",
     os: "win32",
     arch: "x64",
-    binary: "teacss-native.win32-x64-msvc.node",
+    binary: "teacss-addon.win32-x64-msvc.node",
   },
 ];
 const require = createRequire(import.meta.url);
@@ -82,7 +82,7 @@ function assertDocumentation(files, label) {
 }
 
 function checkRuntime() {
-  const { Scanner, extractCandidates } = require(NATIVE_ROOT);
+  const { Scanner, extractCandidates } = require(ADDON_ROOT);
 
   assert.deepEqual(extractCandidates("p:4 m:2@hover"), expectedCandidates("p:4 m:2@hover"));
   assert.deepEqual(extractCandidates("{p:4;m:2}@hover@md"), expectedCandidates("{p:4;m:2}@hover@md"));
@@ -146,21 +146,21 @@ function checkRuntime() {
 }
 
 function checkRootTarball() {
-  assert.equal(readFileSync(join(NATIVE_ROOT, "LICENSE"), "utf8"), readFileSync(join(WORKSPACE_ROOT, "LICENSE"), "utf8"));
+  assert.equal(readFileSync(join(ADDON_ROOT, "LICENSE"), "utf8"), readFileSync(join(WORKSPACE_ROOT, "LICENSE"), "utf8"));
 
-  const files = packageFiles(NATIVE_ROOT);
-  assert.equal(files.includes("index.js"), true, "native root tarball is missing index.js");
-  assert.equal(files.includes("index.d.ts"), true, "native root tarball is missing index.d.ts");
-  assertDocumentation(files, "native root");
+  const files = packageFiles(ADDON_ROOT);
+  assert.equal(files.includes("index.js"), true, "addon root tarball is missing index.js");
+  assert.equal(files.includes("index.d.ts"), true, "addon root tarball is missing index.d.ts");
+  assertDocumentation(files, "addon root");
   assert.deepEqual(
     files.filter((path) => path.endsWith(".node")),
     [],
-    "native root tarball must not duplicate platform binaries",
+    "addon root tarball must not duplicate platform binaries",
   );
 }
 
 function checkPlatformTarball(platform) {
-  const packageRoot = join(NATIVE_ROOT, "npm", platform.directory);
+  const packageRoot = join(ADDON_ROOT, "npm", platform.directory);
   assert.equal(readFileSync(join(packageRoot, "LICENSE"), "utf8"), readFileSync(join(WORKSPACE_ROOT, "LICENSE"), "utf8"), `${platform.packageName} LICENSE differs from the workspace license`);
 
   const files = packageFiles(packageRoot);
@@ -181,18 +181,18 @@ function createTarball(packageRoot, destination, filename) {
 }
 
 function checkInstalledTarballs(platform) {
-  const temporaryRoot = mkdtempSync(join(tmpdir(), "teacss-native-install-"));
+  const temporaryRoot = mkdtempSync(join(tmpdir(), "teacss-addon-install-"));
   try {
-    createTarball(NATIVE_ROOT, temporaryRoot, "native.tgz");
-    createTarball(join(NATIVE_ROOT, "npm", platform.directory), temporaryRoot, "native-platform.tgz");
+    createTarball(ADDON_ROOT, temporaryRoot, "addon.tgz");
+    createTarball(join(ADDON_ROOT, "npm", platform.directory), temporaryRoot, "addon-platform.tgz");
     writeFileSync(
       join(temporaryRoot, "package.json"),
       `${JSON.stringify(
         {
           private: true,
           dependencies: {
-            "@teacss/native": "file:./native.tgz",
-            [platform.packageName]: "file:./native-platform.tgz",
+            "@teacss/addon": "file:./addon.tgz",
+            [platform.packageName]: "file:./addon-platform.tgz",
           },
         },
         null,
@@ -203,13 +203,13 @@ function checkInstalledTarballs(platform) {
       cwd: temporaryRoot,
     });
 
-    const installedManifest = JSON.parse(readFileSync(join(temporaryRoot, "node_modules/@teacss/native/package.json"), "utf8"));
+    const installedManifest = JSON.parse(readFileSync(join(temporaryRoot, "node_modules/@teacss/addon/package.json"), "utf8"));
     assert.deepEqual(installedManifest.optionalDependencies, EXPECTED_OPTIONAL_DEPENDENCIES);
 
     const smoke = `
       const assert = require("node:assert/strict");
-      const native = require("@teacss/native");
-      assert.deepEqual(native.extractCandidates("p:4 m:2@hover"), ["p:4", "m:2@hover"]);
+      const addon = require("@teacss/addon");
+      assert.deepEqual(addon.extractCandidates("p:4 m:2@hover"), ["p:4", "m:2@hover"]);
     `;
     const env = { ...process.env, NAPI_RS_ENFORCE_VERSION_CHECK: "1" };
     run(process.execPath, ["-e", smoke], { cwd: temporaryRoot, env });
@@ -220,7 +220,7 @@ function checkInstalledTarballs(platform) {
 }
 
 const hostPlatform = PLATFORMS.find(({ os, arch }) => os === process.platform && arch === process.arch);
-if (!hostPlatform) throw new Error(`unsupported native package verification host: ${process.platform}-${process.arch}`);
+if (!hostPlatform) throw new Error(`unsupported addon package verification host: ${process.platform}-${process.arch}`);
 
 checkRuntime();
 checkRootTarball();
@@ -229,7 +229,7 @@ checkInstalledTarballs(hostPlatform);
 
 if (process.argv.includes("--all-platforms")) {
   for (const platform of PLATFORMS) checkPlatformTarball(platform);
-  console.log("✓ @teacss/native and all four platform tarballs are complete and publishable");
+  console.log("✓ @teacss/addon and all four platform tarballs are complete and publishable");
 } else {
-  console.log(`✓ @teacss/native loads through ${hostPlatform.packageName} in Node and Bun; both tarballs are complete`);
+  console.log(`✓ @teacss/addon loads through ${hostPlatform.packageName} in Node and Bun; both tarballs are complete`);
 }

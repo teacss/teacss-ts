@@ -1,25 +1,25 @@
 {
-  "name": "@teacss/native-darwin-x64",
+  "name": "@teacss/addon-win32-x64-msvc",
   "version": "0.3.0",
-  "description": "Experimental native source scanning backend for TeaCSS.",
+  "description": "Experimental native source scanning addon for TeaCSS.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/teacss/teacss.git",
-    "directory": "packages-engine/native"
+    "directory": "packages-engine/addon"
   },
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
-  "main": "teacss-native.darwin-x64.node",
+  "main": "teacss-addon.win32-x64-msvc.node",
   "files": [
-    "teacss-native.darwin-x64.node"
+    "teacss-addon.win32-x64-msvc.node"
   ],
   "engines": {
     "node": ">=22.12.0"
   },
   "os": [
-    "darwin"
+    "win32"
   ],
   "cpu": [
     "x64"

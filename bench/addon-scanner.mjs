@@ -4,7 +4,7 @@ import { extractorSplit } from "../packages-engine/core/dist/index.js";
 import { createAppCorpus } from "./app-corpus.mjs";
 
 const require = createRequire(import.meta.url);
-const { Scanner: TeaCssScanner } = require("../packages-engine/native");
+const { Scanner: TeaCssScanner } = require("../packages-engine/addon");
 const { Scanner: OxideScanner } = require("./node_modules/@tailwindcss/oxide");
 const { version: oxideVersion } = require("./node_modules/@tailwindcss/oxide/package.json");
 const RUNS = 10;
@@ -41,7 +41,7 @@ function initializeJavaScript(sources) {
   return { bySource, candidates };
 }
 
-function initializeNative(sources) {
+function initializeAddon(sources) {
   const scanner = new TeaCssScanner();
   const delta = scanner.updateSources(sources);
   return { candidates: new Set(delta.added), initialRemoved: delta.removed, scanner };
@@ -62,7 +62,7 @@ function updateJavaScript(state, source) {
   state.candidates = candidates;
 }
 
-function updateNative(state, source) {
+function updateAddon(state, source) {
   const delta = state.scanner.updateSources([source]);
   for (const candidate of delta.removed) state.candidates.delete(candidate);
   for (const candidate of delta.added) state.candidates.add(candidate);
@@ -78,10 +78,10 @@ function assertCandidates(label, actual, expected) {
   assert.deepEqual([...actual].sort(), [...expected].sort(), `${label} candidates`);
 }
 
-function assertNativeCandidates(state, expected) {
-  assert.deepEqual(state.initialRemoved, [], "@teacss/native initial removed candidates");
-  assertCandidates("@teacss/native delta state", state.candidates, expected);
-  assertCandidates("@teacss/native scanner state", new Set(state.scanner.getAllCandidates()), expected);
+function assertAddonCandidates(state, expected) {
+  assert.deepEqual(state.initialRemoved, [], "@teacss/addon initial removed candidates");
+  assertCandidates("@teacss/addon delta state", state.candidates, expected);
+  assertCandidates("@teacss/addon scanner state", new Set(state.scanner.getAllCandidates()), expected);
 }
 
 function assertOxideCandidates(state, expected) {
@@ -89,11 +89,11 @@ function assertOxideCandidates(state, expected) {
   assertCandidates("@tailwindcss/oxide scanner state", new Set(state.scanner.scan()), expected);
 }
 
-function result(label, javaScript, native, oxide) {
+function result(label, javaScript, addon, oxide) {
   const javaScriptMedian = median(javaScript);
-  const nativeMedian = median(native);
+  const addonMedian = median(addon);
   const oxideMedian = median(oxide);
-  console.log(`${label}: current JS ${javaScriptMedian.toFixed(3)}ms | @teacss/native ${nativeMedian.toFixed(3)}ms | Oxide ${oxideMedian.toFixed(3)}ms | Tea/Oxide time ${(nativeMedian / oxideMedian).toFixed(2)}x`);
+  console.log(`${label}: current JS ${javaScriptMedian.toFixed(3)}ms | @teacss/addon ${addonMedian.toFixed(3)}ms | Oxide ${oxideMedian.toFixed(3)}ms | Tea/Oxide time ${(addonMedian / oxideMedian).toFixed(2)}x`);
 }
 
 function runScenario({ label, fileCount, occurrenceCount, uniqueCount }) {
@@ -122,10 +122,10 @@ function runScenario({ label, fileCount, occurrenceCount, uniqueCount }) {
   const changedTeaCandidates = new Set([...initialTeaCandidates, "bench:changed"]);
   const changedTailwindCandidates = new Set([...initialTailwindCandidates, "bench:changed"]);
   const initialJavaScript = [];
-  const initialNative = [];
+  const initialAddon = [];
   const initialOxide = [];
   const incrementalJavaScript = [];
-  const incrementalNative = [];
+  const incrementalAddon = [];
   const incrementalOxide = [];
 
   assert.equal(initialTeaCandidates.size, uniqueCount, "TeaCSS corpus unique candidates");
@@ -134,56 +134,56 @@ function runScenario({ label, fileCount, occurrenceCount, uniqueCount }) {
   for (let iteration = 0; iteration < WARMUPS + RUNS; iteration++) {
     const javaScriptInitial = measure(() => initializeJavaScript(teaSources));
     const javaScript = javaScriptInitial.value;
-    let nativeInitial;
+    let addonInitial;
     let oxideInitial;
 
     if (iteration % 2 === 0) {
-      nativeInitial = measure(() => initializeNative(teaSources));
+      addonInitial = measure(() => initializeAddon(teaSources));
       oxideInitial = measure(() => initializeOxide(tailwindSources));
     } else {
       oxideInitial = measure(() => initializeOxide(tailwindSources));
-      nativeInitial = measure(() => initializeNative(teaSources));
+      addonInitial = measure(() => initializeAddon(teaSources));
     }
 
-    const native = nativeInitial.value;
+    const addon = addonInitial.value;
     const oxide = oxideInitial.value;
     assertCandidates("current JavaScript", javaScript.candidates, initialTeaCandidates);
-    assertNativeCandidates(native, initialTeaCandidates);
+    assertAddonCandidates(addon, initialTeaCandidates);
     assertOxideCandidates(oxide, initialTailwindCandidates);
 
     const javaScriptIncremental = measure(() => updateJavaScript(javaScript, changedTeaSource));
-    let nativeIncremental;
+    let addonIncremental;
     let oxideIncremental;
 
     if (iteration % 2 === 0) {
-      nativeIncremental = measure(() => updateNative(native, changedTeaSource));
+      addonIncremental = measure(() => updateAddon(addon, changedTeaSource));
       oxideIncremental = measure(() => updateOxide(oxide, changedTailwindSource));
     } else {
       oxideIncremental = measure(() => updateOxide(oxide, changedTailwindSource));
-      nativeIncremental = measure(() => updateNative(native, changedTeaSource));
+      addonIncremental = measure(() => updateAddon(addon, changedTeaSource));
     }
 
     assertCandidates("current JavaScript after update", javaScript.candidates, changedTeaCandidates);
-    assertNativeCandidates(native, changedTeaCandidates);
+    assertAddonCandidates(addon, changedTeaCandidates);
     assertOxideCandidates(oxide, changedTailwindCandidates);
 
     if (iteration >= WARMUPS) {
       initialJavaScript.push(javaScriptInitial.elapsed);
-      initialNative.push(nativeInitial.elapsed);
+      initialAddon.push(addonInitial.elapsed);
       initialOxide.push(oxideInitial.elapsed);
       incrementalJavaScript.push(javaScriptIncremental.elapsed);
-      incrementalNative.push(nativeIncremental.elapsed);
+      incrementalAddon.push(addonIncremental.elapsed);
       incrementalOxide.push(oxideIncremental.elapsed);
     }
   }
 
   console.log(`\n${label}: ${fileCount} sources, ${occurrenceCount.toLocaleString("en-US")} occurrences, ${uniqueCount.toLocaleString("en-US")} paired unique candidates`);
   console.log(`input: TeaCSS ${teaBytes.toLocaleString("en-US")} bytes | Tailwind ${tailwindBytes.toLocaleString("en-US")} bytes | Tea/Tailwind bytes ${(teaBytes / tailwindBytes).toFixed(2)}x`);
-  result("initial batch (warm process)", initialJavaScript, initialNative, initialOxide);
-  result("single-source add", incrementalJavaScript, incrementalNative, incrementalOxide);
+  result("initial batch (warm process)", initialJavaScript, initialAddon, initialOxide);
+  result("single-source add", incrementalJavaScript, incrementalAddon, incrementalOxide);
 }
 
-console.log(`TeaCSS native scanner vs @tailwindcss/oxide ${oxideVersion} on paired synthetic literal corpora`);
+console.log(`TeaCSS addon scanner vs @tailwindcss/oxide ${oxideVersion} on paired synthetic literal corpora`);
 console.log(`Rayon threads: ${process.env.RAYON_NUM_THREADS ?? "default"}`);
 console.log(`median of ${RUNS} runs after ${WARMUPS} warmups; Tea/Oxide time below 1.00x means TeaCSS is faster`);
 console.log("incremental case adds one candidate; TeaCSS also supports source replacement/removal semantics, which Oxide's add-only scanFiles comparison does not measure");

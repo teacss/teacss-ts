@@ -22,14 +22,14 @@ it("rejects parameterized tests marked with .only", () => {
   }
 });
 
-it("lets the native Cargo workspace rely on Rust tests", () => {
+it("lets the addon Cargo workspace rely on Rust tests", () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-test-gate-"));
 
   try {
-    const packageDir = join(root, "packages-engine", "native");
+    const packageDir = join(root, "packages-engine", "addon");
     mkdirSync(packageDir, { recursive: true });
-    writeFileSync(join(packageDir, "Cargo.toml"), '[package]\nname = "teacss-native-node"\nversion = "0.3.0"\n');
-    writeFileSync(join(packageDir, "package.json"), '{"name":"@teacss/native","private":true}\n');
+    writeFileSync(join(packageDir, "Cargo.toml"), '[package]\nname = "teacss-addon-node"\nversion = "0.3.0"\n');
+    writeFileSync(join(packageDir, "package.json"), '{"name":"@teacss/addon","private":true}\n');
 
     const result = spawnSync("node", [gatePath], { cwd: root, encoding: "utf8" });
 

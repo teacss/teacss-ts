@@ -1,13 +1,13 @@
 {
-  "name": "@teacss/native",
+  "name": "@teacss/addon",
   "version": "0.3.0",
-  "description": "Experimental native source scanning backend for TeaCSS.",
+  "description": "Experimental native source scanning addon for TeaCSS.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/teacss/teacss.git",
-    "directory": "packages-engine/native"
+    "directory": "packages-engine/addon"
   },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
@@ -24,16 +24,16 @@
     "build": "bun run build:platform && bun run artifacts",
     "build:debug": "napi build --platform",
     "build:platform": "napi build --platform --release",
-    "test": "cargo test --package teacss-native-node"
+    "test": "cargo test --package teacss-addon-node"
   },
   "devDependencies": {
     "@napi-rs/cli": "3.7.0"
   },
   "optionalDependencies": {
-    "@teacss/native-darwin-arm64": "workspace:*",
-    "@teacss/native-darwin-x64": "workspace:*",
-    "@teacss/native-linux-x64-gnu": "workspace:*",
-    "@teacss/native-win32-x64-msvc": "workspace:*"
+    "@teacss/addon-darwin-arm64": "workspace:*",
+    "@teacss/addon-darwin-x64": "workspace:*",
+    "@teacss/addon-linux-x64-gnu": "workspace:*",
+    "@teacss/addon-win32-x64-msvc": "workspace:*"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -42,8 +42,8 @@
     "access": "public"
   },
   "napi": {
-    "binaryName": "teacss-native",
-    "packageName": "@teacss/native",
+    "binaryName": "teacss-addon",
+    "packageName": "@teacss/addon",
     "targets": [
       "aarch64-apple-darwin",
       "x86_64-apple-darwin",

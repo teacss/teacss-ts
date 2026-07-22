@@ -1,7 +1,7 @@
-# @teacss/native
+# @teacss/addon
 
-Experimental native source scanning primitives for TeaCSS, implemented with
-Rust and napi-rs.
+Experimental source-scanning primitives for TeaCSS, implemented as a native
+Node.js addon with Rust and napi-rs.
 
 The package mirrors TeaCSS's vocabulary-neutral default extraction behavior:
 colon utilities, suffix conditions, grouped declarations, arbitrary values,
@@ -9,7 +9,7 @@ and arbitrary selectors remain intact. It does not decide whether a candidate
 matches a configured preset.
 
 ```js
-const { Scanner, extractCandidates } = require("@teacss/native");
+const { Scanner, extractCandidates } = require("@teacss/addon");
 
 extractCandidates('{p:4;m:2}@hover');
 // ['p:4@hover', 'm:2@hover']
@@ -23,7 +23,7 @@ scanner.getAllCandidates();
 removals from each update, so changing one source does not require rebuilding
 the entire candidate index.
 
-Native inputs must be well-formed UTF-16. Malformed JavaScript strings throw
+Inputs to the addon must be well-formed UTF-16. Malformed JavaScript strings throw
 instead of being normalized, which prevents distinct source IDs from silently
 colliding at the N-API boundary.
 
@@ -46,7 +46,7 @@ files.
 
 ## Release status
 
-`@teacss/native` is published as a thin loader with optional packages for:
+`@teacss/addon` is published as a thin loader with optional packages for:
 
 - macOS arm64 and x64;
 - Windows x64 with the MSVC ABI;
@@ -57,11 +57,11 @@ four artifacts, verifies their tarballs, and publishes platform packages before
 the loader. The package remains experimental and Core does not select it
 automatically.
 
-On Apple Silicon macOS, repository maintainers can build the complete native
+On Apple Silicon macOS, repository maintainers can build the complete addon
 release set locally from the workspace root:
 
 ```bash
-bun run build:native-release
+bun run build:addon-release
 ```
 
 The command rejects stale or incomplete output, verifies each binary format and

@@ -3,54 +3,54 @@ import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, readdir, readFile, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { stageNativeArtifacts } from "../packages-engine/native/scripts/move-artifacts.mjs";
+import { stageAddonArtifacts } from "../packages-engine/addon/scripts/move-artifacts.mjs";
 
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const defaultNativeRoot = join(workspaceRoot, "packages-engine/native");
-const defaultCargoTargetDirectory = join(workspaceRoot, "target/native-release");
+const defaultAddonRoot = join(workspaceRoot, "packages-engine/addon");
+const defaultCargoTargetDirectory = join(workspaceRoot, "target/addon-release");
 const cargoToolVersions = {
   "cargo-xwin": "0.23.0",
   "cargo-zigbuild": "0.23.0",
 };
 const releaseArtifacts = [
-  { directory: "darwin-arm64", file: "teacss-native.darwin-arm64.node", kind: "darwin-arm64" },
-  { directory: "darwin-x64", file: "teacss-native.darwin-x64.node", kind: "darwin-x64" },
-  { directory: "linux-x64-gnu", file: "teacss-native.linux-x64-gnu.node", kind: "linux-x64-gnu" },
-  { directory: "win32-x64-msvc", file: "teacss-native.win32-x64-msvc.node", kind: "win32-x64-msvc" },
+  { directory: "darwin-arm64", file: "teacss-addon.darwin-arm64.node", kind: "darwin-arm64" },
+  { directory: "darwin-x64", file: "teacss-addon.darwin-x64.node", kind: "darwin-x64" },
+  { directory: "linux-x64-gnu", file: "teacss-addon.linux-x64-gnu.node", kind: "linux-x64-gnu" },
+  { directory: "win32-x64-msvc", file: "teacss-addon.win32-x64-msvc.node", kind: "win32-x64-msvc" },
 ];
 
-export function createNativeReleasePlan({ platform = process.platform, arch = process.arch, cargoTargetDirectory = defaultCargoTargetDirectory } = {}) {
+export function createAddonReleasePlan({ platform = process.platform, arch = process.arch, cargoTargetDirectory = defaultCargoTargetDirectory } = {}) {
   if (platform !== "darwin" || arch !== "arm64") {
-    throw new Error("local native release builds require Apple Silicon macOS");
+    throw new Error("local addon release builds require Apple Silicon macOS");
   }
 
   return [
     {
-      artifact: "teacss-native.darwin-arm64.node",
-      args: ["run", "--cwd", "packages-engine/native", "build:platform", "--", "--target=aarch64-apple-darwin"],
+      artifact: "teacss-addon.darwin-arm64.node",
+      args: ["run", "--cwd", "packages-engine/addon", "build:platform", "--", "--target=aarch64-apple-darwin"],
       command: "bun",
-      source: "packages-engine/native/teacss-native.darwin-arm64.node",
+      source: "packages-engine/addon/teacss-addon.darwin-arm64.node",
       target: "aarch64-apple-darwin",
     },
     {
-      artifact: "teacss-native.darwin-x64.node",
-      args: ["build", "--release", "--package", "teacss-native-node", "--target", "x86_64-apple-darwin"],
+      artifact: "teacss-addon.darwin-x64.node",
+      args: ["build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-apple-darwin"],
       command: "cargo",
-      source: join(cargoTargetDirectory, "x86_64-apple-darwin/release/libteacss_native_node.dylib"),
+      source: join(cargoTargetDirectory, "x86_64-apple-darwin/release/libteacss_addon_node.dylib"),
       target: "x86_64-apple-darwin",
     },
     {
-      artifact: "teacss-native.linux-x64-gnu.node",
-      args: ["zigbuild", "--release", "--package", "teacss-native-node", "--target", "x86_64-unknown-linux-gnu.2.17"],
+      artifact: "teacss-addon.linux-x64-gnu.node",
+      args: ["zigbuild", "--release", "--package", "teacss-addon-node", "--target", "x86_64-unknown-linux-gnu.2.17"],
       command: "cargo",
-      source: join(cargoTargetDirectory, "x86_64-unknown-linux-gnu/release/libteacss_native_node.so"),
+      source: join(cargoTargetDirectory, "x86_64-unknown-linux-gnu/release/libteacss_addon_node.so"),
       target: "x86_64-unknown-linux-gnu",
     },
     {
-      artifact: "teacss-native.win32-x64-msvc.node",
-      args: ["xwin", "build", "--release", "--package", "teacss-native-node", "--target", "x86_64-pc-windows-msvc"],
+      artifact: "teacss-addon.win32-x64-msvc.node",
+      args: ["xwin", "build", "--release", "--package", "teacss-addon-node", "--target", "x86_64-pc-windows-msvc"],
       command: "cargo",
-      source: join(cargoTargetDirectory, "x86_64-pc-windows-msvc/release/teacss_native_node.dll"),
+      source: join(cargoTargetDirectory, "x86_64-pc-windows-msvc/release/teacss_addon_node.dll"),
       target: "x86_64-pc-windows-msvc",
     },
   ];
@@ -74,13 +74,13 @@ async function cleanNodeFiles(directory) {
   await Promise.all(entries.filter((entry) => entry.isFile() && entry.name.endsWith(".node")).map((entry) => rm(join(directory, entry.name), { force: true })));
 }
 
-async function cleanNativeIntermediates(nativeRoot) {
-  await Promise.all([rm(join(nativeRoot, "artifacts"), { force: true, recursive: true }), cleanNodeFiles(nativeRoot)]);
+async function cleanAddonIntermediates(addonRoot) {
+  await Promise.all([rm(join(addonRoot, "artifacts"), { force: true, recursive: true }), cleanNodeFiles(addonRoot)]);
 }
 
-export async function cleanNativeReleaseOutputs(nativeRoot = defaultNativeRoot) {
-  await cleanNativeIntermediates(nativeRoot);
-  await Promise.all([rm(join(nativeRoot, "index.js"), { force: true }), rm(join(nativeRoot, "index.d.ts"), { force: true }), ...releaseArtifacts.map(({ directory }) => cleanNodeFiles(join(nativeRoot, "npm", directory)))]);
+export async function cleanAddonReleaseOutputs(addonRoot = defaultAddonRoot) {
+  await cleanAddonIntermediates(addonRoot);
+  await Promise.all([rm(join(addonRoot, "index.js"), { force: true }), rm(join(addonRoot, "index.d.ts"), { force: true }), ...releaseArtifacts.map(({ directory }) => cleanNodeFiles(join(addonRoot, "npm", directory)))]);
 }
 
 async function cleanPlannedBuildOutputs(plan) {
@@ -97,7 +97,7 @@ function newerThan(left, right) {
 
 export function validateReleaseArtifact(binary, kind) {
   if (!releaseArtifacts.some((artifact) => artifact.kind === kind)) {
-    throw new Error(`unknown native artifact kind: ${kind}`);
+    throw new Error(`unknown addon artifact kind: ${kind}`);
   }
   if (!binary.includes(Buffer.from("napi_register_module_v1"))) {
     throw new Error(`${kind} artifact does not export napi_register_module_v1`);
@@ -146,7 +146,7 @@ function commandOutput(command, args) {
 
 function requireBuildTools() {
   if (commandOutput("zig", ["version"]) !== "0.16.0") {
-    throw new Error("Zig 0.16.0 is required for local native release builds");
+    throw new Error("Zig 0.16.0 is required for local addon release builds");
   }
 
   for (const [command, version] of Object.entries(cargoToolVersions)) {
@@ -175,7 +175,7 @@ async function assertCompleteArtifacts(artifactRoot) {
     .map((entry) => entry.name)
     .sort();
   if (actual.length !== expected.length || actual.some((file, index) => file !== expected[index])) {
-    throw new Error(`native release artifacts are incomplete: expected ${expected.join(", ")}; received ${actual.join(", ")}`);
+    throw new Error(`addon release artifacts are incomplete: expected ${expected.join(", ")}; received ${actual.join(", ")}`);
   }
 
   for (const { file, kind } of releaseArtifacts) {
@@ -183,12 +183,12 @@ async function assertCompleteArtifacts(artifactRoot) {
   }
 }
 
-export async function buildNativeRelease() {
-  const plan = createNativeReleasePlan();
-  const artifactRoot = join(defaultNativeRoot, "artifacts");
+export async function buildAddonRelease() {
+  const plan = createAddonReleasePlan();
+  const artifactRoot = join(defaultAddonRoot, "artifacts");
   const buildEnv = createReleaseBuildEnvironment(requireBuildTools());
 
-  await Promise.all([cleanNativeReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
+  await Promise.all([cleanAddonReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
   try {
     execute("rustup", ["target", "add", "aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "--toolchain", "1.95.0"], { env: buildEnv });
     execute("bun", ["run", "build", "--to", "@teacss/core"], { env: buildEnv });
@@ -201,19 +201,19 @@ export async function buildNativeRelease() {
     }
 
     await assertCompleteArtifacts(artifactRoot);
-    await stageNativeArtifacts({ artifactRoot, nativeRoot: defaultNativeRoot });
-    await Promise.all([cleanNativeIntermediates(defaultNativeRoot), cleanPlannedBuildOutputs(plan)]);
-    execute("bun", ["run", "check:native-release"], { env: buildEnv });
-    console.log("\n✓ built and verified all four native npm release artifacts");
+    await stageAddonArtifacts({ artifactRoot, addonRoot: defaultAddonRoot });
+    await Promise.all([cleanAddonIntermediates(defaultAddonRoot), cleanPlannedBuildOutputs(plan)]);
+    execute("bun", ["run", "check:addon-release"], { env: buildEnv });
+    console.log("\n✓ built and verified all four addon npm release artifacts");
   } catch (error) {
-    await Promise.all([cleanNativeReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
+    await Promise.all([cleanAddonReleaseOutputs(), cleanPlannedBuildOutputs(plan)]);
     throw error;
   }
 }
 
 const isDirectRun = process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
 if (isDirectRun) {
-  buildNativeRelease().catch((error) => {
+  buildAddonRelease().catch((error) => {
     console.error(`✖ ${error instanceof Error ? error.message : error}`);
     process.exitCode = 1;
   });

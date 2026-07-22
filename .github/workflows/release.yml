@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  native-platforms:
+  addon-platforms:
     name: Build ${{ matrix.target }}
     strategy:
       fail-fast: false
@@ -61,27 +61,27 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      - name: Build native test dependency
+      - name: Build addon test dependency
         run: bun run build --to @teacss/core
 
-      - name: Build native target
-        run: bun run --cwd packages-engine/native build:platform -- --target=${{ matrix.target }} ${{ matrix.build-flags }}
+      - name: Build addon target
+        run: bun run --cwd packages-engine/addon build:platform -- --target=${{ matrix.target }} ${{ matrix.build-flags }}
 
-      - name: Stage and check native package
-        run: bun run --cwd packages-engine/native artifacts && bun run check:native-package
+      - name: Stage and check addon package
+        run: bun run --cwd packages-engine/addon artifacts && bun run check:addon-package
 
-      - name: Upload native artifact
+      - name: Upload addon artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: native-${{ matrix.target }}
-          path: packages-engine/native/teacss-native.${{ matrix.platform }}.node
+          name: addon-${{ matrix.target }}
+          path: packages-engine/addon/teacss-addon.${{ matrix.platform }}.node
           if-no-files-found: error
           compression-level: 0
 
   release:
     name: Verify and publish npm packages
     if: github.ref == 'refs/heads/master'
-    needs: native-platforms
+    needs: addon-platforms
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -110,18 +110,18 @@ jobs:
       - name: Verify workspace
         run: bun run verify
 
-      - name: Download native artifacts
+      - name: Download addon artifacts
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          pattern: native-*
-          path: packages-engine/native/artifacts
+          pattern: addon-*
+          path: packages-engine/addon/artifacts
           merge-multiple: true
 
-      - name: Stage native artifacts
-        run: bun run --cwd packages-engine/native artifacts -- --from ./artifacts
+      - name: Stage addon artifacts
+        run: bun run --cwd packages-engine/addon artifacts -- --from ./artifacts
 
-      - name: Verify complete native release
-        run: bun run check:native-release
+      - name: Verify complete addon release
+        run: bun run check:addon-release
 
       - name: Preview packages
         if: inputs.dry_run
