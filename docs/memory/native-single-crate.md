@@ -4,9 +4,9 @@ Status: accepted
 
 ## Context
 
-The Rust extractor and source index had only one consumer: the private
-`@teacss/native` napi-rs binding. Neither Rust crate is published independently,
-and no second host needs a reusable core boundary.
+The Rust extractor and source index have one consumer: the `@teacss/native`
+napi-rs binding. The Rust crate is not published independently, and no second
+host needs a reusable core boundary.
 
 ## Decision
 

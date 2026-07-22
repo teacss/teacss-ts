@@ -1,0 +1,30 @@
+{
+  "name": "@teacss/native-win32-x64-msvc",
+  "version": "0.3.0",
+  "description": "Experimental native source scanning backend for TeaCSS.",
+  "homepage": "https://css.teasim.com",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teacss/teacss.git",
+    "directory": "packages-engine/native"
+  },
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "main": "teacss-native.win32-x64-msvc.node",
+  "files": [
+    "teacss-native.win32-x64-msvc.node"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

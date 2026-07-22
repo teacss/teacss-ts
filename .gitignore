@@ -27,6 +27,8 @@ dist/
 /packages-engine/native/index.d.ts
 /packages-engine/native/index.js
 /packages-engine/native/*.node
+/packages-engine/native/npm/*/*.node
+/packages-engine/native/artifacts/
 .astro/
 coverage/
 .nyc_output/

@@ -1,0 +1,33 @@
+{
+  "name": "@teacss/native-linux-x64-gnu",
+  "version": "0.3.0",
+  "description": "Experimental native source scanning backend for TeaCSS.",
+  "homepage": "https://css.teasim.com",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teacss/teacss.git",
+    "directory": "packages-engine/native"
+  },
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "main": "teacss-native.linux-x64-gnu.node",
+  "files": [
+    "teacss-native.linux-x64-gnu.node"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "libc": [
+    "glibc"
+  ]
+}

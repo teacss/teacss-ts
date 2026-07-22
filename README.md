@@ -42,7 +42,7 @@ TeaCSS keeps three principles in view:
 │   ├── runtime/              # @teacss/runtime
 │   ├── merge/                # @teacss/merge
 │   ├── autocomplete/         # @teacss/autocomplete
-│   └── native/               # private Rust extraction, source index, and NAPI binding
+│   └── native/               # Rust extraction, NAPI loader, and platform npm packages
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-icons/         # @teacss/preset-icons
@@ -111,8 +111,8 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.
-- `packages-engine/` owns mechanisms, including the private native acceleration
-  boundary; `packages-presets/` owns vocabulary, and `packages-integrations/`
+- `packages-engine/` owns mechanisms, including the experimental native
+  acceleration boundary; `packages-presets/` owns vocabulary, and `packages-integrations/`
   owns public tooling surfaces.
 - Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.

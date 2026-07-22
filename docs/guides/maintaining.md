@@ -13,7 +13,7 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 
 Run the narrowest useful set:
 
-- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, Rust formatting/lints/tests, dependency-ordered build, native Node/Bun and tarball checks, packaging checks, example builds, and the root `bun run test` command. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
+- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, Rust formatting/lints/tests, dependency-ordered build, native Node/Bun and host-tarball checks, packaging checks, example builds, and the root `bun run test` command. The npm release workflow adds the all-platform native tarball gate after aggregating its four runner artifacts. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
 - **Behavior changes** — start with the affected test file or `bun run test:rules` for the standard preset; add `bun run build` / `bun run typecheck` when types or build wiring change. Finish with `bun run verify`. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
@@ -32,11 +32,16 @@ All versioned workspace manifests use the root manifest version. Before a
 release, update them together; `bun run verify` checks that the release
 configuration remains valid.
 
-Authenticate once with npmjs before publishing. Keep the credential in your
-user-level npm configuration or secret manager, never in this repository:
+The repository's GitHub Actions settings must provide an npm granular access
+token as the `NPM_TOKEN` secret. Give it read/write access to the TeaCSS scope
+and enable bypass 2FA for non-interactive publishing. The npm identity must be
+allowed to publish every public TeaCSS package, including all four
+`@teacss/native-*` names. Keep this credential in GitHub secrets, never in the
+repository. Locally, authenticate GitHub CLI once so the release command can
+dispatch the protected workflow:
 
 ```bash
-npm login --registry=https://registry.npmjs.org/
+gh auth login
 ```
 
 Preview the complete release without publishing:
@@ -51,14 +56,20 @@ Publish the current manifest version with one command:
 bun run release
 ```
 
-The command verifies the npmjs identity, runs the full `verify` gate, and then
-uses Nx to publish every public package to `https://registry.npmjs.org/` with
-the `latest` tag. Nx follows workspace dependency order; Bun replaces
-`workspace:*` dependencies with the matching package version while packing.
-Private workspaces such as `@teacss/vscode` and the experimental
-`@teacss/native` binding are not published. Native stays private because the
-repository currently builds only the executing host's `.node` artifact; a
-public package requires an explicit supported-platform artifact strategy.
+Both commands dispatch `.github/workflows/release.yml` from `master`. The
+workflow builds macOS arm64/x64, Windows x64 MSVC, and Linux x64 glibc 2.17
+native artifacts on matching runners. The release job runs the full `verify`
+gate before downloading those artifacts into an isolated directory, then
+aggregates them and runs the all-platform tarball gate. Finally, it uses Nx to
+publish every public package to `https://registry.npmjs.org/` with the `latest`
+tag. `--dry-run` executes the same build and verification pipeline but stops at
+Nx's publish preview.
+
+Nx follows workspace dependency order, so the four binary packages publish
+before the thin `@teacss/native` loader. Bun replaces `workspace:*` with the
+matching `0.3.0` version while packing. npm publication is not transactional;
+if a run fails after publishing some platform packages, preserve the artifacts
+and rerun the same version instead of replacing published binaries.
 
 ## TypeScript 7 transition
 

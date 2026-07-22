@@ -12,6 +12,7 @@
   "workspaces": [
     "examples/*",
     "packages-engine/*",
+    "packages-engine/native/npm/*",
     "packages-presets/*",
     "packages-integrations/*"
   ],
@@ -33,6 +34,7 @@
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check",
     "check:native": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-features",
     "check:native-package": "node scripts/check-native-package.mjs",
+    "check:native-release": "node scripts/check-native-package.mjs --all-platforms",
     "check:packaging": "node scripts/check-packaging.mjs",
     "docs:build": "node scripts/build-docs.mjs",
     "docs:start": "node scripts/start-docs.mjs",
@@ -40,9 +42,9 @@
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "gen:w3c-css": "bun run scripts/gen-w3c-css-links.mjs",
     "lint": "bunx biome check --write . && bun run sort:packages",
-    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
-    "release": "npm whoami --registry=https://registry.npmjs.org/ && bun run verify && NX_DAEMON=false bunx nx release publish",
-    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
+    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"packages-engine/native/npm/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
+    "release": "node scripts/release.mjs",
+    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"packages-engine/native/npm/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",

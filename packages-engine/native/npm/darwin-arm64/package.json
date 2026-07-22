@@ -1,0 +1,30 @@
+{
+  "name": "@teacss/native-darwin-arm64",
+  "version": "0.3.0",
+  "description": "Experimental native source scanning backend for TeaCSS.",
+  "homepage": "https://css.teasim.com",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teacss/teacss.git",
+    "directory": "packages-engine/native"
+  },
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "main": "teacss-native.darwin-arm64.node",
+  "files": [
+    "teacss-native.darwin-arm64.node"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

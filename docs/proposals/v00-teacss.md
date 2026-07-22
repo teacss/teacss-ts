@@ -69,9 +69,11 @@ token set -> parse -> condition resolution -> normalization
 
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
-- The private experimental `@teacss/native` workspace at
-  `packages-engine/native` keeps extraction, source indexing, and the napi-rs
-  binding in one Rust crate. It mirrors the default vocabulary-neutral source
+- The experimental `@teacss/native` package at `packages-engine/native` keeps
+  extraction, source indexing, and the napi-rs binding in one Rust crate. A thin
+  JavaScript loader selects one optional platform package for macOS arm64/x64,
+  Windows x64 MSVC, or Linux x64 with a glibc 2.17 floor; consumers do not compile
+  Rust or download binaries during installation. It mirrors the default vocabulary-neutral source
   extraction and reports global additions and removals through per-source
   reference counts without rebuilding the complete index. The binding validates
   JavaScript inputs as well-formed UTF-16 before mutating the index. It is not
@@ -145,7 +147,7 @@ the suffix-only language contract.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
-| Native (experimental) | `@teacss/native` (private) | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary. |
+| Native (experimental) | `@teacss/native` plus four optional platform packages | Rust source extraction and incremental candidate indexing behind a coarse-grained napi-rs boundary. |
 | Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
@@ -197,3 +199,8 @@ through the language service and stdio server to VS Code.
 typecheck, Rust formatting/lints/tests, dependency-ordered builds, native
 Node/Bun and tarball checks, packaging checks, example builds,
 generated-artifact checks, and tests.
+
+The npm release workflow builds the four declared native targets on matching
+GitHub runners, aggregates and verifies every platform tarball, then publishes
+the fixed-version Nx project graph. Platform packages are dependency-ordered
+before the thin `@teacss/native` loader.

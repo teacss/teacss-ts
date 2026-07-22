@@ -1,7 +1,6 @@
 {
   "name": "@teacss/native",
   "version": "0.3.0",
-  "private": true,
   "description": "Experimental native source scanning backend for TeaCSS.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
@@ -18,19 +17,29 @@
   "files": [
     "index.js",
     "index.d.ts",
-    "*.node",
     "README.md"
   ],
   "scripts": {
-    "build": "napi build --platform --release",
+    "artifacts": "node ./scripts/move-artifacts.mjs",
+    "build": "bun run build:platform && bun run artifacts",
     "build:debug": "napi build --platform",
+    "build:platform": "napi build --platform --release",
     "test": "cargo test --package teacss-native-node"
   },
   "devDependencies": {
     "@napi-rs/cli": "3.7.0"
   },
+  "optionalDependencies": {
+    "@teacss/native-darwin-arm64": "workspace:*",
+    "@teacss/native-darwin-x64": "workspace:*",
+    "@teacss/native-linux-x64-gnu": "workspace:*",
+    "@teacss/native-win32-x64-msvc": "workspace:*"
+  },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "napi": {
     "binaryName": "teacss-native",
