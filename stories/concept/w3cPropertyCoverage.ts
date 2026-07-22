@@ -4647,9 +4647,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "position:"
+          "pos:"
         ],
-        "note": "Supported because `position` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `position` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through the compact `pos:` prefix while still emitting the CSS `position` property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "right",

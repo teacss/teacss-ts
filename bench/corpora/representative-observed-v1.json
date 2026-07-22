@@ -25,10 +25,10 @@
   },
   "source": {
     "examplesSha256": "c21829f0fd3b9455516cb390ad227d1b2faee89b2f87bd6a90164ab0cb9f7f28",
-    "storybookSha256": "05b7190107bd7caf9af7d10b141572d7af84a4df9c4babd681ba073b97921ab7",
+    "storybookSha256": "2bc803a6d2c3b3361f493379bc62ec071fa93ab8c19cf092f4a397dc6261044f",
     "toolingSha256": "77bfb951ec0ece3d4c7d2bfe055705844b9e2e0a2de1cf2d6d37f794fc0ba92a",
-    "vocabularySha256": "1b4fa113da30189dfa1f142e9d607cda563da2e2f348a25267ffc9acfafab959",
-    "sourceSha256": "23c94a40b75e5f96864c7d88486155acf601bc0221bb34399684d963f37bd71a"
+    "vocabularySha256": "89df3a909487299a5f89854ba0392d79a2e9b61a8315b925bc4cb3d2caf9ab67",
+    "sourceSha256": "d0ba6b4ffe1a6f95cccc9c9b971d6e102612150dd05905345bfdb0fe95951437"
   },
   "statistics": {
     "eligibleTokens": 8815,
@@ -50,12 +50,12 @@
       "catalogIneligibleOccurrences": 2175,
       "catalogMatchedOccurrences": 9365,
       "conditionedOccurrences": 161,
-      "extractorOutputs": 268849,
+      "extractorOutputs": 268835,
       "files": 125,
       "importantOccurrences": 8,
       "parsedModifierBodyOccurrences": 165,
       "representedEligibleOccurrences": 7190,
-      "nonCatalogExtractorOutputs": 259484
+      "nonCatalogExtractorOutputs": 259470
     }
   },
   "tokenCounts": {
@@ -6989,6 +6989,31 @@
       "storybook": 3,
       "total": 3
     },
+    "pos:absolute": {
+      "examples": 0,
+      "storybook": 38,
+      "total": 38
+    },
+    "pos:fixed": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "pos:relative": {
+      "examples": 0,
+      "storybook": 34,
+      "total": 34
+    },
+    "pos:static": {
+      "examples": 0,
+      "storybook": 2,
+      "total": 2
+    },
+    "pos:sticky": {
+      "examples": 0,
+      "storybook": 5,
+      "total": 5
+    },
     "position-anchor:$anchor": {
       "examples": 0,
       "storybook": 1,
@@ -7358,31 +7383,6 @@
       "examples": 0,
       "storybook": 1,
       "total": 1
-    },
-    "position:absolute": {
-      "examples": 0,
-      "storybook": 38,
-      "total": 38
-    },
-    "position:fixed": {
-      "examples": 0,
-      "storybook": 2,
-      "total": 2
-    },
-    "position:relative": {
-      "examples": 0,
-      "storybook": 34,
-      "total": 34
-    },
-    "position:static": {
-      "examples": 0,
-      "storybook": 2,
-      "total": 2
-    },
-    "position:sticky": {
-      "examples": 0,
-      "storybook": 5,
-      "total": 5
     },
     "print-color-adjust:economy": {
       "examples": 0,
@@ -9665,5 +9665,5 @@
       "total": 1
     }
   },
-  "calibrationSha256": "dc127582d5363ff93670c822f2699800ad716a01bb5e2c36d2872d3a6fc4faeb"
+  "calibrationSha256": "17cb06a7c0d5f80c9e6215dcf9c0fbe200631ca9c0ed41b82a10c55831574303"
 }

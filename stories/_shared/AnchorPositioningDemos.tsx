@@ -7,9 +7,9 @@ import { BrowserGatedCssNote } from "./SupportNotes";
 const anchorSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
 const anchorSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[280px] min-w:0 max-w:full";
 const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
-const anchorSurfaceClassName = `${demoCompactFrameClassName} position:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border-box d:grid place-items:center`;
+const anchorSurfaceClassName = `${demoCompactFrameClassName} pos:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border-box d:grid place-items:center`;
 const anchorTargetClassName = "bg-color:#0f766e text-color:#fff p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid place-items:center text-align:center box-sizing:border-box";
-const anchorCalloutClassName = "position:absolute min-w:[104px] bg-color:#0ea5e9 text-color:#fff p-y:[6px] p-x:[10px] shadow:[0_8px_18px_rgb(15_23_42_/_0.16)] text-align:center box-sizing:border-box";
+const anchorCalloutClassName = "pos:absolute min-w:[104px] bg-color:#0ea5e9 text-color:#fff p-y:[6px] p-x:[10px] shadow:[0_8px_18px_rgb(15_23_42_/_0.16)] text-align:center box-sizing:border-box";
 const anchorMutedTargetClassName = `${anchorTargetClassName} bg-color:[color-mix(in_oklab,currentColor_18%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 
 function AnchorToken({ className }: { className: string }) {
@@ -301,11 +301,11 @@ export function AnchorScopeDemo() {
 
 const anchorDemoGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap:[10px] align-items:start min-w:0";
 const anchorDemoSampleClassName = "d:grid gap:[6px] min-w:0 max-w:full";
-const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:all min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
+const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
 const anchorDemoTargetClassName = "d:grid place-items:center min-w:[78px] min-h:[34px] p-y:[6px] p-x:[10px] bg-color:#0f766e text-color:#fff text-align:center box-sizing:border-box font-size:[12px] font-weight:[650]";
 const anchorDemoPanelLayoutClassName = "d:grid place-items:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border-box font-size:[12px] font-weight:[650] shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
 const anchorDemoPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[104px] max-w:[142px] min-h:[38px] bg-color:#0ea5e9 text-color:#fff`;
-const anchorDemoGuideClassName = "position:absolute i-t:2x i-l:2x m:0 max-w:[calc(100%_-_16px)] font-size:[11.5px] line-height:[1.35] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const anchorDemoGuideClassName = "pos:absolute i-t:2x i-l:2x m:0 max-w:[calc(100%_-_16px)] font-size:[11.5px] line-height:[1.35] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 min-h:[92px] d:flex flex-wrap:wrap gap:2x align-content:center align-items:center box-sizing:border-box`;
 const anchorReferenceChipClassName = "min-w:0 max-w:full p-y:[6px] p-x:[9px] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] font-family:mono font-size:[11.5px] overflow-wrap:anywhere word-break:break-word";
 const anchorReferenceNoteClassName = "m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -334,7 +334,7 @@ function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, pan
       <div className={surfaceClassName ? `${anchorDemoSurfaceClassName} ${surfaceClassName}` : anchorDemoSurfaceClassName} data-anchor-demo="live">
         <span className={anchorDemoGuideClassName}>Live CSS anchor placement</span>
         <span className={`${anchorClassName} ${anchorDemoTargetClassName}`}>{anchorLabel}</span>
-        <span className={`position:absolute ${className} position-area:top ${anchorDemoPanelClassName}`}>{panelLabel}</span>
+        <span className={`pos:absolute ${className} position-area:top ${anchorDemoPanelClassName}`}>{panelLabel}</span>
       </div>
     </div>
   );
@@ -414,14 +414,14 @@ export function PositionAnchorDemo() {
 }
 
 const positionAreaGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap:[10px] min-w:0";
-const positionAreaSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
+const positionAreaSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
 const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:#134e4a z-index:1`;
 const positionAreaPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[82px] max-w:[112px] min-h:[38px] bg-color:#14b8a6 text-color:#fff z-index:2`;
 function PositionAreaLiveSample({ token }: { token: string }) {
   return (
     <div className={positionAreaSurfaceClassName} data-anchor-demo="live" data-anchor-value={token}>
       <span className={positionAreaAnchorClassName}>anchor</span>
-      <span className={`position:absolute position-anchor:--anchor ${token} ${positionAreaPanelClassName}`}>{token.slice("position-area:".length).replaceAll("_", " ")}</span>
+      <span className={`pos:absolute position-anchor:--anchor ${token} ${positionAreaPanelClassName}`}>{token.slice("position-area:".length).replaceAll("_", " ")}</span>
     </div>
   );
 }
@@ -557,7 +557,7 @@ export function PositionAreaDemo() {
   );
 }
 
-const positionVisibilitySurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:all min-w:0 min-h:[172px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
+const positionVisibilitySurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[172px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
 const positionVisibilityPanelClassName = `${anchorDemoPanelLayoutClassName} w:[122px] min-w:0 min-h:[54px] bg-color:#f8fafc text-color:#111827 border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_60%,currentColor)]`;
 const positionVisibilityStatusClassName = "d:grid gap:[3px] min-w:0 p-y:[7px] p-x:[9px] border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 
@@ -589,7 +589,7 @@ function PositionVisibilitySample({
   tokens?: readonly string[];
 }) {
   const surfaceClasses = surfaceClassName ? `${positionVisibilitySurfaceClassName} ${surfaceClassName}` : positionVisibilitySurfaceClassName;
-  const anchorClasses = anchorState === "edge" ? `${anchorClassName} ${anchorDemoTargetClassName} position:absolute i-t:[72px] i-r:2x` : `${anchorClassName} ${anchorDemoTargetClassName}`;
+  const anchorClasses = anchorState === "edge" ? `${anchorClassName} ${anchorDemoTargetClassName} pos:absolute i-t:[72px] i-r:2x` : `${anchorClassName} ${anchorDemoTargetClassName}`;
 
   return (
     <div className={anchorDemoSampleClassName}>
@@ -597,7 +597,7 @@ function PositionVisibilitySample({
       <div className={surfaceClasses} data-anchor-demo="live">
         <span className={anchorDemoGuideClassName}>{anchorState === "edge" ? "Live overflow boundary" : "Live anchor guard"}</span>
         <span className={anchorClasses}>{anchorLabel}</span>
-        <span className={`position:absolute ${positionAnchorClassName} ${panelArea} ${className} ${positionVisibilityPanelClassName}`} data-anchor-live-panel="">
+        <span className={`pos:absolute ${positionAnchorClassName} ${panelArea} ${className} ${positionVisibilityPanelClassName}`} data-anchor-live-panel="">
           <strong className="font-size:[12px]">{panelTitle}</strong>
           <span className="font-size:[11.5px] font-weight:normal">{panelDetail}</span>
         </span>
@@ -736,7 +736,7 @@ const tryStepClassName = "p-y:[3px] p-x:[6px] border-width:1 border-style:solid 
 const positionTrySceneClassName = `${demoCompactFrameClassName} d:grid gap:[10px] min-w:0 overflow:hidden box-sizing:border-box`;
 const positionTryInfoClassName = "d:grid gap:[5px] min-w:0";
 const positionTryStepsClassName = "d:flex flex-wrap:wrap gap:[5px] min-w:0";
-const positionTrySurfaceClassName = "position:relative anchor-scope:--try-anchor min-w:0 min-h:[176px] overflow:hidden border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const positionTrySurfaceClassName = "pos:relative anchor-scope:--try-anchor min-w:0 min-h:[176px] overflow:hidden border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const positionTryAnchorPlacementClassNames = {
   right: "i-t:[72px] i-r:2x",
   top: "i-t:2x i-l:[calc(50%_-_36px)]",
@@ -783,8 +783,8 @@ function PositionTryLiveSample({
         </div>
         <div className={positionTrySurfaceClassName} data-anchor-demo="live">
           <span className={anchorDemoGuideClassName}>Live overflow boundary</span>
-          <span className={`anchor-name:--try-anchor position:absolute ${positionTryAnchorPlacementClassNames[anchorPlacement]} ${anchorDemoTargetClassName}`}>anchor</span>
-          <span className={`position:absolute position-anchor:--try-anchor ${preferredArea} ${className} ${positionTryPanelClassName}`} data-anchor-live-panel="">
+          <span className={`anchor-name:--try-anchor pos:absolute ${positionTryAnchorPlacementClassNames[anchorPlacement]} ${anchorDemoTargetClassName}`}>anchor</span>
+          <span className={`pos:absolute position-anchor:--try-anchor ${preferredArea} ${className} ${positionTryPanelClassName}`} data-anchor-live-panel="">
             {panelLabel}
           </span>
         </div>

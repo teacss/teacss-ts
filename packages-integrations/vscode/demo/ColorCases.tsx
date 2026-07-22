@@ -16,7 +16,7 @@ export function ColorCases() {
 
       <section data-case="layout utilities" className="d:flex d:block d:none d:grid d:inline-flex" />
 
-      <section data-case="named keywords and CSS named colors" className="text-align:center font-weight:bold position:relative d:block overflow:hidden cursor:pointer bg-color:white text-color:black" />
+      <section data-case="named keywords and CSS named colors" className="text-align:center font-weight:bold pos:relative d:block overflow:hidden cursor:pointer bg-color:white text-color:black" />
 
       <section data-case="theme literal and color-like values" className="bg-color:red-500 text-color:blue-400 border-color:slate-600 bg-color:#3b82f6 fill-color:current stroke-color:transparent" />
 

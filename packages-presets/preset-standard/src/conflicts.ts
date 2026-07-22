@@ -191,7 +191,7 @@ const ruleAtoms = [...columnRuleAtoms, ...rowRuleAtoms];
 const overlaps: Overlaps = {
   d: ["display"],
   "box-sizing": ["box-sizing"],
-  position: ["position", "position-anchor"],
+  pos: ["position", "position-anchor"],
   "position-anchor": ["position-anchor"],
   vis: ["visibility"],
   flex: flexAtoms,

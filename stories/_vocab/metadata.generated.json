@@ -462,7 +462,7 @@
         "global": true
       },
       "prefixForms": {
-        "position": {
+        "pos": {
           "arbitrary": false,
           "variable": false,
           "global": true

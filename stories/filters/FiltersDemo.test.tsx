@@ -36,7 +36,7 @@ describe("filter story presentation", () => {
     expect(brightnessHtml.includes('class="brightness:150 w:[132px]')).toEqual(true);
     expect(contrastHtml.includes('class="contrast:150 w:[132px]')).toEqual(true);
     expect(saturateHtml.includes('class="saturate:150 w:[132px]')).toEqual(true);
-    expect(backdropBrightnessHtml.includes('class="backdrop-brightness:150 position:absolute')).toEqual(true);
+    expect(backdropBrightnessHtml.includes('class="backdrop-brightness:150 pos:absolute')).toEqual(true);
     expect(grayscaleHtml.includes("grayscale:150")).toEqual(true);
     expect(backdropOpacityHtml.includes("backdrop-opacity:150")).toEqual(true);
   });

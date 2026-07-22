@@ -32,12 +32,12 @@ describe("application benchmark corpus", () => {
   it("repeats a frozen semantic corpus without changing its pair identities", () => {
     const pairs = [
       { declaration: "display:block", tea: "d:block", tailwind: "[display:block]" },
-      { declaration: "position:relative", tea: "position:relative", tailwind: "[position:relative]" },
+      { declaration: "position:relative", tea: "pos:relative", tailwind: "[position:relative]" },
     ];
     const corpus = createAppCorpusFromPairs({ fileCount: 2, occurrenceCount: 5, pairs, sourceId: "semantic-direct-v1", sourceSha256: "abc" });
 
     expect(corpus.pairs).toEqual(pairs);
-    expect(corpus.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "position:relative", "d:block", "position:relative", "d:block"]);
+    expect(corpus.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "pos:relative", "d:block", "pos:relative", "d:block"]);
     expect(corpus.manifest.sourceId).toEqual("semantic-direct-v1");
     expect(corpus.manifest.sourceSha256).toEqual("abc");
     expect(corpus.manifest.uniqueCount).toEqual(2);
@@ -46,14 +46,14 @@ describe("application benchmark corpus", () => {
   it("binds the manifest identity to occurrence order and file topology", () => {
     const pairs = [
       { declaration: "display:block", tea: "d:block", tailwind: "[display:block]" },
-      { declaration: "position:relative", tea: "position:relative", tailwind: "[position:relative]" },
+      { declaration: "position:relative", tea: "pos:relative", tailwind: "[position:relative]" },
     ];
     const distribution = { id: "weighted-test", seed: 7, version: 1 };
     const grouped = createAppCorpusFromOccurrences({ distribution, fileCount: 2, occurrencePairIndexes: [0, 0, 1, 1], pairs });
     const interleaved = createAppCorpusFromOccurrences({ distribution, fileCount: 2, occurrencePairIndexes: [0, 1, 0, 1], pairs });
 
-    expect(grouped.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "d:block", "position:relative", "position:relative"]);
-    expect(interleaved.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "position:relative", "d:block", "position:relative"]);
+    expect(grouped.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "d:block", "pos:relative", "pos:relative"]);
+    expect(interleaved.files.flat().map((pair) => pair.tea)).toEqual(["d:block", "pos:relative", "d:block", "pos:relative"]);
     expect(grouped.manifest.pairsSha256).toEqual(interleaved.manifest.pairsSha256);
     expect(grouped.manifest.layoutSha256 === interleaved.manifest.layoutSha256).toEqual(false);
     expect(grouped.manifest.sha256 === interleaved.manifest.sha256).toEqual(false);
@@ -63,7 +63,7 @@ describe("application benchmark corpus", () => {
   it("rejects occurrence layouts that omit or reference undeclared pairs", () => {
     const pairs = [
       { declaration: "display:block", tea: "d:block", tailwind: "[display:block]" },
-      { declaration: "position:relative", tea: "position:relative", tailwind: "[position:relative]" },
+      { declaration: "position:relative", tea: "pos:relative", tailwind: "[position:relative]" },
     ];
     const distribution = { id: "weighted-test", version: 1 };
 

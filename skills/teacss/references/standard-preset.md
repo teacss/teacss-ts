@@ -375,10 +375,12 @@ mask-g-linear mask-g-radial mask-g-conic
 ```
 
 Property values always use an explicit property prefix. Position uses
-`position:relative`, `position:absolute`, and `position:sticky`; display and
+`pos:relative`, `pos:absolute`, and `pos:sticky`; display and
 visibility use `d:flex`, `d:block`, `d:grid`, and `vis:hidden`; box sizing uses
 `box-sizing:border-box` or `box-sizing:content-box`. The corresponding bare CSS
-keywords are not standard-preset utilities.
+keywords are not standard-preset utilities. The full `position:*` form is not
+an alias; `position-anchor:*`, `position-area:*`, `position-vis:*`, and
+`position-try:*` remain separate canonical families.
 
 ## Tailwind Translation Pattern
 

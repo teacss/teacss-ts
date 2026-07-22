@@ -273,7 +273,7 @@ function SpacingExamplesSection({
 const insetSamplesClassName = wrappingSamplesClassName;
 const insetSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:full";
 const insetSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
-const insetSurfaceClassName = `${ruleFrameClassName} position:relative min-h:[112px] p:3x overflow:hidden box-sizing:border-box`;
+const insetSurfaceClassName = `${ruleFrameClassName} pos:relative min-h:[112px] p:3x overflow:hidden box-sizing:border-box`;
 const insetTargetClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid place-items:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
 
 function InsetToken({ className }: { className: string }) {
@@ -295,7 +295,7 @@ function InsetBoxSample({ className, dir, label = className, targetClassName = "
     <div className={insetSampleClassName}>
       <InsetTokenRow tokens={tokens} />
       <div dir={dir} className={`${insetSurfaceClassName}${surfaceClassName ? ` ${surfaceClassName}` : ""}`}>
-        <span className={`position:absolute ${className} ${insetTargetClassName}${targetClassName ? ` ${targetClassName}` : ""}`} data-inset-sample={className}>
+        <span className={`pos:absolute ${className} ${insetTargetClassName}${targetClassName ? ` ${targetClassName}` : ""}`} data-inset-sample={className}>
           {label}
         </span>
       </div>

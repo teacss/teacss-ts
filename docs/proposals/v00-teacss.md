@@ -37,6 +37,7 @@ A TeaCSS token has this shape:
 ```txt
 p:4
 m:-2
+pos:relative
 bg-color:red-500@hover
 {p:4;text-color:white}@hover
 ```
@@ -45,6 +46,10 @@ Current syntax rules:
 
 - Use colon syntax such as `p:4`, never dash syntax such as `p-4`. Negative
   values stay on the value side: `m:-4`.
+- The standard preset spells the CSS `position` utility as `pos:`:
+  `pos:relative` emits `position:relative`. The `position:*` utility prefix is
+  unsupported; `position-anchor:*`, `position-area:*`, `position-vis:*`, and
+  `position-try:*` remain distinct canonical prefixes.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback, and
   `$name:value` defines a CSS variable.
 - A trailing `!` before conditions requests important output. Conditions are

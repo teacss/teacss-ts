@@ -8,8 +8,8 @@
     "selectionVersion": 1,
     "selectionSeed": "representative-direct-v1-selection-1",
     "calibrationId": "representative-observed-v1",
-    "calibrationSha256": "dc127582d5363ff93670c822f2699800ad716a01bb5e2c36d2872d3a6fc4faeb",
-    "sourceSha256": "1b4fa113da30189dfa1f142e9d607cda563da2e2f348a25267ffc9acfafab959"
+    "calibrationSha256": "17cb06a7c0d5f80c9e6215dcf9c0fbe200631ca9c0ed41b82a10c55831574303",
+    "sourceSha256": "89df3a909487299a5f89854ba0392d79a2e9b61a8315b925bc4cb3d2caf9ab67"
   },
   "statistics": {
     "categories": 34,
@@ -20,7 +20,7 @@
     "pairs": 1000,
     "selectedObservedTokens": 996
   },
-  "pairsSha256": "41fbde776a4669758cc9e961495aebfc5149fedf8d566187a681bf6e6ffe3d76",
+  "pairsSha256": "a1610bb977ca570fb44daae531972d4f516a2e95b11955b229e31be57dccfc7d",
   "pairs": [
     {
       "category": "wrapping",
@@ -1005,7 +1005,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "position:absolute",
+      "tea": "pos:absolute",
       "tailwind": "[position:absolute]",
       "declaration": "position:absolute"
     },
@@ -2482,7 +2482,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "position:relative",
+      "tea": "pos:relative",
       "tailwind": "[position:relative]",
       "declaration": "position:relative"
     },
@@ -3061,18 +3061,18 @@
       "declaration": "border-width:8px"
     },
     {
+      "category": "layouts",
+      "page": "position",
+      "tea": "pos:sticky",
+      "tailwind": "[position:sticky]",
+      "declaration": "position:sticky"
+    },
+    {
       "category": "flexbox",
       "page": "order",
       "tea": "order:first",
       "tailwind": "[order:calc(-infinity)]",
       "declaration": "order:calc(-infinity)"
-    },
-    {
-      "category": "layouts",
-      "page": "position",
-      "tea": "position:sticky",
-      "tailwind": "[position:sticky]",
-      "declaration": "position:sticky"
     },
     {
       "category": "sizing",
@@ -4865,6 +4865,13 @@
       "tea": "font-weight:bold",
       "tailwind": "[font-weight:bold]",
       "declaration": "font-weight:bold"
+    },
+    {
+      "category": "layouts",
+      "page": "position",
+      "tea": "pos:fixed",
+      "tailwind": "[position:fixed]",
+      "declaration": "position:fixed"
     },
     {
       "category": "animations",
@@ -6895,13 +6902,6 @@
       "tea": "bg-position:bottom-left",
       "tailwind": "[background-position:bottom_left]",
       "declaration": "background-position:bottom left"
-    },
-    {
-      "category": "layouts",
-      "page": "position",
-      "tea": "position:fixed",
-      "tailwind": "[position:fixed]",
-      "declaration": "position:fixed"
     },
     {
       "category": "borders",

@@ -169,7 +169,7 @@ const groupedCssKeywordProperties = {
     aliasDataValue: "position-aliases",
     aliasTitle: "position aliases",
     prefixedDataValue: "position",
-    prefixedPrefix: "position:",
+    prefixedPrefix: "pos:",
     prefixedTitle: "position",
   },
   visibility: {
