@@ -16,7 +16,7 @@ describe("RuleDemo", () => {
     expect(html.includes("rule:$rule")).toEqual(true);
     expect(html.includes('data-rule-axis="rule"')).toEqual(true);
     expect(html.includes("bg-image:[linear-gradient(to_right,transparent_0_42px")).toEqual(true);
-    expect(html.includes("pos:absolute i:[8px] pointer-events:none")).toEqual(true);
+    expect(html.includes("position:absolute i:[8px] pointer-events:none")).toEqual(true);
     expect(html.includes("background-image:linear-gradient")).toEqual(false);
     expect(html.includes('style="position:absolute;inset:8px;pointer-events:none"')).toEqual(false);
     expect(html.includes('data-support="browser-gated"')).toEqual(true);

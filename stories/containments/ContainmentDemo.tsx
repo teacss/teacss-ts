@@ -9,8 +9,8 @@ import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/token
 import containmentsTable from "../_vocab/tables.generated/containments.json";
 
 const containmentTable = containmentsTable as GeneratedVocabTable;
-const paintBoxClassName = `${ruleFrameClassName} pos:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
-const overflowingChipClassName = "pos:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
+const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
+const overflowingChipClassName = "position:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
 const intrinsicSizeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
 const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:[rgb(248_250_252)]`;
 const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size d:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;

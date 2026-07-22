@@ -34,8 +34,8 @@ const groupMetaClassName = "d:flex flex-wrap:wrap justify-content:end justify-co
 const tableWrapClassName = "overflow:visible border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_1.5%,transparent)]";
 const tableClassName = "w:full table-layout:fixed border-collapse:collapse font-size:[12px] line-height:[1.45]";
 const tableHeaderClassName =
-  "pos:sticky i-t:0 z-index:1 text-align:left p-y:2x p-x:[9px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,var(--color-background)_94%,currentColor_6%)] text-color:[color-mix(in_oklab,currentColor_82%,transparent)] font-weight:7x";
-const tableCellClassName = "pos:relative p-y:2x p-x:[9px] border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_8%,transparent)] overflow-wrap:anywhere vertical-align:top";
+  "position:sticky i-t:0 z-index:1 text-align:left p-y:2x p-x:[9px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,var(--color-background)_94%,currentColor_6%)] text-color:[color-mix(in_oklab,currentColor_82%,transparent)] font-weight:7x";
+const tableCellClassName = "position:relative p-y:2x p-x:[9px] border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_8%,transparent)] overflow-wrap:anywhere vertical-align:top";
 const propertyColumnClassName = "w:[34%]";
 const teacssColumnClassName = "w:[48%]";
 const statusColumnClassName = "w:[18%]";
@@ -49,10 +49,10 @@ const badgeStatusClassNames: Record<W3cTeaCssCoverage, string> = {
   pending: "text-color:[#7c2d12] bg-color:[color-mix(in_oklab,#c2410c_10%,transparent)] border-color:[color-mix(in_oklab,#c2410c_30%,transparent)]",
   unsupported: "text-color:[#9f1239] bg-color:[color-mix(in_oklab,#be123c_9%,transparent)] border-color:[color-mix(in_oklab,#be123c_28%,transparent)]",
 };
-const badgeWrapClassName = "group pos:relative d:inline-flex max-w:full outline-width:0";
+const badgeWrapClassName = "group position:relative d:inline-flex max-w:full outline-width:0";
 const badgeTriggerClassName = "d:inline-flex max-w:full cursor:help shadow:[0_0_0_2px_color-mix(in_oklab,var(--teacss-accent,#0f766e)_28%,transparent)]@focus-visible";
 const hovercardClassName =
-  "pos:absolute z-index:20 i-t:[calc(100%_+_8px)] i-l:0 d:grid gap:[5px] w:[min(340px,56vw)] min-w:[240px] p-y:[10px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground shadow:[0_14px_34px_color-mix(in_oklab,black_14%,transparent)] font-size:[12px] line-height:[1.45] white-space:normal opacity:0 vis:hidden pointer-events:none opacity:100@group-hover vis:visible@group-hover opacity:100@group-focus-within vis:visible@group-focus-within";
+  "position:absolute z-index:20 i-t:[calc(100%_+_8px)] i-l:0 d:grid gap:[5px] w:[min(340px,56vw)] min-w:[240px] p-y:[10px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground shadow:[0_14px_34px_color-mix(in_oklab,black_14%,transparent)] font-size:[12px] line-height:[1.45] white-space:normal opacity:0 vis:hidden pointer-events:none opacity:100@group-hover vis:visible@group-hover opacity:100@group-focus-within vis:visible@group-focus-within";
 const hovercardTitleClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const hovercardCopyClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_72%,transparent)] overflow-wrap:anywhere";
 const specStatusClassName =

@@ -405,7 +405,7 @@ function MarkerDefs({ prefix }: { prefix: "start" | "mid" | "end" }) {
 
 function SharedMarkerDefs({ prefix }: { prefix: "start" | "mid" | "end" }) {
   return (
-    <svg className="pos:absolute w:0 h:0 overflow:hidden" aria-hidden="true" focusable="false">
+    <svg className="position:absolute w:0 h:0 overflow:hidden" aria-hidden="true" focusable="false">
       <MarkerDefs prefix={prefix} />
     </svg>
   );

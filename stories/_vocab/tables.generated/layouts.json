@@ -173,43 +173,43 @@
   ],
   "position": [
     {
-      "class": "pos:static",
+      "class": "position:static",
       "css": "position:static;"
     },
     {
-      "class": "pos:fixed",
+      "class": "position:fixed",
       "css": "position:fixed;"
     },
     {
-      "class": "pos:absolute",
+      "class": "position:absolute",
       "css": "position:absolute;"
     },
     {
-      "class": "pos:relative",
+      "class": "position:relative",
       "css": "position:relative;"
     },
     {
-      "class": "pos:sticky",
+      "class": "position:sticky",
       "css": "position:sticky;"
     },
     {
-      "class": "pos:inherit",
+      "class": "position:inherit",
       "css": "position:inherit;"
     },
     {
-      "class": "pos:initial",
+      "class": "position:initial",
       "css": "position:initial;"
     },
     {
-      "class": "pos:revert",
+      "class": "position:revert",
       "css": "position:revert;"
     },
     {
-      "class": "pos:revert-layer",
+      "class": "position:revert-layer",
       "css": "position:revert-layer;"
     },
     {
-      "class": "pos:unset",
+      "class": "position:unset",
       "css": "position:unset;"
     }
   ],

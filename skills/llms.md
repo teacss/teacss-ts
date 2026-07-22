@@ -22,7 +22,6 @@ Examples:
 p:4
 bg-color:red-500
 m:-2
-pos:relative
 bg-color:red-500@hover
 p:4@md
 {p:4;text-color:red-500}@hover
@@ -31,10 +30,6 @@ p:4@md
 Generation rules:
 
 - Use colon syntax, not dash syntax: `p:4`, not `p-4`.
-- Use `pos:*` for the CSS `position` property: `pos:relative` emits
-  `position:relative`. Do not generate `position:*`; keep the canonical
-  `position-anchor:*`, `position-area:*`, `position-vis:*`, and
-  `position-try:*` families unchanged.
 - Put negative values on the value side: `m:-4`, not `-m:4`.
 - Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback: `m:$gap|1rem`. Do not use `$name,fallback`.
 - Use `!` after the value for important output: `bg-color:red-500!`.

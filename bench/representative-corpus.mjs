@@ -31,12 +31,12 @@ export const REPRESENTATIVE_APP_DISTRIBUTION = Object.freeze({
 export const REPRESENTATIVE_APP_CORPUS_CONTRACT = Object.freeze({
   fileCount: 100,
   occurrenceCount: 50_000,
-  pairsSha256: "a1610bb977ca570fb44daae531972d4f516a2e95b11955b229e31be57dccfc7d",
+  pairsSha256: "41fbde776a4669758cc9e961495aebfc5149fedf8d566187a681bf6e6ffe3d76",
   layoutSha256: "933e54603f1dc1b217175cc9165f7c8362aca2a975049758145879257f62c699",
   schemaVersion: 2,
-  sha256: "7f24cae85f1d8ee457b1a14013d81aa35e4ec3edb27b5033ef3490544be4f76d",
+  sha256: "73d63af036635c094365e63fc67ef060d15a766d23e7b3eb51cd66bdea3a0a6d",
   sourceId: "representative-direct-v1",
-  sourceSha256: "a1610bb977ca570fb44daae531972d4f516a2e95b11955b229e31be57dccfc7d",
+  sourceSha256: "41fbde776a4669758cc9e961495aebfc5149fedf8d566187a681bf6e6ffe3d76",
   uniqueCount: 1_000,
 });
 

@@ -29,11 +29,11 @@ const SEMANTIC_CORPUS = Object.freeze({
   fileCount: 100,
   layoutSha256: "b75efb2321043a2f3a0f89f1ffdd19fbd74606dc71cc0c4779a0647c0b9653c2",
   occurrenceCount: 50_000,
-  pairsSha256: "eb97deebcfe6a88b4dbedd406dedfd01329c8834025315236ce8d6110b2f1055",
+  pairsSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   schemaVersion: 2,
-  sha256: "d22283f7819e8eed7cf4778c9c7c82b108d8c14ac19d2ec9726363a4d4cba4a8",
+  sha256: "12c9be2268d78133f5cd40ad3273a41f06434827be0eee3de075d167ad9254c3",
   sourceId: "semantic-direct-v1",
-  sourceSha256: "eb97deebcfe6a88b4dbedd406dedfd01329c8834025315236ce8d6110b2f1055",
+  sourceSha256: "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   uniqueCount: 1_000,
 });
 const CLASS_TARGET_COUNT = 5_000;
@@ -43,7 +43,7 @@ const NATIVE_FIXTURE_SOURCE_AUDITS = Object.freeze({
 });
 const SEMANTIC_FIXTURE_SOURCE_AUDITS = Object.freeze({
   tailwind: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "d6b2cd21468d924f6c945bba4f32cc1cf38a6481172b03eb79681d6f55787f19", uniqueCount: 1_000 },
-  teacss: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "abc3c9dc228c3bb283456c1f17a2226d20d994b45c6f7eec53ce80cb3d626ab4", uniqueCount: 1_000 },
+  teacss: { classTargetCount: CLASS_TARGET_COUNT, fileCount: 100, occurrenceCount: 50_000, sha256: "78dcf83f1c3d3073060632b4b64bac6166c5c6aaf6939eb00999afc3aaa08628", uniqueCount: 1_000 },
 });
 
 function cacheNotApplicable(extra = {}) {

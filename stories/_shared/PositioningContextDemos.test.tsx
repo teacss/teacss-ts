@@ -65,13 +65,13 @@ describe("PositionDemo", () => {
   it("uses real relative, absolute, fixed, and sticky contexts", () => {
     const html = renderToStaticMarkup(<PositionDemo />);
 
-    expect(html.includes('data-position-flow="pos:static"')).toEqual(true);
-    expect(html.includes('data-position-flow="pos:relative"')).toEqual(true);
-    expect(html.includes('data-position-corner-context="pos:relative"')).toEqual(true);
+    expect(html.includes('data-position-flow="position:static"')).toEqual(true);
+    expect(html.includes('data-position-flow="position:relative"')).toEqual(true);
+    expect(html.includes('data-position-corner-context="position:relative"')).toEqual(true);
     expect(html.includes('data-position-fixed-context="transformed-containing-block"')).toEqual(true);
     expect(html.includes("transform:[translateZ(0)]")).toEqual(true);
     expect(html.includes("the transformed ancestor establishes the fixed-position containing block instead")).toEqual(true);
-    expect(html.includes('data-position-sticky-scroll="pos:sticky"')).toEqual(true);
+    expect(html.includes('data-position-sticky-scroll="position:sticky"')).toEqual(true);
     expect(html.includes("overflow:auto")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
   });
@@ -223,7 +223,7 @@ describe("PositionAnchorDemo", () => {
     expect(html.includes("position-anchor:revert-layer")).toEqual(true);
     expect(html.includes("position-anchor:unset")).toEqual(true);
     expect(html.includes('data-anchor-demo="live"')).toEqual(true);
-    expect(html.includes("pos:absolute position-anchor:--anchor position-area:top")).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--anchor position-area:top")).toEqual(true);
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
     expect(html.includes('data-source="position-anchor:normal position-anchor:none position-anchor:auto position-anchor:match-parent"')).toEqual(true);
@@ -290,7 +290,7 @@ describe("PositionAreaDemo", () => {
     expect(html.includes("position-area:revert-layer")).toEqual(true);
     expect(html.includes("position-area:unset")).toEqual(true);
     expect(html.includes('data-anchor-demo="live"')).toEqual(true);
-    expect(html.includes("pos:absolute position-anchor:--anchor position-area:top")).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--anchor position-area:top")).toEqual(true);
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
     expect(html.includes('data-source="position-area:[top_left] position-area:none position-area:inherit')).toEqual(true);
@@ -322,7 +322,7 @@ describe("PositionVisibilityDemo", () => {
     expect(html.includes("position-vis:unset")).toEqual(true);
     expect(html.includes('data-source="position-vis:anchor-valid position-vis:anchor-visible position-vis:[anchor-valid_no-overflow]')).toEqual(true);
     expect(html.includes('data-anchor-demo="live"')).toEqual(true);
-    expect(html.includes("pos:absolute position-anchor:--missing position-area:right position-vis:anchor-valid")).toEqual(false);
+    expect(html.includes("position:absolute position-anchor:--missing position-area:right position-vis:anchor-valid")).toEqual(false);
     expect(html.includes("current Chromium reports CSS.supports")).toEqual(false);
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
@@ -353,8 +353,8 @@ describe("PositionTryDemo", () => {
     expect(html.includes('data-token="position-try:most-height"')).toEqual(false);
     expect(html.includes("requires at least one fallback candidate")).toEqual(true);
     expect(html.includes('data-anchor-demo="live"')).toEqual(true);
-    expect(html.includes("anchor-name:--try-anchor pos:absolute")).toEqual(true);
-    expect(html.includes("pos:absolute position-anchor:--try-anchor position-area:top position-try:flip-block")).toEqual(true);
+    expect(html.includes("anchor-name:--try-anchor position:absolute")).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--try-anchor position-area:top position-try:flip-block")).toEqual(true);
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
     expect(html.includes('data-source="position-try:--fallback position-try:inherit position-try:initial')).toEqual(true);

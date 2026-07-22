@@ -196,12 +196,12 @@ export function PointerEventsDemo() {
       </DemoSection>
       <DemoSection label="pointer-events:none" note="The overlay is visually present, but the click passes through to the control below.">
         <LabeledSample label="pointer-events:none">
-          <div className={`${frameClassName} pos:relative w:[300px] min-h:[116px] d:grid place-items:center`}>
+          <div className={`${frameClassName} position:relative w:[300px] min-h:[116px] d:grid place-items:center`}>
             <button type="button" className={primaryControlClassName} onClick={() => setPassThroughActivations((count) => count + 1)}>
               underlying action
             </button>
-            <div className="pointer-events:none pos:absolute i:[18px] d:grid place-items:center bg-color:[rgb(15_118_110_/_0.15)] border-width:1 border-style:dashed border-color:teal-700 text-color:teal-700 font-weight:[650]">click passes through</div>
-            <output aria-live="polite" className="pos:absolute i-b:[4px] i-a:[10px] font-size:[12px]">
+            <div className="pointer-events:none position:absolute i:[18px] d:grid place-items:center bg-color:[rgb(15_118_110_/_0.15)] border-width:1 border-style:dashed border-color:teal-700 text-color:teal-700 font-weight:[650]">click passes through</div>
+            <output aria-live="polite" className="position:absolute i-b:[4px] i-a:[10px] font-size:[12px]">
               {passThroughActivations} activations
             </output>
           </div>

@@ -157,12 +157,12 @@ describe("StandardGeneratedTokenReference", () => {
     expect(tokenListCount(html)).toEqual(3);
   });
 
-  it("uses the short position prefix while preserving CSS output", () => {
+  it("keeps position keywords on the explicit property spelling", () => {
     const rows = [
-      standardGeneratedReferenceRow("pos:static", "position:static;", "Keeps normal flow."),
-      standardGeneratedReferenceRow("pos:relative", "position:relative;", "Creates a positioning context."),
-      standardGeneratedReferenceRow("pos:absolute", "position:absolute;", "Positions against the containing block."),
-      standardGeneratedReferenceRow("pos:sticky", "position:sticky;", "Sticks inside the scroll container."),
+      standardGeneratedReferenceRow("position:static", "position:static;", "Keeps normal flow."),
+      standardGeneratedReferenceRow("position:relative", "position:relative;", "Creates a positioning context."),
+      standardGeneratedReferenceRow("position:absolute", "position:absolute;", "Positions against the containing block."),
+      standardGeneratedReferenceRow("position:sticky", "position:sticky;", "Sticks inside the scroll container."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="position-test" property="position" rows={rows} />);

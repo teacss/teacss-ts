@@ -470,7 +470,7 @@ function PositionFixedSample({ className }: { className: string }) {
   return (
     <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:2x", "i-r:2x"]} />
-      <div className={`${positionSurfaceClassName} pos:relative transform:[translateZ(0)] min-h:[96px] p:3x`} data-position-fixed-context="transformed-containing-block">
+      <div className={`${positionSurfaceClassName} position:relative transform:[translateZ(0)] min-h:[96px] p:3x`} data-position-fixed-context="transformed-containing-block">
         <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">transformed containing block</span>
         <span className={`${className} i-t:2x i-r:2x z-index:10 ${boxClassName}`} data-position-fixed-target={className}>
           fixed
@@ -503,14 +503,14 @@ function PositionStickySample({ className }: { className: string }) {
 const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Normal and relative flow",
-    note: "pos:static keeps the normal flow box and ignores inset offsets. pos:relative keeps its slot but can be nudged by inset utilities.",
+    note: "position:static keeps the normal flow box and ignores inset offsets. position:relative keeps its slot but can be nudged by inset utilities.",
     samples: [
       {
         key: "position-flow",
         node: (
           <div className={samplesClassName}>
-            <PositionFlowSample className="pos:static" label="static" />
-            <PositionFlowSample className="pos:relative" label="relative" />
+            <PositionFlowSample className="position:static" label="static" />
+            <PositionFlowSample className="position:relative" label="relative" />
           </div>
         ),
       },
@@ -518,24 +518,24 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Absolute positioning",
-    note: "pos:absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
+    note: "position:absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
     samples: [
       {
         key: "position-absolute",
-        node: <PositionCornerSample containerClassName="pos:relative" childClassName="pos:absolute" />,
+        node: <PositionCornerSample containerClassName="position:relative" childClassName="position:absolute" />,
       },
     ],
   },
   {
     title: "Viewport and sticky layers",
-    note: "pos:fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. pos:sticky flows normally until the scroll container reaches the chosen inset.",
+    note: "position:fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. position:sticky flows normally until the scroll container reaches the chosen inset.",
     samples: [
       {
         key: "position-layered",
         node: (
           <div className={samplesClassName}>
-            <PositionFixedSample className="pos:fixed" />
-            <PositionStickySample className="pos:sticky" />
+            <PositionFixedSample className="position:fixed" />
+            <PositionStickySample className="position:sticky" />
           </div>
         ),
       },
@@ -544,7 +544,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 ];
 
 const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:full";
-const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box pos:relative isolation:isolate`;
+const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box position:relative isolation:isolate`;
 const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
 
 type ZIndexLayer = {
@@ -573,13 +573,13 @@ function ZIndexStackSample({ layers, variables }: { layers: readonly ZIndexLayer
     <div className={zIndexSampleClassName}>
       <ZIndexTokenRow tokens={layers.map((layer) => layer.className)} />
       <div className={zIndexSurfaceClassName} data-z-index-context="isolated" style={variables}>
-        <span className="pos:absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
-        <span aria-hidden="true" className="pos:absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
-        <span className={`pos:absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
+        <span className="position:absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
+        <span aria-hidden="true" className="position:absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
+        <span className={`position:absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
           baseline
         </span>
         {layers.map((layer) => (
-          <span key={layer.className} className={`pos:absolute ${layer.className} ${layer.positionClassName} ${layer.toneClassName} ${zIndexLayerClassName}`} data-z-index-stack={layer.className}>
+          <span key={layer.className} className={`position:absolute ${layer.className} ${layer.positionClassName} ${layer.toneClassName} ${zIndexLayerClassName}`} data-z-index-stack={layer.className}>
             {layer.label}
           </span>
         ))}
@@ -697,7 +697,7 @@ export function PositionDemo() {
       title="position"
       intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling."
       property="position"
-      label="pos:"
+      label="position: / bare shorthands"
       note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets."
       exampleGroups={positionExampleGroups}
     />

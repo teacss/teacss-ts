@@ -6,7 +6,7 @@
     "metadata": "stories/_vocab/metadata.generated.json",
     "tailwindVersion": "4.3.3",
     "selectionVersion": 1,
-    "sourceSha256": "89df3a909487299a5f89854ba0392d79a2e9b61a8315b925bc4cb3d2caf9ab67"
+    "sourceSha256": "1b4fa113da30189dfa1f142e9d607cda563da2e2f348a25267ffc9acfafab959"
   },
   "statistics": {
     "categories": 34,
@@ -14,7 +14,7 @@
     "pages": 333,
     "pairs": 1000
   },
-  "pairsSha256": "eb97deebcfe6a88b4dbedd406dedfd01329c8834025315236ce8d6110b2f1055",
+  "pairsSha256": "6a0f1e60fd2c40ba510dd79e8828524de2821d97580edcbe3a5a9e08e9c76f7c",
   "pairs": [
     {
       "category": "spacing",
@@ -82,7 +82,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "pos:static",
+      "tea": "position:static",
       "tailwind": "[position:static]",
       "declaration": "position:static"
     },
@@ -2413,7 +2413,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "pos:fixed",
+      "tea": "position:fixed",
       "tailwind": "[position:fixed]",
       "declaration": "position:fixed"
     },
@@ -4730,7 +4730,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "pos:absolute",
+      "tea": "position:absolute",
       "tailwind": "[position:absolute]",
       "declaration": "position:absolute"
     },
@@ -6760,7 +6760,7 @@
     {
       "category": "layouts",
       "page": "position",
-      "tea": "pos:relative",
+      "tea": "position:relative",
       "tailwind": "[position:relative]",
       "declaration": "position:relative"
     },

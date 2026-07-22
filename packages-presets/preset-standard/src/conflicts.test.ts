@@ -8,8 +8,8 @@ const S = "@teacss/preset-standard:";
 describe("standard conflict metadata", () => {
   it("keeps representative CSS declaration footprints", () => {
     expect(conflicts.overlaps.p).toEqual(["padding-top", "padding-right", "padding-bottom", "padding-left", "padding-inline-start", "padding-inline-end", "padding-block-start", "padding-block-end"]);
-    expect(conflicts.overlaps.pos).toEqual(["position", "position-anchor"]);
-    expect(Object.hasOwn(conflicts.overlaps, "position")).toEqual(false);
+    expect(conflicts.overlaps.position).toEqual(["position", "position-anchor"]);
+    expect(Object.hasOwn(conflicts.overlaps, "pos")).toEqual(false);
     expect(conflicts.overlaps["p-x"]).toEqual(["padding-left", "padding-right"]);
     expect(conflicts.overlaps.gap).toEqual(["column-gap", "row-gap"]);
     expect(conflicts.overlaps["border-image"]).toEqual(["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"]);
