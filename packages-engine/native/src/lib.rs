@@ -93,11 +93,11 @@ pub fn extract_candidates(content: Utf16String) -> napi::Result<Vec<String>> {
 }
 
 #[cfg(test)]
-#[path = "tests/extract_candidates.rs"]
+#[path = "../tests/extract_candidates.rs"]
 mod extract_candidates_tests;
 
 #[cfg(test)]
-#[path = "tests/source_index.rs"]
+#[path = "../tests/source_index.rs"]
 mod source_index_tests;
 
 #[cfg(test)]
