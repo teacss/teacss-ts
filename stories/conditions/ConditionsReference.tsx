@@ -1,11 +1,7 @@
 import { type ReactNode, useState } from "react";
-// Import the vocab maps from their individual files (not the conditions index) —
-// the index re-exports resolvers that pull in core runtime (node:crypto via hash),
-// which can't bundle for the browser. These files carry only type-only core imports.
-import { DEFAULT_BREAKPOINTS } from "../../packages-presets/preset-standard/src/conditions/breakpoint";
-import { DEFAULT_CONTAINERS } from "../../packages-presets/preset-standard/src/conditions/container";
-import { DIRECTIONS, MEDIA_FEATURES } from "../../packages-presets/preset-standard/src/conditions/media";
-import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/pseudo";
+// Import static condition data without pulling resolver or core runtime code
+// into the browser bundle.
+import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/vocabulary";
 import { HighlightedCode } from "../_shared/CodeHighlight";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "../syntax/syntaxColors";

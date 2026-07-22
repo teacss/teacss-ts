@@ -16,44 +16,9 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import type { ModeSelectors } from "../types";
+import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 
-/** Static media-feature names → their at-rule parent. */
-export const MEDIA_FEATURES: Record<string, string> = {
-  "motion-reduce": "@media (prefers-reduced-motion: reduce)",
-  "motion-safe": "@media (prefers-reduced-motion: no-preference)",
-  "contrast-more": "@media (prefers-contrast: more)",
-  "contrast-less": "@media (prefers-contrast: less)",
-  "forced-colors": "@media (forced-colors: active)",
-  portrait: "@media (orientation: portrait)",
-  landscape: "@media (orientation: landscape)",
-  print: "@media print",
-  starting: "@starting-style",
-
-  // OS color scheme as an always-media query (distinct from the class-triggered `dark`/`light`).
-  "os-dark": "@media (prefers-color-scheme: dark)",
-  "os-light": "@media (prefers-color-scheme: light)",
-  // reduced transparency
-  "transparency-safe": "@media (prefers-reduced-transparency: no-preference)",
-  "transparency-reduce": "@media (prefers-reduced-transparency: reduce)",
-  // pointer / hover capabilities — atomic features, compose freely (e.g. `@pointer-fine`)
-  "pointer-coarse": "@media (pointer: coarse)",
-  "pointer-fine": "@media (pointer: fine)",
-  "pointer-none": "@media (pointer: none)",
-  "any-pointer-coarse": "@media (any-pointer: coarse)",
-  "any-pointer-fine": "@media (any-pointer: fine)",
-  "any-pointer-none": "@media (any-pointer: none)",
-  touch: "@media (hover: none) and (pointer: coarse)",
-  stylus: "@media (hover: none) and (pointer: fine)",
-  // misc environment
-  "inverted-colors": "@media (inverted-colors: inverted)",
-  noscript: "@media (scripting: none)",
-};
-
-/** Direction conditions → ancestor `[dir=…]` prefix. */
-export const DIRECTIONS: Record<string, string> = {
-  rtl: '[dir="rtl"] ',
-  ltr: '[dir="ltr"] ',
-};
+export { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 
 export interface MediaConditionOptions {
   /**

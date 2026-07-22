@@ -12,17 +12,9 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
+import { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 
-export type ContainerMap = Record<string, string>;
-
-/** Default container sizes (mirrors `theme.container`). */
-export const DEFAULT_CONTAINERS: ContainerMap = {
-  sm: "24rem",
-  md: "28rem",
-  lg: "32rem",
-  xl: "36rem",
-  "2xl": "42rem",
-};
+export { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 
 /** Build an `@container [name] (feature: value)` parent. */
 function atContainer(name: string, feature: "min-width" | "max-width", value: string): string {

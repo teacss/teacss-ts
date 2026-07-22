@@ -13,63 +13,9 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
+import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
-/** Named pseudo-classes → their CSS selector suffix. */
-export const PSEUDO_CLASSES: Record<string, string> = {
-  // interactions
-  hover: ":hover",
-  focus: ":focus",
-  "focus-visible": ":focus-visible",
-  "focus-within": ":focus-within",
-  active: ":active",
-  visited: ":visited",
-  target: ":target",
-
-  // forms
-  checked: ":checked",
-  disabled: ":disabled",
-  enabled: ":enabled",
-  required: ":required",
-  optional: ":optional",
-  valid: ":valid",
-  invalid: ":invalid",
-  "user-valid": ":user-valid",
-  "user-invalid": ":user-invalid",
-  "in-range": ":in-range",
-  "out-of-range": ":out-of-range",
-  "read-only": ":read-only",
-  "read-write": ":read-write",
-  default: ":default",
-  indeterminate: ":indeterminate",
-  "placeholder-shown": ":placeholder-shown",
-  autofill: ":autofill",
-
-  // content / structural
-  empty: ":empty",
-  root: ":root",
-  first: ":first-child",
-  last: ":last-child",
-  only: ":only-child",
-  odd: ":nth-child(odd)",
-  even: ":nth-child(even)",
-  "first-of-type": ":first-of-type",
-  "last-of-type": ":last-of-type",
-  "only-of-type": ":only-of-type",
-};
-
-/** Named state aliases that compile to an attribute selector rather than a pseudo-class. */
-export const STATE_ATTRS: Record<string, string> = {
-  open: "[open]",
-  inert: "[inert]",
-};
-
-/** Functional pseudo-classes that take an `An+B`-style argument via `name-[…]`. */
-export const PSEUDO_FUNCTIONS: Record<string, string> = {
-  nth: ":nth-child",
-  "nth-last": ":nth-last-child",
-  "nth-of-type": ":nth-of-type",
-  "nth-last-of-type": ":nth-last-of-type",
-};
+export { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
 /** Strip a trailing `-[arg]` (e.g. `nth-[2n+1]` → name `nth`, arg `2n+1`). */
 function splitArbitraryArg(value: string): { name: string; arg?: string } {

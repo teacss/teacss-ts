@@ -34,7 +34,7 @@ export const REPRESENTATIVE_APP_CORPUS_CONTRACT = Object.freeze({
   pairsSha256: "a1610bb977ca570fb44daae531972d4f516a2e95b11955b229e31be57dccfc7d",
   layoutSha256: "933e54603f1dc1b217175cc9165f7c8362aca2a975049758145879257f62c699",
   schemaVersion: 2,
-  sha256: "85e63688aeae5c1b9bacda7e9ae316aab4dfadfdd83646b790dc6a553aeaa037",
+  sha256: "7f24cae85f1d8ee457b1a14013d81aa35e4ec3edb27b5033ef3490544be4f76d",
   sourceId: "representative-direct-v1",
   sourceSha256: "a1610bb977ca570fb44daae531972d4f516a2e95b11955b229e31be57dccfc7d",
   uniqueCount: 1_000,

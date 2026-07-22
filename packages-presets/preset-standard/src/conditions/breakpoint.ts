@@ -15,12 +15,9 @@
 
 import type { ConditionResolveContext, ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { breakpoint } from "../themes/breakpoint";
+import { type BreakpointMap, DEFAULT_BREAKPOINTS } from "./vocabulary";
 
-export type BreakpointMap = Record<string, string>;
-
-/** Default viewport breakpoints = the preset's `theme.breakpoint` (single source). */
-export const DEFAULT_BREAKPOINTS: BreakpointMap = breakpoint;
+export { type BreakpointMap, DEFAULT_BREAKPOINTS } from "./vocabulary";
 
 function mediaMin(value: string): string {
   return `@media (min-width: ${value})`;
