@@ -132,6 +132,7 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:auto", ".view-transition-name\\:auto{view-transition-name:auto;}");
   assertRule("view-transition-name:match-element", ".view-transition-name\\:match-element{view-transition-name:match-element;}");
   assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
+  assertRule("view-transition-name:画面", ".view-transition-name\\:画面{view-transition-name:画面;}");
   assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");
   assertRule("view-transition-name:[a_b]", "");
   assertRule("view-transition-name:[foo()]", "");

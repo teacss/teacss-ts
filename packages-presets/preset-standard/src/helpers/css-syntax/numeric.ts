@@ -1,8 +1,8 @@
+import { consumeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
 import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "@teacss/rule-helpers/constants";
-import { isCssWhitespace } from "../css-identifier";
 import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "../css-scanner";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
-import { consumeCssIdentifier, isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
+import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 
 const numericFunctions = new Set(["abs", "acos", "asin", "atan", "atan2", "attr", "calc", "calc-interpolate", "calc-mix", "clamp", "cos", "env", "exp", "hypot", "log", "max", "min", "mod", "pow", "progress", "random", "rem", "round", "sibling-count", "sibling-index", "sign", "sin", "sqrt", "tan", "var"]);
 export const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;

@@ -1,22 +1,25 @@
 import { escapeRegExp, isStaticRule, type Rule, toArray } from "@teacss/core";
-import { globalKeywords, makeStaticRules, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "@teacss/rule-helpers";
+import { globalKeywords } from "./constants";
+import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./makeStaticRules";
 
 const globalKeywordPattern = globalKeywords.join("|");
 const globalKeywordSet = new Set<string>(globalKeywords);
 const globalRuleNames = new WeakMap<object, string>();
 
-function normalizeNames(names: StaticRuleNames): string[] {
-  const nameList = typeof names === "string" || names === false ? [names] : names;
-  return [...new Set(nameList.filter((name): name is string => typeof name === "string" && name.length > 0))];
-}
-
+/**
+ * Build static enum rules plus one exact dynamic CSS-wide-keyword rule per
+ * property name. Exact global rules preserve the enum rule's property,
+ * value-map, metadata, and conflict position without expanding every keyword
+ * into the static rule map.
+ */
 export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): Rule[] {
-  const ruleNames = normalizeNames(names);
+  const nameList = typeof names === "string" || names === false ? [names] : names;
+  const ruleNames = normalizeStaticRuleNames(nameList.filter((name): name is string => typeof name === "string"));
   const staticValues = values.filter((value) => !globalKeywordSet.has(String(value)));
   const rules: Rule[] = makeStaticRules(names, staticValues, options);
   if (ruleNames.length === 0) return rules;
 
-  const normalizedOptions = { ...options, property: options.property ?? ruleNames[0] };
+  const bodyFor = createStaticRuleBodyResolver(options.property ?? ruleNames[0], options.valueMap);
   const existingAutocomplete = options.meta?.autocomplete;
   const autocomplete = typeof existingAutocomplete === "string" ? [existingAutocomplete] : (existingAutocomplete ?? []);
   const prefixes = options.meta?.prefix == null ? [""] : toArray(options.meta.prefix);
@@ -24,7 +27,7 @@ export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticR
   for (const name of ruleNames) {
     const globalRule: Rule = [
       new RegExp(`^${escapeRegExp(name)}:(${globalKeywordPattern})$`),
-      ([, value]) => makeStaticRules(name, [value], normalizedOptions)[0]?.[1],
+      ([, value]) => bodyFor(value),
       {
         ...options.meta,
         autocomplete: [...autocomplete, ...prefixes.map((prefix) => `${prefix}${name}:<globalKeyword>`)],
@@ -44,9 +47,9 @@ function isRegisteredGlobalToken(token: string, names: ReadonlySet<string>): boo
 }
 
 /**
- * Keep preset-local arbitrary-value fallbacks from shadowing the exact global
- * rule that owns each property's conflict order. User rules are added after
- * this routing step and therefore retain normal dynamic-rule priority.
+ * Prevent broad preset fallbacks from shadowing exact global rules at their
+ * property-local conflict position. Apply this before appending user rules so
+ * later user-defined dynamic rules retain their normal priority.
  */
 export function routeGlobalKeywordsToExactRules<Theme extends object>(rules: readonly Rule<Theme>[]): Rule<Theme>[] {
   const names = new Set<string>();

@@ -1,6 +1,6 @@
+export { makeGlobalRules } from "@teacss/rule-helpers";
 export { applyColor, applyOpacity, colorHandler, isDefiniteColor, resolveStopColor, splitOpacity } from "./color";
 export { directionSize, numberResolver, resolveSpacingValue } from "./directionSize";
-export { makeGlobalRules } from "./global-keywords";
 export { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent } from "./gradient";
 export {
   cornerMap,

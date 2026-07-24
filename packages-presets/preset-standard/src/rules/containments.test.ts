@@ -15,6 +15,7 @@ describe("container-type / container-name (container-query definition)", () => {
 
   assertRule("container-name:none", ".container-name\\:none{container-name:none;}");
   assertRule("container-name:sidebar", ".container-name\\:sidebar{container-name:sidebar;}");
+  assertRule("container-name:\\66oo", ".container-name\\:\\\\66oo{container-name:\\66oo;}");
   assertRule("container-name:[a_b]", ".container-name\\:\\[a_b\\]{container-name:a b;}");
   assertRule("container-name:$x", ".container-name\\:\\$x{container-name:var(--x);}");
   assertRule("container-name:inherit", ".container-name\\:inherit{container-name:inherit;}");

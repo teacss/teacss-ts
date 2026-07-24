@@ -1,8 +1,7 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
-import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { makeGlobalRules } from "../helpers";
-import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter } from "../helpers/css-identifier";
 import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 

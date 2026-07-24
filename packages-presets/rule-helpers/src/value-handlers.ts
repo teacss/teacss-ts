@@ -2,6 +2,7 @@ import { escapeSelector } from "@teacss/core";
 import { decodeArbitraryValue } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { isCompleteCssFunction } from "./css-function";
+import { decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
 import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
 const globalKeywordSet = new Set<string>(globalKeywords);
@@ -145,9 +146,10 @@ export function positiveInteger(str: string) {
 }
 
 export function customIdent(str: string) {
-  const keyword = str.toLowerCase();
+  if (!isCssIdentifier(str)) return;
+  const keyword = decodeCssIdentifier(str).toLowerCase();
   if (keyword === "default" || globalKeywordSet.has(keyword)) return;
-  if (/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(str)) return str;
+  return str;
 }
 
 export function url(str: string) {

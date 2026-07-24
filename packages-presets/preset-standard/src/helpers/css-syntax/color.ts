@@ -1,8 +1,9 @@
+import { isCssIdentifier } from "@teacss/rule-helpers";
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "../css-scanner";
 import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction } from "./numeric";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
-import { type CssFunctionCall, isCssDashedIdentifier, isCssIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
+import { type CssFunctionCall, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 
 const colorFunctions = new Set(["alpha", "color", "color-hdr", "color-interpolate", "color-layers", "color-mix", "contrast-color", "device-cmyk", "hsl", "hsla", "hwb", "ictcp", "jzazbz", "jzczhz", "lab", "lch", "light-dark", "oklab", "oklch", "rgb", "rgba", "var", "env"]);
 const blendModes = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"]);

@@ -45,7 +45,7 @@ export interface ShorthandRuleOptions extends Omit<RuleMeta, "layer"> {
 
 /** Build bare shorthand rules that belong in the primitives layer by default. */
 export function makeShorthandRules(names: ShorthandRuleNames, value: ShorthandRuleValue, options: ShorthandRuleOptions = {}): StaticRule[] {
-  const ruleNames = normalizeNames(typeof names === "string" ? [names] : names);
+  const ruleNames = normalizeStaticRuleNames(typeof names === "string" ? [names] : names);
   if (ruleNames.length === 0) return [];
 
   const { property: propertyOption, ...meta } = options;
@@ -90,7 +90,7 @@ export function hyphenToSpace(arr: readonly StaticRuleValue[], options: { as?: "
   return propsToValueMap(arr, (key) => (key.includes("-") ? key.replaceAll("-", " ") : key), options);
 }
 
-function normalizeNames(name: StaticRuleName): string[] {
+export function normalizeStaticRuleNames(name: StaticRuleName): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
 
@@ -125,6 +125,18 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
   return (v) => getOwn(rec, v);
 }
 
+export function createStaticRuleBodyResolver(property: string | undefined, valueMap?: StaticRuleValueMap): (value: string) => StaticRuleBody {
+  const normalizedProperty = (property ?? "").trim();
+  const resolve = toResolver(valueMap);
+
+  return (value) => {
+    const mapped = resolve(value);
+    if (mapped != null && typeof mapped !== "string" && typeof mapped !== "number") return mapped;
+    if (!normalizedProperty) throw new Error("makeStaticRules requires a non-empty property");
+    return { [normalizedProperty]: mapped ?? value };
+  };
+}
+
 /**
  * Build static enum rules.
  *
@@ -141,24 +153,14 @@ export function makeStaticRules(names: StaticRuleNames, values: readonly StaticR
 
   const nameList = typeof names === "string" || names === false ? [names] : names;
   const bare = nameList.includes(false);
-  const ruleNames = normalizeNames(nameList.filter((n): n is string => typeof n === "string"));
+  const ruleNames = normalizeStaticRuleNames(nameList.filter((n): n is string => typeof n === "string"));
   if (ruleNames.length === 0 && !bare) return [];
 
   const ruleValues = normalizeValues(values);
   if (ruleValues.length === 0) return [];
 
-  const property = (options.property ?? ruleNames[0] ?? "").trim();
-  const resolve = toResolver(valueMap);
+  const bodyFor = createStaticRuleBodyResolver(options.property ?? ruleNames[0], valueMap);
   const rules: StaticRule[] = [];
-
-  const bodyFor = (v: string): StaticRuleBody => {
-    const mapped = resolve(v);
-    // A mapped object is a complete declaration body, used as-is. Otherwise the
-    // body is `{ property: <mapped scalar ?? value> }`, which needs a property.
-    if (mapped != null && typeof mapped !== "string" && typeof mapped !== "number") return mapped;
-    if (!property) throw new Error("makeStaticRules requires a non-empty property");
-    return { [property]: mapped ?? v };
-  };
 
   const push = (sel: string, v: string) => rules.push(meta ? [sel, bodyFor(v), meta] : [sel, bodyFor(v)]);
 

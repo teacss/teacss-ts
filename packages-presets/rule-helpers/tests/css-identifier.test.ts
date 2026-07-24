@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameCharacter, isCssNameStartCharacter } from "./css-identifier";
+import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssNameStartCharacter } from "@teacss/rule-helpers";
 
 describe("CSS identifier character classification", () => {
   it("recognizes ASCII, non-ASCII, and punctuation boundaries", () => {
@@ -29,5 +29,15 @@ describe("CSS identifier escapes", () => {
     expect(decodeCssIdentifier("r\\65 d")).toEqual("red");
     expect(decodeCssIdentifier("\\0")).toEqual("�");
     expect(decodeCssIdentifier("\\110000")).toEqual("�");
+  });
+});
+
+describe("CSS identifier syntax", () => {
+  it("accepts Unicode and escaped names without accepting numbers or functions", () => {
+    expect(isCssIdentifier("café")).toEqual(true);
+    expect(isCssIdentifier("\\66 oo")).toEqual(true);
+    expect(isCssIdentifier("-appendix")).toEqual(true);
+    expect(isCssIdentifier("123")).toEqual(false);
+    expect(isCssIdentifier("chapter()")).toEqual(false);
   });
 });

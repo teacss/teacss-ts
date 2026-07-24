@@ -1,5 +1,5 @@
 import { escapeSelector } from "@teacss/core";
-import { consumeCssName, decodeCssIdentifier, isCssNameCharacter, isCssWhitespace } from "../helpers/css-identifier";
+import { consumeCssName, decodeCssIdentifier, isCssNameCharacter, isCssWhitespace } from "@teacss/rule-helpers";
 
 function skipCssComment(value: string, start: number): number {
   const end = value.indexOf("*/", start + 2);

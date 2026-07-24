@@ -9,20 +9,25 @@ theme-function transforms, and shared constants used by the standard preset.
 
 ```ts
 import {
+  consumeCssIdentifier,
   createValueHandler,
   cssLengthPercentageUnitRESource,
   cssLengthUnitRESource,
   cssLengthUnits,
   decodeArbitraryValue,
+  decodeCssIdentifier,
   getBracket,
   getOwn,
   h,
   isBareDashedIdentifier,
+  isCssIdentifier,
   makeArbitraryValueRule,
+  makeGlobalRules,
   makeGlobalValueRule,
   makeShorthandRules,
   makeStaticRules,
   parseCssColor,
+  routeGlobalKeywordsToExactRules,
   transformThemeFn,
   valueHandlers,
 } from "@teacss/rule-helpers";
@@ -32,6 +37,11 @@ Use these helpers when a preset needs behavior compatible with TeaCSS's standard
 value and condition model. Use `makeShorthandRules` for bare shorthand rules
 that should emit in TeaCSS's primitives layer by default, e.g.
 `makeShorthandRules("outline", DEFAULT_OUTLINE)`.
+
+Use `makeGlobalRules` for enum rules that also need exact dynamic CSS-wide
+keywords. Apply `routeGlobalKeywordsToExactRules` to the flattened preset rules
+before appending user rules so broad preset fallbacks cannot shadow those exact
+global-keyword rules.
 
 Use `getOwn(record, key)` for user-controlled maps such as theme values and
 static rule tables. It returns explicitly configured own properties—including
@@ -56,6 +66,11 @@ time handlers. Use `decodeArbitraryValue` when a helper needs exactly the same
 arbitrary-value decoding as `h.bracket` without constructing a handler chain.
 Use `isBareDashedIdentifier` when validating a CSS dashed identifier before
 wrapping or otherwise interpreting it.
+
+Use `isCssIdentifier` to validate a complete CSS identifier,
+`consumeCssIdentifier` while scanning a larger value, and
+`decodeCssIdentifier` when escaped spellings need a shared identity. These
+primitives support non-ASCII names and CSS escapes.
 
 ## Status
 

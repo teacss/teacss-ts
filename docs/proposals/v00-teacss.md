@@ -141,10 +141,10 @@ no generic `reset:input` or CSS `all` reset.
 `@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
 mask or background utilities with no runtime script.
 
-`@teacss/rule-helpers` supplies framework-neutral builders, value parsers, and
-constants for preset authors. Its public helpers follow the suffix-only
-condition model; the retired property-side pseudo and variant helper APIs are
-not exported.
+`@teacss/rule-helpers` supplies framework-neutral builders, value parsers, CSS
+identifier primitives, and constants for preset authors. Its public helpers
+follow the suffix-only condition model; the retired property-side pseudo and
+variant helper APIs are not exported.
 
 ## Package Boundaries
 

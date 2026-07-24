@@ -1,4 +1,4 @@
-import { consumeCssEscape, isCssWhitespace } from "./css-identifier";
+import { consumeCssEscape, isCssWhitespace } from "@teacss/rule-helpers";
 
 export interface CssTokenSpan {
   end: number;

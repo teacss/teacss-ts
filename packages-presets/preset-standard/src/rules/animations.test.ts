@@ -19,25 +19,13 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
   assertRule("animation:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}");
 
-  assertRule(
-    "animation:rotate-out-up-right",
-    "@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:rotate-out-up-right 1s;transform-origin:right bottom;}",
-  );
+  assertRule("animation:rotate-out-up-right", "@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:rotate-out-up-right 1s;transform-origin:right bottom;}");
 
-  assertRule(
-    "animation:back-in-right",
-    "@keyframes back-in-right{0%{opacity:0.7;transform:translateX(2000px) scale(0.7)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:1;transform:scale(1)}}.animation\\:back-in-right{animation:back-in-right 1s;}",
-  );
+  assertRule("animation:back-in-right", "@keyframes back-in-right{0%{opacity:0.7;transform:translateX(2000px) scale(0.7)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:1;transform:scale(1)}}.animation\\:back-in-right{animation:back-in-right 1s;}");
 
-  assertRule(
-    "animation:back-out-right",
-    "@keyframes back-out-right{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}.animation\\:back-out-right{animation:back-out-right 1s;}",
-  );
+  assertRule("animation:back-out-right", "@keyframes back-out-right{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}.animation\\:back-out-right{animation:back-out-right 1s;}");
 
-  assertRule(
-    "animation:back-out-left",
-    "@keyframes back-out-left{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}}.animation\\:back-out-left{animation:back-out-left 1s;}",
-  );
+  assertRule("animation:back-out-left", "@keyframes back-out-left{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}}.animation\\:back-out-left{animation:back-out-left 1s;}");
 
   assertRule("animation:none", ".animation\\:none{animation:none;}");
 
@@ -105,6 +93,7 @@ describe("keyframes:<name> (removed public syntax)", () => {
 
 describe("animation-name", () => {
   assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
+  assertRule("animation-name:café", ".animation-name\\:café{animation-name:café;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
   assertRule("animation-name:[spin,_pulse]", ".animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");

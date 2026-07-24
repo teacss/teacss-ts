@@ -58,11 +58,15 @@ describe("value handlers (individual)", () => {
     expect(v.customIdent("invoice")).toEqual("invoice");
     expect(v.customIdent("-appendix")).toEqual("-appendix");
     expect(v.customIdent("--print-page")).toEqual("--print-page");
+    expect(v.customIdent("café")).toEqual("café");
+    expect(v.customIdent("\\66 oo")).toEqual("\\66 oo");
     expect(v.customIdent("default")).toEqual(undefined);
     expect(v.customIdent("DEFAULT")).toEqual(undefined);
     expect(v.customIdent("Default")).toEqual(undefined);
+    expect(v.customIdent("\\64 efault")).toEqual(undefined);
     expect(v.customIdent("inherit")).toEqual(undefined);
     expect(v.customIdent("INHERIT")).toEqual(undefined);
+    expect(v.customIdent("\\69 nherit")).toEqual(undefined);
     expect(v.customIdent("123")).toEqual(undefined);
     expect(v.customIdent("chapter()")).toEqual(undefined);
   });

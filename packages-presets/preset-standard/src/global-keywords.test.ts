@@ -1,9 +1,8 @@
 import { expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
+import { globalKeywords, makeGlobalRules } from "@teacss/rule-helpers";
 import { tester } from "../tests/testers";
-import { makeGlobalRules } from "./helpers/global-keywords";
 import { presetStandard } from "./index";
 
 it("keeps property values static and resolves CSS-wide keywords dynamically", () => {

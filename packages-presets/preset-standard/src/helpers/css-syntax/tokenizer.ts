@@ -1,24 +1,8 @@
+import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "@teacss/rule-helpers";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
-import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter } from "../css-identifier";
 import { findClosingParenthesis } from "../css-scanner";
 
 const excludedCustomIdentifiers = new Set(["default", ...globalKeywords]);
-
-function startsCssIdentifier(value: string, index = 0): boolean {
-  if (isCssNameStartCharacter(value[index])) return true;
-  if (value[index] === "\\") return consumeCssEscape(value, index) != null;
-  if (value[index] !== "-") return false;
-  return value[index + 1] === "-" || isCssNameStartCharacter(value[index + 1]) || (value[index + 1] === "\\" && consumeCssEscape(value, index + 1) != null);
-}
-
-export function consumeCssIdentifier(value: string, index = 0): number | undefined {
-  if (!startsCssIdentifier(value, index)) return;
-  return consumeCssName(value, index);
-}
-
-export function isCssIdentifier(value: string): boolean {
-  return consumeCssIdentifier(value) === value.length;
-}
 
 export function normalizedCssIdentifier(value: string): string {
   if (!value.includes("\\")) return value.toLowerCase();

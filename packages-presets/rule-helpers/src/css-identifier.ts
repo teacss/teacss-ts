@@ -57,6 +57,22 @@ export function consumeCssName(value: string, start: number): number {
   return cursor;
 }
 
+function startsCssIdentifier(value: string, index = 0): boolean {
+  if (isCssNameStartCharacter(value[index])) return true;
+  if (value[index] === "\\") return consumeCssEscape(value, index) != null;
+  if (value[index] !== "-") return false;
+  return value[index + 1] === "-" || isCssNameStartCharacter(value[index + 1]) || (value[index + 1] === "\\" && consumeCssEscape(value, index + 1) != null);
+}
+
+export function consumeCssIdentifier(value: string, index = 0): number | undefined {
+  if (!startsCssIdentifier(value, index)) return;
+  return consumeCssName(value, index);
+}
+
+export function isCssIdentifier(value: string): boolean {
+  return consumeCssIdentifier(value) === value.length;
+}
+
 /** Decode CSS identifier escapes so equivalent spellings share one identity. */
 export function decodeCssIdentifier(value: string): string {
   let decoded = "";

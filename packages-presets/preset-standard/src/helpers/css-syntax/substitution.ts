@@ -1,6 +1,6 @@
-import { consumeCssEscape, decodeCssIdentifier } from "../css-identifier";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "@teacss/rule-helpers";
 import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "../css-scanner";
-import { consumeCssIdentifier, isCssCustomIdentifier, isCssDashedIdentifier, isCssIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
+import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 
 /** True when a complete value is a syntactically valid unresolved var() or env() substitution. */
 export function isCssVariableSubstitutionValue(value: string): boolean {
