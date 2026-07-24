@@ -41,8 +41,7 @@ TeaCSS keeps three principles in view:
 │   ├── config/               # @teacss/config
 │   ├── runtime/              # @teacss/runtime
 │   ├── merge/                # @teacss/merge
-│   ├── autocomplete/         # @teacss/autocomplete
-│   └── addon/                # Rust extraction, NAPI loader, and platform npm packages
+│   └── autocomplete/         # @teacss/autocomplete
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-icons/         # @teacss/preset-icons
@@ -78,9 +77,7 @@ matching `teacss/*` integration instead.
 ## Runtime Class Merging
 
 The all-in-one package exports a merger composed from the standard and icon
-vocabularies. Every merge API is synchronous, browser-safe TypeScript/JavaScript
-in every environment; it never loads, probes, or depends on the native addon or
-a platform binary:
+vocabularies:
 
 ```ts
 import { cn } from "teacss";
@@ -113,18 +110,11 @@ preset-local `cn`, and `@teacss/merge` to compose custom plugin metadata.
 ## Working in This Repository
 
 - Read `AGENTS.md` before making changes; it defines repository rules and the submission workflow.
-- `packages-engine/` owns mechanisms, including the experimental native addon
-  acceleration boundary; `packages-presets/` owns vocabulary, and `packages-integrations/`
-  owns public tooling surfaces.
+- `packages-engine/` owns mechanisms, `packages-presets/` owns vocabulary, and `packages-integrations/` owns public tooling surfaces.
 - Use `docs/proposals/v00-teacss.md` for the consolidated current state, `docs/specs/` for executable behavior contracts, and `docs/guides/` for operational instructions.
 - Keep tests package-local or next to the narrow behavior they verify.
 - Keep current behavior in v00 and public docs; keep approved future behavior in an active spec until it is implemented.
-- On Apple Silicon macOS, `bun run build:addon-release` builds and stages all
-  nine native addon npm platform packages. It checks every artifact and
-  tarball, then runs the host-native smoke; target-environment runtime jobs
-  remain the publication gate for cross-built binaries.
-- Follow `docs/guides/maintaining.md` for local addon build prerequisites, the
-  npm release command, and authentication setup.
+- Follow `docs/guides/maintaining.md` for the npm release command and authentication setup.
 
 ## Status
 

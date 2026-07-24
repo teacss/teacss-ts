@@ -16,6 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-| Spec | Status | Priority | Summary |
-| --- | --- | --- | --- |
-| [`v00.61-addon-native-performance-pipeline.md`](v00.61-addon-native-performance-pipeline.md) | Accepted | P0 | 把 P0 source/compiler/emitter 与 P1 IDE/tooling 批量能力融入单一 addon state，并以严格的语义等价 benchmark 验证相对 Tailwind CSS 的性能优势。 |
+None.

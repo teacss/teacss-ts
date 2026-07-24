@@ -19,7 +19,6 @@
   },
   "dependencies": {
     "@tailwindcss/node": "4.3.3",
-    "@tailwindcss/oxide": "4.3.3",
     "@tailwindcss/vite": "4.3.3",
     "clsx": "2.1.1",
     "css-tree": "3.2.1",

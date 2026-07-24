@@ -27,18 +27,12 @@ Run one lifecycle at a time:
 
 ```sh
 bun run bench          # direct engine generation
-bun run bench:addon    # addon source scanner vs current JS and pinned Oxide
 bun run bench:vite     # fresh production Vite builds, both pipeline modes
 bun run bench:hmr      # Vite development updates in Chrome
 bun run bench:browser  # production-page and isolated class-application metrics
 bun run bench:preset-cache # local-preset transform cache states; no Tailwind ratio
 bun run bench:representative # observed authored-source frequency Vite workload
 ```
-
-`bench:addon` is a warm-process diagnostic over paired synthetic literal
-corpora. It compares scanner wall time, but does not claim equivalent work:
-TeaCSS maintains source replacement/removal references and deltas, while the
-Oxide comparison is add-only.
 
 Run the complete validation and measurement sequence:
 

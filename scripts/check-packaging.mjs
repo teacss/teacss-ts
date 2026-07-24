@@ -10,10 +10,9 @@ import { spawnSync } from "node:child_process";
 //      fails here — the consumer never installs devDeps, so their runtime or
 //      typecheck breaks.
 //   2. The package's `types` / `main` / `exports` targets must exist in `dist`.
-//   3. All four public merge-runtime entries and every export condition in
-//      their reachable first-party graphs stay synchronous, browser-safe,
-//      I/O-free, and independent of the native addon, internal Core helpers,
-//      Node builtins, and third-party imports.
+//   3. All four public merge-runtime entries and their reachable first-party
+//      graphs stay synchronous, browser-safe, I/O-free, and independent of
+//      internal Core helpers, Node builtins, and third-party runtime imports.
 //   4. Every merge-runtime entry reports direct and deduplicated reachable raw
 //      / gzip sizes. The default `teacss` graph and standard direct entry stay
 //      within their budgets so lookup data cannot silently bloat consumers.
@@ -27,7 +26,6 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { gzipSync } from "node:zlib";
 import ts from "typescript";
 import { importSpecifiers } from "./import-specifiers.mjs";
-import { isNativeAddonSpecifier, runtimeExportTargets, runtimeJavaScriptTargets } from "./merge-runtime-policy.mjs";
 
 const ROOT = resolve(".");
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
@@ -156,7 +154,12 @@ function isInside(root, file) {
   return file === root || file.startsWith(`${root}${sep}`);
 }
 
-function resolveWorkspaceExportTarget(workspacePackage, subpath, target, report) {
+function resolveWorkspaceExport(workspacePackage, subpath, report) {
+  const target = runtimeExportTarget(runtimeExportValue(workspacePackage.manifest, subpath));
+  if (target === undefined) {
+    report(`cannot resolve public runtime export "${subpath}" from ${workspacePackage.manifest.name}`);
+    return null;
+  }
   if (!target.startsWith("./")) {
     report(`${workspacePackage.manifest.name} runtime export "${subpath}" must use a relative dist target, received "${target}"`);
     return null;
@@ -172,47 +175,6 @@ function resolveWorkspaceExportTarget(workspacePackage, subpath, target, report)
     return null;
   }
   return { file, owner: workspacePackage };
-}
-
-function resolveWorkspaceExport(workspacePackage, subpath, report) {
-  const target = runtimeExportTarget(runtimeExportValue(workspacePackage.manifest, subpath));
-  if (target === undefined) {
-    report(`cannot resolve public runtime export "${subpath}" from ${workspacePackage.manifest.name}`);
-    return null;
-  }
-  return resolveWorkspaceExportTarget(workspacePackage, subpath, target, report);
-}
-
-function resolveWorkspaceExportTargets(workspacePackage, subpath, report) {
-  const exportValue = runtimeExportValue(workspacePackage.manifest, subpath);
-  for (const target of runtimeExportTargets(exportValue)) {
-    if (isNativeAddonSpecifier(target)) report(`${workspacePackage.manifest.name} runtime export "${subpath}" reaches forbidden native target "${target}"`);
-  }
-  const targets = runtimeJavaScriptTargets(exportValue);
-  if (targets.length === 0) {
-    report(`cannot resolve public runtime export "${subpath}" from ${workspacePackage.manifest.name}`);
-    return [];
-  }
-
-  const resolved = [];
-  for (const target of targets) {
-    const entry = resolveWorkspaceExportTarget(workspacePackage, subpath, target, report);
-    if (entry !== null) resolved.push(entry);
-  }
-  return resolved;
-}
-
-function checkMergeRuntimeDependencies(entry, workspacePackages, errors) {
-  if (entry.packageName !== "@teacss/merge") return;
-  const manifest = workspacePackages.get(entry.packageName)?.manifest;
-  if (manifest === undefined) return;
-
-  const runtimeDependencies = [manifest.dependencies, manifest.peerDependencies, manifest.optionalDependencies];
-  for (const dependencies of runtimeDependencies) {
-    for (const packageName of Object.keys(dependencies ?? {})) {
-      if (isNativeAddonSpecifier(packageName)) errors.push(`${entry.label}: declares forbidden runtime dependency "${packageName}"`);
-    }
-  }
 }
 
 function expressionPath(node) {
@@ -287,38 +249,29 @@ function isInternalCoreImport(specifier) {
   return specifier === "@teacss/core" || specifier.startsWith("@teacss/core/") || specifier === "@teacss/rule-helpers" || specifier.startsWith("@teacss/rule-helpers/") || specifier === "teacss/core" || specifier.startsWith("teacss/core/");
 }
 
-function resolveRuntimeImports(importer, owner, specifier, workspacePackages, report, allConditions = false) {
-  if (isNativeAddonSpecifier(specifier)) {
-    report(`reaches forbidden native addon reference "${specifier}" from ${relative(ROOT, importer)}`);
-    return [];
-  }
-  if (specifier.startsWith(".")) {
-    const resolved = resolveRelativeRuntimeImport(importer, owner, specifier, report);
-    return resolved === null ? [] : [resolved];
-  }
+function resolveRuntimeImport(importer, owner, specifier, workspacePackages, report) {
+  if (specifier.startsWith(".")) return resolveRelativeRuntimeImport(importer, owner, specifier, report);
   if (isInternalCoreImport(specifier)) {
     report(`reaches internal Core import "${specifier}" from ${relative(ROOT, importer)}; parser/group helpers must be inlined at build time`);
-    return [];
+    return null;
   }
   if (BUILTINS.has(specifier) || specifier.startsWith("node:") || specifier.startsWith("bun:")) {
     report(`reaches browser-unsafe host import "${specifier}" from ${relative(ROOT, importer)}`);
-    return [];
+    return null;
   }
   if (specifier.startsWith("/") || /^[a-z][a-z+.-]*:/i.test(specifier)) {
     report(`reaches non-local runtime import "${specifier}" from ${relative(ROOT, importer)}`);
-    return [];
+    return null;
   }
 
   const packageName = pkgOf(specifier);
   const workspacePackage = packageName === null ? undefined : workspacePackages.get(packageName);
   if (workspacePackage === undefined || (packageName !== "teacss" && !packageName.startsWith("@teacss/"))) {
     report(`reaches third-party bare runtime import "${specifier}" from ${relative(ROOT, importer)}`);
-    return [];
+    return null;
   }
   const subpath = specifier === packageName ? "." : `.${specifier.slice(packageName.length)}`;
-  if (allConditions) return resolveWorkspaceExportTargets(workspacePackage, subpath, report);
-  const resolved = resolveWorkspaceExport(workspacePackage, subpath, report);
-  return resolved === null ? [] : [resolved];
+  return resolveWorkspaceExport(workspacePackage, subpath, report);
 }
 
 function analyzeRuntimeEntry(entry, workspacePackages, errors) {
@@ -351,9 +304,8 @@ function analyzeRuntimeEntry(entry, workspacePackages, errors) {
     buffers.set(current.file, buffer);
     for (const issue of runtimePurityIssues(code, current.file)) report(`${relative(ROOT, current.file)} contains ${issue}`);
     for (const specifier of importSpecifiers(code)) {
-      for (const resolved of resolveRuntimeImports(current.file, current.owner, specifier, workspacePackages, report)) {
-        if (!buffers.has(resolved.file)) queue.push({ ...resolved, trace: [...current.trace, specifier] });
-      }
+      const resolved = resolveRuntimeImport(current.file, current.owner, specifier, workspacePackages, report);
+      if (resolved !== null && !buffers.has(resolved.file)) queue.push({ ...resolved, trace: [...current.trace, specifier] });
     }
   }
 
@@ -372,38 +324,9 @@ function analyzeRuntimeEntry(entry, workspacePackages, errors) {
   };
 }
 
-function checkAllRuntimeConditions(entry, workspacePackages, errors) {
-  const reported = new Set();
-  const report = (detail) => {
-    if (reported.has(detail)) return;
-    reported.add(detail);
-    errors.push(`${entry.label}: ${detail}`);
-  };
-  const workspacePackage = workspacePackages.get(entry.packageName);
-  if (workspacePackage === undefined) return;
-
-  const queue = resolveWorkspaceExportTargets(workspacePackage, entry.subpath, report).map((resolved) => ({ ...resolved, trace: [entry.label] }));
-  const visited = new Set();
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (current == null || visited.has(current.file)) continue;
-    visited.add(current.file);
-
-    const code = readFileSync(current.file, "utf8");
-    for (const issue of runtimePurityIssues(code, current.file)) report(`${relative(ROOT, current.file)} contains ${issue}`);
-    for (const specifier of importSpecifiers(code)) {
-      for (const resolved of resolveRuntimeImports(current.file, current.owner, specifier, workspacePackages, report, true)) {
-        if (!visited.has(resolved.file)) queue.push({ ...resolved, trace: [...current.trace, specifier] });
-      }
-    }
-  }
-}
-
 function checkRuntimeGraphs(workspacePackages, errors) {
   const results = [];
   for (const entry of RUNTIME_ENTRIES) {
-    checkMergeRuntimeDependencies(entry, workspacePackages, errors);
-    checkAllRuntimeConditions(entry, workspacePackages, errors);
     const result = analyzeRuntimeEntry(entry, workspacePackages, errors);
     if (result !== null) results.push(result);
   }
@@ -506,4 +429,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ packaging: dist imports/exports and licenses are valid; every merge export condition is native-free, synchronous, browser-safe, I/O-free, deduplicated, and within size budgets");
+console.log("✓ packaging: dist imports/exports and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets");

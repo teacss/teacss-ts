@@ -72,8 +72,6 @@ not expand their declarations into conflicts with unrelated utilities.
 
 The `/merge` entry exports the self-contained `standardMergePlugin`, a lazy
 standard-only `cn`, and the compatibility `createStandardMerger()` factory.
-These APIs and their hooks always run as browser-safe TypeScript/JavaScript and
-never load or probe the native addon, including in Node.
 Compose official plugins directly when building a unified merger:
 
 ```sh

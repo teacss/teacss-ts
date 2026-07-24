@@ -23,21 +23,6 @@ pids/
 # Build and coverage output
 build/
 dist/
-/target/
-/packages-engine/addon/index.d.ts
-/packages-engine/addon/index.js
-/packages-engine/addon/browser.js
-/packages-engine/addon/*.node
-/packages-engine/addon/*.wasm
-/packages-engine/addon/*.wasi.cjs
-/packages-engine/addon/*.wasi-browser.js
-/packages-engine/addon/wasi-worker*.mjs
-/packages-engine/addon/npm/*/*.node
-/packages-engine/addon/npm/*/*.wasm
-/packages-engine/addon/npm/*/*.wasi.cjs
-/packages-engine/addon/npm/*/*.wasi-browser.js
-/packages-engine/addon/npm/*/wasi-worker*.mjs
-/packages-engine/addon/artifacts/
 .astro/
 coverage/
 .nyc_output/

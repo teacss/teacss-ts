@@ -231,11 +231,6 @@ that conflict by semantic footprints. It is not a sorter. The all-in-one
 `teacss` entry understands the standard vocabulary and the canonical
 `icon:<collection>-<icon-name>` grammar.
 
-Every `cn`, merger factory, preset `/merge` entry, and merge plugin hook runs as
-synchronous browser-safe TypeScript/JavaScript in browsers and servers. Merge
-never loads, probes, declares, or calls the native addon, and there is no
-Node-specific native export condition.
-
 Merge is shape-driven. Parsed token footprints, ordered conditions, and
 importance decide the winner; the merger does not ask whether a value can
 generate CSS. A later unsupported or empty value can replace an earlier class

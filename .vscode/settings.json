@@ -13,8 +13,5 @@
 		"editor.defaultFormatter": "biomejs.biome"
 	},
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
-	"js/ts.experimental.useTsgo": false,
-	"rust-analyzer.procMacro.ignored": {
-		"napi-derive": ["napi"]
-	}
+	"js/ts.experimental.useTsgo": false
 }

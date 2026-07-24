@@ -1,3 +1,3 @@
 # Memory
 
-- [Keep the addon in one Rust crate](addon-single-crate.md)
+This directory currently contains only its index and has no memory entries.

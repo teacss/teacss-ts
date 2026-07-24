@@ -57,11 +57,6 @@ Generation rules:
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `standardMergePlugin` and `iconMergePlugin` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
 
-All `cn`, merger factories, preset `/merge` entries, and plugin hooks are
-synchronous browser-safe TypeScript/JavaScript in every runtime. They never
-load, probe, declare, or call `@teacss/addon` or an addon platform binary; do
-not propose a Node-native merge condition or size-based NAPI threshold.
-
 ## Documentation Contract
 
 - Read `AGENTS.md` before modifying the repository.

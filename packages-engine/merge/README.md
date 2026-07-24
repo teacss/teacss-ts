@@ -6,9 +6,7 @@ This package joins clsx-style class inputs and removes earlier TeaCSS tokens
 that are overridden by later tokens under the same condition sequence. The
 algorithm is independent of CSS generation and ships with no runtime
 dependencies: callers provide vocabulary-specific conflict metadata and optional
-merger plugins. `createMerger`, its returned functions, and every plugin hook
-always execute as synchronous browser-safe TypeScript/JavaScript. There is no
-Node-native condition, addon probe, or platform binary path.
+merger plugins.
 
 ## Usage
 

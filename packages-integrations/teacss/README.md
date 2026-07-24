@@ -95,11 +95,6 @@ is no generic `reset:input`. Profiles replace one another as a single opaque
 family and never delete an unrelated utility. Document-root and shadow-host
 defaults come from the standard preset's automatic preflight.
 
-`cn` and every reachable merge method use synchronous browser-safe
-TypeScript/JavaScript in all runtimes. The default entry has no Node-native
-condition and never loads, probes, or declares the TeaCSS addon or a platform
-binary.
-
 Generic class merging is a separate package for custom conflict metadata:
 
 ```sh

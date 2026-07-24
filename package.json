@@ -12,7 +12,6 @@
   "workspaces": [
     "examples/*",
     "packages-engine/*",
-    "packages-engine/addon/npm/*",
     "packages-presets/*",
     "packages-integrations/*"
   ],
@@ -21,7 +20,6 @@
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
     "bench": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench.mjs",
-    "bench:addon": "bun run build --to @teacss/core --to @teacss/addon && cd bench && bun install --frozen-lockfile && node addon-scanner.mjs",
     "bench:all": "cd bench && bun run bench:all",
     "bench:browser": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:browser",
     "bench:hmr": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:hmr",
@@ -30,10 +28,6 @@
     "bench:validate": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:validate",
     "bench:vite": "bun run build && cd bench && bun install --frozen-lockfile && bun run bench:vite --mode both",
     "build": "node scripts/build.mjs",
-    "build:addon-release": "node scripts/build-addon-release.mjs",
-    "check:addon": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-features",
-    "check:addon-package": "node scripts/check-addon-package.mjs",
-    "check:addon-release": "node scripts/check-addon-package.mjs --all-platforms",
     "check:examples": "node scripts/check-examples.mjs",
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check",
     "check:packaging": "node scripts/check-packaging.mjs",
@@ -43,13 +37,13 @@
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "gen:w3c-css": "bun run scripts/gen-w3c-css-links.mjs",
     "lint": "bunx biome check --write . && bun run sort:packages",
-    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"packages-engine/addon/npm/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
-    "release": "node scripts/release.mjs",
-    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"packages-engine/addon/npm/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
+    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
+    "release": "npm whoami --registry=https://registry.npmjs.org/ && bun run verify && NX_DAEMON=false bunx nx release publish",
+    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
-    "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run check:addon && bun run build && bun run check:addon-package && bun run check:packaging && bun run check:examples && bun run test"
+    "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {
     "@storybook/react": "10.5.3",
