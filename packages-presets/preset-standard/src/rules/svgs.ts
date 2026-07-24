@@ -48,7 +48,7 @@ function bracketValueForSvgValidation(value: string, normalized: string): string
     .replace(/\\_/g, "_");
 }
 
-function svgColorHandler(property: "fill-color" | "stroke-color"): DynamicMatcher<Theme> {
+function svgColorHandler(property: "fill" | "stroke"): DynamicMatcher<Theme> {
   const emitColor = colorHandler(property);
   return (match, context) => {
     const [colorPart, opacity] = splitOpacity(match[1]);
@@ -58,7 +58,7 @@ function svgColorHandler(property: "fill-color" | "stroke-color"): DynamicMatche
     const raw = arbitrary ?? colorPart;
     const validationValue = arbitrary == null ? raw : bracketValueForSvgValidation(colorPart, arbitrary);
     const colors = splitTopLevelCommas(validationValue);
-    if ((property === "fill-color" && colors.length !== 1) || (opacity != null && colors.length !== 1) || !colors.every((color) => isSvgColor(color, context.theme, arbitrary == null))) return undefined;
+    if (colors.length !== 1 || !colors.every((color) => isSvgColor(color, context.theme, arbitrary == null))) return undefined;
     return emitColor(match, context);
   };
 }
@@ -151,12 +151,10 @@ export const svgs: Rule<Theme>[] = [
   ...makeStaticRules("marker-mid", constants.markerValues),
   ...makeStaticRules("marker-end", constants.markerValues),
 
-  // Current Fill and Stroke longhands. `fill-color` accepts one color;
-  // `stroke-color` accepts a comma-separated color list. Legacy paint values
-  // (`none`, url(), context-fill/context-stroke) belong to the shorthands and
-  // intentionally do not pass through these color-only utilities.
-  [/^fill-color:(.+)$/, svgColorHandler("fill-color"), { autocomplete: "fill-color:$colors" }],
-  [/^stroke-color:(.+)$/, svgColorHandler("stroke-color"), { autocomplete: "stroke-color:$colors" }],
+  // Color-only utilities for the SVG fill and stroke properties. Non-color
+  // paint values (`none`, url(), context-fill/context-stroke) stay unsupported.
+  [/^fill-color:(.+)$/, svgColorHandler("fill"), { autocomplete: "fill-color:$colors" }],
+  [/^stroke-color:(.+)$/, svgColorHandler("stroke"), { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": nonnegativeStrokeWidth(b) }), { autocomplete: ["stroke-width:<num>", "stroke-width:thin", "stroke-width:medium", "stroke-width:thick"] }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": nonnegativeDasharray(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],

@@ -101,9 +101,11 @@ function asReferenceRow(row: SvgDemoRow): GeneratedGuidanceRow {
 }
 
 function svgColorReferenceRow(property: SvgColorProperty, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const cssProperty: SvgColorTarget = property === "fill-color" ? "fill" : "stroke";
+
   return {
     className: `${property}:${value}`,
-    css: `${property}:${cssValue};`,
+    css: `${cssProperty}:${cssValue};`,
     guidance,
     value,
   };
@@ -288,7 +290,6 @@ function SvgColorGuidedDemo({ title, intro, label, note, property, target, rows 
       reference={<SvgColorTokenReference property={property} rows={rows} target={target} />}
       referenceNote={`Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`}
     >
-      <BrowserGatedCssNote property={property} value="red" effect={`a live ${target}-color change in every browser`} />
       <SvgExamplesSection label={label} note={note} rows={rows} title={title} />
     </DemoCanvasWithReference>
   );
@@ -527,19 +528,19 @@ export function FillDemo() {
   const rows: SvgDemoRow[] = [
     {
       className: "fill-color:teal-500",
-      css: "fill-color:var(--color-teal-500);",
+      css: "fill:var(--color-teal-500);",
       guidance: "Fills the inside of a closed shape with a palette color.",
       sample: <CircleSample className="fill-color:teal-500" />,
     },
     {
       className: "fill-color:transparent",
-      css: "fill-color:transparent;",
+      css: "fill:transparent;",
       guidance: "Makes the inside transparent while the stroke or page behind it remains visible.",
       sample: <CircleSample className="fill-color:transparent" strokeWidth={5} />,
     },
     {
       className: "fill-color:current",
-      css: "fill-color:currentColor;",
+      css: "fill:currentColor;",
       guidance: "Uses currentColor so icons inherit the surrounding text color.",
       sample: <CircleSample className="fill-color:current" surfaceClassName="text-color:[#0f766e]" />,
     },
@@ -547,9 +548,9 @@ export function FillDemo() {
   return (
     <SvgColorGuidedDemo
       title="fill-color"
-      intro="fill-color sets the color component of an SVG shape's fill."
+      intro="fill-color accepts one color and emits the SVG fill property."
       label="fill-color:"
-      note="Use fill-color for the interior color of closed shapes and icons. It does not set a paint server or the outline color; use stroke-color for the latter."
+      note="Use fill-color for the interior color of closed shapes and icons. It accepts colors rather than paint servers; use stroke-color for the outline."
       property="fill-color"
       target="fill"
       rows={rows}
@@ -574,13 +575,13 @@ export function StrokeDemo() {
   const rows: SvgDemoRow[] = [
     {
       className: "stroke-color:pink-500",
-      css: "stroke-color:var(--color-pink-500);",
+      css: "stroke:var(--color-pink-500);",
       guidance: "Sets the outline paint independently from the fill.",
       sample: <StrokeCircleSample className="stroke-color:pink-500 stroke-width:5 fill-color:transparent" />,
     },
     {
       className: "stroke-color:current",
-      css: "stroke-color:currentColor;",
+      css: "stroke:currentColor;",
       guidance: "Uses currentColor so inline SVG outlines follow text color.",
       sample: (
         <SvgFrame className="text-color:[#be123c]">
@@ -594,9 +595,9 @@ export function StrokeDemo() {
   return (
     <SvgColorGuidedDemo
       title="stroke-color"
-      intro="stroke-color sets the color component of an SVG path or shape's stroke."
+      intro="stroke-color accepts one color and emits the SVG stroke property."
       label="stroke-color:"
-      note="Use stroke-color for the outline color, not a full paint server. Pair it with stroke-width so the line is visible."
+      note="Use stroke-color for the outline color, not a paint server or color list. Pair it with stroke-width so the line is visible."
       property="stroke-color"
       target="stroke"
       rows={rows}

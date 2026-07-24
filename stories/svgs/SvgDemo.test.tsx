@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
-import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
+import { MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 
 describe("SVG story presentation", () => {
   it("keeps real SVG markers and paint geometry in the authored examples", () => {
@@ -16,7 +16,7 @@ describe("SVG story presentation", () => {
     expect(paintHtml.includes("paint-order:[stroke_fill]")).toEqual(true);
   });
 
-  it("keeps non-color SVG fixtures visible when the new color longhands are unsupported", () => {
+  it("keeps non-color SVG fixtures visible independently of color utilities", () => {
     const widthHtml = renderDemo(StrokeWidthDemo);
     const dashHtml = renderDemo(StrokeDasharrayDemo);
     const joinHtml = renderDemo(StrokeLinejoinDemo);
@@ -68,13 +68,6 @@ describe("SVG story presentation", () => {
 
     expect(html.includes("miter and arcs joins")).toEqual(true);
     expect(html.includes("only affects miter joins")).toEqual(false);
-  });
-
-  it("documents the current fill-color and stroke-color longhands as browser-gated", () => {
-    const html = renderDemo(FillDemo) + renderDemo(StrokeDemo);
-
-    expect(html.includes('data-support-property="fill-color"')).toEqual(true);
-    expect(html.includes('data-support-property="stroke-color"')).toEqual(true);
   });
 
   it("defines each reusable marker once per story", () => {

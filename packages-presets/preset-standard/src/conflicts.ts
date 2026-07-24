@@ -360,6 +360,8 @@ const overlaps: Overlaps = {
   "text-emphasis-color": ["text-emphasis-color"],
   "text-emphasis-position": ["text-emphasis-position"],
   "text-emphasis-skip": ["text-emphasis-skip"],
+  "fill-color": ["fill"],
+  "stroke-color": ["stroke"],
 
   ...borderLonghand("width"),
   ...borderLonghand("style"),

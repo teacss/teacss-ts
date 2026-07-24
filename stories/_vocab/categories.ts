@@ -81,7 +81,6 @@ const borderShapeStatus = { tier: "experimental", browserGate: "CSS Borders Leve
 const pagedMediaStatus = { tier: "advanced", browserGate: "Paged-media behavior depends on print engines and document formatters; verify the target renderer." } as const;
 const scrollTargetStatus = { tier: "experimental", browserGate: "Scroll-start target selection is a draft feature with limited browser support." } as const;
 const textEmphasisSkipStatus = { tier: "experimental", browserGate: "text-emphasis-skip is a draft property with limited browser support." } as const;
-const svgPaintStatus = { tier: "experimental", browserGate: "CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML." } as const;
 const speechStatus = { tier: "advanced", browserGate: "CSS Speech support varies widely by browser and assistive technology." } as const;
 const windowDragStatus = { tier: "experimental", browserGate: "window-drag is experimental and is not broadly supported by browsers." } as const;
 const spatialNavigationStatus = { tier: "experimental", browserGate: "CSS Spatial Navigation properties have limited browser support." } as const;
@@ -673,10 +672,10 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   svgs: [
-    { property: "fill-color", prefixes: ["fill-color"], values: colorValues, ...svgPaintStatus },
+    { property: "fill-color", prefixes: ["fill-color"], values: colorValues },
     { property: "fill-opacity", prefixes: ["fill-opacity"], values: percentRamp },
     { property: "fill-rule", prefixes: ["fill-rule"], values: c.fillRuleValues },
-    { property: "stroke-color", prefixes: ["stroke-color"], values: [...colorValues, "[red,_blue]"], ...svgPaintStatus },
+    { property: "stroke-color", prefixes: ["stroke-color"], values: colorValues },
     { property: "stroke-width", prefixes: ["stroke-width"], values: ["0", ...c.strokeWidthValues, "1/2", "[2px]", "[thin,_2px,_10%]", "$strokeWidth", ...c.globalKeywords] },
     { property: "stroke-opacity", prefixes: ["stroke-opacity"], values: percentRamp },
     { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: ["none", ...c.strokeArrayValues, "[4px_2px]", "$dasharray", ...c.globalKeywords] },

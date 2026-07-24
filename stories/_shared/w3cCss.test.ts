@@ -36,14 +36,14 @@ describe("W3C Storybook property links", () => {
     });
   });
 
-  it("links TeaCSS SVG utilities to the current Fill and Stroke draft", () => {
+  it("links TeaCSS SVG color utilities to the properties they emit", () => {
     expect(w3cCssPropertyReferenceForTitle("fill-color")).toEqual({
-      property: "fill-color",
-      url: "https://drafts.csswg.org/fill-stroke/#propdef-fill-color",
+      property: "fill",
+      url: "https://www.w3.org/TR/fill-stroke-3/#propdef-fill",
     });
     expect(w3cCssPropertyReferenceForTitle("stroke-color")).toEqual({
-      property: "stroke-color",
-      url: "https://drafts.csswg.org/fill-stroke/#propdef-stroke-color",
+      property: "stroke",
+      url: "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke",
     });
     expect(w3cCssPropertyReferenceForTitle("stroke-linejoin")?.url).toEqual("https://drafts.csswg.org/fill-stroke/#propdef-stroke-linejoin");
     expect(w3cCssPropertyReferenceForTitle("stroke-miterlimit")?.url).toEqual("https://drafts.csswg.org/fill-stroke/#propdef-stroke-miterlimit");

@@ -38,6 +38,8 @@ describe("standard conflict metadata", () => {
     expect(conflicts.overlaps["scrollbar-color"]).toEqual([S + "scrollbar-color:thumb", S + "scrollbar-color:track"]);
     expect(conflicts.overlaps["scrollbar-thumb"]).toEqual([S + "scrollbar-color:thumb"]);
     expect(conflicts.overlaps["scrollbar-track"]).toEqual([S + "scrollbar-color:track"]);
+    expect(conflicts.overlaps["fill-color"]).toEqual(["fill"]);
+    expect(conflicts.overlaps["stroke-color"]).toEqual(["stroke"]);
     expect(Object.hasOwn(conflicts.overlaps, "all")).toEqual(false);
   });
 

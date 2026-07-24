@@ -6860,10 +6860,13 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "fill",
         "url": "https://drafts.csswg.org/fill-stroke/#propdef-fill",
-        "teacss": "unsupported",
+        "teacss": "supported",
+        "relation": "alias",
         "w3cStatus": "FPWD",
-        "syntax": [],
-        "note": "Not provided because the current Fill and Stroke draft defines `fill` as a multi-property paint shorthand. TeaCSS exposes the focused `fill-color:` longhand instead, so using it does not reset fill images, origin, position, size, or repeat."
+        "syntax": [
+          "fill-color:"
+        ],
+        "note": "Supported through the color-only TeaCSS `fill-color:` utility, which emits the SVG `fill` property. The explicit utility name distinguishes its color grammar from the broader SVG paint grammar."
       },
       {
         "property": "fill-break",
@@ -6871,17 +6874,15 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-color",
         "url": "https://drafts.csswg.org/fill-stroke/#propdef-fill-color",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "fill-color:"
-        ],
-        "note": "Supported as the current Fill and Stroke `fill-color` longhand. TeaCSS accepts color values only and deliberately excludes legacy `fill` paint values such as `none`, `url()`, and `context-fill`, keeping the token aligned with the draft property grammar."
+        "syntax": [],
+        "note": "Not provided as the draft CSS `fill-color` property. TeaCSS uses the same spelling for a color-only utility that emits the established SVG `fill` property; it does not emit a `fill-color` declaration."
       },
       {
         "property": "fill-image",
@@ -6889,7 +6890,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-opacity",
@@ -6907,7 +6908,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-position",
@@ -6915,7 +6916,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-repeat",
@@ -6923,7 +6924,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-rule",
@@ -6941,15 +6942,18 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `fill-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke",
         "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke",
-        "teacss": "unsupported",
+        "teacss": "supported",
+        "relation": "alias",
         "w3cStatus": "FPWD",
-        "syntax": [],
-        "note": "Not provided because the current Fill and Stroke draft defines `stroke` as a multi-property paint shorthand. TeaCSS exposes focused stroke longhands so a color utility does not reset stroke images, geometry, dashes, or line joins."
+        "syntax": [
+          "stroke-color:"
+        ],
+        "note": "Supported through the color-only TeaCSS `stroke-color:` utility, which emits the SVG `stroke` property. The explicit utility name distinguishes its color grammar from the broader SVG paint grammar."
       },
       {
         "property": "stroke-align",
@@ -6957,7 +6961,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-align` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-align` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-break",
@@ -6965,17 +6969,15 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-color",
         "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke-color",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "stroke-color:"
-        ],
-        "note": "Supported as the current Fill and Stroke `stroke-color` longhand, including comma-separated color lists. TeaCSS deliberately excludes legacy `stroke` paint values such as `none`, `url()`, and `context-stroke` from this color-only grammar."
+        "syntax": [],
+        "note": "Not provided as the draft CSS `stroke-color` property. TeaCSS uses the same spelling for a color-only utility that emits the established SVG `stroke` property; it does not emit a `stroke-color` declaration."
       },
       {
         "property": "stroke-dash-corner",
@@ -6983,7 +6985,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-dash-corner` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-dash-corner` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-dash-justify",
@@ -6991,7 +6993,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-dash-justify` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-dash-justify` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-dasharray",
@@ -7019,7 +7021,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-linecap",
@@ -7067,7 +7069,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-position",
@@ -7075,7 +7077,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-repeat",
@@ -7083,7 +7085,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-size",
@@ -7091,7 +7093,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
+        "note": "Not provided because `stroke-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does provide color-only `fill-color:` and `stroke-color:` utilities that emit the SVG `fill` and `stroke` properties; this omission is limited to the remaining image-layer and geometry surface. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-width",

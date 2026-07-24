@@ -142,11 +142,10 @@ it never generates a keyframes resource. TeaCSS does not provide a
 stylesheet top level, or use a named `animation:<theme-name>` utility when
 TeaCSS should emit matching theme keyframes.
 
-`fill-color:` and `stroke-color:` emit the current Fill and Stroke color
-longhands. They accept colors (and comma-separated color lists for
-`stroke-color:`), not legacy `fill` / `stroke` paint values such as `none`,
-`url()`, `context-fill`, or `context-stroke`. These draft longhands remain
-browser-gated; use `fill-color:transparent` when a transparent color is the
+`fill-color:` and `stroke-color:` are color-only utilities that emit the SVG
+`fill` and `stroke` properties, respectively. Each accepts one color, not
+non-color paint values such as `none`, `url()`, `context-fill`, or
+`context-stroke`. Use `fill-color:transparent` when a transparent fill is the
 intended result.
 
 There is no bare `text-stroke` utility. Use `text-stroke:[2px_red]` for a

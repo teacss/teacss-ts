@@ -44,9 +44,9 @@ describe("W3C coverage invariants", () => {
       ),
     ).toEqual(true);
     expect(w3cPropertyCoverageSummary).toEqual({
-      alias: 0,
+      alias: 2,
       compatibility: 1,
-      direct: 577,
+      direct: 575,
       groups: 85,
       pending: 1,
       planned: 6,
@@ -98,5 +98,16 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("view-timeline-name")?.syntax).toEqual(["view-timeline-name:"]);
     expect(coverageRow("animation-range-start")?.syntax).toEqual(["animation-range-start:"]);
     expect(coverageRow("flex-direction")?.syntax).toEqual(["flex-direction:"]);
+  });
+
+  it("maps SVG color utilities to fill and stroke without claiming the draft color longhands", () => {
+    expect(coverageRow("fill")?.relation).toEqual("alias");
+    expect(coverageRow("fill")?.syntax).toEqual(["fill-color:"]);
+    expect(coverageRow("stroke")?.relation).toEqual("alias");
+    expect(coverageRow("stroke")?.syntax).toEqual(["stroke-color:"]);
+    expect(coverageRow("fill-color")?.teacss).toEqual("unsupported");
+    expect(coverageRow("fill-color")?.syntax).toEqual([]);
+    expect(coverageRow("stroke-color")?.teacss).toEqual("unsupported");
+    expect(coverageRow("stroke-color")?.syntax).toEqual([]);
   });
 });

@@ -118,6 +118,8 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 `@teacss/preset-standard` provides the official utilities, theme, conditions,
 shortcuts, preflights, autocomplete data, and merge footprints across common
 layout, typography, visual, animation, SVG, accessibility, and interaction use.
+Its color-only SVG utilities keep explicit TeaCSS names: `fill-color:*` emits
+CSS `fill`, while `stroke-color:*` emits CSS `stroke`; each accepts one color.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

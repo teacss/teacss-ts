@@ -9120,7 +9120,7 @@
   },
   "svgs": {
     "fill-color": {
-      "tier": "experimental",
+      "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -9135,8 +9135,7 @@
           "variable": true,
           "global": true
         }
-      },
-      "browserGate": "CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML."
+      }
     },
     "fill-opacity": {
       "tier": "stable",
@@ -9175,7 +9174,7 @@
       }
     },
     "stroke-color": {
-      "tier": "experimental",
+      "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -9190,8 +9189,7 @@
           "variable": true,
           "global": true
         }
-      },
-      "browserGate": "CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML."
+      }
     },
     "stroke-width": {
       "tier": "stable",

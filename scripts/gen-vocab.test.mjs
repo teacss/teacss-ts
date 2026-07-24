@@ -270,7 +270,8 @@ describe("gen-vocab script", () => {
     expect(groupFor("grids", "item-direction")?.tier).toEqual("experimental");
     expect(groupFor("gutters", "rule")?.browserGate).toEqual("CSS gap decorations are a draft feature with limited browser support.");
     expect(groupFor("scrolling", "scroll-start-target")?.tier).toEqual("experimental");
-    expect(groupFor("svgs", "fill-color")?.browserGate).toEqual("CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML.");
+    expect(groupFor("svgs", "fill-color")?.browserGate).toEqual(undefined);
+    expect(groupFor("svgs", "stroke-color")?.values.includes("[red,_blue]")).toEqual(false);
     expect(groupFor("adjustments", "window-drag")?.tier).toEqual("experimental");
     expect(groupFor("animations", "animation")?.kind).toEqual("shorthand");
     expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(undefined);
