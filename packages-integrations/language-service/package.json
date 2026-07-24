@@ -21,8 +21,7 @@
   ],
   "scripts": {
     "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts",
-    "dev": "tsdown --watch",
-    "test": "bun test"
+    "dev": "tsdown --watch"
   },
   "dependencies": {
     "@colordx/core": "catalog:",

@@ -19,7 +19,6 @@ export function createExtensionStage(extensionDir, workspaceRoot) {
   const manifestPath = join(stage, "package.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   manifest.name = MARKETPLACE_NAME;
-  delete manifest.scripts?.["vscode:prepublish"];
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   copyFileSync(join(workspaceRoot, "LICENSE"), join(stage, "LICENSE"));
 

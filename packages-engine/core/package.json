@@ -21,8 +21,7 @@
   ],
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "dev": "tsdown --watch",
-    "test": "bun test"
+    "dev": "tsdown --watch"
   },
   "publishConfig": {
     "access": "public"

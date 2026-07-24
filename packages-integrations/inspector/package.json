@@ -22,8 +22,7 @@
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts && bunx vite build",
     "dev": "tsdown --watch",
-    "dev:client": "vite",
-    "test": "bun test"
+    "dev:client": "vite"
   },
   "dependencies": {
     "@teacss/core": "workspace:*",

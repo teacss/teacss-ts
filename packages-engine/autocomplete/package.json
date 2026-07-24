@@ -21,8 +21,7 @@
   ],
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "dev": "tsdown --config-loader unrun --watch",
-    "test": "bun test"
+    "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
     "@teacss/core": "workspace:*",

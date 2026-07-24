@@ -18,9 +18,7 @@
   "scripts": {
     "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts",
     "dev": "tsdown --config tsdown.config.mts --watch",
-    "package": "node ./scripts/pack.mjs",
-    "test": "bun test",
-    "vscode:prepublish": "bun run build"
+    "package": "node ./scripts/pack.mjs"
   },
   "contributes": {
     "commands": [

@@ -3,9 +3,6 @@
 // The workspace package name is the scoped `@teacss/vscode`, but VS Code / vsce
 // require the unscoped marketplace name. Build in place, then package an isolated
 // staging copy so interruption can never leave the tracked manifest rewritten.
-//
-// We also build ourselves and drop `vscode:prepublish`: vsce runs that hook via
-// `npm run …`, which breaks in this bun workspace.
 import { execFileSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { dirname, join } from "node:path";
