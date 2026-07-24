@@ -17,7 +17,9 @@ describe("verify command", () => {
 
     expect(verifySteps.filter((step) => step === "bun run test")).toEqual(["bun run test"]);
     expect(verifySteps.includes("bun run test:rules")).toEqual(false);
+    expect(manifest.scripts.test).toContain("bun run test:prepare");
     expect(manifest.scripts.test).toContain("bun test --only-failures");
+    expect(manifest.scripts["test:prepare"]).toEqual("cd bench && bun install --frozen-lockfile");
     expect(manifest.scripts["test:rules"]).toEqual("bun test --only-failures packages-presets/preset-standard");
   });
 
