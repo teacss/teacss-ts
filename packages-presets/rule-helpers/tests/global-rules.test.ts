@@ -49,4 +49,33 @@ describe("routeGlobalKeywordsToExactRules", () => {
     expect(routedBroad[1]("display:[inherit]".match(routedBroad[0])!, {} as never)).toEqual({ display: "broad-[inherit]" });
     expect(routedBroad[1]("display:block".match(routedBroad[0])!, {} as never)).toEqual({ display: "broad-block" });
   });
+
+  it("keeps exact-global registration when rule tuples and metadata are cloned", () => {
+    const cloned = makeGlobalRules("display", ["block"]).map((rule) => {
+      const [matcher, handler, meta] = rule;
+      return meta == null ? [matcher, handler] : [matcher, handler, { ...meta }];
+    }) as Rule[];
+    const broad: DynamicRule = [/^display:(.+)$/, ([, value]) => ({ display: `broad-${value}` })];
+    const routed = routeGlobalKeywordsToExactRules([...cloned, broad]);
+    const routedBroad = routed.at(-1) as DynamicRule;
+
+    expect(routedBroad[1]("display:inherit".match(routedBroad[0])!, {} as never)).toEqual(undefined);
+  });
+
+  it("does not wrap literal-prefix rules that cannot shadow a registered global", () => {
+    const exact = makeGlobalRules("display", ["block"]);
+    const unrelated: DynamicRule = [/^color:(.+)$/, ([, value]) => ({ color: value })];
+    const routed = routeGlobalKeywordsToExactRules([...exact, unrelated]);
+
+    expect(routed.at(-1) === unrelated).toEqual(true);
+  });
+
+  it("keeps flagged matchers on the conservative routing path", () => {
+    const exact = makeGlobalRules("display", ["block"]);
+    const caseInsensitive: DynamicRule = [/^DISPLAY:(.+)$/i, ([, value]) => ({ display: `broad-${value}` })];
+    const routed = routeGlobalKeywordsToExactRules([...exact, caseInsensitive]);
+    const routedBroad = routed.at(-1) as DynamicRule;
+
+    expect(routedBroad[1]("display:inherit".match(routedBroad[0])!, {} as never)).toEqual(undefined);
+  });
 });

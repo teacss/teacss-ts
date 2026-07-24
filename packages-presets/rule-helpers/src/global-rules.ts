@@ -1,10 +1,28 @@
-import { escapeRegExp, isStaticRule, type Rule, toArray } from "@teacss/core";
+import { escapeRegExp, isStaticRule, type Rule, type RuleMeta, toArray } from "@teacss/core";
 import { globalKeywords } from "./constants";
 import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./makeStaticRules";
 
 const globalKeywordPattern = globalKeywords.join("|");
 const globalKeywordSet = new Set<string>(globalKeywords);
-const globalRuleNames = new WeakMap<object, string>();
+const globalRuleName = Symbol.for("@teacss/rule-helpers/global-rule-name");
+
+type GlobalRuleMeta = RuleMeta & {
+  [globalRuleName]?: string;
+};
+
+function getGlobalRuleName(rule: Rule): string | undefined {
+  return (rule[2] as GlobalRuleMeta | undefined)?.[globalRuleName];
+}
+
+function literalRulePrefix(matcher: RegExp): string | undefined {
+  if (matcher.flags) return;
+  const source = matcher.source;
+  if (!source.startsWith("^")) return;
+
+  let end = 1;
+  while (end < source.length && /[A-Za-z0-9_-]/.test(source[end])) end++;
+  return source[end] === ":" ? source.slice(1, end) : undefined;
+}
 
 /**
  * Build static enum rules plus one exact dynamic CSS-wide-keyword rule per
@@ -31,9 +49,9 @@ export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticR
       {
         ...options.meta,
         autocomplete: [...autocomplete, ...prefixes.map((prefix) => `${prefix}${name}:<globalKeyword>`)],
+        [globalRuleName]: name,
       },
     ];
-    globalRuleNames.set(globalRule, name);
     rules.push(globalRule);
   }
 
@@ -54,13 +72,15 @@ function isRegisteredGlobalToken(token: string, names: ReadonlySet<string>): boo
 export function routeGlobalKeywordsToExactRules<Theme extends object>(rules: readonly Rule<Theme>[]): Rule<Theme>[] {
   const names = new Set<string>();
   for (const rule of rules) {
-    const name = globalRuleNames.get(rule);
+    const name = getGlobalRuleName(rule);
     if (name != null) names.add(name);
   }
 
   return rules.map((rule) => {
-    if (isStaticRule(rule) || globalRuleNames.has(rule)) return rule;
+    if (isStaticRule(rule) || getGlobalRuleName(rule) != null) return rule;
     const [matcher, handler, meta] = rule;
+    const literalPrefix = literalRulePrefix(matcher);
+    if (literalPrefix != null && !names.has(literalPrefix)) return rule;
     const routedHandler: typeof handler = (match, context) => {
       if (isRegisteredGlobalToken(match[0], names)) return;
       return handler(match, context);
