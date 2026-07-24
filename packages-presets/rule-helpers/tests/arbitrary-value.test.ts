@@ -20,12 +20,17 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[image-set(url(foo_(bar).svg)_1x)_center]")).toEqual("image-set(url(foo_(bar).svg) 1x) center");
     expect(decodeArbitraryValue("[URL(foo_bar.svg)]")).toEqual("URL(foo_bar.svg)");
     expect(decodeArbitraryValue("[uRl('a)_b.svg')_center]")).toEqual("uRl('a)_b.svg') center");
-    expect(decodeArbitraryValue("[a__b]")).toEqual("a _b");
+    expect(decodeArbitraryValue("[a__b]")).toEqual("a  b");
+    expect(decodeArbitraryValue("[myurl(foo_bar.svg)]")).toEqual("myurl(foo bar.svg)");
+    expect(decodeArbitraryValue("[noturl(foo_bar.svg)]")).toEqual("noturl(foo bar.svg)");
+    expect(decodeArbitraryValue("[calc(1px+2px)_url(a1+b.svg)]")).toEqual("calc(1px + 2px) url(a1+b.svg)");
   });
 
   it("keeps type-hint handling unchanged", () => {
     expect(decodeArbitraryValue("[string:hello_world]")).toEqual("hello world");
+    expect(decodeArbitraryValue("[string:hello__world]")).toEqual("hello  world");
     expect(decodeArbitraryValue("[quoted:hello_world]")).toEqual('"hello world"');
+    expect(decodeArbitraryValue("[quoted:hello__world]")).toEqual('"hello  world"');
   });
 
   it("keeps variable, quote, bracket, and malformed handling unchanged", () => {

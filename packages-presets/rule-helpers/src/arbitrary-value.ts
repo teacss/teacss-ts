@@ -82,7 +82,33 @@ function decodePlainArbitraryValue(value: string): string | undefined {
 }
 
 function decodePlainUnderscores(value: string): string {
-  return value.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
+  let decoded = "";
+  for (let index = 0; index < value.length; index++) {
+    if (value[index] === "\\" && value[index + 1] === "_") {
+      decoded += "_";
+      index++;
+    } else {
+      decoded += value[index] === "_" ? " " : value[index];
+    }
+  }
+  return decoded;
+}
+
+function isCssNameCharacter(character: string | undefined): boolean {
+  return character != null && (character === "-" || character === "_" || /[a-z0-9]/i.test(character) || character.charCodeAt(0) >= 0x80);
+}
+
+function isEscaped(value: string, index: number): boolean {
+  let backslashes = 0;
+  while (index > 0 && value[--index] === "\\") backslashes++;
+  return backslashes % 2 === 1;
+}
+
+function hasFunctionBoundary(value: string, start: number): boolean {
+  if (start === 0) return true;
+  const previous = value[start - 1];
+  if (previous === "_" && !isEscaped(value, start - 1)) return true;
+  return previous !== "\\" && !isCssNameCharacter(previous);
 }
 
 /** Convert TeaCSS underscore spaces while keeping complete url() contents literal. */
@@ -94,9 +120,10 @@ function decodeUnderscores(value: string): string {
   let match: RegExpExecArray | null;
   while ((match = urlFunctionRe.exec(value)) !== null) {
     const urlStart = match.index;
+    if (!hasFunctionBoundary(value, urlStart)) continue;
 
     output.push(decodePlainUnderscores(value.slice(plainStart, urlStart)));
-    const urlEnd = findUrlEnd(value, urlStart + 4);
+    const urlEnd = findFunctionEnd(value, urlStart + 4);
     if (urlEnd === undefined) {
       output.push(decodePlainUnderscores(value.slice(urlStart)));
       return output.join("");
@@ -111,7 +138,39 @@ function decodeUnderscores(value: string): string {
   return output.join("");
 }
 
-function findUrlEnd(value: string, start: number): number | undefined {
+function normalizeCalculation(calculation: string): string {
+  const variables: string[] = [];
+  return calculation
+    .replace(/var\((--.+?)[,)]/g, (variable, name) => {
+      variables.push(name);
+      return variable.replace(name, "--calc");
+    })
+    .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
+    .replace(/--calc/g, () => variables.shift()!);
+}
+
+function normalizeMathFunctions(value: string): string {
+  const output: string[] = [];
+  const mathFunctionRe = /(?:calc|clamp|max|min)\(/gi;
+  let copiedUntil = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = mathFunctionRe.exec(value)) !== null) {
+    if (!hasFunctionBoundary(value, match.index)) continue;
+    const end = findFunctionEnd(value, mathFunctionRe.lastIndex);
+    if (end == null) continue;
+
+    output.push(value.slice(copiedUntil, match.index), normalizeCalculation(value.slice(match.index, end)));
+    copiedUntil = end;
+    mathFunctionRe.lastIndex = end;
+  }
+
+  if (copiedUntil === 0) return value;
+  output.push(value.slice(copiedUntil));
+  return output.join("");
+}
+
+function findFunctionEnd(value: string, start: number): number | undefined {
   let depth = 1;
   let quote: string | undefined;
 
@@ -140,23 +199,10 @@ function decode(value: string): string | undefined {
 
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   const hintedType = type?.[1];
-  if (hintedType === "string") return fragment.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
-  if (hintedType === "quoted")
-    return `"${fragment
-      .replace(/(^|[^\\])_/g, "$1 ")
-      .replace(/\\_/g, "_")
-      .replace(/(["\\])/g, "\\$1")}"`;
+  if (hintedType === "string") return decodePlainUnderscores(fragment);
+  if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
 
-  return decodeUnderscores(fragment).replace(/(?:calc|clamp|max|min)\((.*)/g, (calculation) => {
-    const variables: string[] = [];
-    return calculation
-      .replace(/var\((--.+?)[,)]/g, (variable, name) => {
-        variables.push(name);
-        return variable.replace(name, "--calc");
-      })
-      .replace(/(-?\d*\.?\d(?!-\d.+[,)](?![^+\-/*])\D)(?:%|[a-z]+)?|\))([+\-/*])/g, "$1 $2 ")
-      .replace(/--calc/g, () => variables.shift()!);
-  });
+  return normalizeMathFunctions(decodeUnderscores(fragment));
 }
 
 /** Decode a TeaCSS arbitrary value using the same rules as `h.bracket`. */
