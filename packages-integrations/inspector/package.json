@@ -33,9 +33,9 @@
     "@teacss/preset-standard": "workspace:*",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/devtools-kit": "^0.4.1",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
+    "@vitejs/devtools-kit": "^0.4.7",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "vite": "catalog:"
   },
   "peerDependencies": {
