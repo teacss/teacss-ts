@@ -120,6 +120,11 @@ shortcuts, preflights, autocomplete data, and merge footprints across common
 layout, typography, visual, animation, SVG, accessibility, and interaction use.
 Its color-only SVG utilities keep explicit TeaCSS names: `fill-color:*` emits
 CSS `fill`, while `stroke-color:*` emits CSS `stroke`; each accepts one color.
+Withdrawn draft property names are not retained as compatibility utilities:
+`scroll-initial-target:*` is the supported current spelling instead of
+`scroll-start-target:*`, and the removed Grid 3 proposal names
+`item-direction:*`, `item-track:*`, `item-wrap:*`, `item-cross:*`, and
+`item-pack:*` generate no CSS.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

@@ -1066,101 +1066,6 @@
           "global": true
         }
       }
-    },
-    "item-direction": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "item-direction": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "CSS Grid Level 3 item-flow controls have limited browser support."
-    },
-    "item-track": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "item-track": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "CSS Grid Level 3 item-flow controls have limited browser support."
-    },
-    "item-wrap": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "item-wrap": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "CSS Grid Level 3 item-flow controls have limited browser support."
-    },
-    "item-cross": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "item-cross": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "CSS Grid Level 3 item-flow controls have limited browser support."
-    },
-    "item-pack": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "item-pack": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "CSS Grid Level 3 item-flow controls have limited browser support."
     }
   },
   "alignments": {
@@ -5173,7 +5078,7 @@
       }
     },
     "column-height": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -5188,7 +5093,8 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Multi-column Layout Level 2 properties have limited browser support."
     },
     "column-width": {
       "tier": "stable",
@@ -5227,7 +5133,7 @@
       }
     },
     "column-wrap": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -5242,7 +5148,8 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Multi-column Layout Level 2 properties have limited browser support."
     },
     "column-span": {
       "tier": "stable",
@@ -6073,7 +5980,7 @@
       }
     },
     "scroll-marker-group": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -6088,10 +5995,11 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Overflow Level 5 scroll navigation controls have limited browser support."
     },
     "scroll-target-group": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -6106,26 +6014,8 @@
           "variable": true,
           "global": true
         }
-      }
-    },
-    "scroll-start-target": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
       },
-      "prefixForms": {
-        "scroll-start-target": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "Scroll-start target selection is a draft feature with limited browser support."
+      "browserGate": "CSS Overflow Level 5 scroll navigation controls have limited browser support."
     },
     "scroll-initial-target": {
       "tier": "experimental",
@@ -6144,7 +6034,7 @@
           "global": true
         }
       },
-      "browserGate": "Scroll-start target selection is a draft feature with limited browser support."
+      "browserGate": "CSS Scroll Snap Level 2 initial target selection has limited browser support."
     },
     "scroll-timeline-name": {
       "tier": "stable",
@@ -8031,7 +7921,7 @@
       }
     },
     "text-decoration-skip-box": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -8046,10 +7936,11 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Text Decoration Level 4 properties have limited browser support."
     },
     "text-decoration-skip-self": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -8064,7 +7955,8 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Text Decoration Level 4 properties have limited browser support."
     },
     "text-decoration-skip-spaces": {
       "tier": "stable",
@@ -10556,6 +10448,12 @@
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
+      "tokenStatuses": {
+        "view-transition-name:auto": {
+          "tier": "experimental",
+          "browserGate": "CSS View Transitions Level 2 automatic naming has limited browser support."
+        }
+      },
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -10606,7 +10504,7 @@
       }
     },
     "view-transition-scope": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -10621,7 +10519,8 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS View Transitions Level 2 scoped transitions have limited browser support."
     }
   },
   "animations": {
@@ -11029,6 +10928,12 @@
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
+      "tokenStatuses": {
+        "appearance:base-select": {
+          "tier": "experimental",
+          "browserGate": "CSS Basic UI Level 4 base-select appearance has limited browser support."
+        }
+      },
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -11043,7 +10948,7 @@
       }
     },
     "field-sizing": {
-      "tier": "stable",
+      "tier": "experimental",
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
@@ -11058,7 +10963,8 @@
           "variable": true,
           "global": true
         }
-      }
+      },
+      "browserGate": "CSS Forms Level 1 field sizing has limited browser support."
     },
     "accent-color": {
       "tier": "stable",
@@ -11083,6 +10989,12 @@
       "kind": "direct",
       "kinds": ["direct"],
       "aliases": [],
+      "tokenStatuses": {
+        "caret-color:[black_white]": {
+          "tier": "experimental",
+          "browserGate": "CSS Basic UI Level 4 two-color caret syntax has limited browser support."
+        }
+      },
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -11259,7 +11171,7 @@
           "global": true
         }
       },
-      "browserGate": "CSS Spatial Navigation properties have limited browser support."
+      "browserGate": "CSS Basic UI Level 4 directional-focus navigation properties have limited browser support."
     },
     "nav-right": {
       "tier": "experimental",
@@ -11278,7 +11190,7 @@
           "global": true
         }
       },
-      "browserGate": "CSS Spatial Navigation properties have limited browser support."
+      "browserGate": "CSS Basic UI Level 4 directional-focus navigation properties have limited browser support."
     },
     "nav-down": {
       "tier": "experimental",
@@ -11297,7 +11209,7 @@
           "global": true
         }
       },
-      "browserGate": "CSS Spatial Navigation properties have limited browser support."
+      "browserGate": "CSS Basic UI Level 4 directional-focus navigation properties have limited browser support."
     },
     "nav-left": {
       "tier": "experimental",
@@ -11316,7 +11228,7 @@
           "global": true
         }
       },
-      "browserGate": "CSS Spatial Navigation properties have limited browser support."
+      "browserGate": "CSS Basic UI Level 4 directional-focus navigation properties have limited browser support."
     },
     "spatial-navigation-contain": {
       "tier": "experimental",

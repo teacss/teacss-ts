@@ -267,15 +267,23 @@ describe("gen-vocab script", () => {
     expect(groupFor("decorations", "text-stroke")?.kind).toEqual("shorthand");
     expect(groupFor("decorations", "text-stroke")?.tier).toEqual("advanced");
     expect(groupFor("decorations", "text-stroke")?.browserGate).toEqual("Non-standard WebKit-prefixed shorthand; confirm browser support before production use.");
-    expect(groupFor("grids", "item-direction")?.tier).toEqual("experimental");
     expect(groupFor("gutters", "rule")?.browserGate).toEqual("CSS gap decorations are a draft feature with limited browser support.");
-    expect(groupFor("scrolling", "scroll-start-target")?.tier).toEqual("experimental");
+    expect(groupFor("scrolling", "scroll-initial-target")?.tier).toEqual("experimental");
     expect(groupFor("svgs", "fill-color")?.browserGate).toEqual(undefined);
     expect(groupFor("svgs", "stroke-color")?.values.includes("[red,_blue]")).toEqual(false);
     expect(groupFor("adjustments", "window-drag")?.tier).toEqual("experimental");
     expect(groupFor("animations", "animation")?.kind).toEqual("shorthand");
     expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(undefined);
     expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)).toEqual(undefined);
+  });
+
+  it("omits withdrawn draft properties from generated vocabulary", () => {
+    expect(tables.grids["item-direction"]).toEqual(undefined);
+    expect(tables.grids["item-track"]).toEqual(undefined);
+    expect(tables.grids["item-wrap"]).toEqual(undefined);
+    expect(tables.grids["item-cross"]).toEqual(undefined);
+    expect(tables.grids["item-pack"]).toEqual(undefined);
+    expect(tables.scrolling["scroll-start-target"]).toEqual(undefined);
   });
 
   it("keeps one canonical spelling and omits removed convenience aliases", () => {

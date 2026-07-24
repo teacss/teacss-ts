@@ -3,14 +3,12 @@
 
 export type W3cTeaCssCoverage = "supported" | "planned" | "unsupported" | "pending";
 export type W3cTeaCssRelation = "direct" | "alias" | "recipe" | "compatibility" | "not-provided";
-export type W3cTeaCssMaturity = "stable" | "advanced" | "experimental" | "browser-gated";
 
 export type W3cPropertyCoverageRow = {
   readonly property: string;
   readonly url: string;
   readonly teacss: W3cTeaCssCoverage;
   readonly relation: W3cTeaCssRelation;
-  readonly maturity: W3cTeaCssMaturity;
   readonly w3cStatus: string;
   readonly syntax: readonly string[];
   readonly note: string;
@@ -32,7 +30,7 @@ export type W3cPropertyCoverageGroup = {
 
 export const w3cPropertyCoverageSnapshotAt = "2026-07-15";
 
-type RawW3cPropertyCoverageRow = Omit<W3cPropertyCoverageRow, "relation" | "maturity"> & Partial<Pick<W3cPropertyCoverageRow, "relation" | "maturity">>;
+type RawW3cPropertyCoverageRow = Omit<W3cPropertyCoverageRow, "relation"> & Partial<Pick<W3cPropertyCoverageRow, "relation">>;
 type RawW3cPropertyCoverageGroup = {
   readonly module: string;
   readonly rows: readonly RawW3cPropertyCoverageRow[];
@@ -3273,22 +3271,18 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "item-cross",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-item-cross",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "item-cross:"
-        ],
-        "note": "Supported because `item-cross` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-cross:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `item-cross` is absent from the current CSS Grid Level 3 Editor's Draft. TeaCSS removes withdrawn draft syntax instead of preserving a utility that no longer maps to the current specification."
       },
       {
         "property": "item-direction",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-item-direction",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "item-direction:"
-        ],
-        "note": "Supported because `item-direction` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-direction:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `item-direction` is absent from the current CSS Grid Level 3 Editor's Draft. TeaCSS removes withdrawn draft syntax instead of preserving a utility that no longer maps to the current specification."
       },
       {
         "property": "item-flow",
@@ -3301,32 +3295,26 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "item-pack",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-item-pack",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "item-pack:"
-        ],
-        "note": "Supported because `item-pack` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-pack:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `item-pack` is absent from the current CSS Grid Level 3 Editor's Draft. TeaCSS removes withdrawn draft syntax instead of preserving a utility that no longer maps to the current specification."
       },
       {
         "property": "item-track",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-item-track",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "item-track:"
-        ],
-        "note": "Supported because `item-track` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-track:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `item-track` is absent from the current CSS Grid Level 3 Editor's Draft. TeaCSS removes withdrawn draft syntax instead of preserving a utility that no longer maps to the current specification."
       },
       {
         "property": "item-wrap",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-item-wrap",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "item-wrap:"
-        ],
-        "note": "Supported because `item-wrap` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-wrap:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `item-wrap` is absent from the current CSS Grid Level 3 Editor's Draft. TeaCSS removes withdrawn draft syntax instead of preserving a utility that no longer maps to the current specification."
       }
     ],
   },
@@ -3350,7 +3338,6 @@ const rawW3cPropertyCoverageGroups = [
         "property": "image-orientation",
         "url": "https://drafts.csswg.org/css-images-3/#propdef-image-orientation",
         "teacss": "supported",
-        "maturity": "browser-gated",
         "w3cStatus": "ED",
         "syntax": [
           "image-orientation:"
@@ -3554,7 +3541,6 @@ const rawW3cPropertyCoverageGroups = [
         "property": "box-snap",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap",
         "teacss": "supported",
-        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "box-snap:"
@@ -3565,7 +3551,6 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-grid",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid",
         "teacss": "supported",
-        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "line-grid:"
@@ -3576,7 +3561,6 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-snap",
         "url": "https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap",
         "teacss": "supported",
-        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "line-snap:"
@@ -4329,7 +4313,6 @@ const rawW3cPropertyCoverageGroups = [
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef--webkit-line-clamp",
         "teacss": "supported",
         "relation": "compatibility",
-        "maturity": "browser-gated",
         "w3cStatus": "WD",
         "syntax": [
           "line-clamp:"
@@ -4357,7 +4340,6 @@ const rawW3cPropertyCoverageGroups = [
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-line-clamp",
         "teacss": "supported",
         "relation": "recipe",
-        "maturity": "browser-gated",
         "w3cStatus": "WD",
         "syntax": [
           "line-clamp:"
@@ -5139,12 +5121,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "scroll-start-target",
         "url": "https://www.w3.org/TR/css-scroll-snap-2/#propdef-scroll-start-target",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "scroll-start-target:"
-        ],
-        "note": "Supported because `scroll-start-target` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scroll-start-target:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided because the current CSS Scroll Snap Level 2 Editor's Draft replaced the FPWD `scroll-start-target` name with `scroll-initial-target`. TeaCSS exposes only the current property spelling."
       }
     ],
   },
@@ -5782,7 +5762,6 @@ const rawW3cPropertyCoverageGroups = [
         "property": "text-group-align",
         "url": "https://www.w3.org/TR/css-text-4/#propdef-text-group-align",
         "teacss": "supported",
-        "maturity": "experimental",
         "w3cStatus": "WD",
         "syntax": [
           "text-group-align:"
@@ -7445,13 +7424,6 @@ function relationFor(row: RawW3cPropertyCoverageRow): W3cTeaCssRelation {
   return row.teacss === "supported" ? "direct" : "not-provided";
 }
 
-function maturityFor(row: RawW3cPropertyCoverageRow): W3cTeaCssMaturity {
-  if (row.maturity != null) return row.maturity;
-  if (row.w3cStatus === "REC" || row.w3cStatus === "CR" || row.w3cStatus === "CRD") return "stable";
-  if (row.w3cStatus === "ED" || row.w3cStatus === "FPWD") return "experimental";
-  return "advanced";
-}
-
 function coverageCounts(rows: readonly W3cPropertyCoverageRow[]) {
   return {
     supported: rows.filter((row) => row.teacss === "supported").length,
@@ -7467,7 +7439,7 @@ function coverageCounts(rows: readonly W3cPropertyCoverageRow[]) {
 }
 
 export const w3cPropertyCoverageGroups: readonly W3cPropertyCoverageGroup[] = rawW3cPropertyCoverageGroups.map((group) => {
-  const rows: readonly W3cPropertyCoverageRow[] = group.rows.map((row) => ({ ...row, relation: relationFor(row), maturity: maturityFor(row) }));
+  const rows: readonly W3cPropertyCoverageRow[] = group.rows.map((row) => ({ ...row, relation: relationFor(row) }));
   return { module: group.module, rows, ...coverageCounts(rows) };
 });
 

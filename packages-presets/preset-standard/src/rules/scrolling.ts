@@ -99,7 +99,6 @@ export const scrolling: Rule<Theme>[] = [
   // ── scroll marker / target grouping (Overflow L5) ────────────────────────────
   ...makeStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
   ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
-  ...makeStaticRules("scroll-start-target", constants.scrollStartTargetValues),
   ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
@@ -127,6 +126,5 @@ export const scrolling: Rule<Theme>[] = [
   [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
   makeGlobalValueRule(/^scroll-marker-group:(.+)$/, "scroll-marker-group", ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"]),
   makeGlobalValueRule(/^scroll-target-group:(.+)$/, "scroll-target-group", ["scroll-target-group:auto", "scroll-target-group:none"]),
-  makeGlobalValueRule(/^scroll-start-target:(.+)$/, "scroll-start-target", ["scroll-start-target:none", "scroll-start-target:auto"]),
   makeGlobalValueRule(/^scroll-initial-target:(.+)$/, "scroll-initial-target", ["scroll-initial-target:none", "scroll-initial-target:nearest"]),
 ];

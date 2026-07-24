@@ -19,4 +19,29 @@ describe("vocabulary page metadata", () => {
     expect(metadataFor("typography", "text-group-align").tier).toEqual("experimental");
     expect(storyDisplayName("typography", "text-group-align")).toEqual("text-group-align");
   });
+
+  it("labels draft property pages as experimental", () => {
+    expect(metadataFor("scrolling", "scroll-marker-group").tier).toEqual("experimental");
+    expect(metadataFor("scrolling", "scroll-target-group").tier).toEqual("experimental");
+    expect(metadataFor("publishing", "column-height").tier).toEqual("experimental");
+    expect(metadataFor("publishing", "column-wrap").tier).toEqual("experimental");
+    expect(metadataFor("decorations", "text-decoration-skip-box").tier).toEqual("experimental");
+    expect(metadataFor("decorations", "text-decoration-skip-self").tier).toEqual("experimental");
+    expect(metadataFor("transitions", "view-transition-scope").tier).toEqual("experimental");
+    expect(metadataFor("adjustments", "field-sizing").tier).toEqual("experimental");
+  });
+
+  it("labels draft values without demoting their stable property pages", () => {
+    expect(metadataFor("transitions", "view-transition-name").tier).toEqual("stable");
+    expect(metadataFor("transitions", "view-transition-name").tokenStatuses?.["view-transition-name:auto"]?.tier).toEqual("experimental");
+    expect(metadataFor("adjustments", "appearance").tier).toEqual("stable");
+    expect(metadataFor("adjustments", "appearance").tokenStatuses?.["appearance:base-select"]?.tier).toEqual("experimental");
+    expect(metadataFor("adjustments", "caret-color").tier).toEqual("stable");
+    expect(metadataFor("adjustments", "caret-color").tokenStatuses?.["caret-color:[black_white]"]?.tier).toEqual("experimental");
+  });
+
+  it("keeps directional focus and spatial navigation warnings distinct", () => {
+    expect(metadataFor("navigations", "nav-left").browserGate).toEqual("CSS Basic UI Level 4 directional-focus navigation properties have limited browser support.");
+    expect(metadataFor("navigations", "spatial-navigation-contain").browserGate).toEqual("CSS Spatial Navigation properties have limited browser support.");
+  });
 });

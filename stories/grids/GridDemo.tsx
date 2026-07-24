@@ -6,7 +6,6 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import gridsTable from "../_vocab/tables.generated/grids.json";
 
@@ -42,9 +41,6 @@ const gridTemplateCssKeywordValues = ["none", "subgrid"] as const;
 const gridAutoFlowCssKeywordValues = ["row", "column", "dense", "row-dense", "column-dense"] as const;
 const gridAutoTrackCssKeywordValues = ["auto", "min", "max", "fr"] as const;
 const gridPlacementCssKeywordValues = ["auto"] as const;
-const itemDirectionCssKeywordValues = ["auto", "row", "column", "row-reverse", "column-reverse"] as const;
-const itemWrapCssKeywordValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse"] as const;
-const itemPackCssKeywordValues = ["normal", "dense", "balance", "dense-balance"] as const;
 
 function gridGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -64,29 +60,6 @@ function gridGuidance(property: string, value: string) {
     if (value === "dense") return "Allows later items to backfill earlier holes; visual order may differ from source order.";
     if (value === "row-dense") return "Uses row flow plus dense backfilling for masonry-like gaps.";
     return "Uses column flow plus dense backfilling for vertical packing gaps.";
-  }
-
-  if (property === "item-direction" || property === "item-track") {
-    const label = property === "item-direction" ? "flow direction" : "track direction";
-    if (value === "auto") return `Lets the layout mode choose the ${label} automatically.`;
-    if (value === "row-reverse" || value === "column-reverse") return `Uses ${value} ${label}, placing items in reverse order along that axis.`;
-    return `Uses ${value} as the ${label} for generic item placement.`;
-  }
-
-  if (property === "item-wrap" || property === "item-cross") {
-    if (value === "auto") return "Lets the layout mode choose its default cross-axis wrapping behavior.";
-    if (value === "nowrap") return "Keeps placing items in the primary axis instead of wrapping to another track.";
-    if (value === "wrap") return "Allows items to wrap when the primary axis runs out of explicit space.";
-    if (value === "reverse") return "Places wrapped tracks in the reverse cross-axis direction.";
-    if (value === "wrap-reverse") return "Uses the familiar flex-style wrapped reverse cross-axis behavior.";
-    return "Uses a combined wrapping and cross-axis direction value.";
-  }
-
-  if (property === "item-pack") {
-    if (value === "normal") return "Uses the layout mode's default item packing strategy.";
-    if (value === "dense") return "Allows later items to backfill earlier spaces that were skipped.";
-    if (value === "balance") return "Balances content across tracks where the layout mode supports it.";
-    return "Combines dense backfilling with balanced track packing.";
   }
 
   if (property === "flow-tolerance") {
@@ -402,10 +375,6 @@ function GridCanvas({
   );
 }
 
-function GridDraftSupportNote({ property, value }: { property: string; value: string }) {
-  return <BrowserGatedCssNote property={property} value={value} effect="a guaranteed Grid 3 live layout effect" />;
-}
-
 // CSS Grid demos: each property starts with its generated token guidance, then
 // shows concrete layout examples below.
 
@@ -605,160 +574,6 @@ export function GridAutoFlowDemo() {
           </span>
           <span className={boxClassName}>d</span>
         </div>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-function ItemFlowPreview({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
-  return (
-    <div className={`d:grid grid-columns:3 gap:2x ${className} ${frameClassName}`} style={style}>
-      {children ?? <Boxes n={6} />}
-    </div>
-  );
-}
-
-export function ItemDirectionDemo() {
-  const supportedFormRows = [valueRow("item-direction", "item-direction", "$axis", "var(--axis)", "Reads item-direction from a value-side CSS variable.")];
-
-  return (
-    <GridCanvas
-      property="item-direction"
-      intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions."
-      note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit."
-      cssKeywordValues={itemDirectionCssKeywordValues}
-      supportedFormRows={supportedFormRows}
-    >
-      <GridDraftSupportNote property="item-direction" value="row" />
-      <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
-        <ItemFlowPreview className="item-direction:row" />
-      </DemoSection>
-      <DemoSection label="item-direction:column-reverse" note="Reverse values keep the same axis but place items from the opposite end when the draft property is supported. No fallback placement property is applied to this live target.">
-        <ItemFlowPreview className="item-direction:column-reverse">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="item-direction:$axis" note="A CSS variable can carry the draft value while the TeaCSS prefix stays predictable.">
-        <ItemFlowPreview className="item-direction:$axis" style={{ "--axis": "row-reverse" } as CSSProperties}>
-          <Boxes n={4} />
-        </ItemFlowPreview>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-export function ItemTrackDemo() {
-  const supportedFormRows = [valueRow("item-track", "item-track", "$track", "var(--track)", "Reads item-track from a value-side CSS variable.")];
-
-  return (
-    <GridCanvas
-      property="item-track"
-      intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into."
-      note="Use item-track when following the track-oriented name from the Grid 3 draft discussion."
-      cssKeywordValues={itemDirectionCssKeywordValues}
-      supportedFormRows={supportedFormRows}
-    >
-      <GridDraftSupportNote property="item-track" value="column" />
-      <DemoSection label="item-track:column" note="The track-oriented column value describes placement into column-oriented tracks.">
-        <ItemFlowPreview className="item-track:column" />
-      </DemoSection>
-      <DemoSection label="item-track:row-reverse" note="Reverse values are available on the track-oriented spelling too.">
-        <ItemFlowPreview className="item-track:row-reverse">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="item-track:$track" note="Custom or future draft values can be supplied through a CSS variable.">
-        <ItemFlowPreview className="item-track:$track" style={{ "--track": "column-reverse" } as CSSProperties}>
-          <Boxes n={4} />
-        </ItemFlowPreview>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-export function ItemWrapDemo() {
-  const supportedFormRows = [valueRow("item-wrap", "item-wrap", "$wrap", "var(--wrap)", "Reads item-wrap from a value-side CSS variable.")];
-
-  return (
-    <GridCanvas
-      property="item-wrap"
-      intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use."
-      note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls."
-      cssKeywordValues={itemWrapCssKeywordValues}
-      supportedFormRows={supportedFormRows}
-    >
-      <GridDraftSupportNote property="item-wrap" value="wrap" />
-      <DemoSection label="item-wrap:wrap" note="Wrap lets items move onto another track when the primary axis runs out of room.">
-        <ItemFlowPreview className="item-wrap:wrap" />
-      </DemoSection>
-      <DemoSection label="item-wrap:nowrap" note="Nowrap keeps adding implicit space in the primary placement axis instead of wrapping.">
-        <ItemFlowPreview className="item-wrap:nowrap box-sizing:border-box w:[min(100%,360px)]" />
-      </DemoSection>
-      <DemoSection label="item-wrap:[wrap_reverse]" note="Bracket values teach the grammar's two-keyword combinations without inventing extra dash aliases.">
-        <ItemFlowPreview className="item-wrap:[wrap_reverse]">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-export function ItemCrossDemo() {
-  const supportedFormRows = [valueRow("item-cross", "item-cross", "$cross", "var(--cross)", "Reads item-cross from a value-side CSS variable.")];
-
-  return (
-    <GridCanvas
-      property="item-cross"
-      intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis."
-      note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap."
-      cssKeywordValues={itemWrapCssKeywordValues}
-      supportedFormRows={supportedFormRows}
-    >
-      <GridDraftSupportNote property="item-cross" value="nowrap" />
-      <DemoSection label="item-cross:nowrap" note="No wrapping means items keep occupying the primary placement axis.">
-        <ItemFlowPreview className="item-cross:nowrap" />
-      </DemoSection>
-      <DemoSection label="item-cross:normal" note="Normal keeps cross-axis placement in start-to-end order.">
-        <ItemFlowPreview className="item-cross:normal">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="item-cross:[nowrap_reverse]" note="Bracketed arbitrary values keep combined grammar explicit and readable.">
-        <ItemFlowPreview className="item-cross:[nowrap_reverse]">
-          <Boxes n={4} />
-        </ItemFlowPreview>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-export function ItemPackDemo() {
-  const supportedFormRows = [valueRow("item-pack", "item-pack", "$pack", "var(--pack)", "Reads item-pack from a value-side CSS variable.")];
-
-  return (
-    <GridCanvas
-      property="item-pack"
-      intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form."
-      note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls."
-      cssKeywordValues={itemPackCssKeywordValues}
-      supportedFormRows={supportedFormRows}
-    >
-      <GridDraftSupportNote property="item-pack" value="dense" />
-      <DemoSection label="item-pack:dense" note="Dense packing allows later items to fill earlier skipped spaces when they fit.">
-        <ItemFlowPreview className="item-pack:dense">
-          <span className={`grid-column-span:2 ${boxClassName}`}>wide</span>
-          <Boxes n={4} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="item-pack:balance" note="Balance is for layouts that can distribute content more evenly across tracks.">
-        <ItemFlowPreview className="item-pack:balance">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="item-pack:dense-balance" note="TeaCSS maps dense-balance to the CSS value dense balance, preserving the draft grammar's space-separated pair.">
-        <ItemFlowPreview className="item-pack:dense-balance">
-          <Boxes n={5} />
-        </ItemFlowPreview>
       </DemoSection>
     </GridCanvas>
   );

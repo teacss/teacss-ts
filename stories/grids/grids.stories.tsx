@@ -1,27 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import {
-  GridAreaDemo,
-  GridAreasDemo,
-  GridAutoColumnsDemo,
-  GridAutoFlowDemo,
-  GridAutoRowsDemo,
-  GridColumnDemo,
-  GridColumnEndDemo,
-  GridColumnSpanDemo,
-  GridColumnStartDemo,
-  GridColumnsDemo,
-  GridRowDemo,
-  GridRowEndDemo,
-  GridRowSpanDemo,
-  GridRowStartDemo,
-  GridRowsDemo,
-  ItemCrossDemo,
-  ItemDirectionDemo,
-  ItemPackDemo,
-  ItemTrackDemo,
-  ItemWrapDemo,
-} from "./GridDemo";
+import { GridAreaDemo, GridAreasDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo } from "./GridDemo";
 
 const meta = {
   title: "standard/grids",
@@ -54,8 +33,3 @@ export const GridRow: Story = standardStory("grids", "grid-row", GridRowDemo);
 export const GridRowSpan: Story = standardStory("grids", "grid-row-span", GridRowSpanDemo);
 export const GridRowStart: Story = standardStory("grids", "grid-row-start", GridRowStartDemo);
 export const GridRowEnd: Story = standardStory("grids", "grid-row-end", GridRowEndDemo);
-export const ItemDirection: Story = standardStory("grids", "item-direction", ItemDirectionDemo);
-export const ItemTrack: Story = standardStory("grids", "item-track", ItemTrackDemo);
-export const ItemWrap: Story = standardStory("grids", "item-wrap", ItemWrapDemo);
-export const ItemCross: Story = standardStory("grids", "item-cross", ItemCrossDemo);
-export const ItemPack: Story = standardStory("grids", "item-pack", ItemPackDemo);

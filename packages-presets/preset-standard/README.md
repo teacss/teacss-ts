@@ -98,6 +98,11 @@ The preset covers layout, spacing, sizing, positioning, typography, color,
 border, shadow, transform, transition, animation, SVG, accessibility, and
 interaction utilities.
 
+Withdrawn draft property names are not retained as compatibility utilities.
+Use `scroll-initial-target:*`, not `scroll-start-target:*`; the removed Grid 3
+proposal names `item-direction:*`, `item-track:*`, `item-wrap:*`,
+`item-cross:*`, and `item-pack:*` generate no CSS.
+
 Values support theme references, arbitrary values, CSS-wide keywords, the
 trailing `!` important marker, and stacked `@` conditions.
 Conditions are suffix-only: write `p:4@hover` or `content:empty@::before`, not

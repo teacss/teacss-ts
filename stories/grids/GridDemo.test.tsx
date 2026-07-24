@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
-import { GridAreasDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowEndDemo, GridRowsDemo, ItemDirectionDemo, ItemWrapDemo } from "./GridDemo";
+import { GridAreasDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowEndDemo, GridRowsDemo } from "./GridDemo";
 import { GridAreas, GridColumns, GridRows } from "./grids.stories";
 
 describe("GridColumnsDemo", () => {
@@ -124,21 +124,5 @@ describe("narrow grid fixtures", () => {
     expect(html.includes("box-sizing:border-box w:[min(100%,360px)]")).toEqual(true);
     expect(html.includes("grid-auto-columns:[80px]")).toEqual(true);
     expect(html.includes("w:[360px]")).toEqual(false);
-  });
-
-  it("uses a TeaCSS class instead of a static inline width in the item-wrap fixture", () => {
-    const html = renderDemo(ItemWrapDemo);
-
-    expect(html.includes("item-wrap:nowrap box-sizing:border-box w:[min(100%,360px)]")).toEqual(true);
-    expect(html.includes('style="width:360px"')).toEqual(false);
-  });
-});
-
-describe("draft grid fixtures", () => {
-  it("does not disguise item-direction support with a grid-auto-flow fallback", () => {
-    const html = renderDemo(ItemDirectionDemo);
-
-    expect(html.includes("No fallback placement property is applied to this live target.")).toEqual(true);
-    expect(html.includes('style="grid-auto-flow:column"')).toEqual(false);
   });
 });

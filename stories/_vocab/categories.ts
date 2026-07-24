@@ -21,13 +21,13 @@ export type VocabGroup = {
   values: readonly string[];
   /** When true, the token is the value itself (for example a variable declaration), with no added prefix/colon. */
   bare?: boolean;
-  /** Choice hierarchy shown in Storybook. Stable is the default. */
+  /** TeaCSS choice hierarchy shown in Storybook, independent of W3C publication status. Stable is the default. */
   tier?: "stable" | "advanced" | "experimental";
   /** How the utility relates to the CSS it emits. Direct is the default. */
   kind?: "direct" | "shorthand" | "recipe" | "composer";
   /** Token-level overrides for pages that intentionally mix direct rules with recipes or composers. */
   tokenKinds?: Readonly<Record<string, "direct" | "shorthand" | "recipe" | "composer">>;
-  /** Token-level choice tier overrides for values whose support differs from the rest of the page. */
+  /** Token-level TeaCSS recommendation tier overrides for values whose status differs from the rest of the page. */
   tokenTiers?: Readonly<Record<string, "stable" | "advanced" | "experimental">>;
   /** Token-level browser-support warnings, keyed by complete class token. */
   tokenBrowserGates?: Readonly<Record<string, string>>;
@@ -75,14 +75,19 @@ const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "sq
 const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape", ...c.globalKeywords] as const;
 const cornerValues = [...c.borderRadiusValues, ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner", ...c.globalKeywords] as const;
 const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%)_padding-box,_inset(10%)_content-box]", "$borderShape"] as const;
-const gridItemFlowStatus = { tier: "experimental", browserGate: "CSS Grid Level 3 item-flow controls have limited browser support." } as const;
 const gapDecorationStatus = { tier: "experimental", browserGate: "CSS gap decorations are a draft feature with limited browser support." } as const;
 const borderShapeStatus = { tier: "experimental", browserGate: "CSS Borders Level 4 shape controls have limited browser support." } as const;
 const pagedMediaStatus = { tier: "advanced", browserGate: "Paged-media behavior depends on print engines and document formatters; verify the target renderer." } as const;
-const scrollTargetStatus = { tier: "experimental", browserGate: "Scroll-start target selection is a draft feature with limited browser support." } as const;
+const scrollNavigationControlsStatus = { tier: "experimental", browserGate: "CSS Overflow Level 5 scroll navigation controls have limited browser support." } as const;
+const scrollInitialTargetStatus = { tier: "experimental", browserGate: "CSS Scroll Snap Level 2 initial target selection has limited browser support." } as const;
+const multicolLevel2Status = { tier: "experimental", browserGate: "CSS Multi-column Layout Level 2 properties have limited browser support." } as const;
+const textDecorationLevel4Status = { tier: "experimental", browserGate: "CSS Text Decoration Level 4 properties have limited browser support." } as const;
+const viewTransitionScopeStatus = { tier: "experimental", browserGate: "CSS View Transitions Level 2 scoped transitions have limited browser support." } as const;
+const fieldSizingStatus = { tier: "experimental", browserGate: "CSS Forms Level 1 field sizing has limited browser support." } as const;
 const textEmphasisSkipStatus = { tier: "experimental", browserGate: "text-emphasis-skip is a draft property with limited browser support." } as const;
 const speechStatus = { tier: "advanced", browserGate: "CSS Speech support varies widely by browser and assistive technology." } as const;
 const windowDragStatus = { tier: "experimental", browserGate: "window-drag is experimental and is not broadly supported by browsers." } as const;
+const directionalFocusNavigationStatus = { tier: "experimental", browserGate: "CSS Basic UI Level 4 directional-focus navigation properties have limited browser support." } as const;
 const spatialNavigationStatus = { tier: "experimental", browserGate: "CSS Spatial Navigation properties have limited browser support." } as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
@@ -186,11 +191,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-row-start", prefixes: ["grid-row-start"], values: ["1", "2", "-1", "auto", "[span_2]", "$line", ...c.globalKeywords] },
     { property: "grid-row-end", prefixes: ["grid-row-end"], values: ["1", "3", "-1", "auto", "[span_2]", "$line", ...c.globalKeywords] },
-    { property: "item-direction", prefixes: ["item-direction"], values: c.itemDirectionValues, ...gridItemFlowStatus },
-    { property: "item-track", prefixes: ["item-track"], values: c.itemDirectionValues, ...gridItemFlowStatus },
-    { property: "item-wrap", prefixes: ["item-wrap"], values: [...c.itemWrapValues, "[wrap_reverse]"], ...gridItemFlowStatus },
-    { property: "item-cross", prefixes: ["item-cross"], values: [...c.itemWrapValues, "[nowrap_reverse]"], ...gridItemFlowStatus },
-    { property: "item-pack", prefixes: ["item-pack"], values: [...c.itemPackValues, "[balance_dense]"], ...gridItemFlowStatus },
   ],
 
   alignments: [
@@ -413,10 +413,10 @@ export const categories: Record<string, VocabGroup[]> = {
   publishing: [
     { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
     { property: "column-count", prefixes: ["column-count"], values: ["auto", "1", "2", "3", "4", "5"] },
-    { property: "column-height", prefixes: ["column-height"], values: ["auto", "12", "1c", "[20ch]", "$height"] },
+    { property: "column-height", prefixes: ["column-height"], values: ["auto", "12", "1c", "[20ch]", "$height"], ...multicolLevel2Status },
     { property: "column-width", prefixes: ["column-width"], values: ["auto", "12", "1c", "[20ch]", "$measure"] },
     { property: "column-fill", prefixes: ["column-fill"], values: c.columnFillValues },
-    { property: "column-wrap", prefixes: ["column-wrap"], values: ["auto", "nowrap", "wrap", "$wrap", ...c.globalKeywords] },
+    { property: "column-wrap", prefixes: ["column-wrap"], values: ["auto", "nowrap", "wrap", "$wrap", ...c.globalKeywords], ...multicolLevel2Status },
     { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
     { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
@@ -463,10 +463,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "scroll-snap-type", prefixes: ["scroll-snap-type"], values: c.scrollSnapTypeValues },
     { property: "scroll-snap-align", prefixes: ["scroll-snap-align"], values: c.scrollSnapAlignValues },
     { property: "scroll-snap-stop", prefixes: ["scroll-snap-stop"], values: c.scrollSnapStopValues },
-    { property: "scroll-marker-group", prefixes: ["scroll-marker-group"], values: [...c.scrollMarkerGroupValues, "[before_tabs]"] },
-    { property: "scroll-target-group", prefixes: ["scroll-target-group"], values: c.scrollTargetGroupValues },
-    { property: "scroll-start-target", prefixes: ["scroll-start-target"], values: c.scrollStartTargetValues, ...scrollTargetStatus },
-    { property: "scroll-initial-target", prefixes: ["scroll-initial-target"], values: c.scrollInitialTargetValues, ...scrollTargetStatus },
+    { property: "scroll-marker-group", prefixes: ["scroll-marker-group"], values: [...c.scrollMarkerGroupValues, "[before_tabs]"], ...scrollNavigationControlsStatus },
+    { property: "scroll-target-group", prefixes: ["scroll-target-group"], values: c.scrollTargetGroupValues, ...scrollNavigationControlsStatus },
+    { property: "scroll-initial-target", prefixes: ["scroll-initial-target"], values: c.scrollInitialTargetValues, ...scrollInitialTargetStatus },
     { property: "scroll-timeline-name", prefixes: ["scroll-timeline-name"], values: ["none", "--reveal", "--page"] },
     { property: "scroll-timeline-axis", prefixes: ["scroll-timeline-axis"], values: c.timelineAxisValues },
     { property: "view-timeline-name", prefixes: ["view-timeline-name"], values: ["none", "--reveal", "--page"] },
@@ -583,8 +582,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-decoration-style", prefixes: ["decoration-style"], values: [...c.decorationStyleValues, "[wavy]", "$style", ...c.globalKeywords] },
     { property: "text-decoration-thickness", prefixes: ["decoration-thickness"], values: [...c.decorationThicknessValues, "2", "4", "50%", "[3px]", "$thickness", ...c.globalKeywords] },
     { property: "text-decoration-skip-ink", prefixes: ["decoration-skip-ink"], values: [...c.textDecorationSkipInkValues, "[auto]", "$skip"] },
-    { property: "text-decoration-skip-box", prefixes: ["decoration-skip-box"], values: [...c.textDecorationSkipBoxValues, "[all]", "$skip"] },
-    { property: "text-decoration-skip-self", prefixes: ["decoration-skip-self"], values: [...c.textDecorationSkipSelfValues, "[skip-underline_skip-overline]", "$skip"] },
+    { property: "text-decoration-skip-box", prefixes: ["decoration-skip-box"], values: [...c.textDecorationSkipBoxValues, "[all]", "$skip"], ...textDecorationLevel4Status },
+    { property: "text-decoration-skip-self", prefixes: ["decoration-skip-self"], values: [...c.textDecorationSkipSelfValues, "[skip-underline_skip-overline]", "$skip"], ...textDecorationLevel4Status },
     { property: "text-decoration-skip-spaces", prefixes: ["decoration-skip-spaces"], values: [...c.textDecorationSkipSpacesValues, "[start_end]", "$skip"] },
     { property: "text-underline-offset", prefixes: ["underline-offset"], values: [...c.underlineOffsetValues, "2", "4", "50%", "[3px]", "$offset", ...c.globalKeywords] },
     { property: "text-underline-position", prefixes: ["underline-position"], values: [...c.textUnderlinePositionValues, "[under_left]", "$position"] },
@@ -776,10 +775,16 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "transition-timing-function", prefixes: ["transition-timing"], values: timingValues },
     { property: "transition-delay", prefixes: ["transition-delay"], values: ["0", "-75", "75", "100", "150", "200", "300", "500", "700", "1000", "[calc(1s_-_200ms)]", "$delay", ...c.globalKeywords] },
     { property: "transition-behavior", prefixes: ["transition-behavior"], values: [...c.transitionBehaviorValues, "[normal,_allow-discrete]", "$behavior"] },
-    { property: "view-transition-name", prefixes: ["view-transition-name"], values: ["none", "auto", "match-element", "header", "[hero-card]", "$viewTransitionName", ...c.globalKeywords] },
+    {
+      property: "view-transition-name",
+      prefixes: ["view-transition-name"],
+      values: ["none", "auto", "match-element", "header", "[hero-card]", "$viewTransitionName", ...c.globalKeywords],
+      tokenTiers: { "view-transition-name:auto": "experimental" },
+      tokenBrowserGates: { "view-transition-name:auto": "CSS View Transitions Level 2 automatic naming has limited browser support." },
+    },
     { property: "view-transition-class", prefixes: ["view-transition-class"], values: ["none", "card", "[card_featured]", "$viewTransitionClass", ...c.globalKeywords] },
     { property: "view-transition-group", prefixes: ["view-transition-group"], values: [...c.viewTransitionGroupValues, "gallery", "[gallery]", "$viewTransitionGroup"] },
-    { property: "view-transition-scope", prefixes: ["view-transition-scope"], values: [...c.viewTransitionScopeValues, "[none]", "$viewTransitionScope"] },
+    { property: "view-transition-scope", prefixes: ["view-transition-scope"], values: [...c.viewTransitionScopeValues, "[none]", "$viewTransitionScope"], ...viewTransitionScopeStatus },
   ],
 
   animations: [
@@ -808,10 +813,22 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "interest-delay-start", prefixes: ["interest-delay-start"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayStart", ...c.globalKeywords] },
     { property: "interest-delay-end", prefixes: ["interest-delay-end"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayEnd", ...c.globalKeywords] },
     { property: "window-drag", prefixes: ["window-drag"], values: [...c.windowDragValues, "[move]", "$windowDrag"], ...windowDragStatus },
-    { property: "appearance", prefixes: ["appearance"], values: [...c.appearanceValues, "[base-select]", "$appearance"] },
-    { property: "field-sizing", prefixes: ["field-sizing"], values: [...c.fieldSizingValues, "[content]", "$fieldSizing"] },
+    {
+      property: "appearance",
+      prefixes: ["appearance"],
+      values: [...c.appearanceValues, "[base-select]", "$appearance"],
+      tokenTiers: { "appearance:base-select": "experimental" },
+      tokenBrowserGates: { "appearance:base-select": "CSS Basic UI Level 4 base-select appearance has limited browser support." },
+    },
+    { property: "field-sizing", prefixes: ["field-sizing"], values: [...c.fieldSizingValues, "[content]", "$fieldSizing"], ...fieldSizingStatus },
     { property: "accent-color", prefixes: ["accent-color"], values: ["auto", ...colorValues] },
-    { property: "caret-color", prefixes: ["caret-color"], values: ["auto", ...colorValues, "[black_white]"] },
+    {
+      property: "caret-color",
+      prefixes: ["caret-color"],
+      values: ["auto", ...colorValues, "[black_white]"],
+      tokenTiers: { "caret-color:[black_white]": "experimental" },
+      tokenBrowserGates: { "caret-color:[black_white]": "CSS Basic UI Level 4 two-color caret syntax has limited browser support." },
+    },
     { property: "caret-shape", prefixes: ["caret-shape"], values: [...c.caretShapeValues, "[bar]", "$caretShape"] },
     { property: "caret-animation", prefixes: ["caret-animation"], values: [...c.caretAnimationValues, "[manual]", "$caretAnimation"] },
     { property: "color-scheme", prefixes: ["color-scheme"], values: [...c.colorSchemeValues, "[light_dark_only]", "$colorScheme"] },
@@ -823,10 +840,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "recipe" },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
-    { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
-    { property: "nav-right", prefixes: ["nav-right"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
-    { property: "nav-down", prefixes: ["nav-down"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
-    { property: "nav-left", prefixes: ["nav-left"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
+    { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },
+    { property: "nav-right", prefixes: ["nav-right"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },
+    { property: "nav-down", prefixes: ["nav-down"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },
+    { property: "nav-left", prefixes: ["nav-left"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },
     { property: "spatial-navigation-contain", prefixes: ["spatial-nav-contain"], values: c.spatialNavigationContainValues, ...spatialNavigationStatus },
     { property: "spatial-navigation-action", prefixes: ["spatial-nav-action"], values: c.spatialNavigationActionValues, ...spatialNavigationStatus },
     { property: "spatial-navigation-function", prefixes: ["spatial-nav-function"], values: c.spatialNavigationFunctionValues, ...spatialNavigationStatus },

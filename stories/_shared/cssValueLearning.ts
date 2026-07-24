@@ -608,11 +608,6 @@ function publishingAndLayoutExplanationFor(decl: CssLearningDeclaration): string
   if (decl.property === "widows") return `Requires at least ${decl.value} line boxes after a fragmentation break.`;
   if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
   if (decl.property === "all") return `Resets almost all properties with ${decl.value}.`;
-  if (decl.property === "item-direction") return `Controls generic item flow direction with ${decl.value}.`;
-  if (decl.property === "item-track") return `Controls generic item track direction with ${decl.value}.`;
-  if (decl.property === "item-wrap") return `Controls generic item wrapping with ${decl.value}.`;
-  if (decl.property === "item-cross") return `Controls generic item cross-axis placement with ${decl.value}.`;
-  if (decl.property === "item-pack") return `Packs generic layout items with ${decl.value}.`;
   if (decl.property === "flow-tolerance") return `Uses ${decl.value} as Grid 3 placement slack.`;
   if (decl.property === "column-rule-break" || decl.property === "row-rule-break") {
     if (decl.value === "normal") return `Uses the default gap decoration break behavior for ${humanizeProperty(decl.property)}.`;
@@ -835,7 +830,6 @@ function scrollingAndSvgExplanationFor(decl: CssLearningDeclaration): string | n
   if (decl.property === "view-timeline-inset") return `Insets the view timeline range by ${decl.value}.`;
   if (decl.property === "scroll-marker-group") return `Places scroll marker controls with ${decl.value}.`;
   if (decl.property === "scroll-target-group") return `Groups scroll targets with ${decl.value}.`;
-  if (decl.property === "scroll-start-target") return `Marks a first-layout scroll target with ${decl.value}.`;
   if (decl.property === "scroll-initial-target") return `Marks an initial scroll target with ${decl.value}.`;
   if (decl.property === "paint-order") return `Paints SVG fill, stroke, and markers in ${decl.value} order.`;
   if (decl.property === "mask-mode") return `Interprets the mask as ${decl.value}.`;
@@ -889,7 +883,7 @@ function flexAndPositioningExplanationFor(decl: CssLearningDeclaration): string 
   if (decl.property === "block-ellipsis") return `Uses ${decl.value} as the block overflow ellipsis marker.`;
   if (decl.property === "max-lines") return `Keeps at most ${decl.value} block lines before overflow handling.`;
   if (decl.property.startsWith("interest-delay")) return `Controls interest-trigger delay timing with ${decl.value}.`;
-  if (/^nav-(?:up|right|down|left)$/.test(decl.property)) return `Targets ${decl.value} for ${humanizeProperty(decl.property)} spatial navigation.`;
+  if (/^nav-(?:up|right|down|left)$/.test(decl.property)) return `Targets ${decl.value} for ${humanizeProperty(decl.property)} directional focus navigation.`;
 
   return null;
 }

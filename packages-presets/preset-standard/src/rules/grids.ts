@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { getOwn, gridDirectionMap, h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { getOwn, gridDirectionMap, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -40,13 +40,6 @@ export const grids: Rule<Theme>[] = [
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
   ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
 
-  // ── CSS Grid 3 generic item-flow longhands ───────────────────────────────
-  // `item-flow` itself is a W3C shorthand, so TeaCSS exposes only the longhand-like controls here.
-  ...makeStaticRules("item-direction", constants.itemDirectionValues),
-  ...makeStaticRules("item-track", constants.itemDirectionValues),
-  ...makeStaticRules("item-wrap", constants.itemWrapValues),
-  ...makeStaticRules("item-cross", constants.itemWrapValues),
-  ...makeStaticRules("item-pack", constants.itemPackValues, { valueMap: { "dense-balance": "dense balance" } }),
   // ── grid templates ─────────────────────────────────────────────────────────
   [
     /^(grid-columns|grid-rows):(.+)$/,
@@ -69,12 +62,6 @@ export const grids: Rule<Theme>[] = [
   ],
   [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<nonzero-integer>", "(grid-column|grid-row):auto"] }],
-  makeGlobalValueRule(/^item-direction:(.+)$/, "item-direction", ["item-direction:(auto|row|column|row-reverse|column-reverse)"]),
-  makeGlobalValueRule(/^item-track:(.+)$/, "item-track", ["item-track:(auto|row|column|row-reverse|column-reverse)"]),
-  makeGlobalValueRule(/^item-wrap:(.+)$/, "item-wrap", ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"]),
-  makeGlobalValueRule(/^item-cross:(.+)$/, "item-cross", ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"]),
-  makeGlobalValueRule(/^item-pack:(.+)$/, "item-pack", ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"]),
-
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridAutoTrackValue(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────

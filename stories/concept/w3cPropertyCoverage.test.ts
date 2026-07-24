@@ -46,14 +46,14 @@ describe("W3C coverage invariants", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       alias: 2,
       compatibility: 1,
-      direct: 575,
+      direct: 569,
       groups: 85,
       pending: 1,
       planned: 6,
       recipe: 2,
-      supported: 580,
+      supported: 574,
       total: 725,
-      unsupported: 138,
+      unsupported: 144,
     });
   });
 });
@@ -83,10 +83,15 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("-webkit-line-clamp")?.relation).toEqual("compatibility");
   });
 
-  it("keeps draft-only surfaces explicitly gated", () => {
-    expect(coverageRow("line-grid")?.maturity).toEqual("experimental");
-    expect(coverageRow("text-group-align")?.maturity).toEqual("experimental");
-    expect(coverageRow("image-orientation")?.maturity).toEqual("browser-gated");
+  it("reports exact W3C publication statuses without deriving TeaCSS maturity labels", () => {
+    const lineGrid = coverageRow("line-grid");
+    const navLeft = coverageRow("nav-left");
+    const imageOrientation = coverageRow("image-orientation");
+
+    expect(lineGrid?.w3cStatus).toEqual("WD");
+    expect(navLeft?.w3cStatus).toEqual("WD");
+    expect(imageOrientation?.w3cStatus).toEqual("ED");
+    expect(coverageRows.filter((row) => "maturity" in row)).toEqual([]);
   });
 
   it("keeps omitted shorthands out while exposing their longhands", () => {

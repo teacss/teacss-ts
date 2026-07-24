@@ -150,10 +150,6 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "y") return "Track progress along the physical vertical axis.";
   }
   if (property === "scroll-timeline-name" || property === "timeline-scope" || property === "view-timeline-name" || property === "view-timeline-inset") return timelineGuidance(property, value);
-  if (property === "scroll-start-target") {
-    if (value === "none") return "Leaves this element out of first-layout scroll target selection.";
-    if (value === "auto") return "Marks this element as the scroll start target in the FPWD spelling.";
-  }
   if (property === "scroll-initial-target") {
     if (value === "none") return "Leaves this element out of initial scroll target selection.";
     if (value === "nearest") return "Marks this element as a candidate for its nearest scroll container's initial scroll position.";
@@ -803,23 +799,6 @@ export function ScrollTargetGroupDemo() {
         </div>
       </DemoSection>
       <BrowserGatedNote>Browser-gated reference: scroll target grouping is still draft behavior, so support can vary by browser.</BrowserGatedNote>
-    </ScrollingCanvas>
-  );
-}
-
-export function ScrollStartTargetDemo() {
-  return (
-    <ScrollingCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout." property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
-      <p data-support="browser-gated" className="m:0 max-w:[620px]">
-        Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
-      </p>
-      <section className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`} aria-label="scroll-start-target:auto carousel">
-        {["intro", "setup", "start", "details"].map((item) => (
-          <div key={item} className={`${item === "start" ? "scroll-snap-align:start scroll-start-target:auto" : "scroll-snap-align:start scroll-start-target:none"} ${scrollCardClassName}`}>
-            {item}
-          </div>
-        ))}
-      </section>
     </ScrollingCanvas>
   );
 }

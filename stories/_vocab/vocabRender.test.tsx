@@ -68,6 +68,8 @@ describe("propRender", () => {
     expect(stableHtml.includes('data-vocab-tier="stable"')).toEqual(true);
     expect(stableHtml.includes("shorthand")).toEqual(true);
     expect(experimentalHtml.includes('data-vocab-tier="experimental"')).toEqual(true);
+    expect(experimentalHtml.includes("TeaCSS experimental surface; expect the authoring contract to change.")).toEqual(true);
+    expect(experimentalHtml.includes("Confirm browser support before production use.")).toEqual(false);
     expect(experimentalHtml.includes("CSS Text Level 4 draft feature with limited browser support.")).toEqual(true);
   });
 

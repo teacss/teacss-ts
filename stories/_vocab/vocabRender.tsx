@@ -534,7 +534,7 @@ const tierTone: Record<VocabPageMetadata["tier"], { border: string; background: 
 
 function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {
   const tone = tierTone[metadata.tier];
-  const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "Confirm browser support before production use.";
+  const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "TeaCSS experimental surface; expect the authoring contract to change.";
   const experimentalTokenCount = Object.values(metadata.tokenStatuses ?? {}).filter((status) => status.tier === "experimental").length;
   return (
     <aside

@@ -21,6 +21,11 @@ position-area:top      position-area
 Do not assume shorthand aliases when the emitted CSS would require
 context-dependent guessing.
 
+TeaCSS does not retain withdrawn draft property names as compatibility
+utilities. Use `scroll-initial-target:*`, not `scroll-start-target:*`; the
+removed Grid 3 proposal names `item-direction:*`, `item-track:*`,
+`item-wrap:*`, `item-cross:*`, and `item-pack:*` generate no CSS.
+
 Use `shadow:` for outer shadows. Theme steps such as `shadow:3x`, complete
 values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`,
 and CSS-wide keywords emit the composed standard `box-shadow` declaration.

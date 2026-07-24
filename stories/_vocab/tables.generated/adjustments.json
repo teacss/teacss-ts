@@ -596,7 +596,9 @@
     },
     {
       "class": "appearance:base-select",
-      "css": "appearance:base-select;"
+      "css": "appearance:base-select;",
+      "tier": "experimental",
+      "browserGate": "CSS Basic UI Level 4 base-select appearance has limited browser support."
     },
     {
       "class": "appearance:textfield",
@@ -3802,7 +3804,9 @@
     },
     {
       "class": "caret-color:[black_white]",
-      "css": "caret-color:black white;"
+      "css": "caret-color:black white;",
+      "tier": "experimental",
+      "browserGate": "CSS Basic UI Level 4 two-color caret syntax has limited browser support."
     }
   ],
   "caret-shape": [

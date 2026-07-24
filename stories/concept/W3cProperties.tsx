@@ -2,20 +2,13 @@
 
 import type { ReactNode } from "react";
 import { GuideHeader, GuideLead, GuidePage, GuideSummary, GuideW3cLink } from "../_shared/GuideDocs";
-import { type W3cTeaCssCoverage, type W3cTeaCssMaturity, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
+import { type W3cTeaCssCoverage, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 const statusLabels: Record<W3cTeaCssCoverage, string> = {
   supported: "Provided",
   planned: "Planned",
   unsupported: "Not provided",
   pending: "Pending",
-};
-
-const maturityLabels: Record<W3cTeaCssMaturity, string> = {
-  stable: "Stable",
-  advanced: "Advanced",
-  experimental: "Experimental",
-  "browser-gated": "Browser gated",
 };
 
 const statusOrder: W3cTeaCssCoverage[] = ["supported", "planned", "unsupported", "pending"];
@@ -60,7 +53,6 @@ const specStatusClassName =
 const syntaxListClassName = "d:flex flex-wrap:wrap gap:1x";
 const syntaxClassName = "d:inline-flex align-items:center min-h:[22px] max-w:full p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
 const syntaxEmptyClassName = "text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const statusStackClassName = "d:flex flex-wrap:wrap gap:1x";
 
 function moduleId(moduleName: string) {
   return `w3c-${moduleName.replace(/[^a-z0-9]+/gi, "-")}`;
@@ -192,7 +184,7 @@ export function W3cProperties() {
                   {group.rows.map((row, rowIndex) => {
                     const cellClassName = `${tableCellClassName} ${rowIndex === group.rows.length - 1 ? "border-b-width:0" : "border-b-width:1"}`;
                     return (
-                      <tr data-maturity={row.maturity} data-relation={row.relation} data-teacss={row.teacss} data-w3c-property={row.property} key={`${group.module}-${row.property}`}>
+                      <tr data-relation={row.relation} data-teacss={row.teacss} data-w3c-property={row.property} key={`${group.module}-${row.property}`}>
                         <td className={cellClassName}>
                           <a className={propertyLinkClassName} data-coverage-property-link="" href={row.url} target="_blank" rel="noreferrer">
                             <code>{row.property}</code>
@@ -202,10 +194,7 @@ export function W3cProperties() {
                           <TeaCssCoverageCell note={row.note} property={row.property} status={row.teacss} syntax={row.syntax} />
                         </td>
                         <td className={cellClassName}>
-                          <span className={statusStackClassName}>
-                            <span className={specStatusClassName}>{row.w3cStatus || "-"}</span>
-                            <span className={specStatusClassName}>{maturityLabels[row.maturity]}</span>
-                          </span>
+                          <span className={specStatusClassName}>{row.w3cStatus || "-"}</span>
                         </td>
                       </tr>
                     );

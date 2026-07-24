@@ -140,53 +140,13 @@ describe("grid-auto-flow (grid-auto-flow)", () => {
   assertMerge(["grid-auto-flow:row@hover", "grid-auto-flow:column@hover"], "grid-auto-flow:column@hover");
 });
 
-describe("CSS Grid 3 item flow controls", () => {
-  assertRule("item-direction:auto", ".item-direction\\:auto{item-direction:auto;}");
-  assertRule("item-direction:row", ".item-direction\\:row{item-direction:row;}");
-  assertRule("item-direction:column-reverse", ".item-direction\\:column-reverse{item-direction:column-reverse;}");
-  assertRule("item-direction:$axis", ".item-direction\\:\\$axis{item-direction:var(--axis);}");
-  assertRule("item-direction:inherit", ".item-direction\\:inherit{item-direction:inherit;}");
-
-  assertRule("item-track:auto", ".item-track\\:auto{item-track:auto;}");
-  assertRule("item-track:column", ".item-track\\:column{item-track:column;}");
-  assertRule("item-track:row-reverse", ".item-track\\:row-reverse{item-track:row-reverse;}");
-  assertRule("item-track:$track", ".item-track\\:\\$track{item-track:var(--track);}");
-
-  assertRule("item-wrap:auto", ".item-wrap\\:auto{item-wrap:auto;}");
-  assertRule("item-wrap:nowrap", ".item-wrap\\:nowrap{item-wrap:nowrap;}");
-  assertRule("item-wrap:wrap", ".item-wrap\\:wrap{item-wrap:wrap;}");
-  assertRule("item-wrap:reverse", ".item-wrap\\:reverse{item-wrap:reverse;}");
-  assertRule("item-wrap:wrap-reverse", ".item-wrap\\:wrap-reverse{item-wrap:wrap-reverse;}");
-  assertRule("item-wrap:[wrap_reverse]", ".item-wrap\\:\\[wrap_reverse\\]{item-wrap:wrap reverse;}");
-  assertRule("item-wrap:$wrap", ".item-wrap\\:\\$wrap{item-wrap:var(--wrap);}");
-
-  assertRule("item-cross:auto", ".item-cross\\:auto{item-cross:auto;}");
-  assertRule("item-cross:wrap", ".item-cross\\:wrap{item-cross:wrap;}");
-  assertRule("item-cross:normal", ".item-cross\\:normal{item-cross:normal;}");
-  assertRule("item-cross:[nowrap_reverse]", ".item-cross\\:\\[nowrap_reverse\\]{item-cross:nowrap reverse;}");
-
-  assertRule("item-pack:normal", ".item-pack\\:normal{item-pack:normal;}");
-  assertRule("item-pack:dense", ".item-pack\\:dense{item-pack:dense;}");
-  assertRule("item-pack:balance", ".item-pack\\:balance{item-pack:balance;}");
-  assertRule("item-pack:dense-balance", ".item-pack\\:dense-balance{item-pack:dense balance;}");
-  assertRule("item-pack:[balance_dense]", ".item-pack\\:\\[balance_dense\\]{item-pack:balance dense;}");
-  assertRule("item-pack:$pack", ".item-pack\\:\\$pack{item-pack:var(--pack);}");
-
+describe("removed CSS Grid 3 item flow controls", () => {
   assertRule("item-flow:row", "");
-
-  assertMerge(["item-direction:row", "item-direction:column"], "item-direction:column");
-  assertMerge(["item-direction:row", "item-track:column"], "item-track:column");
-  assertMerge(["item-track:column", "item-direction:row"], "item-direction:row");
-  assertMerge(["item-direction:row!", "item-track:column"], "item-direction:row!");
-  assertMerge(["item-direction:row@hover", "item-track:column"], "item-direction:row@hover item-track:column");
-  assertMerge(["item-direction:row@hover", "item-track:column@hover"], "item-track:column@hover");
-
-  assertMerge(["item-wrap:wrap", "item-cross:nowrap"], "item-cross:nowrap");
-  assertMerge(["item-cross:nowrap", "item-wrap:wrap"], "item-wrap:wrap");
-  assertMerge(["item-wrap:wrap!", "item-cross:nowrap"], "item-wrap:wrap!");
-  assertMerge(["item-wrap:wrap@hover", "item-cross:nowrap@hover"], "item-cross:nowrap@hover");
-
-  assertMerge(["item-pack:dense", "item-pack:balance"], "item-pack:balance");
+  assertRule("item-direction:row", "");
+  assertRule("item-track:column", "");
+  assertRule("item-wrap:wrap", "");
+  assertRule("item-cross:normal", "");
+  assertRule("item-pack:dense", "");
 });
 
 describe("grid-auto-columns", () => {

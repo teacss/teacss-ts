@@ -361,7 +361,7 @@ function DirectionalNavigationDemo({ direction }: { direction: Direction }) {
   return (
     <DemoCanvasWithReference
       title={property}
-      intro={`Shows the legacy CSS declaration for choosing a focus target when directional keyboard navigation moves ${direction}. Browser support is very limited, so the demo keeps the controls real and the fallback honest.`}
+      intro={`Shows the draft CSS directional-focus declaration for choosing a focus target when directional keyboard navigation moves ${direction}. Browser support is very limited, so the demo keeps the controls real and the fallback honest.`}
       examplesNote="Click the current button and try the named arrow key. Use Tab as the dependable fallback for inspecting the same focusable DOM controls."
       reference={<NavigationTokenReference property={property} cssKeywordValues={["auto"]} />}
       referenceNote={`CSS keywords and supported target forms for ${property}. The documented bracket token emits #next current, so the demo provides id=next.`}

@@ -370,7 +370,9 @@
     },
     {
       "class": "view-transition-name:auto",
-      "css": "view-transition-name:auto;"
+      "css": "view-transition-name:auto;",
+      "tier": "experimental",
+      "browserGate": "CSS View Transitions Level 2 automatic naming has limited browser support."
     },
     {
       "class": "view-transition-name:match-element",
