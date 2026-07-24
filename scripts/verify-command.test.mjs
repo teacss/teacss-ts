@@ -11,15 +11,14 @@ describe("verify command", () => {
     expect(manifest.scripts.typecheck).toEqual("bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit");
   });
 
-  it("runs the full test command once and keeps rule tests as a focused shortcut", () => {
+  it("runs the full test command once without preparation side work and keeps rule tests as a focused shortcut", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const verifySteps = manifest.scripts.verify.split(" && ");
 
     expect(verifySteps.filter((step) => step === "bun run test")).toEqual(["bun run test"]);
     expect(verifySteps.includes("bun run test:rules")).toEqual(false);
-    expect(manifest.scripts.test).toContain("bun run test:prepare");
-    expect(manifest.scripts.test).toContain("bun test --only-failures");
-    expect(manifest.scripts["test:prepare"]).toEqual("cd bench && bun install --frozen-lockfile");
+    expect(manifest.scripts.test).toEqual("node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures");
+    expect(manifest.scripts["test:prepare"]).toEqual(undefined);
     expect(manifest.scripts["test:rules"]).toEqual("bun test --only-failures packages-presets/preset-standard");
   });
 

@@ -2,8 +2,8 @@
 
 **Small projects for verifying TeaCSS integrations.**
 
-These examples exercise the public `teacss` package and keep Tailwind fixtures
-nearby for performance comparison.
+These examples exercise the public `teacss` package and keep Tailwind examples
+nearby for side-by-side integration comparison.
 
 ## Projects
 

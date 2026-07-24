@@ -10,7 +10,7 @@ function App() {
       <section className="max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-lg ring-1 ring-slate-200">
         <p className="text-sm font-semibold text-brand-500 uppercase tracking-wide">React + Tailwind</p>
         <h1 className="mt-2 text-3xl font-bold">Tailwind baseline for React</h1>
-        <p className="mt-3 leading-relaxed text-slate-700">This example intentionally uses only Tailwind so generated output can be compared with the other benchmark fixtures.</p>
+        <p className="mt-3 leading-relaxed text-slate-700">This example intentionally uses only Tailwind so its generated output can be compared with the TeaCSS examples.</p>
 
         <div className={`mt-5 rounded-2xl p-4 shadow-sm transition-transform ${active ? "scale-105 bg-brand-500 text-white" : "bg-slate-50"}`}>
           <p className="font-bold">Interactive state</p>
