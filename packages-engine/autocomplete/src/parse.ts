@@ -52,6 +52,10 @@ interface PrefixSuggestionResult {
   truncated: boolean;
 }
 
+function emptyPrefixSuggestionResult(): PrefixSuggestionResult {
+  return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+}
+
 type PrefixSuggester = (input: string, budget?: Partial<FuzzyCandidateBudget>) => PrefixSuggestionResult;
 
 const prefixSuggesters = new WeakMap<ParsedAutocompleteTemplate, PrefixSuggester>();
@@ -223,20 +227,20 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
     const limits = { ...defaultPrefixCandidateBudget, ...budget };
     const normalizedInput = withoutHyphens(input);
     if (normalizedInput.length > limits.maxCandidateLength) {
-      return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+      return emptyPrefixSuggestionResult();
     }
     const singleTheme = findSingleTheme(parts);
     if (singleTheme) {
       const staticPrefix = getStaticParts(parts, 0, singleTheme.index);
       if (!arePrefixesCompatible(staticPrefix, input) && !arePrefixesCompatible(withoutHyphens(staticPrefix), normalizedInput)) {
-        return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+        return emptyPrefixSuggestionResult();
       }
       const staticSuffix = getStaticParts(parts, singleTheme.index + 1, parts.length);
       return getBoundedSingleThemeCandidates(singleTheme.part, staticPrefix, staticSuffix, input, limits);
     }
     const leadingStatic = getLeadingStaticParts(parts);
     if (leadingStatic && !arePrefixesCompatible(leadingStatic, input) && !arePrefixesCompatible(withoutHyphens(leadingStatic), withoutHyphens(input))) {
-      return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+      return emptyPrefixSuggestionResult();
     }
     return getBoundedPrefixCandidates(parts, input, limits);
   }
@@ -473,7 +477,7 @@ interface PrefixPartFrame {
 function getBoundedPrefixCandidates(parts: readonly AutocompleteTemplatePart[], input: string, budget: Partial<FuzzyCandidateBudget> = {}): PrefixSuggestionResult {
   const limits = { ...defaultFuzzyCandidateBudget, ...budget };
   if (limits.maxAttempts <= 0 || limits.maxCandidates <= 0 || limits.maxCharacters <= 0) {
-    return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+    return emptyPrefixSuggestionResult();
   }
 
   const normalizedInput = withoutHyphens(input);
@@ -665,7 +669,7 @@ function arePrefixesCompatible(first: string, second: string) {
 
 function getBoundedSingleThemeCandidates(part: Extract<AutocompleteTemplatePart, { type: "theme" }>, staticPrefix: string, staticSuffix: string, input: string, budget: Partial<FuzzyCandidateBudget>): PrefixSuggestionResult {
   const limits = { ...defaultFuzzyCandidateBudget, ...budget };
-  if (staticPrefix.length + 1 > limits.maxCandidateLength) return { suggestions: [], attempts: 0, candidates: 0, characters: 0, scans: 0, truncated: false };
+  if (staticPrefix.length + 1 > limits.maxCandidateLength) return emptyPrefixSuggestionResult();
   const work = createThemeScanWork(limits.maxScans);
   const choices = collectSingleThemeRootChoices(part.objects, work);
   const raw = createPrefixModeCollector(input, false, limits);
