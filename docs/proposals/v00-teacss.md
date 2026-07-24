@@ -142,8 +142,9 @@ no generic `reset:input` or CSS `all` reset.
 mask or background utilities with no runtime script.
 
 `@teacss/rule-helpers` supplies framework-neutral builders, value parsers, and
-constants for preset authors. Legacy property-side helper exports do not change
-the suffix-only language contract.
+constants for preset authors. Its public helpers follow the suffix-only
+condition model; the retired property-side pseudo and variant helper APIs are
+not exported.
 
 ## Package Boundaries
 

@@ -10,36 +10,9 @@ const VERTICAL_POSITION = new Set(["top", "bottom"]);
 const POSITION_KEYWORDS = new Set(["left", "right", "top", "bottom", "center"]);
 const SIDE_KEYWORDS = new Set(["left", "right", "top", "bottom"]);
 
-export const gradientAnglePattern = String.raw`-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)?`;
+const gradientRadialShapeSizes = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
 
-const ANGLE_RE = new RegExp(`^(-?(?:\\d+(?:\\.\\d+)?|\\.\\d+))(deg|grad|rad|turn)?$`);
-
-export const gradientRadialShapes = new Set(["circle", "ellipse"]);
-export const gradientRadialShapeSizes = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
-
-export function isGradientAngle(value: string): boolean {
-  return value[0] === "[" || ANGLE_RE.test(value);
-}
-
-export function resolveGradientAngle(value: string, from = false): string | undefined {
-  if (value[0] === "[") return h.bracket(value);
-  const angle = value.match(ANGLE_RE);
-  if (!angle) return;
-  const resolved = angle[2] ? value : `${angle[1]}deg`;
-  return from ? `from ${resolved}` : resolved;
-}
-
-export function resolveGradientInterpolation(modifier?: string): string | undefined {
-  if (!modifier) return "in oklab";
-  if (modifier[0] === "[") return h.bracket(modifier);
-  if (HUE_METHODS.has(modifier)) return `in oklch ${modifier} hue`;
-  if (COLOR_SPACES.has(modifier)) return `in ${modifier}`;
-
-  const hue = modifier.match(/^(.+)-(shorter|longer|increasing|decreasing)$/);
-  if (hue && POLAR_COLOR_SPACES.has(hue[1])) return `in ${hue[1]} ${hue[2]} hue`;
-}
-
-export function resolveGradientDirective(keyword: "at" | "to", value: string): string | undefined {
+function resolveGradientDirective(keyword: "at" | "to", value: string): string | undefined {
   const resolved = h.bracket.cssvar(value) ?? (keyword === "to" ? resolveSideOrCorner(value) : resolvePosition(value));
   return resolved == null ? undefined : `${keyword} ${resolved}`;
 }
@@ -58,12 +31,6 @@ function resolveComponentVariable(value: string, isValidFallback: (fragment: str
   const resolvedFallback = arbitraryFallback ?? fallback;
   if (!isValidFallback(resolvedFallback, arbitraryFallback != null)) return;
   return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);
-}
-
-export function resolveGradientToComponent(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => angleRE.test(fragment) || hasDirective(fragment, "to"));
-  if (angleRE.test(value)) return value;
-  return resolveGradientSideComponent(value);
 }
 
 export function resolveGradientSideComponent(value: string): string | undefined {
@@ -113,7 +80,7 @@ export function resolveGradientInComponent(value: string): string | undefined {
   if (POLAR_COLOR_SPACES.has(space) && HUE_METHODS.has(method)) return `in ${space} ${method} hue`;
 }
 
-export function resolvePosition(value: string): string | undefined {
+function resolvePosition(value: string): string | undefined {
   const mapped = getOwn(placementMap, value);
   if (mapped != null) return mapped;
 

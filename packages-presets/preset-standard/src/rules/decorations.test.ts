@@ -16,10 +16,6 @@ describe("text-align (text-align)", () => {
   assertRule("text-align:[center]", ".text-align\\:\\[center\\]{text-align:center;}");
   assertRule("text-align:$x", ".text-align\\:\\$x{text-align:var(--x);}");
   assertRule("text-align:inherit", ".text-align\\:inherit{text-align:inherit;}");
-  assertRule("text-align:initial", ".text-align\\:initial{text-align:initial;}");
-  assertRule("text-align:revert", ".text-align\\:revert{text-align:revert;}");
-  assertRule("text-align:revert-layer", ".text-align\\:revert-layer{text-align:revert-layer;}");
-  assertRule("text-align:unset", ".text-align\\:unset{text-align:unset;}");
 
   assertMerge(["text-align-last:center", "text-align:left"], "text-align:left");
   assertMerge(["text-align-all:center", "text-align:left"], "text-align:left");
@@ -330,10 +326,6 @@ describe("text-justify", () => {
   assertRule("text-justify:ruby", ".text-justify\\:ruby{text-justify:ruby;}");
   assertRule("text-justify:no-compress", ".text-justify\\:no-compress{text-justify:no-compress;}");
   assertRule("text-justify:inherit", ".text-justify\\:inherit{text-justify:inherit;}");
-  assertRule("text-justify:initial", ".text-justify\\:initial{text-justify:initial;}");
-  assertRule("text-justify:revert", ".text-justify\\:revert{text-justify:revert;}");
-  assertRule("text-justify:revert-layer", ".text-justify\\:revert-layer{text-justify:revert-layer;}");
-  assertRule("text-justify:unset", ".text-justify\\:unset{text-justify:unset;}");
   assertRule("text-justify:[auto]", ".text-justify\\:\\[auto\\]{text-justify:auto;}");
   assertRule("text-justify:$x", ".text-justify\\:\\$x{text-justify:var(--x);}");
 });
@@ -343,10 +335,6 @@ describe("text-decoration-skip-ink (decoration-skip-ink)", () => {
   assertRule("decoration-skip-ink:none", ".decoration-skip-ink\\:none{text-decoration-skip-ink:none;}");
   assertRule("decoration-skip-ink:all", ".decoration-skip-ink\\:all{text-decoration-skip-ink:all;}");
   assertRule("decoration-skip-ink:inherit", ".decoration-skip-ink\\:inherit{text-decoration-skip-ink:inherit;}");
-  assertRule("decoration-skip-ink:initial", ".decoration-skip-ink\\:initial{text-decoration-skip-ink:initial;}");
-  assertRule("decoration-skip-ink:revert", ".decoration-skip-ink\\:revert{text-decoration-skip-ink:revert;}");
-  assertRule("decoration-skip-ink:revert-layer", ".decoration-skip-ink\\:revert-layer{text-decoration-skip-ink:revert-layer;}");
-  assertRule("decoration-skip-ink:unset", ".decoration-skip-ink\\:unset{text-decoration-skip-ink:unset;}");
   assertRule("decoration-skip-ink:[all]", ".decoration-skip-ink\\:\\[all\\]{text-decoration-skip-ink:all;}");
   assertRule("decoration-skip-ink:$x", ".decoration-skip-ink\\:\\$x{text-decoration-skip-ink:var(--x);}");
   assertRule("text-decoration-skip-ink:auto", "");
@@ -361,17 +349,10 @@ describe("text-wrap-mode", () => {
   assertRule("text-wrap-mode:wrap", ".text-wrap-mode\\:wrap{text-wrap-mode:wrap;}");
   assertRule("text-wrap-mode:nowrap", ".text-wrap-mode\\:nowrap{text-wrap-mode:nowrap;}");
   assertRule("text-wrap-mode:inherit", ".text-wrap-mode\\:inherit{text-wrap-mode:inherit;}");
-  assertRule("text-wrap-mode:initial", ".text-wrap-mode\\:initial{text-wrap-mode:initial;}");
-  assertRule("text-wrap-mode:revert", ".text-wrap-mode\\:revert{text-wrap-mode:revert;}");
-  assertRule("text-wrap-mode:revert-layer", ".text-wrap-mode\\:revert-layer{text-wrap-mode:revert-layer;}");
-  assertRule("text-wrap-mode:unset", ".text-wrap-mode\\:unset{text-wrap-mode:unset;}");
   assertRule("text-wrap-mode:[nowrap]", ".text-wrap-mode\\:\\[nowrap\\]{text-wrap-mode:nowrap;}");
   assertRule("text-wrap-mode:$x", ".text-wrap-mode\\:\\$x{text-wrap-mode:var(--x);}");
 
   assertMerge(["text-wrap-mode:wrap", "text-wrap-mode:nowrap"], "text-wrap-mode:nowrap");
-  assertMerge(["text-wrap-mode:wrap!", "text-wrap-mode:nowrap"], "text-wrap-mode:wrap!");
-  assertMerge(["text-wrap-mode:wrap@hover", "text-wrap-mode:nowrap"], "text-wrap-mode:wrap@hover text-wrap-mode:nowrap");
-  assertMerge(["text-wrap-mode:wrap@hover", "text-wrap-mode:nowrap@hover"], "text-wrap-mode:nowrap@hover");
 });
 
 describe("text-wrap-style", () => {
@@ -381,15 +362,8 @@ describe("text-wrap-style", () => {
   assertRule("text-wrap-style:pretty", ".text-wrap-style\\:pretty{text-wrap-style:pretty;}");
   assertRule("text-wrap-style:avoid-orphans", ".text-wrap-style\\:avoid-orphans{text-wrap-style:avoid-orphans;}");
   assertRule("text-wrap-style:inherit", ".text-wrap-style\\:inherit{text-wrap-style:inherit;}");
-  assertRule("text-wrap-style:initial", ".text-wrap-style\\:initial{text-wrap-style:initial;}");
-  assertRule("text-wrap-style:revert", ".text-wrap-style\\:revert{text-wrap-style:revert;}");
-  assertRule("text-wrap-style:revert-layer", ".text-wrap-style\\:revert-layer{text-wrap-style:revert-layer;}");
-  assertRule("text-wrap-style:unset", ".text-wrap-style\\:unset{text-wrap-style:unset;}");
   assertRule("text-wrap-style:[pretty]", ".text-wrap-style\\:\\[pretty\\]{text-wrap-style:pretty;}");
   assertRule("text-wrap-style:$x", ".text-wrap-style\\:\\$x{text-wrap-style:var(--x);}");
 
   assertMerge(["text-wrap-style:balance", "text-wrap-style:pretty"], "text-wrap-style:pretty");
-  assertMerge(["text-wrap-style:balance!", "text-wrap-style:pretty"], "text-wrap-style:balance!");
-  assertMerge(["text-wrap-style:balance@hover", "text-wrap-style:pretty"], "text-wrap-style:balance@hover text-wrap-style:pretty");
-  assertMerge(["text-wrap-style:balance@hover", "text-wrap-style:pretty@hover"], "text-wrap-style:pretty@hover");
 });

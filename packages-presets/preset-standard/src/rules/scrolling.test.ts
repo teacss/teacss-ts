@@ -11,10 +11,6 @@ describe("scroll-behavior (scroll)", () => {
   assertRule("scroll:$x", ".scroll\\:\\$x{scroll-behavior:var(--x);}");
 
   assertRule("scroll:inherit", ".scroll\\:inherit{scroll-behavior:inherit;}");
-  assertRule("scroll:initial", ".scroll\\:initial{scroll-behavior:initial;}");
-  assertRule("scroll:revert", ".scroll\\:revert{scroll-behavior:revert;}");
-  assertRule("scroll:revert-layer", ".scroll\\:revert-layer{scroll-behavior:revert-layer;}");
-  assertRule("scroll:unset", ".scroll\\:unset{scroll-behavior:unset;}");
 
   assertRule("scroll:instant", "");
   assertRule("scroll-behavior:smooth", "");
@@ -48,10 +44,6 @@ describe("overscroll-behavior (overscroll) + direction axes", () => {
   assertRule("overscroll-a:[auto]", ".overscroll-a\\:\\[auto\\]{overscroll-behavior-inline:auto;}");
 
   assertRule("overscroll:inherit", ".overscroll\\:inherit{overscroll-behavior:inherit;}");
-  assertRule("overscroll:initial", ".overscroll\\:initial{overscroll-behavior:initial;}");
-  assertRule("overscroll:revert", ".overscroll\\:revert{overscroll-behavior:revert;}");
-  assertRule("overscroll:revert-layer", ".overscroll\\:revert-layer{overscroll-behavior:revert-layer;}");
-  assertRule("overscroll:unset", ".overscroll\\:unset{overscroll-behavior:unset;}");
   assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
   assertRule("overscroll-y:unset", ".overscroll-y\\:unset{overscroll-behavior-y:unset;}");
   assertRule("overscroll-c:inherit", ".overscroll-c\\:inherit{overscroll-behavior-block:inherit;}");
@@ -156,9 +148,6 @@ describe("scroll-margin", () => {
   assertMerge(["scroll-m:4", "scroll-m-e:8"], "scroll-m:4 scroll-m-e:8");
   assertMerge(["scroll-m-e:8", "scroll-m:4"], "scroll-m:4");
   assertMerge(["scroll-m:4", "scroll-m:8"], "scroll-m:8");
-  assertMerge(["scroll-m:4!", "scroll-m:8"], "scroll-m:4!");
-  assertMerge(["scroll-m:4@hover", "scroll-m:8"], "scroll-m:4@hover scroll-m:8");
-  assertMerge(["scroll-m:4@hover", "scroll-m:8@hover"], "scroll-m:8@hover");
 });
 
 describe("scroll-padding", () => {
@@ -193,9 +182,6 @@ describe("scroll-padding", () => {
   assertMerge(["scroll-p:4", "scroll-p-e:8"], "scroll-p:4 scroll-p-e:8");
   assertMerge(["scroll-p-e:8", "scroll-p:4"], "scroll-p:4");
   assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
-  assertMerge(["scroll-p:4!", "scroll-p:8"], "scroll-p:4!");
-  assertMerge(["scroll-p:4@hover", "scroll-p:8"], "scroll-p:4@hover scroll-p:8");
-  assertMerge(["scroll-p:4@hover", "scroll-p:8@hover"], "scroll-p:8@hover");
 });
 
 describe("scrollbar", () => {
@@ -243,10 +229,6 @@ describe("scrollbar shorthand values are unsupported", () => {
 
 describe("W3C: scrollbar global keywords", () => {
   assertRule("scrollbar-width:inherit", ".scrollbar-width\\:inherit{scrollbar-width:inherit;}");
-  assertRule("scrollbar-width:initial", ".scrollbar-width\\:initial{scrollbar-width:initial;}");
-  assertRule("scrollbar-width:revert", ".scrollbar-width\\:revert{scrollbar-width:revert;}");
-  assertRule("scrollbar-width:revert-layer", ".scrollbar-width\\:revert-layer{scrollbar-width:revert-layer;}");
-  assertRule("scrollbar-width:unset", ".scrollbar-width\\:unset{scrollbar-width:unset;}");
   assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
   assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
   assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");

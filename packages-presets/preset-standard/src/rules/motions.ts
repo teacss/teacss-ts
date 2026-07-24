@@ -1,5 +1,6 @@
 import type { Rule } from "@teacss/core";
-import { getOwn, h, placementMap } from "../helpers";
+import { getOwn, h } from "@teacss/rule-helpers";
+import { placementMap } from "../helpers";
 import { cssLengthPercentageWithOptionalUnitRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 

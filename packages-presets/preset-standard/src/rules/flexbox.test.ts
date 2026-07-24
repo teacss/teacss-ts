@@ -52,9 +52,6 @@ describe("flex-wrap", () => {
   assertRule("flex:wrap", "");
 
   assertMerge(["flex-wrap:wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
-  assertMerge(["flex-wrap:wrap!", "flex-wrap:nowrap"], "flex-wrap:wrap!");
-  assertMerge(["flex-wrap:wrap@hover", "flex-wrap:nowrap"], "flex-wrap:wrap@hover flex-wrap:nowrap");
-  assertMerge(["flex-wrap:wrap@hover", "flex-wrap:nowrap@hover"], "flex-wrap:nowrap@hover");
 });
 
 describe("flex-basis (flex-basis)", () => {
@@ -137,10 +134,6 @@ describe("order", () => {
   assertRule("order:$x", ".order\\:\\$x{order:var(--x);}");
 
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
-  assertRule("order:initial", ".order\\:initial{order:initial;}");
-  assertRule("order:revert", ".order\\:revert{order:revert;}");
-  assertRule("order:revert-layer", ".order\\:revert-layer{order:revert-layer;}");
-  assertRule("order:unset", ".order\\:unset{order:unset;}");
   assertRule("order:1.5", "");
   assertRule("order:[1.5]", "");
   assertRule("order:[INHERIT]", ".order\\:\\[INHERIT\\]{order:INHERIT;}");

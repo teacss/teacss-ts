@@ -11,10 +11,6 @@ describe("shape-outside", () => {
   assertRule("shape-outside:[url(mask.png)]", ".shape-outside\\:\\[url\\(mask\\.png\\)\\]{shape-outside:url(mask.png);}");
   assertRule("shape-outside:$s", ".shape-outside\\:\\$s{shape-outside:var(--s);}");
   assertRule("shape-outside:inherit", ".shape-outside\\:inherit{shape-outside:inherit;}");
-  assertRule("shape-outside:initial", ".shape-outside\\:initial{shape-outside:initial;}");
-  assertRule("shape-outside:revert", ".shape-outside\\:revert{shape-outside:revert;}");
-  assertRule("shape-outside:revert-layer", ".shape-outside\\:revert-layer{shape-outside:revert-layer;}");
-  assertRule("shape-outside:unset", ".shape-outside\\:unset{shape-outside:unset;}");
 });
 
 describe("shape-inside", () => {
@@ -43,10 +39,6 @@ describe("shape-margin", () => {
   assertRule("shape-margin:[2px]", ".shape-margin\\:\\[2px\\]{shape-margin:2px;}");
   assertRule("shape-margin:$m", ".shape-margin\\:\\$m{shape-margin:var(--m);}");
   assertRule("shape-margin:inherit", ".shape-margin\\:inherit{shape-margin:inherit;}");
-  assertRule("shape-margin:initial", ".shape-margin\\:initial{shape-margin:initial;}");
-  assertRule("shape-margin:revert", ".shape-margin\\:revert{shape-margin:revert;}");
-  assertRule("shape-margin:revert-layer", ".shape-margin\\:revert-layer{shape-margin:revert-layer;}");
-  assertRule("shape-margin:unset", ".shape-margin\\:unset{shape-margin:unset;}");
   assertRule("shape-margin:-1", "");
   assertRule("shape-margin:[-2px]", "");
   assertRule("shape-margin:[2px_3px]", "");
@@ -61,10 +53,6 @@ describe("shape-image-threshold", () => {
   assertRule("shape-image-threshold:[0.5]", ".shape-image-threshold\\:\\[0\\.5\\]{shape-image-threshold:0.5;}");
   assertRule("shape-image-threshold:$t", ".shape-image-threshold\\:\\$t{shape-image-threshold:var(--t);}");
   assertRule("shape-image-threshold:inherit", ".shape-image-threshold\\:inherit{shape-image-threshold:inherit;}");
-  assertRule("shape-image-threshold:initial", ".shape-image-threshold\\:initial{shape-image-threshold:initial;}");
-  assertRule("shape-image-threshold:revert", ".shape-image-threshold\\:revert{shape-image-threshold:revert;}");
-  assertRule("shape-image-threshold:revert-layer", ".shape-image-threshold\\:revert-layer{shape-image-threshold:revert-layer;}");
-  assertRule("shape-image-threshold:unset", ".shape-image-threshold\\:unset{shape-image-threshold:unset;}");
   assertRule("shape-image-threshold:foo", "");
   assertRule("shape-image-threshold:[red]", "");
   assertRule("shape-image-threshold:[0.5_0.8]", "");

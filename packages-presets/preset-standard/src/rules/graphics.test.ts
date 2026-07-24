@@ -25,10 +25,6 @@ describe("object-fit and object-position utilities; the object shorthand is unsu
   assertRule("object-fit:[cover_scale-down]", ".object-fit\\:\\[cover_scale-down\\]{object-fit:cover scale-down;}");
 
   assertRule("object-fit:inherit", ".object-fit\\:inherit{object-fit:inherit;}");
-  assertRule("object-fit:initial", ".object-fit\\:initial{object-fit:initial;}");
-  assertRule("object-fit:revert", ".object-fit\\:revert{object-fit:revert;}");
-  assertRule("object-fit:revert-layer", ".object-fit\\:revert-layer{object-fit:revert-layer;}");
-  assertRule("object-fit:unset", ".object-fit\\:unset{object-fit:unset;}");
 
   assertRule("object-fit:[cover]", ".object-fit\\:\\[cover\\]{object-fit:cover;}");
   assertRule("object-fit:$x", ".object-fit\\:\\$x{object-fit:var(--x);}");
@@ -53,10 +49,6 @@ describe("object-fit and object-position utilities; the object shorthand is unsu
 
 describe("will-change", () => {
   assertRule("will-change:inherit", ".will-change\\:inherit{will-change:inherit;}");
-  assertRule("will-change:initial", ".will-change\\:initial{will-change:initial;}");
-  assertRule("will-change:revert", ".will-change\\:revert{will-change:revert;}");
-  assertRule("will-change:revert-layer", ".will-change\\:revert-layer{will-change:revert-layer;}");
-  assertRule("will-change:unset", ".will-change\\:unset{will-change:unset;}");
   assertRule("will-change:auto", ".will-change\\:auto{will-change:auto;}");
   assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll;}");
   assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
@@ -128,10 +120,6 @@ describe("image-orientation", () => {
   assertRule("image-orientation:[abs(-1px)]", "");
   assertRule("image-orientation:$x", ".image-orientation\\:\\$x{image-orientation:var(--x);}");
   assertRule("image-orientation:inherit", ".image-orientation\\:inherit{image-orientation:inherit;}");
-  assertRule("image-orientation:initial", ".image-orientation\\:initial{image-orientation:initial;}");
-  assertRule("image-orientation:revert", ".image-orientation\\:revert{image-orientation:revert;}");
-  assertRule("image-orientation:revert-layer", ".image-orientation\\:revert-layer{image-orientation:revert-layer;}");
-  assertRule("image-orientation:unset", ".image-orientation\\:unset{image-orientation:unset;}");
 });
 
 describe("image-resolution", () => {

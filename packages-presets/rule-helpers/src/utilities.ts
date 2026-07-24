@@ -1,43 +1,4 @@
-import { escapeRegExp, isString } from "@teacss/core";
-
-interface SeparatorSourceCacheEntry {
-  separators: string[];
-  sources: [withDash?: string, withoutDash?: string];
-}
-
-const separatorSourceCache = new WeakMap<string[], SeparatorSourceCacheEntry>();
-
-function hasSameSeparators(cached: string[], separators: string[]) {
-  if (cached.length !== separators.length) return false;
-  for (let index = 0; index < separators.length; index++) {
-    if (cached[index] !== separators[index]) return false;
-  }
-  return true;
-}
-
-/**
- * Build the regex alternation fragment for a config's token separators, e.g.
- * `["-", ":"] -> "-|:"`. Pass `excludeDash` for matchers that must not treat `-`
- * as a separator. Pure (no generator context) so it can be unit-tested directly.
- */
-export function joinSeparators(separators: string[], excludeDash = false): string {
-  let cached = separatorSourceCache.get(separators);
-  if (!cached || !hasSameSeparators(cached.separators, separators)) {
-    cached = { separators: Array.from(separators), sources: [] };
-    separatorSourceCache.set(separators, cached);
-  }
-
-  const sourceIndex = excludeDash ? 1 : 0;
-  const cachedSource = cached.sources[sourceIndex];
-  if (cachedSource != null) return cachedSource;
-
-  const source = (excludeDash ? separators.filter((separator) => separator !== "-") : separators.slice())
-    .sort((a, b) => b.length - a.length)
-    .map(escapeRegExp)
-    .join("|");
-  cached.sources[sourceIndex] = source;
-  return source;
-}
+import { isString } from "@teacss/core";
 
 export function getBracket(str: string, open: string, close: string) {
   if (str === "") return;

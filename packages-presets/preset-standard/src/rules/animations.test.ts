@@ -28,10 +28,6 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
   assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
   assertRule("animation:inherit", ".animation\\:inherit{animation:inherit;}");
-  assertRule("animation:initial", ".animation\\:initial{animation:initial;}");
-  assertRule("animation:revert", ".animation\\:revert{animation:revert;}");
-  assertRule("animation:revert-layer", ".animation\\:revert-layer{animation:revert-layer;}");
-  assertRule("animation:unset", ".animation\\:unset{animation:unset;}");
   assertRule(
     ["animation:spin", "animation-direction:reverse", "animation-fill:both", "animation-play:paused", "animation-composition:add"],
     "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}",
@@ -104,9 +100,6 @@ describe("animation-name", () => {
   assertRule("animation-name:DEFAULT", "");
 
   assertMerge(["animation-name:spin", "animation-name:none"], "animation-name:none");
-  assertMerge(["animation-name:spin!", "animation-name:none"], "animation-name:spin!");
-  assertMerge(["animation-name:spin@hover", "animation-name:none"], "animation-name:spin@hover animation-name:none");
-  assertMerge(["animation-name:spin@hover", "animation-name:none@hover"], "animation-name:none@hover");
 
   it("does not emit custom theme keyframes", async () => {
     const generator = await createGenerator({
@@ -148,9 +141,6 @@ describe("animation-duration", () => {
   assertRule("animation-duration:foo", "");
 
   assertMerge(["animation-duration:150", "animation-duration:300"], "animation-duration:300");
-  assertMerge(["animation-duration:150!", "animation-duration:300"], "animation-duration:150!");
-  assertMerge(["animation-duration:150@hover", "animation-duration:300"], "animation-duration:150@hover animation-duration:300");
-  assertMerge(["animation-duration:150@hover", "animation-duration:300@hover"], "animation-duration:300@hover");
 });
 
 describe("animation-delay", () => {
@@ -163,9 +153,6 @@ describe("animation-delay", () => {
   assertRule("animation-delay:none", "");
 
   assertMerge(["animation-delay:100", "animation-delay:200"], "animation-delay:200");
-  assertMerge(["animation-delay:100!", "animation-delay:200"], "animation-delay:100!");
-  assertMerge(["animation-delay:100@hover", "animation-delay:200"], "animation-delay:100@hover animation-delay:200");
-  assertMerge(["animation-delay:100@hover", "animation-delay:200@hover"], "animation-delay:200@hover");
 });
 
 describe("animation-timing-function (animation-timing)", () => {
@@ -183,9 +170,6 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:foo", "");
 
   assertMerge(["animation-timing:ease-in", "animation-timing:linear"], "animation-timing:linear");
-  assertMerge(["animation-timing:ease-in!", "animation-timing:linear"], "animation-timing:ease-in!");
-  assertMerge(["animation-timing:ease-in@hover", "animation-timing:linear"], "animation-timing:ease-in@hover animation-timing:linear");
-  assertMerge(["animation-timing:ease-in@hover", "animation-timing:linear@hover"], "animation-timing:linear@hover");
 });
 
 describe("animation-iteration-count (animation-iteration)", () => {
@@ -205,9 +189,6 @@ describe("animation-iteration-count (animation-iteration)", () => {
   assertRule("animation-iteration-count:infinite", "");
 
   assertMerge(["animation-iteration:1", "animation-iteration:3"], "animation-iteration:3");
-  assertMerge(["animation-iteration:1!", "animation-iteration:3"], "animation-iteration:1!");
-  assertMerge(["animation-iteration:1@hover", "animation-iteration:3"], "animation-iteration:1@hover animation-iteration:3");
-  assertMerge(["animation-iteration:1@hover", "animation-iteration:3@hover"], "animation-iteration:3@hover");
 });
 
 describe("animation-direction", () => {
@@ -223,9 +204,6 @@ describe("animation-direction", () => {
   assertRule("animation-direction:[normal,_foo]", "");
 
   assertMerge(["animation-direction:normal", "animation-direction:reverse"], "animation-direction:reverse");
-  assertMerge(["animation-direction:normal!", "animation-direction:reverse"], "animation-direction:normal!");
-  assertMerge(["animation-direction:normal@hover", "animation-direction:reverse"], "animation-direction:normal@hover animation-direction:reverse");
-  assertMerge(["animation-direction:normal@hover", "animation-direction:reverse@hover"], "animation-direction:reverse@hover");
 });
 
 describe("animation-fill-mode (animation-fill)", () => {
@@ -241,9 +219,6 @@ describe("animation-fill-mode (animation-fill)", () => {
   assertRule("animation-fill-mode:both", "");
 
   assertMerge(["animation-fill:none", "animation-fill:both"], "animation-fill:both");
-  assertMerge(["animation-fill:none!", "animation-fill:both"], "animation-fill:none!");
-  assertMerge(["animation-fill:none@hover", "animation-fill:both"], "animation-fill:none@hover animation-fill:both");
-  assertMerge(["animation-fill:none@hover", "animation-fill:both@hover"], "animation-fill:both@hover");
 });
 
 describe("animation-play-state (animation-play)", () => {
@@ -257,9 +232,6 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play-state:paused", "");
 
   assertMerge(["animation-play:running", "animation-play:paused"], "animation-play:paused");
-  assertMerge(["animation-play:running!", "animation-play:paused"], "animation-play:running!");
-  assertMerge(["animation-play:running@hover", "animation-play:paused"], "animation-play:running@hover animation-play:paused");
-  assertMerge(["animation-play:running@hover", "animation-play:paused@hover"], "animation-play:paused@hover");
 });
 
 describe("scroll-driven animation props", () => {

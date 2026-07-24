@@ -1,15 +1,46 @@
 export { decodeArbitraryValue, isBareDashedIdentifier } from "./arbitrary-value";
-export * from "./colors";
-export * from "./constants";
-export * from "./directive";
-export * from "./handlers";
-export * from "./icon";
-export * from "./makeDynamicRules";
-export * from "./makeStaticRules";
-export * from "./object";
-export * from "./properties";
-export * from "./pseudo";
-export * from "./regex";
-export * from "./utilities";
-export * from "./value-handler";
-export * from "./variants";
+export {
+  alphaPlaceholders,
+  alphaPlaceholdersRE,
+  type CSSColorValue,
+  colorOpacityToString,
+  colorToString,
+  cssColorFunctions,
+  hex2rgba,
+  hueInterpolationMethods,
+  isInterpolatedMethod,
+  parseCssColor,
+  polarColorSpace,
+  type RGBAColorValue,
+  rectangularColorSpace,
+} from "./colors";
+export { cssLengthPercentageUnitRESource, cssLengthUnitRESource, cssLengthUnits, cssNamedColors, globalKeywords } from "./constants";
+export { calcMaxWidthBySize, hasThemeFn, transformThemeFn, transformThemeString } from "./directive";
+export { createValueHandler, type ValueHandler, type ValueHandlerCallback, type ValueHandlerResult } from "./handlers";
+export { hasIconFn } from "./icon";
+export { makeArbitraryValueRule, makeGlobalValueRule } from "./makeDynamicRules";
+export {
+  hyphenToSpace,
+  makeShorthandRules,
+  makeStaticRules,
+  propsToValueMap,
+  type ShorthandRuleNames,
+  type ShorthandRuleOptions,
+  type ShorthandRuleValue,
+  type StaticRuleBody,
+  type StaticRuleName,
+  type StaticRuleNames,
+  type StaticRuleOptions,
+  type StaticRulePrefix,
+  type StaticRuleProperty,
+  type StaticRuleValue,
+  type StaticRuleValueMap,
+  type StaticRuleValueMapEntry,
+  type StaticRuleValueMapResolver,
+  type StaticRuleValueMapStore,
+} from "./makeStaticRules";
+export { getOwn } from "./object";
+export { type CSSCustomPropertyName, type DefinePropertyOptions, defineProperty } from "./properties";
+export { angleRE, bracketTypeRe, lengthRE, numberRE, numberWithUnitRE, percentRE, unitOnlyMap, unitOnlyRE } from "./regex";
+export { getBracket, getStringComponent, getStringComponents, notLastChildSelector } from "./utilities";
+export { h, handler, valueHandlers } from "./value-handler";

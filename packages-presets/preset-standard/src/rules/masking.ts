@@ -1,6 +1,7 @@
 import type { Rule } from "@teacss/core";
+import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, placementMap } from "../helpers";
+import { makeGlobalStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /** Standard mask and clipping properties. Generated gradients and edge masks live in gradients.ts. */

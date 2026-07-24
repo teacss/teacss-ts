@@ -1,28 +1,13 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeGlobalStaticRules, resolveStopColor } from "../helpers";
+import { h } from "@teacss/rule-helpers";
+import { makeGlobalStaticRules, resolveStopColor } from "../helpers";
+import { splitTopLevelWhitespace } from "../helpers/css-scanner";
 import type { Theme } from "../types";
 
 const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
 
 function hasTwoTopLevelValues(value: string) {
-  let depth = 0;
-  let count = 0;
-  let inValue = false;
-
-  for (const char of value) {
-    if (char === "(") depth++;
-    else if (char === ")" && depth > 0) depth--;
-
-    if (/\s/.test(char) && depth === 0) {
-      if (inValue) count++;
-      inValue = false;
-    } else {
-      inValue = true;
-    }
-  }
-
-  if (inValue) count++;
-  return count === 2;
+  return splitTopLevelWhitespace(value).length === 2;
 }
 
 function scrollbarColor([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) {

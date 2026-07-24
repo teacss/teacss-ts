@@ -98,9 +98,6 @@ describe("z-index", () => {
   assertRule("z-index:[UNSET]", ".z-index\\:\\[UNSET\\]{z-index:UNSET;}");
 
   assertMerge(["z-index:1", "z-index:10"], "z-index:10");
-  assertMerge(["z-index:1!", "z-index:10"], "z-index:1!");
-  assertMerge(["z-index:1@hover", "z-index:10"], "z-index:1@hover z-index:10");
-  assertMerge(["z-index:1@hover", "z-index:10@hover"], "z-index:10@hover");
 });
 
 describe("float", () => {

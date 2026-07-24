@@ -1,6 +1,7 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
+import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeGlobalStaticRules, makeGlobalValueRule, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, isDefiniteColor, isValidOpacityModifier, makeGlobalStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,

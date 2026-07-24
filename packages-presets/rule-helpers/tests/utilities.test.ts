@@ -1,56 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getBracket, getStringComponents, joinSeparators } from "@teacss/rule-helpers";
-
-describe("joinSeparators", () => {
-  it("joins separators into a regex alternation fragment", () => {
-    expect(joinSeparators(["-", ":"])).toBe("-|:");
-    expect(joinSeparators([":"])).toBe(":");
-    expect(joinSeparators([])).toBe("");
-  });
-
-  it("drops `-` when excludeDash is set", () => {
-    expect(joinSeparators(["-", ":"], true)).toBe(":");
-    expect(joinSeparators(["-"], true)).toBe("");
-  });
-
-  it("escapes regular-expression characters and matches longer separators first", () => {
-    expect(joinSeparators([":", "::", "."])).toEqual("::|:|\\.");
-  });
-
-  it("reuses the compiled source while separator contents stay unchanged", () => {
-    class CountingSeparators extends Array<string> {
-      sliceCalls = 0;
-
-      override slice(start?: number, end?: number): string[] {
-        this.sliceCalls++;
-        return super.slice(start, end);
-      }
-    }
-
-    const separators = new CountingSeparators("cache-test:", "cache-test::");
-
-    expect(joinSeparators(separators)).toEqual("cache-test::|cache-test:");
-    expect(joinSeparators(separators)).toEqual("cache-test::|cache-test:");
-    expect(separators.sliceCalls).toEqual(1);
-  });
-
-  it("invalidates the compiled source when separator contents change in place", () => {
-    const separators = ["cache-mutable:"];
-
-    expect(joinSeparators(separators)).toEqual("cache-mutable:");
-    separators.push("cache-mutable::");
-    expect(joinSeparators(separators)).toEqual("cache-mutable::|cache-mutable:");
-  });
-
-  it("distinguishes separator arrays whose joined signatures collide", () => {
-    const separators = ["a", "\0b"];
-
-    expect(joinSeparators(separators)).toEqual("\0b|a");
-    separators[0] = "a\0";
-    separators[1] = "b";
-    expect(joinSeparators(separators)).toEqual("a\0|b");
-  });
-});
+import { getBracket, getStringComponents } from "@teacss/rule-helpers";
 
 describe("getBracket", () => {
   const fn = (s: string) => getBracket(s, "(", ")");

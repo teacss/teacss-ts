@@ -1,5 +1,5 @@
 import { type CSSObject, type CSSValueInput, type DynamicMatcher, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { angleRE, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
+import { angleRE, type CSSCustomPropertyName, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
 import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
 import { type MaskStopField, resolveMaskExplicitStopSyntax, resolveMaskInferredStopSyntax } from "../helpers/mask";
 import type { Theme } from "../types";
@@ -41,7 +41,7 @@ const MASK_EDGE_BASE_IMAGE: CSSObject = {
 };
 const MASK_EDGE_STOP_INITIAL_POSITIONS: Record<MaskEdgeStopIndex, string> = { "1": "0%", "9": "100%" };
 
-function createMaskEdgeStopProperties(prefix: string): CSSValueInput[] {
+function createMaskEdgeStopProperties(prefix: CSSCustomPropertyName): CSSValueInput[] {
   return MASK_EDGE_STOP_INDEXES.flatMap((index) => {
     const position = defineProperty(`${prefix}-${index}-position`, { syntax: "<length-percentage>", initialValue: MASK_EDGE_STOP_INITIAL_POSITIONS[index] });
     const color = defineProperty(`${prefix}-${index}-color`, { syntax: "<color>", initialValue: index === "1" ? "black" : "transparent" });
@@ -83,8 +83,8 @@ function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, t
 const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
 
 function makeGradientProperties(): CSSValueInput[] {
-  const names = new Set<string>();
-  const add = (name: string) => names.add(name);
+  const names = new Set<CSSCustomPropertyName>();
+  const add = (name: CSSCustomPropertyName) => names.add(name);
   const addScoped = (scope: GradientSurface, name: string) => add(`--T-g-${scope}-${name}`);
 
   for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) add(`--T-g-${name}`);
@@ -120,7 +120,7 @@ function kindOf(type: GradientType): GradientKind {
   return "conic";
 }
 
-function scopedName(scope: GradientSurface, name: string): string {
+function scopedName(scope: GradientSurface, name: string): CSSCustomPropertyName {
   if (scope === "mask" && name === "linear") return "--T-g-mask-linear-direction";
   if (scope === "mask" && name === "conic") return "--T-g-mask-conic-start";
   return `--T-g-${scope}-${name}`;

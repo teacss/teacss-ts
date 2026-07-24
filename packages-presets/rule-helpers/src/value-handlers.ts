@@ -1,5 +1,5 @@
 import { escapeSelector } from "@teacss/core";
-import { decodeArbitraryValue, decodeArbitraryValueWithoutTypeHint } from "./arbitrary-value";
+import { decodeArbitraryValue } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
@@ -184,10 +184,6 @@ export function fraction(str: string) {
   }
 }
 
-function bracketWithType(str: string, requiredType?: string) {
-  return requiredType ? decodeArbitraryValueWithoutTypeHint(str) : decodeArbitraryValue(str);
-}
-
 export function spacing(str: string) {
   const v = fraction(str) || number(str);
   if (v == null) return;
@@ -196,19 +192,7 @@ export function spacing(str: string) {
 }
 
 export function bracket(str: string) {
-  return bracketWithType(str);
-}
-
-export function bracketOfColor(str: string) {
-  return bracketWithType(str, "color");
-}
-
-export function bracketOfLength(str: string) {
-  return bracketWithType(str, "length");
-}
-
-export function bracketOfPosition(str: string) {
-  return bracketWithType(str, "position");
+  return decodeArbitraryValue(str);
 }
 
 export function cssvar(str: string) {

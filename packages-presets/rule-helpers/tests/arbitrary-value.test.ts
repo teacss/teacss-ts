@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { decodeArbitraryValue, decodeArbitraryValueWithoutTypeHint } from "../src/arbitrary-value";
+import { decodeArbitraryValue } from "../src/arbitrary-value";
 
 describe("decodeArbitraryValue", () => {
   it("decodes plain bracket values without changing their bodies", () => {
@@ -7,7 +7,6 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[#fff]")).toEqual("#fff");
     expect(decodeArbitraryValue("[100%]")).toEqual("100%");
     expect(decodeArbitraryValue("[1/2]")).toEqual("1/2");
-    expect(decodeArbitraryValueWithoutTypeHint("[10px]")).toEqual("10px");
   });
 
   it("keeps complex arbitrary-value normalization unchanged", () => {
@@ -27,8 +26,6 @@ describe("decodeArbitraryValue", () => {
   it("keeps type-hint handling unchanged", () => {
     expect(decodeArbitraryValue("[string:hello_world]")).toEqual("hello world");
     expect(decodeArbitraryValue("[quoted:hello_world]")).toEqual('"hello world"');
-    expect(decodeArbitraryValueWithoutTypeHint("[string:hello_world]")).toEqual("hello world");
-    expect(decodeArbitraryValueWithoutTypeHint("[quoted:hello_world]")).toEqual("hello world");
   });
 
   it("keeps variable, quote, bracket, and malformed handling unchanged", () => {

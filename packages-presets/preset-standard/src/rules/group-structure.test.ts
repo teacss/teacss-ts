@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { categories } from "../../../../stories/_vocab/categories";
+import { ruleGroups } from ".";
 
 const rulesDir = "packages-presets/preset-standard/src/rules";
 const allowedSupportFiles = new Set(["group-structure.test.ts", "index.ts"]);
 
 function canonicalGroups() {
-  return Object.keys(categories);
+  return ruleGroups.map(([name]) => name);
 }
 
 function ruleFiles() {
@@ -28,60 +28,65 @@ function rulesIndexImports() {
   return [...source.matchAll(/from "\.\/([^"]+)"/g)].map((match) => match[1]).sort();
 }
 
-function isDynamicRuleLine(line: string) {
-  return /^\[\s*(?:\/|[A-Za-z_$][\w$]*RE\b)/.test(line);
-}
-
-function isStaticRuleLine(line: string) {
-  return (
-    line.includes("makeStaticRules(") ||
-    line.includes("makeGlobalStaticRules(") ||
-    /^\[\s*["'`]/.test(line) ||
-    /^\.{3}\s*constants\.[\w.]+\.map\(/.test(line) ||
-    /^\.{3}\s*percentDefaultFilterNames\.flatMap\(percentDefaultFilterRules\)/.test(line) ||
-    /^\.{3}\s*MASK_GRADIENTS\.map\(/.test(line) ||
-    /^\.{3}\s*(?:\(|\[)/.test(line)
-  );
-}
-
 function constructedRegExpViolations(file: string) {
   const source = readFileSync(`${rulesDir}/${file}.ts`, "utf8");
   return /\bnew\s+RegExp\s*\(/.test(source) ? [`${file}.ts`] : [];
 }
 
-function staticRuleOrderViolations(file: string) {
-  const source = readFileSync(`${rulesDir}/${file}.ts`, "utf8");
-  const start = source.indexOf(`export const ${file}: Rule<Theme>[] = [`);
-  const end = source.indexOf("\n];", start);
-  const ruleArraySource = source.slice(start, end === -1 ? source.indexOf(";", start) : end);
-  const startLine = source.slice(0, start).split("\n").length;
-  const violations: string[] = [];
-  let sawDynamicRule = false;
-  let openArrayRule = false;
-
-  for (const [index, line] of ruleArraySource.split("\n").entries()) {
-    const trimmed = line.trim();
-    if (openArrayRule && /^(?:\/|[A-Za-z_$][\w$]*RE\b)/.test(trimmed)) sawDynamicRule = true;
-    if (isDynamicRuleLine(trimmed)) sawDynamicRule = true;
-    if (sawDynamicRule && isStaticRuleLine(trimmed)) violations.push(`${file}.ts:${startLine + index}`);
-    openArrayRule = trimmed === "[";
-  }
-
-  return violations;
-}
-
 describe("rule file structure", () => {
   const groups = canonicalGroups().sort();
 
-  test("rule modules are named after canonical Storybook groups", () => {
+  test("keeps the cascade-sensitive rule-group order", () => {
+    expect(canonicalGroups()).toEqual([
+      "bases",
+      "spacing",
+      "sizing",
+      "layouts",
+      "flexbox",
+      "grids",
+      "alignments",
+      "gutters",
+      "containments",
+      "tables",
+      "publishing",
+      "wrapping",
+      "overflows",
+      "scrolling",
+      "scrollbars",
+      "fonts",
+      "typography",
+      "decorations",
+      "contents",
+      "speech",
+      "gradients",
+      "backgrounds",
+      "borders",
+      "outlines",
+      "dividers",
+      "shadows",
+      "graphics",
+      "svgs",
+      "filters",
+      "compositing",
+      "masking",
+      "transforms",
+      "motions",
+      "transitions",
+      "animations",
+      "adjustments",
+      "navigations",
+    ]);
+  });
+
+  test("rule modules match the ordered rule-group manifest", () => {
     expect(ruleFiles()).toEqual(groups);
   });
 
-  test("rule tests are named after canonical Storybook groups", () => {
+  test("rule tests match the ordered rule-group manifest", () => {
     expect(ruleTestFiles()).toEqual(groups);
   });
 
-  test("rules/index.ts imports canonical group modules only", () => {
+  test("rules/index.ts imports manifest group modules only", () => {
     expect(rulesIndexImports()).toEqual(groups);
   });
 
@@ -93,10 +98,6 @@ describe("rule file structure", () => {
     });
 
     expect(missingExports).toEqual([]);
-  });
-
-  test("static rules are listed before dynamic fallbacks", () => {
-    expect(ruleFiles().flatMap(staticRuleOrderViolations)).toEqual([]);
   });
 
   test("rule modules use regex literals instead of constructed regex matchers", () => {

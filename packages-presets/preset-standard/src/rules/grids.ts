@@ -1,6 +1,7 @@
 import type { Rule } from "@teacss/core";
+import { getOwn, h } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { getOwn, gridDirectionMap, h, makeGlobalStaticRules } from "../helpers";
+import { gridDirectionMap, makeGlobalStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**

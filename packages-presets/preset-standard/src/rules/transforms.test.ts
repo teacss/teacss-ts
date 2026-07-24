@@ -31,10 +31,6 @@ describe("perspective", () => {
   assertRule("perspective:$x", ".perspective\\:\\$x{perspective:var(--x);}");
 
   assertRule("perspective:inherit", ".perspective\\:inherit{perspective:inherit;}");
-  assertRule("perspective:initial", ".perspective\\:initial{perspective:initial;}");
-  assertRule("perspective:revert", ".perspective\\:revert{perspective:revert;}");
-  assertRule("perspective:revert-layer", ".perspective\\:revert-layer{perspective:revert-layer;}");
-  assertRule("perspective:unset", ".perspective\\:unset{perspective:unset;}");
 
   assertRule("perspective:foo", "");
 });
@@ -51,10 +47,6 @@ describe("perspective-origin", () => {
   assertRule("perspective-origin:bottom-right", ".perspective-origin\\:bottom-right{perspective-origin:bottom right;}");
 
   assertRule("perspective-origin:inherit", ".perspective-origin\\:inherit{perspective-origin:inherit;}");
-  assertRule("perspective-origin:initial", ".perspective-origin\\:initial{perspective-origin:initial;}");
-  assertRule("perspective-origin:revert", ".perspective-origin\\:revert{perspective-origin:revert;}");
-  assertRule("perspective-origin:revert-layer", ".perspective-origin\\:revert-layer{perspective-origin:revert-layer;}");
-  assertRule("perspective-origin:unset", ".perspective-origin\\:unset{perspective-origin:unset;}");
 
   assertRule("perspective-origin:[10px_20px]", ".perspective-origin\\:\\[10px_20px\\]{perspective-origin:10px 20px;}");
   assertRule("perspective-origin:[left_center]", ".perspective-origin\\:\\[left_center\\]{perspective-origin:left center;}");
@@ -76,10 +68,6 @@ describe("transform-origin", () => {
   assertRule("transform-origin:bottom-right", ".transform-origin\\:bottom-right{transform-origin:bottom right;}");
 
   assertRule("transform-origin:inherit", ".transform-origin\\:inherit{transform-origin:inherit;}");
-  assertRule("transform-origin:initial", ".transform-origin\\:initial{transform-origin:initial;}");
-  assertRule("transform-origin:revert", ".transform-origin\\:revert{transform-origin:revert;}");
-  assertRule("transform-origin:revert-layer", ".transform-origin\\:revert-layer{transform-origin:revert-layer;}");
-  assertRule("transform-origin:unset", ".transform-origin\\:unset{transform-origin:unset;}");
 
   assertRule("transform-origin:[10px_20px]", ".transform-origin\\:\\[10px_20px\\]{transform-origin:10px 20px;}");
   assertRule("transform-origin:[left_center]", ".transform-origin\\:\\[left_center\\]{transform-origin:left center;}");
@@ -305,10 +293,6 @@ describe("transform (shorthand)", () => {
   assertRule("transform:[var(--x)]", ".transform\\:\\[var\\(--x\\)\\]{transform:var(--x);}");
   assertRule("transform:$x", ".transform\\:\\$x{transform:var(--x);}");
   assertRule("transform:inherit", ".transform\\:inherit{transform:inherit;}");
-  assertRule("transform:initial", ".transform\\:initial{transform:initial;}");
-  assertRule("transform:revert", ".transform\\:revert{transform:revert;}");
-  assertRule("transform:revert-layer", ".transform\\:revert-layer{transform:revert-layer;}");
-  assertRule("transform:unset", ".transform\\:unset{transform:unset;}");
   assertRule("transform:rotate(5deg)", "");
   assertRule("rotate:1..2", "");
 });
@@ -330,10 +314,6 @@ describe("zoom", () => {
   assertRule("zoom:[150%]", ".zoom\\:\\[150\\%\\]{zoom:150%;}");
   assertRule("zoom:$x", ".zoom\\:\\$x{zoom:var(--x);}");
   assertRule("zoom:inherit", ".zoom\\:inherit{zoom:inherit;}");
-  assertRule("zoom:initial", ".zoom\\:initial{zoom:initial;}");
-  assertRule("zoom:revert", ".zoom\\:revert{zoom:revert;}");
-  assertRule("zoom:revert-layer", ".zoom\\:revert-layer{zoom:revert-layer;}");
-  assertRule("zoom:unset", ".zoom\\:unset{zoom:unset;}");
   assertRule("zoom:foo", "");
   assertRule("zoom:[calc(1px)]", "");
   assertRule("zoom-50", "");

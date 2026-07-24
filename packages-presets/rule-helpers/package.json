@@ -25,8 +25,7 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
-    "@teacss/core": "workspace:*",
-    "magic-string": "catalog:"
+    "@teacss/core": "workspace:*"
   },
   "engines": {
     "node": ">=22.12.0"

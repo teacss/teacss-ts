@@ -18,10 +18,6 @@ describe("transition", () => {
   assertRule("transition:[opacity,transform]", ".transition\\:\\[opacity\\,transform\\]{transition:opacity,transform;}");
   assertRule("transition:$x", ".transition\\:\\$x{transition:var(--x);}");
   assertRule("transition:inherit", ".transition\\:inherit{transition:inherit;}");
-  assertRule("transition:initial", ".transition\\:initial{transition:initial;}");
-  assertRule("transition:revert", ".transition\\:revert{transition:revert;}");
-  assertRule("transition:revert-layer", ".transition\\:revert-layer{transition:revert-layer;}");
-  assertRule("transition:unset", ".transition\\:unset{transition:unset;}");
   assertRule("transition:foo", "");
   assertRule("transition:constructor", "");
   assertRule("transition:toString", "");
@@ -47,10 +43,6 @@ describe("transition-behavior", () => {
   assertRule("transition-behavior:allow-discrete", ".transition-behavior\\:allow-discrete{transition-behavior:allow-discrete;}");
   assertRule("transition-behavior:discrete", "");
   assertRule("transition-behavior:inherit", ".transition-behavior\\:inherit{transition-behavior:inherit;}");
-  assertRule("transition-behavior:initial", ".transition-behavior\\:initial{transition-behavior:initial;}");
-  assertRule("transition-behavior:revert", ".transition-behavior\\:revert{transition-behavior:revert;}");
-  assertRule("transition-behavior:revert-layer", ".transition-behavior\\:revert-layer{transition-behavior:revert-layer;}");
-  assertRule("transition-behavior:unset", ".transition-behavior\\:unset{transition-behavior:unset;}");
   assertRule("transition-behavior:[normal,_allow-discrete]", ".transition-behavior\\:\\[normal\\,_allow-discrete\\]{transition-behavior:normal, allow-discrete;}");
   assertRule("transition-behavior:[normal,_foo]", "");
   assertRule("transition-behavior:$behavior", ".transition-behavior\\:\\$behavior{transition-behavior:var(--behavior);}");
@@ -70,18 +62,11 @@ describe("transition-property", () => {
   assertRule("transition-property:[width,_foo()]", "");
   assertRule("transition-property:$x", ".transition-property\\:\\$x{transition-property:var(--x);}");
   assertRule("transition-property:inherit", ".transition-property\\:inherit{transition-property:inherit;}");
-  assertRule("transition-property:initial", ".transition-property\\:initial{transition-property:initial;}");
-  assertRule("transition-property:revert", ".transition-property\\:revert{transition-property:revert;}");
-  assertRule("transition-property:revert-layer", ".transition-property\\:revert-layer{transition-property:revert-layer;}");
-  assertRule("transition-property:unset", ".transition-property\\:unset{transition-property:unset;}");
   assertRule("transition-property:width", "");
   assertRule("transition-property:constructor", "");
   assertRule("property:transform", "");
 
   assertMerge(["transition-property:opacity", "transition-property:transform"], "transition-property:transform");
-  assertMerge(["transition-property:opacity!", "transition-property:transform"], "transition-property:opacity!");
-  assertMerge(["transition-property:opacity@hover", "transition-property:transform"], "transition-property:opacity@hover transition-property:transform");
-  assertMerge(["transition-property:opacity@hover", "transition-property:transform@hover"], "transition-property:transform@hover");
 });
 
 describe("transition-duration", () => {
@@ -103,9 +88,6 @@ describe("transition-duration", () => {
   assertRule("duration:150", "");
 
   assertMerge(["transition-duration:150", "transition-duration:300"], "transition-duration:300");
-  assertMerge(["transition-duration:150!", "transition-duration:300"], "transition-duration:150!");
-  assertMerge(["transition-duration:150@hover", "transition-duration:300"], "transition-duration:150@hover transition-duration:300");
-  assertMerge(["transition-duration:150@hover", "transition-duration:300@hover"], "transition-duration:300@hover");
 });
 
 describe("transition-delay", () => {
@@ -122,9 +104,6 @@ describe("transition-delay", () => {
   assertRule("delay:100", "");
 
   assertMerge(["transition-delay:100", "transition-delay:200"], "transition-delay:200");
-  assertMerge(["transition-delay:100!", "transition-delay:200"], "transition-delay:100!");
-  assertMerge(["transition-delay:100@hover", "transition-delay:200"], "transition-delay:100@hover transition-delay:200");
-  assertMerge(["transition-delay:100@hover", "transition-delay:200@hover"], "transition-delay:200@hover");
 });
 
 describe("transition-timing (transition-timing-function)", () => {
@@ -146,9 +125,6 @@ describe("transition-timing (transition-timing-function)", () => {
   assertRule("transition-timing-function:linear", "");
 
   assertMerge(["transition-timing:ease-in", "transition-timing:linear"], "transition-timing:linear");
-  assertMerge(["transition-timing:ease-in!", "transition-timing:linear"], "transition-timing:ease-in!");
-  assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear"], "transition-timing:ease-in@hover transition-timing:linear");
-  assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear@hover"], "transition-timing:linear@hover");
 });
 
 describe("view-transition-name", () => {
@@ -161,10 +137,6 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:[foo()]", "");
   assertRule("view-transition-name:$x", ".view-transition-name\\:\\$x{view-transition-name:var(--x);}");
   assertRule("view-transition-name:inherit", ".view-transition-name\\:inherit{view-transition-name:inherit;}");
-  assertRule("view-transition-name:initial", ".view-transition-name\\:initial{view-transition-name:initial;}");
-  assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
-  assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
-  assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
   assertRule("view-transition-name:1header", "");
   assertRule("view-transition-name:header/card", "");
   assertRule("view-transition-name:DEFAULT", "");

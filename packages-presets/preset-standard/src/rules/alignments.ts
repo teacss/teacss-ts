@@ -1,6 +1,7 @@
 import type { Rule } from "@teacss/core";
+import { makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { flexboxAlignMap, flexboxPlaceMap, makeGlobalStaticRules, makeGlobalValueRule } from "../helpers";
+import { flexboxAlignMap, flexboxPlaceMap, makeGlobalStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**

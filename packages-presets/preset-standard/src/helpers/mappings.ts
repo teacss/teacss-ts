@@ -55,21 +55,6 @@ export const insetEdgeMap: Record<DirectionKey, string[]> = {
   l: ["left"],
 };
 
-export const linearMap: Record<string, string[]> = {
-  top: ["top"],
-  bottom: ["bottom"],
-  left: ["left"],
-  right: ["right"],
-  inline: ["left", "right"],
-  block: ["top", "bottom"],
-  t: ["top"],
-  b: ["bottom"],
-  l: ["left"],
-  r: ["right"],
-  x: ["left", "right"],
-  y: ["top", "bottom"],
-};
-
 export const cornerMap: Record<string, string[]> = {
   l: ["-top-left", "-bottom-left"],
   r: ["-top-right", "-bottom-right"],

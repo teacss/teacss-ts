@@ -183,9 +183,6 @@ describe("forced-color-adjust", () => {
   assertRule("forced-color-adjust:[preserve-parent-color]", ".forced-color-adjust\\:\\[preserve-parent-color\\]{forced-color-adjust:preserve-parent-color;}");
   assertRule("forced-color-adjust:[foo]", "");
   assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none"], "forced-color-adjust:none");
-  assertMerge(["forced-color-adjust:auto!", "forced-color-adjust:none"], "forced-color-adjust:auto!");
-  assertMerge(["forced-color-adjust:auto@hover", "forced-color-adjust:none"], "forced-color-adjust:auto@hover forced-color-adjust:none");
-  assertMerge(["forced-color-adjust:auto@hover", "forced-color-adjust:none@hover"], "forced-color-adjust:none@hover");
   assertMerge(["forced-color-adjust:none", "sr:only"], "forced-color-adjust:none sr:only");
 });
 

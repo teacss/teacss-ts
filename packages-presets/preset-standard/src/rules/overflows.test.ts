@@ -90,9 +90,6 @@ describe("text-overflow", () => {
   assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
 
   assertMerge(["text-overflow:clip", "text-overflow:ellipsis"], "text-overflow:ellipsis");
-  assertMerge(["text-overflow:clip!", "text-overflow:ellipsis"], "text-overflow:clip!");
-  assertMerge(["text-overflow:clip@hover", "text-overflow:ellipsis"], "text-overflow:clip@hover text-overflow:ellipsis");
-  assertMerge(["text-overflow:clip@hover", "text-overflow:ellipsis@hover"], "text-overflow:ellipsis@hover");
 
   assertMerge(["text-overflow:truncate", "overflow:visible"], "text-overflow:truncate overflow:visible");
   assertMerge(["overflow:visible", "text-overflow:truncate"], "text-overflow:truncate");

@@ -1,9 +1,6 @@
 import { colorToString, parseCssColor } from "./colors";
 import { getOwn } from "./object";
 
-/** @deprecated Use `transformThemeFn`; retained for matcher compatibility. */
-export const themeFnRE = /theme\(\s*(?=(['"])|(?=\))|[^\s'"])(?:['"])?([^()]*?)\1\s*\)/g;
-
 export function hasThemeFn(str: string) {
   return str.includes("theme(") && str.includes(")");
 }

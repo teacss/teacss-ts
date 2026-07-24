@@ -1,6 +1,7 @@
 import type { Rule } from "@teacss/core";
+import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, resolveAlphaValue } from "../helpers";
+import { makeGlobalStaticRules, resolveAlphaValue } from "../helpers";
 import type { Theme } from "../types";
 
 /**

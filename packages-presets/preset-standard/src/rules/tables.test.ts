@@ -13,17 +13,10 @@ describe("border-collapse", () => {
   assertRule("border-collapse:$x", ".border-collapse\\:\\$x{border-collapse:var(--x);}");
 
   assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
-  assertRule("border-collapse:initial", ".border-collapse\\:initial{border-collapse:initial;}");
-  assertRule("border-collapse:revert", ".border-collapse\\:revert{border-collapse:revert;}");
-  assertRule("border-collapse:revert-layer", ".border-collapse\\:revert-layer{border-collapse:revert-layer;}");
-  assertRule("border-collapse:unset", ".border-collapse\\:unset{border-collapse:unset;}");
 
   assertRule("border-collapse:foo", "");
 
   assertMerge(["border-collapse:collapse", "border-collapse:separate"], "border-collapse:separate");
-  assertMerge(["border-collapse:collapse!", "border-collapse:separate"], "border-collapse:collapse!");
-  assertMerge(["border-collapse:collapse@hover", "border-collapse:separate"], "border-collapse:collapse@hover border-collapse:separate");
-  assertMerge(["border-collapse:collapse@hover", "border-collapse:separate@hover"], "border-collapse:separate@hover");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {

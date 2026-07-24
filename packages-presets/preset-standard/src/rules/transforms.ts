@@ -1,6 +1,8 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
+import { angleRE, defineProperty, h, lengthRE, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { angleRE, defineProperty, h, lengthRE, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, numberWithUnitRE, placementMap } from "../helpers";
+import { makeGlobalStaticRules, placementMap } from "../helpers";
+import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "../helpers/css-scanner";
 import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -67,58 +69,7 @@ function zoomValue(value: string): string | undefined {
 }
 
 function splitTranslateComponents(value: string): string[] | undefined {
-  const parts: string[] = [];
-  let current = "";
-  let depth = 0;
-  let quote: string | undefined;
-
-  for (let index = 0; index < value.length; index++) {
-    const char = value[index];
-
-    if (quote) {
-      current += char;
-      if (char === "\\") {
-        index++;
-        current += value[index] ?? "";
-      } else if (char === quote) {
-        quote = undefined;
-      }
-      continue;
-    }
-
-    if (char === "'" || char === '"') {
-      quote = char;
-      current += char;
-      continue;
-    }
-
-    if (char === "(") {
-      depth++;
-      current += char;
-      continue;
-    }
-
-    if (char === ")") {
-      depth = Math.max(0, depth - 1);
-      current += char;
-      continue;
-    }
-
-    if (char === "," && depth === 0) return;
-
-    if (/\s/.test(char) && depth === 0) {
-      if (current) {
-        parts.push(current);
-        current = "";
-      }
-      continue;
-    }
-
-    current += char;
-  }
-
-  if (current) parts.push(current);
-  return parts;
+  return hasTopLevelDelimiter(value, ",") ? undefined : splitTopLevelWhitespace(value);
 }
 
 const scaleComponentRE = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%?$/i;
@@ -144,11 +95,11 @@ function isRotateValue(value: string): boolean {
 // @property-registered (inherits: false) so a parent's axis never bleeds into a child;
 // unset axes fall back to `0` via the inline fallback.
 const TRANSLATE_CSS = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
-const translateProps = ["--T-translate-x", "--T-translate-y", "--T-translate-z"].map((v) => defineProperty(v));
+const translateProps = (["--T-translate-x", "--T-translate-y", "--T-translate-z"] as const).map((v) => defineProperty(v));
 
 // scale is composed the same way as translate, but the identity (unset) value is `1`.
 const SCALE_CSS = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
-const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defineProperty(v));
+const scaleProps = (["--T-scale-x", "--T-scale-y", "--T-scale-z"] as const).map((v) => defineProperty(v));
 
 // The CSS `rotate` property can hold only ONE axis rotation, so axis rotations
 // (`rotate-x/-y/-z`) and skews (`skew`, `skew-x`, `skew-y`) compose through
@@ -156,7 +107,7 @@ const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defi
 // shared chain so they stack (empty fallback drops unset slots, like the
 // filter chain). Plain `rotate:<angle>` stays on the `rotate` property.
 const TRANSFORM_CSS = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,)";
-const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew", "--T-skew-x", "--T-skew-y"].map((v) => defineProperty(v));
+const transformProps = (["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew", "--T-skew-x", "--T-skew-y"] as const).map((v) => defineProperty(v));
 
 const translateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   const global = h.global(value);

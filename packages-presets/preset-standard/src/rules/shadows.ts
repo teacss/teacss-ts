@@ -1,6 +1,7 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
-import { colorToString, parseCssColor } from "@teacss/rule-helpers";
-import { applyOpacity, colorHandler, defineProperty, getOwn, h, isValidOpacityModifier, splitOpacity } from "../helpers";
+import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/rule-helpers";
+import { applyOpacity, colorHandler, isValidOpacityModifier, splitOpacity } from "../helpers";
+import { topLevelWhitespaceSpans } from "../helpers/css-scanner";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, normalizeShadowLength, splitShadowLayers } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
@@ -59,35 +60,7 @@ function isShadowColorComponent(value: string): boolean {
 /** Defer a theme layer's optional color to the element where its color utility is defined. */
 function shadowComponents(layer: string): { end: number; start: number; value: string }[] {
   const trimmed = layer.trim();
-  const components: { end: number; start: number; value: string }[] = [];
-  let depth = 0;
-  let quote: string | undefined;
-  let tokenStart = -1;
-
-  for (let index = 0; index < trimmed.length; index++) {
-    const char = trimmed[index];
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote) quote = undefined;
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      if (tokenStart < 0) tokenStart = index;
-      quote = char;
-      continue;
-    }
-    if (char === "(") depth++;
-    else if (char === ")") depth = Math.max(0, depth - 1);
-
-    if (depth === 0 && /\s/.test(char)) {
-      if (tokenStart >= 0) components.push({ start: tokenStart, end: index, value: trimmed.slice(tokenStart, index) });
-      tokenStart = -1;
-    } else if (tokenStart < 0) {
-      tokenStart = index;
-    }
-  }
-  if (tokenStart >= 0) components.push({ start: tokenStart, end: trimmed.length, value: trimmed.slice(tokenStart) });
-  return components;
+  return topLevelWhitespaceSpans(trimmed);
 }
 
 function wrapShadowColor(layer: string, colorVar: string): string {
@@ -165,7 +138,7 @@ function shadowOutlineRules(): Rule<Theme>[] {
 // Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
 // globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
+function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {

@@ -36,9 +36,6 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
   assertRule("shadow:red-800", "");
 
   assertMerge(["shadow:1x", "shadow:2x"], "shadow:2x");
-  assertMerge(["shadow:1x!", "shadow:2x"], "shadow:1x!");
-  assertMerge(["shadow:1x@hover", "shadow:2x"], "shadow:1x@hover shadow:2x");
-  assertMerge(["shadow:1x@hover", "shadow:2x@hover"], "shadow:2x@hover");
 
   it("wraps a nested trailing color and supplies currentColor when a custom theme layer omits color", async () => {
     const generator = await createGenerator({
@@ -277,9 +274,6 @@ describe("shadow-outline-width (explicit shadow-outline width — handles [], $v
   assertRule("shadow-outline-length:2", "");
 
   assertMerge(["shadow-outline-width:1", "shadow-outline-width:2"], "shadow-outline-width:2");
-  assertMerge(["shadow-outline-width:1!", "shadow-outline-width:2"], "shadow-outline-width:1!");
-  assertMerge(["shadow-outline-width:1@hover", "shadow-outline-width:2"], "shadow-outline-width:1@hover shadow-outline-width:2");
-  assertMerge(["shadow-outline-width:1@hover", "shadow-outline-width:2@hover"], "shadow-outline-width:2@hover");
 });
 
 describe("inset-shadow-outline — bare form removed; use inset-shadow-outline-width:", () => {

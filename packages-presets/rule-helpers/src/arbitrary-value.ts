@@ -129,7 +129,7 @@ function findUrlEnd(value: string, start: number): number | undefined {
   }
 }
 
-function decode(value: string, useTypeHint: boolean): string | undefined {
+function decode(value: string): string | undefined {
   const plain = decodePlainArbitraryValue(value);
   if (plain !== undefined) return plain;
   if (!value?.startsWith("[") || !value.endsWith("]")) return;
@@ -139,7 +139,7 @@ function decode(value: string, useTypeHint: boolean): string | undefined {
   if (!fragment || fragment === '=""' || !hasBalancedSquareBrackets(fragment)) return;
 
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
-  const hintedType = useTypeHint ? type?.[1] : undefined;
+  const hintedType = type?.[1];
   if (hintedType === "string") return fragment.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
   if (hintedType === "quoted")
     return `"${fragment
@@ -161,10 +161,5 @@ function decode(value: string, useTypeHint: boolean): string | undefined {
 
 /** Decode a TeaCSS arbitrary value using the same rules as `h.bracket`. */
 export function decodeArbitraryValue(value: string): string | undefined {
-  return decode(value, true);
-}
-
-/** @internal Decode a bracket value while treating a type hint as plain content metadata. */
-export function decodeArbitraryValueWithoutTypeHint(value: string): string | undefined {
-  return decode(value, false);
+  return decode(value);
 }

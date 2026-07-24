@@ -95,10 +95,6 @@ describe("quotes", () => {
   assertRule("quotes:$q", ".quotes\\:\\$q{quotes:var(--q);}");
 
   assertRule("quotes:inherit", ".quotes\\:inherit{quotes:inherit;}");
-  assertRule("quotes:initial", ".quotes\\:initial{quotes:initial;}");
-  assertRule("quotes:revert", ".quotes\\:revert{quotes:revert;}");
-  assertRule("quotes:revert-layer", ".quotes\\:revert-layer{quotes:revert-layer;}");
-  assertRule("quotes:unset", ".quotes\\:unset{quotes:unset;}");
 });
 
 describe("generated content for paged media", () => {

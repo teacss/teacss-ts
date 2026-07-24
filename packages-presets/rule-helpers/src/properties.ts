@@ -1,7 +1,15 @@
 import type { CSSObjectInput, CSSValueInput } from "@teacss/core";
 import { LAYER_PROPERTIES, symbols } from "@teacss/core";
 
-export function defineProperty(property: string, options: { syntax?: string; inherits?: boolean; initialValue?: unknown } = {}): CSSValueInput {
+export type CSSCustomPropertyName = `--${string}`;
+
+export interface DefinePropertyOptions {
+  syntax?: string;
+  inherits?: boolean;
+  initialValue?: string | number;
+}
+
+export function defineProperty(property: CSSCustomPropertyName, options: DefinePropertyOptions = {}): CSSValueInput {
   const { syntax = "*", inherits = false, initialValue } = options;
 
   const value: CSSObjectInput = {
@@ -17,6 +25,6 @@ export function defineProperty(property: string, options: { syntax?: string; inh
     syntax: JSON.stringify(syntax),
     inherits: inherits ? "true" : "false",
   };
-  if (initialValue != null) value["initial-value"] = initialValue as keyof CSSObjectInput;
+  if (initialValue != null) value["initial-value"] = initialValue;
   return value;
 }

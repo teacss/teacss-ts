@@ -1,6 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
+import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, resolveThemeVariable, withGlobalKeywords } from "../helpers";
+import { makeGlobalStaticRules, resolveThemeVariable, withGlobalKeywords } from "../helpers";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 

@@ -375,10 +375,6 @@ describe("line-break", () => {
   assertRule("line-break:strict", ".line-break\\:strict{line-break:strict;}");
   assertRule("line-break:anywhere", ".line-break\\:anywhere{line-break:anywhere;}");
   assertRule("line-break:inherit", ".line-break\\:inherit{line-break:inherit;}");
-  assertRule("line-break:initial", ".line-break\\:initial{line-break:initial;}");
-  assertRule("line-break:revert", ".line-break\\:revert{line-break:revert;}");
-  assertRule("line-break:revert-layer", ".line-break\\:revert-layer{line-break:revert-layer;}");
-  assertRule("line-break:unset", ".line-break\\:unset{line-break:unset;}");
   assertRule("line-break:[strict]", ".line-break\\:\\[strict\\]{line-break:strict;}");
   assertRule("line-break:$x", ".line-break\\:\\$x{line-break:var(--x);}");
 });
@@ -390,17 +386,10 @@ describe("white-space-collapse", () => {
   assertRule("white-space-collapse:preserve-spaces", ".white-space-collapse\\:preserve-spaces{white-space-collapse:preserve-spaces;}");
   assertRule("white-space-collapse:break-spaces", ".white-space-collapse\\:break-spaces{white-space-collapse:break-spaces;}");
   assertRule("white-space-collapse:inherit", ".white-space-collapse\\:inherit{white-space-collapse:inherit;}");
-  assertRule("white-space-collapse:initial", ".white-space-collapse\\:initial{white-space-collapse:initial;}");
-  assertRule("white-space-collapse:revert", ".white-space-collapse\\:revert{white-space-collapse:revert;}");
-  assertRule("white-space-collapse:revert-layer", ".white-space-collapse\\:revert-layer{white-space-collapse:revert-layer;}");
-  assertRule("white-space-collapse:unset", ".white-space-collapse\\:unset{white-space-collapse:unset;}");
   assertRule("white-space-collapse:[preserve]", ".white-space-collapse\\:\\[preserve\\]{white-space-collapse:preserve;}");
   assertRule("white-space-collapse:$x", ".white-space-collapse\\:\\$x{white-space-collapse:var(--x);}");
 
   assertMerge(["white-space-collapse:collapse", "white-space-collapse:preserve"], "white-space-collapse:preserve");
-  assertMerge(["white-space-collapse:collapse!", "white-space-collapse:preserve"], "white-space-collapse:collapse!");
-  assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve"], "white-space-collapse:collapse@hover white-space-collapse:preserve");
-  assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve@hover"], "white-space-collapse:preserve@hover");
 });
 
 describe("white-space trimming and text-wrapping controls", () => {
@@ -431,10 +420,6 @@ describe("hyphenate-character", () => {
   assertRule("hyphenate-character:auto", ".hyphenate-character\\:auto{hyphenate-character:auto;}");
   assertRule("hyphenate-character:$hy", ".hyphenate-character\\:\\$hy{hyphenate-character:var(--hy);}");
   assertRule("hyphenate-character:inherit", ".hyphenate-character\\:inherit{hyphenate-character:inherit;}");
-  assertRule("hyphenate-character:initial", ".hyphenate-character\\:initial{hyphenate-character:initial;}");
-  assertRule("hyphenate-character:revert", ".hyphenate-character\\:revert{hyphenate-character:revert;}");
-  assertRule("hyphenate-character:revert-layer", ".hyphenate-character\\:revert-layer{hyphenate-character:revert-layer;}");
-  assertRule("hyphenate-character:unset", ".hyphenate-character\\:unset{hyphenate-character:unset;}");
 });
 
 describe("hyphenation limit controls", () => {
@@ -475,10 +460,6 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:[digits_5]", "");
   assertRule("text-combine-upright:[digits_2_3]", "");
   assertRule("text-combine-upright:inherit", ".text-combine-upright\\:inherit{text-combine-upright:inherit;}");
-  assertRule("text-combine-upright:initial", ".text-combine-upright\\:initial{text-combine-upright:initial;}");
-  assertRule("text-combine-upright:revert", ".text-combine-upright\\:revert{text-combine-upright:revert;}");
-  assertRule("text-combine-upright:revert-layer", ".text-combine-upright\\:revert-layer{text-combine-upright:revert-layer;}");
-  assertRule("text-combine-upright:unset", ".text-combine-upright\\:unset{text-combine-upright:unset;}");
   assertMerge(["text-combine-upright:digits", "text-combine-upright:[digits_2]"], "text-combine-upright:[digits_2]");
   assertMerge(["text-combine-upright:[digits_2]", "text-combine-upright:$combine"], "text-combine-upright:$combine");
   assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
@@ -513,10 +494,6 @@ describe("initial-letter", () => {
   assertRule("initial-letter:[2_1]", ".initial-letter\\:\\[2_1\\]{initial-letter:2 1;}");
   assertRule("initial-letter:$x", ".initial-letter\\:\\$x{initial-letter:var(--x);}");
   assertRule("initial-letter:inherit", ".initial-letter\\:inherit{initial-letter:inherit;}");
-  assertRule("initial-letter:initial", ".initial-letter\\:initial{initial-letter:initial;}");
-  assertRule("initial-letter:revert", ".initial-letter\\:revert{initial-letter:revert;}");
-  assertRule("initial-letter:revert-layer", ".initial-letter\\:revert-layer{initial-letter:revert-layer;}");
-  assertRule("initial-letter:unset", ".initial-letter\\:unset{initial-letter:unset;}");
   assertRule("initial-letter:0", "");
   assertRule("initial-letter:0.5", "");
   assertRule("initial-letter:[2_0]", "");

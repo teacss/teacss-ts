@@ -1,10 +1,15 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
+import { ruleGroups } from "../packages-presets/preset-standard/src/rules/index.ts";
 import { categories } from "../stories/_vocab/categories.ts";
 import { parseDirectStandardStoryExports, parseStandardStories, parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
 import { createStandardStoryAudit, hasStandardStoryAuditFailures, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
+  it("keeps Storybook categories aligned with standard rule groups", () => {
+    expect(Object.keys(categories).sort()).toEqual(ruleGroups.map(([name]) => name).sort());
+  });
+
   it("parses standardStory calls with and without authored demos", () => {
     const stories = parseStandardStories(`
       export const Width = standardStory("sizing", "width", WidthDemo);

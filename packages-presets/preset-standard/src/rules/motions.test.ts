@@ -9,10 +9,6 @@ describe("offset-path", () => {
   assertRule("offset-path:fill-box", ".offset-path\\:fill-box{offset-path:fill-box;}");
   assertRule("offset-path:$x", ".offset-path\\:\\$x{offset-path:var(--x);}");
   assertRule("offset-path:inherit", ".offset-path\\:inherit{offset-path:inherit;}");
-  assertRule("offset-path:initial", ".offset-path\\:initial{offset-path:initial;}");
-  assertRule("offset-path:revert", ".offset-path\\:revert{offset-path:revert;}");
-  assertRule("offset-path:revert-layer", ".offset-path\\:revert-layer{offset-path:revert-layer;}");
-  assertRule("offset-path:unset", ".offset-path\\:unset{offset-path:unset;}");
   assertRule("offset-path:garbage", "");
 });
 

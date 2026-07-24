@@ -1,6 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
+import { h, hyphenToSpace } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, h, hyphenToSpace, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity, withGlobalKeywords } from "../helpers";
+import { colorHandler, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity, withGlobalKeywords } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";

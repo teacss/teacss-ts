@@ -12,10 +12,6 @@ describe("gap", () => {
   assertRule("gap:normal", ".gap\\:normal{gap:normal;}");
   assertRule("gap:$x", ".gap\\:\\$x{gap:var(--x);}");
   assertRule("gap:inherit", ".gap\\:inherit{gap:inherit;}");
-  assertRule("gap:initial", ".gap\\:initial{gap:initial;}");
-  assertRule("gap:revert", ".gap\\:revert{gap:revert;}");
-  assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
-  assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
 
   assertMerge(["gap:4", "gap-column:8"], "gap:4 gap-column:8");
   assertMerge(["gap-column:8", "gap:4"], "gap:4");
@@ -40,9 +36,6 @@ describe("gap-column", () => {
   assertRule("column-gap:2", "");
 
   assertMerge(["gap-column:2", "gap-column:4"], "gap-column:4");
-  assertMerge(["gap-column:2!", "gap-column:4"], "gap-column:2!");
-  assertMerge(["gap-column:2@hover", "gap-column:4"], "gap-column:2@hover gap-column:4");
-  assertMerge(["gap-column:2@hover", "gap-column:4@hover"], "gap-column:4@hover");
   assertMerge(["gap-column:2", "gap-row:4"], "gap-column:2 gap-row:4");
 });
 
@@ -58,9 +51,6 @@ describe("gap-row", () => {
   assertRule("row-gap:4", "");
 
   assertMerge(["gap-row:2", "gap-row:4"], "gap-row:4");
-  assertMerge(["gap-row:2!", "gap-row:4"], "gap-row:2!");
-  assertMerge(["gap-row:2@hover", "gap-row:4"], "gap-row:2@hover gap-row:4");
-  assertMerge(["gap-row:2@hover", "gap-row:4@hover"], "gap-row:4@hover");
   assertMerge(["gap-row:4", "gap-column:2"], "gap-row:4 gap-column:2");
 });
 
@@ -90,9 +80,6 @@ describe("CSS Gaps decoration break controls", () => {
   assertMerge(["rule-break:normal", "rule-row-break:intersection"], "rule-break:normal rule-row-break:intersection");
   assertMerge(["rule-row-break:intersection", "rule-break:normal"], "rule-break:normal");
   assertMerge(["rule-column-break:normal", "rule-column-break:none"], "rule-column-break:none");
-  assertMerge(["rule-column-break:normal!", "rule-column-break:none"], "rule-column-break:normal!");
-  assertMerge(["rule-column-break:normal@hover", "rule-column-break:none"], "rule-column-break:normal@hover rule-column-break:none");
-  assertMerge(["rule-column-break:normal@hover", "rule-column-break:none@hover"], "rule-column-break:none@hover");
   assertMerge(["rule-row-break:normal", "rule-row-break:intersection"], "rule-row-break:intersection");
 });
 

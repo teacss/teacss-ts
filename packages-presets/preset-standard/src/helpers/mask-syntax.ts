@@ -1,4 +1,5 @@
 import { numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
+import { findLastTopLevelDelimiter } from "./css-scanner";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
@@ -29,14 +30,8 @@ function isExplicitPosition(value: string): boolean {
 }
 
 function colorPart(value: string): string {
-  let depth = 0;
-  for (let index = value.length - 1; index >= 0; index--) {
-    const character = value[index];
-    if (character === ")" || character === "]") depth++;
-    else if (character === "(" || character === "[") depth--;
-    else if (character === "/" && depth === 0) return value.slice(0, index);
-  }
-  return value;
+  const separator = findLastTopLevelDelimiter(value, "/");
+  return separator < 0 ? value : value.slice(0, separator);
 }
 
 function isPotentialColor(value: string): boolean {

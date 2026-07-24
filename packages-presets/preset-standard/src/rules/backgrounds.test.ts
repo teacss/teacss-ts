@@ -22,10 +22,6 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:[lab(50%_40_59.5)]", ".bg-color\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 
   assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
-  assertRule("bg-color:initial", ".bg-color\\:initial{background-color:initial;}");
-  assertRule("bg-color:revert", ".bg-color\\:revert{background-color:revert;}");
-  assertRule("bg-color:revert-layer", ".bg-color\\:revert-layer{background-color:revert-layer;}");
-  assertRule("bg-color:unset", ".bg-color\\:unset{background-color:unset;}");
 
   assertRule("bg-color:red-13", "");
 

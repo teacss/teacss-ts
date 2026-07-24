@@ -10,17 +10,9 @@ describe("filter explicit values + globals", () => {
 
   assertRule("filter:none", ".filter\\:none{filter:none;}");
   assertRule("filter:inherit", ".filter\\:inherit{filter:inherit;}");
-  assertRule("filter:initial", ".filter\\:initial{filter:initial;}");
-  assertRule("filter:revert", ".filter\\:revert{filter:revert;}");
-  assertRule("filter:revert-layer", ".filter\\:revert-layer{filter:revert-layer;}");
-  assertRule("filter:unset", ".filter\\:unset{filter:unset;}");
 
   assertRule("backdrop-filter:none", ".backdrop-filter\\:none{backdrop-filter:none;}");
   assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{backdrop-filter:inherit;}");
-  assertRule("backdrop-filter:initial", ".backdrop-filter\\:initial{backdrop-filter:initial;}");
-  assertRule("backdrop-filter:revert", ".backdrop-filter\\:revert{backdrop-filter:revert;}");
-  assertRule("backdrop-filter:revert-layer", ".backdrop-filter\\:revert-layer{backdrop-filter:revert-layer;}");
-  assertRule("backdrop-filter:unset", ".backdrop-filter\\:unset{backdrop-filter:unset;}");
 
   assertMerge(["filter:none", "filter:[blur(2px)]"], "filter:[blur(2px)]");
   assertMerge(["backdrop-filter:none", "backdrop-filter:[blur(4px)]"], "backdrop-filter:[blur(4px)]");

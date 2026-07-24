@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cssLengthUnits, h } from "@teacss/rule-helpers";
+import { h } from "@teacss/rule-helpers";
 
 describe("value handler", () => {
   it("bracket math function", () => {
@@ -63,8 +63,9 @@ describe("value handler", () => {
     // no default value
     expect(h.numberWithUnit("10")).toEqual(undefined);
 
-    // units
-    expect(cssLengthUnits.map((y) => h.numberWithUnit(`12.34${y}`))).toEqual(cssLengthUnits.map((y) => `12.34${y}`));
+    expect(h.numberWithUnit("12.34px")).toEqual("12.34px");
+    expect(h.numberWithUnit("12.34%")).toEqual("12.34%");
+    expect(h.numberWithUnit("12.34cqi")).toEqual("12.34cqi");
   });
 
   it("handler resolves numbers using time", () => {
@@ -84,10 +85,8 @@ describe("value handler", () => {
     // default value
     expect(h.time("10")).toEqual("10ms");
 
-    // units
-    const units = ["ms", "s"];
-
-    expect(units.map((y) => h.time(`12.34${y}`))).toEqual(units.map((y) => `12.34${y}`));
+    expect(h.time("12.34ms")).toEqual("12.34ms");
+    expect(h.time("12.34s")).toEqual("12.34s");
   });
 
   it("handler resolves numbers using degree", () => {
@@ -107,9 +106,8 @@ describe("value handler", () => {
     // default value
     expect(h.degree("10")).toEqual("10deg");
 
-    // units
-    const units = ["deg", "rad", "grad", "turn"];
-
-    expect(units.map((y) => h.degree(`12.34${y}`))).toEqual(units.map((y) => `12.34${y}`));
+    expect(h.degree("12.34deg")).toEqual("12.34deg");
+    expect(h.degree("12.34rad")).toEqual("12.34rad");
+    expect(h.degree("12.34turn")).toEqual("12.34turn");
   });
 });

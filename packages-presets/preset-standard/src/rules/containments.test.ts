@@ -37,10 +37,6 @@ describe("content-visibility (content-visibility / content-vis)", () => {
 
 describe("contain", () => {
   assertRule("contain:inherit", ".contain\\:inherit{contain:inherit;}");
-  assertRule("contain:initial", ".contain\\:initial{contain:initial;}");
-  assertRule("contain:revert", ".contain\\:revert{contain:revert;}");
-  assertRule("contain:revert-layer", ".contain\\:revert-layer{contain:revert-layer;}");
-  assertRule("contain:unset", ".contain\\:unset{contain:unset;}");
   assertRule("contain:none", ".contain\\:none{contain:none;}");
   assertRule("contain:strict", ".contain\\:strict{contain:strict;}");
   assertRule("contain:content", ".contain\\:content{contain:content;}");

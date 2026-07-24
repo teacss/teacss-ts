@@ -1,6 +1,7 @@
 import type { RuleContext } from "@teacss/core";
 import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
+import { findLastTopLevelDelimiter } from "./css-scanner";
 import { isValidOpacityModifier } from "./opacity";
 
 export { cssNamedColors };
@@ -32,16 +33,8 @@ export function applyOpacity(color: string, opacity?: string): string {
 
 /** Split a color value on a depth-0 `/` into [color, opacity?]. */
 export function splitOpacity(value: string): [color: string, opacity?: string] {
-  let depth = 0;
-  for (let i = value.length - 1; i >= 0; i--) {
-    const ch = value[i];
-    if (ch === ")" || ch === "]") depth++;
-    else if (ch === "(" || ch === "[") depth--;
-    else if (ch === "/" && depth === 0) {
-      return [value.slice(0, i), value.slice(i + 1)];
-    }
-  }
-  return [value];
+  const separator = findLastTopLevelDelimiter(value, "/");
+  return separator < 0 ? [value] : [value.slice(0, separator), value.slice(separator + 1)];
 }
 
 /**

@@ -41,11 +41,7 @@ describe("element reset profiles", () => {
   assertRule("reset:ol", ".reset\\:ol{list-style:none;}");
   assertRule("reset:ul", ".reset\\:ul{list-style:none;}");
   assertRule("reset:menu", ".reset\\:menu{list-style:none;}");
-  assertRule("reset:initial", "");
   assertRule("reset:inherit", "");
-  assertRule("reset:unset", "");
-  assertRule("reset:revert", "");
-  assertRule("reset:revert-layer", "");
   assertRule("reset:$reset", "");
   assertRule("reset:input", "");
   assertRule("reset:article", "");

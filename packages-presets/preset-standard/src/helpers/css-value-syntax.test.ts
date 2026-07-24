@@ -1,29 +1,63 @@
 import { describe, expect, it } from "bun:test";
-import { areCssSubstitutionFallbacksValid, isCssLengthValue, normalizedCssIdentifier } from "./css-value-syntax";
+import { areCssSubstitutionFallbacksValid, inferNumericFunction, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
 
-describe("CSS identifier normalization", () => {
-  it("lowercases ordinary values and decodes valid escaped identifiers", () => {
+describe("CSS value tokenizer facade", () => {
+  it("normalizes identifiers without changing invalid escaped identifiers", () => {
     expect(normalizedCssIdentifier("Display-P3")).toEqual("display-p3");
     expect(normalizedCssIdentifier("123ABC")).toEqual("123abc");
     expect(normalizedCssIdentifier("r\\65 d")).toEqual("red");
     expect(normalizedCssIdentifier("1\\41")).toEqual("1\\41");
   });
+
+  it("splits only at top-level separators", () => {
+    expect(splitTopLevelCommas('rgb(1, 2, 3), "a,b", [x,y], {z,w}')).toEqual(["rgb(1, 2, 3)", '"a,b"', "[x,y]", "{z,w}"]);
+    expect(splitTopLevelWhitespace('calc(1px + 2px) "two words" / var(--alpha, 50%)')).toEqual(["calc(1px + 2px)", '"two words"', "/", "var(--alpha, 50%)"]);
+    expect(splitTopLevelCommas("one\\,two, three")).toEqual(["one\\,two", "three"]);
+  });
 });
 
-describe("complete CSS functions", () => {
+describe("CSS substitution facade", () => {
   it("rejects non-functions and incomplete functions without changing valid calls", () => {
     expect(isCssLengthValue("auto")).toEqual(false);
     expect(isCssLengthValue("calc(1px + 2px)")).toEqual(true);
     expect(isCssLengthValue("calc(1px + 2px")).toEqual(false);
   });
-});
 
-describe("CSS substitution fallback validation", () => {
+  it("validates complete variable and environment substitutions", () => {
+    expect(isCssVariableSubstitutionValue("var(--space, 1rem)")).toEqual(true);
+    expect(isCssVariableSubstitutionValue("env(safe-area-inset-top, 0px)")).toEqual(true);
+    expect(isCssVariableSubstitutionValue("var(color, red)")).toEqual(false);
+    expect(isCssVariableSubstitutionValue("var(--space, 1rem")).toEqual(false);
+  });
+
+  it("validates every reachable substitution fallback", () => {
+    expect(areCssSubstitutionFallbacksValid("var(--space, env(safe-area-inset-top, 1rem))", (candidate) => candidate !== "1rem")).toEqual(false);
+    expect(areCssSubstitutionFallbacksValid("calc(var(--space, 1rem) + 2px)", (candidate) => candidate.includes("px") || candidate.includes("var("))).toEqual(true);
+  });
+
   it("bounds branching fallback state expansion", () => {
     const sixFallbacks = "var(--a,1px) var(--b,1px) var(--c,1px) var(--d,1px) var(--e,1px) var(--f,1px)";
     const sevenFallbacks = `${sixFallbacks} var(--g,1px)`;
 
     expect(areCssSubstitutionFallbacksValid(sixFallbacks, () => true)).toEqual(true);
     expect(areCssSubstitutionFallbacksValid(sevenFallbacks, () => true)).toEqual(false);
+  });
+});
+
+describe("CSS numeric facade", () => {
+  it("keeps numeric inference and length-percentage validation stable", () => {
+    expect(inferNumericFunction("calc(1rem + 10%)", new Set(), false, true)).toEqual("length-percentage");
+    expect(inferNumericFunction("calc(1rem + 2deg)", new Set(), false, true)).toEqual(undefined);
+    expect(isCssLengthPercentageValue("min(10%, 2rem)")).toEqual(true);
+    expect(isCssLengthValue("min(10%, 2rem)")).toEqual(false);
+  });
+});
+
+describe("CSS color facade", () => {
+  it("keeps complete color grammar validation stable", () => {
+    expect(isCssColorValue("oklch(70% 0.1 200 / 50%)")).toEqual(true);
+    expect(isCssColorValue("color-mix(in oklab, red 20%, var(--accent))")).toEqual(true);
+    expect(isCssColorValue("rgb(255, 0, 0) trailing")).toEqual(false);
+    expect(isCssColorValue("#12")).toEqual(false);
   });
 });
