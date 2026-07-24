@@ -113,6 +113,22 @@
       "css": "mask-position:bottom right;"
     },
     {
+      "class": "mask-position:50%",
+      "css": "mask-position:50%;"
+    },
+    {
+      "class": "mask-position:10px",
+      "css": "mask-position:10px;"
+    },
+    {
+      "class": "mask-position:[25%_75%]",
+      "css": "mask-position:25% 75%;"
+    },
+    {
+      "class": "mask-position:$position",
+      "css": "mask-position:var(--position);"
+    },
+    {
       "class": "mask-position:inherit",
       "css": "mask-position:inherit;"
     },
@@ -131,22 +147,6 @@
     {
       "class": "mask-position:unset",
       "css": "mask-position:unset;"
-    },
-    {
-      "class": "mask-position:50%",
-      "css": "mask-position:50%;"
-    },
-    {
-      "class": "mask-position:10px",
-      "css": "mask-position:10px;"
-    },
-    {
-      "class": "mask-position:[25%_75%]",
-      "css": "mask-position:25% 75%;"
-    },
-    {
-      "class": "mask-position:$position",
-      "css": "mask-position:var(--position);"
     }
   ],
   "mask-size": [

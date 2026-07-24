@@ -56,8 +56,8 @@ export const dividers: Rule<Theme>[] = [
   [
     /^divide-style:(.+)$/,
     ([, value]: string[], { symbols }: RuleContext<Theme>) => {
-      if (!(constants.borderStyleValues as readonly string[]).includes(value)) return;
-      return divideComposition(symbols.selector, { "--T-divide-style": value });
+      const style = h.global(value) ?? ((constants.borderStyleValues as readonly string[]).includes(value) ? value : undefined);
+      return style == null ? undefined : divideComposition(symbols.selector, { "--T-divide-style": style });
     },
     { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
   ],

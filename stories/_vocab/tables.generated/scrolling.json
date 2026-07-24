@@ -1359,6 +1359,10 @@
       "css": "scroll-marker-group:tabs;"
     },
     {
+      "class": "scroll-marker-group:[before_tabs]",
+      "css": "scroll-marker-group:before tabs;"
+    },
+    {
       "class": "scroll-marker-group:inherit",
       "css": "scroll-marker-group:inherit;"
     },
@@ -1377,10 +1381,6 @@
     {
       "class": "scroll-marker-group:unset",
       "css": "scroll-marker-group:unset;"
-    },
-    {
-      "class": "scroll-marker-group:[before_tabs]",
-      "css": "scroll-marker-group:before tabs;"
     }
   ],
   "scroll-target-group": [

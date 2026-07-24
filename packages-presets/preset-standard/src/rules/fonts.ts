@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, resolveThemeVariable, withGlobalKeywords } from "../helpers";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -18,7 +18,7 @@ const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
 const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
-const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
+const fontStretchKeywordSet = new Set<string>(withGlobalKeywords(constants.fontStretchValues));
 const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 
 function resolveFontSize(value: string, theme: Theme): string | number | undefined {
@@ -103,17 +103,17 @@ function resolveFontPalette(value: string): string | undefined {
 
 export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` longhand (keeps its full W3C name) — enum; combinations via `[…]`.
-  ...makeStaticRules("font-variant-numeric", constants.fontNumericValues),
+  ...makeGlobalStaticRules("font-variant-numeric", constants.fontNumericValues),
   // `font-variant-caps:` longhand — small-caps family keyword; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("font-variant-caps", constants.fontVariantCapsValues),
+  ...makeGlobalStaticRules("font-variant-caps", constants.fontVariantCapsValues),
   // `font-variant-ligatures:` longhand — ligature toggle keyword; combinations via `[common-ligatures_no-contextual]`; `$var`/globals.
-  ...makeStaticRules("font-variant-ligatures", constants.fontVariantLigaturesValues),
+  ...makeGlobalStaticRules("font-variant-ligatures", constants.fontVariantLigaturesValues),
   // `font-variant-east-asian:` longhand — CJK form/width keyword; combinations via `[jis83_full-width]`; `$var`/globals.
-  ...makeStaticRules("font-variant-east-asian", constants.fontVariantEastAsianValues),
+  ...makeGlobalStaticRules("font-variant-east-asian", constants.fontVariantEastAsianValues),
   // `font-variant-alternates:` longhand — `normal | historical-forms`; functional values (`stylistic()` / `styleset()` / …) via `[…]`; `$var`/globals.
-  ...makeStaticRules("font-variant-alternates", constants.fontVariantAlternatesValues),
+  ...makeGlobalStaticRules("font-variant-alternates", constants.fontVariantAlternatesValues),
   // `font-variant-position:` longhand — `normal | sub | super`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("font-variant-position", constants.fontVariantPositionValues),
+  ...makeGlobalStaticRules("font-variant-position", constants.fontVariantPositionValues),
 
   // ── font-rendering controls ────────────────────────────────────────────────
   // font-smoothing (`font-smoothing:`,删 fsm): no standard property — emit the vendor-prefixed pair.
@@ -123,17 +123,17 @@ export const fonts: Rule<Theme>[] = [
       "subpixel-antialiased": { "-webkit-font-smoothing": "auto", "-moz-osx-font-smoothing": "auto" },
     },
   }),
-  ...makeStaticRules("font-synthesis-weight", constants.fontSynthesisBooleanValues),
-  ...makeStaticRules("font-synthesis-style", constants.fontSynthesisStyleValues),
-  ...makeStaticRules("font-synthesis-small-caps", constants.fontSynthesisBooleanValues),
+  ...makeGlobalStaticRules("font-synthesis-weight", constants.fontSynthesisBooleanValues),
+  ...makeGlobalStaticRules("font-synthesis-style", constants.fontSynthesisStyleValues),
+  ...makeGlobalStaticRules("font-synthesis-small-caps", constants.fontSynthesisBooleanValues),
   // `font-kerning:` — `auto | normal | none`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("font-kerning", constants.fontKerningValues),
+  ...makeGlobalStaticRules("font-kerning", constants.fontKerningValues),
   // `font-optical-sizing:` — `auto | none` (variable-font optical sizing); `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("font-optical-sizing", constants.fontOpticalSizingValues),
+  ...makeGlobalStaticRules("font-optical-sizing", constants.fontOpticalSizingValues),
   // `font-language-override:` takes `normal` or a string language-system tag; custom strings use `["SRB"]`.
-  ...makeStaticRules("font-language-override", ["normal", ...constants.globalKeywords]),
-  ...makeStaticRules("font-palette", constants.fontPaletteValues),
-  ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
+  ...makeGlobalStaticRules("font-language-override", ["normal"]),
+  ...makeGlobalStaticRules("font-palette", constants.fontPaletteValues),
+  ...makeGlobalStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": resolveFontStretch(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
   makeGlobalValueRule(/^font-variant-numeric:(.+)$/, "font-variant-numeric", ["font-variant-numeric:[lining-nums_tabular-nums]"]),

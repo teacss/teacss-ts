@@ -1,22 +1,22 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, hyphenToSpace, isCssTimeValue, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, h, hyphenToSpace, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity, withGlobalKeywords } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
-const appearanceValues = new Set(constants.appearanceValues);
-const cursorValues: ReadonlySet<string> = new Set(constants.cursorValues.filter((value) => h.global(value) == null));
-const fieldSizingValues = new Set(constants.fieldSizingValues);
-const pointerEventsValues = new Set(constants.pointerEventsValues);
-const resizeValues = new Set(constants.resizeValues);
-const userSelectValues = new Set(constants.userSelectValues);
-const caretAnimationValues = new Set(constants.caretAnimationValues);
-const interactivityValues = new Set(constants.interactivityValues);
-const windowDragValues = new Set(constants.windowDragValues);
-const forcedColorAdjustValues = new Set(constants.forcedColorAdjustValues);
-const caretShapeValues = new Set(constants.caretShapeValues);
-const printColorAdjustValues = new Set(constants.printColorAdjustValues);
+const appearanceValues = new Set(withGlobalKeywords(constants.appearanceValues));
+const cursorValues: ReadonlySet<string> = new Set(constants.cursorValues);
+const fieldSizingValues = new Set(withGlobalKeywords(constants.fieldSizingValues));
+const pointerEventsValues = new Set(withGlobalKeywords(constants.pointerEventsValues));
+const resizeValues = new Set(withGlobalKeywords(constants.resizeValues));
+const userSelectValues = new Set(withGlobalKeywords(constants.userSelectValues));
+const caretAnimationValues = new Set(withGlobalKeywords(constants.caretAnimationValues));
+const interactivityValues = new Set(withGlobalKeywords(constants.interactivityValues));
+const windowDragValues = new Set(withGlobalKeywords(constants.windowDragValues));
+const forcedColorAdjustValues = new Set(withGlobalKeywords(constants.forcedColorAdjustValues));
+const caretShapeValues = new Set(withGlobalKeywords(constants.caretShapeValues));
+const printColorAdjustValues = new Set(withGlobalKeywords(constants.printColorAdjustValues));
 
 function resolveColorScheme(value: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
@@ -105,20 +105,20 @@ function validatedColorHandler(property: "accent-color" | "caret-color") {
 
 export const adjustments: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
-  ...makeStaticRules("appearance", constants.appearanceValues),
-  ...makeStaticRules("color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
-  ...makeStaticRules("cursor", constants.cursorValues),
-  ...makeStaticRules("field-sizing", constants.fieldSizingValues),
-  ...makeStaticRules("pointer-events", constants.pointerEventsValues),
-  ...makeStaticRules("resize", constants.resizeValues),
-  ...makeStaticRules("touch-action", constants.touchActionValues),
-  ...makeStaticRules("user-select", constants.userSelectValues),
-  ...makeStaticRules("caret-shape", constants.caretShapeValues),
-  ...makeStaticRules("caret-animation", constants.caretAnimationValues),
-  ...makeStaticRules("interactivity", constants.interactivityValues),
-  ...makeStaticRules("window-drag", constants.windowDragValues),
-  ...makeStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
-  ...makeStaticRules("print-color-adjust", constants.printColorAdjustValues),
+  ...makeGlobalStaticRules("appearance", constants.appearanceValues),
+  ...makeGlobalStaticRules("color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
+  ...makeGlobalStaticRules("cursor", constants.cursorValues),
+  ...makeGlobalStaticRules("field-sizing", constants.fieldSizingValues),
+  ...makeGlobalStaticRules("pointer-events", constants.pointerEventsValues),
+  ...makeGlobalStaticRules("resize", constants.resizeValues),
+  ...makeGlobalStaticRules("touch-action", constants.touchActionValues),
+  ...makeGlobalStaticRules("user-select", constants.userSelectValues),
+  ...makeGlobalStaticRules("caret-shape", constants.caretShapeValues),
+  ...makeGlobalStaticRules("caret-animation", constants.caretAnimationValues),
+  ...makeGlobalStaticRules("interactivity", constants.interactivityValues),
+  ...makeGlobalStaticRules("window-drag", constants.windowDragValues),
+  ...makeGlobalStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
+  ...makeGlobalStaticRules("print-color-adjust", constants.printColorAdjustValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: resolveKeyword(v, appearanceValues) }), { autocomplete: "appearance:[]" }],

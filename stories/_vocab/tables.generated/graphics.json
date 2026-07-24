@@ -137,6 +137,10 @@
       "css": "will-change:transform;"
     },
     {
+      "class": "will-change:[transform,opacity]",
+      "css": "will-change:transform,opacity;"
+    },
+    {
       "class": "will-change:inherit",
       "css": "will-change:inherit;"
     },
@@ -155,10 +159,6 @@
     {
       "class": "will-change:unset",
       "css": "will-change:unset;"
-    },
-    {
-      "class": "will-change:[transform,opacity]",
-      "css": "will-change:transform,opacity;"
     }
   ],
   "dynamic-range-limit": [
@@ -173,6 +173,10 @@
     {
       "class": "dynamic-range-limit:constrained",
       "css": "dynamic-range-limit:constrained;"
+    },
+    {
+      "class": "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]",
+      "css": "dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);"
     },
     {
       "class": "dynamic-range-limit:inherit",
@@ -193,10 +197,6 @@
     {
       "class": "dynamic-range-limit:unset",
       "css": "dynamic-range-limit:unset;"
-    },
-    {
-      "class": "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]",
-      "css": "dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);"
     }
   ],
   "text-rendering": [

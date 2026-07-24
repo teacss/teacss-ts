@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { areCssSubstitutionFallbacksValid, cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -75,7 +75,8 @@ function resolveLinePadding(value: string): string | undefined {
 }
 
 function isBoxSnapSyntax(value: string): boolean {
-  if ((constants.boxSnapValues as readonly string[]).includes(normalizedCssIdentifier(value))) return true;
+  const keyword = normalizedCssIdentifier(value);
+  if (h.global(keyword) != null || (constants.boxSnapValues as readonly string[]).includes(keyword)) return true;
   return isCssVariableSubstitutionValue(value);
 }
 
@@ -116,62 +117,62 @@ function resolveTabSize(value: string): string | number | undefined {
 
 export const typography: Rule<Theme>[] = [
   // CSS Line Grid L1 controls. These draft properties define a baseline grid and opt lines/blocks into snapping.
-  ...makeStaticRules("line-grid", constants.lineGridValues),
-  ...makeStaticRules("line-snap", constants.lineSnapValues),
-  ...makeStaticRules("box-snap", constants.boxSnapValues),
+  ...makeGlobalStaticRules("line-grid", constants.lineGridValues),
+  ...makeGlobalStaticRules("line-snap", constants.lineSnapValues),
+  ...makeGlobalStaticRules("box-snap", constants.boxSnapValues),
   // CSS Rhythm L1 block/line step controls. The complete shorthand is available
   // through `block-step:[…]`; focused longhands keep individual controls explicit.
-  ...makeStaticRules("block-step-size", constants.blockStepSizeValues),
-  ...makeStaticRules("block-step-insert", constants.blockStepInsertValues),
-  ...makeStaticRules("block-step-align", constants.blockStepAlignValues),
-  ...makeStaticRules("block-step-round", constants.blockStepRoundValues),
+  ...makeGlobalStaticRules("block-step-size", constants.blockStepSizeValues),
+  ...makeGlobalStaticRules("block-step-insert", constants.blockStepInsertValues),
+  ...makeGlobalStaticRules("block-step-align", constants.blockStepAlignValues),
+  ...makeGlobalStaticRules("block-step-round", constants.blockStepRoundValues),
   // word-break: full W3C keywords; dynamic fallback for `[…]`/`$var`/globals.
   ...makeStaticRules("word-break", constants.wordBreakValues),
   // line-break: `line-break:` — W3C `auto | loose | normal | strict | anywhere`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("line-break", constants.lineBreakValues),
+  ...makeGlobalStaticRules("line-break", constants.lineBreakValues),
   // white-space: `white-space:` (full name only). W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("white-space", constants.whiteSpaceValues),
   // white-space-collapse: `white-space-collapse:` — W3C `collapse | discard | preserve | preserve-breaks | preserve-spaces | break-spaces`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("white-space-collapse", constants.whiteSpaceCollapseValues),
+  ...makeGlobalStaticRules("white-space-collapse", constants.whiteSpaceCollapseValues),
   // white-space-trim: CSS Text L4 longhand; multi-keyword values use `[…]`.
-  ...makeStaticRules("white-space-trim", constants.whiteSpaceTrimValues),
+  ...makeGlobalStaticRules("white-space-trim", constants.whiteSpaceTrimValues),
   // vertical-align: `vertical-align:`. W3C keywords + `<length>`/`<percentage>` (bare→rem); `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("vertical-align", constants.verticalAlignValues),
   // CSS Inline L3 baseline controls. `vertical-align:` is the shorthand; these longhands keep baseline selection, source, and shift explicit.
-  ...makeStaticRules("dominant-baseline", constants.dominantBaselineValues),
-  ...makeStaticRules("baseline-source", constants.baselineSourceValues),
-  ...makeStaticRules("alignment-baseline", constants.alignmentBaselineValues),
-  ...makeStaticRules("baseline-shift", constants.baselineShiftValues),
+  ...makeGlobalStaticRules("dominant-baseline", constants.dominantBaselineValues),
+  ...makeGlobalStaticRules("baseline-source", constants.baselineSourceValues),
+  ...makeGlobalStaticRules("alignment-baseline", constants.alignmentBaselineValues),
+  ...makeGlobalStaticRules("baseline-shift", constants.baselineShiftValues),
   // CSS Inline L3 text-edge controls. Two-part `<text-edge>` values such as `cap alphabetic` use bracket syntax.
-  ...makeStaticRules("line-fit-edge", constants.lineFitEdgeValues),
-  ...makeStaticRules("text-box-trim", constants.textBoxTrimValues),
-  ...makeStaticRules("text-box-edge", constants.textBoxEdgeValues),
-  ...makeStaticRules("inline-sizing", constants.inlineSizingValues),
-  ...makeStaticRules("initial-letter-align", constants.initialLetterAlignValues),
-  ...makeStaticRules("initial-letter-wrap", constants.initialLetterWrapValues),
+  ...makeGlobalStaticRules("line-fit-edge", constants.lineFitEdgeValues),
+  ...makeGlobalStaticRules("text-box-trim", constants.textBoxTrimValues),
+  ...makeGlobalStaticRules("text-box-edge", constants.textBoxEdgeValues),
+  ...makeGlobalStaticRules("inline-sizing", constants.inlineSizingValues),
+  ...makeGlobalStaticRules("initial-letter-align", constants.initialLetterAlignValues),
+  ...makeGlobalStaticRules("initial-letter-wrap", constants.initialLetterWrapValues),
   // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("writing-mode", constants.writingModeValues),
   // text-combine-upright: `text-combine-upright:` — W3C `none | all | digits <n>`; `digits` is canonical direct syntax; `digits 2` uses `[digits_2]`; `$var`/globals.
-  ...makeStaticRules("text-combine-upright", constants.textCombineUprightValues),
+  ...makeGlobalStaticRules("text-combine-upright", constants.textCombineUprightValues),
   // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("direction", constants.directionValues),
+  ...makeGlobalStaticRules("direction", constants.directionValues),
   // unicode-bidi: full CSS Writing Modes property; full prefix avoids bare bidi shortcuts.
-  ...makeStaticRules("unicode-bidi", constants.unicodeBidiValues),
+  ...makeGlobalStaticRules("unicode-bidi", constants.unicodeBidiValues),
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
-  ...makeStaticRules("hyphenate-limit-last", constants.hyphenateLimitLastValues),
+  ...makeGlobalStaticRules("hyphenate-limit-last", constants.hyphenateLimitLastValues),
   // overflow-wrap: `overflow-wrap:` (full name only). `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("overflow-wrap", constants.overflowWrapValues),
   // word-space-transform / wrap-before / wrap-after / wrap-inside: CSS Text L4 controls.
-  ...makeStaticRules("word-space-transform", constants.wordSpaceTransformValues),
-  ...makeStaticRules("wrap-before", constants.wrapBeforeAfterValues),
-  ...makeStaticRules("wrap-after", constants.wrapBeforeAfterValues),
-  ...makeStaticRules("wrap-inside", constants.wrapInsideValues),
+  ...makeGlobalStaticRules("word-space-transform", constants.wordSpaceTransformValues),
+  ...makeGlobalStaticRules("wrap-before", constants.wrapBeforeAfterValues),
+  ...makeGlobalStaticRules("wrap-after", constants.wrapBeforeAfterValues),
+  ...makeGlobalStaticRules("wrap-inside", constants.wrapInsideValues),
   // CSS Ruby L1 controls. Alternate/side combinations use bracket values, e.g. `ruby-position:[alternate_under]`.
-  ...makeStaticRules("ruby-position", constants.rubyPositionValues),
-  ...makeStaticRules("ruby-merge", constants.rubyMergeValues),
-  ...makeStaticRules("ruby-align", constants.rubyAlignValues),
-  ...makeStaticRules("ruby-overhang", constants.rubyOverhangValues),
+  ...makeGlobalStaticRules("ruby-position", constants.rubyPositionValues),
+  ...makeGlobalStaticRules("ruby-merge", constants.rubyMergeValues),
+  ...makeGlobalStaticRules("ruby-align", constants.rubyAlignValues),
+  ...makeGlobalStaticRules("ruby-overhang", constants.rubyOverhangValues),
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
   // theme key → var; `none` → `1`; `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.

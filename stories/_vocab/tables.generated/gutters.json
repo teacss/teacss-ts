@@ -1863,6 +1863,18 @@
       "css": "rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
+      "class": "rule-color:[red,_blue]",
+      "css": "rule-color:red, blue;"
+    },
+    {
+      "class": "rule-color:[repeat(2,_red,_blue)]",
+      "css": "rule-color:repeat(2, red, blue);"
+    },
+    {
+      "class": "rule-color:$ruleColor",
+      "css": "rule-color:var(--ruleColor);"
+    },
+    {
       "class": "rule-color:inherit",
       "css": "rule-color:inherit;"
     },
@@ -1881,18 +1893,6 @@
     {
       "class": "rule-color:unset",
       "css": "rule-color:unset;"
-    },
-    {
-      "class": "rule-color:[red,_blue]",
-      "css": "rule-color:red, blue;"
-    },
-    {
-      "class": "rule-color:[repeat(2,_red,_blue)]",
-      "css": "rule-color:repeat(2, red, blue);"
-    },
-    {
-      "class": "rule-color:$ruleColor",
-      "css": "rule-color:var(--ruleColor);"
     },
     {
       "class": "rule-column-color:gray-100",
@@ -3415,6 +3415,18 @@
       "css": "column-rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
+      "class": "rule-column-color:[red,_blue]",
+      "css": "column-rule-color:red, blue;"
+    },
+    {
+      "class": "rule-column-color:[repeat(2,_red,_blue)]",
+      "css": "column-rule-color:repeat(2, red, blue);"
+    },
+    {
+      "class": "rule-column-color:$ruleColor",
+      "css": "column-rule-color:var(--ruleColor);"
+    },
+    {
       "class": "rule-column-color:inherit",
       "css": "column-rule-color:inherit;"
     },
@@ -3433,18 +3445,6 @@
     {
       "class": "rule-column-color:unset",
       "css": "column-rule-color:unset;"
-    },
-    {
-      "class": "rule-column-color:[red,_blue]",
-      "css": "column-rule-color:red, blue;"
-    },
-    {
-      "class": "rule-column-color:[repeat(2,_red,_blue)]",
-      "css": "column-rule-color:repeat(2, red, blue);"
-    },
-    {
-      "class": "rule-column-color:$ruleColor",
-      "css": "column-rule-color:var(--ruleColor);"
     },
     {
       "class": "rule-row-color:gray-100",
@@ -4967,6 +4967,18 @@
       "css": "row-rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
+      "class": "rule-row-color:[red,_blue]",
+      "css": "row-rule-color:red, blue;"
+    },
+    {
+      "class": "rule-row-color:[repeat(2,_red,_blue)]",
+      "css": "row-rule-color:repeat(2, red, blue);"
+    },
+    {
+      "class": "rule-row-color:$ruleColor",
+      "css": "row-rule-color:var(--ruleColor);"
+    },
+    {
       "class": "rule-row-color:inherit",
       "css": "row-rule-color:inherit;"
     },
@@ -4985,18 +4997,6 @@
     {
       "class": "rule-row-color:unset",
       "css": "row-rule-color:unset;"
-    },
-    {
-      "class": "rule-row-color:[red,_blue]",
-      "css": "row-rule-color:red, blue;"
-    },
-    {
-      "class": "rule-row-color:[repeat(2,_red,_blue)]",
-      "css": "row-rule-color:repeat(2, red, blue);"
-    },
-    {
-      "class": "rule-row-color:$ruleColor",
-      "css": "row-rule-color:var(--ruleColor);"
     }
   ],
   "rule-inset": [
@@ -5207,6 +5207,10 @@
       "css": "rule-inset-cap:overlap-join;"
     },
     {
+      "class": "rule-inset-cap:[2px_4px]",
+      "css": "rule-inset-cap:2px 4px;"
+    },
+    {
       "class": "rule-inset-cap:inherit",
       "css": "rule-inset-cap:inherit;"
     },
@@ -5225,10 +5229,6 @@
     {
       "class": "rule-inset-cap:unset",
       "css": "rule-inset-cap:unset;"
-    },
-    {
-      "class": "rule-inset-cap:[2px_4px]",
-      "css": "rule-inset-cap:2px 4px;"
     },
     {
       "class": "rule-column-inset-cap:0",
@@ -5267,6 +5267,10 @@
       "css": "column-rule-inset-cap:overlap-join;"
     },
     {
+      "class": "rule-column-inset-cap:[2px_4px]",
+      "css": "column-rule-inset-cap:2px 4px;"
+    },
+    {
       "class": "rule-column-inset-cap:inherit",
       "css": "column-rule-inset-cap:inherit;"
     },
@@ -5285,10 +5289,6 @@
     {
       "class": "rule-column-inset-cap:unset",
       "css": "column-rule-inset-cap:unset;"
-    },
-    {
-      "class": "rule-column-inset-cap:[2px_4px]",
-      "css": "column-rule-inset-cap:2px 4px;"
     },
     {
       "class": "rule-row-inset-cap:0",
@@ -5327,6 +5327,10 @@
       "css": "row-rule-inset-cap:overlap-join;"
     },
     {
+      "class": "rule-row-inset-cap:[2px_4px]",
+      "css": "row-rule-inset-cap:2px 4px;"
+    },
+    {
       "class": "rule-row-inset-cap:inherit",
       "css": "row-rule-inset-cap:inherit;"
     },
@@ -5345,10 +5349,6 @@
     {
       "class": "rule-row-inset-cap:unset",
       "css": "row-rule-inset-cap:unset;"
-    },
-    {
-      "class": "rule-row-inset-cap:[2px_4px]",
-      "css": "row-rule-inset-cap:2px 4px;"
     }
   ],
   "rule-inset-junction": [
@@ -5389,6 +5389,10 @@
       "css": "rule-inset-junction:overlap-join;"
     },
     {
+      "class": "rule-inset-junction:[2px_4px]",
+      "css": "rule-inset-junction:2px 4px;"
+    },
+    {
       "class": "rule-inset-junction:inherit",
       "css": "rule-inset-junction:inherit;"
     },
@@ -5407,10 +5411,6 @@
     {
       "class": "rule-inset-junction:unset",
       "css": "rule-inset-junction:unset;"
-    },
-    {
-      "class": "rule-inset-junction:[2px_4px]",
-      "css": "rule-inset-junction:2px 4px;"
     },
     {
       "class": "rule-column-inset-junction:0",
@@ -5449,6 +5449,10 @@
       "css": "column-rule-inset-junction:overlap-join;"
     },
     {
+      "class": "rule-column-inset-junction:[2px_4px]",
+      "css": "column-rule-inset-junction:2px 4px;"
+    },
+    {
       "class": "rule-column-inset-junction:inherit",
       "css": "column-rule-inset-junction:inherit;"
     },
@@ -5467,10 +5471,6 @@
     {
       "class": "rule-column-inset-junction:unset",
       "css": "column-rule-inset-junction:unset;"
-    },
-    {
-      "class": "rule-column-inset-junction:[2px_4px]",
-      "css": "column-rule-inset-junction:2px 4px;"
     },
     {
       "class": "rule-row-inset-junction:0",
@@ -5509,6 +5509,10 @@
       "css": "row-rule-inset-junction:overlap-join;"
     },
     {
+      "class": "rule-row-inset-junction:[2px_4px]",
+      "css": "row-rule-inset-junction:2px 4px;"
+    },
+    {
       "class": "rule-row-inset-junction:inherit",
       "css": "row-rule-inset-junction:inherit;"
     },
@@ -5527,10 +5531,6 @@
     {
       "class": "rule-row-inset-junction:unset",
       "css": "row-rule-inset-junction:unset;"
-    },
-    {
-      "class": "rule-row-inset-junction:[2px_4px]",
-      "css": "row-rule-inset-junction:2px 4px;"
     }
   ],
   "rule-inset-start": [
@@ -5945,6 +5945,18 @@
       "css": "rule-style:none;"
     },
     {
+      "class": "rule-style:[solid,_dashed]",
+      "css": "rule-style:solid, dashed;"
+    },
+    {
+      "class": "rule-style:[repeat(auto,_solid,_dashed)]",
+      "css": "rule-style:repeat(auto, solid, dashed);"
+    },
+    {
+      "class": "rule-style:$ruleStyle",
+      "css": "rule-style:var(--ruleStyle);"
+    },
+    {
       "class": "rule-style:inherit",
       "css": "rule-style:inherit;"
     },
@@ -5963,18 +5975,6 @@
     {
       "class": "rule-style:unset",
       "css": "rule-style:unset;"
-    },
-    {
-      "class": "rule-style:[solid,_dashed]",
-      "css": "rule-style:solid, dashed;"
-    },
-    {
-      "class": "rule-style:[repeat(auto,_solid,_dashed)]",
-      "css": "rule-style:repeat(auto, solid, dashed);"
-    },
-    {
-      "class": "rule-style:$ruleStyle",
-      "css": "rule-style:var(--ruleStyle);"
     },
     {
       "class": "rule-column-style:solid",
@@ -6017,6 +6017,18 @@
       "css": "column-rule-style:none;"
     },
     {
+      "class": "rule-column-style:[solid,_dashed]",
+      "css": "column-rule-style:solid, dashed;"
+    },
+    {
+      "class": "rule-column-style:[repeat(auto,_solid,_dashed)]",
+      "css": "column-rule-style:repeat(auto, solid, dashed);"
+    },
+    {
+      "class": "rule-column-style:$ruleStyle",
+      "css": "column-rule-style:var(--ruleStyle);"
+    },
+    {
       "class": "rule-column-style:inherit",
       "css": "column-rule-style:inherit;"
     },
@@ -6035,18 +6047,6 @@
     {
       "class": "rule-column-style:unset",
       "css": "column-rule-style:unset;"
-    },
-    {
-      "class": "rule-column-style:[solid,_dashed]",
-      "css": "column-rule-style:solid, dashed;"
-    },
-    {
-      "class": "rule-column-style:[repeat(auto,_solid,_dashed)]",
-      "css": "column-rule-style:repeat(auto, solid, dashed);"
-    },
-    {
-      "class": "rule-column-style:$ruleStyle",
-      "css": "column-rule-style:var(--ruleStyle);"
     },
     {
       "class": "rule-row-style:solid",
@@ -6089,6 +6089,18 @@
       "css": "row-rule-style:none;"
     },
     {
+      "class": "rule-row-style:[solid,_dashed]",
+      "css": "row-rule-style:solid, dashed;"
+    },
+    {
+      "class": "rule-row-style:[repeat(auto,_solid,_dashed)]",
+      "css": "row-rule-style:repeat(auto, solid, dashed);"
+    },
+    {
+      "class": "rule-row-style:$ruleStyle",
+      "css": "row-rule-style:var(--ruleStyle);"
+    },
+    {
       "class": "rule-row-style:inherit",
       "css": "row-rule-style:inherit;"
     },
@@ -6107,18 +6119,6 @@
     {
       "class": "rule-row-style:unset",
       "css": "row-rule-style:unset;"
-    },
-    {
-      "class": "rule-row-style:[solid,_dashed]",
-      "css": "row-rule-style:solid, dashed;"
-    },
-    {
-      "class": "rule-row-style:[repeat(auto,_solid,_dashed)]",
-      "css": "row-rule-style:repeat(auto, solid, dashed);"
-    },
-    {
-      "class": "rule-row-style:$ruleStyle",
-      "css": "row-rule-style:var(--ruleStyle);"
     }
   ],
   "rule-visibility-items": [
@@ -6137,6 +6137,10 @@
     {
       "class": "rule-vis:normal",
       "css": "rule-visibility-items:normal;"
+    },
+    {
+      "class": "rule-vis:$visibility",
+      "css": "rule-visibility-items:var(--visibility);"
     },
     {
       "class": "rule-vis:inherit",
@@ -6159,10 +6163,6 @@
       "css": "rule-visibility-items:unset;"
     },
     {
-      "class": "rule-vis:$visibility",
-      "css": "rule-visibility-items:var(--visibility);"
-    },
-    {
       "class": "rule-column-vis:all",
       "css": "column-rule-visibility-items:all;"
     },
@@ -6177,6 +6177,10 @@
     {
       "class": "rule-column-vis:normal",
       "css": "column-rule-visibility-items:normal;"
+    },
+    {
+      "class": "rule-column-vis:$visibility",
+      "css": "column-rule-visibility-items:var(--visibility);"
     },
     {
       "class": "rule-column-vis:inherit",
@@ -6199,10 +6203,6 @@
       "css": "column-rule-visibility-items:unset;"
     },
     {
-      "class": "rule-column-vis:$visibility",
-      "css": "column-rule-visibility-items:var(--visibility);"
-    },
-    {
       "class": "rule-row-vis:all",
       "css": "row-rule-visibility-items:all;"
     },
@@ -6217,6 +6217,10 @@
     {
       "class": "rule-row-vis:normal",
       "css": "row-rule-visibility-items:normal;"
+    },
+    {
+      "class": "rule-row-vis:$visibility",
+      "css": "row-rule-visibility-items:var(--visibility);"
     },
     {
       "class": "rule-row-vis:inherit",
@@ -6237,10 +6241,6 @@
     {
       "class": "rule-row-vis:unset",
       "css": "row-rule-visibility-items:unset;"
-    },
-    {
-      "class": "rule-row-vis:$visibility",
-      "css": "row-rule-visibility-items:var(--visibility);"
     }
   ],
   "rule-width": [
@@ -6255,26 +6255,6 @@
     {
       "class": "rule-width:thick",
       "css": "rule-width:thick;"
-    },
-    {
-      "class": "rule-width:inherit",
-      "css": "rule-width:inherit;"
-    },
-    {
-      "class": "rule-width:initial",
-      "css": "rule-width:initial;"
-    },
-    {
-      "class": "rule-width:revert",
-      "css": "rule-width:revert;"
-    },
-    {
-      "class": "rule-width:revert-layer",
-      "css": "rule-width:revert-layer;"
-    },
-    {
-      "class": "rule-width:unset",
-      "css": "rule-width:unset;"
     },
     {
       "class": "rule-width:1",
@@ -6297,6 +6277,26 @@
       "css": "rule-width:var(--ruleWidth);"
     },
     {
+      "class": "rule-width:inherit",
+      "css": "rule-width:inherit;"
+    },
+    {
+      "class": "rule-width:initial",
+      "css": "rule-width:initial;"
+    },
+    {
+      "class": "rule-width:revert",
+      "css": "rule-width:revert;"
+    },
+    {
+      "class": "rule-width:revert-layer",
+      "css": "rule-width:revert-layer;"
+    },
+    {
+      "class": "rule-width:unset",
+      "css": "rule-width:unset;"
+    },
+    {
       "class": "rule-column-width:thin",
       "css": "column-rule-width:thin;"
     },
@@ -6307,26 +6307,6 @@
     {
       "class": "rule-column-width:thick",
       "css": "column-rule-width:thick;"
-    },
-    {
-      "class": "rule-column-width:inherit",
-      "css": "column-rule-width:inherit;"
-    },
-    {
-      "class": "rule-column-width:initial",
-      "css": "column-rule-width:initial;"
-    },
-    {
-      "class": "rule-column-width:revert",
-      "css": "column-rule-width:revert;"
-    },
-    {
-      "class": "rule-column-width:revert-layer",
-      "css": "column-rule-width:revert-layer;"
-    },
-    {
-      "class": "rule-column-width:unset",
-      "css": "column-rule-width:unset;"
     },
     {
       "class": "rule-column-width:1",
@@ -6349,6 +6329,26 @@
       "css": "column-rule-width:var(--ruleWidth);"
     },
     {
+      "class": "rule-column-width:inherit",
+      "css": "column-rule-width:inherit;"
+    },
+    {
+      "class": "rule-column-width:initial",
+      "css": "column-rule-width:initial;"
+    },
+    {
+      "class": "rule-column-width:revert",
+      "css": "column-rule-width:revert;"
+    },
+    {
+      "class": "rule-column-width:revert-layer",
+      "css": "column-rule-width:revert-layer;"
+    },
+    {
+      "class": "rule-column-width:unset",
+      "css": "column-rule-width:unset;"
+    },
+    {
       "class": "rule-row-width:thin",
       "css": "row-rule-width:thin;"
     },
@@ -6359,26 +6359,6 @@
     {
       "class": "rule-row-width:thick",
       "css": "row-rule-width:thick;"
-    },
-    {
-      "class": "rule-row-width:inherit",
-      "css": "row-rule-width:inherit;"
-    },
-    {
-      "class": "rule-row-width:initial",
-      "css": "row-rule-width:initial;"
-    },
-    {
-      "class": "rule-row-width:revert",
-      "css": "row-rule-width:revert;"
-    },
-    {
-      "class": "rule-row-width:revert-layer",
-      "css": "row-rule-width:revert-layer;"
-    },
-    {
-      "class": "rule-row-width:unset",
-      "css": "row-rule-width:unset;"
     },
     {
       "class": "rule-row-width:1",
@@ -6399,6 +6379,26 @@
     {
       "class": "rule-row-width:$ruleWidth",
       "css": "row-rule-width:var(--ruleWidth);"
+    },
+    {
+      "class": "rule-row-width:inherit",
+      "css": "row-rule-width:inherit;"
+    },
+    {
+      "class": "rule-row-width:initial",
+      "css": "row-rule-width:initial;"
+    },
+    {
+      "class": "rule-row-width:revert",
+      "css": "row-rule-width:revert;"
+    },
+    {
+      "class": "rule-row-width:revert-layer",
+      "css": "row-rule-width:revert-layer;"
+    },
+    {
+      "class": "rule-row-width:unset",
+      "css": "row-rule-width:unset;"
     }
   ]
 }

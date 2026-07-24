@@ -1,6 +1,6 @@
 import type { CSSObject, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -48,12 +48,12 @@ const borderSpacing: DynamicMatcher<Theme> = ([, size], { theme }) => {
 
 export const tables: Rule<Theme>[] = [
   // Enum properties: keyword/global statics + a dynamic fallback for arbitrary `[…]` / `$var`.
-  ...makeStaticRules("border-collapse", constants.borderCollapseValues),
+  ...makeGlobalStaticRules("border-collapse", constants.borderCollapseValues),
   // Full name only — no `table:` abbrev (it isn't a CSS property and reads as a `table` shorthand).
-  ...makeStaticRules("table-layout", constants.tableLayoutValues),
+  ...makeGlobalStaticRules("table-layout", constants.tableLayoutValues),
   // Full name only — no `caption:` abbrev (reads as a `caption` shorthand, not a CSS property).
-  ...makeStaticRules("caption-side", constants.captionSideValues),
-  ...makeStaticRules("empty-cells", constants.emptyCellsValues),
+  ...makeGlobalStaticRules("caption-side", constants.captionSideValues),
+  ...makeGlobalStaticRules("empty-cells", constants.emptyCellsValues),
   makeGlobalValueRule(/^border-collapse:(.+)$/, "border-collapse", "border-collapse:[]"),
   makeGlobalValueRule(/^table-layout:(.+)$/, "table-layout", "table-layout:[]"),
   makeGlobalValueRule(/^caption-side:(.+)$/, "caption-side", "caption-side:[]"),

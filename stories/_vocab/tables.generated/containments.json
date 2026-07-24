@@ -87,6 +87,12 @@
       "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
     },
     {
+      "class": "container-type:[inline-size_scroll-state]",
+      "css": "container-type:inline-size scroll-state;",
+      "tier": "experimental",
+      "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
+    },
+    {
       "class": "container-type:inherit",
       "css": "container-type:inherit;"
     },
@@ -105,12 +111,6 @@
     {
       "class": "container-type:unset",
       "css": "container-type:unset;"
-    },
-    {
-      "class": "container-type:[inline-size_scroll-state]",
-      "css": "container-type:inline-size scroll-state;",
-      "tier": "experimental",
-      "browserGate": "CSS Conditional Rules Level 5 scroll-state containers have limited browser support."
     }
   ],
   "container-name": [
@@ -233,6 +233,10 @@
       "css": "min-intrinsic-sizing:zero-if-extrinsic;"
     },
     {
+      "class": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]",
+      "css": "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;"
+    },
+    {
       "class": "min-intrinsic-sizing:inherit",
       "css": "min-intrinsic-sizing:inherit;"
     },
@@ -251,10 +255,6 @@
     {
       "class": "min-intrinsic-sizing:unset",
       "css": "min-intrinsic-sizing:unset;"
-    },
-    {
-      "class": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]",
-      "css": "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;"
     }
   ],
   "interpolate-size": [

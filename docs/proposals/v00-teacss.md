@@ -118,6 +118,9 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 `@teacss/preset-standard` provides the official utilities, theme, conditions,
 shortcuts, preflights, autocomplete data, and merge footprints across common
 layout, typography, visual, animation, SVG, accessibility, and interaction use.
+Its `/constants` public subpath exports property value tables separately:
+`*Values` contains only common property values, while `globalKeywords` is a
+separate export that the runtime rule layer injects centrally.
 Its color-only SVG utilities keep explicit TeaCSS names: `fill-color:*` emits
 CSS `fill`, while `stroke-color:*` emits CSS `stroke`; each accepts one color.
 Withdrawn draft property names are not retained as compatibility utilities:

@@ -71,6 +71,14 @@
       "css": "transform-origin:bottom right;"
     },
     {
+      "class": "transform-origin:[20%_30%]",
+      "css": "transform-origin:20% 30%;"
+    },
+    {
+      "class": "transform-origin:$origin",
+      "css": "transform-origin:var(--origin);"
+    },
+    {
       "class": "transform-origin:inherit",
       "css": "transform-origin:inherit;"
     },
@@ -89,14 +97,6 @@
     {
       "class": "transform-origin:unset",
       "css": "transform-origin:unset;"
-    },
-    {
-      "class": "transform-origin:[20%_30%]",
-      "css": "transform-origin:20% 30%;"
-    },
-    {
-      "class": "transform-origin:$origin",
-      "css": "transform-origin:var(--origin);"
     }
   ],
   "transform-box": [
@@ -121,6 +121,14 @@
       "css": "transform-box:view-box;"
     },
     {
+      "class": "transform-box:[fill-box]",
+      "css": "transform-box:fill-box;"
+    },
+    {
+      "class": "transform-box:$transformBox",
+      "css": "transform-box:var(--transformBox);"
+    },
+    {
       "class": "transform-box:inherit",
       "css": "transform-box:inherit;"
     },
@@ -139,14 +147,6 @@
     {
       "class": "transform-box:unset",
       "css": "transform-box:unset;"
-    },
-    {
-      "class": "transform-box:[fill-box]",
-      "css": "transform-box:fill-box;"
-    },
-    {
-      "class": "transform-box:$transformBox",
-      "css": "transform-box:var(--transformBox);"
     }
   ],
   "transform-style": [
@@ -157,6 +157,14 @@
     {
       "class": "transform-style:preserve-3d",
       "css": "transform-style:preserve-3d;"
+    },
+    {
+      "class": "transform-style:[preserve-3d]",
+      "css": "transform-style:preserve-3d;"
+    },
+    {
+      "class": "transform-style:$transformStyle",
+      "css": "transform-style:var(--transformStyle);"
     },
     {
       "class": "transform-style:inherit",
@@ -177,14 +185,6 @@
     {
       "class": "transform-style:unset",
       "css": "transform-style:unset;"
-    },
-    {
-      "class": "transform-style:[preserve-3d]",
-      "css": "transform-style:preserve-3d;"
-    },
-    {
-      "class": "transform-style:$transformStyle",
-      "css": "transform-style:var(--transformStyle);"
     }
   ],
   "translate": [
@@ -832,6 +832,14 @@
       "css": "perspective-origin:bottom right;"
     },
     {
+      "class": "perspective-origin:[20%_30%]",
+      "css": "perspective-origin:20% 30%;"
+    },
+    {
+      "class": "perspective-origin:$perspectiveOrigin",
+      "css": "perspective-origin:var(--perspectiveOrigin);"
+    },
+    {
       "class": "perspective-origin:inherit",
       "css": "perspective-origin:inherit;"
     },
@@ -850,14 +858,6 @@
     {
       "class": "perspective-origin:unset",
       "css": "perspective-origin:unset;"
-    },
-    {
-      "class": "perspective-origin:[20%_30%]",
-      "css": "perspective-origin:20% 30%;"
-    },
-    {
-      "class": "perspective-origin:$perspectiveOrigin",
-      "css": "perspective-origin:var(--perspectiveOrigin);"
     }
   ],
   "backface-visibility": [
@@ -868,6 +868,14 @@
     {
       "class": "backface-vis:hidden",
       "css": "backface-visibility:hidden;"
+    },
+    {
+      "class": "backface-vis:[visible]",
+      "css": "backface-visibility:visible;"
+    },
+    {
+      "class": "backface-vis:$backfaceVisibility",
+      "css": "backface-visibility:var(--backfaceVisibility);"
     },
     {
       "class": "backface-vis:inherit",
@@ -888,14 +896,6 @@
     {
       "class": "backface-vis:unset",
       "css": "backface-visibility:unset;"
-    },
-    {
-      "class": "backface-vis:[visible]",
-      "css": "backface-visibility:visible;"
-    },
-    {
-      "class": "backface-vis:$backfaceVisibility",
-      "css": "backface-visibility:var(--backfaceVisibility);"
     }
   ],
   "zoom": [

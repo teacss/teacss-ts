@@ -1,14 +1,14 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeGlobalStaticRules, makeStaticRules, withGlobalKeywords } from "../helpers";
 import { inferNumericFunction, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isCssString, resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
-const readingFlowValues = new Set(constants.readingFlowValues);
-const spatialNavigationContainValues = new Set(constants.spatialNavigationContainValues);
-const spatialNavigationActionValues = new Set(constants.spatialNavigationActionValues);
-const spatialNavigationFunctionValues = new Set(constants.spatialNavigationFunctionValues);
+const readingFlowValues = new Set(withGlobalKeywords(constants.readingFlowValues));
+const spatialNavigationContainValues = new Set(withGlobalKeywords(constants.spatialNavigationContainValues));
+const spatialNavigationActionValues = new Set(withGlobalKeywords(constants.spatialNavigationActionValues));
+const spatialNavigationFunctionValues = new Set(withGlobalKeywords(constants.spatialNavigationFunctionValues));
 
 function keywordRule(property: string, allowed: ReadonlySet<string>) {
   return ([, value]: RegExpMatchArray) => ({ [property]: resolveKeyword(value, allowed) });
@@ -43,14 +43,14 @@ function resolveNavigationTarget(value: string): string | undefined {
  */
 
 export const navigations: Rule<Theme>[] = [
-  ...makeStaticRules("reading-flow", constants.readingFlowValues),
-  ...makeStaticRules("nav-up", constants.navValues),
-  ...makeStaticRules("nav-right", constants.navValues),
-  ...makeStaticRules("nav-down", constants.navValues),
-  ...makeStaticRules("nav-left", constants.navValues),
-  ...makeStaticRules("spatial-nav-contain", constants.spatialNavigationContainValues, { property: "spatial-navigation-contain" }),
-  ...makeStaticRules("spatial-nav-action", constants.spatialNavigationActionValues, { property: "spatial-navigation-action" }),
-  ...makeStaticRules("spatial-nav-function", constants.spatialNavigationFunctionValues, { property: "spatial-navigation-function" }),
+  ...makeGlobalStaticRules("reading-flow", constants.readingFlowValues),
+  ...makeGlobalStaticRules("nav-up", constants.navValues),
+  ...makeGlobalStaticRules("nav-right", constants.navValues),
+  ...makeGlobalStaticRules("nav-down", constants.navValues),
+  ...makeGlobalStaticRules("nav-left", constants.navValues),
+  ...makeGlobalStaticRules("spatial-nav-contain", constants.spatialNavigationContainValues, { property: "spatial-navigation-contain" }),
+  ...makeGlobalStaticRules("spatial-nav-action", constants.spatialNavigationActionValues, { property: "spatial-navigation-action" }),
+  ...makeGlobalStaticRules("spatial-nav-function", constants.spatialNavigationFunctionValues, { property: "spatial-navigation-function" }),
   ...makeStaticRules("sr", constants.screenReadersValues, {
     valueMap: {
       only: {

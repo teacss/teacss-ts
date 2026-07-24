@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { getOwn, h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
+import { getOwn, h, makeGlobalStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
@@ -54,9 +54,9 @@ function transitionDeclarations(property: string) {
 
 export const transitions: Rule<Theme>[] = [
   // transition-behavior
-  ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues),
-  ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
-  ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
+  ...makeGlobalStaticRules("transition-behavior", constants.transitionBehaviorValues),
+  ...makeGlobalStaticRules("view-transition-group", constants.viewTransitionGroupValues),
+  ...makeGlobalStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
   [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
   // transition:<preset> → property list plus the default timing and duration.
   [

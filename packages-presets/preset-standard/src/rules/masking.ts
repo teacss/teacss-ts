@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules, placementMap } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /** Standard mask and clipping properties. Generated gradients and edge masks live in gradients.ts. */
@@ -13,7 +13,7 @@ export const masking: Rule<Theme>[] = [
   ...makeStaticRules("mask-mode", constants.maskModeValues),
   ...makeStaticRules("mask-composite", constants.maskCompositeValues),
   ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
-  ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
+  ...makeGlobalStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
   ...makeStaticRules("mask-image", constants.maskImageValues),
   [/^clip-path:(.+)$/, ([, value]) => ({ "clip-path": h.bracket.cssvar.none.global(value) }), { autocomplete: ["clip-path:none", "clip-path:[]"] }],
   makeGlobalValueRule(/^mask-clip:(.+)$/, "mask-clip", "mask-clip:[]"),

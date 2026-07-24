@@ -327,6 +327,14 @@
       "css": "font-stretch:ultra-expanded;"
     },
     {
+      "class": "font-stretch:[75%]",
+      "css": "font-stretch:75%;"
+    },
+    {
+      "class": "font-stretch:$stretch",
+      "css": "font-stretch:var(--stretch);"
+    },
+    {
       "class": "font-stretch:inherit",
       "css": "font-stretch:inherit;"
     },
@@ -345,14 +353,6 @@
     {
       "class": "font-stretch:unset",
       "css": "font-stretch:unset;"
-    },
-    {
-      "class": "font-stretch:[75%]",
-      "css": "font-stretch:75%;"
-    },
-    {
-      "class": "font-stretch:$stretch",
-      "css": "font-stretch:var(--stretch);"
     }
   ],
   "font-smoothing": [
@@ -379,6 +379,14 @@
       "css": "font-kerning:none;"
     },
     {
+      "class": "font-kerning:[auto]",
+      "css": "font-kerning:auto;"
+    },
+    {
+      "class": "font-kerning:$kerning",
+      "css": "font-kerning:var(--kerning);"
+    },
+    {
       "class": "font-kerning:inherit",
       "css": "font-kerning:inherit;"
     },
@@ -397,14 +405,6 @@
     {
       "class": "font-kerning:unset",
       "css": "font-kerning:unset;"
-    },
-    {
-      "class": "font-kerning:[auto]",
-      "css": "font-kerning:auto;"
-    },
-    {
-      "class": "font-kerning:$kerning",
-      "css": "font-kerning:var(--kerning);"
     }
   ],
   "font-optical-sizing": [
@@ -415,6 +415,14 @@
     {
       "class": "font-optical-sizing:none",
       "css": "font-optical-sizing:none;"
+    },
+    {
+      "class": "font-optical-sizing:[none]",
+      "css": "font-optical-sizing:none;"
+    },
+    {
+      "class": "font-optical-sizing:$opticalSizing",
+      "css": "font-optical-sizing:var(--opticalSizing);"
     },
     {
       "class": "font-optical-sizing:inherit",
@@ -435,14 +443,6 @@
     {
       "class": "font-optical-sizing:unset",
       "css": "font-optical-sizing:unset;"
-    },
-    {
-      "class": "font-optical-sizing:[none]",
-      "css": "font-optical-sizing:none;"
-    },
-    {
-      "class": "font-optical-sizing:$opticalSizing",
-      "css": "font-optical-sizing:var(--opticalSizing);"
     }
   ],
   "font-feature-settings": [
@@ -527,6 +527,14 @@
       "css": "font-variant-numeric:stacked-fractions;"
     },
     {
+      "class": "font-variant-numeric:[lining-nums_tabular-nums]",
+      "css": "font-variant-numeric:lining-nums tabular-nums;"
+    },
+    {
+      "class": "font-variant-numeric:$numeric",
+      "css": "font-variant-numeric:var(--numeric);"
+    },
+    {
       "class": "font-variant-numeric:inherit",
       "css": "font-variant-numeric:inherit;"
     },
@@ -545,14 +553,6 @@
     {
       "class": "font-variant-numeric:unset",
       "css": "font-variant-numeric:unset;"
-    },
-    {
-      "class": "font-variant-numeric:[lining-nums_tabular-nums]",
-      "css": "font-variant-numeric:lining-nums tabular-nums;"
-    },
-    {
-      "class": "font-variant-numeric:$numeric",
-      "css": "font-variant-numeric:var(--numeric);"
     }
   ],
   "font-variant-caps": [
@@ -585,6 +585,14 @@
       "css": "font-variant-caps:titling-caps;"
     },
     {
+      "class": "font-variant-caps:[all-small-caps]",
+      "css": "font-variant-caps:all-small-caps;"
+    },
+    {
+      "class": "font-variant-caps:$caps",
+      "css": "font-variant-caps:var(--caps);"
+    },
+    {
       "class": "font-variant-caps:inherit",
       "css": "font-variant-caps:inherit;"
     },
@@ -603,14 +611,6 @@
     {
       "class": "font-variant-caps:unset",
       "css": "font-variant-caps:unset;"
-    },
-    {
-      "class": "font-variant-caps:[all-small-caps]",
-      "css": "font-variant-caps:all-small-caps;"
-    },
-    {
-      "class": "font-variant-caps:$caps",
-      "css": "font-variant-caps:var(--caps);"
     }
   ],
   "font-variant-ligatures": [
@@ -655,6 +655,14 @@
       "css": "font-variant-ligatures:no-contextual;"
     },
     {
+      "class": "font-variant-ligatures:[common-ligatures_no-contextual]",
+      "css": "font-variant-ligatures:common-ligatures no-contextual;"
+    },
+    {
+      "class": "font-variant-ligatures:$ligatures",
+      "css": "font-variant-ligatures:var(--ligatures);"
+    },
+    {
       "class": "font-variant-ligatures:inherit",
       "css": "font-variant-ligatures:inherit;"
     },
@@ -673,14 +681,6 @@
     {
       "class": "font-variant-ligatures:unset",
       "css": "font-variant-ligatures:unset;"
-    },
-    {
-      "class": "font-variant-ligatures:[common-ligatures_no-contextual]",
-      "css": "font-variant-ligatures:common-ligatures no-contextual;"
-    },
-    {
-      "class": "font-variant-ligatures:$ligatures",
-      "css": "font-variant-ligatures:var(--ligatures);"
     }
   ],
   "font-variant-east-asian": [
@@ -725,6 +725,14 @@
       "css": "font-variant-east-asian:ruby;"
     },
     {
+      "class": "font-variant-east-asian:[jis83_full-width]",
+      "css": "font-variant-east-asian:jis83 full-width;"
+    },
+    {
+      "class": "font-variant-east-asian:$eastAsian",
+      "css": "font-variant-east-asian:var(--eastAsian);"
+    },
+    {
       "class": "font-variant-east-asian:inherit",
       "css": "font-variant-east-asian:inherit;"
     },
@@ -743,14 +751,6 @@
     {
       "class": "font-variant-east-asian:unset",
       "css": "font-variant-east-asian:unset;"
-    },
-    {
-      "class": "font-variant-east-asian:[jis83_full-width]",
-      "css": "font-variant-east-asian:jis83 full-width;"
-    },
-    {
-      "class": "font-variant-east-asian:$eastAsian",
-      "css": "font-variant-east-asian:var(--eastAsian);"
     }
   ],
   "font-variant-alternates": [
@@ -761,6 +761,14 @@
     {
       "class": "font-variant-alternates:historical-forms",
       "css": "font-variant-alternates:historical-forms;"
+    },
+    {
+      "class": "font-variant-alternates:[styleset(my-set)]",
+      "css": "font-variant-alternates:styleset(my-set);"
+    },
+    {
+      "class": "font-variant-alternates:$alternates",
+      "css": "font-variant-alternates:var(--alternates);"
     },
     {
       "class": "font-variant-alternates:inherit",
@@ -781,14 +789,6 @@
     {
       "class": "font-variant-alternates:unset",
       "css": "font-variant-alternates:unset;"
-    },
-    {
-      "class": "font-variant-alternates:[styleset(my-set)]",
-      "css": "font-variant-alternates:styleset(my-set);"
-    },
-    {
-      "class": "font-variant-alternates:$alternates",
-      "css": "font-variant-alternates:var(--alternates);"
     }
   ],
   "font-variant-position": [
@@ -803,6 +803,14 @@
     {
       "class": "font-variant-position:super",
       "css": "font-variant-position:super;"
+    },
+    {
+      "class": "font-variant-position:[sub]",
+      "css": "font-variant-position:sub;"
+    },
+    {
+      "class": "font-variant-position:$position",
+      "css": "font-variant-position:var(--position);"
     },
     {
       "class": "font-variant-position:inherit",
@@ -823,14 +831,6 @@
     {
       "class": "font-variant-position:unset",
       "css": "font-variant-position:unset;"
-    },
-    {
-      "class": "font-variant-position:[sub]",
-      "css": "font-variant-position:sub;"
-    },
-    {
-      "class": "font-variant-position:$position",
-      "css": "font-variant-position:var(--position);"
     }
   ],
   "font-variant-emoji": [
@@ -851,6 +851,10 @@
       "css": "font-variant-emoji:unicode;"
     },
     {
+      "class": "font-variant-emoji:$emoji",
+      "css": "font-variant-emoji:var(--emoji);"
+    },
+    {
       "class": "font-variant-emoji:inherit",
       "css": "font-variant-emoji:inherit;"
     },
@@ -869,10 +873,6 @@
     {
       "class": "font-variant-emoji:unset",
       "css": "font-variant-emoji:unset;"
-    },
-    {
-      "class": "font-variant-emoji:$emoji",
-      "css": "font-variant-emoji:var(--emoji);"
     }
   ],
   "font-synthesis-weight": [
@@ -883,6 +883,10 @@
     {
       "class": "font-synthesis-weight:none",
       "css": "font-synthesis-weight:none;"
+    },
+    {
+      "class": "font-synthesis-weight:$synthesisWeight",
+      "css": "font-synthesis-weight:var(--synthesisWeight);"
     },
     {
       "class": "font-synthesis-weight:inherit",
@@ -903,10 +907,6 @@
     {
       "class": "font-synthesis-weight:unset",
       "css": "font-synthesis-weight:unset;"
-    },
-    {
-      "class": "font-synthesis-weight:$synthesisWeight",
-      "css": "font-synthesis-weight:var(--synthesisWeight);"
     }
   ],
   "font-synthesis-style": [
@@ -921,6 +921,10 @@
     {
       "class": "font-synthesis-style:oblique-only",
       "css": "font-synthesis-style:oblique-only;"
+    },
+    {
+      "class": "font-synthesis-style:$synthesisStyle",
+      "css": "font-synthesis-style:var(--synthesisStyle);"
     },
     {
       "class": "font-synthesis-style:inherit",
@@ -941,10 +945,6 @@
     {
       "class": "font-synthesis-style:unset",
       "css": "font-synthesis-style:unset;"
-    },
-    {
-      "class": "font-synthesis-style:$synthesisStyle",
-      "css": "font-synthesis-style:var(--synthesisStyle);"
     }
   ],
   "font-synthesis-small-caps": [
@@ -955,6 +955,10 @@
     {
       "class": "font-synthesis-small-caps:none",
       "css": "font-synthesis-small-caps:none;"
+    },
+    {
+      "class": "font-synthesis-small-caps:$synthesisSmallCaps",
+      "css": "font-synthesis-small-caps:var(--synthesisSmallCaps);"
     },
     {
       "class": "font-synthesis-small-caps:inherit",
@@ -975,10 +979,6 @@
     {
       "class": "font-synthesis-small-caps:unset",
       "css": "font-synthesis-small-caps:unset;"
-    },
-    {
-      "class": "font-synthesis-small-caps:$synthesisSmallCaps",
-      "css": "font-synthesis-small-caps:var(--synthesisSmallCaps);"
     }
   ],
   "font-language-override": [
@@ -1029,6 +1029,18 @@
       "css": "font-palette:dark;"
     },
     {
+      "class": "font-palette:[--brand]",
+      "css": "font-palette:--brand;"
+    },
+    {
+      "class": "font-palette:[palette-mix(in_oklab,normal_40%,dark)]",
+      "css": "font-palette:palette-mix(in oklab,normal 40%,dark);"
+    },
+    {
+      "class": "font-palette:$palette",
+      "css": "font-palette:var(--palette);"
+    },
+    {
       "class": "font-palette:inherit",
       "css": "font-palette:inherit;"
     },
@@ -1047,18 +1059,6 @@
     {
       "class": "font-palette:unset",
       "css": "font-palette:unset;"
-    },
-    {
-      "class": "font-palette:[--brand]",
-      "css": "font-palette:--brand;"
-    },
-    {
-      "class": "font-palette:[palette-mix(in_oklab,normal_40%,dark)]",
-      "css": "font-palette:palette-mix(in oklab,normal 40%,dark);"
-    },
-    {
-      "class": "font-palette:$palette",
-      "css": "font-palette:var(--palette);"
     }
   ]
 }

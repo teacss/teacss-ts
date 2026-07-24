@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { directionSize, h, makeArbitraryValueRule, makeGlobalStaticRules, makeGlobalValueRule, resolveSpacingValue } from "../helpers";
 import { areCssSubstitutionFallbacksValid, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { DirectionKey } from "../helpers/mappings";
 import type { Theme } from "../types";
@@ -84,22 +84,22 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 }
 
 export const scrolling: Rule<Theme>[] = [
-  ...makeStaticRules("scroll", constants.scrollBehaviorValues, { property: "scroll-behavior" }),
-  ...makeStaticRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
-  ...makeStaticRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
-  ...makeStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
-  ...makeStaticRules("overscroll-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
-  ...makeStaticRules("overscroll-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
-  ...makeStaticRules("scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
-  ...makeStaticRules("scroll-snap-align", constants.scrollSnapAlignValues),
-  ...makeStaticRules("scroll-snap-stop", constants.scrollSnapStopValues),
-  ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
-  ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),
+  ...makeGlobalStaticRules("scroll", constants.scrollBehaviorValues, { property: "scroll-behavior" }),
+  ...makeGlobalStaticRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
+  ...makeGlobalStaticRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
+  ...makeGlobalStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
+  ...makeGlobalStaticRules("overscroll-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
+  ...makeGlobalStaticRules("overscroll-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
+  ...makeGlobalStaticRules("scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
+  ...makeGlobalStaticRules("scroll-snap-align", constants.scrollSnapAlignValues),
+  ...makeGlobalStaticRules("scroll-snap-stop", constants.scrollSnapStopValues),
+  ...makeGlobalStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
+  ...makeGlobalStaticRules("view-timeline-axis", constants.timelineAxisValues),
 
   // ── scroll marker / target grouping (Overflow L5) ────────────────────────────
-  ...makeStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
-  ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
-  ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
+  ...makeGlobalStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
+  ...makeGlobalStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
+  ...makeGlobalStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [/^scroll-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-margin", resolveScrollMarginValue), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],

@@ -1521,26 +1521,6 @@
       "css": "background-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
-      "class": "bg-color:inherit",
-      "css": "background-color:inherit;"
-    },
-    {
-      "class": "bg-color:initial",
-      "css": "background-color:initial;"
-    },
-    {
-      "class": "bg-color:revert",
-      "css": "background-color:revert;"
-    },
-    {
-      "class": "bg-color:revert-layer",
-      "css": "background-color:revert-layer;"
-    },
-    {
-      "class": "bg-color:unset",
-      "css": "background-color:unset;"
-    },
-    {
       "class": "bg-color:rgb(0,0,0)",
       "css": "background-color:rgb(0,0,0);"
     },
@@ -1563,6 +1543,26 @@
     {
       "class": "bg-color:[#abc]/30",
       "css": "background-color:color-mix(in oklab, #abc 30%, transparent);"
+    },
+    {
+      "class": "bg-color:inherit",
+      "css": "background-color:inherit;"
+    },
+    {
+      "class": "bg-color:initial",
+      "css": "background-color:initial;"
+    },
+    {
+      "class": "bg-color:revert",
+      "css": "background-color:revert;"
+    },
+    {
+      "class": "bg-color:revert-layer",
+      "css": "background-color:revert-layer;"
+    },
+    {
+      "class": "bg-color:unset",
+      "css": "background-color:unset;"
     }
   ],
   "background-image": [
@@ -1637,6 +1637,22 @@
       "css": "background-position:bottom right;"
     },
     {
+      "class": "bg-position:50%",
+      "css": "background-position:50%;"
+    },
+    {
+      "class": "bg-position:10px",
+      "css": "background-position:10px;"
+    },
+    {
+      "class": "bg-position:[25%_75%]",
+      "css": "background-position:25% 75%;"
+    },
+    {
+      "class": "bg-position:$position",
+      "css": "background-position:var(--position);"
+    },
+    {
       "class": "bg-position:inherit",
       "css": "background-position:inherit;"
     },
@@ -1655,22 +1671,6 @@
     {
       "class": "bg-position:unset",
       "css": "background-position:unset;"
-    },
-    {
-      "class": "bg-position:50%",
-      "css": "background-position:50%;"
-    },
-    {
-      "class": "bg-position:10px",
-      "css": "background-position:10px;"
-    },
-    {
-      "class": "bg-position:[25%_75%]",
-      "css": "background-position:25% 75%;"
-    },
-    {
-      "class": "bg-position:$position",
-      "css": "background-position:var(--position);"
     }
   ],
   "background-size": [

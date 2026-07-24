@@ -1287,6 +1287,14 @@
       "css": "animation-composition:accumulate;"
     },
     {
+      "class": "animation-composition:[replace,_add]",
+      "css": "animation-composition:replace, add;"
+    },
+    {
+      "class": "animation-composition:$composition",
+      "css": "animation-composition:var(--composition);"
+    },
+    {
       "class": "animation-composition:inherit",
       "css": "animation-composition:inherit;"
     },
@@ -1305,14 +1313,6 @@
     {
       "class": "animation-composition:unset",
       "css": "animation-composition:unset;"
-    },
-    {
-      "class": "animation-composition:[replace,_add]",
-      "css": "animation-composition:replace, add;"
-    },
-    {
-      "class": "animation-composition:$composition",
-      "css": "animation-composition:var(--composition);"
     }
   ],
   "animation-timeline": [

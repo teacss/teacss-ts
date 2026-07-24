@@ -67,6 +67,10 @@
       "css": "quotes:auto;"
     },
     {
+      "class": "quotes:$q",
+      "css": "quotes:var(--q);"
+    },
+    {
       "class": "quotes:inherit",
       "css": "quotes:inherit;"
     },
@@ -85,16 +89,24 @@
     {
       "class": "quotes:unset",
       "css": "quotes:unset;"
-    },
-    {
-      "class": "quotes:$q",
-      "css": "quotes:var(--q);"
     }
   ],
   "string-set": [
     {
       "class": "string-set:none",
       "css": "string-set:none;"
+    },
+    {
+      "class": "string-set:[heading_content(text)]",
+      "css": "string-set:heading content(text);"
+    },
+    {
+      "class": "string-set:[chapter_'_'counter(chapter)]",
+      "css": "string-set:chapter ' 'counter(chapter);"
+    },
+    {
+      "class": "string-set:$strings",
+      "css": "string-set:var(--strings);"
     },
     {
       "class": "string-set:inherit",
@@ -115,18 +127,6 @@
     {
       "class": "string-set:unset",
       "css": "string-set:unset;"
-    },
-    {
-      "class": "string-set:[heading_content(text)]",
-      "css": "string-set:heading content(text);"
-    },
-    {
-      "class": "string-set:[chapter_'_'counter(chapter)]",
-      "css": "string-set:chapter ' 'counter(chapter);"
-    },
-    {
-      "class": "string-set:$strings",
-      "css": "string-set:var(--strings);"
     }
   ],
   "list-style-type": [
@@ -305,6 +305,14 @@
       "css": "marker-side:match-parent;"
     },
     {
+      "class": "marker-side:[match-parent]",
+      "css": "marker-side:match-parent;"
+    },
+    {
+      "class": "marker-side:$markerSide",
+      "css": "marker-side:var(--markerSide);"
+    },
+    {
       "class": "marker-side:inherit",
       "css": "marker-side:inherit;"
     },
@@ -323,14 +331,6 @@
     {
       "class": "marker-side:unset",
       "css": "marker-side:unset;"
-    },
-    {
-      "class": "marker-side:[match-parent]",
-      "css": "marker-side:match-parent;"
-    },
-    {
-      "class": "marker-side:$markerSide",
-      "css": "marker-side:var(--markerSide);"
     }
   ],
   "counter-increment": [

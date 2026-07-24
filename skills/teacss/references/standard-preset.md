@@ -21,6 +21,11 @@ position-area:top      position-area
 Do not assume shorthand aliases when the emitted CSS would require
 context-dependent guessing.
 
+Property value data is available from
+`@teacss/preset-standard/constants`. Its `*Values` exports contain only common
+values for each property; `globalKeywords` is exported separately. The preset
+rule layer adds CSS-wide keywords centrally when generating utilities.
+
 TeaCSS does not retain withdrawn draft property names as compatibility
 utilities. Use `scroll-initial-target:*`, not `scroll-start-target:*`; the
 removed Grid 3 proposal names `item-direction:*`, `item-track:*`,

@@ -83,6 +83,14 @@
       "css": "transition-property:transform, translate, scale, rotate;"
     },
     {
+      "class": "transition-property:[color,_opacity]",
+      "css": "transition-property:color, opacity;"
+    },
+    {
+      "class": "transition-property:$property",
+      "css": "transition-property:var(--property);"
+    },
+    {
       "class": "transition-property:inherit",
       "css": "transition-property:inherit;"
     },
@@ -101,14 +109,6 @@
     {
       "class": "transition-property:unset",
       "css": "transition-property:unset;"
-    },
-    {
-      "class": "transition-property:[color,_opacity]",
-      "css": "transition-property:color, opacity;"
-    },
-    {
-      "class": "transition-property:$property",
-      "css": "transition-property:var(--property);"
     }
   ],
   "transition-duration": [
@@ -335,6 +335,14 @@
       "css": "transition-behavior:allow-discrete;"
     },
     {
+      "class": "transition-behavior:[normal,_allow-discrete]",
+      "css": "transition-behavior:normal, allow-discrete;"
+    },
+    {
+      "class": "transition-behavior:$behavior",
+      "css": "transition-behavior:var(--behavior);"
+    },
+    {
       "class": "transition-behavior:inherit",
       "css": "transition-behavior:inherit;"
     },
@@ -353,14 +361,6 @@
     {
       "class": "transition-behavior:unset",
       "css": "transition-behavior:unset;"
-    },
-    {
-      "class": "transition-behavior:[normal,_allow-discrete]",
-      "css": "transition-behavior:normal, allow-discrete;"
-    },
-    {
-      "class": "transition-behavior:$behavior",
-      "css": "transition-behavior:var(--behavior);"
     }
   ],
   "view-transition-name": [
@@ -463,6 +463,18 @@
       "css": "view-transition-group:nearest;"
     },
     {
+      "class": "view-transition-group:gallery",
+      "css": "view-transition-group:gallery;"
+    },
+    {
+      "class": "view-transition-group:[gallery]",
+      "css": "view-transition-group:gallery;"
+    },
+    {
+      "class": "view-transition-group:$viewTransitionGroup",
+      "css": "view-transition-group:var(--viewTransitionGroup);"
+    },
+    {
       "class": "view-transition-group:inherit",
       "css": "view-transition-group:inherit;"
     },
@@ -481,18 +493,6 @@
     {
       "class": "view-transition-group:unset",
       "css": "view-transition-group:unset;"
-    },
-    {
-      "class": "view-transition-group:gallery",
-      "css": "view-transition-group:gallery;"
-    },
-    {
-      "class": "view-transition-group:[gallery]",
-      "css": "view-transition-group:gallery;"
-    },
-    {
-      "class": "view-transition-group:$viewTransitionGroup",
-      "css": "view-transition-group:var(--viewTransitionGroup);"
     }
   ],
   "view-transition-scope": [
@@ -503,6 +503,14 @@
     {
       "class": "view-transition-scope:all",
       "css": "view-transition-scope:all;"
+    },
+    {
+      "class": "view-transition-scope:[none]",
+      "css": "view-transition-scope:none;"
+    },
+    {
+      "class": "view-transition-scope:$viewTransitionScope",
+      "css": "view-transition-scope:var(--viewTransitionScope);"
     },
     {
       "class": "view-transition-scope:inherit",
@@ -523,14 +531,6 @@
     {
       "class": "view-transition-scope:unset",
       "css": "view-transition-scope:unset;"
-    },
-    {
-      "class": "view-transition-scope:[none]",
-      "css": "view-transition-scope:none;"
-    },
-    {
-      "class": "view-transition-scope:$viewTransitionScope",
-      "css": "view-transition-scope:var(--viewTransitionScope);"
     }
   ]
 }

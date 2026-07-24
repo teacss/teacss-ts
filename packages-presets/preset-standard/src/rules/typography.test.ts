@@ -59,6 +59,7 @@ describe("CSS Line Grid properties", () => {
   assertRule("box-snap:$snap|[first-baseline]", "");
   assertRule("box-snap:$snap|garbage", "");
   assertRule("box-snap:[baseline]", ".box-snap\\:\\[baseline\\]{box-snap:baseline;}");
+  assertRule("box-snap:[inherit]", ".box-snap\\:\\[inherit\\]{box-snap:inherit;}");
   assertRule("box-snap:[var(--snap)]", ".box-snap\\:\\[var\\(--snap\\)\\]{box-snap:var(--snap);}");
   assertRule("box-snap:[var(--snap,_baseline)]", ".box-snap\\:\\[var\\(--snap\\,_baseline\\)\\]{box-snap:var(--snap, baseline);}");
   assertRule("box-snap:[var(--snap,_first-baseline)]", "");

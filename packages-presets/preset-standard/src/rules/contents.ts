@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -40,16 +40,16 @@ export const contents: Rule<Theme>[] = [
   // list-style-type — W3C `<counter-style> | <string> | none`.
   ...makeStaticRules("list-style-type", constants.listStyleTypeValues),
   // marker-side — W3C `match-self | match-parent`.
-  ...makeStaticRules("marker-side", constants.markerSideValues),
+  ...makeGlobalStaticRules("marker-side", constants.markerSideValues),
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
   // quotes: W3C `none | auto | [<string> <string>]+`. `none`/`auto` enums direct. Custom quote-pair strings need
   // quotes which `[…]` cannot emit (same limit as `content`/`font-feature`), so a pair list (e.g. `"«" "»"`) must come through a `$var`.
-  ...makeStaticRules("quotes", constants.quotesValues),
+  ...makeGlobalStaticRules("quotes", constants.quotesValues),
 
   // Generated content / paged media. Complex `<content-list>` values use `[…]`;
   // bare identifiers are only accepted where the W3C grammar calls for a custom ident.
-  ...makeStaticRules("string-set", constants.stringSetValues),
+  ...makeGlobalStaticRules("string-set", constants.stringSetValues),
   makeGlobalValueRule(/^list-style-position:(.+)$/, "list-style-position", "list-style-position:[]"),
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.

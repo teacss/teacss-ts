@@ -1,6 +1,6 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeGlobalValueRule, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeGlobalStaticRules, makeGlobalValueRule, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable, withGlobalKeywords } from "../helpers";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -35,8 +35,8 @@ for (const suffix of radiusConflictKeys) {
   if (propertySuffix != null) CORNER_PROPERTY_BY_KEY[suffix] = `corner${propertySuffix}`;
 }
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
-const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
-const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
+const borderStyleValues: ReadonlySet<string> = new Set(withGlobalKeywords(constants.borderStyleValues));
+const borderImageRepeatValues: ReadonlySet<string> = new Set(withGlobalKeywords(constants.borderImageRepeatValues));
 const lineWidthValues: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 
 function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
@@ -268,44 +268,44 @@ function resolveBorderImageRepeat(value: string): string | undefined {
 
 export const borders: Rule<Theme>[] = [
   ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
-  ...borderStaticRules("style", constants.borderStyleValues),
+  ...borderStaticRules("style", withGlobalKeywords(constants.borderStyleValues)),
   // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
-  ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
-  ...makeStaticRules("border-shape", constants.borderShapeValues),
-  ...makeStaticRules("corner-shape", constants.cornerShapeValues),
-  ...makeStaticRules("corner-t-shape", constants.cornerShapeValues, { property: "corner-top-shape" }),
-  ...makeStaticRules("corner-r-shape", constants.cornerShapeValues, { property: "corner-right-shape" }),
-  ...makeStaticRules("corner-b-shape", constants.cornerShapeValues, { property: "corner-bottom-shape" }),
-  ...makeStaticRules("corner-l-shape", constants.cornerShapeValues, { property: "corner-left-shape" }),
-  ...makeStaticRules("corner-s-shape", constants.cornerShapeValues, { property: "corner-inline-start-shape" }),
-  ...makeStaticRules("corner-e-shape", constants.cornerShapeValues, { property: "corner-inline-end-shape" }),
-  ...makeStaticRules("corner-u-shape", constants.cornerShapeValues, { property: "corner-block-start-shape" }),
-  ...makeStaticRules("corner-n-shape", constants.cornerShapeValues, { property: "corner-block-end-shape" }),
-  ...makeStaticRules("corner-tl-shape", constants.cornerShapeValues, { property: "corner-top-left-shape" }),
-  ...makeStaticRules("corner-tr-shape", constants.cornerShapeValues, { property: "corner-top-right-shape" }),
-  ...makeStaticRules("corner-br-shape", constants.cornerShapeValues, { property: "corner-bottom-right-shape" }),
-  ...makeStaticRules("corner-bl-shape", constants.cornerShapeValues, { property: "corner-bottom-left-shape" }),
-  ...makeStaticRules("corner-ss-shape", constants.cornerShapeValues, { property: "corner-start-start-shape" }),
-  ...makeStaticRules("corner-se-shape", constants.cornerShapeValues, { property: "corner-start-end-shape" }),
-  ...makeStaticRules("corner-es-shape", constants.cornerShapeValues, { property: "corner-end-start-shape" }),
-  ...makeStaticRules("corner-ee-shape", constants.cornerShapeValues, { property: "corner-end-end-shape" }),
-  ...makeStaticRules("corner", constants.cornerShapeValues),
-  ...makeStaticRules("corner-t", constants.cornerShapeValues, { property: "corner-top" }),
-  ...makeStaticRules("corner-r", constants.cornerShapeValues, { property: "corner-right" }),
-  ...makeStaticRules("corner-b", constants.cornerShapeValues, { property: "corner-bottom" }),
-  ...makeStaticRules("corner-l", constants.cornerShapeValues, { property: "corner-left" }),
-  ...makeStaticRules("corner-s", constants.cornerShapeValues, { property: "corner-inline-start" }),
-  ...makeStaticRules("corner-e", constants.cornerShapeValues, { property: "corner-inline-end" }),
-  ...makeStaticRules("corner-u", constants.cornerShapeValues, { property: "corner-block-start" }),
-  ...makeStaticRules("corner-n", constants.cornerShapeValues, { property: "corner-block-end" }),
-  ...makeStaticRules("corner-tl", constants.cornerShapeValues, { property: "corner-top-left" }),
-  ...makeStaticRules("corner-tr", constants.cornerShapeValues, { property: "corner-top-right" }),
-  ...makeStaticRules("corner-br", constants.cornerShapeValues, { property: "corner-bottom-right" }),
-  ...makeStaticRules("corner-bl", constants.cornerShapeValues, { property: "corner-bottom-left" }),
-  ...makeStaticRules("corner-ss", constants.cornerShapeValues, { property: "corner-start-start" }),
-  ...makeStaticRules("corner-se", constants.cornerShapeValues, { property: "corner-start-end" }),
-  ...makeStaticRules("corner-es", constants.cornerShapeValues, { property: "corner-end-start" }),
-  ...makeStaticRules("corner-ee", constants.cornerShapeValues, { property: "corner-end-end" }),
+  ...makeGlobalStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
+  ...makeGlobalStaticRules("border-shape", constants.borderShapeValues),
+  ...makeGlobalStaticRules("corner-shape", constants.cornerShapeValues),
+  ...makeGlobalStaticRules("corner-t-shape", constants.cornerShapeValues, { property: "corner-top-shape" }),
+  ...makeGlobalStaticRules("corner-r-shape", constants.cornerShapeValues, { property: "corner-right-shape" }),
+  ...makeGlobalStaticRules("corner-b-shape", constants.cornerShapeValues, { property: "corner-bottom-shape" }),
+  ...makeGlobalStaticRules("corner-l-shape", constants.cornerShapeValues, { property: "corner-left-shape" }),
+  ...makeGlobalStaticRules("corner-s-shape", constants.cornerShapeValues, { property: "corner-inline-start-shape" }),
+  ...makeGlobalStaticRules("corner-e-shape", constants.cornerShapeValues, { property: "corner-inline-end-shape" }),
+  ...makeGlobalStaticRules("corner-u-shape", constants.cornerShapeValues, { property: "corner-block-start-shape" }),
+  ...makeGlobalStaticRules("corner-n-shape", constants.cornerShapeValues, { property: "corner-block-end-shape" }),
+  ...makeGlobalStaticRules("corner-tl-shape", constants.cornerShapeValues, { property: "corner-top-left-shape" }),
+  ...makeGlobalStaticRules("corner-tr-shape", constants.cornerShapeValues, { property: "corner-top-right-shape" }),
+  ...makeGlobalStaticRules("corner-br-shape", constants.cornerShapeValues, { property: "corner-bottom-right-shape" }),
+  ...makeGlobalStaticRules("corner-bl-shape", constants.cornerShapeValues, { property: "corner-bottom-left-shape" }),
+  ...makeGlobalStaticRules("corner-ss-shape", constants.cornerShapeValues, { property: "corner-start-start-shape" }),
+  ...makeGlobalStaticRules("corner-se-shape", constants.cornerShapeValues, { property: "corner-start-end-shape" }),
+  ...makeGlobalStaticRules("corner-es-shape", constants.cornerShapeValues, { property: "corner-end-start-shape" }),
+  ...makeGlobalStaticRules("corner-ee-shape", constants.cornerShapeValues, { property: "corner-end-end-shape" }),
+  ...makeGlobalStaticRules("corner", constants.cornerShapeValues),
+  ...makeGlobalStaticRules("corner-t", constants.cornerShapeValues, { property: "corner-top" }),
+  ...makeGlobalStaticRules("corner-r", constants.cornerShapeValues, { property: "corner-right" }),
+  ...makeGlobalStaticRules("corner-b", constants.cornerShapeValues, { property: "corner-bottom" }),
+  ...makeGlobalStaticRules("corner-l", constants.cornerShapeValues, { property: "corner-left" }),
+  ...makeGlobalStaticRules("corner-s", constants.cornerShapeValues, { property: "corner-inline-start" }),
+  ...makeGlobalStaticRules("corner-e", constants.cornerShapeValues, { property: "corner-inline-end" }),
+  ...makeGlobalStaticRules("corner-u", constants.cornerShapeValues, { property: "corner-block-start" }),
+  ...makeGlobalStaticRules("corner-n", constants.cornerShapeValues, { property: "corner-block-end" }),
+  ...makeGlobalStaticRules("corner-tl", constants.cornerShapeValues, { property: "corner-top-left" }),
+  ...makeGlobalStaticRules("corner-tr", constants.cornerShapeValues, { property: "corner-top-right" }),
+  ...makeGlobalStaticRules("corner-br", constants.cornerShapeValues, { property: "corner-bottom-right" }),
+  ...makeGlobalStaticRules("corner-bl", constants.cornerShapeValues, { property: "corner-bottom-left" }),
+  ...makeGlobalStaticRules("corner-ss", constants.cornerShapeValues, { property: "corner-start-start" }),
+  ...makeGlobalStaticRules("corner-se", constants.cornerShapeValues, { property: "corner-start-end" }),
+  ...makeGlobalStaticRules("corner-es", constants.cornerShapeValues, { property: "corner-end-start" }),
+  ...makeGlobalStaticRules("corner-ee", constants.cornerShapeValues, { property: "corner-end-end" }),
 
   // `border-width:`/`border-t-width:` etc — spacing / numeric px / arbitrary / $var / global.
   [

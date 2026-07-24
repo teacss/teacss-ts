@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { globalKeywords } from "@teacss/rule-helpers/constants";
+import { globalKeywords } from "@teacss/preset-standard/constants";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 
@@ -65,6 +65,7 @@ for (const [category, groups] of Object.entries(categories)) {
     }
     const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
+    const values = group.globals === true ? [...group.values, ...globalKeywords] : group.globals == null ? group.values : [...group.values, ...group.globals];
     for (const prefix of prefixes) {
       const prefixForms = group.bare ? undefined : (pageState.prefixForms[prefix] ??= emptyForms());
       if (!group.bare) {
@@ -77,7 +78,7 @@ for (const [category, groups] of Object.entries(categories)) {
           }
         }
       }
-      for (const value of group.values) {
+      for (const value of values) {
         const cls = group.bare ? value : `${prefix}:${value}`;
         if (seen.has(cls)) continue;
         seen.add(cls);

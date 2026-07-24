@@ -809,6 +809,14 @@
       "css": "position-visibility:no-overflow;"
     },
     {
+      "class": "position-vis:[anchor-valid_no-overflow]",
+      "css": "position-visibility:anchor-valid no-overflow;"
+    },
+    {
+      "class": "position-vis:$visibility",
+      "css": "position-visibility:var(--visibility);"
+    },
+    {
       "class": "position-vis:inherit",
       "css": "position-visibility:inherit;"
     },
@@ -827,14 +835,6 @@
     {
       "class": "position-vis:unset",
       "css": "position-visibility:unset;"
-    },
-    {
-      "class": "position-vis:[anchor-valid_no-overflow]",
-      "css": "position-visibility:anchor-valid no-overflow;"
-    },
-    {
-      "class": "position-vis:$visibility",
-      "css": "position-visibility:var(--visibility);"
     }
   ],
   "position-try": [
@@ -1063,6 +1063,22 @@
       "css": "position-try:span-self-inline-end;"
     },
     {
+      "class": "position-try:--fallback",
+      "css": "position-try:--fallback;"
+    },
+    {
+      "class": "position-try:[most-height_flip-block]",
+      "css": "position-try:most-height flip-block;"
+    },
+    {
+      "class": "position-try:[most-width_flip-inline,_--fallback]",
+      "css": "position-try:most-width flip-inline, --fallback;"
+    },
+    {
+      "class": "position-try:$try",
+      "css": "position-try:var(--try);"
+    },
+    {
       "class": "position-try:inherit",
       "css": "position-try:inherit;"
     },
@@ -1081,22 +1097,6 @@
     {
       "class": "position-try:unset",
       "css": "position-try:unset;"
-    },
-    {
-      "class": "position-try:--fallback",
-      "css": "position-try:--fallback;"
-    },
-    {
-      "class": "position-try:[most-height_flip-block]",
-      "css": "position-try:most-height flip-block;"
-    },
-    {
-      "class": "position-try:[most-width_flip-inline,_--fallback]",
-      "css": "position-try:most-width flip-inline, --fallback;"
-    },
-    {
-      "class": "position-try:$try",
-      "css": "position-try:var(--try);"
     }
   ]
 }

@@ -95,6 +95,14 @@
       "css": "text-align-last:match-parent;"
     },
     {
+      "class": "text-align-last:[center]",
+      "css": "text-align-last:center;"
+    },
+    {
+      "class": "text-align-last:$alignLast",
+      "css": "text-align-last:var(--alignLast);"
+    },
+    {
       "class": "text-align-last:inherit",
       "css": "text-align-last:inherit;"
     },
@@ -113,14 +121,6 @@
     {
       "class": "text-align-last:unset",
       "css": "text-align-last:unset;"
-    },
-    {
-      "class": "text-align-last:[center]",
-      "css": "text-align-last:center;"
-    },
-    {
-      "class": "text-align-last:$alignLast",
-      "css": "text-align-last:var(--alignLast);"
     }
   ],
   "text-align-all": [
@@ -153,6 +153,14 @@
       "css": "text-align-all:match-parent;"
     },
     {
+      "class": "text-align-all:[center]",
+      "css": "text-align-all:center;"
+    },
+    {
+      "class": "text-align-all:$alignAll",
+      "css": "text-align-all:var(--alignAll);"
+    },
+    {
       "class": "text-align-all:inherit",
       "css": "text-align-all:inherit;"
     },
@@ -171,14 +179,6 @@
     {
       "class": "text-align-all:unset",
       "css": "text-align-all:unset;"
-    },
-    {
-      "class": "text-align-all:[center]",
-      "css": "text-align-all:center;"
-    },
-    {
-      "class": "text-align-all:$alignAll",
-      "css": "text-align-all:var(--alignAll);"
     }
   ],
   "text-group-align": [
@@ -207,6 +207,14 @@
       "css": "text-group-align:center;"
     },
     {
+      "class": "text-group-align:[end]",
+      "css": "text-group-align:end;"
+    },
+    {
+      "class": "text-group-align:$groupAlign",
+      "css": "text-group-align:var(--groupAlign);"
+    },
+    {
       "class": "text-group-align:inherit",
       "css": "text-group-align:inherit;"
     },
@@ -225,14 +233,6 @@
     {
       "class": "text-group-align:unset",
       "css": "text-group-align:unset;"
-    },
-    {
-      "class": "text-group-align:[end]",
-      "css": "text-group-align:end;"
-    },
-    {
-      "class": "text-group-align:$groupAlign",
-      "css": "text-group-align:var(--groupAlign);"
     }
   ],
   "text-justify": [
@@ -261,6 +261,14 @@
       "css": "text-justify:no-compress;"
     },
     {
+      "class": "text-justify:[auto]",
+      "css": "text-justify:auto;"
+    },
+    {
+      "class": "text-justify:$justify",
+      "css": "text-justify:var(--justify);"
+    },
+    {
       "class": "text-justify:inherit",
       "css": "text-justify:inherit;"
     },
@@ -279,14 +287,6 @@
     {
       "class": "text-justify:unset",
       "css": "text-justify:unset;"
-    },
-    {
-      "class": "text-justify:[auto]",
-      "css": "text-justify:auto;"
-    },
-    {
-      "class": "text-justify:$justify",
-      "css": "text-justify:var(--justify);"
     }
   ],
   "text-indent": [
@@ -501,6 +501,14 @@
       "css": "initial-letter-align:border-box;"
     },
     {
+      "class": "initial-letter-align:[border-box_ideographic]",
+      "css": "initial-letter-align:border-box ideographic;"
+    },
+    {
+      "class": "initial-letter-align:$initialLetterAlign",
+      "css": "initial-letter-align:var(--initialLetterAlign);"
+    },
+    {
       "class": "initial-letter-align:inherit",
       "css": "initial-letter-align:inherit;"
     },
@@ -519,14 +527,6 @@
     {
       "class": "initial-letter-align:unset",
       "css": "initial-letter-align:unset;"
-    },
-    {
-      "class": "initial-letter-align:[border-box_ideographic]",
-      "css": "initial-letter-align:border-box ideographic;"
-    },
-    {
-      "class": "initial-letter-align:$initialLetterAlign",
-      "css": "initial-letter-align:var(--initialLetterAlign);"
     }
   ],
   "initial-letter-wrap": [
@@ -547,6 +547,18 @@
       "css": "initial-letter-wrap:grid;"
     },
     {
+      "class": "initial-letter-wrap:-40%",
+      "css": "initial-letter-wrap:-40%;"
+    },
+    {
+      "class": "initial-letter-wrap:[0.1em]",
+      "css": "initial-letter-wrap:0.1em;"
+    },
+    {
+      "class": "initial-letter-wrap:$initialLetterWrap",
+      "css": "initial-letter-wrap:var(--initialLetterWrap);"
+    },
+    {
       "class": "initial-letter-wrap:inherit",
       "css": "initial-letter-wrap:inherit;"
     },
@@ -565,18 +577,6 @@
     {
       "class": "initial-letter-wrap:unset",
       "css": "initial-letter-wrap:unset;"
-    },
-    {
-      "class": "initial-letter-wrap:-40%",
-      "css": "initial-letter-wrap:-40%;"
-    },
-    {
-      "class": "initial-letter-wrap:[0.1em]",
-      "css": "initial-letter-wrap:0.1em;"
-    },
-    {
-      "class": "initial-letter-wrap:$initialLetterWrap",
-      "css": "initial-letter-wrap:var(--initialLetterWrap);"
     }
   ],
   "text-box-trim": [
@@ -597,6 +597,14 @@
       "css": "text-box-trim:trim-both;"
     },
     {
+      "class": "text-box-trim:[trim-start]",
+      "css": "text-box-trim:trim-start;"
+    },
+    {
+      "class": "text-box-trim:$textBoxTrim",
+      "css": "text-box-trim:var(--textBoxTrim);"
+    },
+    {
       "class": "text-box-trim:inherit",
       "css": "text-box-trim:inherit;"
     },
@@ -615,14 +623,6 @@
     {
       "class": "text-box-trim:unset",
       "css": "text-box-trim:unset;"
-    },
-    {
-      "class": "text-box-trim:[trim-start]",
-      "css": "text-box-trim:trim-start;"
-    },
-    {
-      "class": "text-box-trim:$textBoxTrim",
-      "css": "text-box-trim:var(--textBoxTrim);"
     }
   ],
   "text-box-edge": [
@@ -643,6 +643,14 @@
       "css": "text-box-edge:ideographic-ink;"
     },
     {
+      "class": "text-box-edge:[cap_alphabetic]",
+      "css": "text-box-edge:cap alphabetic;"
+    },
+    {
+      "class": "text-box-edge:$textBoxEdge",
+      "css": "text-box-edge:var(--textBoxEdge);"
+    },
+    {
       "class": "text-box-edge:inherit",
       "css": "text-box-edge:inherit;"
     },
@@ -661,14 +669,6 @@
     {
       "class": "text-box-edge:unset",
       "css": "text-box-edge:unset;"
-    },
-    {
-      "class": "text-box-edge:[cap_alphabetic]",
-      "css": "text-box-edge:cap alphabetic;"
-    },
-    {
-      "class": "text-box-edge:$textBoxEdge",
-      "css": "text-box-edge:var(--textBoxEdge);"
     }
   ],
   "text-wrap": [
@@ -731,6 +731,14 @@
       "css": "text-wrap-mode:nowrap;"
     },
     {
+      "class": "text-wrap-mode:[nowrap]",
+      "css": "text-wrap-mode:nowrap;"
+    },
+    {
+      "class": "text-wrap-mode:$wrapMode",
+      "css": "text-wrap-mode:var(--wrapMode);"
+    },
+    {
       "class": "text-wrap-mode:inherit",
       "css": "text-wrap-mode:inherit;"
     },
@@ -749,14 +757,6 @@
     {
       "class": "text-wrap-mode:unset",
       "css": "text-wrap-mode:unset;"
-    },
-    {
-      "class": "text-wrap-mode:[nowrap]",
-      "css": "text-wrap-mode:nowrap;"
-    },
-    {
-      "class": "text-wrap-mode:$wrapMode",
-      "css": "text-wrap-mode:var(--wrapMode);"
     }
   ],
   "text-wrap-style": [
@@ -781,6 +781,14 @@
       "css": "text-wrap-style:avoid-orphans;"
     },
     {
+      "class": "text-wrap-style:[pretty]",
+      "css": "text-wrap-style:pretty;"
+    },
+    {
+      "class": "text-wrap-style:$wrapStyle",
+      "css": "text-wrap-style:var(--wrapStyle);"
+    },
+    {
       "class": "text-wrap-style:inherit",
       "css": "text-wrap-style:inherit;"
     },
@@ -799,14 +807,6 @@
     {
       "class": "text-wrap-style:unset",
       "css": "text-wrap-style:unset;"
-    },
-    {
-      "class": "text-wrap-style:[pretty]",
-      "css": "text-wrap-style:pretty;"
-    },
-    {
-      "class": "text-wrap-style:$wrapStyle",
-      "css": "text-wrap-style:var(--wrapStyle);"
     }
   ],
   "white-space": [
@@ -889,6 +889,14 @@
       "css": "white-space-collapse:break-spaces;"
     },
     {
+      "class": "white-space-collapse:[preserve]",
+      "css": "white-space-collapse:preserve;"
+    },
+    {
+      "class": "white-space-collapse:$whiteSpaceCollapse",
+      "css": "white-space-collapse:var(--whiteSpaceCollapse);"
+    },
+    {
       "class": "white-space-collapse:inherit",
       "css": "white-space-collapse:inherit;"
     },
@@ -907,14 +915,6 @@
     {
       "class": "white-space-collapse:unset",
       "css": "white-space-collapse:unset;"
-    },
-    {
-      "class": "white-space-collapse:[preserve]",
-      "css": "white-space-collapse:preserve;"
-    },
-    {
-      "class": "white-space-collapse:$whiteSpaceCollapse",
-      "css": "white-space-collapse:var(--whiteSpaceCollapse);"
     }
   ],
   "white-space-trim": [
@@ -935,6 +935,14 @@
       "css": "white-space-trim:discard-inner;"
     },
     {
+      "class": "white-space-trim:[discard-before_discard-after]",
+      "css": "white-space-trim:discard-before discard-after;"
+    },
+    {
+      "class": "white-space-trim:$whiteSpaceTrim",
+      "css": "white-space-trim:var(--whiteSpaceTrim);"
+    },
+    {
       "class": "white-space-trim:inherit",
       "css": "white-space-trim:inherit;"
     },
@@ -953,14 +961,6 @@
     {
       "class": "white-space-trim:unset",
       "css": "white-space-trim:unset;"
-    },
-    {
-      "class": "white-space-trim:[discard-before_discard-after]",
-      "css": "white-space-trim:discard-before discard-after;"
-    },
-    {
-      "class": "white-space-trim:$whiteSpaceTrim",
-      "css": "white-space-trim:var(--whiteSpaceTrim);"
     }
   ],
   "wrap-before": [
@@ -989,6 +989,14 @@
       "css": "wrap-before:flex;"
     },
     {
+      "class": "wrap-before:[avoid-flex]",
+      "css": "wrap-before:avoid-flex;"
+    },
+    {
+      "class": "wrap-before:$wrapBefore",
+      "css": "wrap-before:var(--wrapBefore);"
+    },
+    {
       "class": "wrap-before:inherit",
       "css": "wrap-before:inherit;"
     },
@@ -1007,14 +1015,6 @@
     {
       "class": "wrap-before:unset",
       "css": "wrap-before:unset;"
-    },
-    {
-      "class": "wrap-before:[avoid-flex]",
-      "css": "wrap-before:avoid-flex;"
-    },
-    {
-      "class": "wrap-before:$wrapBefore",
-      "css": "wrap-before:var(--wrapBefore);"
     }
   ],
   "wrap-after": [
@@ -1043,6 +1043,14 @@
       "css": "wrap-after:flex;"
     },
     {
+      "class": "wrap-after:[avoid-flex]",
+      "css": "wrap-after:avoid-flex;"
+    },
+    {
+      "class": "wrap-after:$wrapAfter",
+      "css": "wrap-after:var(--wrapAfter);"
+    },
+    {
       "class": "wrap-after:inherit",
       "css": "wrap-after:inherit;"
     },
@@ -1061,14 +1069,6 @@
     {
       "class": "wrap-after:unset",
       "css": "wrap-after:unset;"
-    },
-    {
-      "class": "wrap-after:[avoid-flex]",
-      "css": "wrap-after:avoid-flex;"
-    },
-    {
-      "class": "wrap-after:$wrapAfter",
-      "css": "wrap-after:var(--wrapAfter);"
     }
   ],
   "wrap-inside": [
@@ -1079,6 +1079,14 @@
     {
       "class": "wrap-inside:avoid",
       "css": "wrap-inside:avoid;"
+    },
+    {
+      "class": "wrap-inside:[avoid]",
+      "css": "wrap-inside:avoid;"
+    },
+    {
+      "class": "wrap-inside:$wrapInside",
+      "css": "wrap-inside:var(--wrapInside);"
     },
     {
       "class": "wrap-inside:inherit",
@@ -1099,14 +1107,6 @@
     {
       "class": "wrap-inside:unset",
       "css": "wrap-inside:unset;"
-    },
-    {
-      "class": "wrap-inside:[avoid]",
-      "css": "wrap-inside:avoid;"
-    },
-    {
-      "class": "wrap-inside:$wrapInside",
-      "css": "wrap-inside:var(--wrapInside);"
     }
   ],
   "line-break": [
@@ -1131,6 +1131,14 @@
       "css": "line-break:anywhere;"
     },
     {
+      "class": "line-break:[strict]",
+      "css": "line-break:strict;"
+    },
+    {
+      "class": "line-break:$lineBreak",
+      "css": "line-break:var(--lineBreak);"
+    },
+    {
       "class": "line-break:inherit",
       "css": "line-break:inherit;"
     },
@@ -1149,14 +1157,6 @@
     {
       "class": "line-break:unset",
       "css": "line-break:unset;"
-    },
-    {
-      "class": "line-break:[strict]",
-      "css": "line-break:strict;"
-    },
-    {
-      "class": "line-break:$lineBreak",
-      "css": "line-break:var(--lineBreak);"
     }
   ],
   "overflow-wrap": [
@@ -2889,6 +2889,14 @@
       "css": "text-autospace:replace;"
     },
     {
+      "class": "text-autospace:[ideograph-alpha_ideograph-numeric_replace]",
+      "css": "text-autospace:ideograph-alpha ideograph-numeric replace;"
+    },
+    {
+      "class": "text-autospace:$autospace",
+      "css": "text-autospace:var(--autospace);"
+    },
+    {
       "class": "text-autospace:inherit",
       "css": "text-autospace:inherit;"
     },
@@ -2907,14 +2915,6 @@
     {
       "class": "text-autospace:unset",
       "css": "text-autospace:unset;"
-    },
-    {
-      "class": "text-autospace:[ideograph-alpha_ideograph-numeric_replace]",
-      "css": "text-autospace:ideograph-alpha ideograph-numeric replace;"
-    },
-    {
-      "class": "text-autospace:$autospace",
-      "css": "text-autospace:var(--autospace);"
     }
   ],
   "text-spacing": [
@@ -2975,6 +2975,14 @@
       "css": "text-spacing:replace;"
     },
     {
+      "class": "text-spacing:[trim-both_ideograph-alpha]",
+      "css": "text-spacing:trim-both ideograph-alpha;"
+    },
+    {
+      "class": "text-spacing:$spacing",
+      "css": "text-spacing:var(--spacing);"
+    },
+    {
       "class": "text-spacing:inherit",
       "css": "text-spacing:inherit;"
     },
@@ -2993,14 +3001,6 @@
     {
       "class": "text-spacing:unset",
       "css": "text-spacing:unset;"
-    },
-    {
-      "class": "text-spacing:[trim-both_ideograph-alpha]",
-      "css": "text-spacing:trim-both ideograph-alpha;"
-    },
-    {
-      "class": "text-spacing:$spacing",
-      "css": "text-spacing:var(--spacing);"
     }
   ],
   "text-spacing-trim": [
@@ -3033,6 +3033,14 @@
       "css": "text-spacing-trim:auto;"
     },
     {
+      "class": "text-spacing-trim:[trim-start]",
+      "css": "text-spacing-trim:trim-start;"
+    },
+    {
+      "class": "text-spacing-trim:$spacingTrim",
+      "css": "text-spacing-trim:var(--spacingTrim);"
+    },
+    {
       "class": "text-spacing-trim:inherit",
       "css": "text-spacing-trim:inherit;"
     },
@@ -3051,14 +3059,6 @@
     {
       "class": "text-spacing-trim:unset",
       "css": "text-spacing-trim:unset;"
-    },
-    {
-      "class": "text-spacing-trim:[trim-start]",
-      "css": "text-spacing-trim:trim-start;"
-    },
-    {
-      "class": "text-spacing-trim:$spacingTrim",
-      "css": "text-spacing-trim:var(--spacingTrim);"
     }
   ],
   "letter-spacing": [
@@ -3255,6 +3255,14 @@
       "css": "word-space-transform:auto-phrase;"
     },
     {
+      "class": "word-space-transform:[ideographic-space_auto-phrase]",
+      "css": "word-space-transform:ideographic-space auto-phrase;"
+    },
+    {
+      "class": "word-space-transform:$wordSpaceTransform",
+      "css": "word-space-transform:var(--wordSpaceTransform);"
+    },
+    {
       "class": "word-space-transform:inherit",
       "css": "word-space-transform:inherit;"
     },
@@ -3273,14 +3281,6 @@
     {
       "class": "word-space-transform:unset",
       "css": "word-space-transform:unset;"
-    },
-    {
-      "class": "word-space-transform:[ideographic-space_auto-phrase]",
-      "css": "word-space-transform:ideographic-space auto-phrase;"
-    },
-    {
-      "class": "word-space-transform:$wordSpaceTransform",
-      "css": "word-space-transform:var(--wordSpaceTransform);"
     }
   ],
   "tab-size": [
@@ -3565,6 +3565,14 @@
       "css": "hyphenate-limit-last:spread;"
     },
     {
+      "class": "hyphenate-limit-last:[spread]",
+      "css": "hyphenate-limit-last:spread;"
+    },
+    {
+      "class": "hyphenate-limit-last:$last",
+      "css": "hyphenate-limit-last:var(--last);"
+    },
+    {
       "class": "hyphenate-limit-last:inherit",
       "css": "hyphenate-limit-last:inherit;"
     },
@@ -3583,14 +3591,6 @@
     {
       "class": "hyphenate-limit-last:unset",
       "css": "hyphenate-limit-last:unset;"
-    },
-    {
-      "class": "hyphenate-limit-last:[spread]",
-      "css": "hyphenate-limit-last:spread;"
-    },
-    {
-      "class": "hyphenate-limit-last:$last",
-      "css": "hyphenate-limit-last:var(--last);"
     }
   ],
   "vertical-align": [
@@ -3677,6 +3677,14 @@
       "css": "line-grid:create;"
     },
     {
+      "class": "line-grid:[create]",
+      "css": "line-grid:create;"
+    },
+    {
+      "class": "line-grid:$grid",
+      "css": "line-grid:var(--grid);"
+    },
+    {
       "class": "line-grid:inherit",
       "css": "line-grid:inherit;"
     },
@@ -3695,14 +3703,6 @@
     {
       "class": "line-grid:unset",
       "css": "line-grid:unset;"
-    },
-    {
-      "class": "line-grid:[create]",
-      "css": "line-grid:create;"
-    },
-    {
-      "class": "line-grid:$grid",
-      "css": "line-grid:var(--grid);"
     }
   ],
   "line-snap": [
@@ -3717,6 +3717,14 @@
     {
       "class": "line-snap:contain",
       "css": "line-snap:contain;"
+    },
+    {
+      "class": "line-snap:[baseline]",
+      "css": "line-snap:baseline;"
+    },
+    {
+      "class": "line-snap:$snap",
+      "css": "line-snap:var(--snap);"
     },
     {
       "class": "line-snap:inherit",
@@ -3737,14 +3745,6 @@
     {
       "class": "line-snap:unset",
       "css": "line-snap:unset;"
-    },
-    {
-      "class": "line-snap:[baseline]",
-      "css": "line-snap:baseline;"
-    },
-    {
-      "class": "line-snap:$snap",
-      "css": "line-snap:var(--snap);"
     }
   ],
   "line-fit-edge": [
@@ -3765,6 +3765,14 @@
       "css": "line-fit-edge:ideographic-ink;"
     },
     {
+      "class": "line-fit-edge:[cap_alphabetic]",
+      "css": "line-fit-edge:cap alphabetic;"
+    },
+    {
+      "class": "line-fit-edge:$lineFitEdge",
+      "css": "line-fit-edge:var(--lineFitEdge);"
+    },
+    {
       "class": "line-fit-edge:inherit",
       "css": "line-fit-edge:inherit;"
     },
@@ -3783,14 +3791,6 @@
     {
       "class": "line-fit-edge:unset",
       "css": "line-fit-edge:unset;"
-    },
-    {
-      "class": "line-fit-edge:[cap_alphabetic]",
-      "css": "line-fit-edge:cap alphabetic;"
-    },
-    {
-      "class": "line-fit-edge:$lineFitEdge",
-      "css": "line-fit-edge:var(--lineFitEdge);"
     }
   ],
   "line-padding": [
@@ -3903,6 +3903,14 @@
       "css": "box-snap:last-baseline;"
     },
     {
+      "class": "box-snap:[baseline]",
+      "css": "box-snap:baseline;"
+    },
+    {
+      "class": "box-snap:$snap",
+      "css": "box-snap:var(--snap);"
+    },
+    {
       "class": "box-snap:inherit",
       "css": "box-snap:inherit;"
     },
@@ -3921,14 +3929,6 @@
     {
       "class": "box-snap:unset",
       "css": "box-snap:unset;"
-    },
-    {
-      "class": "box-snap:[baseline]",
-      "css": "box-snap:baseline;"
-    },
-    {
-      "class": "box-snap:$snap",
-      "css": "box-snap:var(--snap);"
     }
   ],
   "baseline-source": [
@@ -3943,6 +3943,14 @@
     {
       "class": "baseline-source:last",
       "css": "baseline-source:last;"
+    },
+    {
+      "class": "baseline-source:[first]",
+      "css": "baseline-source:first;"
+    },
+    {
+      "class": "baseline-source:$baselineSource",
+      "css": "baseline-source:var(--baselineSource);"
     },
     {
       "class": "baseline-source:inherit",
@@ -3963,14 +3971,6 @@
     {
       "class": "baseline-source:unset",
       "css": "baseline-source:unset;"
-    },
-    {
-      "class": "baseline-source:[first]",
-      "css": "baseline-source:first;"
-    },
-    {
-      "class": "baseline-source:$baselineSource",
-      "css": "baseline-source:var(--baselineSource);"
     }
   ],
   "baseline-shift": [
@@ -3995,26 +3995,6 @@
       "css": "baseline-shift:bottom;"
     },
     {
-      "class": "baseline-shift:inherit",
-      "css": "baseline-shift:inherit;"
-    },
-    {
-      "class": "baseline-shift:initial",
-      "css": "baseline-shift:initial;"
-    },
-    {
-      "class": "baseline-shift:revert",
-      "css": "baseline-shift:revert;"
-    },
-    {
-      "class": "baseline-shift:revert-layer",
-      "css": "baseline-shift:revert-layer;"
-    },
-    {
-      "class": "baseline-shift:unset",
-      "css": "baseline-shift:unset;"
-    },
-    {
       "class": "baseline-shift:10px",
       "css": "baseline-shift:10px;"
     },
@@ -4033,6 +4013,26 @@
     {
       "class": "baseline-shift:$baselineShift",
       "css": "baseline-shift:var(--baselineShift);"
+    },
+    {
+      "class": "baseline-shift:inherit",
+      "css": "baseline-shift:inherit;"
+    },
+    {
+      "class": "baseline-shift:initial",
+      "css": "baseline-shift:initial;"
+    },
+    {
+      "class": "baseline-shift:revert",
+      "css": "baseline-shift:revert;"
+    },
+    {
+      "class": "baseline-shift:revert-layer",
+      "css": "baseline-shift:revert-layer;"
+    },
+    {
+      "class": "baseline-shift:unset",
+      "css": "baseline-shift:unset;"
     }
   ],
   "dominant-baseline": [
@@ -4073,6 +4073,14 @@
       "css": "dominant-baseline:text-top;"
     },
     {
+      "class": "dominant-baseline:[central]",
+      "css": "dominant-baseline:central;"
+    },
+    {
+      "class": "dominant-baseline:$dominantBaseline",
+      "css": "dominant-baseline:var(--dominantBaseline);"
+    },
+    {
       "class": "dominant-baseline:inherit",
       "css": "dominant-baseline:inherit;"
     },
@@ -4091,14 +4099,6 @@
     {
       "class": "dominant-baseline:unset",
       "css": "dominant-baseline:unset;"
-    },
-    {
-      "class": "dominant-baseline:[central]",
-      "css": "dominant-baseline:central;"
-    },
-    {
-      "class": "dominant-baseline:$dominantBaseline",
-      "css": "dominant-baseline:var(--dominantBaseline);"
     }
   ],
   "alignment-baseline": [
@@ -4135,6 +4135,14 @@
       "css": "alignment-baseline:text-top;"
     },
     {
+      "class": "alignment-baseline:[text-before-edge]",
+      "css": "alignment-baseline:text-before-edge;"
+    },
+    {
+      "class": "alignment-baseline:$alignmentBaseline",
+      "css": "alignment-baseline:var(--alignmentBaseline);"
+    },
+    {
       "class": "alignment-baseline:inherit",
       "css": "alignment-baseline:inherit;"
     },
@@ -4153,14 +4161,6 @@
     {
       "class": "alignment-baseline:unset",
       "css": "alignment-baseline:unset;"
-    },
-    {
-      "class": "alignment-baseline:[text-before-edge]",
-      "css": "alignment-baseline:text-before-edge;"
-    },
-    {
-      "class": "alignment-baseline:$alignmentBaseline",
-      "css": "alignment-baseline:var(--alignmentBaseline);"
     }
   ],
   "block-step": [
@@ -4199,26 +4199,6 @@
       "css": "block-step-size:none;"
     },
     {
-      "class": "block-step-size:inherit",
-      "css": "block-step-size:inherit;"
-    },
-    {
-      "class": "block-step-size:initial",
-      "css": "block-step-size:initial;"
-    },
-    {
-      "class": "block-step-size:revert",
-      "css": "block-step-size:revert;"
-    },
-    {
-      "class": "block-step-size:revert-layer",
-      "css": "block-step-size:revert-layer;"
-    },
-    {
-      "class": "block-step-size:unset",
-      "css": "block-step-size:unset;"
-    },
-    {
       "class": "block-step-size:0",
       "css": "block-step-size:0;"
     },
@@ -4237,6 +4217,26 @@
     {
       "class": "block-step-size:$step",
       "css": "block-step-size:var(--step);"
+    },
+    {
+      "class": "block-step-size:inherit",
+      "css": "block-step-size:inherit;"
+    },
+    {
+      "class": "block-step-size:initial",
+      "css": "block-step-size:initial;"
+    },
+    {
+      "class": "block-step-size:revert",
+      "css": "block-step-size:revert;"
+    },
+    {
+      "class": "block-step-size:revert-layer",
+      "css": "block-step-size:revert-layer;"
+    },
+    {
+      "class": "block-step-size:unset",
+      "css": "block-step-size:unset;"
     }
   ],
   "block-step-insert": [
@@ -4251,6 +4251,14 @@
     {
       "class": "block-step-insert:content-box",
       "css": "block-step-insert:content-box;"
+    },
+    {
+      "class": "block-step-insert:[padding-box]",
+      "css": "block-step-insert:padding-box;"
+    },
+    {
+      "class": "block-step-insert:$insert",
+      "css": "block-step-insert:var(--insert);"
     },
     {
       "class": "block-step-insert:inherit",
@@ -4271,14 +4279,6 @@
     {
       "class": "block-step-insert:unset",
       "css": "block-step-insert:unset;"
-    },
-    {
-      "class": "block-step-insert:[padding-box]",
-      "css": "block-step-insert:padding-box;"
-    },
-    {
-      "class": "block-step-insert:$insert",
-      "css": "block-step-insert:var(--insert);"
     }
   ],
   "block-step-align": [
@@ -4299,6 +4299,14 @@
       "css": "block-step-align:end;"
     },
     {
+      "class": "block-step-align:[center]",
+      "css": "block-step-align:center;"
+    },
+    {
+      "class": "block-step-align:$align",
+      "css": "block-step-align:var(--align);"
+    },
+    {
       "class": "block-step-align:inherit",
       "css": "block-step-align:inherit;"
     },
@@ -4317,14 +4325,6 @@
     {
       "class": "block-step-align:unset",
       "css": "block-step-align:unset;"
-    },
-    {
-      "class": "block-step-align:[center]",
-      "css": "block-step-align:center;"
-    },
-    {
-      "class": "block-step-align:$align",
-      "css": "block-step-align:var(--align);"
     }
   ],
   "block-step-round": [
@@ -4339,6 +4339,14 @@
     {
       "class": "block-step-round:nearest",
       "css": "block-step-round:nearest;"
+    },
+    {
+      "class": "block-step-round:[nearest]",
+      "css": "block-step-round:nearest;"
+    },
+    {
+      "class": "block-step-round:$round",
+      "css": "block-step-round:var(--round);"
     },
     {
       "class": "block-step-round:inherit",
@@ -4359,14 +4367,6 @@
     {
       "class": "block-step-round:unset",
       "css": "block-step-round:unset;"
-    },
-    {
-      "class": "block-step-round:[nearest]",
-      "css": "block-step-round:nearest;"
-    },
-    {
-      "class": "block-step-round:$round",
-      "css": "block-step-round:var(--round);"
     }
   ],
   "inline-sizing": [
@@ -4377,6 +4377,14 @@
     {
       "class": "inline-sizing:stretch",
       "css": "inline-sizing:stretch;"
+    },
+    {
+      "class": "inline-sizing:[stretch]",
+      "css": "inline-sizing:stretch;"
+    },
+    {
+      "class": "inline-sizing:$inlineSizing",
+      "css": "inline-sizing:var(--inlineSizing);"
     },
     {
       "class": "inline-sizing:inherit",
@@ -4397,14 +4405,6 @@
     {
       "class": "inline-sizing:unset",
       "css": "inline-sizing:unset;"
-    },
-    {
-      "class": "inline-sizing:[stretch]",
-      "css": "inline-sizing:stretch;"
-    },
-    {
-      "class": "inline-sizing:$inlineSizing",
-      "css": "inline-sizing:var(--inlineSizing);"
     }
   ],
   "writing-mode": [
@@ -4467,6 +4467,14 @@
       "css": "direction:rtl;"
     },
     {
+      "class": "direction:[rtl]",
+      "css": "direction:rtl;"
+    },
+    {
+      "class": "direction:$direction",
+      "css": "direction:var(--direction);"
+    },
+    {
       "class": "direction:inherit",
       "css": "direction:inherit;"
     },
@@ -4485,14 +4493,6 @@
     {
       "class": "direction:unset",
       "css": "direction:unset;"
-    },
-    {
-      "class": "direction:[rtl]",
-      "css": "direction:rtl;"
-    },
-    {
-      "class": "direction:$direction",
-      "css": "direction:var(--direction);"
     }
   ],
   "unicode-bidi": [
@@ -4521,6 +4521,14 @@
       "css": "unicode-bidi:plaintext;"
     },
     {
+      "class": "unicode-bidi:[isolate]",
+      "css": "unicode-bidi:isolate;"
+    },
+    {
+      "class": "unicode-bidi:$bidi",
+      "css": "unicode-bidi:var(--bidi);"
+    },
+    {
       "class": "unicode-bidi:inherit",
       "css": "unicode-bidi:inherit;"
     },
@@ -4539,14 +4547,6 @@
     {
       "class": "unicode-bidi:unset",
       "css": "unicode-bidi:unset;"
-    },
-    {
-      "class": "unicode-bidi:[isolate]",
-      "css": "unicode-bidi:isolate;"
-    },
-    {
-      "class": "unicode-bidi:$bidi",
-      "css": "unicode-bidi:var(--bidi);"
     }
   ],
   "text-orientation": [
@@ -4609,6 +4609,14 @@
       "css": "text-combine-upright:digits;"
     },
     {
+      "class": "text-combine-upright:[digits_2]",
+      "css": "text-combine-upright:digits 2;"
+    },
+    {
+      "class": "text-combine-upright:$combine",
+      "css": "text-combine-upright:var(--combine);"
+    },
+    {
       "class": "text-combine-upright:inherit",
       "css": "text-combine-upright:inherit;"
     },
@@ -4627,14 +4635,6 @@
     {
       "class": "text-combine-upright:unset",
       "css": "text-combine-upright:unset;"
-    },
-    {
-      "class": "text-combine-upright:[digits_2]",
-      "css": "text-combine-upright:digits 2;"
-    },
-    {
-      "class": "text-combine-upright:$combine",
-      "css": "text-combine-upright:var(--combine);"
     }
   ],
   "ruby-position": [
@@ -4655,6 +4655,14 @@
       "css": "ruby-position:inter-character;"
     },
     {
+      "class": "ruby-position:[alternate_under]",
+      "css": "ruby-position:alternate under;"
+    },
+    {
+      "class": "ruby-position:$position",
+      "css": "ruby-position:var(--position);"
+    },
+    {
       "class": "ruby-position:inherit",
       "css": "ruby-position:inherit;"
     },
@@ -4673,14 +4681,6 @@
     {
       "class": "ruby-position:unset",
       "css": "ruby-position:unset;"
-    },
-    {
-      "class": "ruby-position:[alternate_under]",
-      "css": "ruby-position:alternate under;"
-    },
-    {
-      "class": "ruby-position:$position",
-      "css": "ruby-position:var(--position);"
     }
   ],
   "ruby-align": [
@@ -4701,6 +4701,14 @@
       "css": "ruby-align:space-around;"
     },
     {
+      "class": "ruby-align:[center]",
+      "css": "ruby-align:center;"
+    },
+    {
+      "class": "ruby-align:$align",
+      "css": "ruby-align:var(--align);"
+    },
+    {
       "class": "ruby-align:inherit",
       "css": "ruby-align:inherit;"
     },
@@ -4719,14 +4727,6 @@
     {
       "class": "ruby-align:unset",
       "css": "ruby-align:unset;"
-    },
-    {
-      "class": "ruby-align:[center]",
-      "css": "ruby-align:center;"
-    },
-    {
-      "class": "ruby-align:$align",
-      "css": "ruby-align:var(--align);"
     }
   ],
   "ruby-merge": [
@@ -4741,6 +4741,14 @@
     {
       "class": "ruby-merge:auto",
       "css": "ruby-merge:auto;"
+    },
+    {
+      "class": "ruby-merge:[merge]",
+      "css": "ruby-merge:merge;"
+    },
+    {
+      "class": "ruby-merge:$merge",
+      "css": "ruby-merge:var(--merge);"
     },
     {
       "class": "ruby-merge:inherit",
@@ -4761,14 +4769,6 @@
     {
       "class": "ruby-merge:unset",
       "css": "ruby-merge:unset;"
-    },
-    {
-      "class": "ruby-merge:[merge]",
-      "css": "ruby-merge:merge;"
-    },
-    {
-      "class": "ruby-merge:$merge",
-      "css": "ruby-merge:var(--merge);"
     }
   ],
   "ruby-overhang": [
@@ -4783,6 +4783,14 @@
     {
       "class": "ruby-overhang:none",
       "css": "ruby-overhang:none;"
+    },
+    {
+      "class": "ruby-overhang:[auto]",
+      "css": "ruby-overhang:auto;"
+    },
+    {
+      "class": "ruby-overhang:$overhang",
+      "css": "ruby-overhang:var(--overhang);"
     },
     {
       "class": "ruby-overhang:inherit",
@@ -4803,14 +4811,6 @@
     {
       "class": "ruby-overhang:unset",
       "css": "ruby-overhang:unset;"
-    },
-    {
-      "class": "ruby-overhang:[auto]",
-      "css": "ruby-overhang:auto;"
-    },
-    {
-      "class": "ruby-overhang:$overhang",
-      "css": "ruby-overhang:var(--overhang);"
     }
   ]
 }

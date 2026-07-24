@@ -9,10 +9,6 @@
       "css": "flex:0 0 auto;"
     },
     {
-      "class": "flex:initial",
-      "css": "flex:0 1 auto;"
-    },
-    {
       "class": "flex:auto",
       "css": "flex:1 1 auto;"
     },
@@ -31,6 +27,10 @@
     {
       "class": "flex:inherit",
       "css": "flex:inherit;"
+    },
+    {
+      "class": "flex:initial",
+      "css": "flex:0 1 auto;"
     },
     {
       "class": "flex:revert",

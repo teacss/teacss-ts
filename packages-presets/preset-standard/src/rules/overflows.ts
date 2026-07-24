@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { directionSize, h, makeArbitraryValueRule, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { isCssLengthValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -24,13 +24,13 @@ function resolveLineClamp(value: string): string | undefined {
 }
 
 export const overflows: Rule<Theme>[] = [
-  ...makeStaticRules("overflow", constants.overflowValues),
-  ...makeStaticRules("overflow-x", constants.overflowValues),
-  ...makeStaticRules("overflow-y", constants.overflowValues),
-  ...makeStaticRules("overflow-a", constants.overflowValues, { property: "overflow-inline" }),
-  ...makeStaticRules("overflow-c", constants.overflowValues, { property: "overflow-block" }),
+  ...makeGlobalStaticRules("overflow", constants.overflowValues),
+  ...makeGlobalStaticRules("overflow-x", constants.overflowValues),
+  ...makeGlobalStaticRules("overflow-y", constants.overflowValues),
+  ...makeGlobalStaticRules("overflow-a", constants.overflowValues, { property: "overflow-inline" }),
+  ...makeGlobalStaticRules("overflow-c", constants.overflowValues, { property: "overflow-block" }),
 
-  ...makeStaticRules("overflow-anchor", constants.overflowAnchorValues),
+  ...makeGlobalStaticRules("overflow-anchor", constants.overflowAnchorValues),
 
   ...makeStaticRules("text-overflow", constants.textOverflowValues),
 

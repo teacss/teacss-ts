@@ -13,6 +13,7 @@ describe("appearance", () => {
   assertRule("appearance:square-button", "");
 
   assertRule("appearance:[base-select]", ".appearance\\:\\[base-select\\]{appearance:base-select;}");
+  assertRule("appearance:[inherit]", ".appearance\\:\\[inherit\\]{appearance:inherit;}");
   assertRule("appearance:[foo]", "");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 

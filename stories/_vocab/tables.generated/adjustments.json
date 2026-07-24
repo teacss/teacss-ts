@@ -145,6 +145,14 @@
       "css": "cursor:zoom-out;"
     },
     {
+      "class": "cursor:[url(cursor.svg)_4_12,_pointer]",
+      "css": "cursor:url(cursor.svg) 4 12, pointer;"
+    },
+    {
+      "class": "cursor:$cursor",
+      "css": "cursor:var(--cursor);"
+    },
+    {
       "class": "cursor:inherit",
       "css": "cursor:inherit;"
     },
@@ -163,14 +171,6 @@
     {
       "class": "cursor:unset",
       "css": "cursor:unset;"
-    },
-    {
-      "class": "cursor:[url(cursor.svg)_4_12,_pointer]",
-      "css": "cursor:url(cursor.svg) 4 12, pointer;"
-    },
-    {
-      "class": "cursor:$cursor",
-      "css": "cursor:var(--cursor);"
     }
   ],
   "pointer-events": [
@@ -219,6 +219,14 @@
       "css": "pointer-events:bounding-box;"
     },
     {
+      "class": "pointer-events:[visiblePainted]",
+      "css": "pointer-events:visiblePainted;"
+    },
+    {
+      "class": "pointer-events:$pointerEvents",
+      "css": "pointer-events:var(--pointerEvents);"
+    },
+    {
       "class": "pointer-events:inherit",
       "css": "pointer-events:inherit;"
     },
@@ -237,14 +245,6 @@
     {
       "class": "pointer-events:unset",
       "css": "pointer-events:unset;"
-    },
-    {
-      "class": "pointer-events:[visiblePainted]",
-      "css": "pointer-events:visiblePainted;"
-    },
-    {
-      "class": "pointer-events:$pointerEvents",
-      "css": "pointer-events:var(--pointerEvents);"
     }
   ],
   "user-select": [
@@ -269,6 +269,14 @@
       "css": "user-select:all;"
     },
     {
+      "class": "user-select:[contain]",
+      "css": "user-select:contain;"
+    },
+    {
+      "class": "user-select:$userSelect",
+      "css": "user-select:var(--userSelect);"
+    },
+    {
       "class": "user-select:inherit",
       "css": "user-select:inherit;"
     },
@@ -287,14 +295,6 @@
     {
       "class": "user-select:unset",
       "css": "user-select:unset;"
-    },
-    {
-      "class": "user-select:[contain]",
-      "css": "user-select:contain;"
-    },
-    {
-      "class": "user-select:$userSelect",
-      "css": "user-select:var(--userSelect);"
     }
   ],
   "touch-action": [
@@ -339,6 +339,14 @@
       "css": "touch-action:manipulation;"
     },
     {
+      "class": "touch-action:[pan-x_pinch-zoom]",
+      "css": "touch-action:pan-x pinch-zoom;"
+    },
+    {
+      "class": "touch-action:$touchAction",
+      "css": "touch-action:var(--touchAction);"
+    },
+    {
       "class": "touch-action:inherit",
       "css": "touch-action:inherit;"
     },
@@ -357,14 +365,6 @@
     {
       "class": "touch-action:unset",
       "css": "touch-action:unset;"
-    },
-    {
-      "class": "touch-action:[pan-x_pinch-zoom]",
-      "css": "touch-action:pan-x pinch-zoom;"
-    },
-    {
-      "class": "touch-action:$touchAction",
-      "css": "touch-action:var(--touchAction);"
     }
   ],
   "resize": [
@@ -393,6 +393,14 @@
       "css": "resize:inline;"
     },
     {
+      "class": "resize:[block]",
+      "css": "resize:block;"
+    },
+    {
+      "class": "resize:$resize",
+      "css": "resize:var(--resize);"
+    },
+    {
       "class": "resize:inherit",
       "css": "resize:inherit;"
     },
@@ -411,14 +419,6 @@
     {
       "class": "resize:unset",
       "css": "resize:unset;"
-    },
-    {
-      "class": "resize:[block]",
-      "css": "resize:block;"
-    },
-    {
-      "class": "resize:$resize",
-      "css": "resize:var(--resize);"
     }
   ],
   "interactivity": [
@@ -429,6 +429,14 @@
     {
       "class": "interactivity:inert",
       "css": "interactivity:inert;"
+    },
+    {
+      "class": "interactivity:[inert]",
+      "css": "interactivity:inert;"
+    },
+    {
+      "class": "interactivity:$interactivity",
+      "css": "interactivity:var(--interactivity);"
     },
     {
       "class": "interactivity:inherit",
@@ -449,14 +457,6 @@
     {
       "class": "interactivity:unset",
       "css": "interactivity:unset;"
-    },
-    {
-      "class": "interactivity:[inert]",
-      "css": "interactivity:inert;"
-    },
-    {
-      "class": "interactivity:$interactivity",
-      "css": "interactivity:var(--interactivity);"
     }
   ],
   "interest-delay-start": [
@@ -553,6 +553,14 @@
       "css": "window-drag:move;"
     },
     {
+      "class": "window-drag:[move]",
+      "css": "window-drag:move;"
+    },
+    {
+      "class": "window-drag:$windowDrag",
+      "css": "window-drag:var(--windowDrag);"
+    },
+    {
       "class": "window-drag:inherit",
       "css": "window-drag:inherit;"
     },
@@ -571,14 +579,6 @@
     {
       "class": "window-drag:unset",
       "css": "window-drag:unset;"
-    },
-    {
-      "class": "window-drag:[move]",
-      "css": "window-drag:move;"
-    },
-    {
-      "class": "window-drag:$windowDrag",
-      "css": "window-drag:var(--windowDrag);"
     }
   ],
   "appearance": [
@@ -645,6 +645,14 @@
       "css": "appearance:progress-bar;"
     },
     {
+      "class": "appearance:[base-select]",
+      "css": "appearance:base-select;"
+    },
+    {
+      "class": "appearance:$appearance",
+      "css": "appearance:var(--appearance);"
+    },
+    {
       "class": "appearance:inherit",
       "css": "appearance:inherit;"
     },
@@ -663,14 +671,6 @@
     {
       "class": "appearance:unset",
       "css": "appearance:unset;"
-    },
-    {
-      "class": "appearance:[base-select]",
-      "css": "appearance:base-select;"
-    },
-    {
-      "class": "appearance:$appearance",
-      "css": "appearance:var(--appearance);"
     }
   ],
   "field-sizing": [
@@ -681,6 +681,14 @@
     {
       "class": "field-sizing:content",
       "css": "field-sizing:content;"
+    },
+    {
+      "class": "field-sizing:[content]",
+      "css": "field-sizing:content;"
+    },
+    {
+      "class": "field-sizing:$fieldSizing",
+      "css": "field-sizing:var(--fieldSizing);"
     },
     {
       "class": "field-sizing:inherit",
@@ -701,14 +709,6 @@
     {
       "class": "field-sizing:unset",
       "css": "field-sizing:unset;"
-    },
-    {
-      "class": "field-sizing:[content]",
-      "css": "field-sizing:content;"
-    },
-    {
-      "class": "field-sizing:$fieldSizing",
-      "css": "field-sizing:var(--fieldSizing);"
     }
   ],
   "accent-color": [
@@ -3783,6 +3783,12 @@
       "css": "caret-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
+      "class": "caret-color:[black_white]",
+      "css": "caret-color:black white;",
+      "tier": "experimental",
+      "browserGate": "CSS Basic UI Level 4 two-color caret syntax has limited browser support."
+    },
+    {
       "class": "caret-color:inherit",
       "css": "caret-color:inherit;"
     },
@@ -3801,12 +3807,6 @@
     {
       "class": "caret-color:unset",
       "css": "caret-color:unset;"
-    },
-    {
-      "class": "caret-color:[black_white]",
-      "css": "caret-color:black white;",
-      "tier": "experimental",
-      "browserGate": "CSS Basic UI Level 4 two-color caret syntax has limited browser support."
     }
   ],
   "caret-shape": [
@@ -3827,6 +3827,14 @@
       "css": "caret-shape:underscore;"
     },
     {
+      "class": "caret-shape:[bar]",
+      "css": "caret-shape:bar;"
+    },
+    {
+      "class": "caret-shape:$caretShape",
+      "css": "caret-shape:var(--caretShape);"
+    },
+    {
       "class": "caret-shape:inherit",
       "css": "caret-shape:inherit;"
     },
@@ -3845,14 +3853,6 @@
     {
       "class": "caret-shape:unset",
       "css": "caret-shape:unset;"
-    },
-    {
-      "class": "caret-shape:[bar]",
-      "css": "caret-shape:bar;"
-    },
-    {
-      "class": "caret-shape:$caretShape",
-      "css": "caret-shape:var(--caretShape);"
     }
   ],
   "caret-animation": [
@@ -3863,6 +3863,14 @@
     {
       "class": "caret-animation:manual",
       "css": "caret-animation:manual;"
+    },
+    {
+      "class": "caret-animation:[manual]",
+      "css": "caret-animation:manual;"
+    },
+    {
+      "class": "caret-animation:$caretAnimation",
+      "css": "caret-animation:var(--caretAnimation);"
     },
     {
       "class": "caret-animation:inherit",
@@ -3883,14 +3891,6 @@
     {
       "class": "caret-animation:unset",
       "css": "caret-animation:unset;"
-    },
-    {
-      "class": "caret-animation:[manual]",
-      "css": "caret-animation:manual;"
-    },
-    {
-      "class": "caret-animation:$caretAnimation",
-      "css": "caret-animation:var(--caretAnimation);"
     }
   ],
   "color-scheme": [
@@ -3923,6 +3923,14 @@
       "css": "color-scheme:only light;"
     },
     {
+      "class": "color-scheme:[light_dark_only]",
+      "css": "color-scheme:light dark only;"
+    },
+    {
+      "class": "color-scheme:$colorScheme",
+      "css": "color-scheme:var(--colorScheme);"
+    },
+    {
       "class": "color-scheme:inherit",
       "css": "color-scheme:inherit;"
     },
@@ -3941,14 +3949,6 @@
     {
       "class": "color-scheme:unset",
       "css": "color-scheme:unset;"
-    },
-    {
-      "class": "color-scheme:[light_dark_only]",
-      "css": "color-scheme:light dark only;"
-    },
-    {
-      "class": "color-scheme:$colorScheme",
-      "css": "color-scheme:var(--colorScheme);"
     }
   ],
   "forced-color-adjust": [
@@ -3963,6 +3963,14 @@
     {
       "class": "forced-color-adjust:preserve-parent-color",
       "css": "forced-color-adjust:preserve-parent-color;"
+    },
+    {
+      "class": "forced-color-adjust:[preserve-parent-color]",
+      "css": "forced-color-adjust:preserve-parent-color;"
+    },
+    {
+      "class": "forced-color-adjust:$forcedColorAdjust",
+      "css": "forced-color-adjust:var(--forcedColorAdjust);"
     },
     {
       "class": "forced-color-adjust:inherit",
@@ -3983,14 +3991,6 @@
     {
       "class": "forced-color-adjust:unset",
       "css": "forced-color-adjust:unset;"
-    },
-    {
-      "class": "forced-color-adjust:[preserve-parent-color]",
-      "css": "forced-color-adjust:preserve-parent-color;"
-    },
-    {
-      "class": "forced-color-adjust:$forcedColorAdjust",
-      "css": "forced-color-adjust:var(--forcedColorAdjust);"
     }
   ],
   "print-color-adjust": [
@@ -4001,6 +4001,14 @@
     {
       "class": "print-color-adjust:exact",
       "css": "print-color-adjust:exact;"
+    },
+    {
+      "class": "print-color-adjust:[exact]",
+      "css": "print-color-adjust:exact;"
+    },
+    {
+      "class": "print-color-adjust:$printColorAdjust",
+      "css": "print-color-adjust:var(--printColorAdjust);"
     },
     {
       "class": "print-color-adjust:inherit",
@@ -4021,14 +4029,6 @@
     {
       "class": "print-color-adjust:unset",
       "css": "print-color-adjust:unset;"
-    },
-    {
-      "class": "print-color-adjust:[exact]",
-      "css": "print-color-adjust:exact;"
-    },
-    {
-      "class": "print-color-adjust:$printColorAdjust",
-      "css": "print-color-adjust:var(--printColorAdjust);"
     }
   ]
 }

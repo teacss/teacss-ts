@@ -1713,6 +1713,14 @@
       "css": "text-decoration-skip-ink:all;"
     },
     {
+      "class": "decoration-skip-ink:[auto]",
+      "css": "text-decoration-skip-ink:auto;"
+    },
+    {
+      "class": "decoration-skip-ink:$skip",
+      "css": "text-decoration-skip-ink:var(--skip);"
+    },
+    {
       "class": "decoration-skip-ink:inherit",
       "css": "text-decoration-skip-ink:inherit;"
     },
@@ -1731,14 +1739,6 @@
     {
       "class": "decoration-skip-ink:unset",
       "css": "text-decoration-skip-ink:unset;"
-    },
-    {
-      "class": "decoration-skip-ink:[auto]",
-      "css": "text-decoration-skip-ink:auto;"
-    },
-    {
-      "class": "decoration-skip-ink:$skip",
-      "css": "text-decoration-skip-ink:var(--skip);"
     }
   ],
   "text-decoration-skip-box": [
@@ -1749,6 +1749,14 @@
     {
       "class": "decoration-skip-box:all",
       "css": "text-decoration-skip-box:all;"
+    },
+    {
+      "class": "decoration-skip-box:[all]",
+      "css": "text-decoration-skip-box:all;"
+    },
+    {
+      "class": "decoration-skip-box:$skip",
+      "css": "text-decoration-skip-box:var(--skip);"
     },
     {
       "class": "decoration-skip-box:inherit",
@@ -1769,14 +1777,6 @@
     {
       "class": "decoration-skip-box:unset",
       "css": "text-decoration-skip-box:unset;"
-    },
-    {
-      "class": "decoration-skip-box:[all]",
-      "css": "text-decoration-skip-box:all;"
-    },
-    {
-      "class": "decoration-skip-box:$skip",
-      "css": "text-decoration-skip-box:var(--skip);"
     }
   ],
   "text-decoration-skip-self": [
@@ -1805,6 +1805,14 @@
       "css": "text-decoration-skip-self:no-skip;"
     },
     {
+      "class": "decoration-skip-self:[skip-underline_skip-overline]",
+      "css": "text-decoration-skip-self:skip-underline skip-overline;"
+    },
+    {
+      "class": "decoration-skip-self:$skip",
+      "css": "text-decoration-skip-self:var(--skip);"
+    },
+    {
       "class": "decoration-skip-self:inherit",
       "css": "text-decoration-skip-self:inherit;"
     },
@@ -1823,14 +1831,6 @@
     {
       "class": "decoration-skip-self:unset",
       "css": "text-decoration-skip-self:unset;"
-    },
-    {
-      "class": "decoration-skip-self:[skip-underline_skip-overline]",
-      "css": "text-decoration-skip-self:skip-underline skip-overline;"
-    },
-    {
-      "class": "decoration-skip-self:$skip",
-      "css": "text-decoration-skip-self:var(--skip);"
     }
   ],
   "text-decoration-skip-spaces": [
@@ -1851,6 +1851,14 @@
       "css": "text-decoration-skip-spaces:end;"
     },
     {
+      "class": "decoration-skip-spaces:[start_end]",
+      "css": "text-decoration-skip-spaces:start end;"
+    },
+    {
+      "class": "decoration-skip-spaces:$skip",
+      "css": "text-decoration-skip-spaces:var(--skip);"
+    },
+    {
       "class": "decoration-skip-spaces:inherit",
       "css": "text-decoration-skip-spaces:inherit;"
     },
@@ -1869,14 +1877,6 @@
     {
       "class": "decoration-skip-spaces:unset",
       "css": "text-decoration-skip-spaces:unset;"
-    },
-    {
-      "class": "decoration-skip-spaces:[start_end]",
-      "css": "text-decoration-skip-spaces:start end;"
-    },
-    {
-      "class": "decoration-skip-spaces:$skip",
-      "css": "text-decoration-skip-spaces:var(--skip);"
     }
   ],
   "text-underline-offset": [
@@ -1943,6 +1943,14 @@
       "css": "text-underline-position:right;"
     },
     {
+      "class": "underline-position:[under_left]",
+      "css": "text-underline-position:under left;"
+    },
+    {
+      "class": "underline-position:$position",
+      "css": "text-underline-position:var(--position);"
+    },
+    {
       "class": "underline-position:inherit",
       "css": "text-underline-position:inherit;"
     },
@@ -1961,14 +1969,6 @@
     {
       "class": "underline-position:unset",
       "css": "text-underline-position:unset;"
-    },
-    {
-      "class": "underline-position:[under_left]",
-      "css": "text-underline-position:under left;"
-    },
-    {
-      "class": "underline-position:$position",
-      "css": "text-underline-position:var(--position);"
     }
   ],
   "text-emphasis": [
@@ -2005,6 +2005,14 @@
       "css": "text-emphasis:sesame var(--color-emphasis, #D9D9D9);"
     },
     {
+      "class": "text-emphasis:[filled_red]",
+      "css": "text-emphasis:filled red;"
+    },
+    {
+      "class": "text-emphasis:$value",
+      "css": "text-emphasis:var(--value);"
+    },
+    {
       "class": "text-emphasis:inherit",
       "css": "text-emphasis:inherit;"
     },
@@ -2023,14 +2031,6 @@
     {
       "class": "text-emphasis:unset",
       "css": "text-emphasis:unset;"
-    },
-    {
-      "class": "text-emphasis:[filled_red]",
-      "css": "text-emphasis:filled red;"
-    },
-    {
-      "class": "text-emphasis:$value",
-      "css": "text-emphasis:var(--value);"
     }
   ],
   "text-emphasis-style": [
@@ -2067,6 +2067,14 @@
       "css": "text-emphasis-style:sesame;"
     },
     {
+      "class": "text-emphasis-style:[filled_dot]",
+      "css": "text-emphasis-style:filled dot;"
+    },
+    {
+      "class": "text-emphasis-style:$style",
+      "css": "text-emphasis-style:var(--style);"
+    },
+    {
       "class": "text-emphasis-style:inherit",
       "css": "text-emphasis-style:inherit;"
     },
@@ -2085,14 +2093,6 @@
     {
       "class": "text-emphasis-style:unset",
       "css": "text-emphasis-style:unset;"
-    },
-    {
-      "class": "text-emphasis-style:[filled_dot]",
-      "css": "text-emphasis-style:filled dot;"
-    },
-    {
-      "class": "text-emphasis-style:$style",
-      "css": "text-emphasis-style:var(--style);"
     }
   ],
   "text-emphasis-color": [
@@ -3647,6 +3647,14 @@
       "css": "text-emphasis-position:under;"
     },
     {
+      "class": "text-emphasis-position:[over_right]",
+      "css": "text-emphasis-position:over right;"
+    },
+    {
+      "class": "text-emphasis-position:$position",
+      "css": "text-emphasis-position:var(--position);"
+    },
+    {
       "class": "text-emphasis-position:inherit",
       "css": "text-emphasis-position:inherit;"
     },
@@ -3665,14 +3673,6 @@
     {
       "class": "text-emphasis-position:unset",
       "css": "text-emphasis-position:unset;"
-    },
-    {
-      "class": "text-emphasis-position:[over_right]",
-      "css": "text-emphasis-position:over right;"
-    },
-    {
-      "class": "text-emphasis-position:$position",
-      "css": "text-emphasis-position:var(--position);"
     }
   ],
   "text-emphasis-skip": [
@@ -3693,6 +3693,14 @@
       "css": "text-emphasis-skip:narrow;"
     },
     {
+      "class": "text-emphasis-skip:[spaces_punctuation]",
+      "css": "text-emphasis-skip:spaces punctuation;"
+    },
+    {
+      "class": "text-emphasis-skip:$skip",
+      "css": "text-emphasis-skip:var(--skip);"
+    },
+    {
       "class": "text-emphasis-skip:inherit",
       "css": "text-emphasis-skip:inherit;"
     },
@@ -3711,14 +3719,6 @@
     {
       "class": "text-emphasis-skip:unset",
       "css": "text-emphasis-skip:unset;"
-    },
-    {
-      "class": "text-emphasis-skip:[spaces_punctuation]",
-      "css": "text-emphasis-skip:spaces punctuation;"
-    },
-    {
-      "class": "text-emphasis-skip:$skip",
-      "css": "text-emphasis-skip:var(--skip);"
     }
   ],
   "text-stroke": [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -11,7 +12,10 @@ const staleTypographyTokens = [...Array.from({ length: 9 }, (_, index) => `text-
 const globalKeywords = ["inherit", "initial", "revert", "revert-layer", "unset"];
 
 function authoredTokens(category) {
-  return categories[category].flatMap((group) => (group.bare ? group.values : group.prefixes.flatMap((prefix) => group.values.map((value) => `${prefix}:${value}`))));
+  return categories[category].flatMap((group) => {
+    const values = group.globals === true ? [...group.values, ...globalKeywords] : group.globals == null ? group.values : [...group.values, ...group.globals];
+    return group.bare ? values : group.prefixes.flatMap((prefix) => values.map((value) => `${prefix}:${value}`));
+  });
 }
 
 function groupFor(category, property) {
@@ -32,6 +36,38 @@ describe("gen-vocab script", () => {
     expect(sizing.width.some((row) => row.class === "w:full")).toEqual(true);
     expect(loaderSource.includes('() => import("./tables.generated/sizing.json")')).toEqual(true);
     expect(loaderSource.includes('import sizing from "./tables.generated/sizing.json"')).toEqual(false);
+  });
+
+  it("injects CSS-wide keywords only through explicit group metadata", () => {
+    const embeddedGlobals = [];
+    const mismatchedGlobals = [];
+    const generatedClasses = [];
+
+    for (const [category, groups] of Object.entries(categories)) {
+      for (const group of groups) {
+        const embedded = group.values.filter((value) => globalKeywords.includes(value));
+        if (embedded.length) embeddedGlobals.push(`${category}/${group.property}: ${embedded.join(", ")}`);
+        if (group.bare) continue;
+
+        const expectedGlobals = group.globals === true ? globalKeywords : (group.globals ?? []);
+        const classes = new Set(tables[category][group.property].map((row) => row.class));
+        for (const prefix of group.prefixes) {
+          const actualGlobals = globalKeywords.filter((keyword) => classes.has(`${prefix}:${keyword}`));
+          if (actualGlobals.join("\0") !== expectedGlobals.join("\0")) mismatchedGlobals.push(`${category}/${group.property}/${prefix}: expected ${expectedGlobals.join(", ") || "none"}; received ${actualGlobals.join(", ") || "none"}`);
+        }
+      }
+    }
+    for (const pages of Object.values(tables)) {
+      for (const rows of Object.values(pages)) {
+        for (const row of rows) generatedClasses.push(row.class);
+      }
+    }
+
+    expect(embeddedGlobals).toEqual([]);
+    expect(mismatchedGlobals).toEqual([]);
+    expect(generatedClasses.length).toEqual(19_763);
+    expect(new Set(generatedClasses).size).toEqual(19_763);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("83a0406a5bb8e9c0aac4639f91c4e71aef5ee305c9ff19fd38b361e0c3dfe191");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {

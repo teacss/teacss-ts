@@ -33,7 +33,15 @@ function isDynamicRuleLine(line: string) {
 }
 
 function isStaticRuleLine(line: string) {
-  return line.includes("makeStaticRules(") || /^\[\s*["'`]/.test(line) || /^\.{3}\s*constants\.[\w.]+\.map\(/.test(line) || /^\.{3}\s*percentDefaultFilterNames\.flatMap\(percentDefaultFilterRules\)/.test(line) || /^\.{3}\s*MASK_GRADIENTS\.map\(/.test(line) || /^\.{3}\s*(?:\(|\[)/.test(line);
+  return (
+    line.includes("makeStaticRules(") ||
+    line.includes("makeGlobalStaticRules(") ||
+    /^\[\s*["'`]/.test(line) ||
+    /^\.{3}\s*constants\.[\w.]+\.map\(/.test(line) ||
+    /^\.{3}\s*percentDefaultFilterNames\.flatMap\(percentDefaultFilterRules\)/.test(line) ||
+    /^\.{3}\s*MASK_GRADIENTS\.map\(/.test(line) ||
+    /^\.{3}\s*(?:\(|\[)/.test(line)
+  );
 }
 
 function constructedRegExpViolations(file: string) {

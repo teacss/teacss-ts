@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules } from "../helpers";
 import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
 import type { Theme } from "../types";
@@ -62,18 +62,18 @@ function positionTryValue(value: string): string | undefined {
 }
 
 export const layouts: Rule<Theme>[] = [
-  ...makeStaticRules("box-sizing", constants.boxSizingValues),
+  ...makeGlobalStaticRules("box-sizing", constants.boxSizingValues),
   ...makeStaticRules("d", constants.displayValues, { property: "display" }),
-  ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
-  ...makeStaticRules("float", constants.floatValues),
-  ...makeStaticRules("clear", constants.clearValues),
-  ...makeStaticRules("position", constants.positionValues),
+  ...makeGlobalStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
+  ...makeGlobalStaticRules("float", constants.floatValues),
+  ...makeGlobalStaticRules("clear", constants.clearValues),
+  ...makeGlobalStaticRules("position", constants.positionValues),
   ...makeStaticRules("z-index", constants.zIndexValues),
-  ...makeStaticRules("overlay", constants.overlayValues),
-  ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
+  ...makeGlobalStaticRules("overlay", constants.overlayValues),
+  ...makeGlobalStaticRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),
-  ...makeStaticRules("position-try", constants.positionTryValues),
-  ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
+  ...makeGlobalStaticRules("position-try", constants.positionTryValues),
+  ...makeGlobalStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
 
   makeGlobalValueRule(/^d:(.+)$/, "display", ["d:[]"]),
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": integerValue(v) }), { autocomplete: ["z-index:<num>"] }],

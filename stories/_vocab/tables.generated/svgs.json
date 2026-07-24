@@ -3531,6 +3531,10 @@
       "css": "stroke-linejoin:fallback;"
     },
     {
+      "class": "stroke-linejoin:[miter_round]",
+      "css": "stroke-linejoin:miter round;"
+    },
+    {
       "class": "stroke-linejoin:inherit",
       "css": "stroke-linejoin:inherit;"
     },
@@ -3549,10 +3553,6 @@
     {
       "class": "stroke-linejoin:unset",
       "css": "stroke-linejoin:unset;"
-    },
-    {
-      "class": "stroke-linejoin:[miter_round]",
-      "css": "stroke-linejoin:miter round;"
     }
   ],
   "stroke-miterlimit": [
@@ -3647,6 +3647,14 @@
       "css": "marker-start:none;"
     },
     {
+      "class": "marker-start:url(#arrow-start)",
+      "css": "marker-start:url(#arrow-start);"
+    },
+    {
+      "class": "marker-start:[url(#arrow-start)]",
+      "css": "marker-start:url(#arrow-start);"
+    },
+    {
       "class": "marker-start:inherit",
       "css": "marker-start:inherit;"
     },
@@ -3665,20 +3673,20 @@
     {
       "class": "marker-start:unset",
       "css": "marker-start:unset;"
-    },
-    {
-      "class": "marker-start:url(#arrow-start)",
-      "css": "marker-start:url(#arrow-start);"
-    },
-    {
-      "class": "marker-start:[url(#arrow-start)]",
-      "css": "marker-start:url(#arrow-start);"
     }
   ],
   "marker-mid": [
     {
       "class": "marker-mid:none",
       "css": "marker-mid:none;"
+    },
+    {
+      "class": "marker-mid:url(#marker-dot)",
+      "css": "marker-mid:url(#marker-dot);"
+    },
+    {
+      "class": "marker-mid:[url(#marker-dot)]",
+      "css": "marker-mid:url(#marker-dot);"
     },
     {
       "class": "marker-mid:inherit",
@@ -3699,20 +3707,20 @@
     {
       "class": "marker-mid:unset",
       "css": "marker-mid:unset;"
-    },
-    {
-      "class": "marker-mid:url(#marker-dot)",
-      "css": "marker-mid:url(#marker-dot);"
-    },
-    {
-      "class": "marker-mid:[url(#marker-dot)]",
-      "css": "marker-mid:url(#marker-dot);"
     }
   ],
   "marker-end": [
     {
       "class": "marker-end:none",
       "css": "marker-end:none;"
+    },
+    {
+      "class": "marker-end:url(#arrow-end)",
+      "css": "marker-end:url(#arrow-end);"
+    },
+    {
+      "class": "marker-end:[url(#arrow-end)]",
+      "css": "marker-end:url(#arrow-end);"
     },
     {
       "class": "marker-end:inherit",
@@ -3733,14 +3741,6 @@
     {
       "class": "marker-end:unset",
       "css": "marker-end:unset;"
-    },
-    {
-      "class": "marker-end:url(#arrow-end)",
-      "css": "marker-end:url(#arrow-end);"
-    },
-    {
-      "class": "marker-end:[url(#arrow-end)]",
-      "css": "marker-end:url(#arrow-end);"
     }
   ]
 }

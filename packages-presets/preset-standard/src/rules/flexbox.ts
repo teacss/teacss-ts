@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, hasDefiniteNegativeComponent, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssNumberRe, normalizedCssIdentifier } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -77,9 +77,9 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "0 0 auto" }],
   // flex-direction: colon syntax only.
-  ...makeStaticRules("flex-direction", constants.flexDirectionValues),
+  ...makeGlobalStaticRules("flex-direction", constants.flexDirectionValues),
   // flex-wrap: colon syntax only.
-  ...makeStaticRules("flex-wrap", constants.flexWrapValues),
+  ...makeGlobalStaticRules("flex-wrap", constants.flexWrapValues),
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],

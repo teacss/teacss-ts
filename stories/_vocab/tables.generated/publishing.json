@@ -483,6 +483,22 @@
       "css": "page:auto;"
     },
     {
+      "class": "page:invoice",
+      "css": "page:invoice;"
+    },
+    {
+      "class": "page:appendix",
+      "css": "page:appendix;"
+    },
+    {
+      "class": "page:$page",
+      "css": "page:var(--page);"
+    },
+    {
+      "class": "page:[narrow]",
+      "css": "page:narrow;"
+    },
+    {
       "class": "page:inherit",
       "css": "page:inherit;"
     },
@@ -501,22 +517,6 @@
     {
       "class": "page:unset",
       "css": "page:unset;"
-    },
-    {
-      "class": "page:invoice",
-      "css": "page:invoice;"
-    },
-    {
-      "class": "page:appendix",
-      "css": "page:appendix;"
-    },
-    {
-      "class": "page:$page",
-      "css": "page:var(--page);"
-    },
-    {
-      "class": "page:[narrow]",
-      "css": "page:narrow;"
     }
   ],
   "orphans": [

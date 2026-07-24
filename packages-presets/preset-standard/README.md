@@ -27,6 +27,16 @@ cn("float:left", "reset:li"); // "float:left reset:li"
 cn("reset:li", "float:left"); // "reset:li float:left"
 ```
 
+Property value constants are available from the dedicated public entry:
+
+```ts
+import { boxDecorationValues, globalKeywords } from "@teacss/preset-standard/constants";
+```
+
+Each `*Values` export contains only the property's common values.
+`globalKeywords` is exported separately; the preset's rule layer adds those
+CSS-wide keywords centrally at runtime.
+
 ## Preflight
 
 The standard preset emits a low-specificity foundational reset and its theme

@@ -1,6 +1,6 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeGlobalValueRule, makeStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeGlobalStaticRules, makeGlobalValueRule, resolveAlphaValue, splitOpacity } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,
@@ -138,18 +138,18 @@ function markerRule(matcher: RegExp, property: string, autocomplete: NonNullable
 
 export const svgs: Rule<Theme>[] = [
   // stroke-linecap / stroke-linejoin — standard names; enums static, arbitrary/$var/global via the dynamic fallback.
-  ...makeStaticRules("stroke-linecap", constants.strokeLinecapValues),
-  ...makeStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
+  ...makeGlobalStaticRules("stroke-linecap", constants.strokeLinecapValues),
+  ...makeGlobalStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
 
   // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
-  ...makeStaticRules("fill-rule", constants.fillRuleValues),
-  ...makeStaticRules("clip-rule", constants.fillRuleValues),
-  ...makeStaticRules("paint-order", constants.paintOrderValues),
+  ...makeGlobalStaticRules("fill-rule", constants.fillRuleValues),
+  ...makeGlobalStaticRules("clip-rule", constants.fillRuleValues),
+  ...makeGlobalStaticRules("paint-order", constants.paintOrderValues),
 
   // SVG marker presentation attributes.
-  ...makeStaticRules("marker-start", constants.markerValues),
-  ...makeStaticRules("marker-mid", constants.markerValues),
-  ...makeStaticRules("marker-end", constants.markerValues),
+  ...makeGlobalStaticRules("marker-start", constants.markerValues),
+  ...makeGlobalStaticRules("marker-mid", constants.markerValues),
+  ...makeGlobalStaticRules("marker-end", constants.markerValues),
 
   // Color-only utilities for the SVG fill and stroke properties. Non-color
   // paint values (`none`, url(), context-fill/context-stroke) stay unsupported.

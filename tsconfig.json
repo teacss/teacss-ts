@@ -17,6 +17,7 @@
       "@teacss/config": ["./packages-engine/config/src/index.ts"],
       "@teacss/autocomplete": ["./packages-engine/autocomplete/src/index.ts"],
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],
+      "@teacss/preset-standard/constants": ["./packages-presets/preset-standard/src/constants.ts"],
       "@teacss/preset-standard/merge": ["./packages-presets/preset-standard/src/merge.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
       "@teacss/preset-icons/merge": ["./packages-presets/preset-icons/src/merge.ts"],

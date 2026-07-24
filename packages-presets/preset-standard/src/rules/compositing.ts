@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules, resolveAlphaValue } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, makeStaticRules, resolveAlphaValue } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  */
 export const compositing: Rule<Theme>[] = [
   // ── isolation ────────────────────────────────────────────────────────────────
-  ...makeStaticRules("isolation", constants.isolationValues),
+  ...makeGlobalStaticRules("isolation", constants.isolationValues),
 
   // ── mix-blend-mode ─────────────────────────────────────────────────────────
   ...makeStaticRules("mix-blend-mode", constants.mixBlendModeValues),

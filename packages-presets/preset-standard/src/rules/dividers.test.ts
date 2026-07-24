@@ -14,6 +14,7 @@ describe("dividers", () => {
   assertRule("divide-x-width:[-2px]", "");
   assertRule("divide-x-width:[2px_4px]", "");
   assertRule("divide-style:dashed", `:where(.divide-style\\:dashed>:not(:last-child)){--T-divide-style:dashed;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:inherit", `:where(.divide-style\\:inherit>:not(:last-child)){--T-divide-style:inherit;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-color:teal-500", `:where(.divide-color\\:teal-500>:not(:last-child)){--T-divide-color:var(--color-teal-500);${DIVIDE_COMPOSITION}}`);
   assertProperties("divide-x", DIVIDE_PROPERTIES);
 

@@ -51,6 +51,14 @@
       "css": "voice-family:neutral;"
     },
     {
+      "class": "voice-family:[announcer]",
+      "css": "voice-family:announcer;"
+    },
+    {
+      "class": "voice-family:[announcer,_old_male]",
+      "css": "voice-family:announcer, old male;"
+    },
+    {
       "class": "voice-family:inherit",
       "css": "voice-family:inherit;"
     },
@@ -69,14 +77,6 @@
     {
       "class": "voice-family:unset",
       "css": "voice-family:unset;"
-    },
-    {
-      "class": "voice-family:[announcer]",
-      "css": "voice-family:announcer;"
-    },
-    {
-      "class": "voice-family:[announcer,_old_male]",
-      "css": "voice-family:announcer, old male;"
     }
   ],
   "voice-rate": [
@@ -105,6 +105,18 @@
       "css": "voice-rate:x-fast;"
     },
     {
+      "class": "voice-rate:80",
+      "css": "voice-rate:80%;"
+    },
+    {
+      "class": "voice-rate:120",
+      "css": "voice-rate:120%;"
+    },
+    {
+      "class": "voice-rate:[fast_120%]",
+      "css": "voice-rate:fast 120%;"
+    },
+    {
       "class": "voice-rate:inherit",
       "css": "voice-rate:inherit;"
     },
@@ -123,18 +135,6 @@
     {
       "class": "voice-rate:unset",
       "css": "voice-rate:unset;"
-    },
-    {
-      "class": "voice-rate:80",
-      "css": "voice-rate:80%;"
-    },
-    {
-      "class": "voice-rate:120",
-      "css": "voice-rate:120%;"
-    },
-    {
-      "class": "voice-rate:[fast_120%]",
-      "css": "voice-rate:fast 120%;"
     }
   ],
   "voice-pitch": [
@@ -159,6 +159,18 @@
       "css": "voice-pitch:x-high;"
     },
     {
+      "class": "voice-pitch:+2st",
+      "css": "voice-pitch:+2st;"
+    },
+    {
+      "class": "voice-pitch:50%",
+      "css": "voice-pitch:50%;"
+    },
+    {
+      "class": "voice-pitch:[200Hz_absolute]",
+      "css": "voice-pitch:200Hz absolute;"
+    },
+    {
       "class": "voice-pitch:inherit",
       "css": "voice-pitch:inherit;"
     },
@@ -177,18 +189,6 @@
     {
       "class": "voice-pitch:unset",
       "css": "voice-pitch:unset;"
-    },
-    {
-      "class": "voice-pitch:+2st",
-      "css": "voice-pitch:+2st;"
-    },
-    {
-      "class": "voice-pitch:50%",
-      "css": "voice-pitch:50%;"
-    },
-    {
-      "class": "voice-pitch:[200Hz_absolute]",
-      "css": "voice-pitch:200Hz absolute;"
     }
   ],
   "voice-range": [
@@ -213,6 +213,18 @@
       "css": "voice-range:x-high;"
     },
     {
+      "class": "voice-range:+2st",
+      "css": "voice-range:+2st;"
+    },
+    {
+      "class": "voice-range:50%",
+      "css": "voice-range:50%;"
+    },
+    {
+      "class": "voice-range:[200Hz_absolute]",
+      "css": "voice-range:200Hz absolute;"
+    },
+    {
       "class": "voice-range:inherit",
       "css": "voice-range:inherit;"
     },
@@ -231,18 +243,6 @@
     {
       "class": "voice-range:unset",
       "css": "voice-range:unset;"
-    },
-    {
-      "class": "voice-range:+2st",
-      "css": "voice-range:+2st;"
-    },
-    {
-      "class": "voice-range:50%",
-      "css": "voice-range:50%;"
-    },
-    {
-      "class": "voice-range:[200Hz_absolute]",
-      "css": "voice-range:200Hz absolute;"
     }
   ],
   "voice-volume": [
@@ -271,6 +271,18 @@
       "css": "voice-volume:x-loud;"
     },
     {
+      "class": "voice-volume:-6dB",
+      "css": "voice-volume:-6dB;"
+    },
+    {
+      "class": "voice-volume:+3dB",
+      "css": "voice-volume:+3dB;"
+    },
+    {
+      "class": "voice-volume:[soft_-3dB]",
+      "css": "voice-volume:soft -3dB;"
+    },
+    {
       "class": "voice-volume:inherit",
       "css": "voice-volume:inherit;"
     },
@@ -289,18 +301,6 @@
     {
       "class": "voice-volume:unset",
       "css": "voice-volume:unset;"
-    },
-    {
-      "class": "voice-volume:-6dB",
-      "css": "voice-volume:-6dB;"
-    },
-    {
-      "class": "voice-volume:+3dB",
-      "css": "voice-volume:+3dB;"
-    },
-    {
-      "class": "voice-volume:[soft_-3dB]",
-      "css": "voice-volume:soft -3dB;"
     }
   ],
   "voice-stress": [
@@ -367,6 +367,18 @@
       "css": "voice-balance:rightwards;"
     },
     {
+      "class": "voice-balance:-50",
+      "css": "voice-balance:-50;"
+    },
+    {
+      "class": "voice-balance:0",
+      "css": "voice-balance:0;"
+    },
+    {
+      "class": "voice-balance:50",
+      "css": "voice-balance:50;"
+    },
+    {
       "class": "voice-balance:inherit",
       "css": "voice-balance:inherit;"
     },
@@ -385,24 +397,20 @@
     {
       "class": "voice-balance:unset",
       "css": "voice-balance:unset;"
-    },
-    {
-      "class": "voice-balance:-50",
-      "css": "voice-balance:-50;"
-    },
-    {
-      "class": "voice-balance:0",
-      "css": "voice-balance:0;"
-    },
-    {
-      "class": "voice-balance:50",
-      "css": "voice-balance:50;"
     }
   ],
   "voice-duration": [
     {
       "class": "voice-duration:auto",
       "css": "voice-duration:auto;"
+    },
+    {
+      "class": "voice-duration:500",
+      "css": "voice-duration:500ms;"
+    },
+    {
+      "class": "voice-duration:1.25s",
+      "css": "voice-duration:1.25s;"
     },
     {
       "class": "voice-duration:inherit",
@@ -423,14 +431,6 @@
     {
       "class": "voice-duration:unset",
       "css": "voice-duration:unset;"
-    },
-    {
-      "class": "voice-duration:500",
-      "css": "voice-duration:500ms;"
-    },
-    {
-      "class": "voice-duration:1.25s",
-      "css": "voice-duration:1.25s;"
     }
   ],
   "pause-before": [
@@ -459,6 +459,14 @@
       "css": "pause-before:x-strong;"
     },
     {
+      "class": "pause-before:200",
+      "css": "pause-before:200ms;"
+    },
+    {
+      "class": "pause-before:1s",
+      "css": "pause-before:1s;"
+    },
+    {
       "class": "pause-before:inherit",
       "css": "pause-before:inherit;"
     },
@@ -477,14 +485,6 @@
     {
       "class": "pause-before:unset",
       "css": "pause-before:unset;"
-    },
-    {
-      "class": "pause-before:200",
-      "css": "pause-before:200ms;"
-    },
-    {
-      "class": "pause-before:1s",
-      "css": "pause-before:1s;"
     }
   ],
   "pause-after": [
@@ -513,6 +513,14 @@
       "css": "pause-after:x-strong;"
     },
     {
+      "class": "pause-after:200",
+      "css": "pause-after:200ms;"
+    },
+    {
+      "class": "pause-after:1s",
+      "css": "pause-after:1s;"
+    },
+    {
       "class": "pause-after:inherit",
       "css": "pause-after:inherit;"
     },
@@ -531,14 +539,6 @@
     {
       "class": "pause-after:unset",
       "css": "pause-after:unset;"
-    },
-    {
-      "class": "pause-after:200",
-      "css": "pause-after:200ms;"
-    },
-    {
-      "class": "pause-after:1s",
-      "css": "pause-after:1s;"
     }
   ],
   "rest-before": [
@@ -567,6 +567,14 @@
       "css": "rest-before:x-strong;"
     },
     {
+      "class": "rest-before:120",
+      "css": "rest-before:120ms;"
+    },
+    {
+      "class": "rest-before:1s",
+      "css": "rest-before:1s;"
+    },
+    {
       "class": "rest-before:inherit",
       "css": "rest-before:inherit;"
     },
@@ -585,14 +593,6 @@
     {
       "class": "rest-before:unset",
       "css": "rest-before:unset;"
-    },
-    {
-      "class": "rest-before:120",
-      "css": "rest-before:120ms;"
-    },
-    {
-      "class": "rest-before:1s",
-      "css": "rest-before:1s;"
     }
   ],
   "rest-after": [
@@ -621,6 +621,14 @@
       "css": "rest-after:x-strong;"
     },
     {
+      "class": "rest-after:120",
+      "css": "rest-after:120ms;"
+    },
+    {
+      "class": "rest-after:1s",
+      "css": "rest-after:1s;"
+    },
+    {
       "class": "rest-after:inherit",
       "css": "rest-after:inherit;"
     },
@@ -639,20 +647,20 @@
     {
       "class": "rest-after:unset",
       "css": "rest-after:unset;"
-    },
-    {
-      "class": "rest-after:120",
-      "css": "rest-after:120ms;"
-    },
-    {
-      "class": "rest-after:1s",
-      "css": "rest-after:1s;"
     }
   ],
   "cue-before": [
     {
       "class": "cue-before:none",
       "css": "cue-before:none;"
+    },
+    {
+      "class": "cue-before:url(#chime)",
+      "css": "cue-before:url(#chime);"
+    },
+    {
+      "class": "cue-before:[url(#chime)_-3dB]",
+      "css": "cue-before:url(#chime) -3dB;"
     },
     {
       "class": "cue-before:inherit",
@@ -673,20 +681,20 @@
     {
       "class": "cue-before:unset",
       "css": "cue-before:unset;"
-    },
-    {
-      "class": "cue-before:url(#chime)",
-      "css": "cue-before:url(#chime);"
-    },
-    {
-      "class": "cue-before:[url(#chime)_-3dB]",
-      "css": "cue-before:url(#chime) -3dB;"
     }
   ],
   "cue-after": [
     {
       "class": "cue-after:none",
       "css": "cue-after:none;"
+    },
+    {
+      "class": "cue-after:url(#chime)",
+      "css": "cue-after:url(#chime);"
+    },
+    {
+      "class": "cue-after:[url(#chime)_+3dB]",
+      "css": "cue-after:url(#chime) +3dB;"
     },
     {
       "class": "cue-after:inherit",
@@ -707,14 +715,6 @@
     {
       "class": "cue-after:unset",
       "css": "cue-after:unset;"
-    },
-    {
-      "class": "cue-after:url(#chime)",
-      "css": "cue-after:url(#chime);"
-    },
-    {
-      "class": "cue-after:[url(#chime)_+3dB]",
-      "css": "cue-after:url(#chime) +3dB;"
     }
   ]
 }

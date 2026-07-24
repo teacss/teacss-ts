@@ -4721,6 +4721,18 @@
       "css": "border-shape:none;"
     },
     {
+      "class": "border-shape:[circle(50%)]",
+      "css": "border-shape:circle(50%);"
+    },
+    {
+      "class": "border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]",
+      "css": "border-shape:circle(50%) padding-box, inset(10%) content-box;"
+    },
+    {
+      "class": "border-shape:$borderShape",
+      "css": "border-shape:var(--borderShape);"
+    },
+    {
       "class": "border-shape:inherit",
       "css": "border-shape:inherit;"
     },
@@ -4739,18 +4751,6 @@
     {
       "class": "border-shape:unset",
       "css": "border-shape:unset;"
-    },
-    {
-      "class": "border-shape:[circle(50%)]",
-      "css": "border-shape:circle(50%);"
-    },
-    {
-      "class": "border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]",
-      "css": "border-shape:circle(50%) padding-box, inset(10%) content-box;"
-    },
-    {
-      "class": "border-shape:$borderShape",
-      "css": "border-shape:var(--borderShape);"
     }
   ],
   "border-image": [
@@ -4993,6 +4993,14 @@
       "css": "border-image-repeat:space;"
     },
     {
+      "class": "border-repeat:[stretch_round]",
+      "css": "border-image-repeat:stretch round;"
+    },
+    {
+      "class": "border-repeat:$repeat",
+      "css": "border-image-repeat:var(--repeat);"
+    },
+    {
       "class": "border-repeat:inherit",
       "css": "border-image-repeat:inherit;"
     },
@@ -5011,14 +5019,6 @@
     {
       "class": "border-repeat:unset",
       "css": "border-image-repeat:unset;"
-    },
-    {
-      "class": "border-repeat:[stretch_round]",
-      "css": "border-image-repeat:stretch round;"
-    },
-    {
-      "class": "border-repeat:$repeat",
-      "css": "border-image-repeat:var(--repeat);"
     }
   ],
   "border-radius": [
@@ -5063,12 +5063,12 @@
       "css": "border-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius:inherit",
-      "css": "border-radius:inherit;"
-    },
-    {
       "class": "radius:[10px_20px/30px_40px]",
       "css": "border-radius:10px 20px/30px 40px;"
+    },
+    {
+      "class": "radius:inherit",
+      "css": "border-radius:inherit;"
     },
     {
       "class": "radius-t:none",
@@ -5111,12 +5111,12 @@
       "css": "border-top-left-radius:var(--edgeRadius);border-top-right-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-t:inherit",
-      "css": "border-top-left-radius:inherit;border-top-right-radius:inherit;"
-    },
-    {
       "class": "radius-t:[10px_20px/30px_40px]",
       "css": "border-top-left-radius:10px 30px;border-top-right-radius:20px 40px;"
+    },
+    {
+      "class": "radius-t:inherit",
+      "css": "border-top-left-radius:inherit;border-top-right-radius:inherit;"
     },
     {
       "class": "radius-r:none",
@@ -5159,12 +5159,12 @@
       "css": "border-top-right-radius:var(--edgeRadius);border-bottom-right-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-r:inherit",
-      "css": "border-top-right-radius:inherit;border-bottom-right-radius:inherit;"
-    },
-    {
       "class": "radius-r:[10px_20px/30px_40px]",
       "css": "border-top-right-radius:10px 30px;border-bottom-right-radius:20px 40px;"
+    },
+    {
+      "class": "radius-r:inherit",
+      "css": "border-top-right-radius:inherit;border-bottom-right-radius:inherit;"
     },
     {
       "class": "radius-b:none",
@@ -5207,12 +5207,12 @@
       "css": "border-bottom-right-radius:var(--edgeRadius);border-bottom-left-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-b:inherit",
-      "css": "border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;"
-    },
-    {
       "class": "radius-b:[10px_20px/30px_40px]",
       "css": "border-bottom-right-radius:10px 30px;border-bottom-left-radius:20px 40px;"
+    },
+    {
+      "class": "radius-b:inherit",
+      "css": "border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;"
     },
     {
       "class": "radius-l:none",
@@ -5255,12 +5255,12 @@
       "css": "border-top-left-radius:var(--edgeRadius);border-bottom-left-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-l:inherit",
-      "css": "border-top-left-radius:inherit;border-bottom-left-radius:inherit;"
-    },
-    {
       "class": "radius-l:[10px_20px/30px_40px]",
       "css": "border-top-left-radius:10px 30px;border-bottom-left-radius:20px 40px;"
+    },
+    {
+      "class": "radius-l:inherit",
+      "css": "border-top-left-radius:inherit;border-bottom-left-radius:inherit;"
     },
     {
       "class": "radius-s:none",
@@ -5303,12 +5303,12 @@
       "css": "border-start-start-radius:var(--edgeRadius);border-end-start-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-s:inherit",
-      "css": "border-start-start-radius:inherit;border-end-start-radius:inherit;"
-    },
-    {
       "class": "radius-s:[10px_20px/30px_40px]",
       "css": "border-start-start-radius:10px 30px;border-end-start-radius:20px 40px;"
+    },
+    {
+      "class": "radius-s:inherit",
+      "css": "border-start-start-radius:inherit;border-end-start-radius:inherit;"
     },
     {
       "class": "radius-e:none",
@@ -5351,12 +5351,12 @@
       "css": "border-start-end-radius:var(--edgeRadius);border-end-end-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-e:inherit",
-      "css": "border-start-end-radius:inherit;border-end-end-radius:inherit;"
-    },
-    {
       "class": "radius-e:[10px_20px/30px_40px]",
       "css": "border-start-end-radius:10px 30px;border-end-end-radius:20px 40px;"
+    },
+    {
+      "class": "radius-e:inherit",
+      "css": "border-start-end-radius:inherit;border-end-end-radius:inherit;"
     },
     {
       "class": "radius-u:none",
@@ -5399,12 +5399,12 @@
       "css": "border-start-start-radius:var(--edgeRadius);border-start-end-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-u:inherit",
-      "css": "border-start-start-radius:inherit;border-start-end-radius:inherit;"
-    },
-    {
       "class": "radius-u:[10px_20px/30px_40px]",
       "css": "border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;"
+    },
+    {
+      "class": "radius-u:inherit",
+      "css": "border-start-start-radius:inherit;border-start-end-radius:inherit;"
     },
     {
       "class": "radius-n:none",
@@ -5447,12 +5447,12 @@
       "css": "border-end-start-radius:var(--edgeRadius);border-end-end-radius:var(--edgeRadius);"
     },
     {
-      "class": "radius-n:inherit",
-      "css": "border-end-start-radius:inherit;border-end-end-radius:inherit;"
-    },
-    {
       "class": "radius-n:[10px_20px/30px_40px]",
       "css": "border-end-start-radius:10px 30px;border-end-end-radius:20px 40px;"
+    },
+    {
+      "class": "radius-n:inherit",
+      "css": "border-end-start-radius:inherit;border-end-end-radius:inherit;"
     },
     {
       "class": "radius-tl:none",

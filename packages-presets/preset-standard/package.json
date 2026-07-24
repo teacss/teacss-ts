@@ -12,6 +12,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./constants": "./dist/constants.js",
     "./merge": "./dist/merge.js",
     "./package.json": "./package.json"
   },

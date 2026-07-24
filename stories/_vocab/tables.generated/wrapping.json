@@ -21,6 +21,14 @@
       "css": "shape-outside:content-box;"
     },
     {
+      "class": "shape-outside:[circle(50%)]",
+      "css": "shape-outside:circle(50%);"
+    },
+    {
+      "class": "shape-outside:[url(mask.png)]",
+      "css": "shape-outside:url(mask.png);"
+    },
+    {
       "class": "shape-outside:inherit",
       "css": "shape-outside:inherit;"
     },
@@ -39,14 +47,6 @@
     {
       "class": "shape-outside:unset",
       "css": "shape-outside:unset;"
-    },
-    {
-      "class": "shape-outside:[circle(50%)]",
-      "css": "shape-outside:circle(50%);"
-    },
-    {
-      "class": "shape-outside:[url(mask.png)]",
-      "css": "shape-outside:url(mask.png);"
     }
   ],
   "shape-inside": [
@@ -79,6 +79,22 @@
       "css": "shape-inside:content-box;"
     },
     {
+      "class": "shape-inside:[circle(50%)]",
+      "css": "shape-inside:circle(50%);"
+    },
+    {
+      "class": "shape-inside:[circle(50%)_border-box]",
+      "css": "shape-inside:circle(50%) border-box;"
+    },
+    {
+      "class": "shape-inside:[url(mask.png)]",
+      "css": "shape-inside:url(mask.png);"
+    },
+    {
+      "class": "shape-inside:$shape",
+      "css": "shape-inside:var(--shape);"
+    },
+    {
       "class": "shape-inside:inherit",
       "css": "shape-inside:inherit;"
     },
@@ -97,22 +113,6 @@
     {
       "class": "shape-inside:unset",
       "css": "shape-inside:unset;"
-    },
-    {
-      "class": "shape-inside:[circle(50%)]",
-      "css": "shape-inside:circle(50%);"
-    },
-    {
-      "class": "shape-inside:[circle(50%)_border-box]",
-      "css": "shape-inside:circle(50%) border-box;"
-    },
-    {
-      "class": "shape-inside:[url(mask.png)]",
-      "css": "shape-inside:url(mask.png);"
-    },
-    {
-      "class": "shape-inside:$shape",
-      "css": "shape-inside:var(--shape);"
     }
   ],
   "shape-margin": [
@@ -165,6 +165,10 @@
       "css": "border-boundary:display;"
     },
     {
+      "class": "border-boundary:$mode",
+      "css": "border-boundary:var(--mode);"
+    },
+    {
       "class": "border-boundary:inherit",
       "css": "border-boundary:inherit;"
     },
@@ -183,10 +187,6 @@
     {
       "class": "border-boundary:unset",
       "css": "border-boundary:unset;"
-    },
-    {
-      "class": "border-boundary:$mode",
-      "css": "border-boundary:var(--mode);"
     }
   ],
   "wrap-flow": [
@@ -219,6 +219,14 @@
       "css": "wrap-flow:clear;"
     },
     {
+      "class": "wrap-flow:[both]",
+      "css": "wrap-flow:both;"
+    },
+    {
+      "class": "wrap-flow:$flow",
+      "css": "wrap-flow:var(--flow);"
+    },
+    {
       "class": "wrap-flow:inherit",
       "css": "wrap-flow:inherit;"
     },
@@ -237,14 +245,6 @@
     {
       "class": "wrap-flow:unset",
       "css": "wrap-flow:unset;"
-    },
-    {
-      "class": "wrap-flow:[both]",
-      "css": "wrap-flow:both;"
-    },
-    {
-      "class": "wrap-flow:$flow",
-      "css": "wrap-flow:var(--flow);"
     }
   ],
   "wrap-through": [
@@ -255,6 +255,10 @@
     {
       "class": "wrap-through:none",
       "css": "wrap-through:none;"
+    },
+    {
+      "class": "wrap-through:$mode",
+      "css": "wrap-through:var(--mode);"
     },
     {
       "class": "wrap-through:inherit",
@@ -275,10 +279,6 @@
     {
       "class": "wrap-through:unset",
       "css": "wrap-through:unset;"
-    },
-    {
-      "class": "wrap-through:$mode",
-      "css": "wrap-through:var(--mode);"
     }
   ]
 }

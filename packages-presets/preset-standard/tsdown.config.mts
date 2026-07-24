@@ -2,6 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: {
+    constants: "src/constants.ts",
     index: "src/index.ts",
     // Light subpath for the runtime merger — pull only the internal conflict
     // table / pre-bound `cn`, not the preset's rules/theme/transformers.

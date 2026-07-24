@@ -1,6 +1,6 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeGlobalValueRule, makeStaticRules } from "../helpers";
+import { h, makeGlobalStaticRules, makeGlobalValueRule, withGlobalKeywords } from "../helpers";
 import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter } from "../helpers/css-identifier";
 import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
@@ -12,7 +12,7 @@ const numberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)%?$/;
 const voiceVolumeKeywords = new Set(["x-soft", "soft", "medium", "loud", "x-loud"]);
-const voiceVolumeSingleKeywords = new Set(["silent", ...voiceVolumeKeywords, ...constants.globalKeywords]);
+const voiceVolumeSingleKeywords = new Set(withGlobalKeywords(["silent", ...voiceVolumeKeywords]));
 
 type SpeechValueResolver = (value: string) => string | number | undefined;
 
@@ -164,26 +164,26 @@ function speechValueRule(matcher: RegExp, property: string, resolve: SpeechValue
 
 export const speech: Rule<Theme>[] = [
   // Aural box model: pause is outside cue, cue is outside rest.
-  ...makeStaticRules("pause-before", constants.speechBoundaryValues),
-  ...makeStaticRules("pause-after", constants.speechBoundaryValues),
+  ...makeGlobalStaticRules("pause-before", constants.speechBoundaryValues),
+  ...makeGlobalStaticRules("pause-after", constants.speechBoundaryValues),
 
-  ...makeStaticRules("rest-before", constants.speechBoundaryValues),
-  ...makeStaticRules("rest-after", constants.speechBoundaryValues),
+  ...makeGlobalStaticRules("rest-before", constants.speechBoundaryValues),
+  ...makeGlobalStaticRules("rest-after", constants.speechBoundaryValues),
 
-  ...makeStaticRules("cue-before", constants.cueValues),
-  ...makeStaticRules("cue-after", constants.cueValues),
+  ...makeGlobalStaticRules("cue-before", constants.cueValues),
+  ...makeGlobalStaticRules("cue-after", constants.cueValues),
 
   // Speaking and voice controls.
-  ...makeStaticRules("speak", constants.speakValues),
+  ...makeGlobalStaticRules("speak", constants.speakValues),
 
-  ...makeStaticRules("voice-balance", constants.voiceBalanceValues),
-  ...makeStaticRules("voice-duration", constants.voiceDurationValues),
-  ...makeStaticRules("voice-family", constants.voiceFamilyValues),
-  ...makeStaticRules("voice-pitch", constants.voicePitchRangeValues),
-  ...makeStaticRules("voice-range", constants.voicePitchRangeValues),
-  ...makeStaticRules("voice-rate", constants.voiceRateValues),
-  ...makeStaticRules("voice-stress", constants.voiceStressValues),
-  ...makeStaticRules("voice-volume", constants.voiceVolumeValues),
+  ...makeGlobalStaticRules("voice-balance", constants.voiceBalanceValues),
+  ...makeGlobalStaticRules("voice-duration", constants.voiceDurationValues),
+  ...makeGlobalStaticRules("voice-family", constants.voiceFamilyValues),
+  ...makeGlobalStaticRules("voice-pitch", constants.voicePitchRangeValues),
+  ...makeGlobalStaticRules("voice-range", constants.voicePitchRangeValues),
+  ...makeGlobalStaticRules("voice-rate", constants.voiceRateValues),
+  ...makeGlobalStaticRules("voice-stress", constants.voiceStressValues),
+  ...makeGlobalStaticRules("voice-volume", constants.voiceVolumeValues),
   speechValueRule(/^pause-before:(.+)$/, "pause-before", nonNegativeTime, ["pause-before:<ms>", "pause-before:(none|weak|medium|strong)", "pause-before:[]"]),
   speechValueRule(/^pause-after:(.+)$/, "pause-after", nonNegativeTime, ["pause-after:<ms>", "pause-after:(none|weak|medium|strong)", "pause-after:[]"]),
   speechValueRule(/^rest-before:(.+)$/, "rest-before", nonNegativeTime, ["rest-before:<ms>", "rest-before:(none|weak|medium|strong)", "rest-before:[]"]),
