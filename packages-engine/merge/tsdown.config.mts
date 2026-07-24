@@ -1,8 +1,6 @@
 import { defineConfig } from "tsdown";
-import { packageBuildDefaults } from "../../scripts/tsdown-defaults.mjs";
 
 export default defineConfig({
-  ...packageBuildDefaults,
   entry: {
     index: "src/index.ts",
   },
@@ -11,5 +9,17 @@ export default defineConfig({
     // not load Core's Node-oriented root entry.
     alwaysBundle: ["@teacss/core"],
   },
+  format: ["esm"],
+  sourcemap: false,
+  treeshake: true,
+  exports: true,
+  minify: true,
+  clean: true,
+  dts: true,
   failOnWarn: true,
+  fixedExtension: false,
+  outExtensions: () => ({
+    js: ".js",
+    dts: ".d.ts",
+  }),
 });

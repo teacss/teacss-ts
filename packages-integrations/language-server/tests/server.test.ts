@@ -18,7 +18,6 @@ function buildServer() {
       join(here, "..", "src"),
       join(here, "..", "package.json"),
       join(here, "..", "tsdown.config.mts"),
-      join(repoRoot, "scripts", "tsdown-defaults.mjs"),
       join(repoRoot, "packages-integrations", "language-service", "src"),
       join(repoRoot, "packages-engine", "autocomplete", "src"),
       join(repoRoot, "packages-engine", "config", "src"),

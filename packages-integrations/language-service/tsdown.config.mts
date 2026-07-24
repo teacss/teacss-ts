@@ -1,11 +1,10 @@
 import { defineConfig } from "tsdown";
-import { packageBuildDefaults } from "../../scripts/tsdown-defaults.mjs";
 
 export default defineConfig({
-  ...packageBuildDefaults,
   entry: {
     index: "src/index.ts",
   },
+  format: ["esm"],
   platform: "node",
   deps: {
     alwaysBundle: ["@teacss/core"],
@@ -14,4 +13,12 @@ export default defineConfig({
       neverBundle: ["@teacss/autocomplete", "@teacss/config", "@teacss/core", "@teacss/preset-standard", "@teacss/runtime"],
     },
   },
+  sourcemap: false,
+  treeshake: true,
+  exports: true,
+  minify: true,
+  clean: true,
+  dts: true,
+  fixedExtension: false,
+  outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
 });
