@@ -134,9 +134,9 @@ function SvgColorTokenReference({ property, rows, target }: { property: SvgColor
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({
       title: group.family,
+      adaptiveColumns: true,
       dataValue: group.family,
       hideTitle: true,
-      tokenColumns: 6 as const,
       rows: referenceRows(group.rows),
     })),
     {

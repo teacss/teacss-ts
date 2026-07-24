@@ -1,8 +1,21 @@
 import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
-import { MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
+import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 
 describe("SVG story presentation", () => {
+  it("keeps fill color theme tokens intact in an adaptive layout", () => {
+    const html = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <FillDemo />
+      </DemoAuditModeProvider>,
+    );
+
+    expect(html.includes('data-token-layout="adaptive"')).toEqual(true);
+    expect(html.includes('data-token-columns="6"')).toEqual(false);
+  });
+
   it("keeps real SVG markers and paint geometry in the authored examples", () => {
     const markerHtml = renderDemo(MarkerStartDemo);
     const paintHtml = renderDemo(PaintOrderDemo);
