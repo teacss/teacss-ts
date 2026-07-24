@@ -1,7 +1,6 @@
 import type { RuleContext } from "@teacss/core";
-import { cssNamedColors, getOwn } from "@teacss/rule-helpers";
+import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
-import { h } from "./index";
 import { isValidOpacityModifier } from "./opacity";
 
 export { cssNamedColors };

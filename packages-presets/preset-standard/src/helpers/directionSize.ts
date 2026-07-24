@@ -1,7 +1,6 @@
 import type { CSSEntries, DynamicMatcher, RuleContext } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
+import { getOwn, handler } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
-import { handler } from "./index";
 import { type DirectionKey, directionMap, isDirectionKey } from "./mappings";
 
 type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, direction: DirectionKey) => string | number | undefined;
