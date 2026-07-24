@@ -70,7 +70,6 @@ export const layouts: Rule<Theme>[] = [
   ...makeGlobalRules("clear", constants.clearValues),
   ...makeGlobalRules("position", constants.positionValues),
   ...makeStaticRules("z-index", constants.zIndexValues),
-  ...makeGlobalRules("overlay", constants.overlayValues),
   ...makeGlobalRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),
   ...makeGlobalRules("position-try", constants.positionTryValues),
@@ -78,7 +77,6 @@ export const layouts: Rule<Theme>[] = [
 
   makeGlobalValueRule(/^d:(.+)$/, "display", ["d:[]"]),
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": integerValue(v) }), { autocomplete: ["z-index:<num>"] }],
-  makeGlobalValueRule(/^overlay:(.+)$/, "overlay", ["overlay:auto", "overlay:none"]),
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": anchorNameValue(v) }), { autocomplete: ["anchor-name:(none|--anchor|inherit|initial|revert|revert-layer|unset)", "anchor-name:[--anchor,_--tooltip]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": positionAnchorValue(v) }), { autocomplete: ["position-anchor:(normal|none|auto|match-parent|--anchor|inherit|initial|revert|revert-layer|unset)"] }],
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],

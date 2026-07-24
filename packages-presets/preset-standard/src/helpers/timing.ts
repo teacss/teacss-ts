@@ -108,7 +108,7 @@ function isLinear(value: string): boolean {
   );
 }
 
-export function isCssEasingValue(value: string): boolean {
+function isCssEasingValue(value: string): boolean {
   const items = splitTopLevelCommas(value);
   return items.length > 0 && items.every((item) => (easingKeywords as readonly string[]).includes(item) || isCubicBezier(item) || isSteps(item) || isLinear(item) || inferNumericFunction(item, new Set()) === "unknown");
 }

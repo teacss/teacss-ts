@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h } from "@teacss/rule-helpers";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 import { makeGlobalRules, resolveStopColor } from "../helpers";
-import { splitTopLevelWhitespace } from "../helpers/css-scanner";
 import type { Theme } from "../types";
 
 const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";

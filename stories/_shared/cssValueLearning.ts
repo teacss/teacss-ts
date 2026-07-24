@@ -578,7 +578,6 @@ function publishingAndLayoutExplanationFor(decl: CssLearningDeclaration): string
   if (decl.property === "footnote-policy") return `Keeps footnote references and notes together using the ${decl.value} policy.`;
   if (decl.property === "text-decoration-line") {
     if (decl.value === "none") return "Removes visible text decoration lines.";
-    if (decl.value === "blink") return "Requests the deprecated blink decoration; conforming browsers may keep it visually static.";
     if (decl.value === "spelling-error" || decl.value === "grammar-error") return `Uses the browser's ${decl.value} decoration, whose rendering is user-agent defined.`;
     if (decl.value === "underline" || decl.value === "overline") return `Draws an ${decl.value} text decoration line.`;
     return `Draws a ${decl.value} text decoration line.`;
@@ -637,7 +636,6 @@ function interactionAndSpeechExplanationFor(decl: CssLearningDeclaration): strin
   if (decl.property === "position-anchor") return `Positions against the ${decl.value} anchor target.`;
   if (decl.property === "position-try") return `Sets anchor-position fallback order and candidates with ${decl.value}.`;
   if (decl.property === "position-visibility") return `Controls anchor-position visibility with ${decl.value}.`;
-  if (decl.property === "overlay") return `Controls top-layer overlay rendering with ${decl.value}.`;
   if (decl.property === "reading-flow") return `Controls speech and sequential navigation order with ${decl.value}.`;
   if (decl.property === "reading-order") return `Places the item in reading-order group ${decl.value}.`;
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;

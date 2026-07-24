@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { resolveThemeVariable } from "./index";
+import { resolveThemeVariable } from "./resolve-theme-variable";
 
 describe("resolveThemeVariable", () => {
   it("resolves theme variable references with fast string and array keys", () => {

@@ -126,9 +126,11 @@ describe("clear", () => {
 });
 
 describe("overlay", () => {
-  assertRule("overlay:auto", ".overlay\\:auto{overlay:auto;}");
-  assertRule("overlay:none", ".overlay\\:none{overlay:none;}");
-  assertRule("overlay:inherit", ".overlay\\:inherit{overlay:inherit;}");
+  assertRule("overlay:auto", "");
+  assertRule("overlay:none", "");
+  assertRule("overlay:inherit", "");
+  assertRule("overlay:[auto]", "");
+  assertRule("overlay:$overlay", "");
   assertRule("overlay:foo", "");
 });
 

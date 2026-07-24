@@ -3,7 +3,7 @@ import { LAYER_PRIMITIVES } from "@teacss/core";
 import { hyphenToSpace, makeShorthandRules, makeStaticRules, propsToValueMap } from "@teacss/rule-helpers";
 
 describe("propsToValueMap", () => {
-  it("builds a record by default with identity transform", () => {
+  it("builds an identity record by default", () => {
     expect(propsToValueMap(["a", "b"])).toEqual({ a: "a", b: "b" });
   });
 

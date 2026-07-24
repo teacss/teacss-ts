@@ -30,7 +30,7 @@
     },
     {
       "class": "flex:initial",
-      "css": "flex:0 1 auto;"
+      "css": "flex:initial;"
     },
     {
       "class": "flex:revert",

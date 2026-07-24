@@ -2,7 +2,7 @@ import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { modeSelector } from "../conditions/media";
-import { camelToKebab } from "../helpers/camelToKebab";
+import { camelToKebab } from "../helpers/camel-to-kebab";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";

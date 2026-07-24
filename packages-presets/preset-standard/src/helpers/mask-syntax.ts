@@ -1,5 +1,5 @@
 import { numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
-import { findLastTopLevelDelimiter } from "./css-scanner";
+import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;

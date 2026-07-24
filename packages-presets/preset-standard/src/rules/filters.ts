@@ -28,7 +28,7 @@ function isDirectNegative(value: string): boolean {
   return /^\s*-(?:\d|\.\d)/.test(value);
 }
 
-export function filterAmount(value?: string) {
+function filterAmount(value?: string) {
   if (!value) return "100%";
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isDirectNegative(arbitrary) || !isCssNumberOrPercentageValue(arbitrary) ? undefined : arbitrary;
@@ -39,7 +39,7 @@ export function filterAmount(value?: string) {
   return h.percent(value);
 }
 
-export function nonnegativeLength(value: string) {
+function nonnegativeLength(value: string) {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isDirectNegative(arbitrary) || !isCssLengthValue(arbitrary) ? undefined : arbitrary;
   const variable = h.cssvar(value);
@@ -53,7 +53,7 @@ export function nonnegativeLength(value: string) {
   return match != null && (match[1].toLowerCase() === "q" || h.px(`1${match[1]}`) != null) ? value : undefined;
 }
 
-export function hueRotateValue(value: string): string | undefined {
+function hueRotateValue(value: string): string | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssAngleOrZeroValue(arbitrary) ? arbitrary : undefined;
   return h.cssvar.degree(value);

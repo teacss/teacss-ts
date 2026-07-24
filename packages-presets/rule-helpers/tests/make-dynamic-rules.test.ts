@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { h, makeArbitraryValueRule, makeGlobalValueRule } from "@teacss/rule-helpers";
 
 describe("makeArbitraryValueRule", () => {
-  it("builds a bracket and CSS-variable fallback rule", () => {
+  it("builds a bracket and CSS variable fallback rule", () => {
     const matcher = /^overflow:(.+)$/;
     const rule = makeArbitraryValueRule(matcher, "overflow", "overflow:[]");
 

@@ -4,7 +4,6 @@ export const interactionOverlaps: Overlaps = {
   "anchor-scope": ["anchor-scope"],
   "position-try": positionTryAtoms,
   "position-vis": ["position-visibility"],
-  overlay: ["overlay"],
   "reading-flow": ["reading-flow"],
   "reading-order": ["reading-order"],
 

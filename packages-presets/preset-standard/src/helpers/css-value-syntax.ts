@@ -1,4 +1,4 @@
-export { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-scanner";
+export { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 export { isCssColorValue } from "./css-syntax/color";
 export {
   cssLengthPercentageRe,

@@ -1,6 +1,6 @@
 import { escapeRegExp, isStaticRule, type Rule, type RuleMeta, toArray } from "@teacss/core";
 import { globalKeywords } from "./constants";
-import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./makeStaticRules";
+import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./make-static-rules";
 
 const globalKeywordPattern = globalKeywords.join("|");
 const globalKeywordSet = new Set<string>(globalKeywords);
@@ -10,7 +10,7 @@ type GlobalRuleMeta = RuleMeta & {
   [globalRuleName]?: string;
 };
 
-function getGlobalRuleName(rule: Rule): string | undefined {
+function getGlobalRuleName<Theme extends object>(rule: Rule<Theme>): string | undefined {
   return (rule[2] as GlobalRuleMeta | undefined)?.[globalRuleName];
 }
 
@@ -43,15 +43,12 @@ export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticR
   const prefixes = options.meta?.prefix == null ? [""] : toArray(options.meta.prefix);
 
   for (const name of ruleNames) {
-    const globalRule: Rule = [
-      new RegExp(`^${escapeRegExp(name)}:(${globalKeywordPattern})$`),
-      ([, value]) => bodyFor(value),
-      {
-        ...options.meta,
-        autocomplete: [...autocomplete, ...prefixes.map((prefix) => `${prefix}${name}:<globalKeyword>`)],
-        [globalRuleName]: name,
-      },
-    ];
+    const meta: GlobalRuleMeta = {
+      ...options.meta,
+      autocomplete: [...autocomplete, ...prefixes.map((prefix) => `${prefix}${name}:<globalKeyword>`)],
+      [globalRuleName]: name,
+    };
+    const globalRule: Rule = [new RegExp(`^${escapeRegExp(name)}:(${globalKeywordPattern})$`), ([, value]) => bodyFor(value), meta];
     rules.push(globalRule);
   }
 
@@ -75,6 +72,7 @@ export function routeGlobalKeywordsToExactRules<Theme extends object>(rules: rea
     const name = getGlobalRuleName(rule);
     if (name != null) names.add(name);
   }
+  if (names.size === 0) return [...rules];
 
   return rules.map((rule) => {
     if (isStaticRule(rule) || getGlobalRuleName(rule) != null) return rule;

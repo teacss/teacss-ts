@@ -13,7 +13,7 @@
  *   rtl / ltr          -> [dir="rtl"] … / [dir="ltr"] …
  */
 
-import { escapeSelector, type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
+import { type ConditionResolver, escapeSelector, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import type { ModeSelectors } from "../types";
 import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";

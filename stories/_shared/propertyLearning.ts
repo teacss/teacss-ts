@@ -164,7 +164,6 @@ const directIntros: Record<string, string> = {
   "outline-style": "Sets the stroke style used by an outline.",
   "outline-width": "Sets the thickness of an outline.",
   "overscroll-behavior": "Controls whether scroll gestures chain to a parent scroller when this scroller reaches an edge.",
-  overlay: "Controls whether a top-layer element remains rendered as an overlay during transitions.",
   orphans: "Sets the minimum number of lines that must remain before a page or column break.",
   overflow: "Controls what happens when content is larger than the box on one or both axes.",
   "overflow-anchor": "Controls whether the browser may use the element to stabilize scroll position when content changes.",

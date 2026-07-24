@@ -1,8 +1,4 @@
-function isCssNameCharacter(character: string | undefined): boolean {
-  if (character == null) return false;
-  const code = character.charCodeAt(0);
-  return character === "-" || character === "_" || (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code >= 0x80;
-}
+import { isCssNameCharacter } from "./css-identifier";
 
 /** Find an exact CSS function token, excluding suffixes such as `mytheme()`. */
 export function findCssFunctionStart(value: string, name: string, searchFrom = 0): number {

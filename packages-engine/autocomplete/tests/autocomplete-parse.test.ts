@@ -627,7 +627,7 @@ describe("autocomplete-parse", () => {
   });
 
   it("keeps directed theme traversal when a zero-width group requests leaves only", () => {
-    const values = Object.fromEntries(Array.from({ length: 20 }, (_, family) => [`noise-${family}`, Object.fromEntries(Array.from({ length: 10 }, (_, step) => [`${step}`, step]))]));
+    const values: Record<string, Record<string, number | string>> = Object.fromEntries(Array.from({ length: 20 }, (_, family) => [`noise-${family}`, Object.fromEntries(Array.from({ length: 10 }, (_, step) => [`${step}`, step]))]));
     values.brand = { 500: "brand" };
     const budget = {
       maxAttempts: 10,

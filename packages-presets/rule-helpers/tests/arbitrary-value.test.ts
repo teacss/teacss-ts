@@ -1,5 +1,16 @@
 import { describe, expect, it } from "bun:test";
-import { decodeArbitraryValue } from "../src/arbitrary-value";
+import { decodeArbitraryValue, isBareDashedIdentifier } from "../src/arbitrary-value";
+
+describe("isBareDashedIdentifier", () => {
+  it("accepts complete CSS dashed identifiers only", () => {
+    expect(isBareDashedIdentifier("--theme")).toEqual(true);
+    expect(isBareDashedIdentifier("--café")).toEqual(true);
+    expect(isBareDashedIdentifier("--\\31 0")).toEqual(true);
+    expect(isBareDashedIdentifier("--")).toEqual(false);
+    expect(isBareDashedIdentifier("--bad(")).toEqual(false);
+    expect(isBareDashedIdentifier("--bad\\\n")).toEqual(false);
+  });
+});
 
 describe("decodeArbitraryValue", () => {
   it("decodes plain bracket values without changing their bodies", () => {

@@ -72,6 +72,17 @@ Use `isCssIdentifier` to validate a complete CSS identifier,
 `decodeCssIdentifier` when escaped spellings need a shared identity. These
 primitives support non-ASCII names and CSS escapes.
 
+Import generic top-level CSS value scanners from the dedicated subpath so
+presets can share token splitting without loading the rule-authoring entry:
+
+```ts
+import {
+  findClosingParenthesis,
+  splitTopLevelCommas,
+  splitTopLevelWhitespace,
+} from "@teacss/rule-helpers/css-syntax";
+```
+
 ## Status
 
 Pre-1.0. Helper behavior is kept framework-neutral and preset-oriented.

@@ -1,5 +1,5 @@
 import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "@teacss/rule-helpers";
-import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "../css-scanner";
+import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 
 /** True when a complete value is a syntactically valid unresolved var() or env() substitution. */
@@ -128,7 +128,7 @@ export function areCssSubstitutionFallbacksValid(value: string, validateValue: (
   return true;
 }
 
-export function isValidSubstitutionHead(name: string, head: string): boolean {
+function isValidSubstitutionHead(name: string, head: string): boolean {
   if (name === "var") return isCssDashedIdentifier(head);
   if (name !== "env") return false;
   const tokens = splitTopLevelWhitespace(head);

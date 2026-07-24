@@ -43,7 +43,7 @@ export interface ShorthandRuleOptions extends Omit<RuleMeta, "layer"> {
   property?: StaticRuleProperty;
 }
 
-/** Build bare shorthand rules that belong in the primitives layer by default. */
+/** Create bare shorthand rules that belong in the primitives layer by default. */
 export function makeShorthandRules(names: ShorthandRuleNames, value: ShorthandRuleValue, options: ShorthandRuleOptions = {}): StaticRule[] {
   const ruleNames = normalizeStaticRuleNames(typeof names === "string" ? [names] : names);
   if (ruleNames.length === 0) return [];
@@ -138,7 +138,7 @@ export function createStaticRuleBodyResolver(property: string | undefined, value
 }
 
 /**
- * Build static enum rules.
+ * Create static enum rules.
  *
  * @param names one prefix (`"cursor"`) or several (`["display", "d"]`); the first
  *   string prefix is primary and supplies the default CSS property. Include `false`

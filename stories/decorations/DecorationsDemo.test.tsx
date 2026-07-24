@@ -108,7 +108,8 @@ describe("decoration demos", () => {
     expect(lineHtml.includes('data-decorations-core-token="noneline"')).toEqual(false);
     expect(lineHtml.includes("Bare shorthands")).toEqual(false);
     expect(lineHtml.includes("Draws an underline decoration line.")).toEqual(true);
-    expect(lineHtml.includes("The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.")).toEqual(true);
+    expect(lineHtml.includes("deprecated blink decoration")).toEqual(false);
+    expect(lineHtml.includes("The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.")).toEqual(false);
     expect(emphasisHtml.includes(">CSS keywords</h4>")).toEqual(true);
     expect(emphasisHtml.includes(">Supported forms</h4>")).toEqual(true);
     expect(emphasisHtml.indexOf(">CSS keywords</h4>") < emphasisHtml.indexOf('data-decorations-core-token="text-emphasis:filled"')).toEqual(true);

@@ -13,10 +13,6 @@
       "css": "text-decoration-line:line-through;"
     },
     {
-      "class": "decoration-line:blink",
-      "css": "text-decoration-line:blink;"
-    },
-    {
       "class": "decoration-line:spelling-error",
       "css": "text-decoration-line:spelling-error;"
     },

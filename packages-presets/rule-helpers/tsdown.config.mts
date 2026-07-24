@@ -3,6 +3,7 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
   entry: {
     constants: "src/constants.ts",
+    "css-syntax": "src/css-syntax.ts",
     index: "src/index.ts",
   },
   deps: {

@@ -1,6 +1,6 @@
 import { consumeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
 import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "@teacss/rule-helpers/constants";
-import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "../css-scanner";
+import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 

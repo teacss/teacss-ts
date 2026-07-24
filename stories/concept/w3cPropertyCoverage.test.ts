@@ -46,14 +46,14 @@ describe("W3C coverage invariants", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       alias: 2,
       compatibility: 1,
-      direct: 568,
+      direct: 567,
       groups: 85,
       pending: 1,
       planned: 6,
       recipe: 2,
-      supported: 573,
+      supported: 572,
       total: 725,
-      unsupported: 145,
+      unsupported: 146,
     });
   });
 });
@@ -74,6 +74,13 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("all")?.relation).toEqual("not-provided");
     expect(coverageRow("all")?.syntax).toEqual([]);
     expect(coverageRow("all")?.note.includes("`reset:` element profiles")).toEqual(true);
+  });
+
+  it("does not expose the user-agent-only overlay property as author syntax", () => {
+    expect(coverageRow("overlay")?.teacss).toEqual("unsupported");
+    expect(coverageRow("overlay")?.relation).toEqual("not-provided");
+    expect(coverageRow("overlay")?.syntax).toEqual([]);
+    expect(coverageRow("overlay")?.note.includes("user agent")).toEqual(true);
   });
 
   it("distinguishes direct properties from recipes and compatibility output", () => {

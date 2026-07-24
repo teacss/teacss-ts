@@ -52,8 +52,3 @@ export function withNot(resolver: ConditionResolver): ConditionResolver {
     return positive;
   };
 }
-
-/** Wrap each resolver in a list with {@link withNot}. */
-export function withNotAll(resolvers: ConditionResolver[]): ConditionResolver[] {
-  return resolvers.map(withNot);
-}

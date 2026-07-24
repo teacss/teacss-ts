@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnchorNameDemo, AnchorScopeDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionVisibilityDemo } from "./AnchorPositioningDemos";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -103,32 +103,6 @@ describe("ZIndexDemo", () => {
     expect(html.includes('data-example-mode="cascade-reference"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
     expect(html.includes('data-source="z-index:inherit z-index:initial z-index:revert z-index:revert-layer z-index:unset"')).toEqual(true);
-  });
-});
-
-describe("OverlayDemo", () => {
-  it("organizes examples across overlay authoring forms", () => {
-    const html = renderToStaticMarkup(<OverlayDemo />);
-
-    expect(html.includes("Top-layer transition states")).toEqual(true);
-    expect(html.includes("Authored values")).toEqual(true);
-    expect(html.includes("Global keywords")).toEqual(true);
-    expect(html.includes("overlay:auto")).toEqual(true);
-    expect(html.includes("overlay:none")).toEqual(true);
-    expect(html.includes("overlay:[auto]")).toEqual(true);
-    expect(html.includes("overlay:$overlay")).toEqual(true);
-    expect(html.includes("overlay:inherit")).toEqual(true);
-    expect(html.includes("overlay:initial")).toEqual(true);
-    expect(html.includes("overlay:revert")).toEqual(true);
-    expect(html.includes("overlay:revert-layer")).toEqual(true);
-    expect(html.includes("overlay:unset")).toEqual(true);
-    expect(html.includes('data-overlay-fallback="overlay:auto"')).toEqual(true);
-    expect(html.includes('data-overlay-fallback="overlay:none"')).toEqual(true);
-    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
-    expect(html.includes("Static preview: overlay needs a real top-layer lifecycle")).toEqual(true);
-    expect(html.includes("page stays dimmed")).toEqual(false);
-    expect(html.includes("top-layer panel")).toEqual(false);
-    expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
 

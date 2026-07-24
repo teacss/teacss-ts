@@ -48,7 +48,7 @@ const borderSpacing: DynamicMatcher<Theme> = ([, size], { theme }) => {
 };
 
 export const tables: Rule<Theme>[] = [
-  // Enum properties: keyword/global statics + a dynamic fallback for arbitrary `[…]` / `$var`.
+  // Enum properties: static ordinary keywords plus dynamic CSS-wide / arbitrary / `$var` fallbacks.
   ...makeGlobalRules("border-collapse", constants.borderCollapseValues),
   // Full name only — no `table:` abbrev (it isn't a CSS property and reads as a `table` shorthand).
   ...makeGlobalRules("table-layout", constants.tableLayoutValues),

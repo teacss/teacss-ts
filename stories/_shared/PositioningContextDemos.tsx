@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { demoCompactFrameClassName, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
-import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
-import { BrowserGatedNote } from "./SupportNotes";
+import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
 const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
 const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
@@ -748,125 +747,6 @@ export function ZIndexDemo() {
       note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements."
       exampleGroups={zIndexExampleGroups}
       sourceHint="z-index:inherit z-index:initial z-index:revert z-index:revert-layer z-index:unset"
-    />
-  );
-}
-
-const overlaySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[320px] min-w:0 max-w:full";
-
-function OverlayToken({ className }: { className: string }) {
-  return <TokenLabel>{className}</TokenLabel>;
-}
-
-function OverlayTokenRow({ tokens }: { tokens: readonly string[] }) {
-  return (
-    <p className={positionSampleLabelClassName}>
-      {tokens.map((token) => (
-        <OverlayToken key={token} className={token} />
-      ))}
-    </p>
-  );
-}
-
-function OverlayLayerSample({ className, supporting, tokens = [className], variables }: { className: string; supporting: string; tokens?: readonly string[]; variables?: CSSProperties }) {
-  return (
-    <div className={overlaySampleClassName}>
-      <OverlayTokenRow tokens={tokens} />
-      <article className={`${demoCompactFrameClassName} box-sizing:border-box min-h:[172px] p:3x d:grid gap:2x align-content:start overflow:auto`} data-overlay-fallback={className} data-example-mode="ordinary-flow-fallback">
-        <strong className="font-size:[12.5px]">Static top-layer reference</strong>
-        <div className={`${className} ${boxClassName} min-h:[54px] d:grid place-items:center text-align:center`} data-overlay-target={className} style={variables}>
-          declared {className}
-        </div>
-        <p className="m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">{supporting}</p>
-        <p className="m:0 font-size:[12px] line-height:[1.45] text-color:[#0f766e]">A visible difference requires a real dialog or popover entering or leaving the top layer through a discrete transition.</p>
-      </article>
-    </div>
-  );
-}
-
-function OverlayGlobalKeywordsSample() {
-  const tokens = ["overlay:inherit", "overlay:initial", "overlay:revert", "overlay:revert-layer", "overlay:unset"] as const;
-
-  return (
-    <div className={overlaySampleClassName}>
-      <OverlayTokenRow tokens={tokens} />
-      <div className={`${demoCompactFrameClassName} min-h:[136px] p:3x d:grid gap:2x align-content:start overflow:auto`}>
-        <p className="m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">Cascade keywords choose where the overlay value comes from. They do not create a top-layer lifecycle or visible transition on these ordinary elements.</p>
-        <div className="d:flex flex-wrap:wrap gap:2x">
-          <span className={`overlay:inherit ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:inherit" data-example-mode="ordinary-flow-fallback">
-            inherit
-          </span>
-          <span className={`overlay:initial ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:initial" data-example-mode="ordinary-flow-fallback">
-            initial
-          </span>
-          <span className={`overlay:revert ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:revert" data-example-mode="ordinary-flow-fallback">
-            revert
-          </span>
-          <span className={`overlay:revert-layer ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:revert-layer" data-example-mode="ordinary-flow-fallback">
-            revert-layer
-          </span>
-          <span className={`overlay:unset ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:unset" data-example-mode="ordinary-flow-fallback">
-            unset
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const overlayExtraReferenceRows = [standardGeneratedReferenceRow("overlay:[auto]", "overlay:auto;", "Uses bracket syntax for an exact overlay value."), standardGeneratedReferenceRow("overlay:$overlay", "overlay:var(--overlay);", "Reads the overlay value from a CSS variable.")];
-
-const overlayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
-  {
-    title: "Top-layer transition states",
-    note: "overlay:auto preserves top-layer rendering during a discrete exit. overlay:none lets the panel disappear immediately.",
-    samples: [
-      {
-        key: "overlay-keywords",
-        node: (
-          <>
-            <div className={samplesClassName}>
-              <OverlayLayerSample className="overlay:auto" supporting="auto preserves top-layer representation only while an actual discrete exit transition is running." />
-              <OverlayLayerSample className="overlay:none" supporting="none does not preserve that top-layer representation during an actual discrete exit transition." />
-            </div>
-            <BrowserGatedNote>Static preview: overlay needs a real top-layer lifecycle. These ordinary-flow cards keep the classes inspectable without pretending that a dialog or popover is closing.</BrowserGatedNote>
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    title: "Authored values",
-    note: "Bracket syntax preserves an exact overlay value. $ variables allow a custom property to decide whether the top-layer overlay is kept.",
-    samples: [
-      {
-        key: "overlay-authored",
-        node: (
-          <div className={samplesClassName}>
-            <OverlayLayerSample className="overlay:[auto]" supporting="Bracket syntax emits the exact auto value for use in a real top-layer transition." />
-            <OverlayLayerSample className="overlay:$overlay" variables={{ "--overlay": "auto" } as CSSProperties} supporting="The custom property resolves to auto for a real top-layer transition." />
-          </div>
-        ),
-      },
-    ],
-  },
-  {
-    title: "Global keywords",
-    note: "Global cascade keywords are available when overlay should inherit, reset, or roll back through the cascade.",
-    samples: [{ key: "overlay-globals", node: <OverlayGlobalKeywordsSample /> }],
-  },
-];
-
-export function OverlayDemo() {
-  return (
-    <PositioningCanvas
-      title="overlay"
-      intro="Controls whether a top-layer element remains rendered as an overlay while display or overlay changes transition discretely."
-      property="overlay"
-      label="overlay:"
-      note="Overlay utilities are useful for discrete top-layer exits, where a popover or dialog needs to remain represented during its closing transition."
-      exampleGroups={overlayExampleGroups}
-      extraReferenceRows={overlayExtraReferenceRows}
     />
   );
 }

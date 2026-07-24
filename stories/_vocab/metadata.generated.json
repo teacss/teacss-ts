@@ -541,24 +541,6 @@
         }
       }
     },
-    "overlay": {
-      "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": true,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "overlay": {
-          "arbitrary": true,
-          "variable": true,
-          "global": true
-        }
-      }
-    },
     "anchor-name": {
       "tier": "stable",
       "kind": "direct",

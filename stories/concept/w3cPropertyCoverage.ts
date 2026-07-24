@@ -4659,12 +4659,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "overlay",
         "url": "https://www.w3.org/TR/css-position-4/#propdef-overlay",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "overlay:"
-        ],
-        "note": "Supported because `overlay` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overlay:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because CSS Positioned Layout Level 4 reserves direct `overlay` declarations for user agents; authors cannot set the property. Authors may still name `overlay` in transition declarations, but a direct `overlay:` utility would teach an invalid authoring surface."
       }
     ],
   },
@@ -5967,7 +5965,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "decoration-line:"
         ],
-        "note": "Supported because `text-decoration-line` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-line:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The current Editor's Draft defines the supported spelling-error and grammar-error values; Storybook labels their user-agent-defined rendering and the deprecated blink behavior explicitly."
+        "note": "Supported because `text-decoration-line` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-line:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The current Editor's Draft defines the supported spelling-error and grammar-error values; TeaCSS intentionally omits the deprecated blink value."
       },
       {
         "property": "text-decoration-style",

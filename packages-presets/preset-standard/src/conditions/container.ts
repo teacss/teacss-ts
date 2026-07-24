@@ -57,6 +57,3 @@ export function createContainerConditionResolver(containers: ContainerMap = DEFA
     return undefined;
   };
 }
-
-/** Default container resolver. */
-export const containerConditionResolver: ConditionResolver = createContainerConditionResolver();

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { AnchorNameDemo, AnchorScopeDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionVisibilityDemo } from "../_shared/AnchorPositioningDemos";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 
 const meta = {
@@ -17,7 +17,6 @@ export const BoxSizing: Story = standardStory("layouts", "box-sizing", BoxSizing
 export const Float: Story = standardStory("layouts", "float", FloatDemo);
 export const Clear: Story = standardStory("layouts", "clear", ClearDemo);
 export const ZIndex: Story = standardStory("layouts", "z-index", ZIndexDemo);
-export const Overlay: Story = standardStory("layouts", "overlay", OverlayDemo);
 export const AnchorName: Story = standardStory("layouts", "anchor-name", AnchorNameDemo);
 export const AnchorScope: Story = standardStory("layouts", "anchor-scope", AnchorScopeDemo);
 export const PositionAnchor: Story = standardStory("layouts", "position-anchor", PositionAnchorDemo);

@@ -14,6 +14,7 @@
       "@teacss/runtime/source-generation": ["./packages-engine/runtime/src/source-generation.ts"],
       "@teacss/rule-helpers": ["./packages-presets/rule-helpers/src/index.ts"],
       "@teacss/rule-helpers/constants": ["./packages-presets/rule-helpers/src/constants.ts"],
+      "@teacss/rule-helpers/css-syntax": ["./packages-presets/rule-helpers/src/css-syntax.ts"],
       "@teacss/config": ["./packages-engine/config/src/index.ts"],
       "@teacss/autocomplete": ["./packages-engine/autocomplete/src/index.ts"],
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],

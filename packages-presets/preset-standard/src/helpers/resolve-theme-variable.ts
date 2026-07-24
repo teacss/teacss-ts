@@ -1,6 +1,6 @@
 import type { Arrayable } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { camelToKebab } from "./camelToKebab";
+import { camelToKebab } from "./camel-to-kebab";
 
 const passthroughThemeKeys = ["DEFAULT", "none", "auto", "full", "base"];
 

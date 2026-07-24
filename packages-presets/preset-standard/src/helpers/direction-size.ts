@@ -19,7 +19,7 @@ export function numberResolver(size: string, defaultValue?: string | number): nu
 }
 
 /**
- * Resolve a spacing-scale value (shared by `p`/`m`, `scroll-m`/`scroll-p`, and the
+ * Resolve a spacing scale value (shared by `p`/`m`, `scroll-m`/`scroll-p`, and the
  * layout edge rules `top`/`inset`/…):
  * - `-1x` (negative named key) → `calc(var(--spacing-1x) * -1)`
  * - `4` (number) → `calc(var(--spacing) * 4)` (`0` → `0`)

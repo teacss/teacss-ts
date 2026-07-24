@@ -106,7 +106,7 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-margin", resolveScrollMarginValue), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
   [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding", resolveScrollPaddingValue), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
-  // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
+  // Dynamic arbitrary-value / css-var fallbacks (static enums win first; CSS-wide keywords use exact dynamic rules).
   makeArbitraryValueRule(/^scroll:(.+)$/, "scroll-behavior", "scroll:[]"),
   makeArbitraryValueRule(/^overscroll:(.+)$/, "overscroll-behavior", "overscroll:[]"),
   makeArbitraryValueRule(/^overscroll-x:(.+)$/, "overscroll-behavior-x", "overscroll-x:[]"),

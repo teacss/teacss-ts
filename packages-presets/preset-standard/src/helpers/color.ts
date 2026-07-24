@@ -1,7 +1,7 @@
 import type { RuleContext } from "@teacss/core";
 import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
+import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import type { Theme } from "../types";
-import { findLastTopLevelDelimiter } from "./css-scanner";
 import { isValidOpacityModifier } from "./opacity";
 
 export { cssNamedColors };
@@ -44,7 +44,7 @@ export function splitOpacity(value: string): [color: string, opacity?: string] {
  * but whose `step` is absent (e.g. `red-20`), so the caller emits nothing rather
  * than bogus raw CSS like `color: red-20`.
  */
-export function resolveColor(color: string, theme: Theme): string | undefined {
+function resolveColor(color: string, theme: Theme): string | undefined {
   // Arbitrary value `[…]`: strip brackets + expand `_`→space via the shared
   // bracket handler, so space-separated color syntaxes work (`[oklch(0.7_0.1_200)]`
   // → `oklch(0.7 0.1 200)`, `[#fff]` → `#fff`, `[var(--x)]` → `var(--x)`).

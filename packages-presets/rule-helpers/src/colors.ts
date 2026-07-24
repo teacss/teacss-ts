@@ -1,4 +1,5 @@
 import { escapeRegExp } from "@teacss/core";
+import { isCssNameCharacter } from "./css-identifier";
 import { getOwn } from "./object";
 import { getStringComponents } from "./utilities";
 
@@ -19,18 +20,12 @@ export const alphaPlaceholders = ["%alpha", "<alpha-value>"];
 export const alphaPlaceholdersRE = new RegExp(alphaPlaceholders.map((v) => escapeRegExp(v)).join("|"), "g");
 const interpolationTokens = new Set([...rectangularColorSpace, ...polarColorSpace, ...hueInterpolationMethods]);
 
-function isCssNameCharacter(character: string | undefined): boolean {
-  if (character == null) return false;
-  const code = character.charCodeAt(0);
-  return character === "-" || character === "_" || character === "\\" || (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code >= 0x80;
-}
-
 export function isInterpolatedMethod(type?: string): boolean {
   if (!type) return false;
 
   let tokenStart = -1;
   for (let index = 0; index <= type.length; index++) {
-    if (isCssNameCharacter(type[index])) {
+    if (type[index] === "\\" || isCssNameCharacter(type[index])) {
       if (tokenStart < 0) tokenStart = index;
       continue;
     }

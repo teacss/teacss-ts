@@ -158,7 +158,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "float", prefixes: ["float"], values: c.floatValues, globals: true },
     { property: "clear", prefixes: ["clear"], values: c.clearValues, globals: true },
     { property: "z-index", prefixes: ["z-index"], values: [...c.zIndexValues, "5", "-5", "[5]", "$layer"], globals: true },
-    { property: "overlay", prefixes: ["overlay"], values: c.overlayValues, globals: true },
     { property: "anchor-name", prefixes: ["anchor-name"], values: ["none", "--anchor", "--tooltip", "[--anchor,_--tooltip]", "$anchor"], globals: true },
     { property: "anchor-scope", prefixes: ["anchor-scope"], values: ["none", "all", "--anchor", "[--anchor,_--tooltip]", "$scope"], globals: true },
     { property: "position-anchor", prefixes: ["position-anchor"], values: ["normal", "none", "auto", "match-parent", "--anchor", "--tooltip", "$anchor"], globals: true },

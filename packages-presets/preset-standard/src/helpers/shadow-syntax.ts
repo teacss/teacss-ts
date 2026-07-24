@@ -1,39 +1,15 @@
 import { h, unitOnlyRE } from "@teacss/rule-helpers";
 import { cssLengthUnitRESource, globalKeywords } from "@teacss/rule-helpers/constants";
-import { isCssLengthValue } from "./css-value-syntax";
+import { splitTopLevelCommas, topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
+import { hasDefiniteNegativeComponent, isCssLengthValue } from "./css-value-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const cssLengthRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthUnitRESource})?$`, "i");
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
 const globalKeywordSet = new Set<string>(globalKeywords);
 
-function hasNegativeTopLevelNumber(value: string): boolean {
-  let depth = 0;
-  let quote: string | undefined;
-
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === "(") {
-      depth++;
-      continue;
-    }
-    if (character === ")") {
-      depth = Math.max(0, depth - 1);
-      continue;
-    }
-    if (depth === 0 && character === "-" && (index === 0 || /[\s,]/.test(value[index - 1])) && /[\d.]/.test(value[index + 1] ?? "")) return true;
-  }
-
-  return false;
+function shadowComponents(value: string): string[] {
+  return topLevelWhitespaceSpans(value).map((span) => span.value);
 }
 
 function isDirectLength(value: string): boolean {
@@ -55,7 +31,7 @@ export function normalizeShadowLength(value: string): string | undefined {
 
 export function isNonnegativeLengthValue(value: string): boolean {
   const arbitrary = decodeArbitraryValue(value);
-  if (arbitrary != null) return splitShadowLayers(arbitrary).length === 1 && splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !hasNegativeTopLevelNumber(arbitrary);
+  if (arbitrary != null) return splitShadowLayers(arbitrary).length === 1 && shadowComponents(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !hasDefiniteNegativeComponent(arbitrary);
   if (value.startsWith("[") || value.endsWith("]")) return false;
   if (isCssVariableToken(value)) return true;
   if (value.startsWith("-") || globalKeywordSet.has(value)) return false;
@@ -63,74 +39,12 @@ export function isNonnegativeLengthValue(value: string): boolean {
 }
 
 export function splitShadowLayers(value: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let quote: string | undefined;
-  let start = 0;
-
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === "\\") {
-      index++;
-      continue;
-    }
-    if (character === "(") depth++;
-    else if (character === ")") depth = Math.max(0, depth - 1);
-    else if (character === "," && depth === 0) {
-      parts.push(value.slice(start, index).trim());
-      start = index + 1;
-    }
-  }
-
-  parts.push(value.slice(start).trim());
-  return parts;
-}
-
-function splitTopLevelWhitespace(value: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let quote: string | undefined;
-  let start = -1;
-
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      if (start < 0) start = index;
-      quote = character;
-      continue;
-    }
-    if (character === "(") depth++;
-    else if (character === ")") depth = Math.max(0, depth - 1);
-
-    if (depth === 0 && /\s/.test(character)) {
-      if (start >= 0) parts.push(value.slice(start, index));
-      start = -1;
-    } else if (start < 0) {
-      start = index;
-    }
-  }
-
-  if (start >= 0) parts.push(value.slice(start));
-  return parts;
+  return splitTopLevelCommas(value);
 }
 
 export function hasInvalidTextShadowRadius(value: string): boolean {
   return splitShadowLayers(value).some((layer) => {
-    const lengths = splitTopLevelWhitespace(layer).filter((component) => cssLengthRe.test(component));
+    const lengths = shadowComponents(layer).filter((component) => cssLengthRe.test(component));
     return lengths.slice(2, 4).some((component) => Number(component.match(cssLengthRe)?.[1]) < 0);
   });
 }

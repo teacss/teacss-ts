@@ -1,7 +1,7 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
 import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/rule-helpers";
+import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { applyOpacity, colorHandler, isValidOpacityModifier, splitOpacity } from "../helpers";
-import { topLevelWhitespaceSpans } from "../helpers/css-scanner";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, normalizeShadowLength, splitShadowLayers } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
@@ -33,7 +33,7 @@ const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [
   defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" }),
 ];
 const INSET_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-inset-shadow-outline-shadow"), defineProperty("--T-inset-shadow-outline-color")];
-export function shadowOutlineLength(value: string): string | number | undefined {
+function shadowOutlineLength(value: string): string | number | undefined {
   if (!isNonnegativeLengthValue(value)) return undefined;
   const escaped = h.bracket.cssvar(value);
   if (escaped != null) return escaped;

@@ -172,12 +172,6 @@ function positionTryGuidance(value: string) {
   return `Tries the ${value} position-area as a fallback when the base anchored position overflows.`;
 }
 
-function overlayGuidance(value: string) {
-  if (value === "auto") return "Keeps a top-layer element represented during discrete display or overlay transitions.";
-  if (value === "none") return "Removes the preserved overlay state so the top-layer element disappears immediately.";
-  return cascadeGuidance("overlay", value);
-}
-
 function positioningGuidance(property: string, value: string, className: string): ReactNode {
   if (property === "display") return displayGuidance(value);
   if (property === "box-sizing") return boxSizingGuidance(value, className);
@@ -198,7 +192,6 @@ function positioningGuidance(property: string, value: string, className: string)
   if (property === "position-area") return positionAreaGuidance(value);
   if (property === "position-visibility") return positionVisibilityGuidance(value);
   if (property === "position-try") return positionTryGuidance(value);
-  if (property === "overlay") return overlayGuidance(value);
   return `Sets ${property} to ${value}.`;
 }
 

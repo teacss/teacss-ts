@@ -140,7 +140,7 @@ describe("text-decoration-line (text-decoration-line / decoration-line)", () => 
   assertRule("decoration-line:overline", ".decoration-line\\:overline{text-decoration-line:overline;}");
   assertRule("decoration-line:line-through", ".decoration-line\\:line-through{text-decoration-line:line-through;}");
   assertRule("decoration-line:strikeline", "");
-  assertRule("decoration-line:blink", ".decoration-line\\:blink{text-decoration-line:blink;}");
+  assertRule("decoration-line:blink", "");
   assertRule("decoration-line:spelling-error", ".decoration-line\\:spelling-error{text-decoration-line:spelling-error;}");
   assertRule("decoration-line:grammar-error", ".decoration-line\\:grammar-error{text-decoration-line:grammar-error;}");
   assertRule("decoration-line:none", ".decoration-line\\:none{text-decoration-line:none;}");

@@ -389,36 +389,6 @@
       "css": "z-index:unset;"
     }
   ],
-  "overlay": [
-    {
-      "class": "overlay:auto",
-      "css": "overlay:auto;"
-    },
-    {
-      "class": "overlay:none",
-      "css": "overlay:none;"
-    },
-    {
-      "class": "overlay:inherit",
-      "css": "overlay:inherit;"
-    },
-    {
-      "class": "overlay:initial",
-      "css": "overlay:initial;"
-    },
-    {
-      "class": "overlay:revert",
-      "css": "overlay:revert;"
-    },
-    {
-      "class": "overlay:revert-layer",
-      "css": "overlay:revert-layer;"
-    },
-    {
-      "class": "overlay:unset",
-      "css": "overlay:unset;"
-    }
-  ],
   "anchor-name": [
     {
       "class": "anchor-name:none",

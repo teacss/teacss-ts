@@ -1,24 +1,8 @@
+import { isCssIdentifier, isCssNameCharacter } from "./css-identifier";
 import { bracketTypeRe } from "./regex";
 
 export function isBareDashedIdentifier(value: string): boolean {
-  if (!value.startsWith("--") || value.length === 2) return false;
-
-  for (let index = 2; index < value.length; index++) {
-    const character = value[index];
-    if (character === "-" || character === "_" || /[a-z0-9]/i.test(character) || character.charCodeAt(0) >= 0x80) continue;
-    if (character !== "\\" || index + 1 >= value.length || /[\n\r\f]/.test(value[index + 1])) return false;
-
-    index++;
-    if (!/[0-9a-f]/i.test(value[index])) continue;
-    let digits = 1;
-    while (digits < 6 && /[0-9a-f]/i.test(value[index + 1] ?? "")) {
-      index++;
-      digits++;
-    }
-    if (/\s/.test(value[index + 1] ?? "")) index++;
-  }
-
-  return true;
+  return value.length > 2 && value.startsWith("--") && isCssIdentifier(value);
 }
 
 function hasBalancedSquareBrackets(value: string): boolean {
@@ -92,10 +76,6 @@ function decodePlainUnderscores(value: string): string {
     }
   }
   return decoded;
-}
-
-function isCssNameCharacter(character: string | undefined): boolean {
-  return character != null && (character === "-" || character === "_" || /[a-z0-9]/i.test(character) || character.charCodeAt(0) >= 0x80);
 }
 
 function isEscaped(value: string, index: number): boolean {

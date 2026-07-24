@@ -39,6 +39,13 @@ describe("makeGlobalRules", () => {
 });
 
 describe("routeGlobalKeywordsToExactRules", () => {
+  it("leaves broad rules untouched when no exact global rules are registered", () => {
+    const broad: DynamicRule = [/^(.+):(.+)$/, ([, property, value]) => ({ [property]: value })];
+    const routed = routeGlobalKeywordsToExactRules([broad]);
+
+    expect(routed[0] === broad).toEqual(true);
+  });
+
   it("routes registered bare globals away from broad preset fallbacks", () => {
     const exact = makeGlobalRules("display", ["block"]);
     const broad: DynamicRule = [/^display:(.+)$/, ([, value]) => ({ display: `broad-${value}` })];

@@ -19,7 +19,7 @@ export { consumeCssEscape, consumeCssIdentifier, consumeCssName, decodeCssIdenti
 export { calcMaxWidthBySize, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "./directive";
 export { makeGlobalRules, routeGlobalKeywordsToExactRules } from "./global-rules";
 export { createValueHandler, type ValueHandler, type ValueHandlerCallback, type ValueHandlerResult } from "./handlers";
-export { makeArbitraryValueRule, makeGlobalValueRule } from "./makeDynamicRules";
+export { makeArbitraryValueRule, makeGlobalValueRule } from "./make-dynamic-rules";
 export {
   hyphenToSpace,
   makeShorthandRules,
@@ -39,7 +39,7 @@ export {
   type StaticRuleValueMapEntry,
   type StaticRuleValueMapResolver,
   type StaticRuleValueMapStore,
-} from "./makeStaticRules";
+} from "./make-static-rules";
 export { getOwn } from "./object";
 export { type CSSCustomPropertyName, type DefinePropertyOptions, defineProperty } from "./properties";
 export { angleRE, bracketTypeRe, lengthRE, numberRE, numberWithUnitRE, percentRE, unitOnlyMap, unitOnlyRE } from "./regex";
