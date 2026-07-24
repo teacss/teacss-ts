@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { BROWSER_METRICS, BROWSER_VIEWPORT, createBrowserComparison, summarizeBrowserSamples } from "./browser-bench.mjs";
 import { compareHmrSummaries, summarizeHmrSamples } from "./hmr-bench.mjs";
 import { createRepositoryState } from "./repository-state.mjs";
@@ -8,6 +9,8 @@ import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
 import { assertSuitePresetTransformDiskCache, assertSuiteRepositoryContract, createSuitePlan, defaultSuiteOutputPath, executeSuitePlan } from "./suite-bench.mjs";
 import { compareBuildSummaries, loadScenarioCorpus, summarizeBuildSamples } from "./vite-bench.mjs";
 
+const BENCH_DIRECTORY = dirname(fileURLToPath(import.meta.url));
+const REPOSITORY_ROOT = dirname(BENCH_DIRECTORY);
 const HMR_PRESET_SHA256 = "c".repeat(64);
 const VITE_PRESET_SHA256 = "d".repeat(64);
 const CLASS_SELECTOR_SHA256 = "e".repeat(64);
@@ -452,11 +455,11 @@ describe("aggregate benchmark suite", () => {
       stdout: "ignore",
       type: "dependency-install",
     });
-    expect(plan[0].cwd.endsWith("/teacss")).toEqual(true);
+    expect(plan[0].cwd).toEqual(REPOSITORY_ROOT);
     expect(plan[1].id).toEqual("install-benchmark-dependencies");
-    expect(plan[1].cwd.endsWith("/teacss/bench")).toEqual(true);
-    expect(plan[2].args[0].endsWith("/scripts/build.mjs")).toEqual(true);
-    expect(plan[2].cwd.endsWith("/teacss")).toEqual(true);
+    expect(plan[1].cwd).toEqual(BENCH_DIRECTORY);
+    expect(plan[2].args[0]).toEqual(join(REPOSITORY_ROOT, "scripts", "build.mjs"));
+    expect(plan[2].cwd).toEqual(REPOSITORY_ROOT);
     expect(plan[2].type).toEqual("preparation");
     expect(plan[3]).toEqual({
       args: ["run", "bench:validate"],
