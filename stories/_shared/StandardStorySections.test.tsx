@@ -20,22 +20,54 @@ describe("CoreExampleGroups", () => {
 });
 
 describe("standardReferenceGroups", () => {
-  it("keeps the standard order and omits empty groups", () => {
-    const themeRow = { className: "text-color:red-500", css: "color:var(--color-red-500);", guidance: "Uses a theme color." };
+  it("keeps the complete standard order and projects reference rows", () => {
+    const themeRow = { className: "text-color:red-500", css: "color:var(--color-red-500);", guidance: "Uses a theme color.", value: "red-500" };
+    const colorRow = { className: "text-color:aliceblue", css: "color:aliceblue;", guidance: "Uses a named color." };
+    const keywordRow = { className: "text-color:currentColor", css: "color:currentColor;", guidance: "Uses the current color." };
+    const supportedRow = { className: "text-color:$brand", css: "color:var(--brand);", guidance: "Uses a variable." };
     const globalRow = { className: "text-color:inherit", css: "color:inherit;", guidance: "Inherits the color." };
 
     expect(
       standardReferenceGroups({
-        cssKeywords: [],
+        cssColorKeywords: [colorRow],
+        cssKeywords: [keywordRow],
         globalKeywords: [globalRow],
+        supportedForms: [supportedRow],
         themeTokens: [themeRow],
       }),
     ).toEqual([
       {
         title: "Theme tokens",
         dataValue: "theme-tokens",
-        rows: [themeRow],
+        rows: [{ className: "text-color:red-500", css: "color:var(--color-red-500);", guidance: "Uses a theme color." }],
       },
+      {
+        title: "CSS color keywords",
+        dataValue: "css-color-keywords",
+        rows: [colorRow],
+      },
+      {
+        title: "CSS keywords",
+        dataValue: "css-keywords",
+        rows: [keywordRow],
+      },
+      {
+        title: "Supported forms",
+        dataValue: "supported-forms",
+        rows: [supportedRow],
+      },
+      {
+        title: "Global keywords",
+        dataValue: "global-keywords",
+        rows: [globalRow],
+      },
+    ]);
+  });
+
+  it("omits empty and missing groups", () => {
+    const globalRow = { className: "text-color:inherit", css: "color:inherit;", guidance: "Inherits the color." };
+
+    expect(standardReferenceGroups({ cssKeywords: [], globalKeywords: [globalRow] })).toEqual([
       {
         title: "Global keywords",
         dataValue: "global-keywords",
