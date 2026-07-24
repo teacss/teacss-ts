@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
+import { isGlobalKeywordValue, rowsByValue } from "../_shared/tokenReferenceRows";
 import navigationsGeneratedTable from "../_vocab/tables.generated/navigations.json";
 
 const frameClassName = "box-sizing:border-box min-w:0 max-w:full outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
@@ -74,35 +73,11 @@ function NavigationTokenReference({ cssKeywordValues = [], property }: { cssKeyw
   const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
   const supportedFormRows = rows.filter((row) => !isGlobalKeywordValue(row.value) && !cssKeywordValues.includes(row.value));
-  const groups: RuleReferenceGroup[] = [
-    ...(cssKeywordRows.length
-      ? [
-          {
-            title: tokenReferenceTitles.cssKeywords,
-            dataValue: "css-keywords",
-            rows: referenceRows(cssKeywordRows),
-          },
-        ]
-      : []),
-    ...(supportedFormRows.length
-      ? [
-          {
-            title: tokenReferenceTitles.supportedForms,
-            dataValue: "supported-forms",
-            rows: referenceRows(supportedFormRows),
-          },
-        ]
-      : []),
-    ...(globalKeywordRows.length
-      ? [
-          {
-            title: tokenReferenceTitles.globalKeywords,
-            dataValue: "global-keywords",
-            rows: referenceRows(globalKeywordRows),
-          },
-        ]
-      : []),
-  ];
+  const groups = standardReferenceGroups({
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedFormRows,
+    globalKeywords: globalKeywordRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }

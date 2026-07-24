@@ -5,7 +5,7 @@ import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitive
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import shadowsGeneratedTable from "../_vocab/tables.generated/shadows.json";
@@ -188,39 +188,12 @@ function ShadowTokenReference({ property }: { property: string }) {
   const supportedRows = rows.filter((row) => !isThemeShadowRow(property, row) && isSupportedShadowValue(row));
   const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const cssKeywordRows = rows.filter((row) => !isThemeShadowRow(property, row) && !isSupportedShadowValue(row) && !isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (themeRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.themeTokens,
-      dataValue: "theme-tokens",
-      rows: referenceRows(themeRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    themeTokens: themeRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }

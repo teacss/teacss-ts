@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus, FontFixtureStatus, FontGatedNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import { isGlobalKeywordValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import fontsGeneratedTable from "../_vocab/tables.generated/fonts.json";
 
 type FontSampleRow = {
@@ -325,39 +325,12 @@ function FontTokenReference({ property, guidance, title }: { property: string; g
   const supportedRows = rows.filter((row) => isSupportedFontForm(row));
   const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const cssKeywordRows = rows.filter((row) => !isThemeFontRow(row) && !isSupportedFontForm(row) && !isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (themeRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.themeTokens,
-      dataValue: "theme-tokens",
-      rows: referenceRows(themeRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    themeTokens: themeRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={`fonts-${title}`} groups={groups} />;
 }

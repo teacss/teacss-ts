@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
+import { referenceRows } from "./tokenReferenceRows";
 
 type DataAttribute = `data-${string}`;
 
@@ -16,6 +17,16 @@ export const tokenReferenceTitles = {
   supportedForms: "Supported forms",
   themeTokens: "Theme tokens",
 } as const;
+
+const standardReferenceGroupDefinitions = [
+  ["themeTokens", "theme-tokens"],
+  ["cssColorKeywords", "css-color-keywords"],
+  ["cssKeywords", "css-keywords"],
+  ["supportedForms", "supported-forms"],
+  ["globalKeywords", "global-keywords"],
+] as const;
+
+type StandardReferenceGroupRows = Partial<Record<keyof typeof tokenReferenceTitles, readonly RuleGuidanceRow[]>>;
 
 type CoreExampleGroupsProps<TSample, TGroup extends CoreExampleGroup<TSample>> = {
   groups: readonly TGroup[];
@@ -44,6 +55,23 @@ const tokenReferenceTitleClassName = "m-t:0 m-x:0 m-b:2x font-family:mono font-s
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };
+}
+
+export function standardReferenceGroups(rowsByGroup: StandardReferenceGroupRows): RuleReferenceGroup[] {
+  const groups: RuleReferenceGroup[] = [];
+
+  for (const [name, dataValue] of standardReferenceGroupDefinitions) {
+    const rows = rowsByGroup[name];
+    if (rows?.length) {
+      groups.push({
+        title: tokenReferenceTitles[name],
+        dataValue,
+        rows: referenceRows(rows),
+      });
+    }
+  }
+
+  return groups;
 }
 
 export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSample> = CoreExampleGroup<TSample>>({ groups, listAttribute, renderSamples, rowAttribute, sourceHint }: CoreExampleGroupsProps<TSample, TGroup>) {

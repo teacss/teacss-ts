@@ -5,7 +5,7 @@ import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, 
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import flexboxGeneratedTable from "../_vocab/tables.generated/flexbox.json";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
@@ -152,39 +152,12 @@ function FlexboxTokenReference({ anchorPrefix, cssKeywordValues = [], rows, them
   const generatedSupportedRows = rows.filter((row) => !themeTokenRows.includes(row) && !cssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
   const supportedRows = generatedSupportedRows;
   const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value) && !cssKeywordRows.includes(row));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (themeTokenRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.themeTokens,
-      dataValue: "theme-tokens",
-      rows: referenceRows(themeTokenRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalKeywordRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    themeTokens: themeTokenRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalKeywordRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
 }

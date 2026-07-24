@@ -3,11 +3,10 @@ import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample as BaseLabeledSample, demoFrameClassName, demoSampleGridClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance, supportedValueGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
-import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
+import { compatibilityAliasGroup, isGlobalKeywordValue } from "../_shared/tokenReferenceRows";
 import overflowsTable from "../_vocab/tables.generated/overflows.json";
 import typographyGeneratedTable from "../_vocab/tables.generated/typography.json";
 import { completeTypographyExampleGroups, isSupportedTypographyForm, isThemeTypographyRow, typographyExampleSourceHint } from "./TypographyExamples";
@@ -317,39 +316,12 @@ function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRo
   const supportedRows = canonicalRows.filter((row) => isSupportedTypographyForm(row));
   const globalRows = canonicalRows.filter((row) => isGlobalKeywordValue(row.value));
   const cssKeywordRows = canonicalRows.filter((row) => !isThemeTypographyRow(row) && !isSupportedTypographyForm(row) && !isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (themeRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.themeTokens,
-      dataValue: "theme-tokens",
-      rows: referenceRows(themeRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    themeTokens: themeRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalRows,
+  });
 
   const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
   if (aliases) groups.push(aliases);

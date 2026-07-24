@@ -6,7 +6,7 @@ import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitive
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import svgsTable from "../_vocab/tables.generated/svgs.json";
@@ -225,31 +225,11 @@ function SvgTokenReference({ property, rows, classPrefix = property }: { propert
   const cssKeywordRows = allRows.filter((row) => !isSupportedSvgForm(row, property) && !isGlobalKeywordValue(row.value));
   const supportedRows = allRows.filter((row) => isSupportedSvgForm(row, property));
   const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={`svg-${property}`} groups={groups} />;
 }

@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
+import { isGlobalKeywordValue, rowsByValue } from "../_shared/tokenReferenceRows";
 import maskingGeneratedTable from "../_vocab/tables.generated/masking.json";
 
 const maskingTable = maskingGeneratedTable as GeneratedVocabTable;
@@ -118,39 +117,12 @@ export function MaskTokenReference({ anchorPrefix, cssColorKeywordValues = [], c
   const generatedSupportedRows = rows.filter((row) => !assignedRows.has(row.className) && !isGlobalKeywordValue(row.value));
   const supportedRows = generatedSupportedRows;
   const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [];
-
-  if (cssColorKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssColorKeywords,
-      dataValue: "css-color-keywords",
-      rows: referenceRows(cssColorKeywordRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalKeywordRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    cssColorKeywords: cssColorKeywordRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalKeywordRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={anchorPrefix ?? `masking-${property}`} groups={groups} />;
 }

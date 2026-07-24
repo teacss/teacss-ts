@@ -3,10 +3,9 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { motionTimingThemeValues } from "../_shared/motionTiming";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import animationsGeneratedTable from "../_vocab/tables.generated/animations.json";
 
 export type AnimationDemoRow = GeneratedGuidanceRow & {
@@ -132,39 +131,12 @@ export function AnimationTokenReference({
     rows.filter((row) => isGlobalKeywordValue(row.value)),
     additionalGlobalKeywordRows,
   );
-  const groups: RuleReferenceGroup[] = [];
-
-  if (themeTokenRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.themeTokens,
-      dataValue: "theme-tokens",
-      rows: referenceRows(themeTokenRows),
-    });
-  }
-
-  if (cssKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
-  }
-
-  if (supportedRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
-    });
-  }
-
-  if (globalKeywordRows.length) {
-    groups.push({
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      rows: referenceRows(globalKeywordRows),
-    });
-  }
+  const groups = standardReferenceGroups({
+    themeTokens: themeTokenRows,
+    cssKeywords: cssKeywordRows,
+    supportedForms: supportedRows,
+    globalKeywords: globalKeywordRows,
+  });
 
   return <TokenReferenceGroups anchorPrefix={anchorPrefix ?? property} groups={groups} />;
 }

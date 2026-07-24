@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StandardGeneratedTokenReference, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
-import { CoreExampleGroups } from "./StandardStorySections";
+import { CoreExampleGroups, standardReferenceGroups } from "./StandardStorySections";
 
 function tokenListCount(html: string) {
   return html.match(/class="[^"]*\brr-token-list\b[^"]*"/g)?.length;
@@ -16,6 +16,32 @@ describe("CoreExampleGroups", () => {
     expect(html.includes("grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
     expect(html.includes("p-t:0@first")).toEqual(true);
+  });
+});
+
+describe("standardReferenceGroups", () => {
+  it("keeps the standard order and omits empty groups", () => {
+    const themeRow = { className: "text-color:red-500", css: "color:var(--color-red-500);", guidance: "Uses a theme color." };
+    const globalRow = { className: "text-color:inherit", css: "color:inherit;", guidance: "Inherits the color." };
+
+    expect(
+      standardReferenceGroups({
+        cssKeywords: [],
+        globalKeywords: [globalRow],
+        themeTokens: [themeRow],
+      }),
+    ).toEqual([
+      {
+        title: "Theme tokens",
+        dataValue: "theme-tokens",
+        rows: [themeRow],
+      },
+      {
+        title: "Global keywords",
+        dataValue: "global-keywords",
+        rows: [globalRow],
+      },
+    ]);
   });
 });
 
