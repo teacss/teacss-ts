@@ -72,9 +72,9 @@ and library roles explicit when updating either version.
 
 ## Docs site (Cloudflare Pages)
 
-`bun run docs:build` builds the Storybook site (`storybook-static/`). CI runs it in parallel with `verify` so gallery-only failures are caught before merging without extending the critical path; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
+`bun run docs:build` uses the Nx workspace graph to build the Storybook integration and its dependencies, refreshes and audits the generated gallery data, then builds the Storybook site (`storybook-static/`). CI runs it in parallel with `verify` so gallery-only failures are caught before merging without extending the critical path; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
 
-`bun run docs:start` reuses a healthy TeaCSS Storybook already running on port 3000. If another service owns that port, the command exits without terminating it. When the port is free, the command first builds the workspace packages and then starts Storybook. A successful root `bun run build` also refreshes the root CSS entry after every package `dist` is available again, so an already-running Storybook recovers from the temporary missing-output window without being restarted.
+`bun run docs:start` builds the same dependency subgraph and starts Storybook on port 3000. Storybook's exact-port mode exits instead of selecting a different port when 3000 is already occupied. A successful root `bun run build` refreshes the root CSS entry after every package `dist` is available again, so an already-running Storybook recovers from the temporary missing-output window without being restarted.
 
 ## Single source of agent rules
 

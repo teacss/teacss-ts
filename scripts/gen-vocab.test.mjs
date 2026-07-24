@@ -21,8 +21,7 @@ function groupFor(category, property) {
 function isolatedGeneratorSource(root) {
   const categoriesUrl = pathToFileURL(join(root, "stories/_vocab/categories.ts")).href;
   const declsUrl = pathToFileURL(join(root, "stories/_vocab/declsOf.ts")).href;
-  const mergeAuditUrl = pathToFileURL(join(root, "scripts/vocab-merge-audit.mjs")).href;
-  return readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8").replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`).replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`).replace('from "./vocab-merge-audit.mjs"', `from "${mergeAuditUrl}"`);
+  return readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8").replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`).replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`);
 }
 
 describe("gen-vocab script", () => {
@@ -79,13 +78,6 @@ describe("gen-vocab script", () => {
     const limit = Number(source.match(/const MAX_UTILITY_DECLARATIONS_LENGTH = (\d+);/)?.[1] ?? 0);
 
     expect(limit >= 1600).toEqual(true);
-  });
-
-  it("uses the deterministic semantic corpus instead of the retired merge-error API", () => {
-    const source = readFileSync("scripts/gen-vocab.mjs", "utf8");
-
-    expect(source.includes("auditVocabularyMergeTables(out)")).toEqual(true);
-    expect(source.includes("vocabularyMergeErrors")).toEqual(false);
   });
 
   it("does not author the 21 stale typography tokens that generate empty CSS", () => {

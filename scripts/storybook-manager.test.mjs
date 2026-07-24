@@ -61,28 +61,17 @@ describe("Storybook preview config", () => {
 
   it("ships bundled font licenses with the static Storybook artifact", () => {
     const mainSource = readFileSync(".storybook/main.ts", "utf8");
-    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
 
     expect(mainSource).toContain('../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses"');
-    expect(buildSource).toContain("storybook-static/font-fixture-licenses/NotoSans-OFL.txt");
-    expect(buildSource).toContain("storybook-static/font-fixture-licenses/NotoEmoji-OFL.txt");
-    expect(buildSource).toContain("storybook-static/font-fixture-licenses/WPT-LICENSE.md");
   });
 
   it("runs structural and learning audits before building Storybook", () => {
-    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+    const command = manifest.scripts["docs:build"];
 
-    expect(buildSource).toContain('["run", "audit:stories"]');
-    expect(buildSource).toContain('["run", "audit:learning"]');
-  });
-
-  it("accepts sentinels only after Storybook reports a successful build", () => {
-    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
-
-    expect(buildSource).toContain('child.on("exit", (code) => finish(code === 0 && complete() ? 0 : code || 1))');
-    expect(buildSource).toContain("const fallback = setTimeout(() => finish(1)");
-    expect(buildSource).not.toContain('child.on("exit", (code) => finish(complete() ? 0');
-    expect(buildSource).not.toContain("const fallback = setTimeout(() => finish(complete() ? 0");
+    expect(command).toContain("bun run audit:stories");
+    expect(command).toContain("bun run audit:learning");
+    expect(command.endsWith("bunx --bun storybook build --disable-telemetry")).toEqual(true);
   });
 
   it("places visual surface groups immediately before containments in the standard sidebar", () => {

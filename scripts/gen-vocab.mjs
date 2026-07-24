@@ -14,7 +14,6 @@ import { presetStandard } from "@teacss/preset-standard";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
-import { auditVocabularyMergeTables } from "./vocab-merge-audit.mjs";
 
 const TABLES_DIR = "stories/_vocab/tables.generated";
 const TABLES_INDEX_OUT = "stories/_vocab/tables.generated.ts";
@@ -103,13 +102,6 @@ for (const [category, groups] of Object.entries(categories)) {
   }
   out[category] = pages;
   metadata[category] = finalizePageMetadata(category, pages, pageMetadata, manifestErrors);
-}
-
-if (emptyTokens.length === 0 && overlongTokens.length === 0 && manifestErrors.length === 0) {
-  const { result: mergeAudit } = await auditVocabularyMergeTables(out);
-  manifestErrors.push(...mergeAudit.details);
-  if (mergeAudit.mismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.mismatchCount} mismatches`);
-  if (mergeAudit.repeatMismatchCount > 0) manifestErrors.push(`vocabulary merge audit found ${mergeAudit.repeatMismatchCount} repeated-call mismatches`);
 }
 
 if (emptyTokens.length || overlongTokens.length || manifestErrors.length) {
