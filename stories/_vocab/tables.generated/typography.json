@@ -1215,10 +1215,6 @@
       "css": "word-break:keep-all;"
     },
     {
-      "class": "word-break:break-word",
-      "css": "word-break:break-word;"
-    },
-    {
       "class": "word-break:auto-phrase",
       "css": "word-break:auto-phrase;"
     },
@@ -4561,10 +4557,6 @@
     {
       "class": "text-orientation:sideways",
       "css": "text-orientation:sideways;"
-    },
-    {
-      "class": "text-orientation:sideways-right",
-      "css": "text-orientation:sideways-right;"
     },
     {
       "class": "text-orientation:[upright]",

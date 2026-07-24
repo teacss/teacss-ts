@@ -96,30 +96,12 @@ describe("image-rendering", () => {
   assertRule("image-rendering:$x", ".image-rendering\\:\\$x{image-rendering:var(--x);}");
 });
 
-describe("image-orientation", () => {
-  assertRule("image-orientation:from-image", ".image-orientation\\:from-image{image-orientation:from-image;}");
-  assertRule("image-orientation:none", ".image-orientation\\:none{image-orientation:none;}");
-  assertRule("image-orientation:flip", ".image-orientation\\:flip{image-orientation:flip;}");
-  assertRule("image-orientation:[90deg]", ".image-orientation\\:\\[90deg\\]{image-orientation:90deg;}");
-  assertRule("image-orientation:[flip]", ".image-orientation\\:\\[flip\\]{image-orientation:flip;}");
-  assertRule("image-orientation:[90deg_flip]", ".image-orientation\\:\\[90deg_flip\\]{image-orientation:90deg flip;}");
-  assertRule("image-orientation:[flip_90deg]", ".image-orientation\\:\\[flip_90deg\\]{image-orientation:flip 90deg;}");
-  assertRule("image-orientation:[.25turn]", ".image-orientation\\:\\[\\.25turn\\]{image-orientation:.25turn;}");
-  assertRule("image-orientation:[calc(45deg_*_2)_flip]", ".image-orientation\\:\\[calc\\(45deg_\\*_2\\)_flip\\]{image-orientation:calc(45deg * 2) flip;}");
-  assertRule("image-orientation:[abs(-45deg)]", ".image-orientation\\:\\[abs\\(-45deg\\)\\]{image-orientation:abs(-45deg);}");
-  assertRule("image-orientation:[hypot(3deg,_4deg)]", ".image-orientation\\:\\[hypot\\(3deg\\,_4deg\\)\\]{image-orientation:hypot(3deg, 4deg);}");
-  assertRule("image-orientation:[attr(data-angle_deg)]", ".image-orientation\\:\\[attr\\(data-angle_deg\\)\\]{image-orientation:attr(data-angle deg);}");
-  assertRule("image-orientation:[attr(data-angle_type(<angle>))]", ".image-orientation\\:\\[attr\\(data-angle_type\\(\\<angle\\>\\)\\)\\]{image-orientation:attr(data-angle type(<angle>));}");
-  assertRule("image-orientation:[var(--manual-orientation)]", ".image-orientation\\:\\[var\\(--manual-orientation\\)\\]{image-orientation:var(--manual-orientation);}");
-  assertRule("image-orientation:[first-valid(90deg,_none)]", ".image-orientation\\:\\[first-valid\\(90deg\\,_none\\)\\]{image-orientation:first-valid(90deg, none);}");
-  assertRule("image-orientation:[90deg_none]", "");
-  assertRule("image-orientation:[90]", "");
-  assertRule("image-orientation:[90px]", "");
-  assertRule("image-orientation:[calc(1px)]", "");
-  assertRule("image-orientation:[attr(data-angle_px)]", "");
-  assertRule("image-orientation:[abs(-1px)]", "");
-  assertRule("image-orientation:$x", ".image-orientation\\:\\$x{image-orientation:var(--x);}");
-  assertRule("image-orientation:inherit", ".image-orientation\\:inherit{image-orientation:inherit;}");
+describe("image-orientation (removed)", () => {
+  assertRule("image-orientation:from-image", "");
+  assertRule("image-orientation:none", "");
+  assertRule("image-orientation:[90deg]", "");
+  assertRule("image-orientation:$x", "");
+  assertRule("image-orientation:inherit", "");
 });
 
 describe("image-resolution", () => {
@@ -158,7 +140,6 @@ describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
   assertMerge(["text-rendering:auto", "text-rendering:optimizeLegibility"], "text-rendering:optimizeLegibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
-  assertMerge(["image-orientation:none", "image-orientation:from-image"], "image-orientation:from-image");
   assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
   assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
 

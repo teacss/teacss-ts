@@ -6,7 +6,7 @@ import { BrowserGatedNote } from "./SupportNotes";
 
 const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
 const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
-const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll:contain scrollbar-width:thin`;
 const mutedLabelClassName = "d:block m-b:[6px] font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 const displaySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0 max-w:full";

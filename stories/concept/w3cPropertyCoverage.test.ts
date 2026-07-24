@@ -46,14 +46,14 @@ describe("W3C coverage invariants", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       alias: 2,
       compatibility: 1,
-      direct: 569,
+      direct: 568,
       groups: 85,
       pending: 1,
       planned: 6,
       recipe: 2,
-      supported: 574,
+      supported: 573,
       total: 725,
-      unsupported: 144,
+      unsupported: 145,
     });
   });
 });
@@ -91,6 +91,8 @@ describe("public W3C coverage exceptions", () => {
     expect(lineGrid?.w3cStatus).toEqual("WD");
     expect(navLeft?.w3cStatus).toEqual("WD");
     expect(imageOrientation?.w3cStatus).toEqual("ED");
+    expect(imageOrientation?.teacss).toEqual("unsupported");
+    expect(imageOrientation?.syntax).toEqual([]);
     expect(coverageRows.filter((row) => "maturity" in row)).toEqual([]);
   });
 

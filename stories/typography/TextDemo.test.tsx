@@ -115,18 +115,18 @@ describe("text demos", () => {
     expect(wrapStyleHtml.includes('data-support-property="text-wrap-style" data-support-value="pretty"')).toEqual(true);
   });
 
-  it("labels browser-dependent text orientation samples with their language and exact support value", () => {
+  it("labels text orientation samples with their language and exact support value", () => {
     const html = renderDemo(TextOrientationDemo);
     const justifyHtml = renderDemo(TextJustifyDemo);
 
     expect(html.includes("text-orientation:use-glyph-orientation")).toEqual(false);
+    expect(html.includes("text-orientation:sideways-right")).toEqual(false);
     expect(html.includes('data-support-property="text-orientation" data-support-value="mixed"')).toEqual(true);
     expect(html.includes('data-support-property="text-orientation" data-support-value="upright"')).toEqual(true);
-    expect(html.includes('data-support-property="text-orientation" data-support-value="sideways-right"')).toEqual(true);
+    expect(html.includes('data-support-property="text-orientation" data-support-value="sideways"')).toEqual(true);
     expect(html.includes('lang="ja"')).toEqual(true);
     expect(html.split("縦書きABC123").length - 1).toEqual(3);
     expect(html.includes("mixed 縦書き text")).toEqual(false);
-    expect(html.includes('role="note"')).toEqual(true);
     expect(justifyHtml.includes('lang="en" class="text-align:justify text-justify:inter-word')).toEqual(true);
   });
 

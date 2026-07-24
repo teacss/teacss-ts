@@ -36,7 +36,7 @@ export const columnWrapValues = ["auto", "nowrap", "wrap"] as const;
 // No globals in the static set — globals go through the `object-fit:` / `object-position:` dynamic fallbacks.
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
-export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay"] as const;
+export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll"] as const;
 // W3C `normal | break-word | anywhere`. Globals handled by the dynamic fallback.
 export const overflowWrapValues = ["normal", "break-word", "anywhere"] as const;
 export const overscrollBehaviorValues = ["auto", "contain", "none"] as const;
@@ -128,7 +128,7 @@ export const textDecorationSkipSelfValues = ["auto", "skip-all", "skip-underline
 export const textDecorationSkipSpacesValues = ["none", "all", "start", "end"] as const;
 export const textEmphasisSkipValues = ["spaces", "punctuation", "symbols", "narrow"] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
-export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right"] as const;
+export const textOrientationValues = ["mixed", "upright", "sideways"] as const;
 export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "full-width", "full-size-kana", "math-auto"] as const;
 export const textOverflowValues = ["clip", "ellipsis"] as const;
 export const textIndentValues = ["px", "2", "8", "16", "50%", "1/2", "[2em]", "[2em_hanging]", "[2em_each-line]", "$indent"] as const;
@@ -171,8 +171,8 @@ export const textCombineUprightValues = ["none", "all", "digits"] as const;
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
 export const whiteSpaceCollapseValues = ["collapse", "discard", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces"] as const;
 export const whiteSpaceTrimValues = ["none", "discard-before", "discard-after", "discard-inner"] as const;
-// W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`. Globals handled by the dynamic fallback.
-export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "manual"] as const;
+// W3C `normal | break-all | keep-all | auto-phrase | manual`. Globals handled by the dynamic fallback.
+export const wordBreakValues = ["normal", "break-all", "keep-all", "auto-phrase", "manual"] as const;
 export const wordSpaceTransformValues = ["none", "space", "ideographic-space", "auto-phrase"] as const;
 export const lineBreakValues = ["auto", "loose", "normal", "strict", "anywhere"] as const;
 export const wrapBeforeAfterValues = ["auto", "avoid", "avoid-line", "avoid-flex", "line", "flex"] as const;
@@ -254,8 +254,6 @@ export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
 // W3C `luminance | alpha`. Globals via the dynamic fallback.
 export const maskTypeValues = ["luminance", "alpha"] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
-// CSS Images 3 keeps `flip` in `[ <angle> || flip ]`; angle/flip forms are deprecated and optional.
-export const imageOrientationValues = ["from-image", "none", "flip"] as const;
 // image-resolution: W3C `[ from-image || <resolution> ] && snap?`. Common single values direct; `snap` combinations use `[…]`.
 export const imageResolutionValues = ["from-image", "1dppx", "2dppx", "96dpi", "300dpi"] as const;
 

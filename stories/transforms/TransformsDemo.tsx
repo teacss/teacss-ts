@@ -19,7 +19,7 @@ const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]"
 const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:full";
 const transformWideRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap:3x min-w:0 max-w:full";
 const transformGhostClassName = "position:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
-const transformLabelClassName = "position:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const transformLabelClassName = "position:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const transformParentClassName = "w:full h:full d:grid place-items:center min-w:0";
 
 type TransformStageHeight = keyof typeof transformStageHeightClassNames;

@@ -2,7 +2,6 @@ import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { makeGlobalRules } from "../helpers";
-import { isCssAngleValue, isCssWholeValueFunction } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -17,22 +16,6 @@ import type { Theme } from "../types";
 const resolutionRe = /^(?:\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(?:dpi|dpcm|dppx|x)$/i;
 function imageResolutionValue(value: string) {
   return h.bracket.cssvar.global(value) ?? (resolutionRe.test(value) ? value : undefined);
-}
-
-function isImageOrientationSyntax(normalized: string): boolean {
-  if (normalized === "flip" || isCssAngleValue(normalized)) return true;
-  const angle = normalized.startsWith("flip ") ? normalized.slice(5).trim() : normalized.endsWith(" flip") ? normalized.slice(0, -5).trim() : "";
-  return isCssAngleValue(angle);
-}
-
-function imageOrientationValue(value: string) {
-  const variable = h.cssvar(value);
-  if (variable != null) return variable;
-
-  const arbitrary = h.bracket(value);
-  if (arbitrary == null) return;
-  const normalized = arbitrary.trim();
-  if (isImageOrientationSyntax(normalized) || isCssWholeValueFunction(normalized, isImageOrientationSyntax)) return arbitrary;
 }
 
 const nonnegativeNumberRe = /^(?:\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)$/i;
@@ -61,8 +44,6 @@ export const graphics: Rule<Theme>[] = [
   ...makeGlobalRules("will-change", constants.willChangeValues),
   ...makeGlobalRules("text-rendering", constants.textRenderingValues),
   ...makeGlobalRules("image-rendering", constants.imageRenderingValues),
-  // Angle/flip values remain in CSS Images 3 but are deprecated and optional for implementations.
-  ...makeGlobalRules("image-orientation", constants.imageOrientationValues),
   // image-resolution: single keywords/resolutions direct; combinations like `from-image 300dpi` use arbitrary brackets.
   ...makeGlobalRules("image-resolution", constants.imageResolutionValues),
   ...makeGlobalRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
@@ -75,7 +56,6 @@ export const graphics: Rule<Theme>[] = [
   makeGlobalValueRule(/^object-position:(.+)$/, "object-position", "object-position:[]"),
   makeArbitraryValueRule(/^text-rendering:(.+)$/, "text-rendering", "text-rendering:[]"),
   makeArbitraryValueRule(/^image-rendering:(.+)$/, "image-rendering", "image-rendering:[]"),
-  [/^image-orientation:(.+)$/, ([, v]) => ({ "image-orientation": imageOrientationValue(v) }), { autocomplete: ["image-orientation:from-image", "image-orientation:none", "image-orientation:flip", "image-orientation:[90deg]", "image-orientation:[90deg_flip]"] }],
   [/^image-resolution:(.+)$/, ([, v]) => ({ "image-resolution": imageResolutionValue(v) }), { autocomplete: ["image-resolution:from-image", "image-resolution:300dpi", "image-resolution:[from-image_300dpi]"] }],
   makeGlobalValueRule(/^dynamic-range-limit:(.+)$/, "dynamic-range-limit", ["dynamic-range-limit:standard", "dynamic-range-limit:no-limit", "dynamic-range-limit:constrained", "dynamic-range-limit:[]"]),
 ];

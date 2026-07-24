@@ -15,4 +15,11 @@ describe("@teacss/preset-standard/constants", () => {
   it("exposes CSS-wide keywords separately", () => {
     expect(constants.globalKeywords).toEqual(["inherit", "initial", "revert", "revert-layer", "unset"]);
   });
+
+  it("does not expose removed legacy property values", () => {
+    expect(constants.overflowValues).toEqual(["auto", "hidden", "clip", "visible", "scroll"]);
+    expect(constants.textOrientationValues).toEqual(["mixed", "upright", "sideways"]);
+    expect(constants.wordBreakValues).toEqual(["normal", "break-all", "keep-all", "auto-phrase", "manual"]);
+    expect(Object.hasOwn(constants, "imageOrientationValues")).toEqual(false);
+  });
 });

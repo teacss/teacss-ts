@@ -85,40 +85,6 @@
       "css": "object-position:25% 75%;"
     }
   ],
-  "image-orientation": [
-    {
-      "class": "image-orientation:from-image",
-      "css": "image-orientation:from-image;"
-    },
-    {
-      "class": "image-orientation:none",
-      "css": "image-orientation:none;"
-    },
-    {
-      "class": "image-orientation:flip",
-      "css": "image-orientation:flip;"
-    },
-    {
-      "class": "image-orientation:inherit",
-      "css": "image-orientation:inherit;"
-    },
-    {
-      "class": "image-orientation:initial",
-      "css": "image-orientation:initial;"
-    },
-    {
-      "class": "image-orientation:revert",
-      "css": "image-orientation:revert;"
-    },
-    {
-      "class": "image-orientation:revert-layer",
-      "css": "image-orientation:revert-layer;"
-    },
-    {
-      "class": "image-orientation:unset",
-      "css": "image-orientation:unset;"
-    }
-  ],
   "will-change": [
     {
       "class": "will-change:auto",

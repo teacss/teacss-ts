@@ -8900,25 +8900,6 @@
         }
       }
     },
-    "image-orientation": {
-      "tier": "experimental",
-      "kind": "direct",
-      "kinds": ["direct"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": false,
-        "variable": true,
-        "global": true
-      },
-      "prefixForms": {
-        "image-orientation": {
-          "arbitrary": false,
-          "variable": true,
-          "global": true
-        }
-      },
-      "browserGate": "Limited browser support; prefer correctly oriented image assets when possible."
-    },
     "will-change": {
       "tier": "stable",
       "kind": "direct",

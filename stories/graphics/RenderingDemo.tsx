@@ -45,9 +45,6 @@ const viewTransitionStatusClassName = "m:0 flex-grow:1 flex-shrink:1 flex-basis:
 // A real 2×2 PNG checker, so interpolation examples exercise raster scaling
 // instead of silently falling back to vector rendering.
 const tinyCheckerData = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4nGOosXr7/9cZ0f8MIALEAQBhNgr5KWkkkwAAAABJRU5ErkJggg==";
-// An asymmetric JPEG with EXIF Orientation=6 makes from-image and none observably different.
-const orientationRasterData =
-  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAgADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzeitz+z7P/nj/AOPH/GvQ/hF4X8E6r4g1+58Y6NLqOmaXodxqbQQzSI5MTRkldrrk7SwAJxzXxtHA1K1SNOG70R+lYXx44fxNWNGNGsm+8YW/9OHkFdT8NP8Aktfg/wD7Ddl/6PSvVP8AhJv2Vf8Aomnij/wIf/5Lq1pnjj9mLR9bs9X074deKIbyznS5gl85m2SIwZWwbsg4IBwQRX1cOAM7jJN0T0cV4uZDVozpx57tNbR6r/EfX9FeEf8ADWXw6/6Avij/AMBoP/j1Y3h34+6Lr/7TVg+mw39ro2sadDpEqXsaK63SzSvC4CbyQTL5eMqP3hY8KK+njwvmXLOc6TiopvXrbp622+4/E3muFvFRmnd2Pm+vWPgHo/8AwkPirxToH2j7N/aPhq7s/P2b/L8x4k3bcjON2cZGfWvJ69s/Ze/5K9qX/YHl/wDR8Nfn+BnKGIhOO6dz8oyKKlj6Sfc1f+GP/wDqof8A5SP/ALfR/wAMf/8AVQ//ACkf/b6+n6K/R/8AXLOP+f3/AJLH/wCRP1P+xMF/J+L/AMz5g/4Y/wD+qh/+Uj/7fWX4f/Z4/sn9o3TNAvdQ/trR7Kyj1m9nez8pG/eukduVPmK25owSGI3IJMcivrOoltrZL2S8W3iW4kRYnmCAO6KWKqW6kAu5A7bm9TVx4yzRxnGrUvdNbRVm+uiT0/Ml5JhE4uEbWd93+rP/2Q==";
 // A larger raster lets image-resolution change natural image dimensions.
 const resolutionRasterData = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAASUlEQVR4nGO4o6b2n5b41xlRvJhh1AGjITAaAgMeAmKLvf4Tg2kFRh0wGgKjITDwIaCa/Po/NfFk41ck4VEHjIbAaAgwDHQ2BACQgzr5qW+LCAAAAABJRU5ErkJggg==";
 const resolutionRaster = 'url("' + resolutionRasterData + '")';
@@ -65,14 +62,6 @@ function ImageSample({ label, className }: { label: ReactNode; className: string
   return (
     <LabeledSample label={label}>
       <div className={`${className} ${imageBoxClassName}`} data-rendering-asset="" style={{ backgroundImage: tinyChecker }} />
-    </LabeledSample>
-  );
-}
-
-function ContentImageSample({ label, className }: { label: ReactNode; className: string }) {
-  return (
-    <LabeledSample label={label}>
-      <img alt="" aria-hidden="true" className={`${className} ${imageBoxClassName}`} data-orientation-asset="exif-oriented-raster" height="96" src={orientationRasterData} width="96" />
     </LabeledSample>
   );
 }
@@ -364,68 +353,6 @@ export function TextRenderingDemo() {
             title: "CSS keywords",
             note: "The visual effect is subtle and browser dependent, so use it as a rendering hint rather than a layout control.",
             samples: rowsByTokenValue(rows, ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]),
-          },
-        ]}
-      />
-    </DemoCanvasWithReference>
-  );
-}
-
-export function ImageOrientationDemo() {
-  const rows: RenderingRow[] = [
-    {
-      className: "image-orientation:from-image",
-      guidance: "Respects EXIF orientation metadata from the source image when such metadata exists.",
-      css: "image-orientation:from-image;",
-      sample: <ContentImageSample key="from-image" label="from-image" className="image-orientation:from-image" />,
-    },
-    {
-      className: "image-orientation:none",
-      guidance: "For content images, ignores source orientation metadata and renders from the encoded pixel data.",
-      css: "image-orientation:none;",
-      sample: <ContentImageSample key="none" label="none" className="image-orientation:none" />,
-    },
-    {
-      className: "image-orientation:flip",
-      guidance: "Uses the deprecated optional flip value to mirror a content image horizontally after a 0deg rotation.",
-      css: "image-orientation:flip;",
-      sample: <ContentImageSample key="flip" label="flip" className="image-orientation:flip" />,
-    },
-    {
-      className: "image-orientation:[90deg]",
-      guidance: "Uses the deprecated optional angle form to rotate a content image 90 degrees clockwise.",
-      css: "image-orientation:90deg;",
-      sample: <ContentImageSample key="90deg" label="[90deg]" className="image-orientation:[90deg]" />,
-    },
-    {
-      className: "image-orientation:[90deg_flip]",
-      guidance: "Uses the deprecated optional combined form to rotate a content image, then flip it horizontally.",
-      css: "image-orientation:90deg flip;",
-      sample: <ContentImageSample key="90deg-flip" label="[90deg_flip]" className="image-orientation:[90deg_flip]" />,
-    },
-    ...cssWideRenderingRows("image-orientation", "image-orientation"),
-  ];
-  return (
-    <DemoCanvasWithReference
-      title="image-orientation"
-      intro="Image orientation corrects source-image orientation before layout; it is optional for implementations."
-      examplesNote="The EXIF-oriented content-image fixture makes metadata and manual orientation inspectable. Deprecated angle/flip values apply only to content images; decorative images keep from-image behavior."
-      reference={<RenderingTokenReference anchorPrefix="rendering-image-orientation" rows={rows} cssKeywordValues={["from-image", "none", "flip"]} supportedFormValues={["[90deg]", "[90deg_flip]"]} />}
-      referenceNote="Current CSS Images 3 values and global keywords. Angle/flip forms remain standardized but are deprecated and optional."
-    >
-      <BrowserGatedCssNote property="image-orientation" value="none" effect="the live EXIF metadata override shown by this fixture" />
-      <BrowserGatedCssNote property="image-orientation" value="90deg flip" effect="the deprecated manual orientation shown by this fixture" />
-      <RenderingCoreExamples
-        groups={[
-          {
-            title: "Metadata keywords",
-            note: "The fixture carries EXIF Orientation=6, so from-image honors its metadata while none exposes the encoded content-image orientation.",
-            samples: rowsByTokenValue(rows, ["from-image", "none"]),
-          },
-          {
-            title: "Deprecated manual orientation",
-            note: "Angle/flip values reproduce source-orientation corrections only where implemented. For new authored layout rotation or mirroring, use CSS transforms.",
-            samples: rowsByTokenValue(rows, ["flip", "[90deg]", "[90deg_flip]"]),
           },
         ]}
       />

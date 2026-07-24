@@ -4,7 +4,11 @@ import { assertMerge, assertRule } from "../../tests/testers";
 describe("overflow", () => {
   assertRule("overflow:hidden", ".overflow\\:hidden{overflow:hidden;}");
   assertRule("overflow:auto", ".overflow\\:auto{overflow:auto;}");
-  assertRule("overflow:overlay", ".overflow\\:overlay{overflow:overlay;}");
+  assertRule("overflow:overlay", "");
+  assertRule("overflow-x:overlay", "");
+  assertRule("overflow-y:overlay", "");
+  assertRule("overflow-a:overlay", "");
+  assertRule("overflow-c:overlay", "");
   assertRule("overflow-x:scroll", ".overflow-x\\:scroll{overflow-x:scroll;}");
   assertRule("overflow-y:auto", ".overflow-y\\:auto{overflow-y:auto;}");
   assertRule("overflow-c:clip", ".overflow-c\\:clip{overflow-block:clip;}");

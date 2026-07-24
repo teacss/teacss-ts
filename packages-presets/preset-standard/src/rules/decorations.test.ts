@@ -104,7 +104,7 @@ describe("text-orientation (text-orientation)", () => {
   assertRule("text-orientation:mixed", ".text-orientation\\:mixed{text-orientation:mixed;}");
   assertRule("text-orientation:upright", ".text-orientation\\:upright{text-orientation:upright;}");
   assertRule("text-orientation:sideways", ".text-orientation\\:sideways{text-orientation:sideways;}");
-  assertRule("text-orientation:sideways-right", ".text-orientation\\:sideways-right{text-orientation:sideways-right;}");
+  assertRule("text-orientation:sideways-right", "");
   assertRule("text-orientation:use-glyph-orientation", "");
   assertRule("text:mixed", "");
   assertRule("text-orientation:[upright]", ".text-orientation\\:\\[upright\\]{text-orientation:upright;}");

@@ -8,7 +8,7 @@ export const demoSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-
 export const demoLabeledSampleClassName = "d:grid gap:[6px]";
 export const demoSampleGridClassName = "d:flex flex-wrap:wrap gap:3x align-items:start";
 export const demoWrapRowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:center";
-export const demoTokenLabelClassName = "font-family:mono overflow-wrap:anywhere word-break:break-word";
+export const demoTokenLabelClassName = "font-family:mono overflow-wrap:anywhere";
 
 export function LabeledSample({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (

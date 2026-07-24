@@ -674,7 +674,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: [...c.aspectValues, "[auto_16/9]"] },
     { property: "object-fit", prefixes: ["object-fit"], values: [...c.objectFitValues, "[cover_scale-down]"] },
     { property: "object-position", prefixes: ["object-position"], values: [...c.objectPositionValues, "[25%_75%]"] },
-    { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues, tier: "experimental", browserGate: "Limited browser support; prefer correctly oriented image assets when possible.", globals: true },
     { property: "will-change", prefixes: ["will-change"], values: [...c.willChangeValues, "[transform,opacity]"], globals: true },
     { property: "dynamic-range-limit", prefixes: ["dynamic-range-limit"], values: [...c.dynamicRangeLimitValues, "[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"], globals: true },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues, globals: true },

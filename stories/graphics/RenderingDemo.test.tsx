@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
-import { DynamicRangeLimitDemo, ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
+import { DynamicRangeLimitDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
 describe("Rendering demo presentation", () => {
   it("keeps only sample asset data inline", () => {
@@ -59,31 +59,12 @@ describe("canonical rendering values", () => {
     expect(willChangeHtml.includes("will-change:scroll<")).toEqual(false);
     expect(willChangeHtml.includes("transform hint")).toEqual(true);
     expect(willChangeHtml.includes("promoted layer")).toEqual(false);
-    expect(willChangeHtml.includes('data-support-property="image-orientation"')).toEqual(false);
     expect(textHtml.includes("text-rendering:optimizeSpeed")).toEqual(true);
     expect(textHtml.includes("text-rendering:optimizeLegibility")).toEqual(true);
     expect(textHtml.includes("text-rendering:geometricPrecision")).toEqual(true);
     expect(textHtml.includes("text-rendering:speed")).toEqual(false);
     expect(textHtml.includes("text-rendering:legibility")).toEqual(false);
     expect(textHtml.includes("text-rendering:precision")).toEqual(false);
-  });
-
-  it("documents current image-orientation metadata and deprecated manual forms on content images", () => {
-    const html = renderDemo(ImageOrientationDemo);
-
-    expect(html.match(/<img /g)?.length).toEqual(5);
-    expect(html.includes("image-orientation:from-image")).toEqual(true);
-    expect(html.includes("image-orientation:none")).toEqual(true);
-    expect(html.includes("image-orientation:flip")).toEqual(true);
-    expect(html.includes("image-orientation:[90deg]")).toEqual(true);
-    expect(html.includes("image-orientation:[90deg_flip]")).toEqual(true);
-    expect(html.includes("decorative images keep from-image behavior")).toEqual(true);
-    expect(html.includes("deprecated and optional")).toEqual(true);
-    expect(html.includes('data-support-value="90deg flip"')).toEqual(true);
-    expect(html.includes('data-support-value="none"')).toEqual(true);
-    expect(html.match(/data-orientation-asset="exif-oriented-raster"/g)?.length).toEqual(5);
-    expect(html.includes("data:image/jpeg;base64,/9j/")).toEqual(true);
-    expect(html.includes("RXhpZg")).toEqual(true);
   });
 
   it("gates base and snap resolution support separately", () => {

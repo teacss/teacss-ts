@@ -61,7 +61,7 @@ const referenceFixedTokenListClassNames = {
   3: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(3,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
   6: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(6,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
 } as const;
-const referenceTokenItemClassName = "max-w:full min-w:0 overflow-wrap:anywhere word-break:break-word";
+const referenceTokenItemClassName = "max-w:full min-w:0 overflow-wrap:anywhere";
 const guidanceTokenClassName = `rg-token ${referenceTokenItemClassName} anchor-name:--rule-token anchor-scope:--rule-token`;
 const guidanceCardClassName = "rg-card position-anchor:--rule-token";
 

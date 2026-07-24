@@ -8,7 +8,7 @@ import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tok
 import sizingGeneratedTable from "../_vocab/tables.generated/sizing.json";
 
 const sizingTable = sizingGeneratedTable as GeneratedVocabTable;
-const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere word-break:break-word";
+const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere";
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
 const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;

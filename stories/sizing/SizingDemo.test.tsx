@@ -67,7 +67,7 @@ describe("InlineSizeDemo", () => {
     expect(html.includes('data-logical-axis="inline-vertical"')).toEqual(true);
     expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
     expect(html.includes("block-size:[44px]")).toEqual(true);
-    expect(html.includes("white-space:normal overflow-wrap:anywhere word-break:break-word")).toEqual(true);
+    expect(html.includes("white-space:normal overflow-wrap:anywhere")).toEqual(true);
     expect(html.includes(' style="')).toEqual(false);
     expect(html.includes("<style")).toEqual(false);
   });

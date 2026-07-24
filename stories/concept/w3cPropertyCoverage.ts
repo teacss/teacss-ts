@@ -3337,12 +3337,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "image-orientation",
         "url": "https://drafts.csswg.org/css-images-3/#propdef-image-orientation",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "ED",
-        "syntax": [
-          "image-orientation:"
-        ],
-        "note": "Supported against the current CSS Images Level 3 Editor's Draft, where the whole `image-orientation` property is optional and at-risk. TeaCSS keeps `image-orientation:` explicit and Storybook browser-gates the effect instead of assuming support. The angle and `flip` alternatives are additionally deprecated and optional to implement: they affect content images, while decorative images continue to behave as `from-image`. Authors should prefer transforms for ordinary layout rotation or mirroring."
+        "syntax": [],
+        "note": "Not provided because CSS Images Level 3 marks the whole `image-orientation` property as deprecated, optional, and at-risk. TeaCSS removes deprecated authoring utilities instead of preserving browser-dependent compatibility syntax; use correctly oriented source assets or transforms for layout rotation and mirroring."
       },
       {
         "property": "image-rendering",

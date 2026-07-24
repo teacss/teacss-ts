@@ -21,10 +21,6 @@
       "css": "overflow:scroll;"
     },
     {
-      "class": "overflow:overlay",
-      "css": "overflow:overlay;"
-    },
-    {
       "class": "overflow:inherit",
       "css": "overflow:inherit;"
     },
@@ -63,10 +59,6 @@
     {
       "class": "overflow-x:scroll",
       "css": "overflow-x:scroll;"
-    },
-    {
-      "class": "overflow-x:overlay",
-      "css": "overflow-x:overlay;"
     },
     {
       "class": "overflow-x:inherit",
@@ -109,10 +101,6 @@
       "css": "overflow-y:scroll;"
     },
     {
-      "class": "overflow-y:overlay",
-      "css": "overflow-y:overlay;"
-    },
-    {
       "class": "overflow-y:inherit",
       "css": "overflow-y:inherit;"
     },
@@ -153,10 +141,6 @@
       "css": "overflow-inline:scroll;"
     },
     {
-      "class": "overflow-a:overlay",
-      "css": "overflow-inline:overlay;"
-    },
-    {
       "class": "overflow-a:inherit",
       "css": "overflow-inline:inherit;"
     },
@@ -195,10 +179,6 @@
     {
       "class": "overflow-c:scroll",
       "css": "overflow-block:scroll;"
-    },
-    {
-      "class": "overflow-c:overlay",
-      "css": "overflow-block:overlay;"
     },
     {
       "class": "overflow-c:inherit",
