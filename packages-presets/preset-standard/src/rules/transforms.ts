@@ -1,7 +1,7 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
 import { angleRE, defineProperty, h, lengthRE, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, placementMap } from "../helpers";
+import { makeGlobalRules, placementMap } from "../helpers";
 import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "../helpers/css-scanner";
 import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
@@ -182,18 +182,18 @@ const skewMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
 
 export const transforms: Rule<Theme>[] = [
   // backface-visibility uses the `backface-vis:` abbreviation. W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("backface-vis", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
+  ...makeGlobalRules("backface-vis", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
 
   // perspective / perspective-origin
   ...makeStaticRules("perspective", ["none"]),
-  ...makeGlobalStaticRules("perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
+  ...makeGlobalRules("perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
 
   // transform-origin (full name only — no `origin:` abbrev)
-  ...makeGlobalStaticRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
+  ...makeGlobalRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
 
   // transform-box / transform-style / transform shorthand
-  ...makeGlobalStaticRules("transform-box", constants.transformBoxValues),
-  ...makeGlobalStaticRules("transform-style", constants.transformStyleValues),
+  ...makeGlobalRules("transform-box", constants.transformBoxValues),
+  ...makeGlobalRules("transform-style", constants.transformStyleValues),
   ...makeStaticRules("transform", ["none"]),
   makeGlobalValueRule(/^backface-vis:(.+)$/, "backface-visibility", "backface-vis:[]"),
   [/^perspective:(.+)$/, ([, s]) => ({ perspective: perspectiveValue(s) }), { autocomplete: "perspective:<num>" }],

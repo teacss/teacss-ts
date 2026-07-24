@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
+import { makeGlobalRules, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -58,23 +58,23 @@ function resolvePositiveInteger(value: string): string | undefined {
 export const publishing: Rule<Theme>[] = [
   // Multicol longhands: count is a positive integer, width/height are non-negative lengths
   // (bare numbers use px), and fill/wrap are keyword enums.
-  ...makeGlobalStaticRules("column-count", constants.columnCountValues),
-  ...makeGlobalStaticRules("column-height", constants.columnHeightValues),
-  ...makeGlobalStaticRules("column-width", constants.columnWidthValues),
-  ...makeGlobalStaticRules("column-fill", constants.columnFillValues),
-  ...makeGlobalStaticRules("column-wrap", constants.columnWrapValues),
+  ...makeGlobalRules("column-count", constants.columnCountValues),
+  ...makeGlobalRules("column-height", constants.columnHeightValues),
+  ...makeGlobalRules("column-width", constants.columnWidthValues),
+  ...makeGlobalRules("column-fill", constants.columnFillValues),
+  ...makeGlobalRules("column-wrap", constants.columnWrapValues),
   // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("column-span", constants.columnSpanValues),
-  ...makeGlobalStaticRules("break-before", constants.breakBeforeValues),
-  ...makeGlobalStaticRules("break-after", constants.breakAfterValues),
-  ...makeGlobalStaticRules("break-inside", constants.breakInsideValues),
-  ...makeGlobalStaticRules("box-decoration-break", constants.boxDecorationValues),
-  ...makeGlobalStaticRules("page", constants.pageValues),
-  ...makeGlobalStaticRules("bookmark-level", constants.bookmarkLevelValues),
-  ...makeGlobalStaticRules("bookmark-state", constants.bookmarkStateValues),
-  ...makeGlobalStaticRules("running", constants.runningValues),
-  ...makeGlobalStaticRules("footnote-display", constants.footnoteDisplayValues),
-  ...makeGlobalStaticRules("footnote-policy", constants.footnotePolicyValues),
+  ...makeGlobalRules("column-span", constants.columnSpanValues),
+  ...makeGlobalRules("break-before", constants.breakBeforeValues),
+  ...makeGlobalRules("break-after", constants.breakAfterValues),
+  ...makeGlobalRules("break-inside", constants.breakInsideValues),
+  ...makeGlobalRules("box-decoration-break", constants.boxDecorationValues),
+  ...makeGlobalRules("page", constants.pageValues),
+  ...makeGlobalRules("bookmark-level", constants.bookmarkLevelValues),
+  ...makeGlobalRules("bookmark-state", constants.bookmarkStateValues),
+  ...makeGlobalRules("running", constants.runningValues),
+  ...makeGlobalRules("footnote-display", constants.footnoteDisplayValues),
+  ...makeGlobalRules("footnote-policy", constants.footnotePolicyValues),
   // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
   // (number), or arbitrary / css-var.
   [

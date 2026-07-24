@@ -1,7 +1,7 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import { defineProperty, getOwn, h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, isValidOpacityModifier, makeGlobalStaticRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, isValidOpacityModifier, makeGlobalRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
@@ -111,9 +111,9 @@ const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
 
 export const filters: Rule<Theme>[] = [
   ...percentDefaultFilterNames.flatMap(percentDefaultFilterRules),
-  ...makeGlobalStaticRules("filter", constants.filterValues),
-  ...makeGlobalStaticRules("backdrop-filter", constants.filterValues),
-  ...makeGlobalStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
+  ...makeGlobalRules("filter", constants.filterValues),
+  ...makeGlobalRules("backdrop-filter", constants.filterValues),
+  ...makeGlobalRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
 
   // component utilities emit the composed pipeline; explicit property values reset or replace it.
   [

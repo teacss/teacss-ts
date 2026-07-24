@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalStaticRules } from "../helpers";
+import { colorHandler, makeGlobalRules } from "../helpers";
 import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -33,24 +33,24 @@ export const decorations: Rule<Theme>[] = [
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
   // text-align-all / text-group-align: CSS Text L4 alignment controls; combinations or strings use `[…]`.
-  ...makeGlobalStaticRules("text-align-all", constants.textAlignAllValues),
-  ...makeGlobalStaticRules("text-group-align", constants.textGroupAlignValues),
+  ...makeGlobalRules("text-align-all", constants.textAlignAllValues),
+  ...makeGlobalRules("text-group-align", constants.textGroupAlignValues),
   // text-align-last: W3C `auto | start | end | left | right | center | justify`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("text-align-last", constants.textAlignLastValues),
+  ...makeGlobalRules("text-align-last", constants.textAlignLastValues),
   // text-justify: `text-justify:` — `auto | none | inter-word | inter-character`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("text-justify", constants.textJustifyValues),
+  ...makeGlobalRules("text-justify", constants.textJustifyValues),
   // text-transform: `text-transform:`.
   ...makeStaticRules("text-transform", constants.textTransformValues),
   // text-wrap: `text-wrap:`.
   ...makeStaticRules("text-wrap", constants.textWrapValues),
   // text-wrap-mode: `text-wrap-mode:` — `wrap | nowrap`; `[…]`/`$var`/globals via fallback. Distinct anchored prefix from `text-wrap:`.
-  ...makeGlobalStaticRules("text-wrap-mode", constants.textWrapModeValues),
+  ...makeGlobalRules("text-wrap-mode", constants.textWrapModeValues),
   // text-wrap-style: `text-wrap-style:` — `auto | balance | stable | pretty`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("text-wrap-style", constants.textWrapStyleValues),
+  ...makeGlobalRules("text-wrap-style", constants.textWrapStyleValues),
   // text-autospace / text-spacing-trim / text-spacing: CSS Text L4 spacing controls; multi-keyword values use `[…]`.
-  ...makeGlobalStaticRules("text-autospace", constants.textAutospaceValues),
-  ...makeGlobalStaticRules("text-spacing-trim", constants.textSpacingTrimValues),
-  ...makeGlobalStaticRules("text-spacing", constants.textSpacingValues),
+  ...makeGlobalRules("text-autospace", constants.textAutospaceValues),
+  ...makeGlobalRules("text-spacing-trim", constants.textSpacingTrimValues),
+  ...makeGlobalRules("text-spacing", constants.textSpacingValues),
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
 
@@ -61,24 +61,24 @@ export const decorations: Rule<Theme>[] = [
   // text-decoration-thickness: `decoration-thickness:`; enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   // text-underline-position: `underline-position:`; combinations such as `under left` use `[…]`.
-  ...makeGlobalStaticRules("underline-position", constants.textUnderlinePositionValues, { property: "text-underline-position" }),
-  ...makeGlobalStaticRules("decoration-skip-box", constants.textDecorationSkipBoxValues, { property: "text-decoration-skip-box" }),
-  ...makeGlobalStaticRules("decoration-skip-self", constants.textDecorationSkipSelfValues, { property: "text-decoration-skip-self" }),
-  ...makeGlobalStaticRules("decoration-skip-spaces", constants.textDecorationSkipSpacesValues, { property: "text-decoration-skip-spaces" }),
+  ...makeGlobalRules("underline-position", constants.textUnderlinePositionValues, { property: "text-underline-position" }),
+  ...makeGlobalRules("decoration-skip-box", constants.textDecorationSkipBoxValues, { property: "text-decoration-skip-box" }),
+  ...makeGlobalRules("decoration-skip-self", constants.textDecorationSkipSelfValues, { property: "text-decoration-skip-self" }),
+  ...makeGlobalRules("decoration-skip-spaces", constants.textDecorationSkipSpacesValues, { property: "text-decoration-skip-spaces" }),
   // text-decoration-skip-ink: `decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalStaticRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
+  ...makeGlobalRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
 
   // ── text-emphasis shorthand values and longhands ───────────────────────────────
   // Direct style values form a complete shorthand with the theme's semantic
   // emphasis color. Focused longhands use their full CSS property names.
-  ...makeGlobalStaticRules("text-emphasis", constants.textEmphasisStyleValues, {
+  ...makeGlobalRules("text-emphasis", constants.textEmphasisStyleValues, {
     valueMap: (value) => (h.global(value) == null ? `${value} var(--color-emphasis, #D9D9D9)` : value),
   }),
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
-  ...makeGlobalStaticRules("text-emphasis-style", constants.textEmphasisStyleValues),
+  ...makeGlobalRules("text-emphasis-style", constants.textEmphasisStyleValues),
   // position: `over | under` (combos like `over right` via `[…]`).
-  ...makeGlobalStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
-  ...makeGlobalStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
+  ...makeGlobalRules("text-emphasis-position", constants.textEmphasisPositionValues),
+  ...makeGlobalRules("text-emphasis-skip", constants.textEmphasisSkipValues),
   makeGlobalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
   makeGlobalValueRule(/^text-align-all:(.+)$/, "text-align-all", "text-align-all:[]"),
   makeGlobalValueRule(/^text-group-align:(.+)$/, "text-group-align", "text-group-align:[]"),

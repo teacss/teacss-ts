@@ -1,7 +1,7 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { getOwn, h } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
+import { makeGlobalRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isCssString, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
@@ -130,12 +130,12 @@ export const animations: Rule<Theme>[] = [
   // expansion or @keyframes (you supply timing & keyframes yourself) — consistent with `[…]` elsewhere.
   // Keep shorthand constituents after `animation:` in generated CSS so they
   // remain effective when authors compose a preset with explicit longhands.
-  ...makeGlobalStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse"]),
+  ...makeGlobalRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse"]),
   // canonical short names (drop trailing -mode/-state); property is the real CSS name.
-  ...makeGlobalStaticRules("animation-fill", ["none", "forwards", "backwards", "both"], { property: "animation-fill-mode" }),
-  ...makeGlobalStaticRules("animation-play", ["paused", "running"], { property: "animation-play-state" }),
+  ...makeGlobalRules("animation-fill", ["none", "forwards", "backwards", "both"], { property: "animation-fill-mode" }),
+  ...makeGlobalRules("animation-play", ["paused", "running"], { property: "animation-play-state" }),
   // animation-composition: `replace | add | accumulate`.
-  ...makeGlobalStaticRules("animation-composition", constants.animationCompositionValues),
+  ...makeGlobalRules("animation-composition", constants.animationCompositionValues),
   [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": resolveKeywordList(v, animationDirectionValues) })],
   [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": resolveKeywordList(v, animationFillValues) })],
   [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": resolveKeywordList(v, animationPlayValues) })],

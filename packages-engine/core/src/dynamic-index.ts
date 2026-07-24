@@ -39,6 +39,13 @@ function cross(a: readonly string[], b: readonly string[]): string[] | null {
  */
 function enumeratePrefix(source: string): string[] | null {
   if (!source.startsWith("^")) return null;
+
+  // Most rules start with a plain `^property:` prefix. Avoid the general parser
+  // and its intermediate cartesian arrays for this startup-critical path.
+  let literalEnd = 1;
+  while (literalEnd < source.length && LITERAL_RE.test(source[literalEnd])) literalEnd++;
+  if (literalEnd > 1 && source[literalEnd] === ":") return [source.slice(1, literalEnd)];
+
   const seq = parseSequence(source, 1, ":");
   // Must have stopped at a real, top-level, mandatory `:`.
   if (!seq || source[seq.end] !== ":") return null;

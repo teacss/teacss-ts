@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules } from "../helpers";
+import { makeGlobalRules } from "../helpers";
 import { isCssAngleValue, isCssWholeValueFunction } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -58,14 +58,14 @@ function willChangeValue(value: string) {
 export const graphics: Rule<Theme>[] = [
   ...makeStaticRules("object-fit", constants.objectFitValues),
   ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
-  ...makeGlobalStaticRules("will-change", constants.willChangeValues),
-  ...makeGlobalStaticRules("text-rendering", constants.textRenderingValues),
-  ...makeGlobalStaticRules("image-rendering", constants.imageRenderingValues),
+  ...makeGlobalRules("will-change", constants.willChangeValues),
+  ...makeGlobalRules("text-rendering", constants.textRenderingValues),
+  ...makeGlobalRules("image-rendering", constants.imageRenderingValues),
   // Angle/flip values remain in CSS Images 3 but are deprecated and optional for implementations.
-  ...makeGlobalStaticRules("image-orientation", constants.imageOrientationValues),
+  ...makeGlobalRules("image-orientation", constants.imageOrientationValues),
   // image-resolution: single keywords/resolutions direct; combinations like `from-image 300dpi` use arbitrary brackets.
-  ...makeGlobalStaticRules("image-resolution", constants.imageResolutionValues),
-  ...makeGlobalStaticRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
+  ...makeGlobalRules("image-resolution", constants.imageResolutionValues),
+  ...makeGlobalRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
   [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": aspectRatioValue(v) }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).

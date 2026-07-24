@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules } from "../helpers";
+import { makeGlobalRules } from "../helpers";
 import { inferNumericFunction, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isCssString, resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
@@ -44,14 +44,14 @@ function resolveNavigationTarget(value: string): string | undefined {
  */
 
 export const navigations: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("reading-flow", constants.readingFlowValues),
-  ...makeGlobalStaticRules("nav-up", constants.navValues),
-  ...makeGlobalStaticRules("nav-right", constants.navValues),
-  ...makeGlobalStaticRules("nav-down", constants.navValues),
-  ...makeGlobalStaticRules("nav-left", constants.navValues),
-  ...makeGlobalStaticRules("spatial-nav-contain", constants.spatialNavigationContainValues, { property: "spatial-navigation-contain" }),
-  ...makeGlobalStaticRules("spatial-nav-action", constants.spatialNavigationActionValues, { property: "spatial-navigation-action" }),
-  ...makeGlobalStaticRules("spatial-nav-function", constants.spatialNavigationFunctionValues, { property: "spatial-navigation-function" }),
+  ...makeGlobalRules("reading-flow", constants.readingFlowValues),
+  ...makeGlobalRules("nav-up", constants.navValues),
+  ...makeGlobalRules("nav-right", constants.navValues),
+  ...makeGlobalRules("nav-down", constants.navValues),
+  ...makeGlobalRules("nav-left", constants.navValues),
+  ...makeGlobalRules("spatial-nav-contain", constants.spatialNavigationContainValues, { property: "spatial-navigation-contain" }),
+  ...makeGlobalRules("spatial-nav-action", constants.spatialNavigationActionValues, { property: "spatial-navigation-action" }),
+  ...makeGlobalRules("spatial-nav-function", constants.spatialNavigationFunctionValues, { property: "spatial-navigation-function" }),
   ...makeStaticRules("sr", constants.screenReadersValues, {
     valueMap: {
       only: {

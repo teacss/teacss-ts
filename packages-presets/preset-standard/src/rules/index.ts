@@ -1,4 +1,5 @@
 import type { Rule } from "@teacss/core";
+import { routeGlobalKeywordsToExactRules } from "../helpers/global-keywords";
 import type { Theme } from "../types";
 import { adjustments } from "./adjustments";
 import { alignments } from "./alignments";
@@ -78,4 +79,4 @@ export const ruleGroups = [
   ["navigations", navigations],
 ] as const satisfies readonly (readonly [name: string, rules: readonly Rule<Theme>[]])[];
 
-export const rules: Rule<Theme>[] = ruleGroups.flatMap(([, groupRules]) => groupRules);
+export const rules: Rule<Theme>[] = routeGlobalKeywordsToExactRules(ruleGroups.flatMap(([, groupRules]) => groupRules));

@@ -1,22 +1,51 @@
 import { expect, it } from "bun:test";
+import { createAutocomplete } from "@teacss/autocomplete";
+import { createGenerator } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import { tester } from "../tests/testers";
-import { makeGlobalStaticRules } from "./helpers/global-keywords";
+import { makeGlobalRules } from "./helpers/global-keywords";
+import { presetStandard } from "./index";
 
-it("adds CSS-wide keywords when building static property rules", () => {
-  expect(makeGlobalStaticRules("box-decoration-break", ["slice", "clone"])).toEqual([
-    ["box-decoration-break:slice", { "box-decoration-break": "slice" }],
-    ["box-decoration-break:clone", { "box-decoration-break": "clone" }],
-    ["box-decoration-break:inherit", { "box-decoration-break": "inherit" }],
-    ["box-decoration-break:initial", { "box-decoration-break": "initial" }],
-    ["box-decoration-break:revert", { "box-decoration-break": "revert" }],
-    ["box-decoration-break:revert-layer", { "box-decoration-break": "revert-layer" }],
-    ["box-decoration-break:unset", { "box-decoration-break": "unset" }],
-  ]);
+it("keeps property values static and resolves CSS-wide keywords dynamically", () => {
+  const globalKeywordSuffix = new RegExp(`:(?:${globalKeywords.join("|")})$`);
+  const staticGlobalKeywords = Object.keys(tester.generator.config.rulesStaticMap).filter((token) => token !== "flex:initial" && globalKeywordSuffix.test(token));
+
+  expect(staticGlobalKeywords).toEqual([]);
+  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "box-decoration-break:slice")).toEqual(true);
+  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "grid-auto-flow:row-dense")).toEqual(true);
+  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "border-t-style:solid")).toEqual(true);
+  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "flex:initial")).toEqual(true);
 });
 
-it("keeps representative CSS-wide keywords in the static autocomplete source", () => {
-  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "box-decoration-break:inherit")).toEqual(true);
-  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "overflow-a:unset")).toEqual(true);
-  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "grid-auto-flow:revert-layer")).toEqual(true);
-  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "border-t-style:inherit")).toEqual(true);
+it("keeps CSS-wide keyword autocomplete suggestions", async () => {
+  const autocomplete = createAutocomplete(tester.generator);
+
+  expect(await autocomplete.suggest("overflow-a:uns")).toEqual(["overflow-a:unset"]);
+  expect(await autocomplete.suggest("box-decoration-break:inh")).toEqual(["box-decoration-break:inherit"]);
+});
+
+it("applies rule metadata prefixes to CSS-wide keyword suggestions", async () => {
+  const generator = await createGenerator({
+    autocomplete: { shorthands: { globalKeyword: [...globalKeywords] } },
+    rules: makeGlobalRules("long", ["normal"], { meta: { prefix: ["x-", "y-"] } }),
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  expect(await autocomplete.suggest("x-long:inh")).toEqual(["x-long:inherit"]);
+  expect(await autocomplete.suggest("long:inh")).toEqual([]);
+});
+
+it("allows user dynamic rules to override preset CSS-wide keywords", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ compileClass: false })],
+    rules: [[/^appearance:inherit$/, () => ({ appearance: "custom" })]],
+  });
+  const result = await generator.generate(new Set(["appearance:inherit"]), { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".appearance\\:inherit{appearance:custom;}");
+});
+
+it("does not treat a bare CSS-wide keyword as a utility", async () => {
+  await tester.assertRule("inherit", "");
+  await tester.assertRule("unset", "");
 });

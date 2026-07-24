@@ -1,7 +1,7 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
+import { makeGlobalRules, resolveThemeVariable } from "../helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -42,14 +42,14 @@ function resolveContainerName(value: string): string | undefined {
  */
 export const containments: Rule<Theme>[] = [
   // contain: `size | layout | style | paint | strict | content | none` (+ combinations via `[…]`).
-  ...makeGlobalStaticRules("contain", constants.containValues),
+  ...makeGlobalRules("contain", constants.containValues),
   // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("content-vis", constants.contentVisibilityValues, { property: "content-visibility" }),
   // container-query DEFINITION. container-type: `normal | [[size | inline-size] || scroll-state]`;
   // container-name: `none | <custom-ident>+` (raw ident passthrough).
-  ...makeGlobalStaticRules("container-type", constants.containerTypeValues),
-  ...makeGlobalStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
-  ...makeGlobalStaticRules("interpolate-size", constants.interpolateSizeValues),
+  ...makeGlobalRules("container-type", constants.containerTypeValues),
+  ...makeGlobalRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
+  ...makeGlobalRules("interpolate-size", constants.interpolateSizeValues),
   makeArbitraryValueRule(/^contain:(.+)$/, "contain", "contain:[]"),
   makeGlobalValueRule(/^content-vis:(.+)$/, "content-visibility", "content-vis:[]"),
   makeGlobalValueRule(/^min-intrinsic-sizing:(.+)$/, "min-intrinsic-sizing", ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"]),

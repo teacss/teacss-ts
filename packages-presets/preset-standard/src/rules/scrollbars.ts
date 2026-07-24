@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h } from "@teacss/rule-helpers";
-import { makeGlobalStaticRules, resolveStopColor } from "../helpers";
+import { makeGlobalRules, resolveStopColor } from "../helpers";
 import { splitTopLevelWhitespace } from "../helpers/css-scanner";
 import type { Theme } from "../types";
 
@@ -46,8 +46,8 @@ function scrollbarGutter(value: string): string | undefined {
 }
 
 export const scrollbars: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("scrollbar-width", ["auto", "thin", "none"]),
-  ...makeGlobalStaticRules("scrollbar-gutter", ["auto", "stable"]),
+  ...makeGlobalRules("scrollbar-width", ["auto", "thin", "none"]),
+  ...makeGlobalRules("scrollbar-gutter", ["auto", "stable"]),
   [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: ["scrollbar-color:auto", "scrollbar-color:[]", "scrollbar-color:<cssvar>"] }],
   [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$colors" }],
   [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$colors" }],

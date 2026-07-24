@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { getOwn, h } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { gridDirectionMap, makeGlobalStaticRules } from "../helpers";
+import { gridDirectionMap, makeGlobalRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -39,7 +39,7 @@ function gridAutoTrackValue(value: string): string | undefined {
 
 export const grids: Rule<Theme>[] = [
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeGlobalStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+  ...makeGlobalRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
 
   // ── grid templates ─────────────────────────────────────────────────────────
   [

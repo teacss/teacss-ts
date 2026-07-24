@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalStaticRules, placementMap } from "../helpers";
+import { colorHandler, makeGlobalRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");
@@ -12,7 +12,7 @@ const bgColor = colorHandler("background-color");
  */
 
 export const backgrounds: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
+  ...makeGlobalRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin" }),
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat" }),
   ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip" }),

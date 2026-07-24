@@ -1,16 +1,16 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules } from "../helpers";
+import { makeGlobalRules } from "../helpers";
 import { isCssLengthPercentageValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 export const wrapping: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("shape-outside", constants.shapeOutsideValues),
-  ...makeGlobalStaticRules("shape-inside", constants.shapeInsideValues),
-  ...makeGlobalStaticRules("border-boundary", constants.borderBoundaryValues),
-  ...makeGlobalStaticRules("wrap-flow", constants.wrapFlowValues),
-  ...makeGlobalStaticRules("wrap-through", constants.wrapThroughValues),
+  ...makeGlobalRules("shape-outside", constants.shapeOutsideValues),
+  ...makeGlobalRules("shape-inside", constants.shapeInsideValues),
+  ...makeGlobalRules("border-boundary", constants.borderBoundaryValues),
+  ...makeGlobalRules("wrap-flow", constants.wrapFlowValues),
+  ...makeGlobalRules("wrap-through", constants.wrapThroughValues),
   [/^shape-outside:(.+)$/, ([, v]) => ({ "shape-outside": h.bracket.cssvar.none.global(v) }), { autocomplete: ["shape-outside:(none|margin-box|border-box|padding-box|content-box)", "shape-outside:[circle(50%)]"] }],
   makeGlobalValueRule(/^shape-inside:(.+)$/, "shape-inside", ["shape-inside:(auto|outside-shape|display)", "shape-inside:[circle(50%)]"]),
   [

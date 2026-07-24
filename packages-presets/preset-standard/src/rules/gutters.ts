@@ -1,7 +1,7 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
+import { colorHandler, makeGlobalRules, resolveThemeVariable } from "../helpers";
 import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -46,7 +46,7 @@ const insetEndpointDefinitions = [
 ] as const;
 
 function insetComponentRules(token: string, property: string, matcher: RegExp, resolveValue: typeof spacingScale): Rule<Theme>[] {
-  return [...makeGlobalStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, ([, value]: string[], { theme }: RuleContext<Theme>) => ({ [property]: resolveValue(theme, value) }), { autocomplete: `${token}:<num>` }]];
+  return [...makeGlobalRules(token, constants.gapRuleInsetValues, { property }), [matcher, ([, value]: string[], { theme }: RuleContext<Theme>) => ({ [property]: resolveValue(theme, value) }), { autocomplete: `${token}:<num>` }]];
 }
 
 /**
@@ -57,22 +57,22 @@ function insetComponentRules(token: string, property: string, matcher: RegExp, r
  * the cap/junction component shorthands remain explicit supported boundaries.
  */
 export const gutters: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("rule-break", constants.gapRuleBreakValues),
-  ...makeGlobalStaticRules("rule-column-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),
-  ...makeGlobalStaticRules("rule-row-break", constants.gapRuleBreakValues, { property: "row-rule-break" }),
-  ...makeGlobalStaticRules("rule-overlap", constants.ruleOverlapValues),
-  ...makeGlobalStaticRules("rule-inset", constants.gapRuleInsetValues),
-  ...makeGlobalStaticRules("rule-column-inset", constants.gapRuleInsetValues, { property: "column-rule-inset" }),
-  ...makeGlobalStaticRules("rule-row-inset", constants.gapRuleInsetValues, { property: "row-rule-inset" }),
-  ...makeGlobalStaticRules("rule-style", constants.borderStyleValues),
-  ...makeGlobalStaticRules("rule-column-style", constants.borderStyleValues, { property: "column-rule-style" }),
-  ...makeGlobalStaticRules("rule-row-style", constants.borderStyleValues, { property: "row-rule-style" }),
-  ...makeGlobalStaticRules("rule-vis", constants.gapRuleVisibilityItemsValues, { property: "rule-visibility-items" }),
-  ...makeGlobalStaticRules("rule-column-vis", constants.gapRuleVisibilityItemsValues, { property: "column-rule-visibility-items" }),
-  ...makeGlobalStaticRules("rule-row-vis", constants.gapRuleVisibilityItemsValues, { property: "row-rule-visibility-items" }),
-  ...makeGlobalStaticRules("rule-width", constants.gapRuleWidthValues),
-  ...makeGlobalStaticRules("rule-column-width", constants.gapRuleWidthValues, { property: "column-rule-width" }),
-  ...makeGlobalStaticRules("rule-row-width", constants.gapRuleWidthValues, { property: "row-rule-width" }),
+  ...makeGlobalRules("rule-break", constants.gapRuleBreakValues),
+  ...makeGlobalRules("rule-column-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),
+  ...makeGlobalRules("rule-row-break", constants.gapRuleBreakValues, { property: "row-rule-break" }),
+  ...makeGlobalRules("rule-overlap", constants.ruleOverlapValues),
+  ...makeGlobalRules("rule-inset", constants.gapRuleInsetValues),
+  ...makeGlobalRules("rule-column-inset", constants.gapRuleInsetValues, { property: "column-rule-inset" }),
+  ...makeGlobalRules("rule-row-inset", constants.gapRuleInsetValues, { property: "row-rule-inset" }),
+  ...makeGlobalRules("rule-style", constants.borderStyleValues),
+  ...makeGlobalRules("rule-column-style", constants.borderStyleValues, { property: "column-rule-style" }),
+  ...makeGlobalRules("rule-row-style", constants.borderStyleValues, { property: "row-rule-style" }),
+  ...makeGlobalRules("rule-vis", constants.gapRuleVisibilityItemsValues, { property: "rule-visibility-items" }),
+  ...makeGlobalRules("rule-column-vis", constants.gapRuleVisibilityItemsValues, { property: "column-rule-visibility-items" }),
+  ...makeGlobalRules("rule-row-vis", constants.gapRuleVisibilityItemsValues, { property: "row-rule-visibility-items" }),
+  ...makeGlobalRules("rule-width", constants.gapRuleWidthValues),
+  ...makeGlobalRules("rule-column-width", constants.gapRuleWidthValues, { property: "column-rule-width" }),
+  ...makeGlobalRules("rule-row-width", constants.gapRuleWidthValues, { property: "row-rule-width" }),
   ...makeStaticRules("gap", ["normal"]),
   ...makeStaticRules("gap-column", ["normal"], { property: "column-gap" }),
   ...makeStaticRules("gap-row", ["normal"], { property: "row-gap" }),

@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalStaticRules } from "../helpers";
+import { colorHandler, makeGlobalRules } from "../helpers";
 import { isNonnegativeLengthValue } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 
@@ -14,8 +14,8 @@ function outlineWidth(value: string): string | number | undefined {
 }
 
 export const outlines: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("outline-width", constants.outlineWidthValues),
-  ...makeGlobalStaticRules("outline-style", constants.outlineStyleValues),
+  ...makeGlobalRules("outline-width", constants.outlineWidthValues),
+  ...makeGlobalRules("outline-style", constants.outlineStyleValues),
 
   [/^outline-width:(.+)$/, ([, v]) => ({ "outline-width": outlineWidth(v) }), { autocomplete: "outline-width:<num>" }],
   makeArbitraryValueRule(/^outline-style:(.+)$/, "outline-style", "outline-style:[]"),

@@ -163,6 +163,8 @@ describe("border-style", () => {
   assertRule("border-style:$x", ".border-style\\:\\$x{border-style:var(--x);}");
   assertRule("border-style:inherit", ".border-style\\:inherit{border-style:inherit;}");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
+  assertRule("border-x-style:inherit", ".border-x-style\\:inherit{border-left-style:inherit;border-right-style:inherit;}");
+  assertRule(["border-x-style:inherit", "border-r-style:initial"], ".border-x-style\\:inherit{border-left-style:inherit;border-right-style:inherit;}.border-r-style\\:initial{border-right-style:initial;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-left-style:var(--x);border-right-style:var(--x);}");
   assertRule("border-a-style:$x", ".border-a-style\\:\\$x{border-inline-style:var(--x);}");
 });

@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
+import { makeGlobalRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, hasDefiniteNegativeComponent, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssNumberRe, normalizedCssIdentifier } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -78,9 +78,9 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "0 0 auto" }],
   // flex-direction: colon syntax only.
-  ...makeGlobalStaticRules("flex-direction", constants.flexDirectionValues),
+  ...makeGlobalRules("flex-direction", constants.flexDirectionValues),
   // flex-wrap: colon syntax only.
-  ...makeGlobalStaticRules("flex-wrap", constants.flexWrapValues),
+  ...makeGlobalRules("flex-wrap", constants.flexWrapValues),
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],

@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, hyphenToSpace } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, isCssTimeValue, isValidOpacityModifier, makeGlobalRules, splitOpacity } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
@@ -106,20 +106,20 @@ function validatedColorHandler(property: "accent-color" | "caret-color") {
 
 export const adjustments: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
-  ...makeGlobalStaticRules("appearance", constants.appearanceValues),
-  ...makeGlobalStaticRules("color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
-  ...makeGlobalStaticRules("cursor", constants.cursorValues),
-  ...makeGlobalStaticRules("field-sizing", constants.fieldSizingValues),
-  ...makeGlobalStaticRules("pointer-events", constants.pointerEventsValues),
-  ...makeGlobalStaticRules("resize", constants.resizeValues),
-  ...makeGlobalStaticRules("touch-action", constants.touchActionValues),
-  ...makeGlobalStaticRules("user-select", constants.userSelectValues),
-  ...makeGlobalStaticRules("caret-shape", constants.caretShapeValues),
-  ...makeGlobalStaticRules("caret-animation", constants.caretAnimationValues),
-  ...makeGlobalStaticRules("interactivity", constants.interactivityValues),
-  ...makeGlobalStaticRules("window-drag", constants.windowDragValues),
-  ...makeGlobalStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
-  ...makeGlobalStaticRules("print-color-adjust", constants.printColorAdjustValues),
+  ...makeGlobalRules("appearance", constants.appearanceValues),
+  ...makeGlobalRules("color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
+  ...makeGlobalRules("cursor", constants.cursorValues),
+  ...makeGlobalRules("field-sizing", constants.fieldSizingValues),
+  ...makeGlobalRules("pointer-events", constants.pointerEventsValues),
+  ...makeGlobalRules("resize", constants.resizeValues),
+  ...makeGlobalRules("touch-action", constants.touchActionValues),
+  ...makeGlobalRules("user-select", constants.userSelectValues),
+  ...makeGlobalRules("caret-shape", constants.caretShapeValues),
+  ...makeGlobalRules("caret-animation", constants.caretAnimationValues),
+  ...makeGlobalRules("interactivity", constants.interactivityValues),
+  ...makeGlobalRules("window-drag", constants.windowDragValues),
+  ...makeGlobalRules("forced-color-adjust", constants.forcedColorAdjustValues),
+  ...makeGlobalRules("print-color-adjust", constants.printColorAdjustValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: resolveKeyword(v, appearanceValues) }), { autocomplete: "appearance:[]" }],

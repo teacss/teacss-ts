@@ -1,7 +1,7 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import { findFirstTopLevelDelimiter } from "../helpers/css-scanner";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
@@ -101,7 +101,7 @@ function borderStyleStaticRules(): Rule<Theme>[] {
   for (const direction of directionKeys) {
     const prefix = `border-${direction ? `${direction}-` : ""}style`;
     const properties = borderPropertyNames(direction, "style");
-    rules.push(...makeGlobalStaticRules(prefix, constants.borderStyleValues, { valueMap: (value) => propertiesDeclaration(properties, value) }));
+    rules.push(...makeGlobalRules(prefix, constants.borderStyleValues, { valueMap: (value) => propertiesDeclaration(properties, value) }));
   }
   return rules;
 }
@@ -214,9 +214,9 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 }
 
 function cornerStaticRules(suffix = ""): Rule<Theme>[] {
-  const rules = makeGlobalStaticRules(`corner${suffix}`, constants.cornerShapeValues);
+  const rules = makeGlobalRules(`corner${suffix}`, constants.cornerShapeValues);
   for (const key of CORNER_STATIC_KEYS) {
-    rules.push(...makeGlobalStaticRules(`corner-${key}${suffix}`, constants.cornerShapeValues, { property: `${CORNER_PROPERTY_BY_KEY[key]}${suffix}` }));
+    rules.push(...makeGlobalRules(`corner-${key}${suffix}`, constants.cornerShapeValues, { property: `${CORNER_PROPERTY_BY_KEY[key]}${suffix}` }));
   }
   return rules;
 }
@@ -297,8 +297,8 @@ export const borders: Rule<Theme>[] = [
   ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
   ...borderStyleStaticRules(),
   // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
-  ...makeGlobalStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
-  ...makeGlobalStaticRules("border-shape", constants.borderShapeValues),
+  ...makeGlobalRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
+  ...makeGlobalRules("border-shape", constants.borderShapeValues),
   ...cornerStaticRules("-shape"),
   ...cornerStaticRules(),
 

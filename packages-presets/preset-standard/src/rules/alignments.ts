@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { flexboxAlignMap, flexboxPlaceMap, makeGlobalStaticRules } from "../helpers";
+import { flexboxAlignMap, flexboxPlaceMap, makeGlobalRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -9,15 +9,15 @@ import type { Theme } from "../types";
  * `justify-content/items/self`, `align-content/items/self`, `place-content/items/self`.
  */
 export const alignments: Rule<Theme>[] = [
-  ...makeGlobalStaticRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalStaticRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalStaticRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalStaticRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalStaticRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalStaticRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalStaticRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalStaticRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalStaticRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeGlobalRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
+  ...makeGlobalRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeGlobalRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeGlobalRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
+  ...makeGlobalRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
+  ...makeGlobalRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
+  ...makeGlobalRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
+  ...makeGlobalRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeGlobalRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
   makeGlobalValueRule(/^justify-content:(.+)$/, "justify-content", ["justify-content:[]", "justify-content:<cssvar>"]),
   makeGlobalValueRule(/^justify-items:(.+)$/, "justify-items", ["justify-items:[]", "justify-items:<cssvar>"]),
   makeGlobalValueRule(/^justify-self:(.+)$/, "justify-self", ["justify-self:[]", "justify-self:<cssvar>"]),
