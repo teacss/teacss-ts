@@ -1,5 +1,5 @@
 import { isCssIdentifier, isCssNameCharacter } from "./css-identifier";
-import { bracketTypeRe } from "./regex";
+import { bracketTypeRe } from "./css-value-patterns";
 
 export function isBareDashedIdentifier(value: string): boolean {
   return value.length > 2 && value.startsWith("--") && isCssIdentifier(value);

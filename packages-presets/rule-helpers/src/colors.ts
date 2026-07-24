@@ -1,7 +1,7 @@
 import { escapeRegExp } from "@teacss/core";
 import { isCssNameCharacter } from "./css-identifier";
-import { getOwn } from "./object";
-import { getStringComponents } from "./utilities";
+import { getOwn } from "./object-access";
+import { getStringComponents } from "./string-components";
 
 export interface CSSColorValue {
   type: string;

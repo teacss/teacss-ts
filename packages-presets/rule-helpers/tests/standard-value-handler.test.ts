@@ -1,7 +1,26 @@
 import { describe, expect, it } from "bun:test";
 import { h } from "@teacss/rule-helpers";
 
+function assertTypeContracts() {
+  const bracketResult: string | undefined = h.bracket("[10px]");
+  const numberResult: number | undefined = h.number("3");
+  const combinedResult: string | number | undefined = h.bracket.number("3");
+  void [bracketResult, numberResult, combinedResult];
+
+  // @ts-expect-error Value-handler chain metadata is readonly.
+  h.number.__options.sequence.push("px");
+}
+void assertTypeContracts;
+
 describe("value handler", () => {
+  it("keeps numeric handler results in its callable contract", () => {
+    const numberHandler = h.number;
+    const numericResult: ReturnType<typeof numberHandler> = 3;
+
+    expect(numberHandler("3")).toEqual(3);
+    expect(numericResult).toEqual(3);
+  });
+
   it("bracket math function", () => {
     expect(h.bracket("[calc(1-2)]")).toEqual("calc(1 - 2)");
     expect(h.bracket("[min(1-2)]")).toEqual("min(1 - 2)");

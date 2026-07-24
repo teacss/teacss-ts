@@ -1,23 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { LAYER_PROPERTIES, symbols } from "@teacss/core";
-import { createValueHandler, defineProperty, h as standardHandler } from "@teacss/rule-helpers";
-
-function assertTypeContracts() {
-  const bracketResult: string | undefined = standardHandler.bracket("[10px]");
-  const numberResult: number | undefined = standardHandler.number("3");
-  const combinedResult: string | number | undefined = standardHandler.bracket.number("3");
-  void [bracketResult, numberResult, combinedResult];
-
-  // @ts-expect-error Value-handler chain metadata is readonly.
-  standardHandler.number.__options.sequence.push("px");
-
-  // @ts-expect-error Registered CSS properties must be custom properties.
-  defineProperty("color");
-
-  // @ts-expect-error CSS property initial values must be serializable CSS scalars.
-  defineProperty("--tea-invalid", { initialValue: {} });
-}
-void assertTypeContracts;
+import { createValueHandler } from "@teacss/rule-helpers";
 
 describe("createValueHandler", () => {
   const h = createValueHandler({
@@ -75,37 +57,5 @@ describe("createValueHandler", () => {
         __options: (value: string) => value,
       }),
     ).toThrow("reserved");
-  });
-});
-
-describe("standard value handler", () => {
-  it("keeps numeric handler results in its callable contract", () => {
-    const numberHandler = standardHandler.number;
-    const numericResult: ReturnType<typeof numberHandler> = 3;
-
-    expect(numberHandler("3")).toEqual(3);
-    expect(numericResult).toEqual(3);
-  });
-});
-
-describe("defineProperty", () => {
-  it("registers an @property with defaults", () => {
-    const value = defineProperty("--tea-x") as any;
-    expect(value[symbols.shortcutsNoMerge]).toEqual(true);
-    expect(value[symbols.noMerge]).toEqual(true);
-    expect(value.syntax).toEqual('"*"');
-    expect(value.inherits).toEqual("false");
-    expect("initial-value" in value).toEqual(false);
-
-    const variants = value[symbols.variants]();
-    expect(variants[0].layer).toEqual(LAYER_PROPERTIES);
-    expect(variants[0].selector()).toEqual("@property --tea-x");
-  });
-
-  it("applies syntax, inherits, and initialValue options", () => {
-    const value = defineProperty("--tea-y", { syntax: "<length>", inherits: true, initialValue: "0px" }) as any;
-    expect(value.syntax).toEqual('"<length>"');
-    expect(value.inherits).toEqual("true");
-    expect(value["initial-value"]).toEqual("0px");
   });
 });

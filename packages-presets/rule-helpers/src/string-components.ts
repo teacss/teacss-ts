@@ -76,7 +76,3 @@ export function getStringComponents(str: string, separators: string | string[], 
   }
   if (components.length > 0) return components;
 }
-export function notLastChildSelector(s: string) {
-  const not = ">:not(:last-child)";
-  return s.includes(not) ? `:where(${s})` : `:where(${s}${not})`;
-}

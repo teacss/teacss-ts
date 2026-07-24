@@ -3,7 +3,7 @@ import { decodeArbitraryValue } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { isCompleteCssFunction } from "./css-function";
 import { decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
-import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
+import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./css-value-patterns";
 
 const globalKeywordSet = new Set<string>(globalKeywords);
 const cssNumberSource = String.raw`[+-]?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?`;

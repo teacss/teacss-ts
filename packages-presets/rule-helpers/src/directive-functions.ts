@@ -1,6 +1,6 @@
 import { colorToString, parseCssColor } from "./colors";
 import { findCssFunctionStart, hasCssFunction } from "./css-function";
-import { getOwn } from "./object";
+import { getOwn } from "./object-access";
 
 export function hasThemeFn(str: string): boolean {
   return hasCssFunction(str, "theme");
@@ -114,14 +114,4 @@ export function transformThemeString(code: string, theme: Record<string, any>, t
 function normalizeThemeAlpha(alpha: string): string {
   const value = alpha.trim();
   return /^\d{1,3}$/.test(value) && Number(value) <= 100 ? `${Number(value)}%` : value;
-}
-
-export function calcMaxWidthBySize(size: string) {
-  const value = size.match(/^-?\d+\.?\d*/)?.[0] || "";
-  const unit = size.slice(value.length);
-  if (unit === "px") {
-    const maxWidth = Number.parseFloat(value) - 0.1;
-    return Number.isNaN(maxWidth) ? size : `${maxWidth}${unit}`;
-  }
-  return `calc(${size} - 0.1px)`;
 }

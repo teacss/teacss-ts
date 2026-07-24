@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getBracket, getStringComponents } from "@teacss/rule-helpers";
+import { getBracket, getStringComponent, getStringComponents } from "@teacss/rule-helpers";
 
 describe("getBracket", () => {
   const fn = (s: string) => getBracket(s, "(", ")");
@@ -43,5 +43,22 @@ describe("getStringComponents", () => {
   it("rejects unclosed nested components", () => {
     expect(getStringComponents("a (b c", " ")).toBeUndefined();
     expect(getStringComponents("a(b", ",")).toBeUndefined();
+  });
+});
+
+describe("getStringComponent", () => {
+  it("splits once outside nested components", () => {
+    const split = (value: string) => getStringComponent(value, "(", ")", ",");
+
+    expect(split("comma,separated")).toEqual(["comma", "separated"]);
+    expect(split("comma ,separated")).toEqual(["comma ", "separated"]);
+    expect(split("comma, separated")).toEqual(["comma", " separated"]);
+    expect(split("comma , separated ")).toEqual(["comma ", " separated "]);
+    expect(split("first,")).toEqual(undefined);
+    expect(split(",last")).toEqual(undefined);
+    expect(split("comma,separated,")).toEqual(["comma", "separated,"]);
+    expect(split("comma,separated,once")).toEqual(["comma", "separated,once"]);
+    expect(split("comma(),separated(value)")).toEqual(["comma()", "separated(value)"]);
+    expect(split("not(comma,separated)")).toEqual(["not(comma,separated)", ""]);
   });
 });

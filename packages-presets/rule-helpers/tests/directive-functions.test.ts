@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { calcMaxWidthBySize, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
 
 const theme = {
   colors: { red: { DEFAULT: "#f00", "06": "#e00" } },
@@ -110,19 +110,4 @@ describe("transformThemeFn", () => {
     expect(transformThemeFn(code, theme)).toEqual(code);
     expect(transformThemeFn(repeatedCalls, theme)).toEqual(repeatedCalls);
   }, 250);
-});
-
-describe("calcMaxWidthBySize", () => {
-  it("subtracts 0.1px from pixel sizes", () => {
-    expect(calcMaxWidthBySize("768px")).toBe("767.9px");
-  });
-
-  it("wraps non-pixel sizes in calc()", () => {
-    expect(calcMaxWidthBySize("48rem")).toBe("calc(48rem - 0.1px)");
-    expect(calcMaxWidthBySize("100")).toBe("calc(100 - 0.1px)");
-  });
-
-  it("returns the input when a px size has no parseable number", () => {
-    expect(calcMaxWidthBySize("px")).toBe("px");
-  });
 });

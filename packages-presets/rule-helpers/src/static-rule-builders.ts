@@ -1,6 +1,6 @@
 import { LAYER_PRIMITIVES, type RuleMeta, type StaticRule } from "@teacss/core";
 import { globalKeywords } from "./constants";
-import { getOwn } from "./object";
+import { getOwn } from "./object-access";
 
 /** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
 const bareGlobalKeywords = new Set<string>(globalKeywords);
