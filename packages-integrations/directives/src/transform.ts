@@ -48,9 +48,11 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
     offset,
   };
 
+  const transformRaw = (value: string, nestedOffset: number) => transformDirectives(code, generator, options, filename, value, nestedOffset);
+
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {
-      if (child.type === "Raw") await transformDirectives(code, generator, options, filename, child.value, child.loc!.start.offset);
+      if (child.type === "Raw") await transformRaw(child.value, child.loc!.start.offset);
     }
   };
 
@@ -61,7 +63,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
       return this.skip;
     } else if (hasApply && node.type === "Rule" && containsApplySyntax(code.original.slice(node.loc!.start.offset, node.loc!.end.offset))) {
       applyRules.add(node);
-      stack.push(handleApply(ctx, node));
+      stack.push(handleApply(ctx, node, transformRaw));
     } else if (node.type === "Raw" && this.rule && !applyRules.has(this.rule) && !scheduledRawRules.has(this.rule)) {
       scheduledRawRules.add(this.rule);
       stack.push(transformRawChildren(this.rule));

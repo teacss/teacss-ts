@@ -2,14 +2,13 @@ import { expandVariantGroup } from "@teacss/core";
 import type { CssNode, Rule, SelectorList } from "css-tree";
 import { generate } from "css-tree";
 import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
-import { transformDirectives } from "./transform";
 import type { TransformerDirectivesContext } from "./types";
 
-export async function handleApply(ctx: TransformerDirectivesContext, node: Rule) {
-  const { code, generator, options, filename } = ctx;
+type TransformRawDirective = (value: string, offset: number) => Promise<void>;
 
+export async function handleApply(ctx: TransformerDirectivesContext, node: Rule, transformRaw: TransformRawDirective) {
   for (const childNode of node.block.children) {
-    if (childNode.type === "Raw") await transformDirectives(code, generator, options, filename, childNode.value, childNode.loc!.start.offset);
+    if (childNode.type === "Raw") await transformRaw(childNode.value, childNode.loc!.start.offset);
     else await parseApply(ctx, node, childNode);
   }
 }
