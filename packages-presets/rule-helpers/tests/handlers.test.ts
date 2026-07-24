@@ -68,6 +68,14 @@ describe("createValueHandler", () => {
     expect(rem("4px")).toEqual(undefined);
     expect(rem("4rem")).toEqual("4rem");
   });
+
+  it("rejects the reserved metadata name before building a chain", () => {
+    expect(() =>
+      createValueHandler({
+        __options: (value: string) => value,
+      }),
+    ).toThrow("reserved");
+  });
 });
 
 describe("standard value handler", () => {

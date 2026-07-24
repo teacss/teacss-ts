@@ -14,6 +14,8 @@ export type ValueHandler<K extends string, T extends object, Handlers extends Re
 export function createValueHandler<K extends string, T extends object, const Handlers extends Record<K, ValueHandlerCallback<T>> = Record<K, ValueHandlerCallback<T>>>(handlers: Handlers): ValueHandler<K, T, Handlers> {
   type RuntimeValueHandler = ValueHandler<K, T>;
 
+  if (Object.hasOwn(handlers, "__options")) throw new Error('"__options" is a reserved createValueHandler name');
+
   const names = Object.keys(handlers) as K[];
   const accessorPrototype = Object.create(Function.prototype);
   const sequences = new WeakMap<RuntimeValueHandler, readonly K[]>();
