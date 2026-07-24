@@ -44,7 +44,7 @@ export default {
 Create a TeaCSS entry at `index.css` or `src/index.css`:
 
 ```css
-@preset "teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

@@ -1,5 +1,5 @@
 /* TeaCSS entry — @preset / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "!./stories/**/*.stories.tsx";
 @source "!./stories/**/*.test.{ts,tsx}";

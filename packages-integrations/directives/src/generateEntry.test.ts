@@ -2,8 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { generateEntry } from "./generateEntry";
 
 const here = import.meta.dir;
-// preset-standard is a declared dependency now → resolve it by package name.
-const PRESET = "@teacss/preset-standard";
+const PRESET = "standard";
 
 const ENTRY = `
 @preset "${PRESET}";

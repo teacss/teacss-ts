@@ -38,7 +38,7 @@ export default defineConfig({
 Create `index.css` or `src/index.css`:
 
 ```css
-@preset "teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -73,7 +73,7 @@ first, then `./index.css`, then `./src/index.css`.
 ## Theme Example
 
 ```css
-@preset "teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @custom {
   --color-brand-500: #0f766e;

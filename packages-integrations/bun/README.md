@@ -22,7 +22,7 @@ import "virtual:teacss.css";
 ```
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

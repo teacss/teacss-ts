@@ -74,7 +74,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
   return preset;
 });
 
-/** Default export = the preset factory, so `@preset "@teacss/preset-standard"` resolves it. */
+/** Default export = the preset factory behind the `@preset "standard"` built-in name. */
 export default presetStandard;
 
 export function defineConfig<T extends object = Theme>(config: UserConfig<T>) {

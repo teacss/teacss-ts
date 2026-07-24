@@ -87,7 +87,7 @@ token set -> parse -> condition resolution -> normalization
 Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @custom { --color-brand-500: #0f766e; }
 @teacss;
@@ -96,9 +96,11 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 - Entry discovery first accepts an existing file named by `package.json`
   `teacss.entry`; otherwise `index.css` and `src/index.css` qualify only when
   they contain a top-level empty `@teacss` statement. No preset is implicit.
-- `@preset` selects vocabulary; `@source` declares include or exclude source
-  globs; `@custom` defines theme variables and mode overrides; `@teacss`
-  marks generated-CSS insertion. There is no `@theme` at-rule.
+- `@preset "standard"` selects the official vocabulary when either `teacss` or
+  `@teacss/preset-standard` is installed. Explicit package and local-file
+  specifiers remain supported. `@source` declares include or exclude source
+  globs; `@custom` defines theme variables and mode overrides; `@teacss` marks
+  generated-CSS insertion. There is no `@theme` at-rule.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
 - `@teacss/runtime` owns module, token, transformer, and task state shared by

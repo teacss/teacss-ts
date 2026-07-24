@@ -23,7 +23,7 @@ import "virtual:teacss.css";
 Configure TeaCSS in `index.css` or `src/index.css`:
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

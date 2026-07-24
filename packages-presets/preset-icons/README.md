@@ -8,7 +8,7 @@ backgrounds. No runtime script is required.
 ## Usage
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @preset "@teacss/preset-icons";
 @teacss;
 ```

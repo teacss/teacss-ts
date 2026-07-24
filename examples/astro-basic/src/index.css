@@ -1,4 +1,4 @@
-@preset "teacss/preset-standard";
+@preset "standard";
 @source "./**/*.{astro,ts,tsx}";
 @custom {
   --color-brand-500: #4f46e5;

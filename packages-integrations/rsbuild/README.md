@@ -17,7 +17,7 @@ export default defineConfig({
 ```
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

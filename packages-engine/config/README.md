@@ -8,7 +8,7 @@ entry: `package.json` `teacss.entry`, then `index.css`, then `src/index.css`.
 ## Usage
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @custom { --color-brand-500: #58a6ff; }
 @teacss;

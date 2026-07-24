@@ -114,7 +114,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
   // the user to declare one — config never reaches for a specific preset itself.
   if (!config.presets?.length) {
     if (defaults.presets?.length) merged.presets = defaults.presets;
-    else consola.warn(`[@teacss/config] "${entry}" declares no @preset — no utilities will be generated. Add one, e.g. \`@preset "@teacss/preset-standard";\``);
+    else consola.warn(`[@teacss/config] "${entry}" declares no @preset — no utilities will be generated. Add one, e.g. \`@preset "standard";\``);
   }
 
   return { config: merged, sources: Array.from(new Set([entry, ...resolvedEntry.sources])) };

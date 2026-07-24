@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import { type CodeLanguage, HighlightedCode } from "./CodeHighlight";
 
-export const presetPackage = "teacss" + "/" + "preset-standard";
 const sourceGlob = "./src/**/*." + "{ts,tsx,html}";
 
-export const cssEntryExample = ["/* index.css or src/index.css */", '@preset "' + presetPackage + '";   /* required */', '@source "' + sourceGlob + '";       /* scanned files */', "@custom {", "  --color-brand-500: #0f766e;", "}", "@teacss;                             /* generated utilities */"].join("\n");
+export const cssEntryExample = ["/* index.css or src/index.css */", '@preset "standard";   /* required */', '@source "' + sourceGlob + '";       /* scanned files */', "@custom {", "  --color-brand-500: #0f766e;", "}", "@teacss;                             /* generated utilities */"].join("\n");
 
 export const packageEntryExample = `{
   "teacss": {
@@ -12,7 +11,7 @@ export const packageEntryExample = `{
   }
 }`;
 
-export const minimalCssEntryExample = ["/* index.css */", '@preset "' + presetPackage + '";', '@source "' + sourceGlob + '";', "@teacss;"].join("\n");
+export const minimalCssEntryExample = ["/* index.css */", '@preset "standard";', '@source "' + sourceGlob + '";', "@teacss;"].join("\n");
 
 type GuideSummaryItem = {
   copy: ReactNode;

@@ -18,7 +18,7 @@ teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 Configuration is resolved from `index.css` or `src/index.css`:
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```

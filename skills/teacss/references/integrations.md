@@ -173,7 +173,7 @@ package exports.
 Use `@teacss/preset-icons` for pure CSS Iconify utilities:
 
 ```css
-@preset "teacss/preset-standard";
+@preset "standard";
 @preset "teacss/preset-icons";
 @teacss;
 ```

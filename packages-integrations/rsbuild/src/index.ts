@@ -120,13 +120,27 @@ export function makeReadSources(base: string, ignore: string[] = DEFAULT_SOURCE_
   };
 }
 
+function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>): string {
+  try {
+    return requireFromBase.resolve("@teacss/preset-standard");
+  } catch (directError) {
+    let facadeManifest: string;
+    try {
+      facadeManifest = requireFromBase.resolve("teacss/package.json");
+    } catch {
+      throw directError;
+    }
+    return createRequire(facadeManifest).resolve("@teacss/preset-standard");
+  }
+}
+
 async function packagePresetDependenciesFromEntry(entryCss: string, base: string): Promise<string[]> {
   const { parseEntry } = await import("@teacss/config");
-  const require = createRequire(resolve(base, "_"));
+  const requireFromBase = createRequire(resolve(base, "_"));
 
   return parseEntry(entryCss)
     .presets.filter((specifier) => !specifier.startsWith(".") && !isAbsolute(specifier))
-    .map((specifier) => require.resolve(specifier));
+    .map((specifier) => (specifier === "standard" ? resolveStandardPreset(requireFromBase) : requireFromBase.resolve(specifier)));
 }
 
 export interface GenerateEntryCssOptions {
@@ -397,7 +411,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // No implicit default preset: an entry with no `@preset` generates nothing.
         // Prompt the user to declare one rather than silently emitting empty CSS.
-        if (!hasPreset) api.logger.warn(`@teacss/rsbuild: ${resourcePath || "entry"} declares no @preset — no utilities generated. Add one, e.g. \`@preset "@teacss/preset-standard";\``);
+        if (!hasPreset) api.logger.warn(`@teacss/rsbuild: ${resourcePath || "entry"} declares no @preset — no utilities generated. Add one, e.g. \`@preset "standard";\``);
 
         // @custom vars whose prefix matched no namespace (or an illegal color step)
         // were emitted to :root but not registered — surface them at build time.

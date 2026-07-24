@@ -16,7 +16,7 @@ need local editor dependencies.
 Projects need a TeaCSS CSS entry, usually `index.css` or `src/index.css`:
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

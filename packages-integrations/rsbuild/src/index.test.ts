@@ -79,14 +79,26 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(presetResolutions).toEqual(0);
   });
 
-  it("registers each @preset entry as a watch dependency", async () => {
+  it("registers the standard preset alias as a watch dependency", async () => {
     const dependencies: string[] = [];
-    const root = join(import.meta.dir, "../../..");
-    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-standard-facade-"));
+    const facadeDirectory = join(root, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-standard");
+    const presetEntry = join(presetDirectory, "index.mjs");
 
-    await run('@preset "@teacss/preset-standard";\n@teacss;', join(root, "index.css"));
+    try {
+      await mkdir(presetDirectory, { recursive: true });
+      await writeFile(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      await writeFile(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-standard", type: "module", exports: "./index.mjs" }));
+      await writeFile(presetEntry, 'export default { name: "nested-standard" };\n');
+      const run = harness(pluginTeacss(), (file) => dependencies.push(file));
 
-    expect(dependencies.some((file) => /packages-presets\/preset-standard\/(?:dist\/index\.js|src\/index\.ts)$/.test(file))).toEqual(true);
+      await run('@preset "standard";\n@teacss;', join(root, "index.css"));
+
+      expect(dependencies.includes(presetEntry)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 
   it("registers and reloads a local preset dependency graph", async () => {

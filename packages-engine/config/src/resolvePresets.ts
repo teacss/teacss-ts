@@ -77,10 +77,25 @@ const MAX_PRESET_TRANSFORM_CACHE_BYTES = 16 * 1024 * 1024;
 const presetTransformCache = new Map<string, CachedPresetTransform>();
 let presetTransformCacheBytes = 0;
 
+function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>): string {
+  try {
+    return requireFromBase.resolve("@teacss/preset-standard");
+  } catch (directError) {
+    let facadeManifest: string;
+    try {
+      facadeManifest = requireFromBase.resolve("teacss/package.json");
+    } catch {
+      throw directError;
+    }
+    return createRequire(facadeManifest).resolve("@teacss/preset-standard");
+  }
+}
+
 /** Resolve a `@preset` specifier to an absolute entry file, relative to `base`. */
-function resolveSpecifier(spec: string, base: string): string {
-  if (spec.startsWith(".") || isAbsolute(spec)) return resolve(base, spec);
-  return createRequire(resolve(base, "_")).resolve(spec);
+function resolveSpecifier(specifier: string, base: string): string {
+  if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
+  const requireFromBase = createRequire(resolve(base, "_"));
+  return specifier === "standard" ? resolveStandardPreset(requireFromBase) : requireFromBase.resolve(specifier);
 }
 
 function isLocalSpecifier(spec: string): boolean {
@@ -578,9 +593,11 @@ export async function resolvePresetGraph<Theme extends object = object>(specifie
 /**
  * Resolve `@preset` specifiers into preset objects for `createGenerator`.
  * Relative paths resolve against the CSS entry directory; bare names use Node
- * resolution. Local preset modules are evaluated without a persistent runtime
- * module cache so edits to either the entry or its bounded local dependency
- * graph take effect on the next resolution. There is no implicit default preset.
+ * resolution after mapping the exact built-in name `standard` to
+ * `@teacss/preset-standard`. Local preset modules are evaluated without a
+ * persistent runtime module cache so edits to either the entry or its bounded
+ * local dependency graph take effect on the next resolution. There is no
+ * implicit default preset.
  */
 export async function resolvePresets<Theme extends object = object>(specifiers: string[], base: string): Promise<Preset<Theme>[]> {
   return (await resolvePresetGraph<Theme>(specifiers, base)).presets;

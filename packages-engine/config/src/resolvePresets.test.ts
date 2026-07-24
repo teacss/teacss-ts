@@ -81,6 +81,25 @@ describe("resolvePresets", () => {
     }
   });
 
+  test("resolves standard through the all-in-one package dependency", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-standard-facade-"));
+    const facadeDirectory = join(directory, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-standard");
+
+    try {
+      mkdirSync(presetDirectory, { recursive: true });
+      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-standard", type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-standard" };\n');
+
+      const [preset] = await resolvePresets(["standard"], directory);
+
+      expect(preset.name).toEqual("nested-standard");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("reuses equivalent graph-analysis transforms during evaluation", () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
     const dependencyFile = join(directory, "dependency.mjs");

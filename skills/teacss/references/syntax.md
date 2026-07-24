@@ -95,14 +95,15 @@ when you need local distribution in markup.
 ## CSS Entry Directives
 
 ```css
-@preset "teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
 @teacss;
 ```
 
-- `@preset` chooses JS preset packages and must be explicit.
+- `@preset "standard"` selects the official preset. Other package and local-file
+  specifiers remain supported, and every preset choice must be explicit.
 - `@source` declares content scanning globs.
 - `@custom` registers theme variables and mode overrides. `--color-name-step`
   goes to `theme.colors`; `--color-role` goes to

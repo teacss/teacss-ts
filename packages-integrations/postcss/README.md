@@ -16,7 +16,7 @@ export default {
 ```
 
 ```css
-@preset "@teacss/preset-standard";
+@preset "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @custom { --color-brand-500: #0f766e; }
 @teacss;
