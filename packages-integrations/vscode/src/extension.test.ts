@@ -1,6 +1,8 @@
 import { expect, it, mock } from "bun:test";
+import manifest from "../package.json";
 import { DOCUMENT_LANGUAGES } from "./document-languages";
 
+const darkPalette = manifest.contributes.configurationDefaults["editor.semanticTokenColorCustomizations"].rules;
 const registered: string[] = [];
 const commandHandlers = new Map<string, () => void | Promise<void>>();
 const requests: string[] = [];
@@ -350,11 +352,11 @@ it("retries an initial empty overlay result and refreshes it on server notificat
   try {
     await activate({ subscriptions } as any);
     await waitFor(() => requests.filter((method) => method === "textDocument/semanticTokens/full").length === 2);
-    expect(decoratedColors.get("#AFCEF6")).toEqual(1);
+    expect(decoratedColors.get(darkPalette["property.teacss"])).toEqual(1);
 
     notificationHandlers.get("teacss/semanticTokens/refresh")?.();
     await waitFor(() => requests.filter((method) => method === "textDocument/semanticTokens/full").length === 3);
-    expect({ property: decoratedColors.get("#AFCEF6"), keyword: decoratedColors.get("#D2A3FF") }).toEqual({ property: 0, keyword: 1 });
+    expect({ property: decoratedColors.get(darkPalette["property.teacss"]), keyword: decoratedColors.get(darkPalette["keyword.teacss"]) }).toEqual({ property: 0, keyword: 1 });
   } finally {
     await deactivate();
     for (const subscription of subscriptions) subscription.dispose();
@@ -409,7 +411,7 @@ it("does not apply stale overlay results after a configuration refresh", async (
     await firstResponse.promise;
     await new Promise((resolve) => setTimeout(resolve, 20));
 
-    expect(appliedColors).toEqual(["#D2A3FF"]);
+    expect(appliedColors).toEqual([darkPalette["keyword.teacss"]]);
   } finally {
     disposable.dispose();
     __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRetryMs: 2500 });
@@ -448,15 +450,15 @@ it("clears decorations when an editor hides before its token cache refreshes", a
   const disposable = activateSyntaxHighlightDecorations(client as any);
 
   try {
-    await waitFor(() => decoratedColors.get("#AFCEF6") === 1 && decoratedColors.get("#D2A3FF") === 1);
+    await waitFor(() => decoratedColors.get(darkPalette["property.teacss"]) === 1 && decoratedColors.get(darkPalette["keyword.teacss"]) === 1);
     visibleTextEditors.length = 0;
     visibleEditorsHandler?.();
     refresh?.();
     visibleTextEditors.push(editor);
     visibleEditorsHandler?.();
-    await waitFor(() => decoratedColors.get("#AFCEF6") === 1 && decoratedColors.get("#D2A3FF") === 0);
+    await waitFor(() => decoratedColors.get(darkPalette["property.teacss"]) === 1 && decoratedColors.get(darkPalette["keyword.teacss"]) === 0);
 
-    expect({ property: decoratedColors.get("#AFCEF6"), keyword: decoratedColors.get("#D2A3FF") }).toEqual({ property: 1, keyword: 0 });
+    expect({ property: decoratedColors.get(darkPalette["property.teacss"]), keyword: decoratedColors.get(darkPalette["keyword.teacss"]) }).toEqual({ property: 1, keyword: 0 });
   } finally {
     disposable.dispose();
     __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRetryMs: 2500 });

@@ -1,33 +1,18 @@
 import { ColorThemeKind, type Disposable, Position, Range, type TextDocument, type TextEditor, type TextEditorDecorationType, window, workspace } from "vscode";
 import type { LanguageClient } from "vscode-languageclient/node";
+import manifest from "../package.json";
 import { DOCUMENT_LANGUAGES } from "./document-languages";
 
 const documentLanguageSet = new Set<string>(DOCUMENT_LANGUAGES);
 const TOKEN_TYPES = ["property", "class", "keyword", "number", "enumMember", "string", "operator", "type"] as const;
 const TOKEN_MODIFIERS = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "condition", "teacss"] as const;
+const semanticTokenColors = manifest.contributes.configurationDefaults["editor.semanticTokenColorCustomizations"];
+const darkPalette = semanticTokenColors.rules;
 
 type TokenType = (typeof TOKEN_TYPES)[number];
-type PaletteKey =
-  | "property.teacss"
-  | "class.teacss"
-  | "keyword.teacss"
-  | "number.teacss"
-  | "enumMember.teacss"
-  | "string.teacss"
-  | "operator.teacss"
-  | "operator.condition.teacss"
-  | "operator.important.teacss"
-  | "operator.variable.teacss"
-  | "operator.combinator.teacss"
-  | "operator.bracket.teacss"
-  | "operator.group.teacss"
-  | "keyword.pseudoClass.teacss"
-  | "keyword.query.teacss"
-  | "type.teacss"
-  | "type.pseudoElement.teacss"
-  | "type.selector.teacss";
-
+type PaletteKey = keyof typeof darkPalette;
 type Palette = Record<PaletteKey, string>;
+const lightPalette: Palette = semanticTokenColors["[*Light*]"].rules;
 
 interface SemanticTokensResult {
   data?: number[];
@@ -61,48 +46,6 @@ const bracketBit = modifierBit("bracket");
 const groupBit = modifierBit("group");
 const conditionBit = modifierBit("condition");
 const teacssBit = modifierBit("teacss");
-
-const darkPalette: Palette = {
-  "property.teacss": "#AFCEF6",
-  "class.teacss": "#BFA3E6",
-  "keyword.teacss": "#D2A3FF",
-  "number.teacss": "#D2A3FF",
-  "enumMember.teacss": "#D2A3FF",
-  "string.teacss": "#D2A3FF",
-  "operator.teacss": "#F390B3",
-  "operator.condition.teacss": "#F390B3",
-  "operator.important.teacss": "#DFAE5E",
-  "operator.variable.teacss": "#9A93B8",
-  "operator.combinator.teacss": "#BDBDC2",
-  "operator.bracket.teacss": "#C5B698",
-  "operator.group.teacss": "#A1A1A7",
-  "keyword.pseudoClass.teacss": "#67C7C9",
-  "keyword.query.teacss": "#67C7C9",
-  "type.teacss": "#67C7C9",
-  "type.pseudoElement.teacss": "#67C7C9",
-  "type.selector.teacss": "#67C7C9",
-};
-
-const lightPalette: Palette = {
-  "property.teacss": "#146de0",
-  "class.teacss": "#a24eb1",
-  "keyword.teacss": "#835bce",
-  "number.teacss": "#835bce",
-  "enumMember.teacss": "#835bce",
-  "string.teacss": "#835bce",
-  "operator.teacss": "#de135a",
-  "operator.condition.teacss": "#de135a",
-  "operator.important.teacss": "#96671a",
-  "operator.variable.teacss": "#746a9d",
-  "operator.combinator.teacss": "#71717b",
-  "operator.bracket.teacss": "#836f47",
-  "operator.group.teacss": "#6f6f77",
-  "keyword.pseudoClass.teacss": "#2a7d7f",
-  "keyword.query.teacss": "#2a7d7f",
-  "type.teacss": "#2a7d7f",
-  "type.pseudoElement.teacss": "#2a7d7f",
-  "type.selector.teacss": "#2a7d7f",
-};
 
 function activePalette(): Palette {
   return window.activeColorTheme.kind === ColorThemeKind.Light || window.activeColorTheme.kind === ColorThemeKind.HighContrastLight ? lightPalette : darkPalette;
