@@ -75,7 +75,6 @@ export const flexbox: Rule<Theme>[] = [
   // ── flex shorthand ───────────────────────────────────────────────────────
   ["flex:1", { flex: "1 1 0%" }],
   ["flex:auto", { flex: "1 1 auto" }],
-  ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "0 0 auto" }],
   // flex-direction: colon syntax only.
   ...makeGlobalRules("flex-direction", constants.flexDirectionValues),
@@ -86,7 +85,7 @@ export const flexbox: Rule<Theme>[] = [
   ["order:first", { order: "calc(-infinity)" }],
   ["order:last", { order: "calc(infinity)" }],
   // flex:<number> normalizes; brackets and variables carry a complete shorthand.
-  [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>", "flex:[]"] }],
+  [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>", "flex:[]", "flex:<globalKeyword>"] }],
 
   // ── flex-basis ─────────────────────────────────────────────────────────────
   [/^flex-basis:(.+)$/, ([, value], { theme }) => ({ "flex-basis": resolveFlexBasis(theme, value) }), { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch|contain)"] }],

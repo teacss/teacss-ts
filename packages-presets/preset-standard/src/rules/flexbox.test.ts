@@ -6,7 +6,7 @@ import { presetStandard } from "../index";
 describe("flex shorthand", () => {
   assertRule("flex:1", ".flex\\:1{flex:1 1 0%;}");
   assertRule("flex:auto", ".flex\\:auto{flex:1 1 auto;}");
-  assertRule("flex:initial", ".flex\\:initial{flex:0 1 auto;}");
+  assertRule("flex:initial", ".flex\\:initial{flex:initial;}");
   assertRule("flex:none", ".flex\\:none{flex:0 0 auto;}");
   assertRule("flex:2", ".flex\\:2{flex:2 1 0%;}");
   assertRule("flex:+2", ".flex\\:\\+2{flex:+2 1 0%;}");

@@ -7,13 +7,13 @@ import { presetStandard } from "./index";
 
 it("keeps property values static and resolves CSS-wide keywords dynamically", () => {
   const globalKeywordSuffix = new RegExp(`:(?:${globalKeywords.join("|")})$`);
-  const staticGlobalKeywords = Object.keys(tester.generator.config.rulesStaticMap).filter((token) => token !== "flex:initial" && globalKeywordSuffix.test(token));
+  const staticGlobalKeywords = Object.keys(tester.generator.config.rulesStaticMap).filter((token) => globalKeywordSuffix.test(token));
 
   expect(staticGlobalKeywords).toEqual([]);
   expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "box-decoration-break:slice")).toEqual(true);
   expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "grid-auto-flow:row-dense")).toEqual(true);
   expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "border-t-style:solid")).toEqual(true);
-  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "flex:initial")).toEqual(true);
+  expect(Object.hasOwn(tester.generator.config.rulesStaticMap, "flex:initial")).toEqual(false);
 });
 
 it("keeps CSS-wide keyword autocomplete suggestions", async () => {
@@ -21,6 +21,7 @@ it("keeps CSS-wide keyword autocomplete suggestions", async () => {
 
   expect(await autocomplete.suggest("overflow-a:uns")).toEqual(["overflow-a:unset"]);
   expect(await autocomplete.suggest("box-decoration-break:inh")).toEqual(["box-decoration-break:inherit"]);
+  expect(await autocomplete.suggest("flex:ini")).toEqual(["flex:initial"]);
 });
 
 it("applies rule metadata prefixes to CSS-wide keyword suggestions", async () => {
