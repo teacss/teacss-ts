@@ -1067,3 +1067,36 @@ test("generation retries when the config changes during an async phase", async (
   expect(result.css.includes("color:blue;")).toEqual(true);
   expect(result.css.includes("color:red;")).toEqual(false);
 });
+
+test("generation retries when the config changes during synchronous materialization", async () => {
+  const generator = await createGenerator({ rules: [["changing", { color: "red" }]] });
+  const prepared = await generator.prepareConfig({ rules: [["changing", { color: "blue" }]] });
+  let commitScheduled = false;
+  let committed = false;
+  const cached: StringifiedUtil = [
+    0,
+    ".changing",
+    "color:red;",
+    undefined,
+    {
+      get layer() {
+        if (!commitScheduled) {
+          commitScheduled = true;
+          queueMicrotask(() => {
+            committed = generator.commitConfig(prepared);
+          });
+        }
+        return undefined;
+      },
+    },
+    undefined,
+    undefined,
+  ];
+  generator.cache.set("changing", [cached]);
+
+  const result = await generator.generate(["changing"], { minify: true, preflights: false, safelist: false });
+
+  expect(committed).toEqual(true);
+  expect(Object.is(generator.config, prepared.config)).toEqual(true);
+  expect(result.css).toEqual(".changing{color:blue;}");
+});

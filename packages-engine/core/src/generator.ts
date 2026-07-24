@@ -632,7 +632,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     }
 
-    if (preflights) {
+    // Keep the outer await as a final checkpoint before accepting this config.
+    // Synchronous materialization can schedule a config commit in a microtask.
+    await (async () => {
+      if (!preflights) return;
+
       const preflightContext: PreflightContext<Theme> = {
         generator: this,
         generated: Array.from(sheet.values()).flat(),
@@ -664,7 +668,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           }),
         ),
       );
-    }
+    })();
     if (this.config !== config) return retry();
 
     if (generationCache && cacheRevision !== undefined && this.cache === generationCache && collectionGeneration === this._collectionGeneration) {
