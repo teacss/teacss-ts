@@ -13,7 +13,7 @@
  *   rtl / ltr          -> [dir="rtl"] … / [dir="ltr"] …
  */
 
-import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { escapeSelector, type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import type { ModeSelectors } from "../types";
 import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
@@ -33,7 +33,7 @@ export interface MediaConditionOptions {
 export function modeSelector(mode: string, selectors?: ModeSelectors): string {
   if (mode === "dark") return getOwn(selectors, "dark") ?? ".dark";
   if (mode === "light") return getOwn(selectors, "light") ?? ".light";
-  return `.${mode}`;
+  return `.${escapeSelector(mode)}`;
 }
 
 /** Create the media-feature + direction resolver. `@dark`/`@light` are always class-triggered. */

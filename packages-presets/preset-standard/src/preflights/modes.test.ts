@@ -39,6 +39,19 @@ describe("color mode preflights", () => {
     expect(css).toContain(":where(.spring){--color-slate-500:#0f0");
   });
 
+  test("automatic non-dark/light mode class names escape CSS identifier characters", async () => {
+    const css = await preflightCss({
+      modes: {
+        "high:contrast": { colors: { slate: { "500": "#f00" } } },
+        "space mode": { colors: { slate: { "500": "#0f0" } } },
+        "back\\slash": { colors: { slate: { "500": "#00f" } } },
+      },
+    });
+    expect(css).toContain(":where(.high\\:contrast){--color-slate-500:#f00");
+    expect(css).toContain(":where(.space\\ mode){--color-slate-500:#0f0");
+    expect(css).toContain(":where(.back\\\\slash){--color-slate-500:#00f");
+  });
+
   test("mode semanticColors are emitted as --color-<role> overrides", async () => {
     const css = await preflightCss({
       semanticColors: {
