@@ -1,5 +1,6 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import * as constants from "../constants";
 import { colorHandler, isDefiniteColor, isValidOpacityModifier, makeGlobalRules, resolveAlphaValue, splitOpacity } from "../helpers";
 import {
@@ -20,11 +21,21 @@ import {
   splitTopLevelWhitespace,
 } from "../helpers/css-value-syntax";
 import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
+import { colors as defaultColors } from "../themes/colors";
 import type { Theme } from "../types";
 
 export { isCssAngleOrZeroValue, isCssAngleValue, isCssLengthValue, isCssNumberOrPercentageValue };
 
 const lineWidthKeywords: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
+const barePaletteColorKeywords = Object.keys(defaultColors).filter((color) => cssNamedColors.has(color));
+
+function svgColorAutocomplete(property: "fill-color" | "stroke-color"): NonNullable<RuleMeta["autocomplete"]> {
+  // A lone theme part uses autocomplete's single-theme root fast path, which
+  // exposes object-valued families while the user is still typing. The
+  // zero-width group adds a second dynamic part, so only DEFAULT/leaf values
+  // are enumerated. Keep valid bare palette names such as `red` explicit.
+  return [`${property}:$colors(|)`, ...barePaletteColorKeywords.map((color) => `${property}:${color}`)];
+}
 
 function isSvgColor(value: string, theme: Theme, allowTeaAliases = false): boolean {
   const normalized = value.trim();
@@ -154,8 +165,8 @@ export const svgs: Rule<Theme>[] = [
 
   // Color-only utilities for the SVG fill and stroke properties. Non-color
   // paint values (`none`, url(), context-fill/context-stroke) stay unsupported.
-  [/^fill-color:(.+)$/, svgColorHandler("fill"), { autocomplete: "fill-color:$colors" }],
-  [/^stroke-color:(.+)$/, svgColorHandler("stroke"), { autocomplete: "stroke-color:$colors" }],
+  [/^fill-color:(.+)$/, svgColorHandler("fill"), { autocomplete: svgColorAutocomplete("fill-color") }],
+  [/^stroke-color:(.+)$/, svgColorHandler("stroke"), { autocomplete: svgColorAutocomplete("stroke-color") }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": nonnegativeStrokeWidth(b) }), { autocomplete: ["stroke-width:<num>", "stroke-width:thin", "stroke-width:medium", "stroke-width:thick"] }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": nonnegativeDasharray(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],

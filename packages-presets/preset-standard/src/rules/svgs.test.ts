@@ -1,8 +1,13 @@
-import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { describe, expect, it } from "bun:test";
+import { createAutocomplete } from "@teacss/autocomplete";
+import { createGenerator } from "@teacss/core";
+import { assertMerge, assertRule, tester } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("fill-color (SVG fill color)", () => {
   assertRule("fill-color:none", "");
+  assertRule("fill-color:mauve", "");
+  assertRule("fill-color:mauve-500", ".fill-color\\:mauve-500{fill:var(--color-mauve-500);}");
   assertRule("fill-color:red-800", ".fill-color\\:red-800{fill:var(--color-red-800);}");
   assertRule("fill-color:red", ".fill-color\\:red{fill:red;}");
   assertRule("fill-color:transparent", ".fill-color\\:transparent{fill:transparent;}");
@@ -155,6 +160,8 @@ describe("fill-color (SVG fill color)", () => {
 });
 
 describe("stroke-color (SVG stroke color)", () => {
+  assertRule("stroke-color:mauve", "");
+  assertRule("stroke-color:mauve-500", ".stroke-color\\:mauve-500{stroke:var(--color-mauve-500);}");
   assertRule("stroke-color:none", "");
   assertRule("stroke-color:blue-800", ".stroke-color\\:blue-800{stroke:var(--color-blue-800);}");
   assertRule("stroke-color:red", ".stroke-color\\:red{stroke:red;}");
@@ -183,6 +190,28 @@ describe("stroke-color (SVG stroke color)", () => {
   assertRule("stroke-color:inherit", ".stroke-color\\:inherit{stroke:inherit;}");
 
   assertRule("stroke-color:2", "");
+});
+
+it("suggests SVG palette leaves without exposing unparseable family nodes", async () => {
+  const autocomplete = createAutocomplete(tester.generator);
+  const fillSuggestions = await autocomplete.suggest("fill-color:mau");
+  const strokeSuggestions = await autocomplete.suggest("stroke-color:mau");
+  const namedColorSuggestions = await autocomplete.suggest("fill-color:re");
+
+  expect(fillSuggestions.includes("fill-color:mauve")).toEqual(false);
+  expect(fillSuggestions.includes("fill-color:mauve-500")).toEqual(true);
+  expect(strokeSuggestions.includes("stroke-color:mauve")).toEqual(false);
+  expect(strokeSuggestions.includes("stroke-color:mauve-500")).toEqual(true);
+  expect(namedColorSuggestions.includes("fill-color:red")).toEqual(true);
+
+  const customGenerator = await createGenerator({
+    presets: [presetStandard({ compileClass: false })],
+    theme: { colors: { brand: { "500": "#123456" } } },
+  });
+  const customSuggestions = await createAutocomplete(customGenerator).suggest("fill-color:bra");
+
+  expect(customSuggestions.includes("fill-color:brand")).toEqual(false);
+  expect(customSuggestions.includes("fill-color:brand-500")).toEqual(true);
 });
 
 describe("stroke-width (explicit) / stroke-color (explicit color escape)", () => {

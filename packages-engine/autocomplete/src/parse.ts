@@ -236,7 +236,7 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
         return emptyPrefixSuggestionResult();
       }
       const staticSuffix = getStaticParts(parts, singleTheme.index + 1, parts.length);
-      return getBoundedSingleThemeCandidates(singleTheme.part, staticPrefix, staticSuffix, input, limits);
+      return getBoundedSingleThemeCandidates(singleTheme.part, staticPrefix, staticSuffix, input, singleTheme.suppressPartialRoots, limits);
     }
     const leadingStatic = getLeadingStaticParts(parts);
     if (leadingStatic && !arePrefixesCompatible(leadingStatic, input) && !arePrefixesCompatible(withoutHyphens(leadingStatic), withoutHyphens(input))) {
@@ -272,13 +272,18 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
 
 function findSingleTheme(parts: readonly AutocompleteTemplatePart[]) {
   let singleTheme: { index: number; part: Extract<AutocompleteTemplatePart, { type: "theme" }> } | undefined;
+  let suppressPartialRoots = false;
   for (let index = 0; index < parts.length; index++) {
     const part = parts[index];
     if (part.type === "static") continue;
+    if (part.type === "group" && part.values.length > 0 && part.values.every((value) => value === "")) {
+      suppressPartialRoots = true;
+      continue;
+    }
     if (part.type !== "theme" || singleTheme) return;
     singleTheme = { index, part };
   }
-  return singleTheme;
+  return singleTheme && { ...singleTheme, suppressPartialRoots };
 }
 
 function getStaticParts(parts: readonly AutocompleteTemplatePart[], start: number, end: number) {
@@ -667,14 +672,14 @@ function arePrefixesCompatible(first: string, second: string) {
   return first.length <= second.length ? second.startsWith(first) : first.startsWith(second);
 }
 
-function getBoundedSingleThemeCandidates(part: Extract<AutocompleteTemplatePart, { type: "theme" }>, staticPrefix: string, staticSuffix: string, input: string, budget: Partial<FuzzyCandidateBudget>): PrefixSuggestionResult {
+function getBoundedSingleThemeCandidates(part: Extract<AutocompleteTemplatePart, { type: "theme" }>, staticPrefix: string, staticSuffix: string, input: string, suppressPartialRoots: boolean, budget: Partial<FuzzyCandidateBudget>): PrefixSuggestionResult {
   const limits = { ...defaultFuzzyCandidateBudget, ...budget };
   if (staticPrefix.length + 1 > limits.maxCandidateLength) return emptyPrefixSuggestionResult();
   const work = createThemeScanWork(limits.maxScans);
   const choices = collectSingleThemeRootChoices(part.objects, work);
   const raw = createPrefixModeCollector(input, false, limits);
   const normalized = createPrefixModeCollector(withoutHyphens(input), true, limits);
-  collectSingleThemeCandidates(choices, staticPrefix, staticSuffix, limits.maxCandidateLength, raw, normalized, work);
+  collectSingleThemeCandidates(choices, staticPrefix, staticSuffix, limits.maxCandidateLength, suppressPartialRoots, raw, normalized, work);
   const rawResult = finishPrefixModeCollector(raw, work);
   if (rawResult.suggestions.length || !rawResult.exhausted) return rawResult;
   const normalizedResult = finishPrefixModeCollector(normalized, work);
@@ -688,7 +693,7 @@ function getBoundedSingleThemeCandidates(part: Extract<AutocompleteTemplatePart,
   };
 }
 
-function collectSingleThemeCandidates(choices: readonly SingleThemeRootChoice[], staticPrefix: string, staticSuffix: string, maxCandidateLength: number, raw: PrefixModeCollector, normalized: PrefixModeCollector, work: ThemeScanWork) {
+function collectSingleThemeCandidates(choices: readonly SingleThemeRootChoice[], staticPrefix: string, staticSuffix: string, maxCandidateLength: number, suppressPartialRoots: boolean, raw: PrefixModeCollector, normalized: PrefixModeCollector, work: ThemeScanWork) {
   for (const choice of choices) {
     const base = staticPrefix + choice.key;
     const rawRelation = getPrefixRelation(base, raw.input, false);
@@ -700,14 +705,14 @@ function collectSingleThemeCandidates(choices: readonly SingleThemeRootChoice[],
     let child = needsChildProbe ? nextThemeCandidate(cursor, work) : undefined;
     const hasChildren = child !== undefined;
 
-    collectSingleThemeRootCandidate(raw, rawRelation, choice.hasLeaf, hasChildren, base, staticSuffix);
-    collectSingleThemeRootCandidate(normalized, normalizedRelation, choice.hasLeaf, hasChildren, base, staticSuffix);
+    collectSingleThemeRootCandidate(raw, rawRelation, choice.hasLeaf, hasChildren, base, staticSuffix, suppressPartialRoots);
+    collectSingleThemeRootCandidate(normalized, normalizedRelation, choice.hasLeaf, hasChildren, base, staticSuffix, suppressPartialRoots);
     if (raw.blocked) return;
     child ??= nextThemeCandidate(cursor, work);
 
     while (child) {
-      if (rawRelation === "reached") addPrefixModeCandidate(raw, child.candidate, child.rawMatch);
-      if (normalizedRelation === "reached") addPrefixModeCandidate(normalized, child.candidate, child.normalizedMatch);
+      if (rawRelation === "reached" || (suppressPartialRoots && rawRelation === "partial")) addPrefixModeCandidate(raw, child.candidate, child.rawMatch);
+      if (normalizedRelation === "reached" || (suppressPartialRoots && normalizedRelation === "partial")) addPrefixModeCandidate(normalized, child.candidate, child.normalizedMatch);
       if (raw.blocked) return;
       child = nextThemeCandidate(cursor, work);
     }
@@ -826,10 +831,10 @@ function getPrefixRelation(value: string, input: string, normalize: boolean): Pr
   return comparable.startsWith(input) ? "partial" : "none";
 }
 
-function collectSingleThemeRootCandidate(collector: PrefixModeCollector, relation: PrefixRelation, hasLeaf: boolean, hasChildren: boolean, base: string, staticSuffix: string) {
+function collectSingleThemeRootCandidate(collector: PrefixModeCollector, relation: PrefixRelation, hasLeaf: boolean, hasChildren: boolean, base: string, staticSuffix: string, suppressPartialRoots: boolean) {
   if (relation === "none") return;
   if (relation === "partial" && hasChildren) {
-    addPrefixModeCandidate(collector, base, true);
+    if (hasLeaf || !suppressPartialRoots) addPrefixModeCandidate(collector, base, true);
     return;
   }
   if (!hasLeaf) return;

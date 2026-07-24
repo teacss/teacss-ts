@@ -626,6 +626,23 @@ describe("autocomplete-parse", () => {
     expect(laterLeaf.suggest("x-shared")).toEqual(["x-shared", "x-shared-child"]);
   });
 
+  it("keeps directed theme traversal when a zero-width group requests leaves only", () => {
+    const values = Object.fromEntries(Array.from({ length: 20 }, (_, family) => [`noise-${family}`, Object.fromEntries(Array.from({ length: 10 }, (_, step) => [`${step}`, step]))]));
+    values.brand = { 500: "brand" };
+    const budget = {
+      maxAttempts: 10,
+      maxCandidateLength: 100,
+      maxCandidates: 10,
+      maxCharacters: 1_000,
+      maxScans: 25,
+    };
+    const withIntermediateRoots = parseAutocomplete("x-$values", { values });
+    const leavesOnly = parseAutocomplete("x-$values(|)", { values });
+
+    expect(suggestAutocompletePrefix(withIntermediateRoots, "x-bra", budget).suggestions).toEqual(["x-brand"]);
+    expect(suggestAutocompletePrefix(leavesOnly, "x-bra", budget).suggestions).toEqual(["x-brand-500"]);
+  });
+
   it("returns a reached root leaf before touching its descendants", () => {
     const nested = new Proxy(
       { DEFAULT: 1 },
