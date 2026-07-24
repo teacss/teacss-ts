@@ -39,4 +39,9 @@ describe("getStringComponents", () => {
   it("returns undefined for an empty string", () => {
     expect(getStringComponents("", " ")).toBeUndefined();
   });
+
+  it("rejects unclosed nested components", () => {
+    expect(getStringComponents("a (b c", " ")).toBeUndefined();
+    expect(getStringComponents("a(b", ",")).toBeUndefined();
+  });
 });

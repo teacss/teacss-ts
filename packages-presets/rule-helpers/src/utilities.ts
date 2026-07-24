@@ -58,6 +58,7 @@ export function getStringComponent(str: string, open: string, close: string, sep
     }
   }
 
+  if (parenthesis !== 0) return;
   return [str, ""];
 }
 

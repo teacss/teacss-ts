@@ -24,6 +24,8 @@ describe("color utils", () => {
     expect(parseCssColor("rgba(0,1,2)")).toEqual({ type: "rgba", components: ["0", "1", "2"], alpha: undefined });
     expect(parseCssColor("rgba(0,1,2,3,4)")).toEqual(undefined);
     expect(parseCssColor("rgba(0,)1(,2,3)")).toEqual(undefined);
+    expect(parseCssColor("rgb(calc(1, 2, 3)")).toEqual(undefined);
+    expect(parseCssColor("rgb((1 2 3)")).toEqual(undefined);
 
     expect(parseCssColor("rgba(0 1 2 / 3)")).toEqual({ type: "rgba", components: ["0", "1", "2"], alpha: "3" });
     expect(parseCssColor("rgba(0 1 2/ 3)")).toEqual({ type: "rgba", components: ["0", "1", "2"], alpha: "3" });
