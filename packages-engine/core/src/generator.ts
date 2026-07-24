@@ -632,9 +632,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     }
 
-    await (async () => {
-      if (!preflights) return;
-
+    if (preflights) {
       const preflightContext: PreflightContext<Theme> = {
         generator: this,
         generated: Array.from(sheet.values()).flat(),
@@ -666,7 +664,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           }),
         ),
       );
-    })();
+    }
     if (this.config !== config) return retry();
 
     if (generationCache && cacheRevision !== undefined && this.cache === generationCache && collectionGeneration === this._collectionGeneration) {
