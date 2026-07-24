@@ -1,6 +1,6 @@
 import { escapeRegExp, isStaticRule, type Rule, type RuleMeta, toArray } from "@teacss/core";
 import { globalKeywords } from "./constants";
-import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./make-static-rules";
+import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./static-rule-builders";
 
 const globalKeywordPattern = globalKeywords.join("|");
 const globalKeywordSet = new Set<string>(globalKeywords);

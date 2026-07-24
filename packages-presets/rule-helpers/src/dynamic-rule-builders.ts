@@ -1,5 +1,5 @@
 import type { DynamicRule, RuleMeta } from "@teacss/core";
-import { bracket, cssvar, global as globalValue } from "./value-handlers";
+import { bracket, cssvar, global as globalValue } from "./standard-value-resolvers";
 
 type RuleAutocomplete = NonNullable<RuleMeta["autocomplete"]>;
 
