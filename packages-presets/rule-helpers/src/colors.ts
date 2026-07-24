@@ -17,11 +17,27 @@ export const polarColorSpace = ["hsl", "hwb", "lch", "oklch"];
 export const hueInterpolationMethods = ["shorter", "longer", "increasing", "decreasing"]; // hue interpolation methods for polar color spaces
 export const alphaPlaceholders = ["%alpha", "<alpha-value>"];
 export const alphaPlaceholdersRE = new RegExp(alphaPlaceholders.map((v) => escapeRegExp(v)).join("|"), "g");
+const interpolationTokens = new Set([...rectangularColorSpace, ...polarColorSpace, ...hueInterpolationMethods]);
+
+function isCssNameCharacter(character: string | undefined): boolean {
+  if (character == null) return false;
+  const code = character.charCodeAt(0);
+  return character === "-" || character === "_" || character === "\\" || (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code >= 0x80;
+}
 
 export function isInterpolatedMethod(type?: string): boolean {
   if (!type) return false;
 
-  return rectangularColorSpace.some((space) => type.includes(space)) || polarColorSpace.some((space) => type.includes(space)) || hueInterpolationMethods.some((method) => type.includes(method));
+  let tokenStart = -1;
+  for (let index = 0; index <= type.length; index++) {
+    if (isCssNameCharacter(type[index])) {
+      if (tokenStart < 0) tokenStart = index;
+      continue;
+    }
+    if (tokenStart >= 0 && interpolationTokens.has(type.slice(tokenStart, index).toLowerCase())) return true;
+    tokenStart = -1;
+  }
+  return false;
 }
 
 export function hex2rgba(hex = ""): RGBAColorValue | undefined {
@@ -101,7 +117,7 @@ function parseHexColor(str: string): CSSColorValue | undefined {
       return {
         type: "rgb",
         components: digits.slice(0, 3),
-        alpha: body.length === 3 ? undefined : Math.round((digits[3] / 255) * 100) / 100,
+        alpha: body.length === 3 ? undefined : alphaByteToNumber(digits[3]),
       };
     }
 
@@ -111,10 +127,14 @@ function parseHexColor(str: string): CSSColorValue | undefined {
       return {
         type: "rgb",
         components: body.length === 6 ? [(value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff] : [(value >> 24) & 0xff, (value >> 16) & 0xff, (value >> 8) & 0xff],
-        alpha: body.length === 6 ? undefined : Math.round(((value & 0xff) / 255) * 100) / 100,
+        alpha: body.length === 6 ? undefined : alphaByteToNumber(value & 0xff),
       };
     }
   }
+}
+
+function alphaByteToNumber(value: number): number {
+  return Math.round((value / 255) * 10_000) / 10_000;
 }
 
 const cssColorKeywords: Record<string, number[]> = {
