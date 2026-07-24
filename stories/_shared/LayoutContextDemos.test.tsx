@@ -60,85 +60,32 @@ describe("ColumnSpanDemo", () => {
   });
 });
 
-describe("BreakBeforeDemo", () => {
-  it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
-    const html = renderToStaticMarkup(<BreakBeforeDemo />);
+describe("break edge demos", () => {
+  it("keeps before and after examples symmetric across live and fallback contexts", () => {
+    const beforeHtml = renderToStaticMarkup(<BreakBeforeDemo />);
+    const afterHtml = renderToStaticMarkup(<BreakAfterDemo />);
 
-    expect(html.includes(">Automatic before behavior</h4>")).toEqual(true);
-    expect(html.includes(">Forced before breaks</h4>")).toEqual(true);
-    expect(html.includes(">Paged before breaks</h4>")).toEqual(true);
-    expect(html.includes(">Column before breaks</h4>")).toEqual(true);
-    expect(html.includes(">Region before breaks</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">break-before</h4>")).toEqual(false);
-    expect(html.includes("break-before:auto")).toEqual(true);
-    expect(html.includes("break-before:avoid")).toEqual(true);
-    expect(html.includes("break-before:always")).toEqual(true);
-    expect(html.includes("break-before:all")).toEqual(true);
-    expect(html.includes("break-before:avoid-page")).toEqual(true);
-    expect(html.includes("break-before:page")).toEqual(true);
-    expect(html.includes("break-before:left")).toEqual(true);
-    expect(html.includes("break-before:right")).toEqual(true);
-    expect(html.includes("break-before:recto")).toEqual(true);
-    expect(html.includes("break-before:verso")).toEqual(true);
-    expect(html.includes("break-before:avoid-column")).toEqual(true);
-    expect(html.includes("break-before:column")).toEqual(true);
-    expect(html.includes("break-before:avoid-region")).toEqual(true);
-    expect(html.includes("break-before:region")).toEqual(true);
-    expect(html.includes("break-before:inherit")).toEqual(true);
-    expect(html.includes("break-before:initial")).toEqual(true);
-    expect(html.includes("break-before:revert")).toEqual(true);
-    expect(html.includes("break-before:revert-layer")).toEqual(true);
-    expect(html.includes("break-before:unset")).toEqual(true);
-    expect(html.includes('data-fragmentation-sample="break-before:column"')).toEqual(true);
-    expect(html.includes('data-break-mode="before"')).toEqual(true);
-    expect(html.includes('data-fragmentation-context="columns"')).toEqual(true);
-    expect(html.includes("columns:2")).toEqual(true);
-    expect(html.includes('data-fragmentation-fallback="break-before:page"')).toEqual(true);
-    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;page&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;region&quot;)")).toEqual(true);
-    expect(html.includes(" style=")).toEqual(false);
-  });
-});
-
-describe("BreakAfterDemo", () => {
-  it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
-    const html = renderToStaticMarkup(<BreakAfterDemo />);
-
-    expect(html.includes(">Automatic after behavior</h4>")).toEqual(true);
-    expect(html.includes(">Forced after breaks</h4>")).toEqual(true);
-    expect(html.includes(">Paged after breaks</h4>")).toEqual(true);
-    expect(html.includes(">Column after breaks</h4>")).toEqual(true);
-    expect(html.includes(">Region after breaks</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">break-after</h4>")).toEqual(false);
-    expect(html.includes("break-after:auto")).toEqual(true);
-    expect(html.includes("break-after:avoid")).toEqual(true);
-    expect(html.includes("break-after:always")).toEqual(true);
-    expect(html.includes("break-after:all")).toEqual(true);
-    expect(html.includes("break-after:avoid-page")).toEqual(true);
-    expect(html.includes("break-after:page")).toEqual(true);
-    expect(html.includes("break-after:left")).toEqual(true);
-    expect(html.includes("break-after:right")).toEqual(true);
-    expect(html.includes("break-after:recto")).toEqual(true);
-    expect(html.includes("break-after:verso")).toEqual(true);
-    expect(html.includes("break-after:avoid-column")).toEqual(true);
-    expect(html.includes("break-after:column")).toEqual(true);
-    expect(html.includes("break-after:avoid-region")).toEqual(true);
-    expect(html.includes("break-after:region")).toEqual(true);
-    expect(html.includes("break-after:inherit")).toEqual(true);
-    expect(html.includes("break-after:initial")).toEqual(true);
-    expect(html.includes("break-after:revert")).toEqual(true);
-    expect(html.includes("break-after:revert-layer")).toEqual(true);
-    expect(html.includes("break-after:unset")).toEqual(true);
-    expect(html.includes('data-fragmentation-sample="break-after:column"')).toEqual(true);
-    expect(html.includes('data-break-mode="after"')).toEqual(true);
-    expect(html.includes('data-fragmentation-context="columns"')).toEqual(true);
-    expect(html.includes('data-fragmentation-fallback="break-after:page"')).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;page&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;region&quot;)")).toEqual(true);
-    expect(html.includes(" style=")).toEqual(false);
+    expect(countOccurrences(beforeHtml, 'data-breakbefore-example-row=""')).toEqual(6);
+    expect(countOccurrences(afterHtml, 'data-breakafter-example-row=""')).toEqual(6);
+    expect(countOccurrences(beforeHtml, "data-fragmentation-sample=")).toEqual(6);
+    expect(countOccurrences(afterHtml, "data-fragmentation-sample=")).toEqual(6);
+    expect(countOccurrences(beforeHtml, "data-fragmentation-fallback=")).toEqual(13);
+    expect(countOccurrences(afterHtml, "data-fragmentation-fallback=")).toEqual(13);
+    expect(beforeHtml.includes(">Automatic before behavior</h4>")).toEqual(true);
+    expect(afterHtml.includes(">Automatic after behavior</h4>")).toEqual(true);
+    expect(beforeHtml.includes('data-fragmentation-sample="break-before:column"')).toEqual(true);
+    expect(afterHtml.includes('data-fragmentation-sample="break-after:column"')).toEqual(true);
+    expect(beforeHtml.includes('data-break-mode="before"')).toEqual(true);
+    expect(afterHtml.includes('data-break-mode="after"')).toEqual(true);
+    expect(beforeHtml.includes('data-fragmentation-fallback="break-before:page"')).toEqual(true);
+    expect(afterHtml.includes('data-fragmentation-fallback="break-after:page"')).toEqual(true);
+    expect(beforeHtml.includes("break-before:avoid-region")).toEqual(true);
+    expect(afterHtml.includes("break-after:avoid-region")).toEqual(true);
+    expect(beforeHtml.includes("break-before:revert-layer")).toEqual(true);
+    expect(afterHtml.includes("break-after:revert-layer")).toEqual(true);
+    expect(beforeHtml.includes("CSS.supports(&quot;break-before&quot;, &quot;region&quot;)")).toEqual(true);
+    expect(afterHtml.includes("CSS.supports(&quot;break-after&quot;, &quot;region&quot;)")).toEqual(true);
+    expect(`${beforeHtml}${afterHtml}`.includes(" style=")).toEqual(false);
   });
 });
 

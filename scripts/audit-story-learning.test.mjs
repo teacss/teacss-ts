@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createStoryLearningAudit, inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNames } from "./audit-story-learning.mjs";
+import { inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNames, storyExportNames } from "./audit-story-learning.mjs";
 
 const completeHtml = `
   <section>
@@ -247,21 +247,14 @@ describe("parseStoryExportNames", () => {
 
     expect(parseStoryExportNames(source)).toEqual(["Typed", "Inferred"]);
   });
-});
 
-describe("Storybook learning surface", () => {
-  it("passes every Storybook page through the rendered learning audit", async () => {
-    const audit = await createStoryLearningAudit();
+  it("includes renderable stories exposed through an export list", () => {
+    const source = `
+      const ReExported = {};
+      export { ReExported };
+    `;
+    const module = { ReExported: { render() {} } };
 
-    expect(audit.summary).toEqual({
-      pages: 471,
-      discoveredPages: 471,
-      propertyPages: 462,
-      companionPages: 9,
-      passing: 471,
-      failing: 0,
-      issueCounts: {},
-    });
-    expect(audit.failures).toEqual([]);
+    expect(storyExportNames(source, module)).toEqual(["ReExported"]);
   });
 });

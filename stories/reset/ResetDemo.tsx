@@ -1,17 +1,16 @@
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame, TokenLabel } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 import basesGeneratedTable from "../_vocab/tables.generated/bases.json";
 
 const basesTable = basesGeneratedTable as GeneratedVocabTable;
-const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "anywhere", wordBreak: "break-word" };
-const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 180px", minWidth: 0 };
-const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 104, display: "grid", placeItems: "center", padding: 16, overflow: "hidden" };
-const resetList: CSSProperties = { display: "grid", gap: 4, minWidth: 180 };
-const resetControlStack: CSSProperties = { display: "grid", gap: 10, width: "min(100%, 320px)" };
+const resetSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[180px] min-w:0";
+const resetPreviewFrameClassName = `${ruleFrameClassName} min-h:[104px] d:grid place-items:center p:4x overflow:hidden`;
+const resetListClassName = "d:grid gap:1x min-w:[180px]";
+const resetControlStackClassName = "d:grid gap:[10px] w:[min(100%,320px)]";
 
 function resetGuidance(value: string) {
   if (/^h[1-6]$/.test(value)) return "Resets the current " + value + " heading typography; the reset preflight already clears its margin.";
@@ -63,27 +62,28 @@ function ResetTokenReference() {
 
 function HeadingProfileSample() {
   return (
-    <div style={resetSample}>
-      <p style={resetSampleLabel}>
-        <TokenLabel>reset:h2</TokenLabel>
-      </p>
-      <div style={resetPreviewFrame}>
+    <LabeledSample className={resetSampleClassName} label={<TokenLabel>reset:h2</TokenLabel>}>
+      <div className={resetPreviewFrameClassName}>
         <h2 className="reset:h2" data-reset-profile="h2" role="presentation">
           Heading primitive
         </h2>
       </div>
-    </div>
+    </LabeledSample>
   );
 }
 
 function ControlProfileSample() {
   return (
-    <div style={resetSample}>
-      <p style={resetSampleLabel}>
-        <TokenLabel>reset:a</TokenLabel> · <TokenLabel>reset:button</TokenLabel> · <TokenLabel>reset:input-text</TokenLabel>
-      </p>
-      <div id="reset-interactive-sample" style={resetPreviewFrame}>
-        <div style={resetControlStack}>
+    <LabeledSample
+      className={resetSampleClassName}
+      label={
+        <>
+          <TokenLabel>reset:a</TokenLabel> · <TokenLabel>reset:button</TokenLabel> · <TokenLabel>reset:input-text</TokenLabel>
+        </>
+      }
+    >
+      <div className={resetPreviewFrameClassName} id="reset-interactive-sample">
+        <div className={resetControlStackClassName}>
           <a className="reset:a" data-reset-profile="a" href="#reset-interactive-sample">
             Anchor primitive
           </a>
@@ -98,44 +98,34 @@ function ControlProfileSample() {
           <textarea className="reset:textarea" data-reset-profile="textarea" aria-label="Textarea primitive" defaultValue="Textarea primitive" />
         </div>
       </div>
-    </div>
+    </LabeledSample>
   );
 }
 
 function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
-  const className = profile === "ol" ? "reset:ol" : profile === "ul" ? "reset:ul" : "reset:menu";
-  const items = (
-    <>
-      <li className="reset:li" data-reset-profile="li">
-        First item
-      </li>
-      <li className="reset:li" data-reset-profile="li">
-        Second item
-      </li>
-    </>
-  );
+  const List = profile;
+  const className = `reset:${profile}`;
 
   return (
-    <div style={resetSample}>
-      <p style={resetSampleLabel}>
-        <TokenLabel>{className}</TokenLabel> + <TokenLabel>reset:li</TokenLabel>
-      </p>
-      <div style={resetPreviewFrame}>
-        {profile === "ol" ? (
-          <ol className="reset:ol" data-reset-profile="ol" style={resetList}>
-            {items}
-          </ol>
-        ) : profile === "ul" ? (
-          <ul className="reset:ul" data-reset-profile="ul" style={resetList}>
-            {items}
-          </ul>
-        ) : (
-          <menu className="reset:menu" data-reset-profile="menu" style={resetList}>
-            {items}
-          </menu>
-        )}
+    <LabeledSample
+      className={resetSampleClassName}
+      label={
+        <>
+          <TokenLabel>{className}</TokenLabel> + <TokenLabel>reset:li</TokenLabel>
+        </>
+      }
+    >
+      <div className={resetPreviewFrameClassName}>
+        <List className={`${className} ${resetListClassName}`} data-reset-profile={profile}>
+          <li className="reset:li" data-reset-profile="li">
+            First item
+          </li>
+          <li className="reset:li" data-reset-profile="li">
+            Second item
+          </li>
+        </List>
       </div>
-    </div>
+    </LabeledSample>
   );
 }
 
@@ -155,18 +145,7 @@ const resetExampleGroups = [
 function ResetExamplesSection() {
   return (
     <>
-      <CoreExampleGroups
-        groups={resetExampleGroups}
-        listAttribute="data-reset-example-list"
-        renderSamples={(group) => (
-          <div style={demoSampleGrid}>
-            {group.samples.map((sample, index) => (
-              <Fragment key={index}>{sample}</Fragment>
-            ))}
-          </div>
-        )}
-        rowAttribute="data-reset-example-row"
-      />
+      <CoreExampleGroups groups={resetExampleGroups} listAttribute="data-reset-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-reset-example-row" />
       <style>{hostileResetCss}</style>
     </>
   );

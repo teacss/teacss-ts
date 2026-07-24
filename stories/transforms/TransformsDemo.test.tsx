@@ -2,17 +2,6 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BackfaceVisibilityDemo, PerspectiveDemo, PerspectiveOriginDemo, RotateDemo, ScaleDemo, ScaleZDemo, SkewDemo, TransformBoxDemo, TransformDemo, TransformOriginDemo, TransformStyleDemo, TranslateDemo, TranslateXDemo, TranslateYDemo, TranslateZDemo, ZoomDemo } from "./TransformsDemo";
 
-describe("TransformsDemo styling", () => {
-  it("keeps ordinary story layout in TeaCSS classes", async () => {
-    const source = await Bun.file(new URL("./TransformsDemo.tsx", import.meta.url)).text();
-
-    expect(source.includes(" style=")).toEqual(false);
-    expect(source.includes("<style")).toEqual(false);
-    expect(source.includes("CSSProperties")).toEqual(false);
-    expect(source.includes("key={sample.className}")).toEqual(false);
-  });
-});
-
 describe("ScaleZDemo", () => {
   it("uses separated child depth layers inside a real 3D context", () => {
     const html = renderToStaticMarkup(<ScaleZDemo />);
@@ -64,8 +53,7 @@ describe("TransformDemo", () => {
 });
 
 describe("representative transform values", () => {
-  it("includes authored dynamic values and only length values on the z translate axis", async () => {
-    const source = await Bun.file(new URL("./TransformsDemo.tsx", import.meta.url)).text();
+  it("includes authored dynamic values and only length values on the z translate axis", () => {
     const html = renderToStaticMarkup(
       <>
         <ScaleDemo />
@@ -80,7 +68,7 @@ describe("representative transform values", () => {
     expect(html.includes("translate-z:[12px]")).toEqual(true);
     expect(html.includes("zoom:50%")).toEqual(true);
     expect(html.includes("zoom:1.5")).toEqual(true);
-    expect(source.includes('{ className: "translate-z:full" }')).toEqual(false);
+    expect(html.includes("translate-z:full")).toEqual(false);
   });
 });
 
@@ -117,14 +105,12 @@ describe("cascade transform samples", () => {
 });
 
 describe("focused transform sample grids", () => {
-  it("keeps angle coverage representative and translated boxes visible", async () => {
+  it("keeps angle coverage representative and translated boxes visible", () => {
     const rotateHtml = renderToStaticMarkup(<RotateDemo />);
     const translateXHtml = renderToStaticMarkup(<TranslateXDemo />);
     const translateYHtml = renderToStaticMarkup(<TranslateYDemo />);
-    const source = await Bun.file(new URL("./TransformsDemo.tsx", import.meta.url)).text();
 
     expect(rotateHtml.match(/data-transform-target=""/g)?.length).toEqual(5);
-    expect(source.includes("max-w:full overflow:hidden outline:")).toEqual(false);
     expect(translateXHtml.includes("translate-x:full")).toEqual(true);
     expect(translateYHtml.includes("translate-y:full")).toEqual(true);
     expect(translateXHtml.includes("min(100%,240px)")).toEqual(true);

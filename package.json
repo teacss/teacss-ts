@@ -35,7 +35,7 @@
     "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
-    "typecheck": "bunx tsc -p tsconfig.json --noEmit && bunx tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
+    "typecheck": "bun node_modules/typescript-7/bin/tsc -p tsconfig.json --noEmit && bun node_modules/typescript-7/bin/tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
     "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {
@@ -59,7 +59,6 @@
     "@types/css-tree": "catalog:",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "bun-types": "^1.3.14",
     "css-tree": "catalog:",
     "nx": "^23.1.0",
@@ -70,6 +69,7 @@
     "storybook-react-rsbuild": "^3.3.4",
     "tsdown": "^0.22.14",
     "typescript": "npm:typescript@^6.0.3",
+    "typescript-7": "npm:typescript@^7.0.2",
     "unrun": "^0.3.1"
   },
   "catalog": {

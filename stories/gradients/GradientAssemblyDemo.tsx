@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
@@ -87,7 +87,7 @@ function classFor(page: GradientPage, tokens: string) {
 
 function GradientSamples({ page, samples }: { page: GradientPage; samples: readonly GradientSample[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={classFor(page, sample.className)} style={sampleStyleFor(page.scope)}>
@@ -101,7 +101,7 @@ function GradientSamples({ page, samples }: { page: GradientPage; samples: reado
 
 function SharedGradientSamples({ samples }: { samples: readonly GradientSample[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={sample.className} style={sharedSampleStyle}>
@@ -115,7 +115,7 @@ function SharedGradientSamples({ samples }: { samples: readonly GradientSample[]
 
 function MaskGradientSamples({ samples }: { samples: readonly GradientSample[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={sample.className} style={maskSampleStyle}>

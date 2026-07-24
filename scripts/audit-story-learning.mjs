@@ -189,7 +189,14 @@ export function parseStoryExportNames(source) {
   return [...source.matchAll(/^[ \t]*export\s+const\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=/gm)].map((match) => match[1]);
 }
 
-function discoverStoryExports(root) {
+export function storyExportNames(source, module) {
+  const renderableExports = Object.entries(module)
+    .filter(([exportName, story]) => exportName !== "default" && typeof story?.render === "function")
+    .map(([exportName]) => exportName);
+  return [...new Set([...parseStoryExportNames(source), ...renderableExports])];
+}
+
+async function discoverStoryExports(root) {
   const storyPaths = [];
 
   function visit(directory) {
@@ -201,10 +208,14 @@ function discoverStoryExports(root) {
   }
 
   visit(resolve(root, "stories"));
-  return storyPaths.flatMap((storyPath) => {
+  const storyExports = [];
+  for (const storyPath of storyPaths) {
     const relativePath = storyPath.slice(root.length + 1);
-    return parseStoryExportNames(readFileSync(storyPath, "utf8")).map((exportName) => `${relativePath}#${exportName}`);
-  });
+    const source = readFileSync(storyPath, "utf8");
+    const module = await import(pathToFileURL(storyPath).href);
+    storyExports.push(...storyExportNames(source, module).map((exportName) => `${relativePath}#${exportName}`));
+  }
+  return storyExports;
 }
 
 function isPaletteReference(property, rows) {
@@ -218,7 +229,7 @@ async function renderStory(story) {
   return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, context)));
 }
 
-export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables } = {}) {
+export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables, onRenderedStory } = {}) {
   const pages = [];
 
   for (const category of Object.keys(categoriesInput)) {
@@ -233,6 +244,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
       const kind = categoriesInput[category].find((page) => page.property === storyExport.property)?.kind ?? "direct";
       const displayName = story?.name ?? storyExport.property;
       const html = story?.render ? await renderStory(story) : "";
+      if (story?.render) onRenderedStory?.({ storyPath: `stories/${category}/${category}.stories.tsx`, exportName: storyExport.exportName, html });
       const referenceValues = directReferenceRows(rows).map((row) => row.class);
       const issues = inspectRenderedStory({
         category,
@@ -261,6 +273,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
     const module = await import(pathToFileURL(resolve(root, companion.storyPath)).href);
     const story = module[companion.exportName];
     const html = story?.render ? await renderStory(story) : "";
+    if (story?.render) onRenderedStory?.({ storyPath: companion.storyPath, exportName: companion.exportName, html });
     const issues = inspectRenderedCompanionStory({ ...companion, html });
 
     pages.push({
@@ -274,7 +287,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
     });
   }
 
-  const discoveredStoryExports = discoverStoryExports(root);
+  const discoveredStoryExports = await discoverStoryExports(root);
   const auditedStoryExports = new Set(pages.map((page) => `${page.storyPath}#${page.exportName}`));
   for (const storyId of discoveredStoryExports) {
     if (auditedStoryExports.has(storyId)) continue;

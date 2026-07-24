@@ -1,17 +1,14 @@
 import { readFileSync } from "node:fs";
-import { dirname, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname, resolve } from "node:path";
 import { parseEntry, resolvePresets } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { generateEntryCss, optimize } from "@teacss/rsbuild";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
+import { createStoryLearningAudit } from "./audit-story-learning.mjs";
 import { decodeRenderedHtml } from "./rendered-html.mjs";
-import { loadedStoryContext } from "./story-loaders.mjs";
+import { htmlBeforeGeneratedTokenReference } from "./story-loaders.mjs";
 
 const SKIP_DIRS = new Set([".git", ".nx", "build", "dist", "node_modules", "storybook-static"]);
 
@@ -99,33 +96,31 @@ function tokensMissingGeneratedCss(tokens, generatedCss) {
   return new Set([...tokens].filter((token) => !generatedCss.has(token)));
 }
 
-async function createStorybookGenerator() {
+function loadStorybookInputs() {
   const cwd = process.cwd();
   const entryPath = resolve(cwd, "index.css");
   const entryCss = readFileSync(entryPath, "utf8");
   const entry = parseEntry(entryCss);
   const base = dirname(entryPath);
-  const presets = await resolvePresets(entry.presets, base);
-  const generator = await createGenerator({ presets });
   const includes = entry.sources.filter((source) => !source.exclude).map((source) => source.glob);
   const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
   const files = globFiles(includes, { cwd: base, absolute: true, ignore: excludes });
-  const source = files.map((file) => readFileSync(file, "utf8")).join("\n");
+  const sources = files.map((file) => readFileSync(file, "utf8"));
+  return { base, entry, entryCss, files, sources };
+}
+
+async function createStorybookGenerator({ base, entry, sources }) {
+  const presets = await resolvePresets(entry.presets, base);
+  const generator = await createGenerator({ presets });
+  const source = sources.join("\n");
   const result = await generator.generate(source, { preflights: false });
   return { generator, scanned: result.matched };
 }
 
-async function processedStorybookCss() {
-  const cwd = process.cwd();
-  const entryPath = resolve(cwd, "index.css");
-  const entryCss = readFileSync(entryPath, "utf8");
-  const base = dirname(entryPath);
+async function processedStorybookCss({ base, entryCss, files, sources }) {
   const { css: entryCssOutput } = await generateEntryCss(entryCss, {
     base,
-    readSources: async (includes, excludes) => {
-      const files = globFiles(includes, { cwd: base, absolute: true, ignore: excludes });
-      return { files, sources: files.map((file) => readFileSync(file, "utf8")) };
-    },
+    readSources: async () => ({ files, sources }),
   });
   return optimize(entryCssOutput, { minify: false });
 }
@@ -168,8 +163,9 @@ for (const f of globFiles(["stories/**/*Demo.tsx"])) {
   }
 }
 
-const { generator, scanned } = await createStorybookGenerator();
-const { css: downstreamCss } = await processedStorybookCss();
+const storybookInputs = loadStorybookInputs();
+const { generator, scanned } = await createStorybookGenerator(storybookInputs);
+const { css: downstreamCss } = await processedStorybookCss(storybookInputs);
 
 // 2. Render every Storybook story so dynamic className values are checked too.
 const renderedClassTokens = new Map(); // class token -> first story
@@ -178,21 +174,10 @@ const generatedPreviewClassTokens = new Map(); // class token -> first story
 const renderedTooltipRowList = [];
 const invalidRenderedReferenceTokens = [];
 const invalidRenderedTooltips = [];
-const storyFiles = globFiles(["stories/**/*.stories.tsx"], { cwd: process.cwd(), absolute: true });
-for (const file of storyFiles) {
-  const mod = await import(pathToFileURL(file).href);
-  for (const [exportName, story] of Object.entries(mod)) {
-    if (exportName === "default" || typeof story?.render !== "function") continue;
-    const location = `${relative(process.cwd(), file)}#${exportName}`;
-    let html = "";
-    try {
-      const args = story.args ?? {};
-      const context = await loadedStoryContext(story, args);
-      html = renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "suppress-token-reference" }, story.render(args, context)));
-    } catch (error) {
-      console.error(`✖ failed to render ${location}: ${error?.message ?? error}`);
-      process.exit(1);
-    }
+const learningAudit = await createStoryLearningAudit({
+  onRenderedStory: ({ storyPath, exportName, html: renderedHtml }) => {
+    const location = `${storyPath}#${exportName}`;
+    const html = htmlBeforeGeneratedTokenReference(renderedHtml);
     for (const value of renderedAttrValues(html, CLASS_ATTR_RE)) {
       for (const token of value.split(/\s+/)) addToken(renderedClassTokens, token, location);
     }
@@ -214,8 +199,9 @@ for (const file of storyFiles) {
         renderedTooltipRowList.push({ ...row, location });
       }
     }
-  }
-}
+  },
+});
+const invalidLearningPages = learningAudit.failures.map((page) => `${page.category}/${page.displayName}: ${page.issues.join("; ")}`);
 
 const allTokens = new Set([...sourceTokens.keys(), ...renderedReferenceTokens.keys(), ...renderedClassTokens.keys()]);
 const generatedCss = generatedCssByToken();
@@ -292,6 +278,7 @@ for (const [label, needle] of [
   if (!downstreamCss.includes(needle)) invalidDownstreamCss.push(`${label}   missing after downstream CSS processing`);
 }
 
+printFailures("Storybook learning audit issue(s)", invalidLearningPages);
 printFailures("demo source className token(s) emit no CSS", invalidSourceTokens);
 printFailures("rendered demo reference token(s) are invalid", invalidRenderedReferenceTokens);
 printFailures("rendered demo className token(s) emit no CSS", invalidRenderedClassTokens);
@@ -299,11 +286,12 @@ printFailures("rendered demo className token(s) are absent from the Storybook @s
 printFailures("rendered demo tooltip(s) drift from generated CSS", invalidRenderedTooltips);
 printFailures("Storybook downstream CSS regression(s)", invalidDownstreamCss);
 
-if (invalidSourceTokens.length || invalidRenderedReferenceTokens.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length || invalidRenderedTooltips.length || invalidDownstreamCss.length) {
+if (invalidLearningPages.length || invalidSourceTokens.length || invalidRenderedReferenceTokens.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length || invalidRenderedTooltips.length || invalidDownstreamCss.length) {
   process.exit(1);
 }
+console.log(`✓ all ${learningAudit.summary.pages} Storybook pages pass the rendered learning audit`);
 console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CSS`);
-console.log("✓ generated Token references are intentionally skipped here and validated by gen:vocab plus audit:learning");
+console.log("✓ generated Token references are excluded from demo token checks and validated by gen:vocab plus the shared learning audit");
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
 console.log("✓ generated Token reference tooltips are intentionally skipped here and validated by their focused render tests");
 console.log("✓ Storybook downstream CSS keeps the foundational and root-environment resets, shared text utilities, and mask stop registrations");

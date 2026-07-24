@@ -61,14 +61,19 @@ Private workspaces such as `@teacss/vscode` are not published.
 
 The root workspace intentionally installs two TypeScript lines side by side:
 
-- `@typescript/native` aliases TypeScript 7 and owns `node_modules/.bin/tsc`, so
-  `bun run typecheck` runs the 7.x compiler.
-- `typescript` aliases TypeScript 6 for tools that still import the legacy
-  JavaScript compiler API, such as `createProgram`.
+- `typescript-7` aliases TypeScript 7; `bun run typecheck` invokes that alias's
+  compiler explicitly.
+- `typescript` keeps TypeScript 6 available for tools that still import the
+  legacy JavaScript compiler API, such as `createProgram`.
 
 Do not replace the TypeScript 6 alias with a plain 7.x `typescript` dependency
 until every programmatic consumer supports the TypeScript 7 API. Keep the CLI
 and library roles explicit when updating either version.
+
+Every workspace package declares its internal dependencies in `package.json`,
+so Nx source-file dependency analysis is disabled in `nx.json`. Keep that
+setting disabled while the TypeScript 7 CLI and TypeScript 6 API share the same
+Bun install; package-manifest analysis still builds the workspace graph.
 
 ## Docs site (Cloudflare Pages)
 

@@ -40,8 +40,12 @@ describe("beginner guide pages", () => {
     expect(html.includes("Troubleshoot empty completions")).toEqual(true);
   });
 
-  it("renders W3C coverage with TeaCSS utilities and stable audit markers", () => {
+  it("renders W3C coverage with stable and accessible row semantics", () => {
     const html = renderToStaticMarkup(<W3cProperties />);
+    const directRow = html.match(/<tr[^>]*data-w3c-property="align-content"[\s\S]*?<\/tr>/)?.[0] ?? "";
+    const recipeRow = html.match(/<tr[^>]*data-w3c-property="clip"[\s\S]*?<\/tr>/)?.[0] ?? "";
+    const compatibilityRow = html.match(/<tr[^>]*data-w3c-property="-webkit-line-clamp"[\s\S]*?<\/tr>/)?.[0] ?? "";
+    const unsupportedRow = html.match(/<tr[^>]*data-w3c-property="azimuth"[\s\S]*?<\/tr>/)?.[0] ?? "";
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
@@ -50,15 +54,6 @@ describe("beginner guide pages", () => {
     expect(html.includes('data-coverage-matrix=""')).toEqual(true);
     expect(html.includes('data-coverage-property-link=""')).toEqual(true);
     expect(/class="[^"]*border-b-width:1[^"]*border-b-width:0/.test(html)).toEqual(false);
-  });
-
-  it("renders supported W3C coverage cells as TeaCSS syntax only", () => {
-    const html = renderToStaticMarkup(<W3cProperties />);
-    const directRow = html.match(/<tr[^>]*data-w3c-property="align-content"[\s\S]*?<\/tr>/)?.[0] ?? "";
-    const recipeRow = html.match(/<tr[^>]*data-w3c-property="clip"[\s\S]*?<\/tr>/)?.[0] ?? "";
-    const compatibilityRow = html.match(/<tr[^>]*data-w3c-property="-webkit-line-clamp"[\s\S]*?<\/tr>/)?.[0] ?? "";
-    const unsupportedRow = html.match(/<tr[^>]*data-w3c-property="azimuth"[\s\S]*?<\/tr>/)?.[0] ?? "";
-
     expect(directRow.includes('data-relation="direct"')).toEqual(true);
     expect(directRow.includes(">align-content:</code>")).toEqual(true);
     expect(directRow.includes(">Direct<")).toEqual(false);

@@ -4,9 +4,11 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 
+const generatorPromise = createGenerator({ presets: [presetStandard()] });
+
 describe("preset-standard autocomplete", () => {
   it("parses every standard template without silently dropping suggestions", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator, { throwErrors: false });
 
     expect(autocomplete.errorCache.size).toEqual(0);
@@ -44,7 +46,7 @@ describe("preset-standard autocomplete", () => {
   });
 
   it("documents every emitted completion prefix in the generated vocabulary", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
     const documentedPrefixes = new Set(Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))));
     const missingPrefixes = new Set();
@@ -62,7 +64,7 @@ describe("preset-standard autocomplete", () => {
   });
 
   it("keeps complete suggestions aligned with tokens that emit CSS", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
     const completeSuggestions = [...(await autocomplete.enumerate())].filter((token) => !token.endsWith(":") && !token.endsWith(":[]") && !token.endsWith(":$") && !token.includes("<"));
     const { matched } = await generator.generate(completeSuggestions, { preflights: false });

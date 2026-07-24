@@ -89,10 +89,6 @@ export function standardGeneratedRows(table: GeneratedVocabTable, property: stri
   return rowsForGeneratedGuidance(table, property, guidance).filter((row) => row.role !== "alias");
 }
 
-export function standardGeneratedExampleGroups(title: ReactNode, groups: readonly StandardGeneratedExampleGroupInput[]): readonly StandardGeneratedExampleGroup[] {
-  return groups.map((group) => ({ ...group, title }));
-}
-
 function dataKey(value: ReactNode) {
   if (typeof value === "string" || typeof value === "number") return String(value).replace(/[^a-z0-9]+/g, "");
   return "generated";

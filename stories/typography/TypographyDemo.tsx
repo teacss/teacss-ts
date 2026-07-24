@@ -40,10 +40,10 @@ function supportForLabel(label: ReactNode) {
   return { property, value: declaration.value };
 }
 
-function LabeledSample({ label, children, className, style }: { label: ReactNode; children: ReactNode; className?: string; style?: CSSProperties }) {
+function LabeledSample({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   const support = supportForLabel(label);
   return (
-    <BaseLabeledSample label={typeof label === "string" ? <TokenLabel>{label}</TokenLabel> : label} className={className} style={style}>
+    <BaseLabeledSample label={typeof label === "string" ? <TokenLabel>{label}</TokenLabel> : label} className={className}>
       {support ? (
         <span data-typography-sample-support={label} className="d:flex flex-wrap:wrap gap:1x">
           <CssSupportStatus property={support.property} value={support.value} />

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 import { MaskEdgesTokenReference } from "./maskEdgesGuidance";
 
@@ -42,7 +42,7 @@ function maskReferenceRow(className: string, css: string, guidance: ReactNode) {
 }
 
 function MaskCoreExamples({ groups, sourceHint }: { groups: readonly MaskExampleGroup[]; sourceHint?: string }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-mask-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-mask-example-row" sourceHint={sourceHint} />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-mask-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-mask-example-row" sourceHint={sourceHint} />;
 }
 
 function MaskSample({ className, label, style }: MaskSampleProps) {

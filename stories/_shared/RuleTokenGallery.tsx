@@ -1,4 +1,4 @@
-import { type CSSProperties, isValidElement, type ReactNode, useState } from "react";
+import { isValidElement, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../syntax/syntaxColors";
 import { HighlightedCode } from "./CodeHighlight";
@@ -43,8 +43,6 @@ export type RuleReferenceGroup = {
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 export const ruleFrameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x align-items:start";
-export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 
 const referenceSectionClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:3x p-t:[2px]`;
 const referenceGroupsClassName = "d:grid gap:0";

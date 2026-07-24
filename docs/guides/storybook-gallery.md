@@ -78,6 +78,6 @@ stories/
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun run audit:stories` — reports Standard category/page/token counts, static story alignment, and pages that still need authored `Core examples`.
 - `bun run audit:learning` — discovers every Story export, renders every property and concept/guide page, and checks the title, introduction, W3C link, explained examples, complete small value sets, color grouping, and page-specific learning categories.
-- `bun run scripts/check-demo-classes.mjs` — renders Storybook stories and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.
+- `bun run scripts/check-demo-classes.mjs` — runs the learning audit, reuses that rendered Storybook pass, and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`, exits if that port is occupied) — `standard/<group>` shows one page per property, each with its demo (if any) above its token reference, no console errors.
