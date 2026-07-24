@@ -32,6 +32,9 @@
     "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
   },
+  "devDependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
