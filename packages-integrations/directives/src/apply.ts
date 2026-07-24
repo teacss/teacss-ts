@@ -13,7 +13,7 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule,
   }
 }
 
-export async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {
+async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {
   const original = code.original;
 
   let body: string | undefined;

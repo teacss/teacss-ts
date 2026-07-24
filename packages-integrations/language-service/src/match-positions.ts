@@ -2,11 +2,11 @@ import type { ExtractorContext, HighlightAnnotation, TeacssGenerator } from "@te
 import { escapeRegExp, isAttributifySelector, splitWithVariantGroupRE } from "@teacss/core";
 import MagicString from "magic-string";
 
-export const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{0,64}?['"]\]\]?[\w:@-]{0,64}/g;
+const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{0,64}?['"]\]\]?[\w:@-]{0,64}/g;
 
-export const arbitraryPropertyRE = /\[(\\\W|[\w-]){1,64}:[^\s:]{0,64}?("\S{1,64}?"|'\S{1,64}?'|`\S{1,64}?`|[^\s:]{1,64}?)[^\s:]{0,64}?\)?\]/g;
+const arbitraryPropertyRE = /\[(\\\W|[\w-]){1,64}:[^\s:]{0,64}?("\S{1,64}?"|'\S{1,64}?'|`\S{1,64}?`|[^\s:]{1,64}?)[^\s:]{0,64}?\)?\]/g;
 
-export async function isPug(generator: TeacssGenerator, code: string, id = "") {
+async function isPug(generator: TeacssGenerator, code: string, id = "") {
   const pugExtractor = generator.config.extractors?.find((e) => e.name === "pug");
   if (!pugExtractor) return { pug: false, code: "" };
 
