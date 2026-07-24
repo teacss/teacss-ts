@@ -493,28 +493,24 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return await ready;
   }
 
-  function invalidate() {
+  function dispatchObservers(listeners: Set<() => void>, label: string) {
     const errors: unknown[] = [];
-    for (const callback of [...invalidations]) {
+    for (const callback of [...listeners]) {
       try {
         callback();
       } catch (error) {
         errors.push(error);
       }
     }
-    reportRuntimeErrors("Invalidation observer failed", errors);
+    reportRuntimeErrors(label, errors);
+  }
+
+  function invalidate() {
+    dispatchObservers(invalidations, "Invalidation observer failed");
   }
 
   function dispatchReload() {
-    const errors: unknown[] = [];
-    for (const callback of [...reloadListeners]) {
-      try {
-        callback();
-      } catch (error) {
-        errors.push(error);
-      }
-    }
-    reportRuntimeErrors("Reload observer failed", errors);
+    dispatchObservers(reloadListeners, "Reload observer failed");
   }
 
   function subscribe(listeners: Set<() => void>, fn: () => void) {
