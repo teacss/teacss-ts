@@ -15,9 +15,8 @@ export {
   rectangularColorSpace,
 } from "./colors";
 export { cssLengthPercentageUnitRESource, cssLengthUnitRESource, cssLengthUnits, cssNamedColors, globalKeywords } from "./constants";
-export { calcMaxWidthBySize, hasThemeFn, transformThemeFn, transformThemeString } from "./directive";
+export { calcMaxWidthBySize, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "./directive";
 export { createValueHandler, type ValueHandler, type ValueHandlerCallback, type ValueHandlerResult } from "./handlers";
-export { hasIconFn } from "./icon";
 export { makeArbitraryValueRule, makeGlobalValueRule } from "./makeDynamicRules";
 export {
   hyphenToSpace,

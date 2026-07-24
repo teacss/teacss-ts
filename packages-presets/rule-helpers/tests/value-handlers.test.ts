@@ -70,8 +70,12 @@ describe("value handlers (individual)", () => {
   it("url accepts complete CSS url functions only", () => {
     expect(v.url("url(#marker)")).toEqual("url(#marker)");
     expect(v.url("URL(image.png)")).toEqual("URL(image.png)");
+    expect(v.url('url("image).png")')).toEqual('url("image).png")');
     expect(v.url("image.png")).toEqual(undefined);
     expect(v.url("url()")).toEqual(undefined);
+    expect(v.url("url(image.png))")).toEqual(undefined);
+    expect(v.url("url((image.png)")).toEqual(undefined);
+    expect(v.url("url('image.png)")).toEqual(undefined);
   });
 
   it("bracket: arbitrary values, css vars, rejects non-brackets", () => {

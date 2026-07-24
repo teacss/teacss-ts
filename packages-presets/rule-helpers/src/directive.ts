@@ -1,8 +1,13 @@
 import { colorToString, parseCssColor } from "./colors";
+import { findCssFunctionStart, hasCssFunction } from "./css-function";
 import { getOwn } from "./object";
 
-export function hasThemeFn(str: string) {
-  return str.includes("theme(") && str.includes(")");
+export function hasThemeFn(str: string): boolean {
+  return hasCssFunction(str, "theme");
+}
+
+export function hasIconFn(str: string): boolean {
+  return hasCssFunction(str, "icon");
 }
 
 export function transformThemeFn(code: string, theme: Record<string, any>, throwOnMissing = true) {
@@ -13,7 +18,7 @@ export function transformThemeFn(code: string, theme: Record<string, any>, throw
   let searchFrom = 0;
 
   while (searchFrom < code.length) {
-    const start = code.indexOf("theme(", searchFrom);
+    const start = findCssFunctionStart(code, "theme", searchFrom);
     if (start === -1) break;
 
     const call = parseThemeCall(code, start);
@@ -77,7 +82,9 @@ function skipMalformedThemeCall(code: string, cursor: number): number {
 }
 
 export function transformThemeString(code: string, theme: Record<string, any>, throwOnMissing = true): string | undefined {
-  const [rawKey, alpha] = code.split("/") as [string, string?];
+  const alphaSeparator = code.indexOf("/");
+  const rawKey = alphaSeparator < 0 ? code : code.slice(0, alphaSeparator);
+  const rawAlpha = alphaSeparator < 0 ? undefined : code.slice(alphaSeparator + 1);
   const keys = rawKey.trim().split(".");
   let value: unknown = theme;
 
@@ -92,14 +99,21 @@ export function transformThemeString(code: string, theme: Record<string, any>, t
   if (value != null && typeof value === "object") {
     value = getOwn(value as Record<string, unknown>, "DEFAULT");
   }
+  if (typeof value === "number" && Number.isFinite(value) && rawAlpha == null) return String(value);
   if (typeof value === "string") {
-    if (!alpha) return value;
+    if (!rawAlpha) return value;
+    const alpha = normalizeThemeAlpha(rawAlpha);
     const color = parseCssColor(value);
-    return color ? colorToString(color, alpha) : value;
+    return color ? colorToString(color, alpha) : `color-mix(in oklab, ${value} ${alpha}, transparent)`;
   }
   if (throwOnMissing) {
     throw new Error(`theme("${code}") was not found`);
   }
+}
+
+function normalizeThemeAlpha(alpha: string): string {
+  const value = alpha.trim();
+  return /^\d{1,3}$/.test(value) && Number(value) <= 100 ? `${Number(value)}%` : value;
 }
 
 export function calcMaxWidthBySize(size: string) {

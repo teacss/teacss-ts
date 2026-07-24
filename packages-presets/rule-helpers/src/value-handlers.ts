@@ -1,6 +1,7 @@
 import { escapeSelector } from "@teacss/core";
 import { decodeArbitraryValue } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
+import { isCompleteCssFunction } from "./css-function";
 import { numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
 const globalKeywordSet = new Set<string>(globalKeywords);
@@ -150,7 +151,7 @@ export function customIdent(str: string) {
 }
 
 export function url(str: string) {
-  if (/^url\(.+\)$/i.test(str)) return str;
+  if (str.length > 5 && isCompleteCssFunction(str, "url", true)) return str;
 }
 
 export function percent(str: string) {
