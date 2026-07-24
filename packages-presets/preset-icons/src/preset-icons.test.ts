@@ -7,6 +7,14 @@ import presetIcons, { createCDNFetchLoader, createPresetIcons, type IconsAPI, ic
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((resolvePromise) => {
+    resolve = resolvePromise;
+  });
+  return { promise, resolve };
+}
+
 it("recognizes current Iconify collections without dropping legacy names", () => {
   expect(icons.includes("at-icons")).toEqual(true);
   expect(icons.includes("ginetex")).toEqual(true);
@@ -130,20 +138,33 @@ it("supports explicit per-icon mask and background modes", async () => {
 });
 
 it("awaits an asynchronous CSS processor", async () => {
+  const processorStarted = deferred<void>();
+  const releaseProcessor = deferred<void>();
   const generator = await createGenerator({
     presets: [
       presetIcons({
         collections: { test: { tea: SVG } },
         processor: async (cssObject) => {
-          await new Promise((resolve) => setTimeout(resolve, 10));
+          processorStarted.resolve();
+          await releaseProcessor.promise;
           cssObject.opacity = "0.5";
         },
       }),
     ],
   });
 
-  const { css } = await generator.generate("icon:test-tea", { preflights: false });
+  let generationCompleted = false;
+  const generation = generator.generate("icon:test-tea", { preflights: false }).then((result) => {
+    generationCompleted = true;
+    return result;
+  });
+  await processorStarted.promise;
+  await Promise.resolve();
+  const completedBeforeProcessorRelease = generationCompleted;
+  releaseProcessor.resolve();
 
+  const { css } = await generation;
+  expect(completedBeforeProcessorRelease).toEqual(false);
   expect(css).toContain("opacity:0.5");
 });
 
@@ -273,19 +294,28 @@ it("calls a missing custom collection loader only once in the Node entry", async
 });
 
 it("initializes one icon loader for concurrent icon rules", async () => {
+  const loaderStarted = deferred<void>();
+  const releaseLoader = deferred<void>();
   let initializations = 0;
   const factory = createPresetIcons(async () => {
     initializations++;
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    loaderStarted.resolve();
+    await releaseLoader.promise;
     return async () => SVG;
   });
   const generator = await createGenerator({
     presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
   });
 
-  const { matched } = await generator.generate("icon:test-one icon:test-two", { preflights: false });
+  const generation = generator.generate("icon:test-one icon:test-two", { preflights: false });
+  await loaderStarted.promise;
+  await Promise.resolve();
+  const concurrentInitializations = initializations;
+  releaseLoader.resolve();
 
+  const { matched } = await generation;
   expect([...matched].sort()).toEqual(["icon:test-one", "icon:test-two"]);
+  expect(concurrentInitializations).toEqual(1);
   expect(initializations).toEqual(1);
 });
 

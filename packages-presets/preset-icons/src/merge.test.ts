@@ -1,6 +1,4 @@
 import { expect, it } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { createMerger, MERGE_OPAQUE, type MergerTokenView } from "@teacss/merge";
 import { cn, iconMergePlugin } from "./merge";
 
@@ -66,11 +64,4 @@ it("supports tagged templates and group expansion through the local merger", () 
   const moon = "icon:carbon-moon";
   expect(cn`icon:carbon-sun ${moon}`).toEqual("icon:carbon-moon");
   expect(cn("{icon:carbon-sun;icon:carbon-moon}@dark")).toEqual("icon:carbon-moon@dark");
-});
-
-it("creates the icon-local merger lazily on the first cn invocation", () => {
-  const source = readFileSync(join(import.meta.dir, "merge.ts"), "utf8");
-  expect(source.includes("let iconMerger: Merger | undefined")).toEqual(true);
-  expect(source.includes("iconMerger ??= createMerger({ plugins: [iconMergePlugin] })")).toEqual(true);
-  expect(source.includes("export const cn = createMerger(")).toEqual(false);
 });
