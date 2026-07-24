@@ -1,6 +1,6 @@
 export { applyColor, applyOpacity, colorHandler, isDefiniteColor, resolveStopColor, splitOpacity } from "./color";
 export { directionSize, numberResolver, resolveSpacingValue } from "./directionSize";
-export { makeGlobalStaticRules, withGlobalKeywords } from "./global-keywords";
+export { makeGlobalStaticRules } from "./global-keywords";
 export { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent } from "./gradient";
 export {
   cornerMap,

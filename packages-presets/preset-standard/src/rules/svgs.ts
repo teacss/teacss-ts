@@ -65,7 +65,7 @@ function svgColorHandler(property: "fill" | "stroke"): DynamicMatcher<Theme> {
 }
 
 const markerValue = (value: string) => {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none") return value;
   const arbitrary = h.bracket(value);
@@ -113,7 +113,7 @@ function nonnegativeDasharray(value: string) {
 }
 
 function strokeDashoffset(value: string) {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssLengthPercentageValue(arbitrary) ? arbitrary : undefined;

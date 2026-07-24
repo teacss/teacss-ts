@@ -1,7 +1,7 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable, withGlobalKeywords } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import { findFirstTopLevelDelimiter } from "../helpers/css-scanner";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
@@ -40,8 +40,8 @@ const CORNER_SIDE_KEYS = ["t", "r", "b", "l", "s", "e", "u", "n"] as const;
 const CORNER_KEYS = ["tl", "tr", "br", "bl", "ss", "se", "es", "ee"] as const;
 const CORNER_STATIC_KEYS = [...CORNER_SIDE_KEYS, ...CORNER_KEYS] as const;
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
-const borderStyleValues: ReadonlySet<string> = new Set(withGlobalKeywords(constants.borderStyleValues));
-const borderImageRepeatValues: ReadonlySet<string> = new Set(withGlobalKeywords(constants.borderImageRepeatValues));
+const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
+const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
 const lineWidthValues: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 
 function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
@@ -96,6 +96,16 @@ function borderStaticRules(component: BorderComponent, values: readonly string[]
   return rules;
 }
 
+function borderStyleStaticRules(): Rule<Theme>[] {
+  const rules: Rule<Theme>[] = [];
+  for (const direction of directionKeys) {
+    const prefix = `border-${direction ? `${direction}-` : ""}style`;
+    const properties = borderPropertyNames(direction, "style");
+    rules.push(...makeGlobalStaticRules(prefix, constants.borderStyleValues, { valueMap: (value) => propertiesDeclaration(properties, value) }));
+  }
+  return rules;
+}
+
 function isNonnegativeLength(value: string): boolean {
   if (isNegativeNumericLiteral(value)) return false;
   if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
@@ -133,7 +143,7 @@ function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, 
   if (value === "none") return "0px";
   const themed = resolveThemeVariable(theme, "radius", value);
   if (themed != null) return themed;
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isValidRadiusSyntax(arbitrary, maxComponents, allowSlash) ? arbitrary : undefined;
@@ -222,7 +232,7 @@ function cornerValueRule(matcher: RegExp, autocomplete: string): Rule<Theme> {
 function resolveBorderWidth(value: string, theme: Theme): string | number | undefined {
   const themed = resolveThemeVariable(theme, "spacing", value);
   if (themed != null) return themed;
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
@@ -236,14 +246,14 @@ function resolveBorderWidth(value: string, theme: Theme): string | number | unde
 }
 
 function resolveBorderStyle(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
-  return borderStyleValues.has(candidate) ? candidate : undefined;
+  return h.global(candidate) ?? (borderStyleValues.has(candidate) ? candidate : undefined);
 }
 
 function resolveBorderImageSlice(value: string): string | number | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
@@ -255,7 +265,7 @@ function resolveBorderImageSlice(value: string): string | number | undefined {
 }
 
 function resolveBorderImageWidth(value: string): string | number | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
@@ -265,7 +275,7 @@ function resolveBorderImageWidth(value: string): string | number | undefined {
 }
 
 function resolveBorderImageOutset(value: string): string | number | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
@@ -275,16 +285,17 @@ function resolveBorderImageOutset(value: string): string | number | undefined {
 }
 
 function resolveBorderImageRepeat(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
+  if (h.global(candidate) != null) return candidate;
   const components = splitTopLevelWhitespace(candidate);
   return components.length >= 1 && components.length <= 2 && components.every((component) => borderImageRepeatValues.has(component)) ? candidate : undefined;
 }
 
 export const borders: Rule<Theme>[] = [
   ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
-  ...borderStaticRules("style", withGlobalKeywords(constants.borderStyleValues)),
+  ...borderStyleStaticRules(),
   // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
   ...makeGlobalStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeGlobalStaticRules("border-shape", constants.borderShapeValues),

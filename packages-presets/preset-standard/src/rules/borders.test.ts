@@ -159,6 +159,7 @@ describe("border-style", () => {
   assertRule("border-style:double", ".border-style\\:double{border-style:double;}");
   assertRule("border-style:none", ".border-style\\:none{border-style:none;}");
   assertRule("border-style:[dotted]", ".border-style\\:\\[dotted\\]{border-style:dotted;}");
+  assertRule("border-style:[inherit]", ".border-style\\:\\[inherit\\]{border-style:inherit;}");
   assertRule("border-style:$x", ".border-style\\:\\$x{border-style:var(--x);}");
   assertRule("border-style:inherit", ".border-style\\:inherit{border-style:inherit;}");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
@@ -351,6 +352,8 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-repeat:stretch", ".border-repeat\\:stretch{border-image-repeat:stretch;}");
   assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
   assertRule("border-repeat:[stretch_round]", ".border-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
+  assertRule("border-repeat:[inherit]", ".border-repeat\\:\\[inherit\\]{border-image-repeat:inherit;}");
+  assertRule("border-repeat:[inherit_round]", "");
   assertRule("border-repeat:[stretch_round_space]", "");
   assertRule("border-repeat:[stretch_foo]", "");
   assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");

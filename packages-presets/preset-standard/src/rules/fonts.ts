@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, resolveThemeVariable, withGlobalKeywords } from "../helpers";
+import { makeGlobalStaticRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -19,7 +19,7 @@ const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
 const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
-const fontStretchKeywordSet = new Set<string>(withGlobalKeywords(constants.fontStretchValues));
+const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
 const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 
 function resolveFontSize(value: string, theme: Theme): string | number | undefined {
@@ -71,7 +71,7 @@ function angleWithinObliqueRange(value: string): boolean {
 
 function resolveFontStyle(value: string): string | undefined {
   if (fontStyleKeywordSet.has(value)) return value;
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value);
   if (candidate == null) return;
@@ -80,7 +80,7 @@ function resolveFontStyle(value: string): string | undefined {
 }
 
 function resolveFontSizeAdjust(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none" || value === "from-font") return value;
   const candidate = h.bracket(value) ?? value;
@@ -91,7 +91,7 @@ function resolveFontSizeAdjust(value: string): string | undefined {
 }
 
 function resolveFontPalette(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (!value.startsWith("[") || !value.endsWith("]")) return;
   const candidate = value

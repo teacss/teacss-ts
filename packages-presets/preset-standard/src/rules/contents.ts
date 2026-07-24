@@ -12,7 +12,7 @@ import type { Theme } from "../types";
  * generated-content named strings/bookmarks, running elements, and paged-media footnotes.
  */
 function resolveCounterValue(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none") return value;
   const candidate = h.bracket(value) ?? value;

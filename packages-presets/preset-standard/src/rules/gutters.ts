@@ -10,7 +10,7 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
 }
 
 function gapValue(theme: Theme, size: string, maxComponents: number): string | number | undefined {
-  const indirect = h.cssvar(size) ?? h.global(size);
+  const indirect = h.cssvar.global(size);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(size);
   if (arbitrary != null) {

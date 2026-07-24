@@ -198,7 +198,9 @@ describe("animation-direction", () => {
   assertRule("animation-direction:alternate-reverse", ".animation-direction\\:alternate-reverse{animation-direction:alternate-reverse;}");
   assertRule("animation-direction:inherit", ".animation-direction\\:inherit{animation-direction:inherit;}");
   assertRule("animation-direction:initial", ".animation-direction\\:initial{animation-direction:initial;}");
+  assertRule("animation-direction:[inherit]", ".animation-direction\\:\\[inherit\\]{animation-direction:inherit;}");
   assertRule("animation-direction:[normal,_reverse]", ".animation-direction\\:\\[normal\\,_reverse\\]{animation-direction:normal, reverse;}");
+  assertRule("animation-direction:[inherit,_normal]", "");
   assertRule("animation-direction:$direction", ".animation-direction\\:\\$direction{animation-direction:var(--direction);}");
   assertRule("animation-direction:foo", "");
   assertRule("animation-direction:[normal,_foo]", "");

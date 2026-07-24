@@ -10,7 +10,7 @@ import { cssNumberRe, cssPercentageRe, inferNumericFunction, splitTopLevelCommas
  * return undefined (no blind pass-through).
  */
 export function resolveTimingFunction(value: string, theme: Theme): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssEasingValue(arbitrary) ? arbitrary : undefined;
@@ -40,7 +40,7 @@ export function resolveTime(value: string): string | undefined {
     const items = splitTopLevelCommas(bracketValue);
     return items.length > 0 && items.every(isCssTimeValue) ? bracketValue : undefined;
   }
-  return h.cssvar(value) ?? h.global(value) ?? h.time(value);
+  return h.cssvar.global.time(value);
 }
 
 const timeLiteralRE = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(?:ms|s)?$/i;

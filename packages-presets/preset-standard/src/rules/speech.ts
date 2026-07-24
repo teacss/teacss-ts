@@ -1,9 +1,9 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, withGlobalKeywords } from "../helpers";
+import { makeGlobalStaticRules } from "../helpers";
 import { consumeCssEscape, consumeCssName, decodeCssIdentifier, isCssNameStartCharacter } from "../helpers/css-identifier";
-import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const cssNumberPrefixRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/i;
@@ -13,12 +13,19 @@ const numberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)%?$/;
 const voiceVolumeKeywords = new Set(["x-soft", "soft", "medium", "loud", "x-loud"]);
-const voiceVolumeSingleKeywords = new Set(withGlobalKeywords(["silent", ...voiceVolumeKeywords]));
+const voiceVolumeSingleKeywords = new Set(["silent", ...voiceVolumeKeywords]);
 
 type SpeechValueResolver = (value: string) => string | number | undefined;
 
 function arbitraryCssVarGlobal(value: string) {
-  return h.bracket.cssvar.global(value);
+  const indirect = h.cssvar.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return;
+  const commaItems = splitTopLevelCommas(arbitrary);
+  const components = commaItems.flatMap((component) => splitTopLevelWhitespace(component));
+  if ((commaItems.length > 1 || components.length > 1) && components.some((component) => h.global(component) != null)) return;
+  return arbitrary;
 }
 
 function startsCssIdentifier(value: string, index: number): boolean {
@@ -113,7 +120,7 @@ function isVoiceVolumeValue(value: string): boolean {
 }
 
 function nonNegativeTime(value: string) {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return arbitrary.startsWith("-") ? undefined : h.time(arbitrary);
@@ -126,7 +133,7 @@ function cueValue(value: string) {
 }
 
 function voiceBalance(value: string) {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   if (!numberRe.test(candidate)) return;
@@ -149,6 +156,7 @@ function signedDecibelValue(value: string) {
   const global = h.global(value);
   if (global != null) return global;
   const candidate = h.bracket(value) ?? value;
+  if (h.global(candidate) != null) return candidate;
   return isVoiceVolumeValue(candidate) ? candidate : undefined;
 }
 

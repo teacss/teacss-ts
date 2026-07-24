@@ -49,7 +49,7 @@ function resolveColumnsValue(value: string, theme: Theme): string | number | und
 }
 
 function resolvePositiveInteger(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;

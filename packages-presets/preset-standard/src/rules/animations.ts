@@ -51,7 +51,7 @@ const animationPlayValues = new Set(["paused", "running"]);
 const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 
 function resolveAnimationIteration(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const items = splitTopLevelCommas(candidate);
@@ -67,7 +67,7 @@ function resolveAnimationIteration(value: string): string | undefined {
 }
 
 function resolveAnimationTimeline(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const items = splitTopLevelCommas(candidate);
@@ -80,7 +80,7 @@ function isKeyframesName(value: string): boolean {
 }
 
 function resolveAnimationName(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return value === "none" || isKeyframesName(value) ? value : undefined;
@@ -94,7 +94,7 @@ function isAnimationRangeEndpoint(components: string[]): boolean {
 }
 
 function resolveAnimationRangeEndpoint(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {

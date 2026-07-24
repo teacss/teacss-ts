@@ -57,6 +57,11 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-pitch:+2st", ".voice-pitch\\:\\+2st{voice-pitch:+2st;}");
   assertRule("voice-pitch:[200Hz_absolute]", ".voice-pitch\\:\\[200Hz_absolute\\]{voice-pitch:200Hz absolute;}");
   assertRule("voice-pitch:$pitch", ".voice-pitch\\:\\$pitch{voice-pitch:var(--pitch);}");
+  assertRule("voice-pitch:inherit", ".voice-pitch\\:inherit{voice-pitch:inherit;}");
+  assertRule("voice-pitch:[inherit]", ".voice-pitch\\:\\[inherit\\]{voice-pitch:inherit;}");
+  assertRule("voice-pitch:[inherit_200Hz]", "");
+  assertRule("voice-pitch:[inherit,200Hz]", "");
+  assertRule("voice-pitch:[inherit,]", "");
   assertRule("voice-pitch:3dB", "");
   assertRule("voice-pitch:[3dB]", "");
   assertRule("voice-pitch:[1e3dB]", "");
@@ -75,6 +80,8 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-rate:fast", ".voice-rate\\:fast{voice-rate:fast;}");
   assertRule("voice-rate:120", ".voice-rate\\:120{voice-rate:120%;}");
   assertRule("voice-rate:[fast_120%]", ".voice-rate\\:\\[fast_120\\%\\]{voice-rate:fast 120%;}");
+  assertRule("voice-rate:[inherit,120%]", "");
+  assertRule("voice-rate:[,inherit]", "");
   assertRule("voice-rate:-20", "");
 
   assertRule("voice-stress:moderate", ".voice-stress\\:moderate{voice-stress:moderate;}");
@@ -92,6 +99,8 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-volume:$volume|3dB", ".voice-volume\\:\\$volume\\|3dB{voice-volume:var(--volume, 3dB);}");
   assertRule("voice-volume:$volume|50%", "");
   assertRule("voice-volume:[soft_-3dB]", ".voice-volume\\:\\[soft_-3dB\\]{voice-volume:soft -3dB;}");
+  assertRule("voice-volume:[inherit]", ".voice-volume\\:\\[inherit\\]{voice-volume:inherit;}");
+  assertRule("voice-volume:[inherit_-3dB]", "");
   assertRule("voice-volume:[var(--level)_-3dB]", ".voice-volume\\:\\[var\\(--level\\)_-3dB\\]{voice-volume:var(--level) -3dB;}");
   assertRule("voice-volume:[soft_var(--level,)]", ".voice-volume\\:\\[soft_var\\(--level\\,\\)\\]{voice-volume:soft var(--level,);}");
   assertRule("voice-volume:[-3dB_var(--level)]", ".voice-volume\\:\\[-3dB_var\\(--level\\)\\]{voice-volume:-3dB var(--level);}");

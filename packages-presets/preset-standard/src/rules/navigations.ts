@@ -1,22 +1,22 @@
 import type { Rule } from "@teacss/core";
 import { h, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalStaticRules, withGlobalKeywords } from "../helpers";
+import { makeGlobalStaticRules } from "../helpers";
 import { inferNumericFunction, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { isCssString, resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
-const readingFlowValues = new Set(withGlobalKeywords(constants.readingFlowValues));
-const spatialNavigationContainValues = new Set(withGlobalKeywords(constants.spatialNavigationContainValues));
-const spatialNavigationActionValues = new Set(withGlobalKeywords(constants.spatialNavigationActionValues));
-const spatialNavigationFunctionValues = new Set(withGlobalKeywords(constants.spatialNavigationFunctionValues));
+const readingFlowValues = new Set(constants.readingFlowValues);
+const spatialNavigationContainValues = new Set(constants.spatialNavigationContainValues);
+const spatialNavigationActionValues = new Set(constants.spatialNavigationActionValues);
+const spatialNavigationFunctionValues = new Set(constants.spatialNavigationFunctionValues);
 
 function keywordRule(property: string, allowed: ReadonlySet<string>) {
   return ([, value]: RegExpMatchArray) => ({ [property]: resolveKeyword(value, allowed) });
 }
 
 function resolveReadingOrder(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return h.integer(value);
@@ -26,7 +26,7 @@ function resolveReadingOrder(value: string): string | undefined {
 }
 
 function resolveNavigationTarget(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "auto") return value;
   const arbitrary = h.bracket(value);

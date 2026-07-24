@@ -23,7 +23,7 @@ const viewTransitionScopeValues = new Set(["none", "all"]);
 function resolveTransitionProperty(value: string): string | undefined {
   const mapped = getOwn(PROPERTY_MAP, value);
   if (mapped != null) return mapped;
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return;
@@ -33,7 +33,7 @@ function resolveTransitionProperty(value: string): string | undefined {
 }
 
 function resolveSingleCustomIdent(value: string, keywords: ReadonlySet<string> = new Set()): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   const candidate = arbitrary ?? value;
@@ -41,7 +41,7 @@ function resolveSingleCustomIdent(value: string, keywords: ReadonlySet<string> =
 }
 
 function resolveCustomIdentSequence(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none") return value;
   const candidate = h.bracket(value) ?? value;

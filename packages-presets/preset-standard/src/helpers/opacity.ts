@@ -6,7 +6,7 @@ export function isValidOpacityModifier(value: string): boolean {
 }
 
 export function resolveAlphaValue(value: string): string | undefined {
-  const indirect = h.global(value) ?? h.cssvar(value);
+  const indirect = h.global.cssvar(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;

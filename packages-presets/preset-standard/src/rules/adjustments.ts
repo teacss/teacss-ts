@@ -1,26 +1,26 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, hyphenToSpace } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity, withGlobalKeywords } from "../helpers";
+import { colorHandler, isCssTimeValue, isValidOpacityModifier, makeGlobalStaticRules, splitOpacity } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import { resolveKeyword } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 
-const appearanceValues = new Set(withGlobalKeywords(constants.appearanceValues));
+const appearanceValues = new Set(constants.appearanceValues);
 const cursorValues: ReadonlySet<string> = new Set(constants.cursorValues);
-const fieldSizingValues = new Set(withGlobalKeywords(constants.fieldSizingValues));
-const pointerEventsValues = new Set(withGlobalKeywords(constants.pointerEventsValues));
-const resizeValues = new Set(withGlobalKeywords(constants.resizeValues));
-const userSelectValues = new Set(withGlobalKeywords(constants.userSelectValues));
-const caretAnimationValues = new Set(withGlobalKeywords(constants.caretAnimationValues));
-const interactivityValues = new Set(withGlobalKeywords(constants.interactivityValues));
-const windowDragValues = new Set(withGlobalKeywords(constants.windowDragValues));
-const forcedColorAdjustValues = new Set(withGlobalKeywords(constants.forcedColorAdjustValues));
-const caretShapeValues = new Set(withGlobalKeywords(constants.caretShapeValues));
-const printColorAdjustValues = new Set(withGlobalKeywords(constants.printColorAdjustValues));
+const fieldSizingValues = new Set(constants.fieldSizingValues);
+const pointerEventsValues = new Set(constants.pointerEventsValues);
+const resizeValues = new Set(constants.resizeValues);
+const userSelectValues = new Set(constants.userSelectValues);
+const caretAnimationValues = new Set(constants.caretAnimationValues);
+const interactivityValues = new Set(constants.interactivityValues);
+const windowDragValues = new Set(constants.windowDragValues);
+const forcedColorAdjustValues = new Set(constants.forcedColorAdjustValues);
+const caretShapeValues = new Set(constants.caretShapeValues);
+const printColorAdjustValues = new Set(constants.printColorAdjustValues);
 
 function resolveColorScheme(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value);
   if (candidate == null) return;
@@ -45,7 +45,7 @@ function isCursorImage(value: string): boolean {
 }
 
 function resolveCursor(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return cursorValues.has(value) ? value : undefined;
@@ -55,7 +55,7 @@ function resolveCursor(value: string): string | undefined {
 }
 
 function resolveTouchAction(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   if (candidate === "auto" || candidate === "none" || candidate === "manipulation") return candidate;
@@ -69,7 +69,7 @@ function resolveTouchAction(value: string): string | undefined {
 }
 
 function resolveInterestDelay(value: string): string | number | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {

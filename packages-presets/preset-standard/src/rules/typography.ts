@@ -16,7 +16,7 @@ function nonNegativeLength(value: string): string | undefined {
 }
 
 function resolveInitialLetter(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "normal") return value;
   const candidate = h.bracket(value) ?? value;
@@ -52,7 +52,7 @@ function resolveInitialLetterWrap(value: string): string | number | undefined {
 }
 
 function resolveHyphenateLimitChars(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const components = splitTopLevelWhitespace(candidate);
@@ -60,7 +60,7 @@ function resolveHyphenateLimitChars(value: string): string | undefined {
 }
 
 function resolveNonNegativeInteger(value: string, keyword?: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null || value === keyword) return indirect ?? value;
   const candidate = h.bracket(value) ?? value;
   return /^\d+$/.test(candidate) ? candidate : undefined;
@@ -69,7 +69,7 @@ function resolveNonNegativeInteger(value: string, keyword?: string): string | un
 function resolveLinePadding(value: string): string | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return arbitrary;
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.px(value);
   return candidate != null && isCssLengthValue(candidate) ? candidate : undefined;
@@ -98,7 +98,7 @@ function resolveBoxSnap(value: string): string | undefined {
 }
 
 function resolveTextCombineUpright(value: string): string | undefined {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value);
   if (candidate == null) return;

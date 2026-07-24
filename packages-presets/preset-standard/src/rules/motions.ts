@@ -16,7 +16,7 @@ function offsetPathValue(value: string) {
 }
 
 function offsetRotateValue(value: string) {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
@@ -30,7 +30,7 @@ function offsetRotateValue(value: string) {
 }
 
 function offsetDistanceValue(value: string) {
-  const indirect = h.cssvar(value) ?? h.global(value);
+  const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssLengthPercentageValue(arbitrary) ? arbitrary : undefined;
