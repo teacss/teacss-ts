@@ -164,9 +164,9 @@ function runTransformers(transformerContext: TeacssPluginContext, transformers: 
 export async function applyTransformers(ctx: TeacssPluginContext, original: string, id: string, enforce: SourceCodeTransformerEnforce = "default") {
   const request = beginModulePhaseRequest(ctx, id, enforce, original);
   const operation = await beginModuleTransform(ctx, id);
-  let transformerContext = getTransformerContext(ctx);
   try {
     if (wasModuleRemoved(ctx, id, request.removalVersion)) return;
+    let transformerContext = getTransformerContext(ctx);
     while (true) {
       const transformers = selectTransformers(transformerContext, enforce);
       let result: Awaited<ReturnType<typeof runTransformers>>;
@@ -353,14 +353,10 @@ async function restoreSuccessfulTransformerState(ctx: TeacssPluginContext, id: s
 export async function applyTransformerPipeline(ctx: TeacssPluginContext, original: string, id: string) {
   const request = beginModulePipelineRequest(ctx, id, original);
   const operation = await beginModuleTransform(ctx, id);
-  if (wasModuleRemoved(ctx, id, request.removalVersion)) {
-    operation.finish();
-    finishModulePipelineRequest(ctx, id);
-    return;
-  }
-  if (getModulePipelineVersion(ctx, id) === request.version) rememberModuleSource(ctx, id, original);
-  let transformerContext = getTransformerContext(ctx);
   try {
+    if (wasModuleRemoved(ctx, id, request.removalVersion)) return;
+    if (getModulePipelineVersion(ctx, id) === request.version) rememberModuleSource(ctx, id, original);
+    let transformerContext = getTransformerContext(ctx);
     while (true) {
       const transformers = [...(transformerContext.generator.config.transformers ?? [])];
       let result: Awaited<ReturnType<typeof runTransformerPipeline>>;

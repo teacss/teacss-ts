@@ -1,6 +1,6 @@
 import type { TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { setBoundedMapValue } from "./bounded-map";
+import { getOrCreateBoundedPromise } from "./bounded-map";
 
 const remUnitRE = /(-?[\d.]+)rem(\s+!important)?;/;
 const CSS_CACHE_LIMIT = 1000;
@@ -57,20 +57,7 @@ export async function getCSS(generator: TeacssGenerator, utilName: string | stri
   const generatorCache = cache.values;
 
   const key = cssCacheKey(utilName, preflights);
-  const cached = generatorCache.get(key);
-  if (cached) {
-    setBoundedMapValue(generatorCache, key, cached, CSS_CACHE_LIMIT);
-    return cached;
-  }
-
-  const result = generator.generate(new Set(toArray(utilName)), { preflights, safelist: false }).then(({ css }) => css);
-  setBoundedMapValue(generatorCache, key, result, CSS_CACHE_LIMIT);
-  try {
-    return await result;
-  } catch (error) {
-    if (generatorCache.get(key) === result) generatorCache.delete(key);
-    throw error;
-  }
+  return getOrCreateBoundedPromise(generatorCache, key, CSS_CACHE_LIMIT, () => generator.generate(new Set(toArray(utilName)), { preflights, safelist: false }).then(({ css }) => css));
 }
 
 export async function getPrettiedCSS(generator: TeacssGenerator, util: string | string[], remToPxRatio: number) {

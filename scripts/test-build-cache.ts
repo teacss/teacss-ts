@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 
-const sourceExtensions = new Set([".cts", ".json", ".mts", ".ts", ".tsx"]);
+const sourceExtensions = new Set([".cts", ".json", ".mjs", ".mts", ".ts", ".tsx"]);
 const skippedDirectories = new Set([".tmp", "dist", "node_modules"]);
 
 interface EnsureFreshBuildOptions {

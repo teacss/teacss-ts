@@ -1,14 +1,15 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { cpus, machine, platform, release, tmpdir, totalmem } from "node:os";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { assertRenderedCorpusShape, createPresetTransformDiskCacheMeasurementProtocol, expectedRenderedTargetClasses, prepareAppFixtures, presetTransformDiskCacheEntryCount, TEACSS_PRESET_LOADINGS } from "./app-fixtures.mjs";
+import { createBenchmarkEnvironment, readPackageVersions } from "./benchmark-environment.mjs";
 import { createRunSchedule, summarizeSamples } from "./benchmark-statistics.mjs";
 import { validateBuiltCssDeclarations } from "./built-css-parity.mjs";
 import { collectOutputMetrics } from "./output-metrics.mjs";
-import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
+import { assertRepositoryUnchanged, captureRepositoryState } from "./repository-state.mjs";
 import { currentRuntimeMetadata } from "./runtime-metadata.mjs";
 import { auditSelectorCoverage } from "./selector-coverage.mjs";
 import { loadScenarioCorpus } from "./vite-bench.mjs";
@@ -537,31 +538,21 @@ function logProgress(message) {
   process.stderr.write(`[browser-bench] ${message}\n`);
 }
 
-async function packageVersion(path) {
-  return JSON.parse(await readFile(path, "utf8")).version;
-}
-
 async function environmentMetadata(browserVersion, repository, runtime = currentRuntimeMetadata()) {
-  const [playwrightCore, react, tailwind, teacss, vite] = await Promise.all([
-    packageVersion(join(BENCH_DIRECTORY, "node_modules", "playwright-core", "package.json")),
-    packageVersion(join(BENCH_DIRECTORY, "node_modules", "react", "package.json")),
-    packageVersion(join(BENCH_DIRECTORY, "node_modules", "tailwindcss", "package.json")),
-    packageVersion(join(REPOSITORY_ROOT, "packages-integrations", "teacss", "package.json")),
-    packageVersion(join(BENCH_DIRECTORY, "node_modules", "vite", "package.json")),
-  ]);
-  return {
+  const versions = await readPackageVersions({
+    playwrightCore: join(BENCH_DIRECTORY, "node_modules", "playwright-core", "package.json"),
+    react: join(BENCH_DIRECTORY, "node_modules", "react", "package.json"),
+    tailwind: join(BENCH_DIRECTORY, "node_modules", "tailwindcss", "package.json"),
+    teacss: join(REPOSITORY_ROOT, "packages-integrations", "teacss", "package.json"),
+    vite: join(BENCH_DIRECTORY, "node_modules", "vite", "package.json"),
+  });
+  return createBenchmarkEnvironment({
     browser: browserVersion,
-    buildArtifactsSha256: process.env.TEACSS_BENCH_BUILD_SHA256 ?? null,
-    cpu: cpus()[0]?.model ?? "unknown",
-    dependencyArtifactsSha256: process.env.TEACSS_BENCH_DEPENDENCIES_SHA256 ?? null,
-    ...repositoryEnvironment(repository),
-    machine: machine(),
-    memoryBytes: totalmem(),
-    platform: `${platform()} ${release()}`,
+    includeHostMetadata: true,
+    repository,
     runtime,
-    ...(runtime.name === "node" ? { node: runtime.version, nodeBinary: runtime.executable } : { bun: runtime.version, bunBinary: runtime.executable }),
-    versions: { playwrightCore, react, tailwind, teacss, vite },
-  };
+    versions,
+  });
 }
 
 async function launchChrome() {

@@ -8,6 +8,7 @@ export const placementKeywords = ["top", "bottom", "left", "right", "center", "t
 export const multiplerKeywords = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const containerKeywords = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 export const arabicnumKeywords = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+export const lineWidthKeywords = ["thin", "medium", "thick"] as const;
 
 // colors
 export const primaryColors = ["gold", "bronze", "brown", "yellow", "amber", "orange", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "lime", "mint", "sky"] as const;
@@ -66,7 +67,7 @@ export const gapRuleBreakValues = ["normal", "none", "intersection", ...globalKe
 export const ruleOverlapValues = ["row-over-column", "column-over-row", ...globalKeywords] as const;
 export const gapRuleInsetValues = ["overlap-join", ...globalKeywords] as const;
 export const gapRuleVisibilityItemsValues = ["all", "around", "between", "normal", ...globalKeywords] as const;
-export const gapRuleWidthValues = ["thin", "medium", "thick", ...globalKeywords] as const;
+export const gapRuleWidthValues = [...lineWidthKeywords, ...globalKeywords] as const;
 export const gridAreaValues = ["auto"] as const;
 export const gridTemplateRowsColumnsValues = ["none", "subgrid", "stretch", ...arabicnumKeywords] as const;
 export const gridColRowStartAndEnd = ["auto", "span-full", ...arabicnumKeywords] as const;
@@ -226,7 +227,7 @@ export const backgroundSizeValues = ["auto", "cover", "contain", "full"] as cons
 export const borderStyleValues = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none", ...globalKeywords] as const;
 // outline-style (W3C): `auto` + the line styles — no `hidden` (invalid for outline).
 export const outlineStyleValues = ["auto", "none", "dotted", "dashed", "solid", "double", "groove", "ridge", "inset", "outset", ...globalKeywords] as const;
-export const outlineWidthValues = ["thin", "medium", "thick", ...globalKeywords] as const;
+export const outlineWidthValues = [...lineWidthKeywords, ...globalKeywords] as const;
 export const borderColorValues = ["transparent", "current", "black", "white"] as const;
 export const borderCollapseValues = ["collapse", "separate", ...globalKeywords] as const;
 export const borderRadiusValues = ["none", "full", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
@@ -316,7 +317,7 @@ export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility
 export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as const;
 
 // svgs
-export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "thin", "medium", "thick"] as const;
+export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...lineWidthKeywords] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 // W3C standard values only (no non-standard `auto`/`clip` aliases).

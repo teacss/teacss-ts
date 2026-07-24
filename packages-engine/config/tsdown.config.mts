@@ -1,19 +1,9 @@
 import { defineConfig } from "tsdown";
+import { packageBuildDefaults } from "../../scripts/tsdown-defaults.mjs";
 
 export default defineConfig({
+  ...packageBuildDefaults,
   entry: {
     index: "src/index.ts",
   },
-  format: ["esm"],
-  sourcemap: false,
-  treeshake: true,
-  exports: true,
-  minify: true,
-  clean: true,
-  dts: true,
-  fixedExtension: false,
-  outExtensions: () => ({
-    js: ".js",
-    dts: ".d.ts",
-  }),
 });

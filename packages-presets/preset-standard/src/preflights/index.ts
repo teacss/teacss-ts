@@ -5,10 +5,6 @@ import { preflightTheme } from "./theme";
 
 export function preflights(options: PresetStandardOptions): Preflight<Theme>[] | undefined {
   if (options.preflight) {
-    return [
-      //
-      preflightReset(),
-      preflightTheme(options),
-    ].filter(Boolean) as Preflight<Theme>[];
+    return [preflightReset(), preflightTheme(options)];
   }
 }

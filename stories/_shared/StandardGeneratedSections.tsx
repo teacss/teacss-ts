@@ -1,6 +1,7 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { cssLearningDeclarations } from "./cssValueLearning";
+import { cssWideGuidanceRows } from "./cssWideKeywords";
 import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import { groupCssBackedPaletteRows } from "./PaletteReference";
@@ -71,6 +72,17 @@ export function standardGeneratedReferenceRow(className: string, css: string, gu
     guidance,
     value: tokenValueFromClassName(className),
   };
+}
+
+export function standardGeneratedValueRow(prefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return standardGeneratedReferenceRow(`${prefix}:${value}`, `${cssProperty}:${cssValue};`, guidance);
+}
+
+export function standardGeneratedGlobalRows(prefix: string, cssProperty: string, excludeValues: readonly string[] = []): GeneratedGuidanceRow[] {
+  const excluded = new Set(excludeValues);
+  return cssWideGuidanceRows(prefix, cssProperty)
+    .filter((row) => !excluded.has(tokenValueFromClassName(row.className)))
+    .map((row) => standardGeneratedReferenceRow(row.className, row.css ?? `${cssProperty}:${tokenValueFromClassName(row.className)};`, row.guidance));
 }
 
 export function standardGeneratedRows(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode) {

@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractorSplit, parseClassToken } from "../packages-engine/core/dist/index.js";
+import { syncGeneratedManifest } from "./generated-manifest.mjs";
 import { createSemanticPairBuckets, hashSemanticSources, isEligibleSemanticSingleDeclarationRow, readSemanticCorpusSources } from "./semantic-corpus.mjs";
 
 const BENCH_ROOT = dirname(fileURLToPath(import.meta.url));
@@ -278,19 +279,12 @@ export async function loadRepresentativeCalibrationManifest(manifestPath = DEFAU
 export async function syncRepresentativeCalibrationManifest({ manifestPath = DEFAULT_REPRESENTATIVE_CALIBRATION_PATH, write = false } = {}) {
   const manifest = await buildRepresentativeCalibrationManifest();
   const serialized = serializeRepresentativeCalibrationManifest(manifest);
-  if (write) {
-    await mkdir(dirname(manifestPath), { recursive: true });
-    await writeFile(manifestPath, serialized);
-    return { manifest, mode: "write" };
-  }
-
-  let current;
-  try {
-    current = await readFile(manifestPath, "utf8");
-  } catch (error) {
-    if (error?.code === "ENOENT") throw new Error(`Representative calibration manifest is missing at ${manifestPath}. Run with --write to create it.`);
-    throw error;
-  }
-  if (current !== serialized) throw new Error(`Representative calibration manifest is stale at ${manifestPath}. Review the source change, then run with --write.`);
-  return { manifest, mode: "validate" };
+  return await syncGeneratedManifest({
+    manifest,
+    manifestPath,
+    missingMessage: `Representative calibration manifest is missing at ${manifestPath}. Run with --write to create it.`,
+    serialized,
+    staleMessage: `Representative calibration manifest is stale at ${manifestPath}. Review the source change, then run with --write.`,
+    write,
+  });
 }

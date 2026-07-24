@@ -37,7 +37,7 @@ for (const suffix of radiusConflictKeys) {
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
 const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
-const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const lineWidthValues: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 
 function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
   return BORDER_PROPERTIES_BY_DIRECTION[direction].shorthand;

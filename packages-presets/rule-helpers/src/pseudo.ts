@@ -87,6 +87,14 @@ export const PseudoClassesColon: Record<string, string> = Object.fromEntries([["
 
 export const PseudoClassesColonKeys = Object.keys(PseudoClassesColon);
 
+function pseudoSortIndex(pseudoName: string): number | undefined {
+  const index = PseudoClassesKeys.indexOf(pseudoName);
+  if (index !== -1) return index;
+
+  const colonIndex = PseudoClassesColonKeys.indexOf(pseudoName);
+  return colonIndex === -1 ? undefined : colonIndex;
+}
+
 export const PseudoClassFunctions = ["not", "is", "where", "has"];
 
 export const PseudoClassesMulti: Record<string, string[]> = Object.fromEntries([
@@ -205,7 +213,7 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
           next({
             ...input,
             prefix: `${prefix}${combinator}${input.prefix}`.replace(rawRE, "$1$2:"),
-            sort: PseudoClassesKeys.indexOf(pseudoName) ?? PseudoClassesColonKeys.indexOf(pseudoName),
+            sort: pseudoSortIndex(pseudoName),
           }),
       };
     },
@@ -251,11 +259,6 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
             }
           }
 
-          // order of pseudo classes
-          let index: number | undefined = PseudoClassesKeys.indexOf(match[1]);
-          if (index === -1) index = PseudoClassesColonKeys.indexOf(match[1]);
-          if (index === -1) index = undefined;
-
           return {
             matcher: input.slice(match[0].length),
             handle: (input, next) => {
@@ -271,7 +274,7 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
               return next({
                 ...input,
                 ...selectors,
-                sort: index,
+                sort: pseudoSortIndex(match[1]),
                 noMerge: true,
               });
             },

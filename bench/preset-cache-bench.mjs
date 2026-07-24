@@ -1,15 +1,17 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { platform, release, tmpdir } from "node:os";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { presetTransformDiskCacheDirectory, presetTransformDiskCacheEntryCount } from "./app-fixtures.mjs";
+import { createBenchmarkEnvironment, readPackageVersions } from "./benchmark-environment.mjs";
 import { summarizeSamples } from "./benchmark-statistics.mjs";
-import { assertRepositoryUnchanged, captureRepositoryState, repositoryEnvironment } from "./repository-state.mjs";
+import { observePrepareStackTraceWrites } from "./prepare-stack-trace-observer.mjs";
+import { assertRepositoryUnchanged, captureRepositoryState } from "./repository-state.mjs";
 import { inspectRuntime } from "./runtime-metadata.mjs";
 
 const BENCH_DIRECTORY = dirname(fileURLToPath(import.meta.url));
@@ -182,22 +184,14 @@ async function runWorker({ index, nodeBinary, root, state }) {
   return { ...result, cacheEntriesAfter: await presetTransformDiskCacheEntryCount(root), processWallMs };
 }
 
-async function packageVersion(path) {
-  return JSON.parse(await readFile(path, "utf8")).version;
-}
-
 async function environmentMetadata(nodeBinary, repository) {
-  const [config, jiti] = await Promise.all([packageVersion(CONFIG_PACKAGE), packageVersion(JITI_PACKAGE)]);
+  const versions = await readPackageVersions({ config: CONFIG_PACKAGE, jiti: JITI_PACKAGE });
   const runtime = inspectRuntime(nodeBinary);
-  return {
-    buildArtifactsSha256: process.env.TEACSS_BENCH_BUILD_SHA256 ?? null,
-    dependencyArtifactsSha256: process.env.TEACSS_BENCH_DEPENDENCIES_SHA256 ?? null,
-    ...repositoryEnvironment(repository),
-    platform: `${platform()} ${release()}`,
+  return createBenchmarkEnvironment({
+    repository,
     runtime,
-    ...(runtime.name === "node" ? { node: runtime.version, nodeBinary: runtime.executable } : { bun: runtime.version, bunBinary: runtime.executable }),
-    versions: { config, jiti },
-  };
+    versions,
+  });
 }
 
 export async function runPresetCacheBenchmark({ measuredRuns = 20, nodeBinary = process.execPath, warmupRuns = 2 } = {}) {
@@ -263,27 +257,16 @@ async function workerMain() {
   const index = Number(values.index);
   if (!root || !Number.isSafeInteger(index) || index < 0) throw new TypeError("worker requires a root and non-negative integer index");
   const { resolvePresets } = await import(pathToFileURL(CONFIG_ENTRY).href);
-  const descriptor = Object.getOwnPropertyDescriptor(Error, "prepareStackTrace");
-  let current = Error.prepareStackTrace;
-  let transformHookWrites = 0;
-  Object.defineProperty(Error, "prepareStackTrace", {
-    configurable: true,
-    get: () => current,
-    set(value) {
-      transformHookWrites++;
-      current = value;
-    },
-  });
+  const observer = observePrepareStackTraceWrites();
   let preset;
   const started = performance.now();
   try {
     [preset] = await resolvePresets([join(root, "preset.mjs")], root);
   } finally {
-    if (descriptor) Object.defineProperty(Error, "prepareStackTrace", descriptor);
-    else Reflect.deleteProperty(Error, "prepareStackTrace");
+    observer.restore();
   }
   const resolveMs = performance.now() - started;
-  process.stdout.write(`${JSON.stringify({ index, presetName: preset?.name, resolveMs, transformHookWrites })}\n`);
+  process.stdout.write(`${JSON.stringify({ index, presetName: preset?.name, resolveMs, transformHookWrites: observer.writeCount() })}\n`);
 }
 
 async function main() {

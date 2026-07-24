@@ -1,6 +1,8 @@
 import { defineConfig } from "tsdown";
+import { packageBuildDefaults } from "../../scripts/tsdown-defaults.mjs";
 
 export default defineConfig({
+  ...packageBuildDefaults,
   entry: [
     //
     "src/index.ts",
@@ -11,9 +13,6 @@ export default defineConfig({
   deps: {
     neverBundle: ["@iconify/types"],
   },
-  format: ["esm"],
-  sourcemap: false,
-  treeshake: true,
   exports: {
     customExports(exports) {
       return {
@@ -25,12 +24,4 @@ export default defineConfig({
       };
     },
   },
-  minify: true,
-  clean: true,
-  dts: true,
-  fixedExtension: false,
-  outExtensions: () => ({
-    js: ".js",
-    dts: ".d.ts",
-  }),
 });

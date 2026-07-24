@@ -1,6 +1,6 @@
 import type { TeacssGenerator } from "@teacss/core";
 import type { Color } from "vscode-languageserver-types";
-import { setBoundedMapValue } from "./bounded-map";
+import { getOrCreateBoundedPromise } from "./bounded-map";
 import { getColorString, parseColorToRGBA } from "./color";
 import { getCSS } from "./css";
 
@@ -26,22 +26,10 @@ export async function getUtilityColor(generator: TeacssGenerator, utility: strin
     utilityColorCaches.set(generator, cache);
   }
 
-  const cached = cache.values.get(utility);
-  if (cached) {
-    setBoundedMapValue(cache.values, utility, cached, UTILITY_COLOR_CACHE_LIMIT);
-    return cached;
-  }
-
-  const result = getCSS(generator, utility).then((css) => {
-    const colorString = getColorString(css);
-    return colorString ? { colorString, color: parseColorToRGBA(colorString) } : {};
-  });
-  setBoundedMapValue(cache.values, utility, result, UTILITY_COLOR_CACHE_LIMIT);
-
-  try {
-    return await result;
-  } catch (error) {
-    if (cache.values.get(utility) === result) cache.values.delete(utility);
-    throw error;
-  }
+  return getOrCreateBoundedPromise(cache.values, utility, UTILITY_COLOR_CACHE_LIMIT, () =>
+    getCSS(generator, utility).then((css) => {
+      const colorString = getColorString(css);
+      return colorString ? { colorString, color: parseColorToRGBA(colorString) } : {};
+    }),
+  );
 }

@@ -208,6 +208,16 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     }));
   }
 
+  async function extractCandidateTokens(prepared: PreparedGeneratorConfig, output: string, id: string, next: Set<string>): Promise<ExtractionSnapshot | undefined> {
+    const candidateConfig = prepared.generator.config;
+    const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
+    const extraction = snapshotExtraction(candidateConfig);
+    await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
+    if (prepared.generator.config !== candidateConfig || !matchesExtractionSnapshot(extraction, candidateConfig)) return;
+    if (startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
+    return extraction;
+  }
+
   async function stageReloadCandidate(prepared: PreparedGeneratorConfig, result: LoadConfigResult<Config>, stagingFilter: (code: string, id: string) => boolean, snapshot: RuntimeModuleSnapshot[]) {
     const includedByIndex = snapshot.map(({ code, content, id, source }) => {
       const input = source ?? content ?? code;
@@ -240,16 +250,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           const canReuseTokens = included && previousTokens !== undefined && defaultTokenOutputs.get(previousTokens) === output && usesDefaultExtractor(prepared.generator.config.extractors);
           const next = canReuseTokens ? previousTokens : new Set<string>();
           let extraction = canReuseTokens ? snapshotExtraction(prepared.generator.config) : undefined;
-          if (included && !canReuseTokens) {
-            const candidateConfig = prepared.generator.config;
-            const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
-            const candidateExtraction = snapshotExtraction(candidateConfig);
-            await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-            if (prepared.generator.config === candidateConfig && matchesExtractionSnapshot(candidateExtraction, candidateConfig)) {
-              extraction = candidateExtraction;
-              if (startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
-            }
-          }
+          if (included && !canReuseTokens) extraction = await extractCandidateTokens(prepared, output, id, next);
           return { code, content, extraction, id, included, next, output, source, version };
         }),
       );
@@ -271,16 +272,10 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           nextTransformerContext.revalidateExtractions(),
           ...staleExtractions.map(async (module) => {
             const next = new Set<string>();
-            const candidateConfig = prepared.generator.config;
-            const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
-            const candidateExtraction = snapshotExtraction(candidateConfig);
-            await prepared.generator.applyExtractors(stripSkippedCode(module.output), module.id, next);
-            if (prepared.generator.config !== candidateConfig || !matchesExtractionSnapshot(candidateExtraction, candidateConfig)) {
-              throw new Error(`Candidate extractors changed while reextracting tracked module "${module.id}"`);
-            }
+            const extraction = await extractCandidateTokens(prepared, module.output, module.id, next);
+            if (!extraction) throw new Error(`Candidate extractors changed while reextracting tracked module "${module.id}"`);
             module.next = next;
-            module.extraction = candidateExtraction;
-            if (prepared.generator.config === candidateConfig && startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, module.output);
+            module.extraction = extraction;
           }),
         ]);
         for (const settled of settledReextractions) {

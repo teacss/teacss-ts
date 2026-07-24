@@ -1,6 +1,8 @@
 import { defineConfig } from "tsdown";
+import { packageBuildDefaults } from "../../scripts/tsdown-defaults.mjs";
 
 export default defineConfig({
+  ...packageBuildDefaults,
   entry: {
     index: "src/index.ts",
     // Light subpath for the runtime merger — pull only the internal conflict
@@ -13,16 +15,4 @@ export default defineConfig({
     alwaysBundle: ["@teacss/rule-helpers"],
     dts: { neverBundle: ["@teacss/rule-helpers"] },
   },
-  format: ["esm"],
-  sourcemap: false,
-  treeshake: true,
-  exports: true,
-  minify: true,
-  clean: true,
-  dts: true,
-  fixedExtension: false,
-  outExtensions: () => ({
-    js: ".js",
-    dts: ".d.ts",
-  }),
 });

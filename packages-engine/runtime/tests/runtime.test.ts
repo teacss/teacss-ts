@@ -2176,6 +2176,45 @@ describe("defaults", () => {
     expect(removed).toEqual(["app.tsx"]);
   });
 
+  it("cleans a pipeline request once when deletion happens while it waits for a lifecycle lock", async () => {
+    let cleanupCalls = 0;
+    let transformCalls = 0;
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "waiting-pipeline",
+          idFilter: () => true,
+          transform() {
+            transformCalls++;
+          },
+          onModuleRemoved() {
+            cleanupCalls++;
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "old", "app.tsx");
+    await ctx.extract("old", "app.tsx");
+
+    const releaseLock = await acquireModuleLifecycle(ctx, "app.tsx");
+    const pendingTransform = applyTransformerPipeline(ctx, "new", "app.tsx");
+    const pipelineVersionWhileWaiting = getModulePipelineVersion(ctx, "app.tsx");
+    const deletion = ctx.extract("", "app.tsx");
+    const removalVersionWhileWaiting = getModuleRemovalVersion(ctx, "app.tsx");
+    releaseLock();
+    const [result] = await Promise.all([pendingTransform, deletion]);
+
+    expect(pipelineVersionWhileWaiting).toEqual(2);
+    expect(removalVersionWhileWaiting).toEqual(1);
+    expect(result).toEqual(undefined);
+    expect(transformCalls).toEqual(1);
+    expect(cleanupCalls).toEqual(1);
+    expect(getModuleSource(ctx, "app.tsx")).toEqual(undefined);
+    expect(getModulePipelineVersion(ctx, "app.tsx")).toEqual(0);
+    expect(getModuleRemovalVersion(ctx, "app.tsx")).toEqual(0);
+  });
+
   it("does not let asynchronous removal cleanup erase a newer transform", async () => {
     let markRemovalStarted = () => {};
     let releaseRemoval = () => {};

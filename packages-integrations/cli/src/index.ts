@@ -249,6 +249,59 @@ export async function build(_options: CliOptions) {
     queuedEvents.length = 0;
     await waitForWatcherReady(watcher);
 
+    async function handleConfigSourceEvent(type: string, file: string) {
+      for (const files of fileCache.values()) {
+        for (const entry of files) invalidateFileEntry(entry);
+      }
+      await ctx.reloadConfig();
+      await applyFallbackPreset(ctx, _options.preset);
+      const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
+      Object.assign(options, newOptions);
+      await parseEntries(options, fileCache);
+
+      const currentConfigSources = ctx.getConfigFileList().map(normalize);
+      for (const source of currentConfigSources) configSources.add(source);
+      const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
+      watcher.add(resolveWatchFiles(options, sourceFiles, Array.from(configSources)));
+
+      if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
+      logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+    }
+
+    async function handleSourceEvent(type: string, file: string, absolutePath: string) {
+      if (type === "change") {
+        logger.log(`${green(type)} ${dim(file)}`);
+        const content = await fs.readFile(absolutePath, "utf8");
+
+        const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
+        const isSelfWrite = changedEntries.some((fileEntry) => fileEntry.rewrittenCode === content || fileEntry.pendingRewrittenCode === content);
+        if (!isSelfWrite) {
+          for (const fileEntry of changedEntries) {
+            if (fileEntry.code !== content || fileEntry.rewrittenCode !== undefined) {
+              invalidateFileEntry(fileEntry);
+              fileEntry.rewrittenCode = undefined;
+              fileEntry.code = content;
+            }
+          }
+        }
+      } else if (type === "unlink") {
+        logger.log(`${green(type)} ${dim(file)}`);
+        for (const [, files] of fileCache.entries()) {
+          for (let index = files.length - 1; index >= 0; index--) {
+            const entry = files[index]!;
+            if (entry.id === absolutePath) {
+              invalidateFileEntry(entry);
+              files.splice(index, 1);
+            }
+          }
+        }
+        await ctx.extract("", absolutePath);
+      } else if (type === "add") {
+        logger.log(`${green(type)} ${dim(file)}`);
+        await parseEntries(options, fileCache);
+      }
+    }
+
     async function handleWatchEvent(type: string, file: string) {
       const absolutePath = resolve(options.cwd, file);
       if (type === "addDir" || type === "unlinkDir") {
@@ -259,54 +312,9 @@ export async function build(_options: CliOptions) {
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (configSources.has(absolutePath)) {
-        for (const files of fileCache.values()) {
-          for (const entry of files) invalidateFileEntry(entry);
-        }
-        await ctx.reloadConfig();
-        await applyFallbackPreset(ctx, _options.preset);
-        const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
-        Object.assign(options, newOptions);
-        await parseEntries(options, fileCache);
-
-        const currentConfigSources = ctx.getConfigFileList().map(normalize);
-        for (const source of currentConfigSources) configSources.add(source);
-        const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
-        watcher.add(resolveWatchFiles(options, sourceFiles, Array.from(configSources)));
-
-        if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
-        logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
+        await handleConfigSourceEvent(type, file);
       } else {
-        if (type === "change") {
-          logger.log(`${green(type)} ${dim(file)}`);
-          const content = await fs.readFile(absolutePath, "utf8");
-
-          const changedEntries = Array.from(fileCache.values()).flatMap((files) => files.filter((fileEntry) => fileEntry.id === absolutePath));
-          const isSelfWrite = changedEntries.some((fileEntry) => fileEntry.rewrittenCode === content || fileEntry.pendingRewrittenCode === content);
-          if (!isSelfWrite) {
-            for (const fileEntry of changedEntries) {
-              if (fileEntry.code !== content || fileEntry.rewrittenCode !== undefined) {
-                invalidateFileEntry(fileEntry);
-                fileEntry.rewrittenCode = undefined;
-                fileEntry.code = content;
-              }
-            }
-          }
-        } else if (type === "unlink") {
-          logger.log(`${green(type)} ${dim(file)}`);
-          for (const [, files] of fileCache.entries()) {
-            for (let index = files.length - 1; index >= 0; index--) {
-              const entry = files[index]!;
-              if (entry.id === absolutePath) {
-                invalidateFileEntry(entry);
-                files.splice(index, 1);
-              }
-            }
-          }
-          await ctx.extract("", absolutePath);
-        } else if (type === "add") {
-          logger.log(`${green(type)} ${dim(file)}`);
-          await parseEntries(options, fileCache);
-        }
+        await handleSourceEvent(type, file, absolutePath);
       }
 
       debouncedBuild();

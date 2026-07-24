@@ -75,14 +75,14 @@ function cssPropertyReferenceGroupsFor(rows: readonly VocabRow[]): RuleReference
   return groups;
 }
 
-const semanticReferenceGroups = [
+const referenceGroupDefinitions = [
   { key: "theme-tokens", title: tokenReferenceTitles.themeTokens },
   { key: "css-keywords", title: tokenReferenceTitles.cssKeywords },
   { key: "supported-forms", title: tokenReferenceTitles.supportedForms },
   { key: "global-keywords", title: tokenReferenceTitles.globalKeywords },
 ] as const;
 
-type SemanticReferenceGroupKey = (typeof semanticReferenceGroups)[number]["key"];
+type ReferenceGroupKey = (typeof referenceGroupDefinitions)[number]["key"];
 
 function tokenValue(className: string) {
   const colonIndex = className.indexOf(":");
@@ -135,7 +135,7 @@ function isSupportedFormRow(row: VocabRow) {
   return value !== normalizedValue(declaration.value);
 }
 
-function semanticGroupKey(row: VocabRow): SemanticReferenceGroupKey {
+function semanticGroupKey(row: VocabRow): ReferenceGroupKey {
   if (isGlobalKeywordRow(row)) return "global-keywords";
   if (isSupportedFormRow(row)) return "supported-forms";
   if (isThemeTokenRow(row)) return "theme-tokens";
@@ -223,16 +223,7 @@ function isLengthReferencePage(property: string, rows: readonly VocabRow[]) {
   return rows.some(isLengthReferenceRow);
 }
 
-type LengthReferenceKey = "theme-tokens" | "css-keywords" | "supported-forms" | "global-keywords";
-
-const lengthReferenceDefinitions: readonly { key: LengthReferenceKey; title: string }[] = [
-  { key: "theme-tokens", title: tokenReferenceTitles.themeTokens },
-  { key: "css-keywords", title: tokenReferenceTitles.cssKeywords },
-  { key: "supported-forms", title: tokenReferenceTitles.supportedForms },
-  { key: "global-keywords", title: tokenReferenceTitles.globalKeywords },
-];
-
-function lengthGroupKey(row: VocabRow): LengthReferenceKey {
+function lengthGroupKey(row: VocabRow): ReferenceGroupKey {
   if (isGlobalKeywordRow(row)) return "global-keywords";
 
   const value = normalizedValue(tokenValue(row.class));
@@ -241,16 +232,16 @@ function lengthGroupKey(row: VocabRow): LengthReferenceKey {
   return "supported-forms";
 }
 
-function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
-  const groupedRows = new Map<LengthReferenceKey, VocabRow[]>();
+function groupedReferenceRows(rows: VocabRow[], groupKey: (row: VocabRow) => ReferenceGroupKey): RuleReferenceGroup[] {
+  const groupedRows = new Map<ReferenceGroupKey, VocabRow[]>();
   for (const row of rows) {
-    const key = lengthGroupKey(row);
+    const key = groupKey(row);
     const rowsForGroup = groupedRows.get(key);
     if (rowsForGroup) rowsForGroup.push(row);
     else groupedRows.set(key, [row]);
   }
 
-  return lengthReferenceDefinitions.flatMap(({ key, title }) => {
+  return referenceGroupDefinitions.flatMap(({ key, title }) => {
     const rowsForGroup = groupedRows.get(key);
     if (!rowsForGroup) return [];
     return {
@@ -261,6 +252,10 @@ function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
   });
 }
 
+function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
+  return groupedReferenceRows(rows, lengthGroupKey);
+}
+
 function referenceProfileFor(property: string, rows: readonly VocabRow[]): ReferenceProfile {
   if (isColorReferencePage(property, rows)) return "color";
   if (isLengthReferencePage(property, rows)) return "length";
@@ -268,25 +263,7 @@ function referenceProfileFor(property: string, rows: readonly VocabRow[]): Refer
 }
 
 function semanticReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
-  const groupedRows = new Map<SemanticReferenceGroupKey, VocabRow[]>();
-  for (const row of rows) {
-    const key = semanticGroupKey(row);
-    const rowsForGroup = groupedRows.get(key);
-    if (rowsForGroup) rowsForGroup.push(row);
-    else groupedRows.set(key, [row]);
-  }
-
-  const groups: RuleReferenceGroup[] = semanticReferenceGroups.flatMap(({ key, title }) => {
-    const groupRows = groupedRows.get(key);
-    if (!groupRows) return [];
-
-    return {
-      title,
-      dataValue: key,
-      rows: groupRows.map(referenceRow),
-    };
-  });
-
+  const groups = groupedReferenceRows(rows, semanticGroupKey);
   if (groups.length === 1) groups[0].hideTitle = true;
   return groups;
 }

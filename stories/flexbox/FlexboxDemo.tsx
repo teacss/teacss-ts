@@ -1,11 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
-import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
+import { cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
+import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import flexboxGeneratedTable from "../_vocab/tables.generated/flexbox.json";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 
@@ -42,13 +43,6 @@ type FlexboxRow = GeneratedGuidanceRow;
 type FlexboxTableName = "flexbox" | "gutters";
 const gapProperties = ["gap", "gap-column", "gap-row"] as const;
 type GapProperty = (typeof gapProperties)[number];
-type FlexboxReferenceRow = {
-  className: string;
-  css: string;
-  guidance: ReactNode;
-  value: string;
-};
-
 // Flexbox demos (flex-* / order / gap): each renders above its property's
 // reference list, illustrating its representative values.
 
@@ -146,21 +140,6 @@ function flexboxGuidance(property: string, value: string, className: string) {
 function rowsForFlexbox(tableName: FlexboxTableName, property: string) {
   const table = tableName === "gutters" ? guttersTable : flexboxTable;
   return rowsForGeneratedGuidance(table, property, (value, className) => flexboxGuidance(property, value, className));
-}
-
-function referenceRow(className: string, css: string, guidance: ReactNode): FlexboxReferenceRow {
-  return { className, css, guidance, value: tokenValueFromClassName(className) };
-}
-
-function valueRow(prefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode) {
-  return referenceRow(`${prefix}:${value}`, `${cssProperty}:${cssValue};`, guidance);
-}
-
-function globalRows(prefix: string, cssProperty: string, excludeValues: readonly string[] = []) {
-  const excluded = new Set(excludeValues);
-  return cssWideGuidanceRows(prefix, cssProperty)
-    .filter((row) => !excluded.has(tokenValueFromClassName(row.className)))
-    .map((row) => referenceRow(row.className, row.css ?? `${cssProperty}:${tokenValueFromClassName(row.className)};`, row.guidance));
 }
 
 function FlexboxCoreExamples({ groups, sourceHint = flexboxSourceHint }: { groups: readonly FlexboxExampleGroup[]; sourceHint?: string }) {

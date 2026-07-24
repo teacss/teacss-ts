@@ -12,7 +12,7 @@ ensureFreshBuild({
   command: ["bun", "run", "--filter", "@teacss/language-service", "build"],
   cwd: repoRoot,
   output: service,
-  inputs: [join(here, "..", "src"), join(here, "..", "package.json"), join(here, "..", "tsdown.config.mts"), join(repoRoot, "package.json")],
+  inputs: [join(here, "..", "src"), join(here, "..", "package.json"), join(here, "..", "tsdown.config.mts"), join(repoRoot, "package.json"), join(repoRoot, "scripts", "tsdown-defaults.mjs")],
   missingMessage: "[node-runtime.test] dist/index.js missing after `bun run --filter @teacss/language-service build`",
 });
 

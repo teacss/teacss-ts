@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "css-tree";
+import { syncGeneratedManifest } from "./generated-manifest.mjs";
 
 const BENCH_ROOT = dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = dirname(BENCH_ROOT);
@@ -208,19 +209,12 @@ export async function loadSemanticCorpusManifest(manifestPath = DEFAULT_SEMANTIC
 export async function syncSemanticCorpusManifest({ manifestPath = DEFAULT_SEMANTIC_CORPUS_PATH, write = false } = {}) {
   const manifest = await buildSemanticCorpusManifest();
   const serialized = serializeSemanticCorpusManifest(manifest);
-  if (write) {
-    await mkdir(dirname(manifestPath), { recursive: true });
-    await writeFile(manifestPath, serialized);
-    return { manifest, mode: "write" };
-  }
-
-  let current;
-  try {
-    current = await readFile(manifestPath, "utf8");
-  } catch (error) {
-    if (error?.code === "ENOENT") throw new Error(`Semantic corpus manifest is missing at ${manifestPath}. Run with --write to create it.`);
-    throw error;
-  }
-  if (current !== serialized) throw new Error(`Semantic corpus manifest is stale at ${manifestPath}. Review the source change, then run with --write.`);
-  return { manifest, mode: "validate" };
+  return await syncGeneratedManifest({
+    manifest,
+    manifestPath,
+    missingMessage: `Semantic corpus manifest is missing at ${manifestPath}. Run with --write to create it.`,
+    serialized,
+    staleMessage: `Semantic corpus manifest is stale at ${manifestPath}. Review the source change, then run with --write.`,
+    write,
+  });
 }

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncGeneratedManifest } from "./generated-manifest.mjs";
 import { assertRepresentativeCalibrationManifest, DEFAULT_REPRESENTATIVE_CALIBRATION_PATH, loadRepresentativeCalibrationManifest, syncRepresentativeCalibrationManifest } from "./representative-calibration.mjs";
 import { createSemanticPair, createSemanticPairBuckets, hashSemanticPairs, hashSemanticSources, isEligibleSemanticSingleDeclarationRow, isSingleSemanticDeclaration, readSemanticCorpusSources, tailwindArbitraryProperty } from "./semantic-corpus.mjs";
 
@@ -193,19 +194,12 @@ export async function loadValidatedRepresentativePairSourceManifest({ calibratio
 export async function syncRepresentativePairSourceManifest({ manifestPath = DEFAULT_REPRESENTATIVE_PAIR_SOURCE_PATH, observation, write = false } = {}) {
   const manifest = await buildRepresentativePairSourceManifest({ observation });
   const serialized = serializeRepresentativePairSourceManifest(manifest);
-  if (write) {
-    await mkdir(dirname(manifestPath), { recursive: true });
-    await writeFile(manifestPath, serialized);
-    return { manifest, mode: "write" };
-  }
-
-  let current;
-  try {
-    current = await readFile(manifestPath, "utf8");
-  } catch (error) {
-    if (error?.code === "ENOENT") throw new Error(`Representative pair source manifest is missing at ${manifestPath}. Run with --write to create it.`);
-    throw error;
-  }
-  if (current !== serialized) throw new Error(`Representative pair source manifest is stale at ${manifestPath}. Review the source or calibration change, then run with --write.`);
-  return { manifest, mode: "validate" };
+  return await syncGeneratedManifest({
+    manifest,
+    manifestPath,
+    missingMessage: `Representative pair source manifest is missing at ${manifestPath}. Run with --write to create it.`,
+    serialized,
+    staleMessage: `Representative pair source manifest is stale at ${manifestPath}. Review the source or calibration change, then run with --write.`,
+    write,
+  });
 }

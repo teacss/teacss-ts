@@ -1,6 +1,24 @@
-import type { Rule } from "@teacss/core";
+import type { CSSObject, Rule } from "@teacss/core";
 import { h } from "../helpers";
 import type { Theme } from "../types";
+
+function controlReset(display: "block" | "inline-block", textAlign: "inherit" | "start", extra: CSSObject = {}): CSSObject {
+  return {
+    "-webkit-appearance": "none",
+    appearance: "none",
+    display,
+    "border-radius": 0,
+    background: "none",
+    color: "inherit",
+    font: "inherit",
+    "font-weight": "normal",
+    "font-style": "normal",
+    "letter-spacing": "inherit",
+    "text-align": textAlign,
+    "text-indent": "initial",
+    ...extra,
+  };
+}
 
 export const bases: Rule<Theme>[] = [
   // reset rules
@@ -11,77 +29,10 @@ export const bases: Rule<Theme>[] = [
   ["reset:h5", { font: "unset" }],
   ["reset:h6", { font: "unset" }],
   ["reset:a", { color: "inherit", "text-decoration": "none" }],
-  [
-    "reset:button",
-    {
-      "-webkit-appearance": "none",
-      appearance: "none",
-      display: "inline-block",
-      "border-radius": 0,
-      background: "none",
-      color: "inherit",
-      font: "inherit",
-      "font-weight": "normal",
-      "font-style": "normal",
-      "letter-spacing": "inherit",
-      "text-align": "inherit",
-      "text-indent": "initial",
-    },
-  ],
-  [
-    "reset:select",
-    {
-      "-webkit-appearance": "none",
-      appearance: "none",
-      display: "inline-block",
-      "border-radius": 0,
-      background: "none",
-      color: "inherit",
-      font: "inherit",
-      "font-weight": "normal",
-      "font-style": "normal",
-      "letter-spacing": "inherit",
-      "text-align": "start",
-      "text-indent": "initial",
-    },
-  ],
-  [
-    "reset:textarea",
-    {
-      "-webkit-appearance": "none",
-      appearance: "none",
-      display: "block",
-      "border-radius": 0,
-      background: "none",
-      color: "inherit",
-      font: "inherit",
-      "font-weight": "normal",
-      "font-style": "normal",
-      "letter-spacing": "inherit",
-      "text-align": "start",
-      "text-indent": "initial",
-      cursor: "text",
-      "white-space": "pre-wrap",
-    },
-  ],
-  [
-    "reset:input-text",
-    {
-      "-webkit-appearance": "none",
-      appearance: "none",
-      display: "block",
-      "border-radius": 0,
-      background: "none",
-      color: "inherit",
-      font: "inherit",
-      "font-weight": "normal",
-      "font-style": "normal",
-      "letter-spacing": "inherit",
-      "text-align": "start",
-      "text-indent": "initial",
-      cursor: "text",
-    },
-  ],
+  ["reset:button", controlReset("inline-block", "inherit")],
+  ["reset:select", controlReset("inline-block", "start")],
+  ["reset:textarea", controlReset("block", "start", { cursor: "text", "white-space": "pre-wrap" })],
+  ["reset:input-text", controlReset("block", "start", { cursor: "text" })],
   ["reset:li", { display: "block", "text-align": "unset" }],
   ["reset:ol", { "list-style": "none" }],
   ["reset:ul", { "list-style": "none" }],

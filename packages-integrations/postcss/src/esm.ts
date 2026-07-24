@@ -5,11 +5,11 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
 import process from "node:process";
 import { createRecoveryConfigLoader, entryDiscoveryFiles } from "@teacss/config";
-import type { TeacssGenerator } from "@teacss/core";
+import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
-import type { Result, Root } from "postcss";
+import type { AtRule, Result, Root } from "postcss";
 import postcss from "postcss";
 import { glob } from "tinyglobby";
 import { parseApply } from "./apply";
@@ -33,6 +33,58 @@ async function readChangedFile(file: string, previousSignature: string | undefin
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
     throw error;
   }
+}
+
+function replaceRuleWithCss(rule: AtRule, generatedCss: string): void {
+  const css = postcss.parse(generatedCss);
+  css.walkDecls((declaration) => {
+    declaration.source = rule.source;
+  });
+  rule.replaceWith(css);
+}
+
+function replaceTeacssAtRules(root: Root, generation: GenerateResult, directiveName: string): void {
+  const excludes: string[] = [];
+  root.walkAtRules(directiveName, (rule) => {
+    if (!rule.params) {
+      replaceRuleWithCss(rule, generation.getLayers(undefined, excludes) || "");
+      return;
+    }
+
+    const excludeLayers = [];
+    const includeLayers = [];
+
+    for (const layer of rule.params.split(",")) {
+      const name = layer.trim();
+      if (!name) continue;
+
+      if (name.startsWith("!")) {
+        if (name.slice(1)) {
+          excludeLayers.push(name.slice(1));
+        }
+      } else {
+        includeLayers.push(name);
+      }
+    }
+
+    if (excludeLayers.length > 0 && includeLayers.length > 0) {
+      console.warn(`Warning: Mixing normal and negated layer names in "@${directiveName} ${rule.params}" is not recommended.`);
+    }
+
+    let generatedCss = "";
+    if (includeLayers.length > 0) {
+      generatedCss = includeLayers
+        .map((layer) => (layer === "all" ? generation.getLayers() : generation.getLayer(layer)) || "")
+        .filter(Boolean)
+        .join("\n");
+      excludes.push(...includeLayers);
+    } else if (excludeLayers.length > 0) {
+      generatedCss = generation.getLayers(undefined, excludeLayers) || "";
+      excludes.push(...excludeLayers);
+    }
+
+    replaceRuleWithCss(rule, generatedCss);
+  });
 }
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
@@ -269,56 +321,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       const set = fileClassMap.get(file)!;
       for (const candidate of set) classes.add(candidate);
     }
-    const c = await generator.generate(classes);
-    const excludes: string[] = [];
-    root.walkAtRules(directiveMap.teacss, (rule) => {
-      const source = rule.source;
-      if (rule.params) {
-        const excludeLayers = [];
-        const includeLayers = [];
-
-        for (const layer of rule.params.split(",")) {
-          const name = layer.trim();
-          if (!name) continue;
-
-          if (name.startsWith("!")) {
-            if (name.slice(1)) {
-              excludeLayers.push(name.slice(1));
-            }
-          } else {
-            includeLayers.push(name);
-          }
-        }
-
-        if (excludeLayers.length > 0 && includeLayers.length > 0) {
-          console.warn(`Warning: Mixing normal and negated layer names in "@${directiveMap.teacss} ${rule.params}" is not recommended.`);
-        }
-
-        let generatedCss = "";
-
-        if (includeLayers.length > 0) {
-          generatedCss = includeLayers
-            .map((i) => (i === "all" ? c.getLayers() : c.getLayer(i)) || "")
-            .filter(Boolean)
-            .join("\n");
-          excludes.push(...includeLayers);
-        } else if (excludeLayers.length > 0) {
-          generatedCss = c.getLayers(undefined, excludeLayers) || "";
-          excludes.push(...excludeLayers);
-        }
-
-        const css = postcss.parse(generatedCss);
-        css.walkDecls((declaration) => {
-          declaration.source = source;
-        });
-        rule.replaceWith(css);
-      } else {
-        const css = postcss.parse(c.getLayers(undefined, excludes) || "");
-        css.walkDecls((declaration) => {
-          declaration.source = source;
-        });
-        rule.replaceWith(css);
-      }
-    });
+    const generation = await generator.generate(classes);
+    replaceTeacssAtRules(root, generation, directiveMap.teacss);
   };
 }

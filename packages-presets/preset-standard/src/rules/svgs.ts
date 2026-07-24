@@ -23,7 +23,7 @@ import type { Theme } from "../types";
 
 export { isCssAngleOrZeroValue, isCssAngleValue, isCssLengthValue, isCssNumberOrPercentageValue };
 
-const lineWidthKeywords = new Set(["thin", "medium", "thick"]);
+const lineWidthKeywords: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 
 function isSvgColor(value: string, theme: Theme, allowTeaAliases = false): boolean {
   const normalized = value.trim();

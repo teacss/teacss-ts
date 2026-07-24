@@ -18,5 +18,5 @@ export function variants(options: PresetStandardOptions): Variant<Theme>[] {
     importantVariant,
     // The `@` condition axis runs first to strip + resolve @cond into selector parts.
     variantAtCondition(conditionOptions),
-  ].flat();
+  ];
 }

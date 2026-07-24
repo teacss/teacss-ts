@@ -25,10 +25,10 @@
   },
   "source": {
     "examplesSha256": "c21829f0fd3b9455516cb390ad227d1b2faee89b2f87bd6a90164ab0cb9f7f28",
-    "storybookSha256": "3132d5aab9aede84c28c06c25d22a19dd2a4b35e75e7949cd1aa88eb1ce1b9e6",
+    "storybookSha256": "571c927cfde3bbc898185dbdbc5fc2521a17c221bec445b67d040490d027e9a1",
     "toolingSha256": "77bfb951ec0ece3d4c7d2bfe055705844b9e2e0a2de1cf2d6d37f794fc0ba92a",
     "vocabularySha256": "1b4fa113da30189dfa1f142e9d607cda563da2e2f348a25267ffc9acfafab959",
-    "sourceSha256": "e9121be80bfb574624ff42188aa7d70da13d263198337a852b484d4ccfa746e5"
+    "sourceSha256": "393765fa67f1d644a894a6b98140c31b1c0903b5f5ba824346c9adb6123173ff"
   },
   "statistics": {
     "eligibleTokens": 8815,
@@ -50,12 +50,12 @@
       "catalogIneligibleOccurrences": 2175,
       "catalogMatchedOccurrences": 9365,
       "conditionedOccurrences": 161,
-      "extractorOutputs": 268815,
+      "extractorOutputs": 268740,
       "files": 125,
       "importantOccurrences": 8,
       "parsedModifierBodyOccurrences": 165,
       "representedEligibleOccurrences": 7190,
-      "nonCatalogExtractorOutputs": 259450
+      "nonCatalogExtractorOutputs": 259375
     }
   },
   "tokenCounts": {
@@ -9665,5 +9665,5 @@
       "total": 1
     }
   },
-  "calibrationSha256": "81e28b6b71bf724e7be63def997ce7bde9690333a2e78cd47d29b73f828dc62c"
+  "calibrationSha256": "85b019f98217143c028c23cbff0927d0276f0db2004c94d6c8e29261301e73d1"
 }

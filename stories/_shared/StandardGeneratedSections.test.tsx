@@ -1,7 +1,17 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RuleReferenceProvider } from "./DemoCanvas";
-import { StandardGeneratedDemo } from "./StandardGeneratedSections";
+import { StandardGeneratedDemo, standardGeneratedGlobalRows, standardGeneratedValueRow } from "./StandardGeneratedSections";
+
+it("builds shared value and CSS-wide reference rows", () => {
+  expect(standardGeneratedValueRow("gap", "gap", "$x", "var(--x)", "Uses a variable.")).toEqual({
+    className: "gap:$x",
+    css: "gap:var(--x);",
+    guidance: "Uses a variable.",
+    value: "$x",
+  });
+  expect(standardGeneratedGlobalRows("gap", "gap", ["initial"]).map(({ className }) => className)).toEqual(["gap:inherit", "gap:revert", "gap:revert-layer", "gap:unset"]);
+});
 
 describe("StandardGeneratedDemo", () => {
   it("uses the outer generated reference when a reused demo has no rows in its local table", () => {

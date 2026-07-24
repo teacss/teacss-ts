@@ -69,6 +69,14 @@ describe("pseudo variant factories (behavioral, fake ctx)", () => {
     expect(base.match!("notapseudo:x", ctx)).toBeUndefined();
   });
 
+  it("sorts a double-colon pseudo from the colon word table", () => {
+    const [base] = createPseudoClassesAndElements(utils);
+    const r: any = base.match!("backdrop:text", ctx);
+    const handled = r?.handle({ pseudo: "", selector: "" }, (input: any) => input);
+
+    expect(handled?.sort).toEqual(0);
+  });
+
   it("rebuilds pseudo matchers when configured separators change", () => {
     const mutableCtx = { generator: { config: { separators: [":"] } } } as any;
     const [base] = createPseudoClassesAndElements(utils);
@@ -101,6 +109,14 @@ describe("pseudo variant factories (behavioral, fake ctx)", () => {
     const r: any = v.match!("group-hover:text", ctx);
     expect(r?.matcher).toBe("text");
     expect(v.match!("group-nope", ctx)).toBeUndefined();
+  });
+
+  it("leaves a tagged arbitrary pseudo unsorted when no word table matches", () => {
+    const v = createTaggedPseudoClassMatcher("group", ".group", " ", utils);
+    const r: any = v.match!("group-[&:focus]:text", ctx);
+    const handled = r?.handle({ prefix: ".target" }, (input: any) => input);
+
+    expect(handled?.sort).toEqual(undefined);
   });
 
   it("rebuilds tagged pseudo matchers when configured separators change", () => {

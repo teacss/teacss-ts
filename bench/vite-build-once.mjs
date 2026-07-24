@@ -3,6 +3,7 @@ import { performance } from "node:perf_hooks";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { observePrepareStackTraceWrites } from "./prepare-stack-trace-observer.mjs";
 
 async function buildApplication(options) {
   const [{ build }, { createViteConfig }] = await Promise.all([import("vite"), import("./vite-config.mjs")]);
@@ -15,30 +16,17 @@ async function collectMetrics(outDir, options) {
 }
 
 function observePresetTransformWrites() {
-  const descriptor = Object.getOwnPropertyDescriptor(Error, "prepareStackTrace");
-  let current = Error.prepareStackTrace;
-  let transformHookWrites = 0;
-  Object.defineProperty(Error, "prepareStackTrace", {
-    configurable: true,
-    get: () => current,
-    set(value) {
-      transformHookWrites++;
-      current = value;
-    },
-  });
+  const observer = observePrepareStackTraceWrites();
   return {
     result() {
       return {
         mechanism: "error-prepare-stack-trace-write-observer",
         scope: "timed-vite-build",
         setupAndTeardown: "outside-build-timing",
-        transformHookWrites,
+        transformHookWrites: observer.writeCount(),
       };
     },
-    restore() {
-      if (descriptor) Object.defineProperty(Error, "prepareStackTrace", descriptor);
-      else Reflect.deleteProperty(Error, "prepareStackTrace");
-    },
+    restore: observer.restore,
   };
 }
 

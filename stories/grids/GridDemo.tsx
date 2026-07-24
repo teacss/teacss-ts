@@ -1,10 +1,10 @@
 import { Children, type CSSProperties, Fragment, isValidElement, type ReactNode } from "react";
 import { cssLearningDeclarations } from "../_shared/cssValueLearning";
-import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -139,21 +139,6 @@ function gridGuidance(property: string, value: string) {
 
 function rowsForGrid(property: string) {
   return rowsForGeneratedGuidance(gridTable, property, (value) => gridGuidance(property, value));
-}
-
-function referenceRow(className: string, css: string, guidance: ReactNode): GridReferenceRow {
-  return { className, css, guidance, value: tokenValueFromClassName(className) };
-}
-
-function valueRow(prefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode) {
-  return referenceRow(`${prefix}:${value}`, `${cssProperty}:${cssValue};`, guidance);
-}
-
-function globalRows(prefix: string, cssProperty: string, excludeValues: readonly string[] = []) {
-  const excluded = new Set(excludeValues);
-  return cssWideGuidanceRows(prefix, cssProperty)
-    .filter((row) => !excluded.has(tokenValueFromClassName(row.className)))
-    .map((row) => referenceRow(row.className, row.css ?? `${cssProperty}:${tokenValueFromClassName(row.className)};`, row.guidance));
 }
 
 function isGridDemoSection(child: ReactNode): child is React.ReactElement<GridDemoSectionProps> {

@@ -701,13 +701,15 @@ export async function executeSuitePlan(plan, { onStepCompleted = async () => {},
   };
 }
 
-export function assertSuiteRepositoryContract(report, repositoryStart, repositoryEnd) {
-  const measurementContract = assertSuiteMeasurementContract(report);
-  const repository = assertRepositoryUnchanged(repositoryStart, repositoryEnd, "benchmark suite");
+function assertSuiteBuildProvenance(report) {
   const build = report.protocol?.build;
   if (build?.completedBeforeMeasurements !== true || build.unchangedThroughout !== true || !Number.isSafeInteger(build.fileCount) || build.fileCount < 1 || !/^[a-f0-9]{64}$/.test(build.sha256 ?? "")) {
     throw new Error("benchmark suite is missing unchanged local build provenance");
   }
+  return build;
+}
+
+function assertSuiteDependencyProvenance(report) {
   const dependencies = report.protocol?.dependencies;
   const benchmarkArtifacts = dependencies?.benchmark?.artifacts;
   const benchmarkLock = dependencies?.benchmark?.lockfile;
@@ -732,7 +734,10 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
   ) {
     throw new Error("benchmark suite is missing unchanged dependency provenance");
   }
-  const childReports = measurementContract.reports;
+  return dependencies;
+}
+
+function assertSuitePresetEvidence(report, childReports) {
   let recomputedPresetParity;
   try {
     recomputedPresetParity = assertSuitePresetLoadingParity(childReports);
@@ -769,6 +774,9 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
   ) {
     throw new Error("benchmark suite is missing preset-loading parity provenance");
   }
+}
+
+function assertSuitePresetMetadata(report) {
   const nativePresetMap = report.measurements?.vite?.nativeLiteral?.teacssPresets;
   const semanticPresetMap = assertBarePresetMap(report.measurements?.vite?.semanticDirect, "semantic-direct");
   const browserPresetMap = assertBarePresetMap(report.measurements?.browser, "browser");
@@ -782,6 +790,9 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
   assertScenario(report.measurements?.vite?.localPreset?.nativeLiteral, "native-literal", "Vite local report");
   assertScenario(report.measurements?.vite?.semanticDirect, "semantic-direct", "Vite semantic report");
   assertScenario(report.measurements?.browser, "native-literal", "browser report");
+}
+
+function assertSuiteChildEnvironments(report, repository, build, dependencies) {
   const environments = [
     report.measurements.vite.nativeLiteral?.environment,
     report.measurements.vite.semanticDirect?.environment,
@@ -800,6 +811,16 @@ export function assertSuiteRepositoryContract(report, repositoryStart, repositor
       throw new Error("benchmark child repository state does not match the aggregate suite");
     }
   }
+}
+
+export function assertSuiteRepositoryContract(report, repositoryStart, repositoryEnd) {
+  const measurementContract = assertSuiteMeasurementContract(report);
+  const repository = assertRepositoryUnchanged(repositoryStart, repositoryEnd, "benchmark suite");
+  const build = assertSuiteBuildProvenance(report);
+  const dependencies = assertSuiteDependencyProvenance(report);
+  assertSuitePresetEvidence(report, measurementContract.reports);
+  assertSuitePresetMetadata(report);
+  assertSuiteChildEnvironments(report, repository, build, dependencies);
   return {
     citable: report.protocol.quick === false && measurementContract.counts.measuredRuns === 20 && measurementContract.counts.warmupRuns === 2 && measurementContract.nodeOnly && !repository.dirty,
     clean: !repository.dirty,

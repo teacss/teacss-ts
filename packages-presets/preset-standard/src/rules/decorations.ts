@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 
 const textColor = colorHandler("color");
 const decorationColor = colorHandler("text-decoration-color");
-const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const lineWidthValues: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 const decorationThicknessKeywords = new Set(["auto", "from-font"]);
 const underlineOffsetKeywords = new Set(["auto"]);
 

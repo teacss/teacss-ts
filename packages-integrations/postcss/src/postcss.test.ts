@@ -51,6 +51,22 @@ it("injects generated utilities at the @teacss at-rule", async () => {
   expect(result.css).toContain("color:red"); // original CSS preserved
 });
 
+it("accumulates emitted layers across multiple @teacss at-rules", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        rules: [
+          ["alpha-token", { color: "red" }, { layer: "alpha" }],
+          ["beta-token", { color: "blue" }, { layer: "beta" }],
+        ],
+        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+      } as any,
+    }),
+  ]).process("@teacss alpha;\n@teacss beta;\n@teacss;", { from: "input.css" });
+
+  expect(result.css).toEqual("/* layer: alpha */\n.alpha-token{color:red;}\n/* layer: beta */\n.beta-token{color:blue;}");
+});
+
 it("processes directives when PostCSS does not provide a source file", async () => {
   const result = await postcss([
     pluginTeacss({
