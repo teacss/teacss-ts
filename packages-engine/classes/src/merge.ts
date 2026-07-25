@@ -410,16 +410,20 @@ function invalidFinalizerId(plugin: string, value: unknown): MergerProtocolError
   return new MergerProtocolError("INVALID_FINALIZER_RESULT", `plugin "${plugin}" finalize() returned invalid occurrence id ${String(value)}`, plugin, "finalize");
 }
 
-function runFinalizers(occurrences: readonly RankedOccurrence[], hooks: readonly NamedHook<FinalizeHook>[], dropped: Uint8Array): boolean {
+function collectActiveOccurrences(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): readonly MergerTokenOccurrence[] {
+  const active: MergerTokenOccurrence[] = [];
+  for (const occurrence of occurrences) {
+    if (!occurrence.opaque && dropped[occurrence.id] === 0) active.push(occurrence);
+  }
+  return active;
+}
+
+function runFinalizers(occurrences: readonly RankedOccurrence[], hooks: readonly NamedHook<FinalizeHook>[], dropped: Uint8Array, hasOpaque: boolean): boolean {
   let hasDrops = false;
+  let filterInput = hasOpaque;
   for (const plugin of hooks) {
     const hook = plugin.hook;
-
-    const input: MergerTokenOccurrence[] = [];
-    for (const occurrence of occurrences) {
-      if (!occurrence.opaque && dropped[occurrence.id] === 0) input.push(occurrence);
-    }
-
+    const input = filterInput ? collectActiveOccurrences(occurrences, dropped) : occurrences.slice();
     const result: unknown = hook(input);
     if (result === null) continue;
     if (!Array.isArray(result)) throw invalidFinalizerId(plugin.name, result);
@@ -437,7 +441,10 @@ function runFinalizers(occurrences: readonly RankedOccurrence[], hooks: readonly
       returned.add(id);
     }
     for (const id of returned) dropped[id] = 1;
-    if (returned.size !== 0) hasDrops = true;
+    if (returned.size !== 0) {
+      hasDrops = true;
+      filterInput = true;
+    }
   }
   return hasDrops;
 }
@@ -686,7 +693,7 @@ function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConfli
 
   const dropped = new Uint8Array(occurrences.length);
   if (hasOpaque) exactDedupeOpaque(occurrences, dropped);
-  const hasFinalizerDrops = runFinalizers(occurrences, plugins.finalizers, dropped);
+  const hasFinalizerDrops = runFinalizers(occurrences, plugins.finalizers, dropped, hasOpaque);
   const linearSingletons = allSingletons && nonOpaqueCount >= PAIR_INDEX_THRESHOLD;
   resolvePairs(occurrences, overlap, plugins.resolvers, dropped, hasOpaque || hasFinalizerDrops, linearSingletons);
 
@@ -702,12 +709,16 @@ function isTemplateStringsArray(value: unknown): value is TemplateStringsArray {
 }
 
 function buildTemplateInput(strings: TemplateStringsArray, args: readonly unknown[]): string {
-  const inputs: ClassValue[] = [];
+  let input = "";
   for (let index = 0; index < strings.length; index++) {
-    inputs.push(strings[index]);
-    if (index + 1 < args.length) inputs.push(args[index + 1] as ClassValue);
+    const literal = strings[index];
+    if (literal) input += (input && " ") + literal;
+    if (index + 1 < args.length) {
+      const expression = resolveValue(args[index + 1] as ClassValue);
+      if (expression) input += (input && " ") + expression;
+    }
   }
-  return toClassString(inputs);
+  return input;
 }
 
 /** Build a merger bound to static footprints, overlap mode, plugins, and cache. */

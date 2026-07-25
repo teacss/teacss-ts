@@ -956,11 +956,19 @@ describe("finalizer protocol", () => {
   });
 
   it("treats null and an empty id list as no drops", () => {
+    let secondInput: readonly number[] = [];
     const first = { name: "null", finalize: () => null } as MergerPlugin;
-    const second = { name: "empty", finalize: () => [] } as MergerPlugin;
+    const second = {
+      name: "empty",
+      finalize(tokens: readonly MergerTokenOccurrence[]) {
+        secondInput = [tokens[0].id, tokens[1].id];
+        return [];
+      },
+    } as MergerPlugin;
     const merge = createMerger({ plugins: [first, second] });
 
     expect(merge("a:1 b:1")).toEqual("a:1 b:1");
+    expect(secondInput).toEqual([0, 1]);
   });
 
   it("rejects an undefined finalizer result", () => {

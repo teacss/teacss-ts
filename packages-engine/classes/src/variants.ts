@@ -40,21 +40,27 @@ type VariantComposer<Variants extends VariantDictionary | null | undefined> = (p
 export type VariantProps<Composer> = Composer extends (props?: infer Props) => string ? Omit<NonNullable<Props>, "class" | "className"> : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
+const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
 
 interface VariantDescriptor {
   readonly name: string;
-  readonly classesByKey: ReadonlyMap<string, ClassValue>;
+  readonly classesByKey: Readonly<Record<string, ClassValue>>;
 }
 
 interface CompoundConditionDescriptor {
-  readonly name: string;
-  readonly acceptedValues: readonly unknown[];
+  readonly selectionIndex: number;
+  readonly expected: unknown;
 }
 
 interface CompoundDescriptor {
   readonly conditions: readonly CompoundConditionDescriptor[];
   readonly classValue: ClassValue | undefined;
   readonly classNameValue: ClassValue | undefined;
+}
+
+interface CompiledCompounds {
+  readonly descriptors: readonly CompoundDescriptor[];
+  readonly selectionNames: readonly string[];
 }
 
 function isPropertyRecord(value: unknown): value is PropertyRecord {
@@ -67,19 +73,23 @@ function compileVariantDescriptors(variants: VariantDictionary | null | undefine
   const descriptors: VariantDescriptor[] = [];
 
   for (const [name, choices] of Object.entries(variants)) {
+    const classesByKey: Record<string, ClassValue> = Object.create(null);
+    for (const [key, classValue] of Object.entries(choices)) classesByKey[key] = classValue;
     descriptors.push({
       name,
-      classesByKey: new Map(Object.entries(choices)),
+      classesByKey,
     });
   }
 
   return descriptors;
 }
 
-function compileCompoundDescriptors(compoundVariants: unknown): readonly CompoundDescriptor[] {
-  if (!Array.isArray(compoundVariants)) return [];
+function compileCompoundDescriptors(compoundVariants: unknown): CompiledCompounds {
+  if (!Array.isArray(compoundVariants)) return { descriptors: [], selectionNames: [] };
 
   const descriptors: CompoundDescriptor[] = [];
+  const selectionNames: string[] = [];
+  const selectionIndexes: Record<string, number> = Object.create(null);
 
   for (const candidate of compoundVariants) {
     if (!isPropertyRecord(candidate)) continue;
@@ -88,9 +98,15 @@ function compileCompoundDescriptors(compoundVariants: unknown): readonly Compoun
 
     for (const [name, expected] of Object.entries(candidate)) {
       if (name === "class" || name === "className") continue;
+      let selectionIndex = selectionIndexes[name];
+      if (selectionIndex === undefined) {
+        selectionIndex = selectionNames.length;
+        selectionIndexes[name] = selectionIndex;
+        selectionNames.push(name);
+      }
       conditions.push({
-        name,
-        acceptedValues: Array.isArray(expected) ? expected : [expected],
+        selectionIndex,
+        expected,
       });
     }
 
@@ -101,30 +117,33 @@ function compileCompoundDescriptors(compoundVariants: unknown): readonly Compoun
     });
   }
 
-  return descriptors;
+  return { descriptors, selectionNames };
 }
 
-function copyDefinedProperties(source: unknown, destination: Map<string, unknown>): void {
-  if (!isPropertyRecord(source)) return;
+function ownEnumerableValue(source: PropertyRecord | undefined, name: string): unknown {
+  return source !== undefined && propertyIsEnumerable.call(source, name) ? source[name] : undefined;
+}
 
-  for (const [name, value] of Object.entries(source)) {
-    if (value !== undefined) destination.set(name, value);
+function resolveCompoundSelections(names: readonly string[], defaultVariants: PropertyRecord | undefined, props: PropertyRecord | undefined): readonly unknown[] {
+  const selections = new Array<unknown>(names.length);
+  for (let index = 0; index < names.length; index++) {
+    const name = names[index];
+    const providedValue = ownEnumerableValue(props, name);
+    selections[index] = providedValue === undefined ? ownEnumerableValue(defaultVariants, name) : providedValue;
   }
+  return selections;
 }
 
-function createCompoundState(defaultVariants: unknown, props: unknown): ReadonlyMap<string, unknown> {
-  const state = new Map<string, unknown>();
-  copyDefinedProperties(defaultVariants, state);
-  copyDefinedProperties(props, state);
-  return state;
-}
-
-function compoundMatches(descriptor: CompoundDescriptor, state: ReadonlyMap<string, unknown>): boolean {
+function compoundMatches(descriptor: CompoundDescriptor, selections: readonly unknown[]): boolean {
   for (const condition of descriptor.conditions) {
-    const actual = state.get(condition.name);
-    let matched = false;
+    const actual = selections[condition.selectionIndex];
+    if (!Array.isArray(condition.expected)) {
+      if (actual !== condition.expected) return false;
+      continue;
+    }
 
-    for (const expected of condition.acceptedValues) {
+    let matched = false;
+    for (const expected of condition.expected) {
       if (actual === expected) {
         matched = true;
         break;
@@ -139,34 +158,32 @@ function compoundMatches(descriptor: CompoundDescriptor, state: ReadonlyMap<stri
 
 function variantKey(providedValue: unknown, defaultValue: unknown): string | null {
   if (providedValue === null) return null;
-  if (providedValue === false) return "false";
-  if (providedValue === 0) return "0";
-  if (providedValue) return String(providedValue);
-  if (defaultValue === false) return "false";
-  if (defaultValue === 0) return "0";
+  if (providedValue || providedValue === false || providedValue === 0) return String(providedValue);
   return String(defaultValue);
 }
 
 export function defineVariants<const Variants extends VariantDictionary | null | undefined = undefined>(config?: VariantsConfig<Variants>): VariantComposer<Variants> {
   const variantDescriptors = compileVariantDescriptors(config?.variants);
-  const compoundDescriptors = compileCompoundDescriptors(config?.compoundVariants);
+  const compounds = compileCompoundDescriptors(config?.compoundVariants);
 
   return (props?: ComposerProps<Variants>): string => {
     const propsRecord: PropertyRecord | undefined = isPropertyRecord(props) ? props : undefined;
-    const defaultVariants: PropertyRecord | undefined = isPropertyRecord(config?.defaultVariants) ? config.defaultVariants : undefined;
+    const configuredDefaultVariants = config?.defaultVariants;
+    const configuredDefaults = config?.defaults;
+    const defaultVariants: PropertyRecord | undefined = isPropertyRecord(configuredDefaultVariants) ? configuredDefaultVariants : undefined;
     const classValues: ClassValue[] = [];
 
-    if (config?.defaults !== undefined) classValues.push(config.defaults);
+    if (configuredDefaults !== undefined) classValues.push(configuredDefaults);
 
     for (const descriptor of variantDescriptors) {
       const choiceKey = variantKey(propsRecord?.[descriptor.name], defaultVariants?.[descriptor.name]);
-      if (choiceKey !== null) classValues.push(descriptor.classesByKey.get(choiceKey));
+      if (choiceKey !== null) classValues.push(descriptor.classesByKey[choiceKey]);
     }
 
-    if (compoundDescriptors.length !== 0) {
-      const compoundState = createCompoundState(defaultVariants, propsRecord);
-      for (const descriptor of compoundDescriptors) {
-        if (compoundMatches(descriptor, compoundState)) {
+    if (compounds.descriptors.length !== 0) {
+      const selections = resolveCompoundSelections(compounds.selectionNames, defaultVariants, propsRecord);
+      for (const descriptor of compounds.descriptors) {
+        if (compoundMatches(descriptor, selections)) {
           classValues.push(descriptor.classValue, descriptor.classNameValue);
         }
       }

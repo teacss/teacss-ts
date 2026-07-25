@@ -97,6 +97,21 @@ describe("variant composition", () => {
     expect(undefinedStyles()).toEqual("undefined-key");
   });
 
+  it("supports choice keys that overlap Object.prototype", () => {
+    const choices = Object.fromEntries([
+      ["__proto__", "proto-choice"],
+      ["toString", "string-choice"],
+    ]) as Record<"__proto__" | "toString", string>;
+    const styles = defineVariants({
+      variants: {
+        state: choices,
+      },
+    });
+
+    expect(styles({ state: "__proto__" })).toEqual("proto-choice");
+    expect(styles({ state: "toString" })).toEqual("string-choice");
+  });
+
   it("matches scalar and multi-value compound variants against resolved defaults", () => {
     const styles = defineVariants({
       defaults: "base",
@@ -123,6 +138,35 @@ describe("variant composition", () => {
 
     expect(styles()).toEqual("base tone-primary size-small default-compound");
     expect(styles({ tone: "danger", size: "large", className: "caller" })).toEqual("base tone-danger size-large large-compound fallback-class-name caller");
+  });
+
+  it("matches compounds from own enumerable selections", () => {
+    const styles = defineVariants({
+      variants: {
+        tone: {
+          default: "tone-default",
+          hidden: "tone-hidden",
+          inherited: "tone-inherited",
+        },
+      },
+      defaultVariants: {
+        tone: "default",
+      },
+      compoundVariants: [
+        { tone: "default", class: "compound-default" },
+        { tone: "hidden", class: "compound-hidden" },
+        { tone: "inherited", class: "compound-inherited" },
+      ],
+    });
+    const hiddenProps = Object.defineProperty({}, "tone", {
+      value: "hidden",
+      enumerable: false,
+    }) as { tone: "hidden" };
+    const inheritedProps = Object.create({ tone: "inherited" }) as { tone: "inherited" };
+
+    expect(styles(hiddenProps)).toEqual("tone-hidden compound-default");
+    expect(styles(inheritedProps)).toEqual("tone-inherited compound-default");
+    expect(styles({ tone: undefined })).toEqual("tone-default compound-default");
   });
 
   it("reads mutable default selections consistently", () => {
