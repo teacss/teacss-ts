@@ -30,6 +30,7 @@ const legacyStoryRedirectScript = `
         ["articles-overview--articles", "articles-article--article"],
         ["articles--articles", "articles-article--article"],
         ["articles--article", "articles-article--article"],
+        ["shortcuts-layout--layout", "standard-shortcuts-layout--layout"],
         ["standard-gutters--column-gap", "standard-gutters--gap"],
         ["standard-gutters--row-gap", "standard-gutters--gap"],
         ["standard-gutters--column-rule", "standard-gutters--rule"],

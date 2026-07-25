@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { LayoutDemo } from "./LayoutDemo";
 
 const meta = {
-  title: "shortcuts/layout",
+  title: "standard/shortcuts/layout",
 } satisfies Meta;
 
 export default meta;

@@ -85,7 +85,7 @@ describe("Storybook preview config", () => {
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"article"\s*\],\s*"shortcuts"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"article"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/article"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Article: Story")).toEqual(true);
@@ -93,16 +93,22 @@ describe("Storybook preview config", () => {
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
   });
 
-  it("keeps layout under the top-level shortcuts root", () => {
+  it("nests layout under shortcuts after navigations in the standard root", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/shortcuts/layout.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(previewSource.includes('"shortcuts"')).toEqual(true);
-    expect(storySource.includes('title: "shortcuts/layout"')).toEqual(true);
+    expect(/"navigations",\s*"shortcuts",\s*\[\s*"layout"\s*\]/.test(previewSource)).toEqual(true);
+    expect(storySource.includes('title: "standard/shortcuts/layout"')).toEqual(true);
     expect(storySource.includes("export const Layout: Story")).toEqual(true);
     expect(storySource.includes('name: "layout"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/layout.stories.tsx",\n    exportName: "Layout",\n    displayName: "layout"');
+  });
+
+  it("redirects the old shortcuts story id to the nested standard story", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('["shortcuts-layout--layout", "standard-shortcuts-layout--layout"]');
   });
 
   it("redirects legacy articles story ids to the article story", () => {
@@ -116,7 +122,8 @@ describe("Storybook preview config", () => {
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
     const standardOrder = source.match(/"standard",\s*\[([\s\S]*?)\],\s*"articles"/)?.[1] ?? "";
-    const categoryOrder = [...standardOrder.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+    const canonicalCategories = new Set(Object.keys(categories));
+    const categoryOrder = [...standardOrder.matchAll(/"([^"]+)"/g)].map((match) => match[1]).filter((category) => canonicalCategories.has(category));
 
     expect(categoryOrder).toEqual(Object.keys(categories));
   });
