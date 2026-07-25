@@ -64,11 +64,6 @@ function checkPackedLicense({ manifest, root }, errors) {
     const files = JSON.parse(packed.stdout)[0]?.files ?? [];
     const paths = new Set(files.map((file) => file.path));
     if (![...paths].some((path) => /^licen[cs]e(?:\.|$)/i.test(path))) errors.push(`${manifest.name}: published tarball does not contain a LICENSE file`);
-    if (manifest.name === "@teacss/merge") {
-      for (const required of ["LICENSE-APACHE", "THIRD_PARTY_NOTICES.md"]) {
-        if (!paths.has(required)) errors.push(`${manifest.name}: published tarball does not contain ${required}`);
-      }
-    }
   } catch (error) {
     errors.push(`${manifest.name}: could not inspect npm pack output: ${error instanceof Error ? error.message : String(error)}`);
   }

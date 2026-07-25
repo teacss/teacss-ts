@@ -9,7 +9,7 @@ function assertTypeContracts() {
 }
 void assertTypeContracts;
 
-describe("defineVariants", () => {
+describe("variant composition", () => {
   it("exports defaults-only class composition from the package entry", () => {
     const styles = defineVariants({ defaults: "d:flex align-items:center" });
     const nullVariants = defineVariants({ defaults: "d:block", variants: null });
@@ -62,6 +62,41 @@ describe("defineVariants", () => {
     expect(styles({ enabled: false, count: 0 })).toEqual("disabled count-zero");
   });
 
+  it("preserves empty and nullish fallback keys", () => {
+    const fallbackStyles = defineVariants({
+      variants: {
+        state: {
+          "": "empty",
+          fallback: "fallback",
+        },
+      },
+      defaultVariants: {
+        state: "fallback",
+      },
+    });
+    const nullStyles = defineVariants({
+      variants: {
+        state: {
+          null: "null-key",
+        },
+      },
+      defaultVariants: {
+        state: null,
+      },
+    });
+    const undefinedStyles = defineVariants({
+      variants: {
+        state: {
+          undefined: "undefined-key",
+        },
+      },
+    });
+
+    expect(fallbackStyles({ state: "" })).toEqual("fallback");
+    expect(nullStyles()).toEqual("null-key");
+    expect(undefinedStyles()).toEqual("undefined-key");
+  });
+
   it("matches scalar and multi-value compound variants against resolved defaults", () => {
     const styles = defineVariants({
       defaults: "base",
@@ -82,10 +117,35 @@ describe("defineVariants", () => {
       compoundVariants: [
         { tone: "primary", size: "small", class: "default-compound" },
         { tone: ["primary", "danger"], size: "large", className: "large-compound" },
+        { tone: "danger", size: "large", class: undefined, className: "fallback-class-name" },
       ],
     });
 
     expect(styles()).toEqual("base tone-primary size-small default-compound");
-    expect(styles({ tone: "danger", size: "large", className: "caller" })).toEqual("base tone-danger size-large large-compound caller");
+    expect(styles({ tone: "danger", size: "large", className: "caller" })).toEqual("base tone-danger size-large large-compound fallback-class-name caller");
+  });
+
+  it("reads mutable default selections consistently", () => {
+    const defaultVariants: { tone: "primary" | "danger" } = {
+      tone: "primary",
+    };
+    const styles = defineVariants({
+      variants: {
+        tone: {
+          primary: "tone-primary",
+          danger: "tone-danger",
+        },
+      },
+      defaultVariants,
+      compoundVariants: [
+        { tone: "primary", class: "primary-compound" },
+        { tone: "danger", class: "danger-compound" },
+      ],
+    });
+
+    expect(styles()).toEqual("tone-primary primary-compound");
+
+    defaultVariants.tone = "danger";
+    expect(styles()).toEqual("tone-danger danger-compound");
   });
 });

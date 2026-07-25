@@ -1,5 +1,3 @@
-export type { ClassProp, VariantProps } from "./class-variance-authority";
-export { defineVariants } from "./class-variance-authority";
 export type {
   ClassDict,
   ClassValue,
@@ -15,3 +13,5 @@ export type {
   ResolveVerdict,
 } from "./merge";
 export { createMerger, MERGE_OPAQUE, MergerProtocolError } from "./merge";
+export type { ClassProp, VariantProps } from "./variants";
+export { defineVariants } from "./variants";

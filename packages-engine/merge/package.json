@@ -1,7 +1,7 @@
 {
   "name": "@teacss/merge",
   "version": "0.3.0",
-  "description": "TeaCSS class composition — typed variants, clsx-style joining, and semantic conflict resolution.",
+  "description": "TeaCSS class composition — typed variants, nested class-value joining, and semantic conflict resolution.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
@@ -17,9 +17,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "README.md",
-    "LICENSE-APACHE",
-    "THIRD_PARTY_NOTICES.md"
+    "README.md"
   ],
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",

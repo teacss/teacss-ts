@@ -260,7 +260,7 @@ describe("creation-time composition", () => {
   });
 });
 
-describe("clsx input", () => {
+describe("class-value input", () => {
   it("joins strings, arrays, objects, falsy values, and numbers", () => {
     expect(cn("a", ["b", false && "x"], { c: true, d: false })).toEqual("a b c");
     expect(cn("a", null, undefined, 0, "", false, true)).toEqual("a");
@@ -301,7 +301,7 @@ describe("semantic merge — precise (default)", () => {
     expect(cn("p:4", "p:8")).toEqual("p:8");
   });
 
-  it("filters clsx inputs while preserving surviving input order", () => {
+  it("filters class values while preserving surviving input order", () => {
     expect(cn("p:4 flex", false, "p:8")).toEqual("flex p:8");
   });
 

@@ -1,5 +1,5 @@
 /**
- * Class merger — generic clsx-style joining plus shape-driven conflict
+ * Class merger — generic class-value joining plus shape-driven conflict
  * resolution. Vocabulary-specific footprints and behavior are composed once by
  * `createMerger`; runtime calls only parse, classify, finalize, and resolve.
  */
@@ -147,7 +147,7 @@ const PAIR_INDEX_THRESHOLD = 16;
 const ATOM_SET_THRESHOLD = 4;
 const STATIC_ATOM_SET_THRESHOLD = 64;
 
-/** Normalize clsx-style values without applying semantic conflict resolution. */
+/** Normalize nested class values without applying semantic conflict resolution. */
 export function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
   for (const input of inputs) {
