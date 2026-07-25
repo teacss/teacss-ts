@@ -60,9 +60,10 @@ declarations.
 
 ## Cascade and Conditions
 
-Every preset-owned selector has zero specificity. Normal targeted utilities
-therefore override normal recipe declarations without depending on source
-order:
+Every preset-owned selector defaults to the built-in `shortcuts` layer and has
+zero specificity. Under the default layer order, normal utilities in the
+`utilities` layer emit later. Normal targeted utilities therefore override
+normal recipe declarations:
 
 ```html
 <article class="article:base font-size:3x@_h1">...</article>
@@ -82,8 +83,11 @@ article scope and emit no CSS.
 
 `article:base!` makes the recipe declarations important when the composed
 standard preset supplies important syntax. Treat that as an explicit cascade
-lock, not the normal customization path. A corresponding important targeted
-utility still wins through greater specificity.
+lock, not the normal customization path. Without native CSS-layer output, a
+corresponding important targeted utility can win through greater specificity.
+When native CSS layers are enabled under the default order, important layer
+precedence is reversed, so the earlier `shortcuts` layer outranks the later
+`utilities` layer.
 
 ## Excluded Application UI
 

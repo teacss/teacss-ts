@@ -67,10 +67,13 @@ Select the official long-form recipe with `@preset "articles"` and use the
 singular utility `article:base`. It sets no declarations on the article scope;
 compose width, centering, root size, inherited color, breakpoints, and
 descendant overrides with normal utilities. Preset-owned descendant selectors
+default to the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the default
+layer order, they emit before normal utilities in the `utilities` layer. They
 have zero specificity and derive muted values from `currentColor`. Add the
-presence attribute `data-teacss-article-exclude` to keep an embedded UI subtree
-out of direct article selectors. Conditions resolve on the article scope;
-pseudo-element article conditions emit no CSS. The factory is available from
+presence attribute
+`data-teacss-article-exclude` to keep an embedded UI subtree out of direct
+article selectors. Conditions resolve on the article scope; pseudo-element
+article conditions emit no CSS. The factory is available from
 `@teacss/preset-articles` and `teacss/preset-articles`, not the root `teacss`
 entry. Do not invent article size/color modifiers, an invert utility,
 compatibility prose vocabulary, options, or a merge plugin.

@@ -165,5 +165,7 @@ TeaCSS output layers are ordered:
 imports(-200) properties(-150) preflights(-100) shortcuts(-50) primitives(-10) utilities(0)
 ```
 
-Higher numbers output later and win in normal source order. `!important` wins
-over layer order.
+Higher numbers output later and win among normal declarations. An important
+declaration beats a normal declaration regardless of layer. With native
+CSS-layer output, precedence reverses among important declarations, so earlier
+layers outrank later layers.

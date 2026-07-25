@@ -137,7 +137,9 @@ with normal utilities:
 ```
 
 `article:base` styles only supported semantic descendants with zero-specificity
-defaults. It does not set declarations on the article element. Use
+defaults. Its rules default to the built-in `shortcuts` layer. Under the default
+layer order, they are emitted before ordinary utilities in the `utilities`
+layer. It does not set declarations on the article element. Use
 `data-teacss-article-exclude` to keep an embedded application-UI subtree out of
 the recipe. Import the zero-option factory from `@teacss/preset-articles` or
 `teacss/preset-articles`; the root `teacss` entry does not re-export it.

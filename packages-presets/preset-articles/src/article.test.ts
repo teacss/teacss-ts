@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, LAYER_SHORTCUTS, LAYER_UTILITIES } from "@teacss/core";
 import presetStandard from "@teacss/preset-standard";
 import presetArticlesDefault, { presetArticles } from "./index";
 
@@ -9,9 +9,11 @@ function articleBlock(target: string, body: string): string {
   return `:where(.article\\:base ${target})${exclusionGuard}{${body}}`;
 }
 
-it("exports one zero-option preset factory under the plural identity", () => {
+it("exports one zero-option preset factory under the plural identity in the shortcuts layer", () => {
   expect(presetArticlesDefault).toEqual(presetArticles);
-  expect(presetArticles().name).toEqual("@teacss/preset-articles");
+  const preset = presetArticles();
+  expect(preset.name).toEqual("@teacss/preset-articles");
+  expect(preset.layer).toEqual(LAYER_SHORTCUTS);
 });
 
 it("emits the complete ordered article recipe without declarations on the scope", async () => {
@@ -19,12 +21,15 @@ it("emits the complete ordered article recipe without declarations on the scope"
     presets: [presetArticles()],
   });
 
-  const { css, matched } = await generator.generate("article:base", {
+  const result = await generator.generate("article:base", {
     minify: true,
     preflights: false,
   });
+  const { css, matched } = result;
 
   expect([...matched]).toEqual(["article:base"]);
+  expect(result.getLayer(LAYER_SHORTCUTS)).toEqual(css);
+  expect(result.getLayer(LAYER_UTILITIES)).toEqual("");
   expect(css).toEqual(
     [
       articleBlock(":is(h1, h2, h3, h4, h5, h6)", "margin-block:1.5em 0.5em;font-weight:700;line-height:1.25;"),

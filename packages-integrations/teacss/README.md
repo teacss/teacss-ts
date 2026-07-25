@@ -62,6 +62,11 @@ recipe:
 </article>
 ```
 
+The recipe defaults to TeaCSS's shared `shortcuts` layer
+(`LAYER_SHORTCUTS`). Under the default layer order, ordinary utilities in the
+`utilities` layer emit later. The preset does not create an article-specific
+layer.
+
 The articles factory is available only from its explicit subpath:
 
 ```ts

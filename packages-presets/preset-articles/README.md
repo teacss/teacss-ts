@@ -37,11 +37,14 @@ breakpoint behavior. Compose those decisions with ordinary utilities:
 </article>
 ```
 
-Article selectors have zero specificity, so a normal targeted utility can
-override a normal recipe declaration. Conditions such as
-`article:base@hover`, `article:base@dark`, and `article:base@md` apply to the
-article scope before semantic descendants are selected. Pseudo-element
-conditions do not represent an article scope and generate no article CSS.
+Recipe rules default to TeaCSS's built-in `shortcuts` layer
+(`LAYER_SHORTCUTS`). Under the default layer order, they are emitted before
+ordinary utilities in the `utilities` layer. Article selectors also have zero
+specificity, so a normal targeted utility can override a normal recipe
+declaration. Conditions such as `article:base@hover`, `article:base@dark`, and
+`article:base@md` apply to the article scope before semantic descendants are
+selected. Pseudo-element conditions do not represent an article scope and
+generate no article CSS.
 
 Exclude application UI embedded in an article with the presence attribute:
 

@@ -153,9 +153,12 @@ Muted article values derive from `currentColor`; preset-standard is optional.
 The presence attribute `data-teacss-article-exclude` removes the marked element
 and its complete subtree from direct article selectors without resetting
 inheritance. Conditions resolve on the article scope before descendants are
-appended; pseudo-element article conditions remain unmatched. The preset adds
-no options, compatibility vocabulary, dedicated layer, theme variables, invert
-utility, or merge plugin. Select it with `@preset "articles"`.
+appended; pseudo-element article conditions remain unmatched. The recipe
+defaults to the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the
+default layer order, ordinary utilities in the `utilities` layer emit later.
+The preset adds no options, compatibility vocabulary, preset-specific layer,
+theme variables, invert utility, or merge plugin. Select it with
+`@preset "articles"`.
 
 `@teacss/rule-helpers` supplies framework-neutral builders, CSS identifier
 primitives, and constants for preset authors. Reusable TeaCSS value resolvers
