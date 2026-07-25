@@ -1,6 +1,6 @@
 # @teacss/merge
 
-**Semantic class merging for TeaCSS.**
+**Typed class composition and semantic merging for TeaCSS.**
 
 This package joins clsx-style class inputs and removes earlier TeaCSS tokens
 that are overridden by later tokens under the same condition sequence. The
@@ -39,6 +39,40 @@ For the standard TeaCSS vocabulary, use the pre-bound merger instead:
 ```ts
 import { cn } from "@teacss/preset-standard/merge";
 ```
+
+### Variant composition
+
+`defineVariants()` builds a typed class composer without applying semantic
+conflict resolution:
+
+```ts
+import { defineVariants, type VariantProps } from "@teacss/merge";
+
+const button = defineVariants({
+  defaults: "d:inline-flex align-items:center",
+  variants: {
+    size: {
+      small: "p:2",
+      large: "p:4",
+    },
+  },
+  defaultVariants: {
+    size: "small",
+  },
+});
+
+type ButtonVariants = VariantProps<typeof button>;
+
+const large: ButtonVariants = { size: "large" };
+button({ ...large, className: "justify-content:center" });
+// "d:inline-flex align-items:center p:4 justify-content:center"
+```
+
+The configuration accepts `defaults`, `variants`, `defaultVariants`, and
+`compoundVariants`. The returned function accepts variant values plus either
+`class` or `className`. It normalizes nested `ClassValue` inputs but preserves
+conflicting tokens; pass its result to a configured merger when conflict
+resolution is desired.
 
 ## API
 

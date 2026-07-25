@@ -154,7 +154,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
-| Merge | `@teacss/merge` | Generator-independent class joining, conflict resolution, and plugin APIs. |
+| Merge | `@teacss/merge` | Generator-independent class joining, typed variant composition, conflict resolution, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
@@ -168,6 +168,12 @@ separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
 ## Runtime Class Merging
+
+`@teacss/merge` exports `defineVariants()` for typed composition from
+`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. Its returned
+function accepts variant values plus `class` or `className`, normalizes
+`ClassValue` inputs, and preserves conflicting tokens. Semantic conflict
+resolution remains an explicit merger step.
 
 Merging is shape-driven and independent of CSS generation:
 

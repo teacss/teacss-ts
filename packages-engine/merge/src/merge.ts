@@ -147,7 +147,8 @@ const PAIR_INDEX_THRESHOLD = 16;
 const ATOM_SET_THRESHOLD = 4;
 const STATIC_ATOM_SET_THRESHOLD = 64;
 
-function toClassString(inputs: readonly ClassValue[]): string {
+/** Normalize clsx-style values without applying semantic conflict resolution. */
+export function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
   for (const input of inputs) {
     const part = resolveValue(input);

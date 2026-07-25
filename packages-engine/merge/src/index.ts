@@ -1,3 +1,5 @@
+export type { ClassProp, VariantProps } from "./class-variance-authority";
+export { defineVariants } from "./class-variance-authority";
 export type {
   ClassDict,
   ClassValue,
