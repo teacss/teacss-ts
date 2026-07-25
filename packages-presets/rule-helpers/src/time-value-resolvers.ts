@@ -1,5 +1,5 @@
 import { splitTopLevelCommas } from "./css-syntax";
-import { isCssTimeValue } from "./css-value-syntax/time";
+import { isCssTimeValue } from "./css-timing-syntax";
 import { h } from "./standard-value-handler";
 
 export function resolveNonnegativeTime(value: string, keywords: readonly string[] = []): string | undefined {

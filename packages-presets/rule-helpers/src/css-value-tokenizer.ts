@@ -1,6 +1,6 @@
-import { globalKeywords } from "../constants";
-import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "../css-identifier";
-import { findClosingParenthesis } from "../css-syntax";
+import { globalKeywords } from "./constants";
+import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
+import { findClosingParenthesis } from "./css-syntax";
 
 const excludedCustomIdentifiers = new Set(["default", ...globalKeywords]);
 

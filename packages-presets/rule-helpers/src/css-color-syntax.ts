@@ -1,9 +1,9 @@
-import { cssNamedColors } from "../constants";
-import { isCssIdentifier } from "../css-identifier";
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "../css-syntax";
-import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction } from "./numeric";
-import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
-import { type CssFunctionCall, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
+import { cssNamedColors } from "./constants";
+import { isCssIdentifier } from "./css-identifier";
+import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction } from "./css-numeric-syntax";
+import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./css-substitution-syntax";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
+import { type CssFunctionCall, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
 
 const colorFunctions = new Set(["alpha", "color", "color-hdr", "color-interpolate", "color-layers", "color-mix", "contrast-color", "device-cmyk", "hsl", "hsla", "hwb", "ictcp", "jzazbz", "jzczhz", "lab", "lch", "light-dark", "oklab", "oklch", "rgb", "rgba", "var", "env"]);
 const blendModes = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"]);

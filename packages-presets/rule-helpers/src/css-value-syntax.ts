@@ -1,6 +1,5 @@
-export { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
-export { isCssColorValue } from "./css-value-syntax/color";
-export { isValidDropShadowArgument } from "./css-value-syntax/filter";
+export { isCssColorValue } from "./css-color-syntax";
+export { isValidDropShadowArgument } from "./css-drop-shadow-syntax";
 export {
   cssLengthPercentageRe,
   cssLengthPercentageWithOptionalUnitRe,
@@ -18,8 +17,9 @@ export {
   nonnegativeCssLengthPercentageRe,
   nonnegativeCssNumberRe,
   simpleCssLengthPercentageRe,
-} from "./css-value-syntax/numeric";
-export { isCssString } from "./css-value-syntax/string";
-export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-value-syntax/substitution";
-export { isCssEasingValue, isCssTimeValue } from "./css-value-syntax/time";
-export { normalizedCssIdentifier } from "./css-value-syntax/tokenizer";
+} from "./css-numeric-syntax";
+export { isCssString } from "./css-string-syntax";
+export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-substitution-syntax";
+export { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
+export { isCssEasingValue, isCssTimeValue } from "./css-timing-syntax";
+export { normalizedCssIdentifier } from "./css-value-tokenizer";

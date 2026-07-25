@@ -1,5 +1,5 @@
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "../css-syntax";
-import { cssNumberRe, cssPercentageRe, inferNumericFunction } from "./numeric";
+import { cssNumberRe, cssPercentageRe, inferNumericFunction } from "./css-numeric-syntax";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
 
 const cssEasingKeywords = new Set(["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]);
 

@@ -1,7 +1,7 @@
-import { cssLengthUnitRESource } from "../constants";
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "../css-syntax";
-import { isCssColorValue } from "./color";
-import { isCssLengthValue } from "./numeric";
+import { cssLengthUnitRESource } from "./constants";
+import { isCssColorValue } from "./css-color-syntax";
+import { isCssLengthValue } from "./css-numeric-syntax";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
 
 const directLengthRe = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)${cssLengthUnitRESource}$`, "i");
 

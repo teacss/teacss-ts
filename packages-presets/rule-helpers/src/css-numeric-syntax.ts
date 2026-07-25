@@ -1,8 +1,8 @@
-import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "../constants";
-import { consumeCssIdentifier, isCssWhitespace } from "../css-identifier";
-import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "../css-syntax";
-import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
-import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
+import { cssLengthPercentageUnitRESource, cssLengthUnitRESource } from "./constants";
+import { consumeCssIdentifier, isCssWhitespace } from "./css-identifier";
+import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./css-substitution-syntax";
+import { findClosingParenthesis, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
+import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./css-value-tokenizer";
 
 const numericFunctions = new Set(["abs", "acos", "asin", "atan", "atan2", "attr", "calc", "calc-interpolate", "calc-mix", "clamp", "cos", "env", "exp", "hypot", "log", "max", "min", "mod", "pow", "progress", "random", "rem", "round", "sibling-count", "sibling-index", "sign", "sin", "sqrt", "tan", "var"]);
 export const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
