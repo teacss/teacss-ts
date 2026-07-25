@@ -419,11 +419,6 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 - The four `space-*-reverse` modifiers reverse the matching child-spacing axis
   and coexist with `space-*:<size>`.
 
-`space-x:reverse` is not the reverse modifier. It is unmatched with the default
-theme, but remains a legitimate spacing value if a custom spacing key named
-`reverse` exists. Use the bare `space-x-reverse` modifier when direction is the
-intent.
-
 This finite inventory does not make CSS property values generally available as
 bare utilities. Position uses `position:relative`, `position:absolute`, and
 `position:sticky`; display and visibility use `d:flex`, `d:block`, `d:grid`,

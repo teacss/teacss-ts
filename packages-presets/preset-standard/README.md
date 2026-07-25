@@ -144,10 +144,8 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 The mask keywords activate additive generated-mask families. The divide
 keywords create `1px` physical separators. The backdrop keywords apply their
 filter at `100%`. The spacing keywords are independent reverse modifiers that
-coexist with `space-*:<size>`. `space-x:reverse` is not the reverse modifier:
-it is unmatched by the default theme, but can be a normal spacing value when a
-custom spacing key named `reverse` exists. Do not infer other bare utilities
-from CSS keywords.
+coexist with `space-*:<size>`. Do not infer other bare utilities from CSS
+keywords.
 
 Withdrawn draft property names are not retained as compatibility utilities.
 Use `scroll-initial-target:*`, not `scroll-start-target:*`; the removed Grid 3
