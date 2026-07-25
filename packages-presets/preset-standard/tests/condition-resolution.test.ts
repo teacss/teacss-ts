@@ -1,0 +1,121 @@
+import { describe, expect, test } from "bun:test";
+import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
+import { type ConditionResolverOptions, conditionResolvers } from "../src/conditions";
+
+function build(token: string, subject: string, theme?: object, options?: ConditionResolverOptions) {
+  const parsed = parseClassToken(token);
+  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(options), theme);
+  const built = buildConditionSelector(subject, resolved);
+  return { ...built, unresolved };
+}
+
+describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
+  test("d:flex@md -> @media (min-width: 1024px)", () => {
+    expect(build("d:flex@md", ".d\\:flex").parents).toEqual(["@media (min-width: 1024px)"]);
+  });
+
+  test("d:none@max-sm -> @media (max-width: 768px)", () => {
+    expect(build("d:none@max-sm", ".d\\:none").parents).toEqual(["@media (max-width: 768px)"]);
+  });
+
+  test("range d:block@sm@max-lg -> two AND parents", () => {
+    expect(build("d:block@sm@max-lg", ".d\\:block").parents).toEqual(["@media (min-width: 768px)", "@media (max-width: 1280px)"]);
+  });
+
+  test("arbitrary @min-[600px] / @max-[600px]", () => {
+    expect(build("w:full@min-[600px]", ".w\\:full").parents).toEqual(["@media (min-width: 600px)"]);
+    expect(build("w:full@max-[600px]", ".w\\:full").parents).toEqual(["@media (max-width: 600px)"]);
+  });
+
+  test("breakpoint values come from theme.breakpoint (override flows via resolve context)", () => {
+    expect(build("x@md", ".x", { breakpoint: { md: "50em" } }).parents).toEqual(["@media (min-width: 50em)"]);
+    // a custom name works too
+    expect(build("x@tablet", ".x", { breakpoint: { tablet: "55rem" } }).parents).toEqual(["@media (min-width: 55rem)"]);
+  });
+
+  test("breakpoints ignore inherited names but allow an explicitly configured reserved name", () => {
+    expect(build("x@max-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["max-constructor"]);
+    expect(build("x@constructor", ".x", { breakpoint: { constructor: "60rem" } }).parents).toEqual(["@media (min-width: 60rem)"]);
+    expect(build("x@max-constructor", ".x", { breakpoint: { constructor: "60rem" } }).parents).toEqual(["@media (max-width: 60rem)"]);
+  });
+
+  test("at-rule sits outside the selector (subject unchanged)", () => {
+    const { selector, parents } = build("d:flex@md", ".d\\:flex");
+    expect(selector).toBe(".d\\:flex");
+    expect(parents).toEqual(["@media (min-width: 1024px)"]);
+  });
+});
+
+describe("container-query conditions", () => {
+  test("d:flex@container-sm -> @container (min-width: 24rem)", () => {
+    expect(build("d:flex@container-sm", ".d\\:flex").parents).toEqual(["@container (min-width: 24rem)"]);
+  });
+
+  test("@container-max-sm -> @container (max-width: 24rem)", () => {
+    expect(build("x@container-max-sm", ".x").parents).toEqual(["@container (max-width: 24rem)"]);
+  });
+
+  test("@container-min-[475px] -> @container (min-width: 475px)", () => {
+    expect(build("x@container-min-[475px]", ".x").parents).toEqual(["@container (min-width: 475px)"]);
+  });
+
+  test("named @container-sm/sidebar -> @container sidebar (min-width: 24rem)", () => {
+    expect(build("x@container-sm/sidebar", ".x").parents).toEqual(["@container sidebar (min-width: 24rem)"]);
+  });
+
+  test("bare @sm is still the viewport, not a container", () => {
+    expect(build("x@sm", ".x").parents).toEqual(["@media (min-width: 768px)"]);
+  });
+
+  test("containers ignore inherited names but allow an explicitly configured reserved name", () => {
+    expect(build("x@container-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-constructor"]);
+    expect(build("x@container-max-constructor", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-max-constructor"]);
+    expect(build("x@container-constructor", ".x", undefined, { containers: { constructor: "48rem" } }).parents).toEqual(["@container (min-width: 48rem)"]);
+    expect(build("x@container-max-constructor", ".x", undefined, { containers: { constructor: "48rem" } }).parents).toEqual(["@container (max-width: 48rem)"]);
+  });
+});
+
+describe("arbitrary at-rule conditions", () => {
+  test("d:flex@media(min-width:600px) -> @media (min-width:600px)", () => {
+    expect(build("d:flex@media(min-width:600px)", ".d\\:flex").parents).toEqual(["@media (min-width:600px)"]);
+  });
+
+  test("d:grid@supports(display:grid) -> @supports (display:grid)", () => {
+    expect(build("d:grid@supports(display:grid)", ".d\\:grid").parents).toEqual(["@supports (display:grid)"]);
+  });
+
+  test("inner : not re-parsed (literal region)", () => {
+    const { parents } = build("d:flex@supports(aspect-ratio:1/1)", ".d\\:flex");
+    expect(parents).toEqual(["@supports (aspect-ratio:1/1)"]);
+  });
+
+  test("stacks with a selector condition, at-rule outside", () => {
+    const { selector, parents } = build("d:flex@media(min-width:600px)@hover", ".d\\:flex");
+    expect(selector).toBe(".d\\:flex:hover");
+    expect(parents).toEqual(["@media (min-width:600px)"]);
+  });
+});
+
+describe("arbitrary selector conditions (@[…])", () => {
+  test("implicit leading & : @[>li.active] -> subject>li.active", () => {
+    expect(build("text:red@[>li.active]", ".text\\:red").selector).toBe(".text\\:red>li.active");
+  });
+
+  test("explicit & ancestor: @[.parent_&] -> .parent subject (_ -> space)", () => {
+    expect(build("text:red@[.parent_&]", ".text\\:red").selector).toBe(".parent .text\\:red");
+  });
+
+  test("selector with spaces via _ : @[.a_>_&] -> .a > subject", () => {
+    expect(build("x@[.a_>_&]", ".x").selector).toBe(".a > .x");
+  });
+
+  test("stacks with other conditions (normalized)", () => {
+    const { selector } = build("x@[.parent_&]@hover", ".x");
+    expect(selector).toBe(".parent .x:hover");
+  });
+
+  test("cross-part escape hatch: reference a sibling data-part", () => {
+    const { selector } = build("x@[[data-part=trigger][data-state=active]_~_&]", ".x");
+    expect(selector).toBe("[data-part=trigger][data-state=active] ~ .x");
+  });
+});
