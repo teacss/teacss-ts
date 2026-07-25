@@ -16,4 +16,5 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-None.
+- [`v00.5-inline-center-shortcut.md`](v00.5-inline-center-shortcut.md) —
+  accepted P1 contract for the fixed `inline-center` layout Shortcut.
