@@ -270,7 +270,7 @@ export function auditVocabularyMergeCorpus(corpus, mergers) {
 
 async function loadOfficialMergers() {
   const [{ createMerger }, standard, icons, unified] = await Promise.all([import("../packages-engine/classes/src/index.ts"), import("../packages-presets/preset-standard/src/merge.ts"), import("../packages-presets/preset-icons/src/merge.ts"), import("../packages-integrations/teacss/src/index.ts")]);
-  const plugins = [standard.standardMergePlugin, icons.iconMergePlugin];
+  const plugins = [standard.pluginStandard, icons.pluginIcon];
   return {
     standardLocal: standard.cn,
     iconLocal: icons.cn,

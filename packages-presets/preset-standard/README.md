@@ -80,7 +80,7 @@ can therefore replace an earlier token and then emit no CSS. Reset profiles form
 one opaque merge family: one `reset:*` can replace another, but the merger does
 not expand their declarations into conflicts with unrelated utilities.
 
-The `/merge` entry exports the self-contained `standardMergePlugin`, a lazy
+The `/merge` entry exports the self-contained `pluginStandard`, a lazy
 standard-only `cn`, and the compatibility `createStandardMerger()` factory.
 Compose official plugins directly when building a unified merger:
 
@@ -90,14 +90,14 @@ bun add @teacss/classes @teacss/preset-icons
 
 ```ts
 import { createMerger } from "@teacss/classes";
-import { iconMergePlugin } from "@teacss/preset-icons/merge";
-import { standardMergePlugin } from "@teacss/preset-standard/merge";
+import { pluginIcon } from "@teacss/preset-icons/merge";
+import { pluginStandard } from "@teacss/preset-standard/merge";
 
-const cn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
+const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
 ```
 
 Existing code may still use
-`createStandardMerger({ plugins: [iconMergePlugin] })`; it delegates to that
+`createStandardMerger({ plugins: [pluginIcon] })`; it delegates to that
 same direct plugin composition without hidden transforms or metadata. The
 zero-config `cn` from this package remains standard-only. The all-in-one `cn`
 from `teacss` includes the official icon plugin by default.

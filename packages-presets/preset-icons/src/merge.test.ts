@@ -1,25 +1,25 @@
 import { expect, it } from "bun:test";
 import { createMerger, MERGE_OPAQUE, type MergerTokenView } from "@teacss/classes";
-import { cn, iconMergePlugin } from "./merge";
+import { cn, pluginIcon } from "./merge";
 
-const explicitCn = createMerger({ plugins: [iconMergePlugin] });
-const uncachedCn = createMerger({ plugins: [iconMergePlugin], cache: false });
+const explicitCn = createMerger({ plugins: [pluginIcon] });
+const uncachedCn = createMerger({ plugins: [pluginIcon], cache: false });
 
 function view(raw: string, prefix: string, value: string | undefined, keyword: boolean): MergerTokenView {
   return { raw, prefix, body: raw, value, keyword, conditions: [], important: false };
 }
 
 it("publishes the icon declaration footprint and classifies only icon declarations", () => {
-  expect(iconMergePlugin.name).toEqual("@teacss/preset-icons/merge");
-  expect(iconMergePlugin.conflicts).toEqual({
+  expect(pluginIcon.name).toEqual("@teacss/preset-icons/merge");
+  expect(pluginIcon.conflicts).toEqual({
     keywords: {},
     overlaps: { icon: "@teacss/preset-icons:icon" },
   });
-  expect(iconMergePlugin.group?.(view("icon:carbon-sun", "icon", "carbon-sun", false))).toEqual(null);
-  expect(iconMergePlugin.group?.(view("icon:test:tea", "icon", "test:tea", false))).toEqual(MERGE_OPAQUE);
-  expect(iconMergePlugin.group?.(view("icon:", "icon", "", false))).toEqual(MERGE_OPAQUE);
-  expect(iconMergePlugin.group?.(view("icon", "icon", undefined, true))).toEqual(MERGE_OPAQUE);
-  expect(iconMergePlugin.group?.(view("p:1", "p", "1", false))).toEqual(null);
+  expect(pluginIcon.group?.(view("icon:carbon-sun", "icon", "carbon-sun", false))).toEqual(null);
+  expect(pluginIcon.group?.(view("icon:test:tea", "icon", "test:tea", false))).toEqual(MERGE_OPAQUE);
+  expect(pluginIcon.group?.(view("icon:", "icon", "", false))).toEqual(MERGE_OPAQUE);
+  expect(pluginIcon.group?.(view("icon", "icon", undefined, true))).toEqual(MERGE_OPAQUE);
+  expect(pluginIcon.group?.(view("p:1", "p", "1", false))).toEqual(null);
 });
 
 it("merges canonical nonexistent icons and all three canonical modes", () => {

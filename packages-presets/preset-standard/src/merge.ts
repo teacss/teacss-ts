@@ -4,7 +4,7 @@ import { finalizeStandardOccurrences } from "./merge/finalize";
 import { groupStandardToken } from "./merge/group";
 import { resolveStandardTokens } from "./merge/resolve";
 
-export const standardMergePlugin: MergerPlugin = {
+export const pluginStandard: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   conflicts,
   group: groupStandardToken,
@@ -23,7 +23,7 @@ export interface StandardMergerOptions {
 }
 
 export function createStandardMerger(options: StandardMergerOptions = {}): Merger {
-  return createMerger({ plugins: [standardMergePlugin, ...(options.plugins ?? [])] });
+  return createMerger({ plugins: [pluginStandard, ...(options.plugins ?? [])] });
 }
 
 let standardMerger: Merger | undefined;

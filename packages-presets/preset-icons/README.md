@@ -60,10 +60,10 @@ bun add @teacss/classes
 import { createMerger } from "@teacss/classes";
 import {
   cn as iconCn,
-  iconMergePlugin,
+  pluginIcon,
 } from "@teacss/preset-icons/merge";
 
-const cn = createMerger({ plugins: [iconMergePlugin] });
+const cn = createMerger({ plugins: [pluginIcon] });
 
 iconCn("icon:carbon-sun", "icon:not-real-name"); // "icon:not-real-name"
 ```

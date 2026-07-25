@@ -266,14 +266,14 @@ bun add @teacss/classes @teacss/preset-standard @teacss/preset-icons
 
 ```ts
 import { createMerger } from "@teacss/classes";
-import { iconMergePlugin } from "@teacss/preset-icons/merge";
-import { standardMergePlugin } from "@teacss/preset-standard/merge";
+import { pluginIcon } from "@teacss/preset-icons/merge";
+import { pluginStandard } from "@teacss/preset-standard/merge";
 
-const cn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
+const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
 ```
 
 The standard `/merge` entry also retains
-`createStandardMerger({ plugins: [iconMergePlugin] })` as a compatibility
+`createStandardMerger({ plugins: [pluginIcon] })` as a compatibility
 factory. The icon `/merge` entry exports its own lazy icon-only `cn`. The icon
 plugin checks lexical grammar only; it cannot know which collections or icon
 data are installed. Canonical names merge even when the resource is missing,

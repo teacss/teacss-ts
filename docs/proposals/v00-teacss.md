@@ -201,8 +201,9 @@ cn("d:block", "reset:li"); // "d:block reset:li"
   opaque, so different raw strings survive and exact duplicates keep only their
   last occurrence.
 - The standard and icon presets export preset-local `cn` functions and
-  self-contained merge plugins. The `teacss` `cn` composes both plugins;
-  custom vocabularies compose plugins through `createMerger()`.
+  self-contained `pluginStandard` and `pluginIcon` merge plugins. The `teacss`
+  `cn` composes both plugins; custom vocabularies compose plugins through
+  `createMerger()`.
 
 ## Tooling and Quality Gate
 

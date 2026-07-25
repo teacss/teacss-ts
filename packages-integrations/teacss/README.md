@@ -103,8 +103,8 @@ const button = defineVariants({
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 ```
 
-The default `cn` is one direct merger composed from `standardMergePlugin` and
-`iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
+The default `cn` is one direct merger composed from `pluginStandard` and
+`pluginIcon`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
 validate values, so an unsupported winner may emit no CSS. The supported
 `reset:*` profiles apply to the current element: headings (`reset:h1` through

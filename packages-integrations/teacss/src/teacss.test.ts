@@ -2,8 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMerger } from "@teacss/classes";
-import { cn as iconCn, iconMergePlugin } from "@teacss/preset-icons/merge";
-import { cn as standardCn, standardMergePlugin } from "@teacss/preset-standard/merge";
+import { cn as iconCn, pluginIcon } from "@teacss/preset-icons/merge";
+import { pluginStandard, cn as standardCn } from "@teacss/preset-standard/merge";
 import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
@@ -18,11 +18,11 @@ import { pluginTeacss } from "./vite";
 
 let emittedDeclarations: Map<string, string> | undefined;
 const repoRoot = join(import.meta.dir, "..", "..", "..");
-const explicitStandardCn = createMerger({ plugins: [standardMergePlugin] });
-const explicitIconCn = createMerger({ plugins: [iconMergePlugin] });
-const explicitUnifiedCn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin] });
-const uncachedUnifiedCn = createMerger({ plugins: [standardMergePlugin, iconMergePlugin], cache: false });
-const reversedUnifiedCn = createMerger({ plugins: [iconMergePlugin, standardMergePlugin] });
+const explicitStandardCn = createMerger({ plugins: [pluginStandard] });
+const explicitIconCn = createMerger({ plugins: [pluginIcon] });
+const explicitUnifiedCn = createMerger({ plugins: [pluginStandard, pluginIcon] });
+const uncachedUnifiedCn = createMerger({ plugins: [pluginStandard, pluginIcon], cache: false });
+const reversedUnifiedCn = createMerger({ plugins: [pluginIcon, pluginStandard] });
 
 function emitDeclaration(fileName: string): string {
   if (emittedDeclarations) return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
@@ -91,9 +91,9 @@ describe("teacss meta-package", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
     expect(source.includes('import { createMerger, type Merger } from "@teacss/classes"')).toEqual(true);
-    expect(source.includes('import { iconMergePlugin } from "@teacss/preset-icons/merge"')).toEqual(true);
-    expect(source.includes('import { standardMergePlugin } from "@teacss/preset-standard/merge"')).toEqual(true);
-    expect(source.includes("plugins: [standardMergePlugin, iconMergePlugin]")).toEqual(true);
+    expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
+    expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
+    expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
     expect(source.includes("createStandardMerger")).toEqual(false);
     expect(source.includes("standardCn")).toEqual(false);
     expect(source.includes("iconCn")).toEqual(false);

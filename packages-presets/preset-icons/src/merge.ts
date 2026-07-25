@@ -2,7 +2,7 @@ import { createMerger, MERGE_OPAQUE, type Merger, type MergerPlugin } from "@tea
 import { isCanonicalIconValue } from "./syntax";
 
 /** Merger metadata for the canonical `icon:<collection>-<name>` vocabulary. */
-export const iconMergePlugin: MergerPlugin = {
+export const pluginIcon: MergerPlugin = {
   name: "@teacss/preset-icons/merge",
   conflicts: {
     keywords: {},
@@ -18,6 +18,6 @@ let iconMerger: Merger | undefined;
 
 /** Lazily initialized merger bound only to the canonical icon vocabulary. */
 export const cn = ((...inputs: unknown[]) => {
-  const merger = (iconMerger ??= createMerger({ plugins: [iconMergePlugin] }));
+  const merger = (iconMerger ??= createMerger({ plugins: [pluginIcon] }));
   return merger(...(inputs as Parameters<Merger>));
 }) as Merger;

@@ -1,20 +1,20 @@
 import { describe, expect, it } from "bun:test";
 import { createMerger } from "@teacss/classes";
 import { conflicts } from "./conflicts";
-import { cn, createStandardMerger, standardMergePlugin } from "./merge";
+import { cn, createStandardMerger, pluginStandard } from "./merge";
 
 describe("standard merge plugin", () => {
   it("is self-contained and has no token transform", () => {
-    expect(standardMergePlugin.name).toEqual("@teacss/preset-standard/merge");
-    expect(standardMergePlugin.conflicts).toEqual(conflicts);
-    expect(typeof standardMergePlugin.group).toEqual("function");
-    expect(typeof standardMergePlugin.resolve).toEqual("function");
-    expect(typeof standardMergePlugin.finalize).toEqual("function");
-    expect(standardMergePlugin.tokens).toEqual(undefined);
+    expect(pluginStandard.name).toEqual("@teacss/preset-standard/merge");
+    expect(pluginStandard.conflicts).toEqual(conflicts);
+    expect(typeof pluginStandard.group).toEqual("function");
+    expect(typeof pluginStandard.resolve).toEqual("function");
+    expect(typeof pluginStandard.finalize).toEqual("function");
+    expect(pluginStandard.tokens).toEqual(undefined);
   });
 
   it("matches explicit generic composition", () => {
-    const explicit = createMerger({ plugins: [standardMergePlugin], cache: false });
+    const explicit = createMerger({ plugins: [pluginStandard], cache: false });
 
     expect(cn("p:4", "p:invalid")).toEqual(explicit("p:4", "p:invalid"));
     expect(cn("filter:invalid!", "brightness:50", "blur:2!")).toEqual(explicit("filter:invalid!", "brightness:50", "blur:2!"));
