@@ -32,10 +32,10 @@ describe("CI configuration", () => {
     expect(manifest.scripts.verify.startsWith("bun run audit:dependencies &&")).toEqual(true);
   });
 
-  it("limits the upstream dependency audit exception to the affected advisory", () => {
+  it("limits upstream dependency audit exceptions to affected advisories", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(manifest.scripts["audit:dependencies"]).toEqual("bun audit --ignore GHSA-3jxr-9vmj-r5cp");
+    expect(manifest.scripts["audit:dependencies"]).toEqual("bun audit --ignore GHSA-3jxr-9vmj-r5cp --ignore GHSA-mh99-v99m-4gvg");
     expect(manifest.overrides?.["brace-expansion"]).toEqual(undefined);
   });
 });

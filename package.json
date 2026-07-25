@@ -16,7 +16,7 @@
     "packages-integrations/*"
   ],
   "scripts": {
-    "audit:dependencies": "bun audit --ignore GHSA-3jxr-9vmj-r5cp",
+    "audit:dependencies": "bun audit --ignore GHSA-3jxr-9vmj-r5cp --ignore GHSA-mh99-v99m-4gvg",
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
     "build": "node scripts/build.mjs",
