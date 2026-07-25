@@ -4,6 +4,12 @@ import { conflicts } from "./conflicts";
 const S = "@teacss/preset-standard:";
 
 describe("standard conflict metadata", () => {
+  it("keeps the public conflict surface size and array shape", () => {
+    expect(Object.keys(conflicts.overlaps).length).toEqual(493);
+    expect(Object.keys(conflicts.keywords).length).toEqual(5);
+    expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
+  });
+
   it("keeps representative CSS declaration footprints", () => {
     expect(conflicts.overlaps.p).toEqual(["padding-top", "padding-right", "padding-bottom", "padding-left", "padding-inline-start", "padding-inline-end", "padding-block-start", "padding-block-end"]);
     expect(conflicts.overlaps.position).toEqual(["position", "position-anchor"]);

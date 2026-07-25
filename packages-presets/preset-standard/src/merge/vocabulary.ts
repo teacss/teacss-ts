@@ -1,6 +1,11 @@
 import type { MergerTokenView, ResolveVerdict } from "@teacss/classes";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
-import { standardAtom } from "../conflicts/atoms";
+
+export const STANDARD_ATOM_PREFIX = "@teacss/preset-standard:";
+
+export function standardAtom(...parts: string[]): string {
+  return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
+}
 
 export const cssWideKeywords = new Set<string>(globalKeywords);
 
@@ -12,12 +17,54 @@ export function nullRecord<Value>(entries: Record<string, Value>): Readonly<Reco
   return Object.freeze(Object.assign(Object.create(null), entries));
 }
 
+export const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"] as const;
+export const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"] as const;
 export const transitionPresetValues = new Set(["full", "none", "all", "colors", "opacity", "shadow", "transform"]);
-export const transitionPresetAtoms = atomGroup("transition-property", "transition-timing-function", "transition-duration");
+export const transitionPresetAtoms = atomGroup(...transitionAtoms);
 export const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
-export const filterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "filter-opacity", "saturate", "sepia", "drop-shadow"]);
-export const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
-export const scrollbarColorHalfPrefixes = new Set(["scrollbar-thumb", "scrollbar-track"]);
+
+export const filterComponentAtoms = {
+  blur: standardAtom("filter", "blur"),
+  brightness: standardAtom("filter", "brightness"),
+  contrast: standardAtom("filter", "contrast"),
+  grayscale: standardAtom("filter", "grayscale"),
+  "hue-rotate": standardAtom("filter", "hue-rotate"),
+  invert: standardAtom("filter", "invert"),
+  "filter-opacity": standardAtom("filter", "opacity"),
+  saturate: standardAtom("filter", "saturate"),
+  sepia: standardAtom("filter", "sepia"),
+  "drop-shadow": standardAtom("filter", "drop-shadow"),
+} as const;
+
+export const backdropFilterComponentAtoms = {
+  "backdrop-blur": standardAtom("backdrop-filter", "blur"),
+  "backdrop-brightness": standardAtom("backdrop-filter", "brightness"),
+  "backdrop-contrast": standardAtom("backdrop-filter", "contrast"),
+  "backdrop-grayscale": standardAtom("backdrop-filter", "grayscale"),
+  "backdrop-hue-rotate": standardAtom("backdrop-filter", "hue-rotate"),
+  "backdrop-invert": standardAtom("backdrop-filter", "invert"),
+  "backdrop-opacity": standardAtom("backdrop-filter", "opacity"),
+  "backdrop-saturate": standardAtom("backdrop-filter", "saturate"),
+  "backdrop-sepia": standardAtom("backdrop-filter", "sepia"),
+} as const;
+
+export const scrollbarColorAtoms = {
+  "scrollbar-thumb": standardAtom("scrollbar-color", "thumb"),
+  "scrollbar-track": standardAtom("scrollbar-color", "track"),
+} as const;
+
+export const rawTransformAtoms = {
+  "rotate-x": standardAtom("transform", "rotate-x"),
+  "rotate-y": standardAtom("transform", "rotate-y"),
+  "rotate-z": standardAtom("transform", "rotate-z"),
+  skew: standardAtom("transform", "skew"),
+  "skew-x": standardAtom("transform", "skew-x"),
+  "skew-y": standardAtom("transform", "skew-y"),
+} as const;
+
+export const filterComponentPrefixes = new Set(Object.keys(filterComponentAtoms));
+export const backdropFilterComponentPrefixes = new Set(Object.keys(backdropFilterComponentAtoms));
+export const scrollbarColorHalfPrefixes = new Set(Object.keys(scrollbarColorAtoms));
 export const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 export const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
 export const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
@@ -37,7 +84,7 @@ const resolverFamilies = resolverIndex([
   ["filter", ["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes]],
   ["scrollbar", ["scrollbar-color", ...scrollbarColorHalfPrefixes]],
   ["individual-transform", ["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]],
-  ["raw-transform", ["transform", "rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]],
+  ["raw-transform", ["transform", ...Object.keys(rawTransformAtoms)]],
   ["image", ["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]],
 ]);
 
@@ -99,7 +146,7 @@ export const declarationGroups = nullRecord<readonly string[] | null>({
   "scale-y": atomGroup(scaleYAtom),
   "scale-z": atomGroup(scaleZAtom),
   "bg-image": atomGroup("background-image"),
-  "border-image": atomGroup("border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"),
+  "border-image": atomGroup(...borderImageAtoms),
   "border-image-source": atomGroup("border-image-source"),
   "mask-image": atomGroup("mask-image"),
   "mask-composite": atomGroup("mask-composite"),

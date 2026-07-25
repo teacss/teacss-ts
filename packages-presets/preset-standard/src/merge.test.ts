@@ -29,6 +29,24 @@ describe("standard merge plugin", () => {
     expect(merge("p:4", "p:8", "keep:first", "keep:second")).toEqual("p:8 keep:first keep:second");
   });
 
+  it("composes standard CSS atoms with additional plugin footprints", () => {
+    const merge = createMerger({
+      plugins: [
+        pluginStandard,
+        {
+          name: "display-alias",
+          conflicts: {
+            keywords: {},
+            overlaps: { "display-alias": "display" },
+          },
+        },
+      ],
+    });
+
+    expect(merge("d:block display-alias:grid")).toEqual("display-alias:grid");
+    expect(merge("display-alias:grid d:block")).toEqual("d:block");
+  });
+
   it("keeps standard dynamic groups ahead of additional plugins", () => {
     const merge = createStandardMerger({
       plugins: [

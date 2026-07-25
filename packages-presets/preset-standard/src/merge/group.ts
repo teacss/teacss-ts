@@ -1,5 +1,4 @@
 import type { MergerTokenView } from "@teacss/classes";
-import { STANDARD_ATOM_PREFIX, standardAtom } from "../conflicts/atoms";
 import {
   cssWideKeywords,
   declarationGroups,
@@ -10,9 +9,11 @@ import {
   isMaskEdgeCandidate,
   maskEdgeSides,
   maskEdgeStopPattern,
+  STANDARD_ATOM_PREFIX,
   scaleXYFootprint,
   scaleXYZFootprint,
   shadowRootPrefixes,
+  standardAtom,
   transitionPresetAtoms,
   transitionPresetValues,
   transitionShorthandAtoms,
