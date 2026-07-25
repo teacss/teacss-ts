@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ArticlesDemo } from "./ArticlesDemo";
 
 const meta = {
-  title: "articles/overview",
+  title: "articles",
 } satisfies Meta;
 
 export default meta;

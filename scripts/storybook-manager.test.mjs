@@ -80,13 +80,20 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles in its own top-level Storybook group", () => {
+  it("keeps articles in one top-level Storybook group with no overview layer", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
 
-    expect(/"articles",\s*\[\s*"overview"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
-    expect(storySource.includes('title: "articles/overview"')).toEqual(true);
+    expect(/"articles",\s*\[\s*"articles"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
+    expect(storySource.includes('title: "articles"')).toEqual(true);
+    expect(storySource.includes('title: "articles/')).toEqual(false);
     expect(storySource.includes('title: "presets/')).toEqual(false);
+  });
+
+  it("redirects the legacy articles overview story id to the flat story id", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('["articles-overview--articles", "articles--articles"]');
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
