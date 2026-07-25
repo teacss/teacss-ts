@@ -120,9 +120,14 @@ export function makeReadSources(base: string, ignore: string[] = DEFAULT_SOURCE_
   };
 }
 
-function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>): string {
+const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
+  icons: "@teacss/preset-icons",
+  standard: "@teacss/preset-standard",
+};
+
+function resolveOfficialPreset(packageName: string, requireFromBase: ReturnType<typeof createRequire>): string {
   try {
-    return requireFromBase.resolve("@teacss/preset-standard");
+    return requireFromBase.resolve(packageName);
   } catch (directError) {
     let facadeManifest: string;
     try {
@@ -130,7 +135,7 @@ function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>
     } catch {
       throw directError;
     }
-    return createRequire(facadeManifest).resolve("@teacss/preset-standard");
+    return createRequire(facadeManifest).resolve(packageName);
   }
 }
 
@@ -140,7 +145,10 @@ async function packagePresetDependenciesFromEntry(entryCss: string, base: string
 
   return parseEntry(entryCss)
     .presets.filter((specifier) => !specifier.startsWith(".") && !isAbsolute(specifier))
-    .map((specifier) => (specifier === "standard" ? resolveStandardPreset(requireFromBase) : requireFromBase.resolve(specifier)));
+    .map((specifier) => {
+      const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
+      return officialPackage ? resolveOfficialPreset(officialPackage, requireFromBase) : requireFromBase.resolve(specifier);
+    });
 }
 
 export interface GenerateEntryCssOptions {

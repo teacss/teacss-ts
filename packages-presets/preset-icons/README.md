@@ -9,9 +9,12 @@ backgrounds. No runtime script is required.
 
 ```css
 @preset "standard";
-@preset "@teacss/preset-icons";
+@preset "icons";
 @teacss;
 ```
+
+The `icons` short name works with either the all-in-one `teacss` package or a
+direct `@teacss/preset-icons` installation.
 
 ```html
 <span class="icon:carbon-sun"></span>

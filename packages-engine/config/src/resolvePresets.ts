@@ -77,9 +77,14 @@ const MAX_PRESET_TRANSFORM_CACHE_BYTES = 16 * 1024 * 1024;
 const presetTransformCache = new Map<string, CachedPresetTransform>();
 let presetTransformCacheBytes = 0;
 
-function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>): string {
+const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
+  icons: "@teacss/preset-icons",
+  standard: "@teacss/preset-standard",
+};
+
+function resolveOfficialPreset(packageName: string, requireFromBase: ReturnType<typeof createRequire>): string {
   try {
-    return requireFromBase.resolve("@teacss/preset-standard");
+    return requireFromBase.resolve(packageName);
   } catch (directError) {
     let facadeManifest: string;
     try {
@@ -87,7 +92,7 @@ function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>
     } catch {
       throw directError;
     }
-    return createRequire(facadeManifest).resolve("@teacss/preset-standard");
+    return createRequire(facadeManifest).resolve(packageName);
   }
 }
 
@@ -95,7 +100,8 @@ function resolveStandardPreset(requireFromBase: ReturnType<typeof createRequire>
 function resolveSpecifier(specifier: string, base: string): string {
   if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
   const requireFromBase = createRequire(resolve(base, "_"));
-  return specifier === "standard" ? resolveStandardPreset(requireFromBase) : requireFromBase.resolve(specifier);
+  const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
+  return officialPackage ? resolveOfficialPreset(officialPackage, requireFromBase) : requireFromBase.resolve(specifier);
 }
 
 function isLocalSpecifier(spec: string): boolean {

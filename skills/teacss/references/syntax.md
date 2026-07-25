@@ -102,8 +102,10 @@ when you need local distribution in markup.
 @teacss;
 ```
 
-- `@preset "standard"` selects the official preset. Other package and local-file
-  specifiers remain supported, and every preset choice must be explicit.
+- `@preset "standard"` selects the official standard preset, and
+  `@preset "icons"` selects the official icon preset. Other package and
+  local-file specifiers remain supported, and every preset choice must be
+  explicit.
 - `@source` declares content scanning globs.
 - `@custom` registers theme variables and mode overrides. `--color-name-step`
   goes to `theme.colors`; `--color-role` goes to

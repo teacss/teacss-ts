@@ -49,6 +49,8 @@ Create a TeaCSS entry at `index.css` or `src/index.css`:
 @teacss;
 ```
 
+Add `@preset "icons";` when the app uses the official icon vocabulary.
+
 Import the generated stylesheet once from your app entry:
 
 ```ts

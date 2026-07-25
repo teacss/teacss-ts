@@ -31,7 +31,7 @@ make output easy to infer from the token text.
   `reset:input-text` only for text-like inputs; `reset:input` is unsupported.
   On-demand mode keeps variables referenced by either generated utilities or
   the foundational reset.
-- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official vocabulary. Do not introduce `teacss.config.*`.
+- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 
 ## Start Here

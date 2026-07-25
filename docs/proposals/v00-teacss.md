@@ -96,11 +96,12 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 - Entry discovery first accepts an existing file named by `package.json`
   `teacss.entry`; otherwise `index.css` and `src/index.css` qualify only when
   they contain a top-level empty `@teacss` statement. No preset is implicit.
-- `@preset "standard"` selects the official vocabulary when either `teacss` or
-  `@teacss/preset-standard` is installed. Explicit package and local-file
-  specifiers remain supported. `@source` declares include or exclude source
-  globs; `@custom` defines theme variables and mode overrides; `@teacss` marks
-  generated-CSS insertion. There is no `@theme` at-rule.
+- `@preset "standard"` selects the official standard vocabulary, and
+  `@preset "icons"` selects the official icon vocabulary. Each short name
+  resolves from either `teacss` or its scoped preset package. Explicit package
+  and local-file specifiers remain supported. `@source` declares include or
+  exclude source globs; `@custom` defines theme variables and mode overrides;
+  `@teacss` marks generated-CSS insertion. There is no `@theme` at-rule.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
 - `@teacss/runtime` owns module, token, transformer, and task state shared by
@@ -139,7 +140,8 @@ preflight. Implemented profiles cover `reset:h1`–`reset:h6`,
 no generic `reset:input` or CSS `all` reset.
 
 `@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
-mask or background utilities with no runtime script.
+mask or background utilities with no runtime script. Select it with
+`@preset "icons"`.
 
 `@teacss/rule-helpers` supplies framework-neutral builders, CSS identifier
 primitives, and constants for preset authors. Reusable TeaCSS value resolvers

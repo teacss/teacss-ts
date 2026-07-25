@@ -95,7 +95,31 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
       await run('@preset "standard";\n@teacss;', join(root, "index.css"));
 
-      expect(dependencies.includes(presetEntry)).toEqual(true);
+      const resolvedPresetEntry = await realpath(presetEntry);
+      expect(dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("registers the icons preset alias as a watch dependency", async () => {
+    const dependencies: string[] = [];
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-icons-facade-"));
+    const facadeDirectory = join(root, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-icons");
+    const presetEntry = join(presetDirectory, "index.mjs");
+
+    try {
+      await mkdir(presetDirectory, { recursive: true });
+      await writeFile(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      await writeFile(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-icons", type: "module", exports: "./index.mjs" }));
+      await writeFile(presetEntry, 'export default { name: "nested-icons" };\n');
+      const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+
+      await run('@preset "icons";\n@teacss;', join(root, "index.css"));
+
+      const resolvedPresetEntry = await realpath(presetEntry);
+      expect(dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry)).toEqual(true);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

@@ -174,7 +174,7 @@ Use `@teacss/preset-icons` for pure CSS Iconify utilities:
 
 ```css
 @preset "standard";
-@preset "teacss/preset-icons";
+@preset "icons";
 @teacss;
 ```
 
@@ -184,8 +184,9 @@ Use `@teacss/preset-icons` for pure CSS Iconify utilities:
 ```
 
 Install the Iconify JSON package for the collections you use, for example
-`@iconify-json/carbon`. If a project installs `@teacss/preset-icons` directly
-instead of the all-in-one `teacss` package, use `@preset "@teacss/preset-icons";`.
+`@iconify-json/carbon`. The `icons` short name works with either the all-in-one
+`teacss` package or a direct `@teacss/preset-icons` installation. The explicit
+`@preset "@teacss/preset-icons";` form remains supported.
 
 The canonical grammar is `icon:<collection>-<icon-name>`. The value always
 includes its collection; overlapping collection names use the longest known

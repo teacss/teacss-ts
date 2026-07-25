@@ -100,6 +100,25 @@ describe("resolvePresets", () => {
     }
   });
 
+  test("resolves icons through the all-in-one package dependency", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-icons-facade-"));
+    const facadeDirectory = join(directory, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-icons");
+
+    try {
+      mkdirSync(presetDirectory, { recursive: true });
+      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-icons", type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-icons" };\n');
+
+      const [preset] = await resolvePresets(["icons"], directory);
+
+      expect(preset.name).toEqual("nested-icons");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("reuses equivalent graph-analysis transforms during evaluation", () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
     const dependencyFile = join(directory, "dependency.mjs");
