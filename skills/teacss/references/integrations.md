@@ -292,10 +292,11 @@ import { createMerger } from "@teacss/classes";
 const cn = createMerger({ conflicts, plugins });
 ```
 
-The same package exports `defineVariants()` for typed variant composition:
+The all-in-one default entry exports `defineVariants()` and its component prop
+types for typed variant composition:
 
 ```ts
-import { defineVariants, type VariantProps } from "@teacss/classes";
+import { defineVariants, type ClassProp, type VariantProps } from "teacss";
 
 const button = defineVariants({
   defaults: "d:inline-flex align-items:center",
@@ -310,11 +311,12 @@ const button = defineVariants({
   },
 });
 
-type ButtonVariants = VariantProps<typeof button>;
+type ButtonProps = VariantProps<typeof button> & ClassProp;
 ```
 
 `defineVariants()` preserves conflicting tokens; use a configured merger on its
-result when semantic conflict resolution is required.
+result when semantic conflict resolution is required. The standalone
+`@teacss/classes` package exposes the same variant API.
 
 Plugins may own static `conflicts`, return `MERGE_OPAQUE` from `group()`, drop
 stable occurrence ids from `finalize()`, and override candidate pairs from

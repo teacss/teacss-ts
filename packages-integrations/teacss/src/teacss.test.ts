@@ -7,7 +7,7 @@ import { cn as standardCn, standardMergePlugin } from "@teacss/preset-standard/m
 import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
-import { cn } from "./index";
+import { type ClassProp, cn, defineVariants, type VariantProps } from "./index";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
@@ -68,6 +68,25 @@ describe("teacss meta-package", () => {
     expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
   });
 
+  it("the default entry exposes typed variant composition", () => {
+    const button = defineVariants({
+      defaults: "d:inline-flex",
+      variants: {
+        size: {
+          small: "p:2",
+          large: "p:4",
+        },
+      },
+    });
+    const props: VariantProps<typeof button> & ClassProp = {
+      size: "large",
+      class: "color:red",
+    };
+
+    expect(typeof defineVariants).toEqual("function");
+    expect(button(props)).toEqual("d:inline-flex p:4 color:red");
+  });
+
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
@@ -114,10 +133,12 @@ describe("teacss meta-package", () => {
     expect(cn("filter:none!@dark", "brightness:50@dark", "blur:2!@dark")).toEqual("brightness:50@dark blur:2!@dark");
   });
 
-  it("declares the all-in-one `cn` export as the merger type", () => {
+  it("declares the all-in-one runtime and variant exports", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
     expect(declaration).toContain('import { type Merger } from "@teacss/classes";');
+    expect(declaration).toContain('export { defineVariants } from "@teacss/classes";');
+    expect(declaration).toContain('export type { ClassProp, VariantProps } from "@teacss/classes";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });

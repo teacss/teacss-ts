@@ -83,6 +83,24 @@ cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
+The same entry exports typed variant composition:
+
+```ts
+import { defineVariants, type ClassProp, type VariantProps } from "teacss";
+
+const button = defineVariants({
+  defaults: "d:inline-flex",
+  variants: {
+    size: {
+      small: "p:2",
+      large: "p:4",
+    },
+  },
+});
+
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+```
+
 The default `cn` is one direct merger composed from `standardMergePlugin` and
 `iconMergePlugin`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not

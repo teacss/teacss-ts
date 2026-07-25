@@ -87,6 +87,9 @@ cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
+The same entry exports `defineVariants` plus the `ClassProp` and `VariantProps`
+types for typed component variant composition.
+
 Merging is shape-driven: parsed token footprints, conditions, and importance
 decide the winner. It does not validate utility values or fall back to an
 earlier token when the winner emits no CSS:
@@ -105,8 +108,8 @@ property utilities. Document-root and shadow-host defaults come from the
 standard preset's automatic preflight instead of a reset utility.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
-preset-local `cn`, and `@teacss/classes` for typed variant composition or custom
-plugin metadata.
+preset-local `cn`, and `@teacss/classes` when only the standalone class APIs or
+custom plugin metadata are needed.
 
 ## Working in This Repository
 

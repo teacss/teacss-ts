@@ -158,7 +158,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Presets | `@teacss/preset-standard`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn` plus `core`, `preset-standard`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+| Facade | `teacss` | Official `cn`, typed variant composition, plus `core`, `preset-standard`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive
@@ -169,8 +169,9 @@ subpaths.
 
 ## Runtime Class Merging
 
-`@teacss/classes` exports `defineVariants()` for typed composition from
-`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. Its returned
+`teacss` and the standalone `@teacss/classes` package export
+`defineVariants()`, `ClassProp`, and `VariantProps` for typed composition from
+`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. The returned
 function accepts variant values plus `class` or `className`, normalizes
 `ClassValue` inputs, and preserves conflicting tokens. Semantic conflict
 resolution remains an explicit merger step.
