@@ -11,7 +11,7 @@
       "@teacss/core": ["./packages-engine/core/src/index.ts"],
       "@teacss/classes": ["./packages-engine/classes/src/index.ts"],
       "@teacss/runtime": ["./packages-engine/runtime/src/index.ts"],
-      "@teacss/runtime/source-generation": ["./packages-engine/runtime/src/source-generation.ts"],
+      "@teacss/runtime/source-generation": ["./packages-engine/runtime/src/generation.ts"],
       "@teacss/rule-helpers": ["./packages-presets/rule-helpers/src/index.ts"],
       "@teacss/rule-helpers/constants": ["./packages-presets/rule-helpers/src/constants.ts"],
       "@teacss/rule-helpers/css-syntax": ["./packages-presets/rule-helpers/src/css-syntax.ts"],

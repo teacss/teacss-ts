@@ -1,6 +1,6 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { generateSources } from "../src/source-generation";
+import { generateSources } from "../src/generation";
 
 it("resolves asynchronous inline sources before generation", async () => {
   const generator = await createGenerator({ rules: [["source:matched", { color: "red" }]] });

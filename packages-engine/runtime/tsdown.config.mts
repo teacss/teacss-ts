@@ -3,7 +3,7 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
   entry: {
     index: "src/index.ts",
-    "source-generation": "src/source-generation.ts",
+    "source-generation": "src/generation.ts",
   },
   deps: {
     // Keep workspace packages external so they resolve from node_modules with
