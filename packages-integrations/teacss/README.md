@@ -50,6 +50,25 @@ Create a TeaCSS entry at `index.css` or `src/index.css`:
 ```
 
 Add `@preset "icons";` when the app uses the official icon vocabulary.
+Add `@preset "articles";` for the fixed `article:base` semantic-descendant
+recipe:
+
+```html
+<article
+  class="article:base max-inline-size:65ch m-a:auto font-size:3x text-color:$color-foreground"
+>
+  <h1>Title</h1>
+  <p>Readable long-form content.</p>
+</article>
+```
+
+The articles factory is available only from its explicit subpath:
+
+```ts
+import presetArticles, { presetArticles as namedPresetArticles } from "teacss/preset-articles";
+```
+
+The root `teacss` entry does not re-export it.
 
 Import the generated stylesheet once from your app entry:
 

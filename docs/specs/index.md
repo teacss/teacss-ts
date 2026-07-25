@@ -16,5 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.1-preset-articles.md`](v00.1-preset-articles.md) — Draft contract for
-  the official articles typography preset. Status: draft. Priority: P1.
+None.

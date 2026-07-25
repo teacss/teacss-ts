@@ -96,13 +96,15 @@ when you need local distribution in markup.
 
 ```css
 @preset "standard";
+@preset "articles";
 @source "./src/**/*.{ts,tsx,html}";
 @custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
 @teacss;
 ```
 
-- `@preset "standard"` selects the official standard preset, and
+- `@preset "standard"` selects the official standard preset,
+  `@preset "articles"` selects the fixed `article:base` long-form recipe, and
   `@preset "icons"` selects the official icon preset. Other package and
   local-file specifiers remain supported, and every preset choice must be
   explicit.

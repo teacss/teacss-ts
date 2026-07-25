@@ -40,6 +40,7 @@ describe("release configuration", () => {
       "@teacss/language-server@0.3.0",
       "@teacss/language-service@0.3.0",
       "@teacss/postcss@0.3.0",
+      "@teacss/preset-articles@0.3.0",
       "@teacss/preset-icons@0.3.0",
       "@teacss/preset-standard@0.3.0",
       "@teacss/rsbuild@0.3.0",

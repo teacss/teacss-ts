@@ -1,0 +1,163 @@
+import { expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
+import presetStandard from "@teacss/preset-standard";
+import presetArticlesDefault, { presetArticles } from "./index";
+
+const exclusionGuard = ":not(:where([data-teacss-article-exclude],[data-teacss-article-exclude] *))";
+
+function articleBlock(target: string, body: string): string {
+  return `:where(.article\\:base ${target})${exclusionGuard}{${body}}`;
+}
+
+it("exports one zero-option preset factory under the plural identity", () => {
+  expect(presetArticlesDefault).toEqual(presetArticles);
+  expect(presetArticles().name).toEqual("@teacss/preset-articles");
+});
+
+it("emits the complete ordered article recipe without declarations on the scope", async () => {
+  const generator = await createGenerator({
+    presets: [presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate("article:base", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual(["article:base"]);
+  expect(css).toEqual(
+    [
+      articleBlock(":is(h1, h2, h3, h4, h5, h6)", "margin-block:1.5em 0.5em;font-weight:700;line-height:1.25;"),
+      articleBlock("h1", "font-size:2em;"),
+      articleBlock("h2", "font-size:1.5em;"),
+      articleBlock("h3", "font-size:1.25em;"),
+      articleBlock("h4", "font-size:1.125em;"),
+      articleBlock("h5", "font-size:1em;"),
+      articleBlock("h6", "font-size:0.875em;"),
+      articleBlock("p", "margin-block:1em;line-height:1.75;"),
+      articleBlock("a", "color:currentColor;text-decoration-line:underline;"),
+      articleBlock("blockquote", "margin-block:1.5em;margin-inline:0;padding-inline-start:1em;border-inline-start:0.25em solid color-mix(in oklab, currentColor 25%, transparent);line-height:1.75;"),
+      articleBlock("hr", "margin-block:2em;border-width:0;border-block-start:0.0625em solid color-mix(in oklab, currentColor 25%, transparent);"),
+      articleBlock(":is(ol, ul)", "margin-block:1em;padding-inline-start:2em;list-style-position:outside;line-height:1.75;"),
+      articleBlock("ol", "list-style-type:decimal;"),
+      articleBlock("ul", "list-style-type:disc;"),
+      articleBlock("li", "margin-block:0.25em;"),
+      articleBlock("dl", "margin-block:1em;line-height:1.75;"),
+      articleBlock("dt", "margin-block-start:1em;font-weight:700;"),
+      articleBlock("dd", "margin-inline-start:2em;"),
+      articleBlock(":is(code, pre)", "font-family:ui-monospace, monospace;"),
+      articleBlock("code:not(:where(pre code))", "font-size:0.875em;"),
+      articleBlock("pre", "margin-block:1.5em;padding-block:1em;padding-inline:1em;overflow-x:auto;font-size:0.875em;line-height:1.6;background-color:color-mix(in oklab, currentColor 8%, transparent);"),
+      articleBlock("figure", "margin-block:1.5em;margin-inline:0;"),
+      articleBlock("figcaption", "margin-block-start:0.5em;font-size:0.875em;line-height:1.5;color:color-mix(in oklab, currentColor 70%, transparent);"),
+      articleBlock(":is(img, video)", "max-inline-size:100%;block-size:auto;"),
+      articleBlock("table", "margin-block:1.5em;border-collapse:collapse;line-height:1.5;"),
+      articleBlock("caption", "margin-block-end:0.5em;font-size:0.875em;line-height:1.5;color:color-mix(in oklab, currentColor 70%, transparent);text-align:start;"),
+      articleBlock(":is(th, td)", "padding-block:0.5em;padding-inline:0.75em;border-block-end:0.0625em solid color-mix(in oklab, currentColor 25%, transparent);text-align:start;vertical-align:top;"),
+      articleBlock("th", "font-weight:700;"),
+    ].join(""),
+  );
+  expect(css.includes(":where(.article\\:base){")).toEqual(false);
+  expect(css.match(/data-teacss-article-exclude/g)?.length).toEqual(56);
+  expect(css.includes("var(")).toEqual(false);
+  expect(css.includes("--article-")).toEqual(false);
+});
+
+it("leaves unsupported article and compatibility vocabulary unmatched", async () => {
+  const generator = await createGenerator({
+    presets: [presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate("article prose prose-lg not-prose article-size:lg article-color:gray article-invert", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual([]);
+  expect(css).toEqual("");
+});
+
+it("anchors hover and dark conditions on the article scope", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const hover = await generator.generate("article:base@hover", {
+    minify: true,
+    preflights: false,
+  });
+  const dark = await generator.generate("article:base@dark", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect(hover.css.includes(`:where(.article\\:base\\@hover:hover p)${exclusionGuard}`)).toEqual(true);
+  expect(hover.css.includes(`:where(.article\\:base\\@hover p:hover)${exclusionGuard}`)).toEqual(false);
+  expect(dark.css.includes(`:where(.dark .article\\:base\\@dark p)${exclusionGuard}`)).toEqual(true);
+  expect(dark.css.includes(`.dark :where(.article\\:base\\@dark p)${exclusionGuard}`)).toEqual(false);
+});
+
+it("keeps the resolved article anchor inside a breakpoint parent", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate("article:base@md", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual(["article:base@md"]);
+  expect(css.startsWith("@media (min-width: 1024px){")).toEqual(true);
+  expect(css.includes(`:where(.article\\:base\\@md p)${exclusionGuard}`)).toEqual(true);
+});
+
+it("lets targeted utilities override normal article declarations through specificity", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate("article:base font-size:3x@_h1", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual(["article:base", "font-size:3x@_h1"]);
+  expect(css.includes(`${articleBlock("h1", "font-size:2em;")}`)).toEqual(true);
+  expect(css.includes(".font-size\\:3x\\@_h1 h1{font-size:var(--font-size-3x);}")).toEqual(true);
+});
+
+it("locks real declarations with important while leaving control entries unserialized", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const locked = await generator.generate("article:base!", {
+    minify: true,
+    preflights: false,
+  });
+  const overridden = await generator.generate("article:base! font-size:3x!@_h1", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...locked.matched]).toEqual(["article:base!"]);
+  expect(locked.css.match(/!important/g)?.length).toEqual(64);
+  expect(locked.css.includes("$$symbol")).toEqual(false);
+  expect(locked.css.includes(`:where(.article\\:base\\! h1)${exclusionGuard}{font-size:2em !important;}`)).toEqual(true);
+  expect(overridden.css.includes(".font-size\\:3x\\!\\@_h1 h1{font-size:var(--font-size-3x) !important;}")).toEqual(true);
+});
+
+it("rejects pseudo-element conditions because they cannot represent an article scope", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate("article:base@::before article:base@::after", {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual([]);
+  expect(css).toEqual("");
+});

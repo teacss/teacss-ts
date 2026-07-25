@@ -7,7 +7,9 @@ import { pluginStandard, cn as standardCn } from "@teacss/preset-standard/merge"
 import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
+import * as defaultEntry from "./index";
 import { type ClassProp, cn, defineVariants, type VariantProps } from "./index";
+import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
@@ -185,5 +187,15 @@ describe("teacss meta-package", () => {
 
   it("teacss/preset-icons re-exports presetIcons", () => {
     expect(typeof presetIcons).toEqual("function");
+  });
+
+  it("teacss/preset-articles re-exports the default and named preset factory only from its subpath", () => {
+    const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
+
+    expect(presetArticlesDefault).toEqual(presetArticles);
+    expect(presetArticles().name).toEqual("@teacss/preset-articles");
+    expect("presetArticles" in defaultEntry).toEqual(false);
+    expect(tsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(["./packages-presets/preset-articles/src/index.ts"]);
+    expect(tsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(["./packages-integrations/teacss/src/preset-articles.ts"]);
   });
 });

@@ -51,6 +51,7 @@ Generation rules:
 | `@teacss/classes` | Generic runtime class joining, typed variant composition, conflict resolution, extension hooks, and merger types. |
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
+| `@teacss/preset-articles` | Fixed zero-specificity `article:base` recipe for readable semantic descendants. |
 | `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
@@ -61,6 +62,18 @@ Use `className` as the only field that adds output classes from either
 does not expose a `class` alias. Never declare `class` or `className` as a
 variant name; both are reserved.
 Import custom merger and plugin APIs only from `@teacss/classes`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. The default `teacss` entry exports `cn`, `defineVariants`, `ClassProp`, and `VariantProps`; use its `cn` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
+
+Select the official long-form recipe with `@preset "articles"` and use the
+singular utility `article:base`. It sets no declarations on the article scope;
+compose width, centering, root size, inherited color, breakpoints, and
+descendant overrides with normal utilities. Preset-owned descendant selectors
+have zero specificity and derive muted values from `currentColor`. Add the
+presence attribute `data-teacss-article-exclude` to keep an embedded UI subtree
+out of direct article selectors. Conditions resolve on the article scope;
+pseudo-element article conditions emit no CSS. The factory is available from
+`@teacss/preset-articles` and `teacss/preset-articles`, not the root `teacss`
+entry. Do not invent article size/color modifiers, an invert utility,
+compatibility prose vocabulary, options, or a merge plugin.
 
 ## Documentation Contract
 

@@ -44,6 +44,7 @@ TeaCSS keeps three principles in view:
 │   └── autocomplete/         # @teacss/autocomplete
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
+│   ├── preset-articles/      # @teacss/preset-articles
 │   ├── preset-icons/         # @teacss/preset-icons
 │   └── rule-helpers/         # @teacss/rule-helpers
 ├── packages-integrations/
@@ -113,6 +114,33 @@ standard preset's automatic preflight instead of a reset utility.
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only the standalone class APIs or
 custom plugin metadata are needed.
+
+## Readable Articles
+
+Select the optional articles preset explicitly and compose the article scope
+with normal utilities:
+
+```css
+@preset "standard";
+@preset "articles";
+
+@teacss;
+```
+
+```html
+<article
+  class="article:base max-inline-size:65ch m-a:auto font-size:3x text-color:$color-foreground"
+>
+  <h1>Title</h1>
+  <p>Readable long-form content.</p>
+</article>
+```
+
+`article:base` styles only supported semantic descendants with zero-specificity
+defaults. It does not set declarations on the article element. Use
+`data-teacss-article-exclude` to keep an embedded application-UI subtree out of
+the recipe. Import the zero-option factory from `@teacss/preset-articles` or
+`teacss/preset-articles`; the root `teacss` entry does not re-export it.
 
 ## Working in This Repository
 

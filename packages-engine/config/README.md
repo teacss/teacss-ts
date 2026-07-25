@@ -14,10 +14,11 @@ entry: `package.json` `teacss.entry`, then `index.css`, then `src/index.css`.
 @teacss;
 ```
 
-The official preset roots have short names: `@preset "standard";` and
-`@preset "icons";`. They resolve from either the all-in-one `teacss` package or
-the matching scoped preset package. Explicit package and local-file specifiers
-remain supported.
+The official preset roots have short names: `@preset "standard";`,
+`@preset "articles";`, and `@preset "icons";`. They resolve from either the
+all-in-one `teacss` package or the matching scoped preset package. The articles
+short name maps to `@teacss/preset-articles`. Explicit package and local-file
+specifiers remain supported.
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";

@@ -119,6 +119,28 @@ describe("resolvePresets", () => {
     }
   });
 
+  test("resolves articles through its package and the all-in-one package dependency", async () => {
+    const [direct] = await resolvePresets(["@teacss/preset-articles"], here);
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-articles-facade-"));
+    const facadeDirectory = join(directory, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-articles");
+
+    try {
+      mkdirSync(presetDirectory, { recursive: true });
+      writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-articles", type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-articles" };\n');
+
+      const [facade] = await resolvePresets(["articles"], directory);
+
+      expect(direct.name).toEqual("@teacss/preset-articles");
+      expect(facade.name).toEqual("nested-articles");
+      expect(resolvePresets(["article"], directory)).rejects.toThrow();
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   test("reuses equivalent graph-analysis transforms during evaluation", () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
     const dependencyFile = join(directory, "dependency.mjs");

@@ -1,6 +1,6 @@
 ---
 name: teacss
-description: TeaCSS usage skill. Use when installing, configuring, or using TeaCSS; writing colon-syntax utilities; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icon, inspector, runtime cn, or editor integrations; working with preset-standard utilities, CSS entry directives, class merging, conditions, values, grouping, or @apply.
+description: TeaCSS usage skill. Use when installing, configuring, or using TeaCSS; writing colon-syntax utilities; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icon, inspector, runtime cn, or editor integrations; working with preset-standard or preset-articles utilities, CSS entry directives, class merging, conditions, values, grouping, or @apply.
 ---
 
 # TeaCSS
@@ -35,7 +35,14 @@ make output easy to infer from the token text.
   `reset:input-text` only for text-like inputs; `reset:input` is unsupported.
   On-demand mode keeps variables referenced by either generated utilities or
   the foundational reset.
-- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
+- Select `@preset "articles"` for the fixed `article:base` long-form recipe.
+  The recipe styles semantic descendants with zero specificity and sets no
+  declarations on the article scope. Compose width, centering, root typography,
+  color, breakpoints, and descendant overrides with normal utilities. Use the
+  presence attribute `data-teacss-article-exclude` for embedded application UI.
+  Do not invent article modifiers, options, compatibility prose vocabulary, an
+  invert utility, or a merge plugin.
+- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary, `@preset "articles"` for the official long-form recipe, and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 
 ## Start Here
@@ -43,8 +50,9 @@ make output easy to infer from the token text.
 1. For a first setup or installation answer, read [getting-started](references/getting-started.md).
 2. For utility syntax, conditions, values, grouping, theme variables, or directives, read [syntax](references/syntax.md).
 3. For standard utility families or Tailwind translation, read [standard-preset](references/standard-preset.md).
-4. For framework, build, CLI, icon, inspector, class merging, or editor setup, read [integrations](references/integrations.md).
-5. Choose the smallest reference that matches the task. Do not load every reference by default.
+4. For the `article:base` long-form recipe, read [articles-preset](references/articles-preset.md).
+5. For framework, build, CLI, icon, inspector, class merging, or editor setup, read [integrations](references/integrations.md).
+6. Choose the smallest reference that matches the task. Do not load every reference by default.
 
 ## Reference Map
 
@@ -53,4 +61,5 @@ make output easy to infer from the token text.
 | Install TeaCSS, wire a new app, or explain the first working setup | [getting-started](references/getting-started.md) |
 | Write or explain TeaCSS utility syntax, conditions, values, grouping, theme variables, or `@apply` | [syntax](references/syntax.md) |
 | Choose standard preset utilities or translate Tailwind classes | [standard-preset](references/standard-preset.md) |
+| Style readable semantic long-form content with `article:base` | [articles-preset](references/articles-preset.md) |
 | Configure Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icons, inspector, `cn`, VS Code, or language-server usage | [integrations](references/integrations.md) |

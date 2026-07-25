@@ -125,6 +125,29 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     }
   });
 
+  it("registers the articles preset alias as a watch dependency", async () => {
+    const dependencies: string[] = [];
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-articles-facade-"));
+    const facadeDirectory = join(root, "node_modules/teacss");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-articles");
+    const presetEntry = join(presetDirectory, "index.mjs");
+
+    try {
+      await mkdir(presetDirectory, { recursive: true });
+      await writeFile(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
+      await writeFile(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-articles", type: "module", exports: "./index.mjs" }));
+      await writeFile(presetEntry, 'export default { name: "nested-articles" };\n');
+      const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+
+      await run('@preset "articles";\n@teacss;', join(root, "index.css"));
+
+      const resolvedPresetEntry = await realpath(presetEntry);
+      expect(dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("registers and reloads a local preset dependency graph", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-preset-graph-"));
     const entry = join(root, "index.css");
