@@ -1,6 +1,6 @@
-import { isCssIdentifier } from "@teacss/rule-helpers";
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
+import { cssNamedColors } from "../constants";
+import { isCssIdentifier } from "../css-identifier";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "../css-syntax";
 import { cssAngleRe, cssNumberRe, cssPercentageRe, inferNumericFunction } from "./numeric";
 import { interpolationOutputs, isValidArbitrarySubstitutionFunction, isValidAttrFunctionArgs, isValidSubstitutionFunction } from "./substitution";
 import { type CssFunctionCall, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";

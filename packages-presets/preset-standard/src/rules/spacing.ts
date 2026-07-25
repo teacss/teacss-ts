@@ -1,7 +1,7 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
 import { directionMap, insetEdgeMap, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
-import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;

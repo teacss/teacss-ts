@@ -1,6 +1,6 @@
-import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "@teacss/rule-helpers";
-import { globalKeywords } from "@teacss/rule-helpers/constants";
-import { findClosingParenthesis } from "@teacss/rule-helpers/css-syntax";
+import { globalKeywords } from "../constants";
+import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "../css-identifier";
+import { findClosingParenthesis } from "../css-syntax";
 
 const excludedCustomIdentifiers = new Set(["default", ...globalKeywords]);
 

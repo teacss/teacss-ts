@@ -1,5 +1,5 @@
-export { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
-export { isCssColorValue } from "./css-syntax/color";
+export { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
+export { isCssColorValue } from "./css-value-syntax/color";
 export {
   cssLengthPercentageRe,
   cssLengthPercentageWithOptionalUnitRe,
@@ -17,6 +17,6 @@ export {
   nonnegativeCssLengthPercentageRe,
   nonnegativeCssNumberRe,
   simpleCssLengthPercentageRe,
-} from "./css-syntax/numeric";
-export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-syntax/substitution";
-export { normalizedCssIdentifier } from "./css-syntax/tokenizer";
+} from "./css-value-syntax/numeric";
+export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-value-syntax/substitution";
+export { normalizedCssIdentifier } from "./css-value-syntax/tokenizer";

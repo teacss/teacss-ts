@@ -2,7 +2,7 @@ import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { directionSize, makeGlobalRules } from "../helpers";
-import { isCssLengthValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isCssLengthValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const overflowClipVisualBoxes = new Set(["content-box", "padding-box", "border-box"]);

@@ -2,7 +2,7 @@ import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, makeGlobalRules } from "../helpers";
-import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");

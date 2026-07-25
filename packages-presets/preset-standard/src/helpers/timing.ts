@@ -1,7 +1,7 @@
 import { getOwn, h } from "@teacss/rule-helpers";
 import { easingKeywords } from "../constants";
 import type { Theme } from "../types";
-import { cssNumberRe, cssPercentageRe, inferNumericFunction, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
+import { cssNumberRe, cssPercentageRe, inferNumericFunction, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 
 /**
  * Resolve a transition/animation `timing-function` value (shared by `timing:` and

@@ -14,6 +14,7 @@
     ".": "./dist/index.js",
     "./constants": "./dist/constants.js",
     "./css-syntax": "./dist/css-syntax.js",
+    "./css-value-syntax": "./dist/css-value-syntax.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",

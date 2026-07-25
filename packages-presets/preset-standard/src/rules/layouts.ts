@@ -2,7 +2,7 @@ import type { Rule } from "@teacss/core";
 import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { makeGlobalRules } from "../helpers";
-import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
 import type { Theme } from "../types";
 

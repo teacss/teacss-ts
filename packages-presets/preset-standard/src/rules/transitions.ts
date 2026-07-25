@@ -2,7 +2,7 @@ import type { Rule, RuleContext } from "@teacss/core";
 import { getOwn, h } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { makeGlobalRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeyword, resolveKeywordList } from "../helpers/keyword-syntax";
 import type { Theme } from "../types";
 

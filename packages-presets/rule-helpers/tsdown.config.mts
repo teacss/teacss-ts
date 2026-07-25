@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     constants: "src/constants.ts",
     "css-syntax": "src/css-syntax.ts",
+    "css-value-syntax": "src/css-value-syntax.ts",
     index: "src/index.ts",
   },
   deps: {

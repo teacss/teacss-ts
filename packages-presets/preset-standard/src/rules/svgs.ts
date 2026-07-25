@@ -19,7 +19,7 @@ import {
   normalizedCssIdentifier,
   splitTopLevelCommas,
   splitTopLevelWhitespace,
-} from "../helpers/css-value-syntax";
+} from "@teacss/rule-helpers/css-value-syntax";
 import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
 import { colors as defaultColors } from "../themes/colors";
 import type { Theme } from "../types";

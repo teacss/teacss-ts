@@ -2,7 +2,7 @@ import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from
 import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/rule-helpers";
 import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { applyOpacity, colorHandler, isValidOpacityModifier, splitOpacity } from "../helpers";
-import { isCssColorValue } from "../helpers/css-value-syntax";
+import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, normalizeShadowLength, splitShadowLayers } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 

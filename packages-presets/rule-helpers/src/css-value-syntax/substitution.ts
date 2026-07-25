@@ -1,5 +1,5 @@
-import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "@teacss/rule-helpers";
-import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier } from "../css-identifier";
+import { splitTopLevelCommas, splitTopLevelDelimiter, splitTopLevelWhitespace } from "../css-syntax";
 import { isCssCustomIdentifier, isCssDashedIdentifier, normalizedCssIdentifier, parseCompleteFunction } from "./tokenizer";
 
 /** True when a complete value is a syntactically valid unresolved var() or env() substitution. */

@@ -1,7 +1,7 @@
 import { h, unitOnlyRE } from "@teacss/rule-helpers";
 import { cssLengthUnitRESource, globalKeywords } from "@teacss/rule-helpers/constants";
 import { splitTopLevelCommas, topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
-import { hasDefiniteNegativeComponent, isCssLengthValue } from "./css-value-syntax";
+import { hasDefiniteNegativeComponent, isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const cssLengthRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthUnitRESource})?$`, "i");

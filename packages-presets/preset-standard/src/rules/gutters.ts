@@ -2,7 +2,7 @@ import { type Rule, type RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, makeGlobalRules, resolveThemeVariable } from "../helpers";
-import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {

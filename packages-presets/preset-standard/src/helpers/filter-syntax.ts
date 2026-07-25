@@ -1,5 +1,5 @@
 import { cssLengthUnitRESource } from "@teacss/rule-helpers";
-import { isCssColorValue, isCssLengthValue, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
+import { isCssColorValue, isCssLengthValue, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 
 const directLengthRe = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)${cssLengthUnitRESource}$`, "i");
 

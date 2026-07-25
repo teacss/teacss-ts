@@ -2,7 +2,7 @@ import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import { defineProperty, getOwn, h, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, isValidOpacityModifier, makeGlobalRules, resolveAlphaValue, splitOpacity } from "../helpers";
-import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
+import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
 

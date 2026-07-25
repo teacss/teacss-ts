@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { areCssSubstitutionFallbacksValid, inferNumericFunction, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "./css-value-syntax";
+import { areCssSubstitutionFallbacksValid, inferNumericFunction, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 
 describe("CSS value tokenizer facade", () => {
   it("normalizes identifiers without changing invalid escaped identifiers", () => {

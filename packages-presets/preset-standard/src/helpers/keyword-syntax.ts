@@ -1,5 +1,5 @@
 import { h } from "@teacss/rule-helpers";
-import { splitTopLevelCommas } from "./css-value-syntax";
+import { splitTopLevelCommas } from "@teacss/rule-helpers/css-value-syntax";
 
 export function resolveKeyword(value: string, allowed: ReadonlySet<string>): string | undefined {
   const indirect = h.cssvar.global(value);
