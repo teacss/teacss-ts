@@ -1,6 +1,5 @@
 import type { Arrayable } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
-import { camelToKebab } from "./camel-to-kebab";
+import { getOwn } from "./object-access";
 
 const passthroughThemeKeys = ["DEFAULT", "none", "auto", "full", "base"];
 
@@ -12,6 +11,13 @@ type ThemeVariableGroupKey<Theme> = {
   [K in keyof Theme]-?: Theme[K] extends ThemeVariableGroup | undefined ? K : never;
 }[keyof Theme] &
   string;
+
+/**
+ * Convert a camelCase theme key to its kebab-case CSS variable segment.
+ */
+export function camelToKebab(value: string): string {
+  return value.replace(/[A-Z]/g, (character) => `-${character.toLowerCase()}`);
+}
 
 function toThemeKey(props: Arrayable<string>): string {
   return typeof props === "string" ? props : props.join("-");

@@ -1,8 +1,10 @@
-import { h, unitOnlyRE } from "@teacss/rule-helpers";
-import { cssLengthUnitRESource, globalKeywords } from "@teacss/rule-helpers/constants";
-import { splitTopLevelCommas, topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
-import { hasDefiniteNegativeComponent, isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
-import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
+import { decodeArbitraryValue } from "./arbitrary-value";
+import { cssLengthUnitRESource, globalKeywords } from "./constants";
+import { isCssVariableToken } from "./css-variable-token";
+import { splitTopLevelCommas, topLevelWhitespaceSpans } from "./css-syntax";
+import { hasDefiniteNegativeComponent, isCssLengthValue } from "./css-value-syntax";
+import { unitOnlyRE } from "./css-value-patterns";
+import { h } from "./standard-value-handler";
 
 const cssLengthRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthUnitRESource})?$`, "i");
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;

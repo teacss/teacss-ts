@@ -1,9 +1,8 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { getOwn, h } from "@teacss/rule-helpers";
+import { getOwn, h, resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { makeGlobalRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
-import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
-import { isCssString, resolveKeywordList } from "../helpers/keyword-syntax";
+import { makeGlobalRules, resolveTimingFunction } from "../helpers";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssString, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**

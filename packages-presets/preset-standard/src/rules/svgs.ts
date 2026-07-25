@@ -1,8 +1,8 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
-import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { h, isBareDashedIdentifier, isValidOpacityModifier, makeGlobalValueRule, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers";
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import * as constants from "../constants";
-import { colorHandler, isDefiniteColor, isValidOpacityModifier, makeGlobalRules, resolveAlphaValue, splitOpacity } from "../helpers";
+import { colorHandler, isDefiniteColor, makeGlobalRules } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,
@@ -20,7 +20,6 @@ import {
   splitTopLevelCommas,
   splitTopLevelWhitespace,
 } from "@teacss/rule-helpers/css-value-syntax";
-import { isBareDashedIdentifier } from "../helpers/merge-value-syntax";
 import { colors as defaultColors } from "../themes/colors";
 import type { Theme } from "../types";
 

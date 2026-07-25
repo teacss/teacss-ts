@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, splitShadowLayers } from "./shadow-syntax";
+import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, splitShadowLayers } from "@teacss/rule-helpers";
 
 describe("shadow syntax", () => {
   it("splits only top-level shadow layers", () => {

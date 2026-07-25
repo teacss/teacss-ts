@@ -1,10 +1,6 @@
 import type { RuleContext } from "@teacss/core";
-import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
-import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { applyOpacity, cssNamedColors, getOwn, h, isValidOpacityModifier, splitOpacity } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
-import { isValidOpacityModifier } from "./opacity";
-
-export { cssNamedColors };
 
 /**
  * Shared color grammar, reused by every color-valued rule (`text-color:`,
@@ -23,18 +19,6 @@ export function resolveStopColor(val: string, theme: Theme): string | undefined 
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
   const resolved = resolveColor(colorPart, theme);
   return resolved != null ? applyOpacity(resolved, opacity) : undefined;
-}
-
-/** Apply an optional `/NN` opacity (number 0–100) to a color via `color-mix(in oklab, …)`; otherwise return the color unchanged. */
-export function applyOpacity(color: string, opacity?: string): string {
-  if (opacity != null && isValidOpacityModifier(opacity)) return `color-mix(in oklab, ${color} ${Number(opacity)}%, transparent)`;
-  return color;
-}
-
-/** Split a color value on a depth-0 `/` into [color, opacity?]. */
-export function splitOpacity(value: string): [color: string, opacity?: string] {
-  const separator = findLastTopLevelDelimiter(value, "/");
-  return separator < 0 ? [value] : [value.slice(0, separator), value.slice(separator + 1)];
 }
 
 /**

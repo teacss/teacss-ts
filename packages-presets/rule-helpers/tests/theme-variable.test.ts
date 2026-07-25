@@ -1,7 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { resolveThemeVariable } from "./resolve-theme-variable";
+import { camelToKebab, resolveThemeVariable } from "@teacss/rule-helpers";
 
 describe("resolveThemeVariable", () => {
+  it("converts camel-case group names to CSS variable segments", () => {
+    expect(camelToKebab("fontFamily")).toEqual("font-family");
+    expect(camelToKebab("spacing")).toEqual("spacing");
+  });
+
   it("resolves theme variable references with fast string and array keys", () => {
     const theme = {
       spacing: {

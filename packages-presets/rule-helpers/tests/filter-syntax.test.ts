@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { isValidDropShadowArgument } from "./filter-syntax";
+import { isValidDropShadowArgument } from "@teacss/rule-helpers/css-value-syntax";
 
 describe("drop-shadow argument grammar", () => {
   it("accepts unresolved substitutions before or after a color", () => {

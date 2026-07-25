@@ -1,8 +1,8 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
-import { h, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { h, makeGlobalValueRule, resolveThemeVariable } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalRules, radiusConflictKeys, radiusCornersForConflict } from "../helpers";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import type { Theme } from "../types";
 

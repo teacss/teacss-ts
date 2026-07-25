@@ -1,5 +1,5 @@
-import { h } from "@teacss/rule-helpers";
-import { splitTopLevelCommas } from "@teacss/rule-helpers/css-value-syntax";
+import { splitTopLevelCommas } from "./css-syntax";
+import { h } from "./standard-value-handler";
 
 export function resolveKeyword(value: string, allowed: ReadonlySet<string>): string | undefined {
   const indirect = h.cssvar.global(value);
@@ -18,8 +18,4 @@ export function resolveKeywordList(value: string, allowed: ReadonlySet<string>):
   if (global != null) return global;
   const items = splitTopLevelCommas(arbitrary);
   return items.length > 0 && items.every((item) => allowed.has(item)) ? arbitrary : undefined;
-}
-
-export function isCssString(value: string): boolean {
-  return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
 }
