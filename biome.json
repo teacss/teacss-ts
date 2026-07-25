@@ -2,11 +2,12 @@
   "extends": ["@devjskit/biome-config"],
   "files": {
     "includes": [
+      "**/*",
       "!**/node_modules/**/*",
       "!**/dist/**/*",
       "!**/build/**/*",
       "!**/.astro/**/*",
-      "!**/.codex/**/*",
+      "!.codex/**/*",
       "!**/.github/**/*",
       "!**/.vscode/**/*",
       "!**/.next/**/*",
