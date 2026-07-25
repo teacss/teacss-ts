@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
@@ -6,6 +7,7 @@ import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 const companionDocumentedPrefixes = ["layout"];
+const standardPresetReference = readFileSync(new URL("../skills/teacss/references/standard-preset.md", import.meta.url), "utf8");
 
 describe("preset-standard autocomplete", () => {
   it("parses every standard template without silently dropping suggestions", async () => {
@@ -45,6 +47,18 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("line-height:none")).toEqual([]);
     expect(await autocomplete.suggest("all:")).toEqual([]);
     expect(await autocomplete.suggest("hover:")).toEqual([]);
+  });
+
+  it("documents the complete deliberate bare utility inventory", async () => {
+    const generator = await generatorPromise;
+    const autocomplete = createAutocomplete(generator);
+    const bareUtilities = [...(await autocomplete.enumerate())].filter((token) => !token.includes(":")).sort();
+
+    expect(bareUtilities).toEqual(["backdrop-grayscale", "backdrop-invert", "backdrop-sepia", "divide-x", "divide-y", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse"]);
+    expect(standardPresetReference).toContain(`mask-g-linear mask-g-radial mask-g-conic
+divide-x divide-y
+backdrop-grayscale backdrop-invert backdrop-sepia
+space-x-reverse space-y-reverse space-a-reverse space-c-reverse`);
   });
 
   it("documents every emitted completion prefix in the generated vocabulary", async () => {

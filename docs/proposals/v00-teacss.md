@@ -41,6 +41,14 @@ Current language rules:
 
 - Use colon syntax such as `p:4`, never dash syntax such as `p-4`. Negative
   values stay on the value side: `m:-4`.
+- Built-in bare `keyword` names come from closed preset-owned vocabularies; they
+  are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
+  can add names. The standard preset currently owns the three `mask-g-*`
+  generated-mask activators, `divide-x` / `divide-y`, the bare
+  `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
+  four `space-*-reverse` modifiers. `space-x:reverse` is a spacing value, not
+  the reverse modifier: it is unmatched by the default theme but becomes valid
+  when a custom spacing key named `reverse` exists.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback,
   `$name:value` defines one, and a trailing `!` requests important output.
 - Conditions always follow the utility: write `p:4@hover` and

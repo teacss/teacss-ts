@@ -402,18 +402,33 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 
 ## Bare Utilities
 
-The standard preset reserves bare static utilities for deliberate composer
-activators:
+The standard preset owns a closed, deliberate bare-utility vocabulary:
 
 ```txt
 mask-g-linear mask-g-radial mask-g-conic
+divide-x divide-y
+backdrop-grayscale backdrop-invert backdrop-sepia
+space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-Property values always use an explicit property prefix. Position uses
-`position:relative`, `position:absolute`, and `position:sticky`; display and
-visibility use `d:flex`, `d:block`, `d:grid`, and `vis:hidden`; box sizing uses
-`box-sizing:border-box` or `box-sizing:content-box`. The corresponding bare CSS
-keywords are not standard-preset utilities.
+- The three `mask-g-*` activators enable additive generated-mask families.
+- `divide-x` and `divide-y` create `1px` physical separators. Use
+  `divide-x-width:*` or `divide-y-width:*` for an explicit width.
+- The three bare `backdrop-*` defaults apply their filter at `100%`; their
+  explicit `:100` forms are also available.
+- The four `space-*-reverse` modifiers reverse the matching child-spacing axis
+  and coexist with `space-*:<size>`.
+
+`space-x:reverse` is not the reverse modifier. It is unmatched with the default
+theme, but remains a legitimate spacing value if a custom spacing key named
+`reverse` exists. Use the bare `space-x-reverse` modifier when direction is the
+intent.
+
+This finite inventory does not make CSS property values generally available as
+bare utilities. Position uses `position:relative`, `position:absolute`, and
+`position:sticky`; display and visibility use `d:flex`, `d:block`, `d:grid`,
+and `vis:hidden`; box sizing uses `box-sizing:border-box` or
+`box-sizing:content-box`. Do not infer corresponding bare CSS keywords.
 
 ## Tailwind Translation Pattern
 
