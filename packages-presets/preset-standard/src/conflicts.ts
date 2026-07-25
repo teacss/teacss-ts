@@ -4,6 +4,7 @@ import {
   backdropFilterComponentAtoms,
   borderImageAtoms,
   filterComponentAtoms,
+  positionAtoms,
   rawTransformAtoms,
   scaleXAtom,
   scaleYAtom,
@@ -190,7 +191,7 @@ const overlaps = defineOverlaps({
   // Layout
   d: "display",
   "box-sizing": sameAtom,
-  position: ["position", "position-anchor"],
+  position: [...positionAtoms],
   "position-anchor": sameAtom,
   vis: "visibility",
   flex: flexAtoms,
@@ -480,6 +481,11 @@ const overlaps = defineOverlaps({
 });
 
 const keywords: Record<string, ConflictAtoms> = {
+  static: positionAtoms,
+  relative: positionAtoms,
+  absolute: positionAtoms,
+  fixed: positionAtoms,
+  sticky: positionAtoms,
   "divide-x": "divide-x-width",
   "divide-y": "divide-y-width",
   "backdrop-grayscale": backdropFilterComponentAtoms["backdrop-grayscale"],

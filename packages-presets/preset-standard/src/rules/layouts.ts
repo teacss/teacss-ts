@@ -66,7 +66,7 @@ export const layouts: Rule<Theme>[] = [
   ...makeGlobalRules("vis", constants.visibilityValues, { property: "visibility" }),
   ...makeGlobalRules("float", constants.floatValues),
   ...makeGlobalRules("clear", constants.clearValues),
-  ...makeGlobalRules("position", constants.positionValues),
+  ...makeGlobalRules(["position", false], constants.positionValues),
   ...makeStaticRules("z-index", constants.zIndexValues),
   ...makeGlobalRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),

@@ -16,5 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.6-position-bare-values.md`](v00.6-position-bare-values.md) —
-  accepted P1 contract for the five bare CSS `position` values.
+None.

@@ -119,6 +119,23 @@ describe("StandardGeneratedTokenReference", () => {
     expect(tokenListCount(html)).toEqual(1);
   });
 
+  it("separates bare position values from the supported prefixed forms", () => {
+    const rows = [
+      standardGeneratedReferenceRow("relative", "position:relative;", "Uses the bare relative value."),
+      standardGeneratedReferenceRow("absolute", "position:absolute;", "Uses the bare absolute value."),
+      standardGeneratedReferenceRow("position:relative", "position:relative;", "Uses the prefixed relative value."),
+      standardGeneratedReferenceRow("position:absolute", "position:absolute;", "Uses the prefixed absolute value."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="position-test" property="position" rows={rows} />);
+
+    expect(html.includes('data-reference-subgroup="position-prefixed-values"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="position-bare-values"')).toEqual(true);
+    expect(html.includes(">position:* forms</p>")).toEqual(true);
+    expect(html.includes(">bare position values</p>")).toEqual(true);
+    expect(html.includes("position aliases")).toEqual(false);
+  });
+
   it("separates property keywords, authored forms, and globals", () => {
     const rows = [
       standardGeneratedReferenceRow("z-index:auto", "z-index:auto;", "Uses normal stacking order."),

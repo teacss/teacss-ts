@@ -17,9 +17,11 @@ make output easy to infer from the token text.
   `hstack`, `vstack`, `center`, and `inline-center`; custom generator shortcuts
   should follow the same naming convention.
 - Treat built-in `keyword` names as finite preset-owned vocabulary, not
-  permission to invent bare CSS keyword utilities such as `flex` or `relative`.
-  Custom generator rules and shortcuts can add names; consult the standard
-  preset's bare-token inventory before using a built-in one.
+  permission to invent bare CSS keyword utilities such as `flex` or `grid`.
+  The standard preset deliberately supports the five bare position values
+  `static`, `relative`, `absolute`, `fixed`, and `sticky`. Custom generator
+  rules and shortcuts can add names; consult the standard preset's bare-token
+  inventory before using a built-in one.
 - Put conditions after the utility: `p:4@hover` and `content:empty@::before`; never use property-side forms such as `hover:p:4` or `before:content:empty`.
 - Put negative values on the value side: `m:-4`, not `-m:4`.
 - Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback.

@@ -65,9 +65,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(19_740);
-    expect(new Set(generatedClasses).size).toEqual(19_740);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("9f56cec78c77a5ea8e439c26264cf3e56ae8bfff1063248febc0f36687fb26ff");
+    expect(generatedClasses.length).toEqual(19_745);
+    expect(new Set(generatedClasses).size).toEqual(19_745);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("842c3adbd604402ae3eb9b5e2cd80da8ca65ba6b76a26d33dbe66bdc39c1dfcd");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {
@@ -332,8 +332,16 @@ describe("gen-vocab script", () => {
     expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")).toEqual(undefined);
     expect(tables.typography["word-break"].find((row) => row.class === "word-break:all")).toEqual(undefined);
     expect(tables.typography["text-transform"].find((row) => row.class === "text-transform:normalcase")).toEqual(undefined);
-    expect(tables.layouts.position.find((row) => row.class === "relative")).toEqual(undefined);
     expect(tables.tables["border-collapse"].find((row) => row.class === "border-collapse")).toEqual(undefined);
+  });
+
+  it("publishes bare and prefixed position values on one reference page", () => {
+    expect(tables.layouts.position.find((row) => row.class === "static")?.css).toEqual("position:static;");
+    expect(tables.layouts.position.find((row) => row.class === "relative")?.css).toEqual("position:relative;");
+    expect(tables.layouts.position.find((row) => row.class === "absolute")?.css).toEqual("position:absolute;");
+    expect(tables.layouts.position.find((row) => row.class === "fixed")?.css).toEqual("position:fixed;");
+    expect(tables.layouts.position.find((row) => row.class === "sticky")?.css).toEqual("position:sticky;");
+    expect(tables.layouts.position.find((row) => row.class === "position:relative")?.css).toEqual("position:relative;");
   });
 
   it("does not publish unapproved duplicate non-escape tokens with identical CSS", () => {

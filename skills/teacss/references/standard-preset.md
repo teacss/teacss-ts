@@ -408,6 +408,7 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 The standard preset owns a closed, deliberate bare-token vocabulary:
 
 ```txt
+static relative absolute fixed sticky
 hstack vstack center inline-center
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
@@ -415,6 +416,8 @@ backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
+- `static`, `relative`, `absolute`, `fixed`, and `sticky` directly set
+  `position`; the corresponding `position:*` forms remain supported.
 - `hstack`, `vstack`, `center`, and `inline-center` are the fixed layout
   shortcuts above.
 - The three `mask-g-*` activators enable additive generated-mask families.
@@ -426,9 +429,8 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
   and coexist with `space-*:<size>`.
 
 This finite inventory does not make CSS property values generally available as
-bare tokens. Position uses `position:relative`, `position:absolute`, and
-`position:sticky`; display and visibility use `d:flex`, `d:block`, `d:grid`,
-and `vis:hidden`; box sizing uses `box-sizing:border-box` or
+bare tokens. Display and visibility use `d:flex`, `d:block`, `d:grid`, and
+`vis:hidden`; box sizing uses `box-sizing:border-box` or
 `box-sizing:content-box`. Do not infer corresponding bare CSS keywords.
 
 ## Tailwind Translation Pattern

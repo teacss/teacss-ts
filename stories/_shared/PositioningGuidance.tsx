@@ -38,7 +38,7 @@ function boxSizingGuidance(value: string, className: string) {
 }
 
 function positionGuidance(value: string, className: string) {
-  const prefix = className.includes(":") ? "" : "Bare shorthand: ";
+  const prefix = className.includes(":") ? "" : "Bare value: ";
   if (value === "static") return `${prefix}uses normal document flow; inset and z-index do not position the element.`;
   if (value === "relative") return `${prefix}keeps the original space but lets inset offsets nudge the box and creates a positioning context for absolute children.`;
   if (value === "absolute") return `${prefix}removes the box from normal flow and positions it against the nearest positioned ancestor.`;

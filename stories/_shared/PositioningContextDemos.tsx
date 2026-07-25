@@ -458,7 +458,9 @@ function PositionCornerSample({ containerClassName, childClassName }: { containe
       <PositionTokenRow tokens={[containerClassName, childClassName, "i-t:2x", "i-r:2x"]} />
       <div className={`${containerClassName} ${positionSurfaceClassName} min-h:[104px] p:3x`} data-position-corner-context={containerClassName}>
         <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">containing block</span>
-        <span className={`${childClassName} i-t:2x i-r:2x z-index:10 ${boxClassName}`}>top-right</span>
+        <span className={`${childClassName} i-t:2x i-r:2x z-index:10 ${boxClassName}`} data-position-corner-target={childClassName}>
+          top-right
+        </span>
         <span className={`${childClassName} i-b:2x i-l:2x z-index:10 ${boxClassName}`}>bottom-left</span>
       </div>
     </div>
@@ -502,14 +504,14 @@ function PositionStickySample({ className }: { className: string }) {
 const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Normal and relative flow",
-    note: "position:static keeps the normal flow box and ignores inset offsets. position:relative keeps its slot but can be nudged by inset utilities.",
+    note: "static keeps the normal flow box and ignores inset offsets. relative keeps its slot but can be nudged by inset utilities.",
     samples: [
       {
         key: "position-flow",
         node: (
           <div className={samplesClassName}>
-            <PositionFlowSample className="position:static" label="static" />
-            <PositionFlowSample className="position:relative" label="relative" />
+            <PositionFlowSample className="static" label="static" />
+            <PositionFlowSample className="relative" label="relative" />
           </div>
         ),
       },
@@ -517,24 +519,24 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Absolute positioning",
-    note: "position:absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
+    note: "absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
     samples: [
       {
         key: "position-absolute",
-        node: <PositionCornerSample containerClassName="position:relative" childClassName="position:absolute" />,
+        node: <PositionCornerSample containerClassName="relative" childClassName="absolute" />,
       },
     ],
   },
   {
     title: "Viewport and sticky layers",
-    note: "position:fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. position:sticky flows normally until the scroll container reaches the chosen inset.",
+    note: "fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. sticky flows normally until the scroll container reaches the chosen inset.",
     samples: [
       {
         key: "position-layered",
         node: (
           <div className={samplesClassName}>
-            <PositionFixedSample className="position:fixed" />
-            <PositionStickySample className="position:sticky" />
+            <PositionFixedSample className="fixed" />
+            <PositionStickySample className="sticky" />
           </div>
         ),
       },
@@ -696,8 +698,8 @@ export function PositionDemo() {
       title="position"
       intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling."
       property="position"
-      label="position: / bare shorthands"
-      note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets."
+      label="bare values / position:"
+      note="Use static, relative, absolute, fixed, or sticky to choose how the element participates in normal flow. The position:* forms remain supported."
       exampleGroups={positionExampleGroups}
     />
   );

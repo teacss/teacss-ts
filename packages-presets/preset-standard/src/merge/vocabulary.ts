@@ -22,6 +22,7 @@ export const transitionAtoms = ["transition-property", "transition-timing-functi
 export const transitionPresetValues = new Set(["full", "none", "all", "colors", "opacity", "shadow", "transform"]);
 export const transitionPresetAtoms = atomGroup(...transitionAtoms);
 export const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
+export const positionAtoms = atomGroup("position", "position-anchor");
 
 export const filterComponentAtoms = {
   blur: standardAtom("filter", "blur"),

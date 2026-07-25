@@ -173,6 +173,26 @@
   ],
   "position": [
     {
+      "class": "static",
+      "css": "position:static;"
+    },
+    {
+      "class": "fixed",
+      "css": "position:fixed;"
+    },
+    {
+      "class": "absolute",
+      "css": "position:absolute;"
+    },
+    {
+      "class": "relative",
+      "css": "position:relative;"
+    },
+    {
+      "class": "sticky",
+      "css": "position:sticky;"
+    },
+    {
       "class": "position:static",
       "css": "position:static;"
     },

@@ -43,11 +43,14 @@ Current language rules:
   values stay on the value side: `m:-4`.
 - Built-in bare `keyword` names come from closed preset-owned vocabularies; they
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
-  can add names. The standard preset currently owns the `hstack` / `vstack` /
-  `center` / `inline-center` layout shortcuts, the three `mask-g-*`
+  can add names. The standard preset currently owns the five `position`
+  keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
+  `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the three `mask-g-*`
   generated-mask activators, `divide-x` / `divide-y`, the bare
   `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
-  four `space-*-reverse` modifiers.
+  four `space-*-reverse` modifiers. The five position keywords are direct
+  utilities; their `position:*` forms remain supported, and both spellings
+  share the same merge footprint.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback,
   `$name:value` defines one, and a trailing `!` requests important output.
 - Conditions always follow the utility: write `p:4@hover` and
