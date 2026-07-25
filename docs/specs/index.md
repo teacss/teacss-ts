@@ -16,5 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.4-center-shortcut-name.md`](v00.4-center-shortcut-name.md) — accepted,
-  P1: rename the centered layout Shortcut from `cstack` to `center`.
+None.

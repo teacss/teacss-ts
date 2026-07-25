@@ -21,7 +21,8 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
     expect(await autocomplete.suggest("hsta")).toEqual(["hstack"]);
     expect(await autocomplete.suggest("vsta")).toEqual(["vstack"]);
-    expect(await autocomplete.suggest("csta")).toEqual(["cstack"]);
+    expect(await autocomplete.suggest("cent")).toEqual(["center"]);
+    expect(await autocomplete.suggest("csta")).toEqual([]);
     expect(await autocomplete.suggest("layout:")).toEqual([]);
     expect(await autocomplete.suggest("reset:")).toEqual(["reset:a", "reset:button", "reset:input-text", "reset:li", "reset:menu", "reset:ol", "reset:select", "reset:textarea", "reset:ul", "reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
@@ -57,8 +58,8 @@ describe("preset-standard autocomplete", () => {
     const autocomplete = createAutocomplete(generator);
     const bareUtilities = [...(await autocomplete.enumerate())].filter((token) => !token.includes(":")).sort();
 
-    expect(bareUtilities).toEqual(["backdrop-grayscale", "backdrop-invert", "backdrop-sepia", "cstack", "divide-x", "divide-y", "hstack", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse", "vstack"]);
-    const documentedBareTokens = `hstack vstack cstack
+    expect(bareUtilities).toEqual(["backdrop-grayscale", "backdrop-invert", "backdrop-sepia", "center", "divide-x", "divide-y", "hstack", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse", "vstack"]);
+    const documentedBareTokens = `hstack vstack center
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

@@ -4,9 +4,9 @@ import { assertMatched, assertMerge, assertShortcut, tester } from "../../tests/
 describe("layout", () => {
   assertShortcut("hstack", ".hstack{display:flex;flex-direction:row;align-items:center;}");
   assertShortcut("vstack", ".vstack{display:flex;flex-direction:column;}");
-  assertShortcut("cstack", ".cstack{display:flex;justify-content:center;align-items:center;}");
+  assertShortcut("center", ".center{display:flex;justify-content:center;align-items:center;}");
 
-  assertShortcut("cstack@hover", ".cstack\\@hover:hover{display:flex;justify-content:center;align-items:center;}");
+  assertShortcut("center@hover", ".center\\@hover:hover{display:flex;justify-content:center;align-items:center;}");
   assertShortcut("vstack!", ".vstack\\!{display:flex !important;flex-direction:column !important;}");
 
   it("keeps explicit layout utilities in the later utilities layer", async () => {
@@ -17,9 +17,10 @@ describe("layout", () => {
   });
 
   assertMerge(["hstack", "vstack"], "vstack");
-  assertMerge(["vstack", "cstack"], "cstack");
-  assertMerge(["cstack", "hstack"], "hstack");
+  assertMerge(["vstack", "center"], "center");
+  assertMerge(["center", "hstack"], "hstack");
 
+  assertMatched("cstack", []);
   assertMatched("layout:row", []);
   assertMatched("layout:stack", []);
   assertMatched("layout:center", []);

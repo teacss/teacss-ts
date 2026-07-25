@@ -46,7 +46,7 @@ includes three fixed, theme-neutral flexbox shortcuts:
 | --- | --- |
 | `hstack` | `d:flex flex-direction:row align-items:center` |
 | `vstack` | `d:flex flex-direction:column` |
-| `cstack` | `d:flex align-items:center justify-content:center` |
+| `center` | `d:flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Compose spacing, sizing, wrapping,
 and responsive changes with ordinary utilities; the later `utilities` layer can
@@ -136,7 +136,7 @@ interaction utilities.
 Bare keywords are a closed standard-preset vocabulary:
 
 ```txt
-hstack vstack cstack
+hstack vstack center
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

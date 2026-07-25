@@ -9,7 +9,7 @@ describe("LayoutDemo", () => {
     expect((html.match(/data-layout-shortcut=/g) ?? []).length).toEqual(3);
     expect(html.includes('data-layout-shortcut="hstack"')).toEqual(true);
     expect(html.includes('data-layout-shortcut="vstack"')).toEqual(true);
-    expect(html.includes('data-layout-shortcut="cstack"')).toEqual(true);
+    expect(html.includes('data-layout-shortcut="center"')).toEqual(true);
     expect(html.includes("data-demo-section-row")).toEqual(false);
   });
 
@@ -18,6 +18,6 @@ describe("LayoutDemo", () => {
 
     expect(html.includes("hstack gap:2x")).toEqual(true);
     expect(html.includes("vstack gap:2x")).toEqual(true);
-    expect(html.includes("cstack min-block-size:[120px]")).toEqual(true);
+    expect(html.includes("center min-block-size:[120px]")).toEqual(true);
   });
 });

@@ -165,7 +165,7 @@ export const declarationGroups = nullRecord<readonly string[] | null>({
 export const exactKeywordGroups = nullRecord({
   hstack: layoutShortcutGroup,
   vstack: layoutShortcutGroup,
-  cstack: layoutShortcutGroup,
+  center: layoutShortcutGroup,
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
   "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),

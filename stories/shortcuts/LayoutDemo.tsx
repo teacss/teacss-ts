@@ -36,8 +36,8 @@ export function LayoutDemo() {
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>cstack</TokenLabel>}>
-          <div data-layout-shortcut="cstack" className={`${demoFrameClassName} cstack min-block-size:[120px]`}>
+        <LabeledSample label={<TokenLabel>center</TokenLabel>}>
+          <div data-layout-shortcut="center" className={`${demoFrameClassName} center min-block-size:[120px]`}>
             <span className={itemClassName}>Centered</span>
           </div>
         </LabeledSample>

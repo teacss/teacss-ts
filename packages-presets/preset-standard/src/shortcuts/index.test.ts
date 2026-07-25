@@ -7,7 +7,7 @@ describe("shortcuts", () => {
     expect(shortcuts).toEqual([
       ["hstack", "d:flex flex-direction:row align-items:center"],
       ["vstack", "d:flex flex-direction:column"],
-      ["cstack", "d:flex align-items:center justify-content:center"],
+      ["center", "d:flex align-items:center justify-content:center"],
     ]);
   });
 

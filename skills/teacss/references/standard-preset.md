@@ -40,7 +40,7 @@ fixed shortcuts for the three implemented flexbox arrangements:
 | --- | --- |
 | `hstack` | `d:flex flex-direction:row align-items:center` |
 | `vstack` | `d:flex flex-direction:column` |
-| `cstack` | `d:flex align-items:center justify-content:center` |
+| `center` | `d:flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Add spacing, sizing, wrapping,
 responsive conditions, or explicit alignment with ordinary utilities, which
@@ -49,7 +49,7 @@ emit later and can override the shortcut defaults:
 ```txt
 hstack gap:3x
 vstack max-w:[40rem]
-cstack min-h:[12rem]
+center min-h:[12rem]
 hstack flex-direction:column@sm
 ```
 
@@ -406,14 +406,14 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 The standard preset owns a closed, deliberate bare-token vocabulary:
 
 ```txt
-hstack vstack cstack
+hstack vstack center
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-- `hstack`, `vstack`, and `cstack` are the fixed layout shortcuts above.
+- `hstack`, `vstack`, and `center` are the fixed layout shortcuts above.
 - The three `mask-g-*` activators enable additive generated-mask families.
 - `divide-x` and `divide-y` create `1px` physical separators. Use
   `divide-x-width:*` or `divide-y-width:*` for an explicit width.
