@@ -140,16 +140,21 @@ function resolveOfficialPreset(packageName: string, requireFromBase: ReturnType<
   }
 }
 
-async function packagePresetDependenciesFromEntry(entryCss: string, base: string): Promise<string[]> {
-  const { parseEntry } = await import("@teacss/config");
+function packagePresetSpecifiers(presets: readonly string[]): string[] {
+  return presets.filter((specifier) => !specifier.startsWith(".") && !isAbsolute(specifier));
+}
+
+function packagePresetDependencies(specifiers: readonly string[], base: string): string[] {
   const requireFromBase = createRequire(resolve(base, "_"));
 
-  return parseEntry(entryCss)
-    .presets.filter((specifier) => !specifier.startsWith(".") && !isAbsolute(specifier))
-    .map((specifier) => {
-      const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
-      return officialPackage ? resolveOfficialPreset(officialPackage, requireFromBase) : requireFromBase.resolve(specifier);
-    });
+  return specifiers.map((specifier) => {
+    const officialPackage = Object.hasOwn(OFFICIAL_PRESET_PACKAGES, specifier) ? OFFICIAL_PRESET_PACKAGES[specifier] : undefined;
+    return officialPackage ? resolveOfficialPreset(officialPackage, requireFromBase) : requireFromBase.resolve(specifier);
+  });
+}
+
+function sameSpecifiers(left: readonly string[], right: readonly string[]): boolean {
+  return left.length === right.length && left.every((specifier, index) => specifier === right[index]);
 }
 
 export interface GenerateEntryCssOptions {
@@ -183,6 +188,8 @@ interface EntryGeneratorSnapshot extends GeneratorSnapshot {
 
 interface EntryRecoverySnapshot {
   id: string;
+  packagePresetDependencies: string[];
+  packagePresetSpecifiers: string[];
   state: EntryGeneratorSnapshot;
 }
 
@@ -341,8 +348,10 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         const entryId = resourcePath || resolve(entryBase, "index.css");
+        const currentPackagePresetSpecifiers = packagePresetSpecifiers(entry?.presets ?? []);
         let entryGenerator: Promise<EntryGeneratorSnapshot> | undefined;
         let resolvedEntryGenerator: EntryGeneratorSnapshot | undefined;
+        let resolvedPackagePresetDependencies: string[] | undefined;
         // The entry is (re)processed whenever its config (the entry CSS) changes —
         // replace this environment's @apply generator so this and subsequent
         // non-entry files resolve against the fresh config in watch/dev.
@@ -377,8 +386,13 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         }
 
         const commitEntryGenerator = () => {
-          if (resolvedEntryGenerator && entryGenerator && entryAttempts.get(environment.name) === entryGenerator) {
-            lastEntryGenerators.set(environment.name, { id: entryId, state: resolvedEntryGenerator });
+          if (resolvedEntryGenerator && resolvedPackagePresetDependencies && entryGenerator && entryAttempts.get(environment.name) === entryGenerator) {
+            lastEntryGenerators.set(environment.name, {
+              id: entryId,
+              packagePresetDependencies: resolvedPackagePresetDependencies,
+              packagePresetSpecifiers: currentPackagePresetSpecifiers,
+              state: resolvedEntryGenerator,
+            });
           }
         };
 
@@ -407,7 +421,16 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         if (hasEntryConfig) {
           const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }, state));
-          presetDependencies = Array.from(new Set([...(await packagePresetDependenciesFromEntry(working, entryBase)), ...state.sources]));
+          try {
+            resolvedPackagePresetDependencies = packagePresetDependencies(currentPackagePresetSpecifiers, entryBase);
+          } catch (error) {
+            const previous = lastEntryGenerators.get(environment.name);
+            const canRecover = previous?.id === entryId && sameSpecifiers(previous.packagePresetSpecifiers, currentPackagePresetSpecifiers) && previous.packagePresetDependencies.some((source) => !statSync(source, { throwIfNoEntry: false }));
+            if (!canRecover) throw error;
+            resolvedPackagePresetDependencies = previous.packagePresetDependencies;
+            api.logger.warn(`@teacss/rsbuild: keeping the last valid package preset dependencies for ${entryId} while package entries are unavailable`);
+          }
+          presetDependencies = Array.from(new Set([...resolvedPackagePresetDependencies, ...state.sources]));
         } else {
           activeGenerator ??= await getApplyGenerator(environment.name);
           const out = await generateWithGenerator(generateOptions, activeGenerator.generator);

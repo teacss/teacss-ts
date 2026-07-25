@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { spawnSync } from "node:child_process";
 import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { presetStandard } from "@teacss/preset-standard";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
 
@@ -174,6 +176,101 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+
+  it("keeps the last good package preset while its built entry is replaced", () => {
+    const moduleUrl = pathToFileURL(join(import.meta.dir, "index.ts")).href;
+    const script = `
+      import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+      import { tmpdir } from "node:os";
+      import { join } from "node:path";
+      import { pluginTeacss } from ${JSON.stringify(moduleUrl)};
+
+      const root = mkdtempSync(join(tmpdir(), "teacss-rsbuild-package-recovery-"));
+      const entry = join(root, "index.css");
+      const presetDirectory = join(root, "node_modules", "@fixture", "preset");
+      const presetDist = join(presetDirectory, "dist");
+      const presetEntry = join(presetDist, "index.mjs");
+      const changedPresetDirectory = join(root, "node_modules", "@fixture", "changed");
+      const entryCss = '@preset "@fixture/preset";\\n.brand { @apply brand-rule; }\\n@teacss;';
+      const changedEntryCss = '@preset "@fixture/changed";\\n.brand { @apply brand-rule; }\\n@teacss;';
+      const dependencies = [];
+      const missingDependencies = [];
+      let transform;
+      let beforeCompile;
+
+      try {
+        mkdirSync(presetDist, { recursive: true });
+        writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@fixture/preset", type: "module", exports: "./dist/index.mjs" }));
+        writeFileSync(presetEntry, 'export default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\\n');
+        mkdirSync(changedPresetDirectory, { recursive: true });
+        writeFileSync(join(changedPresetDirectory, "package.json"), JSON.stringify({ name: "@fixture/changed", type: "module", exports: "./dist/index.mjs" }));
+        writeFileSync(entry, entryCss);
+        const resolvedPresetEntry = realpathSync(presetEntry);
+
+        pluginTeacss().setup({
+          transform(_options, handler) {
+            transform = handler;
+          },
+          onBeforeEnvironmentCompile(handler) {
+            beforeCompile = handler;
+          },
+          logger: { info() {}, warn() {} },
+        });
+        const run = (code = entryCss) =>
+          transform({
+            code,
+            resourcePath: entry,
+            environment: { name: "web", config: { mode: "development", output: {} } },
+            addDependency: (file) => dependencies.push(file),
+            addMissingDependency: (file) => missingDependencies.push(file),
+            addContextDependency() {},
+          });
+        const css = (result) => (typeof result === "string" ? result : result.code);
+
+        const first = css(await run());
+        await beforeCompile({ environment: { name: "web" } });
+        let changedPresetRejected = false;
+        try {
+          await run(changedEntryCss);
+        } catch {
+          changedPresetRejected = true;
+        }
+        rmSync(presetDist, { recursive: true, force: true });
+        await beforeCompile({ environment: { name: "web" } });
+        const recovered = css(await run());
+        mkdirSync(presetDist, { recursive: true });
+        writeFileSync(presetEntry, 'export default { name: "brand-rebuilt", rules: [["brand-rule", { color: "blue" }]] };\\n');
+        await beforeCompile({ environment: { name: "web" } });
+        const rebuilt = css(await run());
+
+        console.log(
+          JSON.stringify({
+            changedPresetRejected,
+            firstRed: first.includes("color:red"),
+            initiallyWatched: dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry),
+            missingWatched: missingDependencies.includes(presetEntry) || missingDependencies.includes(resolvedPresetEntry),
+            rebuiltBlue: rebuilt.includes("color:blue"),
+            rebuiltRed: rebuilt.includes("color:red"),
+            recoveredRed: recovered.includes("color:red"),
+          }),
+        );
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    `;
+    const result = spawnSync("node", ["--no-warnings", "--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
+
+    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
+    expect(JSON.parse(result.stdout.trim())).toEqual({
+      changedPresetRejected: true,
+      firstRed: true,
+      initiallyWatched: true,
+      missingWatched: true,
+      rebuiltBlue: true,
+      rebuiltRed: false,
+      recoveredRed: true,
+    });
   });
 
   it("keeps the last good in-memory entry and watches a missing transitive dependency", async () => {
