@@ -1,11 +1,27 @@
 import { describe, expect, it } from "bun:test";
-import { defineVariants, type VariantProps } from "./index";
+import { type ClassProp, defineVariants, type VariantProps } from "./index";
 
 function assertTypeContracts() {
   const defaultsOnly = defineVariants({ defaults: "d:block" });
 
   // @ts-expect-error Defaults-only composers accept class props, not arbitrary variants.
   defaultsOnly({ arbitrary: "value" });
+
+  // @ts-expect-error ClassProp only accepts className.
+  const legacyClassProp: ClassProp = { class: "legacy" };
+  void legacyClassProp;
+
+  defineVariants({
+    variants: {
+      tone: {
+        primary: "primary",
+      },
+    },
+    compoundVariants: [
+      // @ts-expect-error Compound variants only accept className.
+      { tone: "primary", class: "legacy" },
+    ],
+  });
 }
 void assertTypeContracts;
 
@@ -17,7 +33,31 @@ describe("variant composition", () => {
     expect(typeof defineVariants).toEqual("function");
     expect(styles()).toEqual("d:flex align-items:center");
     expect(styles({ className: "justify-content:center" })).toEqual("d:flex align-items:center justify-content:center");
-    expect(nullVariants({ class: "p:2" })).toEqual("d:block p:2");
+    expect(nullVariants({ className: "p:2" })).toEqual("d:block p:2");
+  });
+
+  it("does not read legacy class fields from untyped inputs", () => {
+    const callerStyles = defineVariants({ defaults: "base" });
+    const compoundStyles = defineVariants({
+      defaults: "base",
+      compoundVariants: [{ class: "legacy-compound" }],
+    } as never);
+
+    expect(callerStyles({ class: "legacy-caller" } as never)).toEqual("base");
+    expect(compoundStyles()).toEqual("base");
+  });
+
+  it("treats class as an ordinary declared variant name", () => {
+    const styles = defineVariants({
+      variants: {
+        class: {
+          compact: "compact-variant",
+        },
+      },
+    });
+    const props: VariantProps<typeof styles> = { class: "compact" };
+
+    expect(styles(props)).toEqual("compact-variant");
   });
 
   it("composes variants, defaults, and caller classes without semantic merging", () => {
@@ -36,7 +76,7 @@ describe("variant composition", () => {
     const props: VariantProps<typeof styles> = { tone: "secondary" };
 
     expect(styles()).toEqual("p:1 d:block p:2 color:blue");
-    expect(styles({ ...props, class: "caller" })).toEqual("p:1 d:block p:3 color:red caller");
+    expect(styles({ ...props, className: "caller" })).toEqual("p:1 d:block p:3 color:red caller");
     expect(styles({ tone: null })).toEqual("p:1 d:block");
   });
 
@@ -130,9 +170,9 @@ describe("variant composition", () => {
         size: "small",
       },
       compoundVariants: [
-        { tone: "primary", size: "small", class: "default-compound" },
+        { tone: "primary", size: "small", className: "default-compound" },
         { tone: ["primary", "danger"], size: "large", className: "large-compound" },
-        { tone: "danger", size: "large", class: undefined, className: "fallback-class-name" },
+        { tone: "danger", size: "large", className: "fallback-class-name" },
       ],
     });
 
@@ -153,9 +193,9 @@ describe("variant composition", () => {
         tone: "default",
       },
       compoundVariants: [
-        { tone: "default", class: "compound-default" },
-        { tone: "hidden", class: "compound-hidden" },
-        { tone: "inherited", class: "compound-inherited" },
+        { tone: "default", className: "compound-default" },
+        { tone: "hidden", className: "compound-hidden" },
+        { tone: "inherited", className: "compound-inherited" },
       ],
     });
     const hiddenProps = Object.defineProperty({}, "tone", {
@@ -182,8 +222,8 @@ describe("variant composition", () => {
       },
       defaultVariants,
       compoundVariants: [
-        { tone: "primary", class: "primary-compound" },
-        { tone: "danger", class: "danger-compound" },
+        { tone: "primary", className: "primary-compound" },
+        { tone: "danger", className: "danger-compound" },
       ],
     });
 

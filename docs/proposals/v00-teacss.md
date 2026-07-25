@@ -173,10 +173,13 @@ subpaths.
 
 `teacss` and the standalone `@teacss/classes` package export
 `defineVariants()`, `ClassProp`, and `VariantProps` for typed composition from
-`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. The returned
-function accepts variant values plus `class` or `className`, normalizes
-`ClassValue` inputs, and preserves conflicting tokens. Semantic conflict
-resolution remains an explicit merger step.
+`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. `className`
+is the only field that adds output classes from either caller overrides or
+`compoundVariants` entries; `ClassProp` models that optional caller field.
+`class` is not an output alias, but it remains available as an explicitly
+declared variant name. The composer normalizes `ClassValue` inputs and preserves
+conflicting tokens. Semantic conflict resolution remains an explicit merger
+step.
 
 Merging is shape-driven and independent of CSS generation:
 

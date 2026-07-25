@@ -24,6 +24,10 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
+- Use `className` as the only field that adds output classes from either
+  `defineVariants()` caller overrides or `compoundVariants` entries. `class` is
+  not an output alias, but it remains available as an explicitly declared
+  variant name.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that

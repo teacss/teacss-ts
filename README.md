@@ -88,7 +88,10 @@ cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 The same entry exports `defineVariants` plus the `ClassProp` and `VariantProps`
-types for typed component variant composition.
+types for typed component variant composition. `className` is the only field
+that adds output classes from either caller overrides or `compoundVariants`
+entries. `class` is not an output alias, but it remains available as an
+explicitly declared variant name.
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
 decide the winner. It does not validate utility values or fall back to an

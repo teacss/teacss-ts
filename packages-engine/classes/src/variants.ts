@@ -1,14 +1,8 @@
 import { type ClassValue, toClassString } from "./merge";
 
-export type ClassProp =
-  | {
-      class?: ClassValue;
-      className?: never;
-    }
-  | {
-      class?: never;
-      className?: ClassValue;
-    };
+export type ClassProp = {
+  className?: ClassValue;
+};
 
 type VariantDictionary = Record<string, Record<string, ClassValue>>;
 
@@ -37,7 +31,7 @@ type ComposerProps<Variants extends VariantDictionary | null | undefined> = [Var
 
 type VariantComposer<Variants extends VariantDictionary | null | undefined> = (props?: ComposerProps<Variants>) => string;
 
-export type VariantProps<Composer> = Composer extends (props?: infer Props) => string ? Omit<NonNullable<Props>, "class" | "className"> : never;
+export type VariantProps<Composer> = Composer extends (props?: infer Props) => string ? Omit<NonNullable<Props>, "className"> : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
 const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
@@ -54,7 +48,6 @@ interface CompoundConditionDescriptor {
 
 interface CompoundDescriptor {
   readonly conditions: readonly CompoundConditionDescriptor[];
-  readonly classValue: ClassValue | undefined;
   readonly classNameValue: ClassValue | undefined;
 }
 
@@ -97,7 +90,7 @@ function compileCompoundDescriptors(compoundVariants: unknown): CompiledCompound
     const conditions: CompoundConditionDescriptor[] = [];
 
     for (const [name, expected] of Object.entries(candidate)) {
-      if (name === "class" || name === "className") continue;
+      if (name === "className") continue;
       let selectionIndex = selectionIndexes[name];
       if (selectionIndex === undefined) {
         selectionIndex = selectionNames.length;
@@ -112,7 +105,6 @@ function compileCompoundDescriptors(compoundVariants: unknown): CompiledCompound
 
     descriptors.push({
       conditions,
-      classValue: candidate.class as ClassValue | undefined,
       classNameValue: candidate.className as ClassValue | undefined,
     });
   }
@@ -183,15 +175,11 @@ export function defineVariants<const Variants extends VariantDictionary | null |
     if (compounds.descriptors.length !== 0) {
       const selections = resolveCompoundSelections(compounds.selectionNames, defaultVariants, propsRecord);
       for (const descriptor of compounds.descriptors) {
-        if (compoundMatches(descriptor, selections)) {
-          classValues.push(descriptor.classValue, descriptor.classNameValue);
-        }
+        if (compoundMatches(descriptor, selections)) classValues.push(descriptor.classNameValue);
       }
     }
 
-    if (propsRecord !== undefined) {
-      classValues.push(propsRecord.class as ClassValue, propsRecord.className as ClassValue);
-    }
+    if (propsRecord !== undefined) classValues.push(propsRecord.className as ClassValue);
 
     return toClassString(classValues);
   };

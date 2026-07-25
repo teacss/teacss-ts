@@ -80,7 +80,7 @@ describe("teacss meta-package", () => {
     });
     const props: VariantProps<typeof button> & ClassProp = {
       size: "large",
-      class: "color:red",
+      className: "color:red",
     };
 
     expect(typeof defineVariants).toEqual("function");

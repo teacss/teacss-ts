@@ -56,6 +56,10 @@ Generation rules:
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
+Use `className` as the only field that adds output classes from either
+`defineVariants()` caller overrides or `compoundVariants` entries. `ClassProp`
+does not expose a `class` alias; `class` remains available as an explicitly
+declared variant name.
 Import custom merger and plugin APIs only from `@teacss/classes`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. The default `teacss` entry exports `cn`, `defineVariants`, `ClassProp`, and `VariantProps`; use its `cn` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
 
 ## Documentation Contract
