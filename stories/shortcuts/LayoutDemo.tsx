@@ -10,14 +10,14 @@ export function LayoutDemo() {
       title="layout"
       intro={
         <>
-          Official shortcuts use bare class names without a colon. These three fixed shortcuts cover common flexbox arrangements while ordinary utilities remain available for spacing, sizing, and overrides. Their alignment model follows{" "}
+          Official shortcuts use bare class names without a colon. These four fixed shortcuts cover common flexbox arrangements while ordinary utilities remain available for spacing, sizing, and overrides. Their alignment model follows{" "}
           <a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
             W3C CSS Flexible Box Layout
           </a>
           .
         </>
       }
-      examplesNote="Three finished samples showing the default layout shortcut arrangements."
+      examplesNote="Four finished samples showing the default layout shortcut arrangements."
     >
       <div className={examplesClassName}>
         <LabeledSample label={<TokenLabel>hstack</TokenLabel>}>
@@ -39,6 +39,16 @@ export function LayoutDemo() {
         <LabeledSample label={<TokenLabel>center</TokenLabel>}>
           <div data-layout-shortcut="center" className={`${demoFrameClassName} center min-block-size:[120px]`}>
             <span className={itemClassName}>Centered</span>
+          </div>
+        </LabeledSample>
+
+        <LabeledSample label={<TokenLabel>inline-center</TokenLabel>}>
+          <div className={demoFrameClassName}>
+            Before{" "}
+            <span data-layout-shortcut="inline-center" className={`${itemClassName} inline-center min-block-size:[44px]`}>
+              Inline centered
+            </span>{" "}
+            after
           </div>
         </LabeledSample>
       </div>

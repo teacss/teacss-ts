@@ -166,6 +166,7 @@ export const exactKeywordGroups = nullRecord({
   hstack: layoutShortcutGroup,
   vstack: layoutShortcutGroup,
   center: layoutShortcutGroup,
+  "inline-center": layoutShortcutGroup,
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
   "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),

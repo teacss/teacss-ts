@@ -44,9 +44,10 @@ Current language rules:
 - Built-in bare `keyword` names come from closed preset-owned vocabularies; they
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
   can add names. The standard preset currently owns the `hstack` / `vstack` /
-  `center` layout shortcuts, the three `mask-g-*` generated-mask activators,
-  `divide-x` / `divide-y`, the bare `backdrop-grayscale` / `backdrop-invert` /
-  `backdrop-sepia` defaults, and the four `space-*-reverse` modifiers.
+  `center` / `inline-center` layout shortcuts, the three `mask-g-*`
+  generated-mask activators, `divide-x` / `divide-y`, the bare
+  `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
+  four `space-*-reverse` modifiers.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback,
   `$name:value` defines one, and a trailing `!` requests important output.
 - Conditions always follow the utility: write `p:4@hover` and
@@ -140,13 +141,14 @@ Withdrawn draft property names are not retained as compatibility utilities:
 `item-direction:*`, `item-track:*`, `item-wrap:*`, `item-cross:*`, and
 `item-pack:*` generate no CSS.
 
-The standard preset includes three fixed, theme-neutral flexbox shortcuts:
+The standard preset includes four fixed, theme-neutral flexbox shortcuts:
 `hstack` expands to `d:flex flex-direction:row align-items:center`, `vstack`
 expands to `d:flex flex-direction:column`, and `center` expands to
-`d:flex align-items:center justify-content:center`. They emit in the built-in
-`shortcuts` layer, so later ordinary utilities can supply spacing, sizing, or
-overrides. Equally conditioned and equally important stack shortcuts form one
-last-token-wins merge family.
+`d:flex align-items:center justify-content:center`. `inline-center` expands to
+`d:inline-flex align-items:center justify-content:center`. They emit in the
+built-in `shortcuts` layer, so later ordinary utilities can supply spacing,
+sizing, or overrides. Equally conditioned and equally important layout
+shortcuts form one last-token-wins merge family.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

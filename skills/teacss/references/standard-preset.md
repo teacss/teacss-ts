@@ -34,13 +34,14 @@ removed Grid 3 proposal names `item-direction:*`, `item-track:*`,
 ## Layout Shortcuts
 
 Official preset-owned shortcuts use bare class names without `:`. Use these
-fixed shortcuts for the three implemented flexbox arrangements:
+fixed shortcuts for the four implemented flexbox arrangements:
 
 | Shortcut | Expansion |
 | --- | --- |
 | `hstack` | `d:flex flex-direction:row align-items:center` |
 | `vstack` | `d:flex flex-direction:column` |
 | `center` | `d:flex align-items:center justify-content:center` |
+| `inline-center` | `d:inline-flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Add spacing, sizing, wrapping,
 responsive conditions, or explicit alignment with ordinary utilities, which
@@ -50,10 +51,11 @@ emit later and can override the shortcut defaults:
 hstack gap:3x
 vstack max-w:[40rem]
 center min-h:[12rem]
+inline-center min-h:[2rem]
 hstack flex-direction:column@sm
 ```
 
-The three stack shortcuts are one mutually exclusive merge family when their
+The four layout shortcuts are one mutually exclusive merge family when their
 conditions and importance are equal. Do not invent additional layout shortcut
 names, gap or size variants, wrapping variants, breakpoint variants, or
 alignment variants.
@@ -406,14 +408,15 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 The standard preset owns a closed, deliberate bare-token vocabulary:
 
 ```txt
-hstack vstack center
+hstack vstack center inline-center
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-- `hstack`, `vstack`, and `center` are the fixed layout shortcuts above.
+- `hstack`, `vstack`, `center`, and `inline-center` are the fixed layout
+  shortcuts above.
 - The three `mask-g-*` activators enable additive generated-mask families.
 - `divide-x` and `divide-y` create `1px` physical separators. Use
   `divide-x-width:*` or `divide-y-width:*` for an explicit width.

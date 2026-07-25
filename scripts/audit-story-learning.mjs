@@ -33,8 +33,8 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["hstack", "vstack", "center"],
-    minimumMarkers: [{ marker: "data-layout-shortcut", count: 3 }],
+    requiredText: ["hstack", "vstack", "center", "inline-center"],
+    minimumMarkers: [{ marker: "data-layout-shortcut", count: 4 }],
   },
   {
     storyPath: "stories/bases/bases.stories.tsx",
