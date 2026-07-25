@@ -1,4 +1,4 @@
-# @teacss/merge
+# @teacss/classes
 
 **Typed class composition and semantic merging for TeaCSS.**
 
@@ -11,11 +11,11 @@ merger plugins.
 ## Usage
 
 ```sh
-bun add @teacss/merge
+bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 
 const cn = createMerger({
   conflicts: {
@@ -46,7 +46,7 @@ import { cn } from "@teacss/preset-standard/merge";
 conflict resolution:
 
 ```ts
-import { defineVariants, type VariantProps } from "@teacss/merge";
+import { defineVariants, type VariantProps } from "@teacss/classes";
 
 const button = defineVariants({
   defaults: "d:inline-flex align-items:center",
@@ -100,7 +100,7 @@ import {
   createMerger,
   MERGE_OPAQUE,
   type MergerPlugin,
-} from "@teacss/merge";
+} from "@teacss/classes";
 
 const plugin: MergerPlugin = {
   name: "example-icons",

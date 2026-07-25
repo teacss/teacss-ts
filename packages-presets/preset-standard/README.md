@@ -85,11 +85,11 @@ standard-only `cn`, and the compatibility `createStandardMerger()` factory.
 Compose official plugins directly when building a unified merger:
 
 ```sh
-bun add @teacss/merge @teacss/preset-icons
+bun add @teacss/classes @teacss/preset-icons
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 import { iconMergePlugin } from "@teacss/preset-icons/merge";
 import { standardMergePlugin } from "@teacss/preset-standard/merge";
 

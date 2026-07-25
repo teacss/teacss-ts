@@ -50,11 +50,11 @@ For runtime class merging, the `/merge` entry exports both a lazy icon-only
 `cn` and the self-contained plugin:
 
 ```sh
-bun add @teacss/merge
+bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 import {
   cn as iconCn,
   iconMergePlugin,

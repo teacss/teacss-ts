@@ -1,4 +1,4 @@
-import { createMerger, type Merger, type MergerPlugin } from "@teacss/merge";
+import { createMerger, type Merger, type MergerPlugin } from "@teacss/classes";
 import { conflicts } from "./conflicts";
 import { finalizeStandardOccurrences } from "./merge/finalize";
 import { groupStandardToken } from "./merge/group";
@@ -16,7 +16,7 @@ export const standardMergePlugin: MergerPlugin = {
  * Pre-bound class merger for the standard vocabulary — zero-config, engine-free.
  *
  * Preset-specific plugins can be composed with `createStandardMerger`; fully
- * custom mergers use `createMerger()` from `@teacss/merge`.
+ * custom mergers use `createMerger()` from `@teacss/classes`.
  */
 export interface StandardMergerOptions {
   readonly plugins?: readonly MergerPlugin[];

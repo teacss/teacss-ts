@@ -40,7 +40,7 @@ TeaCSS keeps three principles in view:
 │   ├── core/                 # @teacss/core
 │   ├── config/               # @teacss/config
 │   ├── runtime/              # @teacss/runtime
-│   ├── merge/                # @teacss/merge
+│   ├── classes/              # @teacss/classes
 │   └── autocomplete/         # @teacss/autocomplete
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
@@ -105,7 +105,7 @@ property utilities. Document-root and shadow-host defaults come from the
 standard preset's automatic preflight instead of a reset utility.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
-preset-local `cn`, and `@teacss/merge` for typed variant composition or custom
+preset-local `cn`, and `@teacss/classes` for typed variant composition or custom
 plugin metadata.
 
 ## Working in This Repository

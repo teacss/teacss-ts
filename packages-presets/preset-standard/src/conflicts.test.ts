@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 import { conflicts } from "./conflicts";
 import { cn, createStandardMerger, standardMergePlugin } from "./merge";
 

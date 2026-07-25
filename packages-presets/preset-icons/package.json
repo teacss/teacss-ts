@@ -32,8 +32,8 @@
   "dependencies": {
     "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",
+    "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/merge": "workspace:*",
     "ofetch": "catalog:"
   },
   "engines": {

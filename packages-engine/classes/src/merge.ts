@@ -390,7 +390,7 @@ function classifyOccurrence(raw: string, id: number, hooks: readonly NamedHook<G
   return {
     id,
     view,
-    atoms: [view.keyword ? `@teacss/merge:keyword:${view.prefix}` : `@teacss/merge:declaration:${view.prefix}`],
+    atoms: [view.keyword ? `@teacss/classes:keyword:${view.prefix}` : `@teacss/classes:declaration:${view.prefix}`],
     atomSet: null,
     opaque: false,
   };

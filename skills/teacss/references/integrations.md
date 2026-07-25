@@ -260,11 +260,11 @@ Preset-specific merger metadata can be composed directly without exposing the
 standard conflict table:
 
 ```sh
-bun add @teacss/merge @teacss/preset-standard @teacss/preset-icons
+bun add @teacss/classes @teacss/preset-standard @teacss/preset-icons
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 import { iconMergePlugin } from "@teacss/preset-icons/merge";
 import { standardMergePlugin } from "@teacss/preset-standard/merge";
 
@@ -283,11 +283,11 @@ For a generic merger with custom conflict metadata or plugins, install and
 import the dedicated package:
 
 ```sh
-bun add @teacss/merge
+bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 
 const cn = createMerger({ conflicts, plugins });
 ```
@@ -295,7 +295,7 @@ const cn = createMerger({ conflicts, plugins });
 The same package exports `defineVariants()` for typed variant composition:
 
 ```ts
-import { defineVariants, type VariantProps } from "@teacss/merge";
+import { defineVariants, type VariantProps } from "@teacss/classes";
 
 const button = defineVariants({
   defaults: "d:inline-flex align-items:center",

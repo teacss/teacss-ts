@@ -46,7 +46,7 @@ const conflicts = {
 const cn = createMerger({ conflicts });
 const cnSymmetric = createMerger({ conflicts, overlap: "symmetric" });
 
-describe("@teacss/merge public entry", () => {
+describe("@teacss/classes public entry", () => {
   it("creates a standalone class merger", () => {
     const merge = createMerger();
 
@@ -787,8 +787,8 @@ describe("token transform protocol", () => {
     expect(occurrences[0].id).toEqual(0);
     expect(occurrences[1].id).toEqual(1);
     expect(occurrences[0].view === occurrences[1].view).toEqual(true);
-    expect(occurrences[0].atoms).toEqual(["@teacss/merge:declaration:x"]);
-    expect(occurrences[1].atoms).toEqual(["@teacss/merge:declaration:x"]);
+    expect(occurrences[0].atoms).toEqual(["@teacss/classes:declaration:x"]);
+    expect(occurrences[1].atoms).toEqual(["@teacss/classes:declaration:x"]);
   });
 });
 
@@ -1094,7 +1094,7 @@ describe("shape-driven pair resolution", () => {
     const plugin = {
       name: "singleton-identities",
       group(token: MergerTokenView) {
-        if (token.prefix === "alias") return "@teacss/merge:declaration:x";
+        if (token.prefix === "alias") return "@teacss/classes:declaration:x";
         if (token.prefix === "shared-a" || token.prefix === "shared-b") return "shared";
         return null;
       },

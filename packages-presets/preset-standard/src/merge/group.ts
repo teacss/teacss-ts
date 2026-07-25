@@ -1,4 +1,4 @@
-import type { MergerTokenView } from "@teacss/merge";
+import type { MergerTokenView } from "@teacss/classes";
 import { STANDARD_ATOM_PREFIX, standardAtom } from "../conflicts/atoms";
 import {
   cssWideKeywords,

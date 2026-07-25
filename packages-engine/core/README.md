@@ -43,11 +43,11 @@ presets, generators, or tooling.
 Generic runtime class merging is intentionally separate from the generator:
 
 ```sh
-bun add @teacss/merge
+bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 ```
 
 ## Transactional configuration

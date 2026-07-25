@@ -36,7 +36,7 @@ const STANDARD_MERGE_GZIP_BUDGET = 23_000;
 const DEFAULT_RUNTIME_RAW_BUDGET = 125_713;
 const DEFAULT_RUNTIME_GZIP_BUDGET = 37_791;
 const RUNTIME_ENTRIES = [
-  { label: "@teacss/merge", packageName: "@teacss/merge", subpath: "." },
+  { label: "@teacss/classes", packageName: "@teacss/classes", subpath: "." },
   { label: "@teacss/preset-standard/merge", packageName: "@teacss/preset-standard", subpath: "./merge" },
   { label: "@teacss/preset-icons/merge", packageName: "@teacss/preset-icons", subpath: "./merge" },
   { label: "teacss", packageName: "teacss", subpath: "." },

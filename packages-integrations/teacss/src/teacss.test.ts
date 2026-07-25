@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 import { cn as iconCn, iconMergePlugin } from "@teacss/preset-icons/merge";
 import { cn as standardCn, standardMergePlugin } from "@teacss/preset-standard/merge";
 import * as ts from "typescript";
@@ -37,7 +37,7 @@ function emitDeclaration(fileName: string): string {
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
       "@teacss/core": ["packages-engine/core/src/index.ts"],
-      "@teacss/merge": ["packages-engine/merge/src/index.ts"],
+      "@teacss/classes": ["packages-engine/classes/src/index.ts"],
       "@teacss/preset-icons/merge": ["packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
@@ -71,7 +71,7 @@ describe("teacss meta-package", () => {
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
-    expect(source.includes('import { createMerger, type Merger } from "@teacss/merge"')).toEqual(true);
+    expect(source.includes('import { createMerger, type Merger } from "@teacss/classes"')).toEqual(true);
     expect(source.includes('import { iconMergePlugin } from "@teacss/preset-icons/merge"')).toEqual(true);
     expect(source.includes('import { standardMergePlugin } from "@teacss/preset-standard/merge"')).toEqual(true);
     expect(source.includes("plugins: [standardMergePlugin, iconMergePlugin]")).toEqual(true);
@@ -117,7 +117,7 @@ describe("teacss meta-package", () => {
   it("declares the all-in-one `cn` export as the merger type", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import { type Merger } from "@teacss/merge";');
+    expect(declaration).toContain('import { type Merger } from "@teacss/classes";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });

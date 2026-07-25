@@ -1,4 +1,4 @@
-import type { MergerTokenOccurrence, MergerTokenView } from "@teacss/merge";
+import type { MergerTokenOccurrence, MergerTokenView } from "@teacss/classes";
 import { isScrollbarColorHalf, ownedFilterSurface } from "./resolve";
 import { cssWideKeywords, sequenceFinalizerPrefixes, shadowComposerPrefixes, shadowRootPrefixes } from "./vocabulary";
 

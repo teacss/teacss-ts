@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createMerger, MERGE_OPAQUE, type MergerTokenView } from "@teacss/merge";
+import { createMerger, MERGE_OPAQUE, type MergerTokenView } from "@teacss/classes";
 import { cn, iconMergePlugin } from "./merge";
 
 const explicitCn = createMerger({ plugins: [iconMergePlugin] });

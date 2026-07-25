@@ -1,4 +1,4 @@
-import type { ConflictAtoms } from "@teacss/merge";
+import type { ConflictAtoms } from "@teacss/classes";
 import { standardAtom } from "./atoms";
 import {
   animationAtoms,

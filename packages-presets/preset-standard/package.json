@@ -26,8 +26,8 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
+    "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/merge": "workspace:*",
     "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {

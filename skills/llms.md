@@ -48,7 +48,7 @@ Generation rules:
 | Package | Role |
 | --- | --- |
 | `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
-| `@teacss/merge` | Generic runtime class joining, typed variant composition, conflict resolution, extension hooks, and merger types. |
+| `@teacss/classes` | Generic runtime class joining, typed variant composition, conflict resolution, extension hooks, and merger types. |
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
@@ -56,7 +56,7 @@ Generation rules:
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `standardMergePlugin` and `iconMergePlugin` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
+Import generic merger APIs only from `@teacss/classes`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `standardMergePlugin` and `iconMergePlugin` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
 
 ## Documentation Contract
 

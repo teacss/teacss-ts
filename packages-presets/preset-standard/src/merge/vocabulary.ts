@@ -1,4 +1,4 @@
-import type { MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import type { MergerTokenView, ResolveVerdict } from "@teacss/classes";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { standardAtom } from "../conflicts/atoms";
 

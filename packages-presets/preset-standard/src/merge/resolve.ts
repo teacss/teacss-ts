@@ -1,4 +1,4 @@
-import type { MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import type { MergerTokenView, ResolveVerdict } from "@teacss/classes";
 import { getOwn } from "@teacss/rule-helpers";
 import { conflicts } from "../conflicts";
 import { directIndividualRoot, ownsGradientStopField } from "./group";

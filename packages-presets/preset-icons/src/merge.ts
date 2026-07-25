@@ -1,4 +1,4 @@
-import { createMerger, MERGE_OPAQUE, type Merger, type MergerPlugin } from "@teacss/merge";
+import { createMerger, MERGE_OPAQUE, type Merger, type MergerPlugin } from "@teacss/classes";
 import { isCanonicalIconValue } from "./syntax";
 
 /** Merger metadata for the canonical `icon:<collection>-<name>` vocabulary. */

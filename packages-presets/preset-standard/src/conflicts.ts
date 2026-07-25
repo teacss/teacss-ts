@@ -1,4 +1,4 @@
-import type { ConflictMeta } from "@teacss/merge";
+import type { ConflictMeta } from "@teacss/classes";
 import { interactionOverlaps } from "./conflicts/interaction";
 import { layoutOverlaps } from "./conflicts/layout";
 import { typographyOverlaps } from "./conflicts/typography";

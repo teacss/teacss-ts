@@ -98,11 +98,11 @@ defaults come from the standard preset's automatic preflight.
 Generic class merging is a separate package for custom conflict metadata:
 
 ```sh
-bun add @teacss/merge
+bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/merge";
+import { createMerger } from "@teacss/classes";
 ```
 
 ## Status
