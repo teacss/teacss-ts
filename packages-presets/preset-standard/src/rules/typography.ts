@@ -1,8 +1,8 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { areCssSubstitutionFallbacksValid, cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isCssVariableSubstitutionValue, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 function nonNegativeLength(value: string): string | undefined {
@@ -32,7 +32,7 @@ function resolveInitialLetter(value: string): string | undefined {
 function resolveLineHeight(value: string, theme: Theme): string | number | undefined {
   if (value === "none") return;
   if (value === "1" || value === "normal") return value;
-  const themed = resolveThemeVariable(theme, "lineHeight", value);
+  const themed = resolveStandardThemeVariable(theme, "lineHeight", value);
   if (themed != null) return themed;
   const resolved = h.bracket.cssvar.global.number.rem(value);
   if (resolved == null) return;
@@ -192,9 +192,9 @@ export const typography: Rule<Theme>[] = [
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
-  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letterSpacing" }],
+  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveStandardThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letterSpacing" }],
   // word-spacing: `word-spacing:`. W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
-  [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$wordSpacing" }],
+  [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveStandardThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$wordSpacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
   [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": resolveLinePadding(s) }), { autocomplete: "line-padding:<num>" }],
   makeGlobalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),

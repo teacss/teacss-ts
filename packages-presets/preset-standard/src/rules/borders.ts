@@ -1,9 +1,9 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
-import { h, makeGlobalValueRule, resolveThemeVariable } from "@teacss/rule-helpers";
+import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
-import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, makeGlobalRules, radiusConflictKeys, radiusCornersForConflict } from "../helpers";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, isDirectionKey, radiusConflictKeys, radiusCornersForConflict, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type BorderComponent = "width" | "style";
@@ -141,7 +141,7 @@ function isValidRadiusSyntax(value: string, maxComponents: number, allowSlash: b
 function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, allowSlash: boolean): string | number | undefined {
   if (value === "full") return "calc(infinity * 1px)";
   if (value === "none") return "0px";
-  const themed = resolveThemeVariable(theme, "radius", value);
+  const themed = resolveStandardThemeVariable(theme, "radius", value);
   if (themed != null) return themed;
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
@@ -230,7 +230,7 @@ function cornerValueRule(matcher: RegExp, autocomplete: string): Rule<Theme> {
 }
 
 function resolveBorderWidth(value: string, theme: Theme): string | number | undefined {
-  const themed = resolveThemeVariable(theme, "spacing", value);
+  const themed = resolveStandardThemeVariable(theme, "spacing", value);
   if (themed != null) return themed;
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;

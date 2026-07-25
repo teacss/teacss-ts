@@ -1,8 +1,8 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalValueRule } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { directionSize, makeGlobalRules, resolveSpacingValue } from "../helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { areCssSubstitutionFallbacksValid, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { directionSize, resolveSpacingValue } from "../helpers";
 import type { DirectionKey } from "../helpers/mappings";
 import type { Theme } from "../types";
 

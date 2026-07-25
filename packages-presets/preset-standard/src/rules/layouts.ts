@@ -1,8 +1,7 @@
 import type { Rule } from "@teacss/core";
-import { h, isBareDashedIdentifier, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, isBareDashedIdentifier, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
 import type { Theme } from "../types";
 
 function dashedIdent(value: string): string | undefined {

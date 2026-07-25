@@ -1,9 +1,9 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
-import { angleRE, defineProperty, h, lengthRE, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
+import { angleRE, defineProperty, h, lengthRE, makeGlobalRules, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
 import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
-import * as constants from "../constants";
-import { makeGlobalRules, placementMap } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /** Resolve a TeaCSS translate scalar: number → spacing, fraction/full → percentage, else a length. */

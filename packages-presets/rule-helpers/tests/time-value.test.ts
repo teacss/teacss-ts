@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers";
 import { isCssEasingValue, isCssTimeValue } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
 
 describe("CSS time and easing syntax", () => {
   it("recognizes complete CSS time values", () => {

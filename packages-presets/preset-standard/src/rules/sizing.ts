@@ -1,6 +1,7 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { h, resolveThemeVariable } from "@teacss/rule-helpers";
+import { h } from "@teacss/rule-helpers";
 import { hasDefiniteNegativeComponent, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type SizeKind = "preferred" | "minimum" | "maximum";
@@ -48,7 +49,7 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
   const escaped = h.cssvar.global(value);
   if (escaped != null) return escaped;
 
-  const themeVar = resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value);
+  const themeVar = resolveStandardThemeVariable(theme, "container", value) ?? resolveStandardThemeVariable(theme, "spacing", value);
   if (themeVar != null) return themeVar;
 
   const n = h.number(value);

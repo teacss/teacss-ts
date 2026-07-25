@@ -19,7 +19,7 @@ export {
   nonnegativeCssNumberRe,
   simpleCssLengthPercentageRe,
 } from "./css-value-syntax/numeric";
-export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-value-syntax/substitution";
 export { isCssString } from "./css-value-syntax/string";
+export { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, isCssWholeValueFunction } from "./css-value-syntax/substitution";
 export { isCssEasingValue, isCssTimeValue } from "./css-value-syntax/time";
 export { normalizedCssIdentifier } from "./css-value-syntax/tokenizer";

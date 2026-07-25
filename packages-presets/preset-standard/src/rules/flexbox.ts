@@ -1,8 +1,8 @@
 import type { Rule } from "@teacss/core";
-import { h, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules } from "@teacss/rule-helpers";
 import { cssNumberRe, hasDefiniteNegativeComponent, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssNumberRe, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -35,7 +35,7 @@ function resolveFlexBasis(theme: Theme | undefined, value: string): string | num
   if (value === "px") return "1px";
   const fraction = h.fraction(value);
   if (fraction != null) return typeof fraction === "string" && fraction.startsWith("-") ? undefined : fraction;
-  return resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value);
+  return resolveStandardThemeVariable(theme, "container", value) ?? resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value);
 }
 
 function nonnegativeNumber(value: string): string | number | undefined {

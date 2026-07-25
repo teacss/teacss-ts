@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { getOwn, h } from "@teacss/rule-helpers";
-import { placementMap } from "../helpers";
 import { cssLengthPercentageWithOptionalUnitRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 const coordBoxes = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);

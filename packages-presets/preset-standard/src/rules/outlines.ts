@@ -1,7 +1,8 @@
 import type { Rule } from "@teacss/core";
-import { h, isNonnegativeLengthValue, makeArbitraryValueRule, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { isNonnegativeLengthValue } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalRules } from "../helpers";
+import { colorHandler } from "../helpers";
 import type { Theme } from "../types";
 
 function outlineWidth(value: string): string | number | undefined {

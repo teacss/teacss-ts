@@ -1,9 +1,9 @@
 import { decodeArbitraryValue } from "./arbitrary-value";
 import { cssLengthUnitRESource, globalKeywords } from "./constants";
-import { isCssVariableToken } from "./css-variable-token";
 import { splitTopLevelCommas, topLevelWhitespaceSpans } from "./css-syntax";
-import { hasDefiniteNegativeComponent, isCssLengthValue } from "./css-value-syntax";
 import { unitOnlyRE } from "./css-value-patterns";
+import { hasDefiniteNegativeComponent, isCssLengthValue } from "./css-value-syntax";
+import { isCssVariableToken } from "./css-variable-token";
 import { h } from "./standard-value-handler";
 
 const cssLengthRe = new RegExp(`^([+-]?(?:\\d+|\\d*\\.\\d+)(?:e[+-]?\\d+)?)(${cssLengthUnitRESource})?$`, "i");

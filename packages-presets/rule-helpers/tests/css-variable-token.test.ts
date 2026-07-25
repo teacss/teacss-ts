@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { isCssVariableToken } from "@teacss/rule-helpers";
+import { isCssVariableToken } from "@teacss/rule-helpers/value-resolvers";
 
 describe("isCssVariableToken", () => {
   it("accepts a variable name with an optional nonempty fallback", () => {

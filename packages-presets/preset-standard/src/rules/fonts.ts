@@ -1,8 +1,8 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -23,7 +23,7 @@ const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
 const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 
 function resolveFontSize(value: string, theme: Theme): string | number | undefined {
-  const themed = resolveThemeVariable(theme, "fontSize", value);
+  const themed = resolveStandardThemeVariable(theme, "fontSize", value);
   if (themed != null) return themed;
   if (fontSizeKeywordSet.has(value)) return value;
   const resolved = h.bracket.cssvar.global.rem(value);
@@ -33,7 +33,7 @@ function resolveFontSize(value: string, theme: Theme): string | number | undefin
 }
 
 function resolveFontWeight(value: string, theme: Theme): string | number | undefined {
-  const themed = resolveThemeVariable(theme, "fontWeight", value);
+  const themed = resolveStandardThemeVariable(theme, "fontWeight", value);
   if (themed != null) return themed;
   if (fontWeightKeywordSet.has(value)) return value;
   const resolved = h.bracket.global.number.cssvar(value);
@@ -150,7 +150,7 @@ export const fonts: Rule<Theme>[] = [
   // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global. (删 ffm)
   [
     /^font-family:(.+)$/,
-    ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "fontFamily", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }),
+    ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveStandardThemeVariable(theme, "fontFamily", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }),
     { autocomplete: ["font-family:$fontFamily", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] },
   ],
   // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global. (删 fsy)

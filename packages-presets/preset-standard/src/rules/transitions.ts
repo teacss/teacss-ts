@@ -1,8 +1,9 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { getOwn, h, resolveKeyword, resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules, resolveTimingFunction } from "../helpers";
+import { getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveKeyword, resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
+import * as constants from "../constants";
+import { resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
 // `transition:colors` etc → the property list it animates.

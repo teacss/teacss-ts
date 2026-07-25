@@ -1,8 +1,8 @@
 import type { Rule } from "@teacss/core";
-import { h, makeStaticRules, resolveKeyword } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeStaticRules } from "@teacss/rule-helpers";
 import { inferNumericFunction, isCssString, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveKeyword } from "@teacss/rule-helpers/value-resolvers";
+import * as constants from "../constants";
 import type { Theme } from "../types";
 
 const readingFlowValues = new Set(constants.readingFlowValues);

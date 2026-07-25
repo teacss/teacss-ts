@@ -1,8 +1,9 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, hyphenToSpace, isValidOpacityModifier, resolveKeyword, splitOpacity } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { colorHandler, makeGlobalRules } from "../helpers";
+import { h, hyphenToSpace, makeGlobalRules } from "@teacss/rule-helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, isCssTimeValue, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isValidOpacityModifier, resolveKeyword, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
+import * as constants from "../constants";
+import { colorHandler } from "../helpers";
 import type { Theme } from "../types";
 
 const appearanceValues = new Set(constants.appearanceValues);

@@ -1,12 +1,12 @@
 import { type Rule, type RuleContext } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { colorHandler, makeGlobalRules } from "../helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
-  return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
+  return resolveStandardThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
 
 function gapValue(theme: Theme, size: string, maxComponents: number): string | number | undefined {

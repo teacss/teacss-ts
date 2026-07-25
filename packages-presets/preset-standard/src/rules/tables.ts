@@ -1,8 +1,8 @@
 import type { CSSObject, DynamicMatcher, Rule } from "@teacss/core";
-import { h, makeGlobalValueRule, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -12,7 +12,7 @@ import type { Theme } from "../types";
  */
 function resolveBorderSpacingValue(theme: Theme, value: string): string | number | undefined {
   if (value === "auto" || value.startsWith("-")) return;
-  return resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.spacing.fraction.rem(value);
+  return resolveStandardThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.spacing.fraction.rem(value);
 }
 
 function isBorderSpacingLength(value: string | number): boolean {

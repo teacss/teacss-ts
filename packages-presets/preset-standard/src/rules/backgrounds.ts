@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, makeGlobalRules, placementMap } from "../helpers";
+import { colorHandler, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");

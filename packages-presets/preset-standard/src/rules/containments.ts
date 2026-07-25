@@ -1,8 +1,8 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalValueRule, makeStaticRules, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const containIntrinsicProperties = {
@@ -13,7 +13,7 @@ const containIntrinsicProperties = {
 } as const;
 
 function resolveContainIntrinsicValue(theme: Theme | undefined, value: string): string | number | undefined {
-  const resolved = resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.none.global.px(value);
+  const resolved = resolveStandardThemeVariable(theme, "container", value) ?? resolveStandardThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.none.global.px(value);
   if (resolved == null) return;
   if (typeof resolved === "number") return resolved >= 0 ? resolved : undefined;
   if (h.global(resolved) != null) return resolved;

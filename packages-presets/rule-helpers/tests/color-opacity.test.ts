@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { applyOpacity, isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers";
+import { applyOpacity, isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 
 describe("color opacity helpers", () => {
   it("validates the TeaCSS integer opacity modifier", () => {

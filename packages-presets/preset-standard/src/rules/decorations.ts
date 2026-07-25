@@ -1,8 +1,8 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { colorHandler, makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { colorHandler } from "../helpers";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");

@@ -1,8 +1,7 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
-import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalValueRule } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
 import type { Theme } from "../types";
 
 const cssNumberPrefixRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/i;

@@ -1,8 +1,8 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalValueRule, resolveThemeVariable } from "@teacss/rule-helpers";
-import * as constants from "../constants";
-import { makeGlobalRules } from "../helpers";
+import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import * as constants from "../constants";
+import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -17,7 +17,7 @@ function resolveColumnLength(value: string, theme: Theme): string | number | und
     if (h.global(escaped) != null || escaped === "auto") return escaped;
     return splitTopLevelWhitespace(escaped).length === 1 && isCssLengthValue(escaped) && !isNegativeNumericLiteral(escaped) ? escaped : undefined;
   }
-  const container = resolveThemeVariable(theme, "container", value);
+  const container = resolveStandardThemeVariable(theme, "container", value);
   if (container != null) return container;
   if (value.startsWith("-")) return;
   const direct = h.px(value);
@@ -25,7 +25,7 @@ function resolveColumnLength(value: string, theme: Theme): string | number | und
 }
 
 function resolveColumnsValue(value: string, theme: Theme): string | number | undefined {
-  const container = resolveThemeVariable(theme, "container", value);
+  const container = resolveStandardThemeVariable(theme, "container", value);
   if (container != null) return container;
   const global = h.global(value);
   if (global != null || value === "auto") return global ?? value;

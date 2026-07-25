@@ -1,5 +1,6 @@
-import { decodeArbitraryValue, isCssVariableToken, numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
+import { decodeArbitraryValue, numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
 import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { isCssVariableToken } from "@teacss/rule-helpers/value-resolvers";
 
 const ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
 const PERCENT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/;

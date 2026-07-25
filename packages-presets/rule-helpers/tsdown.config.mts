@@ -6,6 +6,7 @@ export default defineConfig({
     "css-syntax": "src/css-syntax.ts",
     "css-value-syntax": "src/css-value-syntax.ts",
     index: "src/index.ts",
+    "value-resolvers": "src/value-resolvers.ts",
   },
   deps: {
     neverBundle: ["@teacss/core"],

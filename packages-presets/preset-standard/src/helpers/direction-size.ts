@@ -1,22 +1,10 @@
 import type { CSSEntries, DynamicMatcher, RuleContext } from "@teacss/core";
 import { getOwn, handler } from "@teacss/rule-helpers";
+import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
 import { type DirectionKey, directionMap, isDirectionKey } from "./mappings";
 
 type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, direction: DirectionKey) => string | number | undefined;
-
-export function numberResolver(size: string, defaultValue?: string | number): number | undefined {
-  const v = handler.fraction.number(size) ?? defaultValue;
-
-  if (v != null) {
-    let num = Number(v);
-    if (String(v).endsWith("%")) {
-      num = Number(String(v).slice(0, -1)) / 100;
-    }
-
-    return num;
-  }
-}
 
 /**
  * Resolve a spacing scale value (shared by `p`/`m`, `scroll-m`/`scroll-p`, and the
@@ -31,16 +19,16 @@ export function numberResolver(size: string, defaultValue?: string | number): nu
 export function resolveSpacingValue(size: string, theme: Theme): string | number | undefined {
   const spacing = getOwn(theme as unknown as Record<string, Theme["spacing"]>, "spacing");
   // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
-  // Numeric negatives (`m:-4`) are handled by numberResolver below; this branch
+  // Numeric negatives (`m:-4`) are handled by resolveNumber below; this branch
   // only covers named scale keys, which can't be negated arithmetically.
   if (size.startsWith("-")) {
     const key = size.slice(1);
-    if (getOwn(spacing, key) != null && numberResolver(key) == null) {
+    if (getOwn(spacing, key) != null && resolveNumber(key) == null) {
       return `calc(var(--spacing-${key}) * -1)`;
     }
   }
 
-  const v = numberResolver(size, getOwn(spacing, size));
+  const v = resolveNumber(size, getOwn(spacing, size));
   if (v != null) {
     if (!Number.isNaN(v)) return v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
     return `var(--spacing-${size})`;

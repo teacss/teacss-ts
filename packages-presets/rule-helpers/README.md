@@ -2,8 +2,8 @@
 
 **Helpers for writing TeaCSS presets and directive transforms.**
 
-This package provides value parsers, bracket helpers, CSS color utilities,
-theme-function transforms, and shared constants used by the standard preset.
+This package provides reusable rule builders, TeaCSS value resolvers, CSS value
+grammar, theme helpers, and shared constants for preset authors.
 
 ## Usage
 
@@ -67,6 +67,26 @@ arbitrary-value decoding as `h.bracket` without constructing a handler chain.
 Use `isBareDashedIdentifier` when validating a CSS dashed identifier before
 wrapping or otherwise interpreting it.
 
+Import reusable TeaCSS value resolvers from their dedicated subpath:
+
+```ts
+import {
+  applyOpacity,
+  isCssVariableToken,
+  resolveAlphaValue,
+  resolveKeyword,
+  resolveNumber,
+  resolveThemeVariable,
+  resolveTime,
+} from "@teacss/rule-helpers/value-resolvers";
+```
+
+Use `resolveThemeVariable` for typed theme groups, `resolveKeyword` for
+caller-supplied keyword sets, `resolveTime` and `resolveNumber` for TeaCSS
+tokens, `isCssVariableToken` for `$name` syntax, and the opacity helpers for
+color modifiers. Theme schemas, variable prefixes, passthrough keys, and
+allowed values remain owned by the calling preset.
+
 Use `isCssIdentifier` to validate a complete CSS identifier,
 `consumeCssIdentifier` while scanning a larger value, and
 `decodeCssIdentifier` when escaped spellings need a shared identity. These
@@ -82,6 +102,25 @@ import {
   splitTopLevelWhitespace,
 } from "@teacss/rule-helpers/css-syntax";
 ```
+
+Import complete CSS value grammar from its separate subpath:
+
+```ts
+import {
+  inferNumericFunction,
+  isCssColorValue,
+  isCssEasingValue,
+  isCssLengthValue,
+  isCssTimeValue,
+  isValidDropShadowArgument,
+} from "@teacss/rule-helpers/css-value-syntax";
+```
+
+`css-syntax` contains lightweight top-level scanning and splitting primitives.
+`css-value-syntax` contains complete validators and numeric type inference. Use
+the dedicated grammar subpath when a consumer only needs value validation
+without the root rule-authoring API. Resolvers that depend on the complete
+grammar stay in `value-resolvers`, keeping the root rule-builder entry light.
 
 ## Status
 

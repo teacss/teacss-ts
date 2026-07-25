@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { camelToKebab, resolveThemeVariable } from "@teacss/rule-helpers";
+import { camelToKebab, resolveThemeVariable } from "@teacss/rule-helpers/value-resolvers";
 
 describe("resolveThemeVariable", () => {
   it("converts camel-case group names to CSS variable segments", () => {
@@ -22,16 +22,16 @@ describe("resolveThemeVariable", () => {
     expect(resolveThemeVariable(theme, "spacing", ["inset", "sm"])).toEqual("var(--spacing-inset-sm)");
   });
 
-  it("passes through raw theme values when configured as passthrough keys", () => {
+  it("only passes through raw theme values when the caller configures the keys", () => {
     const theme = {
       spacing: {
         auto: "auto",
-        DEFAULT: ["0.5rem", "1rem"],
+        DEFAULT: ["0.5rem", "1rem"] as const,
       },
     };
 
-    expect(resolveThemeVariable(theme, "spacing", "auto")).toEqual("auto");
-    expect(resolveThemeVariable(theme, "spacing", "DEFAULT")).toEqual("0.5rem 1rem");
+    expect(resolveThemeVariable(theme, "spacing", "auto")).toEqual("var(--spacing-auto)");
+    expect(resolveThemeVariable(theme, "spacing", "DEFAULT", undefined, new Set(["auto", "DEFAULT"]))).toEqual("0.5rem 1rem");
   });
 
   it("allows overriding the emitted css variable prefix", () => {

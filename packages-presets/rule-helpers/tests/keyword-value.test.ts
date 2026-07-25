@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { resolveKeyword, resolveKeywordList } from "@teacss/rule-helpers";
 import { isCssString } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveKeyword, resolveKeywordList } from "@teacss/rule-helpers/value-resolvers";
 
 const keywords = new Set(["auto", "normal", "safe"]);
 
