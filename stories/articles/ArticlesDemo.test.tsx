@@ -8,7 +8,9 @@ describe("ArticlesDemo", () => {
 
     expect(html.includes(">article</h2>")).toEqual(true);
     expect(html.includes('data-article-template=""')).toEqual(true);
-    expect(html.match(/data-demo-section-row=""/g)?.length).toEqual(1);
+    expect(html.includes('<article data-article-template="" class="article:base">')).toEqual(true);
+    expect(html.includes('data-demo-section-row=""')).toEqual(false);
+    expect(html.includes("A compact, ready-to-adapt long-form layout built from semantic HTML.")).toEqual(false);
     expect(html.includes("data-article-target")).toEqual(false);
     expect(html.includes("data-teacss-article-exclude")).toEqual(false);
     expect(html.includes("<video")).toEqual(false);

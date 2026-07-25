@@ -185,6 +185,32 @@ describe("inspectRenderedCompanionStory", () => {
     ).toEqual([]);
   });
 
+  it("accepts a preview-only Core examples section when group explanations are optional", () => {
+    const previewOnlyHtml = completeHtml.replace("<article><h4>Layout modes</h4><p>Compare block, flex, and grid layout behavior.</p></article>", '<article data-example-preview=""></article>');
+
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "display",
+        html: previewOnlyHtml,
+        profile: "reference",
+        requiresExplainedCoreGroups: false,
+      }),
+    ).toEqual([]);
+  });
+
+  it("still requires Core examples when only group explanations are optional", () => {
+    const missingCoreHtml = completeHtml.replace(/<details data-examples-reference="open">[\s\S]*?<\/details>/, "");
+
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "display",
+        html: missingCoreHtml,
+        profile: "reference",
+        requiresExplainedCoreGroups: false,
+      }),
+    ).toEqual(["Core examples section is missing"]);
+  });
+
   it("accepts a concept reference with inline examples", () => {
     const inlineHtml = completeHtml.replace('<details data-examples-reference="open">', "<section>").replace("</article></details>", "</article></section>");
 
