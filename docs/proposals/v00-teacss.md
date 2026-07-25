@@ -131,6 +131,15 @@ Withdrawn draft property names are not retained as compatibility utilities:
 `item-direction:*`, `item-track:*`, `item-wrap:*`, `item-cross:*`, and
 `item-pack:*` generate no CSS.
 
+The standard preset includes three fixed, theme-neutral flexbox shortcuts:
+`layout:row` expands to
+`d:flex flex-direction:row align-items:center`, `layout:stack` expands to
+`d:flex flex-direction:column`, and `layout:center` expands to
+`d:flex align-items:center justify-content:center`. They emit in the built-in
+`shortcuts` layer, so later ordinary utilities can supply spacing, sizing, or
+overrides. Equally conditioned and equally important `layout:*` values form one
+last-token-wins merge family.
+
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only
 variables referenced by generated utilities or the reset itself;

@@ -37,6 +37,30 @@ Each `*Values` export contains only the property's common values.
 `globalKeywords` is exported separately; the preset's rule layer adds those
 CSS-wide keywords centrally at runtime.
 
+## Layout Shortcuts
+
+The preset includes three fixed, theme-neutral flexbox shortcuts:
+
+| Shortcut | Expansion |
+| --- | --- |
+| `layout:row` | `d:flex flex-direction:row align-items:center` |
+| `layout:stack` | `d:flex flex-direction:column` |
+| `layout:center` | `d:flex align-items:center justify-content:center` |
+
+They emit in the built-in `shortcuts` layer. Compose spacing, sizing, wrapping,
+and responsive changes with ordinary utilities; the later `utilities` layer can
+override a shortcut default:
+
+```html
+<div class="layout:row gap:3x flex-direction:column@sm">
+  ...
+</div>
+```
+
+The three `layout:*` values are one mutually exclusive merge family when their
+conditions and importance are equal. They add no gap, size, wrapping, theme, or
+component styling.
+
 ## Preflight
 
 The standard preset emits a low-specificity foundational reset and its theme
