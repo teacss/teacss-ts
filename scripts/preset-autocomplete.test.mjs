@@ -5,6 +5,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
+const companionDocumentedPrefixes = ["layout"];
 
 describe("preset-standard autocomplete", () => {
   it("parses every standard template without silently dropping suggestions", async () => {
@@ -16,6 +17,7 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
+    expect(await autocomplete.suggest("layout:")).toEqual(["layout:center", "layout:row", "layout:stack"]);
     expect(await autocomplete.suggest("reset:")).toEqual(["reset:a", "reset:button", "reset:input-text", "reset:li", "reset:menu", "reset:ol", "reset:select", "reset:textarea", "reset:ul", "reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
@@ -48,7 +50,9 @@ describe("preset-standard autocomplete", () => {
   it("documents every emitted completion prefix in the generated vocabulary", async () => {
     const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
-    const documentedPrefixes = new Set(Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))));
+    // Fixed shortcut recipes are documented by top-level companion stories,
+    // rather than by generated CSS-property reference pages.
+    const documentedPrefixes = new Set([...Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))), ...companionDocumentedPrefixes]);
     const missingPrefixes = new Set();
 
     for (const token of await autocomplete.enumerate()) {
