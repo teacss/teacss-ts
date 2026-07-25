@@ -10,7 +10,7 @@ export function LayoutDemo() {
       title="layout"
       intro={
         <>
-          Three fixed shortcuts cover common flexbox arrangements while ordinary utilities remain available for spacing, sizing, and overrides. Their alignment model follows{" "}
+          Official shortcuts use bare class names without a colon. These three fixed shortcuts cover common flexbox arrangements while ordinary utilities remain available for spacing, sizing, and overrides. Their alignment model follows{" "}
           <a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
             W3C CSS Flexible Box Layout
           </a>
@@ -20,24 +20,24 @@ export function LayoutDemo() {
       examplesNote="Three finished samples showing the default layout shortcut arrangements."
     >
       <div className={examplesClassName}>
-        <LabeledSample label={<TokenLabel>layout:row</TokenLabel>}>
-          <div data-layout-shortcut="layout:row" className={`${demoFrameClassName} layout:row gap:2x`}>
+        <LabeledSample label={<TokenLabel>hstack</TokenLabel>}>
+          <div data-layout-shortcut="hstack" className={`${demoFrameClassName} hstack gap:2x`}>
             <span className={itemClassName}>One</span>
             <span className={itemClassName}>Two</span>
             <span className={itemClassName}>Three</span>
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>layout:stack</TokenLabel>}>
-          <div data-layout-shortcut="layout:stack" className={`${demoFrameClassName} layout:stack gap:2x`}>
+        <LabeledSample label={<TokenLabel>vstack</TokenLabel>}>
+          <div data-layout-shortcut="vstack" className={`${demoFrameClassName} vstack gap:2x`}>
             <span className={itemClassName}>One</span>
             <span className={itemClassName}>Two</span>
             <span className={itemClassName}>Three</span>
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>layout:center</TokenLabel>}>
-          <div data-layout-shortcut="layout:center" className={`${demoFrameClassName} layout:center min-block-size:[120px]`}>
+        <LabeledSample label={<TokenLabel>cstack</TokenLabel>}>
+          <div data-layout-shortcut="cstack" className={`${demoFrameClassName} cstack min-block-size:[120px]`}>
             <span className={itemClassName}>Centered</span>
           </div>
         </LabeledSample>

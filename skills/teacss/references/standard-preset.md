@@ -33,26 +33,27 @@ removed Grid 3 proposal names `item-direction:*`, `item-track:*`,
 
 ## Layout Shortcuts
 
-Use these fixed shortcuts for the three implemented flexbox arrangements:
+Official preset-owned shortcuts use bare class names without `:`. Use these
+fixed shortcuts for the three implemented flexbox arrangements:
 
 | Shortcut | Expansion |
 | --- | --- |
-| `layout:row` | `d:flex flex-direction:row align-items:center` |
-| `layout:stack` | `d:flex flex-direction:column` |
-| `layout:center` | `d:flex align-items:center justify-content:center` |
+| `hstack` | `d:flex flex-direction:row align-items:center` |
+| `vstack` | `d:flex flex-direction:column` |
+| `cstack` | `d:flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Add spacing, sizing, wrapping,
 responsive conditions, or explicit alignment with ordinary utilities, which
 emit later and can override the shortcut defaults:
 
 ```txt
-layout:row gap:3x
-layout:stack max-w:[40rem]
-layout:center min-h:[12rem]
-layout:row flex-direction:column@sm
+hstack gap:3x
+vstack max-w:[40rem]
+cstack min-h:[12rem]
+hstack flex-direction:column@sm
 ```
 
-The three `layout:*` values are one mutually exclusive merge family when their
+The three stack shortcuts are one mutually exclusive merge family when their
 conditions and importance are equal. Do not invent additional layout shortcut
 names, gap or size variants, wrapping variants, breakpoint variants, or
 alignment variants.
@@ -400,17 +401,19 @@ codes: `ss`, `se`, `es`, and `ee`. Use `radius-ss:` for
 directional property names such as `corner-top:`, `corner-inline-start:`, and
 `corner-top-left:` are not TeaCSS aliases once the short form exists.
 
-## Bare Utilities
+## Built-in Bare Tokens
 
-The standard preset owns a closed, deliberate bare-utility vocabulary:
+The standard preset owns a closed, deliberate bare-token vocabulary:
 
 ```txt
+hstack vstack cstack
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
+- `hstack`, `vstack`, and `cstack` are the fixed layout shortcuts above.
 - The three `mask-g-*` activators enable additive generated-mask families.
 - `divide-x` and `divide-y` create `1px` physical separators. Use
   `divide-x-width:*` or `divide-y-width:*` for an explicit width.
@@ -420,7 +423,7 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
   and coexist with `space-*:<size>`.
 
 This finite inventory does not make CSS property values generally available as
-bare utilities. Position uses `position:relative`, `position:absolute`, and
+bare tokens. Position uses `position:relative`, `position:absolute`, and
 `position:sticky`; display and visibility use `d:flex`, `d:block`, `d:grid`,
 and `vis:hidden`; box sizing uses `box-sizing:border-box` or
 `box-sizing:content-box`. Do not infer corresponding bare CSS keywords.

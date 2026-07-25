@@ -11,8 +11,8 @@ conditions, values, grouping, theme variables, or directives.
 
 - `property:value` splits on the first depth-0 `:`.
 - Built-in `keyword` names come from each preset's finite public inventory, such
-  as `mask-g-linear`, `divide-x`, or `space-x-reverse`. Custom generator rules
-  and shortcuts can add names. Do not infer bare utilities from CSS keywords;
+  as `hstack`, `mask-g-linear`, or `space-x-reverse`. Custom generator rules and
+  shortcuts can add names. Do not infer bare utilities from CSS keywords;
   consult the selected preset's reference.
 - `!` immediately after the value marks generated declarations important.
 - `@cond` applies selectors, relations, media, supports, containers, modes, or
@@ -79,6 +79,13 @@ spaces as group separators because class extraction splits on whitespace.
 
 Shortcuts are a named reuse layer above atomic utilities. They compile to a
 class with the same name and output to the `shortcuts` layer.
+
+Official preset-owned shortcuts use bare class names without `:` so they remain
+visually distinct from `property:value` atomic utilities. Core's custom
+shortcut API remains syntax-neutral, but custom authors should follow the same
+bare-name convention. Layer placement alone does not make a Rule a Shortcut;
+for example, `article:base` remains a Rule even though it emits in the
+`shortcuts` layer.
 
 ```ts
 shortcuts: {

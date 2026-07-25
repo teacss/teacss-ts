@@ -6,7 +6,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
-const companionDocumentedPrefixes = ["layout"];
+const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
 const standardPresetReference = readFileSync(new URL("../skills/teacss/references/standard-preset.md", import.meta.url), "utf8");
 
 describe("preset-standard autocomplete", () => {
@@ -19,7 +19,10 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
-    expect(await autocomplete.suggest("layout:")).toEqual(["layout:center", "layout:row", "layout:stack"]);
+    expect(await autocomplete.suggest("hsta")).toEqual(["hstack"]);
+    expect(await autocomplete.suggest("vsta")).toEqual(["vstack"]);
+    expect(await autocomplete.suggest("csta")).toEqual(["cstack"]);
+    expect(await autocomplete.suggest("layout:")).toEqual([]);
     expect(await autocomplete.suggest("reset:")).toEqual(["reset:a", "reset:button", "reset:input-text", "reset:li", "reset:menu", "reset:ol", "reset:select", "reset:textarea", "reset:ul", "reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
@@ -49,24 +52,26 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("hover:")).toEqual([]);
   });
 
-  it("documents the complete deliberate bare utility inventory", async () => {
+  it("documents the complete built-in bare token inventory", async () => {
     const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
     const bareUtilities = [...(await autocomplete.enumerate())].filter((token) => !token.includes(":")).sort();
 
-    expect(bareUtilities).toEqual(["backdrop-grayscale", "backdrop-invert", "backdrop-sepia", "divide-x", "divide-y", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse"]);
-    expect(standardPresetReference).toContain(`mask-g-linear mask-g-radial mask-g-conic
+    expect(bareUtilities).toEqual(["backdrop-grayscale", "backdrop-invert", "backdrop-sepia", "cstack", "divide-x", "divide-y", "hstack", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse", "vstack"]);
+    const documentedBareTokens = `hstack vstack cstack
+mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
-space-x-reverse space-y-reverse space-a-reverse space-c-reverse`);
+space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
+
+    expect(standardPresetReadme).toContain(documentedBareTokens);
+    expect(standardPresetReference).toContain(documentedBareTokens);
   });
 
   it("documents every emitted completion prefix in the generated vocabulary", async () => {
     const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
-    // Fixed shortcut recipes are documented by top-level companion stories,
-    // rather than by generated CSS-property reference pages.
-    const documentedPrefixes = new Set([...Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))), ...companionDocumentedPrefixes]);
+    const documentedPrefixes = new Set(Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))));
     const missingPrefixes = new Set();
 
     for (const token of await autocomplete.enumerate()) {

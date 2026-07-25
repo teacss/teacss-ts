@@ -43,10 +43,10 @@ Current language rules:
   values stay on the value side: `m:-4`.
 - Built-in bare `keyword` names come from closed preset-owned vocabularies; they
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
-  can add names. The standard preset currently owns the three `mask-g-*`
-  generated-mask activators, `divide-x` / `divide-y`, the bare
-  `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
-  four `space-*-reverse` modifiers.
+  can add names. The standard preset currently owns the `hstack` / `vstack` /
+  `cstack` layout shortcuts, the three `mask-g-*` generated-mask activators,
+  `divide-x` / `divide-y`, the bare `backdrop-grayscale` / `backdrop-invert` /
+  `backdrop-sepia` defaults, and the four `space-*-reverse` modifiers.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback,
   `$name:value` defines one, and a trailing `!` requests important output.
 - Conditions always follow the utility: write `p:4@hover` and
@@ -64,6 +64,9 @@ Current language rules:
   property-specific value grammars. Standard preset values prefer explicit CSS
   spellings. Icons use `icon:<collection>-<icon-name>`, optionally followed by
   `?mask`, `?bg`, or `?auto`.
+- Official preset-owned shortcuts use bare keyword names without `:`; within
+  official vocabulary, `:` remains the `property:value` separator. Core's
+  custom shortcut mechanism remains syntax-neutral.
 
 ## Core Model
 
@@ -138,12 +141,11 @@ Withdrawn draft property names are not retained as compatibility utilities:
 `item-pack:*` generate no CSS.
 
 The standard preset includes three fixed, theme-neutral flexbox shortcuts:
-`layout:row` expands to
-`d:flex flex-direction:row align-items:center`, `layout:stack` expands to
-`d:flex flex-direction:column`, and `layout:center` expands to
+`hstack` expands to `d:flex flex-direction:row align-items:center`, `vstack`
+expands to `d:flex flex-direction:column`, and `cstack` expands to
 `d:flex align-items:center justify-content:center`. They emit in the built-in
 `shortcuts` layer, so later ordinary utilities can supply spacing, sizing, or
-overrides. Equally conditioned and equally important `layout:*` values form one
+overrides. Equally conditioned and equally important stack shortcuts form one
 last-token-wins merge family.
 
 The standard preset emits a low-specificity foundational reset and theme

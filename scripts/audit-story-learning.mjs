@@ -33,7 +33,7 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["layout:row", "layout:stack", "layout:center"],
+    requiredText: ["hstack", "vstack", "cstack"],
     minimumMarkers: [{ marker: "data-layout-shortcut", count: 3 }],
   },
   {

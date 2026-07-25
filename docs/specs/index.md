@@ -16,5 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.3-bare-shortcut-names.md`](v00.3-bare-shortcut-names.md) — accepted,
-  P1: official preset-owned shortcuts use bare class names without `:`.
+None.

@@ -133,6 +133,7 @@ export const scaleXYFootprint = atomGroup(scaleXAtom, scaleYAtom);
 export const scaleXYZFootprint = atomGroup(scaleXAtom, scaleYAtom, scaleZAtom);
 export const truncateFootprint = atomGroup("overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim");
 const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "source");
+const layoutShortcutGroup = atomGroup(standardAtom("shortcut", "layout"));
 
 export const declarationGroups = nullRecord<readonly string[] | null>({
   "space-x": atomGroup(standardAtom("space", "x", "value")),
@@ -162,6 +163,9 @@ export const declarationGroups = nullRecord<readonly string[] | null>({
 });
 
 export const exactKeywordGroups = nullRecord({
+  hstack: layoutShortcutGroup,
+  vstack: layoutShortcutGroup,
+  cstack: layoutShortcutGroup,
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
   "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),

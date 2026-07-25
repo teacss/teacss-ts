@@ -39,25 +39,26 @@ CSS-wide keywords centrally at runtime.
 
 ## Layout Shortcuts
 
-The preset includes three fixed, theme-neutral flexbox shortcuts:
+Official preset-owned shortcuts use bare class names without `:`. This preset
+includes three fixed, theme-neutral flexbox shortcuts:
 
 | Shortcut | Expansion |
 | --- | --- |
-| `layout:row` | `d:flex flex-direction:row align-items:center` |
-| `layout:stack` | `d:flex flex-direction:column` |
-| `layout:center` | `d:flex align-items:center justify-content:center` |
+| `hstack` | `d:flex flex-direction:row align-items:center` |
+| `vstack` | `d:flex flex-direction:column` |
+| `cstack` | `d:flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Compose spacing, sizing, wrapping,
 and responsive changes with ordinary utilities; the later `utilities` layer can
 override a shortcut default:
 
 ```html
-<div class="layout:row gap:3x flex-direction:column@sm">
+<div class="hstack gap:3x flex-direction:column@sm">
   ...
 </div>
 ```
 
-The three `layout:*` values are one mutually exclusive merge family when their
+The three stack shortcuts are one mutually exclusive merge family when their
 conditions and importance are equal. They add no gap, size, wrapping, theme, or
 component styling.
 
@@ -135,17 +136,18 @@ interaction utilities.
 Bare keywords are a closed standard-preset vocabulary:
 
 ```txt
+hstack vstack cstack
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-The mask keywords activate additive generated-mask families. The divide
-keywords create `1px` physical separators. The backdrop keywords apply their
-filter at `100%`. The spacing keywords are independent reverse modifiers that
-coexist with `space-*:<size>`. Do not infer other bare utilities from CSS
-keywords.
+The stack keywords are fixed layout shortcuts. The mask keywords activate
+additive generated-mask families. The divide keywords create `1px` physical
+separators. The backdrop keywords apply their filter at `100%`. The spacing
+keywords are independent reverse modifiers that coexist with `space-*:<size>`.
+Do not infer other bare utilities from CSS keywords.
 
 Withdrawn draft property names are not retained as compatibility utilities.
 Use `scroll-initial-target:*`, not `scroll-start-target:*`; the removed Grid 3

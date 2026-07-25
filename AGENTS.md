@@ -5,6 +5,10 @@ TeaCSS is a Bun workspace for an LLM-friendly atomic CSS toolkit. `CLAUDE.md` po
 ## Core Rules
 
 - Use colon syntax: `p:4`, `pt:2`, `m:2`, never `p-4`. Adapt ported utilities to TeaCSS syntax, runtime, and CLI.
+- Name every official preset-owned shortcut as a bare class without `:`, such
+  as `hstack`; never give it a `property:value` shape. Keep the Core custom
+  shortcut mechanism syntax-neutral, and do not infer shortcut identity from
+  layer placement alone.
 - Put every condition after the utility: `p:4@hover` and `content:empty@::before`, never property-side forms such as `hover:p:4` or `before:content:empty`.
 - Tests use `bun:test`. Import from `"bun:test"` and use `expect().toEqual()`.
 - Keep rule tests explicit and direct. Prefer individual `assertRule` / `assertMerge` / `assertMatched` assertions over `for`, `forEach`, or `map` loops; when coverage can be simplified, choose representative direct assertions instead of generated matrices inside the test file.
