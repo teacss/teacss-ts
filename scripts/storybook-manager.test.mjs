@@ -93,6 +93,18 @@ describe("Storybook preview config", () => {
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
   });
 
+  it("keeps layout under the top-level shortcuts root", () => {
+    const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
+    const storySource = readFileSync("stories/shortcuts/layout.stories.tsx", "utf8");
+    const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
+
+    expect(previewSource.includes('"shortcuts"')).toEqual(true);
+    expect(storySource.includes('title: "shortcuts/layout"')).toEqual(true);
+    expect(storySource.includes("export const Layout: Story")).toEqual(true);
+    expect(storySource.includes('name: "layout"')).toEqual(true);
+    expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/layout.stories.tsx",\n    exportName: "Layout",\n    displayName: "layout"');
+  });
+
   it("redirects legacy articles story ids to the article story", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 

@@ -27,6 +27,16 @@ const companionStories = [
     minimumMarkers: [{ marker: 'data-article-template=""', count: 1 }],
   },
   {
+    storyPath: "stories/shortcuts/layout.stories.tsx",
+    exportName: "Layout",
+    displayName: "layout",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["layout:row", "layout:stack", "layout:center"],
+    minimumMarkers: [{ marker: "data-layout-shortcut", count: 3 }],
+  },
+  {
     storyPath: "stories/bases/bases.stories.tsx",
     exportName: "Condition",
     displayName: "condition",
