@@ -14,8 +14,8 @@ make output easy to infer from the token text.
 - Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never invent dash syntax such as `p-4`.
 - Use the token shape `(property:value | keyword)[!](@cond)*`.
 - Use bare class names without `:` for shortcuts. The standard preset provides
-  `hstack`, `vstack`, `center`, and `inline-center`; custom generator shortcuts
-  should follow the same naming convention.
+  `hstack`, `vstack`, `center`, `inline-center`, and `truncate`; custom
+  generator shortcuts should follow the same naming convention.
 - Treat built-in `keyword` names as finite preset-owned vocabulary, not
   permission to invent bare CSS keyword utilities such as `flex` or `grid`.
   The standard preset deliberately supports the five bare position values

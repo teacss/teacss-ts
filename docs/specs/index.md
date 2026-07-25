@@ -16,4 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.7-truncate-shortcut.md`](v00.7-truncate-shortcut.md) — accepted, P1
+None.

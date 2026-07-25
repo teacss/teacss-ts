@@ -60,6 +60,19 @@ conditions and importance are equal. Do not invent additional layout shortcut
 names, gap or size variants, wrapping variants, breakpoint variants, or
 alignment variants.
 
+## Text Shortcut
+
+Use the bare `truncate` Shortcut for fixed single-line truncation:
+
+```txt
+truncate -> overflow:hidden text-overflow:ellipsis white-space:nowrap
+```
+
+It emits in the built-in `shortcuts` layer. Later ordinary utilities can
+override any of the three defaults. The existing `text-overflow:truncate`
+utilities-layer recipe remains supported. Do not invent `text-truncate`,
+`truncate:*`, or multi-line variants.
+
 Use `shadow:` for outer shadows. Theme steps such as `shadow:3x`, complete
 values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`,
 and CSS-wide keywords emit the composed standard `box-shadow` declaration.
@@ -410,6 +423,7 @@ The standard preset owns a closed, deliberate bare-token vocabulary:
 ```txt
 static relative absolute fixed sticky
 hstack vstack center inline-center
+truncate
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -420,6 +434,7 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
   `position`; the corresponding `position:*` forms remain supported.
 - `hstack`, `vstack`, `center`, and `inline-center` are the fixed layout
   shortcuts above.
+- `truncate` is the fixed single-line text Shortcut above.
 - The three `mask-g-*` activators enable additive generated-mask families.
 - `divide-x` and `divide-y` create `1px` physical separators. Use
   `divide-x-width:*` or `divide-y-width:*` for an explicit width.

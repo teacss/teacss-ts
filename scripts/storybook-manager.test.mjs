@@ -93,16 +93,21 @@ describe("Storybook preview config", () => {
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
   });
 
-  it("nests layout under shortcuts after navigations in the standard root", () => {
+  it("nests layout and truncate under shortcuts after navigations in the standard root", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
-    const storySource = readFileSync("stories/shortcuts/layout.stories.tsx", "utf8");
+    const layoutStorySource = readFileSync("stories/shortcuts/layout.stories.tsx", "utf8");
+    const truncateStorySource = readFileSync("stories/shortcuts/truncate.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"navigations",\s*"shortcuts",\s*\[\s*"layout"\s*\]/.test(previewSource)).toEqual(true);
-    expect(storySource.includes('title: "standard/shortcuts/layout"')).toEqual(true);
-    expect(storySource.includes("export const Layout: Story")).toEqual(true);
-    expect(storySource.includes('name: "layout"')).toEqual(true);
+    expect(/"navigations",\s*"shortcuts",\s*\[\s*"layout",\s*"truncate"\s*\]/.test(previewSource)).toEqual(true);
+    expect(layoutStorySource.includes('title: "standard/shortcuts/layout"')).toEqual(true);
+    expect(layoutStorySource.includes("export const Layout: Story")).toEqual(true);
+    expect(layoutStorySource.includes('name: "layout"')).toEqual(true);
+    expect(truncateStorySource.includes('title: "standard/shortcuts/truncate"')).toEqual(true);
+    expect(truncateStorySource.includes("export const Truncate: Story")).toEqual(true);
+    expect(truncateStorySource.includes('name: "truncate"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/layout.stories.tsx",\n    exportName: "Layout",\n    displayName: "layout"');
+    expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/truncate.stories.tsx",\n    exportName: "Truncate",\n    displayName: "truncate"');
   });
 
   it("redirects the old shortcuts story id to the nested standard story", () => {

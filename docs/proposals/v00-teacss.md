@@ -45,8 +45,9 @@ Current language rules:
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
   can add names. The standard preset currently owns the five `position`
   keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
-  `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the three `mask-g-*`
-  generated-mask activators, `divide-x` / `divide-y`, the bare
+  `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the
+  `truncate` text shortcut, the three `mask-g-*` generated-mask activators,
+  `divide-x` / `divide-y`, the bare
   `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
   four `space-*-reverse` modifiers. The five position keywords are direct
   utilities; their `position:*` forms remain supported, and both spellings
@@ -152,6 +153,12 @@ expands to `d:flex flex-direction:column`, and `center` expands to
 built-in `shortcuts` layer, so later ordinary utilities can supply spacing,
 sizing, or overrides. Equally conditioned and equally important layout
 shortcuts form one last-token-wins merge family.
+
+The standard preset also includes the bare `truncate` text Shortcut. It
+expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
+built-in `shortcuts` layer, so later ordinary utilities can override any
+default. The existing `text-overflow:truncate` utilities-layer recipe remains
+supported.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

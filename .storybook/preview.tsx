@@ -73,7 +73,7 @@ const preview: Preview = {
             "adjustments",
             "navigations",
             "shortcuts",
-            ["layout"],
+            ["layout", "truncate"],
           ],
           "articles",
           ["article"],

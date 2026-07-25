@@ -37,6 +37,16 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-layout-shortcut", count: 4 }],
   },
   {
+    storyPath: "stories/shortcuts/truncate.stories.tsx",
+    exportName: "Truncate",
+    displayName: "truncate",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["truncate", "Single-line truncation"],
+    minimumMarkers: [{ marker: "data-truncate-shortcut", count: 1 }],
+  },
+  {
     storyPath: "stories/bases/bases.stories.tsx",
     exportName: "Condition",
     displayName: "condition",

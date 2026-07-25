@@ -63,6 +63,18 @@ The four layout shortcuts are one mutually exclusive merge family when their
 conditions and importance are equal. They add no gap, size, wrapping, theme, or
 component styling.
 
+## Text Shortcut
+
+`truncate` is the fixed single-line truncation Shortcut:
+
+```txt
+truncate -> overflow:hidden text-overflow:ellipsis white-space:nowrap
+```
+
+It emits in the built-in `shortcuts` layer, so later ordinary utilities can
+override any default. The existing `text-overflow:truncate` utilities-layer
+recipe remains supported.
+
 ## Preflight
 
 The standard preset emits a low-specificity foundational reset and its theme
@@ -139,6 +151,7 @@ Bare keywords are a closed standard-preset vocabulary:
 ```txt
 static relative absolute fixed sticky
 hstack vstack center inline-center
+truncate
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -147,11 +160,11 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 
 The five position keywords are direct utilities; their `position:*` forms
 remain supported and share the same merge footprint. The layout keywords are
-fixed shortcuts. The mask keywords activate additive generated-mask families.
-The divide keywords create `1px` physical separators. The backdrop keywords
-apply their filter at `100%`. The spacing keywords are independent reverse
-modifiers that coexist with `space-*:<size>`. Do not infer other bare utilities
-from CSS keywords.
+fixed shortcuts. `truncate` is the fixed single-line text Shortcut. The mask
+keywords activate additive generated-mask families. The divide keywords create
+`1px` physical separators. The backdrop keywords apply their filter at `100%`.
+The spacing keywords are independent reverse modifiers that coexist with
+`space-*:<size>`. Do not infer other bare utilities from CSS keywords.
 
 Withdrawn draft property names are not retained as compatibility utilities.
 Use `scroll-initial-target:*`, not `scroll-start-target:*`; the removed Grid 3
