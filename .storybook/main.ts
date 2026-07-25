@@ -27,7 +27,9 @@ const legacyStoryRedirectScript = `
   <script>
     (() => {
       const legacyStoryIds = new Map([
-        ["articles-overview--articles", "articles--articles"],
+        ["articles-overview--articles", "articles-article--article"],
+        ["articles--articles", "articles-article--article"],
+        ["articles--article", "articles-article--article"],
         ["standard-gutters--column-gap", "standard-gutters--gap"],
         ["standard-gutters--row-gap", "standard-gutters--gap"],
         ["standard-gutters--column-rule", "standard-gutters--rule"],

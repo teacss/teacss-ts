@@ -18,8 +18,8 @@ const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported
 const companionStories = [
   {
     storyPath: "stories/articles/articles.stories.tsx",
-    exportName: "Articles",
-    displayName: "articles",
+    exportName: "Article",
+    displayName: "article",
     profile: "reference",
     requiresTokenReference: false,
     requiredText: ["article:base", "max-inline-size:65ch", "m-a:auto", "font-size:3x", "font-size:4x@md", "text-color:$color-foreground", "text-color:teal-700@_a", 'data-article-template=""'],

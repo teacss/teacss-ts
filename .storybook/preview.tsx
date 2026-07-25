@@ -34,7 +34,7 @@ const preview: Preview = {
           "concept",
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights"],
           "articles",
-          ["articles"],
+          ["article"],
           "standard",
           [
             "bases",

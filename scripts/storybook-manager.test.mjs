@@ -80,20 +80,25 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles in one top-level Storybook group with no overview layer", () => {
+  it("keeps articles as a top-level root like concept with one article leaf", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
+    const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"articles",\s*\[\s*"articles"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
-    expect(storySource.includes('title: "articles"')).toEqual(true);
-    expect(storySource.includes('title: "articles/')).toEqual(false);
+    expect(/"articles",\s*\[\s*"article"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
+    expect(storySource.includes('title: "articles/article"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
+    expect(storySource.includes("export const Article: Story")).toEqual(true);
+    expect(storySource.includes('name: "article"')).toEqual(true);
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
   });
 
-  it("redirects the legacy articles overview story id to the flat story id", () => {
+  it("redirects legacy articles story ids to the article story", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('["articles-overview--articles", "articles--articles"]');
+    expect(source).toContain('["articles-overview--articles", "articles-article--article"]');
+    expect(source).toContain('["articles--articles", "articles-article--article"]');
+    expect(source).toContain('["articles--article", "articles-article--article"]');
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
