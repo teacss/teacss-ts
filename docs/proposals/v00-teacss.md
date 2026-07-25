@@ -176,10 +176,10 @@ subpaths.
 `defaults`, `variants`, `defaultVariants`, and `compoundVariants`. `className`
 is the only field that adds output classes from either caller overrides or
 `compoundVariants` entries; `ClassProp` models that optional caller field.
-`class` is not an output alias, but it remains available as an explicitly
-declared variant name. The composer normalizes `ClassValue` inputs and preserves
-conflicting tokens. Semantic conflict resolution remains an explicit merger
-step.
+`class` is not an output alias. Both `class` and `className` are reserved
+variant names, and untyped configurations that declare either name fail fast.
+The composer normalizes `ClassValue` inputs and preserves conflicting tokens.
+Semantic conflict resolution remains an explicit merger step.
 
 Merging is shape-driven and independent of CSS generation:
 

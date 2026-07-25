@@ -1,6 +1,15 @@
 import { describe, expect, it } from "bun:test";
 import { type ClassProp, defineVariants, type VariantProps } from "./index";
 
+function captureError(run: () => unknown): unknown {
+  try {
+    run();
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
 function assertTypeContracts() {
   const defaultsOnly = defineVariants({ defaults: "d:block" });
 
@@ -22,6 +31,24 @@ function assertTypeContracts() {
       { tone: "primary", class: "legacy" },
     ],
   });
+
+  defineVariants({
+    // @ts-expect-error class is a reserved variant name.
+    variants: {
+      class: {
+        compact: "compact-variant",
+      },
+    },
+  });
+
+  defineVariants({
+    // @ts-expect-error className is a reserved variant name.
+    variants: {
+      className: {
+        compact: "compact-variant",
+      },
+    },
+  });
 }
 void assertTypeContracts;
 
@@ -36,28 +63,53 @@ describe("variant composition", () => {
     expect(nullVariants({ className: "p:2" })).toEqual("d:block p:2");
   });
 
-  it("does not read legacy class fields from untyped inputs", () => {
+  it("does not read legacy class fields from untyped callers", () => {
     const callerStyles = defineVariants({ defaults: "base" });
-    const compoundStyles = defineVariants({
-      defaults: "base",
-      compoundVariants: [{ class: "legacy-compound" }],
-    } as never);
 
     expect(callerStyles({ class: "legacy-caller" } as never)).toEqual("base");
-    expect(compoundStyles()).toEqual("base");
   });
 
-  it("treats class as an ordinary declared variant name", () => {
-    const styles = defineVariants({
-      variants: {
-        class: {
-          compact: "compact-variant",
-        },
+  it("rejects reserved variant names", () => {
+    const dynamicVariants: Record<string, Record<string, string>> = {
+      class: {
+        compact: "compact-variant",
       },
-    });
-    const props: VariantProps<typeof styles> = { class: "compact" };
+    };
+    const classError = captureError(() =>
+      defineVariants({
+        variants: dynamicVariants,
+      }),
+    );
+    const classNameError = captureError(() =>
+      defineVariants({
+        variants: {
+          className: {
+            compact: "compact-variant",
+          },
+        },
+      } as never),
+    );
 
-    expect(styles(props)).toEqual("compact-variant");
+    expect(classError instanceof TypeError).toEqual(true);
+    expect(classError instanceof Error ? classError.message : undefined).toEqual('[TeaCSS variants] "class" is a reserved variant name');
+    expect(classNameError instanceof TypeError).toEqual(true);
+    expect(classNameError instanceof Error ? classNameError.message : undefined).toEqual('[TeaCSS variants] "className" is a reserved variant name');
+  });
+
+  it("rejects class as an untyped compound condition", () => {
+    const error = captureError(() =>
+      defineVariants({
+        variants: {
+          tone: {
+            primary: "tone-primary",
+          },
+        },
+        compoundVariants: [{ tone: "primary", class: "legacy-condition", className: "compound" }],
+      } as never),
+    );
+
+    expect(error instanceof TypeError).toEqual(true);
+    expect(error instanceof Error ? error.message : undefined).toEqual('[TeaCSS variants] "class" is a reserved variant name');
   });
 
   it("composes variants, defaults, and caller classes without semantic merging", () => {

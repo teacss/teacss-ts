@@ -4,7 +4,9 @@ export type ClassProp = {
   className?: ClassValue;
 };
 
+type ReservedVariantName = "class" | "className";
 type VariantDictionary = Record<string, Record<string, ClassValue>>;
+type AllowedVariantDictionary<Variants extends VariantDictionary> = Extract<keyof Variants, ReservedVariantName> extends never ? Variants : never;
 
 type ChoiceInput<Key> = Key extends string ? (Key extends "true" | "false" ? boolean : Key extends `${infer Numeric extends number}` ? (`${Numeric}` extends Key ? Key | Numeric : Key) : Key) : Key;
 
@@ -22,7 +24,7 @@ type CompoundDefinition<Variants extends VariantDictionary> = CompoundConditions
 
 type VariantsConfig<Variants extends VariantDictionary | null | undefined> = {
   defaults?: ClassValue;
-  variants?: Variants;
+  variants?: Variants extends VariantDictionary ? AllowedVariantDictionary<Variants> : Variants;
   defaultVariants?: Variants extends VariantDictionary ? VariantSelections<Variants> : never;
   compoundVariants?: Variants extends VariantDictionary ? readonly CompoundDefinition<Variants>[] : never;
 };
@@ -31,7 +33,7 @@ type ComposerProps<Variants extends VariantDictionary | null | undefined> = [Var
 
 type VariantComposer<Variants extends VariantDictionary | null | undefined> = (props?: ComposerProps<Variants>) => string;
 
-export type VariantProps<Composer> = Composer extends (props?: infer Props) => string ? Omit<NonNullable<Props>, "className"> : never;
+export type VariantProps<Composer> = Composer extends (props?: infer Props) => string ? Omit<NonNullable<Props>, ReservedVariantName> : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
 const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
@@ -60,12 +62,17 @@ function isPropertyRecord(value: unknown): value is PropertyRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function assertAvailableVariantName(name: string): void {
+  if (name === "class" || name === "className") throw new TypeError(`[TeaCSS variants] "${name}" is a reserved variant name`);
+}
+
 function compileVariantDescriptors(variants: VariantDictionary | null | undefined): readonly VariantDescriptor[] {
   if (variants == null) return [];
 
   const descriptors: VariantDescriptor[] = [];
 
   for (const [name, choices] of Object.entries(variants)) {
+    assertAvailableVariantName(name);
     const classesByKey: Record<string, ClassValue> = Object.create(null);
     for (const [key, classValue] of Object.entries(choices)) classesByKey[key] = classValue;
     descriptors.push({
@@ -91,6 +98,7 @@ function compileCompoundDescriptors(compoundVariants: unknown): CompiledCompound
 
     for (const [name, expected] of Object.entries(candidate)) {
       if (name === "className") continue;
+      assertAvailableVariantName(name);
       let selectionIndex = selectionIndexes[name];
       if (selectionIndex === undefined) {
         selectionIndex = selectionNames.length;

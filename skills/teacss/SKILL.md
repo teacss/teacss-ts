@@ -26,8 +26,8 @@ make output easy to infer from the token text.
   with another `reset:*`.
 - Use `className` as the only field that adds output classes from either
   `defineVariants()` caller overrides or `compoundVariants` entries. `class` is
-  not an output alias, but it remains available as an explicitly declared
-  variant name.
+  not an output alias. Never declare `class` or `className` as a variant name;
+  both are reserved.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that

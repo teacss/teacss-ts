@@ -71,10 +71,11 @@ button({ ...large, className: "justify-content:center" });
 The configuration accepts `defaults`, `variants`, `defaultVariants`, and
 `compoundVariants`. `className` is the only field that adds output classes from
 either caller overrides or `compoundVariants` entries; `ClassProp` models that
-single optional caller field. `class` is not an output alias, but it remains
-available as an explicitly declared variant name. The composer normalizes nested
-`ClassValue` inputs but preserves conflicting tokens; pass its result to a
-configured merger when conflict resolution is desired.
+single optional caller field. `class` is not an output alias. Both `class` and
+`className` are reserved variant names, and untyped configurations that declare
+either name fail fast. The composer normalizes nested `ClassValue` inputs but
+preserves conflicting tokens; pass its result to a configured merger when
+conflict resolution is desired.
 
 ## API
 

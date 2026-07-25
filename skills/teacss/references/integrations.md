@@ -317,8 +317,8 @@ type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 `ClassProp` exposes only optional `className`. It is the only field that adds
 output classes from either caller overrides or `compoundVariants` entries.
-`class` is not an output alias, but it remains available as an explicitly
-declared variant name.
+`class` is not an output alias. Both `class` and `className` are reserved
+variant names.
 
 `defineVariants()` preserves conflicting tokens; use a configured merger on its
 result when semantic conflict resolution is required. The standalone

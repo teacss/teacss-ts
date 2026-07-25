@@ -105,8 +105,7 @@ type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 `ClassProp` adds only optional `className`. It is the only field that adds output
 classes from either caller overrides or `compoundVariants` entries. `class` is
-not an output alias, but it remains available as an explicitly declared variant
-name.
+not an output alias, and both `class` and `className` are reserved variant names.
 
 The default `cn` is one direct merger composed from `pluginStandard` and
 `pluginIcon`; it does not chain preset-local mergers. Resolution is based
