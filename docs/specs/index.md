@@ -16,4 +16,6 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-None.
+- [`v00.2-layout-shortcuts.md`](v00.2-layout-shortcuts.md) — Accepted contract
+  for the first three theme-neutral standard layout shortcuts. Status:
+  accepted. Priority: P1.
