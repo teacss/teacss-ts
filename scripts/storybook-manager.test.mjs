@@ -80,10 +80,13 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps official companion presets outside the standard vocabulary sidebar", () => {
-    const source = readFileSync(".storybook/preview.tsx", "utf8");
+  it("keeps articles in its own top-level Storybook group", () => {
+    const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
+    const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
 
-    expect(/"presets",\s*\[\s*"articles"\s*\],\s*"standard"/.test(source)).toEqual(true);
+    expect(/"articles",\s*\[\s*"overview"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
+    expect(storySource.includes('title: "articles/overview"')).toEqual(true);
+    expect(storySource.includes('title: "presets/')).toEqual(false);
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
