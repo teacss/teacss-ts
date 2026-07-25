@@ -80,12 +80,12 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles as a top-level root like concept with one article leaf", () => {
+  it("keeps articles after standard as a top-level root with one article leaf", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"articles",\s*\[\s*"article"\s*\],\s*"standard"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"article"\s*\],\s*"shortcuts"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/article"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Article: Story")).toEqual(true);
@@ -103,7 +103,7 @@ describe("Storybook preview config", () => {
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
-    const standardOrder = source.match(/"standard",\s*\[([\s\S]*?)\],\s*"shortcuts"/)?.[1] ?? "";
+    const standardOrder = source.match(/"standard",\s*\[([\s\S]*?)\],\s*"articles"/)?.[1] ?? "";
     const categoryOrder = [...standardOrder.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
     expect(categoryOrder).toEqual(Object.keys(categories));
