@@ -42,6 +42,14 @@ test("configuration only exposes settings consumed by the extension or server", 
   expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight"]);
 });
 
+test("color preview controls document and completion swatches", () => {
+  expect(settings["teacss.colorPreview"]).toEqual({
+    type: "boolean",
+    default: false,
+    description: "Show color swatches for color utilities in documents and completion suggestions.",
+  });
+});
+
 test("requires workspace trust before loading executable TeaCSS configuration", () => {
   expect(manifest.capabilities.untrustedWorkspaces).toEqual({
     supported: false,

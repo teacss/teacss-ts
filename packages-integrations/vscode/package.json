@@ -40,7 +40,7 @@
         "teacss.colorPreview": {
           "type": "boolean",
           "default": false,
-          "description": "Show color swatches before color utilities."
+          "description": "Show color swatches for color utilities in documents and completion suggestions."
         },
         "teacss.remToPxPreview": {
           "type": "boolean",

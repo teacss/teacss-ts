@@ -16,4 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.62-completion-color-preview.md`](v00.62-completion-color-preview.md) — accepted, P1
+None.

@@ -10,7 +10,7 @@ entry or an explicit `teacss.root`.
 ## Features
 
 - Completion and hover previews.
-- Color swatches and color presentations.
+- Optional source and completion color swatches and color presentations.
 - References and matched-token annotations.
 - Token-level syntax highlighting for TeaCSS class parts.
 - Config reload and language-server restart commands.
@@ -26,6 +26,10 @@ Projects need a TeaCSS CSS entry, usually `index.css` or `src/index.css`:
 The extension also follows `package.json#teacss.entry`, including an entry
 created after the workspace opens. `TeaCSS: Restart Language Server` starts the
 server explicitly when automatic discovery is not applicable.
+
+Color previews are opt-in. Set `teacss.colorPreview: true` to show swatches for
+color utilities in source documents and completion suggestions. The default
+`false` keeps both uncolored and avoids completion candidate color resolution.
 
 ## Development
 

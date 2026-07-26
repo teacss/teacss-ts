@@ -21,9 +21,10 @@ service.contextManager.releaseDocument(filePath);
 ```
 
 It powers completion, hover previews, document colors, references, diagnostics,
-and semantic tokens. Completion color metadata is derived from the ordered
-matched rules without running full CSS generation for every candidate. The LSP
-adapter lives in `@teacss/language-server`.
+and semantic tokens. With `colorPreview` enabled, completion color metadata is
+derived from ordered matched rules without running full CSS generation for
+every candidate. When disabled, completion skips candidate color resolution
+entirely. The LSP adapter lives in `@teacss/language-server`.
 
 ## Status
 
