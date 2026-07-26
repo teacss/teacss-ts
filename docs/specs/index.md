@@ -16,4 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-None.
+- [`v00.8-skeleton-shortcut.md`](v00.8-skeleton-shortcut.md) — accepted, P1
