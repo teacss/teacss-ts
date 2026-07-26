@@ -46,8 +46,8 @@ Current language rules:
   can add names. The standard preset currently owns the five `position`
   keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
   `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the
-  `truncate` text shortcut, the three `mask-g-*` generated-mask activators,
-  `divide-x` / `divide-y`, the bare
+  `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
+  three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, the bare
   `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
   four `space-*-reverse` modifiers. The five position keywords are direct
   utilities; their `position:*` forms remain supported, and both spellings
@@ -159,6 +159,54 @@ expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
 built-in `shortcuts` layer, so later ordinary utilities can override any
 default. The existing `text-overflow:truncate` utilities-layer recipe remains
 supported.
+
+The standard preset also includes the bare `skeleton` visual-placeholder
+Shortcut with this exact TeaCSS expansion:
+
+```txt
+radius:1x
+border-style:none!
+bg-image:none!
+bg-clip:border-box!
+shadow:none!
+box-decoration-break:clone!
+text-color:transparent!
+outline-style:none!
+user-select:none!
+pointer-events:none!
+cursor:default!
+animation:skeleton!
+
+vis:hidden!@::after
+vis:hidden!@::before
+vis:hidden!@>*
+
+d:block@empty
+h:3x@empty
+
+radius-l:inherit@[:where(:first-child)]
+radius-r:inherit@[:where(:nth-last-child(2))]
+
+line-height:1@[:where([data-inline-skeleton])]
+font-family:sans@[:where([data-inline-skeleton])]
+```
+
+It emits in the built-in `shortcuts` layer. The important visual reset,
+interaction, and animation declarations intentionally resist ordinary
+non-important utilities; the non-important radius, empty sizing, and inline
+typography declarations retain normal layer precedence. Empty skeletons become
+blocks with the existing `3x` height. Direct children and both pseudo-elements
+are hidden. A present `data-inline-skeleton` attribute applies direct line
+height `1` and the standard sans family, while the zero-specificity structural
+conditions inherit edge radii.
+
+`animation:skeleton!` reuses the standard gray skeleton animation and its
+on-demand keyframes. Shortcut-level conditions apply to the skeleton selectors,
+not to the generated keyframe resource. CSS synthesizes no loading or
+accessibility semantics; components remain responsible for `aria-busy`,
+`aria-hidden`, `inert`, and replacement content where appropriate. There are no
+`skeleton:*` variants, aliases, component APIs, or generated accessibility
+attributes.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

@@ -31,6 +31,19 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
   assertRule("animation:bogus", "");
 
+  it("keeps generated keyframes independent from shortcut conditions and importance", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      shortcuts: { probe: "animation:skeleton" },
+    });
+
+    const conditioned = (await generator.generate("probe@hover", { minify: true, preflights: false })).getLayer("shortcuts");
+    const important = (await generator.generate("probe!", { minify: true, preflights: false })).getLayer("shortcuts");
+
+    expect(conditioned).toEqual(".probe\\@hover:hover{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
+    expect(important).toEqual(".probe\\!{animation:skeleton 1000ms ease-in-out infinite alternate-reverse !important;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
+  });
+
   assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
   assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");

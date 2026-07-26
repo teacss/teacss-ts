@@ -73,6 +73,58 @@ override any of the three defaults. The existing `text-overflow:truncate`
 utilities-layer recipe remains supported. Do not invent `text-truncate`,
 `truncate:*`, or multi-line variants.
 
+## Skeleton Shortcut
+
+Use the bare `skeleton` Shortcut for a visual loading placeholder. Its exact
+TeaCSS expansion is:
+
+```txt
+radius:1x
+border-style:none!
+bg-image:none!
+bg-clip:border-box!
+shadow:none!
+box-decoration-break:clone!
+text-color:transparent!
+outline-style:none!
+user-select:none!
+pointer-events:none!
+cursor:default!
+animation:skeleton!
+
+vis:hidden!@::after
+vis:hidden!@::before
+vis:hidden!@>*
+
+d:block@empty
+h:3x@empty
+
+radius-l:inherit@[:where(:first-child)]
+radius-r:inherit@[:where(:nth-last-child(2))]
+
+line-height:1@[:where([data-inline-skeleton])]
+font-family:sans@[:where([data-inline-skeleton])]
+```
+
+```html
+<div aria-busy="true">
+  <span class="skeleton" aria-hidden="true"></span>
+</div>
+
+<span class="skeleton" data-inline-skeleton aria-hidden="true">Loading</span>
+```
+
+An empty skeleton becomes a block with a `3x` height. Direct children and both
+pseudo-elements are hidden. `data-inline-skeleton` applies line height `1` and
+the standard sans family when inline text supplies the placeholder shape. The
+first-child and second-to-last-child conditions inherit the corresponding edge
+radii.
+
+The visual reset and `animation:skeleton!` declarations are important. Add
+loading and accessibility semantics in the component; CSS does not synthesize
+`aria-busy`, `aria-hidden`, `inert`, or replacement content. Do not invent
+`skeleton:*` variants, aliases, size variants, or color variants.
+
 Use `shadow:` for outer shadows. Theme steps such as `shadow:3x`, complete
 values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`,
 and CSS-wide keywords emit the composed standard `box-shadow` declaration.
@@ -423,7 +475,7 @@ The standard preset owns a closed, deliberate bare-token vocabulary:
 ```txt
 static relative absolute fixed sticky
 hstack vstack center inline-center
-truncate
+truncate skeleton
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -435,6 +487,7 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 - `hstack`, `vstack`, `center`, and `inline-center` are the fixed layout
   shortcuts above.
 - `truncate` is the fixed single-line text Shortcut above.
+- `skeleton` is the fixed visual loading-placeholder Shortcut above.
 - The three `mask-g-*` activators enable additive generated-mask families.
 - `divide-x` and `divide-y` create `1px` physical separators. Use
   `divide-x-width:*` or `divide-y-width:*` for an explicit width.

@@ -29,6 +29,7 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("fixe")).toEqual(["fixed"]);
     expect(await autocomplete.suggest("stick")).toEqual(["sticky"]);
     expect(await autocomplete.suggest("trun")).toEqual(["truncate"]);
+    expect(await autocomplete.suggest("skel")).toEqual(["skeleton"]);
     expect(await autocomplete.suggest("csta")).toEqual([]);
     expect(await autocomplete.suggest("layout:")).toEqual([]);
     expect(await autocomplete.suggest("reset:")).toEqual(["reset:a", "reset:button", "reset:input-text", "reset:li", "reset:menu", "reset:ol", "reset:select", "reset:textarea", "reset:ul", "reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6"]);
@@ -80,6 +81,7 @@ describe("preset-standard autocomplete", () => {
       "mask-g-linear",
       "mask-g-radial",
       "relative",
+      "skeleton",
       "space-a-reverse",
       "space-c-reverse",
       "space-x-reverse",
@@ -91,7 +93,7 @@ describe("preset-standard autocomplete", () => {
     ]);
     const documentedBareTokens = `static relative absolute fixed sticky
 hstack vstack center inline-center
-truncate
+truncate skeleton
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

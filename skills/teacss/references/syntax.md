@@ -11,9 +11,9 @@ conditions, values, grouping, theme variables, or directives.
 
 - `property:value` splits on the first depth-0 `:`.
 - Built-in `keyword` names come from each preset's finite public inventory, such
-  as `hstack`, `mask-g-linear`, or `space-x-reverse`. Custom generator rules and
-  shortcuts can add names. Do not infer bare utilities from CSS keywords;
-  consult the selected preset's reference.
+  as `hstack`, `skeleton`, `mask-g-linear`, or `space-x-reverse`. Custom
+  generator rules and shortcuts can add names. Do not infer bare utilities from
+  CSS keywords; consult the selected preset's reference.
 - `!` immediately after the value marks generated declarations important.
 - `@cond` applies selectors, relations, media, supports, containers, modes, or
   other relative conditions.

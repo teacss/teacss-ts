@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator } from "../src";
+import { type ConditionResolver, createConditionVariant, createGenerator } from "../src";
 
 /**
  * Confirm TeaCSS shortcut behavior: a shortcut compiles to a
@@ -62,6 +62,89 @@ describe("shortcut generation", () => {
     expect(css).toContain(".btn");
     expect(css).toContain(".btn:hover");
     expect(css).toContain("color:red");
+  });
+
+  const conditionResolvers: ConditionResolver[] = [
+    (condition) => (condition.kind === "named" && condition.value === "hover" ? { suffix: ":hover" } : undefined),
+    (condition) => (condition.kind === "named" && condition.value === "group-hover" ? { prefix: ".group:hover " } : undefined),
+    (condition) => (condition.kind === "named" && condition.value === "in-focus" ? { prefix: ":where(:focus) " } : undefined),
+    (condition) => (condition.kind === "named" && condition.value === "md" ? { parent: "@media (min-width: 60rem)" } : undefined),
+    (condition) => (condition.kind === "named" && condition.value === "supports-grid" ? { parent: "@supports (display:grid)" } : undefined),
+  ];
+
+  it("composes an outer subject condition before an inner target condition", async () => {
+    const g = await gen({
+      rules: [["hide", { visibility: "hidden" }]],
+      variants: [createConditionVariant(conditionResolvers)],
+      shortcuts: { stack: "hide@>*" },
+    });
+
+    const css = (await g.generate("stack@hover", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual(".stack\\@hover:hover > *{visibility:hidden;}");
+  });
+
+  it("composes condition roles across separate condition variant vocabularies", async () => {
+    const g = await gen({
+      rules: [["hide", { visibility: "hidden" }]],
+      variants: [createConditionVariant([]), createConditionVariant(conditionResolvers)],
+      shortcuts: { stack: "hide@>*" },
+    });
+
+    const css = (await g.generate("stack@hover", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual(".stack\\@hover:hover > *{visibility:hidden;}");
+  });
+
+  it("composes outer and inner target conditions from the shortcut outward", async () => {
+    const g = await gen({
+      rules: [["hide", { visibility: "hidden" }]],
+      variants: [createConditionVariant(conditionResolvers)],
+      shortcuts: { stack: "hide@>span" },
+    });
+
+    const css = (await g.generate("stack@>button", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual(".stack\\@\\>button > button > span{visibility:hidden;}");
+  });
+
+  it("composes recursive inline shortcut conditions from the shortcut outward", async () => {
+    const g = await gen({
+      variants: [createConditionVariant(conditionResolvers)],
+      shortcuts: [
+        ["leaf", [{ visibility: "hidden" }]],
+        ["middle", "leaf@>span"],
+        ["outer", "middle@>button"],
+      ],
+    });
+
+    const css = (await g.generate("outer@hover", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual(".outer\\@hover:hover > button > span{visibility:hidden;}");
+  });
+
+  it("keeps an outer relation outside an inner relation", async () => {
+    const g = await gen({
+      rules: [["hide", { visibility: "hidden" }]],
+      variants: [createConditionVariant(conditionResolvers)],
+      shortcuts: { stack: "hide@in-focus" },
+    });
+
+    const css = (await g.generate("stack@group-hover", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual(".group:hover :where(:focus) .stack\\@group-hover{visibility:hidden;}");
+  });
+
+  it("keeps an outer at-rule outside an inner at-rule", async () => {
+    const g = await gen({
+      rules: [["hide", { visibility: "hidden" }]],
+      variants: [createConditionVariant(conditionResolvers)],
+      shortcuts: { stack: "hide@supports-grid" },
+    });
+
+    const css = (await g.generate("stack@md", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual("@media (min-width: 60rem){@supports (display:grid){.stack\\@md{visibility:hidden;}}}");
   });
 
   it("shortcuts land in the shortcuts layer, not utilities", async () => {

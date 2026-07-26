@@ -115,6 +115,26 @@ Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only the standalone class APIs or
 custom plugin metadata are needed.
 
+## Standard Shortcuts
+
+The standard preset includes a finite set of bare Shortcuts. Layout recipes use
+`hstack`, `vstack`, `center`, and `inline-center`; `truncate` supplies
+single-line text truncation; and `skeleton` supplies a visual loading
+placeholder:
+
+```html
+<div aria-busy="true">
+  <span class="skeleton" aria-hidden="true"></span>
+</div>
+```
+
+An empty `skeleton` becomes a block with a `3x` height. Its visual reset and
+standard skeleton animation hide placeholder content without synthesizing
+loading or accessibility semantics. Components remain responsible for
+attributes such as `aria-busy` and `aria-hidden`. See the
+[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#skeleton-shortcut)
+for the exact TeaCSS expansion and inline-placeholder behavior.
+
 ## Readable Articles
 
 Select the optional articles preset explicitly and compose the article scope

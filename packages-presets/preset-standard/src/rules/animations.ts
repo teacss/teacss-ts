@@ -35,6 +35,7 @@ function keyframesRule(name: string, body: string, symbols: RuleContext<Theme>["
   const trimmedBody = body.trim();
   const contents = trimmedBody.startsWith("{") && trimmedBody.endsWith("}") ? trimmedBody.slice(1, -1) : trimmedBody;
   return {
+    [symbols.shortcutsNoMerge]: true,
     [symbols.variants]: () => [],
     [symbols.selector]: () => `@keyframes ${name}`,
     [symbols.sort]: -1,

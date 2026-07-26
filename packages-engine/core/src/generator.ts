@@ -1,5 +1,6 @@
 import { version } from "../package.json";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
+import { isConditionVariantHandler, mergeConditionVariantHandlers } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
@@ -35,6 +36,7 @@ import type {
   UtilObject,
   Variant,
   VariantContext,
+  VariantHandler,
   VariantHandlerContext,
   VariantMatchedResult,
 } from "./types";
@@ -146,6 +148,37 @@ function lastShortcutNoMergeValue(entries: CSSEntries): unknown {
     const entry = entries[index];
     if (isShortcutNoMergeEntry(entry)) return (entry as unknown as ControlSymbolsEntry)[1];
   }
+}
+
+function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHandlers: VariantHandler[]): VariantHandler[] {
+  const combined = [...innerHandlers, ...outerHandlers];
+  const conditionHandlers: VariantHandler[] = [];
+  for (let index = outerHandlers.length - 1; index >= 0; index--) {
+    if (isConditionVariantHandler(outerHandlers[index])) conditionHandlers.push(outerHandlers[index]);
+  }
+  // Recursive expansions accumulate handlers from the leaf outward. Fold the
+  // structured condition roles in the opposite, semantic outer-to-inner order.
+  for (let index = innerHandlers.length - 1; index >= 0; index--) {
+    if (isConditionVariantHandler(innerHandlers[index])) conditionHandlers.push(innerHandlers[index]);
+  }
+  if (conditionHandlers.length < 2) return combined;
+
+  let mergedCondition = conditionHandlers[0];
+  for (let index = 1; index < conditionHandlers.length; index++) {
+    mergedCondition = mergeConditionVariantHandlers(mergedCondition, conditionHandlers[index]) ?? mergedCondition;
+  }
+
+  const result: VariantHandler[] = [];
+  let insertedCondition = false;
+  for (const handler of combined) {
+    if (!isConditionVariantHandler(handler)) {
+      result.push(handler);
+    } else if (!insertedCondition) {
+      result.push(mergedCondition);
+      insertedCondition = true;
+    }
+  }
+  return result;
 }
 
 function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
@@ -1153,7 +1186,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
 
       const shortcutNoMerge = lastShortcutNoMergeValue(item[2]);
-      const variants = [...item[4], ...(!shortcutNoMerge ? parentVariants : [])];
+      const variants = shortcutNoMerge ? item[4] : mergeShortcutVariantHandlers(item[4], parentVariants);
       for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw, undefined, context)) {
         // find existing layer and merge
         const selectorMap = layerMap.getFallback(layer ?? meta.layer, new TwoKeyMap());

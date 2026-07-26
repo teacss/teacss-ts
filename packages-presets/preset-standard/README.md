@@ -75,6 +75,61 @@ It emits in the built-in `shortcuts` layer, so later ordinary utilities can
 override any default. The existing `text-overflow:truncate` utilities-layer
 recipe remains supported.
 
+## Skeleton Shortcut
+
+`skeleton` is the fixed visual loading-placeholder Shortcut. It has this exact
+TeaCSS expansion:
+
+```txt
+radius:1x
+border-style:none!
+bg-image:none!
+bg-clip:border-box!
+shadow:none!
+box-decoration-break:clone!
+text-color:transparent!
+outline-style:none!
+user-select:none!
+pointer-events:none!
+cursor:default!
+animation:skeleton!
+
+vis:hidden!@::after
+vis:hidden!@::before
+vis:hidden!@>*
+
+d:block@empty
+h:3x@empty
+
+radius-l:inherit@[:where(:first-child)]
+radius-r:inherit@[:where(:nth-last-child(2))]
+
+line-height:1@[:where([data-inline-skeleton])]
+font-family:sans@[:where([data-inline-skeleton])]
+```
+
+Use the bare class on an empty block placeholder or on an inline placeholder
+whose text supplies its shape:
+
+```html
+<div class="skeleton" aria-hidden="true"></div>
+<span class="skeleton" data-inline-skeleton aria-hidden="true">Loading</span>
+```
+
+Empty skeletons become blocks with a `3x` height. Direct children and the two
+pseudo-elements are hidden, and `data-inline-skeleton` applies a direct line
+height of `1` plus the standard sans family. The structural conditions inherit
+the left radius on a first child and the right radius on a second-to-last
+child. `animation:skeleton!` reuses the standard gray skeleton animation.
+
+The Shortcut emits in the built-in `shortcuts` layer. Its important visual
+reset declarations intentionally resist ordinary non-important utilities;
+non-important radius, empty sizing, and inline typography declarations retain
+normal layer precedence. CSS does not add loading or accessibility semantics,
+so components remain responsible for `aria-busy`, `aria-hidden`, `inert`, and
+replacement-content behavior where appropriate. There are no `skeleton:*`
+variants or compatibility aliases.
+
 ## Preflight
 
 The standard preset emits a low-specificity foundational reset and its theme
@@ -151,7 +206,7 @@ Bare keywords are a closed standard-preset vocabulary:
 ```txt
 static relative absolute fixed sticky
 hstack vstack center inline-center
-truncate
+truncate skeleton
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -160,10 +215,11 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 
 The five position keywords are direct utilities; their `position:*` forms
 remain supported and share the same merge footprint. The layout keywords are
-fixed shortcuts. `truncate` is the fixed single-line text Shortcut. The mask
-keywords activate additive generated-mask families. The divide keywords create
-`1px` physical separators. The backdrop keywords apply their filter at `100%`.
-The spacing keywords are independent reverse modifiers that coexist with
+fixed shortcuts. `truncate` is the fixed single-line text Shortcut, and
+`skeleton` is the fixed visual loading-placeholder Shortcut. The mask keywords
+activate additive generated-mask families. The divide keywords create `1px`
+physical separators. The backdrop keywords apply their filter at `100%`. The
+spacing keywords are independent reverse modifiers that coexist with
 `space-*:<size>`. Do not infer other bare utilities from CSS keywords.
 
 Withdrawn draft property names are not retained as compatibility utilities.

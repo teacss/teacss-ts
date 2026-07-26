@@ -47,6 +47,22 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-truncate-shortcut", count: 1 }],
   },
   {
+    storyPath: "stories/shortcuts/skeleton.stories.tsx",
+    exportName: "Skeleton",
+    displayName: "skeleton",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["skeleton", "Finished loading-state composition", "Northstar team"],
+    minimumMarkers: [
+      { marker: 'data-skeleton-example=""', count: 1 },
+      { marker: 'data-skeleton-empty=""', count: 2 },
+      { marker: 'data-inline-skeleton=""', count: 1 },
+      { marker: 'data-skeleton-children=""', count: 1 },
+      { marker: 'data-skeleton-animation=""', count: 1 },
+    ],
+  },
+  {
     storyPath: "stories/bases/bases.stories.tsx",
     exportName: "Condition",
     displayName: "condition",

@@ -18,6 +18,7 @@
 import { BoundedMap, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import type { ConditionResolver } from "./condition";
 import { parseConditions, resolveConditions } from "./condition";
+import { type ConditionVariantParts, createConditionVariantHandle, registerConditionVariantHandler } from "./condition-variant-metadata";
 import { parseClassToken } from "./token";
 import type { VariantHandler, VariantObject } from "./types";
 
@@ -80,7 +81,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
         .map((r) => r[role])
         .filter(Boolean)
         .join("");
-    const descriptor: ConditionDescriptor = {
+    const parts: ConditionVariantParts = {
       prefix: join("prefix"),
       suffix: join("suffix"),
       combinator: join("combinator"),
@@ -90,14 +91,10 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
       // (`@os-dark@md` → `@media(…dark){@media(…48rem){…}}`), not just the first.
       parent: (resolved.map((r) => r.parent).filter(Boolean) as string[]).join(" $$ ") || undefined,
     };
-    descriptor.handle = (input, next) =>
-      next({
-        ...input,
-        prefix: `${descriptor.prefix}${input.prefix}`,
-        selector: `${input.selector}${descriptor.suffix}${descriptor.combinator}`,
-        pseudo: `${descriptor.pseudoElement}${input.pseudo}`,
-        parent: [descriptor.parent, input.parent].filter(Boolean).join(" $$ ") || input.parent,
-      });
+    const descriptor: ConditionDescriptor = {
+      ...parts,
+      handle: createConditionVariantHandle(parts),
+    };
     setBoundedMapValue(cache, key, descriptor);
     return descriptor;
   };
@@ -116,20 +113,18 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
       // The declaration to hand to rule matching: body + optional important `!`.
       const declaration = `${parsed.body}${parsed.important ? "!" : ""}`;
 
-      return {
-        matcher: declaration,
-        handle: descriptor.handle,
-      };
+      return registerConditionVariantHandler(
+        {
+          matcher: declaration,
+          handle: descriptor.handle,
+        },
+        descriptor,
+      );
     },
     multiPass: false,
   };
 }
 
-interface ConditionDescriptor {
-  prefix: string;
-  suffix: string;
-  combinator: string;
-  pseudoElement: string;
-  parent?: string;
-  handle?: VariantHandler["handle"];
+interface ConditionDescriptor extends ConditionVariantParts {
+  handle: NonNullable<VariantHandler["handle"]>;
 }
