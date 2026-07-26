@@ -29,10 +29,12 @@ const notificationHandlers = new Map<string, () => void>();
 let configurationHandler: ((event: { affectsConfiguration(section: string): boolean }) => void) | undefined;
 let visibleEditorsHandler: (() => void) | undefined;
 let openDocumentHandler: ((document: any) => void) | undefined;
+let closeDocumentHandler: ((document: any) => void) | undefined;
 let workspaceFoldersHandler: (() => void) | undefined;
 let semanticResponses: { data: number[] }[] = [];
 let configuredRoot: string | string[] | null = null;
 let syntaxHighlightEnabled = true;
+let decorationFailures = 0;
 
 class Position {
   constructor(
@@ -55,7 +57,10 @@ class RelativePattern {
   ) {}
 }
 
-function fileWatcher() {
+const activeFileWatchers = new Set<RelativePattern>();
+
+function fileWatcher(pattern: RelativePattern) {
+  activeFileWatchers.add(pattern);
   return {
     onDidCreate(handler: (uri: any) => void) {
       fileWatcherCreateHandlers.add(handler);
@@ -69,7 +74,9 @@ function fileWatcher() {
       fileWatcherDeleteHandlers.add(handler);
       return { dispose: () => fileWatcherDeleteHandlers.delete(handler) };
     },
-    dispose() {},
+    dispose() {
+      activeFileWatchers.delete(pattern);
+    },
   };
 }
 
@@ -113,7 +120,13 @@ mock.module("vscode", () => ({
     activeColorTheme: { kind: 2 },
     createOutputChannel: () => ({ appendLine() {}, dispose() {} }),
     createStatusBarItem: () => ({ show() {}, dispose() {}, text: "", tooltip: "" }),
-    createTextEditorDecorationType: (options: { color: string }) => ({ color: options.color, dispose() {} }),
+    createTextEditorDecorationType: (options: { color: string }) => {
+      if (decorationFailures) {
+        decorationFailures--;
+        throw new Error("decoration setup failed");
+      }
+      return { color: options.color, dispose() {} };
+    },
     onDidChangeActiveColorTheme: () => ({ dispose() {} }),
     onDidChangeVisibleTextEditors: (handler: typeof visibleEditorsHandler) => {
       visibleEditorsHandler = handler;
@@ -127,7 +140,7 @@ mock.module("vscode", () => ({
     visibleTextEditors,
   },
   workspace: {
-    createFileSystemWatcher: () => fileWatcher(),
+    createFileSystemWatcher: (pattern: RelativePattern) => fileWatcher(pattern),
     getConfiguration: () => ({
       get: (key: string, fallback: unknown) => {
         if (key === "root") return configuredRoot;
@@ -152,7 +165,14 @@ mock.module("vscode", () => ({
       };
     },
     onDidChangeTextDocument: () => ({ dispose() {} }),
-    onDidCloseTextDocument: () => ({ dispose() {} }),
+    onDidCloseTextDocument: (handler: typeof closeDocumentHandler) => {
+      closeDocumentHandler = handler;
+      return {
+        dispose() {
+          if (closeDocumentHandler === handler) closeDocumentHandler = undefined;
+        },
+      };
+    },
     onDidOpenTextDocument: (handler: typeof openDocumentHandler) => {
       openDocumentHandler = handler;
       return {
@@ -227,13 +247,16 @@ function resetState() {
   fileWatcherCreateHandlers.clear();
   fileWatcherChangeHandlers.clear();
   fileWatcherDeleteHandlers.clear();
+  activeFileWatchers.clear();
   configurationHandler = undefined;
   visibleEditorsHandler = undefined;
   openDocumentHandler = undefined;
+  closeDocumentHandler = undefined;
   workspaceFoldersHandler = undefined;
   semanticResponses = [];
   configuredRoot = null;
   syntaxHighlightEnabled = true;
+  decorationFailures = 0;
   workspaceFolder.uri.fsPath = demoRoot;
   startFailures = [];
   startDelays = [];
@@ -306,12 +329,71 @@ it("starts once when a conventional entry is created after idle activation", asy
   }
 });
 
+it("stops watching a workspace folder after it is removed", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const removedDirectory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-removed-"));
+  const currentDirectory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-current-"));
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = removedDirectory;
+
+  try {
+    await activate({ subscriptions } as any);
+    workspaceFolder.uri.fsPath = currentDirectory;
+    workspaceFoldersHandler?.();
+
+    const removedEntry = path.join(removedDirectory, "index.css");
+    await writeFile(removedEntry, "@teacss;\n");
+    for (const handler of [...fileWatcherCreateHandlers]) handler({ fsPath: removedEntry });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(starts).toEqual(0);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    await rm(removedDirectory, { recursive: true, force: true });
+    await rm(currentDirectory, { recursive: true, force: true });
+  }
+});
+
+it("releases nested discovery watchers when their document closes", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const directory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-close-"));
+  const file = path.join(directory, "packages", "app", "App.tsx");
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, '<div className="p:4" />\n');
+  const document = {
+    languageId: "typescriptreact",
+    uri: { scheme: "file", fsPath: file, toString: () => `file://${file}` },
+  };
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = directory;
+
+  try {
+    await activate({ subscriptions } as any);
+    expect(activeFileWatchers.size).toEqual(2);
+
+    openDocumentHandler?.(document);
+    expect(activeFileWatchers.size).toEqual(6);
+
+    closeDocumentHandler?.(document);
+    expect(activeFileWatchers.size).toEqual(2);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 it("watches a missing package override and starts when its custom entry appears", async () => {
   const { activate, deactivate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
   const directory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-custom-"));
-  const customEntry = path.join(directory, "styles", "tea.css");
-  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+  const customEntry = path.join(directory, "styles", "[tea].css");
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "styles/[tea].css" } }));
   await deactivate();
   resetState();
   workspaceFolder.uri.fsPath = directory;
@@ -319,6 +401,7 @@ it("watches a missing package override and starts when its custom entry appears"
   try {
     await activate({ subscriptions } as any);
     expect(starts).toEqual(0);
+    expect([...activeFileWatchers].some((watcher) => watcher.base === directory && watcher.pattern === "styles/[[]tea[]].css")).toEqual(true);
 
     await mkdir(path.dirname(customEntry), { recursive: true });
     await writeFile(customEntry, "/* package overrides do not require a directive */\n");
@@ -413,6 +496,25 @@ it("recovers through Restart after the initial client fails to start", async () 
     await commandHandlers.get("teacss.restart")?.();
 
     expect({ starts, stops }).toEqual({ starts: 2, stops: 0 });
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("stops an already-started client when highlight setup fails", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  decorationFailures = 1;
+
+  try {
+    await expect(activate({ subscriptions } as any)).rejects.toThrow("decoration setup failed");
+    expect({ starts, stops, runningClients: runningClients.size }).toEqual({ starts: 1, stops: 1, runningClients: 0 });
+
+    await commandHandlers.get("teacss.restart")?.();
+    expect({ starts, stops, runningClients: runningClients.size }).toEqual({ starts: 2, stops: 1, runningClients: 1 });
   } finally {
     await deactivate();
     for (const subscription of subscriptions) subscription.dispose();

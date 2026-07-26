@@ -1,7 +1,7 @@
 import path from "node:path";
 import { type Disposable, RelativePattern, type TextDocument, workspace } from "vscode";
 import { DOCUMENT_LANGUAGES } from "./document-languages";
-import { findTeacssEntry, getCustomEntryCandidate } from "./entry-detection";
+import { escapeGlobPattern, findTeacssEntry, getCustomEntryCandidate } from "./entry-detection";
 
 const supportedLanguages = new Set<string>(DOCUMENT_LANGUAGES);
 
@@ -32,6 +32,7 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
   const subscriptions: Disposable[] = [];
   const directoryWatchers = new Map<string, Disposable[]>();
   const customEntryWatchers = new Map<string, { candidate: string; subscriptions: Disposable[] }>();
+  const documentDirectories = new Map<string, Set<string>>();
   let disposed = false;
 
   const signalDetected = () => {
@@ -45,6 +46,14 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
     for (const subscription of active.subscriptions) subscription.dispose();
   };
 
+  const disposeDirectoryWatcher = (directory: string) => {
+    const active = directoryWatchers.get(directory);
+    if (!active) return;
+    directoryWatchers.delete(directory);
+    for (const subscription of active) subscription.dispose();
+    disposeCustomEntryWatcher(directory);
+  };
+
   const syncCustomEntryWatcher = (directory: string, candidate: string | undefined) => {
     const normalizedCandidate = candidate && path.normalize(candidate);
     const active = customEntryWatchers.get(directory);
@@ -54,7 +63,8 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
 
     const watchesInsideDirectory = isInside(directory, normalizedCandidate);
     const base = watchesInsideDirectory ? directory : path.dirname(normalizedCandidate);
-    const pattern = watchesInsideDirectory ? path.relative(directory, normalizedCandidate).split(path.sep).join("/") : path.basename(normalizedCandidate);
+    const literalPath = watchesInsideDirectory ? path.relative(directory, normalizedCandidate).split(path.sep).join("/") : path.basename(normalizedCandidate);
+    const pattern = escapeGlobPattern(literalPath);
     const watcher = workspace.createFileSystemWatcher(new RelativePattern(base, pattern));
     const inspectCandidate = (uri: { fsPath: string }) => {
       if (path.normalize(uri.fsPath) !== normalizedCandidate) return;
@@ -77,11 +87,22 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
     directoryWatchers.set(normalizedDirectory, watcherSubscriptions);
   };
 
+  const pruneDirectoryWatchers = (roots: readonly string[]) => {
+    const neededDirectories = new Set(roots.map((root) => path.normalize(root)));
+    for (const directories of documentDirectories.values()) {
+      for (const directory of directories) neededDirectories.add(directory);
+    }
+    for (const directory of [...directoryWatchers.keys()]) {
+      if (!neededDirectories.has(directory)) disposeDirectoryWatcher(directory);
+    }
+  };
+
   const inspectDirectory = (directory: string): boolean => {
     watchDirectory(directory);
     try {
-      syncCustomEntryWatcher(directory, getCustomEntryCandidate(directory));
-      return findTeacssEntry(directory) !== undefined;
+      const customEntry = getCustomEntryCandidate(directory);
+      syncCustomEntryWatcher(directory, customEntry);
+      return findTeacssEntry(directory, { customEntry }) !== undefined;
     } catch {
       // Entry parsing/loading failures belong to the language server's existing
       // diagnostics path. Fail open so the lightweight gate never hides them.
@@ -89,16 +110,27 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
     }
   };
 
-  const inspectDocument = (document: TextDocument, roots: readonly string[]): boolean => {
+  const inspectDocument = (document: TextDocument, roots: readonly string[], inspect: (directory: string) => boolean = inspectDirectory): boolean => {
+    const documentKey = document.uri.toString();
     const boundary = documentBoundary(document, roots);
-    if (!boundary) return false;
+    if (!boundary) {
+      documentDirectories.delete(documentKey);
+      return false;
+    }
 
+    const inspectedDirectories = new Set<string>();
     let directory = path.dirname(document.uri.fsPath);
     while (isInside(boundary, directory)) {
-      if (inspectDirectory(directory)) return true;
+      const normalizedDirectory = path.normalize(directory);
+      inspectedDirectories.add(normalizedDirectory);
+      if (inspect(normalizedDirectory)) {
+        documentDirectories.set(documentKey, inspectedDirectories);
+        return true;
+      }
       if (directory === boundary) break;
       directory = path.dirname(directory);
     }
+    documentDirectories.set(documentKey, inspectedDirectories);
     return false;
   };
 
@@ -107,20 +139,40 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
     if (configuredRootExists()) return true;
 
     const roots = workspaceRoots();
+    const inspectedDirectories = new Map<string, boolean>();
+    const inspectOnce = (directory: string) => {
+      const normalizedDirectory = path.normalize(directory);
+      const cached = inspectedDirectories.get(normalizedDirectory);
+      if (cached !== undefined) return cached;
+      const result = inspectDirectory(normalizedDirectory);
+      inspectedDirectories.set(normalizedDirectory, result);
+      return result;
+    };
     for (const root of roots) {
-      if (inspectDirectory(root)) return true;
+      if (inspectOnce(root)) return true;
     }
     for (const document of workspace.textDocuments) {
-      if (inspectDocument(document, roots)) return true;
+      if (inspectDocument(document, roots, inspectOnce)) return true;
     }
+    pruneDirectoryWatchers(roots);
     return false;
   };
 
   subscriptions.push(
     workspace.onDidOpenTextDocument((document) => {
-      if (inspectDocument(document, workspaceRoots())) signalDetected();
+      const roots = workspaceRoots();
+      const detected = inspectDocument(document, roots);
+      pruneDirectoryWatchers(roots);
+      if (detected) signalDetected();
+    }),
+    workspace.onDidCloseTextDocument((document) => {
+      documentDirectories.delete(document.uri.toString());
+      pruneDirectoryWatchers(workspaceRoots());
     }),
     workspace.onDidChangeWorkspaceFolders(() => {
+      const roots = workspaceRoots();
+      documentDirectories.clear();
+      pruneDirectoryWatchers(roots);
       if (probe()) signalDetected();
     }),
     workspace.onDidChangeConfiguration((event) => {
@@ -134,11 +186,9 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
       if (disposed) return;
       disposed = true;
       for (const subscription of subscriptions) subscription.dispose();
-      for (const watchers of directoryWatchers.values()) {
-        for (const watcher of watchers) watcher.dispose();
-      }
-      directoryWatchers.clear();
+      for (const directory of [...directoryWatchers.keys()]) disposeDirectoryWatcher(directory);
       for (const directory of [...customEntryWatchers.keys()]) disposeCustomEntryWatcher(directory);
+      documentDirectories.clear();
     },
   };
 }

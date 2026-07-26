@@ -84,19 +84,23 @@ async function startClient(): Promise<void> {
   // The build emits `server.mjs` beside `extension.js` in `dist`, so the
   // packaged extension is self-contained.
   const serverModule = join(dirname(fileURLToPath(import.meta.url)), "server.mjs");
-  const runtime = await loadClientRuntime();
-  if (client || deactivating) return;
-  const root = workspace.getConfiguration("teacss").get<string | string[] | null>("root", null) ?? null;
-  const startingClient = runtime.createLanguageClient({
-    output,
-    root,
-    serverModule,
-    workspaceFolderPaths: workspace.workspaceFolders?.map((folder) => folder.uri.fsPath) ?? [],
-  });
-  client = startingClient;
+  let startingClient: LanguageClient | undefined;
+  let clientStarted = false;
 
   try {
+    const runtime = await loadClientRuntime();
+    if (client || deactivating) return;
+    const root = workspace.getConfiguration("teacss").get<string | string[] | null>("root", null) ?? null;
+    startingClient = runtime.createLanguageClient({
+      output,
+      root,
+      serverModule,
+      workspaceFolderPaths: workspace.workspaceFolders?.map((folder) => folder.uri.fsPath) ?? [],
+    });
+    client = startingClient;
+
     await startingClient.start();
+    clientStarted = true;
     disposeSyntaxHighlightDecorations();
     syntaxHighlightDecorations = runtime.activateClientHighlighting(startingClient);
     projectGate?.dispose();
@@ -107,7 +111,8 @@ async function startClient(): Promise<void> {
     }
     output?.appendLine("✅ TeaCSS language server started");
   } catch (error) {
-    if (client === startingClient) client = undefined;
+    if (clientStarted) await startingClient?.stop().catch(() => {});
+    if (startingClient && client === startingClient) client = undefined;
     if (status) {
       status.text = "$(error) TeaCSS";
       status.tooltip = "TeaCSS language server failed to start";

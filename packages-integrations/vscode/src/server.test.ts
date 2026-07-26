@@ -119,16 +119,13 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "server-"));
-  const workspaceRoot = join(dir, "workspace");
   const configuredRoot = join(dir, "configured");
-  mkdirSync(workspaceRoot);
   mkdirSync(configuredRoot);
   writeFileSync(join(configuredRoot, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
   const file = join(configuredRoot, "index.html");
   const code = '<div class="p:4 bg-color:red-500"></div>\n';
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
-  const rootUri = pathToFileURL(workspaceRoot).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
   const semanticRequestIds: number[] = [];
@@ -140,8 +137,8 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
       (api) => {
         api.request(1, "initialize", {
           processId: process.pid,
-          rootUri,
-          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          rootUri: null,
+          workspaceFolders: null,
           initializationOptions: { root: configuredRoot },
           capabilities: {},
         });

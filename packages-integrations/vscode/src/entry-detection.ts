@@ -34,7 +34,7 @@ function hasOnlyTrivia(css: string, start: number, end: number): boolean {
 export function hasTeacssDirective(css: string): boolean {
   let depth = 0;
 
-  for (let index = 0; index < css.length; index++) {
+  scanCss: for (let index = 0; index < css.length; index++) {
     if (css[index] === "/" && css[index + 1] === "*") {
       index = skipComment(css, index) - 1;
       continue;
@@ -66,12 +66,18 @@ export function hasTeacssDirective(css: string): boolean {
         cursor = skipString(css, cursor) - 1;
         continue;
       }
-      if (css[cursor] === ";") return hasOnlyTrivia(css, nameEnd, cursor);
-      if (css[cursor] === "{") return false;
-      if (css[cursor] === "}") break;
+      if (css[cursor] === ";") {
+        if (hasOnlyTrivia(css, nameEnd, cursor)) return true;
+        index = cursor;
+        continue scanCss;
+      }
+      if (css[cursor] === "{" || css[cursor] === "}") {
+        index = cursor - 1;
+        continue scanCss;
+      }
     }
 
-    return hasOnlyTrivia(css, nameEnd, css.length);
+    if (hasOnlyTrivia(css, nameEnd, css.length)) return true;
   }
 
   return false;
@@ -82,7 +88,7 @@ export function getCustomEntryCandidate(directory: string): string | undefined {
   try {
     const manifest = JSON.parse(fs.readFileSync(path.join(directory, "package.json"), "utf8"));
     const entry = manifest?.teacss?.entry;
-    return typeof entry === "string" ? path.resolve(directory, entry) : undefined;
+    return typeof entry === "string" && entry ? path.resolve(directory, entry) : undefined;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     throw error;
@@ -90,8 +96,8 @@ export function getCustomEntryCandidate(directory: string): string | undefined {
 }
 
 /** Find an entry with the same override → convention priority as `@teacss/config`. */
-export function findTeacssEntry(directory: string): string | undefined {
-  const customEntry = getCustomEntryCandidate(directory);
+export function findTeacssEntry(directory: string, options?: { customEntry?: string }): string | undefined {
+  const customEntry = options ? options.customEntry : getCustomEntryCandidate(directory);
   if (customEntry && fs.existsSync(customEntry)) return customEntry;
 
   for (const relativeEntry of CONVENTIONAL_ENTRIES) {
@@ -106,6 +112,21 @@ export function findTeacssEntry(directory: string): string | undefined {
 function isInside(directory: string, file: string): boolean {
   const relative = path.relative(directory, file);
   return relative === "" || (!relative.startsWith(`..${path.sep}`) && relative !== ".." && !path.isAbsolute(relative));
+}
+
+/** Escape a literal path for VS Code's glob-pattern grammar. */
+export function escapeGlobPattern(value: string): string {
+  return [...value]
+    .map((character) => {
+      if (character === "*") return "[*]";
+      if (character === "?") return "[?]";
+      if (character === "[") return "[[]";
+      if (character === "]") return "[]]";
+      if (character === "{") return "[{]";
+      if (character === "}") return "[}]";
+      return character;
+    })
+    .join("");
 }
 
 /** Search document ancestors up to the closest containing workspace root. */

@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { findClosestTeacssEntry, findTeacssEntry, getCustomEntryCandidate, hasTeacssDirective } from "./entry-detection";
+import { escapeGlobPattern, findClosestTeacssEntry, findTeacssEntry, getCustomEntryCandidate, hasTeacssDirective } from "./entry-detection";
 
 const tempDirs: string[] = [];
 
@@ -24,6 +24,9 @@ it("recognizes only an empty top-level @teacss directive", () => {
   expect(hasTeacssDirective("@media (width > 40rem) { @teacss; }")).toEqual(false);
   expect(hasTeacssDirective('@teacss "unexpected";')).toEqual(false);
   expect(hasTeacssDirective("@teacss {}")).toEqual(false);
+  expect(hasTeacssDirective("@teacss utilities;\n@teacss;")).toEqual(true);
+  expect(hasTeacssDirective("@teacss utilities {}\n@teacss;")).toEqual(true);
+  expect(escapeGlobPattern("styles/[tea]{dark}*.css")).toEqual("styles/[[]tea[]][{]dark[}][*].css");
 });
 
 it("uses a package override before conventional entries and falls back while its target is missing", async () => {
@@ -38,6 +41,11 @@ it("uses a package override before conventional entries and falls back while its
   expect(getCustomEntryCandidate(directory)).toEqual(customEntry);
   expect(findTeacssEntry(directory)).toEqual(conventionalEntry);
 
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "" } }));
+  expect(getCustomEntryCandidate(directory)).toEqual(undefined);
+  expect(findTeacssEntry(directory)).toEqual(conventionalEntry);
+
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
   await writeFile(customEntry, "/* package overrides do not require a directive */\n");
   expect(findTeacssEntry(directory)).toEqual(customEntry);
 });
