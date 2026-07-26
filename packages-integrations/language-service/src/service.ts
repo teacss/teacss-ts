@@ -491,7 +491,7 @@ export class TeacssLanguageService {
       }
 
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
-      const colorStrings = await mapLimit(suggestions, 32, async ([value]) => (await getUtilityColor(ctx.generator, value)).colorString);
+      const colorStrings = settings.colorPreview ? await mapLimit(suggestions, 32, async ([value]) => (await getUtilityColor(ctx.generator, value)).colorString) : [];
       const items: CompletionItem[] = [];
 
       for (let i = 0; i < suggestions.length; i++) {

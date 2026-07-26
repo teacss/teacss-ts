@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import { DiagnosticSeverity } from "vscode-languageserver-types";
+import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
@@ -453,6 +453,46 @@ it("suggests completions for a partial token", async () => {
   expect(result).not.toBeNull();
   expect(Array.isArray(result?.items)).toBe(true);
   expect(result?.items.length).toBeGreaterThan(0);
+});
+
+it("skips completion color parsing when color preview is disabled", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: false });
+  const generator = service.contextManager.contexts[0].generator;
+  const originalParseToken = generator.parseToken.bind(generator);
+  const colorParseInputs: string[] = [];
+  generator.parseToken = async (raw, alias) => {
+    if (alias === undefined) colorParseInputs.push(raw);
+    return originalParseToken(raw, alias);
+  };
+  const code = '<div class="bg-color:r" />\n';
+  const doc = makeDoc(root, code);
+  const offset = code.indexOf("bg-color:r") + "bg-color:r".length;
+
+  const result = await service.getCompletions(doc, doc.positionAt(offset));
+  const item = result?.items.find(({ label }) => label === "bg-color:red");
+
+  expect(colorParseInputs).toEqual([]);
+  expect({ kind: item?.kind, sortText: item?.sortText, documentation: item?.documentation }).toEqual({
+    kind: CompletionItemKind.EnumMember,
+    sortText: undefined,
+    documentation: undefined,
+  });
+});
+
+it("preserves completion color metadata when color preview is enabled", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const code = '<div class="bg-color:r" />\n';
+  const doc = makeDoc(root, code);
+  const offset = code.indexOf("bg-color:r") + "bg-color:r".length;
+
+  const result = await service.getCompletions(doc, doc.positionAt(offset));
+  const item = result?.items.find(({ label }) => label === "bg-color:red");
+
+  expect({ kind: item?.kind, sortText: item?.sortText, documentationType: typeof item?.documentation }).toEqual({
+    kind: CompletionItemKind.Color,
+    sortText: "2",
+    documentationType: "string",
+  });
 });
 
 it("suggests current anchor-name and position-anchor values", async () => {
