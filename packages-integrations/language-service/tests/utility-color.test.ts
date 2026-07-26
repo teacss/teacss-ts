@@ -1,13 +1,33 @@
 import { expect, it } from "bun:test";
 import { getUtilityColor } from "../src/utils/utility-color";
 
-it("coalesces color derivation and caches colorless utilities", async () => {
-  let generateCalls = 0;
+it("derives color metadata from parsed utilities without full CSS generation", async () => {
+  let parseCalls = 0;
   const generator = {
     config: {},
     async generate() {
-      generateCalls++;
-      return { css: ".p\\:4{padding:1rem;}" };
+      throw new Error("full generation should not run");
+    },
+    async parseToken() {
+      parseCalls++;
+      return [[0, ".text-color\\:red", "color:red;", undefined, undefined, undefined, undefined]];
+    },
+  };
+
+  expect(await getUtilityColor(generator as never, "text-color:red")).toEqual({
+    colorString: "red",
+    color: { red: 1, green: 0, blue: 0, alpha: 1 },
+  });
+  expect(parseCalls).toEqual(1);
+});
+
+it("coalesces color derivation and caches colorless utilities", async () => {
+  let parseCalls = 0;
+  const generator = {
+    config: {},
+    async parseToken() {
+      parseCalls++;
+      return [[0, ".p\\:4", "padding:1rem;", undefined, undefined, undefined, undefined]];
     },
   };
 
@@ -17,15 +37,15 @@ it("coalesces color derivation and caches colorless utilities", async () => {
   expect(first).toEqual({});
   expect(first === second).toEqual(true);
   expect(second === third).toEqual(true);
-  expect(generateCalls).toEqual(1);
+  expect(parseCalls).toEqual(1);
 });
 
 it("invalidates derived colors when the generator config identity changes", async () => {
   let color = "red";
   const generator = {
     config: {},
-    async generate() {
-      return { css: `.state{color:${color};}` };
+    async parseToken() {
+      return [[0, ".state", `color:${color};`, undefined, undefined, undefined, undefined]];
     },
   };
 
@@ -39,21 +59,21 @@ it("invalidates derived colors when the generator config identity changes", asyn
   expect(first === second).toEqual(false);
 });
 
-it("retries color derivation after a rejected generation", async () => {
+it("retries color derivation after a rejected parse", async () => {
   let shouldFail = true;
-  let generateCalls = 0;
+  let parseCalls = 0;
   const generator = {
     config: {},
-    async generate() {
-      generateCalls++;
-      if (shouldFail) throw new Error("generation failed");
-      return { css: ".state{color:red;}" };
+    async parseToken() {
+      parseCalls++;
+      if (shouldFail) throw new Error("parse failed");
+      return [[0, ".state", "color:red;", undefined, undefined, undefined, undefined]];
     },
   };
 
-  await expect(getUtilityColor(generator as never, "state")).rejects.toThrow("generation failed");
+  await expect(getUtilityColor(generator as never, "state")).rejects.toThrow("parse failed");
   shouldFail = false;
 
   expect((await getUtilityColor(generator as never, "state")).colorString).toEqual("red");
-  expect(generateCalls).toEqual(2);
+  expect(parseCalls).toEqual(2);
 });
