@@ -1,7 +1,9 @@
 import { expect, it } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { type ConfigWatcherDisposable, createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
+import { type ConfigWatcherDisposable, createConfigSourceWatchers, createConfigWatcherUpdater, shouldReloadConfigSources } from "./config-watcher";
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -32,6 +34,53 @@ it("watches active entries and entry-discovery topology without duplicates", () 
     { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
     { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
   ]);
+});
+
+it("watches a package override target before the custom entry exists", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-watch-"));
+  const entry = path.join(root, "index.css");
+  writeFileSync(path.join(root, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+
+  try {
+    expect(createConfigSourceWatchers([entry], [root], 7)).toEqual([
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "styles/tea.css" }, kind: 7 },
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads only active sources and entry-discovery changes", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-change-"));
+  const unrelated = path.join(root, "component.css");
+  const entry = path.join(root, "index.css");
+  const manifest = path.join(root, "package.json");
+  const dependency = path.join(root, "node_modules", "preset.css");
+  mkdirSync(path.dirname(dependency), { recursive: true });
+  writeFileSync(unrelated, ".component { color: red; }\n");
+  writeFileSync(dependency, "/* active preset source */\n");
+
+  try {
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(unrelated).href }], [], [root])).toEqual(false);
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(dependency).href }], [dependency], [root])).toEqual(true);
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(path.join(root, "node_modules", "package.json")).href }], [], [root])).toEqual(false);
+
+    writeFileSync(entry, "@teacss;\n");
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(entry).href }], [], [root])).toEqual(true);
+
+    writeFileSync(manifest, JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(manifest).href }], [], [root])).toEqual(true);
+
+    const customEntry = path.join(root, "styles", "tea.css");
+    mkdirSync(path.dirname(customEntry), { recursive: true });
+    writeFileSync(customEntry, "/* package override */\n");
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(customEntry).href }], [], [root])).toEqual(true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 it("reuses the active registration when the watcher snapshot is unchanged", async () => {

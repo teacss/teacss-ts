@@ -1,5 +1,6 @@
 import { expect, it } from "bun:test";
-import { readWorkspaceConfiguration } from "./workspace-configuration";
+import { defaultSettings } from "@teacss/language-service";
+import { haveWorkspaceRootsChanged, readWorkspaceConfiguration, semanticTokenSettingsChanged } from "./workspace-configuration";
 
 it("does not request workspace configuration when the client does not support it", async () => {
   let requests = 0;
@@ -30,4 +31,16 @@ it("reports supported workspace configuration failures and keeps defaults availa
 
   expect(result).toEqual(undefined);
   expect(failures).toEqual(["configuration failed"]);
+});
+
+it("recognizes only settings that change semantic-token output", () => {
+  expect(semanticTokenSettingsChanged(defaultSettings, { ...defaultSettings, autocompleteMaxItems: 50 })).toEqual(false);
+  expect(semanticTokenSettingsChanged(defaultSettings, { ...defaultSettings, syntaxHighlight: false })).toEqual(true);
+  expect(semanticTokenSettingsChanged(defaultSettings, { ...defaultSettings, strictAnnotationMatch: true })).toEqual(true);
+});
+
+it("compares resolved workspace roots as an unordered set", () => {
+  expect(haveWorkspaceRootsChanged(["/workspace/app", "/workspace/docs"], ["/workspace/docs", "/workspace/app"])).toEqual(false);
+  expect(haveWorkspaceRootsChanged(["/workspace/app"], ["/workspace/other"])).toEqual(true);
+  expect(haveWorkspaceRootsChanged(["/workspace/app"], ["/workspace/app", "/workspace/docs"])).toEqual(true);
 });

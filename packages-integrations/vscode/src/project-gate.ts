@@ -52,7 +52,10 @@ export function createProjectGate(onDetected: () => void): ProjectGate {
     disposeCustomEntryWatcher(directory);
     if (!normalizedCandidate) return;
 
-    const watcher = workspace.createFileSystemWatcher(new RelativePattern(path.dirname(normalizedCandidate), "*"));
+    const watchesInsideDirectory = isInside(directory, normalizedCandidate);
+    const base = watchesInsideDirectory ? directory : path.dirname(normalizedCandidate);
+    const pattern = watchesInsideDirectory ? path.relative(directory, normalizedCandidate).split(path.sep).join("/") : path.basename(normalizedCandidate);
+    const watcher = workspace.createFileSystemWatcher(new RelativePattern(base, pattern));
     const inspectCandidate = (uri: { fsPath: string }) => {
       if (path.normalize(uri.fsPath) !== normalizedCandidate) return;
       if (inspectDirectory(directory)) signalDetected();

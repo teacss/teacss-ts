@@ -1,5 +1,5 @@
 import { expect, it, mock } from "bun:test";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import manifest from "../package.json";
@@ -310,8 +310,8 @@ it("watches a missing package override and starts when its custom entry appears"
   const { activate, deactivate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
   const directory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-custom-"));
-  const customEntry = path.join(directory, "tea.css");
-  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "tea.css" } }));
+  const customEntry = path.join(directory, "styles", "tea.css");
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
   await deactivate();
   resetState();
   workspaceFolder.uri.fsPath = directory;
@@ -320,6 +320,7 @@ it("watches a missing package override and starts when its custom entry appears"
     await activate({ subscriptions } as any);
     expect(starts).toEqual(0);
 
+    await mkdir(path.dirname(customEntry), { recursive: true });
     await writeFile(customEntry, "/* package overrides do not require a directive */\n");
     for (const handler of [...fileWatcherCreateHandlers]) handler({ fsPath: customEntry });
     await waitFor(() => starts === 1);
@@ -582,7 +583,11 @@ it("does not apply stale overlay results after a configuration refresh", async (
 
   try {
     await waitFor(() => requestCount === 1);
-    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss.autocomplete.maxItems" });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(requestCount).toEqual(1);
+
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss.syntaxHighlight" });
     await waitFor(() => requestCount === 2 && appliedColors.length === 1);
 
     firstResponse.resolve({ data: [0, 0, 1, 0, 1 << 10] });

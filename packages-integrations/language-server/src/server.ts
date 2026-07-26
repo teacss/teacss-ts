@@ -10,10 +10,10 @@ import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
-import { type ConfigSourceWatcher, createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
+import { type ConfigSourceWatcher, createConfigSourceWatchers, createConfigWatcherUpdater, shouldReloadConfigSources } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
 import { registerProcessErrorMonitor } from "./process-errors";
-import { readWorkspaceConfiguration } from "./workspace-configuration";
+import { haveWorkspaceRootsChanged, readWorkspaceConfiguration, semanticTokenSettingsChanged } from "./workspace-configuration";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -111,9 +111,17 @@ function createService() {
   });
 }
 
+function getConfigSourceFiles(): string[] {
+  return service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
+}
+
+function getConfigRoots(): string[] {
+  return Array.from(new Set([...resolveConfiguredRoots(settings.root), ...(service?.contextManager.contextsMap.keys() ?? [])]));
+}
+
 function getConfigSourceWatchers(): ConfigSourceWatcher[] {
-  const sourceFiles = service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
-  const configRoots = Array.from(service?.contextManager.contextsMap.keys() ?? []);
+  const sourceFiles = getConfigSourceFiles();
+  const configRoots = getConfigRoots();
   return sourceFiles.length ? createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind) : fallbackConfigSourceWatchers;
 }
 
@@ -236,7 +244,8 @@ connection.onInitialized(async () => {
 
 let configReloadTimer: ReturnType<typeof setTimeout> | undefined;
 
-connection.onDidChangeWatchedFiles((_change) => {
+connection.onDidChangeWatchedFiles((change) => {
+  if (!shouldReloadConfigSources(change.changes, getConfigSourceFiles(), getConfigRoots())) return;
   clearTimeout(configReloadTimer);
   configReloadTimer = setTimeout(() => {
     void reloadConfigSources().catch((error) => reportServerError("Failed to reload config sources", error));
@@ -258,10 +267,19 @@ connection.onDidChangeConfiguration(async (change) => {
   await waitForInitialSetup();
   const nextSettings = change.settings?.teacss;
   if (nextSettings) {
+    const previousSettings = settings;
+    const previousRoots = resolveConfiguredRoots(previousSettings.root);
     mergeSettings(nextSettings);
-    await applyConfiguredRoots();
-    await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
-    await refreshSemanticTokens();
+    const nextRoots = resolveConfiguredRoots(settings.root);
+    const rootsChanged = haveWorkspaceRootsChanged(previousRoots, nextRoots);
+
+    if (rootsChanged) {
+      await service?.contextManager.setRoots(nextRoots);
+      await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+    }
+    if (rootsChanged || semanticTokenSettingsChanged(previousSettings, settings)) {
+      await refreshSemanticTokens();
+    }
   }
 });
 

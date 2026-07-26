@@ -264,7 +264,7 @@ export function activateSyntaxHighlightDecorations(client: LanguageClient): Disp
       clearDocument(document);
     }),
     workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration("teacss")) refreshVisibleEditors();
+      if (event.affectsConfiguration("teacss.syntaxHighlight")) refreshVisibleEditors();
     }),
   ];
 
