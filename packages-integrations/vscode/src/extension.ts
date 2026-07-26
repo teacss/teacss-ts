@@ -1,19 +1,13 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commands, type Disposable, type ExtensionContext, type LogOutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
-import { LanguageClient, type LanguageClientOptions, type ServerOptions, TransportKind } from "vscode-languageclient/node";
-import { DOCUMENT_LANGUAGES } from "./document-languages";
-import { activateSyntaxHighlightDecorations } from "./highlight";
-
-/**
- * Languages where TeaCSS utilities can appear. The server decides per file
- * whether it actually has anything to offer; this only scopes which documents
- * the client forwards.
- */
-const DOCUMENT_SELECTOR = DOCUMENT_LANGUAGES.map((language) => ({ scheme: "file", language }));
+import type { LanguageClient } from "vscode-languageclient/node";
+import { createProjectGate, type ProjectGate } from "./project-gate";
 
 let client: LanguageClient | undefined;
 let syntaxHighlightDecorations: Disposable | undefined;
+let projectGate: ProjectGate | undefined;
+let clientRuntime: Promise<typeof import("./client-runtime")> | undefined;
 let output: LogOutputChannel | undefined;
 let status: StatusBarItem | undefined;
 let clientLifecycle: Promise<void> = Promise.resolve();
@@ -30,24 +24,40 @@ function enqueueClientLifecycle(operation: () => Promise<void>): Promise<void> {
   return result;
 }
 
+async function loadClientRuntime(): Promise<typeof import("./client-runtime")> {
+  try {
+    return await (clientRuntime ??= import("./client-runtime"));
+  } catch (error) {
+    clientRuntime = undefined;
+    throw error;
+  }
+}
+
+function requestAutomaticStart(): void {
+  void enqueueClientLifecycle(startClient).catch(() => {});
+}
+
 export async function activate(context: ExtensionContext): Promise<void> {
   deactivating = false;
   output = window.createOutputChannel("TeaCSS", { log: true });
   context.subscriptions.push(output);
 
   status = window.createStatusBarItem(StatusBarAlignment.Right, 200);
-  status.text = "$(loading~spin) TeaCSS";
-  status.tooltip = "TeaCSS language server";
+  status.text = "$(search) TeaCSS";
+  status.tooltip = "TeaCSS language server (waiting for a TeaCSS entry)";
   status.show();
   context.subscriptions.push(status);
   context.subscriptions.push({ dispose: disposeSyntaxHighlightDecorations });
 
   context.subscriptions.push(
     commands.registerCommand("teacss.reload", async () => {
-      if (!client) return;
-      output?.appendLine("Reloading TeaCSS configuration…");
-      await client.sendRequest("teacss/reloadConfig");
-      window.showInformationMessage("TeaCSS: configuration reloaded");
+      await enqueueClientLifecycle(async () => {
+        if (!client && projectGate?.probe()) await startClient();
+        if (!client) return;
+        output?.appendLine("Reloading TeaCSS configuration…");
+        await client.sendRequest("teacss/reloadConfig");
+        window.showInformationMessage("TeaCSS: configuration reloaded");
+      });
     }),
     commands.registerCommand("teacss.restart", async () => {
       if (deactivating) return;
@@ -59,41 +69,38 @@ export async function activate(context: ExtensionContext): Promise<void> {
     }),
   );
 
-  await enqueueClientLifecycle(startClient);
+  projectGate = createProjectGate(requestAutomaticStart);
+  context.subscriptions.push(projectGate);
+  if (projectGate.probe()) await enqueueClientLifecycle(startClient);
 }
 
 async function startClient(): Promise<void> {
+  if (client || deactivating) return;
+  if (status) {
+    status.text = "$(loading~spin) TeaCSS";
+    status.tooltip = "TeaCSS language server (starting)";
+  }
+
   // The build emits `server.mjs` beside `extension.js` in `dist`, so the
   // packaged extension is self-contained.
   const serverModule = join(dirname(fileURLToPath(import.meta.url)), "server.mjs");
-
-  const serverOptions: ServerOptions = {
-    run: { module: serverModule, transport: TransportKind.ipc },
-    debug: {
-      module: serverModule,
-      transport: TransportKind.ipc,
-      options: { execArgv: ["--nolazy", "--inspect=6009"] },
-    },
-  };
-
-  const clientOptions: LanguageClientOptions = {
-    documentSelector: DOCUMENT_SELECTOR,
-    outputChannel: output,
-    // Server reads its config from the `teacss` section.
-    synchronize: { configurationSection: "teacss" },
-    initializationOptions: {
-      semanticTokens: "overlay",
-      workspaceFolderPaths: workspace.workspaceFolders?.map((folder) => folder.uri.fsPath) ?? [],
-    },
-  };
-
-  const startingClient = new LanguageClient("teacss", "TeaCSS", serverOptions, clientOptions);
+  const runtime = await loadClientRuntime();
+  if (client || deactivating) return;
+  const root = workspace.getConfiguration("teacss").get<string | string[] | null>("root", null) ?? null;
+  const startingClient = runtime.createLanguageClient({
+    output,
+    root,
+    serverModule,
+    workspaceFolderPaths: workspace.workspaceFolders?.map((folder) => folder.uri.fsPath) ?? [],
+  });
   client = startingClient;
 
   try {
     await startingClient.start();
     disposeSyntaxHighlightDecorations();
-    syntaxHighlightDecorations = activateSyntaxHighlightDecorations(startingClient);
+    syntaxHighlightDecorations = runtime.activateClientHighlighting(startingClient);
+    projectGate?.dispose();
+    projectGate = undefined;
     if (status) {
       status.text = "$(check) TeaCSS";
       status.tooltip = "TeaCSS language server (running)";
@@ -119,5 +126,7 @@ async function stopClient(): Promise<void> {
 
 export async function deactivate(): Promise<void> {
   deactivating = true;
+  projectGate?.dispose();
+  projectGate = undefined;
   await enqueueClientLifecycle(stopClient);
 }

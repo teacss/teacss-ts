@@ -15,6 +15,9 @@ function buildExtension() {
   const inputs = [
     join(here, "server.ts"),
     join(here, "extension.ts"),
+    join(here, "client-runtime.ts"),
+    join(here, "project-gate.ts"),
+    join(here, "entry-detection.ts"),
     join(here, "highlight.ts"),
     join(here, "document-languages.ts"),
     join(here, "..", "package.json"),
@@ -45,12 +48,16 @@ buildExtension();
 it("keeps the production bundles lean without dropping the side-effect server entry", () => {
   const languageServerManifest = JSON.parse(readFileSync(join(repoRoot, "packages-integrations", "language-server", "package.json"), "utf8"));
   const extensionBytes = statSync(extension).size;
+  const clientBytes = readdirSync(join(here, "..", "dist"))
+    .filter((file) => file.endsWith(".js"))
+    .reduce((total, file) => total + statSync(join(here, "..", "dist", file)).size, 0);
   const serverBytes = readdirSync(join(here, "..", "dist"))
     .filter((file) => file.endsWith(".mjs"))
     .reduce((total, file) => total + statSync(join(here, "..", "dist", file)).size, 0);
 
   expect(languageServerManifest.sideEffects).toEqual(["./dist/server.js"]);
-  expect(extensionBytes < 500_000).toEqual(true);
+  expect(extensionBytes < 15_000).toEqual(true);
+  expect(clientBytes < 500_000).toEqual(true);
   expect(serverBytes < 1_050_000).toEqual(true);
 });
 
@@ -112,12 +119,16 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "server-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
-  const file = join(dir, "index.html");
+  const workspaceRoot = join(dir, "workspace");
+  const configuredRoot = join(dir, "configured");
+  mkdirSync(workspaceRoot);
+  mkdirSync(configuredRoot);
+  writeFileSync(join(configuredRoot, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
+  const file = join(configuredRoot, "index.html");
   const code = '<div class="p:4 bg-color:red-500"></div>\n';
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
-  const rootUri = pathToFileURL(dir).href;
+  const rootUri = pathToFileURL(workspaceRoot).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
   const semanticRequestIds: number[] = [];
@@ -127,7 +138,13 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
     const responses = await lspSession(
       child,
       (api) => {
-        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          initializationOptions: { root: configuredRoot },
+          capabilities: {},
+        });
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
         const requestSemanticTokens = () => {

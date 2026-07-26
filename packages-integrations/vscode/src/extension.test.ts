@@ -1,12 +1,21 @@
 import { expect, it, mock } from "bun:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import manifest from "../package.json";
 import { DOCUMENT_LANGUAGES } from "./document-languages";
 
 const darkPalette = manifest.contributes.configurationDefaults["editor.semanticTokenColorCustomizations"].rules;
+const demoRoot = path.resolve(import.meta.dir, "../demo");
 const registered: string[] = [];
 const commandHandlers = new Map<string, () => void | Promise<void>>();
 const requests: string[] = [];
 const visibleTextEditors: any[] = [];
+const openDocuments: any[] = [];
+const fileWatcherCreateHandlers = new Set<(uri: any) => void>();
+const fileWatcherChangeHandlers = new Set<(uri: any) => void>();
+const fileWatcherDeleteHandlers = new Set<(uri: any) => void>();
+const workspaceFolder = { uri: { scheme: "file", fsPath: demoRoot, toString: () => `file://${workspaceFolder.uri.fsPath}` } };
 let clientOptions: any;
 let serverModule = "";
 let starts = 0;
@@ -19,7 +28,11 @@ const runningClients = new Set<object>();
 const notificationHandlers = new Map<string, () => void>();
 let configurationHandler: ((event: { affectsConfiguration(section: string): boolean }) => void) | undefined;
 let visibleEditorsHandler: (() => void) | undefined;
+let openDocumentHandler: ((document: any) => void) | undefined;
+let workspaceFoldersHandler: (() => void) | undefined;
 let semanticResponses: { data: number[] }[] = [];
+let configuredRoot: string | string[] | null = null;
+let syntaxHighlightEnabled = true;
 
 class Position {
   constructor(
@@ -33,6 +46,31 @@ class Range {
     readonly start: Position,
     readonly end: Position,
   ) {}
+}
+
+class RelativePattern {
+  constructor(
+    readonly base: string,
+    readonly pattern: string,
+  ) {}
+}
+
+function fileWatcher() {
+  return {
+    onDidCreate(handler: (uri: any) => void) {
+      fileWatcherCreateHandlers.add(handler);
+      return { dispose: () => fileWatcherCreateHandlers.delete(handler) };
+    },
+    onDidChange(handler: (uri: any) => void) {
+      fileWatcherChangeHandlers.add(handler);
+      return { dispose: () => fileWatcherChangeHandlers.delete(handler) };
+    },
+    onDidDelete(handler: (uri: any) => void) {
+      fileWatcherDeleteHandlers.add(handler);
+      return { dispose: () => fileWatcherDeleteHandlers.delete(handler) };
+    },
+    dispose() {},
+  };
 }
 
 function deferred<T>() {
@@ -58,6 +96,7 @@ mock.module("vscode", () => ({
   ColorThemeKind: { Light: 1, Dark: 2, HighContrast: 3, HighContrastLight: 4 },
   Position,
   Range,
+  RelativePattern,
   StatusBarAlignment: { Right: 2 },
   commands: {
     registerCommand: (id: string, handler: () => void | Promise<void>) => {
@@ -88,7 +127,14 @@ mock.module("vscode", () => ({
     visibleTextEditors,
   },
   workspace: {
-    getConfiguration: () => ({ get: (_key: string, fallback: unknown) => fallback }),
+    createFileSystemWatcher: () => fileWatcher(),
+    getConfiguration: () => ({
+      get: (key: string, fallback: unknown) => {
+        if (key === "root") return configuredRoot;
+        if (key === "syntaxHighlight") return syntaxHighlightEnabled;
+        return fallback;
+      },
+    }),
     onDidChangeConfiguration: (handler: typeof configurationHandler) => {
       configurationHandler = handler;
       return {
@@ -97,9 +143,26 @@ mock.module("vscode", () => ({
         },
       };
     },
+    onDidChangeWorkspaceFolders: (handler: typeof workspaceFoldersHandler) => {
+      workspaceFoldersHandler = handler;
+      return {
+        dispose() {
+          if (workspaceFoldersHandler === handler) workspaceFoldersHandler = undefined;
+        },
+      };
+    },
     onDidChangeTextDocument: () => ({ dispose() {} }),
     onDidCloseTextDocument: () => ({ dispose() {} }),
-    workspaceFolders: [{ uri: { fsPath: "/workspace/app" } }],
+    onDidOpenTextDocument: (handler: typeof openDocumentHandler) => {
+      openDocumentHandler = handler;
+      return {
+        dispose() {
+          if (openDocumentHandler === handler) openDocumentHandler = undefined;
+        },
+      };
+    },
+    textDocuments: openDocuments,
+    workspaceFolders: [workspaceFolder],
   },
 }));
 
@@ -160,15 +223,130 @@ function resetState() {
   stops = 0;
   notificationHandlers.clear();
   visibleTextEditors.length = 0;
+  openDocuments.length = 0;
+  fileWatcherCreateHandlers.clear();
+  fileWatcherChangeHandlers.clear();
+  fileWatcherDeleteHandlers.clear();
   configurationHandler = undefined;
   visibleEditorsHandler = undefined;
+  openDocumentHandler = undefined;
+  workspaceFoldersHandler = undefined;
   semanticResponses = [];
+  configuredRoot = null;
+  syntaxHighlightEnabled = true;
+  workspaceFolder.uri.fsPath = demoRoot;
   startFailures = [];
   startDelays = [];
   stopDelays = [];
   invalidStops = 0;
   runningClients.clear();
 }
+
+it("keeps the language client idle when the workspace has no TeaCSS entry", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = "/workspace/no-teacss";
+
+  try {
+    await activate({ subscriptions } as any);
+
+    expect(registered).toEqual(["teacss.reload", "teacss.restart"]);
+    expect(starts).toEqual(0);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("starts for an explicit root even when automatic entry detection is empty", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = "/workspace/no-teacss";
+  configuredRoot = "/workspace/configured";
+
+  try {
+    await activate({ subscriptions } as any);
+
+    expect(starts).toEqual(1);
+    expect(clientOptions.initializationOptions.root).toEqual("/workspace/configured");
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("starts once when a conventional entry is created after idle activation", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const directory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-lazy-"));
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = directory;
+
+  try {
+    await activate({ subscriptions } as any);
+    expect(starts).toEqual(0);
+
+    const entry = path.join(directory, "index.css");
+    await writeFile(entry, "@teacss;\n");
+    for (const handler of [...fileWatcherCreateHandlers]) handler({ fsPath: entry });
+    await waitFor(() => starts === 1);
+
+    for (const handler of [...fileWatcherChangeHandlers]) handler({ fsPath: entry });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(starts).toEqual(1);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+it("watches a missing package override and starts when its custom entry appears", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  const directory = await mkdtemp(path.join(os.tmpdir(), "teacss-vscode-custom-"));
+  const customEntry = path.join(directory, "tea.css");
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "tea.css" } }));
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = directory;
+
+  try {
+    await activate({ subscriptions } as any);
+    expect(starts).toEqual(0);
+
+    await writeFile(customEntry, "/* package overrides do not require a directive */\n");
+    for (const handler of [...fileWatcherCreateHandlers]) handler({ fsPath: customEntry });
+    await waitFor(() => starts === 1);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+it("forces a language-client start when Restart is run in an idle workspace", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  workspaceFolder.uri.fsPath = "/workspace/no-teacss";
+
+  try {
+    await activate({ subscriptions } as any);
+    await commandHandlers.get("teacss.restart")?.();
+
+    expect({ starts, stops }).toEqual({ starts: 1, stops: 0 });
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
 
 it("starts one language client with overlay semantic tokens for supported documents", async () => {
   const { activate, deactivate } = await import("./extension");
@@ -183,7 +361,7 @@ it("starts one language client with overlay semantic tokens for supported docume
     expect(starts).toEqual(1);
     expect(serverModule.endsWith("server.mjs")).toEqual(true);
     expect(clientOptions.documentSelector).toEqual(DOCUMENT_LANGUAGES.map((language) => ({ scheme: "file", language })));
-    expect(clientOptions.initializationOptions).toEqual({ semanticTokens: "overlay", workspaceFolderPaths: ["/workspace/app"] });
+    expect(clientOptions.initializationOptions).toEqual({ semanticTokens: "overlay", workspaceFolderPaths: [demoRoot], root: null });
     expect([...notificationHandlers.keys()]).toEqual(["teacss/semanticTokens/refresh"]);
     expect(requests).toEqual([]);
   } finally {

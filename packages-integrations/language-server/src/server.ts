@@ -27,6 +27,7 @@ interface TeacssSettingsInput extends Partial<Omit<ServerSettings, "autocomplete
 }
 
 interface WorkspaceInitializationOptions {
+  root?: ServerSettings["root"] | null;
   semanticTokens?: "native" | "overlay";
   workspaceFileDir?: string;
   workspaceFolderPaths?: string[];
@@ -98,7 +99,7 @@ function createService() {
   };
   service = new TeacssLanguageService({
     rootPath: workspaceContext.rootPath,
-    folderPaths: workspaceContext.folderPaths.length ? workspaceContext.folderPaths : [workspaceContext.rootPath],
+    folderPaths: resolveConfiguredRoots(settings.root),
     logger,
     getSettings,
   });
@@ -173,6 +174,9 @@ connection.onInitialize((params) => {
   hasSemanticTokensRefreshCapability = !!params.capabilities.workspace?.semanticTokens?.refreshSupport;
   const initializationOptions = params.initializationOptions as WorkspaceInitializationOptions | undefined;
   usesSemanticTokenOverlay = initializationOptions?.semanticTokens === "overlay";
+  if (initializationOptions && "root" in initializationOptions) {
+    mergeSettings({ root: initializationOptions.root ?? undefined });
+  }
 
   const workspaceFolders = params.workspaceFolders;
   const rootUri = workspaceFolders?.[0]?.uri || params.rootUri;
