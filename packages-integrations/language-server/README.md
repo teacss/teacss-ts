@@ -16,6 +16,10 @@ and token-level semantic highlighting.
 Settings live under the `teacss` namespace, including `teacss.syntaxHighlight`,
 `teacss.colorPreview`, and `teacss.autocomplete.maxItems`.
 
+The server watches active entry and preset sources directly. Its broad CSS
+fallback discovers new entries without reloading configuration for unrelated
+stylesheet changes, and unrelated settings do not refresh semantic tokens.
+
 ## Status
 
 Pre-1.0. Used by the TeaCSS VS Code extension.

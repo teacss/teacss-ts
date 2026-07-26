@@ -343,4 +343,7 @@ Generic merger APIs are not exported from `@teacss/core`; the generator has no
 
 Language tooling resolves behavior from the active CSS entry, so examples and
 diagnostics should reflect the same `@preset`, `@source`, and `@custom` data as
-the build.
+the build. The VS Code extension starts its language client after finding an
+explicit `teacss.root`, a conventional TeaCSS entry, or a
+`package.json#teacss.entry`; creating an entry after the workspace opens is
+also detected. Use `TeaCSS: Restart Language Server` to force a manual start.

@@ -308,6 +308,20 @@ Build integrations share the CSS entry, runtime, generator, and directives.
 The inspector exposes live Vite data. Editor features flow from autocomplete
 through the language service and stdio server to VS Code.
 
+The language service derives initial completion color swatches from ordered
+matched rule fragments instead of running full CSS generation per candidate;
+labels, ordering, colors, and resolved content stay aligned with generator
+output. The VS Code extension keeps activation lightweight and lazy-loads its
+language client only after detecting an explicit root or TeaCSS CSS entry (or
+after a manual restart). Entry discovery remains live while idle, including
+custom `package.json` targets that do not exist yet.
+
+The language server watches active config sources and entry topology precisely.
+Its broad CSS fallback is only a discovery subscription: unrelated CSS changes
+are filtered before context reload. Semantic-token refresh is limited to
+syntax-highlight enablement, strict annotation matching, effective root, and
+loaded-context changes.
+
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
 typecheck, dependency-ordered builds, packaging checks, example builds,
 generated-artifact checks, and tests.

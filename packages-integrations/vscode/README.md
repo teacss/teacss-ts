@@ -3,7 +3,9 @@
 **Editor support for TeaCSS projects.**
 
 The extension bundles the TeaCSS language server and engine, so projects do not
-need local editor dependencies.
+need local editor dependencies. It keeps non-TeaCSS workspaces lightweight:
+the language client and server load only after the extension detects a TeaCSS
+entry or an explicit `teacss.root`.
 
 ## Features
 
@@ -20,6 +22,10 @@ Projects need a TeaCSS CSS entry, usually `index.css` or `src/index.css`:
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```
+
+The extension also follows `package.json#teacss.entry`, including an entry
+created after the workspace opens. `TeaCSS: Restart Language Server` starts the
+server explicitly when automatic discovery is not applicable.
 
 ## Development
 
