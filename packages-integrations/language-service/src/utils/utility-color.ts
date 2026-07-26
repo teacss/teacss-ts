@@ -1,12 +1,13 @@
-import { LAYER_UTILITIES, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
+import { LAYER_UTILITIES, regexScopePlaceholder, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
 import type { Color } from "vscode-languageserver-types";
 import { getOrCreateBoundedPromise, setBoundedMapValue } from "./bounded-map";
-import { getColorString, hasExplicitColorString, mayAffectColorString, parseColorToRGBA } from "./color";
+import { getColorString, mayAffectColorString, parseColorToRGBA } from "./color";
 
 const UTILITY_COLOR_CACHE_LIMIT = 1000;
 const COLOR_RELEVANCE_CACHE_LIMIT = 2048;
 const colorRelevanceCache = new Map<string, boolean>();
-const explicitColorRelevanceCache = new Map<string, boolean>();
+
+type PreparedColorRule = [selectors: [selector: string, sort: number][], body: string, noMerge: boolean];
 
 interface UtilityColor {
   colorString?: string;
@@ -21,9 +22,9 @@ interface UtilityColorCache {
 const utilityColorCaches = new WeakMap<TeacssGenerator, UtilityColorCache>();
 
 // Keep these relative-order rules aligned with Core's
-// generator.ts:createGenerateResult()/compareParents(). Color extraction needs
-// only declarations and fragments that can affect getColorString(), not the
-// full selector-merging and CSS serialization pipeline.
+// generator.ts:createGenerateResult()/compareParents()/mergeIdenticalRuleBodies().
+// Color extraction skips only serialized fragments that cannot affect
+// getColorString(), after all ordering, merging, and deduplication is complete.
 function mediaLengthToPx(value: string, unit?: string): number {
   const length = Number.parseFloat(value);
   return unit === "rem" || unit === "em" ? length * 16 : length;
@@ -37,8 +38,8 @@ function mediaWidthSortKey(parent: string): number | undefined {
   return undefined;
 }
 
-function compareParents(generator: TeacssGenerator, first: string, second: string): number {
-  const explicit = (generator.parentOrders.get(first) ?? 0) - (generator.parentOrders.get(second) ?? 0);
+function compareParents(parentOrders: ReadonlyMap<string, number>, first: string, second: string): number {
+  const explicit = (parentOrders.get(first) ?? 0) - (parentOrders.get(second) ?? 0);
   if (explicit) return explicit;
   const firstWidth = mediaWidthSortKey(first);
   const secondWidth = mediaWidthSortKey(second);
@@ -50,33 +51,68 @@ function compareParsedUtilities(first: StringifiedUtil, second: StringifiedUtil)
   return first[0] - second[0] || (first[4]?.sort ?? 0) - (second[4]?.sort ?? 0) || first[5]?.currentSelector?.localeCompare(second[5]?.currentSelector ?? "") || first[1]?.localeCompare(second[1] ?? "") || first[2].localeCompare(second[2]) || 0;
 }
 
-function isColorRelevantBody(body: string): boolean {
-  const cached = colorRelevanceCache.get(body);
+function isColorRelevantFragment(fragment: string): boolean {
+  const cached = colorRelevanceCache.get(fragment);
   if (cached !== undefined) return cached;
 
-  const relevant = mayAffectColorString(body);
-  setBoundedMapValue(colorRelevanceCache, body, relevant, COLOR_RELEVANCE_CACHE_LIMIT);
+  const relevant = mayAffectColorString(fragment);
+  setBoundedMapValue(colorRelevanceCache, fragment, relevant, COLOR_RELEVANCE_CACHE_LIMIT);
   return relevant;
 }
 
-function hasExplicitColor(value: string | undefined): boolean {
-  if (!value) return false;
-  const cached = explicitColorRelevanceCache.get(value);
-  if (cached !== undefined) return cached;
+function mergeIdenticalRuleBodies(rules: PreparedColorRule[]): void {
+  const targetsWithSelectors = new Map<string, PreparedColorRule>();
+  const targetsWithoutSelectors = new Map<string, PreparedColorRule>();
+  let writeIndex = 0;
 
-  const relevant = hasExplicitColorString(value);
-  setBoundedMapValue(explicitColorRelevanceCache, value, relevant, COLOR_RELEVANCE_CACHE_LIMIT);
-  return relevant;
+  for (const current of rules) {
+    const [selectors, body, noMerge] = current;
+    if (noMerge) {
+      rules[writeIndex++] = current;
+      continue;
+    }
+
+    const targets = selectors.length ? targetsWithSelectors : targetsWithoutSelectors;
+    const target = targets.get(body);
+    if (!target) {
+      targets.set(body, current);
+      rules[writeIndex++] = current;
+    } else if (selectors.length) {
+      target[0].push(...selectors);
+    }
+  }
+  rules.length = writeIndex;
 }
 
-function getOrderedParsedCSS(generator: TeacssGenerator, parsed: readonly StringifiedUtil[]): string {
+function serializeRules(items: StringifiedUtil[], mergeSelectors: boolean, keepAll: boolean): string {
+  const sorted: PreparedColorRule[] = items.sort(compareParsedUtilities).map(([, selector, body, , meta, , variantNoMerge]) => {
+    const scopedSelector = selector && !meta?.noScope ? selector.replace(regexScopePlaceholder, " ") : selector;
+    return [scopedSelector == null ? [] : [[scopedSelector, meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
+  });
+  if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
+
+  const descendingLines: string[] = [];
+  for (let index = sorted.length - 1; index >= 0; index--) {
+    const [selectorPairs, body] = sorted[index];
+    let selector = selectorPairs.length === 1 ? selectorPairs[0][0] : "";
+    if (selectorPairs.length > 1) {
+      selectorPairs.sort((first, second) => first[1] - second[1] || first[0].localeCompare(second[0]) || 0);
+      selector = [...new Set(selectorPairs.map(([value]) => value).filter(Boolean))].join(",\n");
+    }
+    descendingLines.push(selector ? `${selector}{${body}}` : body);
+  }
+
+  const lines = [...new Set(descendingLines)].reverse();
+  return (keepAll ? lines : lines.filter(isColorRelevantFragment)).join("\n");
+}
+
+function getOrderedParsedCSS(config: TeacssGenerator["config"], parentOrders: ReadonlyMap<string, number>, parsed: readonly StringifiedUtil[]): string {
   const byLayer = new Map<string, Map<string, StringifiedUtil[]>>();
   const layers = new Set<string>([LAYER_UTILITIES]);
 
   for (const item of parsed) {
     const layer = item[4]?.layer || LAYER_UTILITIES;
     layers.add(layer);
-    if (!isColorRelevantBody(item[2]) && !hasExplicitColor(item[1]) && !hasExplicitColor(item[3])) continue;
 
     const parent = item[3] || "";
     let parents = byLayer.get(layer);
@@ -89,19 +125,15 @@ function getOrderedParsedCSS(generator: TeacssGenerator, parsed: readonly String
     else parents.set(parent, [item]);
   }
 
-  const layerOrder = (layer: string) => (Object.hasOwn(generator.config.layers, layer) ? (generator.config.layers[layer] ?? 0) : 0);
-  const sortedLayers = generator.config.sortLayers([...layers].sort((first, second) => layerOrder(first) - layerOrder(second) || first.localeCompare(second)));
+  const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
+  const sortedLayers = config.sortLayers([...layers].sort((first, second) => layerOrder(first) - layerOrder(second) || first.localeCompare(second)));
   const output: string[] = [];
 
   for (const layer of sortedLayers) {
     const parents = byLayer.get(layer);
     if (!parents) continue;
-    for (const parent of [...parents.keys()].sort((first, second) => compareParents(generator, first, second))) {
-      const lines = parents
-        .get(parent)!
-        .sort(compareParsedUtilities)
-        .map(([, selector, body]) => (selector == null ? body : `${selector}{${body}}`));
-      const rules = [...new Set(lines)].join("\n");
+    for (const parent of [...parents.keys()].sort((first, second) => compareParents(parentOrders, first, second))) {
+      const rules = serializeRules(parents.get(parent)!, config.mergeSelectors, isColorRelevantFragment(parent));
       if (!rules) continue;
       if (!parent) output.push(rules);
       else {
@@ -115,9 +147,11 @@ function getOrderedParsedCSS(generator: TeacssGenerator, parsed: readonly String
 }
 
 async function getUtilityColorString(generator: TeacssGenerator, utility: string): Promise<string | undefined> {
+  const config = generator.config;
   const parsed = await generator.parseToken(utility);
+  if (generator.config !== config) return getUtilityColorString(generator, utility);
   if (!parsed?.length) return undefined;
-  return getColorString(getOrderedParsedCSS(generator, parsed));
+  return getColorString(getOrderedParsedCSS(config, new Map(generator.parentOrders), parsed));
 }
 
 /** Resolve and cache the color metadata shared by completions and color previews. */

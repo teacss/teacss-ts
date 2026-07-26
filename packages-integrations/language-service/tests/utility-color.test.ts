@@ -84,6 +84,55 @@ it("preserves generated media-parent ordering", async () => {
   expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
 });
 
+it("preserves selector merging before extracting selector colors", async () => {
+  const fixedSelector = (selector: string) => ({ [symbols.selector]: () => selector, padding: "1px" });
+  const generator = await createGenerator({
+    rules: [
+      ["one", fixedSelector("#fff")],
+      ["two", fixedSelector("#000")],
+    ],
+    shortcuts: { stack: "one two" },
+  });
+
+  const generated = (await generator.generate(new Set(["stack"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("#000");
+  expect((await getUtilityColor(generator, "stack")).colorString).toEqual("#000");
+});
+
+it("preserves last-occurrence deduplication when selector merging is disabled", async () => {
+  const generator = await createGenerator({
+    mergeSelectors: false,
+    rules: [
+      [/^a$/, () => ".x{color:red;}"],
+      [/^b$/, () => ".x{color:blue;}"],
+      [/^c$/, () => ".x{color:red;}"],
+    ],
+    shortcuts: { stack: "a b c" },
+  });
+
+  const generated = (await generator.generate(new Set(["stack"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("blue");
+  expect((await getUtilityColor(generator, "stack")).colorString).toEqual("blue");
+});
+
+it("retains property-like color text emitted in a custom selector", async () => {
+  const generator = await createGenerator({
+    rules: [[/^selector-color$/, () => ({ [symbols.selector]: () => "color:red", padding: "1px" })]],
+  });
+
+  const generated = (await generator.generate(new Set(["selector-color"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector-color")).colorString).toEqual(getColorString(generated));
+});
+
+it("normalizes the default selector scope placeholder before extracting colors", async () => {
+  const generator = await createGenerator({
+    rules: [[/^selector-scope$/, () => ({ [symbols.selector]: () => '[data-color="rgb(1 $$ 2 3)"]', padding: "1px" })]],
+  });
+
+  const generated = (await generator.generate(new Set(["selector-scope"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector-scope")).colorString).toEqual(getColorString(generated));
+});
+
 it("matches generated shortcut, condition, and arbitrary-color semantics", async () => {
   const generator = await createGenerator({
     presets: [presetStandard()],
@@ -152,6 +201,27 @@ it("invalidates derived colors when the generator config identity changes", asyn
   expect(first.colorString).toEqual("red");
   expect(second.colorString).toEqual("blue");
   expect(first === second).toEqual(false);
+});
+
+it("retries when the generator config changes while a token is being parsed", async () => {
+  const firstConfig = { layers: {}, sortLayers: (layers: string[]) => layers };
+  const secondConfig = { layers: {}, sortLayers: (layers: string[]) => layers };
+  let parseCalls = 0;
+  const generator = {
+    config: firstConfig,
+    parentOrders: new Map<string, number>(),
+    async parseToken() {
+      parseCalls++;
+      if (parseCalls === 1) {
+        generator.config = secondConfig;
+        return [[0, ".state", "color:red;", undefined, undefined, undefined, undefined]];
+      }
+      return [[0, ".state", "color:blue;", undefined, undefined, undefined, undefined]];
+    },
+  };
+
+  expect((await getUtilityColor(generator as never, "state")).colorString).toEqual("blue");
+  expect(parseCalls).toEqual(2);
 });
 
 it("retries color derivation after a rejected parse", async () => {

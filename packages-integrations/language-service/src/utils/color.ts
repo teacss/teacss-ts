@@ -28,7 +28,7 @@ export function mayAffectColorString(str: string): boolean {
 }
 
 /** Whether a selector or parent contains an explicit CSS color literal. */
-export function hasExplicitColorString(str: string): boolean {
+function hasExplicitColorString(str: string): boolean {
   return possibleCssColorRE.test(str);
 }
 
