@@ -15,8 +15,22 @@ const cssColorRE = new RegExp(cssColorSource, "g");
 const varFnRE = /var\((--[^,|)]+)(?:,([^)]+))?\)/;
 // Matches any CSS property ended with `-color`, includes `color`, `fill`, `stroke`.
 // This also covers custom properties such as `--shadow-color` and `--ring-color`.
-const cssColorPropertyRE = /(?:^|[;{]\s*)(?:[\w-]+-color|color|fill|stroke)\s*:\s*(?<value>[^;}{]+)/gm;
+const cssColorPropertySource = String.raw`(?:^|[;{]\s*)(?:[\w-]+-color|color|fill|stroke)\s*:\s*(?<value>[^;}{]+)`;
+const cssColorPropertyRE = new RegExp(cssColorPropertySource, "gm");
+const cssVariableDeclarationRE = /(?:^|[;{])\s*--[^\s:;{}]+\s*:/m;
+const possibleCssColorRE = new RegExp(cssColorSource, "i");
+const possibleCssColorPropertyRE = new RegExp(cssColorPropertySource, "m");
 const colorMixWithWeightRE = new RegExp(String.raw`color-mix\([^,]+,\s*(?<color>${cssColorSource})\s+(?<weight>\d+(?:\.\d+)?%)\s*,\s*transparent\s*\)`, "i");
+
+/** Whether a generated fragment can change `getColorString()`'s result. */
+export function mayAffectColorString(str: string): boolean {
+  return cssVariableDeclarationRE.test(str) || possibleCssColorPropertyRE.test(str) || hasExplicitColorString(str);
+}
+
+/** Whether a selector or parent contains an explicit CSS color literal. */
+export function hasExplicitColorString(str: string): boolean {
+  return possibleCssColorRE.test(str);
+}
 
 function getCssVariables(code: string) {
   const regex = /(?:^|[;{])\s*(?<key>--[^\s:;{}]+)\s*:\s*(?<value>[^;{}]+)(?=;|})/gm;

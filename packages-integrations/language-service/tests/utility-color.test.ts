@@ -1,10 +1,15 @@
 import { expect, it } from "bun:test";
+import { createAutocomplete } from "@teacss/autocomplete";
+import { createGenerator, symbols } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
+import { getColorString } from "../src/utils/color";
 import { getUtilityColor } from "../src/utils/utility-color";
 
 it("derives color metadata from parsed utilities without full CSS generation", async () => {
   let parseCalls = 0;
   const generator = {
-    config: {},
+    config: { layers: {}, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
     async generate() {
       throw new Error("full generation should not run");
     },
@@ -21,10 +26,99 @@ it("derives color metadata from parsed utilities without full CSS generation", a
   expect(parseCalls).toEqual(1);
 });
 
+it("preserves generated rule ordering when one utility emits multiple colors", async () => {
+  const generator = await createGenerator({
+    rules: [["multi", [{ color: "red" }, { color: "blue" }]]],
+  });
+
+  expect((await getUtilityColor(generator, "multi")).colorString).toEqual("blue");
+});
+
+it("preserves generated custom-property ordering when resolving a color", async () => {
+  const generator = await createGenerator({
+    rules: [["variables", [{ "--brand": "red" }, { "--brand": "blue" }, { color: "var(--brand)" }]]],
+  });
+
+  expect((await getUtilityColor(generator, "variables")).colorString).toEqual("red");
+});
+
+it("does not classify a named color emitted as raw CSS", async () => {
+  const generator = await createGenerator({
+    rules: [[/^raw-color$/, () => "rebeccapurple"]],
+  });
+
+  expect((await getUtilityColor(generator, "raw-color")).colorString).toEqual(undefined);
+});
+
+it("preserves custom generated layer ordering", async () => {
+  const generator = await createGenerator({
+    layers: { early: 1, late: 2 },
+    sortLayers: (layers) => [...layers].reverse(),
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "red", [symbols.layer]: "late" },
+          { color: "blue", [symbols.layer]: "early" },
+        ],
+      ],
+    ],
+  });
+
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+});
+
+it("preserves generated media-parent ordering", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "red", [symbols.parent]: "@media (min-width:64rem)" },
+          { color: "blue", [symbols.parent]: "@media (min-width:32rem)" },
+        ],
+      ],
+    ],
+  });
+
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+});
+
+it("matches generated shortcut, condition, and arbitrary-color semantics", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard()],
+    shortcuts: {
+      "color-stack": "bg-color:red-500 bg-color:blue-500@md",
+    },
+  });
+
+  const shortcutCSS = (await generator.generate(new Set(["color-stack"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "color-stack")).colorString).toEqual(getColorString(shortcutCSS));
+
+  const arbitraryUtility = "bg-color:#3b82f6@md";
+  const arbitraryCSS = (await generator.generate(new Set([arbitraryUtility]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, arbitraryUtility)).colorString).toEqual(getColorString(arbitraryCSS));
+});
+
+it("matches generated color metadata across the complete standard autocomplete corpus", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const utilities = await createAutocomplete(generator).enumerate();
+  const mismatches: Array<{ actual?: string; expected?: string; utility: string }> = [];
+
+  for (const utility of utilities) {
+    const actual = (await getUtilityColor(generator, utility)).colorString;
+    const expected = getColorString((await generator.generate(new Set([utility]), { preflights: false, safelist: false })).css);
+    if (actual !== expected) mismatches.push({ utility, actual, expected });
+  }
+
+  expect(mismatches).toEqual([]);
+}, 15_000);
+
 it("coalesces color derivation and caches colorless utilities", async () => {
   let parseCalls = 0;
   const generator = {
-    config: {},
+    config: { layers: {}, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
     async parseToken() {
       parseCalls++;
       return [[0, ".p\\:4", "padding:1rem;", undefined, undefined, undefined, undefined]];
@@ -43,7 +137,8 @@ it("coalesces color derivation and caches colorless utilities", async () => {
 it("invalidates derived colors when the generator config identity changes", async () => {
   let color = "red";
   const generator = {
-    config: {},
+    config: { layers: {}, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
     async parseToken() {
       return [[0, ".state", `color:${color};`, undefined, undefined, undefined, undefined]];
     },
@@ -51,7 +146,7 @@ it("invalidates derived colors when the generator config identity changes", asyn
 
   const first = await getUtilityColor(generator as never, "state");
   color = "blue";
-  generator.config = {};
+  generator.config = { layers: {}, sortLayers: (layers: string[]) => layers };
   const second = await getUtilityColor(generator as never, "state");
 
   expect(first.colorString).toEqual("red");
@@ -63,7 +158,8 @@ it("retries color derivation after a rejected parse", async () => {
   let shouldFail = true;
   let parseCalls = 0;
   const generator = {
-    config: {},
+    config: { layers: {}, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
     async parseToken() {
       parseCalls++;
       if (shouldFail) throw new Error("parse failed");
