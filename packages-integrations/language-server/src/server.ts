@@ -1,4 +1,5 @@
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 import { isCssId } from "@teacss/core";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
@@ -46,6 +47,7 @@ let hasConfigurationCapability = false;
 let hasSemanticTokensRefreshCapability = false;
 let usesSemanticTokenOverlay = false;
 let serverInitialized = false;
+let managedContextChanges = 0;
 let resolveInitialSetup: (() => void) | undefined;
 const initialSetupReady = new Promise<void>((resolve) => {
   resolveInitialSetup = resolve;
@@ -81,7 +83,16 @@ function resolveConfiguredRoots(root: string | string[] | undefined): string[] {
 async function applyConfiguredRoots() {
   if (!service) return;
 
-  await service.contextManager.setRoots(resolveConfiguredRoots(settings.root));
+  await runManagedContextChange(() => service!.contextManager.setRoots(resolveConfiguredRoots(settings.root)));
+}
+
+async function runManagedContextChange<T>(operation: () => Promise<T>): Promise<T> {
+  managedContextChanges++;
+  try {
+    return await operation();
+  } finally {
+    managedContextChanges--;
+  }
 }
 
 function updateWorkspaceContext(rootUri: string, workspaceFolders: { uri: string }[] | null | undefined, initializationOptions: WorkspaceInitializationOptions | undefined) {
@@ -105,10 +116,17 @@ function createService() {
   });
 
   // The service self-manages autocomplete-cache invalidation; the server only
-  // needs to refresh its config-source watchers when a context (re)loads.
-  service.events.on("contextLoaded", () => {
+  // needs to refresh editor state when a context changes outside a server-owned
+  // reload/root operation.
+  const handleContextChange = () => {
+    if (managedContextChanges) return;
     void updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
-  });
+    void refreshSemanticTokens();
+  };
+  service.events.on("contextLoaded", handleContextChange);
+  service.events.on("contextReload", handleContextChange);
+  service.events.on("contextUnload", handleContextChange);
+  service.events.on("unload", handleContextChange);
 }
 
 function getConfigSourceFiles(): string[] {
@@ -122,7 +140,8 @@ function getConfigRoots(): string[] {
 function getConfigSourceWatchers(): ConfigSourceWatcher[] {
   const sourceFiles = getConfigSourceFiles();
   const configRoots = getConfigRoots();
-  return sourceFiles.length ? createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind) : fallbackConfigSourceWatchers;
+  const preciseWatchers = createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind);
+  return sourceFiles.length ? preciseWatchers : [...fallbackConfigSourceWatchers, ...preciseWatchers];
 }
 
 const configWatcherUpdater = createConfigWatcherUpdater(async (watchers) => {
@@ -188,9 +207,11 @@ connection.onInitialize((params) => {
 
   const workspaceFolders = params.workspaceFolders;
   const rootUri = workspaceFolders?.[0]?.uri || params.rootUri;
+  const configuredRootUri = !rootUri ? resolveConfiguredRoots(settings.root)[0] : undefined;
+  const serviceRootUri = rootUri || (configuredRootUri ? pathToFileURL(configuredRootUri).href : undefined);
 
-  if (rootUri) {
-    updateWorkspaceContext(rootUri, workspaceFolders, initializationOptions);
+  if (serviceRootUri) {
+    updateWorkspaceContext(serviceRootUri, workspaceFolders, initializationOptions);
     createService();
   }
 
@@ -257,7 +278,7 @@ async function reloadConfigSources() {
   if (!service) return;
   connection.console.log("🔄 Config source changed, reloading TeaCSS...");
   clearAllCache();
-  await service.contextManager.reload();
+  await runManagedContextChange(() => service!.contextManager.reload());
   connection.console.log("🔵 Reloaded.");
   await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
   await refreshSemanticTokens();
@@ -274,7 +295,7 @@ connection.onDidChangeConfiguration(async (change) => {
     const rootsChanged = haveWorkspaceRootsChanged(previousRoots, nextRoots);
 
     if (rootsChanged) {
-      await service?.contextManager.setRoots(nextRoots);
+      if (service) await runManagedContextChange(() => service!.contextManager.setRoots(nextRoots));
       await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
     }
     if (rootsChanged || semanticTokenSettingsChanged(previousSettings, settings)) {
@@ -288,7 +309,7 @@ async function handleReloadConfig() {
   if (service) {
     // Clear all document caches before reloading
     clearAllCache();
-    await service.contextManager.reload();
+    await runManagedContextChange(() => service!.contextManager.reload());
     await refreshSemanticTokens();
     return { success: true };
   }

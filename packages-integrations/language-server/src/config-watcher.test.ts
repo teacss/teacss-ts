@@ -38,18 +38,33 @@ it("watches active entries and entry-discovery topology without duplicates", () 
 
 it("watches a package override target before the custom entry exists", () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-watch-"));
-  const entry = path.join(root, "index.css");
-  writeFileSync(path.join(root, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+  writeFileSync(path.join(root, "package.json"), JSON.stringify({ teacss: { entry: "styles/[tea].css" } }));
 
   try {
-    expect(createConfigSourceWatchers([entry], [root], 7)).toEqual([
-      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
+    expect(createConfigSourceWatchers([], [root], 7)).toEqual([
       { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
       { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
-      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "styles/tea.css" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "styles/[[]tea[]].css" }, kind: 7 },
     ]);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads when a configured entry is created outside its workspace root", () => {
+  const base = mkdtempSync(path.join(os.tmpdir(), "teacss-config-external-"));
+  const root = path.join(base, "workspace");
+  const externalEntry = path.join(base, "shared", "tea.css");
+  mkdirSync(root);
+  mkdirSync(path.dirname(externalEntry));
+  writeFileSync(path.join(root, "package.json"), JSON.stringify({ teacss: { entry: "../shared/tea.css" } }));
+  writeFileSync(externalEntry, "/* external package override */\n");
+
+  try {
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(externalEntry).href }], [], [root])).toEqual(true);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
   }
 });
 

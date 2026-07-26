@@ -28,11 +28,25 @@ function isInside(directory: string, file: string): boolean {
   return relative === "" || (!relative.startsWith(`..${path.sep}`) && relative !== ".." && !path.isAbsolute(relative));
 }
 
+function escapeGlobPattern(value: string): string {
+  return [...value]
+    .map((character) => {
+      if (character === "*") return "[*]";
+      if (character === "?") return "[?]";
+      if (character === "[") return "[[]";
+      if (character === "]") return "[]]";
+      if (character === "{") return "[{]";
+      if (character === "}") return "[}]";
+      return character;
+    })
+    .join("");
+}
+
 function customEntryCandidate(root: string): string | undefined {
   try {
     const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
     const entry = manifest?.teacss?.entry;
-    return typeof entry === "string" ? path.resolve(root, entry) : undefined;
+    return typeof entry === "string" && entry ? path.resolve(root, entry) : undefined;
   } catch {
     return undefined;
   }
@@ -68,8 +82,9 @@ function watcherSnapshot(watchers: readonly ConfigSourceWatcher[]): string {
 export function createConfigSourceWatchers(sourceFiles: readonly string[], configRoots: readonly string[], kind: number): ConfigSourceWatcher[] {
   const watchers = new Map<string, ConfigSourceWatcher>();
   const add = (base: string, pattern: string) => {
-    const globPattern = { baseUri: pathToFileURL(base).href, pattern };
-    watchers.set(`${globPattern.baseUri}\0${pattern}`, { globPattern, kind });
+    const escapedPattern = escapeGlobPattern(pattern);
+    const globPattern = { baseUri: pathToFileURL(base).href, pattern: escapedPattern };
+    watchers.set(`${globPattern.baseUri}\0${escapedPattern}`, { globPattern, kind });
   };
 
   for (const file of sourceFiles) add(path.dirname(file), path.basename(file));
@@ -93,6 +108,12 @@ export function createConfigSourceWatchers(sourceFiles: readonly string[], confi
  */
 export function shouldReloadConfigSources(changes: readonly ConfigSourceChange[], sourceFiles: readonly string[], configRoots: readonly string[]): boolean {
   const activeSources = new Set(sourceFiles.map((file) => path.normalize(file)));
+  const configuredEntries = new Set(
+    configRoots
+      .map(customEntryCandidate)
+      .filter((file): file is string => !!file)
+      .map((file) => path.normalize(file)),
+  );
 
   for (const change of changes) {
     let file: string;
@@ -103,6 +124,7 @@ export function shouldReloadConfigSources(changes: readonly ConfigSourceChange[]
     }
 
     if (activeSources.has(file)) return true;
+    if (configuredEntries.has(file)) return true;
     if (excludedDirectoryRE.test(file)) continue;
 
     const root = closestContainingRoot(file, configRoots);
