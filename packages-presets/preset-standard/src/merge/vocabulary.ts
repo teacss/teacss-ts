@@ -90,11 +90,14 @@ const resolverFamilies = resolverIndex([
 ]);
 
 export function isGradientDetailCandidate(prefix: string): boolean {
-  return prefix.startsWith("g-") || prefix.startsWith("bg-g-") || prefix.startsWith("border-g-") || prefix.startsWith("mask-g-");
+  const first = prefix[0];
+  if (first === "g") return prefix[1] === "-";
+  if (first === "b") return prefix[1] === "g" ? prefix.startsWith("bg-g-") : prefix.startsWith("border-g-");
+  return first === "m" && prefix.startsWith("mask-g-");
 }
 
 export function isMaskEdgeCandidate(prefix: string): boolean {
-  return prefix.startsWith("mask-") && "xytblr".includes(prefix[5] ?? "") && prefix[6] === "-";
+  return prefix[0] === "m" && prefix[1] === "a" && prefix[2] === "s" && prefix[3] === "k" && prefix[4] === "-" && "xytblr".includes(prefix[5] ?? "") && prefix[6] === "-";
 }
 
 export function resolverFamily(prefix: string): ResolverFamily | null {

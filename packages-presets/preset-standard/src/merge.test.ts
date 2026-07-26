@@ -1,7 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { createMerger } from "@teacss/classes";
+import { createMerger, type MergerTokenView } from "@teacss/classes";
 import { conflicts } from "./conflicts";
 import { cn, createStandardMerger, pluginStandard } from "./merge";
+
+function view(raw: string, prefix: string, value: string | undefined, keyword: boolean): MergerTokenView {
+  return { raw, prefix, body: raw, value, keyword, conditions: [], important: false };
+}
 
 describe("standard merge plugin", () => {
   it("is self-contained and has no token transform", () => {
@@ -58,6 +62,14 @@ describe("standard merge plugin", () => {
     });
 
     expect(merge("translate-x:1", "custom:1")).toEqual("translate-x:1 custom:1");
+  });
+
+  it("keeps observable group footprints stable and rejects lookalike prefixes", () => {
+    expect(pluginStandard.group?.(view("hstack", "hstack", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:layout"]);
+    expect(pluginStandard.group?.(view("space-x:1", "space-x", "1", false))).toEqual(["@teacss/preset-standard:space:x:value"]);
+    expect(pluginStandard.group?.(view("translate:1", "translate", "1", false))).toEqual(["@teacss/preset-standard:translate:x"]);
+    expect(pluginStandard.group?.(view("g-to:right", "g-to", "right", false))).toEqual(["@teacss/preset-standard:gradient:g:linear-direction"]);
+    expect(pluginStandard.group?.(view("mxxx-x-1-color:red", "mxxx-x-1-color", "red", false))).toEqual(null);
   });
 
   it("leaves unowned gradient stop pairs to additional resolvers", () => {

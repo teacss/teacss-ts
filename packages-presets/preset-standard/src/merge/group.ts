@@ -12,7 +12,6 @@ import {
   STANDARD_ATOM_PREFIX,
   scaleXYFootprint,
   scaleXYZFootprint,
-  shadowRootPrefixes,
   standardAtom,
   transitionPresetAtoms,
   transitionPresetValues,
@@ -80,8 +79,7 @@ export function directIndividualRoot(token: MergerTokenView): boolean {
   return inner === "none" || cssWideKeywords.has(inner) || inner.startsWith("var(");
 }
 
-function individualTransformGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword || (token.prefix !== "translate" && token.prefix !== "scale")) return null;
+function individualTransformGroup(token: MergerTokenView): readonly string[] {
   if (directIndividualRoot(token)) return token.prefix === "translate" ? translateXYZFootprint : scaleXYZFootprint;
 
   const count = token.value == null ? null : bracketComponentCount(token.value);
@@ -93,8 +91,7 @@ function individualTransformGroup(token: MergerTokenView): readonly string[] | n
   return count != null && count >= 3 ? scaleXYZFootprint : scaleXYFootprint;
 }
 
-function transitionGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword || token.prefix !== "transition") return null;
+function transitionGroup(token: MergerTokenView): readonly string[] {
   return token.value != null && transitionPresetValues.has(token.value) ? transitionPresetAtoms : transitionShorthandAtoms;
 }
 
@@ -121,8 +118,6 @@ function gradientStopAtoms(stop: RegExpMatchArray): readonly string[] {
 }
 
 function gradientComponentGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword) return null;
-
   const familyComponent = token.prefix.match(/^mask-g-(linear|radial|conic)-(to|angle|shape|at|from|pivot|in)$/);
   if (familyComponent) {
     const [, family, rawName] = familyComponent;
@@ -156,26 +151,19 @@ function maskEdgeGroup(token: MergerTokenView): readonly string[] | null {
 }
 
 function shadowGroup(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword || !shadowRootPrefixes.has(token.prefix) || token.value == null || !cssWideKeywords.has(token.value)) return null;
-  return fullShadowFootprint;
+  return token.value != null && cssWideKeywords.has(token.value) ? fullShadowFootprint : null;
 }
 
 export function groupStandardToken(token: MergerTokenView): readonly string[] | null {
   if (token.keyword) return exactKeywordGroups[token.prefix] ?? null;
 
   const declaration = declarationGroups[token.prefix];
-  if (declaration !== undefined) {
-    if (declaration !== null) return declaration;
-  } else if (!isGradientDetailCandidate(token.prefix) && !isMaskEdgeCandidate(token.prefix)) {
-    return null;
-  }
-  const transition = transitionGroup(token);
-  if (transition != null) return transition;
-  const individualTransform = individualTransformGroup(token);
-  if (individualTransform != null) return individualTransform;
-  if (token.prefix === "text-overflow" && token.value === "truncate") return truncateFootprint;
-  const gradientComponent = gradientComponentGroup(token);
-  if (gradientComponent != null) return gradientComponent;
-  const maskEdge = maskEdgeGroup(token);
-  return maskEdge ?? shadowGroup(token);
+  if (declaration !== undefined && declaration !== null) return declaration;
+
+  if (token.prefix === "transition") return transitionGroup(token);
+  if (token.prefix === "translate" || token.prefix === "scale") return individualTransformGroup(token);
+  if (token.prefix === "text-overflow") return token.value === "truncate" ? truncateFootprint : null;
+  if (token.prefix === "shadow" || token.prefix === "inset-shadow") return shadowGroup(token);
+  if (isGradientDetailCandidate(token.prefix)) return gradientComponentGroup(token);
+  return isMaskEdgeCandidate(token.prefix) ? maskEdgeGroup(token) : null;
 }
