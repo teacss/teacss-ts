@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { conflicts } from "./conflicts";
+import { pluginStandard } from "./merge";
 
+const conflicts = pluginStandard.conflicts!;
 const S = "@teacss/preset-standard:";
 
 describe("standard conflict metadata", () => {

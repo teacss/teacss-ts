@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { createMerger, type MergerTokenView } from "@teacss/classes";
-import { conflicts } from "./conflicts";
+import * as mergeEntry from "./merge";
 import { cn, createStandardMerger, pluginStandard } from "./merge";
+
+const conflicts = pluginStandard.conflicts!;
 
 function view(raw: string, prefix: string, value: string | undefined, keyword: boolean): MergerTokenView {
   return { raw, prefix, body: raw, value, keyword, conditions: [], important: false };
@@ -9,6 +11,7 @@ function view(raw: string, prefix: string, value: string | undefined, keyword: b
 
 describe("standard merge plugin", () => {
   it("is self-contained and has no token transform", () => {
+    expect(Object.keys(mergeEntry).sort()).toEqual(["cn", "createStandardMerger", "pluginStandard"]);
     expect(pluginStandard.name).toEqual("@teacss/preset-standard/merge");
     expect(pluginStandard.conflicts).toEqual(conflicts);
     expect(typeof pluginStandard.group).toEqual("function");
