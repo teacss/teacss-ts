@@ -1,5 +1,28 @@
 import { describe, expect, test } from "bun:test";
-import { expandUnderscores, isArbitrary, normalizeArbitraryValue, spaceCalcOperators } from "./literal";
+import { expandUnderscores, isArbitrary, normalizeArbitraryValue, spaceCalcOperators, splitClassTokens } from "./literal";
+
+describe("splitClassTokens", () => {
+  test("splits only whitespace outside attached bracket literal regions", () => {
+    expect(splitClassTokens('content:["hello world"] grid-cols:[repeat(2, minmax(0, 1fr))] p:4')).toEqual(['content:["hello world"]', "grid-cols:[repeat(2, minmax(0, 1fr))]", "p:4"]);
+  });
+
+  test("keeps the existing whitespace-only treatment of quotes and semicolons", () => {
+    expect(splitClassTokens('alpha;"beta gamma" delta;epsilon')).toEqual(['alpha;"beta', 'gamma"', "delta;epsilon"]);
+    expect(splitClassTokens('"[alpha beta]:gamma" delta')).toEqual(['"[alpha', 'beta]:gamma"', "delta"]);
+  });
+
+  test("recovers a later attached literal after an unclosed bracket token", () => {
+    expect(splitClassTokens('broken:[ value content:["hello world"] p:4')).toEqual(["broken:[", "value", 'content:["hello world"]', "p:4"]);
+  });
+
+  test("recovers a later attached literal after an unclosed quote token", () => {
+    expect(splitClassTokens('broken:" content:["hello world"] p:4')).toEqual(['broken:"', 'content:["hello world"]', "p:4"]);
+  });
+
+  test("treats escaped whitespace as the same class-list boundary", () => {
+    expect(splitClassTokens(String.raw`broken:"\ content:["hello world"] content:["good"]`)).toEqual(['broken:"\\', 'content:["hello world"]', 'content:["good"]']);
+  });
+});
 
 describe("expandUnderscores", () => {
   test("_ becomes a space", () => {

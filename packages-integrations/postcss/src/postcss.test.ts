@@ -122,6 +122,20 @@ it("expands @apply inside a rule", async () => {
   expect(result.css).not.toContain("@apply");
 });
 
+it("preserves whitespace inside an arbitrary @apply value", async () => {
+  const result = await run('.btn{ @apply content:["hello world"]; }');
+
+  expect(result.css.includes('content:"hello world";')).toEqual(true);
+  expect(result.css.includes("@apply")).toEqual(false);
+});
+
+it("preserves literal escapes inside an arbitrary @apply value", async () => {
+  const result = await run(String.raw`.btn{ @apply content:[a\_b]; }`);
+
+  expect(result.css.includes("content:a_b;")).toEqual(true);
+  expect(result.css.includes("@apply")).toEqual(false);
+});
+
 it("throws on an unresolved @apply token", async () => {
   await expect(run(".btn{ @apply p:4 not-a-real-token:x; }").async()).rejects.toThrow(/@apply: no rule matched "not-a-real-token:x"/);
 });
@@ -415,6 +429,100 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
   expect(result.css).not.toContain("@teacss");
 });
 
+it("registers directory dependencies for filesystem include globs", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-directory-dependency-"));
+  dirs.push(dir);
+  mkdirSync(join(dir, "src"), { recursive: true });
+
+  const result = await postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: {
+        presets: [presetStandard()],
+        content: { filesystem: ["src/**/*.html", "!src/**/*.stories.html"] },
+      } as any,
+    }),
+  ]).process("@teacss;", { from: join(dir, "input.css") });
+
+  expect(result.messages.find((message) => message.type === "dir-dependency" && message.glob === "**/*.html")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir: join(dir, "src"),
+    glob: "**/*.html",
+    parent: join(dir, "input.css"),
+  });
+  expect(result.messages.some((message: any) => message.type === "dir-dependency" && message.glob?.includes("stories"))).toEqual(false);
+});
+
+it("resolves nested-entry sources and directory dependencies from the CSS entry", async () => {
+  const dir = repoTempDir("postcss-nested-entry-source-");
+  const entryDir = join(dir, "src");
+  const contentDir = join(entryDir, "content");
+  const from = join(dir, "generated.css");
+  mkdirSync(contentDir, { recursive: true });
+  writeFileSync(join(entryDir, "index.css"), '@preset "@teacss/preset-standard";\n@source "./content/**/*.html";\n@teacss;\n');
+  writeFileSync(join(contentDir, "page.html"), '<div class="p:8"></div>\n');
+
+  const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process("@teacss;", { from });
+
+  expect(result.css).toContain(".p\\:8");
+  expect(result.messages.find((message) => message.type === "dir-dependency" && message.glob === "**/*.html")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir: contentDir,
+    glob: "**/*.html",
+    parent: from,
+  });
+});
+
+it("strips query and hash suffixes from dependency parents", async () => {
+  const dir = repoTempDir("postcss-from-suffix-");
+  const from = join(dir, "input.css");
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: { presets: [presetStandard()], content: { filesystem: ["*.html"] } } as any,
+    }),
+  ]);
+
+  const queryResult = await processor.process("@teacss;", { from: `${from}?query#fragment` });
+  expect(queryResult.messages.find((message) => message.type === "dir-dependency")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir,
+    glob: "*.html",
+    parent: from,
+  });
+
+  const hashResult = await processor.process("@teacss;", { from: `${from}#fragment?query` });
+  expect(hashResult.messages.find((message) => message.type === "dir-dependency")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir,
+    glob: "*.html",
+    parent: from,
+  });
+});
+
+it("falls back to an existing directory without treating glob-like cwd characters as magic", async () => {
+  const dir = repoTempDir("postcss-future-source-");
+  const root = join(dir, "[app]");
+  const entryDir = join(root, "src");
+  const from = join(root, "generated.css");
+  mkdirSync(entryDir, { recursive: true });
+  writeFileSync(join(entryDir, "index.css"), '@preset "@teacss/preset-standard";\n@source "./future/**/*.html";\n@teacss;\n');
+
+  const result = await postcss([pluginTeacss({ cwd: root, configOrPath: root })]).process("@teacss;", { from });
+
+  expect(result.messages.find((message) => message.type === "dir-dependency" && message.glob === "future/**/*.html")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir: entryDir,
+    glob: "future/**/*.html",
+    parent: from,
+  });
+});
+
 it("ignores generated output directories during the default scan", async () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-generated-"));
   dirs.push(dir);
@@ -511,16 +619,17 @@ it("publishes a changed preset graph with its new signature", async () => {
   try {
     const first = await processor.process(".brand { @apply brand-rule; }", { from });
     expect(first.css.includes("color:red")).toEqual(true);
-    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(1);
+    // A newly discovered graph is loaded once, then confirmed against its full source signature.
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
 
     writeFileSync(preset, 'import { color } from "./blue.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
     const second = await processor.process(".brand { @apply brand-rule; }", { from });
     expect(second.css.includes("color:blue")).toEqual(true);
-    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(4);
 
     const stable = await processor.process(".brand { @apply brand-rule; }", { from });
     expect(stable.css.includes("color:blue")).toEqual(true);
-    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
+    expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(4);
   } finally {
     delete (globalThis as any).__teacssPostcssPresetLoads;
   }
@@ -585,6 +694,149 @@ it("retries configuration after the initial CSS entry load fails", async () => {
   const recovered = await processor.process("@teacss;", { from });
 
   expect(recovered.css).toContain(".p\\:4");
+});
+
+it("publishes error-derived dependencies when the initial config load fails", async () => {
+  const dir = repoTempDir("postcss-initial-error-dependencies-");
+  const entry = join(dir, "index.css");
+  const missingPreset = join(dir, "missing-preset.mjs");
+  const from = join(dir, "input.css");
+  writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+  const messages: any[] = [];
+
+  await expect(
+    createPlugin({ cwd: dir, configOrPath: dir })(postcss.parse("@teacss;"), {
+      opts: { from },
+      messages,
+    } as any),
+  ).rejects.toThrow("TeaCSS config not found");
+
+  expect(messages.find((message) => message.type === "dependency" && message.file === entry)).toEqual({
+    type: "dependency",
+    plugin: "teacss",
+    file: entry,
+    parent: from,
+  });
+  expect(messages.find((message) => message.type === "dependency" && message.file === missingPreset)).toEqual({
+    type: "dependency",
+    plugin: "teacss",
+    file: missingPreset,
+    parent: from,
+  });
+  expect(messages.find((message) => message.type === "dir-dependency" && message.glob === "index.css")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir,
+    glob: "index.css",
+    parent: from,
+  });
+  expect(messages.find((message) => message.type === "dir-dependency" && message.glob === "missing-preset.mjs")).toEqual({
+    type: "dir-dependency",
+    plugin: "teacss",
+    dir,
+    glob: "missing-preset.mjs",
+    parent: from,
+  });
+});
+
+it("retries when a config source changes while the config is loading", async () => {
+  const dir = repoTempDir("postcss-config-stability-");
+  const entry = join(dir, "index.css");
+  const slowPreset = join(dir, "slow.mjs");
+  const from = join(dir, "input.css");
+  const input = ".brand { @apply brand-rule; }";
+  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(slowPreset, 'globalThis.__teacssPostcssStableStarted();\nawait globalThis.__teacssPostcssStableRelease;\nexport default { name: "slow", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
+
+  let markStarted!: () => void;
+  let releaseSlow!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const slowRelease = new Promise<void>((resolve) => {
+    releaseSlow = resolve;
+  });
+  (globalThis as any).__teacssPostcssStableStarted = markStarted;
+  (globalThis as any).__teacssPostcssStableRelease = slowRelease;
+  let reloading: Promise<postcss.Result> | undefined;
+
+  try {
+    writeFileSync(entry, '@preset "./slow.mjs";\n@teacss;\n');
+    reloading = processor.process(input, { from }).async();
+    await started;
+
+    writeFileSync(slowPreset, 'export default { name: "stable", rules: [["brand-rule", { color: "lime" }]] };\n');
+    releaseSlow();
+
+    const reloaded = await reloading;
+    expect(reloaded.css.includes("color:lime")).toEqual(true);
+    expect(reloaded.css.includes("color:blue")).toEqual(false);
+
+    const stable = await processor.process(input, { from });
+    expect(stable.css.includes("color:lime")).toEqual(true);
+    expect(stable.css.includes("color:blue")).toEqual(false);
+  } finally {
+    releaseSlow();
+    await reloading?.catch(() => {});
+    delete (globalThis as any).__teacssPostcssStableStarted;
+    delete (globalThis as any).__teacssPostcssStableRelease;
+  }
+});
+
+it("retries when the same transitive config source changes between load and stat", async () => {
+  const dir = repoTempDir("postcss-config-transitive-stability-");
+  const entry = join(dir, "index.css");
+  const dependency = join(dir, "dependency.mjs");
+  const from = join(dir, "input.css");
+  const input = ".brand { @apply brand-rule; }";
+  writeFileSync(dependency, 'export const color = "red";\n');
+  writeFileSync(
+    join(dir, "preset.mjs"),
+    'import { color } from "./dependency.mjs";\nif (globalThis.__teacssPostcssTransitiveStableEnabled) {\n  globalThis.__teacssPostcssTransitiveStableStarted();\n  await globalThis.__teacssPostcssTransitiveStableRelease;\n}\nexport default { name: "stable", rules: [["brand-rule", { color }]] };\n',
+  );
+  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  (globalThis as any).__teacssPostcssTransitiveStableEnabled = false;
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
+
+  let markStarted!: () => void;
+  let releaseLoad!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const loadRelease = new Promise<void>((resolve) => {
+    releaseLoad = resolve;
+  });
+  (globalThis as any).__teacssPostcssTransitiveStableEnabled = true;
+  (globalThis as any).__teacssPostcssTransitiveStableStarted = markStarted;
+  (globalThis as any).__teacssPostcssTransitiveStableRelease = loadRelease;
+  let reloading: Promise<postcss.Result> | undefined;
+
+  try {
+    writeFileSync(dependency, 'export const color = "blue";\n');
+    reloading = processor.process(input, { from }).async();
+    await started;
+
+    writeFileSync(dependency, 'export const color = "lime";\n');
+    releaseLoad();
+
+    const reloaded = await reloading;
+    expect(reloaded.css.includes("color:lime")).toEqual(true);
+    expect(reloaded.css.includes("color:blue")).toEqual(false);
+
+    const stable = await processor.process(input, { from });
+    expect(stable.css.includes("color:lime")).toEqual(true);
+    expect(stable.css.includes("color:blue")).toEqual(false);
+  } finally {
+    releaseLoad();
+    await reloading?.catch(() => {});
+    delete (globalThis as any).__teacssPostcssTransitiveStableEnabled;
+    delete (globalThis as any).__teacssPostcssTransitiveStableStarted;
+    delete (globalThis as any).__teacssPostcssTransitiveStableRelease;
+  }
 });
 
 it("keeps the latest config when concurrent reloads finish out of order", async () => {

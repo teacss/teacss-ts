@@ -2,22 +2,56 @@
 
 import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve } from "node:path";
+import { dirname, extname, join, normalize, relative, resolve } from "node:path";
 import process from "node:process";
-import { createRecoveryConfigLoader, entryDiscoveryFiles } from "@teacss/config";
+import { createRecoveryConfigLoader, entryDiscoveryFiles, getConfigSourcesFromError } from "@teacss/config";
 import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import type { AtRule, Result, Root } from "postcss";
 import postcss from "postcss";
-import { glob } from "tinyglobby";
+import { glob, isDynamicPattern } from "tinyglobby";
 import { parseApply } from "./apply";
 import { parseScreen } from "./screen";
 import { parseTheme } from "./theme";
 import type { TeacssPostcssPluginOptions } from "./types";
 
 const DEFAULT_GENERATED_IGNORE = ["**/dist/**", "**/build/**", "**/storybook-static/**"];
+const MAX_CONFIG_STABILITY_ATTEMPTS = 5;
+
+function stripQueryAndHash(id: string): string {
+  return id.replace(/[?#].*$/, "");
+}
+
+async function existingDirectory(target: string): Promise<string> {
+  let current = target;
+  while (true) {
+    try {
+      if ((await stat(current)).isDirectory()) return current;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" && code !== "ENOTDIR") throw error;
+    }
+
+    const parent = dirname(current);
+    if (parent === current) return current;
+    current = parent;
+  }
+}
+
+async function resolveDirectoryDependency(cwd: string, pattern: string, literal = false): Promise<{ dir: string; glob: string } | undefined> {
+  if (pattern.startsWith("!")) return;
+  const absolute = resolve(cwd, pattern);
+  let staticPattern = pattern;
+  if (!literal) {
+    while (isDynamicPattern(staticPattern)) staticPattern = dirname(staticPattern);
+  }
+  let dir = resolve(cwd, staticPattern);
+  if (literal || staticPattern === pattern) dir = dirname(dir);
+  dir = await existingDirectory(dir);
+  return { dir, glob: relative(dir, absolute).replaceAll("\\", "/") };
+}
 
 function fileSignature({ mtimeMs, ctimeMs, size, ino }: Stats) {
   return `${mtimeMs}:${ctimeMs}:${size}:${ino}`;
@@ -152,6 +186,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     generator: TeacssGenerator;
     signature: string;
     sources: string[];
+    entryDir: string;
     fileMap: Map<string, string>;
     fileClassMap: Map<string, Set<string>>;
   }
@@ -169,23 +204,41 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     const forceReload = Boolean(generatorState || pendingConfig || config);
     let task!: Promise<GeneratorState>;
     task = (async () => {
-      const resolved = forceReload ? await loadConfig(cwd, configOrPath) : await getConfig();
-      const generator = await createGenerator(resolved.config);
-      // The loaded graph may differ from the graph used to decide that a reload
-      // was needed (for example, a preset switched from dependency A to B).
-      // Publish the snapshot with a signature of its own resolved sources so the
-      // next unchanged build does not perform a redundant second reload.
-      const resolvedSignature = await getConfigSignature(resolved.sources);
-      const next: GeneratorState = {
-        generator,
-        signature: resolvedSignature,
-        sources: resolved.sources,
-        fileMap: new Map(),
-        fileClassMap: new Map(),
-      };
+      let expectedSignature = signature;
+      let mustReload = forceReload;
+      let stableResolved: Awaited<ReturnType<typeof loadConfig>> | undefined;
+      let next: GeneratorState | undefined;
+
+      for (let attempt = 0; attempt < MAX_CONFIG_STABILITY_ATTEMPTS; attempt++) {
+        const resolved = mustReload ? await loadConfig(cwd, configOrPath) : await getConfig();
+        const resolvedSignature = await getConfigSignature(resolved.sources);
+
+        if (resolvedSignature === expectedSignature) {
+          stableResolved = resolved;
+          next = {
+            generator: await createGenerator(resolved.config),
+            signature: resolvedSignature,
+            sources: resolved.sources,
+            entryDir: resolved.sources[0] ? dirname(resolved.sources[0]) : cwd,
+            fileMap: new Map(),
+            fileClassMap: new Map(),
+          };
+          break;
+        }
+
+        // The loader may have observed an older source snapshot than the stat
+        // above, or resolved a different preset graph. Retry with the graph we
+        // just discovered instead of caching old config under its new signature.
+        expectedSignature = resolvedSignature;
+        mustReload = true;
+      }
+
+      if (!stableResolved || !next) {
+        throw new Error(`TeaCSS config did not stabilize after ${MAX_CONFIG_STABILITY_ATTEMPTS} load attempts`);
+      }
 
       if (configRequestVersion === version) {
-        config = Promise.resolve(resolved);
+        config = Promise.resolve(stableResolved);
         generatorState = next;
         return next;
       }
@@ -206,7 +259,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   const directiveNames = new Set(Object.values(directiveMap));
 
   return async function plugin(root: Root, result: Result) {
-    const from = result.opts.from?.split("?")[0] || join(cwd, "__teacss_postcss_input.css");
+    const from = stripQueryAndHash(result.opts.from ?? "") || join(cwd, "__teacss_postcss_input.css");
 
     let isTarget = false;
     let isScanTarget = false;
@@ -226,15 +279,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     if (!isTarget) return;
 
-    let state: GeneratorState;
-    try {
-      state = await getGeneratorState();
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`TeaCSS config not found: ${message}`);
-    }
-    const { generator, fileMap, fileClassMap } = state;
     const dependencyFiles = new Set<string>();
+    const dependencyDirectories = new Set<string>();
     const addDependency = (file: string) => {
       const normalized = normalize(file);
       if (dependencyFiles.has(normalized)) return;
@@ -246,16 +292,46 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
         parent: from,
       });
     };
+    const addDirectoryDependency = async (base: string, pattern: string, literal = false) => {
+      const dependency = await resolveDirectoryDependency(base, pattern, literal);
+      if (!dependency) return;
+      const key = `${dependency.dir}\0${dependency.glob}`;
+      if (dependencyDirectories.has(key)) return;
+      dependencyDirectories.add(key);
+      result.messages.push({
+        type: "dir-dependency",
+        plugin: directiveMap.teacss,
+        ...dependency,
+        parent: from,
+      });
+    };
+
+    let state: GeneratorState;
+    try {
+      state = await getGeneratorState();
+    } catch (error) {
+      for (const file of getConfigSourcesFromError(error)) {
+        addDependency(file);
+        await addDirectoryDependency(cwd, file, true);
+      }
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`TeaCSS config not found: ${message}`);
+    }
+    const { generator, fileMap, fileClassMap } = state;
     for (const file of getConfigSourceFiles(state.sources)) addDependency(file);
 
     const configuredGlobs = generator.config.content?.filesystem;
     const globs = configuredGlobs ?? defaultFilesystemGlobs;
+    const scanCwd = configuredGlobs === undefined ? cwd : state.entryDir;
+    for (const pattern of globs) {
+      await addDirectoryDependency(scanCwd, pattern);
+    }
     const needCheckNodeModules = globs.some((i) => i.includes("node_modules"));
     const ignore = [...(needCheckNodeModules ? [] : ["**/node_modules/**"]), ...(configuredGlobs === undefined ? DEFAULT_GENERATED_IGNORE : [])];
     const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
     const entries = await glob(isScanTarget ? globs : [from], {
-      cwd,
+      cwd: scanCwd,
       absolute: true,
       ignore,
       expandDirectories: false,

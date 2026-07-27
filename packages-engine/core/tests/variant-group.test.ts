@@ -35,6 +35,10 @@ describe("variant-group", () => {
     expect(expandVariantGroup("a-(b c-(d e f))")).toEqual("a-b a-c-d a-c-e a-c-f");
   });
 
+  it("keeps independent groups in source order when an earlier group is nested", () => {
+    expect(expandVariantGroup("a-(b c-(d e)) x-(y z)")).toEqual("a-b a-c-d a-c-e x-y x-z");
+  });
+
   it("spaces", () => {
     expect(expandVariantGroup("a-( ~ b c )")).toEqual("a a-b a-c");
   });
@@ -45,6 +49,27 @@ describe("variant-group", () => {
 
   it("square bracket case2", async () => {
     expect(expandVariantGroup("[&]:(a-b c-d)")).toEqual("[&]:a-b [&]:c-d");
+  });
+
+  it("preserves bracket-literal whitespace while expanding a group", () => {
+    expect(expandVariantGroup('a:(content:["hello world"] p:4)')).toEqual('a:content:["hello world"] a:p:4');
+  });
+
+  it("preserves nested bracket literals while expanding a group", () => {
+    expect(expandVariantGroup("a:(x:[func([a_b])] p:4)")).toEqual("a:x:[func([a_b])] a:p:4");
+    expect(expandVariantGroup("a:(p:4@[.foo_[data-x=a]] m:2)")).toEqual("a:p:4@[.foo_[data-x=a]] a:m:2");
+    expect(expandVariantGroup('a:(content:["close ] here"] p:4)')).toEqual('a:content:["close ] here"] a:p:4');
+    expect(expandVariantGroup(String.raw`a:(content:[close\]_here] p:4)`)).toEqual(String.raw`a:content:[close\]_here] a:p:4`);
+  });
+
+  it("does not mask host-language arrays or later groups after an unclosed bracket", () => {
+    expect(expandVariantGroup('const classes = ["a:(p:4 m:2)"];')).toEqual('const classes = ["a:p:4 a:m:2"];');
+    expect(expandVariantGroup("[ broken a:(p:4 m:2)")).toEqual("[ broken a:p:4 a:m:2");
+  });
+
+  it("treats dollar signs in prefixes and separators as literal text", () => {
+    expect(expandVariantGroup("x$(a b)", ["$"])).toEqual("x$a x$b");
+    expect(expandVariantGroup('[data-x="$&"]:(p:4 m:2)')).toEqual('[data-x="$&"]:p:4 [data-x="$&"]:m:2');
   });
 
   it("asterisk with tilde", async () => {
@@ -93,5 +118,10 @@ describe("collapse-variant-group", () => {
     collapseVariantGroup("a:b long:c", prefixes);
 
     expect(prefixes).toEqual(["a:", "long:"]);
+  });
+
+  it("preserves bracket-literal whitespace while collapsing a group", () => {
+    expect(collapseVariantGroup('a:content:["hello world"] a:p:4', ["a:"])).toEqual('a:(content:["hello world"] p:4)');
+    expect(collapseVariantGroup('  a:content:["hello world"] a:p:4  ', ["a:"])).toEqual(' a:(content:["hello world"] p:4) ');
   });
 });

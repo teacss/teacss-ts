@@ -64,6 +64,10 @@ Current language rules:
   the token unmatched.
 - `()` and `[]` are literal regions. At parenthesis depth zero inside `[]`,
   `_` means a space and `\_` means a literal underscore.
+- Class-list composition surfaces split on whitespace only outside attached
+  `[]` literal regions. This shared boundary covers runtime merging, shortcuts,
+  variant groups, `@apply`, and compile-class without changing their quote or
+  semicolon behavior.
 - `{decl;decl}@cond` expands locally into atomic tokens and emits no group CSS.
 - Presets own concrete utility names, theme values, condition aliases, and
   property-specific value grammars. Standard preset values prefer explicit CSS
@@ -85,7 +89,8 @@ token set -> parse -> condition resolution -> normalization
   static and dynamic rules, preflights, and layered generation.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
-  under layer, parent, rule, and configured sorting. `tokenConcurrency` changes
+  under layer, parent, rule, and configured sorting. String tie-breakers use
+  locale-independent UTF-16 code-unit order. `tokenConcurrency` changes
   scheduling, not results.
 - Configuration candidates are prepared in isolation and committed only while
   current and valid; successful commits preserve the live generator identity.
@@ -124,7 +129,10 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   stages reloads in isolation, and atomically publishes config, modules, and
   tokens. Pre-commit failures preserve the active snapshot while watched config
   sources follow the latest resolved attempt; post-commit lifecycle failures
-  report diagnostics without rolling back.
+  report diagnostics without rolling back. Explicit CSS entries root relative
+  pipeline globs at the resolved entry directory, and module filtering removes
+  complete query/hash suffixes. Even a failed first config attempt publishes
+  its error-derived source candidates so a later file creation can recover.
 - `@teacss/directives` implements shared CSS authoring behavior for `@apply`,
   `@screen`, `theme()`, and `icon()`; its `/core` subpath exposes
   adapter-neutral semantics.
@@ -137,6 +145,8 @@ layout, typography, visual, animation, SVG, accessibility, and interaction use.
 Its `/constants` public subpath exports property value tables separately:
 `*Values` contains only common property values, while `globalKeywords` is a
 separate export that the runtime rule layer injects centrally.
+`multiplierKeywords` is the supported scale-name export; the misspelled
+`multiplerKeywords` remains as a deprecated compatibility alias.
 Its color-only SVG utilities keep explicit TeaCSS names: `fill-color:*` emits
 CSS `fill`, while `stroke-color:*` emits CSS `stroke`; each accepts one color.
 Withdrawn draft property names are not retained as compatibility utilities:
@@ -219,7 +229,8 @@ no generic `reset:input` or CSS `all` reset.
 
 `@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
 mask or background utilities with no runtime script. Select it with
-`@preset "icons"`.
+`@preset "icons"`. Collection-prefix matching uses a packaged offline catalog,
+including `griddy-icons`, plus configured custom names.
 
 `@teacss/preset-articles` provides one zero-option `article:base` recipe for
 readable long-form HTML. It emits an explicitly ordered set of zero-specificity
@@ -235,7 +246,8 @@ defaults to the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the
 default layer order, ordinary utilities in the `utilities` layer emit later.
 The preset adds no options, compatibility vocabulary, preset-specific layer,
 theme variables, invert utility, or merge plugin. Select it with
-`@preset "articles"`.
+`@preset "articles"`. Its fixed rule is enumerable and prefix-suggestible
+through TeaCSS autocomplete.
 
 `@teacss/rule-helpers` supplies framework-neutral builders, CSS identifier
 primitives, and constants for preset authors. Reusable TeaCSS value resolvers
@@ -305,8 +317,14 @@ cn("d:block", "reset:li"); // "d:block reset:li"
 ## Tooling and Quality Gate
 
 Build integrations share the CSS entry, runtime, generator, and directives.
-The inspector exposes live Vite data. Editor features flow from autocomplete
-through the language service and stdio server to VS Code.
+PostCSS directory dependencies and Rsbuild context dependencies cover positive
+`@source` roots so new matching files invalidate a build. Bun's programmatic
+`watchTeacssBuild()` session watches both its module graph and TeaCSS's external
+entry, preset, and content graph; each CLI watch call likewise returns its own
+disposable session and prunes dependencies removed by a successful reload.
+The inspector exposes live Vite data only when both the request `Host` and the
+actual socket peer are loopback. Editor features flow from autocomplete through
+the language service and stdio server to VS Code.
 
 The `teacss.colorPreview` setting controls both source-document and initial
 completion color swatches. When enabled, the language service derives
@@ -322,8 +340,14 @@ The language server watches active config sources and entry topology precisely.
 Its broad CSS fallback is only a discovery subscription: unrelated CSS changes
 are filtered before context reload. Semantic-token refresh is limited to
 syntax-highlight enablement, strict annotation matching, effective root, and
-loaded-context changes.
+loaded-context changes. Settings are normalized at the server boundary;
+incremental updates preserve omitted nested fields, roots contain only strings,
+rem ratios remain finite and positive, and completion limits are clamped to
+whole numbers from `0` through `10,000`.
 
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
 typecheck, dependency-ordered builds, packaging checks, example builds,
-generated-artifact checks, and tests.
+generated-artifact checks, and tests. Every public workspace package must have
+a built `dist`; dependency-audit allowances are exact advisory,
+package-version, and dependency-path tuples rather than global advisory
+suppression.

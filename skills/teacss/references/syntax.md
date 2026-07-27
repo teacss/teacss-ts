@@ -31,6 +31,10 @@ conditions, values, grouping, theme variables, or directives.
 - CSS variable fallbacks use `|`: `m:$gap|1rem`.
 - Arbitrary values use `[]`; inside brackets `_` becomes a space and `\_` is a
   literal underscore.
+- When a class-list surface such as `cn()`, a shortcut, a variant group, or
+  `@apply` already contains literal spaces inside attached `[]`, TeaCSS keeps
+  that region in one token. Quotes and semicolons do not become class-list
+  delimiters.
 - Multi-value shorthands must use brackets: `m:[1rem_2rem]`.
 
 ## Conditions

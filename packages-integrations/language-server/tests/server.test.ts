@@ -283,7 +283,7 @@ it("waits for a slow initial context before publishing diagnostics", async () =>
   }
 }, 10000);
 
-it("settles initialization and reports an error when workspace setup fails", async () => {
+it("settles initialization and safely ignores invalid workspace settings", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-invalid-settings-"));
@@ -305,6 +305,7 @@ it("settles initialization and reports an error when workspace setup fails", asy
           rootUri,
           workspaceFolders: [{ uri: rootUri, name: "demo" }],
           capabilities: { workspace: { configuration: true } },
+          initializationOptions: 42,
         });
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
@@ -315,17 +316,15 @@ it("settles initialization and reports an error when workspace setup fails", asy
         onServerNotification(message) {
           if (message.method === "window/logMessage" && message.params.message.includes("Failed to complete initial setup")) initializationError = message.params.message;
         },
-        ready: () => !!initializationError,
         respondToServerRequest(message) {
           if (message.method === "workspace/configuration") return { result: [{ root: 42 }] };
           return {};
         },
-        timeoutMs: 1500,
       },
     );
 
     expect(((responses.get(2).result?.data ?? []) as number[]).length > 0).toEqual(true);
-    expect(initializationError.includes("Failed to complete initial setup")).toEqual(true);
+    expect(initializationError).toEqual("");
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });

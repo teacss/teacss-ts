@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, type TeacssGenerator, type TeacssPluginContext } from "@teacss/core";
+import { createGenerator, expandVariantGroup, type TeacssGenerator, type TeacssPluginContext } from "@teacss/core";
 import MagicString from "magic-string";
 import { presetStandard } from "../index";
 import transformerCompileClass, { type CompileClassOptions } from "./compile-class";
@@ -157,6 +157,23 @@ describe("transformerCompileClass — options", () => {
 });
 
 describe("transformerCompileClass — variant groups", () => {
+  it("uses original MagicString coordinates after an unrelated prior edit", () => {
+    const source = new MagicString("xx a:(b c) yy");
+    source.remove(0, 3);
+
+    expandVariantGroup(source);
+
+    expect(source.toString()).toEqual("a:b a:c yy");
+  });
+
+  it("keeps bracket-literal whitespace in the compiled shortcut body", async () => {
+    const { out, shortcuts } = await run(`<div class=':css: content:["hello world"] p:4'>`);
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`<div class='${name}'>`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:["hello world"] p:4');
+  });
+
   it("compiles native TeaCSS groups into the shortcut body", async () => {
     const { out, shortcuts } = await run('<div class=":css: {p:4;m:2}@hover">');
     const name = compiledName(out)!;

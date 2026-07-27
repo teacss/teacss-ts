@@ -1,11 +1,14 @@
-import { readFile } from "node:fs/promises";
+import { existsSync, type Stats, statSync, watch as watchFileSystem } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
+import { dirname, extname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
-import type { BunPlugin } from "bun";
+import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
 import { glob } from "tinyglobby";
+import { buildConfigForWatch, sourceWatchTarget, TransactionalWatchers } from "./watch-runtime";
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;
@@ -90,6 +93,279 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
           return { contents: transformed?.code ?? code, loader: "css" as const };
         }),
       );
+    },
+  };
+}
+
+export interface WatchTeacssBuildOptions {
+  /** CSS entry file, discovery root, or inline configuration. */
+  configOrPath?: UserConfig<object> | string;
+  /** Defaults merged below the resolved TeaCSS configuration. */
+  defaults?: UserConfigDefaults;
+  /** Filesystem event coalescing delay. @default 50 */
+  debounce?: number;
+  onBuild?: (result: BuildOutput) => void | Promise<void>;
+  onError?: (error: unknown) => void | Promise<void>;
+}
+
+export interface TeacssBuildWatchSession {
+  /** Latest background rebuild error, cleared by the next successful build. */
+  readonly error: unknown | undefined;
+  /** Latest successful build result, or undefined until the first success. */
+  readonly result: BuildOutput | undefined;
+  /** Number of successful builds. */
+  readonly version: number;
+  /** Stop this session without affecting other watch sessions. */
+  dispose(): Promise<void>;
+}
+
+function existingWatchDirectory(target: string): string {
+  let current = target;
+  const currentStats = statSync(current, { throwIfNoEntry: false });
+  if (currentStats?.isFile()) current = dirname(current);
+  while (!existsSync(current)) {
+    const parent = dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+  return current;
+}
+
+function fileSignature(stats: Stats): string {
+  return `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}:${stats.ino}`;
+}
+
+/**
+ * Rebuild with Bun when either Bun's module graph or TeaCSS's graph-external
+ * config and `@source` inputs change. Bun 1.3's plugin API has no dependency
+ * registration or invalidation hook, so watch ownership lives in this helper.
+ */
+export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchTeacssBuildOptions = {}): Promise<TeacssBuildWatchSession> {
+  const root = resolve(buildConfig.root ?? process.cwd());
+  const entrypoints = buildConfig.entrypoints.map((entrypoint) => (isAbsolute(entrypoint) ? entrypoint : resolve(root, entrypoint)));
+  const { configOrPath, defaults = {}, debounce = 50, onBuild, onError } = options;
+  const ctx = createContext<UserConfig<object>>(configOrPath, defaults);
+
+  let buildInputs = new Set<string>();
+  let rootInitialized = false;
+  let disposed = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let queued = false;
+  let running: Promise<void> | undefined;
+  let inputSignature = "";
+  let latestError: unknown;
+  let latestResult: BuildOutput | undefined;
+  let version = 0;
+  const pendingCallbacks = new Set<Promise<void>>();
+
+  function scanRoot(): string {
+    const entry = ctx.getConfigFileList().find((file) => extname(file).toLowerCase() === ".css");
+    return entry ? dirname(entry) : root;
+  }
+
+  async function sourceFiles(): Promise<string[]> {
+    const globs = ctx.generator.config.content?.filesystem ?? defaultFilesystemGlobs;
+    return await glob(globs, { cwd: scanRoot(), absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
+  }
+
+  function configForBuild(config: UserConfig<object>): UserConfig<object> {
+    const filesystem = config.content?.filesystem;
+    if (!filesystem) return config;
+    const base = scanRoot();
+    return {
+      ...config,
+      content: {
+        ...config.content,
+        filesystem: filesystem.map((pattern) => (pattern.startsWith("!") ? `!${resolve(base, pattern.slice(1))}` : resolve(base, pattern))),
+      },
+    };
+  }
+
+  function invokeCallback<Value>(name: "build" | "error", callback: ((value: Value) => void | Promise<void>) | undefined, value: Value): Promise<void> {
+    if (!callback) return Promise.resolve();
+    let pending: Promise<void>;
+    pending = Promise.resolve()
+      .then(() => callback(value))
+      .catch((callbackError) => console.error(`[@teacss/bun] watch ${name} callback failed:`, callbackError))
+      .finally(() => pendingCallbacks.delete(pending));
+    pendingCallbacks.add(pending);
+    return pending;
+  }
+
+  async function drainCallbacks(): Promise<void> {
+    while (pendingCallbacks.size > 0) await Promise.all(pendingCallbacks);
+  }
+
+  function reportError(error: unknown): Promise<void> {
+    if (disposed) return Promise.resolve();
+    latestError = error;
+    return invokeCallback("error", onError, error);
+  }
+
+  function topologyTargets(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Set<string> {
+    const targets = new Set<string>([...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files]);
+    if (typeof configOrPath !== "object") {
+      const target = typeof configOrPath === "string" ? resolve(root, configOrPath) : root;
+      targets.add(target);
+    }
+    const base = scanRoot();
+    for (const pattern of ctx.generator.config.content?.filesystem ?? defaultFilesystemGlobs) {
+      if (!pattern.startsWith("!")) targets.add(sourceWatchTarget(base, pattern));
+    }
+    return targets;
+  }
+
+  async function snapshot(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Promise<string> {
+    const paths = new Set<string>([...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files]);
+    const signatures = await Promise.all(
+      [...paths].sort().map(async (file) => {
+        try {
+          return `${file}:${fileSignature(await stat(file))}`;
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === "ENOENT") return `${file}:missing`;
+          throw error;
+        }
+      }),
+    );
+    return signatures.join("|");
+  }
+
+  const watchers = new TransactionalWatchers(
+    (directory, onChange) => watchFileSystem(directory, { recursive: true }, onChange),
+    schedule,
+    (error) => {
+      void reportError(error);
+    },
+  );
+
+  function reconcileWatchers(files: readonly string[], inputs: ReadonlySet<string> = buildInputs) {
+    watchers.reconcile(Array.from(topologyTargets(files, inputs), existingWatchDirectory));
+  }
+
+  function combineErrors(primary: unknown, secondary: unknown, message: string): unknown {
+    return new AggregateError([primary, secondary], message);
+  }
+
+  function buildInputPaths(result: BuildOutput, existingOnly: boolean): Set<string> {
+    return new Set(
+      Object.keys(result.metafile?.inputs ?? {})
+        .map((file) => (isAbsolute(file) ? file : resolve(root, file)))
+        .filter((file) => !existingOnly || existsSync(file)),
+    );
+  }
+
+  async function recoverFrom(error: unknown, inputs: ReadonlySet<string> = buildInputs): Promise<void> {
+    if (disposed) return;
+    let failure = error;
+    let files: string[] = [];
+    try {
+      files = await sourceFiles();
+    } catch (sourceError) {
+      failure = combineErrors(failure, sourceError, "TeaCSS build and source discovery failed");
+    }
+    if (disposed) return;
+    try {
+      reconcileWatchers(files, inputs);
+    } catch (watchError) {
+      failure = combineErrors(failure, watchError, "TeaCSS build and watcher reconciliation failed");
+    }
+    await reportError(failure);
+  }
+
+  async function buildOnce(): Promise<void> {
+    if (disposed) return;
+    if (rootInitialized) {
+      await ctx.reloadConfig();
+    } else {
+      rootInitialized = true;
+      await ctx.updateRoot(root);
+    }
+    if (disposed) return;
+    const files = await sourceFiles();
+    if (disposed) return;
+    const nextSignature = await snapshot(files);
+    if (disposed) return;
+    if (version > 0 && latestError === undefined && nextSignature === inputSignature) {
+      reconcileWatchers(files);
+      return;
+    }
+
+    const config = configForBuild(await ctx.getConfig());
+    if (disposed) return;
+    const plugins = [...(buildConfig.plugins ?? []).filter((plugin) => plugin.name !== "teacss"), pluginTeacss(config)];
+    const result = await Bun.build(buildConfigForWatch(buildConfig, plugins));
+    if (disposed) return;
+    if (!result.success) {
+      await recoverFrom(result, new Set([...buildInputs, ...buildInputPaths(result, false)]));
+      return;
+    }
+
+    const nextBuildInputs = buildInputPaths(result, true);
+    const currentFiles = await sourceFiles();
+    if (disposed) return;
+    const nextInputSignature = await snapshot(currentFiles, nextBuildInputs);
+    if (disposed) return;
+    reconcileWatchers(currentFiles, nextBuildInputs);
+    if (disposed) return;
+
+    latestResult = result;
+    latestError = undefined;
+    version++;
+    buildInputs = nextBuildInputs;
+    inputSignature = nextInputSignature;
+    await invokeCallback("build", onBuild, result);
+  }
+
+  async function attemptBuild(): Promise<void> {
+    try {
+      await buildOnce();
+    } catch (error) {
+      await recoverFrom(error);
+    }
+  }
+
+  async function drain() {
+    do {
+      queued = false;
+      await attemptBuild();
+    } while (queued && !disposed);
+  }
+
+  function schedule() {
+    if (disposed) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = undefined;
+      queued = true;
+      if (!running) {
+        running = drain().finally(() => {
+          running = undefined;
+          if (queued && !disposed) schedule();
+        });
+      }
+    }, debounce);
+  }
+
+  await attemptBuild();
+
+  return {
+    get error() {
+      return latestError;
+    },
+    get result() {
+      return latestResult;
+    },
+    get version() {
+      return version;
+    },
+    async dispose() {
+      if (disposed) return;
+      disposed = true;
+      if (timer) clearTimeout(timer);
+      timer = undefined;
+      watchers.dispose();
+      await running;
+      await drainCallbacks();
     },
   };
 }

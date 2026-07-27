@@ -50,6 +50,20 @@ test("color preview controls document and completion swatches", () => {
   });
 });
 
+test("configuration constrains roots, rem ratios, and completion limits at the editor boundary", () => {
+  expect(settings["teacss.root"].items).toEqual({ type: "string" });
+  expect(settings["teacss.remToPxRatio"].exclusiveMinimum).toEqual(0);
+  expect({
+    type: settings["teacss.autocomplete.maxItems"].type,
+    minimum: settings["teacss.autocomplete.maxItems"].minimum,
+    maximum: settings["teacss.autocomplete.maxItems"].maximum,
+  }).toEqual({
+    type: "integer",
+    minimum: 0,
+    maximum: 10_000,
+  });
+});
+
 test("requires workspace trust before loading executable TeaCSS configuration", () => {
   expect(manifest.capabilities.untrustedWorkspaces).toEqual({
     supported: false,

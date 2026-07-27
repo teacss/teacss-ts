@@ -3,7 +3,9 @@ export { globalKeywords } from "@teacss/rule-helpers/constants";
 export const breakpointKeywords = ["xs", "sm", "md", "lg", "xl"] as const;
 export const magnitudeKeywords = ["mini", "small", "medium", "large", "wide"] as const;
 export const placementKeywords = ["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
-export const multiplerKeywords = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+export const multiplierKeywords = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+/** @deprecated Use `multiplierKeywords` instead. */
+export const multiplerKeywords = multiplierKeywords;
 export const containerKeywords = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 export const arabicnumKeywords = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const lineWidthKeywords = ["thin", "medium", "thick"] as const;
@@ -85,7 +87,7 @@ export const placeSelfValues = ["auto", "center", "safe-center", "start", "end",
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const marginValues = ["auto", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const insetValues = marginValues;
-export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "contain"] as const;
+export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplierKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "contain"] as const;
 
 // typography
 export const fontFamilyValues = ["sans", "classic", "mono"] as const;

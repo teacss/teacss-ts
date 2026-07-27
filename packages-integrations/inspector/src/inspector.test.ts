@@ -195,7 +195,7 @@ function fakeCtx(generator: Awaited<ReturnType<typeof createGenerator>>): Teacss
 }
 
 function caller(handler: ReturnType<typeof createInspectorApi>) {
-  return async (url: string, headers: Record<string, string> = {}) => {
+  return async (url: string, headers: Record<string, string> = { host: "localhost:5173" }, remoteAddress: string | null = "127.0.0.1") => {
     let body = "";
     const res = {
       statusCode: 200,
@@ -205,7 +205,7 @@ function caller(handler: ReturnType<typeof createInspectorApi>) {
       },
     } as unknown as ServerResponse;
     let nexted = false;
-    await handler({ url, headers } as unknown as IncomingMessage, res, () => {
+    await handler({ url, headers, socket: { remoteAddress: remoteAddress ?? undefined } } as unknown as IncomingMessage, res, () => {
       nexted = true;
     });
     return { status: (res as { statusCode: number }).statusCode, body: body ? JSON.parse(body) : undefined, nexted };
@@ -248,7 +248,7 @@ async function mountInspector(ctx: TeacssPluginContext, plugin = pluginInspector
   };
 }
 
-it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guards", async () => {
+it("createInspectorApi routes /, /overview, /repl, /module; 404 + size guards", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const store = { modules: new Map([["a.tsx", { code: '<div class="p:4" />', tokens: new Set(["p:4"]) }]]), version: () => 1 };
   const call = caller(createInspectorApi(fakeCtx(generator), store));
@@ -262,11 +262,29 @@ it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guar
   expect((await call("/module?id=nope.tsx")).status).toBe(404);
   expect((await call("/nope")).nexted).toBe(true);
 
-  // Dev-only hardening: non-loopback Host rejected; oversized REPL input rejected.
-  expect((await call("/", { host: "evil.com" })).status).toBe(403);
-  expect((await call("/", { host: "localhost:5173" })).status).toBe(200);
-  expect((await call("/", { host: "[::1]:5173" })).status).toBe(200);
   expect((await call(`/repl?token=${"x".repeat(50_001)}`)).status).toBe(413);
+});
+
+it("requires both a loopback Host and a loopback socket peer", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const store = { modules: new Map(), version: () => 1 };
+  const call = caller(createInspectorApi(fakeCtx(generator), store));
+
+  expect((await call("//[", { host: "example.test" }, "203.0.113.8")).status).toEqual(403);
+  expect((await call("/", { host: "localhost:5173" }, "203.0.113.8")).status).toEqual(403);
+  expect((await call("/", {}, "127.0.0.1")).status).toEqual(403);
+  expect((await call("/", { host: "localhost:5173" }, null)).status).toEqual(403);
+  expect((await call("/", { host: "example.test" }, "127.0.0.1")).status).toEqual(403);
+});
+
+it("accepts IPv4, IPv6, and IPv4-mapped loopback identities", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const store = { modules: new Map(), version: () => 1 };
+  const call = caller(createInspectorApi(fakeCtx(generator), store));
+
+  expect((await call("/", { host: "127.4.3.2:5173" }, "127.4.3.2")).status).toEqual(200);
+  expect((await call("/", { host: "[::1]:5173" }, "::1")).status).toEqual(200);
+  expect((await call("/", { host: "localhost:5173" }, "::ffff:127.0.0.1")).status).toEqual(200);
 });
 
 it("/overview retains context tokens without inventing module attribution", async () => {

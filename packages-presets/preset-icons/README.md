@@ -25,6 +25,9 @@ The only utility grammar is `icon:<collection>-<icon-name>`. The value must
 include its Iconify collection. When collection names overlap, the longest
 known collection prefix determines the split and TeaCSS loads that collection
 only; missing icons do not fall back to a shorter collection name.
+Collection-prefix matching uses the preset's packaged, offline Iconify catalog
+(including `griddy-icons`) plus configured custom names; it does not perform
+runtime catalog discovery.
 
 `mode: "auto"` chooses a mask for `currentColor` icons and a background image
 for multicolor icons. Override one icon with `?mask`, `?bg`, or `?auto`, for

@@ -104,6 +104,29 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     }
   });
 
+  it("registers a stable context dependency for @source include globs", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-source-context-"));
+    const entryDirectory = join(root, "[app]");
+    const sourceDirectory = join(entryDirectory, "content");
+    await mkdir(sourceDirectory, { recursive: true });
+    await writeFile(join(entryDirectory, "preset.mjs"), 'export default { name: "source-context" };\n');
+    const contexts: string[] = [];
+    const run = harness(
+      pluginTeacss(),
+      () => {},
+      () => {},
+      (directory) => contexts.push(directory),
+    );
+
+    try {
+      await run('@preset "./preset.mjs";\n@source "./content/**/*.html";\n@source "!./content/**/*.stories.html";\n@teacss;', join(entryDirectory, "index.css"));
+
+      expect(contexts.includes(sourceDirectory)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("registers the icons preset alias as a watch dependency", async () => {
     const dependencies: string[] = [];
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-icons-facade-"));
@@ -415,6 +438,41 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       expect(dependencies.includes(entry)).toEqual(true);
       expect(dependencies.includes(await realpath(join(root, "preset.mjs")))).toEqual(true);
       expect(dependencies.includes(await realpath(dependency))).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("watches a missing preset when the first non-entry @apply config load fails", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-first-failure-"));
+    const entry = join(root, "index.css");
+    const missing = join(root, "missing.mjs");
+    await writeFile(entry, '@preset "./missing.mjs";\n@teacss;\n');
+    const dependencies: string[] = [];
+    const missingDependencies: string[] = [];
+    const run = harness(
+      pluginTeacss({ cwd: root, configPath: entry }),
+      (file) => dependencies.push(file),
+      (file) => missingDependencies.push(file),
+    );
+    let rejected = false;
+
+    try {
+      try {
+        await run(".brand { @apply brand-rule; }", join(root, "brand.css"));
+      } catch {
+        rejected = true;
+      }
+
+      expect(rejected).toEqual(true);
+      expect(dependencies.includes(entry)).toEqual(true);
+      expect(missingDependencies.includes(missing)).toEqual(true);
+
+      await writeFile(missing, 'export default { name: "created", rules: [["brand-rule", { color: "blue" }]] };\n');
+      await run.beforeCompile();
+      const created = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+
+      expect(created.includes("color:blue")).toEqual(true);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

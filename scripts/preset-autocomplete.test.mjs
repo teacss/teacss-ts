@@ -2,12 +2,23 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
+import { presetArticles } from "@teacss/preset-articles";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
 const standardPresetReference = readFileSync(new URL("../skills/teacss/references/standard-preset.md", import.meta.url), "utf8");
+
+describe("preset-articles autocomplete", () => {
+  it("suggests the fixed article recipe", async () => {
+    const generator = await createGenerator({ presets: [presetArticles()] });
+    const autocomplete = createAutocomplete(generator);
+
+    expect(await autocomplete.suggest("article:")).toEqual(["article:base"]);
+    expect([...(await autocomplete.enumerate())]).toEqual(["article:base"]);
+  });
+});
 
 describe("preset-standard autocomplete", () => {
   it("parses every standard template without silently dropping suggestions", async () => {

@@ -44,6 +44,17 @@ describe("shortcut generation", () => {
     expect(css).toBe(".boxed{color:red;background-color:gray;}");
   });
 
+  it("keeps bracket-literal whitespace inside a shortcut utility", async () => {
+    const g = await gen({
+      rules: [[/^content:\[(.+)\]$/, ([, value]) => ({ content: value })]],
+      shortcuts: { quote: 'content:["hello world"]' },
+    });
+
+    const css = (await g.generate("quote", { preflights: false, minify: true })).getLayer("shortcuts");
+
+    expect(css).toEqual('.quote{content:"hello world";}');
+  });
+
   it("a utility with a condition inside a shortcut generates an extra rule", async () => {
     // The condition rides the utility, producing a conditioned selector for the shortcut class.
     const g = await gen({

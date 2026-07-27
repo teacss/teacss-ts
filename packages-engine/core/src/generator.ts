@@ -4,6 +4,7 @@ import { isConditionVariantHandler, mergeConditionVariantHandlers } from "./cond
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
+import { splitClassTokens } from "./literal";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -83,6 +84,14 @@ function mediaWidthSortKey(parent: string): number | null {
 function mediaLengthToPx(value: string, unit?: string): number {
   const n = Number.parseFloat(value);
   return unit === "rem" || unit === "em" ? n * 16 : n;
+}
+
+function compareCodeUnits(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
+  return left === undefined ? 0 : compareCodeUnits(left, right ?? "");
 }
 
 function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
@@ -219,7 +228,7 @@ function compareParents(parentOrders: Map<string, number>, a: string, b: string)
   const ka = mediaWidthSortKey(a);
   const kb = mediaWidthSortKey(b);
   if (ka != null && kb != null && ka !== kb) return ka - kb;
-  return a.localeCompare(b) || 0;
+  return compareCodeUnits(a, b);
 }
 
 interface GenerateResultOptions<Theme extends object, Matched> {
@@ -237,7 +246,7 @@ interface GenerateResultOptions<Theme extends object, Matched> {
 function createGenerateResult<Theme extends object, Matched>({ config, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
-  const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
+  const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b)));
   const layers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
   const singleSheetLayer = layerSet.size === 1 ? layerSet.values().next().value : undefined;
@@ -291,9 +300,9 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
             return (
               a[0] - b[0] || // rule index
               (a[4]?.sort || 0) - (b[4]?.sort || 0) || // sort context
-              a[5]?.currentSelector?.localeCompare(b[5]?.currentSelector ?? "") || // shortcuts
-              a[1]?.localeCompare(b[1] || "") || // selector
-              a[2]?.localeCompare(b[2] || "") || // body
+              comparePresentCodeUnits(a[5]?.currentSelector, b[5]?.currentSelector) || // shortcuts
+              comparePresentCodeUnits(a[1], b[1]) || // selector
+              comparePresentCodeUnits(a[2], b[2]) || // body
               0
             );
           })
@@ -309,7 +318,7 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
           const [selectorSortPair, body] = sorted[index];
           let selectorText = selectorSortPair.length === 1 ? selectorSortPair[0][0] : "";
           if (selectorSortPair.length > 1) {
-            selectorSortPair.sort((a, b) => a[1] - b[1] || a[0]?.localeCompare(b[0] || "") || 0);
+            selectorSortPair.sort((a, b) => a[1] - b[1] || comparePresentCodeUnits(a[0], b[0]));
             const seen = new Set<string>();
             const selectors: string[] = [];
             for (const [selector] of selectorSortPair) {
@@ -1108,7 +1117,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       stringResult = uniq(
         toArray(result)
           .filter(isString)
-          .flatMap((s) => expandVariantGroup(s.trim()).split(/\s+/g)),
+          .flatMap((s) => splitClassTokens(expandVariantGroup(s.trim()))),
       );
       inlineResult = toArray(result)
         .filter((i) => !isString(i))

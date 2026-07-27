@@ -29,6 +29,26 @@ it("preserves URL slashes inside an arbitrary @apply value", async () => {
   expect(code.toString()).not.toContain("@apply");
 });
 
+it("preserves whitespace inside an arbitrary @apply value", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString('.btn{ @apply content:["hello world"]; }');
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString().includes('content:"hello world";')).toEqual(true);
+  expect(code.toString().includes("@apply")).toEqual(false);
+});
+
+it("preserves literal escapes inside an arbitrary @apply value", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(String.raw`.btn{ @apply content:[a\_b]; }`);
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString().includes("content:a_b;")).toEqual(true);
+  expect(code.toString().includes("@apply")).toEqual(false);
+});
+
 it("expands a conditioned @apply token into a host-scoped pseudo rule", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4@hover; }");

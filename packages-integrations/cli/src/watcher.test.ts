@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 setDefaultTimeout(10_000);
 
@@ -108,6 +108,38 @@ it("combines resolved watch roots with current source and config sources", () =>
   );
 
   expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/app.css", "/repo/index.css"]);
+});
+
+it("retains a broad watcher when narrowing without inheriting Chokidar ignores", () => {
+  expect(planWatchRootReconciliation(["/repo"], ["/repo/index.css"])).toEqual({
+    added: [],
+    removed: [],
+    watched: ["/repo"],
+  });
+  expect(isWatchPathRelevant("/repo/index.css", ["/repo/index.css"])).toEqual(true);
+  expect(isWatchPathRelevant("/repo/other.css", ["/repo/index.css"])).toEqual(false);
+});
+
+it("does not poison a retained ancestor when a watched descendant becomes inactive", () => {
+  const broadened = planWatchRootReconciliation(["/repo/a.css"], ["/repo"]);
+  expect(broadened).toEqual({
+    added: ["/repo"],
+    removed: [],
+    watched: ["/repo/a.css", "/repo"],
+  });
+
+  const switched = planWatchRootReconciliation(broadened.watched, ["/repo/b.css"]);
+  expect(switched).toEqual({
+    added: [],
+    removed: [],
+    watched: ["/repo/a.css", "/repo"],
+  });
+
+  expect(planWatchRootReconciliation(switched.watched, ["/repo/a.css"])).toEqual({
+    added: [],
+    removed: [],
+    watched: ["/repo/a.css", "/repo"],
+  });
 });
 
 it("includes files that can change CSS entry discovery", () => {
@@ -218,6 +250,35 @@ it("uses native file events by default", async () => {
   }
 });
 
+it("returns independently disposable watch sessions", async () => {
+  const firstRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-first-"));
+  const secondRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-second-"));
+  const firstOutput = join(firstRoot, "tea.css");
+  const secondSource = join(secondRoot, "index.html");
+  const secondOutput = join(secondRoot, "tea.css");
+  writeFileSync(join(firstRoot, "index.html"), '<div class="p:4"></div>\n');
+  writeFileSync(secondSource, '<div class="p:4"></div>\n');
+
+  const first = await build({ cwd: firstRoot, patterns: ["index.html"], outFile: firstOutput, watch: true, preset: "standard", preflights: false });
+  const second = await build({ cwd: secondRoot, patterns: ["index.html"], outFile: secondOutput, watch: true, preset: "standard", preflights: false });
+
+  try {
+    expect(typeof first?.dispose).toEqual("function");
+    expect(typeof second?.dispose).toEqual("function");
+    expect(Object.is(first, second)).toEqual(false);
+
+    await first.dispose();
+    writeFileSync(secondSource, '<div class="m:2"></div>\n');
+    await waitFor(() => existsSync(secondOutput) && readFileSync(secondOutput, "utf8").includes("margin:"));
+    expect(readFileSync(secondOutput, "utf8").includes("padding:")).toEqual(false);
+  } finally {
+    await first?.dispose?.();
+    await second?.dispose?.();
+    rmSync(firstRoot, { recursive: true, force: true });
+    rmSync(secondRoot, { recursive: true, force: true });
+  }
+});
+
 it("keeps repeated unfinished skip regions responsive in production builds", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-skip-"));
   const source = join(root, "index.html");
@@ -286,6 +347,33 @@ it("reconciles a source change while watch mode starts", async () => {
     }
   } finally {
     readSource.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("coalesces initial watcher additions into one source rescan", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-startup-coalesce-"));
+  const output = join(root, "tea.css");
+  const sources = ["one.html", "two.html", "three.html", "four.html"].map((file) => join(root, file));
+  const sourceSet = new Set(sources);
+  const readFile = fs.readFile.bind(fs);
+  let sourceReads = 0;
+  for (const source of sources) writeFileSync(source, '<div class="p:4"></div>\n');
+  const readSource = spyOn(fs, "readFile").mockImplementation((async (...arguments_: Parameters<typeof fs.readFile>) => {
+    if (sourceSet.has(String(arguments_[0]))) sourceReads++;
+    return readFile(...arguments_);
+  }) as typeof fs.readFile);
+  let session: { dispose(): Promise<void> } | undefined;
+
+  try {
+    session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    await waitFor(() => existsSync(output));
+    await Bun.sleep(200);
+
+    expect(sourceReads <= sources.length * 2).toEqual(true);
+  } finally {
+    readSource.mockRestore();
+    await session?.dispose();
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -392,11 +480,170 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
       writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
 
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #333333; }\n@teacss;\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#333333"));
+
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
+      expect(readFileSync(output, "utf8").includes("#222222")).toEqual(false);
     } finally {
       await watcher.close();
     }
   } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("stops watching config dependencies removed from a reloaded graph", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const root = mkdtempSync(join(base, "config-prune-"));
+  const source = join(root, "index.html");
+  const entry = join(root, "index.css");
+  const firstPreset = join(root, "first.mjs");
+  const secondPreset = join(root, "second.mjs");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class="brand-rule"></div>\n');
+  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(secondPreset, 'export default { name: "second", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
+
+  const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
+  const watcher = await getWatcher();
+  const removed: string[] = [];
+  const unwatch = watcher.unwatch.bind(watcher);
+  const unwatchSpy = spyOn(watcher, "unwatch").mockImplementation((paths) => {
+    removed.push(...(Array.isArray(paths) ? paths : [paths]));
+    return unwatch(paths);
+  });
+
+  try {
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"));
+    writeFileSync(entry, '@preset "./second.mjs";\n@teacss;\n');
+    await waitFor(() => readFileSync(output, "utf8").includes("color:blue"));
+
+    expect(removed.includes(firstPreset)).toEqual(true);
+  } finally {
+    unwatchSpy.mockRestore();
+    await session?.dispose();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("watches a config source published by a failed runtime staging attempt", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const root = mkdtempSync(join(base, "config-stage-recovery-"));
+  const source = join(root, "index.html");
+  const entry = join(root, "index.css");
+  const firstPreset = join(root, "first.mjs");
+  const nextPreset = join(root, "next.mjs");
+  const output = join(root, "tea.css");
+  const previousExitCode = process.exitCode;
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  writeFileSync(source, '<div class="brand-rule"></div>\n');
+  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(nextPreset, 'export default { name: "broken", transformers: [{ name: "broken", transform() { throw new Error("staging failed"); } }] };\n');
+  writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
+
+  const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
+
+  try {
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"));
+    writeFileSync(entry, '@preset "./next.mjs";\n@teacss;\n');
+    await waitFor(() => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")));
+
+    writeFileSync(nextPreset, 'export default { name: "next", rules: [["brand-rule", { color: "blue" }]] };\n');
+    await waitFor(() => readFileSync(output, "utf8").includes("color:blue"));
+
+    expect(readFileSync(output, "utf8").includes("color:red")).toEqual(false);
+  } finally {
+    reportError.mockRestore();
+    process.exitCode = previousExitCode ?? 0;
+    await session.dispose();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("cancels queued builds before a watch session finishes disposal", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-dispose-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class="p:4"></div>\n');
+  const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+
+  try {
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+    const initial = readFileSync(output, "utf8");
+    writeFileSync(source, '<div class="m:2"></div>\n');
+    const watcher = await getWatcher();
+    watcher.emit("all", "change", source);
+    await Bun.sleep(20);
+
+    await session.dispose();
+    await Bun.sleep(150);
+
+    expect(readFileSync(output, "utf8")).toEqual(initial);
+  } finally {
+    await session.dispose();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("waits for an active source event before a watch session finishes disposal", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-dispose-active-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  const readFile = fs.readFile.bind(fs);
+  let markReadStarted!: () => void;
+  let releaseRead!: () => void;
+  const readStarted = new Promise<void>((resolve) => {
+    markReadStarted = resolve;
+  });
+  const readPaused = new Promise<void>((resolve) => {
+    releaseRead = resolve;
+  });
+  let pauseNextRead = false;
+  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+    if (pauseNextRead && String(arguments_[0]) === source) {
+      pauseNextRead = false;
+      markReadStarted();
+      await readPaused;
+    }
+    return readFile(...arguments_);
+  };
+  writeFileSync(source, '<div class="p:4"></div>\n');
+  const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+
+  try {
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+    const initial = readFileSync(output, "utf8");
+    pauseNextRead = true;
+    writeFileSync(source, '<div class="m:2"></div>\n');
+    const watcher = await getWatcher();
+    watcher.emit("all", "change", source);
+    await readStarted;
+
+    let disposeFinished = false;
+    const disposal = session.dispose();
+    const repeatedDisposal = session.dispose();
+    expect(Object.is(disposal, repeatedDisposal)).toEqual(true);
+    void disposal.then(() => {
+      disposeFinished = true;
+    });
+    await Bun.sleep(20);
+    expect(disposeFinished).toEqual(false);
+
+    releaseRead();
+    await Promise.all([disposal, repeatedDisposal]);
+    await Bun.sleep(150);
+
+    expect(readFileSync(output, "utf8")).toEqual(initial);
+  } finally {
+    releaseRead();
+    readSource.mockRestore();
+    await session.dispose();
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -444,7 +691,8 @@ it("reports rejected watch event work through the CLI error handler", async () =
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
-      watcher.emit("all", "change", join(root, "missing.html"));
+      rmSync(source);
+      watcher.emit("all", "change", source);
       await waitFor(() => reportError.mock.calls.length > 0);
       expect(reportError.mock.calls[0]?.[0] instanceof Error).toEqual(true);
     } finally {
@@ -453,6 +701,31 @@ it("reports rejected watch event work through the CLI error handler", async () =
   } finally {
     reportError.mockRestore();
     process.exitCode = previousExitCode ?? 0;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reports watcher errors after startup without terminating the session", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watcher-error-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  const previousExitCode = process.exitCode;
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  writeFileSync(source, '<div class="p:4"></div>\n');
+  const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+
+  try {
+    const watcher = await getWatcher();
+    const watcherError = new Error("watcher failed");
+    watcher.emit("error", watcherError);
+    await waitFor(() => reportError.mock.calls.length > 0);
+
+    expect(reportError.mock.calls[0]?.[0]).toEqual(watcherError);
+  } finally {
+    reportError.mockRestore();
+    process.exitCode = previousExitCode ?? 0;
+    await session.dispose();
     rmSync(root, { recursive: true, force: true });
   }
 });

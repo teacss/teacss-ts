@@ -1,5 +1,5 @@
 import { describe, expect, it, spyOn } from "bun:test";
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
@@ -44,6 +44,36 @@ describe("defaults", () => {
 
     expect(ctx.filter("token", "app.tsx")).toEqual(false);
     expect(ctx.filter("token", "only.tea")).toEqual(true);
+  });
+
+  it("resolves pipeline globs from an explicit CSS entry directory", async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-runtime-entry-filter-"));
+    const entry = join(root, "styles", "index.css");
+    const preset = join(root, "styles", "preset.mjs");
+    const source = join(root, "styles", "src", "app.tsx");
+
+    try {
+      mkdirSync(join(root, "styles"), { recursive: true });
+      writeFileSync(preset, 'export default { name: "entry-filter", content: { pipeline: { include: ["./src/**/*.tsx"] } } };\n');
+      writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+      const ctx = createContext(entry);
+      await ctx.ready;
+
+      expect(ctx.filter("token", source)).toEqual(true);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it("removes complete query and hash suffixes before pipeline filtering", async () => {
+    const ctx = createContext({
+      content: { pipeline: { include: [/[.]tsx$/] } },
+    });
+    await ctx.ready;
+
+    expect(ctx.filter("token", "app.tsx?raw")).toEqual(true);
+    expect(ctx.filter("token", "app.tsx?vue&type=script")).toEqual(true);
+    expect(ctx.filter("token", "app.tsx#fragment")).toEqual(true);
   });
 
   it("evaluates each tracked module filter once while staging a reload", async () => {
@@ -1537,6 +1567,25 @@ describe("defaults", () => {
 
       expect(ctx.generator.config.transformers?.[0]?.name).toEqual("working");
       expect(ctx.getConfigFileList()).toEqual([entry, realpathSync(recoveryPreset)]);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it("publishes config sources when the initial config attempt fails", async () => {
+    const root = mkdtempSync(join(tmpdir(), "teacss-runtime-initial-recovery-"));
+    const entry = join(root, "index.css");
+    const missingPreset = join(root, "missing.mjs");
+    writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+    const ctx = createContext(entry);
+
+    try {
+      const state = await ctx.ready.then(
+        () => "resolved",
+        () => "rejected",
+      );
+      expect(state).toEqual("rejected");
+      expect(new Set(ctx.getConfigFileList())).toEqual(new Set([entry, missingPreset]));
     } finally {
       rmSync(root, { force: true, recursive: true });
     }

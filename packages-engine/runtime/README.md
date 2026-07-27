@@ -18,10 +18,13 @@ and settles staged tasks before switching the live configuration, modules, and
 tokens together. A failed candidate leaves the last successful runtime state
 active. The configuration source list still follows the latest resolved attempt
 so build integrations can watch candidate dependencies and recover from a later
-file change. Once the new snapshot commits, lifecycle observers and cleanup hooks
-are isolated and reported as diagnostics rather than turning the successful
-reload into a rollback-style rejection. `ctx.modules` contains only currently
-included modules; the runtime
+file change, including when the initial attempt rejects because a dependency is
+missing. For an explicit CSS entry, `content.pipeline` globs resolve from the
+entry's directory. Module ids are matched after their complete query or hash
+suffix is removed. Once the new snapshot commits, lifecycle observers and
+cleanup hooks are isolated and reported as diagnostics rather than turning the
+successful reload into a rollback-style rejection. `ctx.modules` contains only
+currently included modules; the runtime
 can retain an original source or last extracted content internally so a later
 filter expansion can reactivate them without replaying transformed content as
 source.

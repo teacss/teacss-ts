@@ -24,7 +24,9 @@ context-dependent guessing.
 Property value data is available from
 `@teacss/preset-standard/constants`. Its `*Values` exports contain only common
 values for each property; `globalKeywords` is exported separately. The preset
-rule layer adds CSS-wide keywords centrally when generating utilities.
+rule layer adds CSS-wide keywords centrally when generating utilities. Use
+`multiplierKeywords` for the `1x` through `9x` scale; the old misspelled
+`multiplerKeywords` name is a deprecated compatibility alias.
 
 TeaCSS does not retain withdrawn draft property names as compatibility
 utilities. Use `scroll-initial-target:*`, not `scroll-start-target:*`; the

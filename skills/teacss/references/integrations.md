@@ -115,7 +115,8 @@ export default defineConfig({
 ```
 
 The Rsbuild integration generates utilities, inlines directives, and can
-optimize output with lightningcss.
+optimize output with lightningcss. Positive `@source` globs register stable
+context dependencies, so creating a new matching file triggers a rebuild.
 
 ## Bun Build
 
@@ -132,6 +133,23 @@ await Bun.build({
 Import `virtual:teacss.css` from the app entry. Bun build does not run source
 transformers such as `:css:` compile-class.
 
+For a programmatic watch build that also observes the TeaCSS config and
+filesystem-content graph, use the disposable helper:
+
+```ts
+import { watchTeacssBuild } from "teacss/bun";
+
+const session = await watchTeacssBuild(
+  {
+    entrypoints: ["./src/index.ts"],
+    outdir: "./dist",
+  },
+  { configOrPath: "./index.css" },
+);
+
+await session.dispose();
+```
+
 ## PostCSS
 
 ```js
@@ -144,7 +162,9 @@ export default {
 
 The PostCSS plugin injects generated utilities into the current stylesheet and
 transforms `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Use `@teacss;`
-to choose the injection point.
+to choose the injection point. Positive `@source` globs also produce stable
+directory dependencies for runners that support PostCSS dependency messages;
+relative globs resolve from the CSS entry directory.
 
 ## CLI
 
@@ -155,7 +175,11 @@ teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 ```
 
 The CLI resolves the same CSS entry as integrations. It generates CSS and
-watches files. Class sorting is intentionally editor-owned, not a CLI feature.
+watches files. A programmatic `build({ watch: true })` call returns an
+independently disposable session; disposing one call does not stop another.
+Disposal cancels queued builds and waits for active watch work before it
+resolves.
+Class sorting is intentionally editor-owned, not a CLI feature.
 
 ## Local Preset Transform Cache
 

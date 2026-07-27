@@ -1,5 +1,21 @@
 import { defineConfig } from "tsdown";
 
+const deprecatedAliasDeclaration = "declare const multiplerKeywords:";
+const deprecatedAliasComment = "/** @deprecated Use `multiplierKeywords` instead. */";
+
+function preserveDeprecatedAliasDeclaration() {
+  return {
+    name: "teacss:preserve-deprecated-alias-declaration",
+    generateBundle(_options: unknown, bundle: Record<string, { code?: string; type: string }>) {
+      const declaration = bundle["constants.d.ts"];
+      if (declaration?.type !== "chunk" || declaration.code === undefined) throw new Error("constants.d.ts was not emitted");
+      if (declaration.code.includes(`${deprecatedAliasComment}\n${deprecatedAliasDeclaration}`)) return;
+      if (!declaration.code.includes(deprecatedAliasDeclaration)) throw new Error("multiplerKeywords declaration was not emitted");
+      declaration.code = declaration.code.replace(deprecatedAliasDeclaration, `${deprecatedAliasComment}\n${deprecatedAliasDeclaration}`);
+    },
+  };
+}
+
 export default defineConfig({
   entry: {
     constants: "src/constants.ts",
@@ -18,6 +34,7 @@ export default defineConfig({
   sourcemap: false,
   treeshake: true,
   exports: true,
+  plugins: [preserveDeprecatedAliasDeclaration()],
   minify: true,
   clean: true,
   dts: true,

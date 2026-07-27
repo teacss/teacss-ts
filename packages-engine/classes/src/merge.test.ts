@@ -360,7 +360,8 @@ describe("semantic merge — precise (default)", () => {
   });
 
   it("does not split arbitrary values", () => {
-    expect(cn("grid-cols:[repeat(3,1fr)]", "p:4")).toEqual("grid-cols:[repeat(3,1fr)] p:4");
+    expect(cn("grid-cols:[repeat(3, 1fr)]", "p:4")).toEqual("grid-cols:[repeat(3, 1fr)] p:4");
+    expect(cn('content:["hello world"] content:["good bye"]')).toEqual('content:["good bye"]');
   });
 });
 
@@ -695,7 +696,7 @@ describe("token transform protocol", () => {
     const error = protocolError(() => createMerger({ plugins: [plugin] })("source"));
 
     expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
-    expect(error.message).toEqual('[TeaCSS merge:INVALID_TOKEN_TRANSFORM_RESULT] plugin "invalid" tokens() must return an array of non-empty strings without whitespace');
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_TOKEN_TRANSFORM_RESULT] plugin "invalid" tokens() must return an array of individual non-empty class tokens');
     expect(error.plugin).toEqual("invalid");
     expect(error.hook).toEqual("tokens");
   });
@@ -718,6 +719,29 @@ describe("token transform protocol", () => {
 
   it("rejects a whitespace-containing transform element without splitting it", () => {
     const merge = createMerger({ plugins: [{ name: "invalid", tokens: () => ["p:1 m:1"] }] });
+    const error = protocolError(() => merge("source"));
+
+    expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");
+    expect(error.hook).toEqual("tokens");
+  });
+
+  it("accepts one transformed token with whitespace inside an attached bracket literal", () => {
+    const merge = createMerger({ plugins: [{ name: "literal", tokens: () => ['content:["hello world"]'] }] });
+
+    expect(merge("source")).toEqual('content:["hello world"]');
+  });
+
+  it("validates and snapshots transform arrays without trusting their iterator", () => {
+    const output = new Proxy(["bad token"], {
+      get(target, property, receiver) {
+        if (property === Symbol.iterator)
+          return function* validIterator() {
+            yield "p:1";
+          };
+        return Reflect.get(target, property, receiver);
+      },
+    });
+    const merge = createMerger({ plugins: [{ name: "iterator", tokens: () => output }] });
     const error = protocolError(() => merge("source"));
 
     expect(error.code).toEqual("INVALID_TOKEN_TRANSFORM_RESULT");

@@ -1,8 +1,24 @@
+import { splitClassTokens } from "../literal";
+import { attachedBracketRanges } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
 
 const regexCache: Record<string, RegExp> = {};
+
+function maskBracketLiterals(input: string): string {
+  const ranges = attachedBracketRanges(input);
+  if (ranges.length === 0) return input;
+  let masked = "";
+  let previousEnd = 0;
+  for (const range of ranges) {
+    masked += input.slice(previousEnd, range.start + 1);
+    masked += "$".repeat(range.end - range.start - 2);
+    masked += "]";
+    previousEnd = range.end;
+  }
+  return masked + input.slice(previousEnd);
+}
 
 export function makeRegexClassGroup(separators = ["-", ":"]) {
   const key = JSON.stringify(separators);
@@ -10,7 +26,8 @@ export function makeRegexClassGroup(separators = ["-", ":"]) {
     .sort((a, b) => b.length - a.length)
     .map(escapeRegExp)
     .join("|");
-  if (!regexCache[key]) regexCache[key] = new RegExp(`((?:[!@*<~\\w+:_-]|\\[&?>?:?\\S*\\])+?)(${separatorSource})\\(((?:[~!<>\\w\\s:/\\\\,%#.$?-]|\\[[^\\]]*?\\])+?)\\)(?!\\s*?=>)`, "gm");
+  const bracketSource = "\\[[^\\]]*?\\]";
+  if (!regexCache[key]) regexCache[key] = new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm");
   regexCache[key].lastIndex = 0;
   return regexCache[key];
 }
@@ -23,23 +40,37 @@ interface VariantGroup {
 export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const regexClassGroup = makeRegexClassGroup(separators);
   let hasChanged;
-  let content = str.toString();
+  const source = typeof str === "string" ? str : str.original;
+  let content = source;
   const prefixes = new Set<string>();
   const groupsByOffset = new Map<number, VariantGroup>();
 
   do {
     hasChanged = false;
-    content = content.replace(regexClassGroup, (from, pre: string, sep: string, body: string, groupOffset: number) => {
-      if (!separators.includes(sep)) return from;
+    const masked = maskBracketLiterals(content);
+    let nextContent = "";
+    let previousEnd = 0;
+    regexClassGroup.lastIndex = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = regexClassGroup.exec(masked))) {
+      const groupOffset = match.index;
+      const [maskedFrom, maskedPre, sep, maskedBody] = match;
 
       hasChanged = true;
+      const from = content.slice(groupOffset, groupOffset + maskedFrom.length);
+      const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
       prefixes.add(pre + sep);
       const bodyOffset = groupOffset + pre.length + sep.length + 1;
+      const body = content.slice(bodyOffset, bodyOffset + maskedBody.length);
       const group: VariantGroup = { length: from.length, items: [] };
       groupsByOffset.set(groupOffset, group);
 
-      for (const itemMatch of [...body.matchAll(/\S+/g)]) {
-        const itemOffset = bodyOffset + itemMatch.index!;
+      let itemSearchOffset = 0;
+      for (const className of splitClassTokens(body)) {
+        const relativeItemOffset = body.indexOf(className, itemSearchOffset);
+        const itemOffset = bodyOffset + relativeItemOffset;
+        itemSearchOffset = relativeItemOffset + className.length;
         let innerItems = groupsByOffset.get(itemOffset)?.items;
         if (innerItems) {
           // We won't need to look up this group from this offset again.
@@ -49,13 +80,13 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
           innerItems = [
             {
               offset: itemOffset,
-              length: itemMatch[0].length,
-              className: itemMatch[0],
+              length: className.length,
+              className,
             },
           ];
         }
         for (const item of innerItems) {
-          item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, `$1${pre}${sep}$2`);
+          item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, (_match, important, body) => `${important}${pre}${sep}${body}`);
           group.items.push(item);
         }
       }
@@ -63,17 +94,21 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
       // and not contain any grouping/separator characters (so any outer groups will match on
       // the next pass). The final value of `content` won't be used; we construct the final result
       // below using groupsByOffset.
-      return "$".repeat(from.length);
-    });
+      nextContent += content.slice(previousEnd, groupOffset);
+      nextContent += "$".repeat(from.length);
+      previousEnd = groupOffset + from.length;
+    }
+    if (hasChanged) content = nextContent + content.slice(previousEnd);
     depth -= 1;
   } while (hasChanged && depth);
 
+  const orderedGroups = [...groupsByOffset].sort(([left], [right]) => left - right);
   let expanded: MagicStringLike | string;
 
   if (typeof str === "string") {
     expanded = "";
     let prevOffset = 0;
-    for (const [offset, group] of groupsByOffset) {
+    for (const [offset, group] of orderedGroups) {
       expanded += str.slice(prevOffset, offset);
       expanded += group.items.map((item) => item.className).join(" ");
       prevOffset = offset + group.length;
@@ -81,7 +116,10 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
     expanded += str.slice(prevOffset);
   } else {
     expanded = str;
-    for (const [offset, group] of groupsByOffset) {
+    for (const [offset, group] of orderedGroups) {
+      if (expanded.slice(offset, offset + group.length) !== source.slice(offset, offset + group.length)) {
+        throw new Error("Cannot expand a variant group that overlaps an existing MagicString edit");
+      }
       expanded.overwrite(offset, offset + group.length, group.items.map((item) => item.className).join(" "));
     }
   }
@@ -89,7 +127,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
   return {
     prefixes: Array.from(prefixes),
     hasChanged,
-    groupsByOffset,
+    groupsByOffset: new Map(orderedGroups),
     // Computed lazily because MagicStringLike's toString does a lot of work
     get expanded() {
       return expanded.toString();
@@ -102,8 +140,7 @@ export function collapseVariantGroup(str: string, prefixes: string[]): string {
 
   const sortedPrefix = [...prefixes].sort((a, b) => b.length - a.length);
 
-  return str
-    .split(/\s+/g)
+  const collapsed = splitClassTokens(str)
     .map((part) => {
       const prefix = sortedPrefix.find((prefix) => part.startsWith(prefix));
       if (!prefix) return part;
@@ -127,6 +164,9 @@ export function collapseVariantGroup(str: string, prefixes: string[]): string {
       return `${i.prefix}(${i.items.join(" ")})`;
     })
     .join(" ");
+
+  if (!collapsed) return str ? " " : "";
+  return `${/^\s/.test(str) ? " " : ""}${collapsed}${/\s$/.test(str) ? " " : ""}`;
 }
 
 export function expandVariantGroup(str: string, separators?: string[], depth?: number): string;

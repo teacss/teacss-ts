@@ -35,10 +35,16 @@ The limit must be a positive integer. It is opt-in because custom asynchronous
 rules may intentionally coordinate work across tokens; omitting it preserves the
 existing unbounded scheduling behavior. Matched tokens and emitted CSS remain in
 the same deterministic order as default scheduling; matched-token iteration
-continues to follow input order.
+continues to follow input order. CSS string tie-breakers use
+locale-independent UTF-16 code-unit order.
 
 Most apps should install `teacss`. Use `@teacss/core` directly when building
 presets, generators, or tooling.
+
+Class-list integrations can use `splitClassTokens()` to split whitespace while
+preserving spaces inside attached `[]` literal regions. It intentionally keeps
+quotes, semicolons, and group syntax as ordinary token content; source
+extraction remains a separate, broader boundary.
 
 Generic runtime class merging is intentionally separate from the generator:
 

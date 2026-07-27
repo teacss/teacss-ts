@@ -204,4 +204,4 @@ function articleStyleBlock(style: ArticleStyle): CSSValueInput {
   return block;
 }
 
-export const articleRule: Rule<object> = [/^article:base$/, () => articleStyles.map(articleStyleBlock), { noMerge: true }];
+export const articleRule: Rule<object> = [/^article:base$/, () => articleStyles.map(articleStyleBlock), { autocomplete: "article:base", noMerge: true }];

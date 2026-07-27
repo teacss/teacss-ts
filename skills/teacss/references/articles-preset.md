@@ -44,7 +44,8 @@ The root `teacss` entry does not export `presetArticles`.
 `article:base` owns only a fixed semantic-descendant recipe. It deliberately
 does not set declarations on the article element itself. Add width, centering,
 padding, font family, root size, root line height, inherited color, modes, and
-breakpoints with ordinary utilities.
+breakpoints with ordinary utilities. TeaCSS autocomplete enumerates and
+prefix-suggests `article:base` whenever the articles preset is configured.
 
 The recipe covers:
 

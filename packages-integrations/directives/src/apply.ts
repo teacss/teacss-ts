@@ -1,4 +1,4 @@
-import { expandVariantGroup } from "@teacss/core";
+import { expandVariantGroup, splitClassTokens } from "@teacss/core";
 import type { CssNode, Rule, SelectorList } from "css-tree";
 import { generate } from "css-tree";
 import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
@@ -24,10 +24,7 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
     // as csstree would try to parse the content with operators, but we don't need them.
     let rawValue = original.slice(childNode.value.loc!.start.offset, childNode.value.loc!.end.offset).trim();
     rawValue = removeQuotes(rawValue);
-    const items = rawValue
-      .split(/\s+/g)
-      .filter(Boolean)
-      .map((i) => removeQuotes(i));
+    const items = splitClassTokens(rawValue).map((i) => removeQuotes(i));
     body = items.join(" ");
   }
 
@@ -35,9 +32,7 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
 
   body = removeComments(body);
 
-  const classNames = expandVariantGroup(body)
-    .split(/\s+/g)
-    .map((className) => className.trim().replace(/\\/, ""));
+  const classNames = splitClassTokens(expandVariantGroup(body));
 
   // Resolve each token; track the ones that matched no rule (typo / undefined
   // token) so unknown @apply fails loudly instead of silently shipping raw.

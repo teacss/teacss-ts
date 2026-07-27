@@ -9,7 +9,7 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 
 ```css
 .button {
-  @apply p-x:4 p-y:2 radius:2;
+  @apply p-x:4 p-y:2 radius:2 content:["hello world"];
   color: theme("colors.red.500");
   background-image: icon("carbon-sun");
 }
@@ -23,6 +23,9 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 
 `icon()` receives `<collection>-<icon-name>` without the class utility's
 `icon:` property prefix.
+
+`@apply` splits only whitespace outside attached `[]` literal regions, so
+spaces in arbitrary values remain part of one TeaCSS utility.
 
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
 

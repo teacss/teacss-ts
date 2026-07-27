@@ -25,6 +25,12 @@ export default {
 Use `@teacss;` to choose where generated utilities are injected.
 Use `@custom {}` to define theme values in the CSS entry; PostCSS resolves
 `theme("...")` in declaration values but does not provide an `@theme` at-rule.
+The plugin reports both file dependencies and stable directory dependencies for
+positive `@source` globs, so PostCSS runners can rebuild when a new matching file
+is created. If a glob's static root does not exist yet, the directory dependency
+falls back to its nearest existing parent. Relative `@source` globs resolve from
+the CSS entry directory, including when the discovered entry is nested at
+`src/index.css`.
 
 ## Status
 

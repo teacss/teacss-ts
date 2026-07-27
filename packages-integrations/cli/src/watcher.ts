@@ -16,7 +16,7 @@ export function createBuildScheduler(build: () => Promise<unknown>, onError: (er
 
 export function createSerialTaskScheduler<Arguments extends unknown[], Result>(task: (...arguments_: Arguments) => Promise<Result>, onError: (error: unknown) => unknown) {
   let tail = Promise.resolve<unknown>(undefined);
-  return (...arguments_: Arguments): Promise<Result> => {
+  const schedule = (...arguments_: Arguments): Promise<Result> => {
     const result = tail.then(() => task(...arguments_));
     tail = result.then(
       () => undefined,
@@ -24,6 +24,10 @@ export function createSerialTaskScheduler<Arguments extends unknown[], Result>(t
     );
     return result;
   };
+  schedule.drain = async () => {
+    await tail;
+  };
+  return schedule;
 }
 
 export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "entries">) {
@@ -66,7 +70,44 @@ export function resolveExistingWatchRoots(roots: string[]) {
     }
     existing.add(watched);
   }
-  return [...existing];
+  const candidates = [...existing].sort((a, b) => a.length - b.length);
+  return candidates.filter((candidate, index) => {
+    for (let parentIndex = 0; parentIndex < index; parentIndex++) {
+      const parent = candidates[parentIndex]!;
+      const prefix = parent.endsWith("/") ? parent : `${parent}/`;
+      if (candidate.startsWith(prefix)) return false;
+    }
+    return true;
+  });
+}
+
+function watchPathContains(root: string, target: string) {
+  if (root === target) return true;
+  const prefix = root.endsWith("/") ? root : `${root}/`;
+  return target.startsWith(prefix);
+}
+
+export function isWatchPathRelevant(file: string, targets: Iterable<string>) {
+  const normalizedFile = normalize(file);
+  for (const target of targets) {
+    const normalizedTarget = normalize(target);
+    if (watchPathContains(normalizedTarget, normalizedFile) || watchPathContains(normalizedFile, normalizedTarget)) return true;
+  }
+  return false;
+}
+
+export function planWatchRootReconciliation(currentRoots: Iterable<string>, nextRoots: Iterable<string>) {
+  const current = [...currentRoots];
+  const next = [...nextRoots];
+  const retained = current.filter((root) => next.some((target) => watchPathContains(root, target) || watchPathContains(target, root)));
+  const added = next.filter((root) => !retained.some((existing) => watchPathContains(existing, root)));
+  const coverage = [...retained, ...added];
+  const removed = current.filter((root) => !retained.includes(root) && !coverage.some((ancestor) => watchPathContains(ancestor, root)));
+  return {
+    added,
+    removed,
+    watched: [...current.filter((root) => !removed.includes(root)), ...added],
+  };
 }
 
 export function resolveConfigWatchFiles(cwd: string, configPath: string | undefined, activeSources: string[]) {
@@ -127,7 +168,12 @@ export async function getWatcher(options?: ResolvedCliOptions, onEvent?: (type: 
       newWatcher.once("error", onError);
     }),
   );
-  newWatcher.add(patterns);
+  try {
+    newWatcher.add(patterns);
+  } catch (error) {
+    await newWatcher.close();
+    throw error;
+  }
   watcher = newWatcher;
   return newWatcher;
 }

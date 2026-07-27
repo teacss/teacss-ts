@@ -30,6 +30,10 @@ server explicitly when automatic discovery is not applicable.
 Color previews are opt-in. Set `teacss.colorPreview: true` to show swatches for
 color utilities in source documents and completion suggestions. The default
 `false` keeps both uncolored and avoids completion candidate color resolution.
+`teacss.root` accepts a directory string or an array of directory strings.
+`teacss.remToPxRatio` must be positive, and
+`teacss.autocomplete.maxItems` is limited to a whole number from `0` through
+`10,000`.
 
 ## Development
 

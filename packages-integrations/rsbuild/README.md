@@ -22,6 +22,10 @@ export default defineConfig({
 @teacss;
 ```
 
+Positive `@source` globs register their stable base directories as Rsbuild
+context dependencies. New files matching an include therefore trigger a
+rebuild; negative source patterns are not registered as watch roots.
+
 Low-level helpers such as `generate`, `transformCss`, and `optimize` are
 exported for integration tests and advanced tooling.
 

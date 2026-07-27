@@ -23,6 +23,45 @@ test("does not merge an extractor accumulator into itself", async () => {
   expect(extracted.getCount("token")).toEqual(1);
 });
 
+test("CSS ordering is independent of String locale collation", async () => {
+  const generator = await createGenerator({
+    rules: [[/^tone:(.+)$/, ([, value]) => ({ color: value })]],
+  });
+  const localeCompare = String.prototype.localeCompare;
+  String.prototype.localeCompare = () => {
+    throw new Error("locale collation must not affect generated CSS");
+  };
+
+  try {
+    const css = (await generator.generate("tone:ä tone:z", { preflights: false, minify: true })).css;
+
+    expect(css).toEqual(".tone\\:z{color:z;}.tone\\:ä{color:ä;}");
+  } finally {
+    String.prototype.localeCompare = localeCompare;
+  }
+});
+
+test("CSS ordering is stable when raw and selector rules share an index", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^kind:(raw-a|raw-z|rule)$/,
+        ([, kind]) => {
+          if (kind === "raw-a") return ".raw-a{color:red;}";
+          if (kind === "raw-z") return ".raw-z{color:green;}";
+          return { color: "blue" };
+        },
+      ],
+    ],
+  });
+
+  const forward = (await generator.generate("kind:raw-a kind:raw-z kind:rule", { preflights: false, minify: true })).css;
+  const interleaved = (await generator.generate("kind:raw-a kind:rule kind:raw-z", { preflights: false, minify: true })).css;
+
+  expect(forward).toEqual(".raw-a{color:red;}.raw-z{color:green;}.kind\\:rule{color:blue;}");
+  expect(interleaved).toEqual(forward);
+});
+
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
   const generator = await createGenerator({
     rules: [

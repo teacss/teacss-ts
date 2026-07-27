@@ -18,13 +18,16 @@ Run the narrowest useful set:
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
 
-The dependency audit temporarily ignores only `GHSA-3jxr-9vmj-r5cp` and
-`GHSA-mh99-v99m-4gvg`. Nx 23.1.0 pins the affected `brace-expansion` 5.0.6
-release, while legacy Minimatch/Glob paths require the 1.x line and the newer
-advisory has no patched 1.x release. Do not replace these exceptions with a
-root `brace-expansion` override: Bun supports only top-level overrides, which
-would force 5.x into those legacy consumers. Remove each exception as soon as
-all upstream ranges can resolve compatible patched releases.
+The dependency audit does not use advisory-wide `--ignore` flags. Its local
+policy in `scripts/audit-dependencies.mjs` permits only the reviewed
+`brace-expansion` versions and exact dependency paths for
+`GHSA-3jxr-9vmj-r5cp` and `GHSA-mh99-v99m-4gvg`; a new path or vulnerable
+version fails verification. Nx 23.1.0 pins the affected 5.0.6 release, while
+legacy Minimatch/Glob paths require the 1.x line and the newer advisory has no
+patched 1.x release. Do not replace these allowances with a root
+`brace-expansion` override: Bun supports only top-level overrides, which would
+force 5.x into those legacy consumers. Remove an exact allowance as soon as
+its upstream path can resolve a compatible patched release.
 
 If you can't run verification, say so explicitly.
 

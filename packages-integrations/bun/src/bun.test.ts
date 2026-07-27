@@ -3,8 +3,8 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import type { OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
-import { pluginTeacss } from "./index";
+import type { BuildConfig, BuildOutput, OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
+import { pluginTeacss, watchTeacssBuild } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
 // A component using TeaCSS classes, an entry that pulls in the virtual stylesheet
@@ -18,6 +18,48 @@ writeFileSync(join(root, "storybook-static", "stale.tsx"), `<div class="d:grid" 
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 const cssFrom = async (out: Awaited<ReturnType<typeof Bun.build>>) => (await Promise.all(out.outputs.filter((o) => o.path.endsWith(".css")).map((o) => o.text()))).join("\n");
+
+function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>>): BuildOutput {
+  if (!session.result) throw new Error("Expected the watch session to have a successful build result");
+  return session.result;
+}
+
+async function waitForBuildVersion(session: { version: number }, version: number) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    if (session.version >= version) return;
+    await Bun.sleep(20);
+  }
+  throw new Error(`Timed out waiting for Bun watch build ${version}`);
+}
+
+async function waitFor(predicate: () => boolean, message: string) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    if (predicate()) return;
+    await Bun.sleep(20);
+  }
+  throw new Error(`Timed out waiting for ${message}`);
+}
+
+function fakeBuildOutput(success: boolean, inputs: string[] = []): BuildOutput {
+  return {
+    success,
+    logs: [],
+    outputs: [],
+    metafile: {
+      inputs: Object.fromEntries(inputs.map((input) => [input, { bytes: 1, imports: [] }])),
+      outputs: {},
+    },
+  } as unknown as BuildOutput;
+}
+
+function replaceBunBuild(build: (config: BuildConfig) => Promise<BuildOutput>) {
+  const target = Bun as unknown as { build: typeof Bun.build };
+  const original = target.build;
+  target.build = build as typeof Bun.build;
+  return () => {
+    target.build = original;
+  };
+}
 
 function hasBrandColor(css: string, shortHex: "#111" | "#222") {
   return new RegExp(`--color-brand-500:\\s*${shortHex}(?:${shortHex.slice(1)})?(?:;|})`).test(css);
@@ -330,6 +372,440 @@ describe("@teacss/bun plugin", () => {
     } finally {
       chmodSync(source, 0o600);
       rmSync(source, { force: true });
+    }
+  });
+});
+
+describe("@teacss/bun watchTeacssBuild", () => {
+  it("keeps the last successful build state when throw:false returns an unsuccessful result", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-failure-"));
+    const source = join(watchRoot, "src", "content.tsx");
+    const oldInput = join(mkdtempSync(join(tmpdir(), "teacss-bun-old-input-")), "entry.ts");
+    const failedInput = join(mkdtempSync(join(tmpdir(), "teacss-bun-failed-input-")), "entry.ts");
+    mkdirSync(join(watchRoot, "src"));
+    writeFileSync(source, '<div class="p:4" />\n');
+    writeFileSync(oldInput, "export {};\n");
+    writeFileSync(failedInput, "export {};\n");
+
+    const failed = fakeBuildOutput(false, [failedInput]);
+    const successful = fakeBuildOutput(true, [oldInput]);
+    const builds: BuildOutput[] = [];
+    const errors: unknown[] = [];
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      return buildCalls === 2 || buildCalls === 3 ? failed : successful;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [oldInput], root: watchRoot, throw: false },
+        {
+          configOrPath: { content: { filesystem: ["src/**/*.tsx"] } },
+          debounce: 5,
+          onBuild: (result) => {
+            builds.push(result);
+          },
+          onError: (error) => {
+            errors.push(error);
+          },
+        },
+      );
+      const initialResult = session.result;
+
+      writeFileSync(source, '<div class="m:2" />\n');
+      await waitFor(() => errors.length >= 1, "an unsuccessful rebuild");
+      const failedVersion = session.version;
+      const failedResult = session.result;
+      const failedError = session.error;
+
+      writeFileSync(failedInput, "export const attempted = true;\n");
+      await waitFor(() => errors.length >= 2, "the failed-attempt input rebuild");
+      writeFileSync(oldInput, "export const recovered = true;\n");
+      await waitForBuildVersion(session, 2);
+
+      expect(initialResult).toEqual(successful);
+      expect(failedVersion).toEqual(1);
+      expect(failedResult).toEqual(successful);
+      expect(failedError).toEqual(failed);
+      expect(session.result).toEqual(successful);
+      expect(session.error).toEqual(undefined);
+      expect(builds).toEqual([successful, successful]);
+      expect(errors).toEqual([failed, failed]);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+      rmSync(join(oldInput, ".."), { recursive: true, force: true });
+      rmSync(join(failedInput, ".."), { recursive: true, force: true });
+    }
+  });
+
+  it("returns an active session when the initial throw:false build is unsuccessful", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-initial-failure-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    const failed = fakeBuildOutput(false);
+    const successful = fakeBuildOutput(true);
+    const builds: BuildOutput[] = [];
+    const errors: unknown[] = [];
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      return buildCalls === 1 ? failed : successful;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot, throw: false },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onBuild: (result) => {
+            builds.push(result);
+          },
+          onError: (error) => {
+            errors.push(error);
+          },
+        },
+      );
+
+      expect(session.result).toEqual(undefined);
+      expect(session.version).toEqual(0);
+      expect(session.error).toEqual(failed);
+      expect(builds).toEqual([]);
+      expect(errors).toEqual([failed]);
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitForBuildVersion(session, 1);
+      expect(session.result).toEqual(successful);
+      expect(session.error).toEqual(undefined);
+      expect(builds).toEqual([successful]);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("returns an active session when initial config loading fails", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-initial-config-failure-"));
+    const entry = join(watchRoot, "index.css");
+    const missingPreset = join(watchRoot, "missing.mjs");
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="brand-rule"></div>\n');
+    writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
+
+    const successful = fakeBuildOutput(true);
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      return successful;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        {
+          entrypoints: [join(watchRoot, "entry.ts")],
+          root: watchRoot,
+        },
+        { configOrPath: entry, debounce: 5 },
+      );
+
+      expect(session.result).toEqual(undefined);
+      expect(session.version).toEqual(0);
+      expect(session.error instanceof Error).toEqual(true);
+      expect(buildCalls).toEqual(0);
+
+      writeFileSync(missingPreset, 'export default { name: "recovered", rules: [] };\n');
+      await waitForBuildVersion(session, 1);
+      expect(session.result).toEqual(successful);
+      expect(session.error).toEqual(undefined);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("isolates synchronous and asynchronous callback failures from build state", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-callbacks-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    const failed = fakeBuildOutput(false);
+    const successful = fakeBuildOutput(true);
+    let buildCalls = 0;
+    let buildCallbackCalls = 0;
+    let errorCallbackCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      return buildCalls === 2 || buildCalls === 3 ? failed : successful;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    const originalConsoleError = console.error;
+    console.error = () => {};
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot, throw: false },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onBuild: () => {
+            buildCallbackCalls++;
+            if (buildCallbackCalls === 1) throw new Error("sync onBuild");
+            return Promise.reject(new Error("async onBuild"));
+          },
+          onError: () => {
+            errorCallbackCalls++;
+            if (errorCallbackCalls === 1) throw new Error("sync onError");
+            return Promise.reject(new Error("async onError"));
+          },
+        },
+      );
+
+      expect(session.version).toEqual(1);
+      expect(session.error).toEqual(undefined);
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitFor(() => errorCallbackCalls >= 1, "the first unsuccessful callback build");
+      writeFileSync(source, '<div class="d:grid"></div>\n');
+      await waitFor(() => errorCallbackCalls >= 2, "the second unsuccessful callback build");
+      writeFileSync(source, '<div class="d:flex"></div>\n');
+      await waitForBuildVersion(session, 2);
+
+      expect(session.error).toEqual(undefined);
+      expect(buildCallbackCalls).toEqual(2);
+      expect(errorCallbackCalls).toEqual(2);
+    } finally {
+      await session?.dispose();
+      console.error = originalConsoleError;
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("drains an in-flight error callback before dispose resolves", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-dispose-callback-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    const buildError = new Error("rebuild failed");
+    let buildCalls = 0;
+    let callbackStarted = false;
+    let releaseCallback: (() => void) | undefined;
+    const callbackPending = new Promise<void>((resolveCallback) => {
+      releaseCallback = resolveCallback;
+    });
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      if (buildCalls === 2) throw buildError;
+      return fakeBuildOutput(true);
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onError: () => {
+            callbackStarted = true;
+            return callbackPending;
+          },
+        },
+      );
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitFor(() => callbackStarted, "the in-flight error callback");
+
+      let disposed = false;
+      const disposal = session.dispose().then(() => {
+        disposed = true;
+      });
+      await Bun.sleep(20);
+      expect(disposed).toEqual(false);
+      expect(session.error).toEqual(buildError);
+
+      releaseCallback?.();
+      await disposal;
+      expect(disposed).toEqual(true);
+    } finally {
+      releaseCallback?.();
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("does not commit an in-flight build after dispose starts", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-dispose-build-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    const initial = fakeBuildOutput(true);
+    const inFlight = fakeBuildOutput(true);
+    const builds: BuildOutput[] = [];
+    let buildCalls = 0;
+    let releaseBuild: (() => void) | undefined;
+    const buildPending = new Promise<void>((resolveBuild) => {
+      releaseBuild = resolveBuild;
+    });
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      if (buildCalls === 1) return initial;
+      await buildPending;
+      return inFlight;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onBuild: (result) => {
+            builds.push(result);
+          },
+        },
+      );
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitFor(() => buildCalls >= 2, "the in-flight build");
+      const disposal = session.dispose();
+      releaseBuild?.();
+      await disposal;
+
+      expect(session.result).toEqual(initial);
+      expect(session.version).toEqual(1);
+      expect(builds).toEqual([initial]);
+    } finally {
+      releaseBuild?.();
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("rebuilds entrypoints when a successful Bun result has no metafile", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-no-metafile-"));
+    const entryDirectory = join(watchRoot, "entry");
+    const sourceDirectory = join(watchRoot, "content");
+    const entry = join(entryDirectory, "entry.ts");
+    mkdirSync(entryDirectory);
+    mkdirSync(sourceDirectory);
+    writeFileSync(entry, "export {};\n");
+    writeFileSync(join(sourceDirectory, "content.html"), '<div class="p:4"></div>\n');
+
+    const successful = fakeBuildOutput(true);
+    delete successful.metafile;
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      return successful;
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [entry], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["content/*.html"] } },
+          debounce: 5,
+        },
+      );
+
+      await Bun.sleep(20);
+      writeFileSync(entry, "export const changed = true;\n");
+      await waitForBuildVersion(session, 2);
+      expect(buildCalls).toEqual(2);
+      expect(session.version).toEqual(2);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("rebuilds for graph-external @source files and prunes old source roots", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const watchRoot = mkdtempSync(join(base, "watch-source-"));
+    const firstDirectory = join(watchRoot, "first");
+    const secondDirectory = join(watchRoot, "second");
+    const entry = join(watchRoot, "index.css");
+    mkdirSync(firstDirectory);
+    mkdirSync(secondDirectory);
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(firstDirectory, "content.tsx"), '<div class="p:4" />\n');
+    writeFileSync(join(secondDirectory, "content.tsx"), '<div class="m:2" />\n');
+    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./first/**/*.tsx";\n@teacss;\n');
+
+    const session = await watchTeacssBuild(
+      {
+        entrypoints: [join(watchRoot, "entry.ts")],
+        outdir: join(watchRoot, "dist"),
+        root: watchRoot,
+      },
+      { configOrPath: entry, debounce: 10 },
+    );
+
+    try {
+      expect((await cssFrom(requireBuildResult(session))).includes("padding:")).toEqual(true);
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./second/**/*.tsx";\n@teacss;\n');
+      await waitForBuildVersion(session, 2);
+      expect((await cssFrom(requireBuildResult(session))).includes("margin:")).toEqual(true);
+
+      const stableVersion = session.version;
+      writeFileSync(join(firstDirectory, "content.tsx"), '<div class="d:grid" />\n');
+      await Bun.sleep(150);
+      expect(session.version).toEqual(stableVersion);
+    } finally {
+      await session.dispose();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps watching and recovers after a config graph failure", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const watchRoot = mkdtempSync(join(base, "watch-recovery-"));
+    const entry = join(watchRoot, "index.css");
+    const missingPreset = join(watchRoot, "missing.mjs");
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="brand-rule"></div>\n');
+    writeFileSync(join(watchRoot, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+    writeFileSync(entry, '@preset "./initial.mjs";\n@source "./content.html";\n@teacss;\n');
+
+    const session = await watchTeacssBuild(
+      {
+        entrypoints: [join(watchRoot, "entry.ts")],
+        outdir: join(watchRoot, "dist"),
+        root: watchRoot,
+      },
+      { configOrPath: entry, debounce: 10 },
+    );
+
+    try {
+      expect((await cssFrom(requireBuildResult(session))).includes("color: red")).toEqual(true);
+
+      writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
+      await waitForBuildVersion(session, 2);
+      writeFileSync(missingPreset, 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n');
+      await waitForBuildVersion(session, 3);
+
+      expect((await cssFrom(requireBuildResult(session))).includes("color: #00f")).toEqual(true);
+    } finally {
+      await session.dispose();
+      rmSync(watchRoot, { recursive: true, force: true });
     }
   });
 });

@@ -19,6 +19,14 @@ export default defineConfig({
 
 Start Vite and open `http://localhost:5173/__teacss/`.
 
+## Local access
+
+Inspector project data and module source are available only when both the
+request `Host` and the request's actual socket peer are loopback. IPv4, IPv6,
+and IPv4-mapped loopback connections are supported. Exposing the Vite server
+on a network interface does not implicitly expose Inspector API data to remote
+clients.
+
 ## Status
 
 Pre-1.0. The inspector reflects modules loaded by the current dev server.

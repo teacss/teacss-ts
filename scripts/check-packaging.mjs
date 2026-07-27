@@ -23,6 +23,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import ts from "typescript";
 import { importSpecifiers } from "./import-specifiers.mjs";
@@ -48,6 +49,24 @@ const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename"
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
 const REQUIRED_PACKED_PATHS = new Map([["teacss", ["dist/preset-articles.js", "dist/preset-articles.d.ts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-articles", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
+
+export function publicPackageDistError(manifest, distExists) {
+  if (manifest.private || distExists) return;
+  return `${manifest.name}: dist directory does not exist`;
+}
+
+export function deprecatedAliasDeclarationError(manifest, declaration) {
+  if (manifest.name !== "@teacss/preset-standard") return;
+  const alias = "declare const multiplerKeywords:";
+  const aliasIndex = declaration.indexOf(alias);
+  const commentStart = declaration.lastIndexOf("/**", aliasIndex);
+  const commentEnd = declaration.indexOf("*/", commentStart);
+  const attached = commentEnd >= commentStart && declaration.slice(commentEnd + 2, aliasIndex).trim() === "";
+  const deprecated = /@deprecated(?:\s|$)/.test(declaration.slice(commentStart, commentEnd));
+  if (aliasIndex < 0 || commentStart < 0 || commentEnd < commentStart || commentEnd > aliasIndex || !attached || !deprecated) {
+    return `${manifest.name}: dist/constants.d.ts must mark multiplerKeywords as deprecated`;
+  }
+}
 
 function checkPackedLicense({ manifest, root }, errors) {
   const licensePath = join(root, "LICENSE");
@@ -403,40 +422,55 @@ function checkStandardMergeSize({ manifest, root }, errors) {
   }
 }
 
-const errors = [];
-const workspacePackageList = loadWorkspacePackages();
-const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
-for (const { manifest, root, distRoot: dist } of workspacePackageList) {
-  if (manifest.private || !existsSync(dist)) continue; // not a built node package (e.g. client-only)
-
-  checkPackedLicense({ manifest, root }, errors);
-
-  const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
-
-  for (const file of distPublishedCodeFiles(dist)) {
-    const code = readFileSync(file, "utf8");
-    for (const spec of importSpecifiers(code)) {
-      const pkg = pkgOf(spec);
-      if (!pkg || BUILTINS.has(pkg)) continue;
-      if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${spec}" — not in dependencies/peerDependencies`);
+function main() {
+  const errors = [];
+  const workspacePackageList = loadWorkspacePackages();
+  const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
+  for (const { manifest, root, distRoot: dist } of workspacePackageList) {
+    const distError = publicPackageDistError(manifest, existsSync(dist));
+    if (distError) {
+      errors.push(distError);
+      continue;
     }
+    if (manifest.private) continue;
+
+    checkPackedLicense({ manifest, root }, errors);
+    if (manifest.name === "@teacss/preset-standard") {
+      const declarationFile = join(dist, "constants.d.ts");
+      const metadataError = deprecatedAliasDeclarationError(manifest, existsSync(declarationFile) ? readFileSync(declarationFile, "utf8") : "");
+      if (metadataError) errors.push(metadataError);
+    }
+
+    const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
+
+    for (const file of distPublishedCodeFiles(dist)) {
+      const code = readFileSync(file, "utf8");
+      for (const spec of importSpecifiers(code)) {
+        const pkg = pkgOf(spec);
+        if (!pkg || BUILTINS.has(pkg)) continue;
+        if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${spec}" — not in dependencies/peerDependencies`);
+      }
+    }
+
+    for (const t of [manifest.types, manifest.main, ...exportTargets(manifest.exports)]) {
+      if (typeof t !== "string" || !t.startsWith("./")) continue;
+      if (t.endsWith("package.json")) continue;
+      if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
+    }
+
+    checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
+    checkStandardMergeSize({ manifest, root }, errors);
   }
 
-  for (const t of [manifest.types, manifest.main, ...exportTargets(manifest.exports)]) {
-    if (typeof t !== "string" || !t.startsWith("./")) continue;
-    if (t.endsWith("package.json")) continue;
-    if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
+  checkRuntimeGraphs(workspacePackages, errors);
+
+  if (errors.length) {
+    console.error(`✖ packaging check failed (${errors.length}):`);
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exitCode = 1;
+    return;
   }
-
-  checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
-  checkStandardMergeSize({ manifest, root }, errors);
+  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets");
 }
 
-checkRuntimeGraphs(workspacePackages, errors);
-
-if (errors.length) {
-  console.error(`✖ packaging check failed (${errors.length}):`);
-  for (const e of errors) console.error(`  - ${e}`);
-  process.exit(1);
-}
-console.log("✓ packaging: dist imports/exports and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets");
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -6,6 +6,7 @@ import { SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/c
 import type {} from "@vitejs/devtools-kit"; // type-only: augments vite's Plugin with `devtools` (erased at runtime)
 import sirv from "sirv";
 import type { Plugin, ViteDevServer } from "vite";
+import { isInspectorRequestAllowed } from "./access";
 import { allTokens, generateDTO, type ModuleTokens } from "./analyzer";
 import { API_BASE, CLIENT_BASE, type ConfigSummary, type OverviewInfo, type ProjectInfo } from "./types";
 
@@ -45,22 +46,11 @@ function tokenView(modules: Map<string, ModuleEntry>): ModuleTokens {
   return view;
 }
 
-const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 const MAX_REPL_INPUT = 50_000;
 
 function stripSkippedCode(code: string) {
   if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
   return code.replace(SKIP_COMMENT_RE, "");
-}
-
-function hostnameFromHeader(header: string): string {
-  if (header.startsWith("[")) {
-    const close = header.indexOf("]");
-    return (close >= 0 ? header.slice(0, close + 1) : header).toLowerCase();
-  }
-  const firstColon = header.indexOf(":");
-  const lastColon = header.lastIndexOf(":");
-  return (firstColon >= 0 && firstColon === lastColon ? header.slice(0, firstColon) : header).toLowerCase();
 }
 
 function configSummary(generator: TeacssGenerator): ConfigSummary {
@@ -101,19 +91,18 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
   let overviewCache: { version: number; data: OverviewInfo } | undefined;
 
   return async (req: IncomingMessage, res: ServerResponse, next: () => void): Promise<void> => {
-    const url = new URL(req.url ?? "/", "http://localhost");
     const send = (data: unknown, status = 200) => {
       res.statusCode = status;
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify(data));
     };
 
-    // DNS-rebinding guard (mirrors Vite's own posture): only loopback hosts may
-    // read source/CSS. An absent Host header (tests, HTTP/1.0) is allowed.
-    const host = hostnameFromHeader(req.headers.host ?? "");
-    if (host && !LOOPBACK_HOSTS.has(host)) return send({ error: "forbidden host" }, 403);
+    // Host alone is client-controlled. Require it and the actual socket peer to
+    // be loopback before exposing project paths, source, or generated CSS.
+    if (!isInspectorRequestAllowed(req.headers.host, req.socket?.remoteAddress)) return send({ error: "forbidden" }, 403);
 
     try {
+      const url = new URL(req.url ?? "/", "http://localhost");
       await ctx.ready;
       const generator = ctx.generator;
       const { modules } = store;

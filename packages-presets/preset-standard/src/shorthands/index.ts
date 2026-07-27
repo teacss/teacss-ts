@@ -1,10 +1,10 @@
 import { globalKeywords } from "@teacss/rule-helpers";
-import { breakpointKeywords, containerKeywords, multiplerKeywords } from "../constants";
+import { breakpointKeywords, containerKeywords, multiplierKeywords } from "../constants";
 
 export const shorthands = {
   globalKeyword: [...globalKeywords],
   breakpoint: [...breakpointKeywords],
-  multiplier: [...multiplerKeywords],
+  multiplier: [...multiplierKeywords],
   container: [...containerKeywords],
   angle: ["0deg", "45deg", "90deg", "180deg"],
   "custom-ident": "name",

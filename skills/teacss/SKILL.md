@@ -13,9 +13,10 @@ make output easy to infer from the token text.
 
 - Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never invent dash syntax such as `p-4`.
 - Use the token shape `(property:value | keyword)[!](@cond)*`.
-- Use bare class names without `:` for shortcuts. The standard preset provides
-  `hstack`, `vstack`, `center`, `inline-center`, `truncate`, and `skeleton`;
-  custom generator shortcuts should follow the same naming convention.
+- Use bare class names without `:` for official preset-owned shortcuts. The
+  standard preset provides `hstack`, `vstack`, `center`, `inline-center`,
+  `truncate`, and `skeleton`. The custom generator shortcut API remains
+  syntax-neutral; prefer bare names there when they fit the project vocabulary.
 - Treat `skeleton` as a visual loading-placeholder Shortcut only. Use
   `data-inline-skeleton` when inline text supplies the placeholder shape, and
   add loading and accessibility semantics such as `aria-busy` or `aria-hidden`

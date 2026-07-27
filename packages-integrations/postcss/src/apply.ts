@@ -1,5 +1,5 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { expandVariantGroup } from "@teacss/core";
+import { expandVariantGroup, splitClassTokens } from "@teacss/core";
 import type { ApplyHost } from "@teacss/directives/core";
 import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "@teacss/directives/core";
 import type { Rule, SelectorList } from "css-tree";
@@ -19,10 +19,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
   // completion timing cannot reorder conditioned sibling rules in the cascade.
   const resolvedRules = await Promise.all(
     rules.map(async (rule) => {
-      const classNames = expandVariantGroup(rule.params)
-        .split(/\s+/g)
-        .filter(Boolean)
-        .map((className) => className.trim().replace(/\\/, ""));
+      const classNames = splitClassTokens(expandVariantGroup(rule.params));
       const parsed = await resolveApplyTokens(classNames, generator);
       const missing = missingApplyTokens(parsed);
       if (missing.length) throw rule.error(formatMissingApplyTokens(missing));

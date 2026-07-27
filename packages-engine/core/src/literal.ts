@@ -16,6 +16,49 @@
  * (`[color:red]` etc.) — that interpretation belongs to the rule/preset layer.
  */
 
+import { attachedBracketRanges } from "./literal-internal";
+
+function splitOnWhitespace(input: string): string[] {
+  const tokens = input.split(/\s+/);
+  if (tokens[0] === "") tokens.shift();
+  if (tokens.at(-1) === "") tokens.pop();
+  return tokens;
+}
+
+/**
+ * Split a class list on whitespace outside attached `[]` literal regions.
+ *
+ * Unlike the source extractor, this does not treat quotes, semicolons, braces,
+ * or backticks as delimiters. It is for already-isolated class-list surfaces
+ * such as shortcuts, `cn()`, and `@apply`.
+ */
+export function splitClassTokens(input: string): string[] {
+  if (!input.includes("[")) return splitOnWhitespace(input);
+  const ranges = attachedBracketRanges(input);
+  if (ranges.length === 0) return splitOnWhitespace(input);
+  const tokens: string[] = [];
+  let rangeIndex = 0;
+  let start = -1;
+
+  for (let index = 0; index < input.length; index++) {
+    const range = ranges[rangeIndex];
+    if (range && index === range.start) {
+      if (start < 0) start = index;
+      index = range.end - 1;
+      rangeIndex++;
+      continue;
+    }
+    if (/\s/.test(input[index])) {
+      if (start >= 0) tokens.push(input.slice(start, index));
+      start = -1;
+    } else if (start < 0) {
+      start = index;
+    }
+  }
+  if (start >= 0) tokens.push(input.slice(start));
+  return tokens;
+}
+
 /**
  * Expand `_` to a space inside an arbitrary `[]` region.
  *

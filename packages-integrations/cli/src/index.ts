@@ -12,8 +12,10 @@ import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
-import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
+import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
+
+export type { CliOptions, CliWatchSession } from "./types";
 
 const FILE_READ_BATCH_SIZE = 32;
 
@@ -162,7 +164,10 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
   }
 }
 
-export async function build(_options: CliOptions) {
+export function build(options: CliOptions & { watch: true }): Promise<CliWatchSession>;
+export function build(options: CliOptions & { watch?: false }): Promise<void[] | undefined>;
+export function build(options: CliOptions): Promise<void[] | CliWatchSession | undefined>;
+export async function build(_options: CliOptions): Promise<void[] | CliWatchSession | undefined> {
   _options.cwd ??= process.cwd();
 
   /**
@@ -198,16 +203,29 @@ export async function build(_options: CliOptions) {
     return await generate(options);
   }
 
+  let disposed = false;
+  let disposal: Promise<void> | undefined;
   let rescanBeforeBuild = false;
+  let activeBuild: Promise<unknown> | undefined;
   const debouncedBuild = createBuildScheduler(async () => {
-    if (rescanBeforeBuild) {
-      rescanBeforeBuild = false;
-      await parseEntries(options, fileCache);
+    if (disposed) return;
+    const currentBuild = (async () => {
+      if (rescanBeforeBuild) {
+        rescanBeforeBuild = false;
+        await parseEntries(options, fileCache);
+      }
+      if (disposed) return;
+      return generate(options);
+    })();
+    activeBuild = currentBuild;
+    try {
+      return await currentBuild;
+    } finally {
+      if (activeBuild === currentBuild) activeBuild = undefined;
     }
-    return generate(options);
   }, handleError);
 
-  await startWatcher().catch(handleError);
+  return await startWatcher();
 
   async function generate(options: ResolvedCliOptions) {
     const outputs = Array.from(fileCache.entries());
@@ -219,50 +237,105 @@ export async function build(_options: CliOptions) {
     return Promise.all(outputs.map(([outFile, entries]) => generateSingle(options, outFile, entries, prepared)));
   }
 
-  async function startWatcher() {
-    if (!options.watch) return;
+  async function startWatcher(): Promise<CliWatchSession> {
     const { ctx } = options;
     const queuedEvents: Array<[string, string]> = [];
     let canHandleEvents = false;
     const scheduleWatchEvent = createSerialTaskScheduler(handleWatchEvent, handleError);
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
-    // Retain previously seen config sources so a deleted entry is still
-    // recognized when the watcher reports its recreation.
     const configSources = new Set(resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()));
     const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
+    let watchTargets = new Set(watchedFiles.map(normalize));
+    let watchedRoots = new Set(resolveExistingWatchRoots(watchedFiles));
     const watcher = await getWatcher(
       options,
       (type, file) => {
+        if (disposed) return;
+        if (!isWatchPathRelevant(resolve(options.cwd, file), watchTargets)) return;
         if (!canHandleEvents) {
           queuedEvents.push([type, file]);
           return;
         }
         void scheduleWatchEvent(type, file);
       },
-      watchedFiles,
+      [...watchedRoots],
     );
 
+    try {
+      await waitForWatcherReady(watcher);
+    } catch (error) {
+      disposed = true;
+      queuedEvents.length = 0;
+      await watcher.close();
+      throw error;
+    }
+    watcher.on("error", handleError);
+
+    const startupEvents = queuedEvents.splice(0);
     canHandleEvents = true;
-    for (const [type, file] of queuedEvents) {
-      void scheduleWatchEvent(type, file);
+    const latestEvents = new Map<string, string>();
+    let needsRescan = false;
+    let configEvent: [string, string] | undefined;
+    for (const [type, file] of startupEvents) {
+      const absolutePath = resolve(options.cwd, file);
+      if (configSources.has(absolutePath)) {
+        configEvent = [type, file];
+      } else if (type === "add" || type === "addDir" || type === "unlinkDir") {
+        needsRescan = true;
+      } else {
+        latestEvents.set(absolutePath, type);
+      }
+    }
+    if (configEvent) {
+      void scheduleWatchEvent(...configEvent);
+    } else if (needsRescan) {
+      void scheduleWatchEvent("addDir", options.cwd);
+    } else {
+      for (const [file, type] of latestEvents) void scheduleWatchEvent(type, file);
     }
     queuedEvents.length = 0;
-    await waitForWatcherReady(watcher);
+
+    async function reconcileWatchFiles() {
+      if (disposed) return;
+      const nextConfigSources = resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()).map(normalize);
+      configSources.clear();
+      for (const source of nextConfigSources) configSources.add(source);
+
+      const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((file) => file.id));
+      const nextWatchFiles = resolveWatchFiles(options, sourceFiles, nextConfigSources);
+      const nextRoots = new Set(resolveExistingWatchRoots(nextWatchFiles));
+      const reconciliation = planWatchRootReconciliation(watchedRoots, nextRoots);
+      if (reconciliation.added.length) watcher.add(reconciliation.added);
+      if (disposed) return;
+      watchTargets = new Set(nextWatchFiles.map(normalize));
+      watchedRoots = new Set(reconciliation.watched);
+      if (reconciliation.removed.length) await watcher.unwatch(reconciliation.removed);
+    }
 
     async function handleConfigSourceEvent(type: string, file: string) {
       for (const files of fileCache.values()) {
         for (const entry of files) invalidateFileEntry(entry);
       }
-      await ctx.reloadConfig();
-      await applyFallbackPreset(ctx, _options.preset);
-      const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
-      Object.assign(options, newOptions);
-      await parseEntries(options, fileCache);
+      let operationError: unknown;
+      try {
+        await ctx.reloadConfig();
+        await applyFallbackPreset(ctx, _options.preset);
+        const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
+        Object.assign(options, newOptions);
+        await parseEntries(options, fileCache);
+      } catch (error) {
+        operationError = error;
+      }
 
+      try {
+        await reconcileWatchFiles();
+      } catch (error) {
+        if (operationError) throw new AggregateError([operationError, error], "Failed to reload the TeaCSS configuration and reconcile its watch sources");
+        throw error;
+      }
+      if (operationError) throw operationError;
+      if (disposed) return;
       const currentConfigSources = ctx.getConfigFileList().map(normalize);
-      for (const source of currentConfigSources) configSources.add(source);
-      const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
-      watcher.add(resolveWatchFiles(options, sourceFiles, Array.from(configSources)));
 
       if (type === "change") logger.info(`${cyan(basename(file))} changed, setting new config`);
       logger.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
@@ -303,10 +376,11 @@ export async function build(_options: CliOptions) {
     }
 
     async function handleWatchEvent(type: string, file: string) {
+      if (disposed) return;
       const absolutePath = resolve(options.cwd, file);
       if (type === "addDir" || type === "unlinkDir") {
         rescanBeforeBuild = true;
-        debouncedBuild();
+        void debouncedBuild();
         return;
       }
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
@@ -317,8 +391,25 @@ export async function build(_options: CliOptions) {
         await handleSourceEvent(type, file, absolutePath);
       }
 
-      debouncedBuild();
+      if (!disposed) void debouncedBuild();
     }
+
+    return {
+      dispose() {
+        disposal ??= (async () => {
+          disposed = true;
+          canHandleEvents = false;
+          queuedEvents.length = 0;
+          debouncedBuild.cancel();
+          await watcher.close();
+          await scheduleWatchEvent.drain();
+          debouncedBuild.cancel();
+          await activeBuild?.catch(() => undefined);
+          await watcher.close();
+        })();
+        return disposal;
+      },
+    };
   }
 }
 

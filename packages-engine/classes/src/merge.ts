@@ -3,7 +3,7 @@
  * resolution. Vocabulary-specific footprints and behavior are composed once by
  * `createMerger`; runtime calls only parse, classify, finalize, and resolve.
  */
-import { expandGroups, parseClassToken } from "@teacss/core";
+import { expandGroups, parseClassToken, splitClassTokens } from "@teacss/core";
 
 export type ClassDict = Record<string, unknown>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
@@ -352,15 +352,20 @@ function transformTokens(tokens: readonly string[], hooks: readonly NamedHook<To
   for (const plugin of hooks) {
     const hook = plugin.hook;
     const output: unknown = hook(current, context);
+    const expectation = `plugin "${plugin.name}" tokens() must return an array of individual non-empty class tokens`;
     if (!Array.isArray(output)) {
-      throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", `plugin "${plugin.name}" tokens() must return an array of non-empty strings without whitespace`, plugin.name, "tokens");
+      throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
     }
-    for (const raw of output) {
-      if (typeof raw !== "string" || raw.length === 0 || /\s/.test(raw)) {
-        throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", `plugin "${plugin.name}" tokens() must return an array of non-empty strings without whitespace`, plugin.name, "tokens");
-      }
+    const next: string[] = [];
+    const length = output.length;
+    for (let index = 0; index < length; index++) {
+      const raw = output[index];
+      if (typeof raw !== "string" || raw.length === 0) throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
+      const parts = splitClassTokens(raw);
+      if (parts.length !== 1 || parts[0] !== raw) throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
+      next.push(raw);
     }
-    current = output as readonly string[];
+    current = next;
   }
 
   return current;
@@ -746,7 +751,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
     }
 
     const expanded = expandGroups(input).trim();
-    const initialTokens = expanded === "" ? [] : expanded.split(/\s+/);
+    const initialTokens = splitClassTokens(expanded);
     const output = directOnly ? mergeDirectTokens(initialTokens) : mergeTokens(initialTokens, conflicts, overlap, plugins, hooksObserveViews ? createRunViewToken() : parseTokenView);
 
     if (cache !== null) {

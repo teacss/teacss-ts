@@ -17,6 +17,46 @@ await Bun.build({
 });
 ```
 
+`pluginTeacss()` is the one-shot `Bun.build` integration. Bun 1.3 does not
+expose watch-dependency registration or invalidation through its JavaScript
+plugin API. For a programmatic watch build, use `watchTeacssBuild`; it watches
+the Bun module graph together with the CSS entry, resolved config dependencies,
+and positive `@source` roots:
+
+```ts
+import { watchTeacssBuild } from "@teacss/bun";
+
+const session = await watchTeacssBuild(
+  {
+    entrypoints: ["./src/index.ts"],
+    outdir: "./dist",
+  },
+  {
+    configOrPath: "./index.css",
+    onError: (error) => console.error(error),
+  },
+);
+
+await session.dispose();
+```
+
+The session exposes the latest successful `result`, background `error`, and
+successful-build `version`. An initial build or config failure still returns an
+active session: `result` is `undefined`, `version` is `0`, and `error` contains
+the failure until a watched change succeeds. With `throw: false`, an
+unsuccessful Bun result likewise calls only `onError` and does not replace the
+last successful result, version, or module inputs.
+
+A successful config reload replaces stale watch roots; a failed reload keeps
+the last successful configuration active while watching the failed attempt's
+dependencies for recovery. Callback failures are logged without changing build
+state, and `dispose()` waits for in-flight builds and callbacks.
+
+`Bun.build` added JavaScript metafile support in Bun 1.3.6. On older supported
+Bun versions, the helper omits that option and continues watching entry,
+TeaCSS config, and `@source` roots, but it cannot discover additional
+module-graph inputs outside those roots.
+
 ```ts
 import "virtual:teacss.css";
 ```

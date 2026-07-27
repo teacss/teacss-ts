@@ -1,6 +1,7 @@
+import { dirname, resolve } from "node:path";
 import process from "node:process";
 import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
-import { createRecoveryConfigLoader } from "@teacss/config";
+import { createRecoveryConfigLoader, getConfigSourcesFromError } from "@teacss/config";
 import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
@@ -163,13 +164,18 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   let ready: Promise<LoadConfigResult<Config>>;
   ready = scheduleReload();
 
-  function createPipelineFilter(config: Pick<UserConfig, "content">, requestRoot: string) {
-    return config.content?.pipeline === false ? () => false : createFilter(config.content?.pipeline?.include || defaultPipelineInclude, config.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : requestRoot });
+  function createPipelineFilter(config: Pick<UserConfig, "content">, requestRoot: string, sources: readonly string[]) {
+    let filterRoot = requestRoot;
+    if (typeof configOrPath === "string") {
+      const target = resolve(requestRoot, configOrPath);
+      filterRoot = sources[0] && resolve(sources[0]) === target ? dirname(target) : target;
+    }
+    return config.content?.pipeline === false ? () => false : createFilter(config.content?.pipeline?.include || defaultPipelineInclude, config.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: filterRoot });
   }
 
   function filterWith(code: string, id: string, pipelineFilter: (id: string) => boolean) {
     if (code.includes(IGNORE_COMMENT)) return false;
-    return code.includes(INCLUDE_COMMENT) || code.includes(CSS_PLACEHOLDER) || pipelineFilter(id.replace(/\?v=\w+$/, ""));
+    return code.includes(INCLUDE_COMMENT) || code.includes(CSS_PLACEHOLDER) || pipelineFilter(id.replace(/[?#].*$/, ""));
   }
 
   function reportRuntimeErrors(label: string, errors: readonly unknown[]) {
@@ -383,7 +389,13 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   async function runReload(version: number, requestRoot: string) {
     await _generator;
-    const result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
+    let result: LoadConfigResult<Config>;
+    try {
+      result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
+    } catch (error) {
+      if (version === reloadVersion) configFileList = getConfigSourcesFromError(error);
+      throw error;
+    }
     if (version !== reloadVersion) return result;
 
     // Watch topology follows the latest resolved attempt, independently of the
@@ -397,7 +409,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     while (version === reloadVersion) {
       const prepared = await generator.prepareConfig(result.config);
       if (version !== reloadVersion) return result;
-      const nextFilter = createPipelineFilter(prepared.config, requestRoot);
+      const nextFilter = createPipelineFilter(prepared.config, requestRoot, result.sources);
       const stagingFilter = (code: string, id: string) => filterWith(code, id, nextFilter);
       const snapshot = snapshotTrackedModules();
       const { nextTransformerContext, stagedModules } = await stageReloadCandidate(prepared, result, stagingFilter, snapshot);

@@ -50,6 +50,7 @@
         "teacss.remToPxRatio": {
           "type": "number",
           "default": 16,
+          "exclusiveMinimum": 0,
           "description": "Root font size used to convert rem to px."
         },
         "teacss.syntaxHighlight": {
@@ -69,6 +70,9 @@
             "null"
           ],
           "default": null,
+          "items": {
+            "type": "string"
+          },
           "description": "Directory or directories to resolve TeaCSS configuration from."
         },
         "teacss.autocomplete.matchType": {
@@ -86,9 +90,11 @@
           "description": "Only offer completion inside recognized class attributes."
         },
         "teacss.autocomplete.maxItems": {
-          "type": "number",
+          "type": "integer",
           "default": 1000,
-          "description": "Maximum number of completion items to return."
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Maximum number of completion items to return, from 0 to 10,000."
         }
       }
     },

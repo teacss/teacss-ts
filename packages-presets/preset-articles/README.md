@@ -37,6 +37,9 @@ breakpoint behavior. Compose those decisions with ordinary utilities:
 </article>
 ```
 
+Autocomplete enumerates and prefix-suggests the fixed `article:base` recipe
+when this preset is configured.
+
 Recipe rules default to TeaCSS's built-in `shortcuts` layer
 (`LAYER_SHORTCUTS`). Under the default layer order, they are emitted before
 ordinary utilities in the `utilities` layer. Article selectors also have zero

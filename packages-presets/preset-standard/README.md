@@ -30,12 +30,14 @@ cn("reset:li", "float:left"); // "reset:li float:left"
 Property value constants are available from the dedicated public entry:
 
 ```ts
-import { boxDecorationValues, globalKeywords } from "@teacss/preset-standard/constants";
+import { boxDecorationValues, globalKeywords, multiplierKeywords } from "@teacss/preset-standard/constants";
 ```
 
 Each `*Values` export contains only the property's common values.
 `globalKeywords` is exported separately; the preset's rule layer adds those
-CSS-wide keywords centrally at runtime.
+CSS-wide keywords centrally at runtime. `multiplierKeywords` is the supported
+name for the `1x` through `9x` scale; the misspelled `multiplerKeywords` export
+remains as a deprecated compatibility alias.
 
 ## Layout Shortcuts
 

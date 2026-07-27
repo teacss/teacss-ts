@@ -46,6 +46,14 @@ function addConfigDependency(source: string, addDependency: (file: string) => vo
   else addDependency(source);
 }
 
+const GLOB_MAGIC_RE = /[*?[\]{}()]/;
+
+function sourceWatchTarget(base: string, pattern: string): string {
+  let target = pattern;
+  while (GLOB_MAGIC_RE.test(target)) target = dirname(target);
+  return resolve(base, target);
+}
+
 export interface TeacssGenerateOptions {
   /** Project root to scan + resolve config from. @default process.cwd() */
   cwd?: string;
@@ -348,6 +356,9 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         const entryId = resourcePath || resolve(entryBase, "index.css");
+        for (const source of entry?.sources ?? []) {
+          if (!source.exclude) addConfigDependency(sourceWatchTarget(entryBase, source.glob), addDependency, addMissingDependency, addContextDependency);
+        }
         const currentPackagePresetSpecifiers = packagePresetSpecifiers(entry?.presets ?? []);
         let entryGenerator: Promise<EntryGeneratorSnapshot> | undefined;
         let resolvedEntryGenerator: EntryGeneratorSnapshot | undefined;
@@ -401,7 +412,15 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let working = code;
         let activeGenerator: GeneratorSnapshot | undefined;
         if (hasDirectives && (isEntry || applyCandidate)) {
-          activeGenerator = await getApplyGenerator(environment.name);
+          try {
+            activeGenerator = await getApplyGenerator(environment.name);
+          } catch (error) {
+            if (!entryGenerator) {
+              const { getConfigSourcesFromError } = await import("@teacss/config");
+              for (const source of getConfigSourcesFromError(error)) addConfigDependency(source, addDependency, addMissingDependency, addContextDependency);
+            }
+            throw error;
+          }
           for (const source of activeGenerator.sources) addConfigDependency(source, addDependency, addMissingDependency, addContextDependency);
           working = await applyDirectives(code, path, activeGenerator.generator);
         }

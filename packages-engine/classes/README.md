@@ -32,7 +32,11 @@ const cn = createMerger({
 
 cn("p:4 flex", "p:8"); // "flex p:8"
 cn("p:4", "p-x:8"); // "p:4 p-x:8"
+cn('content:["hello world"]', 'content:["good bye"]'); // 'content:["good bye"]'
 ```
+
+Whitespace inside attached `[]` literal regions stays within its TeaCSS token;
+quotes and semicolons retain the normal class-list treatment.
 
 For the standard TeaCSS vocabulary, use the pre-bound merger instead:
 
@@ -125,8 +129,9 @@ an exact duplicate keeps only its last occurrence and never enters finalizers or
 pair resolution. Import and return the named marker rather than raw `false`.
 
 Token transforms receive a readonly token list and a run-local `viewToken()`
-function. Their result must be an array of individual non-empty strings without
-whitespace; transform output is not split or group-expanded again. Dynamic
+function. Their result must be an array of individual non-empty class tokens;
+whitespace is valid only inside an attached `[]` literal region. Transform
+output is not split or group-expanded again. Dynamic
 `group()` hooks return atoms, `MERGE_OPAQUE`, or `null`. `finalize()` receives
 current non-opaque occurrences with stable ids and may only return ids to drop;
 `null` and `[]` both drop nothing. Every returned id must be an integer, unique,

@@ -96,6 +96,7 @@ export default [
   "glyphs-poly",
   "glyphs",
   "gravity-ui",
+  "griddy-icons",
   "gridicons",
   "grommet-icons",
   "guidance",

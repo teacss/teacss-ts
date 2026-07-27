@@ -2,7 +2,7 @@ import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { isCssId } from "@teacss/core";
 import type { ServerSettings } from "@teacss/language-service";
-import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
+import { clearAllCache, clearDocumentCache, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type { Diagnostic } from "vscode-languageserver-types";
@@ -14,25 +14,11 @@ import { registerSemanticTokens } from "./capabilities/semanticTokens";
 import { type ConfigSourceWatcher, createConfigSourceWatchers, createConfigWatcherUpdater, shouldReloadConfigSources } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
 import { registerProcessErrorMonitor } from "./process-errors";
+import { initializeSettings, normalizeInitializationOptions, normalizeSettings, type WorkspaceInitializationOptions } from "./settings";
 import { haveWorkspaceRootsChanged, readWorkspaceConfiguration, semanticTokenSettingsChanged } from "./workspace-configuration";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
-
-interface TeacssSettingsInput extends Partial<Omit<ServerSettings, "autocompleteMatchType" | "autocompleteStrict" | "autocompleteMaxItems">> {
-  autocomplete?: {
-    matchType?: ServerSettings["autocompleteMatchType"];
-    strict?: boolean;
-    maxItems?: number;
-  };
-}
-
-interface WorkspaceInitializationOptions {
-  root?: ServerSettings["root"] | null;
-  semanticTokens?: "native" | "overlay";
-  workspaceFileDir?: string;
-  workspaceFolderPaths?: string[];
-}
 
 interface WorkspaceContextState {
   rootPath?: string;
@@ -40,7 +26,7 @@ interface WorkspaceContextState {
   folderPaths: string[];
 }
 
-let settings: ServerSettings = { ...defaultSettings };
+let settings: ServerSettings = initializeSettings();
 let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let hasConfigurationCapability = false;
@@ -62,14 +48,8 @@ const workspaceContext: WorkspaceContextState = {
   folderPaths: [],
 };
 
-function mergeSettings(input: TeacssSettingsInput = {}) {
-  settings = {
-    ...defaultSettings,
-    ...input,
-    autocompleteMatchType: input?.autocomplete?.matchType ?? defaultSettings.autocompleteMatchType,
-    autocompleteStrict: input?.autocomplete?.strict ?? defaultSettings.autocompleteStrict,
-    autocompleteMaxItems: input?.autocomplete?.maxItems ?? defaultSettings.autocompleteMaxItems,
-  };
+function mergeSettings(input: unknown) {
+  settings = normalizeSettings(settings, input);
 }
 
 function resolveConfiguredRoots(root: string | string[] | undefined): string[] {
@@ -199,10 +179,10 @@ connection.onInitialize((params) => {
   hasWatchedFilesCapability = !!params.capabilities.workspace?.didChangeWatchedFiles?.dynamicRegistration;
   hasConfigurationCapability = !!params.capabilities.workspace?.configuration;
   hasSemanticTokensRefreshCapability = !!params.capabilities.workspace?.semanticTokens?.refreshSupport;
-  const initializationOptions = params.initializationOptions as WorkspaceInitializationOptions | undefined;
+  const initializationOptions = normalizeInitializationOptions(params.initializationOptions);
   usesSemanticTokenOverlay = initializationOptions?.semanticTokens === "overlay";
-  if (initializationOptions && "root" in initializationOptions) {
-    mergeSettings({ root: initializationOptions.root ?? undefined });
+  if ("root" in initializationOptions) {
+    mergeSettings({ root: initializationOptions.root });
   }
 
   const workspaceFolders = params.workspaceFolders;
@@ -287,7 +267,7 @@ async function reloadConfigSources() {
 connection.onDidChangeConfiguration(async (change) => {
   await waitForInitialSetup();
   const nextSettings = change.settings?.teacss;
-  if (nextSettings) {
+  if (nextSettings !== undefined) {
     const previousSettings = settings;
     const previousRoots = resolveConfiguredRoots(previousSettings.root);
     mergeSettings(nextSettings);

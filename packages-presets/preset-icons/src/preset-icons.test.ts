@@ -18,6 +18,7 @@ function deferred<T>() {
 it("recognizes current Iconify collections without dropping legacy names", () => {
   expect(icons.includes("at-icons")).toEqual(true);
   expect(icons.includes("ginetex")).toEqual(true);
+  expect(icons.includes("griddy-icons")).toEqual(true);
   expect(icons.includes("osmic")).toEqual(true);
   expect(icons.includes("pinhead")).toEqual(true);
   expect(icons.includes("selfhst")).toEqual(true);

@@ -76,6 +76,11 @@ export interface CliOptions extends CliGenericOptions {
   preset?: "standard";
 }
 
+export interface CliWatchSession {
+  /** Stop this watch invocation without affecting any other watch session. */
+  dispose(): Promise<void>;
+}
+
 export interface ResolvedCliOptions extends Omit<MarkRequired<CliOptions, "cwd">, "config"> {
   entries: Required<CliEntryItem>[];
   ctx: TeacssPluginContext<UserConfig<object>>;
