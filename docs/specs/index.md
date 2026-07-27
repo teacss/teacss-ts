@@ -16,4 +16,6 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-None.
+- [`v00.63-project-hardening.md`](v00.63-project-hardening.md) — accepted P1
+  contract for the repository-wide correctness, security, watch, editor,
+  preset, packaging, and dependency-audit fixes.
