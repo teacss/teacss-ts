@@ -50,6 +50,21 @@ it("uses a package override before conventional entries and falls back while its
   expect(findTeacssEntry(directory)).toEqual(customEntry);
 });
 
+it("ignores entry directories and continues to a conventional file", async () => {
+  const directory = await createTempDirectory();
+  const customEntry = path.join(directory, "styles");
+  const conventionalDirectory = path.join(directory, "index.css");
+  const fallbackEntry = path.join(directory, "src", "index.css");
+
+  await mkdir(customEntry);
+  await mkdir(conventionalDirectory);
+  await mkdir(path.dirname(fallbackEntry), { recursive: true });
+  await writeFile(path.join(directory, "package.json"), JSON.stringify({ teacss: { entry: "styles" } }));
+  await writeFile(fallbackEntry, "@teacss;\n");
+
+  expect(findTeacssEntry(directory)).toEqual(fallbackEntry);
+});
+
 it("discovers the closest nested entry without crossing a workspace boundary", async () => {
   const workspace = await createTempDirectory();
   const nested = path.join(workspace, "packages", "app");

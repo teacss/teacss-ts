@@ -3,6 +3,79 @@ export interface BracketRange {
   start: number;
 }
 
+function isEscaped(input: string, index: number): boolean {
+  let backslashes = 0;
+  while (input[index - backslashes - 1] === "\\") backslashes++;
+  return backslashes % 2 === 1;
+}
+
+const bareObjectKeyRE = /^(?:[\p{ID_Continue}$-]|\u200C|\u200D)+$/u;
+
+function isObjectKeyBoundary(input: string, start: number): boolean {
+  let before = start - 1;
+  while (before >= 0 && /\s/.test(input[before])) before--;
+  return before >= 0 && "{,".includes(input[before]);
+}
+
+function isRegexComputedObjectKey(input: string, start: number, end: number): boolean {
+  let index = start + 1;
+  while (/\s/.test(input[index] ?? "")) index++;
+  if (input[index] !== "/" || input[index + 1] === "/" || input[index + 1] === "*") return false;
+
+  let regexClass = false;
+  for (index++; index < end; index++) {
+    const char = input[index];
+    if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") return false;
+    if (char === "\\") {
+      index++;
+    } else if (char === "[") {
+      regexClass = true;
+    } else if (char === "]" && regexClass) {
+      regexClass = false;
+    } else if (char === "/" && !regexClass) {
+      index++;
+      while (/[a-z]/i.test(input[index] ?? "")) index++;
+      while (/\s/.test(input[index] ?? "")) index++;
+      return index === end;
+    }
+  }
+  return false;
+}
+
+function computedObjectKeyStart(input: string, end: number): number | undefined {
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = end; index >= 0; index--) {
+    const char = input[index];
+    if (quote) {
+      if (char === quote && !isEscaped(input, index)) quote = undefined;
+    } else if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+    } else if (char === "]") {
+      depth++;
+    } else if (char === "[") {
+      depth--;
+      if (isObjectKeyBoundary(input, index) && (depth === 0 || isRegexComputedObjectKey(input, index, end))) return index;
+    }
+  }
+}
+
+function objectKeyStart(input: string, end: number): number | undefined {
+  const last = input[end];
+  if (last === '"' || last === "'" || last === "`") {
+    for (let index = end - 1; index >= 0; index--) {
+      if (input[index] === last && !isEscaped(input, index)) return index;
+    }
+    return;
+  }
+
+  if (last === "]") return computedObjectKeyStart(input, end);
+
+  let start = end;
+  while (start > 0 && !/\s/.test(input[start - 1]) && !"({,[".includes(input[start - 1])) start--;
+  return bareObjectKeyRE.test(input.slice(start, end + 1)) ? start : undefined;
+}
+
 function hasHostArrayBoundary(input: string, start: number): boolean {
   let before = start - 1;
   while (before >= 0 && /\s/.test(input[before])) before--;
@@ -12,9 +85,9 @@ function hasHostArrayBoundary(input: string, start: number): boolean {
 
   before--;
   while (before >= 0 && /\s/.test(input[before])) before--;
-  const keyEnd = before;
-  while (before >= 0 && /[\w$-]/.test(input[before])) before--;
-  if (before === keyEnd) return false;
+  const keyStart = objectKeyStart(input, before);
+  if (keyStart === undefined) return false;
+  before = keyStart - 1;
   while (before >= 0 && /\s/.test(input[before])) before--;
   return before >= 0 && "({,[".includes(input[before]);
 }

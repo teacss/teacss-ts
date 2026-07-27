@@ -11,6 +11,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { findClosingParenthesis } from "@teacss/rule-helpers/css-syntax";
 
 /** At-rule names that take a raw parenthesized query. */
 const AT_RULES = new Set(["media", "supports", "container"]);
@@ -22,7 +23,9 @@ export const atRuleConditionResolver: ConditionResolver = (cond: ParsedCondition
   const m = cond.value.match(/^([a-z-]+)\((.*)\)$/);
   if (!m) return undefined;
   const [, name, query] = m;
-  if (!AT_RULES.has(name)) return undefined;
+  if (!AT_RULES.has(name) || !query.trim()) return undefined;
+  const wrappedQuery = `(${query})`;
+  if (findClosingParenthesis(wrappedQuery, 0) !== wrappedQuery.length - 1) return undefined;
 
   return { parent: `@${name} (${query})` };
 };

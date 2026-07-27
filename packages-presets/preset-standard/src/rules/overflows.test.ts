@@ -81,6 +81,9 @@ describe("overflow-anchor / overflow-m", () => {
   assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-x:4");
   assertMerge(["overflow-m-a:4", "overflow-m-e:8"], "overflow-m-a:4 overflow-m-e:8");
   assertMerge(["overflow-m-e:8", "overflow-m-a:4"], "overflow-m-a:4");
+
+  assertRule(["overflow-m:4", "overflow-m-x:8", "overflow-m-l:12"], ".overflow-m\\:4{overflow-clip-margin:4px;}.overflow-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-m-l\\:12{overflow-clip-margin-left:12px;}");
+  assertRule(["overflow-m-l:12", "overflow-m-x:8", "overflow-m:4"], ".overflow-m\\:4{overflow-clip-margin:4px;}.overflow-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-m-l\\:12{overflow-clip-margin-left:12px;}");
 });
 
 describe("text-overflow", () => {

@@ -285,6 +285,249 @@ it("waits for a slow initial context before publishing diagnostics", async () =>
   }
 }, 10000);
 
+it("republishes diagnostics after a manual config reload", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-reload-diagnostics-"));
+  const preset = join(dir, "preset.mjs");
+  writeFileSync(preset, 'export default { name: "diagnostics", theme: {} };\n');
+  const file = join(dir, "index.css");
+  const code = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let initialDiagnosticCount: number | undefined;
+  let reloadedDiagnosticCount: number | undefined;
+  let reloadRequested = false;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "css", version: 1, text: code } });
+      },
+      [1, 2],
+      {
+        onServerNotification(message, api) {
+          if (message.method !== "textDocument/publishDiagnostics") return;
+          const count = message.params.diagnostics.length;
+          if (!reloadRequested) {
+            initialDiagnosticCount = count;
+            reloadRequested = true;
+            writeFileSync(preset, 'export default { name: "diagnostics", theme: { totally: {} } };\n');
+            api.request(2, "teacss/reloadConfig", {});
+            return;
+          }
+          reloadedDiagnosticCount = count;
+        },
+        ready: () => reloadedDiagnosticCount !== undefined,
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(initialDiagnosticCount).toEqual(1);
+    expect(responses.get(2).result).toEqual({ success: true });
+    expect(reloadedDiagnosticCount).toEqual(0);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("tracks workspace folders added and removed after initialization", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-workspace-folders-"));
+  const workspaceA = join(dir, "a");
+  const workspaceB = join(dir, "b");
+  mkdirSync(workspaceA, { recursive: true });
+  mkdirSync(workspaceB, { recursive: true });
+  writeFileSync(join(workspaceA, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(workspaceB, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const workspaceAFile = join(workspaceA, "index.html");
+  const workspaceACode = '<div class="m:2"></div>\n';
+  writeFileSync(workspaceAFile, workspaceACode);
+  const file = join(workspaceB, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const workspaceAFileUri = pathToFileURL(workspaceAFile).href;
+  const uri = pathToFileURL(file).href;
+  const workspaceAUri = pathToFileURL(workspaceA).href;
+  const workspaceBUri = pathToFileURL(workspaceB).href;
+  let addTimer: ReturnType<typeof setTimeout> | undefined;
+  let removeTimer: ReturnType<typeof setTimeout> | undefined;
+  let removeLastTimer: ReturnType<typeof setTimeout> | undefined;
+  const watcherSnapshots: any[][] = [];
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri: workspaceAUri,
+          workspaceFolders: [{ uri: workspaceAUri, name: "a" }],
+          capabilities: { workspace: { didChangeWatchedFiles: { dynamicRegistration: true }, workspaceFolders: true } },
+          initializationOptions: { root: [] },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri: workspaceAFileUri, languageId: "html", version: 1, text: workspaceACode } });
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "teacss/getMatchedCount", { uri });
+      },
+      [1, 2, 3, 4, 5],
+      {
+        onServerRequest(message) {
+          if (message.method !== "client/registerCapability") return;
+          watcherSnapshots.push(message.params.registrations.flatMap((registration: any) => registration.registerOptions.watchers));
+        },
+        onServerResponse(message, api) {
+          if (message.id === 2) {
+            api.notify("workspace/didChangeWorkspaceFolders", {
+              event: { added: [{ uri: workspaceBUri, name: "b" }], removed: [] },
+            });
+            addTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 250);
+          }
+          if (message.id === 3) {
+            api.notify("workspace/didChangeWorkspaceFolders", {
+              event: { added: [], removed: [{ uri: workspaceBUri, name: "b" }] },
+            });
+            removeTimer = setTimeout(() => api.request(4, "teacss/getMatchedCount", { uri }), 250);
+          }
+          if (message.id === 4) {
+            api.notify("workspace/didChangeWorkspaceFolders", {
+              event: { added: [], removed: [{ uri: workspaceAUri, name: "a" }] },
+            });
+            removeLastTimer = setTimeout(() => api.request(5, "teacss/getMatchedCount", { uri: workspaceAFileUri }), 250);
+          }
+        },
+        timeoutMs: 4000,
+      },
+    );
+
+    expect(responses.get(1).result.capabilities.workspace).toEqual({
+      workspaceFolders: { supported: true, changeNotifications: true },
+    });
+    expect(responses.get(2).result).toEqual({ count: 0 });
+    expect(responses.get(3).result).toEqual({ count: 1 });
+    expect(responses.get(4).result).toEqual({ count: 0 });
+    expect(responses.get(5).result).toEqual({ count: 0 });
+    expect(watcherSnapshots.at(-1)?.some((watcher) => watcher.globPattern?.baseUri === workspaceAUri)).toEqual(false);
+  } finally {
+    clearTimeout(addTimer);
+    clearTimeout(removeTimer);
+    clearTimeout(removeLastTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("starts the service when an empty client adds its first workspace folder", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-first-workspace-folder-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let addTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri: null,
+          workspaceFolders: [],
+          capabilities: { workspace: { workspaceFolders: true } },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "teacss/getMatchedCount", { uri });
+      },
+      [1, 2, 3],
+      {
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          api.notify("workspace/didChangeWorkspaceFolders", {
+            event: { added: [{ uri: rootUri, name: "first" }], removed: [] },
+          });
+          addTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 250);
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ count: 0 });
+    expect(responses.get(3).result).toEqual({ count: 1 });
+  } finally {
+    clearTimeout(addTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("does not restore a first workspace folder removed while its service loads", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-first-workspace-race-"));
+  writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default { name: "slow", rules: [["p:4", { padding: "1rem" }]] };\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./preset.mjs";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri: null,
+          workspaceFolders: [],
+          capabilities: { workspace: { workspaceFolders: true } },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "teacss/getMatchedCount", { uri });
+      },
+      [1, 2, 3],
+      {
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          api.notify("workspace/didChangeWorkspaceFolders", {
+            event: { added: [{ uri: rootUri, name: "first" }], removed: [] },
+          });
+          api.notify("workspace/didChangeWorkspaceFolders", {
+            event: { added: [], removed: [{ uri: rootUri, name: "first" }] },
+          });
+          settleTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 900);
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ count: 0 });
+    expect(responses.get(3).result).toEqual({ count: 0 });
+  } finally {
+    clearTimeout(settleTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
 it("settles initialization and safely ignores invalid workspace settings", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

@@ -37,6 +37,12 @@ conditions, values, grouping, theme variables, or directives.
   delimiters.
 - Multi-value shorthands must use brackets: `m:[1rem_2rem]`.
 
+## Source Extraction
+
+The default extractor recognizes TeaCSS tokens in ordinary quoted markup and
+in valid unquoted HTML class values such as `class=p:4`. File-aware
+autocomplete follows the same unquoted attribute boundary.
+
 ## Conditions
 
 The `@` axis represents every condition relative to the styled element.

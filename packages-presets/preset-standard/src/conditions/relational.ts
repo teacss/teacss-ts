@@ -10,14 +10,18 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { escapeSelector } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { resolveAttrSuffix } from "./attribute";
+import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";
 
 /** Resolve a `<pseudo>` / `has-[…]` / `aria-*` / `data-*` state segment to its CSS selector suffix. */
 function resolveStateSegment(state: string): string | undefined {
   // group-has-[…] / peer-has-[…]
-  const has = state.match(/^has-\[([^\]]*)\]$/);
-  if (has) return `:has(${has[1]})`;
+  if (state.startsWith("has-")) {
+    const selector = decodeConditionBracket(state.slice(4));
+    if (selector != null) return `:has(${selector})`;
+  }
   // group-hover / peer-checked (pseudo) → group-aria-checked / peer-data-active (attribute)
   return getOwn(PSEUDO_CLASSES, state) ?? resolveAttrSuffix(state);
 }
@@ -42,10 +46,11 @@ export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondi
       let rest = value.slice(tag.length + 1);
       // optional /name for a named group/peer
       let name = "";
-      const slash = rest.indexOf("/");
+      const slash = findFirstTopLevelDelimiter(rest, "/");
       if (slash !== -1) {
         name = rest.slice(slash + 1);
         rest = rest.slice(0, slash);
+        if (!name) return undefined;
       }
       const state = resolveStateSegment(rest);
       if (state == null) return undefined;

@@ -32,6 +32,23 @@ test("locates processed utilities with regular-expression metacharacters literal
   expect(await autocomplete.suggest("literal.[")).toEqual(["literal.[value"]);
 });
 
+test("completes an unquoted class attribute value", async () => {
+  const autocomplete = createAutocomplete(
+    await createGenerator({
+      autocomplete: { templates: ["p:(4|8)"] },
+    }),
+  );
+  const content = "<div id=x class=p:";
+
+  expect(await autocomplete.suggestInFile(content, content.length)).toEqual({
+    suggestions: [
+      ["p:4", "p:4"],
+      ["p:8", "p:8"],
+    ],
+    resolveReplacement: expect.any(Function),
+  });
+});
+
 test("filters a conditioned suggestion when the complete token is blocked", async () => {
   const generator = await createGenerator({
     blocklist: ["p:4@hover"],

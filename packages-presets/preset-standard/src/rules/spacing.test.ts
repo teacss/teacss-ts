@@ -131,6 +131,15 @@ describe("padding merge conflicts", () => {
   assertMerge(["p:4@hover", "p:8@hover"], "p:8@hover");
 });
 
+describe("directional spacing CSS order", () => {
+  assertRule(["p:4", "p-x:8", "p-l:12"], ".p\\:4{padding:calc(var(--spacing) * 4);}.p-x\\:8{padding-left:calc(var(--spacing) * 8);padding-right:calc(var(--spacing) * 8);}.p-l\\:12{padding-left:calc(var(--spacing) * 12);}");
+  assertRule(["p-l:12", "p-x:8", "p:4"], ".p\\:4{padding:calc(var(--spacing) * 4);}.p-x\\:8{padding-left:calc(var(--spacing) * 8);padding-right:calc(var(--spacing) * 8);}.p-l\\:12{padding-left:calc(var(--spacing) * 12);}");
+  assertRule(["m:4", "m-y:8", "m-t:12"], ".m\\:4{margin:calc(var(--spacing) * 4);}.m-y\\:8{margin-top:calc(var(--spacing) * 8);margin-bottom:calc(var(--spacing) * 8);}.m-t\\:12{margin-top:calc(var(--spacing) * 12);}");
+  assertRule(["m-t:12", "m-y:8", "m:4"], ".m\\:4{margin:calc(var(--spacing) * 4);}.m-y\\:8{margin-top:calc(var(--spacing) * 8);margin-bottom:calc(var(--spacing) * 8);}.m-t\\:12{margin-top:calc(var(--spacing) * 12);}");
+  assertRule(["i:4", "i-x:8", "i-l:12"], ".i\\:4{inset:calc(var(--spacing) * 4);}.i-x\\:8{left:calc(var(--spacing) * 8);right:calc(var(--spacing) * 8);}.i-l\\:12{left:calc(var(--spacing) * 12);}");
+  assertRule(["i-l:12", "i-x:8", "i:4"], ".i\\:4{inset:calc(var(--spacing) * 4);}.i-x\\:8{left:calc(var(--spacing) * 8);right:calc(var(--spacing) * 8);}.i-l\\:12{left:calc(var(--spacing) * 12);}");
+});
+
 describe("custom spacing theme keys", () => {
   it("uses spacing.a consistently for padding, margin, and inset", async () => {
     const generator = await createGenerator({

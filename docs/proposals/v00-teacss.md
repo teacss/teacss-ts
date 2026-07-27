@@ -91,6 +91,9 @@ token set -> parse -> condition resolution -> normalization
 
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
+- Default source extraction recognizes TeaCSS tokens in quoted markup and in
+  valid unquoted HTML `class` values such as `class=p:4`; file-aware
+  autocomplete uses the same unquoted attribute boundary.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. String tie-breakers use
@@ -357,9 +360,11 @@ Its broad CSS fallback exists only before an entry is active. Root-scoped
 conventional-entry watchers and exact targets discovered from nested manifests
 then preserve live topology. Nested-manifest scans and entry-topology reload
 filtering skip `node_modules`, `dist`, `.temp`, `.cache`, and `.git`; active
-config sources remain watched even there. Semantic-token refresh is limited to
-syntax-highlight enablement, strict annotation matching, effective root, and
-loaded-context changes.
+config sources remain watched even there. Clients that support workspace
+folders can add or remove roots without restarting the server. Open CSS
+diagnostics are republished after config reloads and effective-root changes.
+Semantic-token refresh is limited to syntax-highlight enablement, strict
+annotation matching, effective root, and loaded-context changes.
 Settings are normalized at the server boundary; incremental updates preserve
 omitted nested fields, roots contain only strings, rem ratios remain finite and
 positive, and completion limits are clamped to whole numbers from `0` through

@@ -120,6 +120,25 @@ it("package.json entry overrides convention entries", () => {
   expect(findEntry(dir)).toBe(join(dir, "custom.css"));
 });
 
+it("ignores a package entry override that resolves to a directory", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "styles" } }));
+  mkdirSync(join(dir, "styles"));
+  mkdirSync(join(dir, "src"));
+  writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
+
+  expect(findEntry(dir)).toEqual(join(dir, "src", "index.css"));
+});
+
+it("ignores a convention entry directory and continues discovery", () => {
+  const dir = tempDir();
+  mkdirSync(join(dir, "index.css"));
+  mkdirSync(join(dir, "src"));
+  writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
+
+  expect(findEntry(dir)).toEqual(join(dir, "src", "index.css"));
+});
+
 it("surfaces a malformed package.json during entry discovery", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "package.json"), "{");

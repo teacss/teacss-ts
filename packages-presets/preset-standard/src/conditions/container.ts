@@ -11,7 +11,10 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
+import { getOwn, isCssIdentifier } from "@teacss/rule-helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import { decodeConditionBracket } from "./bracket-value";
 import { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 
 export { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
@@ -31,28 +34,30 @@ export function createContainerConditionResolver(containers: ContainerMap = DEFA
 
     // optional /name for a named container query
     let name = "";
-    const slash = rest.indexOf("/");
+    const slash = findFirstTopLevelDelimiter(rest, "/");
     if (slash !== -1) {
       name = rest.slice(slash + 1);
       rest = rest.slice(0, slash);
+      if (!isCssIdentifier(name)) return undefined;
     }
 
     // arbitrary: container-min-[475px] / container-max-[475px]
-    const arb = rest.match(/^(min|max)-\[([^\]]*)\]$/);
-    if (arb) {
-      return { parent: atContainer(name, arb[1] === "min" ? "min-width" : "max-width", arb[2]) };
+    for (const kind of ["min", "max"] as const) {
+      if (!rest.startsWith(`${kind}-[`)) continue;
+      const size = decodeConditionBracket(rest.slice(kind.length + 1));
+      return size != null && isCssLengthValue(size.trim()) ? { parent: atContainer(name, kind === "min" ? "min-width" : "max-width", size) } : undefined;
     }
 
     // container-max-<name>
     if (rest.startsWith("max-")) {
       const size = getOwn(containers, rest.slice(4));
-      if (size) return { parent: atContainer(name, "max-width", size) };
+      if (size && isCssLengthValue(size.trim())) return { parent: atContainer(name, "max-width", size) };
       return undefined;
     }
 
     // container-<name> = min-width
     const size = getOwn(containers, rest);
-    if (size) return { parent: atContainer(name, "min-width", size) };
+    if (size && isCssLengthValue(size.trim())) return { parent: atContainer(name, "min-width", size) };
 
     return undefined;
   };

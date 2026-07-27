@@ -298,7 +298,8 @@ const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const screenReaderAtoms = ["position", "position-anchor", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
+const screenReaderVisibleAtoms = ["position", "position-anchor", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms];
+const screenReaderAtoms = [...screenReaderVisibleAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-composition", "animation-timeline", "animation-range-start", "animation-range-end"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
@@ -808,6 +809,7 @@ function groupStandardToken(token: MergerTokenView): readonly string[] | null {
   if (token.prefix === "transition") return transitionGroup(token);
   if (token.prefix === "translate" || token.prefix === "scale") return individualTransformGroup(token);
   if (token.prefix === "text-overflow") return token.value === "truncate" ? truncateFootprint : null;
+  if (token.prefix === "sr" && token.value === "visible") return screenReaderVisibleAtoms;
   if (token.prefix === "shadow" || token.prefix === "inset-shadow") return shadowGroup(token);
   if (isGradientDetailCandidate(token.prefix)) return gradientComponentGroup(token);
   return isMaskEdgeCandidate(token.prefix) ? maskEdgeGroup(token) : null;
@@ -919,6 +921,7 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
 }
 
 function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
+  if (!earlier.keyword && !later.keyword && earlier.prefix === "sr" && later.prefix === "sr") return replacementVerdictByImportance(earlier, later);
   const family = resolverFamily(earlier.prefix);
   if (family == null || family !== resolverFamily(later.prefix)) return null;
   if (family === "shadow") return resolveShadowComposition(earlier, later);

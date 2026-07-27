@@ -6,48 +6,56 @@ export function searchUsageBoundary(line: string, index: number, attributify = t
   while (start && regex.test(line.charAt(start - 1))) --start;
   while (end < line.length && regex.test(line.charAt(end))) ++end;
 
-  const result = {
-    content: line.slice(start, end),
-    start,
-    end,
-  };
+  if (attributify) return { content: line.slice(start, end), start, end };
 
-  if (attributify) return result;
-
-  const attrKey = searchAttrKey(line, index);
-  if (attrKey?.endsWith("class") || attrKey?.endsWith("className")) return result;
+  const assignment = searchAttrAssignment(line, index);
+  const attributeKey = assignment?.key.toLowerCase();
+  if (assignment && (attributeKey?.endsWith("class") || attributeKey?.endsWith("classname"))) {
+    start = Math.max(start, assignment.valueStart);
+    return { content: line.slice(start, end), start, end };
+  }
 
   const codeBeforeToken = line.slice(0, start).trimEnd();
-  if (/(?:^|[\s;{])@apply$/.test(codeBeforeToken)) return result;
+  if (/(?:^|[\s;{])@apply$/.test(codeBeforeToken)) return { content: line.slice(start, end), start, end };
 }
 
-export function searchAttrKey(content: string, cursor: number) {
+interface AttrAssignment {
+  key: string;
+  valueStart: number;
+}
+
+function searchAttrAssignment(content: string, cursor: number): AttrAssignment | undefined {
   const text = content.substring(0, cursor);
   let tagStart = text.indexOf("<", text.lastIndexOf(">") + 1);
   while (tagStart >= 0 && !/\w/.test(text.charAt(tagStart + 1))) {
     tagStart = text.indexOf("<", tagStart + 1);
   }
   if (tagStart < 0) return;
-  const tagText = text.slice(tagStart + 1);
+  const tagOffset = tagStart + 1;
+  const tagText = text.slice(tagOffset);
 
-  // Preserve the previous regex's greedy matching semantics with a single
-  // forward scan so incomplete editor input cannot trigger quadratic backtracking.
-  const lastQuote = Math.max(tagText.lastIndexOf('"'), tagText.lastIndexOf("'"));
-  let quoteEquals = -1;
-  if (lastQuote >= 0) {
-    let equalsEnd = lastQuote;
-    while (equalsEnd > 0 && /\s/.test(tagText.charAt(equalsEnd - 1))) equalsEnd--;
-    if (tagText.charAt(equalsEnd - 1) === "=") quoteEquals = equalsEnd - 1;
-  }
-
+  // Scan forward so incomplete editor input stays linear while quotes protect
+  // whitespace and equals signs inside the current attribute value.
   let currentStart = -1;
   let previousStart = -1;
   let previousEnd = -1;
   let bestStart = -1;
   let bestEnd = -1;
+  let bestEquals = -1;
+  let quote: string | undefined;
 
   for (let index = 0; index < tagText.length; index++) {
     const character = tagText.charAt(index);
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      if (currentStart < 0) currentStart = index;
+      continue;
+    }
     if (/\s/.test(character)) {
       if (currentStart >= 0) {
         previousStart = currentStart;
@@ -57,19 +65,43 @@ export function searchAttrKey(content: string, cursor: number) {
       continue;
     }
 
-    if (character === "=" && (index === quoteEquals || index > lastQuote)) {
+    if (character === "=") {
       const candidateStart = currentStart >= 0 ? currentStart : previousStart;
       const candidateEnd = currentStart >= 0 ? index : previousEnd;
-      if (candidateStart >= 0 && candidateEnd > candidateStart && (bestStart < 0 || candidateStart <= bestStart)) {
+      if (candidateStart >= 0 && candidateEnd > candidateStart && candidateStart >= bestStart) {
         bestStart = candidateStart;
         bestEnd = candidateEnd;
+        bestEquals = index;
       }
     }
 
     if (currentStart < 0) currentStart = index;
   }
 
-  return bestStart >= 0 ? tagText.slice(bestStart, bestEnd) : undefined;
+  if (bestStart < 0) return;
+
+  let valueStart = bestEquals + 1;
+  while (/\s/.test(tagText.charAt(valueStart))) valueStart++;
+  const valueQuote = tagText.charAt(valueStart);
+  if (valueQuote === '"' || valueQuote === "'") {
+    valueStart++;
+    for (let index = valueStart; index < tagText.length; index++) {
+      const character = tagText.charAt(index);
+      if (character === "\\") index++;
+      else if (character === valueQuote) return;
+    }
+  } else if (/[\s>]/.test(tagText.slice(valueStart))) {
+    return;
+  }
+
+  return {
+    key: tagText.slice(bestStart, bestEnd),
+    valueStart: tagOffset + valueStart,
+  };
+}
+
+export function searchAttrKey(content: string, cursor: number) {
+  return searchAttrAssignment(content, cursor)?.key;
 }
 
 export function cartesian<T>(arr: T[][]): T[][] {

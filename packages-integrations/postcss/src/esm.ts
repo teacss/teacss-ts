@@ -188,6 +188,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     entryDir: string;
     fileMap: Map<string, string>;
     fileClassMap: Map<string, Set<string>>;
+    scanRequestVersion: number;
   }
 
   let generatorState: GeneratorState | undefined;
@@ -221,6 +222,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
             entryDir: resolved.sources[0] ? dirname(resolved.sources[0]) : cwd,
             fileMap: new Map(),
             fileClassMap: new Map(),
+            scanRequestVersion: 0,
           };
           break;
         }
@@ -316,9 +318,23 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(`TeaCSS config not found: ${message}`);
     }
-    const { generator, fileMap, fileClassMap } = state;
+    const { generator } = state;
     for (const file of getConfigSourceFiles(state.sources)) addDependency(file);
 
+    await parseApply(root, generator, directiveMap.apply);
+    await parseTheme(root, generator);
+    await parseScreen(root, generator, directiveMap.screen);
+
+    if (!isScanTarget) {
+      if (result.opts.from) addDependency(from);
+      return;
+    }
+
+    // Keep concurrent entry scans isolated. Only the newest request may
+    // publish its private snapshot back to the shared incremental cache.
+    const scanRequestVersion = ++state.scanRequestVersion;
+    const fileMap = new Map(state.fileMap);
+    const fileClassMap = new Map(state.fileClassMap);
     const configuredGlobs = generator.config.content?.filesystem;
     const globs = configuredGlobs ?? defaultFilesystemGlobs;
     const scanCwd = configuredGlobs === undefined ? cwd : state.entryDir;
@@ -329,39 +345,31 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     const ignore = [...(needCheckNodeModules ? [] : ["**/node_modules/**"]), ...(configuredGlobs === undefined ? DEFAULT_GENERATED_IGNORE : [])];
     const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
-    const entries = await glob(isScanTarget ? globs : [from], {
+    const entries = await glob(globs, {
       cwd: scanCwd,
       absolute: true,
       ignore,
       expandDirectories: false,
     });
 
-    if (isScanTarget) {
-      const activeFiles = new Set(entries);
-      for (const file of fileMap.keys()) {
-        if (!activeFiles.has(file)) fileMap.delete(file);
-      }
-      for (const file of fileClassMap.keys()) {
-        if (!activeFiles.has(file)) fileClassMap.delete(file);
-      }
+    const activeFiles = new Set(entries);
+    for (const file of fileMap.keys()) {
+      if (!activeFiles.has(file)) fileMap.delete(file);
+    }
+    for (const file of fileClassMap.keys()) {
+      if (!activeFiles.has(file)) fileClassMap.delete(file);
     }
 
-    await parseApply(root, generator, directiveMap.apply);
-    await parseTheme(root, generator);
-    await parseScreen(root, generator, directiveMap.screen);
-
     const classes = new Set<string>();
-    if (isScanTarget) {
-      const inlineMatches = await Promise.all(
-        plainContent.map(async (c, idx) => {
-          if (typeof c === "function") c = await c();
-          if (typeof c === "string") c = { code: c };
-          return (await generator.generate(c.code, { id: c.id ?? `__plain_content_${idx}__`, preflights: false, safelist: false })).matched;
-        }),
-      );
-      for (const matched of inlineMatches) {
-        for (const candidate of matched) classes.add(candidate);
-      }
+    const inlineMatches = await Promise.all(
+      plainContent.map(async (c, idx) => {
+        if (typeof c === "function") c = await c();
+        if (typeof c === "string") c = { code: c };
+        return (await generator.generate(c.code, { id: c.id ?? `__plain_content_${idx}__`, preflights: false, safelist: false })).matched;
+      }),
+    );
+    for (const matched of inlineMatches) {
+      for (const candidate of matched) classes.add(candidate);
     }
 
     const BATCH_SIZE = 500;
@@ -390,13 +398,15 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       await Promise.all(entries.slice(i, i + BATCH_SIZE).map(scanFile));
     }
 
-    if (!isScanTarget) return;
-
     for (const file of [...fileClassMap.keys()].sort()) {
       const set = fileClassMap.get(file)!;
       for (const candidate of set) classes.add(candidate);
     }
     const generation = await generator.generate(classes);
+    if (state.scanRequestVersion === scanRequestVersion) {
+      state.fileMap = fileMap;
+      state.fileClassMap = fileClassMap;
+    }
     replaceTeacssAtRules(root, generation, directiveMap.teacss);
   };
 }

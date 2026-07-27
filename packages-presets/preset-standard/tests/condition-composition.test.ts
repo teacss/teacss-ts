@@ -30,6 +30,26 @@ describe("relational conditions", () => {
     expect(selector).toBe(".group:has(.active) .x");
   });
 
+  test("relational has arguments decode spaces and retain nested selectors", () => {
+    expect(build("x@group-has-[.active_.child]", ".x").selector).toEqual(".group:has(.active .child) .x");
+    expect(build("x@peer-has-[[data-state=active]:not([hidden])]", ".x").selector).toEqual(".peer:has([data-state=active]:not([hidden])) ~ .x");
+    expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":where(:has(:not([hidden]))) .x");
+  });
+
+  test("relational has arguments reject empty and unbalanced values", () => {
+    expect(build("x@group-has-[]", ".x").unresolved.map((condition) => condition.value)).toEqual(["group-has-[]"]);
+    expect(build("x@peer-has-[:not(.active]", ".x").unresolved.map((condition) => condition.value)).toEqual(["peer-has-[:not(.active]"]);
+  });
+
+  test("named relational markers ignore slashes inside bracket arguments", () => {
+    expect(build('x@group-has-[[href="/docs"]]/card', ".x").selector).toEqual('.group\\/card:has([href="/docs"]) .x');
+  });
+
+  test("named relational markers reject an empty name", () => {
+    expect(build("x@group-hover/", ".x").unresolved.map((condition) => condition.value)).toEqual(["group-hover/"]);
+    expect(build("x@peer-has-[.active]/", ".x").unresolved.map((condition) => condition.value)).toEqual(["peer-has-[.active]/"]);
+  });
+
   test("@in-focus -> :where(:focus) .…", () => {
     const { selector } = build("x@in-focus", ".x");
     expect(selector).toBe(":where(:focus) .x");
@@ -59,6 +79,16 @@ describe("attribute conditions", () => {
 
   test('@aria-[expanded=true] -> [aria-expanded="true"]', () => {
     expect(build("x@aria-[expanded=true]", ".x").selector).toBe('.x[aria-expanded="true"]');
+  });
+
+  test("attribute values escape quotes and backslashes when canonicalized", () => {
+    expect(build(String.raw`x@data-[label='a"b\\c']`, ".x").selector).toEqual(String.raw`.x[data-label="a\"b\\c"]`);
+    expect(build(String.raw`x@group-aria-[label='a"b\\c']`, ".x").selector).toEqual(String.raw`.group[aria-label="a\"b\\c"] .x`);
+  });
+
+  test("attribute requoting preserves existing CSS string escapes", () => {
+    expect(build(String.raw`x@data-[label="a\"b"]`, ".x").selector).toEqual(String.raw`.x[data-label="a\"b"]`);
+    expect(build(String.raw`x@data-[label="a\\b"]`, ".x").selector).toEqual(String.raw`.x[data-label="a\\b"]`);
   });
 
   test("NOT on a data attribute -> :not([data-active])", () => {

@@ -4,6 +4,7 @@
 
 TeaCSS does not use `teacss.config.*`. Configuration is resolved from the CSS
 entry: `package.json` `teacss.entry`, then `index.css`, then `src/index.css`.
+Only existing regular files qualify as entry candidates.
 
 ## Usage
 

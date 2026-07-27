@@ -23,6 +23,11 @@ export function isDirectionKey(value: string): value is DirectionKey {
   return Object.hasOwn(directionMap, value);
 }
 
+export function directionSort(direction: DirectionKey): number {
+  if (direction === "") return 0;
+  return directionConflictMap[direction].length === 1 ? 2 : 1;
+}
+
 export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {
   "": ["top", "right", "bottom", "left", "inline-start", "inline-end", "block-start", "block-end"],
   x: ["left", "right"],

@@ -239,6 +239,35 @@ it("keeps config sources synchronized across multiple roots and unloads", async 
   expect(manager.configSources).toEqual([entryB]);
 });
 
+it("unloads every context when the workspace root list becomes empty", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const entry = path.join(workspaceRoot, "index.css");
+  const sourceFile = path.join(workspaceRoot, "src", "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+  await writeFile(entry, "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+  await manager.setRoots([]);
+
+  expect(manager.contextsMap.size).toEqual(0);
+  expect(manager.configSources).toEqual([]);
+  await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toEqual(undefined);
+});
+
+it("does not attach the initial root when roots are cleared during initialization", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const entry = path.join(workspaceRoot, "index.css");
+  await writeFile(entry, "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.setRoots([]);
+  await manager.ready;
+
+  expect(manager.contextsMap.size).toEqual(0);
+  expect(manager.configSources).toEqual([]);
+});
+
 it("does not restore an initial root replaced while initialization is in flight", async () => {
   const tempDir = await createTempWorkspace();
   const workspaceA = path.join(tempDir, "workspace-a");

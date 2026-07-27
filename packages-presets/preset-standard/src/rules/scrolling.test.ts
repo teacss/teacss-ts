@@ -148,6 +148,9 @@ describe("scroll-margin", () => {
   assertMerge(["scroll-m:4", "scroll-m-e:8"], "scroll-m:4 scroll-m-e:8");
   assertMerge(["scroll-m-e:8", "scroll-m:4"], "scroll-m:4");
   assertMerge(["scroll-m:4", "scroll-m:8"], "scroll-m:8");
+
+  assertRule(["scroll-m:4", "scroll-m-x:8", "scroll-m-l:12"], ".scroll-m\\:4{scroll-margin:calc(var(--spacing) * 4);}.scroll-m-x\\:8{scroll-margin-left:calc(var(--spacing) * 8);scroll-margin-right:calc(var(--spacing) * 8);}.scroll-m-l\\:12{scroll-margin-left:calc(var(--spacing) * 12);}");
+  assertRule(["scroll-m-l:12", "scroll-m-x:8", "scroll-m:4"], ".scroll-m\\:4{scroll-margin:calc(var(--spacing) * 4);}.scroll-m-x\\:8{scroll-margin-left:calc(var(--spacing) * 8);scroll-margin-right:calc(var(--spacing) * 8);}.scroll-m-l\\:12{scroll-margin-left:calc(var(--spacing) * 12);}");
 });
 
 describe("scroll-padding", () => {
@@ -182,6 +185,9 @@ describe("scroll-padding", () => {
   assertMerge(["scroll-p:4", "scroll-p-e:8"], "scroll-p:4 scroll-p-e:8");
   assertMerge(["scroll-p-e:8", "scroll-p:4"], "scroll-p:4");
   assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
+
+  assertRule(["scroll-p:4", "scroll-p-y:8", "scroll-p-t:12"], ".scroll-p\\:4{scroll-padding:calc(var(--spacing) * 4);}.scroll-p-y\\:8{scroll-padding-top:calc(var(--spacing) * 8);scroll-padding-bottom:calc(var(--spacing) * 8);}.scroll-p-t\\:12{scroll-padding-top:calc(var(--spacing) * 12);}");
+  assertRule(["scroll-p-t:12", "scroll-p-y:8", "scroll-p:4"], ".scroll-p\\:4{scroll-padding:calc(var(--spacing) * 4);}.scroll-p-y\\:8{scroll-padding-top:calc(var(--spacing) * 8);scroll-padding-bottom:calc(var(--spacing) * 8);}.scroll-p-t\\:12{scroll-padding-top:calc(var(--spacing) * 12);}");
 });
 
 describe("scrollbar", () => {

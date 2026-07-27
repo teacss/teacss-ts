@@ -43,7 +43,7 @@ function compareCodeUnits(left: string, right: string): number {
 }
 
 function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
-  return left === undefined ? 0 : compareCodeUnits(left, right ?? "");
+  return compareCodeUnits(left ?? "", right ?? "");
 }
 
 function compareParents(parentOrders: ReadonlyMap<string, number>, first: string, second: string): number {

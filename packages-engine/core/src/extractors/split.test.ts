@@ -51,6 +51,40 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(tokens(`const variants = { active:['content:["hi"]', 'p:4'] }`)).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
   });
 
+  it("does not mask string arrays after quoted or computed object keys", () => {
+    expect(tokens('const variants = {"active":["p:4", "m:2"]}')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
+    expect(tokens('const variants = {["active"]:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
+  });
+
+  it("does not mask string arrays after Unicode or regex computed object keys", () => {
+    expect(tokens('const variants = {活跃:["p:4", "m:2"]}')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
+    expect(tokens('const variants = {𐐀:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
+    expect(tokens('const variants = {[/]/]:["p:4", "m:2"]}')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
+    expect(tokens('const variants = {[/[/]/]:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
+    expect(tokens('const variants = {[/\\]]/]:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
+    expect(tokens('const variants = {[/\\[/]:["p:4"]}')).toEqual(expect.arrayContaining(["p:4"]));
+    expect(tokens('const view=<div></div>;const variants={[/]/]:["p:4"]}')).toEqual(expect.arrayContaining(["p:4"]));
+  });
+
+  it("keeps generic computed object keys independent of JavaScript regex heuristics", () => {
+    expect(tokens('const variants = {[𐐀 / values[0]]:["p:4"]}')).toEqual(expect.arrayContaining(["p:4"]));
+    expect(tokens('const variants = {[count++ / values[0]]:["m:2"]}')).toEqual(expect.arrayContaining(["m:2"]));
+  });
+
+  it("keeps many computed object string arrays on a linear-time path", () => {
+    const entries = 4_000;
+    const source = `const variants={${'[0]:["p:4"],'.repeat(entries)}}`;
+    const startedAt = performance.now();
+    const result = tokens(source);
+
+    expect(result.filter((token) => token === "p:4").length).toEqual(entries);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  it("does not confuse selector-prefixed arbitrary declarations with computed object keys", () => {
+    expect(tokens('[&]:content:["p:4"]')).toEqual(['[&]:content:["p:4"]']);
+  });
+
   it("distributes grouped conditions inside compact object string arrays", () => {
     expect(tokens('const variants = { active:["{p:4;m:2}@hover"] }')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
   });
@@ -174,5 +208,48 @@ describe("extractorSplit", () => {
     expect(extractorSplit.name).toBe("@teacss/core/extractor-split");
     const out = extractorSplit.extract!({ code: 'content:[""] flex', id: "x.tsx" } as never) as string[];
     expect(out).toContain('content:[""]');
+  });
+
+  it("extracts valid unquoted HTML class attributes", () => {
+    const out = extractorSplit.extract!({ code: "<div class=p:4 CLASS=m:2 data-note=/*></div><div data-note=/* class=d:flex></div>", id: "x.html" } as never) as string[];
+
+    expect(out).toEqual(expect.arrayContaining(["p:4", "m:2", "d:flex"]));
+  });
+
+  it("does not confuse slash-prefixed unquoted attribute values with source comments", () => {
+    const blockSlash = extractorSplit.extract!({ code: "<div data-note= /* class=p:4></div>", id: "x.html" } as never) as string[];
+    const lineSlash = extractorSplit.extract!({ code: "<div data-note= // class=m:2></div>", id: "x.html" } as never) as string[];
+
+    expect(blockSlash.includes("p:4")).toEqual(true);
+    expect(lineSlash.includes("m:2")).toEqual(true);
+  });
+
+  it("does not treat suffixed attribute names as class attributes", () => {
+    const out = extractorSplit.extract!({ code: "<div data-class=p:4 x-class=m:2></div>", id: "x.html" } as never) as string[];
+
+    expect(out.includes("p:4")).toEqual(false);
+    expect(out.includes("m:2")).toEqual(false);
+  });
+
+  it("does not treat class-like text inside another attribute or outside a tag as an unquoted class", () => {
+    const inAttribute = extractorSplit.extract!({ code: '<div title="not class=p:4"></div>', id: "x.html" } as never) as string[];
+    const outsideTag = extractorSplit.extract!({ code: 'const note = "not class=m:2"', id: "x.ts" } as never) as string[];
+    const comparison = extractorSplit.extract!({ code: "const ok=left<right /* class=p:4 */ > 0", id: "x.ts" } as never) as string[];
+    const unfinishedComparison = extractorSplit.extract!({ code: "const x=left<right\nclass=m:2", id: "x.ts" } as never) as string[];
+    const closingTag = extractorSplit.extract!({ code: "</div class=p:4>", id: "x.html" } as never) as string[];
+
+    expect(inAttribute.includes("p:4")).toEqual(false);
+    expect(outsideTag.includes("m:2")).toEqual(false);
+    expect(comparison.includes("p:4")).toEqual(false);
+    expect(unfinishedComparison.includes("m:2")).toEqual(false);
+    expect(closingTag.includes("p:4")).toEqual(false);
+  });
+
+  it("keeps mixed quoted and unquoted class tokens in source order", () => {
+    const unquotedFirst = extractorSplit.extract!({ code: '<div class=p:4 class="m:2"></div>', id: "x.html" } as never) as string[];
+    const quotedFirst = extractorSplit.extract!({ code: '<div class="m:2" class=p:4></div>', id: "x.html" } as never) as string[];
+
+    expect(unquotedFirst.filter((token) => token === "p:4" || token === "m:2")).toEqual(["p:4", "m:2"]);
+    expect(quotedFirst.filter((token) => token === "p:4" || token === "m:2")).toEqual(["m:2", "p:4"]);
   });
 });

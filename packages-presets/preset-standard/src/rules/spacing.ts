@@ -1,8 +1,8 @@
-import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
 import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
-import { directionMap, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
+import { directionMap, directionSort, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -69,14 +69,21 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
   // property-side `-m:4`. The value may therefore start with `-`.
   return [
     matcher,
-    ([, matchedDirection, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ([, matchedDirection, size]: string[], context: RuleContext<Theme>): CSSValueInput | undefined => {
+      const { symbols, theme } = context;
       const v = property === "inset" ? resolveInsetValue(size, theme) : property === "padding" ? resolvePaddingValue(size, theme) : resolveSpacingValue(size, theme);
       if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
       if (property === "inset") {
-        return insetEdgeMap[direction].map((p) => [p, v]);
+        return {
+          [symbols.sort]: directionSort(direction),
+          ...Object.fromEntries(insetEdgeMap[direction].map((name) => [name, v])),
+        };
       }
-      return directionMap[direction].map((item) => [`${property}${item}`, v]);
+      return {
+        [symbols.sort]: directionSort(direction),
+        ...Object.fromEntries(directionMap[direction].map((suffix) => [`${property}${suffix}`, v])),
+      };
     },
     { autocomplete },
   ];

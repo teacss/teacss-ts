@@ -90,6 +90,11 @@ describe("transformThemeFn", () => {
     expect(transformThemeFn("color: x-theme(colors.red)", theme)).toBe("color: x-theme(colors.red)");
   });
 
+  it("does not rewrite theme calls inside CSS strings or comments", () => {
+    expect(transformThemeFn('content: "theme(colors.red)"; color: theme(colors.red)', theme)).toEqual('content: "theme(colors.red)"; color: #f00');
+    expect(transformThemeFn("content: 'escaped \\' theme(colors.red)'; /* theme(spacing.4) */ padding: theme(spacing.4)", theme)).toEqual("content: 'escaped \\' theme(colors.red)'; /* theme(spacing.4) */ padding: 1rem");
+  });
+
   it("replaces resolved empty-string values", () => {
     expect(transformThemeFn("before theme(empty) after", theme)).toEqual("before  after");
   });

@@ -384,6 +384,8 @@ and completion suggestions; an invalid candidate falls back without discarding
 other completions. Leave it disabled to skip completion color resolution. The
 nearest nested CSS entry owns a document, and entry-topology watchers detect
 conventional or `package.json#teacss.entry` targets created after a parent
-context loads. The VS Code extension starts its language client after finding
-an explicit `teacss.root`, a conventional TeaCSS entry, or a package entry.
+context loads. Workspace-folder additions and removals update active roots
+without restarting the server, and config reloads republish diagnostics for
+open CSS documents. The VS Code extension starts its language client after
+finding an explicit `teacss.root`, a conventional TeaCSS entry, or a package entry.
 Use `TeaCSS: Restart Language Server` to force a manual start.

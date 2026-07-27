@@ -16,6 +16,9 @@ await autocomplete.suggest("bg-color:r");
 await autocomplete.suggestInFile(code, offset);
 ```
 
+File-aware suggestions recognize both quoted class attributes and valid
+unquoted values such as `class=p:`.
+
 Used by `@teacss/language-service`.
 
 ## Status

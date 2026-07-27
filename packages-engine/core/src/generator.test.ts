@@ -62,6 +62,37 @@ test("CSS ordering is stable when raw and selector rules share an index", async 
   expect(interleaved).toEqual(forward);
 });
 
+test("CSS ordering is independent of raw and selector input order", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^kind:(raw|rule)$/,
+        ([, kind]) => {
+          if (kind === "raw") return "z{}";
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+
+  const rawFirst = (await generator.generate(["kind:raw", "kind:rule"], { preflights: false, minify: true })).css;
+  const selectorFirst = (await generator.generate(["kind:rule", "kind:raw"], { preflights: false, minify: true })).css;
+
+  expect(rawFirst).toEqual("z{}.kind\\:rule{color:red;}");
+  expect(selectorFirst).toEqual(rawFirst);
+});
+
+test("default extraction generates valid unquoted HTML class attributes", async () => {
+  const generator = await createGenerator({
+    rules: [["p:4", { padding: "1rem" }]],
+  });
+
+  const result = await generator.generate("<div class=p:4></div>", { preflights: false, minify: true, safelist: false });
+
+  expect(result.css).toEqual(".p\\:4{padding:1rem;}");
+  expect(result.matched).toEqual(new Set(["p:4"]));
+});
+
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
   const generator = await createGenerator({
     rules: [
@@ -416,6 +447,70 @@ test("recursive shortcuts still match variants inside an expansion", async () =>
   const result = await generator.generate("outer", { minify: true, preflights: false });
 
   expect(result.css).toEqual(".outer:hover{color:red;}");
+});
+
+test("nested shortcuts retain every branch from array-return variants", async () => {
+  const generator = await createGenerator({
+    variants: [
+      {
+        name: "branch",
+        multiPass: false,
+        match(matcher) {
+          if (!matcher.endsWith("@branch")) return;
+          const inner = matcher.slice(0, -7);
+          return [
+            { matcher: inner, selector: (selector) => `${selector}:hover` },
+            { matcher: inner, selector: (selector) => `${selector}:focus` },
+          ];
+        },
+      },
+    ],
+    shortcuts: [
+      ["leaf", [{ color: "red" }]],
+      ["outer", "leaf@branch"],
+    ],
+  });
+
+  const direct = await generator.generate("leaf@branch", { minify: true, preflights: false });
+  const nested = await generator.generate("outer", { minify: true, preflights: false });
+
+  expect(direct.css).toEqual(".leaf\\@branch:focus,.leaf\\@branch:hover{color:red;}");
+  expect(nested.css).toEqual(".outer:focus,.outer:hover{color:red;}");
+});
+
+test("nested shortcuts deduplicate equivalent string recursion before resolving branches", async () => {
+  const generator = await createGenerator({
+    rules: [["plain", { color: "red" }]],
+    variants: [
+      {
+        name: "branch",
+        multiPass: false,
+        match(matcher) {
+          if (!matcher.endsWith("@branch")) return;
+          const inner = matcher.slice(0, -7);
+          return [
+            { matcher: inner, selector: (selector) => `${selector}:hover` },
+            { matcher: inner, selector: (selector) => `${selector}:focus` },
+          ];
+        },
+      },
+    ],
+    shortcuts: [
+      ["leaf", "plain"],
+      ["outer", "leaf@branch"],
+    ],
+  });
+  let branchExpansions = 0;
+  const expandConfiguredExpansions = generator.expandConfiguredExpansions.bind(generator);
+  generator.expandConfiguredExpansions = async (...args) => {
+    if (args[0] === "plain@branch") branchExpansions++;
+    return expandConfiguredExpansions(...args);
+  };
+
+  const result = await generator.generate("outer", { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".outer:focus,.outer:hover{color:red;}");
+  expect(branchExpansions).toEqual(1);
 });
 
 test("shortcut no-merge markers keep last-value and false-marker behavior", async () => {

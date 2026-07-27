@@ -152,6 +152,23 @@ describe("border-color (full + directional, full color grammar)", () => {
   assertRule("border-a-color:blue", ".border-a-color\\:blue{border-inline-color:blue;}");
 });
 
+describe("dynamic directional border CSS order", () => {
+  assertRule(["border-width:1x", "border-x-width:2x", "border-l-width:3x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
+  assertRule(["border-l-width:3x", "border-x-width:2x", "border-width:1x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
+  assertRule(["border-width:1x", "border-x-width:2", "border-l-width:3x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2{border-left-width:2px;border-right-width:2px;}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
+  assertRule(["border-l-width:3x", "border-x-width:2", "border-width:1x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2{border-left-width:2px;border-right-width:2px;}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
+  assertRule(["border-width:1", "border-x-width:2x", "border-l-width:3"], ".border-width\\:1{border-width:1px;}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3{border-left-width:3px;}");
+  assertRule(["border-l-width:3", "border-x-width:2x", "border-width:1"], ".border-width\\:1{border-width:1px;}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3{border-left-width:3px;}");
+  assertRule(["border-style:$root", "border-x-style:$axis", "border-l-style:$edge"], ".border-style\\:\\$root{border-style:var(--root);}.border-x-style\\:\\$axis{border-left-style:var(--axis);border-right-style:var(--axis);}.border-l-style\\:\\$edge{border-left-style:var(--edge);}");
+  assertRule(["border-l-style:$edge", "border-x-style:$axis", "border-style:$root"], ".border-style\\:\\$root{border-style:var(--root);}.border-x-style\\:\\$axis{border-left-style:var(--axis);border-right-style:var(--axis);}.border-l-style\\:\\$edge{border-left-style:var(--edge);}");
+  assertRule(["border-style:$root", "border-x-style:dashed", "border-l-style:$edge"], ".border-style\\:\\$root{border-style:var(--root);}.border-x-style\\:dashed{border-left-style:dashed;border-right-style:dashed;}.border-l-style\\:\\$edge{border-left-style:var(--edge);}");
+  assertRule(["border-l-style:$edge", "border-x-style:dashed", "border-style:$root"], ".border-style\\:\\$root{border-style:var(--root);}.border-x-style\\:dashed{border-left-style:dashed;border-right-style:dashed;}.border-l-style\\:\\$edge{border-left-style:var(--edge);}");
+  assertRule(["border-style:solid", "border-x-style:$axis", "border-l-style:dotted"], ".border-style\\:solid{border-style:solid;}.border-x-style\\:\\$axis{border-left-style:var(--axis);border-right-style:var(--axis);}.border-l-style\\:dotted{border-left-style:dotted;}");
+  assertRule(["border-l-style:dotted", "border-x-style:$axis", "border-style:solid"], ".border-style\\:solid{border-style:solid;}.border-x-style\\:\\$axis{border-left-style:var(--axis);border-right-style:var(--axis);}.border-l-style\\:dotted{border-left-style:dotted;}");
+  assertRule(["border-color:red", "border-x-color:blue", "border-l-color:green"], ".border-color\\:red{border-color:red;}.border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}.border-l-color\\:green{border-left-color:green;}");
+  assertRule(["border-l-color:green", "border-x-color:blue", "border-color:red"], ".border-color\\:red{border-color:red;}.border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}.border-l-color\\:green{border-left-color:green;}");
+});
+
 describe("border-style", () => {
   assertRule("border-style:solid", ".border-style\\:solid{border-style:solid;}");
   assertRule("border-style:dashed", ".border-style\\:dashed{border-style:dashed;}");

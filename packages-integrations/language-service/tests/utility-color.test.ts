@@ -57,6 +57,28 @@ it("uses Core UTF-16 code-unit ordering without locale collation", async () => {
   }
 });
 
+it("keeps raw and selector color ordering independent of parsed input order", async () => {
+  const raw = [0, undefined, "z{color:blue;}", undefined, undefined, undefined, undefined];
+  const selector = [0, ".x", "color:red;", undefined, undefined, undefined, undefined];
+  const rawFirst = {
+    config: { layers: {}, mergeSelectors: true, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
+    async parseToken() {
+      return [[...raw], [...selector]];
+    },
+  };
+  const selectorFirst = {
+    config: { layers: {}, mergeSelectors: true, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
+    async parseToken() {
+      return [[...selector], [...raw]];
+    },
+  };
+
+  expect((await getUtilityColor(rawFirst as never, "ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(selectorFirst as never, "ordered")).colorString).toEqual("blue");
+});
+
 it("preserves generated rule ordering when one utility emits multiple colors", async () => {
   const generator = await createGenerator({
     rules: [["multi", [{ color: "red" }, { color: "blue" }]]],

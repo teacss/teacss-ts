@@ -1316,6 +1316,118 @@ it("replaces the completed CSS hash when a watch rebuild finishes scanning", asy
   expect(firstHash === secondHash).toEqual(false);
 });
 
+it("removes production tokens from modules that leave the watch graph", async () => {
+  const plugins = pluginTeacss({
+    presets: [presetStandard()],
+    content: { filesystem: [] },
+  });
+  const main = plugins[0] as any;
+  const buildContext = { addWatchFile() {} };
+  const detachedId = join(root, "detached.tsx");
+  const activeId = join(root, "active.tsx");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  main.buildStart.call(buildContext);
+  const firstPlaceholder = await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', detachedId);
+  await main.transform('<div class="m:2"></div>', activeId);
+  await main.buildEnd.call({
+    getModuleInfo: () => ({}),
+    getModuleIds: () => [resolved, detachedId, activeId].values(),
+  });
+  const firstBundle: Record<string, any> = {
+    "entry.css": { type: "asset", fileName: "entry.css", source: firstPlaceholder },
+  };
+  await main.generateBundle({}, firstBundle);
+  expect(firstBundle["entry.css"].source.includes(".p\\:4")).toEqual(true);
+  expect(firstBundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
+
+  main.buildStart.call(buildContext);
+  const secondPlaceholder = await main.load(resolved);
+  await main.transform('<div class="m:2"></div>', activeId);
+  await main.buildEnd.call({
+    getModuleInfo: () => ({}),
+    getModuleIds: () => [resolved, activeId].values(),
+  });
+  const secondBundle: Record<string, any> = {
+    "entry.css": { type: "asset", fileName: "entry.css", source: secondPlaceholder },
+  };
+  await main.generateBundle({}, secondBundle);
+  expect(secondBundle["entry.css"].source.includes(".p\\:4")).toEqual(false);
+  expect(secondBundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
+});
+
+it("reconciles production modules when the virtual entry leaves the watch graph", async () => {
+  const plugins = pluginTeacss({
+    presets: [presetStandard()],
+    content: { filesystem: [] },
+  });
+  const main = plugins[0] as any;
+  const api = plugins[1] as any;
+  const ctx = api.api.getContext();
+  const buildContext = { addWatchFile() {} };
+  const detachedId = join(root, "detached-with-entry.tsx");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  main.buildStart.call(buildContext);
+  await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', detachedId);
+  await main.buildEnd.call({
+    getModuleInfo: () => ({}),
+    getModuleIds: () => [resolved, detachedId].values(),
+  });
+  expect(ctx.modules.has(detachedId)).toEqual(true);
+
+  main.buildStart.call(buildContext);
+  await main.buildEnd.call({
+    getModuleInfo: () => null,
+    getModuleIds: () => [].values(),
+  });
+
+  expect(ctx.modules.has(detachedId)).toEqual(false);
+  expect(api.augmentChunkHash()).toEqual(undefined);
+});
+
+it("preserves transformer-owned modules outside the Rollup graph", async () => {
+  const activeId = join(root, "transformer-owner.tsx");
+  const virtualId = join(root, "transformer-owner.virtual.tsx");
+  const plugins = pluginTeacss({
+    presets: [presetStandard()],
+    content: { filesystem: [] },
+    transformers: [
+      {
+        name: "virtual-content",
+        async transform(_code, id, context) {
+          if (id === activeId) await context.extract('<div class="m:2"></div>', virtualId);
+        },
+      },
+    ],
+  });
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  main.buildStart.call({ addWatchFile() {} });
+  const placeholder = await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', activeId);
+  await main.buildEnd.call({
+    getModuleInfo: () => ({}),
+    getModuleIds: () => [resolved, activeId].values(),
+  });
+
+  const bundle: Record<string, any> = {
+    "entry.css": { type: "asset", fileName: "entry.css", source: placeholder },
+  };
+  await main.generateBundle({}, bundle);
+
+  expect(bundle["entry.css"].source.includes(".p\\:4")).toEqual(true);
+  expect(bundle["entry.css"].source.includes(".m\\:2")).toEqual(true);
+});
+
 it("finalizes the production CSS hash before output rendering begins", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;

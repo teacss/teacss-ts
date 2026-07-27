@@ -1,14 +1,37 @@
-import { isCssNameCharacter } from "./css-identifier";
+import { consumeCssEscape, isCssNameCharacter } from "./css-identifier";
 
 /** Find an exact CSS function token, excluding suffixes such as `mytheme()`. */
 export function findCssFunctionStart(value: string, name: string, searchFrom = 0): number {
   const token = `${name}(`;
-  let start = value.indexOf(token, searchFrom);
-  while (start >= 0) {
-    const previous = value[start - 1];
-    if (start === 0 || (previous !== "\\" && !isCssNameCharacter(previous))) return start;
-    start = value.indexOf(token, start + token.length);
+  let quote: "'" | '"' | undefined;
+
+  for (let index = searchFrom; index <= value.length - token.length; index++) {
+    const character = value[index];
+    if (quote != null) {
+      if (character === "\\") index = (consumeCssEscape(value, index) ?? index + 1) - 1;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === "'" || character === '"') {
+      quote = character;
+      continue;
+    }
+    if (character === "\\") {
+      index = (consumeCssEscape(value, index) ?? index + 1) - 1;
+      continue;
+    }
+    if (character === "/" && value[index + 1] === "*") {
+      const commentEnd = value.indexOf("*/", index + 2);
+      if (commentEnd === -1) return -1;
+      index = commentEnd + 1;
+      continue;
+    }
+    if (!value.startsWith(token, index)) continue;
+
+    const previous = value[index - 1];
+    if (index === 0 || !isCssNameCharacter(previous)) return index;
   }
+
   return -1;
 }
 

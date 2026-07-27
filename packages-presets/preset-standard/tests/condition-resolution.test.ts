@@ -27,6 +27,22 @@ describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024p
     expect(build("w:full@max-[600px]", ".w\\:full").parents).toEqual(["@media (max-width: 600px)"]);
   });
 
+  test("arbitrary min/max accept CSS lengths and reject invalid dimensions", () => {
+    expect(build("x@min-[calc(100px+1rem)]", ".x").parents).toEqual(["@media (min-width: calc(100px + 1rem))"]);
+    expect(build("x@min-[nope]", ".x").unresolved.map((condition) => condition.value)).toEqual(["min-[nope]"]);
+    expect(build("x@max-[50%]", ".x").unresolved.map((condition) => condition.value)).toEqual(["max-[50%]"]);
+  });
+
+  test("named breakpoint constructors reject invalid configured lengths", () => {
+    expect(build("x@tablet", ".x", { breakpoint: { tablet: "wide" } }).unresolved.map((condition) => condition.value)).toEqual(["tablet"]);
+    expect(build("x@max-tablet", ".x", { breakpoint: { tablet: "50%" } }).unresolved.map((condition) => condition.value)).toEqual(["max-tablet"]);
+  });
+
+  test("invalid arbitrary breakpoint syntax cannot be reclaimed by theme names", () => {
+    expect(build("x@min-[wide]", ".x", { breakpoint: { "min-[wide]": "10px" } }).unresolved.map((condition) => condition.value)).toEqual(["min-[wide]"]);
+    expect(build("x@max-[wide]", ".x", { breakpoint: { "[wide]": "10px" } }).unresolved.map((condition) => condition.value)).toEqual(["max-[wide]"]);
+  });
+
   test("breakpoint values come from theme.breakpoint (override flows via resolve context)", () => {
     expect(build("x@md", ".x", { breakpoint: { md: "50em" } }).parents).toEqual(["@media (min-width: 50em)"]);
     // a custom name works too
@@ -67,6 +83,23 @@ describe("container-query conditions", () => {
     expect(build("x@container-sm/sidebar", ".x").parents).toEqual(["@container sidebar (min-width: 24rem)"]);
   });
 
+  test("container constructors validate arbitrary lengths and names", () => {
+    expect(build("x@container-min-[calc(100px/2)]/sidebar", ".x").parents).toEqual(["@container sidebar (min-width: calc(100px / 2))"]);
+    expect(build("x@container-min-[wide]", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-min-[wide]"]);
+    expect(build("x@container-sm/bad.name", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-sm/bad.name"]);
+    expect(build("x@container-sm/", ".x").unresolved.map((condition) => condition.value)).toEqual(["container-sm/"]);
+  });
+
+  test("named container constructors reject invalid configured lengths", () => {
+    expect(build("x@container-card", ".x", undefined, { containers: { card: "wide" } }).unresolved.map((condition) => condition.value)).toEqual(["container-card"]);
+    expect(build("x@container-max-card", ".x", undefined, { containers: { card: "50%" } }).unresolved.map((condition) => condition.value)).toEqual(["container-max-card"]);
+  });
+
+  test("invalid arbitrary container syntax cannot be reclaimed by configured names", () => {
+    expect(build("x@container-min-[wide]", ".x", undefined, { containers: { "min-[wide]": "10px" } }).unresolved.map((condition) => condition.value)).toEqual(["container-min-[wide]"]);
+    expect(build("x@container-max-[wide]", ".x", undefined, { containers: { "[wide]": "10px" } }).unresolved.map((condition) => condition.value)).toEqual(["container-max-[wide]"]);
+  });
+
   test("bare @sm is still the viewport, not a container", () => {
     expect(build("x@sm", ".x").parents).toEqual(["@media (min-width: 768px)"]);
   });
@@ -91,6 +124,19 @@ describe("arbitrary at-rule conditions", () => {
   test("inner : not re-parsed (literal region)", () => {
     const { parents } = build("d:flex@supports(aspect-ratio:1/1)", ".d\\:flex");
     expect(parents).toEqual(["@supports (aspect-ratio:1/1)"]);
+  });
+
+  test("raw at-rules reject empty queries and preserve non-empty query text", () => {
+    expect(build("x@media()", ".x").unresolved.map((condition) => condition.value)).toEqual(["media()"]);
+    expect(build("x@supports( )", ".x").unresolved.map((condition) => condition.value)).toEqual(["supports( )"]);
+    expect(build("x@container()", ".x").unresolved.map((condition) => condition.value)).toEqual(["container()"]);
+    expect(build("x@media( print )", ".x").parents).toEqual(["@media ( print )"]);
+  });
+
+  test("raw at-rules reject unbalanced query structure", () => {
+    expect(build("x@media((x)", ".x").unresolved.map((condition) => condition.value)).toEqual(["media((x)"]);
+    expect(build("x@media(x))", ".x").unresolved.map((condition) => condition.value)).toEqual(["media(x))"]);
+    expect(build('x@supports("x)', ".x").unresolved.map((condition) => condition.value)).toEqual(['supports("x)']);
   });
 
   test("stacks with a selector condition, at-rule outside", () => {
@@ -121,5 +167,20 @@ describe("arbitrary selector conditions (@[…])", () => {
   test("cross-part escape hatch: reference a sibling data-part", () => {
     const { selector } = build("x@[[data-part=trigger][data-state=active]_~_&]", ".x");
     expect(selector).toBe("[data-part=trigger][data-state=active] ~ .x");
+  });
+
+  test("quoted and escaped ampersands remain selector literals", () => {
+    expect(build('x@[[data-label="&"]]', ".x").selector).toEqual('.x[data-label="&"]');
+    expect(build("x@[.icon\\&]", ".x").selector).toEqual(".x.icon\\&");
+  });
+
+  test("top-level selector lists remain unresolved instead of leaking unbound branches", () => {
+    expect(build("x@[:hover,:focus]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:hover,:focus]"]);
+    expect(build("x@[&.active,&[data-active]]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[&.active,&[data-active]]"]);
+  });
+
+  test("unrepresentable repeated or divergent subjects remain unresolved", () => {
+    expect(build("x@[&+&]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[&+&]"]);
+    expect(build("x@[.a_&,.b_&]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[.a_&,.b_&]"]);
   });
 });

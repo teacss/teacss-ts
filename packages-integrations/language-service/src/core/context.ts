@@ -71,12 +71,12 @@ export class ContextManager {
   }
 
   async setRoots(roots: string[]) {
-    const nextRoots = Array.from(new Set(roots.length ? roots : this.workspaceRoots));
+    const nextRoots = Array.from(new Set(roots));
     const currentRoots = Array.from(this.contextsMap.keys());
+    const configuredRootsUnchanged = this.workspaceRoots.length === nextRoots.length && nextRoots.every((root) => this.workspaceRoots.includes(root));
+    const loadedRootsUnchanged = currentRoots.length === nextRoots.length && nextRoots.every((root) => currentRoots.includes(root));
 
-    if (currentRoots.length === nextRoots.length && nextRoots.every((root) => currentRoots.includes(root))) {
-      return;
-    }
+    if (configuredRootsUnchanged && loadedRootsUnchanged) return;
 
     const lifecycleVersion = ++this.lifecycleVersion;
     this.workspaceRoots = nextRoots;

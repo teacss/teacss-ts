@@ -388,6 +388,23 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     }
   }
 
+  async function reconcileBuildModules(moduleIds: Iterable<string>) {
+    const activeIds = new Set(moduleIds);
+    // Only reconcile modules owned by Vite's transform hook. Transformers may
+    // register their own virtual extraction modules in the shared runtime, and
+    // those IDs are intentionally absent from Rollup's module graph.
+    const trackedIds = new Set([...moduleSources.keys(), ...moduleOutputs.keys()]);
+    const removals: Promise<void>[] = [];
+    for (const id of trackedIds) {
+      if (activeIds.has(id)) continue;
+      latestTransforms.delete(id);
+      moduleSources.delete(id);
+      moduleOutputs.delete(id);
+      removals.push(ctx.extract("", id));
+    }
+    await Promise.all(removals);
+  }
+
   async function waitForTransforms() {
     while (pendingTransforms.size) await Promise.all(pendingTransforms);
   }
@@ -467,6 +484,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     async buildEnd(error) {
       if (isDev || error) return;
+      if (typeof this.getModuleIds === "function") await reconcileBuildModules(this.getModuleIds());
       const entryInGraph = buildEntryLoaded || (typeof this.getModuleInfo === "function" && this.getModuleInfo(resolvedEntry) != null);
       if (!entryInGraph) {
         finalizedBuildCssHash = undefined;

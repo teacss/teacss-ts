@@ -91,7 +91,7 @@ function compareCodeUnits(left: string, right: string): number {
 }
 
 function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
-  return left === undefined ? 0 : compareCodeUnits(left, right ?? "");
+  return compareCodeUnits(left ?? "", right ?? "");
 }
 
 function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
@@ -1131,10 +1131,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (raw !== inputWithoutVariant) {
           const expanded = await this.expandConfiguredExpansions(inputWithoutVariant, context, depth - 1, entries, label, fallback);
           if (expanded) {
-            stringResult = expanded[0].filter(isString).map((item) => raw.replace(inputWithoutVariant, item));
-            inlineResult = (expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
-              return { handles: [...item.handles, ...handles], value: item.value };
-            });
+            stringResult = stringResult ?? [];
+            stringResult.push(...expanded[0].filter(isString).map((item) => raw.replace(inputWithoutVariant, item)));
+            inlineResult = inlineResult ?? [];
+            inlineResult.push(
+              ...(expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
+                return { handles: [...item.handles, ...handles], value: item.value };
+              }),
+            );
           }
         }
       }
@@ -1145,7 +1149,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return [
       [
         await Promise.all(
-          toArray(stringResult).map(async (s) => {
+          uniq(toArray(stringResult)).map(async (s) => {
             return (await this.expandConfiguredExpansions(s, context, depth - 1, entries, label, fallback))?.[0] || (await fallback?.(s, context, depth - 1))?.[0] || [s];
           }),
         ),

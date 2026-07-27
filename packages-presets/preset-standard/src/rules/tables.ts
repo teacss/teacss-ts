@@ -61,6 +61,6 @@ export const tables: Rule<Theme>[] = [
   makeGlobalValueRule(/^empty-cells:(.+)$/, "empty-cells", "empty-cells:[]"),
 
   // border-spacing / bsp (spacing scale, x/y axes)
-  [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],
   [/^border-spacing:(.+)$/, borderSpacing, { autocomplete: ["border-spacing:$spacing"] }],
+  [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],
 ];

@@ -46,7 +46,8 @@ presets, generators, or tooling.
 Class-list integrations can use `splitClassTokens()` to split whitespace while
 preserving spaces inside attached `[]` literal regions. It intentionally keeps
 quotes, semicolons, and group syntax as ordinary token content; source
-extraction remains a separate, broader boundary.
+extraction remains a separate, broader boundary. The default source extractor
+also recognizes valid unquoted HTML class values such as `class=p:4`.
 
 Generic runtime class merging is intentionally separate from the generator:
 

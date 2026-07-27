@@ -98,11 +98,11 @@ export function getCustomEntryCandidate(directory: string): string | undefined {
 /** Find an entry with the same override → convention priority as `@teacss/config`. */
 export function findTeacssEntry(directory: string, options?: { customEntry?: string }): string | undefined {
   const customEntry = options ? options.customEntry : getCustomEntryCandidate(directory);
-  if (customEntry && fs.existsSync(customEntry)) return customEntry;
+  if (customEntry && fs.existsSync(customEntry) && fs.statSync(customEntry).isFile()) return customEntry;
 
   for (const relativeEntry of CONVENTIONAL_ENTRIES) {
     const entry = path.join(directory, relativeEntry);
-    if (!fs.existsSync(entry)) continue;
+    if (!fs.existsSync(entry) || !fs.statSync(entry).isFile()) continue;
     if (hasTeacssDirective(fs.readFileSync(entry, "utf8"))) return entry;
   }
 

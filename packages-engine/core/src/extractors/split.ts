@@ -23,6 +23,118 @@ const bracketSkipFlag = "@teacss-skip-bracket-";
 const bracketSkipRE = /@teacss-skip-bracket-[\da-z]{6}/g;
 const splitBoundaryRE = /[\s'"`;{}]/;
 
+function isMarkupTagStart(code: string, index: number): boolean {
+  return code[index + 1] !== "/" && /[A-Z_$]/i.test(code[index + 1] ?? "");
+}
+
+function isSourceCommentStart(code: string, index: number, braceDepth: number): boolean {
+  if (braceDepth > 0) return true;
+  if (!/\s/.test(code[index - 1] ?? "")) return false;
+
+  let previousIndex = index - 1;
+  while (previousIndex >= 0 && /\s/.test(code[previousIndex])) previousIndex--;
+  return code[previousIndex] !== "=";
+}
+
+function normalizeUnquotedClassAttributes(code: string): string {
+  const replacements: Array<{ end: number; start: number; valueStart: number }> = [];
+  let tagReplacements: Array<{ end: number; start: number; valueStart: number }> = [];
+  let blockComment = false;
+  let braceDepth = 0;
+  let inTag = false;
+  let lineComment = false;
+  let quote: "'" | '"' | "`" | undefined;
+
+  for (let index = 0; index < code.length; index++) {
+    const char = code[index];
+    const next = code[index + 1];
+
+    if (!inTag) {
+      if (code.startsWith("<!--", index)) {
+        const commentEnd = code.indexOf("-->", index + 4);
+        if (commentEnd === -1) break;
+        index = commentEnd + 2;
+      } else if (char === "<" && isMarkupTagStart(code, index)) {
+        inTag = true;
+        tagReplacements = [];
+      }
+      continue;
+    }
+    if (lineComment) {
+      if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") lineComment = false;
+      continue;
+    }
+    if (blockComment) {
+      if (char === "*" && next === "/") {
+        blockComment = false;
+        index++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === "/" && next === "*" && isSourceCommentStart(code, index, braceDepth)) {
+      blockComment = true;
+      index++;
+      continue;
+    }
+    if (char === "/" && next === "/" && isSourceCommentStart(code, index, braceDepth)) {
+      lineComment = true;
+      index++;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (braceDepth > 0) {
+      if (char === "{") {
+        braceDepth++;
+      } else if (char === "}") {
+        braceDepth--;
+      }
+      continue;
+    }
+    if (char === "{") {
+      braceDepth = 1;
+      continue;
+    }
+    if (char === ">") {
+      replacements.push(...tagReplacements);
+      tagReplacements = [];
+      inTag = false;
+      continue;
+    }
+    if (!/\s/.test(code[index - 1] ?? "") || code.slice(index, index + 5).toLowerCase() !== "class") continue;
+
+    let valueStart = index + 5;
+    while (/\s/.test(code[valueStart] ?? "")) valueStart++;
+    if (code[valueStart] !== "=") continue;
+    valueStart++;
+    while (/\s/.test(code[valueStart] ?? "")) valueStart++;
+    if (!code[valueStart] || /[\s"'`={<>]/.test(code[valueStart])) continue;
+
+    let valueEnd = valueStart + 1;
+    while (valueEnd < code.length && !/[\s"'`=<>]/.test(code[valueEnd])) valueEnd++;
+    tagReplacements.push({ end: valueEnd, start: index, valueStart });
+    index = valueEnd - 1;
+  }
+
+  if (replacements.length === 0) return code;
+  const normalized: string[] = [];
+  let cursor = 0;
+  for (const { end, start, valueStart } of replacements) {
+    const value = code.slice(valueStart, end);
+    normalized.push(code.slice(cursor, start), " ".repeat(end - start - value.length - 2), `"${value}"`);
+    cursor = end;
+  }
+  normalized.push(code.slice(cursor));
+  return normalized.join("");
+}
+
 function isSplitBoundary(char: string | undefined): boolean {
   if (!char) return false;
   const charCode = char.charCodeAt(0);
@@ -186,7 +298,7 @@ export const extractorSplit: Extractor = {
   name: "@teacss/core/extractor-split",
   order: 0,
   extract({ code }) {
-    return splitCode(code);
+    return splitCode(normalizeUnquotedClassAttributes(code));
   },
 };
 

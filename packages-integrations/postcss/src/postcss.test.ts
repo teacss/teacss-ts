@@ -485,6 +485,148 @@ it("isolates utility collection across concurrent transforms", async () => {
   expect(outputs.every((result) => result.css.includes(".p\\:4"))).toEqual(true);
 });
 
+it("does not let a concurrent non-entry transform pollute entry utility scans", async () => {
+  const dir = repoTempDir("postcss-non-entry-scan-");
+  const entry = join(dir, "entry.css");
+  const source = join(dir, "content.html");
+  const nonEntry = join(dir, "component.css");
+  const nonEntryCss = '.component{color:theme("colors.brand");@apply leaked-token;@screen md{display:block}}';
+  writeFileSync(source, '<div class="source-token"></div>\n');
+  writeFileSync(nonEntry, nonEntryCss);
+
+  let signalEntryScan!: () => void;
+  let releaseEntryScan!: () => void;
+  const entryScanStarted = new Promise<void>((resolve) => {
+    signalEntryScan = resolve;
+  });
+  const entryScanReleased = new Promise<void>((resolve) => {
+    releaseEntryScan = resolve;
+  });
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: {
+        extractorDefault: false,
+        extractors: [
+          {
+            name: "controlled-concurrent-scan",
+            async extract({ id }: { id?: string }) {
+              if (id === source) {
+                signalEntryScan();
+                await entryScanReleased;
+                return ["source-token"];
+              }
+              if (id === nonEntry) return ["leaked-token"];
+              return [];
+            },
+          },
+        ],
+        rules: [
+          ["source-token", { margin: "1rem" }],
+          ["leaked-token", { padding: "1rem" }],
+        ],
+        theme: {
+          colors: { brand: "#abcdef" },
+          breakpoint: { md: "48rem" },
+        },
+        content: { filesystem: ["content.html"] },
+      } as any,
+    }),
+  ]);
+
+  const entryResultPromise = processor.process("@teacss;", { from: entry }).async();
+  await entryScanStarted;
+  const nonEntryResultPromise = processor.process(nonEntryCss, { from: nonEntry }).async();
+  const [entryResult, nonEntryResult] = await Promise.all([entryResultPromise, nonEntryResultPromise.finally(releaseEntryScan)]);
+
+  expect(nonEntryResult.css.includes("padding:1rem")).toEqual(true);
+  expect(nonEntryResult.css.includes("color:#abcdef")).toEqual(true);
+  expect(nonEntryResult.css.includes("@media (min-width: 48rem)")).toEqual(true);
+  expect(nonEntryResult.css.includes("@apply")).toEqual(false);
+  expect(nonEntryResult.css.includes("theme(")).toEqual(false);
+  expect(nonEntryResult.css.includes("@screen")).toEqual(false);
+  expect(nonEntryResult.messages.some((message) => message.type === "dir-dependency")).toEqual(false);
+  expect(entryResult.css.includes(".source-token")).toEqual(true);
+  expect(entryResult.css.includes(".leaked-token")).toEqual(false);
+});
+
+it("does not let an older entry scan restore a source pruned by a newer scan", async () => {
+  const dir = repoTempDir("postcss-entry-scan-race-");
+  const entry = join(dir, "entry.css");
+  const source = join(dir, "content.html");
+  writeFileSync(source, '<div class="stale-token"></div>\n');
+
+  let signalOlderScan!: () => void;
+  let releaseOlderScan!: () => void;
+  let signalNewerPrune!: () => void;
+  let releaseNewerPrune!: () => void;
+  const olderScanStarted = new Promise<void>((resolve) => {
+    signalOlderScan = resolve;
+  });
+  const olderScanReleased = new Promise<void>((resolve) => {
+    releaseOlderScan = resolve;
+  });
+  const newerPruneFinished = new Promise<void>((resolve) => {
+    signalNewerPrune = resolve;
+  });
+  const newerPruneReleased = new Promise<void>((resolve) => {
+    releaseNewerPrune = resolve;
+  });
+  let inlineCalls = 0;
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: {
+        extractorDefault: false,
+        extractors: [
+          {
+            name: "controlled-entry-scan",
+            async extract({ id }: { id?: string }) {
+              if (id !== source) return [];
+              signalOlderScan();
+              await olderScanReleased;
+              return ["stale-token"];
+            },
+          },
+        ],
+        rules: [["stale-token", { color: "red" }]],
+        content: {
+          filesystem: ["*.html"],
+          inline: [
+            async () => {
+              inlineCalls++;
+              if (inlineCalls === 2) {
+                signalNewerPrune();
+                await newerPruneReleased;
+              }
+              return "";
+            },
+          ],
+        },
+      } as any,
+    }),
+  ]);
+
+  const olderResultPromise = processor.process("@teacss;", { from: entry }).async();
+  await olderScanStarted;
+  rmSync(source);
+  const newerResultPromise = processor.process("@teacss;", { from: entry }).async();
+
+  try {
+    await newerPruneFinished;
+    releaseOlderScan();
+    await olderResultPromise;
+    releaseNewerPrune();
+
+    const newerResult = await newerResultPromise;
+    expect(newerResult.css.includes(".stale-token")).toEqual(false);
+  } finally {
+    releaseOlderScan();
+    releaseNewerPrune();
+    await Promise.allSettled([olderResultPromise, newerResultPromise]);
+  }
+});
+
 it("scans the filesystem for utilities and injects them at @teacss", async () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-"));
   dirs.push(dir);

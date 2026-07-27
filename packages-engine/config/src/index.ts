@@ -72,11 +72,11 @@ export function findEntry(root: string): string | undefined {
   const override = entryOverride(root);
   if (override) {
     const p = resolve(root, override);
-    if (fs.existsSync(p)) return p;
+    if (fs.existsSync(p) && fs.statSync(p).isFile()) return p;
   }
   for (const rel of ENTRY_CANDIDATES) {
     const p = join(root, rel);
-    if (fs.existsSync(p) && hasTeacssDirective(p)) return p;
+    if (fs.existsSync(p) && fs.statSync(p).isFile() && hasTeacssDirective(p)) return p;
   }
   return undefined;
 }

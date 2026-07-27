@@ -12,19 +12,45 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { decodeConditionBracket } from "./bracket-value";
 
 /** ARIA states exposed as booleans → `[aria-x="true"]`. */
 const ARIA_BOOLEANS = new Set(["busy", "checked", "disabled", "expanded", "grabbed", "hidden", "pressed", "readonly", "required", "selected"]);
 
+function quoteAttributeValue(value: string): string {
+  if (value.startsWith('"') && value.endsWith('"')) return value;
+  if (value.startsWith("'") && value.endsWith("'")) {
+    let quoted = '"';
+    for (let index = 1; index < value.length - 1; index++) {
+      const character = value[index];
+      if (character === "\\") {
+        const escaped = value[index + 1];
+        if (escaped === "'") {
+          quoted += "'";
+          index++;
+        } else {
+          quoted += character;
+          if (escaped != null) {
+            quoted += escaped;
+            index++;
+          }
+        }
+      } else {
+        quoted += character === '"' ? '\\"' : character;
+      }
+    }
+    return `${quoted}"`;
+  }
+  return `"${value.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+}
+
 /** Turn `k=v` / `k` inside an arbitrary bracket into an attribute selector body. */
 function bracketToAttr(prefix: string, body: string): string {
-  const eq = body.indexOf("=");
+  const eq = findFirstTopLevelDelimiter(body, "=");
   if (eq === -1) return `[${prefix}-${body}]`;
   const key = body.slice(0, eq);
-  let val = body.slice(eq + 1);
-  // strip surrounding quotes if the user wrote them, then re-quote canonically
-  if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1);
-  return `[${prefix}-${key}="${val}"]`;
+  return `[${prefix}-${key}=${quoteAttributeValue(body.slice(eq + 1))}]`;
 }
 
 /**
@@ -39,8 +65,9 @@ export function resolveAttrSuffix(value: string): string | undefined {
     const rest = value.slice(prefix.length + 1);
 
     // arbitrary: data-[size=large] / aria-[expanded=true]
-    const arb = rest.match(/^\[([^\]]*)\]$/);
-    if (arb) return bracketToAttr(prefix, arb[1]);
+    const arbitrary = decodeConditionBracket(rest);
+    if (arbitrary != null) return bracketToAttr(prefix, arbitrary);
+    if (rest.startsWith("[") || rest.endsWith("]")) return undefined;
 
     // known aria boolean -> [aria-x="true"]; unknown aria leaves it for the arbitrary form
     if (prefix === "aria") return ARIA_BOOLEANS.has(rest) ? `[aria-${rest}="true"]` : undefined;

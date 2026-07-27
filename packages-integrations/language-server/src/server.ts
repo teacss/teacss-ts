@@ -30,6 +30,7 @@ let settings: ServerSettings = initializeSettings();
 let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let hasConfigurationCapability = false;
+let hasWorkspaceFoldersCapability = false;
 let hasSemanticTokensRefreshCapability = false;
 let usesSemanticTokenOverlay = false;
 let serverInitialized = false;
@@ -54,6 +55,10 @@ function resolveConfiguredRoots(root: string | string[] | undefined): string[] {
     workspaceFileDir: workspaceContext.fileDir,
     workspaceFolderPaths: workspaceContext.folderPaths,
   });
+}
+
+function hasConfiguredRoots(root: string | string[] | undefined): boolean {
+  return typeof root === "string" ? root.length > 0 : Array.isArray(root) && root.some(Boolean);
 }
 
 async function applyConfiguredRoots() {
@@ -98,6 +103,7 @@ function createService() {
     if (managedContextChanges) return;
     void updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
     void refreshSemanticTokens();
+    void refreshOpenDiagnostics();
   };
   service.events.on("contextLoaded", handleContextChange);
   service.events.on("contextReload", handleContextChange);
@@ -174,6 +180,7 @@ function waitForInitialSetup() {
 connection.onInitialize((params) => {
   hasWatchedFilesCapability = !!params.capabilities.workspace?.didChangeWatchedFiles?.dynamicRegistration;
   hasConfigurationCapability = !!params.capabilities.workspace?.configuration;
+  hasWorkspaceFoldersCapability = !!params.capabilities.workspace?.workspaceFolders;
   hasSemanticTokensRefreshCapability = !!params.capabilities.workspace?.semanticTokens?.refreshSupport;
   const initializationOptions = normalizeInitializationOptions(params.initializationOptions);
   usesSemanticTokenOverlay = initializationOptions?.semanticTokens === "overlay";
@@ -209,11 +216,18 @@ connection.onInitialize((params) => {
       referencesProvider: true,
       colorProvider: true,
       ...(usesSemanticTokenOverlay ? {} : { semanticTokensProvider: { legend: semanticTokensLegend, full: true } }),
+      ...(hasWorkspaceFoldersCapability ? { workspace: { workspaceFolders: { supported: true, changeNotifications: true } } } : {}),
     },
   };
 });
 
 connection.onInitialized(async () => {
+  if (hasWorkspaceFoldersCapability) {
+    connection.workspace.onDidChangeWorkspaceFolders((event) => {
+      void handleWorkspaceFoldersChange(event).catch((error) => reportServerError("Failed to update workspace folders", error));
+    });
+  }
+
   try {
     const initialSettings = await readWorkspaceConfiguration(
       hasConfigurationCapability,
@@ -258,6 +272,7 @@ async function reloadConfigSources() {
   connection.console.log("🔵 Reloaded.");
   await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
   await refreshSemanticTokens();
+  await refreshOpenDiagnostics();
 }
 
 connection.onDidChangeConfiguration(async (change) => {
@@ -273,6 +288,7 @@ connection.onDidChangeConfiguration(async (change) => {
     if (rootsChanged) {
       if (service) await runManagedContextChange(() => service!.contextManager.setRoots(nextRoots));
       await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+      await refreshOpenDiagnostics();
     }
     if (rootsChanged || semanticTokenSettingsChanged(previousSettings, settings)) {
       await refreshSemanticTokens();
@@ -288,6 +304,7 @@ async function handleReloadConfig() {
     await runManagedContextChange(() => service!.contextManager.reload());
     await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
     await refreshSemanticTokens();
+    await refreshOpenDiagnostics();
     return { success: true };
   }
   return { success: false };
@@ -335,6 +352,36 @@ connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
 async function publishDiagnostics(doc: TextDocument) {
   if (!service || !isCssId(uriToFsPath(doc.uri))) return;
   await diagnosticPublisher.publish(doc);
+}
+
+async function refreshOpenDiagnostics() {
+  await Promise.all(documents.all().map((document) => publishDiagnostics(document)));
+}
+
+async function handleWorkspaceFoldersChange(event: { added: { uri: string }[]; removed: { uri: string }[] }) {
+  await waitForInitialSetup();
+
+  const removedPaths = new Set(event.removed.map((folder) => uriToFsPath(folder.uri)));
+  const nextFolderPaths = workspaceContext.folderPaths.filter((folderPath) => !removedPaths.has(folderPath));
+  for (const folder of event.added) {
+    const folderPath = uriToFsPath(folder.uri);
+    if (!nextFolderPaths.includes(folderPath)) nextFolderPaths.push(folderPath);
+  }
+
+  workspaceContext.folderPaths = nextFolderPaths;
+  workspaceContext.rootPath = nextFolderPaths[0];
+  if (!service && workspaceContext.rootPath) {
+    createService();
+    await getService()?.ready;
+  }
+  if (!service) return;
+
+  clearAllCache();
+  const nextRoots = hasConfiguredRoots(settings.root) ? resolveConfiguredRoots(settings.root) : workspaceContext.folderPaths;
+  await runManagedContextChange(() => service!.contextManager.setRoots(nextRoots));
+  await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+  await refreshSemanticTokens();
+  await refreshOpenDiagnostics();
 }
 
 documents.onDidChangeContent((change) => {

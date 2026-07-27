@@ -29,7 +29,9 @@ targets from nested `package.json#teacss.entry` declarations keep nearest-entry
 resolution live without retaining the broad CSS subscription. Nested-manifest
 scans and entry-topology reload filtering skip `node_modules`, `dist`, `.temp`,
 `.cache`, and `.git`; active config sources remain watched even there.
-Unrelated settings do not refresh semantic tokens.
+Workspace-folder additions and removals update active roots without restarting
+the server. Config reloads and root changes republish diagnostics for open CSS
+documents. Unrelated settings do not refresh semantic tokens.
 
 ## Status
 

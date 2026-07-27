@@ -75,6 +75,14 @@ describe("pseudo conditions — structural", () => {
     expect(build("x@nth-last-[3]", ".x").selector).toBe(".x:nth-last-child(3)");
     expect(build("x@nth-of-type-[odd]", ".x").selector).toBe(".x:nth-of-type(odd)");
   });
+  test("functional pseudo arguments decode spaces and retain nested selectors", () => {
+    expect(build("x@nth-[2n+1_of_.item:not([hidden])]", ".x").selector).toEqual(".x:nth-child(2n+1 of .item:not([hidden]))");
+    expect(build('x@nth-last-[2_of_[data-label="]"]]', ".x").selector).toEqual('.x:nth-last-child(2 of [data-label="]"])');
+  });
+  test("functional pseudo arguments reject empty and unbalanced values", () => {
+    expect(build("x@nth-[]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[]"]);
+    expect(build("x@nth-[2n+1_of_:not(.item]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[2n+1_of_:not(.item]"]);
+  });
 });
 
 describe("pseudo conditions — state aliases", () => {

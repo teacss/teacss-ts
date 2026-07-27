@@ -13,16 +13,10 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
+import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
 export { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
-
-/** Strip a trailing `-[arg]` (e.g. `nth-[2n+1]` → name `nth`, arg `2n+1`). */
-function splitArbitraryArg(value: string): { name: string; arg?: string } {
-  const m = value.match(/^(.*)-\[([^\]]*)\]$/);
-  if (m) return { name: m[1], arg: m[2] };
-  return { name: value };
-}
 
 /**
  * Resolve a named pseudo-class / state / functional-pseudo condition.
@@ -38,9 +32,12 @@ export const pseudoConditionResolver: ConditionResolver = (cond: ParsedCondition
   const stateAttr = getOwn(STATE_ATTRS, cond.value);
   if (stateAttr) return { suffix: stateAttr };
 
-  const { name, arg } = splitArbitraryArg(cond.value);
-  const fn = getOwn(PSEUDO_FUNCTIONS, name);
-  if (fn && arg != null) return { suffix: `${fn}(${arg})` };
+  for (const name of Object.keys(PSEUDO_FUNCTIONS)) {
+    if (!cond.value.startsWith(`${name}-[`)) continue;
+    const fn = getOwn(PSEUDO_FUNCTIONS, name);
+    const arg = decodeConditionBracket(cond.value.slice(name.length + 1));
+    if (fn != null && arg != null) return { suffix: `${fn}(${arg})` };
+  }
 
   return undefined;
 };

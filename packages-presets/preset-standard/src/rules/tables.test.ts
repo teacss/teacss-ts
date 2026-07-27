@@ -85,6 +85,9 @@ describe("border-spacing (bsp, x/y axes)", () => {
   assertMerge(["border-spacing-x:8", "border-spacing:4!"], "border-spacing:4!");
   assertMerge(["border-spacing:4@hover", "border-spacing-x:8"], "border-spacing:4@hover border-spacing-x:8");
   assertMerge(["border-spacing-x:8@hover", "border-spacing:4@hover"], "border-spacing:4@hover");
+
+  assertRule(["border-spacing:4", "border-spacing-x:8"], ".border-spacing\\:4{--T-bsp-x:calc(var(--spacing) * 4);--T-bsp-y:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}.border-spacing-x\\:8{--T-bsp-x:calc(var(--spacing) * 8);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule(["border-spacing-x:8", "border-spacing:4"], ".border-spacing\\:4{--T-bsp-x:calc(var(--spacing) * 4);--T-bsp-y:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}.border-spacing-x\\:8{--T-bsp-x:calc(var(--spacing) * 8);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
 });
 
 describe("W3C: global keywords", () => {

@@ -23,9 +23,11 @@ Projects need a TeaCSS CSS entry, usually `index.css` or `src/index.css`:
 @teacss;
 ```
 
-The extension also follows `package.json#teacss.entry`, including an entry
-created after the workspace opens. `TeaCSS: Restart Language Server` starts the
-server explicitly when automatic discovery is not applicable.
+The extension also follows regular files named by `package.json#teacss.entry`,
+including an entry created after the workspace opens. Workspace folders added
+or removed after startup update the language server without a restart.
+`TeaCSS: Restart Language Server` starts the server explicitly when automatic
+discovery is not applicable.
 
 Color previews are opt-in. Set `teacss.colorPreview: true` to show swatches for
 color utilities in source documents and completion suggestions. The default

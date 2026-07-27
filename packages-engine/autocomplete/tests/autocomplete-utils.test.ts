@@ -23,6 +23,36 @@ describe("searchUsageBoundary", () => {
     expect(searchUsageBoundary(content, content.length, false)?.content).toEqual("p:4");
   });
 
+  it("starts an unquoted class token after the equals sign", () => {
+    const content = "<div class=p:";
+
+    expect(searchUsageBoundary(content, content.length, false)).toEqual({
+      content: "p:",
+      start: 11,
+      end: 13,
+    });
+  });
+
+  it("recognizes case-insensitive unquoted HTML class attributes", () => {
+    const content = "<div CLASS=p:";
+
+    expect(searchUsageBoundary(content, content.length, false)).toEqual({
+      content: "p:",
+      start: 11,
+      end: 13,
+    });
+  });
+
+  it("uses the latest unquoted attribute assignment", () => {
+    const content = "<div id=x class=p:";
+
+    expect(searchUsageBoundary(content, content.length, false)).toEqual({
+      content: "p:",
+      start: 16,
+      end: 18,
+    });
+  });
+
   it("recognizes @apply after a short CSS selector", () => {
     const content = ".a { @apply p:4";
 
@@ -42,6 +72,7 @@ describe("searchAttrKey", () => {
     expect(searchAttrKey(singleQuoted, singleQuoted.length)).toEqual(":class");
     expect(searchAttrKey(unquoted, unquoted.length)).toEqual("data-state");
     expect(searchAttrKey(repeatedEquals, repeatedEquals.length)).toEqual("data=a");
+    expect(searchAttrKey("<div id=x class=p:", 18)).toEqual("class");
     expect(searchAttrKey(closed, closed.length)).toEqual(undefined);
     expect(searchAttrKey('plain class="p:4', 17)).toEqual(undefined);
   });

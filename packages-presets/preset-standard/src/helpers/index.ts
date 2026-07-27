@@ -6,6 +6,7 @@ export {
   type DirectionKey,
   directionKeys,
   directionMap,
+  directionSort,
   flexboxAlignMap,
   flexboxPlaceMap,
   gridDirectionMap,

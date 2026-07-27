@@ -20,6 +20,10 @@ await service.getSemanticTokens(document);
 service.contextManager.releaseDocument(filePath);
 ```
 
+Dynamic hosts can replace the active workspace roots with
+`service.contextManager.setRoots(roots)`. Passing `[]` unloads every context
+and cancels in-flight root loads; it does not restore the constructor roots.
+
 It powers completion, hover previews, document colors, references, diagnostics,
 and semantic tokens. With `colorPreview` enabled, completion color metadata is
 derived from ordered matched rules without running full CSS generation for
