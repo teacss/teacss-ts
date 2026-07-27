@@ -18,5 +18,5 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 - [v00.64 Class variant composition](v00.64-class-variant-composition.md) —
   Accepted, P1. Add a pre-bound `teacss#defineVariants`, an advanced
-  `@teacss/classes#createVariantFactory`, explicit slots, compound slots, and
-  single-parent extension.
+  `@teacss/classes#createVariantFactory`, one explicit `slots.root` component
+  model, compound variants, slot overrides, and single-parent extension.
