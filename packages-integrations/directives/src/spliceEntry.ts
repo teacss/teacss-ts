@@ -11,18 +11,22 @@ interface Edit {
  *
  * - `@teacss;` → replaced by `layers`
  * - `@preset` / `@source` / `@custom {}` → stripped (consumed)
- * - native `@import` → hoisted to the top (CSS requires `@import` first)
+ * - native `@charset` / `@import` → hoisted in CSS-required order
  * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
  * Pure, css-tree-free: exact top-level at-rule ranges are scanned structurally
  * and spliced out of the original.
  */
 export function spliceEntry(entryCss: string, layers: string): string {
+  const charsets: string[] = [];
   const imports: string[] = [];
   const edits: Edit[] = [];
 
   for (const rule of scanTopLevelAtRules(entryCss)) {
-    if (rule.name === "import" && rule.terminator === ";") {
+    if (rule.name === "charset" && rule.terminator === ";") {
+      charsets.push(entryCss.slice(rule.start, rule.end));
+      edits.push({ start: rule.start, end: rule.end, replacement: "" });
+    } else if (rule.name === "import" && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if ((rule.name === "preset" || rule.name === "source") && rule.terminator === ";") {
@@ -44,5 +48,8 @@ export function spliceEntry(entryCss: string, layers: string): string {
   }
   body += entryCss.slice(cursor);
 
-  return (imports.length ? `${imports.join("\n")}\n` : "") + body;
+  const bom = body.startsWith("\uFEFF") ? "\uFEFF" : "";
+  if (bom) body = body.slice(1);
+  const prefix = [...charsets, ...imports];
+  return bom + (prefix.length ? `${prefix.join("\n")}\n` : "") + body;
 }

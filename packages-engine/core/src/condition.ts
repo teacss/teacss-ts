@@ -154,11 +154,19 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
   const unresolved: ParsedCondition[] = [];
 
   for (const cond of conditions) {
+    if (cond.negate && (cond.kind === "pseudo-element" || cond.kind === "target")) {
+      unresolved.push(cond);
+      continue;
+    }
     let result = resolveStructural(cond);
     if (!result) {
       for (const resolver of resolvers) {
         result = resolver(cond, ctx);
         if (result) break;
+        // A resolver may own only a negative form. When it does not, probe the
+        // positive form so an unsupported negation cannot fall through to a
+        // different vocabulary.
+        if (cond.negate && resolver({ ...cond, negate: false }, ctx)) break;
       }
     }
     if (result) resolved.push(result);

@@ -57,7 +57,10 @@ Current language rules:
 - Conditions always follow the utility: write `p:4@hover` and
   `content:empty@::before`, never `hover:p:4` or
   `before:content:empty`. Multiple conditions are ordered AND conditions;
-  `@!disabled` negates one.
+  `@!disabled` negates one. Negation emits only when the positive condition has
+  a representable negative form: self/suffix conditions use `:not(...)`, and
+  query-bearing at-rule parents use CSS `not`. Negated prefixes, targets,
+  pseudo-elements, and queryless parents remain unmatched.
 - Core handles structural conditions on the subject (`@.class`, `@#id`,
   `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
   Presets resolve named and arbitrary conditions. An unresolved condition leaves
@@ -317,11 +320,19 @@ cn("d:block", "reset:li"); // "d:block reset:li"
 ## Tooling and Quality Gate
 
 Build integrations share the CSS entry, runtime, generator, and directives.
-PostCSS directory dependencies and Rsbuild context dependencies cover positive
-`@source` roots so new matching files invalidate a build. Bun's programmatic
-`watchTeacssBuild()` session watches both its module graph and TeaCSS's external
-entry, preset, and content graph; each CLI watch call likewise returns its own
-disposable session and prunes dependencies removed by a successful reload.
+Vite production builds finalize generated rules after module collection, pass
+them through the configured CSS transform/minifier, and hash the final
+stylesheet together with dependent JavaScript references. PostCSS directory
+dependencies and Rsbuild context dependencies cover positive `@source` roots so
+new matching files invalidate a build;
+multiple PostCSS insertion points emit each generated layer at most once, and
+Rsbuild preserves custom entry tests alongside its directive CSS matcher. Bun's
+programmatic `watchTeacssBuild()` session installs known watch roots before
+building, stabilizes tracked or newly discovered inputs without looping on
+unrelated writes, replaces failed watchers, and shares concurrent disposal; each
+CLI watch call likewise returns its own disposable session and prunes
+dependencies removed by a successful reload.
+Recoverable CLI watch errors do not change an embedding process's exit code.
 The inspector exposes live Vite data only when both the request `Host` and the
 actual socket peer are loopback. Editor features flow from autocomplete through
 the language service and stdio server to VS Code.
@@ -329,21 +340,29 @@ the language service and stdio server to VS Code.
 The `teacss.colorPreview` setting controls both source-document and initial
 completion color swatches. When enabled, the language service derives
 completion colors from ordered matched rule fragments instead of running full
-CSS generation per candidate. When disabled, completion skips candidate color
-resolution and returns ordinary completion items while preserving labels,
-replacement data, and list order. The VS Code extension keeps activation
+CSS generation per candidate. A candidate-level color failure degrades only
+that item. When disabled, completion skips candidate color resolution and
+returns ordinary completion items while preserving labels, replacement data,
+and list order. Multiline `@custom` values are split into valid single-line
+semantic tokens with UTF-16 positions. The VS Code extension keeps activation
 lightweight and lazy-loads its language client only after detecting an explicit
 root or TeaCSS CSS entry (or after a manual restart). Entry discovery remains
-live while idle, including custom `package.json` targets that do not exist yet.
+live while idle and after a parent context loads, including nested custom
+`package.json` targets that do not exist yet; the nearest CSS entry owns the
+document.
 
 The language server watches active config sources and entry topology precisely.
-Its broad CSS fallback is only a discovery subscription: unrelated CSS changes
-are filtered before context reload. Semantic-token refresh is limited to
+Its broad CSS fallback exists only before an entry is active. Root-scoped
+conventional-entry watchers and exact targets discovered from nested manifests
+then preserve live topology. Nested-manifest scans and entry-topology reload
+filtering skip `node_modules`, `dist`, `.temp`, `.cache`, and `.git`; active
+config sources remain watched even there. Semantic-token refresh is limited to
 syntax-highlight enablement, strict annotation matching, effective root, and
-loaded-context changes. Settings are normalized at the server boundary;
-incremental updates preserve omitted nested fields, roots contain only strings,
-rem ratios remain finite and positive, and completion limits are clamped to
-whole numbers from `0` through `10,000`.
+loaded-context changes.
+Settings are normalized at the server boundary; incremental updates preserve
+omitted nested fields, roots contain only strings, rem ratios remain finite and
+positive, and completion limits are clamped to whole numbers from `0` through
+`10,000`.
 
 `bun run verify` is the shared CI and release gate: dependency audit, lint,
 typecheck, dependency-ordered builds, packaging checks, example builds,

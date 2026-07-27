@@ -23,8 +23,15 @@ service.contextManager.releaseDocument(filePath);
 It powers completion, hover previews, document colors, references, diagnostics,
 and semantic tokens. With `colorPreview` enabled, completion color metadata is
 derived from ordered matched rules without running full CSS generation for
-every candidate. When disabled, completion skips candidate color resolution
-entirely. The LSP adapter lives in `@teacss/language-server`.
+every candidate; one invalid color candidate falls back to an ordinary item
+without dropping the rest of the list. When disabled, completion skips
+candidate color resolution entirely. The nearest CSS entry wins in nested
+workspaces. Before resolving an already-cached document again, a host can switch
+it to an entry created after a parent context loaded by calling
+`service.contextManager.releaseDocument(filePath)` or
+`service.contextManager.reload()`. Multiline `@custom` values emit valid
+single-line semantic-token segments. The LSP adapter lives in
+`@teacss/language-server`.
 
 ## Status
 

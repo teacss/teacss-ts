@@ -26,6 +26,37 @@ it("derives color metadata from parsed utilities without full CSS generation", a
   expect(parseCalls).toEqual(1);
 });
 
+it("uses Core UTF-16 code-unit ordering without locale collation", async () => {
+  const generator = {
+    config: {
+      layers: { a: 0, z: 0, ä: 0 },
+      mergeSelectors: true,
+      sortLayers: (layers: string[]) => layers,
+    },
+    parentOrders: new Map<string, number>(),
+    async parseToken() {
+      return [
+        [0, ".ä", "color:red;", "", { layer: "a", sort: 0 }, { currentSelector: ".ä" }],
+        [0, ".z", "color:red;", "", { layer: "a", sort: 0 }, { currentSelector: ".z" }],
+        [0, ".parent-z", "color:blue;", "@supports (z)", { layer: "a" }],
+        [0, ".parent-ä", "color:green;", "@supports (ä)", { layer: "a" }],
+        [0, ".layer-z", "color:purple;", "", { layer: "z" }],
+        [0, ".layer-ä", "color:orange;", "", { layer: "ä" }],
+      ];
+    },
+  };
+  const localeCompare = String.prototype.localeCompare;
+  String.prototype.localeCompare = () => {
+    throw new Error("locale collation must not affect completion colors");
+  };
+
+  try {
+    expect((await getUtilityColor(generator as never, "ordered")).colorString).toEqual("red");
+  } finally {
+    String.prototype.localeCompare = localeCompare;
+  }
+});
+
 it("preserves generated rule ordering when one utility emits multiple colors", async () => {
   const generator = await createGenerator({
     rules: [["multi", [{ color: "red" }, { color: "blue" }]]],

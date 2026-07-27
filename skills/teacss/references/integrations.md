@@ -82,7 +82,10 @@ import "virtual:teacss.css";
 ```
 
 The plugin scans Vite modules, transforms TeaCSS CSS directives, and serves the
-generated virtual stylesheet.
+generated virtual stylesheet. Production generation waits for all transformed
+modules, follows the configured Vite CSS transform/minifier, and hashes the
+final CSS contents. JavaScript chunks also include that digest so rewritten CSS
+references invalidate their hashes. Fixed asset names remain fixed.
 
 ## Astro
 
@@ -117,6 +120,8 @@ export default defineConfig({
 The Rsbuild integration generates utilities, inlines directives, and can
 optimize output with lightningcss. Positive `@source` globs register stable
 context dependencies, so creating a new matching file triggers a rebuild.
+With directive transforms enabled, a custom non-`.css` entry `test` is combined
+with the default CSS matcher rather than replaced by it.
 
 ## Bun Build
 
@@ -150,6 +155,11 @@ const session = await watchTeacssBuild(
 await session.dispose();
 ```
 
+Known watch roots are active before a build starts. Inputs discovered outside
+those roots trigger a stabilizing rebuild, and concurrent `dispose()` calls wait
+on the same in-flight build/callback drain. Unrelated writes inside a broad
+watch root do not force stabilization.
+
 ## PostCSS
 
 ```js
@@ -164,7 +174,8 @@ The PostCSS plugin injects generated utilities into the current stylesheet and
 transforms `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Use `@teacss;`
 to choose the injection point. Positive `@source` globs also produce stable
 directory dependencies for runners that support PostCSS dependency messages;
-relative globs resolve from the CSS entry directory.
+relative globs resolve from the CSS entry directory. Across multiple `@teacss`
+insertion points, each generated layer is emitted at most once.
 
 ## CLI
 
@@ -178,7 +189,8 @@ The CLI resolves the same CSS entry as integrations. It generates CSS and
 watches files. A programmatic `build({ watch: true })` call returns an
 independently disposable session; disposing one call does not stop another.
 Disposal cancels queued builds and waits for active watch work before it
-resolves.
+resolves. Recoverable background errors are logged without changing the
+embedding process's exit code.
 Class sorting is intentionally editor-owned, not a CLI feature.
 
 ## Local Preset Transform Cache
@@ -368,8 +380,10 @@ Generic merger APIs are not exported from `@teacss/core`; the generator has no
 Language tooling resolves behavior from the active CSS entry, so examples and
 diagnostics should reflect the same `@preset`, `@source`, and `@custom` data as
 the build. `teacss.colorPreview` enables color swatches in both source documents
-and completion suggestions; leave it disabled to skip completion color
-resolution. The VS Code extension starts its language client after finding an
-explicit `teacss.root`, a conventional TeaCSS entry, or a
-`package.json#teacss.entry`; creating an entry after the workspace opens is
-also detected. Use `TeaCSS: Restart Language Server` to force a manual start.
+and completion suggestions; an invalid candidate falls back without discarding
+other completions. Leave it disabled to skip completion color resolution. The
+nearest nested CSS entry owns a document, and entry-topology watchers detect
+conventional or `package.json#teacss.entry` targets created after a parent
+context loads. The VS Code extension starts its language client after finding
+an explicit `teacss.root`, a conventional TeaCSS entry, or a package entry.
+Use `TeaCSS: Restart Language Server` to force a manual start.

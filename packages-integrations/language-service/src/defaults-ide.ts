@@ -67,8 +67,7 @@ export function getIdeCommentRanges(code: string): [number, number][] {
  */
 export const defaultIdeMatchInclude: RegExp[] = [
   // String literals
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: ignore
-  /(['"`])[^\x01]*?\1/g,
+  /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`/g,
   // HTML tags
   /<[^/?<>0-9$_!"'](?:"[^"]*"|'[^']*'|[^>])+>/g,
   // CSS directives

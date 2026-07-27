@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
@@ -532,6 +532,116 @@ describe("@teacss/bun watchTeacssBuild", () => {
     }
   });
 
+  it("rebuilds when a source changes during the initial Bun build", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-initial-race-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, "old\n");
+
+    const builtSources: string[] = [];
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      builtSources.push(readFileSync(source, "utf8"));
+      if (buildCalls === 1) writeFileSync(source, "new\n");
+      return fakeBuildOutput(true);
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+        },
+      );
+
+      await waitForBuildVersion(session, 2);
+      expect(builtSources.slice(0, 2)).toEqual(["old\n", "new\n"]);
+      expect(session.version).toEqual(2);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("rebuilds after a module input is discovered outside the active watch roots", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-module-race-"));
+    const externalRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-external-input-"));
+    const entry = join(watchRoot, "entry.ts");
+    const dependency = join(externalRoot, "dependency.ts");
+    writeFileSync(entry, "export {};\n");
+    writeFileSync(dependency, "old\n");
+
+    const builtSources: string[] = [];
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      builtSources.push(readFileSync(dependency, "utf8"));
+      if (buildCalls === 1) writeFileSync(dependency, "new\n");
+      return fakeBuildOutput(true, [dependency]);
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [entry], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: [] } },
+          debounce: 5,
+        },
+      );
+
+      await waitForBuildVersion(session, 2);
+      expect(builtSources.slice(0, 2)).toEqual(["old\n", "new\n"]);
+      expect(session.version).toEqual(2);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+      rmSync(externalRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("does not repeatedly rebuild for an unrelated artifact written inside a watched root", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-artifact-"));
+    const source = join(watchRoot, "entry.ts");
+    const artifact = join(watchRoot, "artifact.txt");
+    writeFileSync(source, "export {};\n");
+
+    let buildCalls = 0;
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      writeFileSync(artifact, `${buildCalls}\n`);
+      await Bun.sleep(50);
+      return fakeBuildOutput(true);
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: [] } },
+          debounce: 5,
+        },
+      );
+
+      await Bun.sleep(180);
+      const settledBuildCalls = buildCalls;
+      await Bun.sleep(120);
+
+      expect(settledBuildCalls <= 2).toEqual(true);
+      expect(buildCalls).toEqual(settledBuildCalls);
+      expect(session.version).toEqual(settledBuildCalls);
+    } finally {
+      await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
   it("isolates synchronous and asynchronous callback failures from build state", async () => {
     const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-callbacks-"));
     const source = join(watchRoot, "content.html");
@@ -598,13 +708,14 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const buildError = new Error("rebuild failed");
     let buildCalls = 0;
     let callbackStarted = false;
+    let callbackError: unknown;
     let releaseCallback: (() => void) | undefined;
     const callbackPending = new Promise<void>((resolveCallback) => {
       releaseCallback = resolveCallback;
     });
     const restoreBuild = replaceBunBuild(async () => {
       buildCalls++;
-      if (buildCalls === 2) throw buildError;
+      if (buildCalls >= 2) throw buildError;
       return fakeBuildOutput(true);
     });
 
@@ -615,8 +726,9 @@ describe("@teacss/bun watchTeacssBuild", () => {
         {
           configOrPath: { content: { filesystem: ["*.html"] } },
           debounce: 5,
-          onError: () => {
+          onError: (error) => {
             callbackStarted = true;
+            callbackError = error;
             return callbackPending;
           },
         },
@@ -625,17 +737,24 @@ describe("@teacss/bun watchTeacssBuild", () => {
       writeFileSync(source, '<div class="m:2"></div>\n');
       await waitFor(() => callbackStarted, "the in-flight error callback");
 
-      let disposed = false;
-      const disposal = session.dispose().then(() => {
-        disposed = true;
+      let firstDisposed = false;
+      let secondDisposed = false;
+      const firstDisposal = session.dispose().then(() => {
+        firstDisposed = true;
+      });
+      const secondDisposal = session.dispose().then(() => {
+        secondDisposed = true;
       });
       await Bun.sleep(20);
-      expect(disposed).toEqual(false);
-      expect(session.error).toEqual(buildError);
+      expect(firstDisposed).toEqual(false);
+      expect(secondDisposed).toEqual(false);
+      expect(callbackError).toEqual(buildError);
+      expect(session.error).toEqual(callbackError);
 
       releaseCallback?.();
-      await disposal;
-      expect(disposed).toEqual(true);
+      await Promise.all([firstDisposal, secondDisposal]);
+      expect(firstDisposed).toEqual(true);
+      expect(secondDisposed).toEqual(true);
     } finally {
       releaseCallback?.();
       await session?.dispose();

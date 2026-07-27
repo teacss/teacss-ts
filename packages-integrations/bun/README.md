@@ -50,7 +50,11 @@ last successful result, version, or module inputs.
 A successful config reload replaces stale watch roots; a failed reload keeps
 the last successful configuration active while watching the failed attempt's
 dependencies for recovery. Callback failures are logged without changing build
-state, and `dispose()` waits for in-flight builds and callbacks.
+state. Known watch roots are installed before each build, newly discovered
+module roots receive a stabilizing rebuild, and failed native watchers are
+replaced on the next attempt. Writes outside the tracked config, source, module,
+and entry inputs do not force stabilization. Concurrent `dispose()` calls share
+one completion and wait for all in-flight builds and callbacks.
 
 `Bun.build` added JavaScript metafile support in Bun 1.3.6. On older supported
 Bun versions, the helper omits that option and continues watching entry,

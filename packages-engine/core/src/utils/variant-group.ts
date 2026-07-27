@@ -39,14 +39,15 @@ interface VariantGroup {
 
 export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const regexClassGroup = makeRegexClassGroup(separators);
-  let hasChanged;
+  let hasChanged = false;
+  let changedThisPass: boolean;
   const source = typeof str === "string" ? str : str.original;
   let content = source;
   const prefixes = new Set<string>();
   const groupsByOffset = new Map<number, VariantGroup>();
 
   do {
-    hasChanged = false;
+    changedThisPass = false;
     const masked = maskBracketLiterals(content);
     let nextContent = "";
     let previousEnd = 0;
@@ -58,6 +59,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
       const [maskedFrom, maskedPre, sep, maskedBody] = match;
 
       hasChanged = true;
+      changedThisPass = true;
       const from = content.slice(groupOffset, groupOffset + maskedFrom.length);
       const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
       prefixes.add(pre + sep);
@@ -98,9 +100,9 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
       nextContent += "$".repeat(from.length);
       previousEnd = groupOffset + from.length;
     }
-    if (hasChanged) content = nextContent + content.slice(previousEnd);
+    if (changedThisPass) content = nextContent + content.slice(previousEnd);
     depth -= 1;
-  } while (hasChanged && depth);
+  } while (changedThisPass && depth);
 
   const orderedGroups = [...groupsByOffset].sort(([left], [right]) => left - right);
   let expanded: MagicStringLike | string;

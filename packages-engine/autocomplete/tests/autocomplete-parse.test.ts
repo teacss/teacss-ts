@@ -358,6 +358,15 @@ describe("autocomplete-parse", () => {
     expect(withDefault.suggest("shr", "fuzzy")).toEqual(["x-shared", "x-shared-nested"]);
   });
 
+  it("preserves static -DEFAULT text while omitting a theme DEFAULT leaf suffix", () => {
+    const parsed = parseAutocomplete("x-DEFAULT-$values", {
+      values: { alpha: { DEFAULT: "base", 100: "light" } },
+    });
+
+    expect(getFuzzyCandidates(parsed.parts).candidates).toEqual(["x-DEFAULT-alpha", "x-DEFAULT-alpha-100"]);
+    expect(parsed.suggest("defaultalpha", "fuzzy")).toEqual(["x-DEFAULT-alpha", "x-DEFAULT-alpha-100"]);
+  });
+
   it("skips nested single-theme scans for incompatible static prefixes", () => {
     let nestedKeyScans = 0;
     const trackKeys = <T extends object>(value: T) =>

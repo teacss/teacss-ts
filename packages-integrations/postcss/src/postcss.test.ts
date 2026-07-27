@@ -67,6 +67,74 @@ it("accumulates emitted layers across multiple @teacss at-rules", async () => {
   expect(result.css).toEqual("/* layer: alpha */\n.alpha-token{color:red;}\n/* layer: beta */\n.beta-token{color:blue;}");
 });
 
+it("does not repeat layers across bare @teacss at-rules", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        rules: [
+          ["alpha-token", { color: "red" }, { layer: "alpha" }],
+          ["beta-token", { color: "blue" }, { layer: "beta" }],
+        ],
+        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+      } as any,
+    }),
+  ]).process("@teacss;\n@teacss;", { from: "input.css" });
+
+  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+});
+
+it("does not repeat layers after @teacss all", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        rules: [
+          ["alpha-token", { color: "red" }, { layer: "alpha" }],
+          ["beta-token", { color: "blue" }, { layer: "beta" }],
+        ],
+        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+      } as any,
+    }),
+  ]).process("@teacss all;\n@teacss;", { from: "input.css" });
+
+  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+});
+
+it("emits only the remaining layer after a negated @teacss rule", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        rules: [
+          ["alpha-token", { color: "red" }, { layer: "alpha" }],
+          ["beta-token", { color: "blue" }, { layer: "beta" }],
+        ],
+        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+      } as any,
+    }),
+  ]).process("@teacss !alpha;\n@teacss;", { from: "input.css" });
+
+  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+});
+
+it("does not repeat an explicitly emitted layer", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: {
+        rules: [
+          ["alpha-token", { color: "red" }, { layer: "alpha" }],
+          ["beta-token", { color: "blue" }, { layer: "beta" }],
+        ],
+        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+      } as any,
+    }),
+  ]).process("@teacss alpha;\n@teacss alpha;\n@teacss;", { from: "input.css" });
+
+  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+});
+
 it("processes directives when PostCSS does not provide a source file", async () => {
   const result = await postcss([
     pluginTeacss({

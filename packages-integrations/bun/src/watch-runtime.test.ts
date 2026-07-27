@@ -5,12 +5,18 @@ import { buildConfigForWatch, sourceWatchTarget, TransactionalWatchers } from ".
 
 class FakeWatcher {
   closed = false;
+  errorListener: ((error: unknown) => void) | undefined;
 
   constructor(readonly failOnErrorListener = false) {}
 
-  on(event: string) {
+  on(event: string, listener: (error: unknown) => void) {
     if (event === "error" && this.failOnErrorListener) throw new Error("listener setup failed");
+    if (event === "error") this.errorListener = listener;
     return this;
+  }
+
+  fail(error: unknown) {
+    this.errorListener?.(error);
   }
 
   close() {
@@ -89,6 +95,34 @@ describe("@teacss/bun watch runtime", () => {
     expect(opened.length).toEqual(1);
     expect(opened[0]?.closed).toEqual(true);
     expect(registry.roots).toEqual([]);
+  });
+
+  it("removes and replaces a watcher after an asynchronous watcher error", () => {
+    const root = join("/workspace", "project");
+    const opened: FakeWatcher[] = [];
+    const errors: unknown[] = [];
+    const registry = new TransactionalWatchers(
+      () => {
+        const watcher = new FakeWatcher();
+        opened.push(watcher);
+        return watcher;
+      },
+      () => {},
+      (error) => errors.push(error),
+    );
+
+    registry.reconcile([root]);
+    const failure = new Error("watch failed");
+    opened[0].fail(failure);
+
+    expect(opened[0].closed).toEqual(true);
+    expect(registry.roots).toEqual([]);
+    expect(errors).toEqual([failure]);
+
+    registry.reconcile([root]);
+    expect(opened.length).toEqual(2);
+    expect(registry.roots).toEqual([root]);
+    registry.dispose();
   });
 
   it("omits unsupported metafile options without changing the minimum Bun version", () => {

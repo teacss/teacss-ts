@@ -78,15 +78,17 @@ function replaceRuleWithCss(rule: AtRule, generatedCss: string): void {
 }
 
 function replaceTeacssAtRules(root: Root, generation: GenerateResult, directiveName: string): void {
-  const excludes: string[] = [];
+  const emittedLayers = new Set<string>();
   root.walkAtRules(directiveName, (rule) => {
     if (!rule.params) {
-      replaceRuleWithCss(rule, generation.getLayers(undefined, excludes) || "");
+      const layers = generation.layers.filter((layer) => !emittedLayers.has(layer));
+      replaceRuleWithCss(rule, generation.getLayers(layers) || "");
+      for (const layer of layers) emittedLayers.add(layer);
       return;
     }
 
-    const excludeLayers = [];
-    const includeLayers = [];
+    const excludeLayers: string[] = [];
+    const includeLayers: string[] = [];
 
     for (const layer of rule.params.split(",")) {
       const name = layer.trim();
@@ -105,19 +107,16 @@ function replaceTeacssAtRules(root: Root, generation: GenerateResult, directiveN
       console.warn(`Warning: Mixing normal and negated layer names in "@${directiveName} ${rule.params}" is not recommended.`);
     }
 
-    let generatedCss = "";
+    let layers: string[] = [];
     if (includeLayers.length > 0) {
-      generatedCss = includeLayers
-        .map((layer) => (layer === "all" ? generation.getLayers() : generation.getLayer(layer)) || "")
-        .filter(Boolean)
-        .join("\n");
-      excludes.push(...includeLayers);
+      const included = includeLayers.includes("all") ? generation.layers : includeLayers;
+      layers = included.filter((layer, index) => generation.layers.includes(layer) && included.indexOf(layer) === index && !emittedLayers.has(layer));
     } else if (excludeLayers.length > 0) {
-      generatedCss = generation.getLayers(undefined, excludeLayers) || "";
-      excludes.push(...excludeLayers);
+      layers = generation.layers.filter((layer) => !excludeLayers.includes(layer) && !emittedLayers.has(layer));
     }
 
-    replaceRuleWithCss(rule, generatedCss);
+    replaceRuleWithCss(rule, generation.getLayers(layers) || "");
+    for (const layer of layers) emittedLayers.add(layer);
   });
 }
 

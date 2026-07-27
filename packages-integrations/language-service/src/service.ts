@@ -92,6 +92,21 @@ function tokenAt(doc: TextDocument, start: number, length: number, type: TokenSe
   return { line: pos.line, char: pos.character, length, type: typeIndex.get(type) ?? 0, modifiers };
 }
 
+function tokensForText(doc: TextDocument, start: number, text: string, type: TokenSegmentType, modifiers = teacssBit) {
+  const tokens: ReturnType<typeof tokenAt>[] = [];
+  let segmentStart = 0;
+
+  for (let index = 0; index < text.length; index++) {
+    if (text[index] !== "\r" && text[index] !== "\n") continue;
+    if (index > segmentStart) tokens.push(tokenAt(doc, start + segmentStart, index - segmentStart, type, modifiers));
+    if (text[index] === "\r" && text[index + 1] === "\n") index++;
+    segmentStart = index + 1;
+  }
+
+  if (segmentStart < text.length) tokens.push(tokenAt(doc, start + segmentStart, text.length - segmentStart, type, modifiers));
+  return tokens;
+}
+
 function customValueType(value: string, classify: SegmentClassifier): TokenSegmentType {
   if (classify.isColorValue?.(value)) return "enumMember";
   if (numericValueRE.test(value)) return "number";
@@ -114,7 +129,7 @@ function getCustomSemanticTokens(doc: TextDocument, classify: SegmentClassifier,
       tokens.push(tokenAt(doc, start, 2, "operator", teacssBit | (modifierBit.get("variable") ?? 0)));
       tokens.push(tokenAt(doc, start + 2, property.length - 2, "property"));
       tokens.push(tokenAt(doc, colon, 1, "operator"));
-      if (value) tokens.push(tokenAt(doc, valueStart, value.length, customValueType(value, classify)));
+      if (value) tokens.push(...tokensForText(doc, valueStart, value, customValueType(value, classify)));
     }
 
     tokens.push(tokenAt(doc, block.close, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
@@ -491,7 +506,15 @@ export class TeacssLanguageService {
       }
 
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
-      const colorStrings = settings.colorPreview ? await mapLimit(suggestions, 32, async ([value]) => (await getUtilityColor(ctx.generator, value)).colorString) : [];
+      const colorStrings = settings.colorPreview
+        ? await mapLimit(suggestions, 32, async ([value]) => {
+            try {
+              return (await getUtilityColor(ctx.generator, value)).colorString;
+            } catch {
+              return undefined;
+            }
+          })
+        : [];
       const items: CompletionItem[] = [];
 
       for (let i = 0; i < suggestions.length; i++) {

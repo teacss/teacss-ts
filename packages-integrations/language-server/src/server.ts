@@ -39,11 +39,7 @@ const initialSetupReady = new Promise<void>((resolve) => {
   resolveInitialSetup = resolve;
 });
 const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
-const fallbackConfigSourceWatchers = [
-  { globPattern: "**/*.css", kind: configSourceWatchKind },
-  { globPattern: "**/package.json", kind: configSourceWatchKind },
-  { globPattern: "**/{vite,svelte,astro,iles}.config.{js,mjs,cjs,ts,mts,cts}", kind: configSourceWatchKind },
-];
+const fallbackConfigSourceWatchers = [{ globPattern: "**/*.css", kind: configSourceWatchKind }];
 const workspaceContext: WorkspaceContextState = {
   folderPaths: [],
 };

@@ -11,9 +11,12 @@ export class PrettyError extends Error {
   }
 }
 
-export function handleError(error: unknown) {
+export function reportError(error: unknown) {
   if (error instanceof PrettyError) consola.error(error.message);
   else consola.error(error);
+}
 
+export function handleError(error: unknown) {
+  reportError(error);
   process.exitCode = 1;
 }

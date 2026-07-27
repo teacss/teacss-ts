@@ -59,6 +59,14 @@ LAYERS`);
     expect(out.match(/@import/g)?.length).toBe(1);
   });
 
+  test("keeps @charset before hoisted native @import rules", () => {
+    const out = spliceEntry(`@charset "UTF-8";\n@preset "x";\n@import "./reset.css";\n@teacss;`, "LAYERS");
+
+    expect(out.indexOf('@charset "UTF-8";') < out.indexOf('@import "./reset.css";')).toEqual(true);
+    expect(out.match(/@charset/g)?.length).toEqual(1);
+    expect(out.match(/@import/g)?.length).toEqual(1);
+  });
+
   test("plain CSS rules are kept in place", () => {
     const out = spliceEntry(`@preset "x";\n.foo { color: red }\n@teacss;`, `LAYERS`);
     expect(out).toContain(".foo { color: red }");

@@ -20,8 +20,9 @@ export interface ConfigSourceChange {
   uri: string;
 }
 
-const frameworkConfigRE = /^(?:vite|svelte|astro|iles)\.config\.(?:js|mjs|cjs|ts|mts|cts)$/;
 const excludedDirectoryRE = /[\\/](?:node_modules|dist|\.temp|\.cache|\.git)[\\/]/;
+const excludedDirectoryNames = new Set(["node_modules", "dist", ".temp", ".cache", ".git"]);
+const nestedEntryTopologyPattern = `**/{${Array.from(new Set(entryDiscoveryFiles.map((file) => path.posix.basename(file)))).join(",")}}`;
 
 function isInside(directory: string, file: string): boolean {
   const relative = path.relative(directory, file);
@@ -50,6 +51,31 @@ function customEntryCandidate(root: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function nestedCustomEntryCandidates(root: string): Array<{ directory: string; entry: string }> {
+  const candidates: Array<{ directory: string; entry: string }> = [];
+  const directories = [root];
+
+  for (const directory of directories) {
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(directory, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    if (entries.some((entry) => entry.isFile() && entry.name === "package.json")) {
+      const entry = customEntryCandidate(directory);
+      if (entry) candidates.push({ directory, entry });
+    }
+
+    for (const entry of entries) {
+      if (entry.isDirectory() && !excludedDirectoryNames.has(entry.name)) directories.push(path.join(directory, entry.name));
+    }
+  }
+
+  return candidates.sort((first, second) => (first.directory < second.directory ? -1 : first.directory > second.directory ? 1 : 0));
 }
 
 function closestContainingRoot(file: string, roots: readonly string[]): string | undefined {
@@ -81,20 +107,22 @@ function watcherSnapshot(watchers: readonly ConfigSourceWatcher[]): string {
  */
 export function createConfigSourceWatchers(sourceFiles: readonly string[], configRoots: readonly string[], kind: number): ConfigSourceWatcher[] {
   const watchers = new Map<string, ConfigSourceWatcher>();
-  const add = (base: string, pattern: string) => {
-    const escapedPattern = escapeGlobPattern(pattern);
-    const globPattern = { baseUri: pathToFileURL(base).href, pattern: escapedPattern };
-    watchers.set(`${globPattern.baseUri}\0${escapedPattern}`, { globPattern, kind });
+  const add = (base: string, pattern: string, literal = true) => {
+    const watchedPattern = literal ? escapeGlobPattern(pattern) : pattern;
+    const globPattern = { baseUri: pathToFileURL(base).href, pattern: watchedPattern };
+    watchers.set(`${globPattern.baseUri}\0${watchedPattern}`, { globPattern, kind });
   };
 
   for (const file of sourceFiles) add(path.dirname(file), path.basename(file));
   for (const root of configRoots) {
-    for (const file of entryDiscoveryFiles) add(root, file);
-    const customEntry = customEntryCandidate(root);
-    if (customEntry) {
-      const relativeEntry = path.relative(root, customEntry);
-      if (isInside(root, customEntry)) add(root, relativeEntry.split(path.sep).join("/"));
-      else add(path.dirname(customEntry), path.basename(customEntry));
+    // Keep topology discovery active after a parent context loads. Restrict the
+    // recursive pattern to entry filenames; shouldReloadConfigSources filters
+    // generated and dependency directories before doing reload work.
+    add(root, nestedEntryTopologyPattern, false);
+    for (const { directory, entry } of nestedCustomEntryCandidates(root)) {
+      const relativeEntry = path.relative(directory, entry);
+      if (isInside(directory, entry)) add(directory, relativeEntry.split(path.sep).join("/"));
+      else add(path.dirname(entry), path.basename(entry));
     }
   }
 
@@ -114,6 +142,7 @@ export function shouldReloadConfigSources(changes: readonly ConfigSourceChange[]
       .filter((file): file is string => !!file)
       .map((file) => path.normalize(file)),
   );
+  const unresolvedCustomTargets = new Set<string>();
 
   for (const change of changes) {
     let file: string;
@@ -128,11 +157,17 @@ export function shouldReloadConfigSources(changes: readonly ConfigSourceChange[]
     if (excludedDirectoryRE.test(file)) continue;
 
     const root = closestContainingRoot(file, configRoots);
-    if (!root) continue;
+    if (!root) {
+      unresolvedCustomTargets.add(file);
+      continue;
+    }
 
     const basename = path.basename(file);
-    if (basename === "package.json" || frameworkConfigRE.test(basename)) return true;
-    if (path.extname(file).toLowerCase() !== ".css") continue;
+    if (basename === "package.json") return true;
+    if (path.extname(file).toLowerCase() !== ".css") {
+      unresolvedCustomTargets.add(file);
+      continue;
+    }
 
     try {
       if (isDiscoveredEntry(file, root)) return true;
@@ -140,6 +175,14 @@ export function shouldReloadConfigSources(changes: readonly ConfigSourceChange[]
       // A malformed package or unreadable candidate needs a reload so the
       // language server can surface its existing config diagnostics.
       return true;
+    }
+  }
+
+  if (unresolvedCustomTargets.size) {
+    for (const root of configRoots) {
+      for (const { entry } of nestedCustomEntryCandidates(root)) {
+        if (unresolvedCustomTargets.has(path.normalize(entry))) return true;
+      }
     }
   }
 

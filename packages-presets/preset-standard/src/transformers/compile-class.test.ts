@@ -61,6 +61,42 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
     expect(single.out).toMatch(/^<div class='css-[0-9a-z]{6}'>$/);
   });
 
+  it("does not treat an escaped double quote as the host string boundary", async () => {
+    const { out, shortcuts } = await run('const classes = ":css: content:[\\"hello\\"] p:4";');
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`const classes = "${name}";`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:[\\"hello\\"] p:4');
+  });
+
+  it("does not treat an escaped single quote as the host string boundary", async () => {
+    const { out, shortcuts } = await run("const classes = ':css: content:[\\'hello\\'] p:4';");
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`const classes = '${name}';`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[\\'hello\\'] p:4");
+  });
+
+  it("does not treat an escaped backtick as the host string boundary", async () => {
+    const { out, shortcuts } = await run("const classes = `:css: content:[\\`hello\\`] p:4`;");
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`const classes = \`${name}\`;`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[\\`hello\\`] p:4");
+  });
+
+  it("rejects a large unterminated escaped body without pathological backtracking", async () => {
+    const generator = await makeGen();
+    const source = 'const classes = ":css: ' + "\\".repeat(50_000);
+    const started = performance.now();
+    const transformed = await run(source, undefined, { generator, tokens: new Set<string>(), transformer: transformerCompileClass() });
+    const elapsed = performance.now() - started;
+
+    expect(transformed.out).toEqual(source);
+    expect(transformed.shortcuts.some(([name]) => name.startsWith("css-"))).toEqual(false);
+    expect(elapsed < 1_000).toEqual(true);
+  });
+
   it("leaves a file with no trigger untouched (no shortcut, no invalidate)", async () => {
     const { out, shortcuts, invalidated } = await run('<div class="d:flex p:4">');
     expect(out).toBe('<div class="d:flex p:4">');

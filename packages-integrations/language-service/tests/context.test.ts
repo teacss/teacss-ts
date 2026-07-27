@@ -102,6 +102,86 @@ it("discovers nested config within a configured root set after initialization", 
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeTruthy();
 });
 
+it("prefers a nested CSS entry over an already loaded parent context", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const nestedRoot = path.join(workspaceRoot, "packages", "app");
+  const sourceFile = path.join(nestedRoot, "src", "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+
+  await writeFile(path.join(workspaceRoot, "index.css"), "@teacss;\n");
+  await writeFile(path.join(nestedRoot, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+
+  const context = await manager.resolveClosestContext(sourceCode, sourceFile);
+
+  expect(context?.root).toEqual(nestedRoot);
+});
+
+it("switches to a nested CSS entry created after resolving a parent context", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const nestedRoot = path.join(workspaceRoot, "packages", "app");
+  const sourceFile = path.join(nestedRoot, "src", "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+
+  await writeFile(path.join(workspaceRoot, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+
+  const parentContext = await manager.resolveClosestContext(sourceCode, sourceFile);
+  expect(parentContext?.root).toEqual(workspaceRoot);
+
+  await writeFile(path.join(nestedRoot, "index.css"), "@teacss;\n");
+  manager.releaseDocument(sourceFile);
+
+  const nestedContext = await manager.resolveClosestContext(sourceCode, sourceFile);
+  expect(nestedContext?.root).toEqual(nestedRoot);
+});
+
+it("keeps unrelated config discovery paths when releasing a document", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const firstFile = path.join(workspaceRoot, "packages", "first", "src", "App.tsx");
+  const secondFile = path.join(workspaceRoot, "packages", "second", "src", "App.tsx");
+  const firstCode = await writeSourceFile(firstFile);
+  const secondCode = await writeSourceFile(secondFile);
+
+  await writeFile(path.join(workspaceRoot, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+  await manager.resolveClosestContext(firstCode, firstFile);
+  await manager.resolveClosestContext(secondCode, secondFile);
+  const discoveryCache = (manager as unknown as { configExistsCache: Map<string, string | false> }).configExistsCache;
+
+  expect(discoveryCache.has(path.dirname(firstFile))).toEqual(true);
+  expect(discoveryCache.has(path.dirname(secondFile))).toEqual(true);
+
+  manager.releaseDocument(firstFile);
+
+  expect(discoveryCache.has(path.dirname(firstFile))).toEqual(false);
+  expect(discoveryCache.has(path.dirname(secondFile))).toEqual(true);
+});
+
+it("searches past a framework marker without a CSS entry", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const nestedRoot = path.join(workspaceRoot, "packages", "app");
+  const sourceFile = path.join(nestedRoot, "src", "App.tsx");
+  const sourceCode = await writeSourceFile(sourceFile);
+
+  await writeFile(path.join(workspaceRoot, "index.css"), "@teacss;\n");
+  await writeFile(path.join(nestedRoot, "vite.config.ts"), "export default {};\n");
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+  await manager.unloadContext(workspaceRoot);
+
+  const context = await manager.resolveClosestContext(sourceCode, sourceFile);
+
+  expect(context?.root).toEqual(workspaceRoot);
+});
+
 it("does not rediscover configuration under a root removed by setRoots", async () => {
   const tempDir = await createTempWorkspace();
 

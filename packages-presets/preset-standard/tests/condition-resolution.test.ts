@@ -39,6 +39,10 @@ describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024p
     expect(build("x@max-constructor", ".x", { breakpoint: { constructor: "60rem" } }).parents).toEqual(["@media (max-width: 60rem)"]);
   });
 
+  test("a colliding breakpoint cannot reclaim an unsupported negated prefix condition", () => {
+    expect(build("x@!dark", ".x", { breakpoint: { dark: "60rem" } }).unresolved.map((condition) => condition.raw)).toEqual(["!dark"]);
+  });
+
   test("at-rule sits outside the selector (subject unchanged)", () => {
     const { selector, parents } = build("d:flex@md", ".d\\:flex");
     expect(selector).toBe(".d\\:flex");

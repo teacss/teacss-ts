@@ -23,6 +23,8 @@ export default {
 ```
 
 Use `@teacss;` to choose where generated utilities are injected.
+When a stylesheet has multiple `@teacss` insertion points, each generated layer
+is emitted at most once across bare, `all`, explicit, and negated layer forms.
 Use `@custom {}` to define theme values in the CSS entry; PostCSS resolves
 `theme("...")` in declaration values but does not provide an `@theme` at-rule.
 The plugin reports both file dependencies and stable directory dependencies for

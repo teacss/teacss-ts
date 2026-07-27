@@ -4,6 +4,12 @@
 
 The plugin scans Vite modules, generates utilities, transforms TeaCSS CSS
 directives, and serves the generated stylesheet as `virtual:teacss.css`.
+Production builds collect every transformed module before finalizing the
+stylesheet, run generated rules through the configured Vite CSS transform and
+minifier, and derive hashed asset names from the final CSS. Dependent JavaScript
+chunks include the final CSS digest, so late stylesheet-reference changes also
+invalidate their hashes. Fixed asset names remain fixed. Generated utility CSS
+currently has no build sourcemap.
 
 ## Usage
 

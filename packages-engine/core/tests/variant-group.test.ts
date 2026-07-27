@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { collapseVariantGroup, expandVariantGroup } from "@teacss/core";
+import { collapseVariantGroup, expandVariantGroup, parseVariantGroup } from "@teacss/core";
 
 describe("variant-group", () => {
   it("basic", async () => {
@@ -33,6 +33,13 @@ describe("variant-group", () => {
 
   it("nested", () => {
     expect(expandVariantGroup("a-(b c-(d e f))")).toEqual("a-b a-c-d a-c-e a-c-f");
+  });
+
+  it("reports whether any variant group was expanded", () => {
+    expect(parseVariantGroup("a b c").hasChanged).toEqual(false);
+    expect(parseVariantGroup("a:(b c)").hasChanged).toEqual(true);
+    expect(parseVariantGroup("a-(b c-(d e))").hasChanged).toEqual(true);
+    expect(parseVariantGroup("a-(b c-(d e))", ["-", ":"], 1).hasChanged).toEqual(true);
   });
 
   it("keeps independent groups in source order when an earlier group is nested", () => {

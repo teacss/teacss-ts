@@ -149,10 +149,16 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   let buildInputs = new Set<string>();
   let rootInitialized = false;
   let disposed = false;
+  let disposal: Promise<void> | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let queued = false;
   let running: Promise<void> | undefined;
+  let watchEventsReady = false;
+  let startupChange = false;
+  let changeVersion = 0;
+  let forceBuild = false;
   let inputSignature = "";
+  let stabilizationInputs = new Set<string>();
   let latestError: unknown;
   let latestResult: BuildOutput | undefined;
   let version = 0;
@@ -215,31 +221,56 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     return targets;
   }
 
-  async function snapshot(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Promise<string> {
-    const paths = new Set<string>([...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files]);
-    const signatures = await Promise.all(
-      [...paths].sort().map(async (file) => {
-        try {
-          return `${file}:${fileSignature(await stat(file))}`;
-        } catch (error) {
-          if ((error as NodeJS.ErrnoException).code === "ENOENT") return `${file}:missing`;
-          throw error;
-        }
-      }),
+  function trackedPaths(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Set<string> {
+    return new Set([...ctx.getConfigFileList(), ...entrypoints, ...inputs, ...files]);
+  }
+
+  async function snapshotPathSets(pathSets: readonly ReadonlySet<string>[]): Promise<string[]> {
+    const paths = new Set(pathSets.flatMap((set) => [...set]));
+    const signatures = new Map(
+      await Promise.all(
+        [...paths].map(async (file) => {
+          try {
+            return [file, `${file}:${fileSignature(await stat(file))}`] as const;
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") return [file, `${file}:missing`] as const;
+            throw error;
+          }
+        }),
+      ),
     );
-    return signatures.join("|");
+    return pathSets.map((set) =>
+      [...set]
+        .sort()
+        .map((file) => signatures.get(file))
+        .join("|"),
+    );
+  }
+
+  async function snapshot(files: readonly string[], inputs: ReadonlySet<string> = buildInputs): Promise<string> {
+    return (await snapshotPathSets([trackedPaths(files, inputs)]))[0];
   }
 
   const watchers = new TransactionalWatchers(
     (directory, onChange) => watchFileSystem(directory, { recursive: true }, onChange),
-    schedule,
+    (target) => {
+      if (target !== undefined && stabilizationInputs.has(target)) changeVersion++;
+      if (!watchEventsReady) {
+        startupChange = true;
+        return;
+      }
+      schedule();
+    },
     (error) => {
       void reportError(error);
+      if (!watchEventsReady) startupChange = true;
+      else schedule();
     },
   );
 
   function reconcileWatchers(files: readonly string[], inputs: ReadonlySet<string> = buildInputs) {
-    watchers.reconcile(Array.from(topologyTargets(files, inputs), existingWatchDirectory));
+    stabilizationInputs = trackedPaths(files, inputs);
+    return watchers.reconcile(Array.from(topologyTargets(files, inputs), existingWatchDirectory));
   }
 
   function combineErrors(primary: unknown, secondary: unknown, message: string): unknown {
@@ -274,6 +305,7 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
 
   async function buildOnce(): Promise<void> {
     if (disposed) return;
+    const attemptChangeVersion = changeVersion;
     if (rootInitialized) {
       await ctx.reloadConfig();
     } else {
@@ -283,10 +315,13 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     if (disposed) return;
     const files = await sourceFiles();
     if (disposed) return;
+    reconcileWatchers(files);
+    if (disposed) return;
     const nextSignature = await snapshot(files);
     if (disposed) return;
-    if (version > 0 && latestError === undefined && nextSignature === inputSignature) {
-      reconcileWatchers(files);
+    const forced = forceBuild;
+    forceBuild = false;
+    if (!forced && version > 0 && latestError === undefined && nextSignature === inputSignature) {
       return;
     }
 
@@ -303,10 +338,12 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     const nextBuildInputs = buildInputPaths(result, true);
     const currentFiles = await sourceFiles();
     if (disposed) return;
-    const nextInputSignature = await snapshot(currentFiles, nextBuildInputs);
-    if (disposed) return;
+    const discoveredUnwatchedInput = [...nextBuildInputs].some((file) => !watchers.covers(file));
     reconcileWatchers(currentFiles, nextBuildInputs);
     if (disposed) return;
+    const [currentKnownSignature, nextInputSignature] = await snapshotPathSets([trackedPaths(currentFiles), trackedPaths(currentFiles, nextBuildInputs)]);
+    if (disposed) return;
+    const requiresStabilization = discoveredUnwatchedInput || currentKnownSignature !== nextSignature || changeVersion !== attemptChangeVersion;
 
     latestResult = result;
     latestError = undefined;
@@ -314,6 +351,11 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     buildInputs = nextBuildInputs;
     inputSignature = nextInputSignature;
     await invokeCallback("build", onBuild, result);
+    if (requiresStabilization) {
+      forceBuild = true;
+      if (watchEventsReady) queued = true;
+      else startupChange = true;
+    }
   }
 
   async function attemptBuild(): Promise<void> {
@@ -347,6 +389,8 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   }
 
   await attemptBuild();
+  watchEventsReady = true;
+  if (startupChange) schedule();
 
   return {
     get error() {
@@ -358,14 +402,16 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     get version() {
       return version;
     },
-    async dispose() {
-      if (disposed) return;
-      disposed = true;
-      if (timer) clearTimeout(timer);
-      timer = undefined;
-      watchers.dispose();
-      await running;
-      await drainCallbacks();
+    dispose() {
+      disposal ??= (async () => {
+        disposed = true;
+        if (timer) clearTimeout(timer);
+        timer = undefined;
+        watchers.dispose();
+        await running;
+        await drainCallbacks();
+      })();
+      return disposal;
     },
   };
 }

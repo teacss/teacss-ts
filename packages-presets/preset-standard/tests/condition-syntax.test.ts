@@ -26,4 +26,7 @@ describe("trailing condition syntax", () => {
   assertRule("cursor:pointer@group-hover", ".group:hover .cursor\\:pointer\\@group-hover{cursor:pointer;}");
   assertRule("cursor:pointer@peer-checked", ".peer:checked ~ .cursor\\:pointer\\@peer-checked{cursor:pointer;}");
   assertRule("cursor:pointer@::part(header)", ".cursor\\:pointer\\@\\:\\:part\\(header\\)::part(header){cursor:pointer;}");
+  assertRule("cursor:pointer@!group-hover", "");
+  assertRule("cursor:pointer@!rtl", "");
+  assertRule("cursor:pointer@!starting", "");
 });

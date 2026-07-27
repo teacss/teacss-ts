@@ -22,9 +22,14 @@ finite positive numbers, and malformed types or unsupported enums safely
 retain the current setting. Finite completion limits are floored and clamped
 to the documented range.
 
-The server watches active entry and preset sources directly. Its broad CSS
-fallback discovers new entries without reloading configuration for unrelated
-stylesheet changes, and unrelated settings do not refresh semantic tokens.
+The server watches active entry and preset sources directly. Before any entry
+exists, a broad CSS fallback supports discovery without reloading for unrelated
+stylesheets. Once configured, root-scoped entry-topology watchers and exact
+targets from nested `package.json#teacss.entry` declarations keep nearest-entry
+resolution live without retaining the broad CSS subscription. Nested-manifest
+scans and entry-topology reload filtering skip `node_modules`, `dist`, `.temp`,
+`.cache`, and `.git`; active config sources remain watched even there.
+Unrelated settings do not refresh semantic tokens.
 
 ## Status
 

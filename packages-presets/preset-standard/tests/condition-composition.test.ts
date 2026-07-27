@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
-import { conditionResolvers, createMediaConditionResolver, relationalConditionResolver } from "../src/conditions";
+import { conditionResolvers, createMediaConditionResolver, relationalConditionResolver, withNot } from "../src/conditions";
 
 function build(token: string, subject: string, options = {}) {
   const parsed = parseClassToken(token);
@@ -141,6 +141,28 @@ describe("functional @supports, @media, and @container conditions", () => {
 });
 
 describe("condition negation for at-rule parents", () => {
+  test("calls a successful wrapped resolver once", () => {
+    let calls = 0;
+    const resolver = withNot((condition) => {
+      calls++;
+      return condition.value === "hover" ? { suffix: ":hover" } : undefined;
+    });
+
+    expect(resolveConditions(parseConditions(["!hover"]), [resolver]).resolved).toEqual([{ suffix: ":not(:hover)" }]);
+    expect(calls).toEqual(1);
+  });
+
+  test("probes a wrapped resolver twice only when its positive form cannot be negated", () => {
+    let calls = 0;
+    const resolver = withNot((condition) => {
+      calls++;
+      return condition.value === "mode" ? { prefix: ".mode " } : undefined;
+    });
+
+    expect(resolveConditions(parseConditions(["!mode"]), [resolver]).unresolved.map((condition) => condition.raw)).toEqual(["!mode"]);
+    expect(calls).toEqual(2);
+  });
+
   test("@!forced-colors / @!motion-reduce -> @media not (…)", () => {
     expect(build("x@!forced-colors", ".x").parents).toEqual(["@media not (forced-colors: active)"]);
     expect(build("x@!motion-reduce", ".x").parents).toEqual(["@media not (prefers-reduced-motion: reduce)"]);
@@ -154,8 +176,8 @@ describe("condition negation for at-rule parents", () => {
   test("breakpoint negates too: @!md -> @media not (min-width)", () => {
     expect(build("x@!md", ".x").parents).toEqual(["@media not (min-width: 1024px)"]);
   });
-  test("@!starting (no query) passes through unchanged", () => {
-    expect(build("x@!starting", ".x").parents).toEqual(["@starting-style"]);
+  test("@!starting stays unresolved because @starting-style has no negatable query", () => {
+    expect(build("x@!starting", ".x").unresolved.map((condition) => condition.raw)).toEqual(["!starting"]);
   });
   test("suffix negation (@!disabled) is unaffected", () => {
     expect(build("x@!disabled", ".x").selector).toBe(".x:not(:disabled)");

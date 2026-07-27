@@ -38,17 +38,25 @@ function mediaWidthSortKey(parent: string): number | undefined {
   return undefined;
 }
 
+function compareCodeUnits(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
+  return left === undefined ? 0 : compareCodeUnits(left, right ?? "");
+}
+
 function compareParents(parentOrders: ReadonlyMap<string, number>, first: string, second: string): number {
   const explicit = (parentOrders.get(first) ?? 0) - (parentOrders.get(second) ?? 0);
   if (explicit) return explicit;
   const firstWidth = mediaWidthSortKey(first);
   const secondWidth = mediaWidthSortKey(second);
   if (firstWidth !== undefined && secondWidth !== undefined && firstWidth !== secondWidth) return firstWidth - secondWidth;
-  return first.localeCompare(second);
+  return compareCodeUnits(first, second);
 }
 
 function compareParsedUtilities(first: StringifiedUtil, second: StringifiedUtil): number {
-  return first[0] - second[0] || (first[4]?.sort ?? 0) - (second[4]?.sort ?? 0) || first[5]?.currentSelector?.localeCompare(second[5]?.currentSelector ?? "") || first[1]?.localeCompare(second[1] ?? "") || first[2].localeCompare(second[2]) || 0;
+  return first[0] - second[0] || (first[4]?.sort ?? 0) - (second[4]?.sort ?? 0) || comparePresentCodeUnits(first[5]?.currentSelector, second[5]?.currentSelector) || comparePresentCodeUnits(first[1], second[1]) || compareCodeUnits(first[2], second[2]);
 }
 
 function isColorRelevantFragment(fragment: string): boolean {
@@ -96,7 +104,7 @@ function serializeRules(items: StringifiedUtil[], mergeSelectors: boolean, keepA
     const [selectorPairs, body] = sorted[index];
     let selector = selectorPairs.length === 1 ? selectorPairs[0][0] : "";
     if (selectorPairs.length > 1) {
-      selectorPairs.sort((first, second) => first[1] - second[1] || first[0].localeCompare(second[0]) || 0);
+      selectorPairs.sort((first, second) => first[1] - second[1] || compareCodeUnits(first[0], second[0]));
       selector = [...new Set(selectorPairs.map(([value]) => value).filter(Boolean))].join(",\n");
     }
     descendingLines.push(selector ? `${selector}{${body}}` : body);
@@ -126,7 +134,7 @@ function getOrderedParsedCSS(config: TeacssGenerator["config"], parentOrders: Re
   }
 
   const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
-  const sortedLayers = config.sortLayers([...layers].sort((first, second) => layerOrder(first) - layerOrder(second) || first.localeCompare(second)));
+  const sortedLayers = config.sortLayers([...layers].sort((first, second) => layerOrder(first) - layerOrder(second) || compareCodeUnits(first, second)));
   const output: string[] = [];
 
   for (const layer of sortedLayers) {

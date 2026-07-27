@@ -686,6 +686,7 @@ it("reports rejected watch event work through the CLI error handler", async () =
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   writeFileSync(source, '<div class="p:4"></div>\n');
+  process.exitCode = undefined;
 
   try {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
@@ -695,12 +696,13 @@ it("reports rejected watch event work through the CLI error handler", async () =
       watcher.emit("all", "change", source);
       await waitFor(() => reportError.mock.calls.length > 0);
       expect(reportError.mock.calls[0]?.[0] instanceof Error).toEqual(true);
+      expect(process.exitCode === 1).toEqual(false);
     } finally {
       await watcher.close();
     }
   } finally {
     reportError.mockRestore();
-    process.exitCode = previousExitCode ?? 0;
+    process.exitCode = previousExitCode;
     rmSync(root, { recursive: true, force: true });
   }
 });
@@ -713,6 +715,7 @@ it("reports watcher errors after startup without terminating the session", async
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   writeFileSync(source, '<div class="p:4"></div>\n');
+  process.exitCode = undefined;
   const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
 
   try {
@@ -722,9 +725,10 @@ it("reports watcher errors after startup without terminating the session", async
     await waitFor(() => reportError.mock.calls.length > 0);
 
     expect(reportError.mock.calls[0]?.[0]).toEqual(watcherError);
+    expect(process.exitCode === 1).toEqual(false);
   } finally {
     reportError.mockRestore();
-    process.exitCode = previousExitCode ?? 0;
+    process.exitCode = previousExitCode;
     await session.dispose();
     rmSync(root, { recursive: true, force: true });
   }

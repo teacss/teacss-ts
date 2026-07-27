@@ -133,7 +133,7 @@ export interface CompileClassOptions {
    * Accepts either a literal trigger string, such as `:css:`, or a regular
    * expression.
    *
-   * @default `/(["'`])\s*:css-?(?<name>\S+)?:\s([\s\S]*?)\1/g`
+   * @default `/(["'`])\s*:css-?(?<name>\S+)?:\s((?:\\[\s\S]|(?!\\|\1)[\s\S])*?)\1/g`
    */
   trigger?: string | RegExp;
 
@@ -169,7 +169,7 @@ export interface CompileClassOptions {
 }
 
 export default function transformerCompileClass(options: CompileClassOptions = {}): SourceCodeTransformer {
-  const { trigger = /(["'`])\s*:css-?(?<name>\S+)?:\s([\s\S]*?)\1/g, classPrefix = "css-", hashFn = hash, keepUnknown = true, alwaysHash = false } = options;
+  const { trigger = /(["'`])\s*:css-?(?<name>\S+)?:\s((?:\\[\s\S]|(?!\\|\1)[\s\S])*?)\1/g, classPrefix = "css-", hashFn = hash, keepUnknown = true, alwaysHash = false } = options;
   const states = new WeakMap<TeacssGenerator, CompileClassState>();
   const requests = new WeakMap<TeacssGenerator, Map<string, object>>();
 

@@ -7,7 +7,7 @@ type WatchHandle = {
   on(event: "error", listener: (error: unknown) => void): unknown;
 };
 
-type WatchFactory = (directory: string, onChange: () => void) => WatchHandle;
+type WatchFactory = (directory: string, onChange: (eventType: string, filename: string | Buffer | null) => void) => WatchHandle;
 
 function isWithin(parent: string, candidate: string): boolean {
   const path = relative(parent, candidate);
@@ -39,12 +39,19 @@ export class TransactionalWatchers {
 
   constructor(
     private readonly createWatcher: WatchFactory,
-    private readonly onChange: () => void,
+    private readonly onChange: (target: string | undefined) => void,
     private readonly onError: (error: unknown) => void,
   ) {}
 
   get roots(): string[] {
     return [...this.#watchers.keys()];
+  }
+
+  covers(target: string): boolean {
+    for (const root of this.#watchers.keys()) {
+      if (isWithin(root, target)) return true;
+    }
+    return false;
   }
 
   reconcile(directories: Iterable<string>): void {
@@ -59,8 +66,17 @@ export class TransactionalWatchers {
         if (this.#watchers.has(directory)) continue;
         let watcher: WatchHandle | undefined;
         try {
-          watcher = this.createWatcher(directory, this.onChange);
-          watcher.on("error", this.onError);
+          watcher = this.createWatcher(directory, (_eventType, filename) => {
+            this.onChange(filename == null ? undefined : resolve(directory, filename.toString()));
+          });
+          const activeWatcher = watcher;
+          watcher.on("error", (error) => {
+            if (this.#watchers.get(directory) === activeWatcher) {
+              this.#watchers.delete(directory);
+              this.closeWatcher(activeWatcher);
+            }
+            this.onError(error);
+          });
           staged.set(directory, watcher);
         } catch (error) {
           if (watcher) this.closeWatcher(watcher);

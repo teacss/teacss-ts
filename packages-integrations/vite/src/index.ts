@@ -1,10 +1,12 @@
-import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { basename, join, resolve } from "node:path";
 import process from "node:process";
 import { entryDiscoveryFiles } from "@teacss/config";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import { applyTransformerPipeline, createContext, getModuleOutput } from "@teacss/runtime";
-import { type LightningCSSOptions, normalizePath, type Plugin, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
+import type { Targets } from "lightningcss";
+import { type LightningCSSOptions, normalizePath, type Plugin, preprocessCSS, type ResolvedConfig, transformWithEsbuild, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
 import { createLazyDirectivesTransformer } from "./lazy-directives";
 import type { TeacssVitePluginConfig } from "./types";
 
@@ -17,7 +19,7 @@ export function defineConfig<Theme extends object>(config: TeacssVitePluginConfi
 /** The ids users may import to inject the generated stylesheet. */
 const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
 
-/** A build-time marker the generated CSS replaces in `generateBundle`. */
+/** A build-time marker the finalized generated CSS replaces in `generateBundle`. */
 const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
 
 /** Collapse the initial module crawl and bursty source transforms into one CSS update. */
@@ -25,6 +27,58 @@ const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
 
 /** Sent by the transformed virtual stylesheet after its HMR context exists. */
 const ENTRY_READY_EVENT = "teacss:css-ready";
+
+const CSS_TARGET_BROWSERS = {
+  chrome: "chrome",
+  edge: "edge",
+  firefox: "firefox",
+  hermes: false,
+  ie: "ie",
+  ios: "ios_saf",
+  node: false,
+  opera: "opera",
+  rhino: false,
+  safari: "safari",
+} as const satisfies Record<string, keyof Targets | false>;
+
+const CSS_ES_TARGETS: Record<number, string[]> = {
+  2015: ["chrome49", "edge13", "safari10", "ios10", "firefox44", "opera36"],
+  2016: ["chrome50", "edge13", "safari10", "ios10", "firefox43", "opera37"],
+  2017: ["chrome58", "edge15", "safari11", "ios11", "firefox52", "opera45"],
+  2018: ["chrome63", "edge79", "safari12", "ios12", "firefox58", "opera50"],
+  2019: ["chrome73", "edge79", "safari12.1", "ios12.1", "firefox64", "opera60"],
+  2020: ["chrome80", "edge80", "safari14.1", "ios14.5", "firefox80", "opera67"],
+  2021: ["chrome85", "edge85", "safari14.1", "ios14.5", "firefox80", "opera71"],
+  2022: ["chrome94", "edge94", "safari16.4", "ios16.4", "firefox93", "opera80"],
+  2023: ["chrome110", "edge110", "safari16.4", "ios16.4", "firefox146", "opera96"],
+  2024: ["chrome119", "edge119", "safari17.4", "ios17.4", "firefox145", "opera105"],
+  2025: ["chrome136", "edge136", "safari26.0", "ios26.0", "firefox138", "opera121"],
+};
+
+function convertCssTarget(target: ResolvedConfig["build"]["cssTarget"]): Targets {
+  const targets: Targets = {};
+  const entries = Array.isArray(target) ? target : target ? [target] : [];
+  const browserEntries = entries.flatMap((entry) => {
+    const match = /^es(6|\d{4})$/.exec(entry);
+    if (!match) return entry;
+    const year = match[1] === "6" ? 2015 : Number(match[1]);
+    const browsers = CSS_ES_TARGETS[year];
+    if (!browsers) throw new Error(`Unsupported target "${entry}"`);
+    return browsers;
+  });
+
+  for (const entry of browserEntries) {
+    if (entry === "esnext") continue;
+    const match = /^([a-z_]+)(\d+)(?:\.(\d+))?$/i.exec(entry);
+    const browser = match && CSS_TARGET_BROWSERS[match[1].toLowerCase() as keyof typeof CSS_TARGET_BROWSERS];
+    if (browser === false) continue;
+    if (!match || !browser) throw new Error(`Unsupported target "${entry}"`);
+    const version = (Number(match[2]) << 16) | (Number(match[3] ?? 0) << 8);
+    if (!targets[browser] || version < targets[browser]) targets[browser] = version;
+  }
+
+  return targets;
+}
 
 export interface TeacssVitePluginAPI {
   getContext: () => TeacssPluginContext<TeacssVitePluginConfig>;
@@ -55,6 +109,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   });
 
   let resolvedEntry = "/__tea.css";
+  let resolvedViteConfig: ResolvedConfig | undefined;
   let isDev = false;
   let server: ViteDevServer | undefined;
   let disposeInvalidation: (() => void) | undefined;
@@ -72,6 +127,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let entryInvalidationTimer: ReturnType<typeof setTimeout> | undefined;
   let entryInvalidationTask: Promise<void> | undefined;
   let entryInvalidationVersion = 0;
+  let buildEntryLoaded = false;
+  let finalizedBuildCss: string | undefined;
+  let finalizedBuildCssHash: string | undefined;
   // Cache invalidation and browser HMR settle independently: middleware-only
   // consumers never report readiness, while a ready client still needs reload.
   let processedEntryInvalidationVersion = 0;
@@ -140,6 +198,65 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (generatedCss === snapshot) generatedCss = undefined;
       throw error;
     }
+  }
+
+  async function finalizeBuildCss() {
+    const css = await generate();
+    const config = resolvedViteConfig;
+    if (!config || !("environments" in config)) return css;
+
+    const filename = resolve(config.root, resolvedEntry.slice(1));
+    const preprocessConfig = config.css.transformer === "lightningcss" && config.build.cssMinify ? { ...config, build: { ...config.build, cssMinify: false } } : config;
+    const output = (await preprocessCSS(css, filename, preprocessConfig)).code;
+    if (!config.build.cssMinify) return output;
+
+    if (config.build.cssMinify === "esbuild") {
+      const esbuild = config.esbuild || {};
+      const base = {
+        charset: esbuild.charset,
+        legalComments: esbuild.legalComments,
+        logLevel: esbuild.logLevel,
+        logLimit: esbuild.logLimit,
+        logOverride: esbuild.logOverride,
+      };
+      const minify =
+        esbuild.minifyIdentifiers != null || esbuild.minifySyntax != null || esbuild.minifyWhitespace != null
+          ? {
+              minifyIdentifiers: esbuild.minifyIdentifiers ?? true,
+              minifySyntax: esbuild.minifySyntax ?? true,
+              minifyWhitespace: esbuild.minifyWhitespace ?? true,
+            }
+          : { minify: true };
+      const result = await transformWithEsbuild(
+        output,
+        filename,
+        {
+          ...base,
+          ...minify,
+          loader: "css",
+          sourcemap: false,
+          target: config.build.cssTarget || undefined,
+        },
+        undefined,
+        config,
+        undefined,
+        true,
+      );
+      for (const warning of result.warnings) config.logger.warn(`[esbuild css minify] ${warning.text}`);
+      return result.code;
+    }
+
+    const { transform } = await import("lightningcss");
+    const result = transform({
+      ...config.css.lightningcss,
+      code: Buffer.from(output),
+      cssModules: undefined,
+      filename,
+      minify: true,
+      targets: convertCssTarget(config.build.cssTarget),
+    });
+    for (const warning of result.warnings) config.logger.warn(`[lightningcss minify] ${warning.message}`);
+    return new TextDecoder().decode(result.code);
   }
 
   function scheduleEntryInvalidation() {
@@ -331,6 +448,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     async configResolved(config) {
+      resolvedViteConfig = config;
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
       recordConfigSources(config.root);
@@ -339,9 +457,18 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     },
 
     buildStart() {
+      buildEntryLoaded = false;
+      finalizedBuildCss = undefined;
+      finalizedBuildCssHash = undefined;
       ensureInvalidationBinding();
       recordConfigSources();
       for (const file of configSources) this.addWatchFile(file);
+    },
+
+    async renderStart() {
+      if (isDev || !buildEntryLoaded) return;
+      finalizedBuildCss = await finalizeBuildCss();
+      finalizedBuildCssHash = createHash("sha256").update(finalizedBuildCss).digest("hex");
     },
 
     configureServer(_server) {
@@ -387,7 +514,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (id !== resolvedEntry) return null;
       // Dev serves the freshly generated CSS; build emits a marker that
       // `generateBundle` rewrites once every module has been scanned.
-      return isDev ? await generate() : BUILD_PLACEHOLDER;
+      if (isDev) return await generate();
+      buildEntryLoaded = true;
+      return BUILD_PLACEHOLDER;
     },
 
     async transform(code, id) {
@@ -425,16 +554,57 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       }
     },
 
-    // Build: replace the marker in any emitted CSS asset with the final CSS.
-    async generateBundle(_options, bundle) {
+    // Build: run the final generated stylesheet through the resolved Vite CSS
+    // pipeline, then emit it again so Rollup hashes its real contents.
+    async generateBundle(options, bundle) {
       if (isDev) return;
       let css: string | undefined;
-      for (const file of Object.values(bundle)) {
+      for (const [bundleName, file] of Object.entries(bundle)) {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
         const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
         if (!source.includes(BUILD_PLACEHOLDER)) continue;
-        css ??= await generate();
-        file.source = source.replaceAll(BUILD_PLACEHOLDER, css);
+        css ??= finalizedBuildCss ?? (await finalizeBuildCss());
+        const finalSource = source.replaceAll(BUILD_PLACEHOLDER, css);
+
+        // Direct hook tests do not provide a resolved Vite config. Production
+        // builds always do, and only hashed output names need a replacement
+        // asset; fixed names can safely keep the original asset identity.
+        let contentChangesFileName = typeof options.assetFileNames !== "string" || options.assetFileNames.includes("[hash");
+        if (typeof options.assetFileNames === "function") {
+          const assetInfo = {
+            name: file.name,
+            names: file.names,
+            originalFileName: file.originalFileName ?? undefined,
+            originalFileNames: file.originalFileNames,
+            type: "asset" as const,
+          };
+          const originalPattern = options.assetFileNames({ ...assetInfo, source: file.source });
+          const finalPattern = options.assetFileNames({ ...assetInfo, source: finalSource });
+          contentChangesFileName = finalPattern.includes("[hash") || finalPattern !== originalPattern;
+        }
+        if (!resolvedViteConfig || !("environments" in resolvedViteConfig) || !contentChangesFileName) {
+          file.source = finalSource;
+          continue;
+        }
+
+        const referenceId = this.emitFile({
+          type: "asset",
+          name: file.name || basename(file.fileName),
+          ...(file.originalFileName ? { originalFileName: file.originalFileName } : {}),
+          source: finalSource,
+        });
+        const nextFileName = this.getFileName(referenceId);
+        for (const output of Object.values(bundle)) {
+          if (output.viteMetadata?.importedCss.delete(file.fileName)) {
+            output.viteMetadata.importedCss.add(nextFileName);
+          }
+          if (output.type === "chunk") {
+            output.code = output.code.replaceAll(file.fileName, nextFileName);
+          } else if (output !== file && typeof output.source === "string") {
+            output.source = output.source.replaceAll(file.fileName, nextFileName);
+          }
+        }
+        delete bundle[bundleName];
       }
     },
   };
@@ -449,6 +619,16 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     transform(code, id) {
       if (!isDev || id !== resolvedEntry || !code.includes("import.meta.hot")) return null;
       return `${code}\nimport.meta.hot.send(${JSON.stringify(ENTRY_READY_EVENT)});`;
+    },
+    augmentChunkHash() {
+      return finalizedBuildCssHash;
+    },
+    generateBundle: {
+      order: "post",
+      async handler(options, bundle) {
+        const finalize = main.generateBundle;
+        if (typeof finalize === "function") await finalize.call(this, options, bundle, false);
+      },
     },
   };
 

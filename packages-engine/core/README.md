@@ -4,7 +4,9 @@
 
 `@teacss/core` parses colon-syntax tokens, resolves the shared `@` condition
 axis, matches rules, and emits layered CSS. It owns mechanism only; presets own
-the vocabulary.
+the vocabulary. A negated condition stays unmatched when its owning resolver
+cannot express a negative form; it is never silently emitted as the positive
+condition.
 
 ## Usage
 

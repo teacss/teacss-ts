@@ -11,7 +11,6 @@ const maxPrefixFuzzySuggestions = 750;
 const maxFuzzyMatchWork = 50_000_000;
 const maxFuzzyScannedCharacters = 50_000_000;
 const maxSingleThemeKeyScans = 100_000;
-const defaultThemeSuffix = "-DEFAULT";
 // Mirrors fzf 0.5.2's normalizeRune table so the bounded matcher keeps the same character semantics.
 const fzfSpecialCharacters =
   "ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåçèéêëìíîïñòóôõöøùúûüýÿĀāĂăĄąĆćĈĉĊċČčĎďđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥħĨĩĪīĬĭĮįİıĴĵĶķĹĺĻļĽľŀłŃńŅņŇňŌōŎŏŐőŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƀƁƃƆƈƉƊƌƎƐƒƓƗƙƚƜƝƞƟƠơƥƫƭƮƯưƲƴƶǍǎǏǐǑǒǓǔǗǘǝǥǦǧǨǩǪǫǰǴǵǸǹȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗȘșȚțȞȟȠȡȥȦȧȨȩȮȯȲȳȴȵȶȷȺȻȼȽȾȿɀɃɄɅɆɇɈɉɊɋɌɍɎɏɐɑɓɔɕɖɗɘɛɜɝɞɟɠɡɢɥɦɨɪɫɬɭɯɰɱɲɳɴɵɹɺɻɼɽɾɿʀʁʂʇʈʉʋʌʍʎʏʐʑʗʙʚʛʜʝʞʟʠʮͣͤͥͦͧͨͩͪͫͬͭͮͯᴀᴃᴄᴅᴇᴈᴉᴊᴋᴌᴍᴎᴏᴐᴑᴒᴓᴖᴗᴘᴙᴚᴛᴜᴝᴞᴟᴠᴡᴢᵢᵣᵤᵥḀḁḂḃḄḅḆḇḊḋḌḍḎḏḐḑḒḓḘḙḚḛḞḟḠḡḢḣḤḥḦḧḨḩḪḫḬḭḮḯḰḱḲḳḴḵḶḷḺḻḼḽḾḿṀṁṂṃṄṅṆṇṈṉṊṋṔṕṖṗṘṙṚṛṞṟṠṡṢṣṪṫṬṭṮṯṰṱṲṳṴṵṶṷṼṽṾṿẀẁẂẃẄẅẆẇẈẉẊẋẌẍẎẏẐẑẒẓẔẕẖẗẘẙẚẛẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹⁱₕₖₗₘₙₚₛₜↄ";
@@ -1134,7 +1133,7 @@ export function getFuzzyCandidates(parts: AutocompleteTemplatePart[], budget: Pa
     let minimumChoiceCharacters = choices[0].length;
     for (let index = 1; index < choices.length; index++) minimumChoiceCharacters = Math.min(minimumChoiceCharacters, choices[index].length);
     minimumCandidateCharacters += minimumChoiceCharacters;
-    if (minimumCandidateCharacters > Math.min(limits.maxCandidateLength, limits.maxCharacters) + defaultThemeSuffix.length) {
+    if (minimumCandidateCharacters > Math.min(limits.maxCandidateLength, limits.maxCharacters)) {
       const directed = collected.truncated ? getDirectedResult().combination : undefined;
       if (!directed) return { candidates: [], truncated: true, attempts: 0, scans };
       const pool = createFuzzyCandidatePool(limits);
@@ -1245,7 +1244,7 @@ function getPooledQueryDirectedCombination(values: readonly string[][], query: s
   }
 
   if (matched < normalizedQuery.length) return;
-  const candidate = combination.join("").replace(defaultThemeSuffix, "");
+  const candidate = combination.join("");
   if (!rankLinearFuzzyCandidate(normalizedQuery, normalizeFuzzyText(candidate, caseSensitive), candidate, 0)) return;
   return combination;
 }
@@ -1309,7 +1308,7 @@ function getQueryDirectedCombination(parts: readonly AutocompleteTemplatePart[],
     combination[index] = state!.choice;
     state = state!.previous;
   }
-  const candidate = combination.join("").replace(defaultThemeSuffix, "");
+  const candidate = combination.join("");
   if (!rankLinearFuzzyCandidate(normalizedQuery, normalizeFuzzyText(candidate, caseSensitive), candidate, 0)) return finish();
   return finish(combination);
 }
@@ -1443,10 +1442,10 @@ function addFuzzyCandidate(pool: FuzzyCandidatePool, parts: readonly string[]) {
   let rawCharacters = 0;
   for (const part of parts) {
     rawCharacters += part.length;
-    if (rawCharacters > Math.min(pool.maxCandidateLength, remainingCharacters) + defaultThemeSuffix.length) return;
+    if (rawCharacters > Math.min(pool.maxCandidateLength, remainingCharacters)) return;
   }
 
-  const candidate = parts.join("").replace(defaultThemeSuffix, "");
+  const candidate = parts.join("");
   if (pool.candidates.has(candidate) || pool.candidates.size === pool.maxCandidates) return;
   if (pool.characters + candidate.length > pool.maxCharacters) return;
   pool.candidates.add(candidate);

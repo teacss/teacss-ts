@@ -119,6 +119,47 @@ it("colors @custom declarations with TeaCSS semantic token roles", async () => {
   expect(segments.some((segment) => segment.text.includes("\n  --color-brand-500"))).toBe(false);
 });
 
+it("splits multiline @custom values into single-line UTF-16 semantic tokens", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '@custom {\r\n  --font-family-display: "Tea\\\r\n🔥 Serif";\r\n}\r\n@teacss;\r\n';
+  const doc = makeCssDoc(root, code);
+  const encoded = await service.getSemanticTokens(doc);
+  const decoded: Array<{ line: number; character: number; length: number; type: string }> = [];
+  let line = 0;
+  let character = 0;
+
+  for (let index = 0; index < encoded.data.length; index += 5) {
+    const deltaLine = encoded.data[index];
+    line += deltaLine;
+    character = deltaLine === 0 ? character + encoded.data[index + 1] : encoded.data[index + 1];
+    decoded.push({
+      line,
+      character,
+      length: encoded.data[index + 2],
+      type: semanticTokensLegend.tokenTypes[encoded.data[index + 3]],
+    });
+  }
+
+  const firstStart = code.indexOf('"Tea');
+  const secondStart = code.indexOf("🔥");
+  const firstEnd = code.indexOf("\r\n", firstStart);
+  const secondEnd = code.indexOf(";", secondStart);
+  const firstPosition = doc.positionAt(firstStart);
+  const secondPosition = doc.positionAt(secondStart);
+  const valueTokens = decoded.filter(({ type }) => type === "string");
+
+  expect(valueTokens).toEqual([
+    { line: firstPosition.line, character: firstPosition.character, length: firstEnd - firstStart, type: "string" },
+    { line: secondPosition.line, character: secondPosition.character, length: secondEnd - secondStart, type: "string" },
+  ]);
+  expect(
+    decoded.every(({ line: tokenLine, character: tokenCharacter, length }) => {
+      const start = doc.offsetAt({ line: tokenLine, character: tokenCharacter });
+      return doc.positionAt(start + length).line === tokenLine;
+    }),
+  ).toEqual(true);
+});
+
 it("colors structural @custom blocks without matching comments, strings, or nested CSS", async () => {
   const { root, service } = await createWorkspace();
   const doc = makeCssDoc(
@@ -327,6 +368,16 @@ it("applies strict annotation matching to references", async () => {
   expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([annotatedStart]);
 });
 
+it("keeps strict annotation matches after escaped string delimiters", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, strictAnnotationMatch: true });
+  const code = ['const doubleQuoted = "escaped \\" p:4";', "const singleQuoted = 'escaped \\' m:2';", "const templateQuoted = `escaped \\` gap:4`;"].join("\n");
+  const doc = makeDoc(root, code);
+
+  const positions = await service.getMatchedPositions(doc);
+
+  expect(positions.map((position) => position.text)).toEqual(["p:4", "m:2", "gap:4"]);
+});
+
 it("does not treat conditioned tokens as equivalent references", async () => {
   const { root, service } = await createWorkspace();
   const code = '<div className="text-color:red text-color:red@hover text-color:red" />;\n';
@@ -491,6 +542,33 @@ it("preserves completion color metadata when color preview is enabled", async ()
   expect({ kind: item?.kind, sortText: item?.sortText, documentationType: typeof item?.documentation }).toEqual({
     kind: CompletionItemKind.Color,
     sortText: "2",
+    documentationType: "string",
+  });
+});
+
+it("keeps completion items when one color preview fails to parse", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const generator = service.contextManager.contexts[0].generator;
+  const originalParseToken = generator.parseToken.bind(generator);
+  generator.parseToken = async (raw, alias) => {
+    if (raw === "bg-color:red" && alias === undefined) throw new Error("candidate parse failed");
+    return originalParseToken(raw, alias);
+  };
+  const code = '<div class="bg-color:" />\n';
+  const doc = makeDoc(root, code);
+  const offset = code.indexOf("bg-color:") + "bg-color:".length;
+
+  const result = await service.getCompletions(doc, doc.positionAt(offset));
+  const failedItem = result?.items.find(({ label }) => label === "bg-color:red");
+  const colorItem = result?.items.find(({ kind }) => kind === CompletionItemKind.Color);
+
+  expect(result === null).toEqual(false);
+  expect({ kind: failedItem?.kind, documentation: failedItem?.documentation }).toEqual({
+    kind: CompletionItemKind.EnumMember,
+    documentation: undefined,
+  });
+  expect({ kind: colorItem?.kind, documentationType: typeof colorItem?.documentation }).toEqual({
+    kind: CompletionItemKind.Color,
     documentationType: "string",
   });
 });

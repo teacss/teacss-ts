@@ -31,9 +31,20 @@ it("watches active entries and entry-discovery topology without duplicates", () 
 
   expect(createConfigSourceWatchers([entry], [root], 7)).toEqual([
     { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
-    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
-    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
+    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "**/{package.json,index.css}" }, kind: 7 },
   ]);
+});
+
+it("keeps a root-scoped recursive watcher for unknown nested entries", () => {
+  const root = path.resolve("/workspace");
+  const entry = path.join(root, "index.css");
+  const watchers = createConfigSourceWatchers([entry], [root], 7);
+
+  expect(watchers.find(({ globPattern }) => typeof globPattern !== "string" && globPattern.pattern === "**/{package.json,index.css}")).toEqual({
+    globPattern: { baseUri: pathToFileURL(root).href, pattern: "**/{package.json,index.css}" },
+    kind: 7,
+  });
+  expect(watchers.some(({ globPattern }) => globPattern === "**/*.css")).toEqual(false);
 });
 
 it("watches a package override target before the custom entry exists", () => {
@@ -42,10 +53,30 @@ it("watches a package override target before the custom entry exists", () => {
 
   try {
     expect(createConfigSourceWatchers([], [root], 7)).toEqual([
-      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
-      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
-      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "**/{package.json,index.css}" }, kind: 7 },
       { globPattern: { baseUri: pathToFileURL(root).href, pattern: "styles/[[]tea[]].css" }, kind: 7 },
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("finds nested package override targets without scanning ignored directories", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-nested-watch-"));
+  const nestedRoot = path.join(root, "packages", "app");
+  const dependencyRoot = path.join(root, "node_modules", "dependency");
+  const outputRoot = path.join(root, "dist", "generated");
+  mkdirSync(nestedRoot, { recursive: true });
+  mkdirSync(dependencyRoot, { recursive: true });
+  mkdirSync(outputRoot, { recursive: true });
+  writeFileSync(path.join(nestedRoot, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+  writeFileSync(path.join(dependencyRoot, "package.json"), JSON.stringify({ teacss: { entry: "dependency.css" } }));
+  writeFileSync(path.join(outputRoot, "package.json"), JSON.stringify({ teacss: { entry: "generated.css" } }));
+
+  try {
+    expect(createConfigSourceWatchers([], [root], 7)).toEqual([
+      { globPattern: { baseUri: pathToFileURL(root).href, pattern: "**/{package.json,index.css}" }, kind: 7 },
+      { globPattern: { baseUri: pathToFileURL(nestedRoot).href, pattern: "styles/tea.css" }, kind: 7 },
     ]);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -68,20 +99,59 @@ it("reloads when a configured entry is created outside its workspace root", () =
   }
 });
 
+it("reloads when a nested custom non-CSS entry is created", () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-nested-pcss-"));
+  const nestedRoot = path.join(root, "packages", "app");
+  const customEntry = path.join(nestedRoot, "styles", "tea.pcss");
+  mkdirSync(path.dirname(customEntry), { recursive: true });
+  writeFileSync(path.join(nestedRoot, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.pcss" } }));
+  writeFileSync(customEntry, "/* nested package override */\n");
+
+  try {
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(customEntry).href }], [], [root])).toEqual(true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads when a nested custom entry is created outside its workspace root", () => {
+  const base = mkdtempSync(path.join(os.tmpdir(), "teacss-config-nested-external-"));
+  const root = path.join(base, "workspace");
+  const nestedRoot = path.join(root, "packages", "app");
+  const externalEntry = path.join(base, "shared", "tea.css");
+  mkdirSync(nestedRoot, { recursive: true });
+  mkdirSync(path.dirname(externalEntry), { recursive: true });
+  writeFileSync(path.join(nestedRoot, "package.json"), JSON.stringify({ teacss: { entry: path.relative(nestedRoot, externalEntry) } }));
+  writeFileSync(externalEntry, "/* nested external package override */\n");
+
+  try {
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(externalEntry).href }], [], [root])).toEqual(true);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
 it("reloads only active sources and entry-discovery changes", () => {
   const root = mkdtempSync(path.join(os.tmpdir(), "teacss-config-change-"));
   const unrelated = path.join(root, "component.css");
   const entry = path.join(root, "index.css");
   const manifest = path.join(root, "package.json");
   const dependency = path.join(root, "node_modules", "preset.css");
+  const buildEntry = path.join(root, "dist", "index.css");
+  const frameworkConfig = path.join(root, "vite.config.ts");
   mkdirSync(path.dirname(dependency), { recursive: true });
+  mkdirSync(path.dirname(buildEntry), { recursive: true });
   writeFileSync(unrelated, ".component { color: red; }\n");
   writeFileSync(dependency, "/* active preset source */\n");
+  writeFileSync(buildEntry, "@teacss;\n");
+  writeFileSync(frameworkConfig, "export default {};\n");
 
   try {
     expect(shouldReloadConfigSources([{ uri: pathToFileURL(unrelated).href }], [], [root])).toEqual(false);
     expect(shouldReloadConfigSources([{ uri: pathToFileURL(dependency).href }], [dependency], [root])).toEqual(true);
     expect(shouldReloadConfigSources([{ uri: pathToFileURL(path.join(root, "node_modules", "package.json")).href }], [], [root])).toEqual(false);
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(buildEntry).href }], [], [root])).toEqual(false);
+    expect(shouldReloadConfigSources([{ uri: pathToFileURL(frameworkConfig).href }], [], [root])).toEqual(false);
 
     writeFileSync(entry, "@teacss;\n");
     expect(shouldReloadConfigSources([{ uri: pathToFileURL(entry).href }], [], [root])).toEqual(true);

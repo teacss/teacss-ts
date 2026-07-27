@@ -12,9 +12,29 @@ const CONFIG = { config: { presets: [presetStandard()] } };
 /** Capture the single `api.transform` handler so it can be invoked directly. */
 function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}, addMissingDependency: (file: string) => void = () => {}, addContextDependency: (directory: string) => void = () => {}) {
   let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void; addMissingDependency: (file: string) => void; addContextDependency: (directory: string) => void }) => Promise<string | { code: string }>;
+  let transformTest: RegExp | RegExp[] | undefined;
   let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
-  plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), onBeforeEnvironmentCompile: (fn: typeof beforeCompile) => (beforeCompile = fn), logger: { warn() {}, info() {} } } as any);
-  const run = (code: string, resourcePath: string, environmentName = "web") => handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency, addMissingDependency, addContextDependency });
+  plugin.setup({
+    transform: (options: { test?: RegExp | RegExp[] }, fn: typeof handler) => {
+      transformTest = options.test;
+      handler = fn;
+    },
+    onBeforeEnvironmentCompile: (fn: typeof beforeCompile) => (beforeCompile = fn),
+    logger: { warn() {}, info() {} },
+  } as any);
+  const matchesTransform = (resourcePath: string) => {
+    const tests = Array.isArray(transformTest) ? transformTest : transformTest ? [transformTest] : [];
+    return tests.some((test) => {
+      test.lastIndex = 0;
+      const matched = test.test(resourcePath);
+      test.lastIndex = 0;
+      return matched;
+    });
+  };
+  const run = (code: string, resourcePath: string, environmentName = "web") => {
+    if (!matchesTransform(resourcePath)) return Promise.resolve(code);
+    return handler({ code, resourcePath, environment: { name: environmentName, config: { mode: "development", output: {} } }, addDependency, addMissingDependency, addContextDependency });
+  };
   run.beforeCompile = async (environmentName = "web") => {
     await beforeCompile?.({ environment: { name: environmentName } });
   };
@@ -36,6 +56,14 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const out = text(await run("@teacss;", "/proj/index.css"));
     expect(out).not.toContain("@teacss;");
     expect(out).toContain("padding"); // generated utility spliced in
+  });
+
+  it("keeps a custom non-CSS entry test reachable when @apply is enabled", async () => {
+    const run = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="p:4" />'], test: /main\.pcss$/ }));
+    const out = text(await run("@teacss;", "/proj/main.pcss"));
+
+    expect(out.includes("@teacss")).toEqual(false);
+    expect(out.includes("padding")).toEqual(true);
   });
 
   it("does not treat strings, nested rules, or similarly named at-rules as the entry", async () => {

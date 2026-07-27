@@ -1,5 +1,4 @@
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { findEntry } from "@teacss/config";
 import type { TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
@@ -16,7 +15,6 @@ export interface ContextLogger {
 
 const noopLogger: ContextLogger = { log() {}, warn() {} };
 
-const frameworkConfigRE = /^(?:vite|svelte|astro|iles)\.config/;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
 const FILE_CONTEXT_CACHE_LIMIT = 100;
 const CONFIG_EXISTS_CACHE_LIMIT = 100;
@@ -158,6 +156,19 @@ export class ContextManager {
   /** Release document-owned lookup state when an editor closes a file. */
   releaseDocument(file: string) {
     this.fileContextCache.delete(file);
+    this.invalidateConfigSearchPath(file);
+  }
+
+  private invalidateConfigSearchPath(file: string) {
+    let directory = path.dirname(file);
+    const boundary = this.getWorkspaceBoundary(directory);
+    if (!boundary) return;
+
+    while (directory === boundary || isSubdir(boundary, directory)) {
+      this.configExistsCache.delete(directory);
+      if (directory === boundary) return;
+      directory = path.dirname(directory);
+    }
   }
 
   private async loadRoots(roots: string[], lifecycleVersion: number) {
@@ -317,6 +328,12 @@ export class ContextManager {
       return context;
     }
 
+    // Discover the nearest CSS entry before falling back to an already loaded
+    // parent context. Monorepos can add package-local entries below a root
+    // context that was loaded during initialization.
+    const discovered = await this.discoverAndLoadConfig(file);
+    if (discovered) return discovered;
+
     // Find in already loaded contexts (sorted by depth)
     const entries = Array.from(this.contextsMap.entries()).sort((a, b) => b[0].length - a[0].length);
 
@@ -338,8 +355,7 @@ export class ContextManager {
       }
     }
 
-    // Try to discover config in parent directories (for monorepo support)
-    return this.discoverAndLoadConfig(file);
+    return undefined;
   }
 
   private async discoverAndLoadConfig(file: string): Promise<UnoContext> {
@@ -413,15 +429,9 @@ export class ContextManager {
   }
 
   private async hasConfigFiles(dir: string): Promise<boolean> {
-    // A TeaCSS config root = a dir with a CSS entry (package.json override /
-    // index.css / src/index.css), or a framework config (project-root marker).
-    if (findEntry(dir)) return true;
-    try {
-      const files = await readdir(dir);
-      return files.some((file) => frameworkConfigRE.test(file));
-    } catch {
-      return false;
-    }
+    // Framework configs are project markers, not TeaCSS configuration roots.
+    // Only a real CSS entry may end an upward search.
+    return !!findEntry(dir);
   }
 
   private cacheSearchPath(dirs: string[], result: string | false) {

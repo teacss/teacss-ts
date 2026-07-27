@@ -68,9 +68,28 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolved).toEqual([{ pseudoElement: "::after" }]);
   });
 
+  test("negated pseudo-elements stay unresolved", () => {
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!::after"]));
+    expect(resolved).toEqual([]);
+    expect(unresolved.map((condition) => condition.raw)).toEqual(["!::after"]);
+  });
+
   test("target combinator → combinator field, state kept on target", () => {
     const { resolved } = resolveConditions(parseConditions([">li:hover"]));
     expect(resolved).toEqual([{ combinator: " > li:hover" }]);
+  });
+
+  test("negated target combinators stay unresolved", () => {
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!>li:hover"]));
+    expect(resolved).toEqual([]);
+    expect(unresolved.map((condition) => condition.raw)).toEqual(["!>li:hover"]);
+  });
+
+  test("resolvers cannot reclaim negated core structural conditions", () => {
+    const reclaim: ConditionResolver = (condition) => (condition.kind === "pseudo-element" ? { pseudoElement: condition.value } : { combinator: " > li" });
+
+    expect(resolveConditions(parseConditions(["!::after"]), [reclaim]).unresolved.map((condition) => condition.raw)).toEqual(["!::after"]);
+    expect(resolveConditions(parseConditions(["!>li"]), [reclaim]).unresolved.map((condition) => condition.raw)).toEqual(["!>li"]);
   });
 
   test("descendant combinator _", () => {
@@ -113,6 +132,32 @@ describe("resolveConditions — resolver hooks (vocabulary lives outside core)",
   test("negated named via hook", () => {
     const { resolved } = resolveConditions(parseConditions(["!hover"]), [vocab]);
     expect(resolved).toEqual([{ suffix: ":not(:hover)" }]);
+  });
+
+  test("the first positive resolver still owns an unsupported negated form", () => {
+    const prefixOwner: ConditionResolver = (condition) => {
+      if (condition.value !== "mode" || condition.negate) return undefined;
+      return { prefix: ".mode " };
+    };
+    const fallback: ConditionResolver = (condition) => {
+      if (condition.value !== "mode") return undefined;
+      return { parent: condition.negate ? "@media not (min-width: 40rem)" : "@media (min-width: 40rem)" };
+    };
+
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!mode"]), [prefixOwner, fallback]);
+    expect(resolved).toEqual([]);
+    expect(unresolved.map((condition) => condition.raw)).toEqual(["!mode"]);
+  });
+
+  test("a resolver may own only the negative form", () => {
+    const negativeOnly: ConditionResolver = (condition) => {
+      if (condition.value !== "custom" || !condition.negate) return undefined;
+      return { suffix: ":not(:custom)" };
+    };
+
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!custom"]), [negativeOnly]);
+    expect(resolved).toEqual([{ suffix: ":not(:custom)" }]);
+    expect(unresolved).toEqual([]);
   });
 });
 

@@ -1,9 +1,9 @@
 import { afterEach, expect, it, spyOn } from "bun:test";
 import { EventEmitter } from "node:events";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import { createServer } from "vite";
+import { build, createServer } from "vite";
 import { pluginTeacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
@@ -1286,6 +1286,315 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   expect(bundle["b.css"].source).toContain("padding");
   expect(bundle["b.css"].source).not.toContain("teacss-placeholder");
   expect(bundle["image.bin"].source).toEqual(binaryAsset);
+});
+
+it("resets the finalized CSS hash between watch rebuilds", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const api = plugins[1] as any;
+  const buildContext = { addWatchFile() {} };
+  const moduleId = join(root, "watch-build.html");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  main.buildStart.call(buildContext);
+  await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', moduleId);
+  await main.renderStart();
+  const firstHash = api.augmentChunkHash();
+
+  main.buildStart.call(buildContext);
+  expect(api.augmentChunkHash()).toBeUndefined();
+  await main.load(resolved);
+  await main.transform('<div class="p:2"></div>', moduleId);
+  await main.renderStart();
+  const secondHash = api.augmentChunkHash();
+
+  expect(typeof firstHash).toEqual("string");
+  expect(typeof secondHash).toEqual("string");
+  expect(firstHash === secondHash).toEqual(false);
+});
+
+it("hashes and optimizes the final generated CSS after collecting every module", async () => {
+  const projectRoot = configTempDir("production-css-pipeline-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<div id="app"></div><script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "late.jsx"), 'document.querySelector("#app").className += " m:2";');
+
+  const runBuild = async (mainSource: string) => {
+    writeFileSync(join(sourceDir, "main.jsx"), mainSource);
+    await build({
+      build: { emptyOutDir: true, outDir: outputDir },
+      logLevel: "silent",
+      plugins: pluginTeacss({ presets: [presetStandard()] }),
+      root: projectRoot,
+    });
+    const cssFiles = readdirSync(join(outputDir, "assets")).filter((file) => file.endsWith(".css"));
+    const cssFile = cssFiles[0];
+    expect(cssFile === undefined).toEqual(false);
+    return {
+      css: readFileSync(join(outputDir, "assets", cssFile!), "utf8"),
+      cssFiles,
+      file: cssFile!,
+      html: readFileSync(join(outputDir, "index.html"), "utf8"),
+    };
+  };
+
+  const first = await runBuild('import "virtual:teacss.css"; import "./late.jsx"; document.querySelector("#app").className = "p:4";');
+  const second = await runBuild('import "virtual:teacss.css"; import "./late.jsx"; document.querySelector("#app").className = "p:2";');
+
+  expect(first.css.includes(".p\\:4")).toEqual(true);
+  expect(first.css.includes(".m\\:2")).toEqual(true);
+  expect(first.cssFiles).toEqual([first.file]);
+  expect(first.html.includes(first.file)).toEqual(true);
+  expect(second.file === first.file).toEqual(false);
+  expect(first.css.includes("/* layer:")).toEqual(false);
+  expect(second.css.includes(".p\\:2")).toEqual(true);
+  expect(second.css.includes(".m\\:2")).toEqual(true);
+  expect(second.cssFiles).toEqual([second.file]);
+  expect(second.html.includes(second.file)).toEqual(true);
+  expect(second.css.includes("/* layer:")).toEqual(false);
+});
+
+it("rehashes dynamic import chunks when late-generated CSS changes their references", async () => {
+  const projectRoot = configTempDir("production-dynamic-css-hash-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(sourceDir, "main.js"), 'import("./style.js");');
+  writeFileSync(join(sourceDir, "style.js"), 'import "virtual:teacss.css"; export const loaded = true;');
+
+  const runBuild = async (token: string) => {
+    writeFileSync(join(projectRoot, "index.html"), `<div class="${token}"></div><script type="module" src="/src/main.js"></script>`);
+    await build({
+      build: { emptyOutDir: true, manifest: true, outDir: outputDir },
+      logLevel: "silent",
+      plugins: pluginTeacss({ presets: [presetStandard()] }),
+      root: projectRoot,
+    });
+
+    const manifest = JSON.parse(readFileSync(join(outputDir, ".vite", "manifest.json"), "utf8"));
+    const entryFile = manifest["index.html"].file as string;
+    const cssFile = manifest["src/style.js"].css[0] as string;
+    return {
+      cssFile,
+      entryCode: readFileSync(join(outputDir, entryFile), "utf8"),
+      entryFile,
+      files: readdirSync(join(outputDir, "assets")),
+    };
+  };
+
+  const first = await runBuild("p:4");
+  const second = await runBuild("p:2");
+
+  expect(first.cssFile === second.cssFile).toEqual(false);
+  expect(first.entryFile === second.entryFile).toEqual(false);
+  expect(first.entryCode.includes(first.cssFile)).toEqual(true);
+  expect(second.entryCode.includes(second.cssFile)).toEqual(true);
+  expect(first.files.includes(first.cssFile.replace(/^assets\//, ""))).toEqual(true);
+  expect(second.files.includes(second.cssFile.replace(/^assets\//, ""))).toEqual(true);
+});
+
+it("does not publish a stale sourcemap for late-generated CSS", async () => {
+  const projectRoot = configTempDir("production-css-sourcemap-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
+
+  await build({
+    build: { outDir: outputDir, sourcemap: true },
+    logLevel: "silent",
+    plugins: pluginTeacss({ presets: [presetStandard()] }),
+    root: projectRoot,
+  });
+
+  const assetFiles = readdirSync(join(outputDir, "assets"));
+  const cssFile = assetFiles.find((file) => file.endsWith(".css"));
+  expect(cssFile === undefined).toEqual(false);
+  const css = readFileSync(join(outputDir, "assets", cssFile!), "utf8");
+
+  expect(css.includes(".p\\:4")).toEqual(true);
+  expect(css.includes("sourceMappingURL")).toEqual(false);
+  expect(assetFiles.filter((file) => file.endsWith(".css.map"))).toEqual([]);
+});
+
+it("does not rewrite binary assets that happen to contain the replaced CSS filename", async () => {
+  const projectRoot = configTempDir("production-binary-reference-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  const binarySource = Buffer.concat([Buffer.from([0, 255]), Buffer.from("assets/placeholder.css"), Buffer.from([128, 0])]);
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
+
+  await build({
+    build: {
+      outDir: outputDir,
+      rolldownOptions: {
+        output: {
+          assetFileNames(asset) {
+            if (asset.name?.endsWith(".css")) {
+              const source = typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
+              return source.includes("teacss-placeholder") ? "assets/placeholder.css" : "assets/final.css";
+            }
+            return "assets/[name].[ext]";
+          },
+        },
+      },
+    },
+    logLevel: "silent",
+    plugins: [
+      ...pluginTeacss({ presets: [presetStandard()] }),
+      {
+        name: "emit-binary-css-reference",
+        buildStart() {
+          this.emitFile({ fileName: "assets/reference.bin", source: binarySource, type: "asset" });
+        },
+      },
+    ],
+    root: projectRoot,
+  });
+
+  const html = readFileSync(join(outputDir, "index.html"), "utf8");
+  expect(readFileSync(join(outputDir, "assets", "reference.bin"))).toEqual(binarySource);
+  expect(html.includes("assets/final.css")).toEqual(true);
+  expect(html.includes("assets/placeholder.css")).toEqual(false);
+});
+
+it("uses build.cssTarget when Lightning CSS finalizes generated utilities", async () => {
+  const projectRoot = configTempDir("production-css-target-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "legacy-color";');
+
+  await build({
+    build: { cssTarget: "chrome80", outDir: outputDir },
+    logLevel: "silent",
+    plugins: pluginTeacss({
+      rules: [["legacy-color", { color: "oklab(50% .1 .1)" }]],
+    }),
+    root: projectRoot,
+  });
+
+  const cssFile = readdirSync(join(outputDir, "assets")).find((file) => file.endsWith(".css"));
+  expect(cssFile === undefined).toEqual(false);
+  const css = readFileSync(join(outputDir, "assets", cssFile!), "utf8");
+  expect(css.includes("#a14203")).toEqual(true);
+  expect(css.includes("oklab")).toEqual(false);
+});
+
+it("runs generated CSS through an explicitly configured Vite CSS pipeline", async () => {
+  const projectRoot = configTempDir("custom-css-pipeline-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "brand";');
+
+  await build({
+    build: { cssMinify: false, outDir: outputDir },
+    css: {
+      postcss: {
+        plugins: [
+          {
+            postcssPlugin: "teacss-generated-css-pipeline-test",
+            Declaration(declaration) {
+              if (declaration.prop === "color" && declaration.value === "red") declaration.value = "blue";
+            },
+          },
+        ],
+      },
+      transformer: "postcss",
+    },
+    logLevel: "silent",
+    plugins: pluginTeacss({
+      lightningcss: false,
+      rules: [["brand", { color: "red" }]],
+    }),
+    root: projectRoot,
+  });
+
+  const cssFile = readdirSync(join(outputDir, "assets")).find((file) => file.endsWith(".css"));
+  expect(cssFile === undefined).toEqual(false);
+  const css = readFileSync(join(outputDir, "assets", cssFile!), "utf8");
+  expect(css.includes(".brand")).toEqual(true);
+  expect(css.includes("color: blue") || css.includes("color:blue")).toEqual(true);
+  expect(css.includes("color: red") || css.includes("color:red")).toEqual(false);
+});
+
+it("supports manifest output, a single CSS bundle, and fixed asset names", async () => {
+  const projectRoot = configTempDir("single-fixed-css-output-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
+
+  await build({
+    build: {
+      cssCodeSplit: false,
+      manifest: true,
+      outDir: outputDir,
+      rolldownOptions: {
+        output: {
+          assetFileNames: "assets/[name].[ext]",
+        },
+      },
+    },
+    logLevel: "silent",
+    plugins: pluginTeacss({ presets: [presetStandard()] }),
+    root: projectRoot,
+  });
+
+  const cssFiles = readdirSync(join(outputDir, "assets")).filter((file) => file.endsWith(".css"));
+  expect(cssFiles.length).toEqual(1);
+  const cssFile = `assets/${cssFiles[0]}`;
+  const css = readFileSync(join(outputDir, cssFile), "utf8");
+  const html = readFileSync(join(outputDir, "index.html"), "utf8");
+  const manifest = readFileSync(join(outputDir, ".vite", "manifest.json"), "utf8");
+
+  expect(css.includes(".p\\:4")).toEqual(true);
+  expect(css.includes("teacss-placeholder")).toEqual(false);
+  expect(html.includes(cssFile)).toEqual(true);
+  expect(manifest.includes(cssFile)).toEqual(true);
+});
+
+it("updates CSS in place when an assetFileNames function keeps its fixed name", async () => {
+  const projectRoot = configTempDir("function-fixed-css-output-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
+
+  await build({
+    build: {
+      outDir: outputDir,
+      rolldownOptions: {
+        output: {
+          assetFileNames: () => "assets/style.css",
+        },
+      },
+    },
+    logLevel: "silent",
+    plugins: pluginTeacss({ presets: [presetStandard()] }),
+    root: projectRoot,
+  });
+
+  const assetFiles = readdirSync(join(outputDir, "assets"));
+  const css = readFileSync(join(outputDir, "assets", "style.css"), "utf8");
+  const html = readFileSync(join(outputDir, "index.html"), "utf8");
+  expect(assetFiles.filter((file) => file.endsWith(".css"))).toEqual(["style.css"]);
+  expect(css.includes(".p\\:4")).toEqual(true);
+  expect(css.includes("teacss-placeholder")).toEqual(false);
+  expect(html.includes("assets/style.css")).toEqual(true);
 });
 
 it("skips stylesheet generation when no CSS asset contains the build placeholder", async () => {

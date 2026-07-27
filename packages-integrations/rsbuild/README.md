@@ -25,6 +25,9 @@ export default defineConfig({
 Positive `@source` globs register their stable base directories as Rsbuild
 context dependencies. New files matching an include therefore trigger a
 rebuild; negative source patterns are not registered as watch roots.
+When directive transforms are enabled, their default CSS matcher is combined
+with a custom entry `test`, so configured non-`.css` entries such as `.pcss`
+still reach TeaCSS.
 
 Low-level helpers such as `generate`, `transformCss`, and `optimize` are
 exported for integration tests and advanced tooling.

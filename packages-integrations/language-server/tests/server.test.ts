@@ -36,6 +36,7 @@ buildServer();
 interface LspSessionOptions {
   onServerNotification?: (message: any, api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void;
   onServerRequest?: (message: any, api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void;
+  onServerResponse?: (message: any, api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void;
   ready?: (responses: Map<number, any>) => boolean;
   respondToServerRequest?: (message: any) => { delayMs?: number; error?: { code: number; message: string }; result?: unknown; skipResponse?: boolean };
   timeoutMs?: number;
@@ -107,6 +108,7 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
         }
         if (typeof msg.id === "number") {
           out.set(msg.id, msg);
+          options.onServerResponse?.(msg, api);
           maybeResolve();
         }
       }
@@ -413,15 +415,7 @@ it("registers fallback watchers for CSS entry sources before an entry exists", a
     );
 
     const watchers = watcherRegistration.params.registrations.flatMap((registration: any) => registration.registerOptions.watchers);
-    expect(watchers.map((watcher: any) => watcher.globPattern)).toEqual([
-      "**/*.css",
-      "**/package.json",
-      "**/{vite,svelte,astro,iles}.config.{js,mjs,cjs,ts,mts,cts}",
-      { baseUri: rootUri, pattern: "package.json" },
-      { baseUri: rootUri, pattern: "index.css" },
-      { baseUri: rootUri, pattern: "src/index.css" },
-      { baseUri: customEntryBaseUri, pattern: "missing-tea.css" },
-    ]);
+    expect(watchers.map((watcher: any) => watcher.globPattern)).toEqual(["**/*.css", { baseUri: rootUri, pattern: "**/{package.json,index.css}" }, { baseUri: customEntryBaseUri, pattern: "missing-tea.css" }]);
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
@@ -472,6 +466,81 @@ it("filters unrelated CSS changes before fallback config reload work", async () 
     expect(refreshRequests).toEqual(1);
   } finally {
     clearTimeout(followupTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("switches an open document when a watched nested custom entry is created", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-watch-nested-"));
+  const nested = join(dir, "packages", "app");
+  const nestedEntry = join(nested, "styles", "tea.css");
+  const file = join(nested, "src", "App.tsx");
+  const code = '<div className="p:4" />\n';
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(nested, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  const nestedUri = pathToFileURL(nested).href;
+  let watcherRegistration: any;
+  let nestedEntryCreated = false;
+  let requestedAfterReload = false;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: {
+            workspace: {
+              didChangeWatchedFiles: { dynamicRegistration: true },
+              semanticTokens: { refreshSupport: true },
+            },
+          },
+        });
+        api.notify("initialized", {});
+      },
+      [1, 2, 3],
+      {
+        onServerRequest(message, api) {
+          if (message.method === "client/registerCapability" && !watcherRegistration) {
+            watcherRegistration = message;
+            api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "typescriptreact", version: 1, text: code } });
+            api.request(2, "teacss/getMatchedCount", { uri });
+          }
+          if (message.method === "workspace/semanticTokens/refresh" && nestedEntryCreated && !requestedAfterReload) {
+            requestedAfterReload = true;
+            api.request(3, "teacss/getMatchedCount", { uri });
+          }
+        },
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          mkdirSync(dirname(nestedEntry), { recursive: true });
+          writeFileSync(nestedEntry, "@teacss;\n");
+          nestedEntryCreated = true;
+          api.notify("workspace/didChangeWatchedFiles", { changes: [{ uri: pathToFileURL(nestedEntry).href, type: 1 }] });
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    const watchers = watcherRegistration.params.registrations.flatMap((registration: any) => registration.registerOptions.watchers);
+    expect(watchers.find((watcher: any) => watcher.globPattern?.pattern === "styles/tea.css")?.globPattern).toEqual({
+      baseUri: nestedUri,
+      pattern: "styles/tea.css",
+    });
+    expect(watchers.some((watcher: any) => watcher.globPattern === "**/*.css")).toEqual(false);
+    expect(responses.get(2).result).toEqual({ count: 1 });
+    expect(responses.get(3).result).toEqual({ count: 0 });
+  } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }

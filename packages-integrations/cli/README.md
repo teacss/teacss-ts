@@ -33,7 +33,9 @@ Each session closes only its own watcher. `dispose()` cancels queued builds and
 waits for active event/build work, so no output is written after it resolves.
 When a CSS-entry configuration reloads, the CLI adds its new dependencies and
 stops treating dependencies removed from the active graph as configuration
-sources.
+sources. Recoverable errors after a watch session starts are logged without
+changing the embedding process's exit code; command startup failures still set
+the CLI exit status.
 
 Configuration is resolved from `index.css` or `src/index.css`:
 

@@ -28,6 +28,8 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 spaces in arbitrary values remain part of one TeaCSS utility.
 
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
+When an integration splices a CSS entry, a BOM and native `@charset` remain
+before hoisted `@import` rules.
 
 ## Integration-author API
 

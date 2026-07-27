@@ -340,7 +340,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
       // covers the entry even if `apply.test` narrows the scope), else just the
       // entry. Ordinary non-entry CSS returns before config resolution; directive
       // candidates get the @apply pass, and the entry also gets `@teacss` spliced.
-      api.transform({ test: applyEnabled ? CSS_FILE_RE : test }, async ({ code, environment, addDependency, addMissingDependency, addContextDependency, resourcePath }) => {
+      api.transform({ test: applyEnabled ? [CSS_FILE_RE, test] : test }, async ({ code, environment, addDependency, addMissingDependency, addContextDependency, resourcePath }) => {
         const path = resourcePath || "";
         const entryCandidate = matches(test, path);
         const hasDirectives = applyEnabled && hasDirectiveSyntax(code);

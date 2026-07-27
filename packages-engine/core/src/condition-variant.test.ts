@@ -49,6 +49,11 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
     expect(await css("p:4@>li", [])).toBe(".p\\:4\\@\\>li > li{padding:4px;}");
   });
 
+  test("structural conditions that cannot be negated leave the token unmatched", async () => {
+    expect(await css("p:4@!::after", [])).toEqual("");
+    expect(await css("p:4@!>li", [])).toEqual("");
+  });
+
   test("reuses the resolved descriptor for the same condition stack across base tokens", async () => {
     let calls = 0;
     const resolvers: ConditionResolver[] = [

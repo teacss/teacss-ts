@@ -10,7 +10,7 @@ import { basename, dirname, normalize, relative, resolve } from "pathe";
 import { glob } from "tinyglobby";
 import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
-import { handleError, PrettyError } from "./errors";
+import { PrettyError, reportError } from "./errors";
 import { canRewriteFileEntry, createFileEntryCacheState, invalidateFileEntry, markFileEntryRewritten, type PreparedFileEntry, prepareFileEntries, releaseRemovedFileEntries } from "./file-entry-cache";
 import type { CliOptions, CliWatchSession, FileEntryItem, ResolvedCliOptions } from "./types";
 import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, waitForWatcherReady } from "./watcher";
@@ -223,7 +223,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     } finally {
       if (activeBuild === currentBuild) activeBuild = undefined;
     }
-  }, handleError);
+  }, reportError);
 
   return await startWatcher();
 
@@ -241,7 +241,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     const { ctx } = options;
     const queuedEvents: Array<[string, string]> = [];
     let canHandleEvents = false;
-    const scheduleWatchEvent = createSerialTaskScheduler(handleWatchEvent, handleError);
+    const scheduleWatchEvent = createSerialTaskScheduler(handleWatchEvent, reportError);
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     const configSources = new Set(resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()));
     const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
@@ -269,7 +269,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       await watcher.close();
       throw error;
     }
-    watcher.on("error", handleError);
+    watcher.on("error", reportError);
 
     const startupEvents = queuedEvents.splice(0);
     canHandleEvents = true;
