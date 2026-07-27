@@ -19,5 +19,5 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 - [v00.64 Class recipe composition](v00.64-class-variant-composition.md) —
   Accepted, P1. Add a pre-bound `teacss#defineRecipe`, an advanced
   `@teacss/classes#createDefiner`, a standalone join-only
-  `@teacss/classes#defineRecipe`, one `slots.root` component model, compound
-  variants, slot overrides, and same-definer single-parent extension.
+  `@teacss/classes#defineRecipe`, one `anatomy.root` component model, compound
+  variants, part-level overrides, and same-definer single-parent extension.
