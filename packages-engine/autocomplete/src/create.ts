@@ -7,7 +7,6 @@ import { defaultFuzzyCandidateBudget, getFuzzyCandidates, parseAutocomplete, sel
 import type { AutocompleteOptions, ParsedAutocompleteTemplate, TeacssAutocomplete } from "./types";
 import { searchAttrKey, searchUsageBoundary } from "./utils";
 
-const suggestionCollator = new Intl.Collator(undefined, { numeric: true });
 const maxSuggestions = 1_000;
 const maxPrefixSuggestions = 750;
 const maxPrefixSuggestionCharacters = 600_000;
@@ -54,12 +53,66 @@ function createFunctionTemplateLimiter(): FunctionTemplateLimiter {
   return { active: 0, waiters: [] };
 }
 
+function isAsciiDigit(code: number) {
+  return code >= 48 && code <= 57;
+}
+
+function hasAsciiDigit(value: string) {
+  for (let index = 0; index < value.length; index++) {
+    if (isAsciiDigit(value.charCodeAt(index))) return true;
+  }
+  return false;
+}
+
+function compareNatural(first: string, second: string) {
+  let firstIndex = 0;
+  let secondIndex = 0;
+
+  while (firstIndex < first.length && secondIndex < second.length) {
+    const firstCode = first.charCodeAt(firstIndex);
+    const secondCode = second.charCodeAt(secondIndex);
+    const firstDigit = isAsciiDigit(firstCode);
+    const secondDigit = isAsciiDigit(secondCode);
+    if (firstDigit && secondDigit) {
+      let firstEnd = firstIndex + 1;
+      let secondEnd = secondIndex + 1;
+      while (firstEnd < first.length && isAsciiDigit(first.charCodeAt(firstEnd))) firstEnd++;
+      while (secondEnd < second.length && isAsciiDigit(second.charCodeAt(secondEnd))) secondEnd++;
+
+      let firstNumber = firstIndex;
+      let secondNumber = secondIndex;
+      while (firstNumber < firstEnd - 1 && first.charCodeAt(firstNumber) === 48) firstNumber++;
+      while (secondNumber < secondEnd - 1 && second.charCodeAt(secondNumber) === 48) secondNumber++;
+      const firstNumberLength = firstEnd - firstNumber;
+      const secondNumberLength = secondEnd - secondNumber;
+      if (firstNumberLength !== secondNumberLength) return firstNumberLength < secondNumberLength ? -1 : 1;
+      while (firstNumber < firstEnd) {
+        const difference = first.charCodeAt(firstNumber) - second.charCodeAt(secondNumber);
+        if (difference) return difference < 0 ? -1 : 1;
+        firstNumber++;
+        secondNumber++;
+      }
+
+      firstIndex = firstEnd;
+      secondIndex = secondEnd;
+      continue;
+    }
+
+    if (firstCode !== secondCode) return firstCode < secondCode ? -1 : 1;
+    firstIndex++;
+    secondIndex++;
+  }
+
+  if (firstIndex !== first.length || secondIndex !== second.length) return firstIndex === first.length ? -1 : 1;
+  return 0;
+}
+
 function comparePrefixSuggestions(first: string, second: string) {
-  const firstHasDigit = /\d/.test(first);
-  const secondHasDigit = /\d/.test(second);
+  const firstHasDigit = hasAsciiDigit(first);
+  const secondHasDigit = hasAsciiDigit(second);
   if (firstHasDigit !== secondHasDigit) return firstHasDigit ? 1 : -1;
 
-  const collated = suggestionCollator.compare(first, second);
+  const collated = compareNatural(first, second);
   if (collated) return collated;
   if (first === second) return 0;
   return first < second ? -1 : 1;

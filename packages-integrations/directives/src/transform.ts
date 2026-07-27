@@ -71,17 +71,4 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   });
 
   await Promise.all(stack);
-
-  const oldCode = code.toString();
-  // Recursive calls share the outer MagicString. Only the outer call may
-  // replace the whole document after every async node transform has settled.
-  if (originalCode === undefined && !containsApplySyntax(oldCode)) {
-    const newCode = oldCode.replace(/([^{}]+)\{\s*\}\s*/g, (m, selector) => {
-      // Only remove empty rules with valid selectors
-      if (/^[\s\w\-.,#:[\]=*"'>~+^$|()\\]+$/.test(selector.trim())) return "";
-      return m;
-    });
-
-    if (newCode !== oldCode) code.update(0, code.original.length, newCode);
-  }
 }

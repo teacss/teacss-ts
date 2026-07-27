@@ -153,6 +153,8 @@ describe("border-color (full + directional, full color grammar)", () => {
 });
 
 describe("dynamic directional border CSS order", () => {
+  assertRule(["border-x:[1px_solid_red]", "border-l:[2px_solid_blue]"], ".border-x\\:\\[1px_solid_red\\]{border-left:1px solid red;border-right:1px solid red;}.border-l\\:\\[2px_solid_blue\\]{border-left:2px solid blue;}");
+  assertRule(["border-l:[2px_solid_blue]", "border-x:[1px_solid_red]"], ".border-x\\:\\[1px_solid_red\\]{border-left:1px solid red;border-right:1px solid red;}.border-l\\:\\[2px_solid_blue\\]{border-left:2px solid blue;}");
   assertRule(["border-width:1x", "border-x-width:2x", "border-l-width:3x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
   assertRule(["border-l-width:3x", "border-x-width:2x", "border-width:1x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2x{border-left-width:var(--spacing-2x);border-right-width:var(--spacing-2x);}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");
   assertRule(["border-width:1x", "border-x-width:2", "border-l-width:3x"], ".border-width\\:1x{border-width:var(--spacing-1x);}.border-x-width\\:2{border-left-width:2px;border-right-width:2px;}.border-l-width\\:3x{border-left-width:var(--spacing-3x);}");

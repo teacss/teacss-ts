@@ -475,6 +475,102 @@ it("starts the service when an empty client adds its first workspace folder", as
   }
 }, 10000);
 
+it("starts the service when an empty client configures an absolute root", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-first-configured-root-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  let clearTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri: null,
+          workspaceFolders: [],
+          capabilities: { workspace: { configuration: true } },
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "teacss/getMatchedCount", { uri });
+      },
+      [1, 2, 3],
+      {
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          api.notify("workspace/didChangeConfiguration", { settings: { teacss: { root: null } } });
+          clearTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 250);
+        },
+        respondToServerRequest(message) {
+          if (message.method === "workspace/configuration") return { result: [{ root: dir }] };
+          return {};
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ count: 1 });
+    expect(responses.get(3).result).toEqual({ count: 0 });
+  } finally {
+    clearTimeout(clearTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
+it("starts the service when an empty client receives an absolute root change", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-changed-configured-root-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  let followupTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri: null,
+          workspaceFolders: [],
+          capabilities: {},
+        });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "teacss/getMatchedCount", { uri });
+      },
+      [1, 2, 3],
+      {
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          api.notify("workspace/didChangeConfiguration", { settings: { teacss: { root: dir } } });
+          followupTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 250);
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ count: 0 });
+    expect(responses.get(3).result).toEqual({ count: 1 });
+  } finally {
+    clearTimeout(followupTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
 it("does not restore a first workspace folder removed while its service loads", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

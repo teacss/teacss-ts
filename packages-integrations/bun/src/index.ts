@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync, type Stats, statSync, watch as watchFileSystem } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
-import { dirname, extname, isAbsolute, resolve } from "node:path";
+import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -50,6 +50,11 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
       const transformedModules = new Set<string>();
       let initialBuild = true;
 
+      function scanRoot(): string {
+        const entry = ctx.getConfigFileList()[0];
+        return entry ? dirname(entry) : root;
+      }
+
       async function trackLoad<T>(load: () => Promise<T>): Promise<T> {
         const pending = load();
         pendingLoads.add(pending);
@@ -78,7 +83,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         trackLoad(async () => {
           const config = await ctx.getConfig();
           const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
-          const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
+          const files = await glob(globs, { cwd: scanRoot(), absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
           const sources = files.map(readSourceFile);
           const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
           return { contents: css, loader: "css" as const };
@@ -167,7 +172,7 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   const callbackScopes = new AsyncLocalStorage<{ active: boolean }>();
 
   function scanRoot(): string {
-    const entry = ctx.getConfigFileList().find((file) => extname(file).toLowerCase() === ".css");
+    const entry = ctx.getConfigFileList()[0];
     return entry ? dirname(entry) : root;
   }
 

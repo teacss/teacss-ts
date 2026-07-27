@@ -17,6 +17,7 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 import { decodeConditionBracket } from "./bracket-value";
+import { isValidSelector, isWithinSelectorNestingBudget } from "./selector-syntax";
 
 /** Find real subject placeholders, ignoring strings, comments, and CSS escapes. */
 function findSubjectPlaceholders(value: string): number[] | undefined {
@@ -52,6 +53,7 @@ function findSubjectPlaceholders(value: string): number[] | undefined {
 
 export const arbitraryConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
   if (cond.kind !== "arbitrary") return undefined;
+  if (!isWithinSelectorNestingBudget(cond.value)) return undefined;
 
   const expanded = decodeConditionBracket(cond.value);
   if (expanded == null || splitTopLevelCommas(expanded).length !== 1) return undefined;
@@ -61,6 +63,7 @@ export const arbitraryConditionResolver: ConditionResolver = (cond: ParsedCondit
 
   // `&` is implicit at the front when not written.
   const template = placeholders.length === 0 ? `&${expanded}` : expanded;
+  if (!isValidSelector(template)) return undefined;
   const amp = placeholders[0] ?? 0;
   const prefix = template.slice(0, amp);
   const suffix = template.slice(amp + 1);

@@ -56,6 +56,12 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(tokens('const variants = {["active"]:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
   });
 
+  it("does not mask string arrays after decimal numeric object keys", () => {
+    expect(tokens('const variants = {1.5:["p:4", "m:2"]}')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
+    expect(tokens('const variants = {1_000.5:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));
+    expect(tokens('const variants = {1.5e1_0:["p:8"]}')).toEqual(expect.arrayContaining(["p:8"]));
+  });
+
   it("does not mask string arrays after Unicode or regex computed object keys", () => {
     expect(tokens('const variants = {活跃:["p:4", "m:2"]}')).toEqual(expect.arrayContaining(["p:4", "m:2"]));
     expect(tokens('const variants = {𐐀:["d:flex"]}')).toEqual(expect.arrayContaining(["d:flex"]));

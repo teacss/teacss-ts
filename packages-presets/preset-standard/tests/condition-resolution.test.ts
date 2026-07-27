@@ -137,6 +137,7 @@ describe("arbitrary at-rule conditions", () => {
     expect(build("x@media((x)", ".x").unresolved.map((condition) => condition.value)).toEqual(["media((x)"]);
     expect(build("x@media(x))", ".x").unresolved.map((condition) => condition.value)).toEqual(["media(x))"]);
     expect(build('x@supports("x)', ".x").unresolved.map((condition) => condition.value)).toEqual(['supports("x)']);
+    expect(build("x@media(display:grid])", ".x").unresolved.map((condition) => condition.value)).toEqual(["media(display:grid])"]);
   });
 
   test("stacks with a selector condition, at-rule outside", () => {
@@ -172,6 +173,23 @@ describe("arbitrary selector conditions (@[…])", () => {
   test("quoted and escaped ampersands remain selector literals", () => {
     expect(build('x@[[data-label="&"]]', ".x").selector).toEqual('.x[data-label="&"]');
     expect(build("x@[.icon\\&]", ".x").selector).toEqual(".x.icon\\&");
+    expect(build("x@[:/*x*/before]", ".x").selector).toEqual(".x:/*x*/before");
+  });
+
+  test("standard functional pseudos accept their common legal forms", () => {
+    expect(build("x@[:nth-child(2n+1)]", ".x").selector).toEqual(".x:nth-child(2n+1)");
+    expect(build("x@[:nth-col(2n+1)]", ".x").selector).toEqual(".x:nth-col(2n+1)");
+    expect(build("x@[:lang(en)]", ".x").selector).toEqual(".x:lang(en)");
+    expect(build("x@[:dir(rtl)]", ".x").selector).toEqual(".x:dir(rtl)");
+    expect(build("x@[:active-view-transition-type(forward,back)]", ".x").selector).toEqual(".x:active-view-transition-type(forward,back)");
+    expect(build("x@[::part(tab)]", ".x").selector).toEqual(".x::part(tab)");
+    expect(build("x@[::slotted(.item)]", ".x").selector).toEqual(".x::slotted(.item)");
+    expect(build("x@[::highlight(search)]", ".x").selector).toEqual(".x::highlight(search)");
+    expect(build("x@[:state(open)]", ".x").selector).toEqual(".x:state(open)");
+    expect(build("x@[::view-transition-old(root)]", ".x").selector).toEqual(".x::view-transition-old(root)");
+    expect(build("x@[::slotted(*)::before]", ".x").selector).toEqual(".x::slotted(*)::before");
+    expect(build("x@[::part(tab)::before]", ".x").selector).toEqual(".x::part(tab)::before");
+    expect(build("x@[:not(:not(:hover))]", ".x").selector).toEqual(".x:not(:not(:hover))");
   });
 
   test("top-level selector lists remain unresolved instead of leaking unbound branches", () => {
@@ -182,5 +200,29 @@ describe("arbitrary selector conditions (@[…])", () => {
   test("unrepresentable repeated or divergent subjects remain unresolved", () => {
     expect(build("x@[&+&]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[&+&]"]);
     expect(build("x@[.a_&,.b_&]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[.a_&,.b_&]"]);
+  });
+
+  test("syntactically invalid selector fragments remain unresolved", () => {
+    expect(build("x@[.x}]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[.x}]"]);
+    expect(build("x@[>]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[>]"]);
+    expect(build("x@[>123]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[>123]"]);
+    expect(build("x@[[foo=]]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[[foo=]]"]);
+    expect(build("x@[:not(.a,)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:not(.a,)]"]);
+    expect(build("x@[.a(bar)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[.a(bar)]"]);
+    expect(build("x@[||td]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[||td]"]);
+    expect(build("x@[[*]]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[[*]]"]);
+    expect(build("x@[:nth-child(foo)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:nth-child(foo)]"]);
+    expect(build("x@[:nth-col(foo)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:nth-col(foo)]"]);
+    expect(build("x@[:lang()]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:lang()]"]);
+    expect(build("x@[:dir(foo)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:dir(foo)]"]);
+    expect(build("x@[:active-view-transition-type()]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:active-view-transition-type()]"]);
+    expect(build("x@[:active-view-transition-type(foo bar)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:active-view-transition-type(foo bar)]"]);
+    expect(build("x@[::part()]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::part()]"]);
+    expect(build("x@[::part(a,b)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::part(a,b)]"]);
+    expect(build("x@[::slotted(.a>.b)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::slotted(.a>.b)]"]);
+    expect(build("x@[::highlight(initial)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::highlight(initial)]"]);
+    expect(build("x@[:state(default)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:state(default)]"]);
+    expect(build("x@[:active-view-transition-type(inherit)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[:active-view-transition-type(inherit)]"]);
+    expect(build("x@[::view-transition-old(revert)]", ".x").unresolved.map((condition) => condition.value)).toEqual(["[::view-transition-old(revert)]"]);
   });
 });

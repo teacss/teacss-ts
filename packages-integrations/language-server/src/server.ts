@@ -1,5 +1,4 @@
 import process from "node:process";
-import { pathToFileURL } from "node:url";
 import { isCssId } from "@teacss/core";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
@@ -76,25 +75,26 @@ async function runManagedContextChange<T>(operation: () => Promise<T>): Promise<
   }
 }
 
-function updateWorkspaceContext(rootUri: string, workspaceFolders: { uri: string }[] | null | undefined, initializationOptions: WorkspaceInitializationOptions | undefined) {
-  workspaceContext.rootPath = uriToFsPath(rootUri);
+function updateWorkspaceContext(rootUri: string | null | undefined, workspaceFolders: { uri: string }[] | null | undefined, initializationOptions: WorkspaceInitializationOptions | undefined) {
+  workspaceContext.rootPath = rootUri ? uriToFsPath(rootUri) : undefined;
   workspaceContext.fileDir = initializationOptions?.workspaceFileDir;
   workspaceContext.folderPaths = initializationOptions?.workspaceFolderPaths || workspaceFolders?.map((folder) => uriToFsPath(folder.uri)) || [];
 }
 
-function createService() {
-  if (!workspaceContext.rootPath) return;
+function createService(rootPath = workspaceContext.rootPath): TeacssLanguageService | undefined {
+  if (!rootPath) return;
 
   const logger = {
     log: (message: string) => connection.console.log(message),
     warn: (message: string) => connection.console.warn(message),
   };
-  service = new TeacssLanguageService({
-    rootPath: workspaceContext.rootPath,
+  const nextService = new TeacssLanguageService({
+    rootPath,
     folderPaths: resolveConfiguredRoots(settings.root),
     logger,
     getSettings,
   });
+  service = nextService;
 
   // The service self-manages autocomplete-cache invalidation; the server only
   // needs to refresh editor state when a context changes outside a server-owned
@@ -105,10 +105,16 @@ function createService() {
     void refreshSemanticTokens();
     void refreshOpenDiagnostics();
   };
-  service.events.on("contextLoaded", handleContextChange);
-  service.events.on("contextReload", handleContextChange);
-  service.events.on("contextUnload", handleContextChange);
-  service.events.on("unload", handleContextChange);
+  nextService.events.on("contextLoaded", handleContextChange);
+  nextService.events.on("contextReload", handleContextChange);
+  nextService.events.on("contextUnload", handleContextChange);
+  nextService.events.on("unload", handleContextChange);
+  return nextService;
+}
+
+async function createServiceForConfiguredRoots(roots: string[]) {
+  if (service || !roots[0]) return;
+  await createService(roots[0])?.ready;
 }
 
 function getConfigSourceFiles(): string[] {
@@ -190,13 +196,10 @@ connection.onInitialize((params) => {
 
   const workspaceFolders = params.workspaceFolders;
   const rootUri = workspaceFolders?.[0]?.uri || params.rootUri;
-  const configuredRootUri = !rootUri ? resolveConfiguredRoots(settings.root)[0] : undefined;
-  const serviceRootUri = rootUri || (configuredRootUri ? pathToFileURL(configuredRootUri).href : undefined);
-
-  if (serviceRootUri) {
-    updateWorkspaceContext(serviceRootUri, workspaceFolders, initializationOptions);
-    createService();
-  }
+  updateWorkspaceContext(rootUri, workspaceFolders, initializationOptions);
+  const configuredRoot = !rootUri ? resolveConfiguredRoots(settings.root)[0] : undefined;
+  if (rootUri) createService();
+  else if (configuredRoot) createService(configuredRoot);
 
   // Register all LSP capabilities (thin adapters over the language service).
   registerCompletion(connection, documents, getService, waitForInitialSetup);
@@ -236,6 +239,7 @@ connection.onInitialized(async () => {
     );
     if (initialSettings !== undefined) mergeSettings(initialSettings);
 
+    await createServiceForConfiguredRoots(resolveConfiguredRoots(settings.root));
     if (service) {
       await service.ready;
       await applyConfiguredRoots();
@@ -286,6 +290,7 @@ connection.onDidChangeConfiguration(async (change) => {
     const rootsChanged = haveWorkspaceRootsChanged(previousRoots, nextRoots);
 
     if (rootsChanged) {
+      await createServiceForConfiguredRoots(nextRoots);
       if (service) await runManagedContextChange(() => service!.contextManager.setRoots(nextRoots));
       await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
       await refreshOpenDiagnostics();

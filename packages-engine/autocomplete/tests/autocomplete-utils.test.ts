@@ -83,6 +83,53 @@ describe("searchAttrKey", () => {
     expect(searchAttrKey(content, content.length)).toEqual(undefined);
   });
 
+  it("does not treat an operator comparison as the start of a later class assignment", () => {
+    const content = 'const result=left<right\nconst className="p:';
+
+    expect(searchAttrKey(content, content.length)).toEqual(undefined);
+    expect(searchUsageBoundary(content, content.length, false)).toEqual(undefined);
+  });
+
+  it("does not treat spaced or astral-identifier comparisons as markup", () => {
+    const spaced = 'const result=left <right\nconst className="p:';
+    const astral = 'const result=𐐀<right\nconst className="p:';
+
+    expect(searchAttrKey(spaced, spaced.length)).toEqual(undefined);
+    expect(searchAttrKey(astral, astral.length)).toEqual(undefined);
+  });
+
+  it("recognizes markup after a return keyword or adjacent HTML text", () => {
+    const jsx = 'return<div className="p:';
+    const html = 'hello<div class="m:';
+
+    expect(searchAttrKey(jsx, jsx.length)).toEqual("className");
+    expect(searchUsageBoundary(jsx, jsx.length, false)?.content).toEqual("p:");
+    expect(searchAttrKey(html, html.length)).toEqual("class");
+    expect(searchUsageBoundary(html, html.length, false)?.content).toEqual("m:");
+  });
+
+  it("recognizes a JSX component after child text", () => {
+    const content = '<div>hello<Component className="p:';
+
+    expect(searchAttrKey(content, content.length)).toEqual("className");
+    expect(searchUsageBoundary(content, content.length, false)?.content).toEqual("p:");
+  });
+
+  it("ignores tag-like text inside an earlier attribute value", () => {
+    const content = '<div title="<span " className="p:';
+
+    expect(searchAttrKey(content, content.length)).toEqual("className");
+    expect(searchUsageBoundary(content, content.length, false)?.content).toEqual("p:");
+  });
+
+  it("keeps repeated less-than scanning linear", () => {
+    const content = `${"<".repeat(100_000)}<div class="p:`;
+    const startedAt = performance.now();
+
+    expect(searchAttrKey(content, content.length)).toEqual("class");
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  }, 1_000);
+
   it("keeps unfinished long attribute names responsive", () => {
     const content = `<div ${"a".repeat(100_000)}`;
 

@@ -15,6 +15,12 @@ interface StagedExtraction extends StagedSourceExtraction {
   tokens: Set<string>;
 }
 
+interface SwitchableSetLike<T> {
+  readonly size: number;
+  has(value: T): boolean;
+  keys(): IterableIterator<T>;
+}
+
 class SwitchableSet<T> extends Set<T> {
   constructor(protected target: Set<T>) {
     super();
@@ -63,6 +69,34 @@ class SwitchableSet<T> extends Set<T> {
 
   override [Symbol.iterator]() {
     return this.target[Symbol.iterator]();
+  }
+
+  union<U>(other: SwitchableSetLike<U>): Set<T | U> {
+    return (new Set(this) as any).union(other);
+  }
+
+  intersection<U>(other: SwitchableSetLike<U>): Set<T & U> {
+    return (new Set(this) as any).intersection(other);
+  }
+
+  difference<U>(other: SwitchableSetLike<U>): Set<T> {
+    return (new Set(this) as any).difference(other);
+  }
+
+  symmetricDifference<U>(other: SwitchableSetLike<U>): Set<T | U> {
+    return (new Set(this) as any).symmetricDifference(other);
+  }
+
+  isSubsetOf(other: SwitchableSetLike<unknown>): boolean {
+    return (new Set(this) as any).isSubsetOf(other);
+  }
+
+  isSupersetOf(other: SwitchableSetLike<unknown>): boolean {
+    return (new Set(this) as any).isSupersetOf(other);
+  }
+
+  isDisjointFrom(other: SwitchableSetLike<unknown>): boolean {
+    return (new Set(this) as any).isDisjointFrom(other);
   }
 }
 

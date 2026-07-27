@@ -110,6 +110,8 @@ describe("animation-name", () => {
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
   assertRule("animation-name:[spin,_pulse]", ".animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
+  assertRule("animation-name:[spin/*,*/,_pulse]", ".animation-name\\:\\[spin\\/\\*\\,\\*\\/\\,_pulse\\]{animation-name:spin/*,*/, pulse;}");
+  assertRule("animation-name:[sp/*x*/in]", "");
   assertRule("animation-name:[spin,_foo()]", "");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
   assertRule("animation-name:$x|spin", ".animation-name\\:\\$x\\|spin{animation-name:var(--x, spin);}");
@@ -157,6 +159,8 @@ describe("animation-duration", () => {
   assertRule("animation-duration:1..2s", "");
   assertRule("animation-duration:[2000ms]", ".animation-duration\\:\\[2000ms\\]{animation-duration:2000ms;}");
   assertRule("animation-duration:[auto,_1s]", ".animation-duration\\:\\[auto\\,_1s\\]{animation-duration:auto, 1s;}");
+  assertRule("animation-duration:[1s/*,*/,_2s]", ".animation-duration\\:\\[1s\\/\\*\\,\\*\\/\\,_2s\\]{animation-duration:1s/*,*/, 2s;}");
+  assertRule("animation-duration:[1/*x*/s]", "");
   assertRule("animation-duration:[foo]", "");
   assertRule("animation-duration:$x", ".animation-duration\\:\\$x{animation-duration:var(--x);}");
   assertRule("animation-duration:inherit", ".animation-duration\\:inherit{animation-duration:inherit;}");
@@ -169,6 +173,7 @@ describe("animation-delay", () => {
   assertRule("animation-delay:100", ".animation-delay\\:100{animation-delay:100ms;}");
   assertRule("animation-delay:-100", ".animation-delay\\:-100{animation-delay:-100ms;}");
   assertRule("animation-delay:[0.5s]", ".animation-delay\\:\\[0\\.5s\\]{animation-delay:0.5s;}");
+  assertRule("animation-delay:[-/*x*/1s]", "");
   assertRule("animation-delay:[foo]", "");
   assertRule("animation-delay:$x", ".animation-delay\\:\\$x{animation-delay:var(--x);}");
   assertRule("animation-delay:inherit", ".animation-delay\\:inherit{animation-delay:inherit;}");

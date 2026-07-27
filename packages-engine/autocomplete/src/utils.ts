@@ -24,14 +24,92 @@ interface AttrAssignment {
   valueStart: number;
 }
 
+interface TagStart {
+  name: string;
+  start: number;
+}
+
+const htmlTagNames = new Set(
+  "a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script search section select slot small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr svg".split(
+    " ",
+  ),
+);
+const markupPrefixCharacters = new Set("=([{,:;!?&|>~");
+
+function isAsciiLetter(code: number) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isTagNameStart(code: number) {
+  return isAsciiLetter(code) || code === 95;
+}
+
+function isTagNameCharacter(code: number) {
+  return isTagNameStart(code) || (code >= 48 && code <= 57) || code === 36 || code === 45 || code === 46 || code === 58;
+}
+
+function hasKeywordBefore(text: string, start: number, keyword: string) {
+  const keywordStart = start - keyword.length;
+  if (keywordStart < 0 || text.slice(keywordStart, start) !== keyword) return false;
+  if (keywordStart === 0) return true;
+  const before = text.charCodeAt(keywordStart - 1);
+  return !isTagNameCharacter(before);
+}
+
+function isLikelyMarkupStart(text: string, start: number, name: string, markupContext: boolean) {
+  if (htmlTagNames.has(name.toLowerCase()) || name.includes("-")) return true;
+  if (markupContext && name.charCodeAt(0) >= 65 && name.charCodeAt(0) <= 90) return true;
+
+  let before = start - 1;
+  while (before >= 0 && /\s/.test(text.charAt(before))) before--;
+  if (before < 0 || markupPrefixCharacters.has(text.charAt(before))) return true;
+  return hasKeywordBefore(text, before + 1, "return");
+}
+
+function findTagStart(text: string): TagStart | undefined {
+  let latest: TagStart | undefined;
+  let markupContext = false;
+  let quote: string | undefined;
+  let index = 0;
+  while (index < text.length) {
+    if (latest) {
+      const character = text.charAt(index);
+      if (quote) {
+        if (character === "\\") index++;
+        else if (character === quote) quote = undefined;
+      } else if (character === '"' || character === "'") {
+        quote = character;
+      } else if (character === ">") {
+        latest = undefined;
+        markupContext = true;
+      }
+      index++;
+      continue;
+    }
+
+    if (text.charAt(index) === ";") markupContext = false;
+    if (text.charCodeAt(index) !== 60) {
+      index++;
+      continue;
+    }
+
+    const start = index++;
+    if (!isTagNameStart(text.charCodeAt(index))) continue;
+    const nameStart = index;
+    while (index < text.length && isTagNameCharacter(text.charCodeAt(index))) index++;
+    if (index < text.length && !/[\s/>]/.test(text.charAt(index))) continue;
+
+    const name = text.slice(nameStart, index);
+    if (isLikelyMarkupStart(text, start, name, markupContext)) latest = { name, start };
+  }
+  return latest;
+}
+
 function searchAttrAssignment(content: string, cursor: number): AttrAssignment | undefined {
   const text = content.substring(0, cursor);
-  let tagStart = text.indexOf("<", text.lastIndexOf(">") + 1);
-  while (tagStart >= 0 && !/\w/.test(text.charAt(tagStart + 1))) {
-    tagStart = text.indexOf("<", tagStart + 1);
-  }
-  if (tagStart < 0) return;
-  const tagOffset = tagStart + 1;
+  const tag = findTagStart(text);
+  if (!tag) return;
+  const tagOffset = tag.start + 1;
   const tagText = text.slice(tagOffset);
 
   // Scan forward so incomplete editor input stays linear while quotes protect

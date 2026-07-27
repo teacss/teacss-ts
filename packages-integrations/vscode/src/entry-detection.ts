@@ -53,10 +53,13 @@ export function hasTeacssDirective(css: string): boolean {
     }
     if (depth !== 0 || css[index] !== "@") continue;
 
-    let nameEnd = index + 1;
+    const atRuleStart = index;
+    let nameEnd = atRuleStart + 1;
     while (AT_RULE_NAME_CHARACTER.test(css[nameEnd] ?? "")) nameEnd++;
-    if (css.slice(index + 1, nameEnd) !== "teacss") continue;
+    if (nameEnd === atRuleStart + 1) continue;
 
+    const name = css.slice(atRuleStart + 1, nameEnd);
+    const closers: string[] = [];
     for (let cursor = nameEnd; cursor < css.length; cursor++) {
       if (css[cursor] === "/" && css[cursor + 1] === "*") {
         cursor = skipComment(css, cursor) - 1;
@@ -66,18 +69,30 @@ export function hasTeacssDirective(css: string): boolean {
         cursor = skipString(css, cursor) - 1;
         continue;
       }
-      if (css[cursor] === ";") {
-        if (hasOnlyTrivia(css, nameEnd, cursor)) return true;
+      if (css[cursor] === "(") {
+        closers.push(")");
+        continue;
+      }
+      if (css[cursor] === "[") {
+        closers.push("]");
+        continue;
+      }
+      if (css[cursor] === closers.at(-1)) {
+        closers.pop();
+        continue;
+      }
+      if (closers.length === 0 && css[cursor] === ";") {
+        if (name === "teacss" && hasOnlyTrivia(css, nameEnd, cursor)) return true;
         index = cursor;
         continue scanCss;
       }
-      if (css[cursor] === "{" || css[cursor] === "}") {
+      if (closers.length === 0 && (css[cursor] === "{" || css[cursor] === "}")) {
         index = cursor - 1;
         continue scanCss;
       }
     }
 
-    if (hasOnlyTrivia(css, nameEnd, css.length)) return true;
+    return name === "teacss" && hasOnlyTrivia(css, nameEnd, css.length);
   }
 
   return false;

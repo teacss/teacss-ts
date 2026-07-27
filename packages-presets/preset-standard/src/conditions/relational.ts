@@ -14,12 +14,15 @@ import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { resolveAttrSuffix } from "./attribute";
 import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";
+import { isWithinSelectorNestingBudget } from "./selector-syntax";
 
 /** Resolve a `<pseudo>` / `has-[…]` / `aria-*` / `data-*` state segment to its CSS selector suffix. */
 function resolveStateSegment(state: string): string | undefined {
   // group-has-[…] / peer-has-[…]
   if (state.startsWith("has-")) {
-    const selector = decodeConditionBracket(state.slice(4));
+    const rawSelector = state.slice(4);
+    if (!isWithinSelectorNestingBudget(rawSelector)) return undefined;
+    const selector = decodeConditionBracket(rawSelector);
     if (selector != null) return `:has(${selector})`;
   }
   // group-hover / peer-checked (pseudo) → group-aria-checked / peer-data-active (attribute)

@@ -127,31 +127,55 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
 export function createRecoveryConfigLoader<U extends UserConfig>() {
   const lastResolved = new Map<string, LoadConfigResult<U>>();
   const requestVersions = new Map<string, number>();
+  const latestRequests = new Map<string, Promise<LoadConfigResult<U>>>();
   const lastInlineResolved = new WeakMap<object, LoadConfigResult<U>>();
   const inlineRequestVersions = new WeakMap<object, number>();
-  return async (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
+  const latestInlineRequests = new WeakMap<object, Promise<LoadConfigResult<U>>>();
+
+  const getRequestVersion = (target: string | undefined, inlineConfig: object | undefined) => (target ? requestVersions.get(target) : inlineConfig ? inlineRequestVersions.get(inlineConfig) : undefined);
+  const getLatestRequest = (target: string | undefined, inlineConfig: object | undefined) => (target ? latestRequests.get(target) : inlineConfig ? latestInlineRequests.get(inlineConfig) : undefined);
+  const followLatestRequest = async (target: string | undefined, inlineConfig: object | undefined) => {
+    while (true) {
+      const version = getRequestVersion(target, inlineConfig);
+      const latest = getLatestRequest(target, inlineConfig);
+      if (!latest) return;
+      const result = await latest;
+      if (getRequestVersion(target, inlineConfig) === version) return result;
+    }
+  };
+
+  return (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
     const target = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : undefined;
     const inlineConfig = typeof configOrPath === "object" && configOrPath !== null ? configOrPath : undefined;
     const requestVersion = target ? (requestVersions.get(target) ?? 0) + 1 : inlineConfig ? (inlineRequestVersions.get(inlineConfig) ?? 0) + 1 : 0;
     if (target) requestVersions.set(target, requestVersion);
     else if (inlineConfig) inlineRequestVersions.set(inlineConfig, requestVersion);
-    try {
-      const result = await loadConfig<U>(cwd, configOrPath, legacySources, defaults);
-      if (target && requestVersions.get(target) === requestVersion) lastResolved.set(target, result);
-      else if (inlineConfig && inlineRequestVersions.get(inlineConfig) === requestVersion) lastInlineResolved.set(inlineConfig, result);
-      return result;
-    } catch (e) {
-      const recovered = target ? lastResolved.get(target) : inlineConfig ? lastInlineResolved.get(inlineConfig) : undefined;
-      if (recovered) {
+
+    const request = loadConfig<U>(cwd, configOrPath, legacySources, defaults).then(
+      (result) => {
+        if (target && requestVersions.get(target) === requestVersion) lastResolved.set(target, result);
+        else if (inlineConfig && inlineRequestVersions.get(inlineConfig) === requestVersion) lastInlineResolved.set(inlineConfig, result);
+        return result;
+      },
+      async (error) => {
         const isLatestRequest = target ? requestVersions.get(target) === requestVersion : inlineConfig ? inlineRequestVersions.get(inlineConfig) === requestVersion : true;
+        if (!isLatestRequest) {
+          const latest = await followLatestRequest(target, inlineConfig);
+          if (latest) return latest;
+        }
+
+        const recovered = target ? lastResolved.get(target) : inlineConfig ? lastInlineResolved.get(inlineConfig) : undefined;
+        if (!recovered) throw error;
         if (isLatestRequest) {
-          consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
-          const sources = Array.from(new Set([...recovered.sources, ...getPresetSourcesFromError(e)]));
+          consola.error("[@teacss/config] Error resolving config from the CSS entry:", error);
+          const sources = Array.from(new Set([...recovered.sources, ...getPresetSourcesFromError(error)]));
           return sources.length === recovered.sources.length ? recovered : { ...recovered, sources };
         }
         return recovered;
-      }
-      throw e;
-    }
+      },
+    );
+    if (target) latestRequests.set(target, request);
+    else if (inlineConfig) latestInlineRequests.set(inlineConfig, request);
+    return request;
   };
 }

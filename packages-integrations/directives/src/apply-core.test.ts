@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
 import type { StringifiedUtil } from "@teacss/core";
-import { prepareApplyUtilities, type ResolvedApplyToken } from "./apply-core";
+import type { Rule, SelectorList } from "css-tree";
+import { parse } from "css-tree";
+import { prepareApplyUtilities, type ResolvedApplyToken, renderStandaloneApplyUtility } from "./apply-core";
 
 test("prepareApplyUtilities keeps parent order, utility order, and first-seen groups", () => {
   const utilities = [
@@ -43,4 +45,25 @@ test("prepareApplyUtilities groups entries with linear selector reads", () => {
 
   expect(prepareApplyUtilities(tokens, new Map()).length).toEqual(utilityCount);
   expect(selectorReads <= utilityCount * 3).toEqual(true);
+});
+
+test("renderStandaloneApplyUtility expands a parent scope placeholder with the host selector", () => {
+  const rule = parse(".host{}", { context: "rule" }) as Rule;
+
+  expect(
+    renderStandaloneApplyUtility(
+      {
+        prelude: rule.prelude as SelectorList,
+        selector: ".host",
+        replacementSelector: ".host",
+      },
+      {
+        kind: "standalone",
+        selector: ".\\-",
+        body: "color:red;",
+        parent: ".\\-",
+        noMerge: true,
+      },
+    ),
+  ).toEqual(".host{.host{color:red;}}");
 });

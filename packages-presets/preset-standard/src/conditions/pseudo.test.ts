@@ -78,10 +78,21 @@ describe("pseudo conditions — structural", () => {
   test("functional pseudo arguments decode spaces and retain nested selectors", () => {
     expect(build("x@nth-[2n+1_of_.item:not([hidden])]", ".x").selector).toEqual(".x:nth-child(2n+1 of .item:not([hidden]))");
     expect(build('x@nth-last-[2_of_[data-label="]"]]', ".x").selector).toEqual('.x:nth-last-child(2 of [data-label="]"])');
+    expect(build(String.raw`x@nth-[o\64_d]`, ".x").selector).toEqual(String.raw`.x:nth-child(o\64 d)`);
+    expect(build("x@nth-[2n/**/+1]", ".x").selector).toEqual(".x:nth-child(2n/**/+1)");
+    expect(build("x@nth-[2n/**/of_.item]", ".x").selector).toEqual(".x:nth-child(2n/**/of .item)");
+    expect(build(String.raw`x@nth-[2n_o\66__.item]`, ".x").selector).toEqual(String.raw`.x:nth-child(2n o\66  .item)`);
+    expect(build('x@nth-[2n_of_[data-label="/*"]]', ".x").selector).toEqual('.x:nth-child(2n of [data-label="/*"])');
   });
   test("functional pseudo arguments reject empty and unbalanced values", () => {
     expect(build("x@nth-[]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[]"]);
     expect(build("x@nth-[2n+1_of_:not(.item]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[2n+1_of_:not(.item]"]);
+  });
+  test("functional nth conditions reject invalid An+B grammars", () => {
+    expect(build("x@nth-[foo]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[foo]"]);
+    expect(build("x@nth-[2n++1]", ".x").unresolved.map((condition) => condition.value)).toEqual(["nth-[2n++1]"]);
+    const invalidWhitespace = { raw: "nth-[2n\u00a0+\u00a01]", kind: "named" as const, negate: false, value: "nth-[2n\u00a0+\u00a01]" };
+    expect(pseudoConditionResolver(invalidWhitespace, { conditions: [invalidWhitespace] })).toEqual(undefined);
   });
 });
 

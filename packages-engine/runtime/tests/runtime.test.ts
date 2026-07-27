@@ -46,6 +46,16 @@ describe("defaults", () => {
     expect(ctx.filter("token", "only.tea")).toEqual(true);
   });
 
+  it("keeps the default pipeline filter when content does not configure it", async () => {
+    const ctx = createContext({ content: { filesystem: [] } });
+    await ctx.ready;
+
+    expect(ctx.filter("token", "app.tsx")).toEqual(true);
+    expect(ctx.filter("token", "app.js")).toEqual(false);
+    expect(ctx.filter("token", "styles.css")).toEqual(false);
+    expect(ctx.filter("token", "notes.txt")).toEqual(false);
+  });
+
   it("resolves pipeline globs from an explicit CSS entry directory", async () => {
     const root = mkdtempSync(join(tmpdir(), "teacss-runtime-entry-filter-"));
     const entry = join(root, "styles", "index.css");
@@ -2003,6 +2013,159 @@ describe("defaults", () => {
     expect(ctx.tokens.has("staged-token")).toEqual(false);
   });
 
+  it("lets staged module cleanup delete a staged direct token before publication", async () => {
+    let composed = false;
+    let deleted = false;
+    let iterated = false;
+    let visible = false;
+    const config: UserConfig = { transformers: [] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "staged-token-cleanup",
+        async transform(_code, id, transformerContext) {
+          if (id !== "app.tsx") return;
+          transformerContext.tokens.add("virtual-token");
+          await transformerContext.extract("", "virtual.tsx");
+        },
+        onModuleRemoved(id, transformerContext) {
+          if (id !== "virtual.tsx") return;
+          visible = transformerContext.tokens.has("virtual-token");
+          iterated = Array.from(transformerContext.tokens).includes("virtual-token");
+          composed = Array.from((transformerContext.tokens as any).union(new Set())).includes("virtual-token");
+          if (visible) deleted = transformerContext.tokens.delete("virtual-token");
+        },
+      },
+    ];
+
+    await ctx.reloadConfig();
+
+    expect(visible).toEqual(true);
+    expect(iterated).toEqual(true);
+    expect(composed).toEqual(true);
+    expect(deleted).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["app-token"]);
+  });
+
+  it("exposes candidate module tokens to cleanup and keeps deleted tokens removed", async () => {
+    let candidateIterated = false;
+    let candidateVisible = false;
+    let deleted = false;
+    let prefix = "old";
+    let ctx: ReturnType<typeof createContext>;
+    const cleanup: SourceCodeTransformer = {
+      name: "candidate-token-cleanup",
+      transform() {},
+      onModuleRemoved(id) {
+        if (id !== "a.tsx") return;
+        candidateVisible = ctx.tokens.has("new:b-source");
+        candidateIterated = Array.from(ctx.tokens).includes("new:b-source");
+        if (candidateVisible) deleted = ctx.tokens.delete("new:b-source");
+      },
+    };
+    const config: UserConfig = {
+      extractors: [{ name: "prefixed", extract: ({ code }) => [`${prefix}:${code}`] }],
+      transformers: [cleanup],
+    };
+    ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("a-source", "a.tsx");
+    await ctx.extract("b-source", "b.tsx");
+
+    prefix = "new";
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(candidateVisible).toEqual(true);
+    expect(candidateIterated).toEqual(true);
+    expect(deleted).toEqual(true);
+    expect(ctx.tokens.has("new:b-source")).toEqual(false);
+    expect(Array.from(ctx.tokens)).toEqual(["a-source", "new:a-source", "b-source"]);
+  });
+
+  it("exposes candidate tokens through Set composition methods during cleanup", async () => {
+    let prefix = "old";
+    let union: string[] = [];
+    let intersection: string[] = [];
+    let difference: string[] = [];
+    let symmetricDifference: string[] = [];
+    let subset = true;
+    let superset = false;
+    let disjoint = true;
+    let ctx: ReturnType<typeof createContext>;
+    const cleanup: SourceCodeTransformer = {
+      name: "candidate-set-methods",
+      transform() {},
+      onModuleRemoved(id) {
+        if (id !== "a.tsx") return;
+        const previous = new Set(["old:a-source", "old:b-source"]);
+        const candidate = new Set(["new:b-source"]);
+        const candidateTokens = ctx.tokens as any;
+        union = (Array.from(candidateTokens.union(new Set())) as string[]).sort();
+        intersection = Array.from(candidateTokens.intersection(candidate)) as string[];
+        difference = (Array.from(candidateTokens.difference(previous)) as string[]).sort();
+        symmetricDifference = (Array.from(candidateTokens.symmetricDifference(previous)) as string[]).sort();
+        subset = candidateTokens.isSubsetOf(previous);
+        superset = candidateTokens.isSupersetOf(candidate);
+        disjoint = candidateTokens.isDisjointFrom(candidate);
+      },
+    };
+    const config: UserConfig = {
+      extractorDefault: false,
+      extractors: [{ name: "prefixed", extract: ({ code }) => [`${prefix}:${code}`] }],
+      transformers: [cleanup],
+    };
+    ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("a-source", "a.tsx");
+    await ctx.extract("b-source", "b.tsx");
+
+    prefix = "new";
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(union).toEqual(["new:a-source", "new:b-source", "old:a-source", "old:b-source"]);
+    expect(intersection).toEqual(["new:b-source"]);
+    expect(difference).toEqual(["new:a-source", "new:b-source"]);
+    expect(symmetricDifference).toEqual(["new:a-source", "new:b-source"]);
+    expect(subset).toEqual(false);
+    expect(superset).toEqual(true);
+    expect(disjoint).toEqual(false);
+  });
+
+  it("uses the smaller set order for transformer-context intersections", async () => {
+    let intersection: string[] = [];
+    const config: UserConfig = { transformers: [] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "ordered-intersection",
+        async transform(_code, id, transformerContext) {
+          if (id !== "app.tsx") return;
+          transformerContext.tokens.add("first-token");
+          transformerContext.tokens.add("second-token");
+          await transformerContext.extract("", "virtual.tsx");
+        },
+        onModuleRemoved(id, transformerContext) {
+          if (id !== "virtual.tsx") return;
+          intersection = Array.from((transformerContext.tokens as any).intersection(new Set(["second-token", "first-token"]))) as string[];
+        },
+      },
+    ];
+
+    await ctx.reloadConfig();
+
+    expect(intersection).toEqual(["second-token", "first-token"]);
+  });
+
   it("drops staged direct tokens when a later module extraction publishes their replacement", async () => {
     let directToken = "old-token";
     const ctx = createContext({
@@ -2340,6 +2503,176 @@ describe("defaults", () => {
     if (!settled) return;
     expect(cleanupCalls).toEqual(1);
     expect(ctx.modules.get("app.tsx")).toEqual("readded");
+  });
+
+  it("allows reload cleanup to update another module held by the reload transaction", async () => {
+    const config: UserConfig = { transformers: [] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "cross-module-cleanup",
+        async transform(_code, id, transformerContext) {
+          if (id === "app.tsx") await transformerContext.extract("", "virtual.tsx");
+        },
+        async onModuleRemoved(id, transformerContext) {
+          if (id === "virtual.tsx") await transformerContext.extract("app-token-next", "app.tsx");
+        },
+      },
+    ];
+
+    const outcome = await Promise.race([ctx.reloadConfig().then(() => "resolved"), Bun.sleep(1_000).then(() => "timeout")]);
+
+    expect(outcome).toEqual("resolved");
+    if (outcome !== "resolved") return;
+    expect(ctx.modules.get("app.tsx")).toEqual("app-token-next");
+    expect(Array.from(ctx.tokens)).toEqual(["app-token-next"]);
+  });
+
+  it("does not publish a staged module deleted by earlier cleanup in the same transaction", async () => {
+    const config: UserConfig = { transformers: [] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "app-token", "app.tsx");
+    await ctx.extract("app-token", "app.tsx");
+
+    config.transformers = [
+      {
+        name: "cleanup-deletes-later-stage",
+        async transform(_code, id, transformerContext) {
+          if (id !== "app.tsx") return;
+          await transformerContext.extract("", "a.tsx");
+          await transformerContext.extract("b-token", "b.tsx");
+        },
+        async onModuleRemoved(id, transformerContext) {
+          if (id === "a.tsx") await transformerContext.extract("", "b.tsx");
+        },
+      },
+    ];
+
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.has("b.tsx")).toEqual(false);
+    expect(ctx.tokens.has("b-token")).toEqual(false);
+    expect(Array.from(ctx.tokens)).toEqual(["app-token"]);
+  });
+
+  it("hides a deleted staged module from later cleanup while preserving shared tokens", async () => {
+    let deletedTokenVisible = true;
+    let sharedTokenVisible = false;
+    let ctx: ReturnType<typeof createContext>;
+    const removeStagedModule: SourceCodeTransformer = {
+      name: "remove-staged-module",
+      transform() {},
+      async onModuleRemoved(id) {
+        if (id === "a.tsx") await ctx.extract("", "b.tsx");
+      },
+    };
+    const observeTokens: SourceCodeTransformer = {
+      name: "observe-tokens-after-removal",
+      transform() {},
+      onModuleRemoved(id) {
+        if (id !== "a.tsx") return;
+        deletedTokenVisible = ctx.tokens.has("b-token");
+        sharedTokenVisible = ctx.tokens.has("shared-token");
+      },
+    };
+    const config: UserConfig = { transformers: [removeStagedModule, observeTokens] };
+    ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("a-token", "a.tsx");
+    await ctx.extract("b-token shared-token", "b.tsx");
+    await ctx.extract("shared-token", "c.tsx");
+
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(deletedTokenVisible).toEqual(false);
+    expect(sharedTokenVisible).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["a-token", "shared-token"]);
+  });
+
+  it("keeps a token added before cleanup deletes another staged module", async () => {
+    let ctx: ReturnType<typeof createContext>;
+    const cleanup: SourceCodeTransformer = {
+      name: "cleanup-adds-token-before-delete",
+      transform() {},
+      async onModuleRemoved(id) {
+        if (id !== "a.tsx") return;
+        ctx.tokens.add("manual-token");
+        await ctx.extract("", "b.tsx");
+      },
+    };
+    const config: UserConfig = { transformers: [cleanup] };
+    ctx = createContext(config);
+    await ctx.ready;
+    const a = await applyTransformerPipeline(ctx, "a-token", "a.tsx");
+    await ctx.extract(a?.code ?? "a-token", "a.tsx");
+    const b = await applyTransformerPipeline(ctx, "b-token", "b.tsx");
+    await ctx.extract(b?.code ?? "b-token", "b.tsx");
+
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.has("b.tsx")).toEqual(false);
+    expect(ctx.tokens.has("manual-token")).toEqual(true);
+    expect(Array.from(ctx.tokens)).toEqual(["a-token", "manual-token"]);
+  });
+
+  it("does not overwrite a tracked module updated by earlier cleanup in the same transaction", async () => {
+    let ctx: ReturnType<typeof createContext>;
+    const cleanup: SourceCodeTransformer = {
+      name: "cleanup-updates-tracked-module",
+      transform() {},
+      async onModuleRemoved(id) {
+        if (id !== "a.tsx") return;
+        const source = "b-cleanup-token";
+        const transformed = await applyTransformerPipeline(ctx, source, "b.tsx");
+        await ctx.extract(transformed?.code ?? source, "b.tsx");
+      },
+    };
+    const config: UserConfig = { transformers: [cleanup] };
+    ctx = createContext(config);
+    await ctx.ready;
+    const a = await applyTransformerPipeline(ctx, "a-token", "a.tsx");
+    await ctx.extract(a?.code ?? "a-token", "a.tsx");
+    const b = await applyTransformerPipeline(ctx, "b-old-token", "b.tsx");
+    await ctx.extract(b?.code ?? "b-old-token", "b.tsx");
+
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get("b.tsx")).toEqual("b-cleanup-token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["a-token", "b-cleanup-token"]);
+    expect(getModuleSource(ctx, "b.tsx")).toEqual("b-cleanup-token");
+    expect(getModuleOutput(ctx, "b.tsx")).toEqual("b-cleanup-token");
+  });
+
+  it("does not overwrite tracked transformer output updated by earlier cleanup", async () => {
+    let ctx: ReturnType<typeof createContext>;
+    const cleanup: SourceCodeTransformer = {
+      name: "cleanup-updates-tracked-output",
+      transform() {},
+      async onModuleRemoved(id) {
+        if (id === "a.tsx") await applyTransformerPipeline(ctx, "b-cleanup-source", "b.tsx");
+      },
+    };
+    const config: UserConfig = { transformers: [cleanup] };
+    ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "a-source", "a.tsx");
+    await ctx.extract("a-source", "a.tsx");
+    await applyTransformerPipeline(ctx, "b-old-source", "b.tsx");
+    await ctx.extract("b-old-source", "b.tsx");
+
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(getModuleSource(ctx, "b.tsx")).toEqual("b-cleanup-source");
+    expect(getModuleOutput(ctx, "b.tsx")).toEqual("b-cleanup-source");
   });
 
   it("does not let cleanup-derived tasks bypass locks after the hook returns", async () => {

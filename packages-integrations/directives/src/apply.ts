@@ -7,13 +7,50 @@ import type { TransformerDirectivesContext } from "./types";
 type TransformRawDirective = (value: string, offset: number) => Promise<void>;
 
 export async function handleApply(ctx: TransformerDirectivesContext, node: Rule, transformRaw: TransformRawDirective) {
+  const consumedRanges: [start: number, end: number][] = [];
+  const standaloneCss: string[] = [];
+  let hasInlineUtility = false;
+
   for (const childNode of node.block.children) {
     if (childNode.type === "Raw") await transformRaw(childNode.value, childNode.loc!.start.offset);
-    else await parseApply(ctx, node, childNode);
+    else {
+      const result = await parseApply(ctx, node, childNode);
+      if (!result) continue;
+      consumedRanges.push(result.consumedRange);
+      standaloneCss.push(...result.standaloneCss);
+      hasInlineUtility ||= result.hasInlineUtility;
+    }
+  }
+
+  const original = ctx.code.original;
+  let cursor = node.block.loc!.start.offset + 1;
+  let hasPreservedContent = false;
+  for (const [start, end] of consumedRanges) {
+    if (original.slice(cursor, start).trim()) {
+      hasPreservedContent = true;
+      break;
+    }
+    cursor = end;
+  }
+  if (!hasPreservedContent) {
+    hasPreservedContent = Boolean(original.slice(cursor, node.block.loc!.end.offset - 1).trim());
+  }
+
+  if (!hasInlineUtility && !hasPreservedContent && consumedRanges.length > 0) {
+    ctx.code.remove(node.loc!.start.offset, node.loc!.end.offset);
+  }
+  for (const css of standaloneCss) {
+    ctx.code.appendLeft(node.loc!.end.offset, css);
   }
 }
 
-async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {
+interface ParsedApply {
+  consumedRange: [start: number, end: number];
+  hasInlineUtility: boolean;
+  standaloneCss: string[];
+}
+
+async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
   const original = code.original;
 
   let body: string | undefined;
@@ -44,16 +81,19 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
 
   const utils = prepareApplyUtilities(parsed, generator.parentOrders);
 
-  let semicolonOffset = original[childNode.loc!.end.offset] === ";" ? 1 : original[childNode.loc!.end.offset] === "@" ? -1 : 0;
+  const semicolonOffset = original[childNode.loc!.end.offset] === ";" ? 1 : 0;
+  const consumedRange: [number, number] = [childNode.loc!.start.offset, childNode.loc!.end.offset + semicolonOffset];
 
   // Nothing resolved (and not throwing) — strip the directive so raw `@apply`
   // never ships to the browser.
   if (!utils.length) {
-    code.remove(childNode!.loc!.start.offset, childNode!.loc!.end.offset + semicolonOffset);
-    return;
+    code.remove(...consumedRange);
+    return { consumedRange, hasInlineUtility: false, standaloneCss: [] };
   }
 
   let applyHost: ApplyHost | undefined;
+  let hasInlineUtility = false;
+  const standaloneCss: string[] = [];
   for (const utility of utils) {
     if (utility.kind === "standalone") {
       if (!applyHost) {
@@ -65,15 +105,18 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
         };
       }
       const css = renderStandaloneApplyUtility(applyHost, utility);
-      semicolonOffset = 0;
-      code.appendLeft(node.loc!.end.offset, css);
+      standaloneCss.push(css);
     } else {
+      hasInlineUtility = true;
       // If nested css was scoped, put them last.
       if (utility.body.includes("@")) code.appendRight(original.length, utility.body);
-      else code.appendRight(childNode!.loc!.end.offset + semicolonOffset, utility.body);
+      // Keep the insertion anchored outside the range removed for this directive.
+      else code.appendLeft(childNode.loc!.start.offset, utility.body);
     }
   }
-  code.remove(childNode!.loc!.start.offset, childNode!.loc!.end.offset + semicolonOffset);
+  consumedRange[1] = childNode.loc!.end.offset + semicolonOffset;
+  code.remove(...consumedRange);
+  return { consumedRange, hasInlineUtility, standaloneCss };
 }
 
 function removeQuotes(value: string) {

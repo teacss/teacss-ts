@@ -91,6 +91,11 @@ describe("attribute conditions", () => {
     expect(build(String.raw`x@data-[label="a\\b"]`, ".x").selector).toEqual(String.raw`.x[data-label="a\\b"]`);
   });
 
+  test("arbitrary attribute keys must form CSS identifiers", () => {
+    expect(build("x@data-[x.y=z]", ".x").unresolved.map((condition) => condition.value)).toEqual(["data-[x.y=z]"]);
+    expect(build(String.raw`x@data-[x\.y=z]`, ".x").selector).toEqual(String.raw`.x[data-x\.y="z"]`);
+  });
+
   test("NOT on a data attribute -> :not([data-active])", () => {
     expect(build("x@!data-active", ".x").selector).toBe(".x:not([data-active])");
   });

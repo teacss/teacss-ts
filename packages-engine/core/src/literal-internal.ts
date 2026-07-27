@@ -10,6 +10,7 @@ function isEscaped(input: string, index: number): boolean {
 }
 
 const bareObjectKeyRE = /^(?:[\p{ID_Continue}$-]|\u200C|\u200D)+$/u;
+const decimalObjectKeyRE = /^(?:\d(?:_?\d)*(?:\.\d(?:_?\d)*)?|\d(?:_?\d)*\.|\.\d(?:_?\d)*)(?:e[+-]?\d(?:_?\d)*)?$/i;
 
 function isObjectKeyBoundary(input: string, start: number): boolean {
   let before = start - 1;
@@ -73,7 +74,8 @@ function objectKeyStart(input: string, end: number): number | undefined {
 
   let start = end;
   while (start > 0 && !/\s/.test(input[start - 1]) && !"({,[".includes(input[start - 1])) start--;
-  return bareObjectKeyRE.test(input.slice(start, end + 1)) ? start : undefined;
+  const key = input.slice(start, end + 1);
+  return bareObjectKeyRE.test(key) || decimalObjectKeyRE.test(key) ? start : undefined;
 }
 
 function hasHostArrayBoundary(input: string, start: number): boolean {

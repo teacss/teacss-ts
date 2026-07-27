@@ -168,6 +168,34 @@ describe("@teacss/bun plugin", () => {
     expect(css.includes(".source\\:matched")).toEqual(true);
   });
 
+  it("resolves @source globs from a nested CSS-like entry directory", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const projectRoot = mkdtempSync(join(base, "nested-entry-source-"));
+    const configRoot = join(projectRoot, "config");
+    mkdirSync(join(configRoot, "content"), { recursive: true });
+    mkdirSync(join(projectRoot, "content"), { recursive: true });
+    writeFileSync(join(projectRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    const configEntry = join(configRoot, "entry.pcss");
+    writeFileSync(configEntry, '@preset "@teacss/preset-standard";\n@source "./content/*.html";\n@teacss;\n');
+    writeFileSync(join(configRoot, "content", "nested.html"), '<div class="p:4"></div>\n');
+    writeFileSync(join(projectRoot, "content", "root.html"), '<div class="m:2"></div>\n');
+
+    try {
+      const out = await Bun.build({
+        entrypoints: [join(projectRoot, "entry.ts")],
+        root: projectRoot,
+        plugins: [pluginTeacss(configEntry)],
+      });
+      const css = await cssFrom(out);
+
+      expect(css.includes(".p\\:4")).toEqual(true);
+      expect(css.includes(".m\\:2")).toEqual(false);
+    } finally {
+      rmSync(projectRoot, { recursive: true, force: true });
+    }
+  });
+
   it("reloads CSS entry config when a plugin instance is reused", async () => {
     const base = join(import.meta.dir, ".tmp");
     mkdirSync(base, { recursive: true });

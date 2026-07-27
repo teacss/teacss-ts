@@ -1,5 +1,5 @@
 import { afterEach, expect, it, jest, spyOn } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { consola } from "consola";
 import { createRecoveryConfigLoader, entryDiscoveryFiles, findEntry, loadConfig } from "./index";
@@ -444,4 +444,63 @@ it("recovery loader does not report failures from superseded requests", async ()
   expect(latestRecovery.config).toEqual(fast.config);
   expect(latestRecovery.sources).toEqual([...fast.sources, join(dir, "missing-preset.mjs")]);
   expect(reportError.mock.calls.length).toEqual(1);
+});
+
+it("recovery loader waits for a newer request when a stale request fails first", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  writeFileSync(join(dir, "fast-broken.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 20));\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n');
+  writeFileSync(join(dir, "slow-good.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 80));\nexport default { name: "current" };\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./fast-broken.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const staleRequest = load(dir, dir);
+  writeFileSync(join(dir, "index.css"), '@preset "./slow-good.mjs";\n@teacss;\n');
+  const currentRequest = load(dir, dir);
+  const [staleRecovery, current] = await Promise.all([staleRequest, currentRequest]);
+
+  expect((current.config as any).presets[0].name).toEqual("current");
+  expect(staleRecovery).toEqual(current);
+  expect(reportError.mock.calls.length).toEqual(0);
+});
+
+it("recovery loader follows the dynamically latest request while recovering", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const failureStarted = join(dir, "failure-started");
+  const middleStarted = join(dir, "middle-started");
+  const releaseMiddle = join(dir, "release-middle");
+  writeFileSync(join(dir, "fast-broken.mjs"), `import { writeFileSync } from "node:fs";\nawait new Promise((resolve) => setTimeout(resolve, 10));\nwriteFileSync(${JSON.stringify(failureStarted)}, "");\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n`);
+  writeFileSync(join(dir, "slow-middle.mjs"), `import { existsSync, writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(middleStarted)}, "");\nwhile (!existsSync(${JSON.stringify(releaseMiddle)})) await new Promise((resolve) => setTimeout(resolve, 5));\nexport default { name: "middle" };\n`);
+  writeFileSync(join(dir, "current.mjs"), 'export default { name: "current" };\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./fast-broken.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const staleRequest = load(dir, dir);
+  writeFileSync(join(dir, "index.css"), '@preset "./slow-middle.mjs";\n@teacss;\n');
+  const middleRequest = load(dir, dir);
+  const requestsStarted = await Promise.race([
+    (async () => {
+      while (!existsSync(failureStarted) || !existsSync(middleStarted)) await Bun.sleep(5);
+      return true;
+    })(),
+    Bun.sleep(1_000).then(() => false),
+  ]);
+  if (!requestsStarted) {
+    writeFileSync(releaseMiddle, "");
+    await Promise.allSettled([staleRequest, middleRequest]);
+  }
+  expect(requestsStarted).toEqual(true);
+  if (!requestsStarted) {
+    return;
+  }
+  await Bun.sleep(20);
+  writeFileSync(join(dir, "index.css"), '@preset "./current.mjs";\n@teacss;\n');
+  const current = await load(dir, dir);
+  writeFileSync(releaseMiddle, "");
+  const [staleRecovery] = await Promise.all([staleRequest, middleRequest]);
+
+  expect((current.config as any).presets[0].name).toEqual("current");
+  expect(staleRecovery).toEqual(current);
+  expect(reportError.mock.calls.length).toEqual(0);
 });

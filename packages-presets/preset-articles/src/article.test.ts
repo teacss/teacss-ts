@@ -158,11 +158,25 @@ it("rejects pseudo-element conditions because they cannot represent an article s
     presets: [presetStandard({ preflight: false }), presetArticles()],
   });
 
-  const { css, matched } = await generator.generate("article:base@::before article:base@::after", {
+  const { css, matched } = await generator.generate([String.raw`article:base@[:be\66_ore]`, "article:base@::before", "article:base@::after", "article:base@[::before]", "article:base@[:BEFORE]", "article:base@[:/*x*/before]"], {
     minify: true,
     preflights: false,
   });
 
   expect([...matched]).toEqual([]);
   expect(css).toEqual("");
+});
+
+it("does not confuse longer CSS pseudo-class identifiers with legacy pseudo-elements", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false }), presetArticles()],
+  });
+
+  const { css, matched } = await generator.generate(["article:base@[:beforeé]", String.raw`article:base@[:before\x]`], {
+    minify: true,
+    preflights: false,
+  });
+
+  expect([...matched]).toEqual(["article:base@[:beforeé]", String.raw`article:base@[:before\x]`]);
+  expect(css.length > 0).toEqual(true);
 });

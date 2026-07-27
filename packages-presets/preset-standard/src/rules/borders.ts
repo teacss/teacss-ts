@@ -346,7 +346,11 @@ export const borders: Rule<Theme>[] = [
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
   makeGlobalValueRule(/^border:(.+)$/, "border", "border:[]"),
-  [/^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/, ([, direction, value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyPrefixes(direction), value) : undefined), { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" }],
+  [
+    /^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/,
+    ([, direction, value]: string[], { symbols }: RuleContext<Theme>) => (isDirectionKey(direction) ? { [symbols.sort]: directionSort(direction), ...globalValueDeclarations(borderPropertyPrefixes(direction), value) } : undefined),
+    { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" },
+  ],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces

@@ -2,6 +2,18 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator, type Preset, type Rule, resolveConfig, type SourceCodeTransformer } from "@teacss/core";
 
 describe("resolveConfig content", () => {
+  it("does not synthesize an empty pipeline filter for other content sources", async () => {
+    const config = await resolveConfig({
+      content: {
+        filesystem: ["src/**/*.html"],
+      },
+    });
+
+    expect(config.content).toEqual({
+      filesystem: ["src/**/*.html"],
+    });
+  });
+
   it("keeps filesystem and inline content when pipeline extraction is disabled", async () => {
     const config = await resolveConfig({
       content: {

@@ -80,13 +80,24 @@ function isKeyframesName(value: string): boolean {
   return value.toLowerCase() !== "none" && h.customIdent(value) != null;
 }
 
+function withoutCssComments(value: string): string {
+  return value.replace(/\/\*[\s\S]*?\*\//g, " ").trim();
+}
+
 function resolveAnimationName(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return value === "none" || isKeyframesName(value) ? value : undefined;
   const items = splitTopLevelCommas(arbitrary);
-  return items.length > 0 && items.every((item) => item === "none" || isCssString(item) || isKeyframesName(item)) ? arbitrary : undefined;
+  return items.length > 0 &&
+    items.every((item) => {
+      if (isCssString(item)) return true;
+      const candidate = withoutCssComments(item);
+      return candidate === "none" || isKeyframesName(candidate);
+    })
+    ? arbitrary
+    : undefined;
 }
 
 function isAnimationRangeEndpoint(components: string[]): boolean {

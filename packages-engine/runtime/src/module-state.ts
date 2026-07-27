@@ -18,15 +18,48 @@ interface RuntimeModuleState {
 }
 
 const states = new WeakMap<TeacssPluginContext, RuntimeModuleState>();
-const cleanupScopes = new AsyncLocalStorage<{ active: boolean; context: TeacssPluginContext; id: string }>();
+interface ModuleCleanupScope {
+  active: boolean;
+  activeIds: ReadonlySet<string>;
+  context: TeacssPluginContext;
+  onStagedLifecycleMutation?: (id: string) => void;
+  stagedLifecycleIds?: ReadonlySet<string>;
+  stagedLifecycleMutations?: Set<string>;
+}
+
+const cleanupScopes = new AsyncLocalStorage<ModuleCleanupScope>();
 
 export function isModuleCleanupActive(context: TeacssPluginContext, id: string) {
   const scope = cleanupScopes.getStore();
-  return scope?.active === true && scope.context === context && scope.id === id;
+  return scope?.active === true && scope.context === context && scope.activeIds.has(id);
 }
 
-export async function runModuleCleanup<T>(context: TeacssPluginContext, id: string, cleanup: () => T | Promise<T>): Promise<T> {
-  const scope = { active: true, context, id };
+export function markModuleCleanupMutation(context: TeacssPluginContext, id: string): void {
+  const scope = cleanupScopes.getStore();
+  if (scope?.active === true && scope.context === context && scope.stagedLifecycleIds?.has(id)) {
+    scope.stagedLifecycleMutations?.add(id);
+    scope.onStagedLifecycleMutation?.(id);
+  }
+}
+
+function isModuleLifecycleHeldByCleanup(context: TeacssPluginContext, id: string) {
+  const scope = cleanupScopes.getStore();
+  return scope?.active === true && scope.context === context && (scope.activeIds.has(id) || scope.stagedLifecycleIds?.has(id) === true);
+}
+
+export async function runModuleCleanup<T>(context: TeacssPluginContext, id: string, cleanup: () => T | Promise<T>, stagedLifecycleIds?: ReadonlySet<string>, stagedLifecycleMutations?: Set<string>, onStagedLifecycleMutation?: (id: string) => void): Promise<T> {
+  const parent = cleanupScopes.getStore();
+  const inherited = parent?.active === true && parent.context === context ? parent : undefined;
+  const activeIds = new Set(inherited?.activeIds);
+  activeIds.add(id);
+  const scope: ModuleCleanupScope = {
+    active: true,
+    activeIds,
+    context,
+    onStagedLifecycleMutation: onStagedLifecycleMutation ?? inherited?.onStagedLifecycleMutation,
+    stagedLifecycleIds: stagedLifecycleIds ?? inherited?.stagedLifecycleIds,
+    stagedLifecycleMutations: stagedLifecycleMutations ?? inherited?.stagedLifecycleMutations,
+  };
   return await cleanupScopes.run(scope, async () => {
     try {
       return await cleanup();
@@ -143,7 +176,7 @@ export function getModuleRemovalVersion(context: TeacssPluginContext, id: string
 
 async function beginModuleOperation(context: TeacssPluginContext, id: string, waitForBarrier: boolean) {
   const state = stateOf(context);
-  if (!isModuleCleanupActive(context, id)) {
+  if (!isModuleLifecycleHeldByCleanup(context, id)) {
     while (true) {
       const lifecycle = state.locks.get(id);
       if (lifecycle) {
@@ -214,6 +247,7 @@ export function wasModuleRemoved(context: TeacssPluginContext, id: string, versi
 }
 
 export function rememberModuleSource(context: TeacssPluginContext, id: string, source: string) {
+  markModuleCleanupMutation(context, id);
   const state = stateOf(context);
   state.pipelineSources.set(id, source);
   state.sources.set(id, source);
@@ -251,6 +285,7 @@ export function getModuleSources(context: TeacssPluginContext) {
 }
 
 export function rememberModuleOutput(context: TeacssPluginContext, id: string, output: string, source: string) {
+  markModuleCleanupMutation(context, id);
   const state = stateOf(context);
   state.outputs.set(id, output);
   state.phaseSuccessfulSources.delete(id);
@@ -278,6 +313,7 @@ export function getModuleOutput(context: TeacssPluginContext, id: string) {
 }
 
 export async function acquireModuleLifecycle(context: TeacssPluginContext, id: string): Promise<() => void> {
+  if (isModuleLifecycleHeldByCleanup(context, id)) return () => {};
   const state = stateOf(context);
   const previous = state.locks.get(id);
   let release = () => {};

@@ -94,29 +94,19 @@ function addApplyGroup(index: ApplyGroupIndex, group: MergedApplyUtility): void 
 
 export function renderStandaloneApplyUtility(host: ApplyHost, utility: StandaloneApplyUtility): string {
   let newSelector = host.selector;
-  const className = host.replacementSelector;
 
-  if (utility.noMerge) {
-    newSelector = utility.selector!;
-  } else if (utility.selector && utility.selector !== ".\\-") {
+  if (utility.selector && utility.selector !== ".\\-") {
     newSelector = renderScopedSelector(host.prelude, utility.selector);
   }
 
-  let css = `${
-    newSelector.includes(".\\-")
-      ? className
-          .split(",")
-          .map((selector) => newSelector.replace(/\.\\-/g, selector.trim()))
-          .join(",")
-      : newSelector
-  }{${utility.body}}`;
+  let css = `${newSelector}{${utility.body}}`;
 
   if (utility.parent) {
     if (utility.parent.includes(" $$ ")) {
       const parents = utility.parent.split(" $$ ");
       css = `${parents.join("{")}{${css}${"}".repeat(parents.length)}`;
     } else if (utility.parent === ".\\-") {
-      css = `${className}{${css}}`;
+      css = `${host.replacementSelector}{${css}}`;
     } else {
       css = `${utility.parent}{${css}}`;
     }

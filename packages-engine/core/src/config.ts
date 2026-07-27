@@ -127,13 +127,16 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
   const pipelineIncludes: FilterPattern[] = [];
   const pipelineExcludes: FilterPattern[] = [];
   let pipelineDisabled = false;
+  let pipelineConfigured = false;
   const filesystem: ContentOptions["filesystem"][] = [];
   const inline: ContentOptions["inline"][] = [];
 
   for (const options of optionsArray) {
     if (options.pipeline === false) {
+      pipelineConfigured = true;
       pipelineDisabled = true;
     } else if (!pipelineDisabled) {
+      if (options.pipeline !== undefined) pipelineConfigured = true;
       if (options.pipeline?.include) {
         pipelineIncludes.push(options.pipeline.include);
       }
@@ -150,14 +153,14 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
     }
   }
 
-  const mergedContent: ContentOptions = {
-    pipeline: pipelineDisabled
-      ? false
-      : {
-          include: uniq(mergeFilterPatterns(...pipelineIncludes)),
-          exclude: uniq(mergeFilterPatterns(...pipelineExcludes)),
-        },
-  };
+  const mergedContent: ContentOptions = {};
+  if (pipelineDisabled) {
+    mergedContent.pipeline = false;
+  } else if (pipelineConfigured) {
+    mergedContent.pipeline = {};
+    if (pipelineIncludes.length) mergedContent.pipeline.include = uniq(mergeFilterPatterns(...pipelineIncludes));
+    if (pipelineExcludes.length) mergedContent.pipeline.exclude = uniq(mergeFilterPatterns(...pipelineExcludes));
+  }
   if (filesystem.length) {
     mergedContent.filesystem = uniq(filesystem.flat()) as ContentOptions["filesystem"];
   }

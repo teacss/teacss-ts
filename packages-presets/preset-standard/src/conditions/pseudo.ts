@@ -14,6 +14,7 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { decodeConditionBracket } from "./bracket-value";
+import { isValidNthArgument, isWithinSelectorNestingBudget } from "./selector-syntax";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
 
 export { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";
@@ -35,8 +36,10 @@ export const pseudoConditionResolver: ConditionResolver = (cond: ParsedCondition
   for (const name of Object.keys(PSEUDO_FUNCTIONS)) {
     if (!cond.value.startsWith(`${name}-[`)) continue;
     const fn = getOwn(PSEUDO_FUNCTIONS, name);
-    const arg = decodeConditionBracket(cond.value.slice(name.length + 1));
-    if (fn != null && arg != null) return { suffix: `${fn}(${arg})` };
+    const rawArgument = cond.value.slice(name.length + 1);
+    if (!isWithinSelectorNestingBudget(rawArgument)) return undefined;
+    const arg = decodeConditionBracket(rawArgument);
+    if (fn != null && arg != null && isValidNthArgument(name, arg)) return { suffix: `${fn}(${arg})` };
   }
 
   return undefined;

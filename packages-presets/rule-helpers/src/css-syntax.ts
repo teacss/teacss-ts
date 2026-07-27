@@ -12,6 +12,11 @@ function closingToken(character: string): CssClosingToken {
   return character === "(" ? ")" : character === "[" ? "]" : "}";
 }
 
+function consumeCssComment(value: string, start: number): number {
+  const end = value.indexOf("*/", start + 2);
+  return end === -1 ? value.length : end + 2;
+}
+
 function visitTopLevel(value: string, visit: (character: string, index: number) => boolean | void): number | undefined {
   const closings: CssClosingToken[] = [];
   let quote: "'" | '"' | undefined;
@@ -29,6 +34,10 @@ function visitTopLevel(value: string, visit: (character: string, index: number) 
     }
     if (character === "\\") {
       index = (consumeCssEscape(value, index) ?? index + 2) - 1;
+      continue;
+    }
+    if (character === "/" && value[index + 1] === "*") {
+      index = consumeCssComment(value, index) - 1;
       continue;
     }
     if (character === "(" || character === "[" || character === "{") {
@@ -117,7 +126,7 @@ export function hasTopLevelDelimiter(value: string, delimiter: string): boolean 
 
 export function findClosingParenthesis(value: string, openIndex: number): number | undefined {
   if (value[openIndex] !== "(") return;
-  let depth = 0;
+  const closings: CssClosingToken[] = [];
   let quote: "'" | '"' | undefined;
 
   for (let index = openIndex; index < value.length; index++) {
@@ -135,11 +144,18 @@ export function findClosingParenthesis(value: string, openIndex: number): number
       index = (consumeCssEscape(value, index) ?? index + 2) - 1;
       continue;
     }
-    if (character === "(") depth++;
-    else if (character === ")") {
-      depth--;
-      if (depth === 0) return index;
-      if (depth < 0) return;
+    if (character === "/" && value[index + 1] === "*") {
+      index = consumeCssComment(value, index) - 1;
+      continue;
+    }
+    if (character === "(" || character === "[" || character === "{") {
+      closings.push(closingToken(character));
+      continue;
+    }
+    if (character === ")" || character === "]" || character === "}") {
+      if (closings.at(-1) !== character) return;
+      closings.pop();
+      if (closings.length === 0) return index;
     }
   }
 }

@@ -8,7 +8,23 @@ import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { type ExtractionSnapshot, matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { collectModuleCleanupErrors } from "./module-cleanup";
-import { acquireModuleLifecycle, beginModuleExtraction, forgetModuleContent, forgetModuleOutput, forgetModuleSource, getModuleContent, getModuleContents, getModuleSource, getModuleSources, isModuleCleanupActive, markModuleRemoved, rememberModuleContent, rememberModuleOutput, wasModuleRemoved } from "./module-state";
+import {
+  acquireModuleLifecycle,
+  beginModuleExtraction,
+  forgetModuleContent,
+  forgetModuleOutput,
+  forgetModuleSource,
+  getModuleContent,
+  getModuleContents,
+  getModuleSource,
+  getModuleSources,
+  isModuleCleanupActive,
+  markModuleCleanupMutation,
+  markModuleRemoved,
+  rememberModuleContent,
+  rememberModuleOutput,
+  wasModuleRemoved,
+} from "./module-state";
 import { stripSkippedCode } from "./skip-code";
 import { drainTaskQueue } from "./task-queue";
 import { createTransformerContext, getTransformerContext, setTransformerContext, type TransformerContextController } from "./transformer-context";
@@ -36,7 +52,11 @@ interface StagedTransformerModule {
 }
 
 interface RuntimeTokenPublication {
+  baseTokens: Set<string>;
   pendingAdds: Set<string>;
+  pendingDeletes: Set<string>;
+  stagedTokens: Set<string>;
+  wasCanonical: boolean;
 }
 
 const defaultExtractor = extractorSplit.extract;
@@ -69,41 +89,66 @@ class RuntimeTokenSet extends Set<string> {
 
   override add(token: string): this {
     this.canonical = false;
+    this.publication?.pendingDeletes.delete(token);
     this.publication?.pendingAdds.add(token);
     return super.add(token);
   }
 
   override clear(): void {
     this.canonical = false;
+    if (this.publication) {
+      for (const token of super.values()) this.publication.pendingDeletes.add(token);
+    }
     this.publication?.pendingAdds.clear();
+    this.publication?.stagedTokens.clear();
     super.clear();
   }
 
   override delete(token: string): boolean {
-    const deleted = super.delete(token);
-    if (deleted) this.canonical = false;
+    const deletedLive = super.delete(token);
+    const deletedStaged = this.publication?.stagedTokens.delete(token) ?? false;
+    const deleted = deletedLive || deletedStaged;
+    if (deleted) {
+      this.canonical = false;
+      this.publication?.pendingDeletes.add(token);
+    }
     this.publication?.pendingAdds.delete(token);
     return deleted;
   }
 
-  beginPublication(): RuntimeTokenPublication {
+  beginPublication(stagedTokens: Set<string>): RuntimeTokenPublication {
     if (this.publication) throw new Error("A runtime token publication is already active");
-    const publication = { pendingAdds: new Set<string>() };
+    const publication = {
+      baseTokens: new Set(super.values()),
+      pendingAdds: new Set<string>(),
+      pendingDeletes: new Set<string>(),
+      stagedTokens,
+      wasCanonical: this.canonical,
+    };
     this.publication = publication;
+    for (const token of stagedTokens) super.add(token);
     return publication;
   }
 
   cancelPublication(publication: RuntimeTokenPublication): void {
-    if (this.publication === publication) this.publication = undefined;
+    if (this.publication !== publication) return;
+    this.publication = undefined;
+    super.clear();
+    for (const token of publication.baseTokens) super.add(token);
+    for (const token of publication.pendingAdds) super.add(token);
+    for (const token of publication.pendingDeletes) super.delete(token);
+    this.canonical = publication.pendingAdds.size || publication.pendingDeletes.size ? false : publication.wasCanonical;
   }
 
   finishPublication(publication: RuntimeTokenPublication, moduleTokens: Iterable<Set<string>>, stagedTokens: Iterable<string>): void {
     if (this.publication !== publication) throw new Error("The runtime token publication is no longer active");
     const pendingAdds = publication.pendingAdds;
+    const pendingDeletes = publication.pendingDeletes;
     this.publication = undefined;
     this.replaceOwned(moduleTokens);
     for (const token of stagedTokens) this.add(token);
     for (const token of pendingAdds) this.add(token);
+    for (const token of pendingDeletes) this.delete(token);
   }
 
   appendOwned(tokens: Iterable<string>): void {
@@ -111,12 +156,18 @@ class RuntimeTokenSet extends Set<string> {
   }
 
   replaceOwned(moduleTokens: Iterable<Set<string>>): void {
-    this.publication?.pendingAdds.clear();
+    const publication = this.publication;
     super.clear();
     for (const owned of moduleTokens) {
-      for (const token of owned) super.add(token);
+      for (const token of owned) {
+        if (!publication?.pendingDeletes.has(token)) super.add(token);
+      }
     }
-    this.canonical = true;
+    for (const token of publication?.stagedTokens ?? []) {
+      if (!publication?.pendingDeletes.has(token)) super.add(token);
+    }
+    for (const token of publication?.pendingAdds ?? []) super.add(token);
+    if (!publication) this.canonical = true;
   }
 }
 
@@ -183,8 +234,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     console.error(`[@teacss/runtime] ${label}:`, new AggregateError(errors, label));
   }
 
-  function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext = getTransformerContext(context)) {
-    return collectModuleCleanupErrors(transformers, id, transformerContext, context);
+  function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext = getTransformerContext(context), stagedLifecycleIds?: ReadonlySet<string>, stagedLifecycleMutations?: Set<string>, onStagedLifecycleMutation?: (id: string) => void) {
+    return collectModuleCleanupErrors(transformers, id, transformerContext, context, stagedLifecycleIds, stagedLifecycleMutations, onStagedLifecycleMutation);
   }
 
   function clearTrackedModuleState(id: string): boolean {
@@ -337,20 +388,37 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     stagedTransformerModules: StagedTransformerModule[],
     stagedTransformerTokens: Set<string>,
     stagedRemovedIds: Set<string>,
+    stagedLifecycleIds: ReadonlySet<string>,
     tokenPublication: RuntimeTokenPublication,
     releases: readonly (() => void)[],
   ): Promise<void> {
     const cleanupErrors: unknown[] = [];
+    const stagedLifecycleMutations = new Set<string>();
+    const refreshStagedCandidateTokens = () => {
+      const stagedCandidateTokens = new Set(stagedTransformerTokens);
+      for (const module of stagedModules) {
+        if (!module.included || stagedLifecycleMutations.has(module.id)) continue;
+        for (const token of module.next) stagedCandidateTokens.add(token);
+      }
+      for (const module of stagedTransformerModules) {
+        if (!module.code || stagedLifecycleMutations.has(module.id)) continue;
+        for (const token of module.next) stagedCandidateTokens.add(token);
+      }
+      tokenPublication.stagedTokens.clear();
+      for (const token of stagedCandidateTokens) tokenPublication.stagedTokens.add(token);
+      tokens.replaceOwned(moduleTokens.values());
+    };
     try {
       const retainedTransformers = new Set(prepared.config.transformers ?? []);
       const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
       for (const module of stagedModules) {
         const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
         if (!transformers.length) continue;
-        cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context)));
+        cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens)));
       }
 
       for (const module of stagedModules) {
+        if (stagedLifecycleMutations.has(module.id)) continue;
         if (module.source != null) rememberModuleOutput(context, module.id, module.output, module.source);
         if (!module.included) {
           modules.delete(module.id);
@@ -365,10 +433,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
 
       for (const module of stagedTransformerModules) {
+        if (stagedLifecycleMutations.has(module.id)) continue;
         if (!module.code) {
           markModuleRemoved(context, module.id);
           clearTrackedModuleState(module.id);
-          cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context)));
+          cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens)));
           continue;
         }
         modules.set(module.id, module.code);
@@ -416,6 +485,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
       const stagedTransformerModules = Array.from(nextTransformerContext.stagedExtractions, ([id, { code, tokens: next }]) => ({ code, id, next: new Set(next) }));
       const stagedLifecycleIds = Array.from(new Set([...stagedModules.map(({ id }) => id), ...stagedTransformerModules.map(({ id }) => id)]));
+      const stagedLifecycleSet = new Set(stagedLifecycleIds);
       const stagedRemovedIds = new Set(stagedTransformerModules.filter(({ code }) => !code).map(({ id }) => id));
 
       if (version !== reloadVersion) {
@@ -435,7 +505,16 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       }
 
       const stagedTransformerTokens = new Set(nextTransformerContext.stagedTokens);
-      const tokenPublication = tokens.beginPublication();
+      const stagedCandidateTokens = new Set(stagedTransformerTokens);
+      for (const module of stagedModules) {
+        if (!module.included) continue;
+        for (const token of module.next) stagedCandidateTokens.add(token);
+      }
+      for (const module of stagedTransformerModules) {
+        if (!module.code) continue;
+        for (const token of module.next) stagedCandidateTokens.add(token);
+      }
+      const tokenPublication = tokens.beginPublication(stagedCandidateTokens);
       let commit: ReturnType<typeof commitReloadCandidate>;
       try {
         commit = commitReloadCandidate(prepared, result, nextFilter, nextTransformerContext);
@@ -443,7 +522,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         tokens.cancelPublication(tokenPublication);
         let cleanupErrors: unknown[];
         try {
-          cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+          cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
         } finally {
           for (const release of releases) release();
         }
@@ -453,7 +532,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       if (!commit.committed) {
         tokens.cancelPublication(tokenPublication);
         try {
-          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext);
+          const cleanupErrors = await discardStagedTransformers(prepared.config.transformers ?? [], stagedLifecycleIds, nextTransformerContext, stagedLifecycleSet);
           reportRuntimeErrors("Uncommitted configuration cleanup failed", cleanupErrors);
         } finally {
           for (const release of releases) release();
@@ -461,7 +540,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         return result;
       }
 
-      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, tokenPublication, releases);
+      await publishReloadCandidate(prepared, nextTransformerContext, commit.previousTransformerContext, previousTransformers, stagedModules, stagedTransformerModules, stagedTransformerTokens, stagedRemovedIds, stagedLifecycleSet, tokenPublication, releases);
 
       return result;
     }
@@ -469,11 +548,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return result;
   }
 
-  async function discardStagedTransformers(transformers: readonly SourceCodeTransformer[], ids: string[], transformerContext: TransformerContextController<Config>) {
+  async function discardStagedTransformers(transformers: readonly SourceCodeTransformer[], ids: string[], transformerContext: TransformerContextController<Config>, stagedLifecycleIds?: ReadonlySet<string>) {
     const errors: unknown[] = [];
     try {
       for (const id of ids) {
-        errors.push(...(await notifyModuleRemoved(transformers, id, transformerContext.context)));
+        errors.push(...(await notifyModuleRemoved(transformers, id, transformerContext.context, stagedLifecycleIds)));
       }
     } finally {
       transformerContext.detach();
@@ -550,7 +629,10 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     // `acquireModuleLifecycle` installs its lock synchronously before its first
     // await, so a transform cannot slip between deletion intent and cleanup.
     const deletionLock = id && !code ? acquireModuleLifecycle(context, id) : undefined;
-    if (id && deletionLock) markModuleRemoved(context, id);
+    if (id && deletionLock) {
+      markModuleCleanupMutation(context, id);
+      markModuleRemoved(context, id);
+    }
     const generator = await _generator;
     const cleaned = stripSkippedCode(code);
     if (id) {
@@ -591,6 +673,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
             }
             if (wasModuleRemoved(context, id, operation.removalVersion) || latestModuleExtractions.get(id) !== request) return;
             if (generator.config !== activeConfig) continue;
+            markModuleCleanupMutation(context, id);
             modules.set(id, code);
             rememberModuleContent(context, id, code);
             const previous = moduleTokens.get(id);

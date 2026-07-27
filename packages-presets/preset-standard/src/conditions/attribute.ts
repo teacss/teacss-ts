@@ -12,6 +12,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import { isCssIdentifier } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 
@@ -46,10 +47,12 @@ function quoteAttributeValue(value: string): string {
 }
 
 /** Turn `k=v` / `k` inside an arbitrary bracket into an attribute selector body. */
-function bracketToAttr(prefix: string, body: string): string {
+function bracketToAttr(prefix: string, body: string): string | undefined {
   const eq = findFirstTopLevelDelimiter(body, "=");
-  if (eq === -1) return `[${prefix}-${body}]`;
-  const key = body.slice(0, eq);
+  const key = eq === -1 ? body : body.slice(0, eq);
+  const attribute = `${prefix}-${key}`;
+  if (!key || key.trim() !== key || !isCssIdentifier(attribute)) return undefined;
+  if (eq === -1) return `[${attribute}]`;
   return `[${prefix}-${key}=${quoteAttributeValue(body.slice(eq + 1))}]`;
 }
 
@@ -73,7 +76,7 @@ export function resolveAttrSuffix(value: string): string | undefined {
     if (prefix === "aria") return ARIA_BOOLEANS.has(rest) ? `[aria-${rest}="true"]` : undefined;
 
     // data-active -> [data-active] (boolean presence)
-    return `[data-${rest}]`;
+    return rest && isCssIdentifier(`data-${rest}`) ? `[data-${rest}]` : undefined;
   }
   return undefined;
 }

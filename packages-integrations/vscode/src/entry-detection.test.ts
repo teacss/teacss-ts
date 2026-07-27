@@ -26,6 +26,8 @@ it("recognizes only an empty top-level @teacss directive", () => {
   expect(hasTeacssDirective("@teacss {}")).toEqual(false);
   expect(hasTeacssDirective("@teacss utilities;\n@teacss;")).toEqual(true);
   expect(hasTeacssDirective("@teacss utilities {}\n@teacss;")).toEqual(true);
+  expect(hasTeacssDirective("@foo @teacss;")).toEqual(false);
+  expect(hasTeacssDirective("@foo value;\n@teacss;")).toEqual(true);
   expect(escapeGlobPattern("styles/[tea]{dark}*.css")).toEqual("styles/[[]tea[]][{]dark[}][*].css");
 });
 

@@ -1,5 +1,5 @@
-import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { describe, expect, test } from "bun:test";
+import { assertRule, tester } from "../../tests/testers";
 
 /**
  * Integration: the `@` condition axis wired into the live generator.
@@ -34,6 +34,40 @@ describe("@ condition axis — live generator integration", () => {
 
   // Arbitrary at-rule.
   assertRule("text-color:red-500@supports(display:grid)", "@supports (display:grid){.text-color\\:red-500\\@supports\\(display\\:grid\\){color:var(--color-red-500);}}");
+
+  // Invalid condition grammar stays unmatched.
+  assertRule("d:block@media(display:grid])", "");
+  assertRule("d:block@[.x}]", "");
+  assertRule("d:block@[>]", "");
+  assertRule("d:block@[>123]", "");
+  assertRule("d:block@[[foo=]]", "");
+  assertRule("d:block@[:not(.a,)]", "");
+  assertRule("d:block@[.a(bar)]", "");
+  assertRule("d:block@[||td]", "");
+  assertRule("d:block@[[*]]", "");
+  assertRule("d:block@[:nth-child(foo)]", "");
+  assertRule("d:block@[:nth-col(foo)]", "");
+  assertRule("d:block@[:lang()]", "");
+  assertRule("d:block@[:dir(foo)]", "");
+  assertRule("d:block@[:active-view-transition-type()]", "");
+  assertRule("d:block@[:active-view-transition-type(foo bar)]", "");
+  assertRule("d:block@[::part()]", "");
+  assertRule("d:block@[::part(a,b)]", "");
+  assertRule("d:block@[::slotted(.a>.b)]", "");
+  assertRule("d:block@[::highlight(initial)]", "");
+  assertRule("d:block@[:state(default)]", "");
+  assertRule("d:block@[:active-view-transition-type(inherit)]", "");
+  assertRule("d:block@[::view-transition-old(revert)]", "");
+  assertRule("d:block@nth-[foo]", "");
+  assertRule("d:block@nth-[2n++1]", "");
+  assertRule("d:block@data-[x.y=z]", "");
+
+  test("deeply nested arbitrary selectors fail closed within the parser budget", async () => {
+    const nested = `${":not(".repeat(6_400)}.a${")".repeat(6_400)}`;
+    const result = await tester.generate(`d:block@[:not(${nested})]`);
+    expect(result.css).toEqual("");
+    expect([...result.matched]).toEqual([]);
+  }, 1_000);
 
   // Dark mode condition with the default class trigger.
   assertRule("text-color:red-500@dark", ".dark .text-color\\:red-500\\@dark{color:var(--color-red-500);}");

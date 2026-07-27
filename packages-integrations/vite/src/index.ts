@@ -28,6 +28,115 @@ const ENTRY_INVALIDATION_DEBOUNCE_MS = 20;
 /** Sent by the transformed virtual stylesheet after its HMR context exists. */
 const ENTRY_READY_EVENT = "teacss:css-ready";
 
+function replaceAssetPath(value: string, previousFileName: string, nextFileName: string): string {
+  const index = value.lastIndexOf(previousFileName);
+  if (index < 0 || index + previousFileName.length !== value.length) return value;
+  if (index > 0 && value[index - 1] !== "/") return value;
+  return `${value.slice(0, index)}${nextFileName}`;
+}
+
+function replaceManifestReference(source: string, previousFileName: string, nextFileName: string): string {
+  let manifest: unknown;
+  try {
+    manifest = JSON.parse(source);
+  } catch {
+    return source;
+  }
+
+  let changed = false;
+  const visit = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      const next = replaceAssetPath(value, previousFileName, nextFileName);
+      changed ||= next !== value;
+      return next;
+    }
+    if (Array.isArray(value)) return value.map(visit);
+    if (value && typeof value === "object") {
+      for (const [key, child] of Object.entries(value)) {
+        (value as Record<string, unknown>)[key] = visit(child);
+      }
+    }
+    return value;
+  };
+
+  visit(manifest);
+  return changed ? JSON.stringify(manifest, undefined, 2) : source;
+}
+
+function findArrayEnd(source: string, start: number): number {
+  let depth = 0;
+  let quote = "";
+  for (let index = start; index < source.length; index++) {
+    const character = source[index];
+    if (quote) {
+      if (character === "\\") {
+        index++;
+      } else if (character === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (character === '"' || character === "'" || character === "`") {
+      quote = character;
+    } else if (character === "[") {
+      depth++;
+    } else if (character === "]" && --depth === 0) {
+      return index;
+    }
+  }
+  return -1;
+}
+
+// Vite injects this exact wrapper after rendering; matching both sides keeps
+// user-owned objects with the same internal name out of the rewrite.
+const VITE_MAP_DEPS_PREFIX = "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=";
+const VITE_MAP_DEPS_SUFFIX = ")))=>i.map(i=>d[i]);";
+const VITE_MAP_DEPS_CALL = "__vite__mapDeps([";
+
+function findJavaScriptCode(source: string, pattern: string, start = 0): number {
+  for (let index = start; index < source.length; index++) {
+    const character = source[index];
+    if (character === "'" || character === '"' || character === "`") {
+      const quote = character;
+      for (index++; index < source.length; index++) {
+        if (source[index] === "\\") index++;
+        else if (source[index] === quote) break;
+      }
+      continue;
+    }
+    if (character === "/" && source[index + 1] === "/") {
+      const newline = source.indexOf("\n", index + 2);
+      if (newline < 0) return -1;
+      index = newline;
+      continue;
+    }
+    if (character === "/" && source[index + 1] === "*") {
+      const close = source.indexOf("*/", index + 2);
+      if (close < 0) return -1;
+      index = close + 1;
+      continue;
+    }
+    if (source.startsWith(pattern, index)) return index;
+  }
+  return -1;
+}
+
+function replaceVitePreloadReference(code: string, previousFileName: string, nextFileName: string): string {
+  const helperStart = findJavaScriptCode(code, VITE_MAP_DEPS_PREFIX);
+  if (helperStart < 0) return code;
+  const arrayStart = helperStart + VITE_MAP_DEPS_PREFIX.length;
+  if (code[arrayStart] !== "[") return code;
+  const arrayEnd = findArrayEnd(code, arrayStart);
+  if (arrayEnd < 0 || !code.startsWith(VITE_MAP_DEPS_SUFFIX, arrayEnd + 1)) return code;
+  if (findJavaScriptCode(code, VITE_MAP_DEPS_CALL, arrayEnd + VITE_MAP_DEPS_SUFFIX.length + 1) < 0) return code;
+
+  const previousLiteral = JSON.stringify(previousFileName);
+  const dependencyTable = code.slice(arrayStart, arrayEnd + 1);
+  const nextTable = dependencyTable.replaceAll(previousLiteral, JSON.stringify(nextFileName));
+  if (nextTable === dependencyTable) return code;
+  return `${code.slice(0, arrayStart)}${nextTable}${code.slice(arrayEnd + 1)}`;
+}
+
 const CSS_TARGET_BROWSERS = {
   chrome: "chrome",
   edge: "edge",
@@ -620,14 +729,21 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
           source: finalSource,
         });
         const nextFileName = this.getFileName(referenceId);
+        const manifestFileNames = new Set<string>();
+        const manifest = resolvedViteConfig.build.manifest;
+        const ssrManifest = resolvedViteConfig.build.ssrManifest;
+        if (manifest) manifestFileNames.add(typeof manifest === "string" ? manifest : ".vite/manifest.json");
+        if (ssrManifest) manifestFileNames.add(typeof ssrManifest === "string" ? ssrManifest : ".vite/ssr-manifest.json");
         for (const output of Object.values(bundle)) {
           if (output.viteMetadata?.importedCss.delete(file.fileName)) {
             output.viteMetadata.importedCss.add(nextFileName);
           }
           if (output.type === "chunk") {
-            output.code = output.code.replaceAll(file.fileName, nextFileName);
+            output.code = replaceVitePreloadReference(output.code, file.fileName, nextFileName);
           } else if (output !== file && typeof output.source === "string") {
-            output.source = output.source.replaceAll(file.fileName, nextFileName);
+            if (manifestFileNames.has(output.fileName)) {
+              output.source = replaceManifestReference(output.source, file.fileName, nextFileName);
+            }
           }
         }
         delete bundle[bundleName];

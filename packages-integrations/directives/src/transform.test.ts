@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { type CSSObjectInput, createGenerator, symbols } from "@teacss/core";
 import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
 import MagicString from "magic-string";
@@ -132,6 +132,26 @@ it("preserves functional selector lists while expanding scoped utilities", async
   expect(out.includes(":where(.a>:not(:last-child)),:where(.b:is(.c,.d)>:not(:last-child)){")).toEqual(true);
 });
 
+it("preserves functional commas in the host selector for no-merge utilities", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "article-probe",
+        {
+          [symbols.selector]: () => ":where(.\\- :is(h1,h2))",
+          color: "red",
+        } as CSSObjectInput,
+        { noMerge: true },
+      ],
+    ],
+  });
+  const code = new MagicString(".host:is(.a,.b){@apply article-probe;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(":where(.host:is(.a,.b) :is(h1,h2)){color:red;}");
+});
+
 it("preserves source order when conditioned @apply tokens resolve out of order", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const parseToken = generator.parseToken.bind(generator);
@@ -165,6 +185,42 @@ it("with throwOnMissing:false, strips an unresolved @apply instead of shipping i
   const out = code.toString();
 
   expect(out).not.toContain("@apply"); // directive stripped, not emitted raw
+});
+
+it("removes a host emptied by an unresolved @apply before an adjacent standalone utility", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{@apply not-a-real-token:x;@apply m:2@hover;}");
+
+  await transformDirectives(code, generator, { throwOnMissing: false }, "test.css");
+
+  expect(code.toString()).toEqual(".btn:hover{margin:calc(var(--spacing) * 2);}");
+});
+
+it("does not leave an extra semicolon between adjacent inline and standalone @apply directives", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{@apply p:4;@apply m:2@hover;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn{padding:calc(var(--spacing) * 4);}.btn:hover{margin:calc(var(--spacing) * 2);}");
+});
+
+it("removes an apply-variable host emptied by a standalone utility", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{--at-apply:m:2@hover;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn:hover{margin:calc(var(--spacing) * 2);}");
+});
+
+it("does not leave an extra semicolon for mixed inline and standalone apply-variable utilities", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{--at-apply:p:4 m:2@hover;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn{padding:calc(var(--spacing) * 4);}.btn:hover{margin:calc(var(--spacing) * 2);}");
 });
 
 it("respects deprecated varStyle:false by leaving --at-apply untouched", async () => {
@@ -389,7 +445,7 @@ it("keeps a missing theme() value when throwOnMissing is disabled", async () => 
   expect(code.toString()).toEqual(".x{color:theme('colors.missing')}");
 });
 
-it("does not compare apply variables against declarations when no apply syntax exists", async () => {
+it("checks apply variables only during the initial syntax scan when no apply syntax exists", async () => {
   const generator = await createGenerator<object>({ theme: { colors: { brand: "#abcdef" } } });
   let applyVariableReads = 0;
   const applyVariable = new Proxy(["--at-apply"], {
@@ -403,10 +459,10 @@ it("does not compare apply variables against declarations when no apply syntax e
   await transformDirectives(code, generator, { applyVariable }, "test.css");
 
   expect(code.toString()).toEqual(".a{color:red}.b{padding:1rem}.x{color:#abcdef}");
-  expect(applyVariableReads).toEqual(2);
+  expect(applyVariableReads).toEqual(1);
 });
 
-it("checks apply variables once per candidate rule instead of once per declaration", async () => {
+it("checks apply variables once per rule without direct @apply syntax", async () => {
   const generator = await createGenerator<object>({ presets: [presetStandard()] });
   let applyVariableReads = 0;
   const applyVariable = new Proxy(["--at-apply"], {
@@ -420,7 +476,7 @@ it("checks apply variables once per candidate rule instead of once per declarati
   await transformDirectives(code, generator, { applyVariable }, "test.css");
 
   expect(code.toString()).toContain("padding:calc(var(--spacing) * 4)");
-  expect(applyVariableReads).toEqual(3);
+  expect(applyVariableReads).toEqual(2);
 });
 
 it("processes nested raw functions when another rule contains apply syntax", async () => {
@@ -430,4 +486,13 @@ it("processes nested raw functions when another rule contains apply syntax", asy
   await transformDirectives(code, generator, {}, "test.css");
 
   expect(code.toString()).toEqual(".outer{.nested{color:#abcdef}}.x{padding:calc(var(--spacing) * 4);}");
+});
+
+it("preserves unrelated empty rules when another rule uses @apply", async () => {
+  const generator = await createGenerator<object>({ presets: [presetStandard()] });
+  const code = new MagicString(".keep{}.target{@apply p:4;}.also-empty:is(.a,.b){ }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".keep{}.target{padding:calc(var(--spacing) * 4);}.also-empty:is(.a,.b){ }");
 });

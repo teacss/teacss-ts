@@ -5,6 +5,7 @@ describe("CSS syntax scanning", () => {
   it("splits delimiters only at the top level", () => {
     expect(splitTopLevelDelimiter("one/foo(bar/baz)/'four/five'/six\\/", "/")).toEqual(["one", "foo(bar/baz)", "'four/five'", "six\\/"]);
     expect(splitTopLevelCommas('rgb(1, 2, 3), "a,b", [x,y], {z,w}, one\\,two')).toEqual(["rgb(1, 2, 3)", '"a,b"', "[x,y]", "{z,w}", "one\\,two"]);
+    expect(splitTopLevelCommas("red/*,*/blue, green")).toEqual(["red/*,*/blue", "green"]);
   });
 
   it("splits top-level whitespace and slash separators", () => {
@@ -26,6 +27,7 @@ describe("CSS syntax scanning", () => {
 
   it("finds a matching closing parenthesis through nested and quoted content", () => {
     expect(findClosingParenthesis('fn(nested(")"), escaped\\)) tail', 2)).toEqual(25);
+    expect(findClosingParenthesis("fn(/*)*/x)", 2)).toEqual(9);
     expect(findClosingParenthesis("fn(unclosed", 2)).toEqual(undefined);
     expect(findClosingParenthesis("not-a-function", 0)).toEqual(undefined);
   });

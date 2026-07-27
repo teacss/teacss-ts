@@ -63,6 +63,33 @@ it("runs removal hooks in the lifecycle context while passing the transformer co
   expect(observations).toEqual([true, true, false]);
 });
 
+it("keeps ancestor module cleanup active while a cross-module cleanup runs", async () => {
+  const transformerContext = {} as TeacssPluginContext;
+  const lifecycleContext = {} as TeacssPluginContext;
+  const observations: boolean[] = [];
+  const nested: SourceCodeTransformer = {
+    name: "nested",
+    transform() {},
+    onModuleRemoved() {
+      observations.push(isModuleCleanupActive(lifecycleContext, "first.tsx"));
+      observations.push(isModuleCleanupActive(lifecycleContext, "second.tsx"));
+    },
+  };
+  const outer: SourceCodeTransformer = {
+    name: "outer",
+    transform() {},
+    async onModuleRemoved() {
+      const errors = await collectModuleCleanupErrors([nested], "second.tsx", transformerContext, lifecycleContext);
+      expect(errors).toEqual([]);
+    },
+  };
+
+  const errors = await collectModuleCleanupErrors([outer], "first.tsx", transformerContext, lifecycleContext);
+
+  expect(errors).toEqual([]);
+  expect(observations).toEqual([true, true]);
+});
+
 it("preserves the transformer receiver and collects cleanup hook getter failures", async () => {
   const getterError = new Error("cleanup hook getter failed");
   const receivers: boolean[] = [];

@@ -415,6 +415,41 @@ test("uses a deterministic fallback for numerically equivalent suggestions", asy
   expect(await reversed.suggest("x:")).toEqual(["x:02", "x:2"]);
 });
 
+test("sorts non-ASCII suggestions with a locale-independent code-unit order", async () => {
+  const autocomplete = createAutocomplete(
+    await createGenerator({
+      rules: [
+        ["x:å", { order: "aring" }],
+        ["x:ä", { order: "umlaut" }],
+        ["x:z", { order: "zed" }],
+      ],
+    }),
+  );
+
+  expect(await autocomplete.suggest("x:")).toEqual(["x:z", "x:ä", "x:å"]);
+});
+
+test("keeps locale-sensitive candidates out of a code-unit-bounded prefix result", async () => {
+  const asciiRules = Array.from({ length: 1_000 }, (_, index): Rule => {
+    const first = String.fromCharCode(97 + Math.floor(index / 676));
+    const second = String.fromCharCode(97 + Math.floor((index % 676) / 26));
+    const third = String.fromCharCode(97 + (index % 26));
+    const value = `a${first}${second}${third}`;
+    return [`x:${value}`, { order: value }];
+  });
+  const autocomplete = createAutocomplete(
+    await createGenerator({
+      rules: [...asciiRules, ["x:ä", { order: "umlaut" }], ["x:å", { order: "aring" }]],
+    }),
+  );
+
+  const suggestions = await autocomplete.suggest("x:");
+
+  expect(suggestions.length).toEqual(1_000);
+  expect(suggestions.includes("x:ä")).toEqual(false);
+  expect(suggestions.includes("x:å")).toEqual(false);
+});
+
 test("keeps bounded prefix results independent of rule registration order", async () => {
   const numericRules = Array.from({ length: 1_000 }, (_, index): Rule => [`x:${index}`, { order: `${index}` }]);
   const autoRule: Rule = ["x:auto", { order: "auto" }];
