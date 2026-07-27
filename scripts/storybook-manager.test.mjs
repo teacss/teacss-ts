@@ -74,6 +74,19 @@ describe("Storybook preview config", () => {
     expect(command.endsWith("bunx --bun storybook build --disable-telemetry")).toEqual(true);
   });
 
+  it("routes docs package builds through the refresh-aware root build", () => {
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+    const buildSource = readFileSync("scripts/build.mjs", "utf8");
+    const buildStart = buildSource.indexOf('spawnSync("bunx"');
+    const buildFailure = buildSource.indexOf("if (result.status !== 0)");
+    const entryRefresh = buildSource.indexOf('utimesSync("index.css"');
+
+    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/rsbuild");
+    expect(buildSource).toContain("...process.argv.slice(2)");
+    expect(buildFailure > buildStart).toEqual(true);
+    expect(entryRefresh > buildFailure).toEqual(true);
+  });
+
   it("places visual surface groups immediately before containments in the standard sidebar", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 

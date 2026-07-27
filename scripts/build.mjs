@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { utimesSync } from "node:fs";
 
-const result = spawnSync("bunx", ["nx", "run-many", "--target", "build", "--exclude", "@example/*", "--outputStyle", "static"], { stdio: "inherit" });
+const result = spawnSync("bunx", ["nx", "run-many", "--target", "build", "--exclude", "@example/*", "--outputStyle", "static", ...process.argv.slice(2)], { stdio: "inherit" });
 if (result.status !== 0) process.exit(result.status ?? 1);
 
 // Package builds replace their dist directories. A running Storybook can see a
@@ -12,4 +12,4 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 const now = new Date();
 utimesSync("index.css", now, now);
 
-console.log("\n✓ all packages built in dependency order");
+console.log("\n✓ workspace packages built in dependency order");

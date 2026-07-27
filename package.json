@@ -20,7 +20,7 @@
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
     "build": "node scripts/build.mjs",
-    "build:docs": "bunx nx run @teacss/rsbuild:build --outputStyle static",
+    "build:docs": "node scripts/build.mjs --projects=@teacss/rsbuild",
     "check:examples": "node scripts/check-examples.mjs",
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check",
     "check:packaging": "node scripts/check-packaging.mjs",
