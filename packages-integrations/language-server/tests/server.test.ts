@@ -590,6 +590,63 @@ it("asks semantic-token clients to refresh after initialization and a manual con
   }
 }, 10000);
 
+it("replaces config-source watchers after a manual config reload changes the entry", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-manual-reload-watch-"));
+  const manifest = join(dir, "package.json");
+  const firstEntry = join(dir, "a.css");
+  const secondEntry = join(dir, "b.css");
+  writeFileSync(manifest, JSON.stringify({ teacss: { entry: "a.css" } }));
+  writeFileSync(firstEntry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(secondEntry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const rootUri = pathToFileURL(dir).href;
+  const registrations: any[] = [];
+  let followupTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { didChangeWatchedFiles: { dynamicRegistration: true } } },
+        });
+        api.notify("initialized", {});
+      },
+      [1, 2, 3],
+      {
+        onServerRequest(message, api) {
+          if (message.method !== "client/registerCapability") return;
+          registrations.push(message);
+          if (registrations.length !== 1) return;
+          writeFileSync(manifest, JSON.stringify({ teacss: { entry: "b.css" } }));
+          api.request(2, "teacss/reloadConfig", {});
+        },
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          followupTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri: pathToFileURL(firstEntry).href }), 250);
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    const registeredPatterns = registrations.map((message) => message.params.registrations.flatMap((registration: any) => registration.registerOptions.watchers).map((watcher: any) => watcher.globPattern));
+    expect(responses.get(2).result).toEqual({ success: true });
+    expect(registeredPatterns.length).toEqual(2);
+    expect(registeredPatterns[0]?.some((pattern: any) => pattern.pattern === "a.css")).toEqual(true);
+    expect(registeredPatterns[1]?.some((pattern: any) => pattern.pattern === "b.css")).toEqual(true);
+    expect(registeredPatterns[1]?.some((pattern: any) => pattern.pattern === "a.css")).toEqual(false);
+  } finally {
+    clearTimeout(followupTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
 it("does not refresh semantic tokens for completion-only settings", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

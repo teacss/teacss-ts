@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "./testers";
+import { assertMatched, assertRule } from "./testers";
 
 describe("legacy property-side pseudo syntax", () => {
   assertRule("hover:cursor:pointer", "");
@@ -29,4 +29,13 @@ describe("trailing condition syntax", () => {
   assertRule("cursor:pointer@!group-hover", "");
   assertRule("cursor:pointer@!rtl", "");
   assertRule("cursor:pointer@!starting", "");
+  assertRule("d:none@![.active]", ".d\\:none\\@\\!\\[\\.active\\]:not(.active){display:none;}");
+  assertRule("d:none@![>li]", "");
+  assertMatched("d:none@![>li]", []);
+  assertRule("d:none@![::before]", "");
+  assertMatched("d:none@![::before]", []);
+  assertRule("d:none@![:before]", "");
+  assertMatched("d:none@![:before]", []);
+  assertRule("d:none@![:has(>li)]", ".d\\:none\\@\\!\\[\\:has\\(\\>li\\)\\]:not(:has(>li)){display:none;}");
+  assertRule("d:none@!print", "@media not print{.d\\:none\\@\\!print{display:none;}}");
 });

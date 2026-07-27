@@ -1288,7 +1288,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   expect(bundle["image.bin"].source).toEqual(binaryAsset);
 });
 
-it("resets the finalized CSS hash between watch rebuilds", async () => {
+it("replaces the completed CSS hash when a watch rebuild finishes scanning", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
   const api = plugins[1] as any;
@@ -1301,19 +1301,70 @@ it("resets the finalized CSS hash between watch rebuilds", async () => {
   main.buildStart.call(buildContext);
   await main.load(resolved);
   await main.transform('<div class="p:4"></div>', moduleId);
-  await main.renderStart();
+  await main.buildEnd.call({ getModuleInfo: () => ({}) });
   const firstHash = api.augmentChunkHash();
 
   main.buildStart.call(buildContext);
-  expect(api.augmentChunkHash()).toBeUndefined();
+  expect(api.augmentChunkHash()).toEqual(undefined);
   await main.load(resolved);
   await main.transform('<div class="p:2"></div>', moduleId);
-  await main.renderStart();
+  await main.buildEnd.call({ getModuleInfo: () => ({}) });
   const secondHash = api.augmentChunkHash();
 
   expect(typeof firstHash).toEqual("string");
   expect(typeof secondHash).toEqual("string");
   expect(firstHash === secondHash).toEqual(false);
+});
+
+it("finalizes the production CSS hash before output rendering begins", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const api = plugins[1] as any;
+  const moduleId = join(root, "build-end.html");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  main.buildStart.call({ addWatchFile() {} });
+  await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', moduleId);
+  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+
+  expect(typeof api.augmentChunkHash()).toEqual("string");
+});
+
+it("rehashes a cached virtual stylesheet that remains in the production watch graph", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const api = plugins[1] as any;
+  const buildContext = { addWatchFile() {} };
+  const moduleId = join(root, "cached-watch-build.html");
+
+  await main.configResolved({ command: "build", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  main.buildStart.call(buildContext);
+  await main.load(resolved);
+  await main.transform('<div class="p:4"></div>', moduleId);
+  await main.buildEnd.call({ getModuleInfo: () => ({}) });
+  const initialHash = api.augmentChunkHash();
+
+  main.buildStart.call(buildContext);
+  await main.transform('<div class="p:2"></div>', moduleId);
+  await main.buildEnd.call({
+    getModuleInfo(id: string) {
+      return id === resolved ? {} : null;
+    },
+  });
+  const cachedHash = api.augmentChunkHash();
+
+  expect(typeof initialHash).toEqual("string");
+  expect(typeof cachedHash).toEqual("string");
+  expect(cachedHash === initialHash).toEqual(false);
+
+  main.buildStart.call(buildContext);
+  await main.buildEnd.call({ getModuleInfo: () => null });
+  expect(api.augmentChunkHash()).toEqual(undefined);
 });
 
 it("hashes and optimizes the final generated CSS after collecting every module", async () => {
@@ -1397,6 +1448,93 @@ it("rehashes dynamic import chunks when late-generated CSS changes their referen
   expect(first.files.includes(first.cssFile.replace(/^assets\//, ""))).toEqual(true);
   expect(second.files.includes(second.cssFile.replace(/^assets\//, ""))).toEqual(true);
 });
+
+it("keeps production watch hashes stable when an unrelated watched file rebuilds cached modules", async () => {
+  const projectRoot = configTempDir("production-watch-css-hash-");
+  const sourceDir = join(projectRoot, "src");
+  const outputDir = join(projectRoot, "dist");
+  const mainFile = join(sourceDir, "main.jsx");
+  const triggerFile = join(projectRoot, "watch-trigger.txt");
+  mkdirSync(sourceDir, { recursive: true });
+  writeFileSync(join(projectRoot, "index.html"), '<div id="app"></div><script type="module" src="/src/main.jsx"></script>');
+  writeFileSync(mainFile, 'import "virtual:teacss.css"; document.querySelector("#app").className = "p:4";');
+  writeFileSync(triggerFile, "first\n");
+
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+
+  let completedBuilds = 0;
+  let watchError: unknown;
+  const result = await build({
+    build: { emptyOutDir: true, manifest: true, outDir: outputDir, watch: {} },
+    logLevel: "silent",
+    plugins: [
+      ...plugins,
+      {
+        name: "watch-trigger",
+        buildStart() {
+          this.addWatchFile(triggerFile);
+        },
+      },
+    ],
+    root: projectRoot,
+  });
+  const watcher = result as any;
+  watcher.on("event", (event: any) => {
+    if (event.code === "ERROR") watchError = event.error;
+    if (event.code === "END") completedBuilds++;
+  });
+
+  async function waitForBuild(version: number) {
+    for (let attempt = 0; attempt < 500; attempt++) {
+      if (watchError) throw watchError;
+      if (completedBuilds >= version) return;
+      await Bun.sleep(10);
+    }
+    throw new Error(`Timed out waiting for Vite watch build ${version}`);
+  }
+
+  async function waitForIdle() {
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const observedBuilds = completedBuilds;
+      await Bun.sleep(150);
+      if (completedBuilds === observedBuilds) return;
+    }
+    throw new Error("Timed out waiting for Vite watch builds to settle");
+  }
+
+  function readSnapshot() {
+    const manifest = JSON.parse(readFileSync(join(outputDir, ".vite", "manifest.json"), "utf8"));
+    const entry = manifest["index.html"];
+    const cssFile = entry.css[0] as string;
+    const entryFile = entry.file as string;
+    return {
+      css: readFileSync(join(outputDir, cssFile), "utf8"),
+      cssFile,
+      entryCode: readFileSync(join(outputDir, entryFile), "utf8"),
+      entryFile,
+    };
+  }
+
+  try {
+    await waitForBuild(1);
+    await waitForIdle();
+    const initial = readSnapshot();
+    expect(initial.css.includes(".p\\:4")).toEqual(true);
+
+    const buildsBeforeTrigger = completedBuilds;
+    writeFileSync(triggerFile, "second\n");
+    await waitForBuild(buildsBeforeTrigger + 1);
+    await waitForIdle();
+    const unchanged = readSnapshot();
+
+    expect(unchanged.css).toEqual(initial.css);
+    expect(unchanged.cssFile).toEqual(initial.cssFile);
+    expect(unchanged.entryCode).toEqual(initial.entryCode);
+    expect(unchanged.entryFile).toEqual(initial.entryFile);
+  } finally {
+    await watcher.close();
+  }
+}, 15_000);
 
 it("does not publish a stale sourcemap for late-generated CSS", async () => {
   const projectRoot = configTempDir("production-css-sourcemap-");

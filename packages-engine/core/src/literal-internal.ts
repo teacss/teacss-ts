@@ -3,6 +3,68 @@ export interface BracketRange {
   start: number;
 }
 
+function hasHostArrayBoundary(input: string, start: number): boolean {
+  let before = start - 1;
+  while (before >= 0 && /\s/.test(input[before])) before--;
+  if (before < 0) return false;
+  if ("=({,[".includes(input[before])) return true;
+  if (input[before] !== ":") return false;
+
+  before--;
+  while (before >= 0 && /\s/.test(input[before])) before--;
+  const keyEnd = before;
+  while (before >= 0 && /[\w$-]/.test(input[before])) before--;
+  if (before === keyEnd) return false;
+  while (before >= 0 && /\s/.test(input[before])) before--;
+  return before >= 0 && "({,[".includes(input[before]);
+}
+
+// A compact host object value such as `active:["p:4"]` has the same local
+// `:[…]` shape as an arbitrary value. An enclosing host-expression boundary
+// disambiguates it from a direct class token.
+export function isHostStringArrayStart(input: string, start: number): boolean {
+  let index = start + 1;
+  while (/\s/.test(input[index] ?? "")) index++;
+  if (input[index] !== '"' && input[index] !== "'" && input[index] !== "`") return false;
+  return hasHostArrayBoundary(input, start);
+}
+
+export function isHostStringArrayValue(input: string, start: number, end: number): boolean {
+  if (!isHostStringArrayStart(input, start)) return false;
+
+  let index = start + 1;
+  let values = 0;
+
+  while (index < end - 1) {
+    while (/\s/.test(input[index] ?? "")) index++;
+    const quote = input[index];
+    if (quote !== '"' && quote !== "'" && quote !== "`") return false;
+    index++;
+
+    let closed = false;
+    while (index < end - 1) {
+      const char = input[index];
+      if (char === "\\") index += 2;
+      else if (char === quote) {
+        index++;
+        closed = true;
+        break;
+      } else index++;
+    }
+    if (!closed) return false;
+    values++;
+
+    while (/\s/.test(input[index] ?? "")) index++;
+    if (index === end - 1) break;
+    if (input[index] !== ",") return false;
+    index++;
+    while (/\s/.test(input[index] ?? "")) index++;
+    if (index === end - 1) break;
+  }
+  if (values === 0) return false;
+  return true;
+}
+
 export function attachedBracketRanges(input: string): BracketRange[] {
   const ranges: BracketRange[] = [];
   const stack: number[] = [];

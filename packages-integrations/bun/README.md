@@ -54,7 +54,10 @@ state. Known watch roots are installed before each build, newly discovered
 module roots receive a stabilizing rebuild, and failed native watchers are
 replaced on the next attempt. Writes outside the tracked config, source, module,
 and entry inputs do not force stabilization. Concurrent `dispose()` calls share
-one completion and wait for all in-flight builds and callbacks.
+one completion and wait for all in-flight builds and callbacks. A callback may
+also `await session.dispose()` to stop its own session; that reentrant call
+cannot wait for the invoking callback itself, while disposal started outside a
+callback still waits for the callback to finish.
 
 `Bun.build` added JavaScript metafile support in Bun 1.3.6. On older supported
 Bun versions, the helper omits that option and continues watching entry,

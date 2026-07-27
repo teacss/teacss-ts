@@ -1,4 +1,5 @@
 import { expandGroups } from "../group";
+import { isHostStringArrayValue } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
 
@@ -47,49 +48,6 @@ function isSplitBoundary(char: string | undefined): boolean {
 function isLineBreak(char: string | undefined): boolean {
   const charCode = char?.charCodeAt(0);
   return charCode === 10 || charCode === 13 || charCode === 0x2028 || charCode === 0x2029;
-}
-
-// A compact host object value such as `active:["p:4"]` has the same local
-// `:[…]` shape as an arbitrary value. Keep quoted string arrays visible to the
-// normal source split when an enclosing host-expression boundary disambiguates
-// them; direct class tokens and arbitrary-selector-prefixed tokens stay masked.
-function isHostStringArrayValue(code: string, start: number, end: number): boolean {
-  let index = start + 1;
-  let values = 0;
-
-  while (index < end - 1) {
-    while (/\s/.test(code[index] ?? "")) index++;
-    const quote = code[index];
-    if (quote !== '"' && quote !== "'" && quote !== "`") return false;
-    index++;
-
-    let closed = false;
-    while (index < end - 1) {
-      const char = code[index];
-      if (char === "\\") index += 2;
-      else if (char === quote) {
-        index++;
-        closed = true;
-        break;
-      } else index++;
-    }
-    if (!closed) return false;
-    values++;
-
-    while (/\s/.test(code[index] ?? "")) index++;
-    if (index === end - 1) break;
-    if (code[index] !== ",") return false;
-    index++;
-    while (/\s/.test(code[index] ?? "")) index++;
-    if (index === end - 1) break;
-  }
-  if (values === 0) return false;
-
-  let prefixStart = start - 1;
-  while (prefixStart > 0 && /[\w$-]/.test(code[prefixStart - 1])) prefixStart--;
-  let before = prefixStart - 1;
-  while (before >= 0 && /\s/.test(code[before])) before--;
-  return before >= 0 && "=({,[".includes(code[before]);
 }
 
 function bracketRanges(code: string): Array<readonly [start: number, end: number]> {

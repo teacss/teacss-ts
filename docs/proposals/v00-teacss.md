@@ -59,8 +59,9 @@ Current language rules:
   `before:content:empty`. Multiple conditions are ordered AND conditions;
   `@!disabled` negates one. Negation emits only when the positive condition has
   a representable negative form: self/suffix conditions use `:not(...)`, and
-  query-bearing at-rule parents use CSS `not`. Negated prefixes, targets,
-  pseudo-elements, and queryless parents remain unmatched.
+  query-bearing at-rule parents plus media types such as `@!print` use CSS
+  `not`. Negated prefixes, targets, pseudo-elements, and at-rules without a
+  negatable prelude such as `@starting-style` remain unmatched.
 - Core handles structural conditions on the subject (`@.class`, `@#id`,
   `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
   Presets resolve named and arbitrary conditions. An unresolved condition leaves

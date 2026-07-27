@@ -36,8 +36,9 @@ Generation rules:
 - Put conditions after the utility: `p:4@hover` and
   `content:empty@::before`; property-side forms such as `hover:p:4` and
   `before:content:empty` are unsupported.
-- Use `@!disabled` for representable condition negation. Negated prefixes,
-  targets, pseudo-elements, and queryless at-rules are unmatched.
+- Use `@!disabled` for representable condition negation; `@!print` emits
+  `@media not print`. Negated prefixes, targets, pseudo-elements, and at-rules
+  without a negatable prelude such as `@starting-style` are unmatched.
 - Treat multiple `@cond` segments as AND conditions.
 - Treat `{…}` grouping as local expansion only; it does not emit CSS itself.
 - Preserve `()` and `[]` literal-region parsing rules.

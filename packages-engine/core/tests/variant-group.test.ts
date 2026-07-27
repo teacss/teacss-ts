@@ -69,8 +69,30 @@ describe("variant-group", () => {
     expect(expandVariantGroup(String.raw`a:(content:[close\]_here] p:4)`)).toEqual(String.raw`a:content:[close\]_here] a:p:4`);
   });
 
+  it("preserves nested bracket literals when expanding an entire source string", () => {
+    expect(expandVariantGroup('const classes = "a:(x:[func([a_b])] p:4)";')).toEqual('const classes = "a:x:[func([a_b])] a:p:4";');
+  });
+
+  it("does not let an apostrophe in a source comment hide a later bracket literal", () => {
+    expect(expandVariantGroup(`// it's a class\nconst classes = "a:(x:[func([a_b])] p:4)";`)).toEqual(`// it's a class\nconst classes = "a:x:[func([a_b])] a:p:4";`);
+  });
+
+  it("preserves a nested bracket selector inside a host string", () => {
+    expect(expandVariantGroup('const classes = "[.foo_[data-x=a]]:(p:4 m:2)";')).toEqual('const classes = "[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2";');
+    expect(expandVariantGroup('const classes = ["[.foo_[data-x=a]]:(p:4 m:2)"];')).toEqual('const classes = ["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"];');
+    expect(expandVariantGroup('const classes = {active:["[.foo_[data-x=a]]:(p:4 m:2)"]};')).toEqual('const classes = {active:["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"]};');
+    expect(expandVariantGroup('const classes=["[.foo_[data-x=a]]:(p:4 m:2)"];')).toEqual('const classes=["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"];');
+    expect(expandVariantGroup('["[.foo_[data-x=a]]:(p:4 m:2)"]')).toEqual('["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"]');
+    expect(expandVariantGroup("const classes = [`prefix [ [.foo_[x]]:(p:4 m:2)`];")).toEqual("const classes = [`prefix [ [.foo_[x]]:p:4 [.foo_[x]]:m:2`];");
+    expect(expandVariantGroup('const classes=ready?["[.foo_[x]]:(p:4 m:2)"]:[];')).toEqual('const classes=ready?["[.foo_[x]]:p:4 [.foo_[x]]:m:2"]:[];');
+  });
+
   it("does not mask host-language arrays or later groups after an unclosed bracket", () => {
     expect(expandVariantGroup('const classes = ["a:(p:4 m:2)"];')).toEqual('const classes = ["a:p:4 a:m:2"];');
+    expect(expandVariantGroup('const classes = {active:["a:(x:[func([a_b])] p:4)"]};')).toEqual('const classes = {active:["a:x:[func([a_b])] a:p:4"]};');
+    expect(expandVariantGroup('const classes = ["a:(x:[func([a_b])] p:4)"')).toEqual('const classes = ["a:x:[func([a_b])] a:p:4"');
+    expect(expandVariantGroup('const classes = ["[.foo_[data-x=a]]:(p:4 m:2)"')).toEqual('const classes = ["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"');
+    expect(expandVariantGroup('const classes = {active:["[.foo_[data-x=a]]:(p:4 m:2)"')).toEqual('const classes = {active:["[.foo_[data-x=a]]:p:4 [.foo_[data-x=a]]:m:2"');
     expect(expandVariantGroup("[ broken a:(p:4 m:2)")).toEqual("[ broken a:p:4 a:m:2");
   });
 

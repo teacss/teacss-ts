@@ -1,23 +1,125 @@
 import { splitClassTokens } from "../literal";
-import { attachedBracketRanges } from "../literal-internal";
+import { type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
 
 const regexCache: Record<string, RegExp> = {};
 
-function maskBracketLiterals(input: string): string {
-  const ranges = attachedBracketRanges(input);
-  if (ranges.length === 0) return input;
-  let masked = "";
-  let previousEnd = 0;
-  for (const range of ranges) {
-    masked += input.slice(previousEnd, range.start + 1);
-    masked += "$".repeat(range.end - range.start - 2);
-    masked += "]";
-    previousEnd = range.end;
+function startsWithSeparator(input: string, offset: number, separators: string[]): boolean {
+  return separators.some((separator) => input.startsWith(separator, offset));
+}
+
+function followsVariantGroupOpening(input: string, start: number, separators: string[]): boolean {
+  let prefixStart = start - 1;
+  while (prefixStart > 0 && /[\w$-]/.test(input[prefixStart - 1])) prefixStart--;
+  let opening = prefixStart - 1;
+  while (opening >= 0 && /\s/.test(input[opening])) opening--;
+  if (input[opening] !== "(") return false;
+  return separators.some((separator) => input.slice(opening - separator.length, opening) === separator);
+}
+
+function startsStringArray(input: string, start: number): boolean {
+  let index = start + 1;
+  while (/\s/.test(input[index] ?? "")) index++;
+  return input[index] === '"' || input[index] === "'" || input[index] === "`";
+}
+
+function scanSourceBrackets(input: string, separators: string[]): { barrierStarts: Set<number>; ranges: BracketRange[] } {
+  const barrierStarts = new Set<number>();
+  const ranges: BracketRange[] = [];
+  type BracketFrame = { containsCandidate: boolean; start: number };
+  type Quote = { bracketStarts: BracketFrame[]; character: string };
+  const stack: Array<BracketFrame & { parentQuote: Quote | undefined }> = [];
+  const quoteStates: Quote[] = [];
+  let quote: Quote | undefined;
+
+  const markParentCandidate = () => {
+    const quotedParent = quote?.bracketStarts.at(-1);
+    if (quotedParent) quotedParent.containsCandidate = true;
+    else {
+      const parent = stack.at(-1);
+      if (parent) parent.containsCandidate = true;
+    }
+  };
+
+  for (let index = 0; index < input.length; index++) {
+    const char = input[index];
+    const attachedStart = char === "[" && (input[index - 1] === ":" || input[index - 1] === "@");
+    if (attachedStart || (char === "[" && !quote)) {
+      const hostStringArrayStart = startsStringArray(input, index) && (!attachedStart || (isHostStringArrayStart(input, index) && !followsVariantGroupOpening(input, index, separators)));
+      if (hostStringArrayStart) barrierStarts.add(index);
+      stack.push({ containsCandidate: false, parentQuote: quote, start: index });
+      quote = undefined;
+      continue;
+    }
+    if (stack.length === 0) continue;
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote.character) {
+        if (quote.bracketStarts.some((frame) => frame.containsCandidate)) {
+          for (const frame of quote.bracketStarts) {
+            if (frame.containsCandidate) barrierStarts.add(frame.start);
+          }
+          const parent = stack.at(-1);
+          if (parent) parent.containsCandidate = true;
+        }
+        quote = undefined;
+      } else if (char === "[") quote.bracketStarts.push({ containsCandidate: false, start: index });
+      else if (char === "]") {
+        const frame = quote.bracketStarts.pop();
+        if (frame && startsWithSeparator(input, index + 1, separators)) {
+          ranges.push({ start: frame.start, end: index + 1 });
+          barrierStarts.delete(frame.start);
+          markParentCandidate();
+        } else if (frame?.containsCandidate) {
+          barrierStarts.add(frame.start);
+          markParentCandidate();
+        }
+      }
+    } else if (char === '"' || char === "'" || char === "`") {
+      quote = { bracketStarts: [], character: char };
+      quoteStates.push(quote);
+    } else if (char === "\\") {
+      index++;
+    } else if (char === "]") {
+      const frame = stack.pop()!;
+      const start = frame.start;
+      const end = index + 1;
+      const hostStringArray = barrierStarts.has(start) || (isHostStringArrayValue(input, start, end) && !followsVariantGroupOpening(input, start, separators));
+      const candidate = (input[start - 1] === ":" || input[start - 1] === "@" || startsWithSeparator(input, end, separators)) && !hostStringArray;
+      if (candidate) {
+        ranges.push({ start, end });
+        barrierStarts.delete(start);
+      } else if (frame.containsCandidate) barrierStarts.add(start);
+      quote = frame.parentQuote;
+      if (candidate || frame.containsCandidate) markParentCandidate();
+    }
   }
-  return masked + input.slice(previousEnd);
+  for (const frame of stack) {
+    if (frame.containsCandidate) barrierStarts.add(frame.start);
+  }
+  for (const state of quoteStates) {
+    for (const frame of state.bracketStarts) {
+      if (frame.containsCandidate) barrierStarts.add(frame.start);
+    }
+  }
+  const outermost: BracketRange[] = [];
+  for (const range of ranges.sort((left, right) => left.start - right.start || right.end - left.end)) {
+    if (!outermost.length || range.start >= outermost.at(-1)!.end) outermost.push(range);
+  }
+  return { barrierStarts, ranges: outermost };
+}
+
+function maskBracketLiterals(input: string, separators: string[]): string {
+  const { barrierStarts, ranges } = scanSourceBrackets(input, separators);
+  if (ranges.length === 0 && barrierStarts.size === 0) return input;
+  const masked = input.split("");
+  for (const start of barrierStarts) masked[start] = "$";
+  for (const range of ranges) {
+    for (let index = range.start + 1; index < range.end - 1; index++) masked[index] = "$";
+  }
+  return masked.join("");
 }
 
 export function makeRegexClassGroup(separators = ["-", ":"]) {
@@ -48,7 +150,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
 
   do {
     changedThisPass = false;
-    const masked = maskBracketLiterals(content);
+    const masked = maskBracketLiterals(content, separators);
     let nextContent = "";
     let previousEnd = 0;
     regexClassGroup.lastIndex = 0;

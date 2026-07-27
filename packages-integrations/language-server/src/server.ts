@@ -286,6 +286,7 @@ async function handleReloadConfig() {
     // Clear all document caches before reloading
     clearAllCache();
     await runManagedContextChange(() => service!.contextManager.reload());
+    await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
     await refreshSemanticTokens();
     return { success: true };
   }

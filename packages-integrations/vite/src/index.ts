@@ -465,8 +465,16 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       for (const file of configSources) this.addWatchFile(file);
     },
 
-    async renderStart() {
-      if (isDev || !buildEntryLoaded) return;
+    async buildEnd(error) {
+      if (isDev || error) return;
+      const entryInGraph = buildEntryLoaded || (typeof this.getModuleInfo === "function" && this.getModuleInfo(resolvedEntry) != null);
+      if (!entryInGraph) {
+        finalizedBuildCssHash = undefined;
+        return;
+      }
+      // Finish after every module has been scanned and before output hashing.
+      // In cached Rolldown watch builds, async renderStart work can overlap
+      // augmentChunkHash and therefore cannot safely publish this digest.
       finalizedBuildCss = await finalizeBuildCss();
       finalizedBuildCssHash = createHash("sha256").update(finalizedBuildCss).digest("hex");
     },

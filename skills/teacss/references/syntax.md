@@ -61,9 +61,10 @@ supported.
 
 Negation is available only when CSS can express the negative form. Same-element
 and suffix conditions use `:not(...)`; query-bearing media, supports,
-container, and breakpoint parents use CSS `not`. Negated relation/direction
-prefixes, target combinators, pseudo-elements, and queryless at-rules are
-unmatched.
+container, and breakpoint parents use CSS `not`, as do media types such as
+`@!print` (`@media not print`). Negated relation/direction prefixes, target
+combinators, pseudo-elements, and at-rules without a negatable prelude such as
+`@starting-style` are unmatched.
 
 Preferred order is selector-first: target selector, then state/relation, then
 media or environment. Example: `rotate:90@_svg@group-hover@md`.

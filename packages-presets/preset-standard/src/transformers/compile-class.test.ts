@@ -85,6 +85,14 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
     expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[\\`hello\\`] p:4");
   });
 
+  it("does not start the default trigger at an escaped host-string quote", async () => {
+    const source = 'const classes = "prefix \\":css: p:4 \\" suffix";';
+    const { out } = await run(source);
+
+    expect(out).toEqual(source);
+    expect(compiledName(out)).toEqual(undefined);
+  });
+
   it("rejects a large unterminated escaped body without pathological backtracking", async () => {
     const generator = await makeGen();
     const source = 'const classes = ":css: ' + "\\".repeat(50_000);
@@ -186,6 +194,22 @@ describe("transformerCompileClass — options", () => {
     expect(miss.out).toBe('<div class=":css: d:flex">'); // default trigger no longer matches
   });
 
+  it("a string trigger skips escaped host-string quotes", async () => {
+    const { out, shortcuts } = await run('const classes = ":uno: content:[\\"hello\\"] p:4";', { trigger: ":uno:" });
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`const classes = "${name}";`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:[\\"hello\\"] p:4');
+  });
+
+  it("a string trigger does not start at an escaped host-string quote", async () => {
+    const source = 'const classes = "prefix \\":uno: p:4 \\" suffix";';
+    const { out } = await run(source, { trigger: ":uno:" });
+
+    expect(out).toEqual(source);
+    expect(compiledName(out)).toEqual(undefined);
+  });
+
   it("a custom regex trigger with a `name` group sets the class name", async () => {
     const { out } = await run('<div class=":x-btn: d:flex">', { trigger: /(["'`]):x-(?<name>[^\s:]+):\s([\s\S]*?)\1/g });
     expect(out).toBe('<div class="css-btn">');
@@ -200,6 +224,14 @@ describe("transformerCompileClass — variant groups", () => {
     expandVariantGroup(source);
 
     expect(source.toString()).toEqual("a:b a:c yy");
+  });
+
+  it("preserves nested bracket literals when expanding an entire MagicString source", () => {
+    const source = new MagicString('const classes = "a:(x:[func([a_b])] p:4)";');
+
+    expandVariantGroup(source);
+
+    expect(source.toString()).toEqual('const classes = "a:x:[func([a_b])] a:p:4";');
   });
 
   it("keeps bracket-literal whitespace in the compiled shortcut body", async () => {

@@ -17,18 +17,52 @@ import type { ConditionResolver } from "@teacss/core";
 
 /**
  * Negate an at-rule parent: `@media (q)` → `@media not (q)`, likewise `@supports`
- * and `@container [name] (q)`. The `not` is inserted before the first `(` (after
- * any container name); a compound query (top-level `and`/`or`) is wrapped once more
- * so `not` binds the whole condition. At-rules without a query (`@starting-style`)
- * can't be negated and leave the condition unresolved.
+ * and `@container [name] (q)`. A media type such as `@media print` becomes
+ * `@media not print`. Otherwise, `not` is inserted before the first `(` (after any
+ * container name); a compound query (top-level `and`/`or`) is wrapped once more so
+ * `not` binds the whole condition. At-rules without a negatable prelude
+ * (`@starting-style`) leave the condition unresolved.
  */
 function negateAtRule(parent: string): string | undefined {
   const open = parent.indexOf("(");
-  if (open === -1) return undefined;
+  if (open === -1) {
+    const mediaType = parent.match(/^@media\s+(\S+)$/);
+    return mediaType ? `@media not ${mediaType[1]}` : undefined;
+  }
   const head = parent.slice(0, open); // "@media " / "@container sidebar "
   const query = parent.slice(open); // "(forced-colors: active)" / "(a) and (b)"
   const wrapped = /\s(?:and|or)\s/.test(query) ? `(${query})` : query;
   return `${head}not ${wrapped}`;
+}
+
+function hasPseudoElement(selector: string): boolean {
+  let quote: '"' | "'" | undefined;
+
+  for (let index = 0; index < selector.length; index++) {
+    const character = selector[index];
+    if (character === "\\") {
+      index++;
+      continue;
+    }
+    if (quote) {
+      if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (character !== ":") continue;
+    if (selector[index + 1] === ":") return true;
+    if (/^:(?:before|after|first-line|first-letter)(?![\w-])/.test(selector.slice(index))) return true;
+  }
+
+  return false;
+}
+
+function canNegateSuffix(suffix: string): boolean {
+  if (/^\s|^(?:[>+~]|\|\|)/.test(suffix)) return false;
+  return !hasPseudoElement(suffix);
 }
 
 /**
@@ -47,7 +81,7 @@ export function withNot(resolver: ConditionResolver): ConditionResolver {
     if (!positive) return undefined;
     if (positive.prefix != null || positive.combinator != null || positive.pseudoElement != null) return undefined;
     // A plain suffix negates with :not(); an at-rule parent negates with `not`.
-    if (positive.suffix != null) return { ...positive, suffix: `:not(${positive.suffix})` };
+    if (positive.suffix != null) return canNegateSuffix(positive.suffix) ? { ...positive, suffix: `:not(${positive.suffix})` } : undefined;
     if (positive.parent != null) {
       const parent = negateAtRule(positive.parent);
       return parent ? { ...positive, parent } : undefined;

@@ -233,9 +233,10 @@ Values support theme references, arbitrary values, CSS-wide keywords, the
 trailing `!` important marker, and stacked `@` conditions.
 Conditions are suffix-only: write `p:4@hover` or `content:empty@::before`, not
 property-side forms such as `hover:p:4` or `before:content:empty`.
-Representable suffix/self conditions and query-bearing at-rule parents support
-`@!` negation. Prefix relations/direction, target combinators, pseudo-elements,
-and queryless at-rules remain unmatched when negated.
+Representable suffix/self conditions, query-bearing at-rule parents, and media
+types such as `@!print` support `@!` negation. Prefix relations/direction, target
+combinators, pseudo-elements, and at-rules without a negatable prelude such as
+`@starting-style` remain unmatched when negated.
 
 Color theme data is split into `colors` for stepped palette tokens such
 as `--color-red-500` and `semanticColors` for role tokens such as

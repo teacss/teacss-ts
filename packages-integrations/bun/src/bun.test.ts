@@ -763,6 +763,110 @@ describe("@teacss/bun watchTeacssBuild", () => {
     }
   });
 
+  it("allows an async onBuild callback to await disposal without waiting on itself", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-build-callback-dispose-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    let buildCallbackCalls = 0;
+    let callbackDisposeStarted = false;
+    let callbackDisposed = false;
+    const restoreBuild = replaceBunBuild(async () => fakeBuildOutput(true));
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onBuild: async () => {
+            buildCallbackCalls++;
+            if (buildCallbackCalls === 1) return;
+            await Promise.resolve();
+            callbackDisposeStarted = true;
+            if (!session) throw new Error("Expected the watch session before the rebuild callback");
+            await session.dispose();
+            callbackDisposed = true;
+          },
+        },
+      );
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitFor(() => callbackDisposeStarted, "the onBuild callback disposal");
+      await waitFor(() => callbackDisposed, "the onBuild callback to finish disposal");
+
+      expect(session.version).toEqual(2);
+      expect(buildCallbackCalls).toEqual(2);
+      expect(callbackDisposed).toEqual(true);
+    } finally {
+      if (callbackDisposed) await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps external disposal waiting when an async onError callback also disposes", async () => {
+    const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-error-callback-dispose-"));
+    const source = join(watchRoot, "content.html");
+    writeFileSync(source, '<div class="p:4"></div>\n');
+
+    const buildError = new Error("rebuild failed");
+    let buildCalls = 0;
+    let callbackStarted = false;
+    let callbackDisposeStarted = false;
+    let callbackDisposed = false;
+    let externalDisposed = false;
+    let releaseCallback: (() => void) | undefined;
+    const callbackPending = new Promise<void>((resolveCallback) => {
+      releaseCallback = resolveCallback;
+    });
+    const restoreBuild = replaceBunBuild(async () => {
+      buildCalls++;
+      if (buildCalls >= 2) throw buildError;
+      return fakeBuildOutput(true);
+    });
+
+    let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+    try {
+      session = await watchTeacssBuild(
+        { entrypoints: [source], root: watchRoot },
+        {
+          configOrPath: { content: { filesystem: ["*.html"] } },
+          debounce: 5,
+          onError: async () => {
+            callbackStarted = true;
+            await callbackPending;
+            callbackDisposeStarted = true;
+            if (!session) throw new Error("Expected the watch session before the error callback");
+            await session.dispose();
+            callbackDisposed = true;
+          },
+        },
+      );
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitFor(() => callbackStarted, "the in-flight onError callback");
+      const externalDisposal = session.dispose().then(() => {
+        externalDisposed = true;
+      });
+      releaseCallback?.();
+
+      await waitFor(() => callbackDisposeStarted, "the onError callback disposal");
+      await waitFor(() => callbackDisposed && externalDisposed, "the callback and external disposals");
+      await externalDisposal;
+
+      expect(session.error).toEqual(buildError);
+      expect(callbackDisposed).toEqual(true);
+      expect(externalDisposed).toEqual(true);
+    } finally {
+      releaseCallback?.();
+      if (callbackDisposed && externalDisposed) await session?.dispose();
+      restoreBuild();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
   it("does not commit an in-flight build after dispose starts", async () => {
     const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-dispose-build-"));
     const source = join(watchRoot, "content.html");

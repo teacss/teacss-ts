@@ -32,8 +32,9 @@ make output easy to infer from the token text.
 - Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback.
 - Use `!` after the value for important output: `bg-color:red-500!`.
 - Use `@!disabled` for representable condition negation; multiple `@cond`
-  segments are AND conditions. Do not negate ancestor prefixes, targets,
-  pseudo-elements, or queryless at-rules; those forms are unmatched.
+  segments are AND conditions, and `@!print` emits `@media not print`. Do not
+  negate ancestor prefixes, targets, pseudo-elements, or at-rules without a
+  negatable prelude such as `@starting-style`; those forms are unmatched.
 - Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
 - Treat runtime `cn` as shape-driven: unsupported values can replace earlier
   tokens, while current-element heading (`reset:h1` through `reset:h6`),

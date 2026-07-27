@@ -15,6 +15,12 @@ interface CompileClassState {
 
 const staticShortcutIndexThreshold = 12;
 
+function isEscaped(input: string, index: number): boolean {
+  let backslashes = 0;
+  while (input[--index] === "\\") backslashes++;
+  return backslashes % 2 === 1;
+}
+
 function sameDefinitions(left: Map<string, string> | undefined, right: Map<string, string>) {
   if (!left) return right.size === 0;
   if (left.size !== right.size) return false;
@@ -191,7 +197,9 @@ export default function transformerCompileClass(options: CompileClassOptions = {
   };
 
   // Normalize literal trigger strings once; regular expressions are used as-is.
-  const regexp = typeof trigger === "string" ? new RegExp(`(["'\`])\\s*${escapeRegExp(trigger)}\\s([\\s\\S]*?)\\1`, "g") : trigger;
+  const literalTrigger = typeof trigger === "string";
+  const guardEscapedOpening = options.trigger === undefined || literalTrigger;
+  const regexp = literalTrigger ? new RegExp(`(["'\`])\\s*${escapeRegExp(trigger)}\\s((?:\\\\[\\s\\S]|(?!\\\\|\\1)[\\s\\S])*?)\\1`, "g") : trigger;
 
   return {
     name: "@teacss/transformer-compile-class",
@@ -204,11 +212,12 @@ export default function transformerCompileClass(options: CompileClassOptions = {
         const definitions = new Map<string, string>();
 
         for (const match of s.original.matchAll(regexp)) {
+          const start = match.index!;
+          if (guardEscapedOpening && isEscaped(s.original, start)) continue;
           const expandedBody = match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim());
           const bodyTokens = splitClassTokens(expandGroups(expandedBody));
           let body = bodyTokens.join(" ");
 
-          const start = match.index!;
           const replacements = [];
 
           if (keepUnknown) {

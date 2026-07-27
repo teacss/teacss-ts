@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync, type Stats, statSync, watch as watchFileSystem } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, isAbsolute, resolve } from "node:path";
@@ -163,6 +164,7 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   let latestResult: BuildOutput | undefined;
   let version = 0;
   const pendingCallbacks = new Set<Promise<void>>();
+  const callbackScopes = new AsyncLocalStorage<{ active: boolean }>();
 
   function scanRoot(): string {
     const entry = ctx.getConfigFileList().find((file) => extname(file).toLowerCase() === ".css");
@@ -189,11 +191,17 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
 
   function invokeCallback<Value>(name: "build" | "error", callback: ((value: Value) => void | Promise<void>) | undefined, value: Value): Promise<void> {
     if (!callback) return Promise.resolve();
+    const scope = { active: true };
     let pending: Promise<void>;
-    pending = Promise.resolve()
-      .then(() => callback(value))
-      .catch((callbackError) => console.error(`[@teacss/bun] watch ${name} callback failed:`, callbackError))
-      .finally(() => pendingCallbacks.delete(pending));
+    pending = callbackScopes.run(scope, () =>
+      Promise.resolve()
+        .then(() => callback(value))
+        .catch((callbackError) => console.error(`[@teacss/bun] watch ${name} callback failed:`, callbackError))
+        .finally(() => {
+          scope.active = false;
+          pendingCallbacks.delete(pending);
+        }),
+    );
     pendingCallbacks.add(pending);
     return pending;
   }
@@ -388,6 +396,13 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
     }, debounce);
   }
 
+  function stopWatching() {
+    disposed = true;
+    if (timer) clearTimeout(timer);
+    timer = undefined;
+    watchers.dispose();
+  }
+
   await attemptBuild();
   watchEventsReady = true;
   if (startupChange) schedule();
@@ -403,11 +418,14 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
       return version;
     },
     dispose() {
+      if (callbackScopes.getStore()?.active) {
+        // Stop immediately, but never make a callback wait for its own
+        // completion. Disposal from outside the callback still drains it.
+        stopWatching();
+        return Promise.resolve();
+      }
       disposal ??= (async () => {
-        disposed = true;
-        if (timer) clearTimeout(timer);
-        timer = undefined;
-        watchers.dispose();
+        stopWatching();
         await running;
         await drainCallbacks();
       })();
