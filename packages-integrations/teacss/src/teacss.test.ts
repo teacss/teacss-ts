@@ -74,7 +74,7 @@ describe("teacss meta-package", () => {
     const button = defineRecipe({
       parts: {
         root: "d:inline-flex p:2",
-        icon: "icon:carbon-sun",
+        icon: "p:8 icon:carbon-sun",
       },
       variants: {
         size: {
@@ -83,7 +83,7 @@ describe("teacss meta-package", () => {
           },
           large: {
             root: "p:4",
-            icon: "icon:carbon-moon",
+            icon: "p:10 icon:carbon-moon",
           },
         },
       },
@@ -97,7 +97,7 @@ describe("teacss meta-package", () => {
 
     expect(typeof defineRecipe).toEqual("function");
     expect(result.root({ className })).toEqual("d:inline-flex p:6");
-    expect(result.icon()).toEqual("icon:carbon-moon");
+    expect(result.icon()).toEqual("p:10 icon:carbon-moon");
     expect("createDefiner" in defaultEntry).toEqual(false);
     expect("defineVariants" in defaultEntry).toEqual(false);
     expect("recipe" in defaultEntry).toEqual(false);
@@ -108,7 +108,7 @@ describe("teacss meta-package", () => {
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
-    expect(source.includes('import { createDefiner, createMerger, defineRecipe as standaloneDefineRecipe, type Merger } from "@teacss/classes"')).toEqual(true);
+    expect(source.includes('import { createDefiner, createMerger, type Merger, defineRecipe as standaloneDefineRecipe } from "@teacss/classes"')).toEqual(true);
     expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
     expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
     expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
@@ -156,7 +156,7 @@ describe("teacss meta-package", () => {
   it("declares the all-in-one runtime and recipe exports", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import { defineRecipe as standaloneDefineRecipe, type Merger } from "@teacss/classes";');
+    expect(declaration).toContain('import { type Merger, defineRecipe as standaloneDefineRecipe } from "@teacss/classes";');
     expect(declaration).toContain('export type { ClassProp, VariantProps } from "@teacss/classes";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).toContain("declare const defineRecipe:");

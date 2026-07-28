@@ -1,0 +1,626 @@
+import { type ClassProp, createDefiner, defineRecipe, type VariantProps } from "./index";
+
+type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? ((<Value>() => Value extends Right ? 1 : 2) extends <Value>() => Value extends Left ? 1 : 2 ? true : false) : false;
+
+type Assert<Condition extends true> = Condition;
+
+function assertCreateDefinerOptions() {
+  const defineCustomRecipe = createDefiner({
+    merge(...inputs) {
+      return inputs.join(" ");
+    },
+  });
+
+  defineCustomRecipe({
+    parts: {
+      root: "d:block",
+    },
+  });
+
+  // @ts-expect-error createDefiner requires an options record.
+  createDefiner();
+
+  // @ts-expect-error createDefiner requires merge.
+  createDefiner({});
+
+  // @ts-expect-error merge must be callable.
+  createDefiner({ merge: "not-callable" });
+
+  // @ts-expect-error merger is not a compatibility alias.
+  createDefiner({ merger: (...inputs: unknown[]) => inputs.join(" ") });
+
+  // @ts-expect-error Fresh options literals reject unknown fields.
+  createDefiner({ merge: () => "", unknown: undefined });
+}
+
+function assertPartsAndTargets() {
+  const rootOnly = defineRecipe({
+    parts: {
+      root: undefined,
+    },
+  });
+  const rootOnlyResult = rootOnly();
+
+  type RootOnlyVariantKeys = Assert<Equal<keyof VariantProps<typeof rootOnly>, never>>;
+  type RootOnlyResultKeys = Assert<Equal<keyof typeof rootOnlyResult, "root">>;
+  void (0 as unknown as RootOnlyVariantKeys);
+  void (0 as unknown as RootOnlyResultKeys);
+
+  rootOnly();
+  rootOnly({});
+  rootOnlyResult.root();
+  rootOnlyResult.root({ className: ["p:2", { "d:block": true }] });
+
+  // @ts-expect-error Recipe props do not accept caller classes.
+  rootOnly({ className: "p:2" });
+
+  // @ts-expect-error Root-only recipes have no variant selections.
+  rootOnly({ tone: undefined });
+
+  const multipart = defineRecipe({
+    parts: {
+      root: "d:flex",
+      icon: "inline-size:4x",
+      label: "",
+      0: "order:0",
+    },
+    variants: {
+      tone: {
+        neutral: {
+          root: "bg-color:gray-100",
+          icon: "color:gray-700",
+        },
+        accent: {
+          root: "bg-color:blue-500",
+          label: "color:white",
+          0: "order:1",
+        },
+      },
+      compoundOnly: {
+        on: {},
+      },
+    },
+    compoundVariants: [
+      {
+        tone: ["neutral", "accent"],
+        compoundOnly: "on",
+        className: {
+          icon: "opacity:80",
+        },
+      },
+    ],
+  });
+  const multipartResult = multipart({ tone: "accent" });
+
+  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "root" | "icon" | "label" | "0">>;
+  type MultipartVariantKeys = Assert<Equal<keyof VariantProps<typeof multipart>, "tone" | "compoundOnly">>;
+  type MultipartTone = Assert<Equal<VariantProps<typeof multipart>["tone"], "neutral" | "accent" | null | undefined>>;
+  void (0 as unknown as MultipartResultKeys);
+  void (0 as unknown as MultipartVariantKeys);
+  void (0 as unknown as MultipartTone);
+
+  multipartResult.root({ compoundOnly: "on" });
+  multipartResult.icon({ tone: "accent", compoundOnly: "on", className: "opacity:50" });
+  multipartResult.label({ tone: null });
+  multipartResult[0]({ tone: "neutral" });
+
+  // @ts-expect-error Recipe result mappings are readonly.
+  multipartResult.root = () => "";
+
+  // @ts-expect-error Part props reject the reserved class alias.
+  multipartResult.root({ class: "p:2" });
+
+  // @ts-expect-error Recipe props reject unknown variants.
+  multipart({ unknown: "value" });
+
+  // @ts-expect-error Part props reject unknown variants.
+  multipartResult.icon({ unknown: "value" });
+
+  // @ts-expect-error Every definition requires parts.
+  defineRecipe({});
+
+  // @ts-expect-error Every definition requires an own root part.
+  defineRecipe({ parts: { icon: "" } });
+
+  // @ts-expect-error Choice outputs must be part-target maps, not naked classes.
+  defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
+
+  // @ts-expect-error Choice outputs reject unknown part targets.
+  defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+
+  // @ts-expect-error Compound outputs reject unknown part targets.
+  defineRecipe({ parts: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
+
+  defineRecipe({
+    parts: { root: "" },
+    compoundVariants: [
+      {
+        // @ts-expect-error Compound conditions reject unknown variants.
+        unknown: "value",
+        className: { root: "p:2" },
+      },
+    ],
+  });
+
+  defineRecipe({
+    parts: { root: "" },
+    variants: { tone: { neutral: {} } },
+    // @ts-expect-error Compound conditions require a non-empty array when written as OR.
+    compoundVariants: [{ tone: [], className: { root: "p:2" } }],
+  });
+
+  defineRecipe({
+    parts: { root: "" },
+    variants: { tone: { neutral: {} } },
+    // @ts-expect-error An own undefined compound condition is invalid.
+    compoundVariants: [{ tone: undefined, className: { root: "p:2" } }],
+  });
+
+  // @ts-expect-error Every variant requires at least one choice.
+  defineRecipe({ parts: { root: "" }, variants: { tone: {} } });
+}
+
+function assertRecipeAndPartProps() {
+  const recipe = defineRecipe({
+    parts: {
+      root: "d:flex",
+      icon: "",
+    },
+    variants: {
+      tone: {
+        neutral: {
+          root: "color:gray-700",
+        },
+        accent: {
+          root: "color:blue-700",
+        },
+      },
+      size: {
+        small: {
+          icon: "inline-size:3x",
+        },
+        large: {
+          icon: "inline-size:5x",
+        },
+      },
+      compoundOnly: {
+        active: {},
+      },
+    },
+    defaultVariants: {
+      tone: undefined,
+      size: null,
+    },
+    compoundVariants: [
+      {
+        tone: "accent",
+        compoundOnly: "active",
+        className: {
+          icon: "opacity:80",
+        },
+      },
+    ],
+  });
+  const result = recipe({
+    tone: undefined,
+    size: null,
+  });
+
+  const classProp: ClassProp = {
+    className: ["p:2", { "d:flex": true }],
+  };
+  const recipeProps: VariantProps<typeof recipe> = {
+    tone: "neutral",
+    size: "large",
+    compoundOnly: "active",
+  };
+
+  recipe(recipeProps);
+  result.root({
+    ...recipeProps,
+    ...classProp,
+  });
+  result.icon({
+    tone: "accent",
+    size: "small",
+    compoundOnly: "active",
+    className: "opacity:50",
+  });
+
+  type RecipePropKeys = Assert<Equal<keyof VariantProps<typeof recipe>, "tone" | "size" | "compoundOnly">>;
+  type RecipeTone = Assert<Equal<VariantProps<typeof recipe>["tone"], "neutral" | "accent" | null | undefined>>;
+  type RecipeSize = Assert<Equal<VariantProps<typeof recipe>["size"], "small" | "large" | null | undefined>>;
+  type ClassPropKeys = Assert<Equal<keyof ClassProp, "className">>;
+  void (0 as unknown as RecipePropKeys);
+  void (0 as unknown as RecipeTone);
+  void (0 as unknown as RecipeSize);
+  void (0 as unknown as ClassPropKeys);
+
+  // @ts-expect-error ClassProp does not contain the legacy class alias.
+  const legacyClassProp: ClassProp = { class: "p:2" };
+  void legacyClassProp;
+
+  // @ts-expect-error VariantProps does not contain ClassProp.
+  const recipePropsWithClass: VariantProps<typeof recipe> = { className: "p:2" };
+  void recipePropsWithClass;
+
+  // @ts-expect-error Recipe calls do not accept ClassProp.
+  recipe({ tone: "neutral", className: "p:2" });
+
+  // @ts-expect-error Part calls reject undeclared choices.
+  result.root({ tone: "missing" });
+}
+
+function assertBooleanSelections() {
+  const trueOnly = defineRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      active: {
+        true: {
+          root: "opacity:100",
+        },
+      },
+    },
+    defaultVariants: {
+      active: false,
+    },
+    compoundVariants: [
+      {
+        active: [true, false],
+        className: {
+          root: "transition:opacity",
+        },
+      },
+    ],
+  });
+  const falseOnly = defineRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      disabled: {
+        false: {
+          root: "cursor:pointer",
+        },
+      },
+    },
+  });
+  const bothSides = defineRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      selected: {
+        true: {
+          root: "font-weight:700",
+        },
+        false: {},
+      },
+    },
+  });
+  const nonBoolean = defineRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      tone: {
+        neutral: {},
+      },
+    },
+  });
+  const widenedBoolean: boolean = Math.random() > 0.5;
+
+  trueOnly({ active: true });
+  trueOnly({ active: false });
+  trueOnly({ active: widenedBoolean });
+  trueOnly({ active: "true" });
+  trueOnly().root({ active: widenedBoolean });
+
+  falseOnly({ disabled: true });
+  falseOnly({ disabled: false });
+  falseOnly({ disabled: widenedBoolean });
+  falseOnly({ disabled: "false" });
+
+  bothSides({ selected: true });
+  bothSides({ selected: false });
+  bothSides({ selected: "true" });
+  bothSides({ selected: "false" });
+
+  type TrueOnlySelection = Assert<Equal<VariantProps<typeof trueOnly>["active"], "true" | boolean | null | undefined>>;
+  type FalseOnlySelection = Assert<Equal<VariantProps<typeof falseOnly>["disabled"], "false" | boolean | null | undefined>>;
+  type BothSidesSelection = Assert<Equal<VariantProps<typeof bothSides>["selected"], "true" | "false" | boolean | null | undefined>>;
+  void (0 as unknown as TrueOnlySelection);
+  void (0 as unknown as FalseOnlySelection);
+  void (0 as unknown as BothSidesSelection);
+
+  // @ts-expect-error A true-only variant rejects the undeclared false string.
+  trueOnly({ active: "false" });
+
+  // @ts-expect-error A false-only variant rejects the undeclared true string.
+  falseOnly({ disabled: "true" });
+
+  // @ts-expect-error A non-boolean-capable variant rejects booleans.
+  nonBoolean({ tone: widenedBoolean });
+}
+
+function assertNumericAndEmptySelections() {
+  const canonicalNumbers = defineRecipe({
+    parts: {
+      root: "",
+      0: "",
+    },
+    variants: {
+      scale: {
+        0: {},
+        1: {},
+        "-2.5": {},
+      },
+      1: {
+        0: {},
+      },
+      empty: {
+        "": {},
+      },
+    },
+    defaultVariants: {
+      scale: 0,
+      1: "0",
+      empty: "",
+    },
+  });
+  const nonCanonicalNumbers = defineRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      leadingZero: {
+        "01": {},
+      },
+      decimalSpelling: {
+        "1.0": {},
+      },
+      negativeZero: {
+        "-0": {},
+      },
+      exponent: {
+        "1e3": {},
+      },
+    },
+  });
+  const widenedNumber: number = 1;
+  const canonicalResult = canonicalNumbers();
+
+  canonicalNumbers({ scale: 0 });
+  canonicalNumbers({ scale: 1 });
+  canonicalNumbers({ scale: -2.5 });
+  canonicalNumbers({ scale: "0" });
+  canonicalNumbers({ scale: "1" });
+  canonicalNumbers({ scale: "-2.5" });
+  canonicalNumbers({ 1: 0 });
+  canonicalNumbers({ 1: "0" });
+  canonicalNumbers({ empty: "" });
+  canonicalNumbers({ empty: null });
+  canonicalNumbers({ empty: undefined });
+  canonicalNumbers()[0]({ scale: 1, empty: "" });
+
+  nonCanonicalNumbers({ leadingZero: "01" });
+  nonCanonicalNumbers({ decimalSpelling: "1.0" });
+  nonCanonicalNumbers({ negativeZero: "-0" });
+  nonCanonicalNumbers({ exponent: "1e3" });
+
+  type CanonicalPartKeys = Assert<Equal<keyof typeof canonicalResult, "root" | "0">>;
+  type CanonicalVariantKeys = Assert<Equal<keyof VariantProps<typeof canonicalNumbers>, "scale" | "1" | "empty">>;
+  type CanonicalScale = Assert<Equal<VariantProps<typeof canonicalNumbers>["scale"], "0" | "1" | "-2.5" | 0 | 1 | -2.5 | null | undefined>>;
+  type EmptySelection = Assert<Equal<VariantProps<typeof canonicalNumbers>["empty"], "" | null | undefined>>;
+  void (0 as unknown as CanonicalPartKeys);
+  void (0 as unknown as CanonicalVariantKeys);
+  void (0 as unknown as CanonicalScale);
+  void (0 as unknown as EmptySelection);
+
+  // @ts-expect-error Widened number is not a declared numeric literal choice.
+  canonicalNumbers({ scale: widenedNumber });
+
+  // @ts-expect-error A non-canonical leading-zero key does not add numeric 1.
+  nonCanonicalNumbers({ leadingZero: 1 });
+
+  // @ts-expect-error A non-canonical decimal spelling does not add numeric 1.
+  nonCanonicalNumbers({ decimalSpelling: 1 });
+
+  // @ts-expect-error A negative-zero key does not add numeric 0.
+  nonCanonicalNumbers({ negativeZero: 0 });
+
+  // @ts-expect-error An exponent spelling does not add numeric 1000.
+  nonCanonicalNumbers({ exponent: 1000 });
+
+  // @ts-expect-error Unknown numeric choices are rejected.
+  canonicalNumbers({ scale: 2 });
+}
+
+function assertExtensionInference() {
+  const parent = defineRecipe({
+    parts: {
+      root: "d:flex",
+      icon: "inline-size:4x",
+    },
+    variants: {
+      tone: {
+        neutral: {
+          root: "color:gray-700",
+        },
+      },
+      active: {
+        true: {
+          icon: "opacity:100",
+        },
+      },
+    },
+  });
+  const child = defineRecipe({
+    extend: parent,
+    parts: {
+      root: "",
+      label: "",
+    },
+    variants: {
+      tone: {
+        accent: {
+          icon: "color:blue-700",
+          label: "color:blue-700",
+        },
+      },
+      active: {
+        false: {
+          root: "opacity:50",
+        },
+      },
+      size: {
+        large: {
+          root: "p:4",
+        },
+      },
+    },
+    defaultVariants: {
+      tone: "accent",
+      active: false,
+      size: "large",
+    },
+    compoundVariants: [
+      {
+        tone: ["neutral", "accent"],
+        active: true,
+        size: "large",
+        className: {
+          icon: "opacity:80",
+          label: "font-weight:700",
+        },
+      },
+    ],
+  });
+  const nested = defineRecipe({
+    extend: child,
+    parts: {
+      root: "",
+      badge: "",
+    },
+    variants: {
+      emphasis: {
+        high: {
+          badge: "font-weight:700",
+        },
+      },
+    },
+  });
+
+  const parentResult = parent({ tone: "neutral", active: false });
+  const childResult = child({ tone: "accent", active: "false", size: "large" });
+  const nestedResult = nested({ tone: "neutral", active: "true", size: "large", emphasis: "high" });
+
+  type ParentPartKeys = Assert<Equal<keyof typeof parentResult, "root" | "icon">>;
+  type ChildPartKeys = Assert<Equal<keyof typeof childResult, "root" | "icon" | "label">>;
+  type NestedPartKeys = Assert<Equal<keyof typeof nestedResult, "root" | "icon" | "label" | "badge">>;
+  type ParentVariantKeys = Assert<Equal<keyof VariantProps<typeof parent>, "tone" | "active">>;
+  type ChildVariantKeys = Assert<Equal<keyof VariantProps<typeof child>, "tone" | "active" | "size">>;
+  type NestedVariantKeys = Assert<Equal<keyof VariantProps<typeof nested>, "tone" | "active" | "size" | "emphasis">>;
+  type ParentTone = Assert<Equal<VariantProps<typeof parent>["tone"], "neutral" | null | undefined>>;
+  type ChildTone = Assert<Equal<VariantProps<typeof child>["tone"], "neutral" | "accent" | null | undefined>>;
+  type ParentActive = Assert<Equal<VariantProps<typeof parent>["active"], "true" | boolean | null | undefined>>;
+  type ChildActive = Assert<Equal<VariantProps<typeof child>["active"], "true" | "false" | boolean | null | undefined>>;
+  void (0 as unknown as ParentPartKeys);
+  void (0 as unknown as ChildPartKeys);
+  void (0 as unknown as NestedPartKeys);
+  void (0 as unknown as ParentVariantKeys);
+  void (0 as unknown as ChildVariantKeys);
+  void (0 as unknown as NestedVariantKeys);
+  void (0 as unknown as ParentTone);
+  void (0 as unknown as ChildTone);
+  void (0 as unknown as ParentActive);
+  void (0 as unknown as ChildActive);
+
+  childResult.icon({ tone: "neutral", active: false, size: "large", className: "opacity:50" });
+  childResult.label({ tone: "accent", active: true, size: null });
+  nestedResult.root({ emphasis: "high" });
+  nestedResult.badge({ tone: "accent", size: "large" });
+
+  // @ts-expect-error Extending does not add child choices to the parent recipe.
+  parent({ tone: "accent" });
+
+  // @ts-expect-error Extending does not add child parts to the parent result.
+  parentResult.label();
+
+  defineRecipe({
+    // @ts-expect-error Arbitrary functions are not valid parents.
+    extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
+    parts: {
+      root: "",
+    },
+  });
+}
+
+function assertReservedAndUnknownFields() {
+  // @ts-expect-error class is a reserved part name.
+  defineRecipe({ parts: { root: "", class: "" } });
+
+  // @ts-expect-error className is a reserved part name.
+  defineRecipe({ parts: { root: "", className: "" } });
+
+  // @ts-expect-error then is a reserved part name.
+  defineRecipe({ parts: { root: "", then: "" } });
+
+  // @ts-expect-error toJSON is a reserved part name.
+  defineRecipe({ parts: { root: "", toJSON: "" } });
+
+  // @ts-expect-error toString is a reserved part name.
+  defineRecipe({ parts: { root: "", toString: "" } });
+
+  // @ts-expect-error valueOf is a reserved part name.
+  defineRecipe({ parts: { root: "", valueOf: "" } });
+
+  // @ts-expect-error class is a reserved variant name.
+  defineRecipe({ parts: { root: "" }, variants: { class: { compact: {} } } });
+
+  // @ts-expect-error className is a reserved variant name.
+  defineRecipe({ parts: { root: "" }, variants: { className: { compact: {} } } });
+
+  // @ts-expect-error Fresh definitions reject unknown fields.
+  defineRecipe({ parts: { root: "" }, unknown: undefined });
+
+  // @ts-expect-error anatomy is superseded and is not accepted.
+  defineRecipe({ parts: { root: "" }, anatomy: undefined });
+
+  // @ts-expect-error slots is superseded and is not accepted.
+  defineRecipe({ parts: { root: "" }, slots: undefined });
+
+  // @ts-expect-error compoundSlots is superseded and is not accepted.
+  defineRecipe({ parts: { root: "" }, compoundSlots: undefined });
+
+  // @ts-expect-error base is not a recipe definition field.
+  defineRecipe({ parts: { root: "" }, base: undefined });
+
+  // @ts-expect-error defaults is not a recipe definition field.
+  defineRecipe({ parts: { root: "" }, defaults: undefined });
+}
+
+function assertOpaqueVariantProps() {
+  const plainStringFunction = (_props?: { tone?: "neutral" }) => "classes";
+  const lookalikeResultFunction = (_props?: { tone?: "neutral" }) => ({
+    root: (_partProps?: { tone?: "neutral"; className?: string }) => "classes",
+  });
+
+  type PlainFunctionProps = Assert<Equal<VariantProps<typeof plainStringFunction>, never>>;
+  type LookalikeFunctionProps = Assert<Equal<VariantProps<typeof lookalikeResultFunction>, never>>;
+  type NonFunctionProps = Assert<Equal<VariantProps<{ readonly tone: "neutral" }>, never>>;
+  void (0 as unknown as PlainFunctionProps);
+  void (0 as unknown as LookalikeFunctionProps);
+  void (0 as unknown as NonFunctionProps);
+}
+
+void assertCreateDefinerOptions;
+void assertPartsAndTargets;
+void assertRecipeAndPartProps;
+void assertBooleanSelections;
+void assertNumericAndEmptySelections;
+void assertExtensionInference;
+void assertReservedAndUnknownFields;
+void assertOpaqueVariantProps;

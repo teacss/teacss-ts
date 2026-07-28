@@ -10,13 +10,7 @@ type ReservedVariantName = "class" | "className";
 type CanonicalKey<Key> = Key extends string ? Key : Key extends number ? `${Key}` : never;
 type CanonicalKeys<Value> = CanonicalKey<Extract<keyof Value, string | number>>;
 
-type NumericChoiceInput<Key extends string> = Key extends `${infer Numeric extends number}`
-  ? number extends Numeric
-    ? never
-    : `${Numeric}` extends Key
-      ? Numeric
-      : never
-  : never;
+type NumericChoiceInput<Key extends string> = Key extends `${infer Numeric extends number}` ? (number extends Numeric ? never : `${Numeric}` extends Key ? Numeric : never) : never;
 
 type ChoiceInput<Choices extends string> = Choices | NumericChoiceInput<Choices> | (Extract<Choices, "true" | "false"> extends never ? never : boolean);
 type VariantSelection<Choices extends string> = ChoiceInput<Choices> | null;
@@ -28,16 +22,11 @@ type VariantSelections<Variants extends VariantSchema> = keyof Variants extends 
       readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>>;
     };
 
-interface RecipeTypeSchema {
-  readonly parts: string;
-  readonly variants: VariantSchema;
-}
+type ExtractedVariantSelections<Variants extends VariantSchema> = {
+  readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>>;
+};
 
-type RecipeState<Parts extends string, Variants extends VariantSchema> = readonly [
-  "@teacss/classes/recipe-state/v1",
-  parts: Parts,
-  variants: Variants,
-];
+type RecipeState<Parts extends string, Variants extends VariantSchema> = readonly ["@teacss/classes/recipe-state/v1", parts: Parts, variants: Variants];
 
 type RecipeCarrier<State> = (marker: "@teacss/classes/recipe-state/v1", impossible: never) => State;
 type PartProps<Variants extends VariantSchema> = keyof Variants extends never ? ClassProp : VariantSelections<Variants> & ClassProp;
@@ -46,16 +35,16 @@ type RecipeResult<Parts extends string, Variants extends VariantSchema> = {
   readonly [Part in Parts]: (props?: PartProps<Variants>) => string;
 };
 
-type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) &
-  RecipeCarrier<RecipeState<Parts, Variants>>;
+type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) & RecipeCarrier<RecipeState<Parts, Variants>>;
 
 type BrandedRecipe = RecipeCarrier<RecipeState<string, VariantSchema>>;
 
-type ParentSchema<Parent> = Parent extends RecipeCarrier<infer State>
-  ? State extends readonly ["@teacss/classes/recipe-state/v1", infer Parts extends string, infer Variants extends VariantSchema]
-    ? { readonly parts: Parts; readonly variants: Variants }
-    : { readonly parts: never; readonly variants: {} }
-  : { readonly parts: never; readonly variants: {} };
+type ParentSchema<Parent> =
+  Parent extends RecipeCarrier<infer State>
+    ? State extends readonly ["@teacss/classes/recipe-state/v1", infer Parts extends string, infer Variants extends VariantSchema]
+      ? { readonly parts: Parts; readonly variants: Variants }
+      : { readonly parts: never; readonly variants: {} }
+    : { readonly parts: never; readonly variants: {} };
 type ParentParts<Parent> = Extract<ParentSchema<Parent>["parts"], string>;
 type ParentVariants<Parent> = ParentSchema<Parent>["variants"] extends infer Variants extends VariantSchema ? Variants : {};
 type PartsInput = Readonly<Record<string, ClassValue>> & { readonly root: ClassValue };
@@ -64,53 +53,65 @@ type EffectiveParts<Parent, Parts> = ParentParts<Parent> | PartNames<Parts>;
 type PartTargetMap<Parts extends string> = Readonly<Partial<Record<Parts, ClassValue>>>;
 type VariantsInput<Parts extends string> = Readonly<Record<string, Readonly<Record<string, PartTargetMap<Parts>>>>>;
 
-type OwnVariantSchema<Variants> = Variants extends VariantsInput<string>
-  ? {
-      readonly [Name in keyof Variants as CanonicalKey<Name>]: CanonicalKeys<Variants[Name]>;
-    }
-  : {};
+type OwnVariantSchema<Variants> =
+  Variants extends VariantsInput<string>
+    ? {
+        readonly [Name in keyof Variants as CanonicalKey<Name>]: CanonicalKeys<Variants[Name]>;
+      }
+    : {};
 
 type MergeVariantSchemas<Parent extends VariantSchema, Child extends VariantSchema> = {
-  readonly [Name in Extract<keyof Parent | keyof Child, string>]: Extract<
-    (Name extends keyof Parent ? Parent[Name] : never) | (Name extends keyof Child ? Child[Name] : never),
-    string
-  >;
+  readonly [Name in Extract<keyof Parent | keyof Child, string>]: Extract<(Name extends keyof Parent ? Parent[Name] : never) | (Name extends keyof Child ? Child[Name] : never), string>;
 };
 
 type EffectiveVariants<Parent, Variants> = MergeVariantSchemas<ParentVariants<Parent>, Extract<OwnVariantSchema<Variants>, VariantSchema>>;
 
 type CompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
-  readonly className: PartTargetMap<Parts>;
+  readonly className: PartTargetMap<NoInfer<Parts>>;
 } & {
-  readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>> | readonly VariantSelection<Extract<Variants[Name], string>>[];
+  readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>> | readonly [VariantSelection<Extract<Variants[Name], string>>, ...VariantSelection<Extract<Variants[Name], string>>[]];
 };
 
 type AllowedPartNames<Parts> = Extract<PartNames<Parts>, ReservedPartName> extends never ? unknown : never;
 type AllowedVariantNames<Variants> = Extract<CanonicalKeys<NonNullable<Variants>>, ReservedVariantName> extends never ? unknown : never;
+type ValidateVariants<Variants> =
+  Variants extends VariantsInput<string>
+    ? {
+        readonly [Name in keyof Variants]: CanonicalKeys<Variants[Name]> extends never ? never : Variants[Name];
+      }
+    : unknown;
 
-type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined> = {
+type ValidateCompoundEntry<Entry, Variants extends VariantSchema> =
+  Entry extends Readonly<Record<string, unknown>>
+    ? {
+        readonly [Name in keyof Entry]: Name extends "className" ? Entry[Name] : Name extends keyof Variants ? (undefined extends Entry[Name] ? never : Entry[Name] extends readonly [] ? never : Entry[Name]) : never;
+      }
+    : never;
+
+type ValidateCompounds<Compounds, Variants extends VariantSchema> = Compounds extends readonly unknown[]
+  ? {
+      readonly [Index in keyof Compounds]: ValidateCompoundEntry<Compounds[Index], Variants>;
+    }
+  : unknown;
+
+type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined, Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
   readonly parts: Parts & AllowedPartNames<Parts>;
-  readonly variants?: Variants & AllowedVariantNames<Variants>;
-  readonly defaultVariants?: VariantSelections<EffectiveVariants<Parent, Variants>>;
-  readonly compoundVariants?: readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[];
+  readonly variants?: Variants & AllowedVariantNames<Variants> & ValidateVariants<Variants>;
+  readonly defaultVariants?: VariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>>;
+  readonly compoundVariants?: Compounds & ValidateCompounds<Compounds, EffectiveVariants<Parent, Variants>>;
   readonly extend?: Parent;
 };
 
-interface RecipeDefiner {
-  <
-    const Parts extends PartsInput,
-    const Parent extends BrandedRecipe | undefined = undefined,
-    const Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined = undefined,
-  >(
-    definition: RecipeDefinition<Parts, Parent, Variants>,
-  ): TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
-}
+type RecipeDefiner = <
+  const Parts extends PartsInput,
+  const Parent extends BrandedRecipe | undefined = undefined,
+  const Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined = undefined,
+  const Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined,
+>(
+  definition: RecipeDefinition<Parts, Parent, Variants, Compounds>,
+) => TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
 
-export type VariantProps<Recipe> = Recipe extends RecipeCarrier<infer State>
-  ? State extends readonly ["@teacss/classes/recipe-state/v1", string, infer Variants extends VariantSchema]
-    ? VariantSelections<Variants>
-    : never
-  : never;
+export type VariantProps<Recipe> = Recipe extends RecipeCarrier<infer State> ? (State extends readonly ["@teacss/classes/recipe-state/v1", string, infer Variants extends VariantSchema] ? ExtractedVariantSelections<Variants> : never) : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
 type SelectionState = string | null | undefined;
@@ -242,7 +243,10 @@ function selectionState(value: unknown, variant: VariantPlan, boundary: string):
   throw recipeError(boundary, "expected null, a declared string or finite numeric choice, or a supported boolean state");
 }
 
-function compileParts(partsValue: unknown, parent: CompiledPlan | undefined): {
+function compileParts(
+  partsValue: unknown,
+  parent: CompiledPlan | undefined,
+): {
   readonly names: string[];
   readonly indexes: Record<string, number>;
   readonly baseFragments: (readonly string[] | undefined)[];
@@ -379,13 +383,7 @@ function compileConditionStates(value: unknown, variant: VariantPlan, boundary: 
   return states;
 }
 
-function compileCompounds(
-  compoundsValue: unknown,
-  parent: CompiledPlan | undefined,
-  partIndexes: Readonly<Record<string, number>>,
-  variants: readonly VariantPlan[],
-  variantIndexes: Readonly<Record<string, number>>,
-): CompoundPlan[] {
+function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, partIndexes: Readonly<Record<string, number>>, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
   const compounds = parent === undefined ? [] : [...parent.compounds];
   if (compoundsValue === undefined) return compounds;
   if (compoundsValue === null) throw recipeError("definition.compoundVariants", "null is not allowed");
@@ -512,13 +510,7 @@ function appendFragments(inputs: ClassValue[], fragments: readonly string[] | un
   for (const fragment of fragments) inputs.push(fragment);
 }
 
-function resolvePart(
-  plan: CompiledPlan,
-  partIndex: number,
-  captured: readonly SelectionState[],
-  props: unknown,
-  merge: RecipeMerger,
-): string {
+function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger): string {
   let overrides: (SelectionState | undefined)[] | undefined;
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
