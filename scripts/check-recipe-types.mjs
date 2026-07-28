@@ -141,27 +141,19 @@ function installPackageA(packageA, temporaryRoot) {
   return destination;
 }
 
-function publishedPackage(name) {
-  const published = PUBLISHED_PACKAGES.find((candidate) => candidate.target === name);
-  if (published === undefined) fail(`missing published package fixture for ${name}`);
-  return published;
-}
-
-function assertDuplicateRuntimeDeclarations(temporaryRoot, packageA) {
+function assertDuplicateRuntimeBoundary(temporaryRoot, packageA) {
   const duplicateRoot = join(temporaryRoot, "duplicate-runtime");
   const rootNodeModules = join(duplicateRoot, "node_modules");
   mkdirSync(rootNodeModules, { recursive: true });
 
-  for (const name of ["@teacss/classes", "teacss"]) {
-    const published = publishedPackage(name);
-    copyPublishedPackage(published.source, join(rootNodeModules, name));
+  for (const published of PUBLISHED_PACKAGES) {
+    copyPublishedPackage(published.source, join(rootNodeModules, published.target));
   }
 
   const installedPackageA = installPackageA(packageA, duplicateRoot);
   const nestedNodeModules = join(installedPackageA, "node_modules");
-  for (const name of ["@teacss/classes", "teacss"]) {
-    const published = publishedPackage(name);
-    copyPublishedPackage(published.source, join(nestedNodeModules, name));
+  for (const published of PUBLISHED_PACKAGES) {
+    copyPublishedPackage(published.source, join(nestedNodeModules, published.target));
   }
 
   for (const name of ["@teacss/classes", "teacss"]) {
@@ -171,7 +163,22 @@ function assertDuplicateRuntimeDeclarations(temporaryRoot, packageA) {
 
   const packageB = copyFixturePackage("package-b", duplicateRoot);
   assertNoSourcePaths(packageB);
-  runTsc(CONSUMER_TSC, ["-p", "tsconfig.json", "--noEmit"], packageB, "duplicate-runtime package B declaration check");
+  runTsc(CONSUMER_TSC, ["-p", "tsconfig.json"], packageB, "duplicate-runtime package B declaration build");
+
+  const executed = spawnSync(process.execPath, [join(packageB, "dist/index.js")], {
+    cwd: duplicateRoot,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      NO_COLOR: "1",
+    },
+  });
+  if (executed.status === 0) fail("duplicate-runtime package B must reject extension at runtime");
+  const output = [executed.stdout, executed.stderr].filter(Boolean).join("\n");
+  const expected = "TypeError: [TeaCSS recipe] definition.extend: expected a recipe from this exact definer";
+  if (!output.includes(expected)) {
+    fail(`duplicate-runtime package B failed for the wrong reason:\n${output.trim()}`);
+  }
 }
 
 function formatDiagnostics(output) {
@@ -212,12 +219,12 @@ function main() {
       fail(`package B runtime did not emit its assertion summary: ${JSON.stringify(runtimeOutput)}`);
     }
 
-    assertDuplicateRuntimeDeclarations(temporaryRoot, packageA);
+    assertDuplicateRuntimeBoundary(temporaryRoot, packageA);
 
     console.log("Recipe type diagnostics:");
     console.log(formatDiagnostics(diagnostics));
     console.log(runtimeOutput);
-    console.log("✓ recipe types: source, built declarations, package A/B inference, singleton and duplicate-runtime declarations, runtime outputs, negatives, and nested stress passed");
+    console.log("✓ recipe types: source, built declarations, package A/B inference, singleton and duplicate-runtime execution, runtime outputs, negatives, and nested stress passed");
   } finally {
     rmSync(temporaryRoot, { recursive: true, force: true });
   }
