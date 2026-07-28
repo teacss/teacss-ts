@@ -32,7 +32,7 @@ const preview: Preview = {
       storySort: {
         order: [
           "concept",
-          ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights"],
+          ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
           "standard",
           [
             "bases",
