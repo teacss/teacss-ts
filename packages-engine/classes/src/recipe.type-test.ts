@@ -616,6 +616,43 @@ function assertOpaqueVariantProps() {
   void (0 as unknown as NonFunctionProps);
 }
 
+function assertSymbolKeysAreExcluded() {
+  const partSymbol = Symbol("part");
+  const variantSymbol = Symbol("variant");
+  const choiceSymbol = Symbol("choice");
+  const targetSymbol = Symbol("target");
+  const recipe = defineRecipe({
+    parts: {
+      root: "",
+      [partSymbol]: "",
+    },
+    variants: {
+      tone: {
+        primary: {
+          root: "",
+          [targetSymbol]: "",
+        },
+        [choiceSymbol]: {
+          root: "",
+        },
+      },
+      [variantSymbol]: {
+        ignored: {
+          root: "",
+        },
+      },
+    },
+  });
+  const result = recipe();
+
+  type SymbolPartKeys = Assert<Equal<keyof typeof result, "root">>;
+  type SymbolVariantKeys = Assert<Equal<keyof VariantProps<typeof recipe>, "tone">>;
+  type SymbolChoiceKeys = Assert<Equal<VariantProps<typeof recipe>["tone"], "primary" | null | undefined>>;
+  void (0 as unknown as SymbolPartKeys);
+  void (0 as unknown as SymbolVariantKeys);
+  void (0 as unknown as SymbolChoiceKeys);
+}
+
 void assertCreateDefinerOptions;
 void assertPartsAndTargets;
 void assertRecipeAndPartProps;
@@ -624,3 +661,4 @@ void assertNumericAndEmptySelections;
 void assertExtensionInference;
 void assertReservedAndUnknownFields;
 void assertOpaqueVariantProps;
+void assertSymbolKeysAreExcluded;
