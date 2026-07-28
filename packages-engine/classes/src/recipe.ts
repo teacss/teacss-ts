@@ -391,11 +391,10 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
   for (const name of keys) {
     if (variantIndexes[name] === undefined) throw recipeError(`definition.defaultVariants.${name}`, "unknown variant");
   }
-  const keySet = new Set(keys);
   const record = defaultsValue as PropertyRecord;
   for (let index = 0; index < variants.length; index++) {
     const variant = variants[index];
-    if (!keySet.has(variant.name)) continue;
+    if (!keys.includes(variant.name)) continue;
     const value = record[variant.name];
     if (value !== undefined) defaults[index] = selectionState(value, variant, `definition.defaultVariants.${variant.name}`);
   }
@@ -442,10 +441,9 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
 
     const record = entryValue as PropertyRecord;
     const conditions: CompoundCondition[] = [];
-    const keySet = new Set(keys);
     for (let variantIndex = 0; variantIndex < variants.length; variantIndex++) {
       const variant = variants[variantIndex];
-      if (!keySet.has(variant.name)) continue;
+      if (!keys.includes(variant.name)) continue;
       conditions.push({
         variantIndex,
         states: compileConditionStates(record[variant.name], variant, `${entryBoundary}.${variant.name}`),
@@ -513,21 +511,22 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
 }
 
 function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly SelectionState[] {
-  if (props === undefined) return [...plan.defaultStates];
+  if (props === undefined) return plan.defaultStates;
   const keys = assertPropsRecord(props, "recipe props");
-  const keySet = new Set(keys);
-  if (keySet.has("class")) throw recipeError("recipe props.class", "reserved field");
-  if (keySet.has("className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
+  if (keys.includes("class")) throw recipeError("recipe props.class", "reserved field");
+  if (keys.includes("className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
 
   const record = props as PropertyRecord;
-  const states = [...plan.defaultStates];
+  let states: SelectionState[] | undefined;
   for (let index = 0; index < plan.variants.length; index++) {
     const variant = plan.variants[index];
-    if (!keySet.has(variant.name)) continue;
+    if (!keys.includes(variant.name)) continue;
     const value = record[variant.name];
-    if (value !== undefined) states[index] = selectionState(value, variant, `recipe props.${variant.name}`);
+    if (value === undefined) continue;
+    states ??= [...plan.defaultStates];
+    states[index] = selectionState(value, variant, `recipe props.${variant.name}`);
   }
-  return states;
+  return states ?? plan.defaultStates;
 }
 
 function compoundMatches(compound: CompoundPlan, captured: readonly SelectionState[], overrides: readonly (SelectionState | undefined)[] | undefined): boolean {
@@ -555,18 +554,17 @@ function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly S
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
     const keys = assertPropsRecord(props, `part props.${plan.partNames[partIndex]}`);
-    const keySet = new Set(keys);
-    if (keySet.has("class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
+    if (keys.includes("class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
     const record = props as PropertyRecord;
     for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
       const variant = plan.variants[variantIndex];
-      if (!keySet.has(variant.name)) continue;
+      if (!keys.includes(variant.name)) continue;
       const value = record[variant.name];
       if (value === undefined) continue;
       overrides ??= [];
       overrides[variantIndex] = selectionState(value, variant, `part props.${plan.partNames[partIndex]}.${variant.name}`);
     }
-    if (keySet.has("className")) callerClassName = record.className as ClassValue;
+    if (keys.includes("className")) callerClassName = record.className as ClassValue;
   }
 
   const inputs: ClassValue[] = [];

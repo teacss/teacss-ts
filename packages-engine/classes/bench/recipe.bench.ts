@@ -63,9 +63,10 @@ const rootDefinition = {
 } as const;
 
 const rootRecipe = defineRecipe(rootDefinition);
-const rootResult = rootRecipe({
+const rootProps = {
   tone: "danger",
-});
+} as const;
+const rootResult = rootRecipe(rootProps);
 
 const multiRecipe = defineRecipe({
   parts: {
@@ -308,7 +309,11 @@ const benchmarks: readonly BenchmarkCase[] = [
   },
   {
     name: "root/recipe-call",
-    run: () => rootRecipe({ tone: "danger" }),
+    run: () => rootRecipe(rootProps),
+  },
+  {
+    name: "root/recipe-end-to-end",
+    run: () => rootRecipe(rootProps).root(),
   },
   {
     name: "root/captured-resolver",
