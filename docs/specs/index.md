@@ -20,5 +20,6 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
   Accepted, P1. Add a pre-bound `teacss#defineRecipe`, an advanced
   `@teacss/classes#createDefiner`, a standalone join-only
   `@teacss/classes#defineRecipe`, one `parts.root`-based component model, compound
-  variants, part-level `className` overrides, and same-definer single-parent
-  extension.
+  variants, invocation-local part selection and `className` overrides,
+  single-sided boolean states, and same-definer single-parent extension across
+  correctly peer-resolved package boundaries.
