@@ -403,6 +403,13 @@ the documented parent-first ordering, while child declarations extend or
 replace their corresponding state. Extension chains are flattened at
 definition time.
 
+Typed definitions require a single finite, statically stable schema. Optional,
+union-valued, or open index-signature key sets for parts, variants, or choices
+are rejected because they would expose resolvers or selections that may not
+exist in the selected runtime branch. A union-typed parent is likewise rejected;
+callers narrow conditional schemas and parents before `defineRecipe()`.
+`__proto__` is reserved as a statically unsafe schema name.
+
 `@teacss/classes#defineRecipe` is the standalone pre-bound definer. It uses the
 same recipe model but joins class values without semantic conflict resolution.
 Advanced authors bind one merger through
@@ -430,16 +437,23 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
+cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
 cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
-- Only tokens with the same ordered condition sequence can conflict. By default,
-  importance wins first; with equal importance, precise mode removes an earlier
-  footprint only when the later one covers it. Preset plugins refine composite
-  semantics, and surviving tokens keep their original order.
+- Only tokens with the same ordered condition sequence can conflict. When
+  importance differs, the important footprint removes a non-important token
+  only when it fully covers that token; partial overlaps survive. With equal
+  importance, precise mode removes an earlier footprint only when the later one
+  covers it, while symmetric mode uses any intersection. Preset plugins refine
+  composite semantics, and surviving tokens keep their original order.
 - Merge does not validate values or restore an earlier token when a winning
   value emits no CSS.
+- Class values accept readonly arrays and tuples. Tagged-template literal and
+  expression segments concatenate exactly, so callers author the whitespace
+  between separate tokens. Group-like braces inside attached `[]` values and
+  `()` CSS functions remain literal.
 - `reset:*` forms one isolated conflict family: profiles replace one another
   without conflicting with ordinary property utilities.
 - Canonical `icon:*` tokens share the icon footprint. Non-canonical forms are
@@ -449,6 +463,11 @@ cn("d:block", "reset:li"); // "d:block reset:li"
   self-contained `pluginStandard` and `pluginIcon` merge plugins. The `teacss`
   `cn` composes both plugins; custom vocabularies compose plugins through
   `createMerger()`.
+- `createMerger()` validates its options, cache bound, conflict shape, plugin
+  names, and hook types at construction. Normal and tagged calls share one
+  bounded input LRU. Resolver plugins may publish `resolveFamily()` scope
+  metadata; unscoped resolvers remain global. Only own option and plugin fields
+  participate, so inherited prototype state cannot change the merger.
 
 ## Tooling and Quality Gate
 

@@ -113,6 +113,16 @@ const primaryButton = defineRecipe({
 });
 ```
 
+Typed definitions require one finite, statically stable schema. Optional,
+union-valued, or open index-signature key sets for `parts`, `variants`, or
+variant choices are rejected because they could promise resolvers or selections
+absent from the runtime branch. A union-typed `extend` parent is rejected for the
+same reason; narrow conditional definitions and parents before calling
+`defineRecipe()`. `__proto__` is reserved as a statically unsafe schema name
+because ordinary object-literal syntax does not create a predictable own
+property for it; an explicitly constructed null-prototype runtime record can
+still carry that own name safely.
+
 ### Standalone joining
 
 The `@teacss/classes#defineRecipe` export uses the same recipe model without
@@ -190,11 +200,14 @@ const cn = createMerger({
 
 cn("p:4 flex", "p:8"); // "flex p:8"
 cn("p:4", "p-x:8"); // "p:4 p-x:8"
+cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
 cn('content:["hello world"]', 'content:["good bye"]'); // 'content:["good bye"]'
 ```
 
-Whitespace inside attached `[]` literal regions stays within its TeaCSS token;
-quotes and semicolons retain the normal class-list treatment.
+Attached `[]` literal regions keep their internal whitespace in one token and
+protect braces and semicolons from group expansion. Braces inside attached
+`()` CSS functions are likewise not mistaken for groups. Top-level
+`{p:4;m:2}@hover` group syntax still expands normally.
 
 For the standard TeaCSS vocabulary, use the pre-bound merger instead:
 
@@ -205,16 +218,30 @@ import { cn } from "@teacss/preset-standard/merge";
 ## Merger API
 
 `createMerger(options?)` returns a callable `Merger` that accepts strings,
-arrays, conditional class dictionaries, falsy values, numbers, and tagged
-templates. It preserves the order of surviving tokens; it does not sort them.
+mutable or readonly nested arrays and tuples, conditional class dictionaries,
+falsy values, numbers, and tagged templates. It preserves the order of
+surviving tokens; it does not sort them.
+
+Tagged-template literal segments and resolved expressions concatenate exactly.
+Put whitespace in the template wherever two class tokens need a boundary:
+
+```ts
+cn`p:${0}`; // "p:0"
+cn`p:4@${"hover"}`; // "p:4@hover"
+cn`${"p:4"} ${"m:2"}`; // "p:4 m:2"
+```
 
 Options:
 
 - `conflicts`: keyword and shorthand/longhand conflict footprints.
-- `overlap`: `"precise"` by default, or `"symmetric"` for last-intersection wins.
+- `overlap`: `"precise"` by default, or `"symmetric"` for last-intersection
+  wins between equal-importance tokens. Differing importance still requires
+  full winner coverage.
 - `plugins`: ordered, uniquely named plugins with optional static `conflicts`,
   token transforms, dynamic groups, drop-only finalizers, and pair resolvers.
-- `cache`: LRU settings, or `false` to disable caching.
+- `cache`: one input LRU shared by normal and tagged-template calls, or `false`
+  to disable caching. `cache.max` defaults to `1500` and must be a finite
+  non-negative integer; `0` disables caching.
 
 Each static conflict value is one atom or a readonly atom array. Static metadata
 is composed once from top-level options and then plugins. Identical atom sets
@@ -258,25 +285,46 @@ current non-opaque occurrences with stable ids and may only return ids to drop;
 `null` and `[]` both drop nothing. Every returned id must be an integer, unique,
 and present in that exact input. Core validates the whole result before applying
 any drop. `resolve()` may return `"earlier"`, `"later"`, `"none"`, or `null`.
+Its context reports real full coverage in both directions through `covers`
+(later over earlier) and `earlierCoversLater`, independently of symmetric mode.
+
+A resolver is global by default. A plugin may add `resolveFamily(token)` to
+scope it: the family hook runs once per non-opaque occurrence, and `resolve()`
+is considered only when both tokens return the same non-empty family. A
+`resolveFamily` hook requires a `resolve` hook. Use this metadata whenever a
+resolver owns a finite semantic family. A run made entirely of one unowned
+static prefix, such as standard `p:*`, can then use the linear winner path;
+dynamic groups and resolver-owned families still use pair resolution.
 
 The package exports the `MergerProtocolError` class and the
 `MergerProtocolErrorCode` type. Errors expose `code` plus optional `plugin` and
-`hook` fields. The eight codes cover invalid/duplicate plugin names, invalid or
-colliding static metadata, and invalid transform, group, finalizer, or resolver
-results. Hook exceptions are propagated unchanged. A failed run writes neither
-the input LRU nor tagged-template call-site cache.
+`hook` fields. Stable codes distinguish malformed options, cache bounds,
+conflict metadata, plugin names and hooks, static conflicts, and invalid
+transform, group, finalizer, resolver-family, or resolver results. Hook
+exceptions are propagated unchanged. A failed run writes no input-LRU entry.
 
-Plugin arrays, hook references, static records, and atom arrays are snapshotted
-when `createMerger()` runs. Hooks are called with `this === undefined` and should
-be pure. If a hook closes over mutable state, use `cache: false`.
+Only own option, cache, conflict-shape, plugin-name, and plugin-hook fields are
+used; inherited prototype fields cannot alter a merger. Plugin arrays, own hook
+references, static records, and atom arrays are snapshotted when
+`createMerger()` runs. Array-shaped protocol results are validated from a fixed
+length and own numeric indexes; custom iterators and inherited sparse entries
+are not trusted. Every accepted array length must be an integer from `0` through
+`4294967294`; malformed plugin, metadata, and hook arrays retain their
+surface-specific protocol codes, while malformed class-value and tagged-template
+arrays report `INVALID_ARRAY_LENGTH`. Hooks are called with
+`this === undefined` and should be pure. If a hook closes over mutable state,
+use `cache: false`.
 
 ## Conflict Semantics
 
 Only tokens with the same ordered condition sequence and intersecting atom
-footprints are candidates. Important wins over non-important regardless of
-input order or footprint width. With equal importance, precise mode drops an
-earlier token only when the later footprint covers it; symmetric mode treats
-any intersection as coverage. Surviving tokens keep their original order.
+footprints are candidates. When importance differs, the important token removes
+the non-important token only when its footprint fully covers the token being
+removed; partial overlaps survive so unrelated declarations are not lost. With
+equal importance, precise mode drops an earlier token only when the later
+footprint covers it; symmetric mode treats any intersection as coverage.
+Surviving tokens keep their original order. A custom `resolve()` hook remains an
+explicit override of the default verdict.
 
 Merge never validates TeaCSS or CSS values. A structurally parsed declaration
 uses its declared or fallback footprint even when the value is unsupported or
@@ -286,6 +334,9 @@ empty:
 cn("p:4", "p:invalid"); // "p:invalid"
 cn("p:4", "p:"); // "p:"
 ```
+
+Run `bun run bench:merger` from the workspace root to measure the uncached
+standard static-prefix `p:*` path at 500, 1,000, 2,000, and 4,000 tokens.
 
 ## Status
 

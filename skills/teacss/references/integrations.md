@@ -277,6 +277,10 @@ and then emit no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
+When importance differs, the important token removes the other token only when
+its footprint fully covers it. Keep partial shorthand/longhand overlaps such as
+`cn("p:4", "p-x:8!")`, which returns both tokens so block padding is not lost.
+
 `reset:*` applies a named profile to the current element. Supported profiles
 cover headings (`reset:h1` through `reset:h6`), links and controls
 (`reset:a|button|select|input-text|textarea`), and lists
@@ -433,6 +437,12 @@ const primaryButton = defineRecipe({
 });
 ```
 
+Keep every typed recipe definition finite and statically concrete. Do not pass
+optional, union-valued, or open index-signature key sets for parts, variants, or
+choices, and narrow a conditional parent before using `extend`; those shapes
+could advertise APIs missing from the runtime branch and are rejected. Do not
+use `__proto__` as a schema name.
+
 For vocabulary-neutral, join-only output, use the standalone definer:
 
 ```ts
@@ -483,9 +493,12 @@ type-level and does not require runtime identity; only `extend` does.
 
 Plugins may own static `conflicts`, return `MERGE_OPAQUE` from `group()`, drop
 stable occurrence ids from `finalize()`, and override candidate pairs from
-`resolve()`. Plugin names must be unique. Construction snapshots plugin order,
-hook references, and static metadata; use `cache: false` for hooks that close
-over mutable state.
+`resolve()`. Add `resolveFamily()` when a resolver owns a finite family; only
+equal non-empty families reach that resolver, while a resolver without this
+metadata remains global. Plugin names must be unique. Construction validates
+and snapshots plugin order, own hook fields, and static metadata; inherited
+prototype fields are ignored. Normal and tagged calls share one bounded input
+LRU; use `cache: false` for hooks that close over mutable state.
 
 Generic merger APIs are not exported from `@teacss/core`; the generator has no
 `merge` method and its config does not accept `conflicts` or `mergePlugins`.

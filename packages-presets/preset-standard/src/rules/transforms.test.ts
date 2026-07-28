@@ -141,8 +141,8 @@ describe("translate", () => {
   assertMerge(["translate:4", "translate:$x"], "translate:$x");
   assertMerge(["translate:[none]", "translate:4"], "translate:4");
   assertMerge(["translate:[var(--x)]", "translate:4"], "translate:4");
-  assertMerge(["translate:none", "translate:4!"], "translate:4!");
-  assertMerge(["translate:4!", "translate:none"], "translate:4!");
+  assertMerge(["translate:none", "translate:4!"], "translate:none translate:4!");
+  assertMerge(["translate:4!", "translate:none"], "translate:4! translate:none");
   assertMerge(["translate:4!", "translate-x:8"], "translate:4!");
   assertMerge(["translate-x:8", "translate:4!"], "translate:4!");
   assertMerge(["translate:4@hover", "translate-x:8"], "translate:4@hover translate-x:8");
@@ -223,8 +223,8 @@ describe("scale", () => {
   assertMerge(["scale:50", "scale:$x"], "scale:$x");
   assertMerge(["scale:[none]", "scale:50"], "scale:50");
   assertMerge(["scale:[var(--x)]", "scale:50"], "scale:50");
-  assertMerge(["scale:none", "scale:50!"], "scale:50!");
-  assertMerge(["scale:50!", "scale:none"], "scale:50!");
+  assertMerge(["scale:none", "scale:50!"], "scale:none scale:50!");
+  assertMerge(["scale:50!", "scale:none"], "scale:50! scale:none");
   assertMerge(["scale:50!", "scale-y:75"], "scale:50!");
   assertMerge(["scale-y:75", "scale:50!"], "scale:50!");
   assertMerge(["scale:50@hover", "scale-y:75"], "scale:50@hover scale-y:75");

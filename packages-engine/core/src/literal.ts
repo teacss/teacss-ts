@@ -16,7 +16,7 @@
  * (`[color:red]` etc.) — that interpretation belongs to the rule/preset layer.
  */
 
-import { attachedBracketRanges } from "./literal-internal";
+import { appendOwnArrayValue, attachedBracketRanges } from "./literal-internal";
 
 function splitOnWhitespace(input: string): string[] {
   const tokens = input.split(/\s+/);
@@ -49,13 +49,13 @@ export function splitClassTokens(input: string): string[] {
       continue;
     }
     if (/\s/.test(input[index])) {
-      if (start >= 0) tokens.push(input.slice(start, index));
+      if (start >= 0) appendOwnArrayValue(tokens, input.slice(start, index));
       start = -1;
     } else if (start < 0) {
       start = index;
     }
   }
-  if (start >= 0) tokens.push(input.slice(start));
+  if (start >= 0) appendOwnArrayValue(tokens, input.slice(start));
   return tokens;
 }
 

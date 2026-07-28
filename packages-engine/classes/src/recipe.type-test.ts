@@ -598,6 +598,181 @@ function assertExtensionInference() {
   });
 }
 
+function assertStableDefinitionSchemas() {
+  const optionalParts: {
+    root: string;
+    icon?: string;
+  } = {
+    root: "",
+  };
+  const openParts: Record<string, string> & { root: string } = {
+    root: "",
+  };
+  const numericOpenParts: Record<number, string> & { root: string } = {
+    root: "",
+  };
+  const templateOpenParts: { root: string } & { [Name: `part-${string}`]: string } = {
+    root: "",
+  };
+  const unionParts = (
+    Math.random() > 0.5
+      ? {
+          root: "",
+          icon: "",
+        }
+      : {
+          root: "",
+          label: "",
+        }
+  ) as { root: string; icon: string } | { root: string; label: string };
+  const optionalVariants: {
+    tone?: {
+      neutral: {
+        root: string;
+      };
+    };
+  } = {
+    tone: {
+      neutral: {
+        root: "",
+      },
+    },
+  };
+  const openVariants: Record<string, { neutral: { root: string } }> = {
+    tone: {
+      neutral: {
+        root: "",
+      },
+    },
+  };
+  const numericOpenVariants: Record<number, { neutral: { root: string } }> = {};
+  const templateOpenVariants: { [Name: `variant-${string}`]: { neutral: { root: string } } } = {};
+  const unionVariants = (
+    Math.random() > 0.5
+      ? {
+          tone: {
+            neutral: {
+              root: "",
+            },
+          },
+        }
+      : {
+          size: {
+            small: {
+              root: "",
+            },
+          },
+        }
+  ) as { tone: { neutral: { root: string } } } | { size: { small: { root: string } } };
+  const optionalChoices: {
+    neutral?: {
+      root: string;
+    };
+  } = {
+    neutral: {
+      root: "",
+    },
+  };
+  const openChoices: Record<string, { root: string }> = {
+    neutral: {
+      root: "",
+    },
+  };
+  const numericOpenChoices: Record<number, { root: string }> = {};
+  const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = {
+    "choice-neutral": {
+      root: "",
+    },
+  };
+  const unionChoices = (
+    Math.random() > 0.5
+      ? {
+          neutral: {
+            root: "",
+          },
+        }
+      : {
+          accent: {
+            root: "",
+          },
+        }
+  ) as { neutral: { root: string } } | { accent: { root: string } };
+  const firstParent = defineRecipe({
+    parts: {
+      root: "",
+      icon: "",
+    },
+  });
+  const secondParent = defineRecipe({
+    parts: {
+      root: "",
+      label: "",
+    },
+  });
+  const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
+  const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
+
+  // @ts-expect-error Optional part keys can promise resolvers absent from the runtime snapshot.
+  defineRecipe({ parts: optionalParts });
+
+  // @ts-expect-error Open string part indexes can promise resolvers absent from the runtime snapshot.
+  defineRecipe({ parts: openParts });
+
+  // @ts-expect-error Open numeric part indexes can promise resolvers absent from the runtime snapshot.
+  defineRecipe({ parts: numericOpenParts });
+
+  // @ts-expect-error Template part indexes can promise resolvers absent from the runtime snapshot.
+  defineRecipe({ parts: templateOpenParts });
+
+  // @ts-expect-error Union-valued part schemas do not have one stable runtime key set.
+  defineRecipe({ parts: unionParts });
+
+  // @ts-expect-error Optional variant keys can promise selectors absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: optionalVariants });
+
+  // @ts-expect-error Open variant indexes can promise selectors absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: openVariants });
+
+  // @ts-expect-error Open numeric variant indexes can promise selectors absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: numericOpenVariants });
+
+  // @ts-expect-error Template variant indexes can promise selectors absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: templateOpenVariants });
+
+  // @ts-expect-error Union-valued variant schemas do not have one stable runtime key set.
+  defineRecipe({ parts: { root: "" }, variants: unionVariants });
+
+  // @ts-expect-error Optional choice keys can promise selections absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: { tone: optionalChoices } });
+
+  // @ts-expect-error Open choice indexes can promise selections absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: { tone: openChoices } });
+
+  // @ts-expect-error Open numeric choice indexes can promise selections absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: { tone: numericOpenChoices } });
+
+  // @ts-expect-error Template choice indexes can promise selections absent from the runtime snapshot.
+  defineRecipe({ parts: { root: "" }, variants: { tone: templateOpenChoices } });
+
+  // @ts-expect-error Union-valued choice schemas do not have one stable runtime key set.
+  defineRecipe({ parts: { root: "" }, variants: { tone: unionChoices } });
+
+  // @ts-expect-error A union-valued parent cannot safely promise either parent API.
+  defineRecipe({ extend: unionParent, parts: { root: "" } });
+
+  // @ts-expect-error A conditional parent must be narrowed before extension.
+  defineRecipe({ extend: optionalParent, parts: { root: "" } });
+
+  // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own part key.
+  defineRecipe({ parts: { root: "", __proto__: "not-an-own-part" } });
+
+  // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own variant key.
+  defineRecipe({ parts: { root: "" }, variants: { __proto__: { enabled: {} } } });
+
+  // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own choice key.
+  defineRecipe({ parts: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+}
+
 function assertReservedAndUnknownFields() {
   // @ts-expect-error Part names must contain a non-whitespace character.
   defineRecipe({ parts: { root: "", " \t": "" } });
@@ -722,6 +897,7 @@ void assertRecipeAndPartProps;
 void assertBooleanSelections;
 void assertNumericAndEmptySelections;
 void assertExtensionInference;
+void assertStableDefinitionSchemas;
 void assertReservedAndUnknownFields;
 void assertOpaqueVariantProps;
 void assertSymbolKeysAreExcluded;

@@ -3,6 +3,20 @@ export interface BracketRange {
   start: number;
 }
 
+export function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+  const index = target.length;
+  if (index in target) {
+    Object.defineProperty(target, index, {
+      configurable: true,
+      enumerable: true,
+      value,
+      writable: true,
+    });
+  } else {
+    target[index] = value;
+  }
+}
+
 function isEscaped(input: string, index: number): boolean {
   let backslashes = 0;
   while (input[index - backslashes - 1] === "\\") backslashes++;
@@ -91,7 +105,11 @@ function hasHostArrayBoundary(input: string, start: number): boolean {
   if (keyStart === undefined) return false;
   before = keyStart - 1;
   while (before >= 0 && /\s/.test(input[before])) before--;
-  return before >= 0 && "({,[".includes(input[before]);
+  return before >= 0 && "{,[?".includes(input[before]);
+}
+
+export function isHostArrayStart(input: string, start: number): boolean {
+  return hasHostArrayBoundary(input, start);
 }
 
 // A compact host object value such as `active:["p:4"]` has the same local
@@ -101,7 +119,7 @@ export function isHostStringArrayStart(input: string, start: number): boolean {
   let index = start + 1;
   while (/\s/.test(input[index] ?? "")) index++;
   if (input[index] !== '"' && input[index] !== "'" && input[index] !== "`") return false;
-  return hasHostArrayBoundary(input, start);
+  return isHostArrayStart(input, start);
 }
 
 export function isHostStringArrayValue(input: string, start: number, end: number): boolean {
@@ -143,6 +161,7 @@ export function isHostStringArrayValue(input: string, start: number, end: number
 export function attachedBracketRanges(input: string): BracketRange[] {
   const ranges: BracketRange[] = [];
   const stack: number[] = [];
+  let blockComment = false;
   let outerQuote: string | undefined;
   let quote: string | undefined;
 
@@ -160,7 +179,14 @@ export function attachedBracketRanges(input: string): BracketRange[] {
         // literal range.
         outerQuote = outerQuote === char ? undefined : (outerQuote ?? char);
       } else if (!outerQuote && char === "[") {
-        stack.push(index);
+        appendOwnArrayValue(stack, index);
+      }
+      continue;
+    }
+    if (blockComment) {
+      if (char === "*" && input[index + 1] === "/") {
+        blockComment = false;
+        index++;
       }
       continue;
     }
@@ -169,23 +195,26 @@ export function attachedBracketRanges(input: string): BracketRange[] {
       else if (char === quote) quote = undefined;
       continue;
     }
-    if (char === '"' || char === "'") {
+    if (char === "/" && input[index + 1] === "*") {
+      blockComment = true;
+      index++;
+    } else if (char === '"' || char === "'") {
       quote = char;
     } else if (char === "\\") {
       index++;
     } else if (char === "[") {
-      stack.push(index);
+      appendOwnArrayValue(stack, index);
     } else if (char === "]") {
       const start = stack.pop()!;
       if (input[start - 1] === ":" || input[start - 1] === "@" || input[index + 1] === ":") {
-        ranges.push({ end: index + 1, start });
+        appendOwnArrayValue(ranges, { end: index + 1, start });
       }
     }
   }
 
   const outermost: BracketRange[] = [];
   for (const range of ranges.sort((left, right) => left.start - right.start || right.end - left.end)) {
-    if (!outermost.length || range.start >= outermost.at(-1)!.end) outermost.push(range);
+    if (!outermost.length || range.start >= outermost.at(-1)!.end) appendOwnArrayValue(outermost, range);
   }
   return outermost;
 }

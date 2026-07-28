@@ -21,7 +21,7 @@ describe("text-align (text-align)", () => {
   assertMerge(["text-align-all:center", "text-align:left"], "text-align:left");
   assertMerge(["text-align:left", "text-align-last:center"], "text-align:left text-align-last:center");
   assertMerge(["text-align:left", "text-align-all:center"], "text-align:left text-align-all:center");
-  assertMerge(["text-align-last:center!", "text-align:left"], "text-align-last:center!");
+  assertMerge(["text-align-last:center!", "text-align:left"], "text-align-last:center! text-align:left");
   assertMerge(["text-align-last:center", "text-align:left!"], "text-align:left!");
   assertMerge(["text-align-last:center@hover", "text-align:left"], "text-align-last:center@hover text-align:left");
 });

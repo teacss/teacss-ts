@@ -14,8 +14,9 @@ import { spawnSync } from "node:child_process";
 //      graphs stay synchronous, browser-safe, I/O-free, and independent of
 //      internal Core helpers, Node builtins, and third-party runtime imports.
 //   4. Every merge-runtime entry reports direct and deduplicated reachable raw
-//      / gzip sizes. The default `teacss` graph and standard direct entry stay
-//      within their budgets so lookup data cannot silently bloat consumers.
+//      / gzip sizes. The standalone classes graph, default `teacss` graph, and
+//      standard direct entry stay within their budgets so lookup data cannot
+//      silently bloat consumers.
 //   5. Every public npm tarball carries the repository's MIT license.
 //
 // Uses the workspace TypeScript scanner so import-like text inside bundled
@@ -35,8 +36,14 @@ const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
 const STANDARD_MERGE_RAW_BUDGET = 80_000;
 const STANDARD_MERGE_GZIP_BUDGET = 23_000;
+const CLASSES_RUNTIME_RAW_BUDGET = 30_000;
+const CLASSES_RUNTIME_GZIP_BUDGET = 10_000;
 const DEFAULT_RUNTIME_RAW_BUDGET = 125_713;
 const DEFAULT_RUNTIME_GZIP_BUDGET = 37_791;
+const RUNTIME_GRAPH_BUDGETS = new Map([
+  ["@teacss/classes", { raw: CLASSES_RUNTIME_RAW_BUDGET, gzip: CLASSES_RUNTIME_GZIP_BUDGET }],
+  ["teacss", { raw: DEFAULT_RUNTIME_RAW_BUDGET, gzip: DEFAULT_RUNTIME_GZIP_BUDGET }],
+]);
 const RUNTIME_ENTRIES = [
   { label: "@teacss/classes", packageName: "@teacss/classes", subpath: "." },
   { label: "@teacss/preset-standard/merge", packageName: "@teacss/preset-standard", subpath: "./merge" },
@@ -374,6 +381,21 @@ function analyzeRuntimeEntry(entry, workspacePackages, errors) {
   };
 }
 
+export function runtimeGraphBudgetErrors(results, budgets = RUNTIME_GRAPH_BUDGETS) {
+  const errors = [];
+  for (const result of results) {
+    const budget = budgets.get(result.label);
+    if (budget === undefined) continue;
+    if (result.reachableRawBytes > budget.raw) {
+      errors.push(`${result.label}: deduplicated runtime graph is ${result.reachableRawBytes} raw bytes (baseline budget: ${budget.raw})`);
+    }
+    if (result.reachableGzipBytes > budget.gzip) {
+      errors.push(`${result.label}: deduplicated runtime graph is ${result.reachableGzipBytes} gzip bytes (baseline budget: ${budget.gzip})`);
+    }
+  }
+  return errors;
+}
+
 function checkRuntimeGraphs(workspacePackages, errors) {
   const results = [];
   for (const entry of RUNTIME_ENTRIES) {
@@ -386,14 +408,7 @@ function checkRuntimeGraphs(workspacePackages, errors) {
     console.log(`  ${result.label}: direct ${result.directRawBytes} raw / ${result.directGzipBytes} gzip; reachable ${result.reachableRawBytes} raw / ${result.reachableGzipBytes} gzip; ${result.files.length} deduplicated file(s)`);
   }
 
-  const aggregate = results.find((result) => result.label === "teacss");
-  if (aggregate === undefined) return;
-  if (aggregate.reachableRawBytes > DEFAULT_RUNTIME_RAW_BUDGET) {
-    errors.push(`teacss: deduplicated default runtime graph is ${aggregate.reachableRawBytes} raw bytes (baseline budget: ${DEFAULT_RUNTIME_RAW_BUDGET})`);
-  }
-  if (aggregate.reachableGzipBytes > DEFAULT_RUNTIME_GZIP_BUDGET) {
-    errors.push(`teacss: deduplicated default runtime graph is ${aggregate.reachableGzipBytes} gzip bytes (baseline budget: ${DEFAULT_RUNTIME_GZIP_BUDGET})`);
-  }
+  errors.push(...runtimeGraphBudgetErrors(results));
 }
 
 function copyBuiltPackage(workspacePackage, target) {

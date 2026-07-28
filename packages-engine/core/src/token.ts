@@ -41,6 +41,24 @@ export interface ParsedClassToken {
   conditions: string[];
 }
 
+function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
+  Object.defineProperty(target, index, {
+    configurable: true,
+    enumerable: true,
+    value,
+    writable: true,
+  });
+}
+
+function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+  const index = target.length;
+  if (index in target) {
+    setOwnArrayIndex(target, index, value);
+  } else {
+    target[index] = value;
+  }
+}
+
 /**
  * Parse a single class token into its structural parts.
  *
@@ -51,7 +69,7 @@ export interface ParsedClassToken {
 export function parseClassToken(raw: string): ParsedClassToken {
   // Single left-to-right scan tracking literal-region depth, recording the first
   // depth-0 `:` (declaration split) and every depth-0 `@` (condition boundaries).
-  const closers: string[] = [];
+  let closers = "";
   let quote: string | undefined;
   let firstColon = -1;
   let firstAt = -1;
@@ -64,22 +82,28 @@ export function parseClassToken(raw: string): ParsedClassToken {
       else if (ch === quote) quote = undefined;
       continue;
     }
-    if (closers.length > 0 && (ch === '"' || ch === "'")) {
-      quote = ch;
-      continue;
-    }
     if (closers.length > 0 && ch === "\\") {
       i++;
       continue;
     }
+    if (closers.length > 0 && (ch === '"' || ch === "'")) {
+      quote = ch;
+      continue;
+    }
+    if (closers.length > 0 && ch === "/" && raw[i + 1] === "*") {
+      const close = raw.indexOf("*/", i + 2);
+      if (close < 0) break;
+      i = close + 1;
+      continue;
+    }
     if (ch === "(" || ch === "[") {
-      closers.push(ch === "(" ? ")" : "]");
+      closers += ch === "(" ? ")" : "]";
     } else if (ch === closers.at(-1)) {
-      closers.pop();
+      closers = closers.slice(0, -1);
     } else if (closers.length === 0) {
       if (ch === "@") {
         if (firstAt === -1) firstAt = i;
-        atPositions.push(i);
+        appendOwnArrayValue(atPositions, i);
       } else if (ch === ":" && firstColon === -1 && firstAt === -1) {
         // Only the first depth-0 `:` that appears before any `@` splits the declaration.
         firstColon = i;
@@ -104,7 +128,7 @@ export function parseClassToken(raw: string): ParsedClassToken {
   for (let k = 0; k < atPositions.length; k++) {
     const start = atPositions[k] + 1;
     const end = k + 1 < atPositions.length ? atPositions[k + 1] : raw.length;
-    conditions.push(raw.slice(start, end));
+    appendOwnArrayValue(conditions, raw.slice(start, end));
   }
 
   // Declaration form: `property:value` (depth-0 `:` exists) or bare keyword.

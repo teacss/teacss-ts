@@ -173,10 +173,14 @@ The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value
 can therefore replace an earlier token and then emit no CSS. Reset profiles form
 one opaque merge family: one `reset:*` can replace another, but the merger does
-not expand their declarations into conflicts with unrelated utilities.
+not expand their declarations into conflicts with unrelated utilities. An
+important utility removes a non-important overlap only when its footprint fully
+covers the token being removed; partial shorthand/longhand overlaps survive.
 
 The `/merge` entry exports the self-contained `pluginStandard`, a lazy
 standard-only `cn`, and the compatibility `createStandardMerger()` factory.
+`pluginStandard` publishes resolver-family scope metadata so unrelated repeated
+static prefixes stay on the linear merge path.
 Compose official plugins directly when building a unified merger:
 
 ```sh

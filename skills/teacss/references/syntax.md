@@ -91,6 +91,8 @@ bg-color:red-500@hover text-color:white@hover p:4@hover
 
 The group does not emit CSS by itself. Use semicolons inside `{}`; do not use
 spaces as group separators because class extraction splits on whitespace.
+On an already isolated class-list surface, group-like braces inside attached
+`[]` values or `()` CSS functions stay literal rather than expanding.
 
 ## Shortcuts
 

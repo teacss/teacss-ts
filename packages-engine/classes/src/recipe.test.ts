@@ -255,6 +255,74 @@ describe("recipe composition", () => {
     expect(recipe().root()).toEqual("base retained tone-primary compound-primary");
   });
 
+  it("rejects a part deleted after key capture without reading its prototype fallback", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "icon");
+    const parts: Record<string, unknown> = {};
+    let prototypeReads = 0;
+    Object.defineProperty(parts, "root", {
+      configurable: true,
+      enumerable: true,
+      get() {
+        Reflect.deleteProperty(parts, "icon");
+        return "root";
+      },
+    });
+    Object.defineProperty(parts, "icon", {
+      configurable: true,
+      enumerable: true,
+      value: "icon",
+    });
+    Object.defineProperty(Object.prototype, "icon", {
+      configurable: true,
+      get() {
+        prototypeReads++;
+        return "polluted";
+      },
+    });
+
+    let error: unknown;
+    try {
+      error = captureError(() => defineRecipe({ parts } as never));
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Object.prototype, "icon");
+      } else {
+        Object.defineProperty(Object.prototype, "icon", previousDescriptor);
+      }
+    }
+
+    expect(error instanceof Error ? error.message : undefined).toEqual("[TeaCSS recipe] definition.parts.icon: expected an own enumerable field");
+    expect(prototypeReads).toEqual(0);
+  });
+
+  it("snapshots a Proxy part descriptor before its trap deletes the property", () => {
+    const target = Object.assign(Object.create({ root: "polluted" }), { root: "safe" }) as { root: string };
+    let descriptorReads = 0;
+    let prototypeReads = 0;
+    const parts = new Proxy(target, {
+      getPrototypeOf() {
+        return Object.prototype;
+      },
+      getOwnPropertyDescriptor(current, property) {
+        const descriptor = Reflect.getOwnPropertyDescriptor(current, property);
+        if (property === "root") {
+          descriptorReads++;
+          if (descriptorReads === 2) Reflect.deleteProperty(current, property);
+        }
+        return descriptor;
+      },
+      get(current, property, receiver) {
+        if (property === "root") prototypeReads++;
+        return Reflect.get(current, property, receiver);
+      },
+    });
+
+    const recipe = defineRecipe({ parts } as never);
+
+    expect(recipe().root()).toEqual("safe");
+    expect(prototypeReads).toEqual(0);
+  });
+
   it("accepts null-prototype schema records and prototype-safe names", () => {
     const parts = Object.assign(
       Object.create(null),
@@ -284,6 +352,20 @@ describe("recipe composition", () => {
 
     expect(protoResolver()).toEqual("proto-base proto-choice");
     expect(recipe({ state: "toString" } as never).constructor()).toEqual("constructor-base string-choice");
+  });
+
+  it("applies ordinary object-literal __proto__ semantics without creating phantom schema keys", () => {
+    const recipe = defineRecipe({
+      parts: {
+        root: "root-base",
+        __proto__: "not-an-own-part",
+      },
+    } as never);
+    const result = recipe();
+
+    expect(Object.keys(result)).toEqual(["root"]);
+    expect(Object.hasOwn(result, "__proto__")).toEqual(false);
+    expect(result.root()).toEqual("root-base");
   });
 
   it("does not inherit default selections from numeric Array.prototype properties", () => {
@@ -529,6 +611,70 @@ describe("recipe composition", () => {
     expect(icon).toEqual("icon icon-on");
   });
 
+  it("survives getter-only numeric Array.prototype pollution across internal vectors", () => {
+    const previousZero = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const previousOne = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    let root: string | undefined;
+    let icon: string | undefined;
+    let error: unknown;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "prototype-zero";
+      },
+    });
+    Object.defineProperty(Array.prototype, "1", {
+      configurable: true,
+      get() {
+        return "prototype-one";
+      },
+    });
+
+    try {
+      const recipe = defineRecipe({
+        parts: {
+          root: "base",
+          icon: "icon",
+        },
+        variants: {
+          tone: {
+            on: {
+              root: "tone-on",
+            },
+          },
+          size: {
+            large: {
+              root: "size-large",
+            },
+          },
+        },
+        compoundVariants: [
+          {
+            tone: "on",
+            size: "large",
+            className: {
+              root: "compound",
+            },
+          },
+        ],
+      });
+      const result = recipe({ tone: "on" });
+      root = result.root({ size: "large", className: "caller" });
+      icon = result.icon();
+    } catch (caught) {
+      error = caught;
+    } finally {
+      if (previousZero === undefined) Reflect.deleteProperty(Array.prototype, "0");
+      else Object.defineProperty(Array.prototype, "0", previousZero);
+      if (previousOne === undefined) Reflect.deleteProperty(Array.prototype, "1");
+      else Object.defineProperty(Array.prototype, "1", previousOne);
+    }
+
+    expect(error).toEqual(undefined);
+    expect(root).toEqual("base tone-on size-large compound caller");
+    expect(icon).toEqual("icon");
+  });
+
   it("keeps overflow recipe vectors isolated from numeric Array.prototype accessors", () => {
     const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "8");
     let output = "";
@@ -649,7 +795,7 @@ describe("recipe composition", () => {
     expect(conditionError instanceof TypeError).toEqual(true);
   });
 
-  it("rejects condition arrays whose proxy length changes during validation", () => {
+  it("does not trust a Proxy get trap for condition-array length", () => {
     let lengthReads = 0;
     const emptyCondition = new Proxy([], {
       get(target, property, receiver) {
@@ -669,6 +815,7 @@ describe("recipe composition", () => {
     );
 
     expect(error instanceof TypeError).toEqual(true);
+    expect(lengthReads).toEqual(0);
   });
 
   it("rejects empty choices, naked outputs, unknown targets, and invalid defaults", () => {

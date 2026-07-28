@@ -110,6 +110,8 @@ describe("padding spacing rules", () => {
 describe("padding merge conflicts", () => {
   assertMerge(["p:4", "p-x:8"], "p:4 p-x:8");
   assertMerge(["p-x:8", "p:4"], "p:4");
+  assertMerge(["p:4", "p-x:8!"], "p:4 p-x:8!");
+  assertMerge(["p-x:8!", "p:4"], "p-x:8! p:4");
   assertMerge(["p:4", "p-t:8"], "p:4 p-t:8");
   assertMerge(["p-t:8", "p:4"], "p:4");
   assertMerge(["p-x:2", "p-l:4"], "p-x:2 p-l:4");

@@ -70,6 +70,90 @@ choices({ tone: "missing" });
 // @ts-expect-error Package declarations reject unknown targets.
 defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
+const optionalParts: { root: string; icon?: string } = { root: "" };
+const openParts: Record<string, string> & { root: string } = { root: "" };
+const numericOpenParts: Record<number, string> & { root: string } = { root: "" };
+const templateOpenParts: { root: string } & { [Name: `part-${string}`]: string } = { root: "" };
+const unionParts = (Math.random() > 0.5 ? { root: "", icon: "" } : { root: "", label: "" }) as { root: string; icon: string } | { root: string; label: string };
+const optionalVariants: { tone?: { neutral: { root: string } } } = { tone: { neutral: { root: "" } } };
+const openVariants: Record<string, { neutral: { root: string } }> = { tone: { neutral: { root: "" } } };
+const numericOpenVariants: Record<number, { neutral: { root: string } }> = {};
+const templateOpenVariants: { [Name: `variant-${string}`]: { neutral: { root: string } } } = {};
+const unionVariants = (Math.random() > 0.5 ? { tone: { neutral: { root: "" } } } : { size: { small: { root: "" } } }) as
+  | { tone: { neutral: { root: string } } }
+  | { size: { small: { root: string } } };
+const optionalChoices: { neutral?: { root: string } } = { neutral: { root: "" } };
+const openChoices: Record<string, { root: string }> = { neutral: { root: "" } };
+const numericOpenChoices: Record<number, { root: string }> = {};
+const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = { "choice-neutral": { root: "" } };
+const unionChoices = (Math.random() > 0.5 ? { neutral: { root: "" } } : { accent: { root: "" } }) as
+  | { neutral: { root: string } }
+  | { accent: { root: string } };
+const firstParent = defineRecipe({ parts: { root: "", icon: "" } });
+const secondParent = defineRecipe({ parts: { root: "", label: "" } });
+const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
+const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
+
+// @ts-expect-error Published declarations reject optional part keys.
+defineRecipe({ parts: optionalParts });
+
+// @ts-expect-error Published declarations reject open string part indexes.
+defineRecipe({ parts: openParts });
+
+// @ts-expect-error Published declarations reject open numeric part indexes.
+defineRecipe({ parts: numericOpenParts });
+
+// @ts-expect-error Published declarations reject template part indexes.
+defineRecipe({ parts: templateOpenParts });
+
+// @ts-expect-error Published declarations reject union-valued part schemas.
+defineRecipe({ parts: unionParts });
+
+// @ts-expect-error Published declarations reject optional variant keys.
+defineRecipe({ parts: { root: "" }, variants: optionalVariants });
+
+// @ts-expect-error Published declarations reject open variant indexes.
+defineRecipe({ parts: { root: "" }, variants: openVariants });
+
+// @ts-expect-error Published declarations reject open numeric variant indexes.
+defineRecipe({ parts: { root: "" }, variants: numericOpenVariants });
+
+// @ts-expect-error Published declarations reject template variant indexes.
+defineRecipe({ parts: { root: "" }, variants: templateOpenVariants });
+
+// @ts-expect-error Published declarations reject union-valued variant schemas.
+defineRecipe({ parts: { root: "" }, variants: unionVariants });
+
+// @ts-expect-error Published declarations reject optional choice keys.
+defineRecipe({ parts: { root: "" }, variants: { tone: optionalChoices } });
+
+// @ts-expect-error Published declarations reject open choice indexes.
+defineRecipe({ parts: { root: "" }, variants: { tone: openChoices } });
+
+// @ts-expect-error Published declarations reject open numeric choice indexes.
+defineRecipe({ parts: { root: "" }, variants: { tone: numericOpenChoices } });
+
+// @ts-expect-error Published declarations reject template choice indexes.
+defineRecipe({ parts: { root: "" }, variants: { tone: templateOpenChoices } });
+
+// @ts-expect-error Published declarations reject union-valued choice schemas.
+defineRecipe({ parts: { root: "" }, variants: { tone: unionChoices } });
+
+// @ts-expect-error Published declarations reject union-valued parents.
+defineRecipe({ extend: unionParent, parts: { root: "" } });
+
+// @ts-expect-error Published declarations require conditional parents to be narrowed.
+defineRecipe({ extend: optionalParent, parts: { root: "" } });
+
+// @ts-expect-error Published declarations reject the statically unsafe __proto__ part spelling.
+defineRecipe({ parts: { root: "", __proto__: "not-an-own-part" } });
+
+// @ts-expect-error Published declarations reject the statically unsafe __proto__ variant spelling.
+defineRecipe({ parts: { root: "" }, variants: { __proto__: { enabled: {} } } });
+
+// @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
+defineRecipe({ parts: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+
 void createDefinerFromTeacss;
 void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);

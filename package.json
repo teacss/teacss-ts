@@ -19,6 +19,7 @@
     "audit:dependencies": "bun run scripts/audit-dependencies.mjs",
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
+    "bench:merger": "bun packages-engine/classes/bench/merge.bench.ts",
     "bench:recipes": "bun packages-engine/classes/bench/recipe.bench.ts",
     "build": "node scripts/build.mjs",
     "build:docs": "node scripts/build.mjs --projects=@teacss/rsbuild",

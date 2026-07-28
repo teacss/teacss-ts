@@ -3,10 +3,10 @@
  * resolution. Vocabulary-specific footprints and behavior are composed once by
  * `createMerger`; runtime calls only parse, classify, finalize, and resolve.
  */
-import { expandGroups, parseClassToken, splitClassTokens } from "@teacss/core";
+import { expandClassGroups, parseClassToken, splitClassTokens } from "@teacss/core";
 
 export type ClassDict = Record<string, unknown>;
-export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
+export type ClassValue = string | number | bigint | null | undefined | boolean | readonly ClassValue[] | ClassDict;
 
 export type ConflictAtoms = string | readonly string[];
 
@@ -43,12 +43,20 @@ export interface MergerPlugin {
   readonly tokens?: (this: void, tokens: readonly string[], context: { readonly viewToken: (raw: string) => MergerTokenView }) => readonly string[];
   readonly group?: (this: void, token: MergerTokenView) => ConflictAtoms | typeof MERGE_OPAQUE | null;
   readonly finalize?: (this: void, tokens: readonly MergerTokenOccurrence[]) => readonly number[] | null;
+  /**
+   * Optionally scope this plugin's resolver. The resolver is considered only
+   * when both tokens return the same non-empty family.
+   */
+  readonly resolveFamily?: (this: void, token: MergerTokenView) => string | null;
   readonly resolve?: (
     this: void,
     earlier: MergerTokenView,
     later: MergerTokenView,
     context: {
+      /** Whether the later footprint fully covers the earlier footprint. */
       readonly covers: boolean;
+      /** Whether the earlier footprint fully covers the later footprint. */
+      readonly earlierCoversLater: boolean;
       readonly defaultDrop: ResolveVerdict;
     },
   ) => ResolveVerdict | null;
@@ -59,10 +67,10 @@ export type OverlapMode = "precise" | "symmetric";
 export interface MergerOptions {
   /** Keyword + overlap tables. Absent means generic same-prefix merging only. */
   readonly conflicts?: ConflictMeta;
-  /** Overlap coverage rule. Default `"precise"` (asymmetric containment). */
+  /** Equal-importance overlap rule. Default `"precise"` (asymmetric containment). */
   readonly overlap?: OverlapMode;
   readonly plugins?: readonly MergerPlugin[];
-  /** LRU bound for the input-to-output cache. Default 1500; `false` disables. */
+  /** Shared input-LRU bound. `max` is a finite non-negative integer; default 1500. */
   readonly cache?: { readonly max?: number } | false;
 }
 
@@ -71,15 +79,29 @@ export interface Merger {
   (...inputs: ClassValue[]): string;
 }
 
-export type MergerProtocolErrorCode = "INVALID_PLUGIN_NAME" | "DUPLICATE_PLUGIN_NAME" | "INVALID_STATIC_CONFLICT" | "STATIC_CONFLICT_COLLISION" | "INVALID_TOKEN_TRANSFORM_RESULT" | "INVALID_GROUP_RESULT" | "INVALID_FINALIZER_RESULT" | "INVALID_RESOLVE_RESULT";
+export type MergerProtocolErrorCode =
+  | "INVALID_ARRAY_LENGTH"
+  | "INVALID_OPTIONS"
+  | "INVALID_CACHE_OPTIONS"
+  | "INVALID_CONFLICT_META"
+  | "INVALID_PLUGIN_NAME"
+  | "DUPLICATE_PLUGIN_NAME"
+  | "INVALID_PLUGIN_HOOK"
+  | "INVALID_STATIC_CONFLICT"
+  | "STATIC_CONFLICT_COLLISION"
+  | "INVALID_TOKEN_TRANSFORM_RESULT"
+  | "INVALID_GROUP_RESULT"
+  | "INVALID_FINALIZER_RESULT"
+  | "INVALID_RESOLVE_FAMILY_RESULT"
+  | "INVALID_RESOLVE_RESULT";
 
 export class MergerProtocolError extends TypeError {
   override readonly name = "MergerProtocolError" as const;
   readonly code: MergerProtocolErrorCode;
   readonly plugin?: string;
-  readonly hook?: "tokens" | "group" | "finalize" | "resolve";
+  readonly hook?: "tokens" | "group" | "finalize" | "resolveFamily" | "resolve";
 
-  constructor(code: MergerProtocolErrorCode, detail: string, plugin?: string, hook?: "tokens" | "group" | "finalize" | "resolve") {
+  constructor(code: MergerProtocolErrorCode, detail: string, plugin?: string, hook?: "tokens" | "group" | "finalize" | "resolveFamily" | "resolve") {
     super(`[TeaCSS merge:${code}] ${detail}`);
     this.code = code;
     if (plugin !== undefined) this.plugin = plugin;
@@ -90,6 +112,7 @@ export class MergerProtocolError extends TypeError {
 type TokensHook = NonNullable<MergerPlugin["tokens"]>;
 type GroupHook = NonNullable<MergerPlugin["group"]>;
 type FinalizeHook = NonNullable<MergerPlugin["finalize"]>;
+type ResolveFamilyHook = NonNullable<MergerPlugin["resolveFamily"]>;
 type ResolveHook = NonNullable<MergerPlugin["resolve"]>;
 
 interface CompiledPlugin {
@@ -102,12 +125,16 @@ interface NamedHook<Hook> {
   readonly hook: Hook;
 }
 
+interface CompiledResolver extends NamedHook<ResolveHook> {
+  readonly family?: ResolveFamilyHook;
+}
+
 interface CompiledPlugins {
   readonly metadata: readonly CompiledPlugin[];
   readonly tokens: readonly NamedHook<TokensHook>[];
   readonly groups: readonly NamedHook<GroupHook>[];
   readonly finalizers: readonly NamedHook<FinalizeHook>[];
-  readonly resolvers: readonly NamedHook<ResolveHook>[];
+  readonly resolvers: readonly CompiledResolver[];
 }
 
 interface StaticEntry {
@@ -123,6 +150,7 @@ interface ComposedConflicts {
 
 interface RankedOccurrence extends MergerTokenOccurrence {
   readonly atomSet: ReadonlySet<string> | null;
+  readonly resolverFamilies: readonly (string | null)[] | null;
   readonly dynamic?: true;
   readonly opaque: boolean;
 }
@@ -133,6 +161,10 @@ interface ConditionNode {
   winners?: Map<string, number>;
   declarations?: Map<string, number>;
   keywords?: Map<string, number>;
+}
+
+function createConditionNode(): ConditionNode {
+  return Object.create(null) as ConditionNode;
 }
 
 interface PairCandidateIndex {
@@ -146,12 +178,59 @@ const PAIR_INDEX_THRESHOLD = 16;
 // Small-array scans beat per-occurrence Set allocation for common footprints.
 const ATOM_SET_THRESHOLD = 4;
 const STATIC_ATOM_SET_THRESHOLD = 64;
+const ARRAY_LENGTH_LIMIT = 0xffffffff;
+const ARRAY_LENGTH_EXPECTATION = "must have an integer length from 0 through 4294967294";
+const MISSING_OWN_VALUE: unique symbol = Symbol("missing-own-value");
+
+function valueFromDescriptor(receiver: object, descriptor: PropertyDescriptor): unknown {
+  if ("value" in descriptor) return descriptor.value;
+  return descriptor.get === undefined ? undefined : Reflect.apply(descriptor.get, receiver, []);
+}
+
+function snapshotOwnValue(receiver: object, property: PropertyKey): unknown | typeof MISSING_OWN_VALUE {
+  const descriptor = Reflect.getOwnPropertyDescriptor(receiver, property);
+  return descriptor === undefined ? MISSING_OWN_VALUE : valueFromDescriptor(receiver, descriptor);
+}
+
+function snapshotOptionalOwnValue(receiver: object, property: PropertyKey): unknown {
+  const value = snapshotOwnValue(receiver, property);
+  return value === MISSING_OWN_VALUE ? undefined : value;
+}
+
+function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
+  Object.defineProperty(target, index, {
+    configurable: true,
+    enumerable: true,
+    value,
+    writable: true,
+  });
+}
+
+function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+  const index = target.length;
+  if (index in target) {
+    setOwnArrayIndex(target, index, value);
+  } else {
+    target[index] = value;
+  }
+}
+
+function snapshotArrayLength(value: readonly unknown[]): number | null {
+  const length = snapshotOwnValue(value, "length");
+  return typeof length === "number" && Number.isInteger(length) && length >= 0 && length < ARRAY_LENGTH_LIMIT ? length : null;
+}
 
 /** Normalize nested class values without applying semantic conflict resolution. */
 export function toClassString(inputs: readonly ClassValue[]): string {
   let value = "";
-  for (const input of inputs) {
-    const part = resolveValue(input);
+  const length = snapshotArrayLength(inputs);
+  if (length === null) {
+    throw new MergerProtocolError("INVALID_ARRAY_LENGTH", `class-value array ${ARRAY_LENGTH_EXPECTATION}`);
+  }
+  for (let index = 0; index < length; index++) {
+    const input = snapshotOwnValue(inputs, index);
+    if (input === MISSING_OWN_VALUE) continue;
+    const part = resolveValue(input as ClassValue);
     if (part) value += (value && " ") + part;
   }
   return value;
@@ -163,9 +242,13 @@ function resolveValue(input: ClassValue): string {
   if (typeof input === "number" || typeof input === "bigint") return String(input);
   if (Array.isArray(input)) return toClassString(input);
   if (typeof input === "object") {
+    const dictionary = input as ClassDict;
     let value = "";
-    for (const key of Object.keys(input)) {
-      if (input[key]) value += (value && " ") + key;
+    for (const key of Reflect.ownKeys(dictionary)) {
+      if (typeof key !== "string") continue;
+      const descriptor = Reflect.getOwnPropertyDescriptor(dictionary, key);
+      if (descriptor === undefined || !descriptor.enumerable) continue;
+      if (valueFromDescriptor(dictionary, descriptor)) value += (value && " ") + key;
     }
     return value;
   }
@@ -178,7 +261,7 @@ function conditionNode(root: ConditionNode, conditions: readonly string[]): Cond
     const children = node.children ?? (node.children = new Map());
     let child = children.get(condition);
     if (child === undefined) {
-      child = {};
+      child = createConditionNode();
       children.set(condition, child);
     }
     node = child;
@@ -193,9 +276,13 @@ function directWinnerMap(root: ConditionNode, conditions: readonly string[], key
 }
 
 function mergeDirectTokens(tokens: readonly string[]): string {
-  if (tokens.length < 2) return tokens[0] ?? "";
+  if (tokens.length === 0) return "";
+  if (tokens.length === 1) {
+    const token = snapshotOwnValue(tokens, 0);
+    return token === MISSING_OWN_VALUE ? "" : ((token as string | null | undefined) ?? "");
+  }
 
-  const conditions: ConditionNode = {};
+  const conditions = createConditionNode();
   const important = new Uint8Array(tokens.length);
   const dropped = new Uint8Array(tokens.length);
 
@@ -218,21 +305,25 @@ function mergeDirectTokens(tokens: readonly string[]): string {
 
   const output: string[] = [];
   for (let id = 0; id < tokens.length; id++) {
-    if (dropped[id] === 0) output.push(tokens[id]);
+    if (dropped[id] === 0) appendOwnArrayValue(output, tokens[id]);
   }
   return output.join(" ");
 }
 
 function normalizeAtoms(value: unknown, sort: boolean): readonly string[] | null {
   if (typeof value === "string") return value.length === 0 ? null : [value];
-  if (!Array.isArray(value) || value.length === 0) return null;
+  if (!Array.isArray(value)) return null;
+  const length = snapshotArrayLength(value);
+  if (length === null || length === 0) return null;
 
   const atoms: string[] = [];
   let unique: Set<string> | null = null;
-  for (const atom of value) {
+  for (let index = 0; index < length; index++) {
+    const atom = snapshotOwnValue(value, index);
+    if (atom === MISSING_OWN_VALUE) return null;
     if (typeof atom !== "string" || atom.length === 0) return null;
     if (unique === null ? atoms.includes(atom) : unique.has(atom)) continue;
-    atoms.push(atom);
+    appendOwnArrayValue(atoms, atom);
     if (unique !== null) unique.add(atom);
     else if (atoms.length === (sort ? STATIC_ATOM_SET_THRESHOLD : ATOM_SET_THRESHOLD)) unique = new Set(atoms);
   }
@@ -249,7 +340,11 @@ function sameOrderedStrings(left: readonly string[], right: readonly string[]): 
 }
 
 function addStaticMeta(target: Map<string, StaticEntry>, record: Readonly<Record<string, ConflictAtoms>>, kind: "keyword" | "declaration", source: string, plugin?: string): void {
-  for (const [key, value] of Object.entries(record)) {
+  for (const key of Reflect.ownKeys(record)) {
+    if (typeof key !== "string") continue;
+    const descriptor = Reflect.getOwnPropertyDescriptor(record, key);
+    if (descriptor === undefined || !descriptor.enumerable) continue;
+    const value = valueFromDescriptor(record, descriptor);
     const atoms = normalizeAtoms(value, true);
     if (atoms === null) {
       throw new MergerProtocolError("INVALID_STATIC_CONFLICT", `"${source}" ${kind} "${key}" must contain at least one non-empty atom`, plugin);
@@ -266,20 +361,58 @@ function addStaticMeta(target: Map<string, StaticEntry>, record: Readonly<Record
   }
 }
 
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  if (!isObject(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === null || prototype === Object.prototype;
+}
+
+function validateConflictMeta(value: unknown, source: string, plugin?: string): ConflictMeta {
+  if (!isObject(value)) {
+    throw new MergerProtocolError("INVALID_CONFLICT_META", `"${source}" conflicts must be an object`, plugin);
+  }
+  const keywords = snapshotOptionalOwnValue(value, "keywords");
+  if (!isRecord(keywords)) {
+    throw new MergerProtocolError("INVALID_CONFLICT_META", `"${source}" keywords must be a record`, plugin);
+  }
+  const overlaps = snapshotOptionalOwnValue(value, "overlaps");
+  if (!isRecord(overlaps)) {
+    throw new MergerProtocolError("INVALID_CONFLICT_META", `"${source}" overlaps must be a record`, plugin);
+  }
+  return { keywords: keywords as Record<string, ConflictAtoms>, overlaps: overlaps as Record<string, ConflictAtoms> };
+}
+
+function validateHook<Hook>(name: string, field: string, value: unknown, hook: MergerProtocolError["hook"]): Hook | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "function") {
+    throw new MergerProtocolError("INVALID_PLUGIN_HOOK", `plugin "${name}" ${field} must be a function`, name, hook);
+  }
+  return value as Hook;
+}
+
 function compilePlugins(input: readonly MergerPlugin[]): CompiledPlugins {
   const metadata: CompiledPlugin[] = [];
   const tokens: NamedHook<TokensHook>[] = [];
   const groups: NamedHook<GroupHook>[] = [];
   const finalizers: NamedHook<FinalizeHook>[] = [];
-  const resolvers: NamedHook<ResolveHook>[] = [];
+  const resolvers: CompiledResolver[] = [];
   const names = new Set<string>();
 
-  for (let index = 0; index < input.length; index++) {
-    const plugin = input[index] as MergerPlugin | null | undefined;
-    if (plugin == null) {
+  const length = snapshotArrayLength(input);
+  if (length === null) {
+    throw new MergerProtocolError("INVALID_OPTIONS", `options.plugins must be an array with an integer length from 0 through 4294967294`);
+  }
+  for (let index = 0; index < length; index++) {
+    const pluginValue = snapshotOwnValue(input, index);
+    const plugin = (pluginValue === MISSING_OWN_VALUE ? undefined : pluginValue) as MergerPlugin | null | undefined;
+    if (!isObject(plugin)) {
       throw new MergerProtocolError("INVALID_PLUGIN_NAME", `plugin at index ${index} must have a non-empty name`);
     }
-    const name = plugin.name;
+    const name = snapshotOptionalOwnValue(plugin, "name");
     if (typeof name !== "string" || name.length === 0) {
       throw new MergerProtocolError("INVALID_PLUGIN_NAME", `plugin at index ${index} must have a non-empty name`);
     }
@@ -287,16 +420,21 @@ function compilePlugins(input: readonly MergerPlugin[]): CompiledPlugins {
       throw new MergerProtocolError("DUPLICATE_PLUGIN_NAME", `duplicate plugin name "${name}"`, name);
     }
     names.add(name);
-    const conflicts = plugin.conflicts;
-    const tokensHook = plugin.tokens;
-    const groupHook = plugin.group;
-    const finalizeHook = plugin.finalize;
-    const resolveHook = plugin.resolve;
-    metadata.push({ name, conflicts });
-    if (tokensHook !== undefined) tokens.push({ name, hook: tokensHook });
-    if (groupHook !== undefined) groups.push({ name, hook: groupHook });
-    if (finalizeHook !== undefined) finalizers.push({ name, hook: finalizeHook });
-    if (resolveHook !== undefined) resolvers.push({ name, hook: resolveHook });
+    const conflictInput = snapshotOptionalOwnValue(plugin, "conflicts");
+    const tokensHook = validateHook<TokensHook>(name, "tokens", snapshotOptionalOwnValue(plugin, "tokens"), "tokens");
+    const groupHook = validateHook<GroupHook>(name, "group", snapshotOptionalOwnValue(plugin, "group"), "group");
+    const finalizeHook = validateHook<FinalizeHook>(name, "finalize", snapshotOptionalOwnValue(plugin, "finalize"), "finalize");
+    const familyHook = validateHook<ResolveFamilyHook>(name, "resolveFamily", snapshotOptionalOwnValue(plugin, "resolveFamily"), "resolveFamily");
+    const resolveHook = validateHook<ResolveHook>(name, "resolve", snapshotOptionalOwnValue(plugin, "resolve"), "resolve");
+    if (familyHook !== undefined && resolveHook === undefined) {
+      throw new MergerProtocolError("INVALID_PLUGIN_HOOK", `plugin "${name}" resolveFamily requires resolve`, name, "resolveFamily");
+    }
+    const conflicts = conflictInput === undefined ? undefined : validateConflictMeta(conflictInput, name, name);
+    appendOwnArrayValue(metadata, { name, conflicts });
+    if (tokensHook !== undefined) appendOwnArrayValue(tokens, { name, hook: tokensHook });
+    if (groupHook !== undefined) appendOwnArrayValue(groups, { name, hook: groupHook });
+    if (finalizeHook !== undefined) appendOwnArrayValue(finalizers, { name, hook: finalizeHook });
+    if (resolveHook !== undefined) appendOwnArrayValue(resolvers, { name, hook: resolveHook, family: familyHook });
   }
 
   return { metadata, tokens, groups, finalizers, resolvers };
@@ -357,13 +495,19 @@ function transformTokens(tokens: readonly string[], hooks: readonly NamedHook<To
       throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
     }
     const next: string[] = [];
-    const length = output.length;
+    const length = snapshotArrayLength(output);
+    if (length === null) {
+      throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
+    }
     for (let index = 0; index < length; index++) {
-      const raw = output[index];
+      const raw = snapshotOwnValue(output, index);
+      if (raw === MISSING_OWN_VALUE) {
+        throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
+      }
       if (typeof raw !== "string" || raw.length === 0) throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
       const parts = splitClassTokens(raw);
       if (parts.length !== 1 || parts[0] !== raw) throw new MergerProtocolError("INVALID_TOKEN_TRANSFORM_RESULT", expectation, plugin.name, "tokens");
-      next.push(raw);
+      appendOwnArrayValue(next, raw);
     }
     current = next;
   }
@@ -371,34 +515,54 @@ function transformTokens(tokens: readonly string[], hooks: readonly NamedHook<To
   return current;
 }
 
-function classifyOccurrence(raw: string, id: number, hooks: readonly NamedHook<GroupHook>[], conflicts: ComposedConflicts, viewToken: (raw: string) => MergerTokenView): RankedOccurrence {
+function classifyResolverFamilies(view: MergerTokenView, resolvers: readonly CompiledResolver[]): readonly (string | null)[] | null {
+  let families: (string | null)[] | null = null;
+  for (let index = 0; index < resolvers.length; index++) {
+    const resolver = resolvers[index];
+    if (resolver.family === undefined) continue;
+    const hook = resolver.family;
+    const family: unknown = hook(view);
+    if (family !== null && (typeof family !== "string" || family.length === 0)) {
+      throw new MergerProtocolError("INVALID_RESOLVE_FAMILY_RESULT", `plugin "${resolver.name}" resolveFamily() must return null or a non-empty string`, resolver.name, "resolveFamily");
+    }
+    if (family !== null) (families ??= Array.from({ length: resolvers.length }, () => null))[index] = family as string;
+  }
+  return families;
+}
+
+function classifyOccurrence(raw: string, id: number, hooks: readonly NamedHook<GroupHook>[], resolvers: readonly CompiledResolver[], conflicts: ComposedConflicts, viewToken: (raw: string) => MergerTokenView): RankedOccurrence {
   const view = viewToken(raw);
+  let occurrence: Omit<RankedOccurrence, "resolverFamilies">;
 
   for (const plugin of hooks) {
     const hook = plugin.hook;
     const result: unknown = hook(view);
     if (result === null) continue;
     if (result === MERGE_OPAQUE) {
-      return { id, view, atoms: [], atomSet: null, dynamic: true, opaque: true };
+      occurrence = { id, view, atoms: [], atomSet: null, dynamic: true, opaque: true };
+      return { ...occurrence, resolverFamilies: null };
     }
     const atoms = normalizeAtoms(result, false);
     if (atoms === null) {
       throw new MergerProtocolError("INVALID_GROUP_RESULT", `plugin "${plugin.name}" group() must return null, MERGE_OPAQUE, or at least one non-empty atom`, plugin.name, "group");
     }
-    return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, dynamic: true, opaque: false };
+    occurrence = { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, dynamic: true, opaque: false };
+    return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
   }
 
   const entry = view.keyword ? conflicts.keywords.get(view.prefix) : conflicts.overlaps.get(view.prefix);
   if (entry !== undefined) {
-    return { id, view, atoms: entry.atoms, atomSet: entry.atomSet, opaque: false };
+    occurrence = { id, view, atoms: entry.atoms, atomSet: entry.atomSet, opaque: false };
+    return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
   }
-  return {
+  occurrence = {
     id,
     view,
     atoms: [view.keyword ? `@teacss/classes:keyword:${view.prefix}` : `@teacss/classes:declaration:${view.prefix}`],
     atomSet: null,
     opaque: false,
   };
+  return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
 }
 
 function exactDedupeOpaque(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): void {
@@ -418,7 +582,7 @@ function invalidFinalizerId(plugin: string, value: unknown): MergerProtocolError
 function collectActiveOccurrences(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): readonly MergerTokenOccurrence[] {
   const active: MergerTokenOccurrence[] = [];
   for (const occurrence of occurrences) {
-    if (!occurrence.opaque && dropped[occurrence.id] === 0) active.push(occurrence);
+    if (!occurrence.opaque && dropped[occurrence.id] === 0) appendOwnArrayValue(active, occurrence);
   }
   return active;
 }
@@ -432,10 +596,16 @@ function runFinalizers(occurrences: readonly RankedOccurrence[], hooks: readonly
     const result: unknown = hook(input);
     if (result === null) continue;
     if (!Array.isArray(result)) throw invalidFinalizerId(plugin.name, result);
-    if (result.length === 0) continue;
-
+    const length = snapshotArrayLength(result);
+    if (length === null) {
+      throw new MergerProtocolError("INVALID_FINALIZER_RESULT", `plugin "${plugin.name}" finalize() result ${ARRAY_LENGTH_EXPECTATION}`, plugin.name, "finalize");
+    }
+    if (length === 0) continue;
     const returned = new Set<number>();
-    for (const value of result) {
+    for (let index = 0; index < length; index++) {
+      const ownValue = snapshotOwnValue(result, index);
+      if (ownValue === MISSING_OWN_VALUE) throw invalidFinalizerId(plugin.name, undefined);
+      const value = ownValue;
       if (!Number.isInteger(value)) throw invalidFinalizerId(plugin.name, value);
 
       const id = value as number;
@@ -462,9 +632,8 @@ function sameStaticPrefix(left: RankedOccurrence, right: RankedOccurrence): bool
   return left.dynamic !== true && right.dynamic !== true && left.view.keyword === right.view.keyword && left.view.prefix === right.view.prefix;
 }
 
-function covers(left: RankedOccurrence, right: RankedOccurrence, overlap: OverlapMode): boolean {
+function footprintCovers(left: RankedOccurrence, right: RankedOccurrence): boolean {
   if (sameStaticPrefix(left, right)) return true;
-  if (overlap === "symmetric") return true;
   if (left.atoms.length < right.atoms.length) return false;
   for (const atom of right.atoms) {
     if (!hasAtom(left, atom)) return false;
@@ -496,15 +665,16 @@ function singletonWinnerMap(root: ConditionNode, conditions: readonly string[]):
   return node.winners ?? (node.winners = new Map());
 }
 
-function resolveSingletonWinners(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): void {
-  const conditions: ConditionNode = {};
+function resolveLinearWinners(occurrences: readonly RankedOccurrence[], dropped: Uint8Array, staticPrefix: boolean): void {
+  const conditions = createConditionNode();
   for (const occurrence of occurrences) {
     if (occurrence.opaque || dropped[occurrence.id] !== 0) continue;
 
     const winners = singletonWinnerMap(conditions, occurrence.view.conditions);
-    const previousId = winners.get(occurrence.atoms[0]);
+    const key = staticPrefix ? `${occurrence.view.keyword ? "keyword" : "declaration"}:${occurrence.view.prefix}` : occurrence.atoms[0];
+    const previousId = winners.get(key);
     if (previousId === undefined) {
-      winners.set(occurrence.atoms[0], occurrence.id);
+      winners.set(key, occurrence.id);
       continue;
     }
 
@@ -513,23 +683,33 @@ function resolveSingletonWinners(occurrences: readonly RankedOccurrence[], dropp
       dropped[occurrence.id] = 1;
     } else {
       dropped[previousId] = 1;
-      winners.set(occurrence.atoms[0], occurrence.id);
+      winners.set(key, occurrence.id);
     }
   }
 }
 
-function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, laterCoversEarlier: boolean): ResolveVerdict {
-  if (earlier.view.important !== later.view.important) return later.view.important ? "earlier" : "later";
-  return laterCoversEarlier ? "earlier" : "none";
+function defaultVerdict(earlier: RankedOccurrence, later: RankedOccurrence, laterCoversEarlier: boolean, earlierCoversLater: boolean, overlap: OverlapMode): ResolveVerdict {
+  if (earlier.view.important !== later.view.important) {
+    if (later.view.important) return laterCoversEarlier ? "earlier" : "none";
+    return earlierCoversLater ? "later" : "none";
+  }
+  return laterCoversEarlier || overlap === "symmetric" ? "earlier" : "none";
 }
 
-function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[]): ResolveVerdict {
-  const laterCoversEarlier = covers(later, earlier, overlap);
-  const defaultDrop = defaultVerdict(earlier, later, laterCoversEarlier);
+function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, hooks: readonly CompiledResolver[]): ResolveVerdict {
+  const laterCoversEarlier = footprintCovers(later, earlier);
+  const earlierCoversLater = footprintCovers(earlier, later);
+  const defaultDrop = defaultVerdict(earlier, later, laterCoversEarlier, earlierCoversLater, overlap);
 
-  for (const plugin of hooks) {
+  for (let index = 0; index < hooks.length; index++) {
+    const plugin = hooks[index];
+    if (plugin.family !== undefined) {
+      const earlierFamily = earlier.resolverFamilies?.[index] ?? null;
+      const laterFamily = later.resolverFamilies?.[index] ?? null;
+      if (earlierFamily === null || earlierFamily !== laterFamily) continue;
+    }
     const hook = plugin.hook;
-    const verdict: unknown = hook(earlier.view, later.view, { covers: laterCoversEarlier, defaultDrop });
+    const verdict: unknown = hook(earlier.view, later.view, { covers: laterCoversEarlier, earlierCoversLater, defaultDrop });
     if (verdict === null) continue;
     if (verdict === "earlier" || verdict === "later" || verdict === "none") return verdict;
     throw new MergerProtocolError("INVALID_RESOLVE_RESULT", `plugin "${plugin.name}" resolve() must return null, "earlier", "later", or "none"`, plugin.name, "resolve");
@@ -538,7 +718,7 @@ function resolvePair(earlier: RankedOccurrence, later: RankedOccurrence, overlap
   return defaultDrop;
 }
 
-function resolveAndDrop(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array): void {
+function resolveAndDrop(earlier: RankedOccurrence, later: RankedOccurrence, overlap: OverlapMode, hooks: readonly CompiledResolver[], dropped: Uint8Array): void {
   const verdict = resolvePair(earlier, later, overlap, hooks);
   if (verdict === "earlier") {
     dropped[earlier.id] = 1;
@@ -547,7 +727,7 @@ function resolveAndDrop(earlier: RankedOccurrence, later: RankedOccurrence, over
   }
 }
 
-function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array): void {
+function resolveQuadraticLaterPairs(earlierIndex: number, survivors: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly CompiledResolver[], dropped: Uint8Array): void {
   const earlier = survivors[earlierIndex];
   for (let laterIndex = earlierIndex + 1; laterIndex < survivors.length; laterIndex++) {
     const later = survivors[laterIndex];
@@ -563,7 +743,7 @@ function conditionPostings(root: ConditionNode, conditions: readonly string[]): 
 }
 
 function buildPairCandidateIndex(survivors: readonly RankedOccurrence[]): PairCandidateIndex | null {
-  const root: ConditionNode = {};
+  const root = createConditionNode();
   const postingMaps: Map<string, number[]>[] = [];
   const positions: number[][] = [];
   const postingPairBudget = (survivors.length * (survivors.length - 1)) / 2;
@@ -573,8 +753,8 @@ function buildPairCandidateIndex(survivors: readonly RankedOccurrence[]): PairCa
     const occurrence = survivors[occurrenceIndex];
     const postingMap = conditionPostings(root, occurrence.view.conditions);
     const occurrencePositions: number[] = [];
-    postingMaps.push(postingMap);
-    positions.push(occurrencePositions);
+    appendOwnArrayValue(postingMaps, postingMap);
+    appendOwnArrayValue(positions, occurrencePositions);
 
     for (const atom of occurrence.atoms) {
       let posting = postingMap.get(atom);
@@ -584,23 +764,23 @@ function buildPairCandidateIndex(survivors: readonly RankedOccurrence[]): PairCa
       }
       postingPairVisits += posting.length;
       if (postingPairVisits > postingPairBudget) return null;
-      occurrencePositions.push(posting.length);
-      posting.push(occurrenceIndex);
+      appendOwnArrayValue(occurrencePositions, posting.length);
+      appendOwnArrayValue(posting, occurrenceIndex);
     }
   }
 
   return { postingMaps, positions, postingPairVisits };
 }
 
-function resolveQuadraticPairs(survivors: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array): void {
+function resolveQuadraticPairs(survivors: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly CompiledResolver[], dropped: Uint8Array): void {
   for (let earlierIndex = 0; earlierIndex < survivors.length; earlierIndex++) {
     resolveQuadraticLaterPairs(earlierIndex, survivors, overlap, hooks, dropped);
   }
 }
 
-function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly NamedHook<ResolveHook>[], dropped: Uint8Array, filterSurvivors: boolean, linearSingletons: boolean): void {
-  if (linearSingletons) {
-    resolveSingletonWinners(occurrences, dropped);
+function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: OverlapMode, hooks: readonly CompiledResolver[], dropped: Uint8Array, filterSurvivors: boolean, linearMode: "singleton" | "static-prefix" | null): void {
+  if (linearMode !== null) {
+    resolveLinearWinners(occurrences, dropped, linearMode === "static-prefix");
     return;
   }
 
@@ -608,7 +788,7 @@ function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: Overlap
   if (filterSurvivors) {
     const active: RankedOccurrence[] = [];
     for (const occurrence of occurrences) {
-      if (!occurrence.opaque && dropped[occurrence.id] === 0) active.push(occurrence);
+      if (!occurrence.opaque && dropped[occurrence.id] === 0) appendOwnArrayValue(active, occurrence);
     }
     survivors = active;
   }
@@ -664,7 +844,7 @@ function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: Overlap
         if (candidateMarks[laterIndex] === mark) continue;
         candidateMarks[laterIndex] = mark;
         if (candidates.length !== 0 && laterIndex < candidates[candidates.length - 1]) candidatesInOrder = false;
-        candidates.push(laterIndex);
+        appendOwnArrayValue(candidates, laterIndex);
       }
     }
     if (!candidatesInOrder) candidates.sort((left, right) => left - right);
@@ -676,51 +856,89 @@ function resolvePairs(occurrences: readonly RankedOccurrence[], overlap: Overlap
 
 function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConflicts, overlap: OverlapMode, plugins: CompiledPlugins, viewToken: (raw: string) => MergerTokenView): string {
   const rawTokens = transformTokens(initialTokens, plugins.tokens, viewToken);
-  if (rawTokens.length < 2 && plugins.groups.length === 0 && plugins.finalizers.length === 0) return rawTokens[0] ?? "";
+  if (rawTokens.length < 2 && plugins.groups.length === 0 && plugins.finalizers.length === 0 && plugins.resolvers.length === 0) {
+    if (rawTokens.length === 0) return "";
+    const token = snapshotOwnValue(rawTokens, 0);
+    return token === MISSING_OWN_VALUE ? "" : ((token as string | null | undefined) ?? "");
+  }
 
   const occurrences: RankedOccurrence[] = [];
   let hasOpaque = false;
-  // Below the pair-index crossover, direct scans remain faster than building a
-  // second condition index. Stop tracking as soon as one wide footprint appears.
-  const trackSingletons = plugins.resolvers.length === 0 && rawTokens.length >= PAIR_INDEX_THRESHOLD;
-  let allSingletons = trackSingletons;
+  // Scoped resolvers declare exactly which occurrences they can observe. This
+  // permits a linear winner pass only when every family is null for this run.
+  const trackLinear = rawTokens.length >= PAIR_INDEX_THRESHOLD && plugins.resolvers.every((resolver) => resolver.family !== undefined);
+  let allSingletons = trackLinear;
+  let allSameStaticPrefix = trackLinear;
+  let firstStaticPrefix: string | undefined;
+  let firstStaticKeyword: boolean | undefined;
   let nonOpaqueCount = 0;
   for (let id = 0; id < rawTokens.length; id++) {
-    const occurrence = classifyOccurrence(rawTokens[id], id, plugins.groups, conflicts, viewToken);
+    const occurrence = classifyOccurrence(rawTokens[id], id, plugins.groups, plugins.resolvers, conflicts, viewToken);
     if (occurrence.opaque) {
       hasOpaque = true;
-    } else if (allSingletons) {
+    } else {
       nonOpaqueCount++;
       if (occurrence.atoms.length !== 1) allSingletons = false;
+      if (occurrence.dynamic === true) {
+        allSameStaticPrefix = false;
+      } else if (firstStaticPrefix === undefined) {
+        firstStaticPrefix = occurrence.view.prefix;
+        firstStaticKeyword = occurrence.view.keyword;
+      } else if (occurrence.view.prefix !== firstStaticPrefix || occurrence.view.keyword !== firstStaticKeyword) {
+        allSameStaticPrefix = false;
+      }
+      if (occurrence.resolverFamilies !== null) {
+        for (const family of occurrence.resolverFamilies) {
+          if (family === null) continue;
+          allSingletons = false;
+          allSameStaticPrefix = false;
+          break;
+        }
+      }
     }
-    occurrences.push(occurrence);
+    appendOwnArrayValue(occurrences, occurrence);
   }
 
   const dropped = new Uint8Array(occurrences.length);
   if (hasOpaque) exactDedupeOpaque(occurrences, dropped);
   const hasFinalizerDrops = runFinalizers(occurrences, plugins.finalizers, dropped, hasOpaque);
-  const linearSingletons = allSingletons && nonOpaqueCount >= PAIR_INDEX_THRESHOLD;
-  resolvePairs(occurrences, overlap, plugins.resolvers, dropped, hasOpaque || hasFinalizerDrops, linearSingletons);
+  const linearMode = nonOpaqueCount < PAIR_INDEX_THRESHOLD ? null : allSingletons ? "singleton" : allSameStaticPrefix ? "static-prefix" : null;
+  resolvePairs(occurrences, overlap, plugins.resolvers, dropped, hasOpaque || hasFinalizerDrops, linearMode);
 
   const output: string[] = [];
   for (const occurrence of occurrences) {
-    if (dropped[occurrence.id] === 0) output.push(occurrence.view.raw);
+    if (dropped[occurrence.id] === 0) appendOwnArrayValue(output, occurrence.view.raw);
   }
   return output.join(" ");
 }
 
-function isTemplateStringsArray(value: unknown): value is TemplateStringsArray {
-  return Array.isArray(value) && Object.hasOwn(value, "raw");
+function templateLiteralAt(strings: TemplateStringsArray, rawStrings: unknown, index: number): string {
+  const cooked = snapshotOwnValue(strings, index);
+  if (cooked === MISSING_OWN_VALUE) return "";
+  if (typeof cooked === "string") return cooked;
+  if (Array.isArray(rawStrings)) {
+    const raw = snapshotOwnValue(rawStrings, index);
+    if (typeof raw === "string") return raw;
+  }
+  return "";
 }
 
-function buildTemplateInput(strings: TemplateStringsArray, args: readonly unknown[]): string {
+function resolveTemplateExpression(input: unknown): string {
+  if (typeof input === "number" || typeof input === "bigint") return String(input);
+  return resolveValue(input as ClassValue);
+}
+
+function buildTemplateInput(strings: TemplateStringsArray, rawStrings: unknown, args: readonly unknown[]): string {
   let input = "";
-  for (let index = 0; index < strings.length; index++) {
-    const literal = strings[index];
-    if (literal) input += (input && " ") + literal;
-    if (index + 1 < args.length) {
-      const expression = resolveValue(args[index + 1] as ClassValue);
-      if (expression) input += (input && " ") + expression;
+  const length = snapshotArrayLength(strings);
+  if (length === null) {
+    throw new MergerProtocolError("INVALID_ARRAY_LENGTH", `tagged-template strings ${ARRAY_LENGTH_EXPECTATION}`);
+  }
+  for (let index = 0; index < length; index++) {
+    input += templateLiteralAt(strings, rawStrings, index);
+    if (index + 1 < length && index + 1 < args.length) {
+      const expression = resolveTemplateExpression(args[index + 1]);
+      input += expression;
     }
   }
   return input;
@@ -728,17 +946,42 @@ function buildTemplateInput(strings: TemplateStringsArray, args: readonly unknow
 
 /** Build a merger bound to static footprints, overlap mode, plugins, and cache. */
 export function createMerger(options: MergerOptions = {}): Merger {
-  const optionPlugins = options.plugins;
-  const pluginInput = optionPlugins === undefined ? [] : [...optionPlugins];
+  if (!isRecord(options)) {
+    throw new MergerProtocolError("INVALID_OPTIONS", "options must be an object");
+  }
+  const conflictInput = snapshotOptionalOwnValue(options, "conflicts");
+  const overlapInput = snapshotOptionalOwnValue(options, "overlap");
+  const optionPlugins = snapshotOptionalOwnValue(options, "plugins");
+  const cacheOptions = snapshotOptionalOwnValue(options, "cache");
+  if (overlapInput !== undefined && overlapInput !== "precise" && overlapInput !== "symmetric") {
+    throw new MergerProtocolError("INVALID_OPTIONS", 'options.overlap must be "precise" or "symmetric"');
+  }
+  if (optionPlugins !== undefined && !Array.isArray(optionPlugins)) {
+    throw new MergerProtocolError("INVALID_OPTIONS", "options.plugins must be an array");
+  }
+  const pluginInput = optionPlugins === undefined ? [] : optionPlugins;
   const plugins = compilePlugins(pluginInput);
-  const conflicts = composeConflicts(options.conflicts, plugins.metadata);
+  const optionConflicts = conflictInput === undefined ? undefined : validateConflictMeta(conflictInput, "<options.conflicts>");
+  const conflicts = composeConflicts(optionConflicts, plugins.metadata);
   const hooksObserveViews = plugins.tokens.length !== 0 || plugins.groups.length !== 0 || plugins.finalizers.length !== 0 || plugins.resolvers.length !== 0;
   const directOnly = !hooksObserveViews && conflicts.keywords.size === 0 && conflicts.overlaps.size === 0;
-  const overlap = options.overlap ?? "precise";
-  const cacheOptions = options.cache;
-  const max = cacheOptions === false ? 0 : (cacheOptions?.max ?? 1500);
+  const overlap = overlapInput ?? "precise";
+  let max = 1500;
+  if (cacheOptions === false) {
+    max = 0;
+  } else if (cacheOptions !== undefined) {
+    if (!isRecord(cacheOptions)) {
+      throw new MergerProtocolError("INVALID_CACHE_OPTIONS", "options.cache must be false or an object");
+    }
+    const configuredMax = snapshotOptionalOwnValue(cacheOptions, "max");
+    if (configuredMax !== undefined) {
+      if (typeof configuredMax !== "number" || !Number.isFinite(configuredMax) || !Number.isInteger(configuredMax) || configuredMax < 0) {
+        throw new MergerProtocolError("INVALID_CACHE_OPTIONS", "options.cache.max must be a finite non-negative integer");
+      }
+      max = configuredMax;
+    }
+  }
   const cache = max > 0 ? new Map<string, string>() : null;
-  const callSites = cache === null ? null : new WeakMap<TemplateStringsArray, Map<string, string>>();
 
   function run(input: string): string {
     if (cache !== null) {
@@ -750,7 +993,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
       }
     }
 
-    const expanded = expandGroups(input).trim();
+    const expanded = expandClassGroups(input).trim();
     const initialTokens = splitClassTokens(expanded);
     const output = directOnly ? mergeDirectTokens(initialTokens) : mergeTokens(initialTokens, conflicts, overlap, plugins, hooksObserveViews ? createRunViewToken() : parseTokenView);
 
@@ -763,20 +1006,10 @@ export function createMerger(options: MergerOptions = {}): Merger {
 
   function merger(...args: unknown[]): string {
     const first = args[0];
-    if (isTemplateStringsArray(first)) {
-      const input = buildTemplateInput(first, args);
-      if (callSites === null) return run(input);
-
-      const existingSite = callSites.get(first);
-      const cached = existingSite?.get(input);
-      if (cached !== undefined) return cached;
-
-      const output = run(input);
-      const site = existingSite ?? new Map<string, string>();
-      if (site.size >= 256) site.clear();
-      site.set(input, output);
-      if (existingSite === undefined) callSites.set(first, site);
-      return output;
+    const rawStrings = Array.isArray(first) ? snapshotOwnValue(first, "raw") : MISSING_OWN_VALUE;
+    if (rawStrings !== MISSING_OWN_VALUE) {
+      const input = buildTemplateInput(first as unknown as TemplateStringsArray, rawStrings, args);
+      return run(input);
     }
     return run(toClassString(args as ClassValue[]));
   }

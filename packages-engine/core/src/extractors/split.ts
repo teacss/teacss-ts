@@ -1,5 +1,5 @@
 import { expandGroups } from "../group";
-import { isHostStringArrayValue } from "../literal-internal";
+import { appendOwnArrayValue, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
 
@@ -103,7 +103,7 @@ function normalizeUnquotedClassAttributes(code: string): string {
       continue;
     }
     if (char === ">") {
-      replacements.push(...tagReplacements);
+      for (const replacement of tagReplacements) appendOwnArrayValue(replacements, replacement);
       tagReplacements = [];
       inTag = false;
       continue;
@@ -119,7 +119,7 @@ function normalizeUnquotedClassAttributes(code: string): string {
 
     let valueEnd = valueStart + 1;
     while (valueEnd < code.length && !/[\s"'`=<>]/.test(code[valueEnd])) valueEnd++;
-    tagReplacements.push({ end: valueEnd, start: index, valueStart });
+    appendOwnArrayValue(tagReplacements, { end: valueEnd, start: index, valueStart });
     index = valueEnd - 1;
   }
 
@@ -128,10 +128,12 @@ function normalizeUnquotedClassAttributes(code: string): string {
   let cursor = 0;
   for (const { end, start, valueStart } of replacements) {
     const value = code.slice(valueStart, end);
-    normalized.push(code.slice(cursor, start), " ".repeat(end - start - value.length - 2), `"${value}"`);
+    appendOwnArrayValue(normalized, code.slice(cursor, start));
+    appendOwnArrayValue(normalized, " ".repeat(end - start - value.length - 2));
+    appendOwnArrayValue(normalized, `"${value}"`);
     cursor = end;
   }
-  normalized.push(code.slice(cursor));
+  appendOwnArrayValue(normalized, code.slice(cursor));
   return normalized.join("");
 }
 
@@ -162,10 +164,20 @@ function isLineBreak(char: string | undefined): boolean {
   return charCode === 10 || charCode === 13 || charCode === 0x2028 || charCode === 0x2029;
 }
 
-function bracketRanges(code: string): Array<readonly [start: number, end: number]> {
+function isHostComputedKeyBeforeStringArray(code: string, end: number): boolean {
+  let valueStart = end;
+  while (/\s/.test(code[valueStart] ?? "")) valueStart++;
+  if (code[valueStart] !== ":") return false;
+  valueStart++;
+  while (/\s/.test(code[valueStart] ?? "")) valueStart++;
+  return code[valueStart] === "[" && isHostStringArrayStart(code, valueStart);
+}
+
+function bracketRanges(code: string, preserveHostComputedKeys = false): Array<readonly [start: number, end: number]> {
   const stack: number[] = [];
   const candidates: Array<readonly [number, number]> = [];
   let quotedRanges: Array<readonly [number, number]> = [];
+  let blockComment = false;
   let quote: string | undefined;
   let quoteStart = -1;
   let lastSplitBoundary = -1;
@@ -173,7 +185,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
     const ch = code[i];
     if (stack.length === 0) {
       if (ch === "[") {
-        stack.push(i);
+        appendOwnArrayValue(stack, i);
         quotedRanges = [];
       }
       continue;
@@ -182,8 +194,16 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
     if (isLineBreak(ch)) {
       stack.length = 0;
       quotedRanges = [];
+      blockComment = false;
       quote = undefined;
       quoteStart = -1;
+      continue;
+    }
+    if (blockComment) {
+      if (ch === "*" && code[i + 1] === "/") {
+        blockComment = false;
+        i++;
+      }
       continue;
     }
     if (quote) {
@@ -191,31 +211,36 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
         if (isLineBreak(code[i + 1])) {
           stack.length = 0;
           quotedRanges = [];
+          blockComment = false;
           quote = undefined;
           quoteStart = -1;
         } else if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
         i++;
       } else if (ch === quote) {
-        quotedRanges.push([quoteStart + 1, i]);
+        appendOwnArrayValue(quotedRanges, [quoteStart + 1, i]);
         quote = undefined;
         quoteStart = -1;
       }
       continue;
     }
-    if (ch === '"' || ch === "'") {
+    if (ch === "/" && code[i + 1] === "*") {
+      blockComment = true;
+      i++;
+    } else if (ch === '"' || ch === "'") {
       quote = ch;
       quoteStart = i;
     } else if (ch === "\\") {
       if (isLineBreak(code[i + 1])) {
         stack.length = 0;
         quotedRanges = [];
+        blockComment = false;
         quote = undefined;
         quoteStart = -1;
       }
       if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
       i++;
     } else if (ch === "[") {
-      stack.push(i);
+      appendOwnArrayValue(stack, i);
     } else if (ch === "]") {
       const start = stack.pop()!;
       const end = i + 1;
@@ -223,8 +248,8 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
       if (end !== start + 2 && lastSplitBoundary > start) {
         const attachedToValue = code[start - 1] === ":" || code[start - 1] === "@";
         const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
-        candidate = (attachedToValue && !isHostStringArrayValue(code, start, end)) || attachedToDeclaration;
-        if (candidate) candidates.push([start, end]);
+        candidate = (attachedToValue && !isHostArrayStart(code, start)) || (attachedToDeclaration && !(preserveHostComputedKeys && isHostComputedKeyBeforeStringArray(code, end)));
+        if (candidate) appendOwnArrayValue(candidates, [start, end]);
       }
       if (stack.length === 0) {
         if (!candidate) {
@@ -232,7 +257,7 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
           // contain arbitrary TeaCSS values that still need atomic restoration.
           for (const [quotedStart, quotedEnd] of quotedRanges) {
             for (const [nestedStart, nestedEnd] of bracketRanges(code.slice(quotedStart, quotedEnd))) {
-              candidates.push([quotedStart + nestedStart, quotedStart + nestedEnd]);
+              appendOwnArrayValue(candidates, [quotedStart + nestedStart, quotedStart + nestedEnd]);
             }
           }
         }
@@ -243,13 +268,138 @@ function bracketRanges(code: string): Array<readonly [start: number, end: number
 
   const ranges: Array<readonly [number, number]> = [];
   for (const candidate of candidates.sort(([leftStart, leftEnd], [rightStart, rightEnd]) => leftStart - rightStart || rightEnd - leftEnd)) {
-    if (ranges.length === 0 || candidate[0] >= ranges.at(-1)![1]) ranges.push(candidate);
+    if (ranges.length === 0 || candidate[0] >= ranges.at(-1)![1]) appendOwnArrayValue(ranges, candidate);
   }
   return ranges;
 }
 
-function maskBracketRegions(code: string, map: Map<string, string>): string {
-  const ranges = bracketRanges(code);
+const attachedPropertyRE = /^(?:--?[\w-]+|[A-Z_$][\w$-]*|@teacss-skip-bracket-[\da-z]{6})$/i;
+
+function isAttachedFunctionStart(code: string, start: number): boolean {
+  let functionStart = start;
+  while (functionStart > 0 && /[\w-]/.test(code[functionStart - 1])) functionStart--;
+  if (functionStart === start || code[functionStart - 1] !== ":") return false;
+  const propertyEnd = functionStart - 1;
+  let propertyStart = propertyEnd;
+  while (propertyStart > 0 && /[\w$@-]/.test(code[propertyStart - 1])) propertyStart--;
+  if (!attachedPropertyRE.test(code.slice(propertyStart, propertyEnd))) return false;
+
+  let previous = propertyStart - 1;
+  while (previous >= 0 && /\s/.test(code[previous])) previous--;
+  return previous < 0 || !"{,?".includes(code[previous]);
+}
+
+function attachedParenthesisRanges(code: string): Array<readonly [start: number, end: number]> {
+  interface ParenthesisFrame {
+    attached: boolean;
+    containsGroupBrace: boolean;
+    outerQuote: string | undefined;
+    start: number;
+  }
+
+  const candidates: Array<readonly [number, number]> = [];
+  const stack: ParenthesisFrame[] = [];
+  const bracketClosers: string[] = [];
+  let blockComment = false;
+  let outerQuote: string | undefined;
+  let quote: string | undefined;
+  let recoverableBracketClose = -1;
+
+  const recoverMalformedBracket = (): void => {
+    if (recoverableBracketClose < 0 || stack.length === 0) return;
+    const frame = stack.at(-1)!;
+    if (frame.attached && frame.containsGroupBrace) appendOwnArrayValue(candidates, [frame.start, recoverableBracketClose + 1]);
+    recoverableBracketClose = -1;
+  };
+
+  for (let index = 0; index < code.length; index++) {
+    const char = code[index];
+    if (stack.length === 0) {
+      if (outerQuote) {
+        if (outerQuote !== "`" && isLineBreak(char)) outerQuote = undefined;
+        else if (char === "\\") index++;
+        else if (char === outerQuote) outerQuote = undefined;
+        else if (char === "(" && isAttachedFunctionStart(code, index)) appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote, start: index });
+      } else if (char === '"' || char === "'" || char === "`") {
+        outerQuote = char;
+      } else if (char === "(" && isAttachedFunctionStart(code, index)) {
+        appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote: undefined, start: index });
+      }
+      continue;
+    }
+    if (isLineBreak(char)) {
+      recoverMalformedBracket();
+      stack.length = 0;
+      bracketClosers.length = 0;
+      blockComment = false;
+      quote = undefined;
+      if (outerQuote !== "`") outerQuote = undefined;
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      else if (char === "{") stack.at(-1)!.containsGroupBrace = true;
+      continue;
+    }
+    if (blockComment) {
+      if (char === "*" && code[index + 1] === "/") {
+        blockComment = false;
+        index++;
+      }
+      continue;
+    }
+    const sourceQuote = stack[0]!.outerQuote;
+    if (char === "/" && code[index + 1] === "*") {
+      blockComment = true;
+      index++;
+    } else if (sourceQuote && char === sourceQuote) {
+      recoverMalformedBracket();
+      stack.length = 0;
+      bracketClosers.length = 0;
+      blockComment = false;
+      outerQuote = undefined;
+    } else if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+    } else if (char === "\\") {
+      index++;
+    } else if (bracketClosers.length > 0) {
+      if (char === "[") {
+        appendOwnArrayValue(bracketClosers, "]");
+      } else if (char === "(") {
+        appendOwnArrayValue(bracketClosers, ")");
+      } else if (char === bracketClosers.at(-1)) {
+        bracketClosers.pop();
+        if (bracketClosers.length === 0) {
+          recoverableBracketClose = -1;
+        } else if (char === ")") {
+          recoverableBracketClose = index;
+        }
+      } else if (char === "{") {
+        stack.at(-1)!.containsGroupBrace = true;
+      }
+    } else if (char === "[") {
+      appendOwnArrayValue(bracketClosers, "]");
+    } else if (char === "{") {
+      stack.at(-1)!.containsGroupBrace = true;
+    } else if (char === "(") {
+      appendOwnArrayValue(stack, { attached: isAttachedFunctionStart(code, index), containsGroupBrace: false, outerQuote: sourceQuote, start: index });
+    } else if (char === ")") {
+      const frame = stack.pop()!;
+      if (frame.attached && frame.containsGroupBrace) appendOwnArrayValue(candidates, [frame.start, index + 1]);
+      if (frame.containsGroupBrace && stack.length > 0) stack.at(-1)!.containsGroupBrace = true;
+    }
+  }
+  recoverMalformedBracket();
+
+  const ranges: Array<readonly [number, number]> = [];
+  for (const candidate of candidates.sort(([leftStart, leftEnd], [rightStart, rightEnd]) => leftStart - rightStart || rightEnd - leftEnd)) {
+    if (ranges.length === 0 || candidate[0] >= ranges.at(-1)![1]) appendOwnArrayValue(ranges, candidate);
+  }
+  return ranges;
+}
+
+function maskRanges(code: string, ranges: ReadonlyArray<readonly [start: number, end: number]>, map: Map<string, string>): string {
   if (!ranges.length) return code;
   const sourceKeys = new Set([...code.matchAll(bracketSkipRE)].map((match) => match[0]));
   const occupied = new Set([...map.keys(), ...sourceKeys]);
@@ -269,26 +419,47 @@ function maskBracketRegions(code: string, map: Map<string, string>): string {
     }
     occupied.add(key);
     map.set(key, matched);
-    out.push(code.slice(cursor, start), key);
+    appendOwnArrayValue(out, code.slice(cursor, start));
+    appendOwnArrayValue(out, key);
     cursor = end;
   }
-  out.push(code.slice(cursor));
+  appendOwnArrayValue(out, code.slice(cursor));
   return out.join("");
 }
 
+function maskBracketRegions(code: string, map: Map<string, string>, preserveHostComputedKeys = false): string {
+  return maskRanges(code, bracketRanges(code, preserveHostComputedKeys), map);
+}
+
+function maskAttachedParentheses(code: string, map: Map<string, string>): string {
+  return maskRanges(code, attachedParenthesisRanges(code), map);
+}
+
 function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): string {
-  return code.replace(bracketSkipRE, (key) => map.get(key) ?? key);
+  let restored = code;
+  for (let depth = 0; depth < map.size && restored.includes(bracketSkipFlag); depth++) {
+    const next = restored.replace(bracketSkipRE, (key) => map.get(key) ?? key);
+    if (next === restored) break;
+    restored = next;
+  }
+  return restored;
 }
 
 export function splitCode(code: string): string[] {
+  const skipMap = new Map<string, string>();
+  // Protect only utility-shaped bracket regions before group expansion. This
+  // keeps group-like literal text intact without hiding JavaScript arrays whose
+  // string elements may themselves contain native TeaCSS groups.
+  if (code.includes("[")) code = maskBracketRegions(code, skipMap, true);
+  if (code.includes("(")) code = maskAttachedParentheses(code, skipMap);
+
   // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
   code = expandGroups(code);
-
-  if (!code.includes("[")) return code.split(defaultSplitRE);
-
-  const skipMap = new Map<string, string>();
-  code = maskBracketRegions(code, skipMap);
+  // Group expansion can expose bracket literals that previously looked like a
+  // host object value (`{content:[…];…}`). Mask those on the expanded text too.
+  if (code.includes("[")) code = maskBracketRegions(code, skipMap);
+  if (code.includes("(")) code = maskAttachedParentheses(code, skipMap);
   const tokens = code.split(defaultSplitRE);
   if (!skipMap.size) return tokens;
   return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));

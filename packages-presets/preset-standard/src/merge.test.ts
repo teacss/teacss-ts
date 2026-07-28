@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createMerger, type MergerTokenView } from "@teacss/classes";
+import { createMerger, type MergerPlugin, type MergerTokenView } from "@teacss/classes";
 import * as mergeEntry from "./merge";
 import { cn, createStandardMerger, pluginStandard } from "./merge";
 
@@ -9,6 +9,15 @@ function view(raw: string, prefix: string, value: string | undefined, keyword: b
   return { raw, prefix, body: raw, value, keyword, conditions: [], important: false };
 }
 
+function captureError(run: () => unknown): { readonly code?: string } {
+  try {
+    run();
+  } catch (error) {
+    return error as { readonly code?: string };
+  }
+  return {};
+}
+
 describe("standard merge plugin", () => {
   it("is self-contained and has no token transform", () => {
     expect(Object.keys(mergeEntry).sort()).toEqual(["cn", "createStandardMerger", "pluginStandard"]);
@@ -16,8 +25,27 @@ describe("standard merge plugin", () => {
     expect(pluginStandard.conflicts).toEqual(conflicts);
     expect(typeof pluginStandard.group).toEqual("function");
     expect(typeof pluginStandard.resolve).toEqual("function");
+    expect(typeof pluginStandard.resolveFamily).toEqual("function");
     expect(typeof pluginStandard.finalize).toEqual("function");
     expect(pluginStandard.tokens).toEqual(undefined);
+  });
+
+  it("skips the scoped resolver for repeated static prefixes", () => {
+    let resolverCalls = 0;
+    const standardResolve = pluginStandard.resolve!;
+    const instrumented: typeof pluginStandard = {
+      ...pluginStandard,
+      name: "instrumented-standard",
+      resolve(earlier, later, context) {
+        resolverCalls++;
+        return standardResolve(earlier, later, context);
+      },
+    };
+    const merge = createMerger({ cache: false, plugins: [instrumented] });
+    const input = `${"p:1 ".repeat(63)}p:64`;
+
+    expect(merge(input)).toEqual("p:64");
+    expect(resolverCalls).toEqual(0);
   });
 
   it("matches explicit generic composition", () => {
@@ -34,6 +62,89 @@ describe("standard merge plugin", () => {
     });
 
     expect(merge("p:4", "p:8", "keep:first", "keep:second")).toEqual("p:8 keep:first keep:second");
+  });
+
+  it("ignores inherited standard-merger plugins", () => {
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, "plugins");
+    Object.defineProperty(Object.prototype, "plugins", {
+      configurable: true,
+      value: [{ name: "inherited", tokens: () => [] }],
+      writable: true,
+    });
+    try {
+      const merge = createStandardMerger({});
+
+      expect(merge("p:4 p:8")).toEqual("p:8");
+    } finally {
+      if (previous === undefined) delete (Object.prototype as Record<string, unknown>).plugins;
+      else Object.defineProperty(Object.prototype, "plugins", previous);
+    }
+  });
+
+  it("snapshots standard-merger plugin arrays without trusting their iterator", () => {
+    const plugins = new Proxy([{ name: "" }], {
+      get(target, property, receiver) {
+        if (property === Symbol.iterator)
+          return function* validIterator() {
+            yield { name: "valid" };
+          };
+        return Reflect.get(target, property, receiver);
+      },
+    }) as readonly MergerPlugin[];
+    const error = captureError(() => createStandardMerger({ plugins }));
+
+    expect(error.code).toEqual("INVALID_PLUGIN_NAME");
+  });
+
+  it("snapshots own plugin descriptors without trusting Proxy get traps", () => {
+    const safePlugins = new Proxy([{ name: "safe" }], {
+      get(target, property, receiver) {
+        if (property === "0") return { name: "evil", tokens: () => [] };
+        return Reflect.get(target, property, receiver);
+      },
+    }) as readonly MergerPlugin[];
+    const options = new Proxy(
+      { plugins: safePlugins },
+      {
+        get(target, property, receiver) {
+          if (property === "plugins") return [{ name: "evil", tokens: () => [] }];
+          return Reflect.get(target, property, receiver);
+        },
+      },
+    );
+    const merge = createStandardMerger(options);
+
+    expect(merge("p:1")).toEqual("p:1");
+  });
+
+  it("delegates malformed standard-merger plugin options to generic validation", () => {
+    const error = captureError(() => createStandardMerger({ plugins: {} as unknown as readonly MergerPlugin[] }));
+
+    expect(error.code).toEqual("INVALID_OPTIONS");
+  });
+
+  it("rejects a maximum-length plugin array with a stable protocol error", () => {
+    const plugins = new Array(0xffff_ffff) as MergerPlugin[];
+    const error = captureError(() => createStandardMerger({ plugins }));
+
+    expect(error.code).toEqual("INVALID_OPTIONS");
+  });
+
+  it("rejects forged plugin-array lengths with stable protocol errors", () => {
+    const pluginsWithLength = (length: number) =>
+      new Proxy([] as MergerPlugin[], {
+        getOwnPropertyDescriptor(target, property) {
+          const descriptor = Reflect.getOwnPropertyDescriptor(target, property);
+          if (property === "length" && descriptor && "value" in descriptor) return { ...descriptor, value: length };
+          return descriptor;
+        },
+      });
+
+    expect(captureError(() => createStandardMerger({ plugins: pluginsWithLength(-1) })).code).toEqual("INVALID_OPTIONS");
+    expect(captureError(() => createStandardMerger({ plugins: pluginsWithLength(1.5) })).code).toEqual("INVALID_OPTIONS");
+    expect(captureError(() => createStandardMerger({ plugins: pluginsWithLength(Number.NaN) })).code).toEqual("INVALID_OPTIONS");
+    expect(captureError(() => createStandardMerger({ plugins: pluginsWithLength(Number.POSITIVE_INFINITY) })).code).toEqual("INVALID_OPTIONS");
+    expect(captureError(() => createStandardMerger({ plugins: pluginsWithLength(0x1_0000_0000) })).code).toEqual("INVALID_OPTIONS");
   });
 
   it("composes standard CSS atoms with additional plugin footprints", () => {
@@ -190,6 +301,18 @@ describe("gradient and image footprints", () => {
     expect(cn("border-image:[url(border.png)_30]!", "border-image-source:none")).toEqual("border-image:[url(border.png)_30]!");
   });
 
+  it("keeps partial border-image overlaps when only the narrower token is important", () => {
+    expect(cn("border-image-source:none!", "border-image:[url(border.png)_30]")).toEqual("border-image-source:none! border-image:[url(border.png)_30]");
+    expect(cn("border-image:[url(border.png)_30]", "border-image-source:none!")).toEqual("border-image:[url(border.png)_30] border-image-source:none!");
+    expect(cn("border-g:linear!", "border-image:[url(border.png)_30]")).toEqual("border-g:linear! border-image:[url(border.png)_30]");
+    expect(cn("border-image:[url(border.png)_30]", "border-g:linear!")).toEqual("border-image:[url(border.png)_30] border-g:linear!");
+  });
+
+  it("lets an important border-image shorthand replace only fully covered source tokens", () => {
+    expect(cn("border-image-source:none", "border-image:[url(border.png)_30]!")).toEqual("border-image:[url(border.png)_30]!");
+    expect(cn("border-image:[url(border.png)_30]!", "border-g:linear")).toEqual("border-image:[url(border.png)_30]! border-g:linear");
+  });
+
   it("keeps different generated mask families and replaces equal families", () => {
     expect(cn("mask-g-linear", "mask-g-radial", "mask-g-conic")).toEqual("mask-g-linear mask-g-radial mask-g-conic");
     expect(cn("mask-g-linear", "mask-g-linear")).toEqual("mask-g-linear");
@@ -214,8 +337,8 @@ describe("gradient and image footprints", () => {
     expect(cn("g-1-color:red", "g-1-position:20")).toEqual("g-1-color:red g-1-position:20");
     expect(cn("mask-g-linear-1-color:red", "mask-g-linear-1:foo")).toEqual("mask-g-linear-1:foo");
     expect(cn("mask-g-conic-1:foo", "mask-g-conic-1-angle:45")).toEqual("mask-g-conic-1-angle:45");
-    expect(cn("g-1:red!", "g-1-color:blue")).toEqual("g-1:red!");
-    expect(cn("g-1:red", "g-1-color:blue!")).toEqual("g-1-color:blue!");
+    expect(cn("g-1:red!", "g-1-color:blue")).toEqual("g-1:red! g-1-color:blue");
+    expect(cn("g-1:red", "g-1-color:blue!")).toEqual("g-1:red g-1-color:blue!");
   });
 
   it("classifies explicit mask-edge stops only from prefix shape", () => {

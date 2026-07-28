@@ -63,6 +63,25 @@ describe("parseClassToken — literal regions are not split", () => {
     expect(t.body).toEqual("content:[a\\]@literal]");
     expect(t.conditions).toEqual(["hover"]);
   });
+
+  test("CSS block comments cannot close attached literal regions", () => {
+    const functionToken = parseClassToken("x:fn(/*)*/@fake)@hover");
+    const bracketToken = parseClassToken("x:[/*]*/@fake]@hover");
+
+    expect(functionToken.body).toEqual("x:fn(/*)*/@fake)");
+    expect(functionToken.value).toEqual("fn(/*)*/@fake)");
+    expect(functionToken.conditions).toEqual(["hover"]);
+    expect(bracketToken.body).toEqual("x:[/*]*/@fake]");
+    expect(bracketToken.value).toEqual("[/*]*/@fake]");
+    expect(bracketToken.conditions).toEqual(["hover"]);
+  });
+
+  test("keeps depth-zero comment-like text on the ordinary token path", () => {
+    const token = parseClassToken("x:value/*)*/@hover");
+
+    expect(token.body).toEqual("x:value/*)*/");
+    expect(token.conditions).toEqual(["hover"]);
+  });
 });
 
 describe("parseClassToken — important", () => {
@@ -133,6 +152,40 @@ describe("parseClassToken — conditions", () => {
     const t = parseClassToken("bg:red@>li:hover");
     expect(t.value).toBe("red");
     expect(t.conditions).toEqual([">li:hover"]);
+  });
+
+  test("isolates parser arrays from getter-only numeric prototype fields", () => {
+    const previousZero = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const previousOne = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    let token: ReturnType<typeof parseClassToken> | undefined;
+    let error: unknown;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "prototype-zero";
+      },
+    });
+    Object.defineProperty(Array.prototype, "1", {
+      configurable: true,
+      get() {
+        return "prototype-one";
+      },
+    });
+
+    try {
+      token = parseClassToken("x:fn(/*)*/@fake)@hover@focus");
+    } catch (caught) {
+      error = caught;
+    } finally {
+      if (previousZero === undefined) Reflect.deleteProperty(Array.prototype, "0");
+      else Object.defineProperty(Array.prototype, "0", previousZero);
+      if (previousOne === undefined) Reflect.deleteProperty(Array.prototype, "1");
+      else Object.defineProperty(Array.prototype, "1", previousOne);
+    }
+
+    expect(error).toEqual(undefined);
+    expect(token?.body).toEqual("x:fn(/*)*/@fake)");
+    expect(token?.conditions).toEqual(["hover", "focus"]);
   });
 });
 

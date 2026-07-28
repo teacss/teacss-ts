@@ -1,5 +1,5 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
-import { escapeRegExp, expandGroups, expandVariantGroup, hash, splitClassTokens } from "@teacss/core";
+import { escapeRegExp, expandClassGroups, expandVariantGroup, hash, splitClassTokens } from "@teacss/core";
 
 interface RegisteredCompileClass {
   body: string;
@@ -215,7 +215,7 @@ export default function transformerCompileClass(options: CompileClassOptions = {
           const start = match.index!;
           if (guardEscapedOpening && isEscaped(s.original, start)) continue;
           const expandedBody = match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim());
-          const bodyTokens = splitClassTokens(expandGroups(expandedBody));
+          const bodyTokens = splitClassTokens(expandClassGroups(expandedBody));
           let body = bodyTokens.join(" ");
 
           const replacements = [];

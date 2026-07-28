@@ -90,8 +90,8 @@ describe("screen-reader", () => {
   assertMerge(["sr:only", "sr:visible"], "sr:visible");
   assertMerge(["sr:visible", "sr:only"], "sr:only");
   assertMerge(["sr:only!", "sr:visible"], "sr:only!");
-  assertMerge(["sr:visible!", "sr:only"], "sr:visible!");
-  assertMerge(["sr:only", "sr:visible!"], "sr:visible!");
+  assertMerge(["sr:visible!", "sr:only"], "sr:visible! sr:only");
+  assertMerge(["sr:only", "sr:visible!"], "sr:only sr:visible!");
   assertMerge(["sr:visible", "sr:only!"], "sr:only!");
   assertMerge(["sr:only!", "sr:visible!"], "sr:visible!");
   assertMerge(["sr:visible!", "sr:only!"], "sr:only!");
@@ -103,7 +103,7 @@ describe("screen-reader", () => {
   assertMerge(["position:relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2", "sr:visible"], "border-width:2 sr:visible");
   assertMerge(["border-width:2", "sr:visible"], "border-width:2 sr:visible");
   assertMerge(["border-width:2", "sr:only"], "sr:only");
-  assertMerge(["w:4!", "sr:only"], "w:4!");
+  assertMerge(["w:4!", "sr:only"], "w:4! sr:only");
   assertMerge(["w:4", "sr:only!"], "sr:only!");
   assertMerge(["w:4@hover", "sr:only"], "w:4@hover sr:only");
   assertMerge(["w:4@hover", "sr:only@hover"], "sr:only@hover");

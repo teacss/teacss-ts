@@ -6,6 +6,10 @@ describe("splitClassTokens", () => {
     expect(splitClassTokens('content:["hello world"] grid-cols:[repeat(2, minmax(0, 1fr))] p:4')).toEqual(['content:["hello world"]', "grid-cols:[repeat(2, minmax(0, 1fr))]", "p:4"]);
   });
 
+  test("ignores closing brackets inside CSS comments", () => {
+    expect(splitClassTokens("x:[/*]*/a b] p:4")).toEqual(["x:[/*]*/a b]", "p:4"]);
+  });
+
   test("keeps the existing whitespace-only treatment of quotes and semicolons", () => {
     expect(splitClassTokens('alpha;"beta gamma" delta;epsilon')).toEqual(['alpha;"beta', 'gamma"', "delta;epsilon"]);
     expect(splitClassTokens('"[alpha beta]:gamma" delta')).toEqual(['"[alpha', 'beta]:gamma"', "delta"]);
@@ -21,6 +25,26 @@ describe("splitClassTokens", () => {
 
   test("treats escaped whitespace as the same class-list boundary", () => {
     expect(splitClassTokens(String.raw`broken:"\ content:["hello world"] content:["good"]`)).toEqual(['broken:"\\', 'content:["hello world"]', 'content:["good"]']);
+  });
+
+  test("does not read or write inherited numeric array accessors", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let result: string[] | undefined;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "polluted";
+      },
+      set() {},
+    });
+    try {
+      result = splitClassTokens('content:["hello world"] p:4');
+    } finally {
+      if (previous === undefined) delete (Array.prototype as unknown as Record<string, unknown>)["0"];
+      else Object.defineProperty(Array.prototype, "0", previous);
+    }
+
+    expect(result).toEqual(['content:["hello world"]', "p:4"]);
   });
 });
 

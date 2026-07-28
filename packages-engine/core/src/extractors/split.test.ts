@@ -34,8 +34,40 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
     expect(splitCode("{p:4;m:2}@hover")).toEqual(["p:4@hover", "m:2@hover"]);
   });
 
+  it("keeps grouped conditions attached inside source comments", () => {
+    expect(splitCode("/* {p:4;m:2}@hover */")).toEqual(["/*", "p:4@hover", "m:2@hover", "*/"]);
+  });
+
   it("keeps bracket boundaries atomic while distributing a group condition", () => {
     expect(splitCode('{content:["a;b}"];m:[1px]}@hover')).toEqual(['content:["a;b}"]@hover', "m:[1px]@hover"]);
+  });
+
+  it("does not expand group-like braces inside an attached bracket literal", () => {
+    expect(splitCode('content:["{a;b}"] p:4')).toEqual(['content:["{a;b}"]', "p:4"]);
+  });
+
+  it("does not expand or split group-like braces inside an attached function literal", () => {
+    expect(splitCode("custom:fn({a;b}) p:4")).toEqual(["custom:fn({a;b})", "p:4"]);
+    expect(splitCode('custom:fn("{a;b}") p:4')).toEqual(['custom:fn("{a;b}")', "p:4"]);
+    expect(splitCode("custom:fn(x:[a b],{c;d}) p:4")).toEqual(["custom:fn(x:[a b],{c;d})", "p:4"]);
+    expect(splitCode("custom:fn(x:[)]{a;b}) p:4")).toEqual(["custom:fn(x:[)]{a;b})", "p:4"]);
+    expect(splitCode("custom:fn(x:[(]{a;b}) p:4")).toEqual(["custom:fn(x:[(]{a;b})", "p:4"]);
+    expect(splitCode("custom:fn(x:[inner(])tail]{a;b}) p:4")).toEqual(["custom:fn(x:[inner(])tail]{a;b})", "p:4"]);
+  });
+
+  it("ignores closing delimiters inside CSS comments in attached literals", () => {
+    expect(splitCode("custom:fn(/*)*/{a;b}) p:4")).toEqual(["custom:fn(/*)*/{a;b})", "p:4"]);
+    expect(splitCode("x:[/*]*/{a;b}] p:4")).toEqual(["x:[/*]*/{a;b}]", "p:4"]);
+  });
+
+  it("keeps attached bracket literals in function arguments without relying on braces", () => {
+    expect(splitCode("custom:fn(x:[a;b]) p:4")).toEqual(["custom:fn(x:[a;b])", "p:4"]);
+    expect(splitCode("custom:fn(x:[a b]) p:4")).toEqual(["custom:fn(x:[a b])", "p:4"]);
+  });
+
+  it("protects an attached function after its containing TeaCSS group expands", () => {
+    expect(splitCode("{custom:fn({a;b});p:4}@hover")).toEqual(["custom:fn({a;b})@hover", "p:4@hover"]);
+    expect(splitCode('{custom:fn("x;{a;b}");p:4}@hover')).toEqual(['custom:fn("x;{a;b}")@hover', "p:4@hover"]);
   });
 });
 
@@ -87,12 +119,64 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
+  it("keeps many unmatched attached functions on a linear-time path", () => {
+    const source = "p:fn(".repeat(20_000);
+    const startedAt = performance.now();
+    const result = splitCode(source);
+
+    expect(result.length).toEqual(1);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  it("recovers after an unmatched attached function and protects a later valid one", () => {
+    expect(splitCode("broken:fn( valid:fn({a;b}) p:4")).toEqual(["broken:fn(", "valid:fn({a;b})", "p:4"]);
+    expect(splitCode("broken:fn( p:4 custom:fn({a;b})")).toEqual(["broken:fn(", "p:4", "custom:fn({a;b})"]);
+    expect(splitCode("broken:fn(\nvalid:fn({c;d}) m:2")).toEqual(["broken:fn(", "valid:fn({c;d})", "m:2"]);
+  });
+
+  it("recovers at a host-string boundary after an unmatched attached function", () => {
+    const result = tokens("const bad=\"broken:fn(\"; const good='custom:fn({a;b}) p:4'");
+
+    expect(result).toEqual(expect.arrayContaining(["broken:fn(", "custom:fn({a;b})", "p:4"]));
+  });
+
+  it("recovers from an unterminated single-line host quote at the next line", () => {
+    const result = splitCode('const bad="unterminated\n<div class=\'custom:fn("{a;b}") p:4\'>');
+
+    expect(result.includes('custom:fn("{a;b}")')).toEqual(true);
+    expect(result.includes("p:4")).toEqual(true);
+  });
+
   it("does not confuse selector-prefixed arbitrary declarations with computed object keys", () => {
     expect(tokens('[&]:content:["p:4"]')).toEqual(['[&]:content:["p:4"]']);
   });
 
   it("distributes grouped conditions inside compact object string arrays", () => {
     expect(tokens('const variants = { active:["{p:4;m:2}@hover"] }')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+  });
+
+  it("distributes grouped conditions inside JavaScript string arrays", () => {
+    expect(tokens('const classes = ["{p:4;m:2}@hover"]')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+  });
+
+  it("distributes grouped conditions inside host function calls and JavaScript grouping", () => {
+    expect(tokens('const fromCall = fn("{p:4;m:2}@hover")')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+    expect(tokens('const grouped = ("{d:flex;d:grid}@hover")')).toEqual(expect.arrayContaining(["d:flex@hover", "d:grid@hover"]));
+  });
+
+  it("does not mask compact host object function values that contain native groups", () => {
+    expect(tokens('const compact={active:fn("{p:4;m:2}@hover")}')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+    expect(tokens('const spaced={ active:fn("{d:flex;d:grid}@hover")}')).toEqual(expect.arrayContaining(["d:flex@hover", "d:grid@hover"]));
+    expect(tokens('call({active:fn("{m:2;p:4}@focus")})')).toEqual(expect.arrayContaining(["m:2@focus", "p:4@focus"]));
+    expect(tokens("const templated={active:fn(`{i:block;i:none}@active`)}")).toEqual(expect.arrayContaining(["i:block@active", "i:none@active"]));
+    expect(tokens('const later={first:0,active:fn("{p:2;m:1}@focus")}')).toEqual(expect.arrayContaining(["p:2@focus", "m:1@focus"]));
+    expect(tokens('const branch=ready?active:fn("{d:none;d:block}@hover")')).toEqual(expect.arrayContaining(["d:none@hover", "d:block@hover"]));
+    expect(tokens('const nested={active:fn({classes:["{p:1;m:1}@active"]})}')).toEqual(expect.arrayContaining(["p:1@active", "m:1@active"]));
+  });
+
+  it("does not mask mixed-expression host arrays that contain native groups", () => {
+    expect(tokens('const cfg={active:[ok&&"{p:4;m:2}@hover"]}')).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+    expect(tokens('const cfg={first:0,active:[ok&&"{d:flex;d:grid}@focus"]}')).toEqual(expect.arrayContaining(["d:flex@focus", "d:grid@focus"]));
   });
 
   it("masks the matched bracket occurrence when the same text appears earlier", () => {
@@ -207,6 +291,26 @@ describe("splitCode — bracket regions survive the split", () => {
   it("leaves an unterminated `[` to the plain split path (degrades, no crash)", () => {
     expect(tokens("p:[unterminated flex")).toEqual(["p:[unterminated", "flex"]);
   });
+
+  it("does not read or write inherited numeric array accessors while splitting", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let result: string[] | undefined;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "polluted";
+      },
+      set() {},
+    });
+    try {
+      result = splitCode('content:["a b"] p:4');
+    } finally {
+      if (previous === undefined) delete (Array.prototype as unknown as Record<string, unknown>)["0"];
+      else Object.defineProperty(Array.prototype, "0", previous);
+    }
+
+    expect(result).toEqual(['content:["a b"]', "p:4"]);
+  });
 });
 
 describe("extractorSplit", () => {
@@ -257,5 +361,25 @@ describe("extractorSplit", () => {
 
     expect(unquotedFirst.filter((token) => token === "p:4" || token === "m:2")).toEqual(["p:4", "m:2"]);
     expect(quotedFirst.filter((token) => token === "p:4" || token === "m:2")).toEqual(["m:2", "p:4"]);
+  });
+
+  it("normalizes unquoted class attributes without inherited numeric array accessors", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let result: string[] | undefined;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "polluted";
+      },
+      set() {},
+    });
+    try {
+      result = extractorSplit.extract!({ code: "<div class=p:4></div>", id: "x.html" } as never) as string[];
+    } finally {
+      if (previous === undefined) delete (Array.prototype as unknown as Record<string, unknown>)["0"];
+      else Object.defineProperty(Array.prototype, "0", previous);
+    }
+
+    expect(result?.includes("p:4")).toEqual(true);
   });
 });

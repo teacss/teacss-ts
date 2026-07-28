@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, publicPackageDistError, recipeIdentityFailureError } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, publicPackageDistError, recipeIdentityFailureError, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires every public workspace package to have a built dist directory", () => {
@@ -35,5 +35,15 @@ describe("packaging policy", () => {
         throw new TypeError("expected a recipe created by this definer");
       }),
     ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this definer"');
+  });
+
+  it("applies independent raw and gzip budgets to each configured runtime graph", () => {
+    const results = [
+      { label: "@teacss/classes", reachableRawBytes: 30_001, reachableGzipBytes: 9_500 },
+      { label: "teacss", reachableRawBytes: 120_000, reachableGzipBytes: 37_792 },
+      { label: "@teacss/unbudgeted", reachableRawBytes: 999_999, reachableGzipBytes: 999_999 },
+    ];
+
+    expect(runtimeGraphBudgetErrors(results)).toEqual(["@teacss/classes: deduplicated runtime graph is 30001 raw bytes (baseline budget: 30000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
   });
 });

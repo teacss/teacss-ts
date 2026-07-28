@@ -49,6 +49,11 @@ quotes, semicolons, and group syntax as ordinary token content; source
 extraction remains a separate, broader boundary. The default source extractor
 also recognizes valid unquoted HTML class values such as `class=p:4`.
 
+Use `expandGroups()` when scanning host source, where valid TeaCSS groups may
+sit inside JavaScript strings or arrays. Use `expandClassGroups()` only after a
+class list has been isolated; it expands top-level groups while preserving
+group-like braces inside attached `[]` values and `()` CSS functions.
+
 Generic runtime class merging is intentionally separate from the generator:
 
 ```sh

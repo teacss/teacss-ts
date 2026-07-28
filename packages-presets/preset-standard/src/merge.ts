@@ -1,4 +1,4 @@
-import { type ConflictAtoms, type ConflictMeta, createMerger, type Merger, type MergerPlugin, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "@teacss/classes";
+import { type ConflictAtoms, type ConflictMeta, createMerger, type Merger, type MergerPlugin, MergerProtocolError, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "@teacss/classes";
 import { getOwn } from "@teacss/rule-helpers";
 import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
@@ -74,7 +74,7 @@ const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outlin
 const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
 const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
 
-type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
+type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image" | "screen-reader";
 
 function resolverIndex(groups: readonly (readonly [ResolverFamily, Iterable<string>])[]): Readonly<Record<string, ResolverFamily>> {
   const index: Record<string, ResolverFamily> = Object.create(null);
@@ -109,6 +109,10 @@ function resolverFamily(prefix: string): ResolverFamily | null {
   if (family != null) return family;
   if (isMaskEdgeCandidate(prefix)) return "image";
   return isGradientDetailCandidate(prefix) ? "gradient-stop" : null;
+}
+
+function standardResolverFamily(token: MergerTokenView): ResolverFamily | null {
+  return !token.keyword && token.prefix === "sr" ? "screen-reader" : resolverFamily(token.prefix);
 }
 
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
@@ -921,9 +925,9 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
 }
 
 function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
-  if (!earlier.keyword && !later.keyword && earlier.prefix === "sr" && later.prefix === "sr") return replacementVerdictByImportance(earlier, later);
-  const family = resolverFamily(earlier.prefix);
-  if (family == null || family !== resolverFamily(later.prefix)) return null;
+  const family = standardResolverFamily(earlier);
+  if (family == null || family !== standardResolverFamily(later)) return null;
+  if (family === "screen-reader") return replacementVerdictByImportance(earlier, later);
   if (family === "shadow") return resolveShadowComposition(earlier, later);
   if (family === "filter") return resolveRawFilter(earlier, later);
   if (family === "scrollbar") return resolveScrollbarColorComposition(earlier, later);
@@ -931,6 +935,13 @@ function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView,
   if (family === "raw-transform") return resolveRawTransform(earlier, later);
   if (family === "gradient-stop") return resolveGradientStop(earlier, later);
   return resolveImage(earlier, later, fallback);
+}
+
+function preservePartialImportantOverlap(earlier: MergerTokenView, later: MergerTokenView, context: { readonly covers: boolean; readonly earlierCoversLater: boolean }, verdict: ResolveVerdict | null): ResolveVerdict | null {
+  if (verdict === null || earlier.important === later.important) return verdict;
+  if (verdict === "earlier" && !context.covers) return "none";
+  if (verdict === "later" && !context.earlierCoversLater) return "none";
+  return verdict;
 }
 
 // Sequence finalization
@@ -1049,7 +1060,8 @@ export const pluginStandard: MergerPlugin = {
   conflicts,
   group: groupStandardToken,
   finalize: finalizeStandardOccurrences,
-  resolve: (earlier, later, context) => resolveStandardTokens(earlier, later, context.defaultDrop),
+  resolveFamily: standardResolverFamily,
+  resolve: (earlier, later, context) => preservePartialImportantOverlap(earlier, later, context, resolveStandardTokens(earlier, later, context.defaultDrop)),
 };
 
 /**
@@ -1062,8 +1074,61 @@ export interface StandardMergerOptions {
   readonly plugins?: readonly MergerPlugin[];
 }
 
+const missingOwnValue: unique symbol = Symbol("missing-own-value");
+
+function snapshotOwnValue(receiver: object, property: PropertyKey): unknown | typeof missingOwnValue {
+  const descriptor = Reflect.getOwnPropertyDescriptor(receiver, property);
+  if (descriptor === undefined) return missingOwnValue;
+  if ("value" in descriptor) return descriptor.value;
+  return descriptor.get === undefined ? undefined : Reflect.apply(descriptor.get, receiver, []);
+}
+
+function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+  const index = target.length;
+  if (index in target) {
+    Object.defineProperty(target, index, {
+      configurable: true,
+      enumerable: true,
+      value,
+      writable: true,
+    });
+  } else {
+    target[index] = value;
+  }
+}
+
 export function createStandardMerger(options: StandardMergerOptions = {}): Merger {
-  return createMerger({ plugins: [pluginStandard, ...(options.plugins ?? [])] });
+  const optionInput = options as unknown;
+  if (typeof optionInput !== "object" || optionInput === null || Array.isArray(optionInput)) {
+    return createMerger(optionInput as Parameters<typeof createMerger>[0]);
+  }
+  const prototype = Object.getPrototypeOf(optionInput);
+  if (prototype !== null && prototype !== Object.prototype) {
+    return createMerger(optionInput as Parameters<typeof createMerger>[0]);
+  }
+
+  const optionRecord = optionInput as Record<string, unknown>;
+  const ownOptionPlugins = snapshotOwnValue(optionRecord, "plugins");
+  const optionPlugins = ownOptionPlugins === missingOwnValue ? undefined : ownOptionPlugins;
+  if (optionPlugins !== undefined && !Array.isArray(optionPlugins)) {
+    return createMerger({ plugins: optionPlugins as unknown as readonly MergerPlugin[] });
+  }
+
+  const extraPlugins = optionPlugins ?? [];
+  const length = snapshotOwnValue(extraPlugins, "length");
+  if (typeof length !== "number" || !Number.isInteger(length) || length < 0 || length >= 0xffff_ffff) {
+    throw new MergerProtocolError("INVALID_OPTIONS", "options.plugins must have a valid array length below 4294967295");
+  }
+  const plugins: MergerPlugin[] = [pluginStandard];
+  for (let index = 0; index < length; index++) {
+    const plugin = snapshotOwnValue(extraPlugins, index);
+    if (plugin === missingOwnValue) {
+      plugins.length++;
+      return createMerger({ plugins });
+    }
+    appendOwnArrayValue(plugins, plugin as MergerPlugin);
+  }
+  return createMerger({ plugins });
 }
 
 let standardMerger: Merger | undefined;

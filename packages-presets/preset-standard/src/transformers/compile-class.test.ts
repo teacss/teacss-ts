@@ -242,6 +242,14 @@ describe("transformerCompileClass — variant groups", () => {
     expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:["hello world"] p:4');
   });
 
+  it("preserves group-like braces inside an attached bracket literal", async () => {
+    const { out, shortcuts } = await run(`<div class=':css: content:["{a;b}"] p:4'>`);
+    const name = compiledName(out)!;
+
+    expect(out).toEqual(`<div class='${name}'>`);
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:["{a;b}"] p:4');
+  });
+
   it("compiles native TeaCSS groups into the shortcut body", async () => {
     const { out, shortcuts } = await run('<div class=":css: {p:4;m:2}@hover">');
     const name = compiledName(out)!;

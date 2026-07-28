@@ -147,6 +147,11 @@ For join-only output, import the standalone `defineRecipe` from
 `@teacss/classes`. Library authors with a custom merger bind it once through
 `createDefiner({ merge })`.
 
+Typed recipe definitions use one finite, concrete key set. Narrow optional or
+union-valued schemas and avoid open index signatures before passing parts,
+variants, choices, or parent recipes to `defineRecipe()` so the exposed resolver
+API always matches the runtime branch.
+
 ## Runtime Class Merging
 
 The all-in-one package exports a merger composed from the standard and icon
@@ -156,12 +161,15 @@ vocabularies:
 import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
+cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
 cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
-decide the winner. It does not validate utility values or fall back to an
+decide the winner. An important token removes a partially overlapping
+non-important token only when its footprint fully covers it, so unrelated
+declarations survive. Merge does not validate utility values or fall back to an
 earlier token when the winner emits no CSS:
 
 ```ts
