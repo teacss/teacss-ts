@@ -1,8 +1,16 @@
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import type { StorybookConfig } from "storybook-react-rsbuild";
 import { parseDirectStandardStoryExports } from "../stories/_vocab/standardStorySource";
+
+const recipeRuntimeAliases = {
+  "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
+  "@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js", import.meta.url)),
+  "@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js", import.meta.url)),
+  teacss$: fileURLToPath(new URL("../packages-integrations/teacss/dist/index.js", import.meta.url)),
+};
 
 const standardStoryIndexer: Indexer = {
   test: /\.stories\.tsx$/,
@@ -113,6 +121,18 @@ const config: StorybookConfig = {
     </style>
     ${body}
   `,
+
+  rsbuildFinal: (rsbuildConfig) => {
+    const aliases = rsbuildConfig.resolve?.alias;
+    return {
+      ...rsbuildConfig,
+      resolve: {
+        ...rsbuildConfig.resolve,
+        alias: [...(Array.isArray(aliases) ? aliases : aliases === undefined ? [] : [aliases]), recipeRuntimeAliases],
+        aliasStrategy: "prefer-alias",
+      },
+    };
+  },
 };
 
 export default config;
