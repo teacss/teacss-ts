@@ -60,6 +60,7 @@
     "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
+    "@teacss/rule-helpers": "workspace:*",
     "@types/css-tree": "catalog:",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
