@@ -163,8 +163,8 @@ parents. Recreating a definer, loading another physical or versioned runtime,
 or loading the parent and definer from different provider-package instances
 breaks extension identity even when declarations and merger behavior match.
 Deduplicating only `@teacss/classes` does not repair a duplicated custom-definer
-provider. `VariantProps` extraction is structural and needs no runtime
-identity; only `extend` has this exact-identity requirement.
+provider. `VariantProps` extraction is type-only and needs no runtime identity;
+only `extend` has this exact-identity requirement.
 
 ## Class merging
 
