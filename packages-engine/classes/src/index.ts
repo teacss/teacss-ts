@@ -13,5 +13,5 @@ export type {
   ResolveVerdict,
 } from "./merge";
 export { createMerger, MERGE_OPAQUE, MergerProtocolError } from "./merge";
-export type { ClassProp, VariantProps } from "./variants";
-export { defineVariants } from "./variants";
+export type { ClassProp, VariantProps } from "./recipe";
+export { createDefiner, defineRecipe } from "./recipe";

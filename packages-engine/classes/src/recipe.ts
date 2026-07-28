@@ -1,0 +1,591 @@
+import { type ClassValue, toClassString } from "./merge";
+
+export type ClassProp = {
+  className?: ClassValue;
+};
+
+type RecipeMerger = (this: void, ...inputs: ClassValue[]) => string;
+type ReservedPartName = "class" | "className" | "then" | "toJSON" | "toString" | "valueOf";
+type ReservedVariantName = "class" | "className";
+type CanonicalKey<Key> = Key extends string ? Key : Key extends number ? `${Key}` : never;
+type CanonicalKeys<Value> = CanonicalKey<Extract<keyof Value, string | number>>;
+
+type NumericChoiceInput<Key extends string> = Key extends `${infer Numeric extends number}`
+  ? number extends Numeric
+    ? never
+    : `${Numeric}` extends Key
+      ? Numeric
+      : never
+  : never;
+
+type ChoiceInput<Choices extends string> = Choices | NumericChoiceInput<Choices> | (Extract<Choices, "true" | "false"> extends never ? never : boolean);
+type VariantSelection<Choices extends string> = ChoiceInput<Choices> | null;
+type VariantSchema = Readonly<Record<string, string>>;
+
+type VariantSelections<Variants extends VariantSchema> = keyof Variants extends never
+  ? Readonly<Record<string, never>>
+  : {
+      readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>>;
+    };
+
+interface RecipeTypeSchema {
+  readonly parts: string;
+  readonly variants: VariantSchema;
+}
+
+type RecipeState<Parts extends string, Variants extends VariantSchema> = readonly [
+  "@teacss/classes/recipe-state/v1",
+  parts: Parts,
+  variants: Variants,
+];
+
+type RecipeCarrier<State> = (marker: "@teacss/classes/recipe-state/v1", impossible: never) => State;
+type PartProps<Variants extends VariantSchema> = keyof Variants extends never ? ClassProp : VariantSelections<Variants> & ClassProp;
+
+type RecipeResult<Parts extends string, Variants extends VariantSchema> = {
+  readonly [Part in Parts]: (props?: PartProps<Variants>) => string;
+};
+
+type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) &
+  RecipeCarrier<RecipeState<Parts, Variants>>;
+
+type BrandedRecipe = RecipeCarrier<RecipeState<string, VariantSchema>>;
+
+type ParentSchema<Parent> = Parent extends RecipeCarrier<infer State>
+  ? State extends readonly ["@teacss/classes/recipe-state/v1", infer Parts extends string, infer Variants extends VariantSchema]
+    ? { readonly parts: Parts; readonly variants: Variants }
+    : { readonly parts: never; readonly variants: {} }
+  : { readonly parts: never; readonly variants: {} };
+type ParentParts<Parent> = Extract<ParentSchema<Parent>["parts"], string>;
+type ParentVariants<Parent> = ParentSchema<Parent>["variants"] extends infer Variants extends VariantSchema ? Variants : {};
+type PartsInput = Readonly<Record<string, ClassValue>> & { readonly root: ClassValue };
+type PartNames<Parts> = CanonicalKeys<Parts>;
+type EffectiveParts<Parent, Parts> = ParentParts<Parent> | PartNames<Parts>;
+type PartTargetMap<Parts extends string> = Readonly<Partial<Record<Parts, ClassValue>>>;
+type VariantsInput<Parts extends string> = Readonly<Record<string, Readonly<Record<string, PartTargetMap<Parts>>>>>;
+
+type OwnVariantSchema<Variants> = Variants extends VariantsInput<string>
+  ? {
+      readonly [Name in keyof Variants as CanonicalKey<Name>]: CanonicalKeys<Variants[Name]>;
+    }
+  : {};
+
+type MergeVariantSchemas<Parent extends VariantSchema, Child extends VariantSchema> = {
+  readonly [Name in Extract<keyof Parent | keyof Child, string>]: Extract<
+    (Name extends keyof Parent ? Parent[Name] : never) | (Name extends keyof Child ? Child[Name] : never),
+    string
+  >;
+};
+
+type EffectiveVariants<Parent, Variants> = MergeVariantSchemas<ParentVariants<Parent>, Extract<OwnVariantSchema<Variants>, VariantSchema>>;
+
+type CompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
+  readonly className: PartTargetMap<Parts>;
+} & {
+  readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>> | readonly VariantSelection<Extract<Variants[Name], string>>[];
+};
+
+type AllowedPartNames<Parts> = Extract<PartNames<Parts>, ReservedPartName> extends never ? unknown : never;
+type AllowedVariantNames<Variants> = Extract<CanonicalKeys<NonNullable<Variants>>, ReservedVariantName> extends never ? unknown : never;
+
+type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined> = {
+  readonly parts: Parts & AllowedPartNames<Parts>;
+  readonly variants?: Variants & AllowedVariantNames<Variants>;
+  readonly defaultVariants?: VariantSelections<EffectiveVariants<Parent, Variants>>;
+  readonly compoundVariants?: readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[];
+  readonly extend?: Parent;
+};
+
+interface RecipeDefiner {
+  <
+    const Parts extends PartsInput,
+    const Parent extends BrandedRecipe | undefined = undefined,
+    const Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined = undefined,
+  >(
+    definition: RecipeDefinition<Parts, Parent, Variants>,
+  ): TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
+}
+
+export type VariantProps<Recipe> = Recipe extends RecipeCarrier<infer State>
+  ? State extends readonly ["@teacss/classes/recipe-state/v1", string, infer Variants extends VariantSchema]
+    ? VariantSelections<Variants>
+    : never
+  : never;
+
+type PropertyRecord = Readonly<Record<string, unknown>>;
+type SelectionState = string | null | undefined;
+
+interface ChoicePlan {
+  readonly fragmentsByPart: readonly (readonly string[] | undefined)[];
+}
+
+interface VariantPlan {
+  readonly name: string;
+  readonly choices: Readonly<Record<string, ChoicePlan>>;
+  readonly booleanCapable: boolean;
+}
+
+interface CompoundCondition {
+  readonly variantIndex: number;
+  readonly states: readonly SelectionState[];
+}
+
+interface CompoundPlan {
+  readonly conditions: readonly CompoundCondition[];
+  readonly fragmentsByPart: readonly (readonly string[] | undefined)[];
+}
+
+interface CompiledPlan {
+  readonly partNames: readonly string[];
+  readonly partIndexes: Readonly<Record<string, number>>;
+  readonly baseFragmentsByPart: readonly (readonly string[] | undefined)[];
+  readonly variants: readonly VariantPlan[];
+  readonly variantIndexes: Readonly<Record<string, number>>;
+  readonly defaultStates: readonly SelectionState[];
+  readonly compounds: readonly CompoundPlan[];
+  readonly compoundsByPart: readonly (readonly CompoundPlan[] | undefined)[];
+}
+
+const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
+const DEFINITION_FIELDS = new Set(["parts", "variants", "defaultVariants", "compoundVariants", "extend"]);
+const RESERVED_PART_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
+const RESERVED_VARIANT_NAMES = new Set(["class", "className"]);
+
+function recipeError(boundary: string, reason: string): TypeError {
+  return new TypeError(`[TeaCSS recipe] ${boundary}: ${reason}`);
+}
+
+function assertSchemaRecord(value: unknown, boundary: string): readonly string[] {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw recipeError(boundary, "expected a plain record");
+  }
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw recipeError(boundary, "expected Object.prototype or null prototype");
+  }
+  return Object.keys(value);
+}
+
+function assertPropsRecord(value: unknown, boundary: string): readonly string[] {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw recipeError(boundary, "expected a non-null, non-array object");
+  }
+  return Object.keys(value);
+}
+
+function assertDenseArray(value: unknown, boundary: string, allowEmpty: boolean): readonly unknown[] {
+  if (!Array.isArray(value)) throw recipeError(boundary, "expected an array");
+  const keys = Object.keys(value);
+  if (!allowEmpty && value.length === 0) throw recipeError(boundary, "expected a non-empty array");
+  if (keys.length !== value.length) throw recipeError(boundary, "expected a dense own-indexed array");
+  for (let index = 0; index < keys.length; index++) {
+    if (keys[index] !== String(index)) throw recipeError(boundary, "expected a dense own-indexed array");
+  }
+  return value;
+}
+
+function assertNonWhitespaceName(name: string, boundary: string): void {
+  if (name.trim().length === 0) throw recipeError(boundary, "name must contain a non-whitespace character");
+}
+
+function normalizeFragment(value: ClassValue): string | undefined {
+  const normalized = toClassString([value]);
+  return normalized.length === 0 ? undefined : normalized;
+}
+
+function appendFragment(target: (readonly string[] | undefined)[], index: number, fragment: string | undefined): void {
+  if (fragment === undefined) return;
+  const existing = target[index];
+  target[index] = existing === undefined ? [fragment] : [...existing, fragment];
+}
+
+function cloneFragments(source: readonly (readonly string[] | undefined)[]): (readonly string[] | undefined)[] {
+  return source.map((fragments) => (fragments === undefined ? undefined : [...fragments]));
+}
+
+function cloneVariants(source: readonly VariantPlan[]): VariantPlan[] {
+  return source.map((variant) => {
+    const choices: Record<string, ChoicePlan> = Object.create(null);
+    for (const key of Object.keys(variant.choices)) {
+      choices[key] = {
+        fragmentsByPart: cloneFragments(variant.choices[key].fragmentsByPart),
+      };
+    }
+    return {
+      name: variant.name,
+      choices,
+      booleanCapable: variant.booleanCapable,
+    };
+  });
+}
+
+function selectionState(value: unknown, variant: VariantPlan, boundary: string): SelectionState {
+  if (value === null) return null;
+  if (typeof value === "string") {
+    if (!propertyIsEnumerable.call(variant.choices, value)) {
+      throw recipeError(boundary, `unknown choice ${JSON.stringify(value)}`);
+    }
+    return value;
+  }
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw recipeError(boundary, "expected a finite numeric choice");
+    const key = String(value);
+    if (!propertyIsEnumerable.call(variant.choices, key)) {
+      throw recipeError(boundary, `unknown choice ${JSON.stringify(key)}`);
+    }
+    return key;
+  }
+  if (typeof value === "boolean") {
+    if (!variant.booleanCapable) throw recipeError(boundary, "boolean selection requires a true or false choice");
+    return String(value);
+  }
+  throw recipeError(boundary, "expected null, a declared string or finite numeric choice, or a supported boolean state");
+}
+
+function compileParts(partsValue: unknown, parent: CompiledPlan | undefined): {
+  readonly names: string[];
+  readonly indexes: Record<string, number>;
+  readonly baseFragments: (readonly string[] | undefined)[];
+} {
+  const keys = assertSchemaRecord(partsValue, "definition.parts");
+  if (keys.length === 0) throw recipeError("definition.parts", "expected at least root");
+  if (!keys.includes("root")) throw recipeError("definition.parts.root", "required own enumerable part");
+
+  for (const name of keys) {
+    assertNonWhitespaceName(name, `definition.parts.${name}`);
+    if (RESERVED_PART_NAMES.has(name)) throw recipeError(`definition.parts.${name}`, "reserved part name");
+  }
+
+  const names = parent === undefined ? [] : [...parent.partNames];
+  const indexes: Record<string, number> = Object.create(null);
+  for (let index = 0; index < names.length; index++) indexes[names[index]] = index;
+  const baseFragments = parent === undefined ? [] : cloneFragments(parent.baseFragmentsByPart);
+  const parts = partsValue as PropertyRecord;
+
+  for (const name of keys) {
+    let index = indexes[name];
+    if (index === undefined) {
+      index = names.length;
+      names.push(name);
+      indexes[name] = index;
+    }
+    appendFragment(baseFragments, index, normalizeFragment(parts[name] as ClassValue));
+  }
+
+  return { names, indexes, baseFragments };
+}
+
+function compileVariants(
+  variantsValue: unknown,
+  parent: CompiledPlan | undefined,
+  partIndexes: Readonly<Record<string, number>>,
+): {
+  readonly variants: VariantPlan[];
+  readonly indexes: Record<string, number>;
+} {
+  const variants = parent === undefined ? [] : cloneVariants(parent.variants);
+  const indexes: Record<string, number> = Object.create(null);
+  for (let index = 0; index < variants.length; index++) indexes[variants[index].name] = index;
+  if (variantsValue === undefined) return { variants, indexes };
+  if (variantsValue === null) throw recipeError("definition.variants", "null is not allowed");
+
+  const variantNames = assertSchemaRecord(variantsValue, "definition.variants");
+  const variantsRecord = variantsValue as PropertyRecord;
+
+  for (const name of variantNames) {
+    assertNonWhitespaceName(name, `definition.variants.${name}`);
+    if (RESERVED_VARIANT_NAMES.has(name)) throw recipeError(`definition.variants.${name}`, "reserved variant name");
+    const choicesValue = variantsRecord[name];
+    const choiceNames = assertSchemaRecord(choicesValue, `definition.variants.${name}`);
+    if (choiceNames.length === 0) throw recipeError(`definition.variants.${name}`, "expected at least one choice");
+    const choicesRecord = choicesValue as PropertyRecord;
+
+    let variantIndex = indexes[name];
+    let mutableChoices: Record<string, ChoicePlan>;
+    if (variantIndex === undefined) {
+      variantIndex = variants.length;
+      indexes[name] = variantIndex;
+      mutableChoices = Object.create(null);
+      variants.push({
+        name,
+        choices: mutableChoices,
+        booleanCapable: false,
+      });
+    } else {
+      mutableChoices = variants[variantIndex].choices as Record<string, ChoicePlan>;
+    }
+
+    for (const choiceName of choiceNames) {
+      const targetValue = choicesRecord[choiceName];
+      const targetNames = assertSchemaRecord(targetValue, `definition.variants.${name}.${choiceName}`);
+      const targetRecord = targetValue as PropertyRecord;
+      const previousChoice = mutableChoices[choiceName];
+      const fragmentsByPart = previousChoice === undefined ? [] : cloneFragments(previousChoice.fragmentsByPart);
+
+      for (const targetName of targetNames) {
+        const partIndex = partIndexes[targetName];
+        if (partIndex === undefined) {
+          throw recipeError(`definition.variants.${name}.${choiceName}.${targetName}`, "unknown part target");
+        }
+        appendFragment(fragmentsByPart, partIndex, normalizeFragment(targetRecord[targetName] as ClassValue));
+      }
+
+      mutableChoices[choiceName] = { fragmentsByPart };
+    }
+
+    variants[variantIndex] = {
+      name,
+      choices: mutableChoices,
+      booleanCapable: propertyIsEnumerable.call(mutableChoices, "true") || propertyIsEnumerable.call(mutableChoices, "false"),
+    };
+  }
+
+  return { variants, indexes };
+}
+
+function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefined, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): SelectionState[] {
+  const defaults = parent === undefined ? new Array<SelectionState>(variants.length) : [...parent.defaultStates];
+  defaults.length = variants.length;
+  if (defaultsValue === undefined) return defaults;
+  if (defaultsValue === null) throw recipeError("definition.defaultVariants", "null is not allowed");
+
+  const keys = assertSchemaRecord(defaultsValue, "definition.defaultVariants");
+  for (const name of keys) {
+    if (variantIndexes[name] === undefined) throw recipeError(`definition.defaultVariants.${name}`, "unknown variant");
+  }
+  const keySet = new Set(keys);
+  const record = defaultsValue as PropertyRecord;
+  for (let index = 0; index < variants.length; index++) {
+    const variant = variants[index];
+    if (!keySet.has(variant.name)) continue;
+    const value = record[variant.name];
+    if (value !== undefined) defaults[index] = selectionState(value, variant, `definition.defaultVariants.${variant.name}`);
+  }
+  return defaults;
+}
+
+function compileConditionStates(value: unknown, variant: VariantPlan, boundary: string): readonly SelectionState[] {
+  if (!Array.isArray(value)) {
+    if (value === undefined) throw recipeError(boundary, "undefined is not a condition");
+    return [selectionState(value, variant, boundary)];
+  }
+  const values = assertDenseArray(value, boundary, false);
+  const states: SelectionState[] = [];
+  for (let index = 0; index < values.length; index++) {
+    const member = values[index];
+    if (member === undefined) throw recipeError(`${boundary}[${index}]`, "undefined is not a condition");
+    states.push(selectionState(member, variant, `${boundary}[${index}]`));
+  }
+  return states;
+}
+
+function compileCompounds(
+  compoundsValue: unknown,
+  parent: CompiledPlan | undefined,
+  partIndexes: Readonly<Record<string, number>>,
+  variants: readonly VariantPlan[],
+  variantIndexes: Readonly<Record<string, number>>,
+): CompoundPlan[] {
+  const compounds = parent === undefined ? [] : [...parent.compounds];
+  if (compoundsValue === undefined) return compounds;
+  if (compoundsValue === null) throw recipeError("definition.compoundVariants", "null is not allowed");
+
+  const entries = assertDenseArray(compoundsValue, "definition.compoundVariants", true);
+  for (let entryIndex = 0; entryIndex < entries.length; entryIndex++) {
+    const entryValue = entries[entryIndex];
+    const entryBoundary = `definition.compoundVariants[${entryIndex}]`;
+    const keys = assertSchemaRecord(entryValue, entryBoundary);
+    if (!keys.includes("className")) throw recipeError(`${entryBoundary}.className`, "required own enumerable part map");
+    for (const name of keys) {
+      if (name === "className") continue;
+      const variantIndex = variantIndexes[name];
+      if (variantIndex === undefined) throw recipeError(`${entryBoundary}.${name}`, "unknown variant condition");
+    }
+
+    const record = entryValue as PropertyRecord;
+    const conditions: CompoundCondition[] = [];
+    const keySet = new Set(keys);
+    for (let variantIndex = 0; variantIndex < variants.length; variantIndex++) {
+      const variant = variants[variantIndex];
+      if (!keySet.has(variant.name)) continue;
+      conditions.push({
+        variantIndex,
+        states: compileConditionStates(record[variant.name], variant, `${entryBoundary}.${variant.name}`),
+      });
+    }
+
+    const classNameValue = record.className;
+    const targetNames = assertSchemaRecord(classNameValue, `${entryBoundary}.className`);
+    if (targetNames.length === 0) throw recipeError(`${entryBoundary}.className`, "expected at least one part target");
+    const targetRecord = classNameValue as PropertyRecord;
+    const fragmentsByPart: (readonly string[] | undefined)[] = [];
+    for (const targetName of targetNames) {
+      const partIndex = partIndexes[targetName];
+      if (partIndex === undefined) throw recipeError(`${entryBoundary}.className.${targetName}`, "unknown part target");
+      appendFragment(fragmentsByPart, partIndex, normalizeFragment(targetRecord[targetName] as ClassValue));
+    }
+    compounds.push({ conditions, fragmentsByPart });
+  }
+  return compounds;
+}
+
+function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledPlan>): CompiledPlan {
+  const keys = assertSchemaRecord(value, "definition");
+  for (const key of keys) {
+    if (!DEFINITION_FIELDS.has(key)) throw recipeError(`definition.${key}`, "unknown field");
+  }
+  if (!keys.includes("parts")) throw recipeError("definition.parts", "required own enumerable field");
+  const definition = value as PropertyRecord;
+
+  let parent: CompiledPlan | undefined;
+  if (keys.includes("extend")) {
+    const extend = definition.extend;
+    if (extend !== undefined) {
+      if (typeof extend !== "function" || (parent = registry.get(extend)) === undefined) {
+        throw recipeError("definition.extend", "expected a recipe from this exact definer");
+      }
+    }
+  }
+
+  const compiledParts = compileParts(definition.parts, parent);
+  const variantsValue = keys.includes("variants") ? definition.variants : undefined;
+  const compiledVariants = compileVariants(variantsValue, parent, compiledParts.indexes);
+  const defaultsValue = keys.includes("defaultVariants") ? definition.defaultVariants : undefined;
+  const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
+  const compoundsValue = keys.includes("compoundVariants") ? definition.compoundVariants : undefined;
+  const compounds = compileCompounds(compoundsValue, parent, compiledParts.indexes, compiledVariants.variants, compiledVariants.indexes);
+  const compoundsByPart: CompoundPlan[][] = [];
+  for (const compound of compounds) {
+    for (let partIndex = 0; partIndex < compiledParts.names.length; partIndex++) {
+      if (compound.fragmentsByPart[partIndex] === undefined) continue;
+      (compoundsByPart[partIndex] ??= []).push(compound);
+    }
+  }
+
+  return {
+    partNames: compiledParts.names,
+    partIndexes: compiledParts.indexes,
+    baseFragmentsByPart: compiledParts.baseFragments,
+    variants: compiledVariants.variants,
+    variantIndexes: compiledVariants.indexes,
+    defaultStates,
+    compounds,
+    compoundsByPart,
+  };
+}
+
+function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly SelectionState[] {
+  if (props === undefined) return [...plan.defaultStates];
+  const keys = assertPropsRecord(props, "recipe props");
+  const keySet = new Set(keys);
+  if (keySet.has("class")) throw recipeError("recipe props.class", "reserved field");
+  if (keySet.has("className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
+
+  const record = props as PropertyRecord;
+  const states = [...plan.defaultStates];
+  for (let index = 0; index < plan.variants.length; index++) {
+    const variant = plan.variants[index];
+    if (!keySet.has(variant.name)) continue;
+    const value = record[variant.name];
+    if (value !== undefined) states[index] = selectionState(value, variant, `recipe props.${variant.name}`);
+  }
+  return states;
+}
+
+function compoundMatches(compound: CompoundPlan, captured: readonly SelectionState[], overrides: readonly (SelectionState | undefined)[] | undefined): boolean {
+  for (const condition of compound.conditions) {
+    const state = overrides !== undefined && propertyIsEnumerable.call(overrides, condition.variantIndex) ? overrides[condition.variantIndex] : captured[condition.variantIndex];
+    let matched = false;
+    for (const expected of condition.states) {
+      if (state === expected) {
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) return false;
+  }
+  return true;
+}
+
+function appendFragments(inputs: ClassValue[], fragments: readonly string[] | undefined): void {
+  if (fragments === undefined) return;
+  for (const fragment of fragments) inputs.push(fragment);
+}
+
+function resolvePart(
+  plan: CompiledPlan,
+  partIndex: number,
+  captured: readonly SelectionState[],
+  props: unknown,
+  merge: RecipeMerger,
+): string {
+  let overrides: (SelectionState | undefined)[] | undefined;
+  let callerClassName: ClassValue | undefined;
+  if (props !== undefined) {
+    const keys = assertPropsRecord(props, `part props.${plan.partNames[partIndex]}`);
+    const keySet = new Set(keys);
+    if (keySet.has("class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
+    const record = props as PropertyRecord;
+    for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
+      const variant = plan.variants[variantIndex];
+      if (!keySet.has(variant.name)) continue;
+      const value = record[variant.name];
+      if (value === undefined) continue;
+      overrides ??= [];
+      overrides[variantIndex] = selectionState(value, variant, `part props.${plan.partNames[partIndex]}.${variant.name}`);
+    }
+    if (keySet.has("className")) callerClassName = record.className as ClassValue;
+  }
+
+  const inputs: ClassValue[] = [];
+  appendFragments(inputs, plan.baseFragmentsByPart[partIndex]);
+  for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
+    const state = overrides !== undefined && propertyIsEnumerable.call(overrides, variantIndex) ? overrides[variantIndex] : captured[variantIndex];
+    if (state === undefined || state === null) continue;
+    const choice = plan.variants[variantIndex].choices[state];
+    if (choice !== undefined) appendFragments(inputs, choice.fragmentsByPart[partIndex]);
+  }
+  for (const compound of plan.compoundsByPart[partIndex] ?? []) {
+    if (compoundMatches(compound, captured, overrides)) appendFragments(inputs, compound.fragmentsByPart[partIndex]);
+  }
+  if (callerClassName !== undefined) inputs.push(callerClassName);
+
+  const output = Reflect.apply(merge, undefined, inputs);
+  if (typeof output !== "string") throw recipeError(`part result.${plan.partNames[partIndex]}`, "merger must return a primitive string");
+  return output;
+}
+
+function createRecipe(plan: CompiledPlan, merge: RecipeMerger): TeaRecipe<string, VariantSchema> {
+  return ((props?: unknown) => {
+    const captured = captureRecipeSelections(props, plan);
+    const result: Record<string, (props?: unknown) => string> = Object.create(null);
+    for (let partIndex = 0; partIndex < plan.partNames.length; partIndex++) {
+      result[plan.partNames[partIndex]] = (partProps?: unknown) => resolvePart(plan, partIndex, captured, partProps, merge);
+    }
+    return result;
+  }) as TeaRecipe<string, VariantSchema>;
+}
+
+export function createDefiner(options: { readonly merge: RecipeMerger }): RecipeDefiner {
+  const keys = assertSchemaRecord(options, "createDefiner options");
+  for (const key of keys) {
+    if (key !== "merge") throw recipeError("createDefiner options", `unknown field ${JSON.stringify(key)}`);
+  }
+  if (!keys.includes("merge")) throw recipeError("createDefiner options.merge", "required own enumerable field");
+  const merge = options.merge;
+  if (typeof merge !== "function") throw recipeError("createDefiner options.merge", "expected a callable merger");
+
+  const registry = new WeakMap<Function, CompiledPlan>();
+  return ((definition: unknown) => {
+    const plan = compileDefinition(definition, registry);
+    const recipe = createRecipe(plan, merge);
+    registry.set(recipe, plan);
+    return recipe;
+  }) as RecipeDefiner;
+}
+
+const joinClassValues: RecipeMerger = (...inputs) => toClassString(inputs);
+
+export const defineRecipe: RecipeDefiner = createDefiner({
+  merge: joinClassValues,
+});

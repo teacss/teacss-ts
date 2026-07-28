@@ -8,7 +8,7 @@ import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
-import { type ClassProp, cn, defineVariants, type VariantProps } from "./index";
+import { type ClassProp, cn, defineRecipe, type VariantProps } from "./index";
 import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
@@ -70,32 +70,50 @@ describe("teacss meta-package", () => {
     expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
   });
 
-  it("the default entry exposes typed variant composition", () => {
-    const button = defineVariants({
-      defaults: "d:inline-flex",
+  it("the default entry exposes recipes bound to the exact official merger", () => {
+    const button = defineRecipe({
+      parts: {
+        root: "d:inline-flex p:2",
+        icon: "icon:carbon-sun",
+      },
       variants: {
         size: {
-          small: "p:2",
-          large: "p:4",
+          small: {
+            root: "p:2",
+          },
+          large: {
+            root: "p:4",
+            icon: "icon:carbon-moon",
+          },
         },
       },
     });
     const props: VariantProps<typeof button> & ClassProp = {
       size: "large",
-      className: "color:red",
+      className: "p:6",
     };
+    const { className, ...variants } = props;
+    const result = button(variants);
 
-    expect(typeof defineVariants).toEqual("function");
-    expect(button(props)).toEqual("d:inline-flex p:4 color:red");
+    expect(typeof defineRecipe).toEqual("function");
+    expect(result.root({ className })).toEqual("d:inline-flex p:6");
+    expect(result.icon()).toEqual("icon:carbon-moon");
+    expect("createDefiner" in defaultEntry).toEqual(false);
+    expect("defineVariants" in defaultEntry).toEqual(false);
+    expect("recipe" in defaultEntry).toEqual(false);
+    expect("dr" in defaultEntry).toEqual(false);
+    expect("createRecipeDefiner" in defaultEntry).toEqual(false);
   });
 
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
-    expect(source.includes('import { createMerger, type Merger } from "@teacss/classes"')).toEqual(true);
+    expect(source.includes('import { createDefiner, createMerger, defineRecipe as standaloneDefineRecipe, type Merger } from "@teacss/classes"')).toEqual(true);
     expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
     expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
     expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
+    expect(source.includes("createDefiner({")).toEqual(true);
+    expect(source.includes("merge: cn")).toEqual(true);
     expect(source.includes("createStandardMerger")).toEqual(false);
     expect(source.includes("standardCn")).toEqual(false);
     expect(source.includes("iconCn")).toEqual(false);
@@ -135,13 +153,14 @@ describe("teacss meta-package", () => {
     expect(cn("filter:none!@dark", "brightness:50@dark", "blur:2!@dark")).toEqual("brightness:50@dark blur:2!@dark");
   });
 
-  it("declares the all-in-one runtime and variant exports", () => {
+  it("declares the all-in-one runtime and recipe exports", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import { type Merger } from "@teacss/classes";');
-    expect(declaration).toContain('export { defineVariants } from "@teacss/classes";');
+    expect(declaration).toContain('import { defineRecipe as standaloneDefineRecipe, type Merger } from "@teacss/classes";');
     expect(declaration).toContain('export type { ClassProp, VariantProps } from "@teacss/classes";');
     expect(declaration).toContain("declare const cn: Merger;");
+    expect(declaration).toContain("declare const defineRecipe:");
+    expect(declaration).not.toContain("defineVariants");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });
 
