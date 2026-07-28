@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { expandClassGroups, expandGroups } from "./group";
+import { expandClassGroups, expandGroups, expandGroupsWithJsxPolicy } from "./group";
 
 describe("expandGroups", () => {
   test("basic expansion into space-separated atomic tokens", () => {
@@ -112,6 +112,105 @@ describe("expandGroups", () => {
     expect(expandGroups('<div {...props} className="{p:4;m:2}@hover" />')).toEqual('<div {...props} className="p:4@hover m:2@hover" />');
   });
 
+  test("preserves bare JavaScript blocks at program and statement boundaries", () => {
+    expect(expandGroups("{new:value;p:4}")).toEqual("new:value p:4");
+    expect(expandGroups("{break:value;p:4}")).toEqual("break:value p:4");
+    expect(expandGroups("{break@hover;p:4}")).toEqual("break@hover p:4");
+    expect(expandGroups("{break!;p:4}")).toEqual("break! p:4");
+    expect(expandGroups("{break-after:page;p:4}")).toEqual("break-after:page p:4");
+    expect(expandGroups("{in;p:4}")).toEqual("in p:4");
+    expect(expandGroups("{instanceof;p:4}")).toEqual("instanceof p:4");
+    expect(expandGroups("{content:?;p:4}")).toEqual("content:? p:4");
+    expect(expandGroups("{content:>;p:4}")).toEqual("content:> p:4");
+    expect(expandGroups("{ execute(); }")).toEqual("{ execute(); }");
+    expect(expandGroups("{ const value = 1; execute(value); }")).toEqual("{ const value = 1; execute(value); }");
+    expect(expandGroups("{ new Example(); }")).toEqual("{ new Example(); }");
+    expect(expandGroups("{ delete object.value; }")).toEqual("{ delete object.value; }");
+    expect(expandGroups("{ void execute(); }")).toEqual("{ void execute(); }");
+    expect(expandGroups("{ typeof value; }")).toEqual("{ typeof value; }");
+    expect(expandGroups("{ await task; }")).toEqual("{ await task; }");
+    expect(expandGroups("{ (execute)(); }")).toEqual("{ (execute)(); }");
+    expect(expandGroups("{ value++; }")).toEqual("{ value++; }");
+    expect(expandGroups("{ object.foo; object.bar; }")).toEqual("{ object.foo; object.bar; }");
+    expect(expandGroups("{ object?.foo; await object.bar; }")).toEqual("{ object?.foo; await object.bar; }");
+    expect(expandGroups("{ foo[bar](); baz[qux]?.(); }")).toEqual("{ foo[bar](); baz[qux]?.(); }");
+    expect(expandGroups("{ foo[bar] = baz; qux[z] = y; }")).toEqual("{ foo[bar] = baz; qux[z] = y; }");
+    expect(expandGroups("{ foo[bar]++; baz[qux]--; }")).toEqual("{ foo[bar]++; baz[qux]--; }");
+    expect(expandGroups("{ foo[bar].baz(); qux[z].y(); }")).toEqual("{ foo[bar].baz(); qux[z].y(); }");
+    expect(expandGroups("{ foo[a[b]](); bar[c[d]].value(); }")).toEqual("{ foo[a[b]](); bar[c[d]].value(); }");
+    expect(expandGroups("{ foo[a[b]]; bar[c[d]]; }")).toEqual("{ foo[a[b]]; bar[c[d]]; }");
+    expect(expandGroups("{ foo!.bar(); baz!(); }")).toEqual("{ foo!.bar(); baz!(); }");
+    expect(expandGroups("{ [1].map(fn); [2]?.map(fn); }")).toEqual("{ [1].map(fn); [2]?.map(fn); }");
+    expect(expandGroups("{ [foo].length; [bar](); }")).toEqual("{ [foo].length; [bar](); }");
+    expect(expandGroups("{[foo].bar=bar;}")).toEqual("{[foo].bar=bar;}");
+    expect(expandGroups("{[foo][a]+=bar;}")).toEqual("{[foo][a]+=bar;}");
+    expect(expandGroups("{[foo][a]++;}")).toEqual("{[foo][a]++;}");
+    expect(expandGroups("{[foo,bar].bar[a[b]]--;}")).toEqual("{[foo,bar].bar[a[b]]--;}");
+    expect(expandGroups("{ 1..toString(); 2n.toString(); }")).toEqual("{ 1..toString(); 2n.toString(); }");
+    expect(expandGroups("{ -1..toString(); +2n.toString(); }")).toEqual("{ -1..toString(); +2n.toString(); }");
+    expect(expandGroups("{ -foo.valueOf(); +bar(); }")).toEqual("{ -foo.valueOf(); +bar(); }");
+    expect(expandGroups("{ -foo[bar]; +baz[qux]; }")).toEqual("{ -foo[bar]; +baz[qux]; }");
+    expect(expandGroups("{(foo)[a]=b;}")).toEqual("{(foo)[a]=b;}");
+    expect(expandGroups("{(foo)[a]+=b;}")).toEqual("{(foo)[a]+=b;}");
+    expect(expandGroups("{(foo)[a]++;}")).toEqual("{(foo)[a]++;}");
+    expect(expandGroups("{({foo})[a]=b;}")).toEqual("{({foo})[a]=b;}");
+    expect(expandGroups("{(foo)[a].bar++;}")).toEqual("{(foo)[a].bar++;}");
+    expect(expandGroups("{ left + right; before < after; }")).toEqual("{ left + right; before < after; }");
+    expect(expandGroups("{ foo ? bar : baz; alpha ?? beta; }")).toEqual("{ foo ? bar : baz; alpha ?? beta; }");
+    expect(expandGroups("{ ({a:1}); ({b:2}); }")).toEqual("{ ({a:1}); ({b:2}); }");
+    expect(expandGroups("{ object[key]; other[key]; }")).toEqual("{ object[key]; other[key]; }");
+    expect(expandGroups("{ foo as Bar; baz satisfies Qux; }")).toEqual("{ foo as Bar; baz satisfies Qux; }");
+    expect(expandGroups("{foo as(T);}")).toEqual("{foo as(T);}");
+    expect(expandGroups("{foo as[T];}")).toEqual("{foo as[T];}");
+    expect(expandGroups("{foo satisfies(T|U);}")).toEqual("{foo satisfies(T|U);}");
+    expect(expandGroups("{key in(obj);}")).toEqual("{key in(obj);}");
+    expect(expandGroups("{foo instanceof(Bar);}")).toEqual("{foo instanceof(Bar);}");
+    expect(expandGroups("{key in!obj;}")).toEqual("{key in!obj;}");
+    expect(expandGroups("{key in~obj;}")).toEqual("{key in~obj;}");
+    expect(expandGroups("{key in+obj;}")).toEqual("{key in+obj;}");
+    expect(expandGroups("{key in-obj;}")).toEqual("{key in-obj;}");
+    expect(expandGroups("{foo instanceof!Bar;}")).toEqual("{foo instanceof!Bar;}");
+    expect(expandGroups("{foo instanceof~Bar;}")).toEqual("{foo instanceof~Bar;}");
+    expect(expandGroups("{foo as-1;}")).toEqual("{foo as-1;}");
+    expect(expandGroups("{(foo)as T;}")).toEqual("{(foo)as T;}");
+    expect(expandGroups("{foo!as T;}")).toEqual("{foo!as T;}");
+    expect(expandGroups("{foo[0]as T;}")).toEqual("{foo[0]as T;}");
+    expect(expandGroups("{(foo)satisfies T;}")).toEqual("{(foo)satisfies T;}");
+    expect(expandGroups("{(key)in obj;}")).toEqual("{(key)in obj;}");
+    expect(expandGroups("{ foo, bar; baz, qux; }")).toEqual("{ foo, bar; baz, qux; }");
+    expect(expandGroups("{ ++foo; --bar; }")).toEqual("{ ++foo; --bar; }");
+    expect(expandGroups("{ !foo; ~bar; }")).toEqual("{ !foo; ~bar; }");
+    expect(expandGroups("{ [a,b] = value; [c,d] = other; }")).toEqual("{ [a,b] = value; [c,d] = other; }");
+    expect(expandGroups("{--foo:bar;p:4}")).toEqual("--foo:bar p:4");
+    expect(expandGroups("{--foo@hover;p:4}")).toEqual("--foo@hover p:4");
+    expect(expandGroups("{--foo!;p:4}")).toEqual("--foo! p:4");
+    expect(expandGroups("{!foo:p;~foo:p;p:4}")).toEqual("!foo:p ~foo:p p:4");
+    expect(expandGroups("{++foo:p;p:4}")).toEqual("++foo:p p:4");
+    expect(expandGroups("{content:[foo as bar];p:4}")).toEqual("content:[foo as bar] p:4");
+    expect(expandGroups("{content:[foo satisfies bar];p:4}")).toEqual("content:[foo satisfies bar] p:4");
+    expect(expandGroups("{font-family:Arial,sans-serif;p:4}")).toEqual("font-family:Arial,sans-serif p:4");
+    expect(expandGroups("{icon:lucide-home?mask;p:4}")).toEqual("icon:lucide-home?mask p:4");
+    expect(expandGroups("{p:4@>li;m:2}")).toEqual("p:4@>li m:2");
+    expect(expandGroups("{hstack@>li;p:4}")).toEqual("hstack@>li p:4");
+    expect(expandGroups("{icon:foo?mask@>svg;p:4}")).toEqual("icon:foo?mask@>svg p:4");
+    expect(expandGroups("{foo[bar]!;p:4}")).toEqual("foo[bar]! p:4");
+    expect(expandGroups("{foo.bar!;p:4}")).toEqual("foo.bar! p:4");
+    expect(expandGroups("{[a,b]=value:foo;p:4}")).toEqual("[a,b]=value:foo p:4");
+    expect(expandGroups("{[a,b]=value!;p:4}")).toEqual("[a,b]=value! p:4");
+    expect(expandGroups("{[a,b]=value!;}")).toEqual("{[a,b]=value!;}");
+    expect(expandGroups("{[a,b]=({x:1});}")).toEqual("{[a,b]=({x:1});}");
+    expect(expandGroups("{[a,b]=(ok?x:y);}")).toEqual("{[a,b]=(ok?x:y);}");
+    expect(expandGroups("{!foo!;}")).toEqual("{!foo!;}");
+    expect(expandGroups("{~foo!;}")).toEqual("{~foo!;}");
+    expect(expandGroups("{++foo!;}")).toEqual("{++foo!;}");
+    expect(expandGroups("{--foo!;}")).toEqual("{--foo!;}");
+    expect(expandGroups('const classes="{--foo!}"')).toEqual('const classes="--foo!"');
+    expect(expandGroups("{} /a{1,2}/.test(value)")).toEqual("{} /a{1,2}/.test(value)");
+    expect(expandGroups("prepare(); { execute(); }")).toEqual("prepare(); { execute(); }");
+    expect(expandGroups("prepare(); {} /a{1,2}/.test(value)")).toEqual("prepare(); {} /a{1,2}/.test(value)");
+    expect(expandGroups("prepare();\n{ execute(); }\n/a{1,2}/.test(value)")).toEqual("prepare();\n{ execute(); }\n/a{1,2}/.test(value)");
+  });
+
   test("preserves nested host declaration bodies", () => {
     expect(expandGroups("if (ready) { class Example { a='{p:4;m:2}@hover'; b=1 } }")).toEqual("if (ready) { class Example { a='p:4@hover m:2@hover'; b=1 } }");
     expect(expandGroups("declare module 'pkg' { interface Example { a:string; b:string } }")).toEqual("declare module 'pkg' { interface Example { a:string; b:string } }");
@@ -136,13 +235,15 @@ describe("expandGroups", () => {
     expect(expandGroups(evenEscapeSource)).toEqual(`const x=\`\\\\${objectInterpolation}\`; const y=\`mt:1@hover mb:2@hover\`;`);
   });
 
-  test("preserves braced Unicode escapes inside host strings", () => {
+  test("preserves braced Unicode escapes in host syntax and strings", () => {
+    expect(expandGroups('const \\u{61}=1; const y="{p:4;m:2}@hover";')).toEqual('const \\u{61}=1; const y="p:4@hover m:2@hover";');
     expect(expandGroups('const x="\\u{1F600}"; const y="{p:4;m:2}@hover";')).toEqual('const x="\\u{1F600}"; const y="p:4@hover m:2@hover";');
     expect(expandGroups("const x=`\\u{1F600}`; const y=`{mt:1;mb:2}@hover`;")).toEqual("const x=`\\u{1F600}`; const y=`mt:1@hover mb:2@hover`;");
   });
 
   test("preserves regular expressions and CSS blocks", () => {
     expect(expandGroups("const pattern=/a{1,2}/g")).toEqual("const pattern=/a{1,2}/g");
+    expect(expandGroups('const x=\\u{61} / fn("{p:4;m:2}@hover") / c;')).toEqual('const x=\\u{61} / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups("if (ready) /a{1,2}/.test(value)")).toEqual("if (ready) /a{1,2}/.test(value)");
     expect(expandGroups('if (foo("(")) /a{1,2}/.test(value)')).toEqual('if (foo("(")) /a{1,2}/.test(value)');
     expect(expandGroups("if (/[(]/.test(value)) /a{1,2}/.test(value)")).toEqual("if (/[(]/.test(value)) /a{1,2}/.test(value)");
@@ -157,10 +258,13 @@ describe("expandGroups", () => {
     expect(expandGroups('const y = x-- / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = x-- / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = x! / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = x! / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = foo<T> / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = foo<T> / fn("p:4@hover m:2@hover") / c;');
+    expect(expandGroups('const y = object.if(ready) / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = object.if(ready) / fn("p:4@hover m:2@hover") / c;');
+    expect(expandGroups('const y = this.#if(ready) / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = this.#if(ready) / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = function(){} / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = function(){} / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = function(): {a:string} {a();b()} / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = function(): {a:string} {a();b()} / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = function named(x:{a:string}): {b:number} {a();b()} / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = function named(x:{a:string}): {b:number} {a();b()} / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups('const y = class {} / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = class {} / fn("p:4@hover m:2@hover") / c;');
+    expect(expandGroups('const y = 1. / fn("{p:4;m:2}@hover") / c;')).toEqual('const y = 1. / fn("p:4@hover m:2@hover") / c;');
     expect(expandGroups(".foo { color:red; display:block }")).toEqual(".foo { color:red; display:block }");
     expect(expandGroups("body { color:red; display:block }")).toEqual("body { color:red; display:block }");
     expect(expandGroups("html, body { color:red; display:block }")).toEqual("html, body { color:red; display:block }");
@@ -168,6 +272,11 @@ describe("expandGroups", () => {
 
   test("preserves CSS strings, comments, selectors, and vendor at-rules", () => {
     expect(expandGroups('const css=".foo { color:red; display:block }"')).toEqual('const css=".foo { color:red; display:block }"');
+    expect(expandGroups('const css="0% { opacity:0; transform:none }"')).toEqual('const css="0% { opacity:0; transform:none }"');
+    expect(expandGroups('const css="from { opacity:0; transform:none }"')).toEqual('const css="from { opacity:0; transform:none }"');
+    expect(expandGroups('const css="to { opacity:1; transform:none }"')).toEqual('const css="to { opacity:1; transform:none }"');
+    expect(expandGroups('const css="0%, 50.5%, to { opacity:1; transform:none }"')).toEqual('const css="0%, 50.5%, to { opacity:1; transform:none }"');
+    expect(expandGroups('const css="+50%, 5e1%, entry 20%, exit 80% { opacity:1; transform:none }"')).toEqual('const css="+50%, 5e1%, entry 20%, exit 80% { opacity:1; transform:none }"');
     expect(expandGroups('.foo { content: "{a;b}"; color:red }')).toEqual('.foo { content: "{a;b}"; color:red }');
     expect(expandGroups('.foo { --x: "{p:4;m:2}@hover"; color:red }')).toEqual('.foo { --x: "{p:4;m:2}@hover"; color:red }');
     expect(expandGroups(".foo { /* unmatched { */ color:red }")).toEqual(".foo { /* unmatched { */ color:red }");
@@ -184,9 +293,46 @@ describe("expandGroups", () => {
     expect(expandGroups("%placeholder { color:red; display:block }")).toEqual("%placeholder { color:red; display:block }");
     expect(expandGroups("math { color:red; display:block }")).toEqual("math { color:red; display:block }");
     expect(expandGroups("foreignObject { color:red; display:block }")).toEqual("foreignObject { color:red; display:block }");
+    expect(expandGroups("slot { color:red; display:block }")).toEqual("slot { color:red; display:block }");
+    expect(expandGroups("search { color:red; display:block }")).toEqual("search { color:red; display:block }");
+    expect(expandGroups("br { color:red; display:block }")).toEqual("br { color:red; display:block }");
+    expect(expandGroups("object { color:red; display:block }")).toEqual("object { color:red; display:block }");
+    expect(expandGroups("ruby { color:red; display:block }")).toEqual("ruby { color:red; display:block }");
+    expect(expandGroups("datalist { color:red; display:block }")).toEqual("datalist { color:red; display:block }");
+    expect(expandGroups("kbd { color:red; display:block }")).toEqual("kbd { color:red; display:block }");
+    expect(expandGroups("feBlend { color:red; display:block }")).toEqual("feBlend { color:red; display:block }");
+    expect(expandGroups("animate { color:red; display:block }")).toEqual("animate { color:red; display:block }");
+    expect(expandGroups("semantics { color:red; display:block }")).toEqual("semantics { color:red; display:block }");
+    expect(expandGroups("menclose { color:red; display:block }")).toEqual("menclose { color:red; display:block }");
+    expect(expandGroups("maligngroup { color:red; display:block }")).toEqual("maligngroup { color:red; display:block }");
+    expect(expandGroups("malignmark { color:red; display:block }")).toEqual("malignmark { color:red; display:block }");
+    expect(expandGroups("mlongdiv { color:red; display:block }")).toEqual("mlongdiv { color:red; display:block }");
+    expect(expandGroups("mstack { color:red; display:block }")).toEqual("mstack { color:red; display:block }");
+    expect(expandGroups("mscarries { color:red; display:block }")).toEqual("mscarries { color:red; display:block }");
+    expect(expandGroups("mscarry { color:red; display:block }")).toEqual("mscarry { color:red; display:block }");
+    expect(expandGroups("msgroup { color:red; display:block }")).toEqual("msgroup { color:red; display:block }");
+    expect(expandGroups("msline { color:red; display:block }")).toEqual("msline { color:red; display:block }");
+    expect(expandGroups("msrow { color:red; display:block }")).toEqual("msrow { color:red; display:block }");
+    expect(expandGroups("button.primary { position:relative; font-weight:700 }")).toEqual("button.primary { position:relative; font-weight:700 }");
+    expect(expandGroups("div#main { position:relative; font-weight:700 }")).toEqual("div#main { position:relative; font-weight:700 }");
+    expect(expandGroups("input[type=text] { position:relative; font-weight:700 }")).toEqual("input[type=text] { position:relative; font-weight:700 }");
+    expect(expandGroups("&.primary { position:relative; font-weight:700 }")).toEqual("&.primary { position:relative; font-weight:700 }");
+    expect(expandGroups("&:hover { position:relative; font-weight:700 }")).toEqual("&:hover { position:relative; font-weight:700 }");
+    expect(expandGroups('<div className="button.primary {p:4;m:2}" />')).toEqual('<div className="button.primary p:4 m:2" />');
     expect(expandGroups('const css="#{$selector} {color:red;display:block}"')).toEqual('const css="#{$selector} {color:red;display:block}"');
     expect(expandGroups('const css="@{selector} {color:red;display:block}"')).toEqual('const css="@{selector} {color:red;display:block}"');
     expect(expandGroups("@-webkit-keyframes spin { from { opacity:0 } to { opacity:1 } }")).toEqual("@-webkit-keyframes spin { from { opacity:0 } to { opacity:1 } }");
+  });
+
+  test("expands class groups in conditional JSX attributes and class helpers", () => {
+    expect(expandGroups('<div className={ok ? "button.primary {p:4;m:2}" : ""} />')).toEqual('<div className={ok ? "button.primary p:4 m:2" : ""} />');
+    expect(expandGroups('const value = cn("button.primary {p:4;m:2}")')).toEqual('const value = cn("button.primary p:4 m:2")');
+    expect(expandGroups('const value = cn(ok ? "button.primary {p:4;m:2}" : "")')).toEqual('const value = cn(ok ? "button.primary p:4 m:2" : "")');
+    expect(expandGroups('const value = cn(ok, "button.primary {p:4;m:2}")')).toEqual('const value = cn(ok, "button.primary p:4 m:2")');
+    expect(expandGroups('const value = cn("x", "button.primary {p:4;m:2}")')).toEqual('const value = cn("x", "button.primary p:4 m:2")');
+    expect(expandGroups("const value = cn(`button.primary {p:4;m:2}`)")).toEqual("const value = cn(`button.primary p:4 m:2`)");
+    expect(expandGroups('<X className={ok ? "p:4" : css("button.primary {color:red;display:block}")} />')).toEqual('<X className={ok ? "p:4" : css("button.primary {color:red;display:block}")} />');
+    expect(expandGroups('<X className={"x".replace("button.primary {color:red;display:block}", "")} />')).toEqual('<X className={"x".replace("button.primary {color:red;display:block}", "")} />');
   });
 
   test("bounds unterminated CSS snippets to their host literal", () => {
@@ -254,6 +400,76 @@ describe("expandGroups", () => {
     expect(expandGroups('const x=<T>value; const c="{p:4;m:2}@hover"; const fake=`</T>`;')).toEqual('const x=<T>value; const c="p:4@hover m:2@hover"; const fake=`</T>`;');
   });
 
+  test("preserves JSX around regexes, TypeScript generics, and generic component tags", () => {
+    expect(expandGroups("<X pattern={/{/.test(x)}>hello {name}</X>")).toEqual("<X pattern={/{/.test(x)}>hello {name}</X>");
+    expect(expandGroups("<X>{/<X>/.test(value)} tail {name}</X>")).toEqual("<X>{/<X>/.test(value)} tail {name}</X>");
+    expect(expandGroups("<X>{foo<X>(value)} tail {name}</X>")).toEqual("<X>{foo<X>(value)} tail {name}</X>");
+    expect(expandGroups("<Select<string>>hello {name}</Select>")).toEqual("<Select<string>>hello {name}</Select>");
+    expect(expandGroups("<X child={<><Y pattern={/{/} /></>}>tail {name}</X>")).toEqual("<X child={<><Y pattern={/{/} /></>}>tail {name}</X>");
+    expect(expandGroups("<X>https://example.com/{path} {name}</X>")).toEqual("<X>https://example.com/{path} {name}</X>");
+    expect(expandGroups("<X>// raw {name}</X>")).toEqual("<X>// raw {name}</X>");
+    expect(expandGroups('<X>" raw {name}</X>')).toEqual('<X>" raw {name}</X>');
+    expect(expandGroups("<X>` raw {name}</X>")).toEqual("<X>` raw {name}</X>");
+    expect(expandGroupsWithJsxPolicy('const view=<X>"hello {name}</X>; const later="{mt:1;mb:2}";', "raw")).toEqual('const view=<X>"hello {name}</X>; const later="mt:1 mb:2";');
+    expect(expandGroupsWithJsxPolicy("const view=<X>'hello {name}</X>; const later='{mt:1;mb:2}';", "raw")).toEqual("const view=<X>'hello {name}</X>; const later='mt:1 mb:2';");
+    expect(expandGroupsWithJsxPolicy("const view=<X>`hello {name}</X>; const later=`{mt:1;mb:2}`;", "raw")).toEqual("const view=<X>`hello {name}</X>; const later=`mt:1 mb:2`;");
+    expect(expandGroupsWithJsxPolicy('const view=<X>/*hello {name}</X>; const later="*/";', "raw")).toEqual('const view=<X>/*hello {name}</X>; const later="*/";');
+    expect(expandGroupsWithJsxPolicy('const view=<X>//hello {name}</X>;\nconst later="{mt:1;mb:2}";', "raw")).toEqual('const view=<X>//hello {name}</X>;\nconst later="mt:1 mb:2";');
+    expect(expandGroupsWithJsxPolicy('const 组件=()=>null; const view=<组件>"hello {name}"</组件>; const later="{mt:1;mb:2}";', "raw")).toEqual('const 组件=()=>null; const view=<组件>"hello {name}"</组件>; const later="mt:1 mb:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<X.组件>"hello {name}"</X.组件>; const later="{mt:1;mb:2}";', "raw")).toEqual('const view=<X.组件>"hello {name}"</X.组件>; const later="mt:1 mb:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<élément>"hello {name}"</élément>; const later="{mt:1;mb:2}";', "tsx")).toEqual('const view=<élément>"hello {name}"</élément>; const later="mt:1 mb:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<my-组件>"hello {name}"</my-组件>; const later="{mt:1;mb:2}";', "tsx")).toEqual('const view=<my-组件>"hello {name}"</my-组件>; const later="mt:1 mb:2";');
+    expect(expandGroups('const view=<T extends object>(x)=>x {name}</T>; const classes="{p:4;m:2}@hover";')).toEqual('const view=<T extends object>(x)=>x {name}</T>; const classes="p:4@hover m:2@hover";');
+    expect(expandGroupsWithJsxPolicy('const view=<T extends object>(x)=>x {name}</T>; const classes="{p:4;m:2}@hover";', "raw")).toEqual('const view=<T extends object>(x)=>x {name}</T>; const classes="p:4@hover m:2@hover";');
+    expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; // </T>\nconst y=1;')).toEqual('const x=<T>value; const classes="p:4 m:2"; // </T>\nconst y=1;');
+    expect(expandGroups('<X>{"a;b"} {ready ? "p:4" : "m:2"} {/[;:]/.test(value)}</X>')).toEqual('<X>{"a;b"} {ready ? "p:4" : "m:2"} {/[;:]/.test(value)}</X>');
+    expect(expandGroups("<X>{<svg:path />} {ready && <svg:path />}</X>")).toEqual("<X>{<svg:path />} {ready && <svg:path />}</X>");
+    expect(expandGroups("<X>{name}@hover {hstack}@hover</X>")).toEqual("<X>{name}@hover {hstack}@hover</X>");
+    expect(expandGroups("<X prop={() => { if (ok) {} /<X>/.test(value); }}>tail {name}</X>")).toEqual("<X prop={() => { if (ok) {} /<X>/.test(value); }}>tail {name}</X>");
+    expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; const fake=value as "</T>";')).toEqual('const x=<T>value; const classes="p:4 m:2"; const fake=value as "</T>";');
+    expect(expandGroups('<Select<string> className="{p:4;m:2}">tail {name}</Select>')).toEqual('<Select<string> className="p:4 m:2">tail {name}</Select>');
+    expect(expandGroups('<Select<(x:T)=>U, V> className="{p:4;m:2}">tail {name}</Select>')).toEqual('<Select<(x:T)=>U, V> className="p:4 m:2">tail {name}</Select>');
+    expect(expandGroups('<Select<Foo // >\n> className="{p:4;m:2}">tail {name}</Select>')).toEqual('<Select<Foo // >\n> className="p:4 m:2">tail {name}</Select>');
+    expect(expandGroups('<Select<string> value={/{/} className="{p:4;m:2}" />')).toEqual('<Select<string> value={/{/} className="p:4 m:2" />');
+    expect(expandGroups('const invalid=<X<; const view=<Select<string> className="{p:4;m:2}">tail {name}</Select>;')).toEqual('const invalid=<X<; const view=<Select<string> className="p:4 m:2">tail {name}</Select>;');
+    expect(expandGroups('const angles=<<<>>; const view=<Select<Foo<Bar<Baz>>> className="{p:4;m:2}" />;')).toEqual('const angles=<<<>>; const view=<Select<Foo<Bar<Baz>>> className="p:4 m:2" />;');
+    expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; const fake="</T>"; const object={a:1;b:2};')).toEqual('const x=<T>value; const classes="p:4 m:2"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const x=<T>value; const classes="{hstack}@hover"; const fake="</T>"; const object={a:1;b:2};', "none")).toEqual('const x=<T>value; const classes="hstack@hover"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<T extends object>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<T = unknown>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<T = unknown>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<const T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1;b:2};', "tsx")).toEqual(
+      'const f=<const T extends object>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</const>"; const object={a:1;b:2};',
+    );
+    expect(expandGroupsWithJsxPolicy('const f=<const T,>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<const T,>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</const>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<T /*comment*/, 𐐀>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1,b:2};', "tsx")).toEqual('const f=<T /*comment*/, 𐐀>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1,b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<const 𐐀,>(value:unknown)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1,b:2};', "tsx")).toEqual('const f=<const 𐐀,>(value:unknown)=>value; const classes="p:4@hover m:2@hover"; const fake="</const>"; const object={a:1,b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<const \\u0054,>(value:unknown)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1,b:2};', "tsx")).toEqual('const f=<const \\u0054,>(value:unknown)=>value; const classes="p:4@hover m:2@hover"; const fake="</const>"; const object={a:1,b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<const \\u{0000054} extends object>(value:unknown)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1,b:2};', "tsx")).toEqual(
+      'const f=<const \\u{0000054} extends object>(value:unknown)=>value; const classes="p:4@hover m:2@hover"; const fake="</const>"; const object={a:1,b:2};',
+    );
+    expect(expandGroupsWithJsxPolicy('const f=<T extends unknown, U>(value:T,other:U)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual(
+      'const f=<T extends unknown, U>(value:T,other:U)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};',
+    );
+    expect(expandGroupsWithJsxPolicy('const f=<T extends () => void>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<T extends () => void>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<T extends () => void>(value:T): ReturnType<T> => value(); const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual(
+      'const f=<T extends () => void>(value:T): ReturnType<T> => value(); const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};',
+    );
+    expect(expandGroupsWithJsxPolicy('const f=<T extends object>(x=<X>)</X>)=>x; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1,b:2};', "tsx")).toEqual('const f=<T extends object>(x=<X>)</X>)=>x; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1,b:2};');
+    expect(expandGroupsWithJsxPolicy('const f=<T extends object>(x=<X>hello ) world</X>)=>x; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1,b:2};', "tsx")).toEqual(
+      'const f=<T extends object>(x=<X>hello ) world</X>)=>x; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1,b:2};',
+    );
+    expect(expandGroupsWithJsxPolicy('const f=<T extends object>(x=<X>(</X>)=>x; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1,b:2};', "tsx")).toEqual('const f=<T extends object>(x=<X>(</X>)=>x; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1,b:2};');
+    expect(expandGroupsWithJsxPolicy('const view=<X foo="bar">(value) => value {name}</X>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<X foo="bar">(value) => value {name}</X>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<X value={foo}>(value) => value {name}</X>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<X value={foo}>(value) => value {name}</X>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<X extends={object}>(value) => value {name}</X>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<X extends={object}>(value) => value {name}</X>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<X foo-bar="x">(value) => value {name}</X>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<X foo-bar="x">(value) => value {name}</X>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<const T>(x)=>x {name}</const>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<const T>(x)=>x {name}</const>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<return extends object>(x)=>x {name}</return>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<return extends object>(x)=>x {name}</return>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<const extends={bar}>(x)=>x {name}</const>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<const extends={bar}>(x)=>x {name}</const>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<return extends object>(x) "raw {name}"</return>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<return extends object>(x) "raw {name}"</return>; const classes="p:4 m:2";');
+    expect(expandGroupsWithJsxPolicy('const view=<class extends object>(x) "raw {name}"</class>; const classes="{p:4;m:2}";', "tsx")).toEqual('const view=<class extends object>(x) "raw {name}"</class>; const classes="p:4 m:2";');
+  });
+
   test("starts regular-expression statements after restricted line boundaries", () => {
     expect(expandGroups("type X = Foo\n/a{1,2}/.test(value)")).toEqual("type X = Foo\n/a{1,2}/.test(value)");
     expect(expandGroups('import type {Foo} from "x"\n/a{1,2}/.test(value)')).toEqual('import type {Foo} from "x"\n/a{1,2}/.test(value)');
@@ -274,6 +490,27 @@ describe("expandGroups", () => {
     const result = expandGroups(source);
 
     expect(result).toEqual(source);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("keeps deeply nested bare statement blocks on a linear-time path", () => {
+    const depth = 24_000;
+    const source = `if (ready) {${"{".repeat(depth)}${"}".repeat(depth + 1)}`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(source);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("keeps deeply nested JSX expression roots on a linear-time path", () => {
+    const depth = 32_000;
+    const source = `const value=${"({a:".repeat(depth)}${"<X>{".repeat(depth)}name${"}</X>".repeat(depth)}${"})".repeat(depth)}; const classes="{p:4;m:2}"`;
+    const expected = `const value=${"({a:".repeat(depth)}${"<X>{".repeat(depth)}name${"}</X>".repeat(depth)}${"})".repeat(depth)}; const classes="p:4 m:2"`;
+    const startedAt = performance.now();
+    const result = expandGroupsWithJsxPolicy(source, "tsx");
+
+    expect(result).toEqual(expected);
     expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
@@ -307,8 +544,94 @@ describe("expandGroups", () => {
     expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
+  test("keeps many root class groups on a linear-time path", () => {
+    const groups = 12_000;
+    const source = "{p:4;m:2} ".repeat(groups);
+    const expected = "p:4 m:2 ".repeat(groups);
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
   test("keeps many unmatched group openings in one host literal on a linear-time path", () => {
     const source = `const classes="${"{".repeat(16_000)}"`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(source);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("rejects invalid JSX candidates without rescanning their suffixes", () => {
+    const comparisons = 32_000;
+    const source = `const value = first${"<Item".repeat(comparisons)}; const marker = ">"; const classes = "{p:4;m:2}@hover";`;
+    const expected = `const value = first${"<Item".repeat(comparisons)}; const marker = ">"; const classes = "p:4@hover m:2@hover";`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("rejects invalid generic JSX candidates without rescanning their suffixes", () => {
+    const comparisons = 24_000;
+    const source = `const value = ${"<X<".repeat(comparisons)}; const classes = "{p:4;m:2}@hover";`;
+    const expected = `const value = ${"<X<".repeat(comparisons)}; const classes = "p:4@hover m:2@hover";`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("rejects JSX attributes as generic arrow heads without rescanning parameter suffixes", () => {
+    const candidates = 8_000;
+    const prefix = "<X a=b />(<T extends object />(";
+    const source = `${prefix.repeat(candidates)}const classes="{p:4;m:2}@hover";`;
+    const expected = `${prefix.repeat(candidates)}const classes="p:4@hover m:2@hover";`;
+    const startedAt = performance.now();
+    const result = expandGroupsWithJsxPolicy(source, "tsx");
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("rejects JSX closers in malformed generic return types on a linear-time path", () => {
+    const candidates = 4_000;
+    const prefix = "<T extends U>(x):Foo</T>,";
+    const source = `const value=[${prefix.repeat(candidates)}0]; const classes="{p:4;m:2}@hover";`;
+    const expected = `const value=[${prefix.repeat(candidates)}0]; const classes="p:4@hover m:2@hover";`;
+    const startedAt = performance.now();
+    const result = expandGroupsWithJsxPolicy(source, "tsx");
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("rejects unterminated JSX-shaped comparisons on a linear-time path", () => {
+    const comparisons = 20_000;
+    const source = `const value = first${"<Item ".repeat(comparisons)}; const classes = "{p:4;m:2}@hover";`;
+    const expected = `const value = first${"<Item ".repeat(comparisons)}; const classes = "p:4@hover m:2@hover";`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(expected);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("keeps unmatched JSX raw-text comments on a linear-time path", () => {
+    const source = `<X>${" /*".repeat(192_000)} {name}</X>`;
+    const startedAt = performance.now();
+    const result = expandGroups(source);
+
+    expect(result).toEqual(source);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
+  test("keeps unmatched JSX raw-text quotes on a linear-time path", () => {
+    const source = `<X>"${'\\"'.repeat(24_000)} {name}</X>`;
     const startedAt = performance.now();
     const result = expandGroups(source);
 
@@ -341,11 +664,25 @@ describe("expandClassGroups", () => {
   test("preserves attached bracket and function literals", () => {
     expect(expandClassGroups('content:["{a;b}"] custom:fn({c;d})')).toEqual('content:["{a;b}"] custom:fn({c;d})');
     expect(expandClassGroups("custom:fn(/*)*/{a;b}) p:4")).toEqual("custom:fn(/*)*/{a;b}) p:4");
+    expect(expandClassGroups("custom:fn(a {b;c}) p:4")).toEqual("custom:fn(a {b;c}) p:4");
+    expect(expandClassGroups('custom:fn("hello world {a;b}") p:4')).toEqual('custom:fn("hello world {a;b}") p:4');
+    expect(expandClassGroups("custom:fn(a\\) {b;c}) p:4")).toEqual("custom:fn(a\\) {b;c}) p:4");
+    expect(expandClassGroups("custom:fn(a\\( {b;c}) p:4")).toEqual("custom:fn(a\\( {b;c}) p:4");
+    expect(expandClassGroups("w:calc(100% - {gap;fallback}) p:4")).toEqual("w:calc(100% - {gap;fallback}) p:4");
     expect(expandClassGroups("x:[/*]*/{a;b}] p:4")).toEqual("x:[/*]*/{a;b}] p:4");
   });
 
   test("still expands top-level groups and protects literals inside them", () => {
     expect(expandClassGroups('{content:["{a;b}"];p:4}@hover')).toEqual('content:["{a;b}"]@hover p:4@hover');
+    expect(expandClassGroups("{ p:4 ; m:2 }@hover")).toEqual("p:4@hover m:2@hover");
+  });
+
+  test("recovers valid groups after an unmatched literal in an earlier class token", () => {
+    expect(expandClassGroups("x:[{a;b} p:4")).toEqual("x:[{a;b} p:4");
+    expect(expandClassGroups("broken:fn( p:4 {m:2;mt:1}@hover")).toEqual("broken:fn( p:4 m:2@hover mt:1@hover");
+    expect(expandClassGroups('broken:fn(" p:4 {m:2;mt:1}@hover')).toEqual('broken:fn(" p:4 m:2@hover mt:1@hover');
+    expect(expandClassGroups("broken:[ p:4 {m:2;mt:1}@hover")).toEqual("broken:[ p:4 m:2@hover mt:1@hover");
+    expect(expandClassGroups('broken:[" p:4 content:["{a;b}"] {m:2;mt:1}@hover')).toEqual('broken:[" p:4 content:["{a;b}"] m:2@hover mt:1@hover');
   });
 
   test("uses only own array slots while expanding", () => {
@@ -354,7 +691,7 @@ describe("expandClassGroups", () => {
     try {
       Object.defineProperty(Array.prototype, "0", {
         configurable: true,
-        get: () => "polluted",
+        get: () => ({ end: Number.MAX_SAFE_INTEGER, start: 0 }),
         set: () => {},
       });
       result = expandClassGroups("{p:4;m:2}");

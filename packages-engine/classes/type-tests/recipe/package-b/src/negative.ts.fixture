@@ -6,7 +6,7 @@ import { createDefiner as createDefinerFromTeacss } from "teacss";
 // @ts-expect-error Recipe is intentionally not a public type export.
 type PublicRecipe = import("@teacss/classes").Recipe;
 
-// @ts-expect-error RecipeDefiner is intentionally not a public type export.
+// Custom definers retain a nameable public type across declaration builds.
 type PublicRecipeDefiner = import("@teacss/classes").RecipeDefiner;
 
 // @ts-expect-error RecipeMerger is intentionally not a public type export.

@@ -5,7 +5,7 @@ export * from "./constants";
 export * from "./env";
 export * from "./extractors";
 export * from "./generator";
-export * from "./group";
+export { expandClassGroups, expandGroups } from "./group";
 export * from "./hash";
 export * from "./literal";
 export * from "./markers";

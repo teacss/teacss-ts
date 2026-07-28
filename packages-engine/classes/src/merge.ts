@@ -5,14 +5,26 @@
  */
 import { expandClassGroups, parseClassToken, splitClassTokens } from "@teacss/core";
 
-export type ClassDict = Record<string, unknown>;
+// `any` is intentional here: unlike `unknown`, it lets finite named interfaces
+// satisfy the dictionary carrier. Runtime descriptor validation still decides
+// which own keys participate.
+export type ClassDict = Record<string, any>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | readonly ClassValue[] | ClassDict;
 
 export type ConflictAtoms = string | readonly string[];
 
-export interface ConflictMeta {
-  readonly keywords: Readonly<Record<string, ConflictAtoms>>;
-  readonly overlaps: Readonly<Record<string, ConflictAtoms>>;
+type ConflictTable = Readonly<Record<string, ConflictAtoms>>;
+type IsAny<Value> = 0 extends 1 & Value ? true : false;
+type NonRecordObject = readonly unknown[] | ((...args: any[]) => any) | (abstract new (...args: any[]) => any);
+type ValidateConflictTable<Table extends object> = Table extends NonRecordObject
+  ? never
+  : {
+      readonly [Key in keyof Table]: IsAny<Table[Key]> extends true ? Table[Key] : Table[Key] extends ConflictAtoms ? Table[Key] : never;
+    };
+
+export interface ConflictMeta<Keywords extends object = ConflictTable, Overlaps extends object = ConflictTable> {
+  readonly keywords: ValidateConflictTable<Keywords>;
+  readonly overlaps: ValidateConflictTable<Overlaps>;
 }
 
 export interface MergerTokenView {
@@ -37,9 +49,9 @@ export type ResolveVerdict = "earlier" | "later" | "none";
 /** Dedicated, allocation-free classification result. */
 export const MERGE_OPAQUE = false as const;
 
-export interface MergerPlugin {
+export interface MergerPlugin<Keywords extends object = ConflictTable, Overlaps extends object = ConflictTable> {
   readonly name: string;
-  readonly conflicts?: ConflictMeta;
+  readonly conflicts?: ConflictMeta<Keywords, Overlaps>;
   readonly tokens?: (this: void, tokens: readonly string[], context: { readonly viewToken: (raw: string) => MergerTokenView }) => readonly string[];
   readonly group?: (this: void, token: MergerTokenView) => ConflictAtoms | typeof MERGE_OPAQUE | null;
   readonly finalize?: (this: void, tokens: readonly MergerTokenOccurrence[]) => readonly number[] | null;
@@ -64,15 +76,73 @@ export interface MergerPlugin {
 
 export type OverlapMode = "precise" | "symmetric";
 
-export interface MergerOptions {
+export interface MergerOptions<Keywords extends object = ConflictTable, Overlaps extends object = ConflictTable> {
   /** Keyword + overlap tables. Absent means generic same-prefix merging only. */
-  readonly conflicts?: ConflictMeta;
+  readonly conflicts?: ConflictMeta<Keywords, Overlaps>;
   /** Equal-importance overlap rule. Default `"precise"` (asymmetric containment). */
   readonly overlap?: OverlapMode;
   readonly plugins?: readonly MergerPlugin[];
   /** Shared input-LRU bound. `max` is a finite non-negative integer; default 1500. */
   readonly cache?: { readonly max?: number } | false;
 }
+
+// These broad carriers preserve contextual typing while createMerger's
+// self-key validators check every inferred conflict atom. They let finite
+// named interfaces cross the API boundary without an artificial index
+// signature.
+type ConflictMetaCarrier = {
+  readonly keywords: Readonly<Record<string, any>>;
+  readonly overlaps: Readonly<Record<string, any>>;
+};
+type MergerPluginCarrier = {
+  readonly name: string;
+  readonly conflicts?: ConflictMetaCarrier;
+  readonly tokens?: MergerPlugin["tokens"];
+  readonly group?: MergerPlugin["group"];
+  readonly finalize?: MergerPlugin["finalize"];
+  readonly resolveFamily?: MergerPlugin["resolveFamily"];
+  readonly resolve?: MergerPlugin["resolve"];
+};
+type MergerOptionsCarrier = {
+  readonly conflicts?: ConflictMetaCarrier;
+  readonly overlap?: OverlapMode;
+  readonly plugins?: readonly MergerPluginCarrier[];
+  readonly cache?: { readonly max?: number } | false;
+};
+
+type InvalidConflictTable<Table> =
+  IsAny<Table> extends true
+    ? never
+    : Table extends NonRecordObject
+      ? "invalid conflict table"
+      : Table extends object
+        ? {
+            readonly [Key in Extract<keyof Table, string | number>]-?: IsAny<Table[Key]> extends true ? never : Table[Key] extends ConflictAtoms ? never : Key;
+          }[Extract<keyof Table, string | number>]
+        : "invalid conflict table";
+
+type InvalidConflictMeta<Meta> =
+  IsAny<Meta> extends true ? never : Meta extends { readonly keywords: infer Keywords; readonly overlaps: infer Overlaps } ? Exclude<Extract<keyof Meta, string | number>, "keywords" | "overlaps"> | InvalidConflictTable<Keywords> | InvalidConflictTable<Overlaps> : "invalid conflict metadata";
+
+type InvalidPlugin<Plugin> = Plugin extends unknown
+  ? IsAny<Plugin> extends true
+    ? never
+    : Plugin extends MergerPluginCarrier
+      ? Exclude<Extract<keyof Plugin, string | number>, Extract<keyof MergerPluginCarrier, string | number>> | ("conflicts" extends keyof Plugin ? InvalidConflictMeta<Exclude<Plugin["conflicts"], undefined>> : never)
+      : "invalid plugin"
+  : never;
+
+type InvalidPlugins<Plugins> = Plugins extends readonly (infer Plugin)[] ? InvalidPlugin<Plugin> : "invalid plugins";
+
+type InvalidMergerOptions<Options> =
+  IsAny<Options> extends true
+    ? never
+    : Options extends MergerOptionsCarrier
+      ?
+          | Exclude<Extract<keyof Options, string | number>, Extract<keyof MergerOptionsCarrier, string | number>>
+          | ("conflicts" extends keyof Options ? InvalidConflictMeta<Exclude<Options["conflicts"], undefined>> : never)
+          | ("plugins" extends keyof Options ? InvalidPlugins<Exclude<Options["plugins"], undefined>> : never)
+      : "invalid merger options";
 
 export interface Merger {
   (strings: TemplateStringsArray, ...expressions: ClassValue[]): string;
@@ -576,7 +646,8 @@ function exactDedupeOpaque(occurrences: readonly RankedOccurrence[], dropped: Ui
 }
 
 function invalidFinalizerId(plugin: string, value: unknown): MergerProtocolError {
-  return new MergerProtocolError("INVALID_FINALIZER_RESULT", `plugin "${plugin}" finalize() returned invalid occurrence id ${String(value)}`, plugin, "finalize");
+  const label = typeof value === "bigint" ? `${value}n` : typeof value === "number" || typeof value === "boolean" || value == null ? String(value) : typeof value;
+  return new MergerProtocolError("INVALID_FINALIZER_RESULT", `plugin "${plugin}" finalize() returned invalid occurrence id ${label}`, plugin, "finalize");
 }
 
 function collectActiveOccurrences(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): readonly MergerTokenOccurrence[] {
@@ -945,7 +1016,9 @@ function buildTemplateInput(strings: TemplateStringsArray, rawStrings: unknown, 
 }
 
 /** Build a merger bound to static footprints, overlap mode, plugins, and cache. */
-export function createMerger(options: MergerOptions = {}): Merger {
+export function createMerger<const Options extends MergerOptionsCarrier = {}>(options?: MergerOptionsCarrier & Options & (InvalidMergerOptions<Options> extends never ? unknown : never)): Merger;
+export function createMerger(options?: MergerOptions): Merger;
+export function createMerger(options: MergerOptionsCarrier = {}): Merger {
   if (!isRecord(options)) {
     throw new MergerProtocolError("INVALID_OPTIONS", "options must be an object");
   }
@@ -1007,7 +1080,7 @@ export function createMerger(options: MergerOptions = {}): Merger {
   function merger(...args: unknown[]): string {
     const first = args[0];
     const rawStrings = Array.isArray(first) ? snapshotOwnValue(first, "raw") : MISSING_OWN_VALUE;
-    if (rawStrings !== MISSING_OWN_VALUE) {
+    if (Array.isArray(rawStrings)) {
       const input = buildTemplateInput(first as unknown as TemplateStringsArray, rawStrings, args);
       return run(input);
     }

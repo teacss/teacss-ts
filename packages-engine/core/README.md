@@ -47,7 +47,16 @@ Class-list integrations can use `splitClassTokens()` to split whitespace while
 preserving spaces inside attached `[]` literal regions. It intentionally keeps
 quotes, semicolons, and group syntax as ordinary token content; source
 extraction remains a separate, broader boundary. The default source extractor
-also recognizes valid unquoted HTML class values such as `class=p:4`.
+also recognizes valid unquoted HTML class values such as `class=p:4` and
+distributes grouped conditions in HTML values such as
+`class={p:4;m:2}@hover`. Braced attributes in JSX/TSX remain host expression
+containers rather than HTML class groups. Known JavaScript, TypeScript, JSX,
+TSX, and MDX file IDs stay on that host-source path, so invalid unquoted JSX
+attributes are not reinterpreted as HTML. File-aware grouping treats
+`.ts`/`.mts`/`.cts` as non-JSX host source and `.jsx`/`.tsx`/`.mdx` with JSX
+raw-text semantics, avoiding ambiguous angle assertions and text delimiters.
+Only `.tsx` applies TSX generic-arrow disambiguation; JSX, MDX, and mixed
+documents retain their own or conservative auto-detection semantics.
 
 Use `expandGroups()` when scanning host source, where valid TeaCSS groups may
 sit inside JavaScript strings or arrays. Use `expandClassGroups()` only after a

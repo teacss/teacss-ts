@@ -197,7 +197,9 @@ const merge = createMerger({ conflicts, plugins });
 export const defineLibraryRecipe = createDefiner({ merge });
 ```
 
-`createDefiner` is intentionally available only from `@teacss/classes`.
+`createDefiner` and its type-only `RecipeDefiner` return type are intentionally
+available only from `@teacss/classes`; the named return type keeps declarations
+for exported custom definers compact.
 Normal recipe libraries peer-depend on and externalize `teacss`; standalone
 recipe libraries peer-depend on and externalize `@teacss/classes`. Consumers
 deduplicate the owning runtime. Libraries exporting custom parents for

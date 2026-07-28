@@ -12,6 +12,11 @@ export const cn: Merger = createMerger({
   plugins: [pluginStandard, pluginIcon],
 });
 
-export const defineRecipe: typeof standaloneDefineRecipe = createDefiner({
-  merge: cn,
-});
+let boundRecipeDefiner: typeof standaloneDefineRecipe | undefined;
+
+export const defineRecipe = ((definition: unknown) => {
+  boundRecipeDefiner ??= createDefiner({
+    merge: cn,
+  });
+  return boundRecipeDefiner(definition as never);
+}) as typeof standaloneDefineRecipe;

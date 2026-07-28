@@ -53,6 +53,7 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
     expect(splitCode("custom:fn(x:[)]{a;b}) p:4")).toEqual(["custom:fn(x:[)]{a;b})", "p:4"]);
     expect(splitCode("custom:fn(x:[(]{a;b}) p:4")).toEqual(["custom:fn(x:[(]{a;b})", "p:4"]);
     expect(splitCode("custom:fn(x:[inner(])tail]{a;b}) p:4")).toEqual(["custom:fn(x:[inner(])tail]{a;b})", "p:4"]);
+    expect(splitCode("custom:fn(a\\\r\n{b;c}) p:4")).toEqual(["custom:fn(a\\\r\n{b;c})", "p:4"]);
   });
 
   it("ignores closing delimiters inside CSS comments in attached literals", () => {
@@ -324,6 +325,53 @@ describe("extractorSplit", () => {
     const out = extractorSplit.extract!({ code: "<div class=p:4 CLASS=m:2 data-note=/*></div><div data-note=/* class=d:flex></div>", id: "x.html" } as never) as string[];
 
     expect(out).toEqual(expect.arrayContaining(["p:4", "m:2", "d:flex"]));
+  });
+
+  it("extracts an unquoted HTML class group with its distributed condition", () => {
+    const out = extractorSplit.extract!({ code: "<div class={p:4;m:2}@hover></div>", id: "x.html" } as never) as string[];
+
+    expect(out).toEqual(expect.arrayContaining(["p:4@hover", "m:2@hover"]));
+    expect(out.includes("p:4")).toEqual(false);
+    expect(out.includes("m:2")).toEqual(false);
+    expect(out.includes("@hover")).toEqual(false);
+  });
+
+  it("keeps script and MDX attributes on the host-source path", () => {
+    const tsx = extractorSplit.extract!({ code: '<X pattern={/{/} className="p:4"></X>', id: "x.tsx" } as never) as string[];
+    const jsx = extractorSplit.extract!({ code: '<X child={<div></div>} className="m:2"></X>', id: "x.jsx?import" } as never) as string[];
+    const invalidUnquoted = extractorSplit.extract!({ code: "<X class=p:4></X>", id: "x.tsx" } as never) as string[];
+    const invalidTypeScript = extractorSplit.extract!({ code: "<X class=m:2></X>", id: "x.mts" } as never) as string[];
+    const invalidMdx = extractorSplit.extract!({ code: "<X class=d:flex></X>", id: "x.mdx#source" } as never) as string[];
+
+    expect(tsx.includes("p:4")).toEqual(true);
+    expect(jsx.includes("m:2")).toEqual(true);
+    expect(invalidUnquoted.includes("p:4")).toEqual(false);
+    expect(invalidTypeScript.includes("m:2")).toEqual(false);
+    expect(invalidMdx.includes("d:flex")).toEqual(false);
+  });
+
+  it("uses file-aware JSX policies without treating mixed documents as JSX-only", () => {
+    const typescript = extractorSplit.extract!({ code: 'const x=<T>value; const classes="{hstack}@hover"; // </T>\nconst y=1;', id: "x.ts" } as never) as string[];
+    const tsx = extractorSplit.extract!({ code: 'const view=<X>"hello {hstack}@hover</X>; const later="";', id: "x.tsx" } as never) as string[];
+    const genericTsx = extractorSplit.extract!({
+      code: 'const identity=<T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>";',
+      id: "x.tsx",
+    } as never) as string[];
+    const jsx = extractorSplit.extract!({ code: "const view=<T extends object>(x)=>x {name}</T>;", id: "x.jsx" } as never) as string[];
+    const mdx = extractorSplit.extract!({ code: "export const view=<T extends object>(x)=>x {name}</T>;", id: "x.mdx" } as never) as string[];
+    const mixed = extractorSplit.extract!({ code: '<script lang="ts">const x=<T>value; const classes="{p:4;m:2}@hover"; const fake="</T>";</script>', id: "x.vue" } as never) as string[];
+
+    expect(typescript.includes("hstack@hover")).toEqual(true);
+    expect(tsx.includes("hstack@hover")).toEqual(false);
+    expect(tsx.includes("hstack")).toEqual(true);
+    expect(genericTsx.includes("p:4@hover")).toEqual(true);
+    expect(genericTsx.includes("m:2@hover")).toEqual(true);
+    expect(genericTsx.includes("@hover")).toEqual(false);
+    expect(jsx.includes("name</T>")).toEqual(false);
+    expect(mdx.includes("name</T>")).toEqual(false);
+    expect(mixed.includes("p:4@hover")).toEqual(true);
+    expect(mixed.includes("m:2@hover")).toEqual(true);
+    expect(mixed.includes("@hover")).toEqual(false);
   });
 
   it("does not confuse slash-prefixed unquoted attribute values with source comments", () => {

@@ -118,10 +118,11 @@ union-valued, or open index-signature key sets for `parts`, `variants`, or
 variant choices are rejected because they could promise resolvers or selections
 absent from the runtime branch. A union-typed `extend` parent is rejected for the
 same reason; narrow conditional definitions and parents before calling
-`defineRecipe()`. `__proto__` is reserved as a statically unsafe schema name
-because ordinary object-literal syntax does not create a predictable own
-property for it; an explicitly constructed null-prototype runtime record can
-still carry that own name safely.
+`defineRecipe()`. Finite required named interfaces are accepted without an
+artificial string index signature. `__proto__` is reserved as a statically
+unsafe schema name because ordinary object-literal syntax does not create a
+predictable own property for it; an explicitly constructed null-prototype
+runtime record can still carry that own name safely.
 
 ### Standalone joining
 
@@ -142,7 +143,8 @@ card().root(); // "p:2 p:4"
 ```
 
 Use this entry for vocabulary-neutral recipe libraries that intentionally
-preserve conflicts.
+preserve conflicts. The pre-bound definer initializes on its first recipe call,
+so merger-only consumers can tree-shake the recipe compiler.
 
 ### Custom merger binding
 
@@ -163,7 +165,9 @@ export const libraryButton = defineLibraryRecipe({
 
 `createDefiner` accepts the required `merge` field; there is no `merger` alias.
 Extension identity belongs to the exact definer function, not merely to the
-merger.
+merger. Its return type is the type-only `RecipeDefiner` export, so a library
+can re-export its custom definer without inlining the complete generic recipe
+contract into generated declarations.
 
 Libraries that export normal recipes for downstream extension must peer-depend
 on and externalize `teacss`; standalone recipe libraries do the same for
@@ -220,7 +224,9 @@ import { cn } from "@teacss/preset-standard/merge";
 `createMerger(options?)` returns a callable `Merger` that accepts strings,
 mutable or readonly nested arrays and tuples, conditional class dictionaries,
 falsy values, numbers, and tagged templates. It preserves the order of
-surviving tokens; it does not sort them.
+surviving tokens; it does not sort them. Finite named interfaces are valid
+class dictionaries and conflict tables; runtime protocol validation still
+checks every supplied conflict atom.
 
 Tagged-template literal segments and resolved expressions concatenate exactly.
 Put whitespace in the template wherever two class tokens need a boundary:

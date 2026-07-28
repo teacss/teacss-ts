@@ -112,7 +112,7 @@ describe("teacss meta-package", () => {
     expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
     expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
     expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
-    expect(source.includes("createDefiner({")).toEqual(true);
+    expect(source.includes("boundRecipeDefiner ??= createDefiner({")).toEqual(true);
     expect(source.includes("merge: cn")).toEqual(true);
     expect(source.includes("createStandardMerger")).toEqual(false);
     expect(source.includes("standardCn")).toEqual(false);

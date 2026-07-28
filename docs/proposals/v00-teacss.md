@@ -92,8 +92,15 @@ token set -> parse -> condition resolution -> normalization
 - `@teacss/core` provides vocabulary-neutral parsing, extraction, shortcuts,
   static and dynamic rules, preflights, and layered generation.
 - Default source extraction recognizes TeaCSS tokens in quoted markup and in
-  valid unquoted HTML `class` values such as `class=p:4`; file-aware
-  autocomplete uses the same unquoted attribute boundary.
+  valid unquoted HTML `class` values such as `class=p:4`, including condition
+  distribution for `class={p:4;m:2}@hover`. JSX/TSX braced attributes remain
+  host expressions; known JavaScript, TypeScript, JSX, TSX, and MDX file IDs
+  are never reinterpreted as unquoted HTML. Source grouping uses the file ID to
+  keep `.ts`/`.mts`/`.cts` on the host-language path and `.jsx`/`.tsx`/`.mdx`
+  files on JSX raw-text semantics. `.tsx` additionally applies TSX generic-arrow
+  disambiguation without imposing that TypeScript-only grammar on JSX or MDX;
+  mixed documents retain conservative auto-detection. File-aware autocomplete
+  uses the same unquoted attribute boundary.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
   under layer, parent, rule, and configured sorting. String tie-breakers use
@@ -407,14 +414,20 @@ Typed definitions require a single finite, statically stable schema. Optional,
 union-valued, or open index-signature key sets for parts, variants, or choices
 are rejected because they would expose resolvers or selections that may not
 exist in the selected runtime branch. A union-typed parent is likewise rejected;
-callers narrow conditional schemas and parents before `defineRecipe()`.
+callers narrow conditional schemas and parents before `defineRecipe()`. Finite
+required named interfaces are accepted without a string index signature.
 `__proto__` is reserved as a statically unsafe schema name.
 
 `@teacss/classes#defineRecipe` is the standalone pre-bound definer. It uses the
 same recipe model but joins class values without semantic conflict resolution.
+Both official pre-bound definers initialize on their first recipe call, so
+merger-only consumers can tree-shake the recipe compiler.
 Advanced authors bind one merger through
 `@teacss/classes#createDefiner({ merge })`; `createDefiner` is not exported
-from `teacss`, and there is no `merger` option alias.
+from `teacss`, and there is no `merger` option alias. Its type-only
+`RecipeDefiner` return type is exported from `@teacss/classes` so downstream
+declaration builds can name an exported custom definer without expanding its
+generic contract.
 
 Each definer owns a private exact-identity extension registry. Recreating a
 custom definer with the same merger, loading another physical or versioned
@@ -453,7 +466,9 @@ cn("d:block", "reset:li"); // "d:block reset:li"
 - Class values accept readonly arrays and tuples. Tagged-template literal and
   expression segments concatenate exactly, so callers author the whitespace
   between separate tokens. Group-like braces inside attached `[]` values and
-  `()` CSS functions remain literal.
+  `()` CSS functions remain literal. Finite named interfaces are accepted as
+  class dictionaries and static conflict tables; runtime protocol validation
+  checks their conflict atoms.
 - `reset:*` forms one isolated conflict family: profiles replace one another
   without conflicting with ordinary property utilities.
 - Canonical `icon:*` tokens share the icon footprint. Non-canonical forms are

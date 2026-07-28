@@ -7,6 +7,49 @@ import { type ClassProp, defineRecipe as defineNormalRecipe, type VariantProps a
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
 
+interface NamedParts {
+  icon: string;
+  root: string;
+}
+
+interface NamedToneChoices {
+  accent: { icon: string };
+  neutral: { root: string };
+}
+
+interface NamedVariants {
+  tone: NamedToneChoices;
+}
+
+interface NamedCompound {
+  className: { root: string };
+  tone: "neutral";
+}
+
+interface InvalidNamedCompound {
+  className: { missing: string; root: string };
+  tone: "neutral";
+}
+
+interface InvalidValueUnionChoices {
+  neutral: { root: string } | { icon: symbol; root: string };
+}
+
+interface InvalidValueUnionVariants {
+  tone: InvalidValueUnionChoices;
+}
+
+const namedInterfaceRecipe = defineStandaloneRecipe({
+  compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
+  parts: { icon: "named-icon", root: "named-root" } as NamedParts,
+  variants: {
+    tone: {
+      accent: { icon: "named-accent" },
+      neutral: { root: "named-neutral" },
+    },
+  } as NamedVariants,
+});
+
 const normalChild = defineNormalRecipe({
   extend: normalParent,
   parts: {
@@ -216,6 +259,32 @@ function assertDeclarationInference() {
     },
     // @ts-expect-error Compound conditions reject explicit undefined under exactOptionalPropertyTypes.
     compoundVariants: [{ tone: undefined, className: { root: "" } }],
+  });
+
+  const invalidNamedCompounds: readonly InvalidNamedCompound[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
+
+  defineStandaloneRecipe({
+    // @ts-expect-error Built declarations reject unknown named compound targets.
+    compoundVariants: invalidNamedCompounds,
+    parts: { icon: "", root: "" } as NamedParts,
+    variants: {
+      tone: {
+        accent: { icon: "" },
+        neutral: { root: "" },
+      },
+    } as NamedVariants,
+  });
+
+  const invalidValueUnionVariants: InvalidValueUnionVariants = {
+    tone: {
+      neutral: Math.random() > 0.5 ? { root: "" } : { icon: Symbol("invalid"), root: "" },
+    },
+  };
+
+  defineStandaloneRecipe({
+    parts: { icon: "", root: "" } as NamedParts,
+    // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
+    variants: invalidValueUnionVariants,
   });
 
   type NormalPropsFromClasses = ClassesVariantProps<typeof normalNested>;

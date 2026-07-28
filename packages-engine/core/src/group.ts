@@ -14,6 +14,8 @@
  * verbatim, so this is safe to run over whole source strings.
  */
 
+import { attachedBracketRanges, type BracketRange } from "./literal-internal";
+
 interface LiteralState {
   blockComment?: boolean;
   closers: string[];
@@ -140,6 +142,48 @@ function splitDeclarations(body: string): string[] {
   return out.map((s) => s.trim()).filter(Boolean);
 }
 
+// A provisional JSX match can span a TypeScript angle assertion through a
+// close-like string. Only syntax that cannot be a JSX expression is safe to
+// recover as a TeaCSS group while the main scanner is in JSX text mode.
+function isUnambiguousJsxTextGroupBody(body: string): boolean {
+  const state: LiteralState = { closers: [] };
+  let hasColon = false;
+  let hasQuestion = false;
+  for (let index = 0; index < body.length; index++) {
+    const char = body[index];
+    const consumed = consumeLiteral(body, index, state);
+    if (consumed !== undefined) {
+      index = consumed;
+      continue;
+    }
+    if (state.closers.length > 0) continue;
+    if (char === "<" && jsxTagCandidate(body, index)) return false;
+    if (char === ";") return true;
+    if (char === ":") hasColon = true;
+    else if (char === "?") hasQuestion = true;
+  }
+  return hasColon && !hasQuestion;
+}
+
+interface ExpandedJsxTextGroup {
+  end: number;
+  value: string;
+}
+
+function expandUnambiguousJsxTextGroup(code: string, open: number): ExpandedJsxTextGroup | undefined {
+  const boundary = findHostGroupBoundary(code, open);
+  if (boundary.kind !== "close") return;
+  const body = code.slice(open + 1, boundary.index);
+  if (!isUnambiguousJsxTextGroupBody(body)) return;
+  const declarations = splitDeclarations(body);
+  if (declarations.length === 0) return;
+  const { conds, end } = readTrailingConditions(code, boundary.index + 1);
+  return {
+    end,
+    value: declarations.map((declaration) => `${declaration}${conds}`).join(" "),
+  };
+}
+
 function appendOwn<Value>(values: Value[], value: Value): void {
   Object.defineProperty(values, values.length, {
     configurable: true,
@@ -160,6 +204,7 @@ interface CssBlockState {
 }
 
 interface TemplateFrame {
+  classLiteral: boolean;
   css?: CssBlockState;
   cssBoundary: number;
   groupLimit: number;
@@ -277,7 +322,17 @@ const regexExpressionBoundaryChars = "=([{,:;!?&|+-*%^~<>";
 const regexExpressionBoundaryWords = new Set(["await", "case", "delete", "do", "else", "in", "new", "of", "return", "throw", "typeof", "void", "yield"]);
 const regexControlStatementWords = new Set(["catch", "for", "if", "switch", "while", "with"]);
 const cssBareElementSelectorRE =
-  /^(?:a|abbr|address|annotation|article|aside|audio|b|blockquote|body|button|canvas|caption|circle|clipPath|code|col|colgroup|data|dd|defs|details|dialog|discard|div|dl|dt|ellipse|em|fieldset|figcaption|figure|filter|footer|foreignObject|form|g|h[1-6]|head|header|html|i|iframe|image|img|input|label|legend|li|line|linearGradient|link|main|marker|mask|math|menu|metadata|meter|merror|mfenced|mfrac|mglyph|mi|mlabeledtr|mmultiscripts|mn|mo|mover|mpadded|mpath|mphantom|mprescripts|mroot|mrow|ms|mspace|msqrt|mstyle|msub|msubsup|msup|mtable|mtd|mtext|mtr|munder|munderover|nav|ol|optgroup|option|output|p|path|pattern|picture|polygon|polyline|pre|progress|radialGradient|rect|script|section|select|set|small|source|span|stop|strong|style|summary|svg|switch|symbol|table|tbody|td|template|text|textPath|textarea|tfoot|th|thead|time|title|tr|track|tspan|u|ul|use|video|view|[a-z][-\w]*-[\w-]+)$/i;
+  /^(?:a|abbr|address|animate|animateMotion|animateTransform|annotation|area|article|aside|audio|b|base|bdi|bdo|blockquote|body|br|button|canvas|caption|circle|cite|clipPath|code|col|colgroup|data|datalist|dd|defs|del|desc|details|dfn|dialog|discard|div|dl|dt|ellipse|em|embed|feBlend|feColorMatrix|feComponentTransfer|feComposite|feConvolveMatrix|feDiffuseLighting|feDisplacementMap|feDistantLight|feDropShadow|feFlood|feFuncA|feFuncB|feFuncG|feFuncR|feGaussianBlur|feImage|feMerge|feMergeNode|feMorphology|feOffset|fePointLight|feSpecularLighting|feSpotLight|feTile|feTurbulence|fieldset|figcaption|figure|filter|footer|foreignObject|form|g|h[1-6]|head|header|hgroup|hr|html|i|iframe|image|img|input|ins|kbd|label|legend|li|line|linearGradient|link|maction|maligngroup|malignmark|main|map|mark|marker|mask|math|menu|meta|metadata|meter|menclose|merror|mfenced|mfrac|mglyph|mi|mlabeledtr|mlongdiv|mmultiscripts|mn|mo|mover|mpadded|mpath|mphantom|mprescripts|mroot|mrow|ms|mscarries|mscarry|msgroup|msline|mspace|msqrt|msrow|mstack|mstyle|msub|msubsup|msup|mtable|mtd|mtext|mtr|munder|munderover|nav|noscript|object|ol|optgroup|option|output|p|path|pattern|picture|polygon|polyline|pre|progress|q|radialGradient|rect|rp|rt|ruby|s|samp|script|search|section|select|selectedcontent|semantics|set|slot|small|source|span|stop|strong|style|sub|summary|sup|svg|switch|symbol|table|tbody|td|template|text|textPath|textarea|tfoot|th|thead|time|title|tr|track|tspan|u|ul|use|var|video|view|wbr|[a-z][-\w]*-[\w-]+)$/i;
+const cssIdentifierRE = /^(?:--|-?)[_a-z][-\w]*$/i;
+const cssPercentageRE = /^[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)%$/i;
+
+function isCssKeyframeSelector(selector: string): boolean {
+  if (/^(?:from|to)$/i.test(selector) || cssPercentageRE.test(selector)) return true;
+  const space = selector.search(/\s/u);
+  if (space < 1) return false;
+  const percentage = selector.slice(space).trim();
+  return cssIdentifierRE.test(selector.slice(0, space)) && cssPercentageRE.test(percentage);
+}
 
 function hasFunctionDeclarationPrefix(code: string, open: number, lowerBound = 0): boolean {
   const prefix = code.slice(lowerBound, open);
@@ -361,17 +416,19 @@ function hasHostCssBlockPrefix(code: string, open: number, insideTemplate = fals
   const selector = prefix.slice(boundary + 1).trim();
   if (selector.length === 0) return false;
   const bareSelectors = selector.split(/\s*(?:,|>|\+|~)\s*|\s+/).filter(Boolean);
+  const keyframeSelectors = selector.split(",").map((part) => part.trim());
   return (
     /^@(?:-[a-z]+-)?[a-z][-\w]*\b/i.test(selector) ||
     /^%[-_a-z][-\w]*$/i.test(selector) ||
-    /(?:^|[\s>+~,])(?:[.#](?=\S)|\[[^\]]*\])/.test(selector) ||
+    /(?:^|[\s>+~,])(?:&|[-_a-z][-\w]*|\*)?(?:[.#](?=\S)|\[[^\]]*\])/i.test(selector) ||
     /(?:^|[\s>+~,])(?:\*|[-\w]+)\|(?:\*|[-\w]+)(?=$|[\s.#:[>+~,])/i.test(selector) ||
-    /^(?:[a-z][-\w]*)?:{1,2}[-\w(]/i.test(selector) ||
+    /^(?:(?:[a-z][-\w]*)?|&):{1,2}[-\w(]/i.test(selector) ||
     /(?:^|[\s>+~,])\\[0-9a-f]{1,6}\s?/i.test(selector) ||
     containsNonAscii(selector) ||
     (insideTemplate && selector.includes("${")) ||
     selector.includes("#{") ||
     selector.includes("@{") ||
+    keyframeSelectors.every(isCssKeyframeSelector) ||
     (bareSelectors.length > 0 && bareSelectors.every((part) => part === "*" || cssBareElementSelectorRE.test(part)))
   );
 }
@@ -419,6 +476,230 @@ function hasHostExpressionBoundary(code: string, open: number, declarationBounda
 }
 
 const hostBlockWords = new Set(["catch", "class", "do", "else", "finally", "switch", "try"]);
+const hostStatementBodyRE = /^(?:(?:await\s+)?using|break|class|const|continue|debugger|declare|do|enum|export|for|function|if|import|interface|let|namespace|return|switch|throw|try|type|var|while|with)(?=$|[\s;(){}])/;
+const hostExpressionStatementRE = /^(?:await\s+)?[$_\p{ID_Start}][$\p{ID_Continue}]*(?:\s*(?:(?:\.|\?\.)\s*#?[$_\p{ID_Start}][$\p{ID_Continue}]*|(?:\?\.)?\[[^\]]+\]))*\s*(?:(?:\?\.)?\(|\+\+|--|[-+*/%&|^]?=(?!=|>))/u;
+const hostMemberReadStatementRE = /^(?:await\s+)?[$_\p{ID_Start}][$\p{ID_Continue}]*\s*(?:(?:\.|\?\.)\s*#?[$_\p{ID_Start}][$\p{ID_Continue}]*)+\s*$/u;
+const hostComputedMemberReadStatementRE = /^(?:await\s+)?[$_\p{ID_Start}][$\p{ID_Continue}]*(?:\s*(?:\.|\?\.)\s*#?[$_\p{ID_Start}][$\p{ID_Continue}]*)*\s*(?:\?\.)?\[[^\]]+\]\s*$/u;
+const hostConstructStatementRE = /^new\s+(?:class\b|function\b|[$_\p{ID_Start}])/u;
+const hostParenthesizedExpressionStatementRE = /^\([\s\S]*\)$/;
+const hostParenthesizedCallStatementRE = /^\([\s\S]*\)\s*(?:\(|\?\.|\.)/;
+const hostUnaryStatementRE = /^(?:(?:await|delete|typeof|void)\s+\S|yield(?:\s+\S|\s*\*\s*\S))/u;
+const hostPrefixUnaryStatementRE = /^(?:\+\+|--|!|~)\s*\S/u;
+const hostArrayAssignmentStatementRE = /^\[[\s\S]*\]\s*=(?!=|>)/;
+const hostTypeOperatorWords = new Set(["as", "in", "instanceof", "satisfies"]);
+const hostComputedAssignmentRE = /^(?:=(?!=|>)|\+=|-=|\*\*=|\*=|\/=|%=|&&=|&=|\|\|=|\|=|\^=|\?\?=|<<=|>>>=|>>=)/;
+const hostNumberPrefixRE = /^(?:(?:0[xX][\da-fA-F](?:_?[\da-fA-F])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*)n?|(?:\d(?:_?\d)*)n|(?:\d(?:_?\d)*\.(?:\d(?:_?\d)*)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?|\d(?:_?\d)*(?:[eE][+-]?\d(?:_?\d)*)?)/;
+
+type TeaTokenStructure = "condition" | "declaration" | "important";
+
+function teaTokenStructure(declaration: string): TeaTokenStructure | undefined {
+  const literal: LiteralState = { closers: [] };
+  let bodyStarted = false;
+  let bodyHasWhitespace = false;
+  for (let index = 0; index < declaration.length; index++) {
+    const char = declaration[index];
+    const wasTopLevel = literal.closers.length === 0;
+    const consumed = consumeLiteral(declaration, index, literal);
+    if (consumed !== undefined) {
+      if (wasTopLevel && (char === "(" || char === "[")) bodyStarted = true;
+      index = consumed;
+      continue;
+    }
+    if (literal.closers.length > 0) continue;
+    if (char === ":" || char === "@") {
+      if (!bodyStarted || bodyHasWhitespace) return;
+      return char === ":" ? "declaration" : "condition";
+    }
+    if (char === "!" && index === declaration.length - 1) {
+      if (!bodyStarted || bodyHasWhitespace) return;
+      return "important";
+    }
+    if (/\s/u.test(char)) {
+      bodyHasWhitespace = true;
+    } else {
+      bodyStarted = true;
+    }
+  }
+}
+
+function isClearlyHostUnaryStatement(declaration: string, singleDeclaration: boolean): boolean {
+  if (hostUnaryStatementRE.test(declaration)) return true;
+  if (!hostPrefixUnaryStatementRE.test(declaration)) return false;
+  const structure = teaTokenStructure(declaration);
+  return structure === undefined || (singleDeclaration && structure === "important");
+}
+
+function isClearlyHostArrayAssignmentStatement(declaration: string, singleDeclaration: boolean): boolean {
+  if (!hostArrayAssignmentStatementRE.test(declaration)) return false;
+  const structure = teaTokenStructure(declaration);
+  return structure === undefined || (singleDeclaration && structure === "important");
+}
+
+function hostLiteralEnd(code: string, start: number): number | undefined {
+  const literal: LiteralState = { closers: [] };
+  for (let index = start; index < code.length; index++) {
+    const consumed = consumeLiteral(code, index, literal);
+    if (consumed === undefined) continue;
+    index = consumed;
+    if (literal.closers.length === 0) return index + 1;
+  }
+}
+
+function compactTeaDeclarationSeparator(declaration: string): number {
+  const literal: LiteralState = { closers: [] };
+  let separator = -1;
+  for (let index = 0; index < declaration.length; index++) {
+    const consumed = consumeLiteral(declaration, index, literal);
+    if (consumed !== undefined) {
+      index = consumed;
+      continue;
+    }
+    if (literal.closers.length > 0) continue;
+    if (/\s/u.test(declaration[index]!)) return -1;
+    if (separator === -1 && (declaration[index] === ":" || declaration[index] === "@") && index > 0) separator = index;
+  }
+  return separator;
+}
+
+function isClearlyHostChainedExpressionStatement(declaration: string, singleDeclaration: boolean): boolean {
+  const skipWhitespace = (from: number): number => {
+    while (from < declaration.length && /\s/u.test(declaration[from]!)) from++;
+    return from;
+  };
+  let index = 0;
+  while (declaration[index] === "+" || declaration[index] === "-") {
+    index = skipWhitespace(index + 1);
+  }
+  let identifier = hostIdentifier(declaration, index);
+  if (identifier?.value === "await" && /\s/u.test(declaration[identifier.end] ?? "")) {
+    index = skipWhitespace(identifier.end);
+    identifier = hostIdentifier(declaration, index);
+  }
+  let primary: "array" | "identifier" | "number" | "parenthesized";
+  if (identifier !== undefined) {
+    primary = "identifier";
+    index = identifier.end;
+  } else if (declaration[index] === "[" || declaration[index] === "(") {
+    const end = hostLiteralEnd(declaration, index);
+    if (end === undefined) return false;
+    primary = declaration[index] === "[" ? "array" : "parenthesized";
+    index = end;
+  } else {
+    const number = hostNumberPrefixRE.exec(declaration.slice(index));
+    if (number === null) return false;
+    primary = "number";
+    index += number[0].length;
+  }
+  let sawMember = false;
+  let terminalNonNull = false;
+  while (index < declaration.length) {
+    const segmentStart = index;
+    index = skipWhitespace(index);
+    if (declaration[index] === "!" && declaration[index + 1] !== "=") {
+      terminalNonNull = true;
+      index++;
+      continue;
+    }
+    if (declaration[index] === "(" || declaration.startsWith("?.(", index)) return true;
+    if (declaration.startsWith("?.", index)) {
+      index = skipWhitespace(index + 2);
+    } else if (declaration[index] === ".") {
+      index = skipWhitespace(index + 1);
+    } else if (declaration[index] !== "[") {
+      index = segmentStart;
+      break;
+    }
+    if (declaration[index] === "[") {
+      const end = hostLiteralEnd(declaration, index);
+      if (end === undefined) return false;
+      sawMember = true;
+      terminalNonNull = false;
+      index = end;
+      continue;
+    }
+    if (declaration[index] === "#") index++;
+    identifier = hostIdentifier(declaration, index);
+    if (identifier === undefined) return false;
+    sawMember = true;
+    terminalNonNull = false;
+    index = identifier.end;
+  }
+  index = skipWhitespace(index);
+  if (declaration[index] === "(" || declaration.startsWith("?.(", index)) return true;
+  if (sawMember && declaration.slice(index).trim().length === 0) {
+    return !terminalNonNull || teaTokenStructure(declaration) !== "important" || singleDeclaration;
+  }
+  if (primary === "array" && !sawMember) return false;
+  if (declaration.startsWith("++", index) || declaration.startsWith("--", index)) {
+    return declaration.slice(index + 2).trim().length === 0;
+  }
+  const assignment = hostComputedAssignmentRE.exec(declaration.slice(index));
+  return assignment !== null && declaration.slice(index + assignment[0].length).trim().length > 0;
+}
+
+function hasClearlyHostExpressionOperator(declaration: string): boolean {
+  const teaSeparator = compactTeaDeclarationSeparator(declaration);
+  const hasOperands = (index: number, width: number): boolean => {
+    let before = index - 1;
+    while (before >= 0 && /\s/.test(declaration[before])) before--;
+    let after = index + width;
+    while (after < declaration.length && /\s/.test(declaration[after])) after++;
+    return before >= 0 && declaration[before] !== ":" && after < declaration.length;
+  };
+  const hasWordOperatorOperands = (operator: string, index: number, end: number): boolean => {
+    const immediateBefore = declaration[index - 1] ?? "";
+    const immediateAfter = declaration[end] ?? "";
+    if (!/\s/u.test(immediateBefore) && !")!]".includes(immediateBefore)) return false;
+    if (!/\s/u.test(immediateAfter) && !"([".includes(immediateAfter) && !((operator === "in" || operator === "instanceof") && "!~+-".includes(immediateAfter)) && !((operator === "as" || operator === "satisfies") && immediateAfter === "-")) return false;
+    return hasOperands(index, end - index);
+  };
+  const literal: LiteralState = { closers: [] };
+  for (let index = 0; index < declaration.length; index++) {
+    const char = declaration[index];
+    const consumed = consumeLiteral(declaration, index, literal);
+    if (consumed !== undefined) {
+      index = consumed;
+      continue;
+    }
+    if (literal.closers.length > 0) continue;
+    if (teaSeparator >= 0 && index > teaSeparator) continue;
+    const next = declaration[index + 1];
+    const identifier = hostIdentifier(declaration, index);
+    if (identifier !== undefined) {
+      if (hostTypeOperatorWords.has(identifier.value) && hasWordOperatorOperands(identifier.value, index, identifier.end)) return true;
+      index = identifier.end - 1;
+      continue;
+    }
+    if ((char === "?" || char === "<" || char === ">") && hasOperands(index, next === char || next === "=" || (char === "?" && next === ".") ? 2 : 1)) return true;
+    if (((char === "=" && next === "=") || (char === "!" && next === "=") || (char === "&" && next === "&") || (char === "|" && next === "|") || (char === "*" && next === "*")) && hasOperands(index, 2)) return true;
+    if ("+-*/%&|^".includes(char) && (/\s/.test(declaration[index - 1] ?? "") || /\s/.test(next ?? "")) && hasOperands(index, 1)) return true;
+    if (char === "," && (/\s/.test(declaration[index - 1] ?? "") || /\s/.test(next ?? "")) && hasOperands(index, 1)) return true;
+  }
+  return false;
+}
+
+function isClearlyHostStatementBlock(code: string, open: number): boolean {
+  const boundary = findHostGroupBoundary(code, open);
+  if (boundary.kind === "open") return true;
+  if (boundary.kind !== "close") return false;
+  const declarations = splitDeclarations(code.slice(open + 1, boundary.index));
+  if (declarations.length === 0) return true;
+  const singleDeclaration = declarations.length === 1;
+  return declarations.some(
+    (declaration) =>
+      hostStatementBodyRE.test(declaration) ||
+      hostExpressionStatementRE.test(declaration) ||
+      hostMemberReadStatementRE.test(declaration) ||
+      hostComputedMemberReadStatementRE.test(declaration) ||
+      isClearlyHostChainedExpressionStatement(declaration, singleDeclaration) ||
+      hostConstructStatementRE.test(declaration) ||
+      hostParenthesizedExpressionStatementRE.test(declaration) ||
+      hostParenthesizedCallStatementRE.test(declaration) ||
+      isClearlyHostUnaryStatement(declaration, singleDeclaration) ||
+      isClearlyHostArrayAssignmentStatement(declaration, singleDeclaration) ||
+      hasClearlyHostExpressionOperator(declaration),
+  );
+}
 
 function isHostBlockOpening(code: string, open: number, declarationBoundary = 0, parenDepth = 0, lastSignificant = ""): boolean {
   if (":|&=,(".includes(lastSignificant)) return false;
@@ -441,6 +722,7 @@ function isHostBlockOpening(code: string, open: number, declarationBoundary = 0,
 interface HostExpressionState {
   angleDepth: number;
   canEnd: boolean;
+  classParenRoles: string[];
   forceRegex: boolean;
   labelCandidate: boolean;
   labelColon: number;
@@ -463,6 +745,7 @@ function createHostExpressionState(): HostExpressionState {
   return {
     angleDepth: 0,
     canEnd: false,
+    classParenRoles: [],
     forceRegex: false,
     labelCandidate: false,
     labelColon: -1,
@@ -558,26 +841,29 @@ function updateExpressionEndState(code: string, index: number, current: boolean,
     let start = index;
     while (start > 0 && /[\w$\p{ID_Continue}]/u.test(code[start - 1] ?? "")) start--;
     const word = code.slice(start, index + 1);
+    let beforeWord = start - 1;
+    while (beforeWord >= 0 && /\s/.test(code[beforeWord] ?? "")) beforeWord--;
+    const propertyAccess = code[beforeWord] === "." || code[beforeWord] === "#";
     if (state) {
       const wasStatementStart = state.statementStart;
       state.labelCandidate = wasStatementStart;
       state.labelColon = -1;
       state.lastSignificant = "word";
-      state.lastWord = word;
-      if (word === "function") {
+      state.lastWord = propertyAccess ? "" : word;
+      if (!propertyAccess && word === "function") {
         appendOwn(state.pendingFunctions, {
           kind: wasStatementStart ? "B" : "O",
           phase: "before-params",
           typeCanEnd: false,
         });
-      } else {
+      } else if (!propertyAccess) {
         updatePendingReturnTypeWord(state, word);
       }
-      if (wasStatementStart && (word === "type" || word === "import" || word === "interface" || word === "declare" || word === "export")) state.typeDeclaration = true;
-      if (wasStatementStart && (word === "break" || word === "continue" || word === "debugger")) state.restrictedLineStatement = true;
-      state.statementStart = wasStatementStart && statementPrefixWords.has(word);
+      if (!propertyAccess && wasStatementStart && (word === "type" || word === "import" || word === "interface" || word === "declare" || word === "export")) state.typeDeclaration = true;
+      if (!propertyAccess && wasStatementStart && (word === "break" || word === "continue" || word === "debugger")) state.restrictedLineStatement = true;
+      state.statementStart = !propertyAccess && wasStatementStart && statementPrefixWords.has(word);
     }
-    return !(hostExpressionBoundaryWords.has(word) || regexControlStatementWords.has(word));
+    return propertyAccess || !(hostExpressionBoundaryWords.has(word) || regexControlStatementWords.has(word));
   }
   if (state) {
     if (ch !== ":") state.labelCandidate = false;
@@ -586,6 +872,13 @@ function updateExpressionEndState(code: string, index: number, current: boolean,
     state.statementStart = false;
   }
   if (/\d/.test(ch ?? "")) {
+    if (state) {
+      state.lastSignificant = "number";
+      updatePendingReturnTypeSymbol(state, ch, true);
+    }
+    return true;
+  }
+  if (ch === "." && current && /\d/.test(code[index - 1] ?? "")) {
     if (state) {
       state.lastSignificant = "number";
       updatePendingReturnTypeSymbol(state, ch, true);
@@ -609,6 +902,7 @@ function updateExpressionEndState(code: string, index: number, current: boolean,
   if (ch === "(") {
     if (state) {
       const pending = state.pendingFunctions.at(-1);
+      appendOwn(state.classParenRoles, previousWord === "cn" ? "C" : current || pending?.phase === "before-params" || regexControlStatementWords.has(previousWord) ? "O" : "T");
       if (pending?.phase === "before-params") {
         pending.phase = "params";
         appendOwn(state.parenKinds, "F");
@@ -623,6 +917,7 @@ function updateExpressionEndState(code: string, index: number, current: boolean,
   }
   if (ch === ")") {
     if (state) {
+      state.classParenRoles.pop();
       const parenKind = state.parenKinds.pop();
       state.forceRegex = parenKind === "1";
       if (parenKind === "F") {
@@ -713,11 +1008,16 @@ function startsRegexLiteral(code: string, slash: number, forceRegex = false, can
   return regexExpressionBoundaryWords.has(code.slice(before + 1, wordEnd));
 }
 
-function regexLiteralEnd(code: string, slash: number): number {
+interface RegexLiteralScan {
+  end: number;
+  failedUntil: number;
+}
+
+function scanRegexLiteral(code: string, slash: number): RegexLiteralScan {
   let inClass = false;
   for (let index = slash + 1; index < code.length; index++) {
     const ch = code[index];
-    if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") return -1;
+    if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") return { end: -1, failedUntil: index };
     if (ch === "\\") {
       index++;
     } else if (ch === "[") {
@@ -727,135 +1027,699 @@ function regexLiteralEnd(code: string, slash: number): number {
     } else if (ch === "/" && !inClass) {
       index++;
       while (/[a-z]/i.test(code[index] ?? "")) index++;
-      return index;
+      return { end: index, failedUntil: index };
     }
   }
-  return -1;
+  return { end: -1, failedUntil: code.length };
 }
 
-function jsxTagEnd(code: string, start: number): number {
+interface IndexedHostFrame {
+  blockComment: boolean;
+  braceDepth: number;
+  braceKinds: string[];
+  declarationBoundary: number;
+  expression: HostExpressionState;
+  failedRegexUntil: number;
+  kind: "host";
+  lineComment: boolean;
+  quote?: HostQuote;
+  terminating: boolean;
+}
+
+interface IndexedTagFrame {
+  blockComment: boolean;
+  closing: boolean;
+  kind: "tag";
+  name: string;
+  opening: number;
+  quote?: HostQuote;
+  typeEnd: number;
+}
+
+interface IndexedElementFrame {
+  failedBlockCommentUntil: number;
+  failedQuoteUntil: Record<HostQuote | "`", number>;
+  kind: "element";
+  name: string;
+  opening: number;
+}
+
+interface IndexedTemplateFrame {
+  kind: "template";
+}
+
+type IndexedJsxFrame = IndexedElementFrame | IndexedHostFrame | IndexedTagFrame | IndexedTemplateFrame;
+
+interface JsxTagCandidate {
+  closing: boolean;
+  name: string;
+  nameEnd: number;
+}
+
+function jsxTagCandidate(code: string, start: number): JsxTagCandidate | undefined {
+  const closing = code[start + 1] === "/";
+  const nameStart = start + (closing ? 2 : 1);
+  let nameEnd = nameStart;
+  if (code[nameStart] !== ">") {
+    const firstCodePoint = code.codePointAt(nameStart);
+    if (firstCodePoint === undefined) return;
+    const firstCharacter = String.fromCodePoint(firstCodePoint);
+    if (!identifierStartCharacterRE.test(firstCharacter)) return;
+    nameEnd += firstCharacter.length;
+    while (nameEnd < code.length) {
+      const codePoint = code.codePointAt(nameEnd);
+      if (codePoint === undefined) break;
+      const character = String.fromCodePoint(codePoint);
+      if (!identifierContinueCharacterRE.test(character) && !":.-".includes(character)) break;
+      nameEnd += character.length;
+    }
+    const boundary = code[nameEnd];
+    if (!/[\s/>]/.test(boundary ?? "") && !(boundary === "<" && !closing)) return;
+  }
+  return { closing, name: code.slice(nameStart, nameEnd), nameEnd };
+}
+
+function jsxTypeArgumentsEnd(code: string, start: number, cachedEnds: Map<number, number>): number {
+  const cached = cachedEnds.get(start);
+  if (cached !== undefined) return cached;
+
   let blockComment = false;
-  let expressionDepth = 0;
   let lineComment = false;
+  const openings: number[] = [];
   let quote: HostQuote | "`" | undefined;
-  for (let index = start + 1; index < code.length; index++) {
-    const ch = code[index];
+  for (let index = start; index < code.length; index++) {
+    const char = code[index];
+    const next = code[index + 1];
     if (lineComment) {
-      if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") lineComment = false;
+      if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") lineComment = false;
     } else if (blockComment) {
-      if (ch === "*" && code[index + 1] === "/") {
+      if (char === "*" && next === "/") {
         blockComment = false;
         index++;
       }
     } else if (quote) {
-      if (ch === "\\") index++;
-      else if (ch === quote) quote = undefined;
-    } else if (ch === "/" && code[index + 1] === "*") {
-      blockComment = true;
-      index++;
-    } else if (expressionDepth > 0 && ch === "/" && code[index + 1] === "/") {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "/" && next === "/") {
       lineComment = true;
       index++;
-    } else if (ch === "'" || ch === '"' || ch === "`") {
-      quote = ch;
-    } else if (ch === "{") {
-      expressionDepth++;
-    } else if (ch === "}" && expressionDepth > 0) {
-      expressionDepth--;
-    } else if (ch === ">" && expressionDepth === 0) {
-      return index;
+    } else if (char === "/" && next === "*") {
+      blockComment = true;
+      index++;
+    } else if (char === "'" || char === '"' || char === "`") {
+      quote = char;
+    } else if (char === "<") {
+      appendOwn(openings, index);
+    } else if (char === ">" && code[index - 1] !== "=") {
+      const opening = openings.pop();
+      if (opening !== undefined) {
+        cachedEnds.set(opening, index);
+        if (opening === start) return index;
+      }
     }
+  }
+  for (const opening of openings) cachedEnds.set(opening, -1);
+  return -1;
+}
+
+function indexedTagTypeEnd(code: string, candidate: JsxTagCandidate, cachedEnds: Map<number, number>): number {
+  return !candidate.closing && code[candidate.nameEnd] === "<" ? jsxTypeArgumentsEnd(code, candidate.nameEnd, cachedEnds) : -1;
+}
+
+function createIndexedHostFrame(terminating: boolean, declarationBoundary = 0): IndexedHostFrame {
+  return {
+    blockComment: false,
+    braceDepth: terminating ? 1 : 0,
+    braceKinds: [],
+    declarationBoundary,
+    expression: createHostExpressionState(),
+    failedRegexUntil: -1,
+    kind: "host",
+    lineComment: false,
+    terminating,
+  };
+}
+
+function finishIndexedJsxValue(frames: IndexedJsxFrame[]): void {
+  const parent = frames.at(-1);
+  if (parent?.kind === "host") markExpressionEnd(parent.expression, "jsx");
+}
+
+function indexedQuotedLiteralEnd(code: string, start: number, quote: HostQuote | "`"): number {
+  for (let index = start + 1; index < code.length; index++) {
+    const char = code[index];
+    if (char === "\\") index = escapedSequenceEnd(code, index, quote === "`") - 1;
+    else if (char === quote) return index + 1;
   }
   return -1;
 }
 
-const indexedHostQuoteWords = new Set(["case", "from", "return", "throw", "yield"]);
+const typeParameterReservedNames = new Set([
+  "break",
+  "case",
+  "catch",
+  "class",
+  "const",
+  "continue",
+  "debugger",
+  "default",
+  "delete",
+  "do",
+  "else",
+  "enum",
+  "export",
+  "extends",
+  "false",
+  "finally",
+  "for",
+  "function",
+  "if",
+  "import",
+  "in",
+  "instanceof",
+  "new",
+  "null",
+  "return",
+  "super",
+  "switch",
+  "this",
+  "throw",
+  "true",
+  "try",
+  "typeof",
+  "var",
+  "void",
+  "while",
+  "with",
+]);
+const identifierStartCharacterRE = /^[$_\p{ID_Start}]$/u;
+const identifierContinueCharacterRE = /^(?:[$\p{ID_Continue}]|\u200c|\u200d)$/u;
 
-function isIndexedHostQuoteStart(code: string, index: number): boolean {
-  if (code[index] === "`") return true;
-  let before = index - 1;
-  while (before >= 0 && /\s/.test(code[before] ?? "")) before--;
-  if (before < 0 || "=([{,:;!?&|+-*%^~<>".includes(code[before] ?? "")) return true;
-  const end = before + 1;
-  while (before >= 0 && /[\w$]/.test(code[before] ?? "")) before--;
-  return indexedHostQuoteWords.has(code.slice(before + 1, end));
+interface HostIdentifierScan {
+  end: number;
+  escaped: boolean;
+  value: string;
 }
 
-function indexMatchedJsxOpenings(code: string): ReadonlySet<number> {
-  const matched = new Set<number>();
-  const openings = new Map<string, number[]>();
+function unicodeIdentifierEscape(code: string, start: number): { character: string; end: number } | undefined {
+  if (code[start] !== "\\" || code[start + 1] !== "u") return;
+  if (code[start + 2] === "{") {
+    let digits = 0;
+    let index = start + 3;
+    let point = 0;
+    while (/^[0-9a-f]$/i.test(code[index] ?? "")) {
+      point = point * 16 + Number.parseInt(code[index], 16);
+      if (point > 0x10ffff) return;
+      digits++;
+      index++;
+    }
+    if (digits === 0 || code[index] !== "}") return;
+    return { character: String.fromCodePoint(point), end: index + 1 };
+  }
+  const digits = code.slice(start + 2, start + 6);
+  if (!/^[0-9a-f]{4}$/i.test(digits)) return;
+  return { character: String.fromCodePoint(Number.parseInt(digits, 16)), end: start + 6 };
+}
+
+function hostIdentifier(code: string, start: number): HostIdentifierScan | undefined {
+  const value: string[] = [];
+  let escaped = false;
+  let index = start;
+  let first = true;
+  while (index < code.length) {
+    const escape = unicodeIdentifierEscape(code, index);
+    const character = escape?.character ?? String.fromCodePoint(code.codePointAt(index)!);
+    const matches = first ? identifierStartCharacterRE.test(character) : identifierContinueCharacterRE.test(character);
+    if (!matches) break;
+    appendOwn(value, character);
+    escaped ||= escape !== undefined;
+    index = escape?.end ?? index + character.length;
+    first = false;
+  }
+  return first ? undefined : { end: index, escaped, value: value.join("") };
+}
+
+function hasGenericArrowDisambiguator(code: string, start: number, end: number): boolean {
+  const closers: string[] = [];
   let blockComment = false;
+  let disambiguated = false;
   let lineComment = false;
+  let parameterNameValid = true;
+  let sawParameter = false;
+  let state: "after-const" | "after-name" | "constraint" | "default" | "start" = "start";
+  let typeHasToken = false;
   let quote: HostQuote | "`" | undefined;
-  for (let index = 0; index < code.length; index++) {
-    const ch = code[index];
+  for (let index = start + 1; index < end; index++) {
+    const char = code[index];
+    const next = code[index + 1];
     if (lineComment) {
-      if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") lineComment = false;
+      if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") lineComment = false;
       continue;
     }
     if (blockComment) {
-      if (ch === "*" && code[index + 1] === "/") {
+      if (char === "*" && next === "/") {
         blockComment = false;
         index++;
       }
       continue;
     }
     if (quote) {
-      if (ch === "\\") index = escapedSequenceEnd(code, index, quote === "`") - 1;
-      else if (ch === quote) quote = undefined;
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
       continue;
     }
-    if (ch === "/" && code[index + 1] === "/") {
+    if (char === "/" && next === "/") {
       lineComment = true;
       index++;
       continue;
     }
-    if (ch === "/" && code[index + 1] === "*") {
+    if (char === "/" && next === "*") {
       blockComment = true;
       index++;
       continue;
     }
-    if ((ch === "'" || ch === '"' || ch === "`") && isIndexedHostQuoteStart(code, index)) {
-      quote = ch;
+    if (char === "'" || char === '"' || char === "`") {
+      if (closers.length === 0 && state !== "constraint" && state !== "default") return false;
+      quote = char;
+      typeHasToken = true;
       continue;
     }
-    if (ch !== "<") continue;
-
-    const closing = code[index + 1] === "/";
-    const nameStart = index + (closing ? 2 : 1);
-    let nameEnd = nameStart;
-    if (code[nameStart] !== ">") {
-      if (!/[A-Z_$a-z]/.test(code[nameStart] ?? "")) continue;
-      while (/[\w$:.-]/.test(code[nameEnd] ?? "")) nameEnd++;
+    if (char === "(" || char === "[" || char === "{" || char === "<") {
+      if (closers.length === 0 && state !== "constraint" && state !== "default") return false;
+      appendOwn(closers, char === "(" ? ")" : char === "[" ? "]" : char === "{" ? "}" : ">");
+      typeHasToken = true;
+      continue;
     }
-    const name = code.slice(nameStart, nameEnd);
-    const end = jsxTagEnd(code, index);
-    if (end === -1) continue;
-    if (closing) {
-      const stack = openings.get(name);
-      const opening = stack?.pop();
-      if (opening !== undefined) matched.add(opening);
-    } else {
-      let beforeEnd = end - 1;
-      while (/\s/.test(code[beforeEnd] ?? "")) beforeEnd--;
-      if (code[beforeEnd] === "/") {
-        matched.add(index);
-      } else {
-        let stack = openings.get(name);
-        if (!stack) {
-          stack = [];
-          openings.set(name, stack);
+    if (char === closers.at(-1)) {
+      closers.pop();
+      continue;
+    }
+    if (closers.length > 0 || /\s/.test(char)) continue;
+    if (char === ",") {
+      if (state === "start" || state === "after-const" || ((state === "constraint" || state === "default") && !typeHasToken)) return false;
+      return true;
+    }
+    if (char === "=") {
+      if (next === ">") {
+        if (state !== "constraint" && state !== "default") return false;
+        typeHasToken = true;
+        index++;
+        continue;
+      }
+      if (state === "constraint" && !typeHasToken) return false;
+      if (state !== "after-name" && state !== "constraint") return false;
+      disambiguated = true;
+      state = "default";
+      typeHasToken = false;
+      continue;
+    }
+    const identifier = hostIdentifier(code, index);
+    if (identifier) {
+      const word = identifier.value;
+      if (state === "start") {
+        if (!identifier.escaped && word === "const") {
+          state = "after-const";
+        } else {
+          sawParameter = true;
+          parameterNameValid = !typeParameterReservedNames.has(word);
+          state = "after-name";
         }
-        appendOwn(stack, index);
+      } else if (state === "after-const") {
+        sawParameter = true;
+        parameterNameValid = !typeParameterReservedNames.has(word);
+        state = "after-name";
+      } else if (state === "after-name") {
+        if (identifier.escaped || word !== "extends") return false;
+        disambiguated = true;
+        state = "constraint";
+        typeHasToken = false;
+      } else {
+        typeHasToken = true;
+      }
+      index = identifier.end - 1;
+    } else {
+      if (char === "/") return false;
+      if (state !== "constraint" && state !== "default") return false;
+      typeHasToken = true;
+    }
+  }
+  if (!sawParameter || !parameterNameValid || !disambiguated || state === "after-const") return false;
+  if ((state === "constraint" || state === "default") && !typeHasToken) return false;
+  return state === "after-name" || state === "constraint" || state === "default";
+}
+
+function skipHostTrivia(code: string, start: number): number {
+  let index = start;
+  while (index < code.length) {
+    if (/\s/.test(code[index])) {
+      index++;
+    } else if (code[index] === "/" && code[index + 1] === "/") {
+      index += 2;
+      while (index < code.length && code[index] !== "\n" && code[index] !== "\r" && code[index] !== "\u2028" && code[index] !== "\u2029") index++;
+    } else if (code[index] === "/" && code[index + 1] === "*") {
+      const end = code.indexOf("*/", index + 2);
+      if (end === -1) return code.length;
+      index = end + 2;
+    } else {
+      break;
+    }
+  }
+  return index;
+}
+
+function tsxGenericArrowTypeEnd(code: string, start: number, cachedTypeEnds: Map<number, number>): number {
+  const typeEnd = jsxTypeArgumentsEnd(code, start, cachedTypeEnds);
+  if (typeEnd === -1 || !hasGenericArrowDisambiguator(code, start, typeEnd)) return -1;
+  const parameterOpen = skipHostTrivia(code, typeEnd + 1);
+  return code[parameterOpen] === "(" ? typeEnd : -1;
+}
+
+export type SourceJsxPolicy = "auto" | "none" | "raw" | "tsx";
+
+function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, number>, jsxPolicy: Exclude<SourceJsxPolicy, "none">): ReadonlySet<number> {
+  const matched = new Set<number>();
+  const frames: IndexedJsxFrame[] = [createIndexedHostFrame(false)];
+  let index = 0;
+
+  while (index < code.length) {
+    const frame = frames.at(-1)!;
+    const char = code[index];
+    const next = code[index + 1];
+
+    if (frame.kind === "template") {
+      if (char === "\\") {
+        index = escapedSequenceEnd(code, index, true);
+      } else if (char === "`") {
+        frames.pop();
+        finishIndexedJsxValue(frames);
+        index++;
+      } else if (char === "$" && next === "{") {
+        appendOwn(frames, createIndexedHostFrame(true));
+        index += 2;
+      } else {
+        index++;
+      }
+      continue;
+    }
+
+    if (frame.kind === "element") {
+      if (jsxPolicy === "auto" && (char === "'" || char === '"' || char === "`")) {
+        if (index >= frame.failedQuoteUntil[char]) {
+          const literalEnd = indexedQuotedLiteralEnd(code, index, char);
+          if (literalEnd !== -1) {
+            index = literalEnd;
+            continue;
+          }
+          frame.failedQuoteUntil[char] = code.length;
+        }
+      }
+      if (jsxPolicy === "auto" && char === "/" && next === "*" && index >= frame.failedBlockCommentUntil) {
+        const commentEnd = code.indexOf("*/", index + 2);
+        if (commentEnd !== -1) {
+          index = commentEnd + 2;
+          continue;
+        }
+        frame.failedBlockCommentUntil = code.length;
+      }
+      if (char === "{") {
+        appendOwn(frames, createIndexedHostFrame(true, index + 1));
+        index++;
+        continue;
+      }
+      if (char !== "<") {
+        index++;
+        continue;
+      }
+
+      const candidate = jsxTagCandidate(code, index);
+      if (!candidate) {
+        index++;
+        continue;
+      }
+      appendOwn(frames, {
+        blockComment: false,
+        closing: candidate.closing,
+        kind: "tag",
+        name: candidate.name,
+        opening: index,
+        typeEnd: indexedTagTypeEnd(code, candidate, typeArgumentEnds),
+      });
+      index = candidate.nameEnd;
+      continue;
+    }
+
+    if (frame.kind === "tag") {
+      if (frame.blockComment) {
+        if (char === "*" && next === "/") {
+          frame.blockComment = false;
+          index += 2;
+        } else {
+          index++;
+        }
+        continue;
+      }
+      if (frame.quote) {
+        if (char === "\\") index = escapedSequenceEnd(code, index);
+        else {
+          if (char === frame.quote) frame.quote = undefined;
+          index++;
+        }
+        continue;
+      }
+      if (char === "/" && next === "*") {
+        frame.blockComment = true;
+        index += 2;
+        continue;
+      }
+      if (char === "'" || char === '"') {
+        frame.quote = char;
+        index++;
+        continue;
+      }
+      if (index <= frame.typeEnd) {
+        index++;
+        continue;
+      }
+      if (char === "<") {
+        frames.pop();
+        continue;
+      }
+      if (char === "{") {
+        appendOwn(frames, createIndexedHostFrame(true, index + 1));
+        index++;
+        continue;
+      }
+      if (char !== ">") {
+        index++;
+        continue;
+      }
+
+      let before = index - 1;
+      while (/\s/.test(code[before] ?? "")) before--;
+      const selfClosing = !frame.closing && code[before] === "/";
+      frames.pop();
+      if (frame.closing) {
+        const element = frames.at(-1);
+        if (element?.kind === "element" && element.name === frame.name) {
+          frames.pop();
+          matched.add(element.opening);
+          finishIndexedJsxValue(frames);
+        }
+      } else if (selfClosing) {
+        matched.add(frame.opening);
+        finishIndexedJsxValue(frames);
+      } else {
+        appendOwn(frames, {
+          failedBlockCommentUntil: -1,
+          failedQuoteUntil: { '"': -1, "'": -1, "`": -1 },
+          kind: "element",
+          name: frame.name,
+          opening: frame.opening,
+        });
+      }
+      index++;
+      continue;
+    }
+
+    if (frame.lineComment) {
+      if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") {
+        frame.lineComment = false;
+        applyRestrictedLineBoundary(frame.expression, frame.braceDepth);
+      }
+      index++;
+      continue;
+    }
+    if (frame.blockComment) {
+      if (char === "*" && next === "/") {
+        frame.blockComment = false;
+        index += 2;
+      } else {
+        index++;
+      }
+      continue;
+    }
+    if (frame.quote) {
+      if (char === "\\") index = escapedSequenceEnd(code, index);
+      else {
+        if (char === frame.quote) {
+          frame.quote = undefined;
+          markExpressionEnd(frame.expression, "string");
+        }
+        index++;
+      }
+      continue;
+    }
+    if (char === "/" && next === "/") {
+      frame.lineComment = true;
+      index += 2;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      frame.blockComment = true;
+      index += 2;
+      continue;
+    }
+    if (char === "'" || char === '"') {
+      frame.quote = char;
+      index++;
+      continue;
+    }
+    if (char === "`") {
+      appendOwn(frames, { kind: "template" });
+      index++;
+      continue;
+    }
+    if (char === "\\") {
+      const identifierEscape = unicodeIdentifierEscape(code, index);
+      if (identifierEscape) {
+        index = identifierEscape.end;
+        markExpressionEnd(frame.expression, "word");
+        continue;
       }
     }
-    index = end;
+    if (char === "/" && index >= frame.failedRegexUntil && startsRegexLiteral(code, index, frame.expression.forceRegex, frame.expression.canEnd)) {
+      const scan = scanRegexLiteral(code, index);
+      if (scan.end !== -1) {
+        index = scan.end;
+        markExpressionEnd(frame.expression, "regex");
+        continue;
+      }
+      frame.failedRegexUntil = scan.failedUntil;
+    }
+    if (char === "<" && !frame.expression.canEnd) {
+      const candidate = jsxTagCandidate(code, index);
+      if (candidate && !candidate.closing) {
+        const genericArrowTypeEnd = jsxPolicy === "tsx" ? tsxGenericArrowTypeEnd(code, index, typeArgumentEnds) : -1;
+        if (genericArrowTypeEnd !== -1) {
+          index = genericArrowTypeEnd + 1;
+          continue;
+        }
+        appendOwn(frames, {
+          blockComment: false,
+          closing: false,
+          kind: "tag",
+          name: candidate.name,
+          opening: index,
+          typeEnd: indexedTagTypeEnd(code, candidate, typeArgumentEnds),
+        });
+        index = candidate.nameEnd;
+        continue;
+      }
+    }
+    if (char === "{") {
+      const pendingBraceKind = pendingFunctionBraceKind(frame.expression);
+      const labeledBlock = frame.expression.labelColon >= 0;
+      const statementBlock = frame.expression.statementStart && (frame.braceKinds.at(-1) === "B" || frame.declarationBoundary > 0 || (frame.braceKinds.length === 0 && isClearlyHostStatementBlock(code, index)));
+      const braceKind = frame.expression.forceRegex || labeledBlock || statementBlock ? "B" : (pendingBraceKind ?? (isHostBlockOpening(code, index, frame.declarationBoundary, frame.expression.parenKinds.length, frame.expression.lastSignificant) ? "B" : "O"));
+      appendOwn(frame.braceKinds, braceKind);
+      frame.braceDepth++;
+      frame.expression.canEnd = false;
+      frame.expression.forceRegex = false;
+      frame.expression.labelCandidate = false;
+      frame.expression.labelColon = -1;
+      frame.expression.lastSignificant = "{";
+      frame.expression.lastWord = "";
+      frame.expression.statementStart = braceKind === "B";
+      index++;
+      continue;
+    }
+    if (char === "}" && frame.braceDepth > 0) {
+      frame.braceDepth--;
+      if (frame.terminating && frame.braceDepth === 0) {
+        frames.pop();
+      } else {
+        const braceKind = frame.braceKinds.pop();
+        frame.expression.canEnd = braceKind !== "B";
+        frame.expression.forceRegex = braceKind === "B";
+        frame.expression.labelCandidate = false;
+        frame.expression.labelColon = -1;
+        frame.expression.lastSignificant = "}";
+        frame.expression.lastWord = "";
+        frame.expression.statementStart = braceKind === "B";
+        if (braceKind === "B") frame.declarationBoundary = index + 1;
+      }
+      index++;
+      continue;
+    }
+    if ((char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") && applyRestrictedLineBoundary(frame.expression, frame.braceDepth)) {
+      index++;
+      continue;
+    }
+    if (!/\s/.test(char)) frame.expression.forceRegex = false;
+    frame.expression.canEnd = updateExpressionEndState(code, index, frame.expression.canEnd, frame.expression);
+    if (char === ";") {
+      applySemicolonBoundary(frame.expression);
+      if (frame.braceKinds.length === 0) frame.declarationBoundary = index + 1;
+    }
+    index++;
   }
+
   return matched;
 }
 
 function isLikelyJsxRootOpening(start: number, canEndExpression: boolean, matchedOpenings: ReadonlySet<number>): boolean {
   return !canEndExpression && matchedOpenings.has(start);
+}
+
+function isClassAttributeBefore(code: string, before: number): boolean {
+  while (before >= 0 && /\s/.test(code[before] ?? "")) before--;
+  if (code[before] !== "=") return false;
+  before--;
+  while (before >= 0 && /\s/.test(code[before] ?? "")) before--;
+  const end = before + 1;
+  while (before >= 0 && /[\w$-]/.test(code[before] ?? "")) before--;
+  const name = code.slice(before + 1, end);
+  return name === "class" || name === "className";
+}
+
+function isClassAttributeExpressionOpen(code: string, open: number): boolean {
+  return isClassAttributeBefore(code, open - 1);
+}
+
+function isDirectClassAttributeLiteral(code: string, literal: number): boolean {
+  let before = literal - 1;
+  while (before >= 0 && /\s/.test(code[before] ?? "")) before--;
+  if (code[before] === "{") {
+    return isClassAttributeBefore(code, before - 1);
+  }
+  return isClassAttributeBefore(code, before);
+}
+
+function isInsideClassHelperCall(state: HostExpressionState): boolean {
+  for (let index = state.classParenRoles.length - 1; index >= 0; index--) {
+    const role = state.classParenRoles[index];
+    if (role === "T") continue;
+    return role === "C";
+  }
+  return false;
+}
+
+function isClassAttributeExpressionLiteral(code: string, literal: number, state: HostExpressionState): boolean {
+  let before = literal - 1;
+  while (before >= 0 && /\s/.test(code[before] ?? "")) before--;
+  if (code[before] === "(") return state.classParenRoles.at(-1) === "T";
+  if (code[before] === "[" || code[before] === "?" || code[before] === ":") return true;
+  return (code[before] === "&" && code[before - 1] === "&") || (code[before] === "|" && code[before - 1] === "|");
 }
 
 function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | undefined, comment: "block" | "line" | undefined, templateText: boolean): number {
@@ -892,25 +1756,31 @@ function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | un
  * Expand every `{…}@cond` group in `code` into space-separated atomic tokens.
  * Non-group text is preserved. Unbalanced `{` (no matching `}`) is left as-is.
  */
-function expandHostGroups(code: string): string {
+function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
   if (!code.includes("{")) return code;
 
-  const matchedJsxOpenings = code.includes("<") ? indexMatchedJsxOpenings(code) : new Set<number>();
+  const jsxTypeArgumentEnds = new Map<number, number>();
+  const matchedJsxOpenings = jsxPolicy !== "none" && code.includes("<") ? indexMatchedJsxOpenings(code, jsxTypeArgumentEnds, jsxPolicy) : new Set<number>();
   let out = "";
   let i = 0;
   let hostQuote: HostQuote | undefined;
   let hostComment: "block" | "line" | undefined;
+  let hostClassLiteral = false;
   let hostLiteralLimit = -1;
   let hostLiteralCssBoundary = 0;
   const hostBraceKinds: string[] = [];
   let hostDeclarationBoundary = 0;
+  let failedRegexUntil = -1;
   const hostExpression = createHostExpressionState();
   let rootCss: CssBlockState | undefined;
   let rootCssBoundary = 0;
   let jsxClosingTag = false;
   let jsxDepth = 0;
+  let jsxExpressionBraceDepth = 0;
   let jsxMode: "tag" | "text" | undefined;
-  let jsxResumeModes = "";
+  let jsxTagTypeEnd = -1;
+  const jsxClassExpressionRoles: boolean[] = [];
+  const jsxResumeModes: Array<"G" | "T"> = [];
   const jsxRoots: JsxRootFrame[] = [];
   const templates: TemplateFrame[] = [];
   let previousExpansionEnd = -1;
@@ -952,6 +1822,7 @@ function expandHostGroups(code: string): string {
     } else if (hostQuote) {
       if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") {
         hostQuote = undefined;
+        hostClassLiteral = false;
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
         markExpressionEnd(hostExpression, "string");
@@ -967,6 +1838,7 @@ function expandHostGroups(code: string): string {
       }
       if (ch === hostQuote) {
         hostQuote = undefined;
+        hostClassLiteral = false;
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
         markExpressionEnd(hostExpression, "string");
@@ -1024,9 +1896,19 @@ function expandHostGroups(code: string): string {
       }
     } else if (jsxMode === "text") {
       if (ch === "{") {
-        jsxResumeModes += "T";
+        const group = jsxPolicy === "auto" ? expandUnambiguousJsxTextGroup(code, i) : undefined;
+        if (group) {
+          if (previousExpansionEnd === i && out.length > 0 && !/\s/.test(out.at(-1)!)) out += " ";
+          out += group.value;
+          previousExpansionEnd = group.end;
+          i = group.end;
+          continue;
+        }
+        appendOwn(jsxResumeModes, "T");
         jsxMode = undefined;
         appendOwn(hostBraceKinds, "J");
+        jsxExpressionBraceDepth++;
+        appendOwn(jsxClassExpressionRoles, false);
         hostExpression.canEnd = false;
         hostExpression.forceRegex = false;
         hostExpression.lastSignificant = "{";
@@ -1034,14 +1916,22 @@ function expandHostGroups(code: string): string {
       } else if (ch === "<" && (code[i + 1] === "/" || code[i + 1] === ">" || /[A-Z_$a-z]/.test(code[i + 1] ?? ""))) {
         jsxClosingTag = code[i + 1] === "/";
         jsxMode = "tag";
+        const candidate = jsxTagCandidate(code, i);
+        jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
       }
       out += ch;
       i++;
       continue;
+    } else if (jsxMode === "tag" && i <= jsxTagTypeEnd) {
+      out += ch;
+      i++;
+      continue;
     } else if (jsxMode === "tag" && ch === "{") {
-      jsxResumeModes += "G";
+      appendOwn(jsxResumeModes, "G");
       jsxMode = undefined;
       appendOwn(hostBraceKinds, "J");
+      jsxExpressionBraceDepth++;
+      appendOwn(jsxClassExpressionRoles, isClassAttributeExpressionOpen(code, i));
       hostExpression.canEnd = false;
       hostExpression.forceRegex = false;
       hostExpression.lastSignificant = "{";
@@ -1065,6 +1955,7 @@ function expandHostGroups(code: string): string {
         jsxMode = "text";
       }
       jsxClosingTag = false;
+      jsxTagTypeEnd = -1;
       out += ch;
       i++;
       continue;
@@ -1073,21 +1964,38 @@ function expandHostGroups(code: string): string {
       i++;
       continue;
     } else if (ch === "<" && isLikelyJsxRootOpening(i, hostExpression.canEnd, matchedJsxOpenings)) {
-      appendOwn(jsxRoots, { baseDepth: jsxDepth, resumeExpression: hostBraceKinds.includes("J") });
+      appendOwn(jsxRoots, { baseDepth: jsxDepth, resumeExpression: jsxExpressionBraceDepth > 0 });
       jsxClosingTag = false;
       jsxMode = "tag";
+      const candidate = jsxTagCandidate(code, i);
+      jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
       out += ch;
       i++;
       continue;
+    } else if (ch === "\\") {
+      const identifierEscape = unicodeIdentifierEscape(code, i);
+      if (identifierEscape) {
+        out += code.slice(i, identifierEscape.end);
+        i = identifierEscape.end;
+        markExpressionEnd(hostExpression, "word");
+        continue;
+      }
     } else if (ch === "'" || ch === '"') {
       hostQuote = ch;
+      hostClassLiteral = isDirectClassAttributeLiteral(code, i) || isInsideClassHelperCall(hostExpression) || (jsxMode === undefined && jsxClassExpressionRoles.at(-1) === true && isClassAttributeExpressionLiteral(code, i, hostExpression));
       hostLiteralLimit = -1;
       hostLiteralCssBoundary = i + 1;
       out += ch;
       i++;
       continue;
     } else if (ch === "`") {
-      appendOwn(templates, { cssBoundary: i + 1, groupLimit: -1, inText: true, interpolationDepth: 0 });
+      appendOwn(templates, {
+        classLiteral: isDirectClassAttributeLiteral(code, i) || isInsideClassHelperCall(hostExpression) || (jsxMode === undefined && jsxClassExpressionRoles.at(-1) === true && isClassAttributeExpressionLiteral(code, i, hostExpression)),
+        cssBoundary: i + 1,
+        groupLimit: -1,
+        inText: true,
+        interpolationDepth: 0,
+      });
       out += ch;
       i++;
       continue;
@@ -1105,14 +2013,15 @@ function expandHostGroups(code: string): string {
       out += "/*";
       i += 2;
       continue;
-    } else if (ch === "/" && startsRegexLiteral(code, i, hostExpression.forceRegex, hostExpression.canEnd)) {
-      const after = regexLiteralEnd(code, i);
-      if (after !== -1) {
-        out += code.slice(i, after);
-        i = after;
+    } else if (ch === "/" && i >= failedRegexUntil && startsRegexLiteral(code, i, hostExpression.forceRegex, hostExpression.canEnd)) {
+      const scan = scanRegexLiteral(code, i);
+      if (scan.end !== -1) {
+        out += code.slice(i, scan.end);
+        i = scan.end;
         markExpressionEnd(hostExpression, "regex");
         continue;
       }
+      failedRegexUntil = scan.failedUntil;
     }
 
     if (ch === "}") {
@@ -1126,8 +2035,10 @@ function expandHostGroups(code: string): string {
         }
       }
       if (closedKind === "J") {
+        jsxExpressionBraceDepth--;
+        jsxClassExpressionRoles.pop();
         jsxMode = jsxResumeModes.at(-1) === "G" ? "tag" : "text";
-        jsxResumeModes = jsxResumeModes.slice(0, -1);
+        jsxResumeModes.pop();
       }
       if (closedKind === "T") {
         const pending = hostExpression.pendingFunctions.at(-1);
@@ -1162,19 +2073,21 @@ function expandHostGroups(code: string): string {
     const hostLexicalBrace = hostComment === undefined && hostQuote === undefined && !templates.at(-1)?.inText;
     const pendingBraceKind = hostLexicalBrace ? pendingFunctionBraceKind(hostExpression) : undefined;
     const labeledBlock = hostLexicalBrace && hostExpression.labelColon >= 0;
+    const statementBlock = hostLexicalBrace && hostExpression.statementStart && (hostBraceKinds.at(-1) === "B" || hostDeclarationBoundary > 0 || (hostBraceKinds.length === 0 && isClearlyHostStatementBlock(code, i)));
     if (
       hostLexicalBrace &&
       (hostBraceKinds.length > 0 ||
         pendingBraceKind !== undefined ||
         labeledBlock ||
+        statementBlock ||
         hostExpression.forceRegex ||
         (!!hostExpression.lastSignificant && hostExpressionBoundaryChars.includes(hostExpression.lastSignificant)) ||
         hostExpressionBoundaryWords.has(hostExpression.lastWord) ||
-        hasHostExpressionBoundary(code, i, hostDeclarationBoundary) ||
+        hasHostExpressionBoundary(code, i, Math.max(hostDeclarationBoundary, rootCssBoundary)) ||
         startsWithQuotedHostKey(code, i) ||
         startsWithHostSpread(code, i))
     ) {
-      const braceKind = hostExpression.forceRegex || labeledBlock ? "B" : (pendingBraceKind ?? (isHostBlockOpening(code, i, hostDeclarationBoundary, hostExpression.parenKinds.length, hostExpression.lastSignificant) ? "B" : "O"));
+      const braceKind = hostExpression.forceRegex || labeledBlock || statementBlock ? "B" : (pendingBraceKind ?? (isHostBlockOpening(code, i, hostDeclarationBoundary, hostExpression.parenKinds.length, hostExpression.lastSignificant) ? "B" : "O"));
       appendOwn(hostBraceKinds, braceKind);
       const template = templates.at(-1);
       if (template && !template.inText) template.interpolationDepth++;
@@ -1213,7 +2126,7 @@ function expandHostGroups(code: string): string {
     const end = boundary.kind === "close" ? boundary.index : -1;
     const cssContext = template === undefined || inTemplateText || hostQuote !== undefined || hostComment !== undefined;
     const cssLowerBound = inTemplateText ? template.cssBoundary : hostQuote || hostComment ? hostLiteralCssBoundary : rootCssBoundary;
-    const cssPrefix = cssContext && hasHostCssBlockPrefix(code, i, inTemplateText, cssLowerBound);
+    const cssPrefix = cssContext && !hostClassLiteral && !(inTemplateText && template.classLiteral) && hasHostCssBlockPrefix(code, i, inTemplateText, cssLowerBound);
     const cssEnd = cssPrefix ? findCssBlockEnd(code, i, literalLimit) : -1;
     const crossesBoundedHostLiteral = (hostQuote !== undefined || hostComment !== undefined) && cssEnd === -1;
     if (cssPrefix && !crossesBoundedHostLiteral && (cssEnd === -1 || code[cssEnd + 1] !== "@")) {
@@ -1246,7 +2159,9 @@ function expandHostGroups(code: string): string {
     previousExpansionEnd = after;
     if (inTemplateText) template.cssBoundary = after;
     else if (hostQuote || hostComment) hostLiteralCssBoundary = after;
-    else rootCssBoundary = after;
+    else {
+      rootCssBoundary = after;
+    }
     i = after;
   }
 
@@ -1255,7 +2170,81 @@ function expandHostGroups(code: string): string {
 
 /** Expand groups in host source, including groups nested in strings/arrays. */
 export function expandGroups(code: string): string {
-  return expandHostGroups(code);
+  return expandHostGroups(code, "auto");
+}
+
+/** Internal source-aware entry used by the default extractor. */
+export function expandGroupsWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string {
+  return expandHostGroups(code, jsxPolicy);
+}
+
+const attachedClassPropertyRE = /^(?:--?[\w-]+|[A-Z_$][\w$-]*|@teacss-skip-bracket-[\da-z]{6})$/i;
+
+function isAttachedClassFunctionStart(code: string, start: number): boolean {
+  let functionStart = start;
+  while (functionStart > 0 && /[\w-]/.test(code[functionStart - 1])) functionStart--;
+  if (functionStart === start || code[functionStart - 1] !== ":") return false;
+  const propertyEnd = functionStart - 1;
+  let propertyStart = propertyEnd;
+  while (propertyStart > 0 && /[\w$@-]/.test(code[propertyStart - 1])) propertyStart--;
+  if (!attachedClassPropertyRE.test(code.slice(propertyStart, propertyEnd))) return false;
+
+  let previous = propertyStart - 1;
+  while (previous >= 0 && /\s/.test(code[previous])) previous--;
+  return previous < 0 || !"{,?".includes(code[previous]);
+}
+
+function attachedClassFunctionRanges(code: string): readonly BracketRange[] {
+  interface FunctionFrame {
+    attached: boolean;
+    start: number;
+  }
+
+  const candidates: BracketRange[] = [];
+  const frames: FunctionFrame[] = [];
+  const bracketClosers: string[] = [];
+  let blockComment = false;
+  let quote: HostQuote | "`" | undefined;
+  for (let index = 0; index < code.length; index++) {
+    const char = code[index];
+    const next = code[index + 1];
+    if (frames.length === 0) {
+      if (char === "(" && isAttachedClassFunctionStart(code, index)) appendOwn(frames, { attached: true, start: index });
+      continue;
+    }
+    if (blockComment) {
+      if (char === "*" && next === "/") {
+        blockComment = false;
+        index++;
+      }
+    } else if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "\\") {
+      index++;
+    } else if (char === "/" && next === "*") {
+      blockComment = true;
+      index++;
+    } else if (char === "'" || char === '"' || char === "`") {
+      quote = char;
+    } else if (bracketClosers.length > 0) {
+      if (char === "[" || char === "(") appendOwn(bracketClosers, char === "[" ? "]" : ")");
+      else if (char === bracketClosers.at(-1)) bracketClosers.pop();
+    } else if (char === "[") {
+      appendOwn(bracketClosers, "]");
+    } else if (char === "(") {
+      appendOwn(frames, { attached: isAttachedClassFunctionStart(code, index), start: index });
+    } else if (char === ")") {
+      const frame = frames.pop()!;
+      if (frame.attached) appendOwn(candidates, { end: index + 1, start: frame.start });
+    }
+  }
+
+  const ranges: BracketRange[] = [];
+  for (const candidate of candidates.sort((left, right) => left.start - right.start || right.end - left.end)) {
+    if (ranges.length === 0 || candidate.start >= ranges.at(-1)!.end) appendOwn(ranges, candidate);
+  }
+  return ranges;
 }
 
 /** Expand groups in a class list while preserving braces inside attached literals. */
@@ -1265,8 +2254,27 @@ export function expandClassGroups(code: string): string {
   let out = "";
   let index = 0;
   let previousExpansionEnd = -1;
+  let bracketRangeIndex = 0;
+  let functionRangeIndex = 0;
+  const bracketRanges = code.includes("[") ? attachedBracketRanges(code) : [];
+  const functionRanges = code.includes("(") ? attachedClassFunctionRanges(code) : [];
   const literal: LiteralState = { closers: [] };
   while (index < code.length) {
+    while (bracketRangeIndex < bracketRanges.length && bracketRanges[bracketRangeIndex]!.end <= index) bracketRangeIndex++;
+    while (functionRangeIndex < functionRanges.length && functionRanges[functionRangeIndex]!.end <= index) functionRangeIndex++;
+    const bracketRange = bracketRangeIndex < bracketRanges.length ? bracketRanges[bracketRangeIndex] : undefined;
+    const functionRange = functionRangeIndex < functionRanges.length ? functionRanges[functionRangeIndex] : undefined;
+    const protectedRange = bracketRange?.start === index ? bracketRange : functionRange?.start === index ? functionRange : undefined;
+    if (protectedRange && literal.blockComment !== true && literal.quote === undefined) {
+      out += code.slice(index, protectedRange.end);
+      index = protectedRange.end;
+      continue;
+    }
+    if (literal.closers.length > 0 && /\s/.test(code[index])) {
+      literal.blockComment = false;
+      literal.closers.length = 0;
+      literal.quote = undefined;
+    }
     const consumed = consumeLiteral(code, index, literal);
     if (consumed !== undefined) {
       out += code.slice(index, consumed + 1);

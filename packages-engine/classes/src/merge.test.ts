@@ -674,6 +674,13 @@ describe("class-value input", () => {
     expect(cn`\unicode`).toEqual("\\unicode");
   });
 
+  it("does not mistake an ordinary class array with a non-array raw field for a tagged template", () => {
+    const classes = Object.assign(["p:4", "m:2"], { raw: false });
+
+    expect(cn(classes)).toEqual("p:4 m:2");
+    expect(cn(null, classes)).toEqual("p:4 m:2");
+  });
+
   it("snapshots a Proxy tagged-template cooked slot before descriptor deletion", () => {
     let fallbackReads = 0;
     const target = Object.assign(["p:1"], { raw: ["p:1"] });
@@ -980,6 +987,8 @@ describe("semantic merge — precise (default)", () => {
   it("does not expand group syntax inside attached literals", () => {
     expect(cn('content:["{a;b}"]')).toEqual('content:["{a;b}"]');
     expect(cn("custom:fn({a;b})")).toEqual("custom:fn({a;b})");
+    expect(cn("custom:fn(a\\) {b;c})")).toEqual("custom:fn(a\\) {b;c})");
+    expect(cn("custom:fn(a\\( {b;c})")).toEqual("custom:fn(a\\( {b;c})");
     expect(cn('content:["{a;b}"] {p:1;m:2}@hover custom:fn({c;d})')).toEqual('content:["{a;b}"] p:1@hover m:2@hover custom:fn({c;d})');
     expect(cn('{content:["{a;b}"];p:1}@hover')).toEqual('content:["{a;b}"]@hover p:1@hover');
   });
@@ -1768,6 +1777,27 @@ describe("finalizer protocol", () => {
 
     expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
     expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 1.5');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("finalize");
+  });
+
+  it("distinguishes bigint occurrence ids in diagnostics", () => {
+    const plugin = { name: "invalid", finalize: () => [0n] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id 0n');
+    expect(error.plugin).toEqual("invalid");
+    expect(error.hook).toEqual("finalize");
+  });
+
+  it("reports a protocol error for a non-coercible occurrence id", () => {
+    const invalidId = Object.create(null);
+    const plugin = { name: "invalid", finalize: () => [invalidId] } as unknown as MergerPlugin;
+    const error = protocolError(() => createMerger({ plugins: [plugin] })("a:1"));
+
+    expect(error.code).toEqual("INVALID_FINALIZER_RESULT");
+    expect(error.message).toEqual('[TeaCSS merge:INVALID_FINALIZER_RESULT] plugin "invalid" finalize() returned invalid occurrence id object');
     expect(error.plugin).toEqual("invalid");
     expect(error.hook).toEqual("finalize");
   });

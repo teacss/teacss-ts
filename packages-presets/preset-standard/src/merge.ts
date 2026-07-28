@@ -1028,7 +1028,10 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
       (surface === "backdrop-filter" && index <= backdropFilterCutoff) ||
       (index <= scrollbarCutoff && !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token))) ||
       (index <= shadowCutoff && isShadowComposer(token));
-    if (shouldDrop) (dropped ??= []).push(occurrence.id);
+    if (shouldDrop) {
+      dropped ??= [];
+      appendOwnArrayValue(dropped, occurrence.id);
+    }
   }
 
   return dropped ?? null;
@@ -1044,7 +1047,7 @@ function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): 
     const { conditions } = occurrence.view;
     const key = conditions.length === 0 ? "" : JSON.stringify(conditions);
     const group = groups.get(key);
-    if (group) group.push(occurrence);
+    if (group) appendOwnArrayValue(group, occurrence);
     else groups.set(key, [occurrence]);
   }
 

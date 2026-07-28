@@ -818,6 +818,44 @@ describe("recipe composition", () => {
     expect(lengthReads).toEqual(0);
   });
 
+  it("snapshots dense Proxy condition arrays in numeric index order", () => {
+    const condition = new Proxy(["primary", "secondary"] as const, {
+      ownKeys() {
+        return ["1", "0", "length"];
+      },
+    });
+    const recipe = defineRecipe({
+      parts: { root: "base" },
+      variants: {
+        tone: {
+          primary: { root: "primary" },
+          secondary: { root: "secondary" },
+        },
+      },
+      compoundVariants: [{ tone: condition, className: { root: "compound" } }],
+    });
+
+    expect(recipe({ tone: "primary" }).root()).toEqual("base primary compound");
+    expect(recipe({ tone: "secondary" }).root()).toEqual("base secondary compound");
+  });
+
+  it("looks up large captured and per-part variant prop snapshots on a linear-time path", () => {
+    const count = 32_000;
+    const props: Record<string, string> = Object.create(null);
+    const variants: Record<string, { enabled: Record<string, never> }> = Object.create(null);
+    for (let index = 0; index < count; index++) {
+      const name = `variant${index}`;
+      props[name] = "enabled";
+      variants[name] = { enabled: {} };
+    }
+    const recipe = defineRecipe({ parts: { root: "" }, variants } as never);
+    const startedAt = performance.now();
+    const result = recipe(props as never);
+
+    expect(result.root(props as never)).toEqual("");
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
+  });
+
   it("rejects empty choices, naked outputs, unknown targets, and invalid defaults", () => {
     const emptyChoices = captureError(() => defineRecipe({ parts: { root: "" }, variants: { tone: {} } } as never));
     const nakedChoice = captureError(() => defineRecipe({ parts: { root: "" }, variants: { tone: { primary: "primary" } } } as never));

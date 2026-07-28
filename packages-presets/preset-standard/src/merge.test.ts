@@ -420,6 +420,40 @@ describe("standard sequence finalizer", () => {
     expect(cn("filter:none!", "blur:2", "brightness:50")).toEqual("filter:none!");
   });
 
+  it("isolates finalizer drop arrays from getter-only numeric prototype fields", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let result = "";
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        get: () => "polluted",
+      });
+      result = cn("filter:pollution-probe!", "brightness:51", "blur:3!");
+    } finally {
+      if (previous === undefined) Reflect.deleteProperty(Array.prototype, "0");
+      else Object.defineProperty(Array.prototype, "0", previous);
+    }
+
+    expect(result).toEqual("brightness:51 blur:3!");
+  });
+
+  it("isolates condition groups from getter-only numeric prototype fields", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    let result = "";
+    try {
+      Object.defineProperty(Array.prototype, "1", {
+        configurable: true,
+        get: () => "polluted",
+      });
+      result = cn("filter:pollution-probe!@pollution", "brightness:51@pollution", "blur:3!@pollution");
+    } finally {
+      if (previous === undefined) Reflect.deleteProperty(Array.prototype, "1");
+      else Object.defineProperty(Array.prototype, "1", previous);
+    }
+
+    expect(result).toEqual("brightness:51@pollution blur:3!@pollution");
+  });
+
   it("drops duplicate filter barriers by occurrence id", () => {
     expect(cn("filter:none!", "blur:1", "filter:none!", "blur:2!")).toEqual("blur:2!");
   });

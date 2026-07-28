@@ -108,6 +108,13 @@ function assertBareImports(packageRoot) {
   if (!/(?:from\s*|import\s*)["']@teacss\/classes["']/.test(javascript)) fail("package A output must retain a bare @teacss/classes import");
 }
 
+function assertNamedRecipeDefiner(packageRoot) {
+  const declaration = readFileSync(join(packageRoot, "dist/index.d.ts"), "utf8");
+  if (!/export declare const defineCustomRecipe: import\(["']@teacss\/classes["']\)\.RecipeDefiner;/.test(declaration)) {
+    fail("package A declaration must retain the named @teacss/classes RecipeDefiner return type");
+  }
+}
+
 function packageInstances(root, packageName, found = []) {
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
@@ -203,6 +210,7 @@ function main() {
     assertPackageAPeers(packageA);
     runTsc(CONSUMER_TSC, ["-p", "tsconfig.json"], packageA, "package A declaration build");
     assertBareImports(packageA);
+    assertNamedRecipeDefiner(packageA);
     installPackageA(packageA, temporaryRoot);
 
     const packageB = copyFixturePackage("package-b", temporaryRoot);

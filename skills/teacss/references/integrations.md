@@ -440,8 +440,9 @@ const primaryButton = defineRecipe({
 Keep every typed recipe definition finite and statically concrete. Do not pass
 optional, union-valued, or open index-signature key sets for parts, variants, or
 choices, and narrow a conditional parent before using `extend`; those shapes
-could advertise APIs missing from the runtime branch and are rejected. Do not
-use `__proto__` as a schema name.
+could advertise APIs missing from the runtime branch and are rejected. Finite
+required named interfaces are supported without a string index signature. Do
+not use `__proto__` as a schema name.
 
 For vocabulary-neutral, join-only output, use the standalone definer:
 
@@ -475,7 +476,9 @@ export const libraryButton = defineLibraryRecipe({
 ```
 
 `createDefiner` is not exported from `teacss`, and its required field is
-`merge`, not `merger`. Definer identity is stricter than merger or declaration
+`merge`, not `merger`. `@teacss/classes#RecipeDefiner` is its type-only named
+return contract, which keeps declarations compact when a library exports its
+custom definer. Definer identity is stricter than merger or declaration
 compatibility.
 
 Normal recipe libraries peer-depend on and externalize `teacss`. Standalone

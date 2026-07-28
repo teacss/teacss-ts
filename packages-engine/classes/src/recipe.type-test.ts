@@ -1,4 +1,4 @@
-import { type ClassProp, createDefiner, defineRecipe, type VariantProps } from "./index";
+import { type ClassProp, type ConflictMeta, createDefiner, createMerger, defineRecipe, type VariantProps } from "./index";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? ((<Value>() => Value extends Right ? 1 : 2) extends <Value>() => Value extends Left ? 1 : 2 ? true : false) : false;
 
@@ -31,6 +31,276 @@ function assertCreateDefinerOptions() {
 
   // @ts-expect-error Fresh options literals reject unknown fields.
   createDefiner({ merge: () => "", unknown: undefined });
+
+  const callableOptions = Object.assign(() => undefined, { merge: () => "" });
+  const arrayOptions = Object.assign([], { merge: () => "" });
+
+  // @ts-expect-error Callable objects cannot masquerade as createDefiner options.
+  createDefiner(callableOptions);
+
+  // @ts-expect-error Arrays cannot masquerade as createDefiner options.
+  createDefiner(arrayOptions);
+
+  type ExtractedDefinerOptions = Parameters<typeof createDefiner>[0];
+  // @ts-expect-error Extracted createDefiner options retain the non-callable record contract.
+  const invalidExtractedDefinerOptions: ExtractedDefinerOptions = callableOptions;
+  // @ts-expect-error Extracted createDefiner options retain the non-array record contract.
+  const invalidExtractedArrayOptions: ExtractedDefinerOptions = arrayOptions;
+  void invalidExtractedArrayOptions;
+  void invalidExtractedDefinerOptions;
+}
+
+function assertNamedInterfaceInputs() {
+  interface Flags {
+    active: boolean;
+    hidden: boolean;
+  }
+  interface Keywords {
+    inset: readonly string[];
+    p: string;
+  }
+  interface Overlaps {
+    p: readonly ["px", "py"];
+  }
+  interface Parts {
+    icon: string;
+    root: string;
+  }
+  interface NeutralTargets {
+    root: string;
+  }
+  interface AccentTargets {
+    icon: string;
+  }
+  interface ToneChoices {
+    accent: AccentTargets;
+    neutral: NeutralTargets;
+  }
+  interface Variants {
+    tone: ToneChoices;
+  }
+  interface CompoundEntry {
+    className: { root: string };
+    tone: "neutral";
+  }
+  interface UnknownTargets {
+    missing: string;
+    root: string;
+  }
+  interface OptionalUnknownTargets {
+    missing?: undefined;
+    root: string;
+  }
+  interface InvalidToneChoices {
+    neutral: UnknownTargets;
+  }
+  interface OptionalInvalidToneChoices {
+    neutral: OptionalUnknownTargets;
+  }
+  interface InvalidVariants {
+    tone: InvalidToneChoices;
+  }
+  interface OptionalInvalidVariants {
+    tone: OptionalInvalidToneChoices;
+  }
+  interface UnionInvalidToneChoices {
+    neutral: { root: string } | { missing: string; root: string };
+  }
+  interface UnionInvalidVariants {
+    tone: UnionInvalidToneChoices;
+  }
+  interface UnionInvalidValueToneChoices {
+    neutral: { root: string } | { icon: symbol; root: string };
+  }
+  interface UnionInvalidValueVariants {
+    tone: UnionInvalidValueToneChoices;
+  }
+  interface OpenInvalidToneChoices {
+    neutral: Record<string, string> & { root: string };
+  }
+  interface OpenInvalidVariants {
+    tone: OpenInvalidToneChoices;
+  }
+  interface SafeToneChoices {
+    neutral: { icon: string } | { root: string };
+  }
+  interface SafeVariants {
+    tone: SafeToneChoices;
+  }
+  interface InvalidCompoundEntry {
+    className: UnknownTargets;
+    tone: "neutral";
+  }
+  interface UnionInvalidCompoundEntry {
+    className: { root: string } | { missing: string; root: string };
+    tone: "neutral";
+  }
+  interface UnionInvalidValueCompoundEntry {
+    className: { root: string } | { icon: symbol; root: string };
+    tone: "neutral";
+  }
+  interface SafeCompoundEntry {
+    className: { icon: string } | { root: string };
+    tone: "neutral";
+  }
+
+  const flags: Flags = { active: true, hidden: false };
+  const conflicts: ConflictMeta<Keywords, Overlaps> = {
+    keywords: { inset: ["top", "right"], p: "padding" } as Keywords,
+    overlaps: { p: ["px", "py"] } as Overlaps,
+  };
+  interface InvalidKeywords {
+    p: symbol;
+  }
+  interface InvalidOverlaps {
+    p: { nope: true };
+  }
+  const keywords: Keywords = { inset: ["top", "right"], p: "padding" };
+  const overlaps: Overlaps = { p: ["px", "py"] };
+  const invalidKeywords: InvalidKeywords = { p: Symbol("invalid") };
+  const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
+  // @ts-expect-error ConflictMeta rejects invalid atoms in fresh literals.
+  const invalidConflictMeta: ConflictMeta = { keywords: { p: Symbol("invalid") }, overlaps: { p: { nope: true } } };
+  // @ts-expect-error Conflict tables must be plain record-shaped objects, not callables.
+  const invalidCallableConflictMeta: ConflictMeta<() => number, {}> = { keywords: () => 1, overlaps: {} };
+  // @ts-expect-error Conflict tables must be plain record-shaped objects, not arrays.
+  const invalidArrayConflictMeta: ConflictMeta<readonly [], {}> = { keywords: [], overlaps: {} };
+  // @ts-expect-error createMerger rejects invalid atoms in fresh literals.
+  createMerger({ conflicts: { keywords: { p: Symbol("invalid") }, overlaps: { p: { nope: true } } } });
+  // @ts-expect-error createMerger rejects callable conflict tables before runtime validation.
+  createMerger({ conflicts: { keywords: () => 1, overlaps: {} } });
+  // @ts-expect-error createMerger validates every known property of named conflict tables.
+  createMerger({ conflicts: { keywords: invalidKeywords, overlaps: { p: "padding" } } });
+  // @ts-expect-error Plugin conflict tables reject invalid fresh atoms.
+  createMerger({ plugins: [{ conflicts: { keywords: { p: Symbol("invalid") }, overlaps: {} }, name: "invalid-fresh" }] });
+  // @ts-expect-error Plugin conflict tables validate every known property of named tables.
+  createMerger({ plugins: [{ conflicts: { keywords, overlaps: invalidOverlaps }, name: "invalid-named" }] });
+  // @ts-expect-error Fresh merger options reject unknown fields.
+  createMerger({ unknown: undefined });
+  type ExtractedMergerOptions = NonNullable<Parameters<typeof createMerger>[0]>;
+  // @ts-expect-error Extracted public options retain the strict conflict-atom contract.
+  const invalidExtractedOptions: ExtractedMergerOptions = { conflicts: { keywords: { p: Symbol("invalid") }, overlaps: { p: { nope: true } } } };
+  createMerger({
+    conflicts: { keywords, overlaps },
+    plugins: [{ conflicts: { keywords, overlaps }, group: (token) => (token.raw === "opaque" ? false : null), name: "named" }],
+  });
+  const parts: Parts = { icon: "", root: "" };
+  const variants: Variants = {
+    tone: {
+      accent: { icon: "" },
+      neutral: { root: "" },
+    },
+  };
+  const compoundVariants: readonly CompoundEntry[] = [{ className: { root: "" }, tone: "neutral" }];
+  const recipe = defineRecipe({ compoundVariants, parts, variants });
+  const invalidVariants: InvalidVariants = { tone: { neutral: { missing: "", root: "" } } };
+  const optionalInvalidVariants: OptionalInvalidVariants = { tone: { neutral: { missing: undefined, root: "" } } };
+  const unionInvalidVariants: UnionInvalidVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { missing: "", root: "" } } };
+  const unionInvalidValueVariants: UnionInvalidValueVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { icon: Symbol("invalid"), root: "" } } };
+  const openInvalidVariants: OpenInvalidVariants = { tone: { neutral: { root: "" } } };
+  const safeVariants: SafeVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { icon: "" } } };
+  const invalidCompoundVariants: readonly InvalidCompoundEntry[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
+  const unionInvalidCompoundVariants: readonly UnionInvalidCompoundEntry[] = [{ className: Math.random() > 0.5 ? { root: "" } : { missing: "", root: "" }, tone: "neutral" }];
+  const unionInvalidValueCompoundVariants: readonly UnionInvalidValueCompoundEntry[] = [{ className: Math.random() > 0.5 ? { root: "" } : { icon: Symbol("invalid"), root: "" }, tone: "neutral" }];
+  const safeCompoundVariants: readonly SafeCompoundEntry[] = [{ className: Math.random() > 0.5 ? { root: "" } : { icon: "" }, tone: "neutral" }];
+  const callableParts = Object.assign(() => undefined, { root: "" });
+  const arrayParts = Object.assign([], { root: "" });
+  const callableVariants = Object.assign(() => undefined, { tone: { neutral: { root: "" } } });
+  const callableChoices = Object.assign(() => undefined, { neutral: { root: "" } });
+  const variantsWithCallableChoices = { tone: callableChoices };
+  const callableTarget = Object.assign(() => undefined, { root: "" });
+  const variantsWithCallableTarget = { tone: { neutral: callableTarget } };
+  const arrayTarget = Object.assign([], { root: "" });
+  const variantsWithArrayTarget = { tone: { neutral: arrayTarget } };
+  const compoundsWithCallableTarget = [{ className: callableTarget, tone: "neutral" as const }];
+  const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
+  const callableDefinition = Object.assign(() => undefined, { parts });
+  const arrayDefinition = Object.assign([], { parts });
+  const callableRecipeProps = Object.assign(() => undefined, { tone: "accent" as const });
+  const arrayRecipeProps = Object.assign([], { tone: "accent" as const });
+  const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
+  const arrayPartProps = Object.assign([], { className: "p:2", tone: "neutral" as const });
+
+  // @ts-expect-error Named choice outputs reject unknown part targets.
+  defineRecipe({ parts, variants: invalidVariants });
+
+  // @ts-expect-error Optional unknown target keys cannot bypass named choice validation.
+  defineRecipe({ parts, variants: optionalInvalidVariants });
+
+  // @ts-expect-error An invalid branch cannot hide behind a safe union branch.
+  defineRecipe({ parts, variants: unionInvalidVariants });
+
+  // @ts-expect-error An invalid value cannot hide behind a safe union branch.
+  defineRecipe({ parts, variants: unionInvalidValueVariants });
+
+  // @ts-expect-error Open choice targets cannot promise that every runtime key is a part.
+  defineRecipe({ parts, variants: openInvalidVariants });
+
+  // @ts-expect-error Named compound outputs reject unknown part targets.
+  defineRecipe({ compoundVariants: invalidCompoundVariants, parts, variants });
+
+  // @ts-expect-error An invalid compound branch cannot hide behind a safe union branch.
+  defineRecipe({ compoundVariants: unionInvalidCompoundVariants, parts, variants });
+
+  // @ts-expect-error An invalid compound value cannot hide behind a safe union branch.
+  defineRecipe({ compoundVariants: unionInvalidValueCompoundVariants, parts, variants });
+
+  // @ts-expect-error Callable objects cannot masquerade as a parts record.
+  defineRecipe({ parts: callableParts });
+
+  // @ts-expect-error Arrays cannot masquerade as a parts record.
+  defineRecipe({ parts: arrayParts });
+
+  // @ts-expect-error Callable objects cannot masquerade as a variants record.
+  defineRecipe({ parts, variants: callableVariants });
+
+  // @ts-expect-error Callable objects cannot masquerade as a choice table.
+  defineRecipe({ parts, variants: variantsWithCallableChoices });
+
+  // @ts-expect-error Callable objects cannot masquerade as a choice target.
+  defineRecipe({ parts, variants: variantsWithCallableTarget });
+
+  // @ts-expect-error Arrays cannot masquerade as a choice target.
+  defineRecipe({ parts, variants: variantsWithArrayTarget });
+
+  // @ts-expect-error Callable objects cannot masquerade as a compound target.
+  defineRecipe({ compoundVariants: compoundsWithCallableTarget, parts, variants });
+
+  // @ts-expect-error Callable objects cannot masquerade as a compound entry.
+  defineRecipe({ compoundVariants: [callableCompoundEntry], parts, variants });
+
+  // @ts-expect-error Callable objects cannot masquerade as a complete recipe definition.
+  defineRecipe(callableDefinition);
+
+  // @ts-expect-error Arrays cannot masquerade as a complete recipe definition.
+  defineRecipe(arrayDefinition);
+
+  // @ts-expect-error Callable objects cannot masquerade as recipe props.
+  recipe(callableRecipeProps);
+
+  // @ts-expect-error Arrays cannot masquerade as recipe props.
+  recipe(arrayRecipeProps);
+
+  // @ts-expect-error Callable objects cannot masquerade as part props.
+  recipe().root(callablePartProps);
+
+  // @ts-expect-error Arrays cannot masquerade as part props.
+  recipe().root(arrayPartProps);
+
+  defineRecipe({ compoundVariants: safeCompoundVariants, parts, variants: safeVariants });
+
+  createMerger()(flags);
+  createMerger({ conflicts })("p:1");
+  void invalidArrayConflictMeta;
+  void invalidCallableConflictMeta;
+  void invalidExtractedOptions;
+  void invalidConflictMeta;
+  recipe({ tone: "accent" }).icon({ tone: "neutral" });
+
+  type PartKeys = Assert<Equal<keyof ReturnType<typeof recipe>, "icon" | "root">>;
+  type Tone = Assert<Equal<VariantProps<typeof recipe>["tone"], "accent" | "neutral" | null | undefined>>;
+  void (0 as unknown as PartKeys);
+  void (0 as unknown as Tone);
 }
 
 function assertPartsAndTargets() {
@@ -892,6 +1162,7 @@ function assertSymbolKeysAreExcluded() {
 }
 
 void assertCreateDefinerOptions;
+void assertNamedInterfaceInputs;
 void assertPartsAndTargets;
 void assertRecipeAndPartProps;
 void assertBooleanSelections;

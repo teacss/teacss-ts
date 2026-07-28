@@ -145,7 +145,8 @@ const primaryButton = defineRecipe({
 
 For join-only output, import the standalone `defineRecipe` from
 `@teacss/classes`. Library authors with a custom merger bind it once through
-`createDefiner({ merge })`.
+`createDefiner({ merge })`; its type-only `RecipeDefiner` return contract keeps
+an exported custom definer nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
 union-valued schemas and avoid open index signatures before passing parts,

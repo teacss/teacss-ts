@@ -40,7 +40,13 @@ conditions, values, grouping, theme variables, or directives.
 ## Source Extraction
 
 The default extractor recognizes TeaCSS tokens in ordinary quoted markup and
-in valid unquoted HTML class values such as `class=p:4`. File-aware
+in valid unquoted HTML class values such as `class=p:4`. In HTML files,
+`class={p:4;m:2}@hover` distributes `@hover` to both utilities; JSX/TSX braced
+attributes remain host expressions. Known JavaScript, TypeScript, JSX, TSX,
+and MDX file IDs are not reinterpreted as unquoted HTML. File-aware grouping
+keeps `.ts`/`.mts`/`.cts` on the non-JSX host path, uses JSX raw-text semantics
+for `.jsx`/`.tsx`/`.mdx`, applies TSX generic-arrow disambiguation only to
+`.tsx`, and conservatively auto-detects mixed documents. File-aware
 autocomplete follows the same unquoted attribute boundary.
 
 ## Conditions

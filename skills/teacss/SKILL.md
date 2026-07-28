@@ -44,6 +44,8 @@ make output easy to infer from the token text.
 - Prefer normal `teacss#defineRecipe`, which is bound to the official `cn`.
   Use standalone `@teacss/classes#defineRecipe` for join-only output and
   `@teacss/classes#createDefiner({ merge })` for an advanced custom merger.
+  `@teacss/classes#RecipeDefiner` is the type-only named return contract for a
+  custom definer exported by a library.
   Never invent alternate recipe names, a `merger` option alias, or a
   `createDefiner` export from `teacss`.
 - Every recipe definition, including an extending child, explicitly owns

@@ -1,4 +1,4 @@
-import { expandGroups } from "../group";
+import { expandGroupsWithJsxPolicy, type SourceJsxPolicy } from "../group";
 import { appendOwnArrayValue, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
@@ -36,7 +36,24 @@ function isSourceCommentStart(code: string, index: number, braceDepth: number): 
   return code[previousIndex] !== "=";
 }
 
-function normalizeUnquotedClassAttributes(code: string): string {
+function isHtmlDocumentId(id: string | undefined): boolean {
+  return id !== undefined && /\.html?$/i.test(id.split(/[?#]/, 1)[0]);
+}
+
+function isScriptDocumentId(id: string | undefined): boolean {
+  return id !== undefined && /\.(?:[cm]?[jt]sx?|mdx)$/i.test(id.split(/[?#]/, 1)[0]);
+}
+
+function sourceJsxPolicy(id: string | undefined): SourceJsxPolicy {
+  if (id === undefined) return "auto";
+  const path = id.split(/[?#]/, 1)[0];
+  if (/\.(?:[cm]?ts)$/i.test(path)) return "none";
+  if (/\.tsx$/i.test(path)) return "tsx";
+  if (/\.(?:jsx|mdx)$/i.test(path)) return "raw";
+  return "auto";
+}
+
+function normalizeUnquotedClassAttributes(code: string, allowBracedClassValue: boolean): string {
   const replacements: Array<{ end: number; start: number; valueStart: number }> = [];
   let tagReplacements: Array<{ end: number; start: number; valueStart: number }> = [];
   let blockComment = false;
@@ -115,7 +132,7 @@ function normalizeUnquotedClassAttributes(code: string): string {
     if (code[valueStart] !== "=") continue;
     valueStart++;
     while (/\s/.test(code[valueStart] ?? "")) valueStart++;
-    if (!code[valueStart] || /[\s"'`={<>]/.test(code[valueStart])) continue;
+    if (!code[valueStart] || (allowBracedClassValue ? /[\s"'`=<>]/ : /[\s"'`={<>]/).test(code[valueStart])) continue;
 
     let valueEnd = valueStart + 1;
     while (valueEnd < code.length && !/[\s"'`=<>]/.test(code[valueEnd])) valueEnd++;
@@ -162,6 +179,10 @@ function isSplitBoundary(char: string | undefined): boolean {
 function isLineBreak(char: string | undefined): boolean {
   const charCode = char?.charCodeAt(0);
   return charCode === 10 || charCode === 13 || charCode === 0x2028 || charCode === 0x2029;
+}
+
+function escapedCodeUnitEnd(code: string, slash: number): number {
+  return code[slash + 1] === "\r" && code[slash + 2] === "\n" ? slash + 2 : slash + 1;
 }
 
 function isHostComputedKeyBeforeStringArray(code: string, end: number): boolean {
@@ -317,7 +338,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
     if (stack.length === 0) {
       if (outerQuote) {
         if (outerQuote !== "`" && isLineBreak(char)) outerQuote = undefined;
-        else if (char === "\\") index++;
+        else if (char === "\\") index = escapedCodeUnitEnd(code, index);
         else if (char === outerQuote) outerQuote = undefined;
         else if (char === "(" && isAttachedFunctionStart(code, index)) appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote, start: index });
       } else if (char === '"' || char === "'" || char === "`") {
@@ -337,7 +358,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
       continue;
     }
     if (quote) {
-      if (char === "\\") index++;
+      if (char === "\\") index = escapedCodeUnitEnd(code, index);
       else if (char === quote) quote = undefined;
       else if (char === "{") stack.at(-1)!.containsGroupBrace = true;
       continue;
@@ -362,7 +383,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
     } else if (char === '"' || char === "'" || char === "`") {
       quote = char;
     } else if (char === "\\") {
-      index++;
+      index = escapedCodeUnitEnd(code, index);
     } else if (bracketClosers.length > 0) {
       if (char === "[") {
         appendOwnArrayValue(bracketClosers, "]");
@@ -445,7 +466,7 @@ function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): 
   return restored;
 }
 
-export function splitCode(code: string): string[] {
+function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string[] {
   const skipMap = new Map<string, string>();
   // Protect only utility-shaped bracket regions before group expansion. This
   // keeps group-like literal text intact without hiding JavaScript arrays whose
@@ -455,7 +476,7 @@ export function splitCode(code: string): string[] {
 
   // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
-  code = expandGroups(code);
+  code = expandGroupsWithJsxPolicy(code, jsxPolicy);
   // Group expansion can expose bracket literals that previously looked like a
   // host object value (`{content:[…];…}`). Mask those on the expanded text too.
   if (code.includes("[")) code = maskBracketRegions(code, skipMap);
@@ -465,11 +486,15 @@ export function splitCode(code: string): string[] {
   return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));
 }
 
+export function splitCode(code: string): string[] {
+  return splitCodeWithJsxPolicy(code, "auto");
+}
+
 export const extractorSplit: Extractor = {
   name: "@teacss/core/extractor-split",
   order: 0,
-  extract({ code }) {
-    return splitCode(normalizeUnquotedClassAttributes(code));
+  extract({ code, id }) {
+    return splitCodeWithJsxPolicy(isScriptDocumentId(id) ? code : normalizeUnquotedClassAttributes(code, isHtmlDocumentId(id)), sourceJsxPolicy(id));
   },
 };
 

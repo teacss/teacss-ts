@@ -18,6 +18,8 @@ import { spawnSync } from "node:child_process";
 //      standard direct entry stay within their budgets so lookup data cannot
 //      silently bloat consumers.
 //   5. Every public npm tarball carries the repository's MIT license.
+//   6. Consumers that import only merger APIs can tree-shake the recipe runtime
+//      from the actual minified package output.
 //
 // Uses the workspace TypeScript scanner so import-like text inside bundled
 // strings cannot be mistaken for a dependency. Run AFTER `bun run build`.
@@ -40,6 +42,8 @@ const CLASSES_RUNTIME_RAW_BUDGET = 30_000;
 const CLASSES_RUNTIME_GZIP_BUDGET = 10_000;
 const DEFAULT_RUNTIME_RAW_BUDGET = 125_713;
 const DEFAULT_RUNTIME_GZIP_BUDGET = 37_791;
+const CLASSES_MERGER_CONSUMER_BUDGET = 20_000;
+const DEFAULT_MERGER_CONSUMER_BUDGET = 45_000;
 const RUNTIME_GRAPH_BUDGETS = new Map([
   ["@teacss/classes", { raw: CLASSES_RUNTIME_RAW_BUDGET, gzip: CLASSES_RUNTIME_GZIP_BUDGET }],
   ["teacss", { raw: DEFAULT_RUNTIME_RAW_BUDGET, gzip: DEFAULT_RUNTIME_GZIP_BUDGET }],
@@ -411,6 +415,57 @@ function checkRuntimeGraphs(workspacePackages, errors) {
   errors.push(...runtimeGraphBudgetErrors(results));
 }
 
+function checkTreeShakenConsumerBundles(workspacePackages, errors) {
+  const probes = [
+    {
+      budget: CLASSES_MERGER_CONSUMER_BUDGET,
+      exportName: "createMerger",
+      label: "@teacss/classes createMerger consumer",
+      packageName: "@teacss/classes",
+    },
+    {
+      budget: DEFAULT_MERGER_CONSUMER_BUDGET,
+      exportName: "cn",
+      label: "teacss cn consumer",
+      packageName: "teacss",
+    },
+  ];
+  const fixtureRoot = mkdtempSync(join(tmpdir(), "teacss-tree-shaking-"));
+  try {
+    for (const probe of probes) {
+      const workspacePackage = workspacePackages.get(probe.packageName);
+      if (workspacePackage === undefined) {
+        errors.push(`${probe.label}: workspace package does not exist`);
+        continue;
+      }
+      const resolved = resolveWorkspaceExport(workspacePackage, ".", (detail) => errors.push(`${probe.label}: ${detail}`));
+      if (resolved === null) continue;
+
+      const entry = join(fixtureRoot, `${probe.packageName.replaceAll("/", "-").replaceAll("@", "")}.mjs`);
+      const output = `${entry}.bundle.js`;
+      writeFileSync(entry, `import { ${probe.exportName} as selected } from ${JSON.stringify(resolved.file)};\nglobalThis.__teacssTreeShakeProbe = selected;\n`);
+      const bundled = spawnSync("bun", ["build", entry, "--outfile", output, "--target=browser", "--minify"], {
+        cwd: ROOT,
+        encoding: "utf8",
+      });
+      if (bundled.status !== 0 || !existsSync(output)) {
+        errors.push(`${probe.label}: consumer bundle failed: ${(bundled.stderr || bundled.stdout).trim() || `exit ${String(bundled.status)}`}`);
+        continue;
+      }
+
+      const code = readFileSync(output, "utf8");
+      const bytes = Buffer.byteLength(code);
+      console.log(`  ${probe.label}: ${bytes} raw bytes`);
+      if (code.includes("TeaCSS recipe")) errors.push(`${probe.label}: recipe runtime remains in the tree-shaken consumer bundle`);
+      if (bytes > probe.budget) errors.push(`${probe.label}: tree-shaken bundle is ${bytes} raw bytes (baseline budget: ${probe.budget})`);
+    }
+  } catch (error) {
+    errors.push(`tree-shaken consumer fixture failed: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    rmSync(fixtureRoot, { recursive: true, force: true });
+  }
+}
+
 function copyBuiltPackage(workspacePackage, target) {
   mkdirSync(target, { recursive: true });
   cpSync(join(workspacePackage.root, "package.json"), join(target, "package.json"));
@@ -661,6 +716,7 @@ function main() {
   }
 
   checkRuntimeGraphs(workspacePackages, errors);
+  checkTreeShakenConsumerBundles(workspacePackages, errors);
   checkRecipeRuntimeIdentity(workspacePackages, errors);
 
   if (errors.length) {
@@ -669,7 +725,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets; recipe runtime identities are exact");
+  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, tree-shakeable, deduplicated, and within size budgets; recipe runtime identities are exact");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

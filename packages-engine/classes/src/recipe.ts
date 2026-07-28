@@ -5,6 +5,14 @@ export type ClassProp = {
 };
 
 type RecipeMerger = (this: void, ...inputs: ClassValue[]) => string;
+type RecipeDefinerOptions = {
+  readonly apply?: never;
+  readonly bind?: never;
+  readonly call?: never;
+  readonly length?: never;
+  readonly merge: RecipeMerger;
+  readonly prototype?: never;
+};
 type ReservedPartName = "class" | "className" | "then" | "toJSON" | "toString" | "valueOf";
 type ReservedVariantName = "class" | "className";
 type StaticallyUnsafeSchemaName = "__proto__";
@@ -19,6 +27,10 @@ type NumericChoiceInput<Key extends string> = Key extends `${infer Numeric exten
 type ChoiceInput<Choices extends string> = Choices | NumericChoiceInput<Choices> | (Extract<Choices, "true" | "false"> extends never ? never : boolean);
 type VariantSelection<Choices extends string> = ChoiceInput<Choices> | null;
 type VariantSchema = Readonly<Record<string, string>>;
+// `any` is intentional: this is only an inference carrier for finite named
+// interfaces. Self-key mapped validators below enforce every schema value.
+type RecordInput = Readonly<Record<string, any>>;
+type NonRecordInput = readonly unknown[] | ((...args: any[]) => any) | (abstract new (...args: any[]) => any);
 
 type VariantSelections<Variants extends VariantSchema> = keyof Variants extends never
   ? Readonly<Record<symbol, unknown>>
@@ -34,22 +46,27 @@ type RecipeCarrier = {
 
 type IsAny<Value> = 0 extends 1 & Value ? true : false;
 type IsUnion<Value, Whole = Value> = IsAny<Value> extends true ? false : Value extends Whole ? ([Whole] extends [Value] ? false : true) : never;
+type InvalidRecordShape<Value> = Value extends unknown ? (Value extends NonRecordInput ? true : false) : never;
 type OptionalSchemaKeys<Value> = Value extends unknown
   ? {
       [Key in Extract<keyof Value, string | number>]-?: {} extends Pick<Value, Key> ? Key : never;
     }[Extract<keyof Value, string | number>]
   : never;
 type OpenSchemaKeys<Value> = string extends keyof Value ? string : number extends keyof Value ? number : never;
-type ValidateStableSchema<Value> = IsAny<Value> extends true ? unknown : true extends IsUnion<Value> ? never : OpenSchemaKeys<Value> extends never ? (OptionalSchemaKeys<Value> extends never ? unknown : never) : never;
+type ValidateStableSchema<Value> = IsAny<Value> extends true ? unknown : true extends IsUnion<Value> ? never : true extends InvalidRecordShape<Value> ? never : OpenSchemaKeys<Value> extends never ? (OptionalSchemaKeys<Value> extends never ? unknown : never) : never;
 type ValidateNonUnion<Value> = IsAny<Value> extends true ? unknown : true extends IsUnion<Value> ? never : unknown;
+type ValidateRecordShape<Value> = IsAny<Value> extends true ? unknown : true extends InvalidRecordShape<Value> ? never : unknown;
+type ValidateKnownKeys<Value, Keys extends PropertyKey> = IsAny<Value> extends true ? unknown : Exclude<Extract<keyof Value, string | number>, Keys> extends never ? unknown : never;
+type ValidatePropsInput<Input, Props> = IsAny<Input> extends true ? unknown : true extends InvalidRecordShape<Exclude<Input, undefined>> ? never : Exclude<CanonicalKeys<Exclude<Input, undefined>>, CanonicalKeys<Props>> extends never ? unknown : never;
 
 type PartProps<Variants extends VariantSchema> = keyof Variants extends never ? ClassProp : VariantSelections<Variants> & ClassProp;
 
 type RecipeResult<Parts extends string, Variants extends VariantSchema> = {
-  readonly [Part in Parts]: (props?: PartProps<Variants>) => string;
+  readonly [Part in Parts]: <const Input>(props?: Input & PartProps<Variants> & NoInfer<ValidatePropsInput<Input, PartProps<Variants>>>) => string;
 };
 
-type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) & RecipeCarrier;
+type TeaRecipeResult<Parts extends string, Variants extends VariantSchema> = RecipeResult<Parts, Variants>;
+type TeaRecipe<Parts extends string, Variants extends VariantSchema> = (<const Input>(props?: Input & VariantSelections<Variants> & NoInfer<ValidatePropsInput<Input, VariantSelections<Variants>>>) => TeaRecipeResult<Parts, Variants>) & RecipeCarrier;
 
 type BrandedRecipe = Function & RecipeCarrier;
 
@@ -64,13 +81,13 @@ type ParentSchema<Parent> = [Parent] extends [RecipeCarrier & ((props?: infer Se
   : { readonly parts: never; readonly variants: {} };
 type ParentParts<Parent> = Extract<ParentSchema<Parent>["parts"], string>;
 type ParentVariants<Parent> = ParentSchema<Parent>["variants"] extends infer Variants extends VariantSchema ? Variants : {};
-type PartsInput = Readonly<Record<string, ClassValue>> & { readonly root: ClassValue };
+type PartsInput = RecordInput & { readonly root: ClassValue };
 type PartNames<Parts> = CanonicalKeys<Parts>;
 type EffectiveParts<Parent, Parts> = ParentParts<Parent> | PartNames<Parts>;
 type PartTargetMap<Parts extends string> = Readonly<Partial<Record<Parts, ClassValue>>>;
-type VariantsInput<Parts extends string> = Readonly<Record<string, Readonly<Record<string, PartTargetMap<Parts>>>>>;
+type VariantsInput = RecordInput;
 
-type OwnVariantSchema<Variants> = [Variants] extends [VariantsInput<string>]
+type OwnVariantSchema<Variants> = [Variants] extends [VariantsInput]
   ? {
       readonly [Name in keyof Variants as CanonicalKey<Name>]: CanonicalKeys<Variants[Name]>;
     }
@@ -95,33 +112,60 @@ type InvalidVariantNames<Variants> = Extract<CanonicalKeys<NonNullable<Variants>
 type InvalidChoiceNames<Choices> = Extract<CanonicalKeys<Choices>, StaticallyUnsafeSchemaName>;
 type AllowedPartNames<Parts> = InvalidPartNames<Parts> extends never ? unknown : never;
 type AllowedVariantNames<Variants> = InvalidVariantNames<Variants> extends never ? unknown : never;
-type ValidateChoices<Choices> = ValidateStableSchema<Choices> extends never ? never : InvalidChoiceNames<Choices> extends never ? (CanonicalKeys<Choices> extends never ? never : Choices) : never;
-type ValidateVariants<Variants> = [Variants] extends [VariantsInput<string>]
+type ValidateParts<Parts> = Parts extends Readonly<Record<Extract<keyof Parts, string | number>, ClassValue>> ? unknown : never;
+type PartTargetNames<Targets> = Targets extends unknown ? CanonicalKeys<Targets> : never;
+type ValidatePartTargetValues<Targets> = Targets extends RecordInput
   ? {
-      readonly [Name in keyof Variants]: ValidateChoices<Variants[Name]>;
+      readonly [Name in keyof Targets]: Name extends symbol ? Targets[Name] : Targets[Name] extends ClassValue ? Targets[Name] : never;
+    }
+  : never;
+type InvalidPartTargetValueNames<Targets> = Targets extends RecordInput
+  ? {
+      readonly [Name in Extract<keyof Targets, string | number>]-?: IsAny<Targets[Name]> extends true ? never : Targets[Name] extends ClassValue ? never : Name;
+    }[Extract<keyof Targets, string | number>]
+  : never;
+type ValidatePartTargets<Targets, Parts extends string> =
+  IsAny<Targets> extends true ? unknown : true extends InvalidRecordShape<Targets> ? never : [Targets] extends [RecordInput] ? (Exclude<PartTargetNames<Targets>, Parts> extends never ? (InvalidPartTargetValueNames<Targets> extends never ? ValidatePartTargetValues<Targets> : never) : never) : never;
+type ValidateChoices<Choices, Parts extends string> =
+  ValidateStableSchema<Choices> extends never
+    ? never
+    : InvalidChoiceNames<Choices> extends never
+      ? CanonicalKeys<Choices> extends never
+        ? never
+        : Choices extends RecordInput
+          ? {
+              readonly [Name in keyof Choices]: ValidatePartTargets<Choices[Name], Parts>;
+            }
+          : never
+      : never;
+type ValidateVariants<Variants, Parts extends string> = [Variants] extends [VariantsInput]
+  ? {
+      readonly [Name in keyof Variants]: ValidateChoices<Variants[Name], Parts>;
     }
   : unknown;
 
 type ValidateCompoundCondition<Condition> = undefined extends Condition ? never : Condition extends readonly [] ? never : Condition;
-type ValidateCompoundOutput<Output> = CanonicalKeys<Output> extends never ? never : Output;
-type ValidateCompoundEntry<Entry, Variants extends VariantSchema> =
-  Entry extends Readonly<Record<string, unknown>>
-    ? {
-        readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateCompoundOutput<Entry[Name]> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
-      }
-    : never;
+type ValidateCompoundOutput<Output, Parts extends string> = PartTargetNames<Output> extends never ? never : ValidatePartTargets<Output, Parts>;
+type ValidateCompoundEntry<Entry, Parts extends string, Variants extends VariantSchema> =
+  true extends InvalidRecordShape<Entry>
+    ? never
+    : Entry extends RecordInput
+      ? {
+          readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateCompoundOutput<Entry[Name], Parts> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
+        }
+      : never;
 
-type ValidateCompounds<Compounds, Variants extends VariantSchema> = Compounds extends readonly unknown[]
+type ValidateCompounds<Compounds, Parts extends string, Variants extends VariantSchema> = Compounds extends readonly unknown[]
   ? {
-      readonly [Index in keyof Compounds]: ValidateCompoundEntry<Compounds[Index], Variants>;
+      readonly [Index in keyof Compounds]: ValidateCompoundEntry<Compounds[Index], Parts, Variants>;
     }
   : unknown;
 
-type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined, Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
-  readonly parts: Parts & ValidateStableSchema<Parts> & AllowedPartNames<Parts>;
-  readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateVariants<Variants>) | undefined;
+type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
+  readonly parts: Parts & ValidateParts<Parts> & ValidateStableSchema<Parts> & AllowedPartNames<Parts>;
+  readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateVariants<Variants, EffectiveParts<Parent, Parts>>) | undefined;
   readonly defaultVariants?: DefinitionVariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>> | undefined;
-  readonly compoundVariants?: (Compounds & ValidateCompounds<Compounds, EffectiveVariants<Parent, Variants>>) | undefined;
+  readonly compoundVariants?: (Compounds & ValidateCompounds<Compounds, EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>) | undefined;
   readonly extend?: (Parent & ValidateNonUnion<Parent>) | undefined;
 };
 
@@ -136,12 +180,15 @@ type ExtendedRecipeInference<Parts, Parent, Variants, Compounds> = Omit<RecipeIn
   readonly extend: Parent;
 };
 
-type RecipeDefiner = {
-  <const Parts extends PartsInput, const Variants extends VariantsInput<EffectiveParts<undefined, Parts>> | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<undefined, Parts>, EffectiveVariants<undefined, Variants>>[] | undefined = undefined>(
-    definition: RecipeInference<Parts, undefined, Variants, Compounds> & NoInfer<RecipeDefinition<Parts, undefined, Variants, Compounds>>,
+type RecipeDefinitionField = "compoundVariants" | "defaultVariants" | "extend" | "parts" | "variants";
+type ValidateDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, RecipeDefinitionField>;
+
+export type RecipeDefiner = {
+  <const Parts extends PartsInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<undefined, Parts>, EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: RecipeInference<Parts, undefined, Variants, Compounds> & Definition & NoInfer<RecipeDefinition<Parts, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
   ): TeaRecipe<EffectiveParts<undefined, Parts>, EffectiveVariants<undefined, Variants>>;
-  <const Parent extends BrandedRecipe, const Parts extends PartsInput, const Variants extends VariantsInput<EffectiveParts<Parent, Parts>> | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined>(
-    definition: ExtendedRecipeInference<Parts, Parent, Variants, Compounds> & NoInfer<RecipeDefinition<Parts, Parent, Variants, Compounds>>,
+  <const Parent extends BrandedRecipe, const Parts extends PartsInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: ExtendedRecipeInference<Parts, Parent, Variants, Compounds> & Definition & NoInfer<RecipeDefinition<Parts, Parent, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
   ): TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
 };
 
@@ -185,6 +232,15 @@ const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
 const DEFINITION_FIELDS = new Set(["parts", "variants", "defaultVariants", "compoundVariants", "extend"]);
 const RESERVED_PART_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
 const RESERVED_VARIANT_NAMES = new Set(["class", "className"]);
+const SNAPSHOT_KEY_SET_THRESHOLD = 16;
+
+function snapshotKeySet(keys: readonly string[]): ReadonlySet<string> | undefined {
+  return keys.length > SNAPSHOT_KEY_SET_THRESHOLD ? new Set(keys) : undefined;
+}
+
+function snapshotHasKey(keys: readonly string[], set: ReadonlySet<string> | undefined, key: string): boolean {
+  return set?.has(key) ?? keys.includes(key);
+}
 
 function recipeError(boundary: string, reason: string): TypeError {
   return new TypeError(`[TeaCSS recipe] ${boundary}: ${reason}`);
@@ -232,8 +288,9 @@ function assertDenseArray(value: unknown, boundary: string, allowEmpty: boolean)
   const length = snapshotArrayLength(value, boundary);
   if (!allowEmpty && length === 0) throw recipeError(boundary, "expected a non-empty array");
   if (keys.length !== length) throw recipeError(boundary, "expected a dense own-indexed array");
-  for (let index = 0; index < keys.length; index++) {
-    if (keys[index] !== String(index)) throw recipeError(boundary, "expected a dense own-indexed array");
+  for (const key of keys) {
+    const index = Number(key);
+    if (!Number.isInteger(index) || index < 0 || index >= length || String(index) !== key) throw recipeError(boundary, "expected a dense own-indexed array");
   }
   const snapshot = createDenseSlots<unknown>(length);
   for (let index = 0; index < length; index++) {
@@ -464,13 +521,14 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
   if (defaultsValue === null) throw recipeError("definition.defaultVariants", "null is not allowed");
 
   const keys = assertSchemaRecord(defaultsValue, "definition.defaultVariants");
+  const keySet = snapshotKeySet(keys);
   for (const name of keys) {
     if (variantIndexes[name] === undefined) throw recipeError(`definition.defaultVariants.${name}`, "unknown variant");
   }
   const record = defaultsValue as PropertyRecord;
   for (let index = 0; index < variants.length; index++) {
     const variant = variants[index];
-    if (!keys.includes(variant.name)) continue;
+    if (!snapshotHasKey(keys, keySet, variant.name)) continue;
     const boundary = `definition.defaultVariants.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value !== undefined) defaults[index] = selectionState(value, variant, boundary);
@@ -509,7 +567,8 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const entryValue = entries[entryIndex];
     const entryBoundary = `definition.compoundVariants[${entryIndex}]`;
     const keys = assertSchemaRecord(entryValue, entryBoundary);
-    if (!keys.includes("className")) throw recipeError(`${entryBoundary}.className`, "required own enumerable part map");
+    const keySet = snapshotKeySet(keys);
+    if (!snapshotHasKey(keys, keySet, "className")) throw recipeError(`${entryBoundary}.className`, "required own enumerable part map");
     for (const name of keys) {
       if (name === "className") continue;
       const variantIndex = variantIndexes[name];
@@ -520,7 +579,7 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const conditions: CompoundCondition[] = [];
     for (let variantIndex = 0; variantIndex < variants.length; variantIndex++) {
       const variant = variants[variantIndex];
-      if (!keys.includes(variant.name)) continue;
+      if (!snapshotHasKey(keys, keySet, variant.name)) continue;
       const boundary = `${entryBoundary}.${variant.name}`;
       appendOwnArrayValue(conditions, {
         variantIndex,
@@ -593,14 +652,15 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
 function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly SelectionState[] {
   if (props === undefined) return plan.defaultStates;
   const keys = assertPropsRecord(props, "recipe props");
-  if (keys.includes("class")) throw recipeError("recipe props.class", "reserved field");
-  if (keys.includes("className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
+  const keySet = snapshotKeySet(keys);
+  if (snapshotHasKey(keys, keySet, "class")) throw recipeError("recipe props.class", "reserved field");
+  if (snapshotHasKey(keys, keySet, "className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
 
   const record = props as PropertyRecord;
   let states: SelectionState[] | undefined;
   for (let index = 0; index < plan.variants.length; index++) {
     const variant = plan.variants[index];
-    if (!keys.includes(variant.name)) continue;
+    if (!snapshotHasKey(keys, keySet, variant.name)) continue;
     const boundary = `recipe props.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value === undefined) continue;
@@ -647,18 +707,19 @@ function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly S
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
     const keys = assertPropsRecord(props, `part props.${plan.partNames[partIndex]}`);
-    if (keys.includes("class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
+    const keySet = snapshotKeySet(keys);
+    if (snapshotHasKey(keys, keySet, "class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
     const record = props as PropertyRecord;
     for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
       const variant = plan.variants[variantIndex];
-      if (!keys.includes(variant.name)) continue;
+      if (!snapshotHasKey(keys, keySet, variant.name)) continue;
       const boundary = `part props.${plan.partNames[partIndex]}.${variant.name}`;
       const value = readOwnEnumerableField(record, variant.name, boundary);
       if (value === undefined) continue;
       overrides ??= createInlineBuffer<SelectionState>();
       setBufferedArrayIndex(overrides, variantIndex, selectionState(value, variant, boundary));
     }
-    if (keys.includes("className")) {
+    if (snapshotHasKey(keys, keySet, "className")) {
       callerClassName = readOwnEnumerableField(record, "className", `part props.${plan.partNames[partIndex]}.className`) as ClassValue;
     }
   }
@@ -696,7 +757,9 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): TeaRecipe<string
   }) as TeaRecipe<string, VariantSchema>;
 }
 
-export function createDefiner(options: { readonly merge: RecipeMerger }): RecipeDefiner {
+export function createDefiner<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): RecipeDefiner;
+export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner;
+export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner {
   const keys = assertSchemaRecord(options, "createDefiner options");
   for (const key of keys) {
     if (key !== "merge") throw recipeError("createDefiner options", `unknown field ${JSON.stringify(key)}`);
@@ -716,7 +779,11 @@ export function createDefiner(options: { readonly merge: RecipeMerger }): Recipe
 }
 
 const joinClassValues: RecipeMerger = (...inputs) => toClassString(inputs);
+let defaultRecipeDefiner: RecipeDefiner | undefined;
 
-export const defineRecipe: RecipeDefiner = createDefiner({
-  merge: joinClassValues,
-});
+export const defineRecipe = ((definition: unknown) => {
+  defaultRecipeDefiner ??= createDefiner({
+    merge: joinClassValues,
+  });
+  return defaultRecipeDefiner(definition as never);
+}) as RecipeDefiner;
