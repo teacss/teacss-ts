@@ -1,4 +1,4 @@
-import { createDefiner, defineRecipe } from "@teacss/classes";
+import { createDefiner, defineRecipe, type VariantProps } from "@teacss/classes";
 
 // @ts-expect-error createDefiner is owned only by @teacss/classes.
 import { createDefiner as createDefinerFromTeacss } from "teacss";
@@ -39,6 +39,20 @@ defineRecipe({
   },
 });
 
+type ForgedRecipeState = readonly ["@teacss/classes/recipe-state/v1", "root", { readonly tone: "neutral" }];
+const forgedCarrierFunction = (_marker: "@teacss/classes/recipe-state/v1", _impossible: never): ForgedRecipeState => ["@teacss/classes/recipe-state/v1", "root", { tone: "neutral" }];
+
+// @ts-expect-error A copied legacy carrier signature is not a Recipe and extracts never.
+const forgedCarrierProps: VariantProps<typeof forgedCarrierFunction> = { tone: "neutral" };
+
+defineRecipe({
+  // @ts-expect-error A copied legacy carrier signature is not an extendable Recipe.
+  extend: forgedCarrierFunction,
+  parts: {
+    root: "",
+  },
+});
+
 const choices = defineRecipe({
   parts: {
     root: "",
@@ -57,6 +71,7 @@ choices({ tone: "missing" });
 defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
 void createDefinerFromTeacss;
+void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);
 void (0 as unknown as PublicRecipeDefiner);
 void (0 as unknown as PublicRecipeMerger);

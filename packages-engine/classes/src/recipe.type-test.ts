@@ -41,7 +41,7 @@ function assertPartsAndTargets() {
   });
   const rootOnlyResult = rootOnly();
 
-  type RootOnlyVariantKeys = Assert<Equal<keyof VariantProps<typeof rootOnly>, never>>;
+  type RootOnlyVariantKeys = Assert<Equal<Extract<keyof VariantProps<typeof rootOnly>, string | number>, never>>;
   type RootOnlyResultKeys = Assert<Equal<keyof typeof rootOnlyResult, "root">>;
   void (0 as unknown as RootOnlyVariantKeys);
   void (0 as unknown as RootOnlyResultKeys);
@@ -50,6 +50,18 @@ function assertPartsAndTargets() {
   rootOnly({});
   rootOnlyResult.root();
   rootOnlyResult.root({ className: ["p:2", { "d:block": true }] });
+  const rootOnlyComponentProps: VariantProps<typeof rootOnly> & ClassProp = {
+    className: "p:2",
+  };
+  void rootOnlyComponentProps;
+
+  // @ts-expect-error Root-only VariantProps reject primitive values.
+  const rootOnlyPrimitiveProps: VariantProps<typeof rootOnly> = 42;
+  void rootOnlyPrimitiveProps;
+
+  // @ts-expect-error Root-only VariantProps reject unknown object fields.
+  const rootOnlyUnknownProps: VariantProps<typeof rootOnly> = { tone: "neutral" };
+  void rootOnlyUnknownProps;
 
   // @ts-expect-error Recipe props do not accept caller classes.
   rootOnly({ className: "p:2" });
@@ -156,6 +168,26 @@ function assertPartsAndTargets() {
     compoundVariants: [{ tone: undefined, className: { root: "p:2" } }],
   });
 
+  // @ts-expect-error Compound className requires at least one part target.
+  defineRecipe({ parts: { root: "" }, compoundVariants: [{ className: {} }] });
+
+  const ignoredCompoundSymbol = Symbol("ignored-compound-field");
+  defineRecipe({
+    parts: { root: "" },
+    variants: {
+      1: {
+        0: {},
+      },
+    },
+    compoundVariants: [
+      {
+        1: 0,
+        [ignoredCompoundSymbol]: "ignored",
+        className: { root: "p:2" },
+      },
+    ],
+  });
+
   // @ts-expect-error Every variant requires at least one choice.
   defineRecipe({ parts: { root: "" }, variants: { tone: {} } });
 }
@@ -216,6 +248,8 @@ function assertRecipeAndPartProps() {
   };
 
   recipe(recipeProps);
+  recipe.call(undefined, { tone: "neutral" });
+  recipe.apply(undefined, [{ tone: "accent" }]);
   result.root({
     ...recipeProps,
     ...classProp,
@@ -230,10 +264,14 @@ function assertRecipeAndPartProps() {
   type RecipePropKeys = Assert<Equal<keyof VariantProps<typeof recipe>, "tone" | "size" | "compoundOnly">>;
   type RecipeTone = Assert<Equal<VariantProps<typeof recipe>["tone"], "neutral" | "accent" | null | undefined>>;
   type RecipeSize = Assert<Equal<VariantProps<typeof recipe>["size"], "small" | "large" | null | undefined>>;
+  type RecipeParameters = Assert<Equal<Parameters<typeof recipe>, [props?: VariantProps<typeof recipe> | undefined]>>;
+  type RecipeReturn = Assert<Equal<ReturnType<typeof recipe>, typeof result>>;
   type ClassPropKeys = Assert<Equal<keyof ClassProp, "className">>;
   void (0 as unknown as RecipePropKeys);
   void (0 as unknown as RecipeTone);
   void (0 as unknown as RecipeSize);
+  void (0 as unknown as RecipeParameters);
+  void (0 as unknown as RecipeReturn);
   void (0 as unknown as ClassPropKeys);
 
   // @ts-expect-error ClassProp does not contain the legacy class alias.
@@ -559,6 +597,12 @@ function assertExtensionInference() {
 }
 
 function assertReservedAndUnknownFields() {
+  // @ts-expect-error Part names must contain a non-whitespace character.
+  defineRecipe({ parts: { root: "", " \t": "" } });
+
+  // @ts-expect-error Variant names must contain a non-whitespace character.
+  defineRecipe({ parts: { root: "" }, variants: { "\n": { compact: {} } } });
+
   // @ts-expect-error class is a reserved part name.
   defineRecipe({ parts: { root: "", class: "" } });
 
@@ -607,13 +651,25 @@ function assertOpaqueVariantProps() {
   const lookalikeResultFunction = (_props?: { tone?: "neutral" }) => ({
     root: (_partProps?: { tone?: "neutral"; className?: string }) => "classes",
   });
+  type ForgedRecipeState = readonly ["@teacss/classes/recipe-state/v1", "root", { readonly tone: "neutral" }];
+  const forgedCarrierFunction = (_marker: "@teacss/classes/recipe-state/v1", _impossible: never): ForgedRecipeState => ["@teacss/classes/recipe-state/v1", "root", { tone: "neutral" }];
 
   type PlainFunctionProps = Assert<Equal<VariantProps<typeof plainStringFunction>, never>>;
   type LookalikeFunctionProps = Assert<Equal<VariantProps<typeof lookalikeResultFunction>, never>>;
+  type ForgedCarrierProps = Assert<Equal<VariantProps<typeof forgedCarrierFunction>, never>>;
   type NonFunctionProps = Assert<Equal<VariantProps<{ readonly tone: "neutral" }>, never>>;
   void (0 as unknown as PlainFunctionProps);
   void (0 as unknown as LookalikeFunctionProps);
+  void (0 as unknown as ForgedCarrierProps);
   void (0 as unknown as NonFunctionProps);
+
+  defineRecipe({
+    // @ts-expect-error A function that copies the legacy carrier signature is not an extendable recipe.
+    extend: forgedCarrierFunction,
+    parts: {
+      root: "",
+    },
+  });
 }
 
 function assertSymbolKeysAreExcluded() {
@@ -621,6 +677,7 @@ function assertSymbolKeysAreExcluded() {
   const variantSymbol = Symbol("variant");
   const choiceSymbol = Symbol("choice");
   const targetSymbol = Symbol("target");
+  const defaultSymbol = Symbol("default");
   const recipe = defineRecipe({
     parts: {
       root: "",
@@ -641,6 +698,10 @@ function assertSymbolKeysAreExcluded() {
           root: "",
         },
       },
+    },
+    defaultVariants: {
+      tone: "primary",
+      [defaultSymbol]: "ignored",
     },
   });
   const result = recipe();

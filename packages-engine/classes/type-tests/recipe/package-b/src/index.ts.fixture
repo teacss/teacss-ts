@@ -78,6 +78,30 @@ const normalNested = defineNormalRecipe({
   ],
 });
 
+const exactOptionalRecipe = defineNormalRecipe({
+  parts: {
+    root: "",
+  },
+  variants: {
+    tone: {
+      neutral: {},
+    },
+  },
+  defaultVariants: {
+    tone: undefined,
+  },
+});
+
+defineNormalRecipe({
+  parts: {
+    root: "",
+  },
+  variants: undefined,
+  defaultVariants: undefined,
+  compoundVariants: undefined,
+  extend: undefined,
+});
+
 const standaloneChild = defineStandaloneRecipe({
   extend: standaloneParent,
   parts: {
@@ -142,6 +166,10 @@ function assertDeclarationInference() {
   const callerClass: ClassProp = {
     className: "p:8",
   };
+  const exactOptionalStyles = exactOptionalRecipe({ tone: undefined });
+  const explicitUndefinedProps: NormalVariantProps<typeof exactOptionalRecipe> = {
+    tone: undefined,
+  };
 
   normalStyles.root({
     tone: "accent",
@@ -169,6 +197,26 @@ function assertDeclarationInference() {
     tone: null,
     className: "custom-caller",
   });
+  exactOptionalStyles.root({
+    tone: undefined,
+    className: undefined,
+  });
+  exactOptionalRecipe(explicitUndefinedProps);
+  exactOptionalRecipe.call(undefined, { tone: undefined });
+  exactOptionalRecipe.apply(undefined, [{ tone: undefined }]);
+
+  defineNormalRecipe({
+    parts: {
+      root: "",
+    },
+    variants: {
+      tone: {
+        neutral: {},
+      },
+    },
+    // @ts-expect-error Compound conditions reject explicit undefined under exactOptionalPropertyTypes.
+    compoundVariants: [{ tone: undefined, className: { root: "" } }],
+  });
 
   type NormalPropsFromClasses = ClassesVariantProps<typeof normalNested>;
   type NormalPropsFromTeacss = NormalVariantProps<typeof normalNested>;
@@ -177,6 +225,8 @@ function assertDeclarationInference() {
   type NormalVariantKeys = Assert<Equal<keyof NormalPropsFromClasses, "tone" | "active" | "size" | "emphasis">>;
   type InheritedTone = Assert<Equal<NormalPropsFromClasses["tone"], "neutral" | "accent" | null | undefined>>;
   type CompletedBoolean = Assert<Equal<NormalPropsFromClasses["active"], "true" | "false" | boolean | null | undefined>>;
+  type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
+  type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
   type StandalonePartKeys = Assert<Equal<keyof typeof standaloneStyles, "root" | "icon" | "badge">>;
   type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon" | "label">>;
   void (0 as unknown as SameNormalProps);
@@ -184,6 +234,8 @@ function assertDeclarationInference() {
   void (0 as unknown as NormalVariantKeys);
   void (0 as unknown as InheritedTone);
   void (0 as unknown as CompletedBoolean);
+  void (0 as unknown as ExactOptionalParameters);
+  void (0 as unknown as ExactOptionalReturn);
   void (0 as unknown as StandalonePartKeys);
   void (0 as unknown as CustomPartKeys);
 
