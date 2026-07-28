@@ -9,7 +9,7 @@ const recipeRuntimeAliases = {
   "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
   "@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js", import.meta.url)),
   "@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js", import.meta.url)),
-  teacss$: fileURLToPath(new URL("../packages-integrations/teacss/dist/index.js", import.meta.url)),
+  teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)),
 };
 
 const standardStoryIndexer: Indexer = {

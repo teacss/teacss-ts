@@ -52,6 +52,15 @@ describe("Storybook preview config", () => {
     expect(source).toContain("test: /\\.stories\\.tsx$/");
   });
 
+  it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts"');
+    expect(source).toContain('"@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');
+    expect(source).toContain('"@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js"');
+    expect(source).toContain('"@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js"');
+  });
+
   it("indexes standard sidebar stories with property-only names", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
