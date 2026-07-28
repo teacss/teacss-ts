@@ -43,8 +43,10 @@ function assertPartsAndTargets() {
 
   type RootOnlyVariantKeys = Assert<Equal<Extract<keyof VariantProps<typeof rootOnly>, string | number>, never>>;
   type RootOnlyResultKeys = Assert<Equal<keyof typeof rootOnlyResult, "root">>;
+  type RootOnlyCarrierIsOpaque = Assert<Equal<(typeof rootOnly)[typeof Symbol.unscopables], never>>;
   void (0 as unknown as RootOnlyVariantKeys);
   void (0 as unknown as RootOnlyResultKeys);
+  void (0 as unknown as RootOnlyCarrierIsOpaque);
 
   rootOnly();
   rootOnly({});

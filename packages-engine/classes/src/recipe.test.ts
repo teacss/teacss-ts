@@ -357,6 +357,276 @@ describe("recipe composition", () => {
     expect(resolveRoot()).toEqual("declared-fragment");
   });
 
+  it("does not let numeric Array.prototype accessors replace root resolvers", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let result: Record<string, () => string> = Object.create(null);
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "prototype-root";
+      },
+      set() {},
+    });
+
+    try {
+      result = defineRecipe({
+        parts: {
+          root: "base",
+        },
+      })() as Record<string, () => string>;
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "0");
+      } else {
+        Object.defineProperty(Array.prototype, "0", previousDescriptor);
+      }
+    }
+
+    expect(Object.keys(result)).toEqual(["root"]);
+    expect(result.root?.()).toEqual("base");
+  });
+
+  it("does not let numeric Array.prototype accessors replace class fragments", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const resolveRoot = defineRecipe({
+      parts: {
+        root: "base",
+      },
+    })().root;
+    let output: string | undefined;
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "prototype-fragment";
+      },
+      set() {},
+    });
+
+    try {
+      output = resolveRoot();
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "0");
+      } else {
+        Object.defineProperty(Array.prototype, "0", previousDescriptor);
+      }
+    }
+
+    expect(output).toEqual("base");
+  });
+
+  it("keeps extended recipe vectors isolated from numeric Array.prototype accessors", () => {
+    const previousZeroDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const previousOneDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    let keys: string[] = [];
+    let defaultRoot = "";
+    let overriddenRoot = "";
+    let icon = "";
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      get() {
+        return "prototype-zero";
+      },
+      set() {},
+    });
+    Object.defineProperty(Array.prototype, "1", {
+      configurable: true,
+      get() {
+        return "prototype-one";
+      },
+      set() {},
+    });
+
+    try {
+      const parent = defineRecipe({
+        parts: {
+          root: "parent",
+          icon: "icon",
+        },
+        variants: {
+          tone: {
+            off: {
+              root: "parent-off",
+            },
+            on: {
+              root: "parent-on",
+              icon: "icon-on",
+            },
+          },
+          emphasis: {
+            low: {
+              root: "parent-low",
+            },
+            high: {
+              root: "parent-high",
+            },
+          },
+        },
+        defaultVariants: {
+          tone: "on",
+          emphasis: "low",
+        },
+        compoundVariants: [
+          {
+            tone: "on",
+            emphasis: ["low", "high"],
+            className: {
+              root: "parent-compound",
+            },
+          },
+        ],
+      });
+      const child = defineRecipe({
+        extend: parent,
+        parts: {
+          root: "child",
+          label: "label",
+        },
+        variants: {
+          tone: {
+            off: {
+              root: "child-off",
+              label: "label-off",
+            },
+          },
+        },
+        compoundVariants: [
+          {
+            tone: "off",
+            emphasis: "high",
+            className: {
+              root: "child-compound",
+            },
+          },
+        ],
+      });
+      const result = child();
+
+      keys = Object.keys(result);
+      defaultRoot = result.root();
+      overriddenRoot = result.root({
+        tone: "off",
+        emphasis: "high",
+        className: "caller",
+      });
+      icon = result.icon();
+    } finally {
+      if (previousZeroDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "0");
+      } else {
+        Object.defineProperty(Array.prototype, "0", previousZeroDescriptor);
+      }
+      if (previousOneDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "1");
+      } else {
+        Object.defineProperty(Array.prototype, "1", previousOneDescriptor);
+      }
+    }
+
+    expect(keys).toEqual(["root", "icon", "label"]);
+    expect(defaultRoot).toEqual("parent child parent-on parent-low parent-compound");
+    expect(overriddenRoot).toEqual("parent child parent-off child-off parent-high child-compound caller");
+    expect(icon).toEqual("icon icon-on");
+  });
+
+  it("keeps overflow recipe vectors isolated from numeric Array.prototype accessors", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "8");
+    let output = "";
+    Object.defineProperty(Array.prototype, "8", {
+      configurable: true,
+      get() {
+        return "prototype-eight";
+      },
+      set() {},
+    });
+
+    try {
+      const recipe = defineRecipe({
+        parts: {
+          root: "base",
+        },
+        variants: {
+          v0: {
+            on: {
+              root: "v0",
+            },
+          },
+          v1: {
+            on: {
+              root: "v1",
+            },
+          },
+          v2: {
+            on: {
+              root: "v2",
+            },
+          },
+          v3: {
+            on: {
+              root: "v3",
+            },
+          },
+          v4: {
+            on: {
+              root: "v4",
+            },
+          },
+          v5: {
+            on: {
+              root: "v5",
+            },
+          },
+          v6: {
+            on: {
+              root: "v6",
+            },
+          },
+          v7: {
+            on: {
+              root: "v7",
+            },
+          },
+          v8: {
+            on: {
+              root: "v8",
+            },
+          },
+        },
+        defaultVariants: {
+          v0: "on",
+          v1: "on",
+          v2: "on",
+          v3: "on",
+          v4: "on",
+          v5: "on",
+          v6: "on",
+          v7: "on",
+        },
+        compoundVariants: [
+          {
+            v8: "on",
+            className: {
+              root: "compound",
+            },
+          },
+        ],
+      });
+
+      output = recipe().root({
+        v8: "on",
+        className: "caller",
+      });
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "8");
+      } else {
+        Object.defineProperty(Array.prototype, "8", previousDescriptor);
+      }
+    }
+
+    expect(output).toEqual("base v0 v1 v2 v3 v4 v5 v6 v7 v8 compound caller");
+  });
+
   it("rejects non-plain schema records and sparse schema arrays", () => {
     const customParts = Object.create({ root: "" });
     const customChoices = Object.create({ yes: {} });

@@ -27,13 +27,8 @@ type VariantSelections<Variants extends VariantSchema> = keyof Variants extends 
 
 type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelections<Variants> & Readonly<Record<symbol, unknown>>;
 
-type RecipeState<Parts extends string, Variants extends VariantSchema> = readonly ["@teacss/classes/recipe-state/v1", parts: Parts, variants: Variants];
-
-type RecipeCarrier<State> = {
-  readonly [Symbol.unscopables]: {
-    readonly state: State;
-    readonly opaque: never;
-  };
+type RecipeCarrier = {
+  readonly [Symbol.unscopables]: never;
 };
 
 type PartProps<Variants extends VariantSchema> = keyof Variants extends never ? ClassProp : VariantSelections<Variants> & ClassProp;
@@ -42,16 +37,19 @@ type RecipeResult<Parts extends string, Variants extends VariantSchema> = {
   readonly [Part in Parts]: (props?: PartProps<Variants>) => string;
 };
 
-type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) & RecipeCarrier<RecipeState<Parts, Variants>>;
+type TeaRecipe<Parts extends string, Variants extends VariantSchema> = ((props?: VariantSelections<Variants>) => RecipeResult<Parts, Variants>) & RecipeCarrier;
 
-type BrandedRecipe = Function & RecipeCarrier<RecipeState<string, VariantSchema>>;
+type BrandedRecipe = Function & RecipeCarrier;
 
-type ParentSchema<Parent> =
-  Parent extends RecipeCarrier<infer State>
-    ? State extends readonly ["@teacss/classes/recipe-state/v1", infer Parts extends string, infer Variants extends VariantSchema]
-      ? { readonly parts: Parts; readonly variants: Variants }
-      : { readonly parts: never; readonly variants: {} }
-    : { readonly parts: never; readonly variants: {} };
+type SchemaFromSelections<Selections> = {
+  readonly [Name in Extract<keyof NonNullable<Selections>, string>]: Extract<NonNullable<Selections>[Name], string>;
+};
+type ParentSchema<Parent> = Parent extends RecipeCarrier & ((props?: infer Selections) => infer Result)
+  ? {
+      readonly parts: Extract<keyof Result, string>;
+      readonly variants: SchemaFromSelections<Selections>;
+    }
+  : { readonly parts: never; readonly variants: {} };
 type ParentParts<Parent> = Extract<ParentSchema<Parent>["parts"], string>;
 type ParentVariants<Parent> = ParentSchema<Parent>["variants"] extends infer Variants extends VariantSchema ? Variants : {};
 type PartsInput = Readonly<Record<string, ClassValue>> & { readonly root: ClassValue };
@@ -124,7 +122,7 @@ type RecipeDefiner = <
   definition: RecipeDefinition<Parts, Parent, Variants, Compounds>,
 ) => TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
 
-export type VariantProps<Recipe> = Recipe extends RecipeCarrier<infer State> ? (State extends readonly ["@teacss/classes/recipe-state/v1", string, infer Variants extends VariantSchema] ? VariantSelections<Variants> : never) : never;
+export type VariantProps<Recipe> = Recipe extends RecipeCarrier & ((props?: infer Props) => unknown) ? Exclude<Props, undefined> : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
 type SelectionState = string | null | undefined;
@@ -196,8 +194,8 @@ function assertDenseArray(value: unknown, boundary: string, allowEmpty: boolean)
   for (let index = 0; index < keys.length; index++) {
     if (keys[index] !== String(index)) throw recipeError(boundary, "expected a dense own-indexed array");
   }
-  const snapshot: unknown[] = [];
-  for (let index = 0; index < length; index++) snapshot.push(value[index]);
+  const snapshot = createDenseSlots<unknown>(length);
+  for (let index = 0; index < length; index++) snapshot[index] = value[index];
   return snapshot;
 }
 
@@ -216,8 +214,41 @@ function appendFragment(target: (readonly string[] | undefined)[], index: number
   target[index] = existing === undefined ? [fragment] : [...existing, fragment];
 }
 
+function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
+  Object.defineProperty(target, index, {
+    configurable: true,
+    enumerable: true,
+    value,
+    writable: true,
+  });
+}
+
+function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+  const index = target.length;
+  if (index in target) {
+    setOwnArrayIndex(target, index, value);
+  } else {
+    target[index] = value;
+  }
+}
+
 function createDenseSlots<Value>(length: number): (Value | undefined)[] {
-  return new Array<Value | undefined>(length).fill(undefined);
+  return Array.from({ length }, () => undefined);
+}
+
+function createInlineBuffer<Value>(): (Value | undefined)[] {
+  return [undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined];
+}
+
+// Own slots keep the measured common path fast; larger vectors fall back to explicit own-property creation.
+const INLINE_BUFFER_CAPACITY = createInlineBuffer<never>().length;
+
+function setBufferedArrayIndex<Value>(target: (Value | undefined)[], index: number, value: Value): void {
+  if (index < INLINE_BUFFER_CAPACITY || !(index in target)) {
+    target[index] = value;
+  } else {
+    setOwnArrayIndex(target, index, value);
+  }
 }
 
 function cloneFragments(source: readonly (readonly string[] | undefined)[], length = source.length): (readonly string[] | undefined)[] {
@@ -297,9 +328,9 @@ function compileParts(
     let index = indexes[name];
     if (index === undefined) {
       index = names.length;
-      names.push(name);
+      appendOwnArrayValue(names, name);
       indexes[name] = index;
-      baseFragments.push(undefined);
+      appendOwnArrayValue(baseFragments, undefined);
     }
     appendFragment(baseFragments, index, normalizeFragment(parts[name] as ClassValue));
   }
@@ -339,7 +370,7 @@ function compileVariants(
       variantIndex = variants.length;
       indexes[name] = variantIndex;
       mutableChoices = Object.create(null);
-      variants.push({
+      appendOwnArrayValue(variants, {
         name,
         choices: mutableChoices,
         booleanCapable: false,
@@ -411,7 +442,7 @@ function compileConditionStates(value: unknown, variant: VariantPlan, boundary: 
   for (let index = 0; index < values.length; index++) {
     const member = values[index];
     if (member === undefined) throw recipeError(`${boundary}[${index}]`, "undefined is not a condition");
-    states.push(selectionState(member, variant, `${boundary}[${index}]`));
+    appendOwnArrayValue(states, selectionState(member, variant, `${boundary}[${index}]`));
   }
   return states;
 }
@@ -444,7 +475,7 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     for (let variantIndex = 0; variantIndex < variants.length; variantIndex++) {
       const variant = variants[variantIndex];
       if (!keys.includes(variant.name)) continue;
-      conditions.push({
+      appendOwnArrayValue(conditions, {
         variantIndex,
         states: compileConditionStates(record[variant.name], variant, `${entryBoundary}.${variant.name}`),
       });
@@ -460,7 +491,7 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
       if (partIndex === undefined) throw recipeError(`${entryBoundary}.className.${targetName}`, "unknown part target");
       appendFragment(fragmentsByPart, partIndex, normalizeFragment(targetRecord[targetName] as ClassValue));
     }
-    compounds.push({ conditions, fragmentsByPart });
+    appendOwnArrayValue(compounds, { conditions, fragmentsByPart });
   }
   return compounds;
 }
@@ -494,7 +525,8 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   for (const compound of compounds) {
     for (let partIndex = 0; partIndex < compiledParts.names.length; partIndex++) {
       if (compound.fragmentsByPart[partIndex] === undefined) continue;
-      (compoundsByPart[partIndex] ??= []).push(compound);
+      const partCompounds = (compoundsByPart[partIndex] ??= []);
+      appendOwnArrayValue(partCompounds, compound);
     }
   }
 
@@ -529,9 +561,17 @@ function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly S
   return states ?? plan.defaultStates;
 }
 
+function selectedState(captured: readonly SelectionState[], overrides: readonly SelectionState[] | undefined, index: number): SelectionState {
+  if (overrides !== undefined) {
+    const override = index < INLINE_BUFFER_CAPACITY || propertyIsEnumerable.call(overrides, index) ? overrides[index] : undefined;
+    if (override !== undefined) return override;
+  }
+  return captured[index];
+}
+
 function compoundMatches(compound: CompoundPlan, captured: readonly SelectionState[], overrides: readonly (SelectionState | undefined)[] | undefined): boolean {
   for (const condition of compound.conditions) {
-    const state = overrides !== undefined && propertyIsEnumerable.call(overrides, condition.variantIndex) ? overrides[condition.variantIndex] : captured[condition.variantIndex];
+    const state = selectedState(captured, overrides, condition.variantIndex);
     let matched = false;
     for (const expected of condition.states) {
       if (state === expected) {
@@ -544,9 +584,13 @@ function compoundMatches(compound: CompoundPlan, captured: readonly SelectionSta
   return true;
 }
 
-function appendFragments(inputs: ClassValue[], fragments: readonly string[] | undefined): void {
-  if (fragments === undefined) return;
-  for (const fragment of fragments) inputs.push(fragment);
+function appendFragments(inputs: ClassValue[], inputCount: number, fragments: readonly string[] | undefined): number {
+  if (fragments === undefined) return inputCount;
+  for (const fragment of fragments) {
+    setBufferedArrayIndex(inputs, inputCount, fragment);
+    inputCount++;
+  }
+  return inputCount;
 }
 
 function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger): string {
@@ -561,24 +605,28 @@ function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly S
       if (!keys.includes(variant.name)) continue;
       const value = record[variant.name];
       if (value === undefined) continue;
-      overrides ??= [];
-      overrides[variantIndex] = selectionState(value, variant, `part props.${plan.partNames[partIndex]}.${variant.name}`);
+      overrides ??= createInlineBuffer<SelectionState>();
+      setBufferedArrayIndex(overrides, variantIndex, selectionState(value, variant, `part props.${plan.partNames[partIndex]}.${variant.name}`));
     }
     if (keys.includes("className")) callerClassName = record.className as ClassValue;
   }
 
-  const inputs: ClassValue[] = [];
-  appendFragments(inputs, plan.baseFragmentsByPart[partIndex]);
+  const inputs = createInlineBuffer<ClassValue>() as ClassValue[];
+  let inputCount = appendFragments(inputs, 0, plan.baseFragmentsByPart[partIndex]);
   for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
-    const state = overrides !== undefined && propertyIsEnumerable.call(overrides, variantIndex) ? overrides[variantIndex] : captured[variantIndex];
+    const state = selectedState(captured, overrides, variantIndex);
     if (state === undefined || state === null) continue;
     const choice = plan.variants[variantIndex].choices[state];
-    if (choice !== undefined) appendFragments(inputs, choice.fragmentsByPart[partIndex]);
+    if (choice !== undefined) inputCount = appendFragments(inputs, inputCount, choice.fragmentsByPart[partIndex]);
   }
   for (const compound of plan.compoundsByPart[partIndex] ?? []) {
-    if (compoundMatches(compound, captured, overrides)) appendFragments(inputs, compound.fragmentsByPart[partIndex]);
+    if (compoundMatches(compound, captured, overrides)) inputCount = appendFragments(inputs, inputCount, compound.fragmentsByPart[partIndex]);
   }
-  if (callerClassName !== undefined) inputs.push(callerClassName);
+  if (callerClassName !== undefined) {
+    setBufferedArrayIndex(inputs, inputCount, callerClassName);
+    inputCount++;
+  }
+  inputs.length = inputCount;
 
   const output = Reflect.apply(merge, undefined, inputs);
   if (typeof output !== "string") throw recipeError(`part result.${plan.partNames[partIndex]}`, "merger must return a primitive string");
