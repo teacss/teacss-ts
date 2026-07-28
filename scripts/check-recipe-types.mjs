@@ -138,6 +138,40 @@ function installPackageA(packageA, temporaryRoot) {
   mkdirSync(destination, { recursive: true });
   cpSync(join(packageA, "package.json"), join(destination, "package.json"));
   cpSync(join(packageA, "dist"), join(destination, "dist"), { recursive: true });
+  return destination;
+}
+
+function publishedPackage(name) {
+  const published = PUBLISHED_PACKAGES.find((candidate) => candidate.target === name);
+  if (published === undefined) fail(`missing published package fixture for ${name}`);
+  return published;
+}
+
+function assertDuplicateRuntimeDeclarations(temporaryRoot, packageA) {
+  const duplicateRoot = join(temporaryRoot, "duplicate-runtime");
+  const rootNodeModules = join(duplicateRoot, "node_modules");
+  mkdirSync(rootNodeModules, { recursive: true });
+
+  for (const name of ["@teacss/classes", "teacss"]) {
+    const published = publishedPackage(name);
+    copyPublishedPackage(published.source, join(rootNodeModules, name));
+  }
+
+  const installedPackageA = installPackageA(packageA, duplicateRoot);
+  const nestedNodeModules = join(installedPackageA, "node_modules");
+  for (const name of ["@teacss/classes", "teacss"]) {
+    const published = publishedPackage(name);
+    copyPublishedPackage(published.source, join(nestedNodeModules, name));
+  }
+
+  for (const name of ["@teacss/classes", "teacss"]) {
+    const instances = packageInstances(duplicateRoot, name);
+    if (instances.length !== 2) fail(`duplicate declaration topology must contain two physical ${name} instances, received ${instances.length}`);
+  }
+
+  const packageB = copyFixturePackage("package-b", duplicateRoot);
+  assertNoSourcePaths(packageB);
+  runTsc(CONSUMER_TSC, ["-p", "tsconfig.json", "--noEmit"], packageB, "duplicate-runtime package B declaration check");
 }
 
 function formatDiagnostics(output) {
@@ -178,10 +212,12 @@ function main() {
       fail(`package B runtime did not emit its assertion summary: ${JSON.stringify(runtimeOutput)}`);
     }
 
+    assertDuplicateRuntimeDeclarations(temporaryRoot, packageA);
+
     console.log("Recipe type diagnostics:");
     console.log(formatDiagnostics(diagnostics));
     console.log(runtimeOutput);
-    console.log("✓ recipe types: source, built declarations, package A/B inference, singleton peers, runtime outputs, negatives, and nested stress passed");
+    console.log("✓ recipe types: source, built declarations, package A/B inference, singleton and duplicate-runtime declarations, runtime outputs, negatives, and nested stress passed");
   } finally {
     rmSync(temporaryRoot, { recursive: true, force: true });
   }

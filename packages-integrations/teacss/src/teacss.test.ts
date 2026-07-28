@@ -182,6 +182,10 @@ describe("teacss meta-package", () => {
     expect(declaration).not.toContain("createMerger");
     expect(declaration).not.toContain("MergerPlugin");
     expect(declaration).not.toContain("ConflictMeta");
+    expect(declaration).not.toContain("defineRecipe");
+    expect(declaration).not.toContain("ClassProp");
+    expect(declaration).not.toContain("VariantProps");
+    expect("defineRecipe" in coreEntry).toEqual(false);
   });
 
   it("teacss/preset-standard re-exports the standard preset + config API", () => {
