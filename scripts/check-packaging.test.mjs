@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, publicPackageDistError } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, publicPackageDistError, recipeIdentityFailureError } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires every public workspace package to have a built dist directory", () => {
@@ -16,5 +16,24 @@ describe("packaging policy", () => {
     expect(deprecatedAliasDeclarationError(manifest, "/** @deprecatedly misspelled */\ndeclare const multiplerKeywords: readonly [];")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
     expect(deprecatedAliasDeclarationError(manifest, "/** @deprecated unrelated */\ndeclare const other: 1;\ndeclare const multiplerKeywords: readonly [];")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
     expect(deprecatedAliasDeclarationError({ name: "@teacss/example" }, "")).toEqual(undefined);
+  });
+
+  it("requires exact-identity failures to be contextual recipe TypeErrors", () => {
+    expect(
+      recipeIdentityFailureError("standalone copy", () => {
+        throw new TypeError("[TeaCSS recipe] definition.extend: expected a recipe created by this definer");
+      }),
+    ).toEqual(undefined);
+    expect(recipeIdentityFailureError("normal copy", () => {})).toEqual("normal copy: expected extension to throw a contextual [TeaCSS recipe] TypeError");
+    expect(
+      recipeIdentityFailureError("custom definer", () => {
+        throw new Error("[TeaCSS recipe] definition.extend: expected a recipe created by this definer");
+      }),
+    ).toEqual('custom definer: expected extension to throw a contextual [TeaCSS recipe] TypeError, received Error: "[TeaCSS recipe] definition.extend: expected a recipe created by this definer"');
+    expect(
+      recipeIdentityFailureError("provider copy", () => {
+        throw new TypeError("expected a recipe created by this definer");
+      }),
+    ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this definer"');
   });
 });

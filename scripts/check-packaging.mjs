@@ -20,8 +20,9 @@ import { spawnSync } from "node:child_process";
 //
 // Uses the workspace TypeScript scanner so import-like text inside bundled
 // strings cannot be mistaken for a dependency. Run AFTER `bun run build`.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -65,6 +66,26 @@ export function deprecatedAliasDeclarationError(manifest, declaration) {
   const deprecated = /@deprecated(?:\s|$)/.test(declaration.slice(commentStart, commentEnd));
   if (aliasIndex < 0 || commentStart < 0 || commentEnd < commentStart || commentEnd > aliasIndex || !attached || !deprecated) {
     return `${manifest.name}: dist/constants.d.ts must mark multiplerKeywords as deprecated`;
+  }
+}
+
+function recipeIdentityResultError(label, result) {
+  if (result?.threw === true && result.isTypeError === true && typeof result.message === "string" && result.message.startsWith("[TeaCSS recipe] definition.extend:")) return;
+  const received = result?.threw === true ? `, received ${result.name}: ${JSON.stringify(result.message)}` : "";
+  return `${label}: expected extension to throw a contextual [TeaCSS recipe] TypeError${received}`;
+}
+
+export function recipeIdentityFailureError(label, operation) {
+  try {
+    operation();
+    return recipeIdentityResultError(label, { threw: false });
+  } catch (error) {
+    return recipeIdentityResultError(label, {
+      threw: true,
+      isTypeError: error instanceof TypeError,
+      name: error instanceof Error ? error.name : typeof error,
+      message: error instanceof Error ? error.message : String(error),
+    });
   }
 }
 
@@ -375,6 +396,168 @@ function checkRuntimeGraphs(workspacePackages, errors) {
   }
 }
 
+function copyBuiltPackage(workspacePackage, target) {
+  mkdirSync(target, { recursive: true });
+  cpSync(join(workspacePackage.root, "package.json"), join(target, "package.json"));
+  cpSync(workspacePackage.distRoot, join(target, "dist"), { recursive: true });
+}
+
+function checkRecipeRuntimeIdentity(workspacePackages, errors) {
+  const requiredNames = ["@teacss/classes", "@teacss/preset-icons", "@teacss/preset-standard", "teacss"];
+  const requiredPackages = new Map();
+  for (const name of requiredNames) {
+    const workspacePackage = workspacePackages.get(name);
+    if (workspacePackage === undefined || !existsSync(workspacePackage.distRoot)) {
+      errors.push(`recipe runtime identity fixture requires built package ${name}`);
+      return;
+    }
+    requiredPackages.set(name, workspacePackage);
+  }
+
+  const fixtureRoot = mkdtempSync(join(tmpdir(), "teacss-recipe-identity-"));
+  try {
+    const classesPackage = requiredPackages.get("@teacss/classes");
+    const iconsPackage = requiredPackages.get("@teacss/preset-icons");
+    const standardPackage = requiredPackages.get("@teacss/preset-standard");
+    const teacssPackage = requiredPackages.get("teacss");
+
+    copyBuiltPackage(classesPackage, join(fixtureRoot, "classes-a/node_modules/@teacss/classes"));
+    copyBuiltPackage(classesPackage, join(fixtureRoot, "classes-b/node_modules/@teacss/classes"));
+
+    copyBuiltPackage(classesPackage, join(fixtureRoot, "node_modules/@teacss/classes"));
+    copyBuiltPackage(iconsPackage, join(fixtureRoot, "node_modules/@teacss/preset-icons"));
+    copyBuiltPackage(standardPackage, join(fixtureRoot, "node_modules/@teacss/preset-standard"));
+    copyBuiltPackage(teacssPackage, join(fixtureRoot, "normal-a/node_modules/teacss"));
+    copyBuiltPackage(teacssPackage, join(fixtureRoot, "normal-b/node_modules/teacss"));
+
+    const providerSource = `import { createDefiner } from "@teacss/classes";
+
+const merge = (...values) => values.filter(Boolean).join("|");
+
+export const defineProviderRecipe = createDefiner({ merge });
+export const providerRecipe = defineProviderRecipe({
+  parts: {
+    root: "provider:base",
+  },
+});
+`;
+    for (const provider of ["provider-a", "provider-b"]) {
+      const providerRoot = join(fixtureRoot, provider);
+      mkdirSync(providerRoot, { recursive: true });
+      writeFileSync(join(providerRoot, "package.json"), `${JSON.stringify({ name: "@fixture/custom-provider", private: true, type: "module" }, null, 2)}\n`);
+      writeFileSync(join(providerRoot, "index.js"), providerSource);
+    }
+
+    const fixtureSource = `import * as standaloneA from "./classes-a/node_modules/@teacss/classes/dist/index.js";
+import * as standaloneB from "./classes-b/node_modules/@teacss/classes/dist/index.js";
+import { createDefiner } from "@teacss/classes";
+import * as normalA from "./normal-a/node_modules/teacss/dist/index.js";
+import * as normalB from "./normal-b/node_modules/teacss/dist/index.js";
+import * as providerA from "./provider-a/index.js";
+import * as providerB from "./provider-b/index.js";
+
+function capture(label, operation) {
+  try {
+    operation();
+    return { label, threw: false };
+  } catch (error) {
+    return {
+      label,
+      threw: true,
+      isTypeError: error instanceof TypeError,
+      name: error instanceof Error ? error.name : typeof error,
+      message: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
+
+const standaloneParent = standaloneA.defineRecipe({
+  parts: {
+    root: "standalone:parent",
+  },
+});
+const normalParent = normalA.defineRecipe({
+  parts: {
+    root: "normal:parent",
+  },
+});
+const sharedMerge = (...values) => values.filter(Boolean).join("|");
+const customA = createDefiner({ merge: sharedMerge });
+const customB = createDefiner({ merge: sharedMerge });
+const customParent = customA({
+  parts: {
+    root: "custom:parent",
+  },
+});
+
+const results = [
+  capture("standalone @teacss/classes runtime copies", () =>
+    standaloneB.defineRecipe({
+      extend: standaloneParent,
+      parts: {
+        root: "standalone:child",
+      },
+    }),
+  ),
+  capture("normal teacss runtime copies", () =>
+    normalB.defineRecipe({
+      extend: normalParent,
+      parts: {
+        root: "normal:child",
+      },
+    }),
+  ),
+  capture("custom definers sharing one merger", () =>
+    customB({
+      extend: customParent,
+      parts: {
+        root: "custom:child",
+      },
+    }),
+  ),
+  capture("physical custom-provider copies sharing @teacss/classes", () =>
+    providerB.defineProviderRecipe({
+      extend: providerA.providerRecipe,
+      parts: {
+        root: "provider:child",
+      },
+    }),
+  ),
+];
+
+process.stdout.write(JSON.stringify(results));
+`;
+    const fixtureFile = join(fixtureRoot, "fixture.mjs");
+    writeFileSync(fixtureFile, fixtureSource);
+
+    const executed = spawnSync(process.execPath, [fixtureFile], { cwd: fixtureRoot, encoding: "utf8" });
+    if (executed.status !== 0) {
+      errors.push(`recipe runtime identity fixture failed to execute: ${executed.stderr.trim() || executed.stdout.trim() || `exit ${String(executed.status)}`}`);
+      return;
+    }
+
+    let results;
+    try {
+      results = JSON.parse(executed.stdout);
+    } catch (error) {
+      errors.push(`recipe runtime identity fixture returned invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
+      return;
+    }
+    if (!Array.isArray(results) || results.length !== 4) {
+      errors.push("recipe runtime identity fixture must report exactly four cases");
+      return;
+    }
+    for (const result of results) {
+      const error = recipeIdentityResultError(result?.label ?? "recipe runtime identity fixture", result);
+      if (error) errors.push(error);
+    }
+  } catch (error) {
+    errors.push(`recipe runtime identity fixture setup failed: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    rmSync(fixtureRoot, { recursive: true, force: true });
+  }
+}
+
 function checkBrowserSafeMergeExport({ dist, manifest, root }, errors) {
   if (manifest.name !== "@teacss/preset-standard") return;
 
@@ -463,6 +646,7 @@ function main() {
   }
 
   checkRuntimeGraphs(workspacePackages, errors);
+  checkRecipeRuntimeIdentity(workspacePackages, errors);
 
   if (errors.length) {
     console.error(`✖ packaging check failed (${errors.length}):`);
@@ -470,7 +654,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets");
+  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, deduplicated, and within size budgets; recipe runtime identities are exact");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
