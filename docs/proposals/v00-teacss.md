@@ -269,11 +269,11 @@ property-side pseudo and variant helper APIs are not exported.
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
-| Classes | `@teacss/classes` | Generator-independent class joining, typed variant composition, conflict resolution, and plugin APIs. |
+| Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary, the fixed article recipe, and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn`, typed variant composition, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+| Facade | `teacss` | Official `cn` and pre-bound `defineRecipe`, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive
@@ -282,17 +282,146 @@ aggregation. CLI, directives, inspector, language service/server, and the
 separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
-## Runtime Class Merging
+## Runtime Recipes
 
-`teacss` and the standalone `@teacss/classes` package export
-`defineVariants()`, `ClassProp`, and `VariantProps` for typed composition from
-`defaults`, `variants`, `defaultVariants`, and `compoundVariants`. `className`
-is the only field that adds output classes from either caller overrides or
-`compoundVariants` entries; `ClassProp` models that optional caller field.
-`class` is not an output alias. Both `class` and `className` are reserved
-variant names, and untyped configurations that declare either name fail fast.
-The composer normalizes `ClassValue` inputs and preserves conflicting tokens.
-Semantic conflict resolution remains an explicit merger step.
+The normal application entry is `teacss#defineRecipe`. It is bound once to the
+exact official `cn`, so standard and icon conflicts resolve independently
+inside every requested part:
+
+```ts
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+
+const button = defineRecipe({
+  parts: {
+    root: "d:inline-flex align-items:center p:2 p:4@md",
+    icon: "inline-size:4x",
+    label: "",
+  },
+  variants: {
+    size: {
+      small: {
+        root: "p:2",
+        icon: "inline-size:3x",
+      },
+      large: {
+        root: "p:4",
+        icon: "inline-size:5x",
+      },
+    },
+    disabled: {
+      true: {
+        root: "opacity:50 pointer-events:none",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "small",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      size: "large",
+      disabled: true,
+      className: {
+        root: "font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+```
+
+Every definition owns a non-empty `parts` record with an explicit own
+`parts.root`. A root-only recipe declares just that part. Variant choices and
+compound `className` values target named parts; absent targets contribute
+nothing. Definition data is compiled into an immutable snapshot.
+
+A recipe call captures only shared selections and lazily returns a readonly
+resolver for every effective part:
+
+```ts
+const styles = button({
+  size: "large",
+});
+
+styles.root({
+  disabled: true,
+  className: "p:6",
+});
+styles.icon();
+styles.label();
+```
+
+Each part resolver accepts every effective variant plus `ClassProp`. A local
+selection overlays the captured recipe selection for that invocation only,
+re-evaluating compounds without changing sibling resolvers or later calls.
+`className` is read and appended only by the selected resolver; a recipe call
+does not accept `class` or `className`, and `class` is never an output alias.
+`class` and `className` are reserved variant names; they and the remaining
+reserved part names cannot be declared as parts.
+
+A variant whose effective choices include `"true"` or `"false"` is
+boolean-capable. For a one-sided `"true"` variant, boolean `true` is
+branch-backed while boolean `false` is a distinct branchless state. The
+branchless side contributes no variant fragment but remains available to
+defaults, recipe selections, part-local selections, and compound matching. The
+undeclared string `"false"` remains invalid. `null` explicitly disables a
+selection; omission or `undefined` falls through to the applicable default or
+captured selection.
+
+Responsive and stateful behavior stays in static suffix-condition values such
+as `p:4@md` and `bg-color:blue-600@hover`. Recipe props do not add responsive
+objects or a runtime screen transformer.
+
+`VariantProps<R>` extracts the top-level selection schema and excludes caller
+classes. Components combine it with `ClassProp` and pass the caller class to a
+part:
+
+```ts
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+
+function buttonClassName({ className, ...variants }: ButtonProps) {
+  const styles = button(variants);
+  return styles.root({ className });
+}
+```
+
+One parent may be extended through the exact definer that created it, and every
+child still declares its own root:
+
+```ts
+const primaryButton = defineRecipe({
+  extend: button,
+  parts: {
+    root: "bg-color:blue-500 text-color:white",
+  },
+});
+```
+
+Parent parts, variants, choices, compounds, and defaults are inherited under
+the documented parent-first ordering, while child declarations extend or
+replace their corresponding state. Extension chains are flattened at
+definition time.
+
+`@teacss/classes#defineRecipe` is the standalone pre-bound definer. It uses the
+same recipe model but joins class values without semantic conflict resolution.
+Advanced authors bind one merger through
+`@teacss/classes#createDefiner({ merge })`; `createDefiner` is not exported
+from `teacss`, and there is no `merger` option alias.
+
+Each definer owns a private exact-identity extension registry. Recreating a
+custom definer with the same merger, loading another physical or versioned
+runtime, or using a parent and definer from different loaded provider-package
+instances does not preserve extension identity even when TypeScript
+declarations are compatible. Normal recipe libraries therefore peer-depend on
+and externalize `teacss`; standalone libraries do the same for
+`@teacss/classes`; consumers deduplicate the owning runtime. A custom-definer
+library also exports the exact definer used for every parent intended for
+downstream extension. Deduplicating only `@teacss/classes` is insufficient when
+the custom-definer provider itself is duplicated. `VariantProps` extraction
+does not require runtime identity; only `extend` does.
+
+## Runtime Class Merging
 
 Merging is shape-driven and independent of CSS generation:
 

@@ -75,6 +75,78 @@ Advanced integration authors can reuse adapter-neutral directive behavior from
 `@teacss/runtime/source-generation`. Applications should normally use the
 matching `teacss/*` integration instead.
 
+## Runtime Recipes
+
+The all-in-one entry exports the normal `defineRecipe`, pre-bound to its exact
+official `cn`:
+
+```ts
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+
+const button = defineRecipe({
+  parts: {
+    root: "d:inline-flex align-items:center p:2 p:4@md",
+    icon: "inline-size:4x",
+  },
+  variants: {
+    size: {
+      small: { root: "p:2", icon: "inline-size:3x" },
+      large: { root: "p:4", icon: "inline-size:5x" },
+    },
+    disabled: {
+      true: { root: "opacity:50 pointer-events:none" },
+    },
+  },
+  defaultVariants: {
+    size: "small",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      size: "large",
+      disabled: true,
+      className: {
+        root: "font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+
+const styles = button({ size: "large" });
+styles.root({ disabled: true, className: "p:6" });
+styles.icon();
+
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+
+function buttonClassName({ className, ...variants }: ButtonProps) {
+  return button(variants).root({ className });
+}
+```
+
+Every definition declares `parts.root`. A recipe call captures shared
+selections and returns one resolver per part; a part call may locally replace
+selections and append `className` without changing sibling resolvers. The
+single `"true"` choice makes `disabled` boolean-capable: `false` is a valid
+branchless state that contributes no variant fragment but can still match a
+compound. Responsive behavior remains in suffix-form class values such as
+`p:4@md`.
+
+Children extend only recipes created by the exact same definer:
+
+```ts
+const primaryButton = defineRecipe({
+  extend: button,
+  parts: {
+    root: "bg-color:blue-500 text-color:white",
+  },
+});
+```
+
+For join-only output, import the standalone `defineRecipe` from
+`@teacss/classes`. Library authors with a custom merger bind it once through
+`createDefiner({ merge })`.
+
 ## Runtime Class Merging
 
 The all-in-one package exports a merger composed from the standard and icon
@@ -87,12 +159,6 @@ cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
-
-The same entry exports `defineVariants` plus the `ClassProp` and `VariantProps`
-types for typed component variant composition. `className` is the only field
-that adds output classes from either caller overrides or `compoundVariants`
-entries. `class` is not an output alias, and both `class` and `className` are
-reserved variant names.
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
 decide the winner. It does not validate utility values or fall back to an

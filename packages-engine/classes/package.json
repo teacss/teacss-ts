@@ -1,7 +1,7 @@
 {
   "name": "@teacss/classes",
   "version": "0.3.0",
-  "description": "TeaCSS class composition — typed variants, nested class-value joining, and semantic conflict resolution.",
+  "description": "TeaCSS class composition — typed recipes, nested class-value joining, and semantic conflict resolution.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",

@@ -50,7 +50,7 @@ Generation rules:
 | Package | Role |
 | --- | --- |
 | `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
-| `@teacss/classes` | Generic runtime class joining, typed variant composition, conflict resolution, extension hooks, and merger types. |
+| `@teacss/classes` | Generic runtime class joining, typed recipe composition, conflict resolution, extension hooks, and merger types. |
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-articles` | Fixed zero-specificity `article:base` recipe for readable semantic descendants. |
@@ -59,11 +59,53 @@ Generation rules:
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Use `className` as the only field that adds output classes from either
-`defineVariants()` caller overrides or `compoundVariants` entries. `ClassProp`
-does not expose a `class` alias. Never declare `class` or `className` as a
-variant name; both are reserved.
-Import custom merger and plugin APIs only from `@teacss/classes`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. The default `teacss` entry exports `cn`, `defineVariants`, `ClassProp`, and `VariantProps`; use its `cn` for the standard vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with `createMerger()`. Runtime merge is shape-driven: unsupported values can win, while current-element heading (`reset:h1` through `reset:h6`), link/control (`reset:a|button|select|input-text|textarea`), and list (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only with another `reset:*`. Use `reset:input-text` only for text-like inputs; generic `reset:input` and CSS `all:*` resets are unsupported. Document-root and shadow-host defaults belong to the standard preset's preflight.
+Use normal `teacss#defineRecipe` first; it is bound once to the official `cn`.
+Use standalone `@teacss/classes#defineRecipe` only when join-only output is
+intended, and `@teacss/classes#createDefiner({ merge })` only to bind an
+advanced custom merger. `createDefiner` is not exported from `teacss`.
+
+Every recipe definition explicitly owns `parts.root`; additional parts,
+variant-choice fragments, and compound `className` output are part maps. A
+recipe call captures shared selections and returns lazy part resolvers. A part
+resolver accepts all selections plus `ClassProp`; its local selections and
+`className` affect only that invocation, and compounds are re-evaluated without
+mutating siblings. `ClassProp` exposes optional `className` only. Recipe calls
+do not accept caller classes, `class` is never an alias, and `class` plus
+`className` are reserved variant names.
+
+A one-sided boolean variant remains boolean-capable: the declared side is
+branch-backed, while the opposite boolean is a branchless state that emits no
+fragment but can drive defaults, recipe or part selections, and compounds. The
+undeclared opposite string remains invalid. Keep responsive behavior in static
+suffix conditions such as `p:4@md`; do not invent responsive recipe props.
+Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
+`className`, call the recipe with the remaining selections, and pass
+`className` to the selected part resolver.
+
+Extension accepts one parent created by the exact same definer, and every child
+still declares `parts.root`. Normal recipe libraries peer-depend on and
+externalize `teacss`; standalone libraries do the same for
+`@teacss/classes`; consumers deduplicate the owning runtime. Custom recipe
+libraries export the exact custom definer alongside extendable parents. A
+recreated definer, duplicate or different-version runtime, or parent and
+definer loaded from different provider-package instances fails extension
+identity even when types and mergers match. Deduplicating only
+`@teacss/classes` is insufficient when a custom-definer provider is duplicated.
+`VariantProps` extraction needs no runtime identity; only `extend` does.
+
+Import custom merger and plugin APIs only from `@teacss/classes`.
+`@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
+`mergePlugins` config. The default `teacss` entry exports `cn`,
+`defineRecipe`, `ClassProp`, and `VariantProps`; use its `cn` for the standard
+vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
+for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
+`createMerger()`. Runtime merge is shape-driven: unsupported values can win,
+while current-element heading (`reset:h1` through `reset:h6`), link/control
+(`reset:a|button|select|input-text|textarea`), and list
+(`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
+with another `reset:*`. Use `reset:input-text` only for text-like inputs;
+generic `reset:input` and CSS `all:*` resets are unsupported. Document-root
+and shadow-host defaults belong to the standard preset's preflight.
 
 Select the official long-form recipe with `@preset "articles"` and use the
 singular utility `article:base`. It sets no declarations on the article scope;

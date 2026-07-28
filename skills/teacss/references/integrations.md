@@ -329,36 +329,157 @@ import { createMerger } from "@teacss/classes";
 const cn = createMerger({ conflicts, plugins });
 ```
 
-The all-in-one default entry exports `defineVariants()` and its component prop
-types for typed variant composition:
+## Runtime Recipes
+
+Use the normal `teacss#defineRecipe` entry for application components. It is
+bound once to the same official `cn` described above:
 
 ```ts
-import { defineVariants, type ClassProp, type VariantProps } from "teacss";
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
 
-const button = defineVariants({
-  defaults: "d:inline-flex align-items:center",
+const button = defineRecipe({
+  parts: {
+    root: "d:inline-flex align-items:center p:2 p:4@md",
+    icon: "inline-size:4x",
+    label: "",
+  },
   variants: {
     size: {
-      small: "p:2",
-      large: "p:4",
+      small: {
+        root: "p:2",
+        icon: "inline-size:3x",
+      },
+      large: {
+        root: "p:4",
+        icon: "inline-size:5x",
+      },
+    },
+    disabled: {
+      true: {
+        root: "opacity:50 pointer-events:none",
+      },
     },
   },
   defaultVariants: {
     size: "small",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      size: "large",
+      disabled: true,
+      className: {
+        root: "font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+
+const styles = button({
+  size: "large",
+});
+
+styles.root({
+  disabled: true,
+  className: "p:6",
+});
+styles.icon();
+styles.label();
+```
+
+Every definition explicitly declares `parts.root`; a root-only recipe declares
+only that part. A recipe call accepts shared variant selections and returns one
+lazy resolver per effective part. A part resolver accepts every selection plus
+`ClassProp`. Its selections form a one-call local overlay, so the `disabled`
+override above re-evaluates compounds for `root` without changing `icon`,
+`label`, or a later root call. Its `className` appends only to that invocation.
+
+The single `"true"` choice makes `disabled` boolean-capable. Boolean `true` is
+branch-backed. Boolean `false` is a distinct branchless state: it contributes
+no variant fragment but remains valid in defaults, recipe calls, part-local
+calls, and compound conditions. The undeclared string `"false"` remains
+invalid. `null` explicitly disables a selection.
+
+Responsive and state behavior belongs in static TeaCSS values. Use suffix
+conditions such as `p:4@md` or `bg-color:blue-600@hover`; do not create
+breakpoint objects or property-side forms.
+
+Component props combine the extracted recipe selections with the one supported
+caller-class field:
+
+```ts
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+
+function buttonClassName({ className, ...variants }: ButtonProps) {
+  const styles = button(variants);
+  return styles.root({ className });
+}
+```
+
+`VariantProps` excludes `class` and `className`. `ClassProp` exposes only
+optional `className`. Recipe calls accept no caller class; `className` belongs
+to the selected part resolver, and `class` is never an alias.
+
+Extend one parent through the exact same definer. Every child still owns an
+explicit root:
+
+```ts
+const primaryButton = defineRecipe({
+  extend: button,
+  parts: {
+    root: "bg-color:blue-500 text-color:white",
+  },
+});
+```
+
+For vocabulary-neutral, join-only output, use the standalone definer:
+
+```ts
+import { defineRecipe } from "@teacss/classes";
+
+const card = defineRecipe({
+  parts: {
+    root: "p:2 p:4",
+    header: "font-weight:700",
   },
 });
 
-type ButtonProps = VariantProps<typeof button> & ClassProp;
+card().root(); // "p:2 p:4"
 ```
 
-`ClassProp` exposes only optional `className`. It is the only field that adds
-output classes from either caller overrides or `compoundVariants` entries.
-`class` is not an output alias. Both `class` and `className` are reserved
-variant names.
+Advanced library authors can bind one custom merger. Export that exact definer
+when downstream consumers may extend the library's recipes:
 
-`defineVariants()` preserves conflicting tokens; use a configured merger on its
-result when semantic conflict resolution is required. The standalone
-`@teacss/classes` package exposes the same variant API.
+```ts
+import { createDefiner, createMerger } from "@teacss/classes";
+
+const merge = createMerger({ conflicts, plugins });
+export const defineLibraryRecipe = createDefiner({ merge });
+
+export const libraryButton = defineLibraryRecipe({
+  parts: {
+    root: "p:2",
+  },
+});
+```
+
+`createDefiner` is not exported from `teacss`, and its required field is
+`merge`, not `merger`. Definer identity is stricter than merger or declaration
+compatibility.
+
+Normal recipe libraries peer-depend on and externalize `teacss`. Standalone
+recipe libraries peer-depend on and externalize `@teacss/classes`. Consumers
+deduplicate the owning runtime so both packages call the same pre-bound
+definer. Custom libraries also export the exact definer beside every parent
+intended for extension.
+
+Recreating a custom definer, loading a duplicate or different-version runtime,
+or resolving a custom parent and definer from different loaded instances of the
+provider package breaks extension identity even when TypeScript declarations
+and merger behavior match. Deduplicating only `@teacss/classes` is insufficient
+when the provider itself is duplicated. `VariantProps` extraction is
+type-level and does not require runtime identity; only `extend` does.
 
 Plugins may own static `conflicts`, return `MERGE_OPAQUE` from `group()`, drop
 stable occurrence ids from `finalize()`, and override candidate pairs from

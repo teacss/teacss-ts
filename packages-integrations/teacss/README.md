@@ -97,6 +97,120 @@ Grouped utilities can share the same condition:
 </button>
 ```
 
+## Runtime Recipes
+
+The all-in-one entry exports the normal `defineRecipe`, bound once to its exact
+official `cn`:
+
+```ts
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+
+const button = defineRecipe({
+  parts: {
+    root: "d:inline-flex align-items:center p:2 p:4@md",
+    icon: "inline-size:4x",
+  },
+  variants: {
+    size: {
+      small: {
+        root: "p:2",
+        icon: "inline-size:3x",
+      },
+      large: {
+        root: "p:4",
+        icon: "inline-size:5x",
+      },
+    },
+    disabled: {
+      true: {
+        root: "opacity:50 pointer-events:none",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "small",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      size: "large",
+      disabled: true,
+      className: {
+        root: "font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+
+const styles = button({
+  size: "large",
+});
+
+styles.root({
+  disabled: true,
+  className: "p:6",
+});
+styles.icon();
+
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+
+function buttonClassName({ className, ...variants }: ButtonProps) {
+  return button(variants).root({ className });
+}
+```
+
+Every definition explicitly owns `parts.root`; additional named parts form a
+readonly resolver result. Recipe-level selections are captured once. A
+part-resolver selection is local to that invocation, compounds are re-evaluated
+for it, and `className` appends only to that part. The one-sided `"true"`
+choice makes `disabled` boolean-capable: boolean `false` is a branchless state
+that contributes no fragment but can still drive defaults and compounds.
+Responsive behavior remains suffix-only inside static values, such as
+`p:4@md`; recipe props do not accept breakpoint objects.
+
+An extending definition still declares its own root:
+
+```ts
+const primaryButton = defineRecipe({
+  extend: button,
+  parts: {
+    root: "bg-color:blue-500 text-color:white",
+  },
+});
+```
+
+The standalone `@teacss/classes#defineRecipe` uses the same contract but only
+joins class values, so conflicting tokens remain. Advanced authors bind a
+custom merger once:
+
+```ts
+import { createDefiner, createMerger, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
+
+const card = defineStandaloneRecipe({
+  parts: {
+    root: "p:2 p:4",
+  },
+});
+
+const merge = createMerger({ conflicts, plugins });
+export const defineLibraryRecipe = createDefiner({ merge });
+```
+
+`createDefiner` is intentionally available only from `@teacss/classes`.
+Normal recipe libraries peer-depend on and externalize `teacss`; standalone
+recipe libraries peer-depend on and externalize `@teacss/classes`. Consumers
+deduplicate the owning runtime. Libraries exporting custom parents for
+downstream extension also export the exact custom definer that created them.
+Recreating a definer, loading another runtime copy or version, or resolving the
+parent and definer from different provider-package instances breaks extension
+identity even if the declarations and merger are compatible. Deduplicating
+only `@teacss/classes` is insufficient for a duplicated custom-definer
+provider. `VariantProps` extraction does not need runtime identity; `extend`
+does.
+
+## Runtime Class Merging
+
 Use the all-in-one runtime merger for component class names. It understands the
 standard vocabulary and canonical `icon:<collection>-<icon-name>` utilities:
 
@@ -108,28 +222,6 @@ cn("p:4", "p:invalid"); // "p:invalid"
 cn("reset:li", "reset:ul"); // "reset:ul"
 cn("d:block", "reset:li"); // "d:block reset:li"
 ```
-
-The same entry exports typed variant composition:
-
-```ts
-import { defineVariants, type ClassProp, type VariantProps } from "teacss";
-
-const button = defineVariants({
-  defaults: "d:inline-flex",
-  variants: {
-    size: {
-      small: "p:2",
-      large: "p:4",
-    },
-  },
-});
-
-type ButtonProps = VariantProps<typeof button> & ClassProp;
-```
-
-`ClassProp` adds only optional `className`. It is the only field that adds output
-classes from either caller overrides or `compoundVariants` entries. `class` is
-not an output alias, and both `class` and `className` are reserved variant names.
 
 The default `cn` is one direct merger composed from `pluginStandard` and
 `pluginIcon`; it does not chain preset-local mergers. Resolution is based

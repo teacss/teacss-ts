@@ -8,7 +8,165 @@ algorithm is independent of CSS generation and ships with no runtime
 dependencies: callers provide vocabulary-specific conflict metadata and optional
 merger plugins.
 
-## Usage
+## Recipe composition
+
+Most applications should use the normal definer from `teacss`. It is pre-bound
+to the official standard-and-icon `cn`, so conflicts are resolved inside each
+part:
+
+```ts
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+
+const button = defineRecipe({
+  parts: {
+    root: "d:inline-flex align-items:center p:2 p:4@md",
+    icon: "inline-size:4x",
+    label: "",
+  },
+  variants: {
+    size: {
+      small: {
+        root: "p:2",
+        icon: "inline-size:3x",
+      },
+      large: {
+        root: "p:4",
+        icon: "inline-size:5x",
+      },
+    },
+    disabled: {
+      true: {
+        root: "opacity:50 pointer-events:none",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "small",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      size: "large",
+      disabled: true,
+      className: {
+        root: "font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+
+const large = button({
+  size: "large",
+});
+
+large.root({
+  disabled: true,
+  className: "p:6",
+});
+large.icon();
+large.label();
+
+type ButtonProps = VariantProps<typeof button> & ClassProp;
+
+function buttonClassName({ className, ...variants }: ButtonProps) {
+  const styles = button(variants);
+  return styles.root({ className });
+}
+```
+
+Every definition, including an extending child, declares an own
+`parts.root`. A root-only recipe is simply:
+
+```ts
+const badge = defineRecipe({
+  parts: {
+    root: "d:inline-flex radius:full p-x:2",
+  },
+});
+```
+
+A recipe call accepts only shared variant selections and returns a resolver for
+every part. Each resolver accepts all recipe selections plus `ClassProp`; its
+local selections and `className` apply only to that part invocation. Compounds
+are re-evaluated against that local selection without mutating the captured
+recipe result or sibling resolvers.
+
+The one-sided `disabled` variant above is boolean-capable. `true` is
+branch-backed and emits its fragment; boolean `false` is a distinct branchless
+state that emits no variant fragment but remains available to defaults,
+part-local selections, and compound matching. The undeclared string `"false"`
+is not an alias for that branchless state.
+
+Responsive and stateful behavior stays in static TeaCSS class values using
+suffix conditions such as `p:4@md` and `bg-color:blue-600@hover`; recipe props
+do not introduce responsive objects.
+
+Recipes extend one parent created by the exact same definer:
+
+```ts
+const primaryButton = defineRecipe({
+  extend: button,
+  parts: {
+    root: "bg-color:blue-500 text-color:white",
+  },
+});
+```
+
+### Standalone joining
+
+The `@teacss/classes#defineRecipe` export uses the same recipe model without
+semantic conflict resolution:
+
+```ts
+import { defineRecipe } from "@teacss/classes";
+
+const card = defineRecipe({
+  parts: {
+    root: "p:2 p:4",
+    header: "font-weight:700",
+  },
+});
+
+card().root(); // "p:2 p:4"
+```
+
+Use this entry for vocabulary-neutral recipe libraries that intentionally
+preserve conflicts.
+
+### Custom merger binding
+
+Advanced library authors can bind one custom merger to a private definer:
+
+```ts
+import { createDefiner, createMerger } from "@teacss/classes";
+
+const merge = createMerger({ conflicts, plugins });
+export const defineLibraryRecipe = createDefiner({ merge });
+
+export const libraryButton = defineLibraryRecipe({
+  parts: {
+    root: "p:2",
+  },
+});
+```
+
+`createDefiner` accepts the required `merge` field; there is no `merger` alias.
+Extension identity belongs to the exact definer function, not merely to the
+merger.
+
+Libraries that export normal recipes for downstream extension must peer-depend
+on and externalize `teacss`; standalone recipe libraries do the same for
+`@teacss/classes`. Consumers deduplicate that owning runtime. A custom recipe
+library additionally exports the exact custom definer used to create its
+parents. Recreating a definer, loading another physical or versioned runtime,
+or loading the parent and definer from different provider-package instances
+breaks extension identity even when declarations and merger behavior match.
+Deduplicating only `@teacss/classes` does not repair a duplicated custom-definer
+provider. `VariantProps` extraction is structural and needs no runtime
+identity; only `extend` has this exact-identity requirement.
+
+## Class merging
 
 ```sh
 bun add @teacss/classes
@@ -44,44 +202,7 @@ For the standard TeaCSS vocabulary, use the pre-bound merger instead:
 import { cn } from "@teacss/preset-standard/merge";
 ```
 
-### Variant composition
-
-`defineVariants()` builds a typed class composer without applying semantic
-conflict resolution:
-
-```ts
-import { defineVariants, type VariantProps } from "@teacss/classes";
-
-const button = defineVariants({
-  defaults: "d:inline-flex align-items:center",
-  variants: {
-    size: {
-      small: "p:2",
-      large: "p:4",
-    },
-  },
-  defaultVariants: {
-    size: "small",
-  },
-});
-
-type ButtonVariants = VariantProps<typeof button>;
-
-const large: ButtonVariants = { size: "large" };
-button({ ...large, className: "justify-content:center" });
-// "d:inline-flex align-items:center p:4 justify-content:center"
-```
-
-The configuration accepts `defaults`, `variants`, `defaultVariants`, and
-`compoundVariants`. `className` is the only field that adds output classes from
-either caller overrides or `compoundVariants` entries; `ClassProp` models that
-single optional caller field. `class` is not an output alias. Both `class` and
-`className` are reserved variant names, and untyped configurations that declare
-either name fail fast. The composer normalizes nested `ClassValue` inputs but
-preserves conflicting tokens; pass its result to a configured merger when
-conflict resolution is desired.
-
-## API
+## Merger API
 
 `createMerger(options?)` returns a callable `Merger` that accepts strings,
 arrays, conditional class dictionaries, falsy values, numbers, and tagged
@@ -168,4 +289,4 @@ cn("p:4", "p:"); // "p:"
 
 ## Status
 
-Pre-1.0. Public merge APIs may change before the stable release.
+Pre-1.0. Public recipe and merge APIs may change before the stable release.

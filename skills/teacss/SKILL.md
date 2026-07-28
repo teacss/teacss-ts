@@ -1,6 +1,6 @@
 ---
 name: teacss
-description: TeaCSS usage skill. Use when installing, configuring, or using TeaCSS; writing colon-syntax utilities; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icon, inspector, runtime cn, or editor integrations; working with preset-standard or preset-articles utilities, CSS entry directives, class merging, conditions, values, grouping, or @apply.
+description: TeaCSS usage skill. Use when installing, configuring, or using TeaCSS; writing colon-syntax utilities; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icon, inspector, runtime cn, recipes, or editor integrations; working with preset-standard or preset-articles utilities, CSS entry directives, class merging, conditions, values, grouping, or @apply.
 ---
 
 # TeaCSS
@@ -41,10 +41,29 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
-- Use `className` as the only field that adds output classes from either
-  `defineVariants()` caller overrides or `compoundVariants` entries. `class` is
-  not an output alias. Never declare `class` or `className` as a variant name;
-  both are reserved.
+- Prefer normal `teacss#defineRecipe`, which is bound to the official `cn`.
+  Use standalone `@teacss/classes#defineRecipe` for join-only output and
+  `@teacss/classes#createDefiner({ merge })` for an advanced custom merger.
+  Never invent alternate recipe names, a `merger` option alias, or a
+  `createDefiner` export from `teacss`.
+- Every recipe definition, including an extending child, explicitly owns
+  `parts.root`. A recipe call captures shared variant selections and returns
+  part resolvers. Pass invocation-local selections and `className` to one part
+  resolver; they do not mutate siblings. `ClassProp` exposes optional
+  `className` only, recipe calls do not accept caller classes, and `class` is
+  not an alias. Use `VariantProps<typeof recipe> & ClassProp` and destructure
+  `className` before calling the recipe.
+- A one-sided `"true"` or `"false"` variant accepts both boolean states. The
+  declared side emits its fragment; the opposite branchless boolean emits none
+  but remains available to defaults, local selections, and compounds. Keep
+  responsive behavior in static suffix-condition values such as `p:4@md`, not
+  in responsive variant objects.
+- Extend only through the exact definer that created the parent. Recipe
+  libraries peer-depend on and externalize the owning `teacss` or
+  `@teacss/classes` runtime, consumers deduplicate it, and custom libraries
+  export their exact definer. Recreated definers, duplicate runtimes, different
+  versions, or mismatched provider-package instances do not preserve extension
+  identity. `VariantProps` extraction does not require runtime identity.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that
@@ -68,7 +87,7 @@ make output easy to infer from the token text.
 2. For utility syntax, conditions, values, grouping, theme variables, or directives, read [syntax](references/syntax.md).
 3. For standard utility families or Tailwind translation, read [standard-preset](references/standard-preset.md).
 4. For the `article:base` long-form recipe, read [articles-preset](references/articles-preset.md).
-5. For framework, build, CLI, icon, inspector, class merging, or editor setup, read [integrations](references/integrations.md).
+5. For framework, build, CLI, icon, inspector, class merging, recipes, or editor setup, read [integrations](references/integrations.md).
 6. Choose the smallest reference that matches the task. Do not load every reference by default.
 
 ## Reference Map
@@ -79,4 +98,4 @@ make output easy to infer from the token text.
 | Write or explain TeaCSS utility syntax, conditions, values, grouping, theme variables, or `@apply` | [syntax](references/syntax.md) |
 | Choose standard preset utilities or translate Tailwind classes | [standard-preset](references/standard-preset.md) |
 | Style readable semantic long-form content with `article:base` | [articles-preset](references/articles-preset.md) |
-| Configure Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icons, inspector, `cn`, VS Code, or language-server usage | [integrations](references/integrations.md) |
+| Configure Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icons, inspector, `cn`, recipes, VS Code, or language-server usage | [integrations](references/integrations.md) |
