@@ -1,0 +1,107 @@
+import { defineRecipe, type VariantProps } from "teacss";
+
+type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
+type Assert<Condition extends true> = Condition;
+
+const level0 = defineRecipe({
+  parts: {
+    root: "",
+    part0: "",
+  },
+  variants: {
+    variant0: {
+      value0: {
+        part0: "p:1",
+      },
+    },
+  },
+});
+
+const level1 = defineRecipe({
+  extend: level0,
+  parts: {
+    root: "",
+    part1: "",
+  },
+  variants: {
+    variant1: {
+      value1: {
+        part1: "p:2",
+      },
+    },
+  },
+});
+
+const level2 = defineRecipe({
+  extend: level1,
+  parts: {
+    root: "",
+    part2: "",
+  },
+  variants: {
+    variant2: {
+      value2: {
+        part2: "p:3",
+      },
+    },
+  },
+});
+
+const level3 = defineRecipe({
+  extend: level2,
+  parts: {
+    root: "",
+    part3: "",
+  },
+  variants: {
+    variant3: {
+      value3: {
+        part3: "p:4",
+      },
+    },
+  },
+});
+
+const level4 = defineRecipe({
+  extend: level3,
+  parts: {
+    root: "",
+    part4: "",
+  },
+  variants: {
+    variant4: {
+      value4: {
+        part4: "p:5",
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      variant0: "value0",
+      variant1: "value1",
+      variant2: "value2",
+      variant3: "value3",
+      variant4: "value4",
+      className: {
+        root: "d:block",
+        part4: "font-weight:700",
+      },
+    },
+  ],
+});
+
+const result = level4({
+  variant0: "value0",
+  variant1: "value1",
+  variant2: "value2",
+  variant3: "value3",
+  variant4: "value4",
+});
+
+result.part0({ variant4: "value4", className: "p:6" });
+result.part4({ variant0: "value0", className: "p:7" });
+
+type StressPartKeys = Assert<Equal<keyof typeof result, "root" | "part0" | "part1" | "part2" | "part3" | "part4">>;
+type StressVariantKeys = Assert<Equal<keyof VariantProps<typeof level4>, "variant0" | "variant1" | "variant2" | "variant3" | "variant4">>;
+void (0 as unknown as StressPartKeys);
+void (0 as unknown as StressVariantKeys);

@@ -60,11 +60,13 @@ type OwnVariantSchema<Variants> =
       }
     : {};
 
-type MergeVariantSchemas<Parent extends VariantSchema, Child extends VariantSchema> = {
-  readonly [Name in Extract<keyof Parent | keyof Child, string>]: Extract<(Name extends keyof Parent ? Parent[Name] : never) | (Name extends keyof Child ? Child[Name] : never), string>;
+type VariantChoicesAt<Schema, Name extends PropertyKey> = Extract<Schema extends Readonly<Record<Name, infer Choices>> ? Choices : never, string>;
+
+type MergeVariantSchemas<Parent, Child> = {
+  readonly [Name in Extract<keyof Parent | keyof Child, string>]: VariantChoicesAt<Parent, Name> | VariantChoicesAt<Child, Name>;
 };
 
-type EffectiveVariants<Parent, Variants> = MergeVariantSchemas<ParentVariants<Parent>, Extract<OwnVariantSchema<Variants>, VariantSchema>>;
+type EffectiveVariants<Parent, Variants> = MergeVariantSchemas<ParentVariants<Parent>, OwnVariantSchema<Variants>>;
 
 type CompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
   readonly className: PartTargetMap<NoInfer<Parts>>;

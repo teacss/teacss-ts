@@ -1,0 +1,63 @@
+import { createDefiner, defineRecipe } from "@teacss/classes";
+
+// @ts-expect-error createDefiner is owned only by @teacss/classes.
+import { createDefiner as createDefinerFromTeacss } from "teacss";
+
+// @ts-expect-error Recipe is intentionally not a public type export.
+type PublicRecipe = import("@teacss/classes").Recipe;
+
+// @ts-expect-error RecipeDefiner is intentionally not a public type export.
+type PublicRecipeDefiner = import("@teacss/classes").RecipeDefiner;
+
+// @ts-expect-error RecipeMerger is intentionally not a public type export.
+type PublicRecipeMerger = import("@teacss/classes").RecipeMerger;
+
+// @ts-expect-error PartProps is intentionally not a public type export.
+type PublicPartProps = import("@teacss/classes").PartProps;
+
+createDefiner({
+  merge: (...inputs) => inputs.join(" "),
+});
+
+// @ts-expect-error createDefiner options require merge.
+createDefiner({});
+
+// @ts-expect-error merger is not a compatibility alias.
+createDefiner({ merger: (...inputs: unknown[]) => inputs.join(" ") });
+
+// @ts-expect-error merge must be callable.
+createDefiner({ merge: "not-callable" });
+
+// @ts-expect-error Fresh createDefiner options reject unknown fields.
+createDefiner({ merge: () => "", unknown: undefined });
+
+defineRecipe({
+  // @ts-expect-error Arbitrary functions are not branded recipes.
+  extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
+  parts: {
+    root: "",
+  },
+});
+
+const choices = defineRecipe({
+  parts: {
+    root: "",
+  },
+  variants: {
+    tone: {
+      neutral: {},
+    },
+  },
+});
+
+// @ts-expect-error Package declarations reject unknown choices.
+choices({ tone: "missing" });
+
+// @ts-expect-error Package declarations reject unknown targets.
+defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+
+void createDefinerFromTeacss;
+void (0 as unknown as PublicRecipe);
+void (0 as unknown as PublicRecipeDefiner);
+void (0 as unknown as PublicRecipeMerger);
+void (0 as unknown as PublicPartProps);

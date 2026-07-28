@@ -1,0 +1,264 @@
+import * as classesEntry from "@teacss/classes";
+import { type VariantProps as ClassesVariantProps, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
+import { customParent, defineCustomRecipe, normalParent, standaloneParent } from "@teacss-fixture/recipe-library";
+import * as normalEntry from "teacss";
+import { type ClassProp, defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+
+type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
+type Assert<Condition extends true> = Condition;
+
+const normalChild = defineNormalRecipe({
+  extend: normalParent,
+  parts: {
+    root: "d:flex p:3",
+    label: "p:1",
+  },
+  variants: {
+    tone: {
+      accent: {
+        root: "p:4",
+        icon: "color:blue-700",
+        label: "color:blue-700",
+      },
+    },
+    active: {
+      false: {
+        root: "opacity:50",
+      },
+    },
+    size: {
+      small: {},
+      large: {
+        root: "p:5",
+        label: "p:2",
+      },
+    },
+  },
+  defaultVariants: {
+    tone: "accent",
+    active: false,
+    size: "large",
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      size: "large",
+      className: {
+        root: "p:6 font-weight:700",
+        icon: "opacity:80",
+      },
+    },
+  ],
+});
+
+const normalNested = defineNormalRecipe({
+  extend: normalChild,
+  parts: {
+    root: "",
+    badge: "p:1",
+  },
+  variants: {
+    emphasis: {
+      high: {
+        badge: "font-weight:700",
+      },
+    },
+  },
+  defaultVariants: {
+    emphasis: "high",
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      emphasis: "high",
+      className: {
+        badge: "p:3",
+      },
+    },
+  ],
+});
+
+const standaloneChild = defineStandaloneRecipe({
+  extend: standaloneParent,
+  parts: {
+    root: "p:3",
+    badge: "p:1",
+  },
+  variants: {
+    density: {
+      compact: {
+        root: "p:4",
+        icon: "opacity:80",
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      density: "compact",
+      className: {
+        root: "p:5",
+        icon: "color:blue",
+      },
+    },
+  ],
+});
+
+const customChild = defineCustomRecipe({
+  extend: customParent,
+  parts: {
+    root: "custom-child-base",
+    label: "custom-child-label",
+  },
+  variants: {
+    tone: {
+      base: {
+        root: "custom-child-choice",
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      tone: "base",
+      className: {
+        root: "custom-compound",
+      },
+    },
+  ],
+});
+
+function assertDeclarationInference() {
+  const normalStyles = normalNested({
+    tone: "neutral",
+    active: true,
+    size: "small",
+    emphasis: "high",
+  });
+  const standaloneStyles = standaloneChild({
+    density: "compact",
+  });
+  const customStyles = customChild({
+    tone: "base",
+  });
+  const callerClass: ClassProp = {
+    className: "p:8",
+  };
+
+  normalStyles.root({
+    tone: "accent",
+    active: false,
+    size: "large",
+    emphasis: "high",
+    ...callerClass,
+  });
+  normalStyles.icon({
+    tone: "neutral",
+    active: true,
+    size: "small",
+    emphasis: "high",
+    className: "color:red",
+  });
+  normalStyles.badge({
+    tone: "accent",
+    size: "large",
+  });
+  standaloneStyles.icon({
+    density: "compact",
+    className: "color:green",
+  });
+  customStyles.label({
+    tone: null,
+    className: "custom-caller",
+  });
+
+  type NormalPropsFromClasses = ClassesVariantProps<typeof normalNested>;
+  type NormalPropsFromTeacss = NormalVariantProps<typeof normalNested>;
+  type SameNormalProps = Assert<Equal<NormalPropsFromClasses, NormalPropsFromTeacss>>;
+  type NormalPartKeys = Assert<Equal<keyof typeof normalStyles, "root" | "icon" | "label" | "badge">>;
+  type NormalVariantKeys = Assert<Equal<keyof NormalPropsFromClasses, "tone" | "active" | "size" | "emphasis">>;
+  type InheritedTone = Assert<Equal<NormalPropsFromClasses["tone"], "neutral" | "accent" | null | undefined>>;
+  type CompletedBoolean = Assert<Equal<NormalPropsFromClasses["active"], "true" | "false" | boolean | null | undefined>>;
+  type StandalonePartKeys = Assert<Equal<keyof typeof standaloneStyles, "root" | "icon" | "badge">>;
+  type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon" | "label">>;
+  void (0 as unknown as SameNormalProps);
+  void (0 as unknown as NormalPartKeys);
+  void (0 as unknown as NormalVariantKeys);
+  void (0 as unknown as InheritedTone);
+  void (0 as unknown as CompletedBoolean);
+  void (0 as unknown as StandalonePartKeys);
+  void (0 as unknown as CustomPartKeys);
+
+  // @ts-expect-error Child choices do not mutate the package A parent declaration.
+  normalParent({ tone: "accent" });
+}
+
+function assertEqual(label: string, actual: string, expected: string): void {
+  if (actual !== expected) {
+    throw new Error(`${label}: expected ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`);
+  }
+}
+
+export function runRecipeFixture(): void {
+  if ("defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
+    throw new Error("@teacss/classes exposes a superseded recipe runtime export");
+  }
+  if ("createDefiner" in normalEntry || "defineVariants" in normalEntry || "recipe" in normalEntry || "dr" in normalEntry || "createRecipeDefiner" in normalEntry) {
+    throw new Error("teacss exposes an advanced or superseded recipe runtime export");
+  }
+
+  const normalStyles = normalNested({
+    tone: "accent",
+    active: false,
+    size: "large",
+    emphasis: "high",
+  });
+  const normalRoot = normalStyles.root({
+    className: "p:8",
+  });
+  const normalIcon = normalStyles.icon({
+    className: "color:red",
+  });
+  const normalLabel = normalStyles.label();
+  const normalBadge = normalStyles.badge();
+
+  assertEqual("normal root", normalRoot, "d:flex opacity:50 font-weight:700 p:8");
+  assertEqual("normal icon", normalIcon, "inline-size:4x opacity:80 color:red");
+  assertEqual("normal label", normalLabel, "color:blue-700 p:2");
+  assertEqual("normal badge", normalBadge, "font-weight:700 p:3");
+
+  const standaloneStyles = standaloneChild({
+    density: "compact",
+  });
+  const standaloneRoot = standaloneStyles.root({
+    className: "p:6",
+  });
+  const standaloneIcon = standaloneStyles.icon({
+    className: "color:green",
+  });
+
+  assertEqual("standalone root", standaloneRoot, "p:1 p:3 p:2 p:4 p:5 p:6");
+  assertEqual("standalone icon", standaloneIcon, "color:red opacity:50 opacity:80 color:blue color:green");
+
+  const customStyles = customChild({
+    tone: "base",
+  });
+  const customRoot = customStyles.root({
+    className: "custom-caller",
+  });
+
+  assertEqual("custom root", customRoot, "custom-parent-base > custom-child-base > custom-parent-choice > custom-child-choice > custom-compound > custom-caller");
+
+  console.log(
+    JSON.stringify({
+      customRoot,
+      normalBadge,
+      normalIcon,
+      normalLabel,
+      normalRoot,
+      standaloneIcon,
+      standaloneRoot,
+    }),
+  );
+}
+
+void assertDeclarationInference;
+runRecipeFixture();

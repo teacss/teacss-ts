@@ -1,0 +1,70 @@
+import { type ClassValue, createDefiner, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
+import { defineRecipe as defineNormalRecipe } from "teacss";
+
+export const normalParent = defineNormalRecipe({
+  parts: {
+    root: "d:block p:1",
+    icon: "inline-size:4x color:gray-500",
+  },
+  variants: {
+    tone: {
+      neutral: {
+        root: "p:2",
+        icon: "color:gray-700",
+      },
+    },
+    active: {
+      true: {
+        root: "opacity:100",
+      },
+    },
+  },
+  defaultVariants: {
+    tone: "neutral",
+    active: true,
+  },
+});
+
+export const standaloneParent = defineStandaloneRecipe({
+  parts: {
+    root: "p:1",
+    icon: "color:red",
+  },
+  variants: {
+    density: {
+      compact: {
+        root: "p:2",
+        icon: "opacity:50",
+      },
+    },
+  },
+  defaultVariants: {
+    density: "compact",
+  },
+});
+
+function customMerge(...inputs: ClassValue[]): string {
+  return inputs.filter((input): input is string => typeof input === "string" && input.length > 0).join(" > ");
+}
+
+export const defineCustomRecipe = createDefiner({
+  merge: customMerge,
+});
+
+export const customParent = defineCustomRecipe({
+  parts: {
+    root: "custom-parent-base",
+    icon: "custom-parent-icon",
+  },
+  variants: {
+    tone: {
+      base: {
+        root: "custom-parent-choice",
+        icon: "custom-parent-icon-choice",
+      },
+    },
+  },
+  defaultVariants: {
+    tone: "base",
+  },
+});
