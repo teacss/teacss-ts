@@ -286,6 +286,77 @@ describe("recipe composition", () => {
     expect(recipe({ state: "toString" } as never).constructor()).toEqual("constructor-base string-choice");
   });
 
+  it("does not inherit default selections from numeric Array.prototype properties", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    let resolveRoot = () => "";
+    Object.defineProperty(Array.prototype, "1", {
+      configurable: true,
+      value: "on",
+      writable: true,
+    });
+
+    try {
+      const recipe = defineRecipe({
+        parts: {
+          root: "base",
+        },
+        variants: {
+          first: {
+            off: {},
+          },
+          selected: {
+            on: {
+              root: "selected-without-input",
+            },
+          },
+        },
+      });
+      resolveRoot = recipe().root;
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "1");
+      } else {
+        Object.defineProperty(Array.prototype, "1", previousDescriptor);
+      }
+    }
+
+    expect(resolveRoot()).toEqual("base");
+  });
+
+  it("does not inherit variant fragments from numeric Array.prototype properties", () => {
+    const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let resolveRoot = () => "";
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      value: ["prototype-fragment"],
+      writable: true,
+    });
+
+    try {
+      const recipe = defineRecipe({
+        parts: {
+          root: "",
+        },
+        variants: {
+          tone: {
+            active: {
+              root: "declared-fragment",
+            },
+          },
+        },
+      });
+      resolveRoot = recipe({ tone: "active" }).root;
+    } finally {
+      if (previousDescriptor === undefined) {
+        Reflect.deleteProperty(Array.prototype, "0");
+      } else {
+        Object.defineProperty(Array.prototype, "0", previousDescriptor);
+      }
+    }
+
+    expect(resolveRoot()).toEqual("declared-fragment");
+  });
+
   it("rejects non-plain schema records and sparse schema arrays", () => {
     const customParts = Object.create({ root: "" });
     const customChoices = Object.create({ yes: {} });
@@ -306,6 +377,28 @@ describe("recipe composition", () => {
     expect(choicesError instanceof TypeError).toEqual(true);
     expect(compoundsError instanceof TypeError).toEqual(true);
     expect(conditionError instanceof TypeError).toEqual(true);
+  });
+
+  it("rejects condition arrays whose proxy length changes during validation", () => {
+    let lengthReads = 0;
+    const emptyCondition = new Proxy([], {
+      get(target, property, receiver) {
+        if (property === "length") {
+          lengthReads++;
+          return lengthReads === 1 ? 1 : 0;
+        }
+        return Reflect.get(target, property, receiver);
+      },
+    });
+    const error = captureError(() =>
+      defineRecipe({
+        parts: { root: "" },
+        variants: { tone: { primary: {} } },
+        compoundVariants: [{ tone: emptyCondition, className: { root: "" } }],
+      } as never),
+    );
+
+    expect(error instanceof TypeError).toEqual(true);
   });
 
   it("rejects empty choices, naked outputs, unknown targets, and invalid defaults", () => {

@@ -179,12 +179,15 @@ function assertPropsRecord(value: unknown, boundary: string): readonly string[] 
 function assertDenseArray(value: unknown, boundary: string, allowEmpty: boolean): readonly unknown[] {
   if (!Array.isArray(value)) throw recipeError(boundary, "expected an array");
   const keys = Object.keys(value);
-  if (!allowEmpty && value.length === 0) throw recipeError(boundary, "expected a non-empty array");
-  if (keys.length !== value.length) throw recipeError(boundary, "expected a dense own-indexed array");
+  const length = value.length;
+  if (!allowEmpty && length === 0) throw recipeError(boundary, "expected a non-empty array");
+  if (keys.length !== length) throw recipeError(boundary, "expected a dense own-indexed array");
   for (let index = 0; index < keys.length; index++) {
     if (keys[index] !== String(index)) throw recipeError(boundary, "expected a dense own-indexed array");
   }
-  return value;
+  const snapshot: unknown[] = [];
+  for (let index = 0; index < length; index++) snapshot.push(value[index]);
+  return snapshot;
 }
 
 function assertNonWhitespaceName(name: string, boundary: string): void {
@@ -198,20 +201,31 @@ function normalizeFragment(value: ClassValue): string | undefined {
 
 function appendFragment(target: (readonly string[] | undefined)[], index: number, fragment: string | undefined): void {
   if (fragment === undefined) return;
-  const existing = target[index];
+  const existing = propertyIsEnumerable.call(target, index) ? target[index] : undefined;
   target[index] = existing === undefined ? [fragment] : [...existing, fragment];
 }
 
-function cloneFragments(source: readonly (readonly string[] | undefined)[]): (readonly string[] | undefined)[] {
-  return source.map((fragments) => (fragments === undefined ? undefined : [...fragments]));
+function createDenseSlots<Value>(length: number): (Value | undefined)[] {
+  return new Array<Value | undefined>(length).fill(undefined);
 }
 
-function cloneVariants(source: readonly VariantPlan[]): VariantPlan[] {
+function cloneFragments(source: readonly (readonly string[] | undefined)[], length = source.length): (readonly string[] | undefined)[] {
+  const clone = createDenseSlots<readonly string[]>(length);
+  const sourceLength = Math.min(source.length, length);
+  for (let index = 0; index < sourceLength; index++) {
+    if (!propertyIsEnumerable.call(source, index)) continue;
+    const fragments = source[index];
+    if (fragments !== undefined) clone[index] = [...fragments];
+  }
+  return clone;
+}
+
+function cloneVariants(source: readonly VariantPlan[], partCount: number): VariantPlan[] {
   return source.map((variant) => {
     const choices: Record<string, ChoicePlan> = Object.create(null);
     for (const key of Object.keys(variant.choices)) {
       choices[key] = {
-        fragmentsByPart: cloneFragments(variant.choices[key].fragmentsByPart),
+        fragmentsByPart: cloneFragments(variant.choices[key].fragmentsByPart, partCount),
       };
     }
     return {
@@ -274,6 +288,7 @@ function compileParts(
       index = names.length;
       names.push(name);
       indexes[name] = index;
+      baseFragments.push(undefined);
     }
     appendFragment(baseFragments, index, normalizeFragment(parts[name] as ClassValue));
   }
@@ -285,11 +300,12 @@ function compileVariants(
   variantsValue: unknown,
   parent: CompiledPlan | undefined,
   partIndexes: Readonly<Record<string, number>>,
+  partCount: number,
 ): {
   readonly variants: VariantPlan[];
   readonly indexes: Record<string, number>;
 } {
-  const variants = parent === undefined ? [] : cloneVariants(parent.variants);
+  const variants = parent === undefined ? [] : cloneVariants(parent.variants, partCount);
   const indexes: Record<string, number> = Object.create(null);
   for (let index = 0; index < variants.length; index++) indexes[variants[index].name] = index;
   if (variantsValue === undefined) return { variants, indexes };
@@ -326,7 +342,7 @@ function compileVariants(
       const targetNames = assertSchemaRecord(targetValue, `definition.variants.${name}.${choiceName}`);
       const targetRecord = targetValue as PropertyRecord;
       const previousChoice = mutableChoices[choiceName];
-      const fragmentsByPart = previousChoice === undefined ? [] : cloneFragments(previousChoice.fragmentsByPart);
+      const fragmentsByPart = previousChoice === undefined ? createDenseSlots<readonly string[]>(partCount) : cloneFragments(previousChoice.fragmentsByPart, partCount);
 
       for (const targetName of targetNames) {
         const partIndex = partIndexes[targetName];
@@ -350,8 +366,13 @@ function compileVariants(
 }
 
 function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefined, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): SelectionState[] {
-  const defaults = parent === undefined ? new Array<SelectionState>(variants.length) : [...parent.defaultStates];
-  defaults.length = variants.length;
+  const defaults = createDenseSlots<SelectionState>(variants.length);
+  if (parent !== undefined) {
+    const parentLength = Math.min(parent.defaultStates.length, variants.length);
+    for (let index = 0; index < parentLength; index++) {
+      if (propertyIsEnumerable.call(parent.defaultStates, index)) defaults[index] = parent.defaultStates[index];
+    }
+  }
   if (defaultsValue === undefined) return defaults;
   if (defaultsValue === null) throw recipeError("definition.defaultVariants", "null is not allowed");
 
@@ -385,8 +406,14 @@ function compileConditionStates(value: unknown, variant: VariantPlan, boundary: 
   return states;
 }
 
-function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, partIndexes: Readonly<Record<string, number>>, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
-  const compounds = parent === undefined ? [] : [...parent.compounds];
+function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, partIndexes: Readonly<Record<string, number>>, partCount: number, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
+  const compounds =
+    parent === undefined
+      ? []
+      : parent.compounds.map((compound) => ({
+          conditions: compound.conditions,
+          fragmentsByPart: cloneFragments(compound.fragmentsByPart, partCount),
+        }));
   if (compoundsValue === undefined) return compounds;
   if (compoundsValue === null) throw recipeError("definition.compoundVariants", "null is not allowed");
 
@@ -418,7 +445,7 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const targetNames = assertSchemaRecord(classNameValue, `${entryBoundary}.className`);
     if (targetNames.length === 0) throw recipeError(`${entryBoundary}.className`, "expected at least one part target");
     const targetRecord = classNameValue as PropertyRecord;
-    const fragmentsByPart: (readonly string[] | undefined)[] = [];
+    const fragmentsByPart = createDenseSlots<readonly string[]>(partCount);
     for (const targetName of targetNames) {
       const partIndex = partIndexes[targetName];
       if (partIndex === undefined) throw recipeError(`${entryBoundary}.className.${targetName}`, "unknown part target");
@@ -449,12 +476,12 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
 
   const compiledParts = compileParts(definition.parts, parent);
   const variantsValue = keys.includes("variants") ? definition.variants : undefined;
-  const compiledVariants = compileVariants(variantsValue, parent, compiledParts.indexes);
+  const compiledVariants = compileVariants(variantsValue, parent, compiledParts.indexes, compiledParts.names.length);
   const defaultsValue = keys.includes("defaultVariants") ? definition.defaultVariants : undefined;
   const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
   const compoundsValue = keys.includes("compoundVariants") ? definition.compoundVariants : undefined;
-  const compounds = compileCompounds(compoundsValue, parent, compiledParts.indexes, compiledVariants.variants, compiledVariants.indexes);
-  const compoundsByPart: CompoundPlan[][] = [];
+  const compounds = compileCompounds(compoundsValue, parent, compiledParts.indexes, compiledParts.names.length, compiledVariants.variants, compiledVariants.indexes);
+  const compoundsByPart = createDenseSlots<CompoundPlan[]>(compiledParts.names.length);
   for (const compound of compounds) {
     for (let partIndex = 0; partIndex < compiledParts.names.length; partIndex++) {
       if (compound.fragmentsByPart[partIndex] === undefined) continue;
