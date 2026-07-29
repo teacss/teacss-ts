@@ -9,8 +9,8 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { escapeSelector } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
-import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { getOwn } from "@teacss/helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/helpers/css-syntax";
 import { resolveAttrSuffix } from "./attribute";
 import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";

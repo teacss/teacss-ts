@@ -14,7 +14,7 @@
  */
 
 import { type ConditionResolver, escapeSelector, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
+import { getOwn } from "@teacss/helpers";
 import type { ModeSelectors } from "../types";
 import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 

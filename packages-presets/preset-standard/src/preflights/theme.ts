@@ -1,7 +1,7 @@
 import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
-import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
-import { camelToKebab } from "@teacss/rule-helpers/value-resolvers";
+import { decodeCssIdentifier, getOwn } from "@teacss/helpers";
+import { camelToKebab } from "@teacss/helpers/value-resolvers";
 import { modeSelector } from "../conditions/media";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";

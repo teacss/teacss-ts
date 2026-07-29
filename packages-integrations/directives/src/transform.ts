@@ -1,6 +1,6 @@
 import type { MagicStringLike, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn } from "@teacss/helpers";
 import type { Rule } from "css-tree";
 import { parse, walk } from "css-tree";
 import { handleApply } from "./apply";

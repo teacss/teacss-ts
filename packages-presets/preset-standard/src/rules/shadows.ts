@@ -1,8 +1,8 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
-import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/rule-helpers";
-import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
-import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
-import { applyOpacity, hasInvalidTextShadowRadius, isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
+import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/helpers";
+import { topLevelWhitespaceSpans } from "@teacss/helpers/css-syntax";
+import { isCssColorValue } from "@teacss/helpers/css-value-syntax";
+import { applyOpacity, hasInvalidTextShadowRadius, isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/helpers/value-resolvers";
 import { colorHandler } from "../helpers";
 import type { Theme } from "../types";
 

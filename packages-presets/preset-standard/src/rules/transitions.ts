@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
-import { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
-import { resolveKeyword, resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
+import { getOwn, h, makeGlobalRules } from "@teacss/helpers";
+import { splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
+import { resolveKeyword, resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/helpers/value-resolvers";
 import * as constants from "../constants";
 import { resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";

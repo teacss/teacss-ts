@@ -15,7 +15,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
+import { splitTopLevelCommas } from "@teacss/helpers/css-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 import { isValidSelector, isWithinSelectorNestingBudget } from "./selector-syntax";
 

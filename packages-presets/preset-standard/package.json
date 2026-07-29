@@ -28,7 +28,7 @@
   "dependencies": {
     "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*"
+    "@teacss/helpers": "workspace:*"
   },
   "devDependencies": {
     "magic-string": "catalog:"

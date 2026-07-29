@@ -41,12 +41,12 @@ TeaCSS keeps three principles in view:
 │   ├── config/               # @teacss/config
 │   ├── runtime/              # @teacss/runtime
 │   ├── classes/              # @teacss/classes
-│   └── autocomplete/         # @teacss/autocomplete
+│   ├── autocomplete/         # @teacss/autocomplete
+│   └── helpers/              # @teacss/helpers
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-articles/      # @teacss/preset-articles
-│   ├── preset-icons/         # @teacss/preset-icons
-│   └── rule-helpers/         # @teacss/rule-helpers
+│   └── preset-icons/         # @teacss/preset-icons
 ├── packages-integrations/
 │   ├── teacss/               # teacss
 │   ├── bun/                  # @teacss/bun

@@ -1,4 +1,4 @@
-import { h } from "@teacss/rule-helpers";
+import { h } from "@teacss/helpers";
 import { classifyMaskExplicitStop, classifyMaskInferredStop, type MaskStopField } from "./mask-syntax";
 
 type ResolvedMaskStopField = "color" | "position";

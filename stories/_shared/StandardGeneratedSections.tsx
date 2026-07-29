@@ -1,4 +1,4 @@
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/helpers/constants";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { cssLearningDeclarations } from "./cssValueLearning";
 import { cssWideGuidanceRows } from "./cssWideKeywords";

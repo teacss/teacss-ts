@@ -1,4 +1,4 @@
-import { calcMaxWidthBySize } from "@teacss/rule-helpers";
+import { calcMaxWidthBySize } from "@teacss/helpers";
 
 interface ScreenTheme {
   breakpoint?: Record<string, string>;

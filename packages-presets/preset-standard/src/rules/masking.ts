@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/helpers";
 import * as constants from "../constants";
 import { placementMap } from "../helpers";
 import type { Theme } from "../types";

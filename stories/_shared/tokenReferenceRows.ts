@@ -1,4 +1,4 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
+import { globalKeywords } from "@teacss/helpers/constants";
 import type { RuleGuidanceRow, RuleReferenceGroup, RuleTokenGroup } from "./RuleTokenGallery";
 
 type ReferenceLikeRow = {

@@ -1,4 +1,4 @@
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";

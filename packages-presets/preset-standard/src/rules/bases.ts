@@ -1,5 +1,5 @@
 import type { CSSObject, Rule } from "@teacss/core";
-import { h } from "@teacss/rule-helpers";
+import { h } from "@teacss/helpers";
 import type { Theme } from "../types";
 
 function controlReset(display: "block" | "inline-block", textAlign: "inherit" | "start", extra: CSSObject = {}): CSSObject {

@@ -30,7 +30,7 @@ function buildExtension() {
     join(repoRoot, "packages-engine", "core", "src"),
     join(repoRoot, "packages-engine", "runtime", "src"),
     join(repoRoot, "packages-presets", "preset-standard", "src"),
-    join(repoRoot, "packages-presets", "rule-helpers", "src"),
+    join(repoRoot, "packages-engine", "helpers", "src"),
   ];
   for (const output of [extension, server]) {
     ensureFreshBuild({

@@ -1,7 +1,7 @@
 import { expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { globalKeywords, makeGlobalRules } from "@teacss/rule-helpers";
+import { globalKeywords, makeGlobalRules } from "@teacss/helpers";
 import { presetStandard } from "../src/index";
 import { tester } from "./testers";
 

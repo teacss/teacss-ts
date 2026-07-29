@@ -24,7 +24,7 @@ function buildServer() {
       join(repoRoot, "packages-engine", "core", "src"),
       join(repoRoot, "packages-engine", "runtime", "src"),
       join(repoRoot, "packages-presets", "preset-standard", "src"),
-      join(repoRoot, "packages-presets", "rule-helpers", "src"),
+      join(repoRoot, "packages-engine", "helpers", "src"),
     ],
     missingMessage: "[server.test] dist/server.js missing after `bun run --filter @teacss/language-server build`",
   });

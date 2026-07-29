@@ -14,8 +14,8 @@
  */
 
 import type { ConditionResolveContext, ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
-import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import { getOwn } from "@teacss/helpers";
+import { isCssLengthValue } from "@teacss/helpers/css-value-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 import { type BreakpointMap, DEFAULT_BREAKPOINTS } from "./vocabulary";
 

@@ -12,7 +12,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { getOwn } from "@teacss/rule-helpers";
+import { getOwn } from "@teacss/helpers";
 import { decodeConditionBracket } from "./bracket-value";
 import { isValidNthArgument, isWithinSelectorNestingBudget } from "./selector-syntax";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "./vocabulary";

@@ -51,7 +51,7 @@ Generation rules:
 | --- | --- |
 | `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
 | `@teacss/classes` | Generic runtime class joining, typed recipe composition, conflict resolution, extension hooks, and merger types. |
-| `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
+| `@teacss/helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-articles` | Fixed semantic-descendant utility `article:base` for readable long-form HTML. |
 | `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { h, makeArbitraryValueRule } from "@teacss/rule-helpers";
+import { h, makeArbitraryValueRule } from "@teacss/helpers";
 
 describe("dynamic rule builder integration", () => {
   it("is not affected by unfinished shared value-handler chains", () => {

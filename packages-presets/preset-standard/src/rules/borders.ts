@@ -1,7 +1,7 @@
 import { type CSSObject, type DynamicMatcher, type Rule, type RuleContext } from "@teacss/core";
-import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
-import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/helpers/css-syntax";
+import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, directionSort, isDirectionKey, radiusConflictKeys, radiusCornersForConflict, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";

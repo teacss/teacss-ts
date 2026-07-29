@@ -27,7 +27,7 @@
   "dependencies": {
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*",
+    "@teacss/helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "@types/css-tree": "catalog:",
     "css-tree": "catalog:"

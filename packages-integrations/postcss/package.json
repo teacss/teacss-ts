@@ -28,7 +28,7 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*",
+    "@teacss/helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "css-tree": "catalog:",
     "postcss": "catalog:",

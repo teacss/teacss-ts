@@ -1,4 +1,4 @@
-export { globalKeywords } from "@teacss/rule-helpers/constants";
+export { globalKeywords } from "@teacss/helpers/constants";
 
 export const breakpointKeywords = ["xs", "sm", "md", "lg", "xl"] as const;
 export const magnitudeKeywords = ["mini", "small", "medium", "large", "wide"] as const;

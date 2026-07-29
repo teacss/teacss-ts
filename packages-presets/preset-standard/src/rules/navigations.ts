@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalRules, makeStaticRules } from "@teacss/rule-helpers";
-import { inferNumericFunction, isCssString, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
-import { resolveKeyword } from "@teacss/rule-helpers/value-resolvers";
+import { h, makeGlobalRules, makeStaticRules } from "@teacss/helpers";
+import { inferNumericFunction, isCssString, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
+import { resolveKeyword } from "@teacss/helpers/value-resolvers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 

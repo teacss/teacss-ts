@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cssLengthUnits, globalKeywords, unitOnlyRE } from "@teacss/rule-helpers";
+import { cssLengthUnits, globalKeywords, unitOnlyRE } from "@teacss/helpers";
 
 describe("shared constants", () => {
   it("exports global CSS keywords", () => {

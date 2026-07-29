@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { h } from "@teacss/rule-helpers";
-import { hasDefiniteNegativeComponent, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
+import { h } from "@teacss/helpers";
+import { hasDefiniteNegativeComponent, normalizedCssIdentifier } from "@teacss/helpers/css-value-syntax";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 

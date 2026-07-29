@@ -1,6 +1,6 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, notLastChildSelector } from "@teacss/rule-helpers";
-import { isNonnegativeLengthValue } from "@teacss/rule-helpers/value-resolvers";
+import { defineProperty, h, notLastChildSelector } from "@teacss/helpers";
+import { isNonnegativeLengthValue } from "@teacss/helpers/value-resolvers";
 import * as constants from "../constants";
 import { applyColor } from "../helpers";
 import type { Theme } from "../types";

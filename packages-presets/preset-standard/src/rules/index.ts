@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { routeGlobalKeywordsToExactRules } from "@teacss/rule-helpers";
+import { routeGlobalKeywordsToExactRules } from "@teacss/helpers";
 import type { Theme } from "../types";
 import { adjustments } from "./adjustments";
 import { alignments } from "./alignments";

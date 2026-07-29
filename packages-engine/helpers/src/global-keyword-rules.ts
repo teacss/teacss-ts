@@ -4,6 +4,7 @@ import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames
 
 const globalKeywordPattern = globalKeywords.join("|");
 const globalKeywordSet = new Set<string>(globalKeywords);
+// Preserve the protocol key so rules produced before the package rename remain interoperable.
 const globalRuleName = Symbol.for("@teacss/rule-helpers/global-rule-name");
 
 type GlobalRuleMeta = RuleMeta & {

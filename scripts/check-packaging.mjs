@@ -307,7 +307,7 @@ function resolveRelativeRuntimeImport(importer, owner, specifier, report) {
 }
 
 function isInternalCoreImport(specifier) {
-  return specifier === "@teacss/core" || specifier.startsWith("@teacss/core/") || specifier === "@teacss/rule-helpers" || specifier.startsWith("@teacss/rule-helpers/") || specifier === "teacss/core" || specifier.startsWith("teacss/core/");
+  return specifier === "@teacss/core" || specifier.startsWith("@teacss/core/") || specifier === "@teacss/helpers" || specifier.startsWith("@teacss/helpers/") || specifier === "teacss/core" || specifier.startsWith("teacss/core/");
 }
 
 function resolveRuntimeImport(importer, owner, specifier, workspacePackages, report) {
@@ -645,7 +645,7 @@ function checkBrowserSafeMergeExport({ dist, manifest, root }, errors) {
     visited.add(current.file);
 
     for (const spec of importSpecifiers(readFileSync(current.file, "utf8"))) {
-      const forbidden = spec === "@teacss/core" || spec.startsWith("@teacss/core/") || spec === "@teacss/rule-helpers" || spec.startsWith("node:");
+      const forbidden = spec === "@teacss/core" || spec.startsWith("@teacss/core/") || spec === "@teacss/helpers" || spec.startsWith("node:");
       if (forbidden) {
         const key = `${current.file}\0${spec}`;
         if (!reported.has(key)) {

@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { resolveAlphaValue } from "@teacss/rule-helpers/value-resolvers";
+import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/helpers";
+import { resolveAlphaValue } from "@teacss/helpers/value-resolvers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 

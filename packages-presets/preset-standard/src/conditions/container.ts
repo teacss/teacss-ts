@@ -11,9 +11,9 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { getOwn, isCssIdentifier } from "@teacss/rule-helpers";
-import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
-import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import { getOwn, isCssIdentifier } from "@teacss/helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/helpers/css-syntax";
+import { isCssLengthValue } from "@teacss/helpers/css-value-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 import { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 

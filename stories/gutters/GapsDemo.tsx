@@ -1,4 +1,4 @@
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { cssLearningDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";

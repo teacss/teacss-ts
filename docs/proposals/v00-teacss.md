@@ -271,7 +271,7 @@ theme variables, invert utility, or merge plugin. Select it with
 `@preset "articles"`. Its fixed rule is enumerable and prefix-suggestible
 through TeaCSS autocomplete.
 
-`@teacss/rule-helpers` supplies framework-neutral builders, CSS identifier
+`@teacss/helpers` supplies framework-neutral builders, CSS identifier
 primitives, and constants for preset authors. Reusable TeaCSS value resolvers
 and theme-variable helpers are available from `./value-resolvers`; lightweight
 top-level scanners are available from `./css-syntax`; complete CSS grammar
@@ -283,9 +283,9 @@ property-side pseudo and variant helper APIs are not exported.
 
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
-| Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
+| Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete`, `@teacss/helpers` | Parsing and generation, CSS-entry resolution, integration state, completion candidates, and shared rule/value/CSS grammar helpers. |
 | Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
-| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary, the fixed semantic-descendant utility, and reusable preset-author mechanisms. |
+| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
 | Facade | `teacss` | Official `cn` and integration-owned `dr`, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |

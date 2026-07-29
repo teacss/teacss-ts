@@ -1,4 +1,4 @@
-import { globalKeywords } from "@teacss/rule-helpers";
+import { globalKeywords } from "@teacss/helpers";
 import { breakpointKeywords, containerKeywords, multiplierKeywords } from "../constants";
 
 export const shorthands = {

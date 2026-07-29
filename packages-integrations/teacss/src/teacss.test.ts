@@ -43,7 +43,7 @@ function emitDeclaration(fileName: string): string {
       "@teacss/preset-icons/merge": ["packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
-      "@teacss/rule-helpers": ["packages-presets/rule-helpers/src/index.ts"],
+      "@teacss/helpers": ["packages-engine/helpers/src/index.ts"],
     },
     removeComments: true,
     skipLibCheck: true,
