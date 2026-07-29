@@ -444,31 +444,17 @@ could advertise APIs missing from the runtime branch and are rejected. Finite
 required named interfaces are supported without a string index signature. Do
 not use `__proto__` as a schema name.
 
-For vocabulary-neutral, join-only output, use the standalone definer:
-
-```ts
-import { defineRecipe } from "@teacss/classes";
-
-const card = defineRecipe({
-  parts: {
-    root: "p:2 p:4",
-    header: "font-weight:700",
-  },
-});
-
-card().root(); // "p:2 p:4"
-```
-
-Advanced library authors can bind one custom merger. Export that exact definer
-when downstream consumers may extend the library's recipes:
+`@teacss/classes` does not provide a pre-bound `defineRecipe`. Integration
+authors bind one merger and export the resulting definer. Export that exact
+definer when downstream consumers may extend the integration's recipes:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineLibraryRecipe = createDefiner({ merge });
+export const defineRecipe = createDefiner({ merge });
 
-export const libraryButton = defineLibraryRecipe({
+export const libraryButton = defineRecipe({
   parts: {
     root: "p:2",
   },
@@ -477,15 +463,14 @@ export const libraryButton = defineLibraryRecipe({
 
 `createDefiner` is not exported from `teacss`, and its required field is
 `merge`, not `merger`. `@teacss/classes#RecipeDefiner` is its type-only named
-return contract, which keeps declarations compact when a library exports its
-custom definer. Definer identity is stricter than merger or declaration
+return contract, which keeps declarations compact when an integration exports
+its definer. Definer identity is stricter than merger or declaration
 compatibility.
 
-Normal recipe libraries peer-depend on and externalize `teacss`. Standalone
-recipe libraries peer-depend on and externalize `@teacss/classes`. Consumers
-deduplicate the owning runtime so both packages call the same pre-bound
-definer. Custom libraries also export the exact definer beside every parent
-intended for extension.
+Normal recipe libraries peer-depend on and externalize `teacss`. A custom
+integration peer-depends on `@teacss/classes` and exports its exact definer
+beside every parent intended for extension. Consumers deduplicate the
+integration that owns the definer.
 
 Recreating a custom definer, loading a duplicate or different-version runtime,
 or resolving a custom parent and definer from different loaded instances of the

@@ -124,61 +124,41 @@ unsafe schema name because ordinary object-literal syntax does not create a
 predictable own property for it; an explicitly constructed null-prototype
 runtime record can still carry that own name safely.
 
-### Standalone joining
+### Definer creation
 
-The `@teacss/classes#defineRecipe` export uses the same recipe model without
-semantic conflict resolution:
-
-```ts
-import { defineRecipe } from "@teacss/classes";
-
-const card = defineRecipe({
-  parts: {
-    root: "p:2 p:4",
-    header: "font-weight:700",
-  },
-});
-
-card().root(); // "p:2 p:4"
-```
-
-Use this entry for vocabulary-neutral recipe libraries that intentionally
-preserve conflicts. The pre-bound definer initializes on its first recipe call,
-so merger-only consumers can tree-shake the recipe compiler.
-
-### Custom merger binding
-
-Advanced library authors can bind one custom merger to a private definer:
+`@teacss/classes` exports the `createDefiner` factory, not a pre-bound
+`defineRecipe`. Each integration binds its own merger once and exports the
+result under the name appropriate for that integration:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
-const merge = createMerger({ conflicts, plugins });
-export const defineLibraryRecipe = createDefiner({ merge });
+export const merge = createMerger({ conflicts, plugins });
+export const defineRecipe = createDefiner({ merge });
 
-export const libraryButton = defineLibraryRecipe({
+export const libraryButton = defineRecipe({
   parts: {
     root: "p:2",
   },
 });
 ```
 
-`createDefiner` accepts the required `merge` field; there is no `merger` alias.
-Extension identity belongs to the exact definer function, not merely to the
-merger. Its return type is the type-only `RecipeDefiner` export, so a library
-can re-export its custom definer without inlining the complete generic recipe
-contract into generated declarations.
+`createDefiner` accepts the required `merge` field; there is no default merger
+and no `merger` alias. Extension identity belongs to the exact definer function,
+not merely to the merger. Its return type is the type-only `RecipeDefiner`
+export, so an integration can re-export its definer without inlining the
+complete generic recipe contract into generated declarations.
 
-Libraries that export normal recipes for downstream extension must peer-depend
-on and externalize `teacss`; standalone recipe libraries do the same for
-`@teacss/classes`. Consumers deduplicate that owning runtime. A custom recipe
-library additionally exports the exact custom definer used to create its
-parents. Recreating a definer, loading another physical or versioned runtime,
-or loading the parent and definer from different provider-package instances
-breaks extension identity even when declarations and merger behavior match.
-Deduplicating only `@teacss/classes` does not repair a duplicated custom-definer
-provider. `VariantProps` extraction is type-only and needs no runtime identity;
-only `extend` has this exact-identity requirement.
+Libraries that export official recipes for downstream extension peer-depend on
+and externalize `teacss`, which owns the official definer. A custom integration
+peer-depends on `@teacss/classes` and exports the exact definer used to create
+its parents. Consumers deduplicate that owning integration. Recreating a
+definer, loading another physical or versioned runtime, or loading the parent
+and definer from different provider-package instances breaks extension
+identity even when declarations and merger behavior match. Deduplicating only
+`@teacss/classes` does not repair a duplicated custom-definer provider.
+`VariantProps` extraction is type-only and needs no runtime identity; only
+`extend` has this exact-identity requirement.
 
 ## Class merging
 

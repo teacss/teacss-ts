@@ -777,13 +777,3 @@ export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner {
     return recipe;
   }) as RecipeDefiner;
 }
-
-const joinClassValues: RecipeMerger = (...inputs) => toClassString(inputs);
-let defaultRecipeDefiner: RecipeDefiner | undefined;
-
-export const defineRecipe = ((definition: unknown) => {
-  defaultRecipeDefiner ??= createDefiner({
-    merge: joinClassValues,
-  });
-  return defaultRecipeDefiner(definition as never);
-}) as RecipeDefiner;

@@ -59,13 +59,14 @@ Generation rules:
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Reserve the term recipe for the typed runtime composition created by
-`@teacss/classes#defineRecipe` or `teacss#defineRecipe`. Core and preset rules
+Reserve the term recipe for typed runtime composition created by an
+integration-owned definer such as `teacss#defineRecipe`. Core and preset rules
 remain utilities; multi-declaration rule-layer tokens are composite utilities.
-Use normal `teacss#defineRecipe` first; it is bound once to the official `cn`.
-Use standalone `@teacss/classes#defineRecipe` only when join-only output is
-intended, and `@teacss/classes#createDefiner({ merge })` only to bind an
-advanced custom merger. `createDefiner` is not exported from `teacss`.
+Use normal `teacss#defineRecipe` first; the integration creates it once from
+the official `cn`. `@teacss/classes` exports
+`createDefiner({ merge })`, not a pre-bound `defineRecipe`; custom integrations
+create and export their own definer. `createDefiner` is not exported from
+`teacss`.
 
 Every recipe definition explicitly owns `parts.root`; additional parts,
 variant-choice fragments, and compound `className` output are part maps. A
@@ -87,14 +88,14 @@ Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
 
 Extension accepts one parent created by the exact same definer, and every child
 still declares `parts.root`. Normal recipe libraries peer-depend on and
-externalize `teacss`; standalone libraries do the same for
-`@teacss/classes`; consumers deduplicate the owning runtime. Custom recipe
-libraries export the exact custom definer alongside extendable parents. A
-recreated definer, duplicate or different-version runtime, or parent and
-definer loaded from different provider-package instances fails extension
-identity even when types and mergers match. Deduplicating only
-`@teacss/classes` is insufficient when a custom-definer provider is duplicated.
-`VariantProps` extraction needs no runtime identity; only `extend` does.
+externalize `teacss`; custom integrations peer-depend on `@teacss/classes` and
+export the exact custom definer alongside extendable parents. Consumers
+deduplicate the integration that owns the definer. A recreated definer,
+duplicate or different-version runtime, or parent and definer loaded from
+different provider-package instances fails extension identity even when types
+and mergers match. Deduplicating only `@teacss/classes` is insufficient when a
+custom-definer provider is duplicated. `VariantProps` extraction needs no
+runtime identity; only `extend` does.
 
 Import custom merger and plugin APIs only from `@teacss/classes`.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or

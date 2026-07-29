@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import * as classes from "./index";
-import { createDefiner, defineRecipe } from "./index";
+import { createDefiner } from "./index";
+import { toClassString } from "./merge";
+
+const defineRecipe = createDefiner({
+  merge: (...inputs) => toClassString(inputs),
+});
 
 function captureError(run: () => unknown): unknown {
   try {
@@ -12,7 +17,7 @@ function captureError(run: () => unknown): unknown {
 }
 
 describe("recipe composition", () => {
-  it("defines lazy root-only and multi-part standalone recipes", () => {
+  it("defines root-only and multi-part recipes", () => {
     const root = defineRecipe({
       parts: {
         root: "p:2",
@@ -94,7 +99,8 @@ describe("recipe composition", () => {
     expect(mergerReads).toEqual(0);
   });
 
-  it("does not expose superseded recipe names", () => {
+  it("exposes the recipe factory without an integration-owned definer", () => {
+    expect("defineRecipe" in classes).toEqual(false);
     expect("defineVariants" in classes).toEqual(false);
     expect("recipe" in classes).toEqual(false);
     expect("dr" in classes).toEqual(false);
@@ -1548,14 +1554,14 @@ describe("recipe composition", () => {
     const merge = (...inputs: unknown[]) => inputs.join(" ");
     const first = createDefiner({ merge });
     const second = createDefiner({ merge });
-    const standaloneParent = defineRecipe({ parts: { root: "" } });
+    const localParent = defineRecipe({ parts: { root: "" } });
     const customParent = first({ parts: { root: "" } });
 
-    const standaloneError = captureError(() => first({ extend: standaloneParent, parts: { root: "" } }));
+    const localError = captureError(() => first({ extend: localParent, parts: { root: "" } }));
     const customError = captureError(() => second({ extend: customParent, parts: { root: "" } }));
     const wrappedError = captureError(() => first({ extend: ((props?: unknown) => customParent(props as never)) as typeof customParent, parts: { root: "" } }));
 
-    expect(standaloneError instanceof Error ? standaloneError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
+    expect(localError instanceof Error ? localError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
     expect(customError instanceof Error ? customError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
     expect(wrappedError instanceof Error ? wrappedError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
   });

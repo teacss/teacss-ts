@@ -278,10 +278,11 @@ const extensionExample = `const featuredAction = defineRecipe({
 const recipeEntryExample = `// Normal applications: conflicts resolve with the official cn.
 import { defineRecipe } from "teacss";
 
-// Join-only libraries: conflicting tokens are preserved.
-import {
-  defineRecipe as defineJoinOnlyRecipe,
-} from "@teacss/classes";`;
+// custom-integration.ts
+import { createDefiner, createMerger } from "@teacss/classes";
+
+const merge = createMerger({ conflicts, plugins });
+export const defineRecipe = createDefiner({ merge });`;
 
 export function Classes() {
   const [active, setActive] = useState(false);
@@ -447,7 +448,7 @@ export function Classes() {
         </div>
         <GuideCode language="ts">{recipeEntryExample}</GuideCode>
         <GuideNote>
-          Use <code>teacss#defineRecipe</code> in normal applications. The standalone <code>@teacss/classes#defineRecipe</code> intentionally joins class values without semantic conflict resolution.
+          Use <code>teacss#defineRecipe</code> in normal applications. <code>@teacss/classes</code> exports <code>createDefiner</code>, not a pre-bound <code>defineRecipe</code>; every integration owns the definer created with its merger.
         </GuideNote>
       </GuideStep>
     </GuidePage>

@@ -282,7 +282,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary, the fixed semantic-descendant utility, and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn` and pre-bound `defineRecipe`, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+| Facade | `teacss` | Official `cn` and integration-owned `defineRecipe`, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive
@@ -291,10 +291,11 @@ aggregation. CLI, directives, inspector, language service/server, and the
 separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
-The term recipe is reserved for the typed runtime composition created by
-`@teacss/classes#defineRecipe` or its pre-bound `teacss#defineRecipe` facade.
-Core and preset rules remain utilities; rule-layer tokens that emit a
-coordinated declaration set are composite utilities, not recipes.
+The term recipe is reserved for typed runtime composition created by a definer
+from `@teacss/classes#createDefiner`, such as the integration-owned
+`teacss#defineRecipe`. Core and preset rules remain utilities; rule-layer
+tokens that emit a coordinated declaration set are composite utilities, not
+recipes.
 
 ## Runtime Recipes
 
@@ -425,15 +426,14 @@ callers narrow conditional schemas and parents before `defineRecipe()`. Finite
 required named interfaces are accepted without a string index signature.
 `__proto__` is reserved as a statically unsafe schema name.
 
-`@teacss/classes#defineRecipe` is the standalone pre-bound definer. It uses the
-same recipe model but joins class values without semantic conflict resolution.
-Both official pre-bound definers initialize on their first recipe call, so
-merger-only consumers can tree-shake the recipe compiler.
-Advanced authors bind one merger through
-`@teacss/classes#createDefiner({ merge })`; `createDefiner` is not exported
-from `teacss`, and there is no `merger` option alias. Its type-only
+`@teacss/classes` exports `createDefiner({ merge })`, not a pre-bound
+`defineRecipe`. Each integration binds its own merger and exports the resulting
+definer; `teacss` lazily creates the official `defineRecipe` from its
+standard-and-icon `cn` so `cn`-only consumers can tree-shake the recipe
+compiler. `createDefiner` is not exported from `teacss`, there is no default
+merger, and there is no `merger` option alias. The type-only
 `RecipeDefiner` return type is exported from `@teacss/classes` so downstream
-declaration builds can name an exported custom definer without expanding its
+declaration builds can name an integration-owned definer without expanding its
 generic contract.
 
 Each definer owns a private exact-identity extension registry. Recreating a
@@ -441,12 +441,12 @@ custom definer with the same merger, loading another physical or versioned
 runtime, or using a parent and definer from different loaded provider-package
 instances does not preserve extension identity even when TypeScript
 declarations are compatible. Normal recipe libraries therefore peer-depend on
-and externalize `teacss`; standalone libraries do the same for
-`@teacss/classes`; consumers deduplicate the owning runtime. A custom-definer
-library also exports the exact definer used for every parent intended for
-downstream extension. Deduplicating only `@teacss/classes` is insufficient when
-the custom-definer provider itself is duplicated. `VariantProps` extraction
-does not require runtime identity; only `extend` does.
+and externalize `teacss`. Custom integrations peer-depend on
+`@teacss/classes`, export the exact definer used for every parent intended for
+downstream extension, and are themselves deduplicated by consumers.
+Deduplicating only `@teacss/classes` is insufficient when the custom-definer
+provider itself is duplicated. `VariantProps` extraction does not require
+runtime identity; only `extend` does.
 
 ## Runtime Class Merging
 

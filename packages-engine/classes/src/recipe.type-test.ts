@@ -1,4 +1,8 @@
-import { type ClassProp, type ConflictMeta, createDefiner, createMerger, defineRecipe, type VariantProps } from "./index";
+import { type ClassProp, type ConflictMeta, createDefiner, createMerger, type VariantProps } from "./index";
+
+const defineRecipe = createDefiner({
+  merge: () => "",
+});
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? ((<Value>() => Value extends Right ? 1 : 2) extends <Value>() => Value extends Left ? 1 : 2 ? true : false) : false;
 

@@ -20,7 +20,7 @@ describe("packaging policy", () => {
 
   it("requires exact-identity failures to be contextual recipe TypeErrors", () => {
     expect(
-      recipeIdentityFailureError("standalone copy", () => {
+      recipeIdentityFailureError("@teacss/classes copy", () => {
         throw new TypeError("[TeaCSS recipe] definition.extend: expected a recipe created by this definer");
       }),
     ).toEqual(undefined);

@@ -1,6 +1,6 @@
 import * as classesEntry from "@teacss/classes";
-import { type VariantProps as ClassesVariantProps, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
-import { customParent, defineCustomRecipe, normalParent, standaloneParent } from "@teacss-fixture/recipe-library";
+import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
+import { customParent, defineCustomRecipe, normalParent } from "@teacss-fixture/recipe-library";
 import * as normalEntry from "teacss";
 import { type ClassProp, defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
@@ -39,7 +39,7 @@ interface InvalidValueUnionVariants {
   tone: InvalidValueUnionChoices;
 }
 
-const namedInterfaceRecipe = defineStandaloneRecipe({
+const namedInterfaceRecipe = defineCustomRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
   parts: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
@@ -145,31 +145,6 @@ defineNormalRecipe({
   extend: undefined,
 });
 
-const standaloneChild = defineStandaloneRecipe({
-  extend: standaloneParent,
-  parts: {
-    root: "p:3",
-    badge: "p:1",
-  },
-  variants: {
-    density: {
-      compact: {
-        root: "p:4",
-        icon: "opacity:80",
-      },
-    },
-  },
-  compoundVariants: [
-    {
-      density: "compact",
-      className: {
-        root: "p:5",
-        icon: "color:blue",
-      },
-    },
-  ],
-});
-
 const customChild = defineCustomRecipe({
   extend: customParent,
   parts: {
@@ -200,9 +175,6 @@ function assertDeclarationInference() {
     size: "small",
     emphasis: "high",
   });
-  const standaloneStyles = standaloneChild({
-    density: "compact",
-  });
   const customStyles = customChild({
     tone: "base",
   });
@@ -232,10 +204,6 @@ function assertDeclarationInference() {
     tone: "accent",
     size: "large",
   });
-  standaloneStyles.icon({
-    density: "compact",
-    className: "color:green",
-  });
   customStyles.label({
     tone: null,
     className: "custom-caller",
@@ -263,7 +231,7 @@ function assertDeclarationInference() {
 
   const invalidNamedCompounds: readonly InvalidNamedCompound[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
 
-  defineStandaloneRecipe({
+  defineCustomRecipe({
     // @ts-expect-error Built declarations reject unknown named compound targets.
     compoundVariants: invalidNamedCompounds,
     parts: { icon: "", root: "" } as NamedParts,
@@ -281,7 +249,7 @@ function assertDeclarationInference() {
     },
   };
 
-  defineStandaloneRecipe({
+  defineCustomRecipe({
     parts: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
@@ -296,7 +264,6 @@ function assertDeclarationInference() {
   type CompletedBoolean = Assert<Equal<NormalPropsFromClasses["active"], "true" | "false" | boolean | null | undefined>>;
   type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
-  type StandalonePartKeys = Assert<Equal<keyof typeof standaloneStyles, "root" | "icon" | "badge">>;
   type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon" | "label">>;
   void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
@@ -305,7 +272,6 @@ function assertDeclarationInference() {
   void (0 as unknown as CompletedBoolean);
   void (0 as unknown as ExactOptionalParameters);
   void (0 as unknown as ExactOptionalReturn);
-  void (0 as unknown as StandalonePartKeys);
   void (0 as unknown as CustomPartKeys);
 
   // @ts-expect-error Child choices do not mutate the package A parent declaration.
@@ -319,8 +285,8 @@ function assertEqual(label: string, actual: string, expected: string): void {
 }
 
 export function runRecipeFixture(): void {
-  if ("defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
-    throw new Error("@teacss/classes exposes a superseded recipe runtime export");
+  if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
+    throw new Error("@teacss/classes exposes an integration-owned or superseded recipe runtime export");
   }
   if ("createDefiner" in normalEntry || "defineVariants" in normalEntry || "recipe" in normalEntry || "dr" in normalEntry || "createRecipeDefiner" in normalEntry) {
     throw new Error("teacss exposes an advanced or superseded recipe runtime export");
@@ -346,19 +312,6 @@ export function runRecipeFixture(): void {
   assertEqual("normal label", normalLabel, "color:blue-700 p:2");
   assertEqual("normal badge", normalBadge, "font-weight:700 p:3");
 
-  const standaloneStyles = standaloneChild({
-    density: "compact",
-  });
-  const standaloneRoot = standaloneStyles.root({
-    className: "p:6",
-  });
-  const standaloneIcon = standaloneStyles.icon({
-    className: "color:green",
-  });
-
-  assertEqual("standalone root", standaloneRoot, "p:1 p:3 p:2 p:4 p:5 p:6");
-  assertEqual("standalone icon", standaloneIcon, "color:red opacity:50 opacity:80 color:blue color:green");
-
   const customStyles = customChild({
     tone: "base",
   });
@@ -375,8 +328,6 @@ export function runRecipeFixture(): void {
       normalIcon,
       normalLabel,
       normalRoot,
-      standaloneIcon,
-      standaloneRoot,
     }),
   );
 }

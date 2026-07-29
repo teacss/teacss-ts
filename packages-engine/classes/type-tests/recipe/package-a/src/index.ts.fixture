@@ -1,4 +1,4 @@
-import { type ClassValue, createDefiner, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
+import { type ClassValue, createDefiner } from "@teacss/classes";
 import { defineRecipe as defineNormalRecipe } from "teacss";
 
 export const normalParent = defineNormalRecipe({
@@ -22,24 +22,6 @@ export const normalParent = defineNormalRecipe({
   defaultVariants: {
     tone: "neutral",
     active: true,
-  },
-});
-
-export const standaloneParent = defineStandaloneRecipe({
-  parts: {
-    root: "p:1",
-    icon: "color:red",
-  },
-  variants: {
-    density: {
-      compact: {
-        root: "p:2",
-        icon: "opacity:50",
-      },
-    },
-  },
-  defaultVariants: {
-    density: "compact",
   },
 });
 

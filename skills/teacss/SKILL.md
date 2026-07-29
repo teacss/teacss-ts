@@ -41,13 +41,13 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
-- Prefer normal `teacss#defineRecipe`, which is bound to the official `cn`.
-  Use standalone `@teacss/classes#defineRecipe` for join-only output and
-  `@teacss/classes#createDefiner({ merge })` for an advanced custom merger.
-  `@teacss/classes#RecipeDefiner` is the type-only named return contract for a
-  custom definer exported by a library.
-  Never invent alternate recipe names, a `merger` option alias, or a
-  `createDefiner` export from `teacss`.
+- Prefer normal `teacss#defineRecipe`, which the integration creates from the
+  official `cn`. `@teacss/classes` exports
+  `createDefiner({ merge })`, not a pre-bound `defineRecipe`; custom
+  integrations create and export their own definer.
+  `@teacss/classes#RecipeDefiner` is the type-only named return contract for an
+  integration-owned definer. Never invent alternate recipe factory names, a
+  `merger` option alias, or a `createDefiner` export from `teacss`.
 - Reserve the term recipe for the typed runtime composition created by
   `defineRecipe`. Core and preset rules are utilities; call a rule-layer token
   that emits a coordinated declaration set a composite utility, not a recipe.
@@ -64,11 +64,11 @@ make output easy to infer from the token text.
   responsive behavior in static suffix-condition values such as `p:4@md`, not
   in responsive variant objects.
 - Extend only through the exact definer that created the parent. Recipe
-  libraries peer-depend on and externalize the owning `teacss` or
-  `@teacss/classes` runtime, consumers deduplicate it, and custom libraries
-  export their exact definer. Recreated definers, duplicate runtimes, different
-  versions, or mismatched provider-package instances do not preserve extension
-  identity. `VariantProps` extraction does not require runtime identity.
+  libraries peer-depend on and externalize the integration that owns that
+  definer, consumers deduplicate it, and custom integrations export their exact
+  definer. Recreated definers, duplicate runtimes, different versions, or
+  mismatched provider-package instances do not preserve extension identity.
+  `VariantProps` extraction does not require runtime identity.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that

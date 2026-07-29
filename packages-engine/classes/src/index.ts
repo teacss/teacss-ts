@@ -14,4 +14,4 @@ export type {
 } from "./merge";
 export { createMerger, MERGE_OPAQUE, MergerProtocolError } from "./merge";
 export type { ClassProp, RecipeDefiner, VariantProps } from "./recipe";
-export { createDefiner, defineRecipe } from "./recipe";
+export { createDefiner } from "./recipe";

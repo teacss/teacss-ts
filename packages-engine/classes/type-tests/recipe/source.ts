@@ -1,8 +1,12 @@
-import { type ConflictMeta, createDefiner, createMerger, defineRecipe as defineStandaloneRecipe, type VariantProps } from "@teacss/classes";
+import { type ConflictMeta, createDefiner, createMerger, type VariantProps } from "@teacss/classes";
 import { defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
+
+const defineRecipe = createDefiner({
+  merge: () => "",
+});
 
 function assertSourceEntryInference() {
   const normal = defineNormalRecipe({
@@ -18,7 +22,7 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const standalone = defineStandaloneRecipe({
+  const generated = defineRecipe({
     parts: {
       root: "",
     },
@@ -51,7 +55,7 @@ function assertSourceEntryInference() {
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
 
   normal({ tone: "neutral" }).icon({ tone: null, className: "color:red" });
-  standalone({ active: false }).root({ active: true, className: "opacity:50" });
+  generated({ active: false }).root({ active: true, className: "opacity:50" });
   custom({ size: "large" }).root({ size: null, className: "p:2" });
 
   // @ts-expect-error Public createDefiner rejects callable options.
@@ -62,8 +66,8 @@ function assertSourceEntryInference() {
   const invalidExtractedDefinerOptions: ExtractedDefinerOptions = callableOptions;
   void invalidExtractedDefinerOptions;
 
-  // @ts-expect-error Public defineRecipe rejects callable definitions.
-  defineStandaloneRecipe(callableDefinition);
+  // @ts-expect-error Generated definers reject callable definitions.
+  defineRecipe(callableDefinition);
 
   // @ts-expect-error Public recipes reject callable props.
   normal(callableRecipeProps);
@@ -72,10 +76,10 @@ function assertSourceEntryInference() {
   normal().icon(callablePartProps);
 
   type NormalKeys = Assert<Equal<keyof NormalVariantProps<typeof normal>, "tone">>;
-  type StandaloneKeys = Assert<Equal<keyof VariantProps<typeof standalone>, "active">>;
+  type GeneratedKeys = Assert<Equal<keyof VariantProps<typeof generated>, "active">>;
   type CustomKeys = Assert<Equal<keyof VariantProps<typeof custom>, "size">>;
   void (0 as unknown as NormalKeys);
-  void (0 as unknown as StandaloneKeys);
+  void (0 as unknown as GeneratedKeys);
   void (0 as unknown as CustomKeys);
 }
 
@@ -117,7 +121,7 @@ function assertNamedInterfaceInference() {
   const conflicts: ConflictMeta<Keywords, Overlaps> = { keywords, overlaps };
   const invalidKeywords: InvalidKeywords = { p: Symbol("invalid") };
   const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
-  const recipe = defineStandaloneRecipe({
+  const recipe = defineRecipe({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
     parts: { icon: "", root: "" } as Parts,
     variants: {
@@ -210,22 +214,22 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  defineStandaloneRecipe({ parts, variants: optionalInvalidVariants });
+  defineRecipe({ parts, variants: optionalInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use known parts.
-  defineStandaloneRecipe({ parts, variants: unionInvalidVariants });
+  defineRecipe({ parts, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  defineStandaloneRecipe({ parts, variants: unionInvalidValueVariants });
+  defineRecipe({ parts, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as public parts records.
-  defineStandaloneRecipe({ parts: callableParts });
+  defineRecipe({ parts: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  defineStandaloneRecipe({ parts, variants: { tone: { neutral: callableTarget } } });
+  defineRecipe({ parts, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  defineStandaloneRecipe({ compoundVariants: [callableCompoundEntry], parts, variants: { tone: { neutral: { root: "" } } } });
+  defineRecipe({ compoundVariants: [callableCompoundEntry], parts, variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;

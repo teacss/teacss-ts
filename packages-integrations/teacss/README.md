@@ -180,36 +180,28 @@ const primaryButton = defineRecipe({
 });
 ```
 
-The standalone `@teacss/classes#defineRecipe` uses the same contract but only
-joins class values, so conflicting tokens remain. Advanced authors bind a
-custom merger once:
+`@teacss/classes` exports the factory rather than a pre-bound definer. This
+integration creates its own `defineRecipe` from the official `cn`; custom
+integrations follow the same boundary with their own merger:
 
 ```ts
-import { createDefiner, createMerger, defineRecipe as defineStandaloneRecipe } from "@teacss/classes";
-
-const card = defineStandaloneRecipe({
-  parts: {
-    root: "p:2 p:4",
-  },
-});
+import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineLibraryRecipe = createDefiner({ merge });
+export const defineRecipe = createDefiner({ merge });
 ```
 
 `createDefiner` and its type-only `RecipeDefiner` return type are intentionally
 available only from `@teacss/classes`; the named return type keeps declarations
-for exported custom definers compact.
-Normal recipe libraries peer-depend on and externalize `teacss`; standalone
-recipe libraries peer-depend on and externalize `@teacss/classes`. Consumers
-deduplicate the owning runtime. Libraries exporting custom parents for
-downstream extension also export the exact custom definer that created them.
-Recreating a definer, loading another runtime copy or version, or resolving the
-parent and definer from different provider-package instances breaks extension
-identity even if the declarations and merger are compatible. Deduplicating
-only `@teacss/classes` is insufficient for a duplicated custom-definer
-provider. `VariantProps` extraction does not need runtime identity; `extend`
-does.
+for exported integration-owned definers compact. Normal recipe libraries
+peer-depend on and externalize `teacss`. A custom integration peer-depends on
+`@teacss/classes` and exports the exact definer used for extendable parents.
+Consumers deduplicate the owning integration. Recreating a definer, loading
+another runtime copy or version, or resolving the parent and definer from
+different provider-package instances breaks extension identity even if the
+declarations and merger are compatible. Deduplicating only `@teacss/classes`
+is insufficient for a duplicated custom-definer provider. `VariantProps`
+extraction does not need runtime identity; `extend` does.
 
 ## Runtime Class Merging
 

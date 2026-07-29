@@ -1,5 +1,10 @@
 import { cpus } from "node:os";
-import { defineRecipe } from "../src/index";
+import { createDefiner } from "../src/index";
+import { toClassString } from "../src/merge";
+
+const defineRecipe = createDefiner({
+  merge: (...inputs) => toClassString(inputs),
+});
 
 const WARMUP_ITERATIONS = 5_000;
 const SAMPLE_ITERATIONS = 20_000;

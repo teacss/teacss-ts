@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 //      graphs stay synchronous, browser-safe, I/O-free, and independent of
 //      internal Core helpers, Node builtins, and third-party runtime imports.
 //   4. Every merge-runtime entry reports direct and deduplicated reachable raw
-//      / gzip sizes. The standalone classes graph, default `teacss` graph, and
+//      / gzip sizes. The `@teacss/classes` graph, default `teacss` graph, and
 //      standard direct entry stay within their budgets so lookup data cannot
 //      silently bloat consumers.
 //   5. Every public npm tarball carries the repository's MIT license.
@@ -518,8 +518,8 @@ export const providerRecipe = defineProviderRecipe({
       writeFileSync(join(providerRoot, "index.js"), providerSource);
     }
 
-    const fixtureSource = `import * as standaloneA from "./classes-a/node_modules/@teacss/classes/dist/index.js";
-import * as standaloneB from "./classes-b/node_modules/@teacss/classes/dist/index.js";
+    const fixtureSource = `import * as classesA from "./classes-a/node_modules/@teacss/classes/dist/index.js";
+import * as classesB from "./classes-b/node_modules/@teacss/classes/dist/index.js";
 import { createDefiner } from "@teacss/classes";
 import * as normalA from "./normal-a/node_modules/teacss/dist/index.js";
 import * as normalB from "./normal-b/node_modules/teacss/dist/index.js";
@@ -541,9 +541,12 @@ function capture(label, operation) {
   }
 }
 
-const standaloneParent = standaloneA.defineRecipe({
+const sharedMerge = (...values) => values.filter(Boolean).join("|");
+const defineClassesRecipeA = classesA.createDefiner({ merge: sharedMerge });
+const defineClassesRecipeB = classesB.createDefiner({ merge: sharedMerge });
+const classesParent = defineClassesRecipeA({
   parts: {
-    root: "standalone:parent",
+    root: "classes:parent",
   },
 });
 const normalParent = normalA.defineRecipe({
@@ -551,7 +554,6 @@ const normalParent = normalA.defineRecipe({
     root: "normal:parent",
   },
 });
-const sharedMerge = (...values) => values.filter(Boolean).join("|");
 const customA = createDefiner({ merge: sharedMerge });
 const customB = createDefiner({ merge: sharedMerge });
 const customParent = customA({
@@ -561,11 +563,11 @@ const customParent = customA({
 });
 
 const results = [
-  capture("standalone @teacss/classes runtime copies", () =>
-    standaloneB.defineRecipe({
-      extend: standaloneParent,
+  capture("createDefiner across @teacss/classes runtime copies", () =>
+    defineClassesRecipeB({
+      extend: classesParent,
       parts: {
-        root: "standalone:child",
+        root: "classes:child",
       },
     }),
   ),

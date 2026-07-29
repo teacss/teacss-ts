@@ -147,10 +147,11 @@ const primaryButton = defineRecipe({
 });
 ```
 
-For join-only output, import the standalone `defineRecipe` from
-`@teacss/classes`. Library authors with a custom merger bind it once through
-`createDefiner({ merge })`; its type-only `RecipeDefiner` return contract keeps
-an exported custom definer nameable in generated declarations.
+`@teacss/classes` deliberately exports `createDefiner`, not a pre-bound
+`defineRecipe`. Integration authors bind their merger once through
+`createDefiner({ merge })` and export the resulting integration-owned definer.
+Its type-only `RecipeDefiner` return contract keeps that exported definer
+nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
 union-valued schemas and avoid open index signatures before passing parts,
@@ -191,7 +192,7 @@ property utilities. Document-root and shadow-host defaults come from the
 standard preset's automatic preflight instead of a reset utility.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
-preset-local `cn`, and `@teacss/classes` when only the standalone class APIs or
+preset-local `cn`, and `@teacss/classes` when only low-level class factories or
 custom plugin metadata are needed.
 
 ## Standard Shortcuts
