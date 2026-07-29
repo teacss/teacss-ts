@@ -99,8 +99,9 @@ Grouped utilities can share the same condition:
 
 ## Runtime Recipes
 
-The all-in-one entry exports the normal `dr`, bound once to its exact
-official `cn`:
+The all-in-one entry exports the normal `dr`, bound once to its exact official
+`cn`. The name `dr` is short for `defineRecipe`; the integration exports that
+concise name rather than a separate `defineRecipe` symbol:
 
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";

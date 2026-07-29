@@ -61,10 +61,11 @@ Generation rules:
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
 integration-owned `dr`, including `teacss#dr`. `createDefiner` constructs that
-integration-owned `dr`; it does not introduce another recipe concept. Core and
-preset rules remain utilities; multi-declaration rule-layer tokens are
-composite utilities. The retired Core structured recipe model is not current
-TeaCSS behavior.
+integration-owned `dr`; it does not introduce another recipe concept. The name
+`dr` is short for `defineRecipe`; integrations export that concise name rather
+than a separate `defineRecipe` symbol. Core and preset rules remain utilities;
+multi-declaration rule-layer tokens are composite utilities. The retired Core
+structured recipe model is not current TeaCSS behavior.
 Use normal `teacss#dr` first; the integration creates it once from
 the official `cn`. `@teacss/classes` exports
 `createDefiner({ merge })` and no pre-bound definer; custom integrations

@@ -397,7 +397,8 @@ export function Classes() {
 
       <h2 className={apiSectionTitleClassName}>Part 2 · dr</h2>
       <GuideParagraph>
-        In TeaCSS, <GuideStrong>recipe</GuideStrong> means only the typed runtime class composition created by <GuideStrong>dr</GuideStrong>. Core and preset rules remain utilities.
+        In TeaCSS, <GuideStrong>recipe</GuideStrong> means only the typed runtime class composition created by <GuideStrong>dr</GuideStrong>. The name <GuideStrong>dr</GuideStrong> is short for <code>defineRecipe</code>; integrations export that concise name rather than a separate <code>defineRecipe</code> symbol. Core
+        and preset rules remain utilities.
       </GuideParagraph>
       <GuideSummary ariaLabel="dr API overview" items={recipeSummary} />
 

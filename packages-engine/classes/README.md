@@ -10,9 +10,10 @@ merger plugins.
 
 ## Recipe composition
 
-Most applications should use the normal definer from `teacss`. It is pre-bound
-to the official standard-and-icon `cn`, so conflicts are resolved inside each
-recipe output.
+Most applications should use the normal `dr` definer from `teacss`. The name
+`dr` is short for `defineRecipe`; integrations export that concise name rather
+than a separate `defineRecipe` symbol. It is pre-bound to the official
+standard-and-icon `cn`, so conflicts are resolved inside each recipe output.
 
 Use a primitive string for `styles` when a recipe styles one element. Variant
 choices and compound outputs are strings, and calling the recipe returns the

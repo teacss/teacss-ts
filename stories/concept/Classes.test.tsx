@@ -36,7 +36,8 @@ describe("concept/classes", () => {
     expect(html.includes("p:invalid")).toEqual(true);
     expect(html.includes("aria-pressed")).toEqual(true);
     expect(html.includes(">dr</strong>")).toEqual(true);
-    expect(html.includes("defineRecipe")).toEqual(false);
+    expect(html.includes("short for")).toEqual(true);
+    expect(html.includes("defineRecipe")).toEqual(true);
     expect(html.includes("styles")).toEqual(true);
     expect(html.includes("parts")).toEqual(true);
     expect(html.includes("not a top-level alias")).toEqual(true);

@@ -336,9 +336,11 @@ const cn = createMerger({ conflicts, plugins });
 ## Runtime Recipes
 
 Use the normal `teacss#dr` entry for application components. It is
-bound once to the same official `cn` described above. Recipe means the typed
-runtime composition created by an integration-owned `dr`; it does not refer to
-the retired Core structured-rule model.
+bound once to the same official `cn` described above. The name `dr` is short
+for `defineRecipe`; integrations export that concise name rather than a
+separate `defineRecipe` symbol. Recipe means the typed runtime composition
+created by an integration-owned `dr`; it does not refer to the retired Core
+structured-rule model.
 
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";

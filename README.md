@@ -78,8 +78,9 @@ matching `teacss/*` integration instead.
 ## Runtime Recipes
 
 In TeaCSS, a recipe means the typed runtime class composition created by
-`dr`. Core rules, preset rules, and multi-declaration utilities are
-not recipes.
+`dr`. The name `dr` is short for `defineRecipe`; integrations export that
+concise name rather than a separate `defineRecipe` symbol. Core rules, preset
+rules, and multi-declaration utilities are not recipes.
 
 The all-in-one entry exports the normal `dr`, pre-bound to its exact
 official `cn`:

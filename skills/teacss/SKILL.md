@@ -41,8 +41,8 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
-- Prefer normal `teacss#dr`, which the integration creates from the
-  official `cn`. `@teacss/classes` exports
+- Prefer normal `teacss#dr` (`dr` is short for `defineRecipe`), which the
+  integration creates from the official `cn`. `@teacss/classes` exports
   `createDefiner({ merge })` and no pre-bound definer; custom
   integrations create and export their own definer.
   `@teacss/classes#RecipeDefiner` is the type-only named return contract for an

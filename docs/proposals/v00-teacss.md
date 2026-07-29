@@ -294,10 +294,12 @@ subpaths.
 The term recipe is reserved for typed runtime composition created by an
 integration-owned `dr`, including `teacss#dr`. `createDefiner` is the
 integration mechanism used to construct that `dr`, not a second recipe
-concept. Core and preset rules remain utilities; rule-layer tokens that emit a
-coordinated declaration set are composite utilities, not recipes. The retired
-Core structured-rule use of the word recipe has no public contract and must
-not be presented as the current recipe model.
+concept. The name `dr` is short for `defineRecipe`; integrations export that
+concise name rather than a separate `defineRecipe` symbol. Core and preset
+rules remain utilities; rule-layer tokens that emit a coordinated declaration
+set are composite utilities, not recipes. The retired Core structured-rule use
+of the word recipe has no public contract and must not be presented as the
+current recipe model.
 
 ## Runtime Recipes
 
