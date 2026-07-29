@@ -41,15 +41,15 @@ make output easy to infer from the token text.
   link/control (`reset:a|button|select|input-text|textarea`), and list
   (`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
   with another `reset:*`.
-- Prefer normal `teacss#defineRecipe`, which the integration creates from the
+- Prefer normal `teacss#dr`, which the integration creates from the
   official `cn`. `@teacss/classes` exports
-  `createDefiner({ merge })`, not a pre-bound `defineRecipe`; custom
+  `createDefiner({ merge })` and no pre-bound definer; custom
   integrations create and export their own definer.
   `@teacss/classes#RecipeDefiner` is the type-only named return contract for an
   integration-owned definer. Never invent alternate recipe factory names, a
   `merger` option alias, or a `createDefiner` export from `teacss`.
 - Reserve the term recipe for the typed runtime composition created by
-  `defineRecipe`. Core and preset rules are utilities; call a rule-layer token
+  `dr`. Core and preset rules are utilities; call a rule-layer token
   that emits a coordinated declaration set a composite utility, not a recipe.
 - Every recipe definition, including an extending child, explicitly owns
   `parts.root`. A recipe call captures shared variant selections and returns

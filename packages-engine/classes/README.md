@@ -15,9 +15,9 @@ to the official standard-and-icon `cn`, so conflicts are resolved inside each
 part:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { dr, type ClassProp, type VariantProps } from "teacss";
 
-const button = defineRecipe({
+const button = dr({
   parts: {
     root: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -79,7 +79,7 @@ Every definition, including an extending child, declares an own
 `parts.root`. A root-only recipe is simply:
 
 ```ts
-const badge = defineRecipe({
+const badge = dr({
   parts: {
     root: "d:inline-flex radius:full p-x:2",
   },
@@ -105,7 +105,7 @@ do not introduce responsive objects.
 Recipes extend one parent created by the exact same definer:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = dr({
   extend: button,
   parts: {
     root: "bg-color:blue-500 text-color:white",
@@ -118,7 +118,7 @@ union-valued, or open index-signature key sets for `parts`, `variants`, or
 variant choices are rejected because they could promise resolvers or selections
 absent from the runtime branch. A union-typed `extend` parent is rejected for the
 same reason; narrow conditional definitions and parents before calling
-`defineRecipe()`. Finite required named interfaces are accepted without an
+`dr()`. Finite required named interfaces are accepted without an
 artificial string index signature. `__proto__` is reserved as a statically
 unsafe schema name because ordinary object-literal syntax does not create a
 predictable own property for it; an explicitly constructed null-prototype
@@ -126,17 +126,17 @@ runtime record can still carry that own name safely.
 
 ### Definer creation
 
-`@teacss/classes` exports the `createDefiner` factory, not a pre-bound
-`defineRecipe`. Each integration binds its own merger once and exports the
+`@teacss/classes` exports the `createDefiner` factory and no pre-bound
+definer. Each integration binds its own merger once and exports the
 result under the name appropriate for that integration:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 export const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });
+export const dr = createDefiner({ merge });
 
-export const libraryButton = defineRecipe({
+export const libraryButton = dr({
   parts: {
     root: "p:2",
   },

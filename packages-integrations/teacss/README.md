@@ -99,13 +99,13 @@ Grouped utilities can share the same condition:
 
 ## Runtime Recipes
 
-The all-in-one entry exports the normal `defineRecipe`, bound once to its exact
+The all-in-one entry exports the normal `dr`, bound once to its exact
 official `cn`:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { dr, type ClassProp, type VariantProps } from "teacss";
 
-const button = defineRecipe({
+const button = dr({
   parts: {
     root: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -172,7 +172,7 @@ Responsive behavior remains suffix-only inside static values, such as
 An extending definition still declares its own root:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = dr({
   extend: button,
   parts: {
     root: "bg-color:blue-500 text-color:white",
@@ -181,14 +181,14 @@ const primaryButton = defineRecipe({
 ```
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
-integration creates its own `defineRecipe` from the official `cn`; custom
+integration creates its own `dr` from the official `cn`; custom
 integrations follow the same boundary with their own merger:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });
+export const dr = createDefiner({ merge });
 ```
 
 `createDefiner` and its type-only `RecipeDefiner` return type are intentionally

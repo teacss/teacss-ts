@@ -1,7 +1,7 @@
 // concept/classes - guide and interactive examples for TeaCSS class composition.
 
 import { useState } from "react";
-import { cn, defineRecipe } from "teacss";
+import { cn, dr } from "teacss";
 import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "../_shared/GuideDocs";
 
 type CnDemoOptions = {
@@ -25,13 +25,13 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
   );
 }
 
-const statusRecipe = defineRecipe({
+const statusRecipe = dr({
   parts: {
     root: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x radius:full bg-color:teal-100 text-color:teal-900 font-size:[12px] font-weight:7x",
   },
 });
 
-const noticeRecipe = defineRecipe({
+const noticeRecipe = dr({
   parts: {
     root: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid radius:2x",
     icon: "d:grid place-items:center w:[36px] h:[36px] radius:full font-size:[15px] font-weight:7x",
@@ -83,7 +83,7 @@ const noticeRecipe = defineRecipe({
   ],
 });
 
-const actionRecipe = defineRecipe({
+const actionRecipe = dr({
   parts: {
     root: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 radius:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
     indicator: "d:block w:2x h:2x radius:full bg-color:gray-500",
@@ -105,7 +105,7 @@ const actionRecipe = defineRecipe({
   },
 });
 
-const featuredActionRecipe = defineRecipe({
+const featuredActionRecipe = dr({
   extend: actionRecipe,
   parts: {
     root: "font-weight:7x",
@@ -200,9 +200,9 @@ const exampleCardClassName = "box-sizing:border-box d:grid align-content:start g
 const exampleLabelClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
 
-const rootRecipeExample = `import { defineRecipe } from "teacss";
+const rootRecipeExample = `import { dr } from "teacss";
 
-const badge = defineRecipe({
+const badge = dr({
   parts: {
     root: "d:inline-flex radius:full p-x:2x",
   },
@@ -210,7 +210,7 @@ const badge = defineRecipe({
 
 badge().root();`;
 
-const definitionExample = `const notice = defineRecipe({
+const definitionExample = `const notice = dr({
   parts: {
     root: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
@@ -263,7 +263,7 @@ function noticeClassName({
   return notice(variants).root({ className });
 }`;
 
-const extensionExample = `const featuredAction = defineRecipe({
+const extensionExample = `const featuredAction = dr({
   extend: action,
   parts: {
     root: "font-weight:7x",
@@ -276,13 +276,13 @@ const extensionExample = `const featuredAction = defineRecipe({
 });`;
 
 const recipeEntryExample = `// Normal applications: conflicts resolve with the official cn.
-import { defineRecipe } from "teacss";
+import { dr } from "teacss";
 
 // custom-integration.ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });`;
+export const dr = createDefiner({ merge });`;
 
 export function Classes() {
   const [active, setActive] = useState(false);
@@ -305,8 +305,8 @@ export function Classes() {
     <GuidePage>
       <GuideHeader eyebrow="concept / classes" title="classes">
         <GuideLead>
-          <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>defineRecipe</GuideStrong> turns typed component choices into part-specific class strings. Both APIs return ordinary values for the{" "}
-          <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>, and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.
+          <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>dr</GuideStrong> turns typed component choices into part-specific class strings. Both APIs return ordinary values for the <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>,
+          and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.
         </GuideLead>
       </GuideHeader>
 
@@ -356,11 +356,11 @@ export function Classes() {
         </GuideNote>
       </GuideStep>
 
-      <h2 className={apiSectionTitleClassName}>Part 2 · defineRecipe</h2>
+      <h2 className={apiSectionTitleClassName}>Part 2 · dr</h2>
       <GuideParagraph>
-        In TeaCSS, <GuideStrong>recipe</GuideStrong> means only the typed runtime class composition created by <GuideStrong>defineRecipe</GuideStrong>. Core and preset rules remain utilities.
+        In TeaCSS, <GuideStrong>recipe</GuideStrong> means only the typed runtime class composition created by <GuideStrong>dr</GuideStrong>. Core and preset rules remain utilities.
       </GuideParagraph>
-      <GuideSummary ariaLabel="defineRecipe API overview" items={recipeSummary} />
+      <GuideSummary ariaLabel="dr API overview" items={recipeSummary} />
 
       <GuideStep n={5} title="Define an explicit root">
         <GuideParagraph>
@@ -448,7 +448,7 @@ export function Classes() {
         </div>
         <GuideCode language="ts">{recipeEntryExample}</GuideCode>
         <GuideNote>
-          Use <code>teacss#defineRecipe</code> in normal applications. <code>@teacss/classes</code> exports <code>createDefiner</code>, not a pre-bound <code>defineRecipe</code>; every integration owns the definer created with its merger.
+          Use <code>teacss#dr</code> in normal applications. <code>@teacss/classes</code> exports <code>createDefiner</code> and no pre-bound definer; every integration owns the definer created with its merger.
         </GuideNote>
       </GuideStep>
     </GuidePage>

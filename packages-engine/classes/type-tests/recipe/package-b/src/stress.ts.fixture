@@ -1,9 +1,9 @@
-import { defineRecipe, type VariantProps } from "teacss";
+import { dr, type VariantProps } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
 
-const level0 = defineRecipe({
+const level0 = dr({
   parts: {
     root: "",
     part0: "",
@@ -17,7 +17,7 @@ const level0 = defineRecipe({
   },
 });
 
-const level1 = defineRecipe({
+const level1 = dr({
   extend: level0,
   parts: {
     root: "",
@@ -32,7 +32,7 @@ const level1 = defineRecipe({
   },
 });
 
-const level2 = defineRecipe({
+const level2 = dr({
   extend: level1,
   parts: {
     root: "",
@@ -47,7 +47,7 @@ const level2 = defineRecipe({
   },
 });
 
-const level3 = defineRecipe({
+const level3 = dr({
   extend: level2,
   parts: {
     root: "",
@@ -62,7 +62,7 @@ const level3 = defineRecipe({
   },
 });
 
-const level4 = defineRecipe({
+const level4 = dr({
   extend: level3,
   parts: {
     root: "",

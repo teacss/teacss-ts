@@ -335,13 +335,13 @@ const cn = createMerger({ conflicts, plugins });
 
 ## Runtime Recipes
 
-Use the normal `teacss#defineRecipe` entry for application components. It is
+Use the normal `teacss#dr` entry for application components. It is
 bound once to the same official `cn` described above:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { dr, type ClassProp, type VariantProps } from "teacss";
 
-const button = defineRecipe({
+const button = dr({
   parts: {
     root: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -429,7 +429,7 @@ Extend one parent through the exact same definer. Every child still owns an
 explicit root:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = dr({
   extend: button,
   parts: {
     root: "bg-color:blue-500 text-color:white",
@@ -444,7 +444,7 @@ could advertise APIs missing from the runtime branch and are rejected. Finite
 required named interfaces are supported without a string index signature. Do
 not use `__proto__` as a schema name.
 
-`@teacss/classes` does not provide a pre-bound `defineRecipe`. Integration
+`@teacss/classes` does not provide any pre-bound definer. Integration
 authors bind one merger and export the resulting definer. Export that exact
 definer when downstream consumers may extend the integration's recipes:
 
@@ -452,9 +452,9 @@ definer when downstream consumers may extend the integration's recipes:
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });
+export const dr = createDefiner({ merge });
 
-export const libraryButton = defineRecipe({
+export const libraryButton = dr({
   parts: {
     root: "p:2",
   },

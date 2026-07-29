@@ -35,7 +35,8 @@ describe("concept/classes", () => {
     expect(html.includes("cn")).toEqual(true);
     expect(html.includes("p:invalid")).toEqual(true);
     expect(html.includes("aria-pressed")).toEqual(true);
-    expect(html.includes("defineRecipe")).toEqual(true);
+    expect(html.includes(">dr</strong>")).toEqual(true);
+    expect(html.includes("defineRecipe")).toEqual(false);
     expect(html.includes("parts")).toEqual(true);
     expect(html.includes("part resolver")).toEqual(true);
     expect(html.includes("VariantProps")).toEqual(true);

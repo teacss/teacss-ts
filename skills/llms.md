@@ -60,11 +60,11 @@ Generation rules:
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
-integration-owned definer such as `teacss#defineRecipe`. Core and preset rules
+integration-owned definer such as `teacss#dr`. Core and preset rules
 remain utilities; multi-declaration rule-layer tokens are composite utilities.
-Use normal `teacss#defineRecipe` first; the integration creates it once from
+Use normal `teacss#dr` first; the integration creates it once from
 the official `cn`. `@teacss/classes` exports
-`createDefiner({ merge })`, not a pre-bound `defineRecipe`; custom integrations
+`createDefiner({ merge })` and no pre-bound definer; custom integrations
 create and export their own definer. `createDefiner` is not exported from
 `teacss`.
 
@@ -100,7 +100,7 @@ runtime identity; only `extend` does.
 Import custom merger and plugin APIs only from `@teacss/classes`.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
 `mergePlugins` config. The default `teacss` entry exports `cn`,
-`defineRecipe`, `ClassProp`, and `VariantProps`; use its `cn` for the standard
+`dr`, `ClassProp`, and `VariantProps`; use its `cn` for the standard
 vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win,

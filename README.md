@@ -78,16 +78,16 @@ matching `teacss/*` integration instead.
 ## Runtime Recipes
 
 In TeaCSS, a recipe means the typed runtime class composition created by
-`defineRecipe`. Core rules, preset rules, and multi-declaration utilities are
+`dr`. Core rules, preset rules, and multi-declaration utilities are
 not recipes.
 
-The all-in-one entry exports the normal `defineRecipe`, pre-bound to its exact
+The all-in-one entry exports the normal `dr`, pre-bound to its exact
 official `cn`:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { dr, type ClassProp, type VariantProps } from "teacss";
 
-const button = defineRecipe({
+const button = dr({
   parts: {
     root: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -139,7 +139,7 @@ compound. Responsive behavior remains in suffix-form class values such as
 Children extend only recipes created by the exact same definer:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = dr({
   extend: button,
   parts: {
     root: "bg-color:blue-500 text-color:white",
@@ -147,15 +147,15 @@ const primaryButton = defineRecipe({
 });
 ```
 
-`@teacss/classes` deliberately exports `createDefiner`, not a pre-bound
-`defineRecipe`. Integration authors bind their merger once through
+`@teacss/classes` deliberately exports `createDefiner` instead of any
+pre-bound definer. Integration authors bind their merger once through
 `createDefiner({ merge })` and export the resulting integration-owned definer.
 Its type-only `RecipeDefiner` return contract keeps that exported definer
 nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
 union-valued schemas and avoid open index signatures before passing parts,
-variants, choices, or parent recipes to `defineRecipe()` so the exposed resolver
+variants, choices, or parent recipes to `dr()` so the exposed resolver
 API always matches the runtime branch.
 
 ## Runtime Class Merging

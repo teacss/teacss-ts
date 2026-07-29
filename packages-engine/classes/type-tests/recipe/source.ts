@@ -1,5 +1,5 @@
 import { type ConflictMeta, createDefiner, createMerger, type VariantProps } from "@teacss/classes";
-import { defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+import { dr as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
