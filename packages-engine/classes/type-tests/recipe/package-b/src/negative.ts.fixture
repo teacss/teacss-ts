@@ -47,7 +47,7 @@ createDefiner({ merge: () => "", unknown: undefined });
 defineRecipe({
   // @ts-expect-error Arbitrary functions are not branded recipes.
   extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
-  parts: {
+  styles: {
     root: "",
   },
 });
@@ -61,13 +61,13 @@ const forgedCarrierProps: VariantProps<typeof forgedCarrierFunction> = { tone: "
 defineRecipe({
   // @ts-expect-error A copied legacy carrier signature is not an extendable Recipe.
   extend: forgedCarrierFunction,
-  parts: {
+  styles: {
     root: "",
   },
 });
 
 const choices = defineRecipe({
-  parts: {
+  styles: {
     root: "",
   },
   variants: {
@@ -81,7 +81,28 @@ const choices = defineRecipe({
 choices({ tone: "missing" });
 
 // @ts-expect-error Package declarations reject unknown targets.
-defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+
+const oldPartsDefinition = {
+  parts: {
+    root: "",
+  },
+};
+const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
+const singleParent = defineRecipe({ styles: "" });
+const multiParent = defineRecipe({ styles: { icon: "" } });
+
+// @ts-expect-error Published declarations reject the retired parts field through named values.
+defineRecipe(oldPartsDefinition);
+
+// @ts-expect-error Published declarations require a string-or-object styles union to be narrowed.
+defineRecipe({ styles: ambiguousStyles });
+
+// @ts-expect-error Published declarations reject object styles when extending a single-element parent.
+defineRecipe({ extend: singleParent, styles: { icon: "" } });
+
+// @ts-expect-error Published declarations reject string styles when extending a multi-element parent.
+defineRecipe({ extend: multiParent, styles: "" });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };
@@ -102,70 +123,70 @@ const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = { 
 const unionChoices = (Math.random() > 0.5 ? { neutral: { root: "" } } : { accent: { root: "" } }) as
   | { neutral: { root: string } }
   | { accent: { root: string } };
-const firstParent = defineRecipe({ parts: { root: "", icon: "" } });
-const secondParent = defineRecipe({ parts: { root: "", label: "" } });
+const firstParent = defineRecipe({ styles: { root: "", icon: "" } });
+const secondParent = defineRecipe({ styles: { root: "", label: "" } });
 const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
 const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
 // @ts-expect-error Published declarations reject optional part keys.
-defineRecipe({ parts: optionalParts });
+defineRecipe({ styles: optionalParts });
 
 // @ts-expect-error Published declarations reject open string part indexes.
-defineRecipe({ parts: openParts });
+defineRecipe({ styles: openParts });
 
 // @ts-expect-error Published declarations reject open numeric part indexes.
-defineRecipe({ parts: numericOpenParts });
+defineRecipe({ styles: numericOpenParts });
 
 // @ts-expect-error Published declarations reject template part indexes.
-defineRecipe({ parts: templateOpenParts });
+defineRecipe({ styles: templateOpenParts });
 
 // @ts-expect-error Published declarations reject union-valued part schemas.
-defineRecipe({ parts: unionParts });
+defineRecipe({ styles: unionParts });
 
 // @ts-expect-error Published declarations reject optional variant keys.
-defineRecipe({ parts: { root: "" }, variants: optionalVariants });
+defineRecipe({ styles: { root: "" }, variants: optionalVariants });
 
 // @ts-expect-error Published declarations reject open variant indexes.
-defineRecipe({ parts: { root: "" }, variants: openVariants });
+defineRecipe({ styles: { root: "" }, variants: openVariants });
 
 // @ts-expect-error Published declarations reject open numeric variant indexes.
-defineRecipe({ parts: { root: "" }, variants: numericOpenVariants });
+defineRecipe({ styles: { root: "" }, variants: numericOpenVariants });
 
 // @ts-expect-error Published declarations reject template variant indexes.
-defineRecipe({ parts: { root: "" }, variants: templateOpenVariants });
+defineRecipe({ styles: { root: "" }, variants: templateOpenVariants });
 
 // @ts-expect-error Published declarations reject union-valued variant schemas.
-defineRecipe({ parts: { root: "" }, variants: unionVariants });
+defineRecipe({ styles: { root: "" }, variants: unionVariants });
 
 // @ts-expect-error Published declarations reject optional choice keys.
-defineRecipe({ parts: { root: "" }, variants: { tone: optionalChoices } });
+defineRecipe({ styles: { root: "" }, variants: { tone: optionalChoices } });
 
 // @ts-expect-error Published declarations reject open choice indexes.
-defineRecipe({ parts: { root: "" }, variants: { tone: openChoices } });
+defineRecipe({ styles: { root: "" }, variants: { tone: openChoices } });
 
 // @ts-expect-error Published declarations reject open numeric choice indexes.
-defineRecipe({ parts: { root: "" }, variants: { tone: numericOpenChoices } });
+defineRecipe({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
 
 // @ts-expect-error Published declarations reject template choice indexes.
-defineRecipe({ parts: { root: "" }, variants: { tone: templateOpenChoices } });
+defineRecipe({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
 
 // @ts-expect-error Published declarations reject union-valued choice schemas.
-defineRecipe({ parts: { root: "" }, variants: { tone: unionChoices } });
+defineRecipe({ styles: { root: "" }, variants: { tone: unionChoices } });
 
 // @ts-expect-error Published declarations reject union-valued parents.
-defineRecipe({ extend: unionParent, parts: { root: "" } });
+defineRecipe({ extend: unionParent, styles: { root: "" } });
 
 // @ts-expect-error Published declarations require conditional parents to be narrowed.
-defineRecipe({ extend: optionalParent, parts: { root: "" } });
+defineRecipe({ extend: optionalParent, styles: { root: "" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ part spelling.
-defineRecipe({ parts: { root: "", __proto__: "not-an-own-part" } });
+defineRecipe({ styles: { root: "", __proto__: "not-an-own-part" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ variant spelling.
-defineRecipe({ parts: { root: "" }, variants: { __proto__: { enabled: {} } } });
+defineRecipe({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
-defineRecipe({ parts: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+defineRecipe({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 
 void createDefinerFromTeacss;
 void removedDr;

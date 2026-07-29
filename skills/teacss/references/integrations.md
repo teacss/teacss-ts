@@ -336,31 +336,72 @@ const cn = createMerger({ conflicts, plugins });
 ## Runtime Recipes
 
 Use the normal `teacss#dr` entry for application components. It is
-bound once to the same official `cn` described above:
+bound once to the same official `cn` described above. Recipe means the typed
+runtime composition created by an integration-owned `dr`; it does not refer to
+the retired Core structured-rule model.
 
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";
 
+const badge = dr({
+  styles: "d:inline-flex align-items:center p:2",
+  variants: {
+    tone: {
+      neutral: "bg-color:gray-100 text-color:gray-900",
+      accent: "bg-color:blue-500 text-color:white",
+    },
+    disabled: {
+      true: "opacity:50 pointer-events:none",
+    },
+  },
+  defaultVariants: {
+    tone: "neutral",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      disabled: true,
+      className: "font-weight:700",
+    },
+  ],
+});
+
+badge({
+  tone: "accent",
+  className: "p:4",
+}); // string
+```
+
+A primitive-string `styles` value defines a single-element recipe. Every
+variant choice and compound `className` value is also a primitive string.
+Calling the recipe returns the merged class string directly. The call accepts
+all effective variants plus `ClassProp`, so caller `className` is merged in
+that invocation.
+
+A non-empty object `styles` value defines a multi-element recipe:
+
+```ts
 const button = dr({
-  parts: {
-    root: "d:inline-flex align-items:center p:2 p:4@md",
+  styles: {
+    control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
     label: "",
   },
   variants: {
     size: {
       small: {
-        root: "p:2",
+        control: "p:2",
         icon: "inline-size:3x",
       },
       large: {
-        root: "p:4",
+        control: "p:4",
         icon: "inline-size:5x",
       },
     },
     disabled: {
       true: {
-        root: "opacity:50 pointer-events:none",
+        control: "opacity:50 pointer-events:none",
       },
     },
   },
@@ -373,7 +414,7 @@ const button = dr({
       size: "large",
       disabled: true,
       className: {
-        root: "font-weight:700",
+        control: "font-weight:700",
         icon: "opacity:80",
       },
     },
@@ -384,7 +425,7 @@ const styles = button({
   size: "large",
 });
 
-styles.root({
+styles.control({
   disabled: true,
   className: "p:6",
 });
@@ -392,16 +433,19 @@ styles.icon();
 styles.label();
 ```
 
-Every definition explicitly declares `parts.root`; a root-only recipe declares
-only that part. A recipe call accepts shared variant selections and returns one
-lazy resolver per effective part. A part resolver accepts every selection plus
-`ClassProp`. Its selections form a one-call local overlay, so the `disabled`
-override above re-evaluates compounds for `root` without changing `icon`,
-`label`, or a later root call. Its `className` appends only to that invocation.
+Every object key is an ordinary named style. `root` may be used as a normal
+name, but is not required or special. Variant choices and compound `className`
+values are style-target maps. A recipe call accepts shared variant selections
+and returns one lazy resolver per effective named style. A resolver accepts
+every selection plus `ClassProp`. Its selections form a one-call local overlay,
+so the `disabled` override above re-evaluates compounds for `control` without
+changing `icon`, `label`, or a later control call. Its `className` appends only
+to that invocation. An object with one key remains multi-element and still
+returns a resolver object. The retired `parts` field is rejected.
 
 The single `"true"` choice makes `disabled` boolean-capable. Boolean `true` is
 branch-backed. Boolean `false` is a distinct branchless state: it contributes
-no variant fragment but remains valid in defaults, recipe calls, part-local
+no variant fragment but remains valid in defaults, recipe calls, style-local
 calls, and compound conditions. The undeclared string `"false"` remains
 invalid. `null` explicitly disables a selection.
 
@@ -417,32 +461,39 @@ type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
   const styles = button(variants);
-  return styles.root({ className });
+  return styles.control({ className });
 }
 ```
 
 `VariantProps` excludes `class` and `className`. `ClassProp` exposes only
-optional `className`. Recipe calls accept no caller class; `className` belongs
-to the selected part resolver, and `class` is never an alias.
+optional `className`. A single-element recipe accepts it on the recipe call; a
+multi-element recipe accepts it only on the selected style resolver. `class`
+is never an alias.
 
-Extend one parent through the exact same definer. Every child still owns an
-explicit root:
+Extend one parent through the exact same definer. Every child keeps the
+parent's `styles` shape:
 
 ```ts
+const primaryBadge = dr({
+  extend: badge,
+  styles: "bg-color:blue-500 text-color:white",
+});
+
 const primaryButton = dr({
   extend: button,
-  parts: {
-    root: "bg-color:blue-500 text-color:white",
+  styles: {
+    control: "bg-color:blue-500 text-color:white",
   },
 });
 ```
 
 Keep every typed recipe definition finite and statically concrete. Do not pass
-optional, union-valued, or open index-signature key sets for parts, variants, or
-choices, and narrow a conditional parent before using `extend`; those shapes
-could advertise APIs missing from the runtime branch and are rejected. Finite
-required named interfaces are supported without a string index signature. Do
-not use `__proto__` as a schema name.
+optional, union-valued, or open index-signature key sets for object-form styles,
+variants, or choices, and narrow a conditional parent before using `extend`;
+those shapes could advertise APIs missing from the runtime branch and are
+rejected. Finite required named interfaces are supported without a string
+index signature. Do not use `__proto__` as a schema name. Cross-mode extension
+is rejected.
 
 `@teacss/classes` does not provide any pre-bound definer. Integration
 authors bind one merger and export the resulting definer. Export that exact
@@ -455,9 +506,7 @@ const merge = createMerger({ conflicts, plugins });
 export const dr = createDefiner({ merge });
 
 export const libraryButton = dr({
-  parts: {
-    root: "p:2",
-  },
+  styles: "p:2",
 });
 ```
 

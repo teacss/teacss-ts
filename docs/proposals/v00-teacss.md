@@ -291,41 +291,83 @@ aggregation. CLI, directives, inspector, language service/server, and the
 separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
-The term recipe is reserved for typed runtime composition created by a definer
-from `@teacss/classes#createDefiner`, such as the integration-owned
-`teacss#dr`. Core and preset rules remain utilities; rule-layer
-tokens that emit a coordinated declaration set are composite utilities, not
-recipes.
+The term recipe is reserved for typed runtime composition created by an
+integration-owned `dr`, including `teacss#dr`. `createDefiner` is the
+integration mechanism used to construct that `dr`, not a second recipe
+concept. Core and preset rules remain utilities; rule-layer tokens that emit a
+coordinated declaration set are composite utilities, not recipes. The retired
+Core structured-rule use of the word recipe has no public contract and must
+not be presented as the current recipe model.
 
 ## Runtime Recipes
 
 The normal application entry is `teacss#dr`. It is bound once to the
 exact official `cn`, so standard and icon conflicts resolve independently
-inside every requested part:
+inside every resolved style.
+
+A primitive-string `styles` value defines a single-element recipe:
 
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";
 
+const badge = dr({
+  styles: "d:inline-flex align-items:center p:2",
+  variants: {
+    tone: {
+      neutral: "bg-color:gray-100 text-color:gray-900",
+      accent: "bg-color:blue-500 text-color:white",
+    },
+    disabled: {
+      true: "opacity:50 pointer-events:none",
+    },
+  },
+  defaultVariants: {
+    tone: "neutral",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      disabled: true,
+      className: "font-weight:700",
+    },
+  ],
+});
+
+badge({
+  tone: "accent",
+  className: "p:4",
+}); // string
+```
+
+Single-element variant choices and compound `className` values are primitive
+strings. The recipe call accepts shared selections plus `ClassProp` and returns
+the merged class string directly. `className` is appended for that call;
+`class` is never an alias.
+
+A non-empty object `styles` value defines a multi-element recipe:
+
+```ts
 const button = dr({
-  parts: {
-    root: "d:inline-flex align-items:center p:2 p:4@md",
+  styles: {
+    control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
     label: "",
   },
   variants: {
     size: {
       small: {
-        root: "p:2",
+        control: "p:2",
         icon: "inline-size:3x",
       },
       large: {
-        root: "p:4",
+        control: "p:4",
         icon: "inline-size:5x",
       },
     },
     disabled: {
       true: {
-        root: "opacity:50 pointer-events:none",
+        control: "opacity:50 pointer-events:none",
       },
     },
   },
@@ -338,28 +380,17 @@ const button = dr({
       size: "large",
       disabled: true,
       className: {
-        root: "font-weight:700",
+        control: "font-weight:700",
         icon: "opacity:80",
       },
     },
   ],
 });
-```
-
-Every definition owns a non-empty `parts` record with an explicit own
-`parts.root`. A root-only recipe declares just that part. Variant choices and
-compound `className` values target named parts; absent targets contribute
-nothing. Definition data is compiled into an immutable snapshot.
-
-A recipe call captures only shared selections and lazily returns a readonly
-resolver for every effective part:
-
-```ts
 const styles = button({
   size: "large",
 });
 
-styles.root({
+styles.control({
   disabled: true,
   className: "p:6",
 });
@@ -367,19 +398,31 @@ styles.icon();
 styles.label();
 ```
 
-Each part resolver accepts every effective variant plus `ClassProp`. A local
+Every object key is an ordinary named style. `root` is allowed but has no
+special meaning and is not required. Multi-element variant choices and
+compound `className` values are style-target maps; omitted targets contribute
+nothing. The recipe call captures shared selections and lazily returns one
+readonly resolver per effective named style.
+
+Each style resolver accepts every effective variant plus `ClassProp`. A local
 selection overlays the captured recipe selection for that invocation only,
 re-evaluating compounds without changing sibling resolvers or later calls.
-`className` is read and appended only by the selected resolver; a recipe call
-does not accept `class` or `className`, and `class` is never an output alias.
+`className` is read and appended only by the selected resolver; a multi-element
+recipe call does not accept `class` or `className`.
 `class` and `className` are reserved variant names; they and the remaining
-reserved part names cannot be declared as parts.
+reserved style names cannot be declared as object-form styles. The retired
+`parts` definition field is rejected rather than treated as an alias.
+
+The top-level `styles` shape is the only mode discriminator: a primitive string
+always means single element, while a non-empty object always means multiple
+named styles. An object with only one key still returns a style-resolver object.
+Definition data is compiled into an immutable snapshot.
 
 A variant whose effective choices include `"true"` or `"false"` is
 boolean-capable. For a one-sided `"true"` variant, boolean `true` is
 branch-backed while boolean `false` is a distinct branchless state. The
 branchless side contributes no variant fragment but remains available to
-defaults, recipe selections, part-local selections, and compound matching. The
+defaults, recipe selections, style-local selections, and compound matching. The
 undeclared string `"false"` remains invalid. `null` explicitly disables a
 selection; omission or `undefined` falls through to the applicable default or
 captured selection.
@@ -389,40 +432,55 @@ as `p:4@md` and `bg-color:blue-600@hover`. Recipe props do not add responsive
 objects or a runtime screen transformer.
 
 `VariantProps<R>` extracts the top-level selection schema and excludes caller
-classes. Components combine it with `ClassProp` and pass the caller class to a
-part:
+classes. Components combine it with `ClassProp`; a single-element component
+passes the caller class to the recipe call:
+
+```ts
+type BadgeProps = VariantProps<typeof badge> & ClassProp;
+
+function badgeClassName({ className, ...variants }: BadgeProps) {
+  return badge({ ...variants, className });
+}
+```
+
+A multi-element component passes it to the selected style resolver:
 
 ```ts
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
   const styles = button(variants);
-  return styles.root({ className });
+  return styles.control({ className });
 }
 ```
 
-One parent may be extended through the exact definer that created it, and every
-child still declares its own root:
+One parent may be extended through the exact definer that created it. A child
+must keep the parent's `styles` shape:
 
 ```ts
+const primaryBadge = dr({
+  extend: badge,
+  styles: "bg-color:blue-500 text-color:white",
+});
+
 const primaryButton = dr({
   extend: button,
-  parts: {
-    root: "bg-color:blue-500 text-color:white",
+  styles: {
+    control: "bg-color:blue-500 text-color:white",
   },
 });
 ```
 
-Parent parts, variants, choices, compounds, and defaults are inherited under
+Parent styles, variants, choices, compounds, and defaults are inherited under
 the documented parent-first ordering, while child declarations extend or
-replace their corresponding state. Extension chains are flattened at
-definition time.
+replace their corresponding state. Cross-mode extension is rejected, and
+extension chains are flattened at definition time.
 
 Typed definitions require a single finite, statically stable schema. Optional,
-union-valued, or open index-signature key sets for parts, variants, or choices
-are rejected because they would expose resolvers or selections that may not
-exist in the selected runtime branch. A union-typed parent is likewise rejected;
-callers narrow conditional schemas and parents before `dr()`. Finite
+union-valued, or open index-signature key sets for object-form styles, variants,
+or choices are rejected because they would expose resolvers or selections that
+may not exist in the selected runtime branch. A union-typed parent is likewise
+rejected; callers narrow conditional schemas and parents before `dr()`. Finite
 required named interfaces are accepted without a string index signature.
 `__proto__` is reserved as a statically unsafe schema name.
 

@@ -71,18 +71,27 @@ describe("teacss meta-package", () => {
   });
 
   it("the default entry exposes recipes bound to the exact official merger", () => {
+    const badge = dr({
+      styles: "d:inline-flex p:2",
+      variants: {
+        size: {
+          small: "p:2",
+          large: "p:4",
+        },
+      },
+    });
     const button = dr({
-      parts: {
-        root: "d:inline-flex p:2",
+      styles: {
+        container: "d:inline-flex p:2",
         icon: "p:8 icon:carbon-sun",
       },
       variants: {
         size: {
           small: {
-            root: "p:2",
+            container: "p:2",
           },
           large: {
-            root: "p:4",
+            container: "p:4",
             icon: "p:10 icon:carbon-moon",
           },
         },
@@ -96,7 +105,8 @@ describe("teacss meta-package", () => {
     const result = button(variants);
 
     expect(typeof dr).toEqual("function");
-    expect(result.root({ className })).toEqual("d:inline-flex p:6");
+    expect(badge({ size: "large", className: "p:6" })).toEqual("d:inline-flex p:6");
+    expect(result.container({ className })).toEqual("d:inline-flex p:6");
     expect(result.icon()).toEqual("p:10 icon:carbon-moon");
     expect("createDefiner" in defaultEntry).toEqual(false);
     expect("defineRecipe" in defaultEntry).toEqual(false);

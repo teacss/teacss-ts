@@ -105,25 +105,60 @@ official `cn`:
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";
 
+const badge = dr({
+  styles: "d:inline-flex align-items:center radius:full p-x:2",
+  variants: {
+    tone: {
+      neutral: "bg-color:gray-100 text-color:gray-900",
+      accent: "bg-color:blue-500 text-color:white",
+    },
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      className: "font-weight:700",
+    },
+  ],
+});
+
+badge({
+  tone: "accent",
+  className: "p-x:3",
+}); // string
+
+type BadgeProps = VariantProps<typeof badge> & ClassProp;
+
+function badgeClassName({ className, ...variants }: BadgeProps) {
+  return badge({ ...variants, className });
+}
+```
+
+A primitive string `styles` value selects the single-element form. Its variant
+choices and compound outputs are strings; the recipe call accepts variants plus
+`className` and returns the merged string directly.
+
+Use a non-empty object `styles` value for multiple elements:
+
+```ts
 const button = dr({
-  parts: {
-    root: "d:inline-flex align-items:center p:2 p:4@md",
+  styles: {
+    container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
   },
   variants: {
     size: {
       small: {
-        root: "p:2",
+        container: "p:2",
         icon: "inline-size:3x",
       },
       large: {
-        root: "p:4",
+        container: "p:4",
         icon: "inline-size:5x",
       },
     },
     disabled: {
       true: {
-        root: "opacity:50 pointer-events:none",
+        container: "opacity:50 pointer-events:none",
       },
     },
   },
@@ -136,7 +171,7 @@ const button = dr({
       size: "large",
       disabled: true,
       className: {
-        root: "font-weight:700",
+        container: "font-weight:700",
         icon: "opacity:80",
       },
     },
@@ -147,7 +182,7 @@ const styles = button({
   size: "large",
 });
 
-styles.root({
+styles.container({
   disabled: true,
   className: "p:6",
 });
@@ -156,29 +191,40 @@ styles.icon();
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
-  return button(variants).root({ className });
+  return button(variants).container({ className });
 }
 ```
 
-Every definition explicitly owns `parts.root`; additional named parts form a
-readonly resolver result. Recipe-level selections are captured once. A
-part-resolver selection is local to that invocation, compounds are re-evaluated
-for it, and `className` appends only to that part. The one-sided `"true"`
-choice makes `disabled` boolean-capable: boolean `false` is a branchless state
-that contributes no fragment but can still drive defaults and compounds.
-Responsive behavior remains suffix-only inside static values, such as
-`p:4@md`; recipe props do not accept breakpoint objects.
+There is no distinguished or required `root` key in object `styles`; every
+declared key is an ordinary style name. Variant choices and compound outputs
+are target maps, and a recipe call returns a readonly resolver for every name.
+Recipe-level selections are captured once. A resolver selection is local to
+that invocation, compounds are re-evaluated for it, and `className` appends only
+to that resolver. The one-sided `"true"` choice makes `disabled`
+boolean-capable: boolean `false` is a branchless state that contributes no
+fragment but can still drive defaults and compounds. Responsive behavior
+remains suffix-only inside static values, such as `p:4@md`; recipe props do not
+accept breakpoint objects.
 
-An extending definition still declares its own root:
+Every definition, including an extending child, requires its own `styles`
+field. Object `styles` must contain at least one key, and extension must preserve
+the parent's string or object shape:
 
 ```ts
 const primaryButton = dr({
   extend: button,
-  parts: {
-    root: "bg-color:blue-500 text-color:white",
+  styles: {
+    container: "bg-color:blue-500 text-color:white",
   },
 });
+
+const strongBadge = dr({
+  extend: badge,
+  styles: "font-weight:700",
+});
 ```
+
+The superseded `parts` field is not accepted as a compatibility alias.
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
 integration creates its own `dr` from the official `cn`; custom

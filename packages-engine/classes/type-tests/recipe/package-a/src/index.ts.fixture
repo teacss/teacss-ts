@@ -2,7 +2,7 @@ import { type ClassValue, createDefiner } from "@teacss/classes";
 import { dr as defineNormalRecipe } from "teacss";
 
 export const normalParent = defineNormalRecipe({
-  parts: {
+  styles: {
     root: "d:block p:1",
     icon: "inline-size:4x color:gray-500",
   },
@@ -25,6 +25,18 @@ export const normalParent = defineNormalRecipe({
   },
 });
 
+export const normalSingleParent = defineNormalRecipe({
+  styles: "d:inline-flex p:1",
+  variants: {
+    tone: {
+      neutral: "text-color:gray-700",
+    },
+  },
+  defaultVariants: {
+    tone: "neutral",
+  },
+});
+
 function customMerge(...inputs: ClassValue[]): string {
   return inputs.filter((input): input is string => typeof input === "string" && input.length > 0).join(" > ");
 }
@@ -34,7 +46,7 @@ export const defineCustomRecipe = createDefiner({
 });
 
 export const customParent = defineCustomRecipe({
-  parts: {
+  styles: {
     root: "custom-parent-base",
     icon: "custom-parent-icon",
   },

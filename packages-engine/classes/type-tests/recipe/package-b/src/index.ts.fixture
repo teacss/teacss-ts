@@ -1,6 +1,6 @@
 import * as classesEntry from "@teacss/classes";
 import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
-import { customParent, defineCustomRecipe, normalParent } from "@teacss-fixture/recipe-library";
+import { customParent, defineCustomRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
 import * as normalEntry from "teacss";
 import { type ClassProp, dr as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
@@ -41,7 +41,7 @@ interface InvalidValueUnionVariants {
 
 const namedInterfaceRecipe = defineCustomRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
-  parts: { icon: "named-icon", root: "named-root" } as NamedParts,
+  styles: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
     tone: {
       accent: { icon: "named-accent" },
@@ -52,7 +52,7 @@ const namedInterfaceRecipe = defineCustomRecipe({
 
 const normalChild = defineNormalRecipe({
   extend: normalParent,
-  parts: {
+  styles: {
     root: "d:flex p:3",
     label: "p:1",
   },
@@ -96,7 +96,7 @@ const normalChild = defineNormalRecipe({
 
 const normalNested = defineNormalRecipe({
   extend: normalChild,
-  parts: {
+  styles: {
     root: "",
     badge: "p:1",
   },
@@ -121,8 +121,18 @@ const normalNested = defineNormalRecipe({
   ],
 });
 
+const normalSingleChild = defineNormalRecipe({
+  extend: normalSingleParent,
+  styles: "align-items:center p:2",
+  variants: {
+    tone: {
+      accent: "text-color:blue-700",
+    },
+  },
+});
+
 const exactOptionalRecipe = defineNormalRecipe({
-  parts: {
+  styles: {
     root: "",
   },
   variants: {
@@ -136,7 +146,7 @@ const exactOptionalRecipe = defineNormalRecipe({
 });
 
 defineNormalRecipe({
-  parts: {
+  styles: {
     root: "",
   },
   variants: undefined,
@@ -147,7 +157,7 @@ defineNormalRecipe({
 
 const customChild = defineCustomRecipe({
   extend: customParent,
-  parts: {
+  styles: {
     root: "custom-child-base",
     label: "custom-child-label",
   },
@@ -177,6 +187,10 @@ function assertDeclarationInference() {
   });
   const customStyles = customChild({
     tone: "base",
+  });
+  const normalSingleClassName = normalSingleChild({
+    tone: "accent",
+    className: "p:4",
   });
   const callerClass: ClassProp = {
     className: "p:8",
@@ -216,8 +230,16 @@ function assertDeclarationInference() {
   exactOptionalRecipe.call(undefined, { tone: undefined });
   exactOptionalRecipe.apply(undefined, [{ tone: undefined }]);
 
+  type NormalSingleProps = NormalVariantProps<typeof normalSingleChild>;
+  type NormalSingleReturn = Assert<Equal<typeof normalSingleClassName, string>>;
+  type NormalSingleVariantKeys = Assert<Equal<keyof NormalSingleProps, "tone">>;
+  type NormalSingleClassNameIsNotVariant = Assert<Equal<Extract<keyof NormalSingleProps, "className">, never>>;
+  void (0 as unknown as NormalSingleReturn);
+  void (0 as unknown as NormalSingleVariantKeys);
+  void (0 as unknown as NormalSingleClassNameIsNotVariant);
+
   defineNormalRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -231,10 +253,10 @@ function assertDeclarationInference() {
 
   const invalidNamedCompounds: readonly InvalidNamedCompound[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
 
+  // @ts-expect-error Built declarations reject unknown named compound targets.
   defineCustomRecipe({
-    // @ts-expect-error Built declarations reject unknown named compound targets.
     compoundVariants: invalidNamedCompounds,
-    parts: { icon: "", root: "" } as NamedParts,
+    styles: { icon: "", root: "" } as NamedParts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -250,7 +272,7 @@ function assertDeclarationInference() {
   };
 
   defineCustomRecipe({
-    parts: { icon: "", root: "" } as NamedParts,
+    styles: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
   });
@@ -276,6 +298,9 @@ function assertDeclarationInference() {
 
   // @ts-expect-error Child choices do not mutate the package A parent declaration.
   normalParent({ tone: "accent" });
+
+  // @ts-expect-error The package B child choice does not mutate the package A single parent declaration.
+  normalSingleParent({ tone: "accent" });
 }
 
 function assertEqual(label: string, actual: string, expected: string): void {
@@ -315,6 +340,13 @@ export function runRecipeFixture(): void {
   assertEqual("normal label", normalLabel, "color:blue-700 p:2");
   assertEqual("normal badge", normalBadge, "font-weight:700 p:3");
 
+  const normalSingle = normalSingleChild({
+    tone: "accent",
+    className: "p:4",
+  });
+
+  assertEqual("normal single", normalSingle, "d:inline-flex align-items:center text-color:blue-700 p:4");
+
   const customStyles = customChild({
     tone: "base",
   });
@@ -331,6 +363,7 @@ export function runRecipeFixture(): void {
       normalIcon,
       normalLabel,
       normalRoot,
+      normalSingle,
     }),
   );
 }

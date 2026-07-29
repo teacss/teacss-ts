@@ -22,21 +22,6 @@ function assertOutput(name: string, actual: string, expected: string): void {
   throw new Error(`[recipe benchmark] ${name}: expected ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`);
 }
 
-function assertKeys(name: string, actual: readonly string[], expected: readonly string[]): void {
-  if (actual.length === expected.length) {
-    let matches = true;
-    for (let index = 0; index < actual.length; index++) {
-      if (actual[index] !== expected[index]) {
-        matches = false;
-        break;
-      }
-    }
-    if (matches) return;
-  }
-
-  throw new Error(`[recipe benchmark] ${name}: expected keys ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`);
-}
-
 function runIterations(benchmark: BenchmarkCase, iterations: number): number {
   const startedAt = Bun.nanoseconds();
   for (let iteration = 0; iteration < iterations; iteration++) sink = benchmark.run();
@@ -48,18 +33,12 @@ function median(values: readonly number[]): number {
   return ordered[Math.floor(ordered.length / 2)];
 }
 
-const rootDefinition = {
-  parts: {
-    root: "d:inline-flex p:2",
-  },
+const singleDefinition = {
+  styles: "d:inline-flex p:2",
   variants: {
     tone: {
-      primary: {
-        root: "bg-color:blue-500",
-      },
-      danger: {
-        root: "bg-color:red-500",
-      },
+      primary: "bg-color:blue-500",
+      danger: "bg-color:red-500",
     },
   },
   defaultVariants: {
@@ -67,14 +46,14 @@ const rootDefinition = {
   },
 } as const;
 
-const rootRecipe = defineRecipe(rootDefinition);
-const rootProps = {
+const singleRecipe = defineRecipe(singleDefinition);
+const singleProps = {
   tone: "danger",
 } as const;
-const rootResult = rootRecipe(rootProps);
+const singleResult = singleRecipe(singleProps);
 
 const multiRecipe = defineRecipe({
-  parts: {
+  styles: {
     root: "d:flex gap:2",
     icon: "inline-size:3x",
     label: "font-size:1x",
@@ -100,7 +79,7 @@ const multiResult = multiRecipe({
 });
 
 const tabs = defineRecipe({
-  parts: {
+  styles: {
     root: "d:flex gap:1",
     tab: "p:2 border-width:1",
   },
@@ -136,81 +115,55 @@ const selectedTabsResult = tabs({
 });
 
 const manyVariants = defineRecipe({
-  parts: {
-    root: "d:block",
-  },
+  styles: "d:block",
   variants: {
     v0: {
-      off: {},
-      on: {
-        root: "bench-v0:on",
-      },
+      off: "",
+      on: "bench-v0:on",
     },
     v1: {
-      off: {},
-      on: {
-        root: "bench-v1:on",
-      },
+      off: "",
+      on: "bench-v1:on",
     },
     v2: {
-      off: {},
-      on: {
-        root: "bench-v2:on",
-      },
+      off: "",
+      on: "bench-v2:on",
     },
     v3: {
-      off: {},
-      on: {
-        root: "bench-v3:on",
-      },
+      off: "",
+      on: "bench-v3:on",
     },
     v4: {
-      off: {},
-      on: {
-        root: "bench-v4:on",
-      },
+      off: "",
+      on: "bench-v4:on",
     },
     v5: {
-      off: {},
-      on: {
-        root: "bench-v5:on",
-      },
+      off: "",
+      on: "bench-v5:on",
     },
     v6: {
-      off: {},
-      on: {
-        root: "bench-v6:on",
-      },
+      off: "",
+      on: "bench-v6:on",
     },
     v7: {
-      off: {},
-      on: {
-        root: "bench-v7:on",
-      },
+      off: "",
+      on: "bench-v7:on",
     },
     v8: {
-      off: {},
-      on: {
-        root: "bench-v8:on",
-      },
+      off: "",
+      on: "bench-v8:on",
     },
     v9: {
-      off: {},
-      on: {
-        root: "bench-v9:on",
-      },
+      off: "",
+      on: "bench-v9:on",
     },
     v10: {
-      off: {},
-      on: {
-        root: "bench-v10:on",
-      },
+      off: "",
+      on: "bench-v10:on",
     },
     v11: {
-      off: {},
-      on: {
-        root: "bench-v11:on",
-      },
+      off: "",
+      on: "bench-v11:on",
     },
   },
   defaultVariants: {
@@ -228,27 +181,16 @@ const manyVariants = defineRecipe({
     v11: "off",
   },
 });
-const manyVariantsResult = manyVariants();
-
 const classNameRecipe = defineRecipe({
-  parts: {
-    root: "d:block p:2",
-  },
+  styles: "d:block p:2",
 });
-const classNameResult = classNameRecipe();
 
 const baseRecipe = defineRecipe({
-  parts: {
-    root: "d:inline-flex p:2",
-  },
+  styles: "d:inline-flex p:2",
   variants: {
     tone: {
-      neutral: {
-        root: "bg-color:gray-100",
-      },
-      accent: {
-        root: "bg-color:blue-500",
-      },
+      neutral: "bg-color:gray-100",
+      accent: "bg-color:blue-500",
     },
   },
   defaultVariants: {
@@ -258,78 +200,65 @@ const baseRecipe = defineRecipe({
 
 const oneLevelRecipe = defineRecipe({
   extend: baseRecipe,
-  parts: {
-    root: "font-weight:700",
-  },
+  styles: "font-weight:700",
   variants: {
     tone: {
-      accent: {
-        root: "text-color:white",
-      },
+      accent: "text-color:white",
     },
   },
 });
 
 const nestedRecipe = defineRecipe({
   extend: oneLevelRecipe,
-  parts: {
-    root: "border-width:1",
-  },
+  styles: "border-width:1",
   variants: {
     tone: {
-      accent: {
-        root: "outline-width:1",
-      },
+      accent: "outline-width:1",
     },
   },
 });
 
 function validateOutputs(): void {
-  assertOutput("root definition", defineRecipe(rootDefinition)({ tone: "danger" }).root(), "d:inline-flex p:2 bg-color:red-500");
-  assertKeys("root recipe call", Object.keys(rootResult), ["root"]);
-  assertOutput("captured root resolver", rootResult.root(), "d:inline-flex p:2 bg-color:red-500");
+  assertOutput("single definition", defineRecipe(singleDefinition)({ tone: "danger" }), "d:inline-flex p:2 bg-color:red-500");
+  assertOutput("single recipe call", singleResult, "d:inline-flex p:2 bg-color:red-500");
 
-  assertOutput("multi-part root", multiResult.root(), "d:flex gap:2 p:4");
-  assertOutput("multi-part icon", multiResult.icon(), "inline-size:3x inline-size:4x");
-  assertOutput("multi-part label", multiResult.label(), "font-size:1x font-size:2x");
+  assertOutput("multi-element root", multiResult.root(), "d:flex gap:2 p:4");
+  assertOutput("multi-element icon", multiResult.icon(), "inline-size:3x inline-size:4x");
+  assertOutput("multi-element label", multiResult.label(), "font-size:1x font-size:2x");
 
   assertOutput("render-prop selected", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100");
   assertOutput("render-prop branchless", tabsResult.tab({ isSelected: false }), "p:2 border-width:1 text-color:blue-700");
   assertOutput("compound enter", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100");
   assertOutput("compound leave", selectedTabsResult.tab({ isSelected: false }), "p:2 border-width:1 text-color:blue-700");
 
-  assertOutput("many variants sparse override", manyVariantsResult.root({ v11: "on" }), "d:block bench-v11:on");
-  assertOutput("className override", classNameResult.root({ className: "p:6" }), "d:block p:2 p:6");
+  assertOutput("many variants sparse override", manyVariants({ v11: "on" }), "d:block bench-v11:on");
+  assertOutput("className override", classNameRecipe({ className: "p:6" }), "d:block p:2 p:6");
 
-  assertOutput("one-level extension", oneLevelRecipe({ tone: "accent" }).root(), "d:inline-flex p:2 font-weight:700 bg-color:blue-500 text-color:white");
-  assertOutput("nested extension", nestedRecipe({ tone: "accent" }).root(), "d:inline-flex p:2 font-weight:700 border-width:1 bg-color:blue-500 text-color:white outline-width:1");
+  assertOutput("one-level extension", oneLevelRecipe({ tone: "accent" }), "d:inline-flex p:2 font-weight:700 bg-color:blue-500 text-color:white");
+  assertOutput("nested extension", nestedRecipe({ tone: "accent" }), "d:inline-flex p:2 font-weight:700 border-width:1 bg-color:blue-500 text-color:white outline-width:1");
 }
 
 let renderPropSelected = false;
 
 const benchmarks: readonly BenchmarkCase[] = [
   {
-    name: "root/definition",
-    run: () => defineRecipe(rootDefinition),
+    name: "single/definition",
+    run: () => defineRecipe(singleDefinition),
   },
   {
-    name: "root/recipe-call",
-    run: () => rootRecipe(rootProps),
+    name: "single/recipe-call",
+    run: () => singleRecipe(singleProps),
   },
   {
-    name: "root/recipe-end-to-end",
-    run: () => rootRecipe(rootProps).root(),
+    name: "single/className-override",
+    run: () => classNameRecipe({ className: "p:6" }),
   },
   {
-    name: "root/captured-resolver",
-    run: () => rootResult.root(),
-  },
-  {
-    name: "parts/one-resolver",
+    name: "multi/one-resolver",
     run: () => multiResult.root(),
   },
   {
-    name: "parts/all-resolvers",
+    name: "multi/all-resolvers",
     run: () => {
       multiResult.root();
       multiResult.icon();
@@ -337,7 +266,7 @@ const benchmarks: readonly BenchmarkCase[] = [
     },
   },
   {
-    name: "parts/render-prop-override",
+    name: "multi/render-prop-override",
     run: () => {
       renderPropSelected = !renderPropSelected;
       return tabsResult.tab({
@@ -346,40 +275,30 @@ const benchmarks: readonly BenchmarkCase[] = [
     },
   },
   {
-    name: "parts/compound-enter",
+    name: "multi/compound-enter",
     run: () =>
       tabsResult.tab({
         isSelected: true,
       }),
   },
   {
-    name: "parts/compound-leave",
+    name: "multi/compound-leave",
     run: () =>
       selectedTabsResult.tab({
         isSelected: false,
       }),
   },
   {
-    name: "parts/many-variants-sparse-override",
-    run: () =>
-      manyVariantsResult.root({
-        v11: "on",
-      }),
-  },
-  {
-    name: "parts/className-override",
-    run: () =>
-      classNameResult.root({
-        className: "p:6",
-      }),
+    name: "single/many-variants-sparse-override",
+    run: () => manyVariants({ v11: "on" }),
   },
   {
     name: "extend/one-level",
-    run: () => oneLevelRecipe({ tone: "accent" }).root(),
+    run: () => oneLevelRecipe({ tone: "accent" }),
   },
   {
     name: "extend/nested",
-    run: () => nestedRecipe({ tone: "accent" }).root(),
+    run: () => nestedRecipe({ tone: "accent" }),
   },
 ];
 

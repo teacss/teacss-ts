@@ -37,8 +37,11 @@ describe("concept/classes", () => {
     expect(html.includes("aria-pressed")).toEqual(true);
     expect(html.includes(">dr</strong>")).toEqual(true);
     expect(html.includes("defineRecipe")).toEqual(false);
-    expect(html.includes("parts")).toEqual(true);
-    expect(html.includes("part resolver")).toEqual(true);
+    expect(html.includes("styles")).toEqual(true);
+    expect(html.includes("parts")).toEqual(false);
+    expect(html.includes("string or resolvers")).toEqual(true);
+    expect(html.includes("style target maps")).toEqual(true);
+    expect(html.includes("same shape")).toEqual(true);
     expect(html.includes("VariantProps")).toEqual(true);
     expect(html.includes("ClassProp")).toEqual(true);
     expect(html.includes("extend")).toEqual(true);
@@ -48,25 +51,30 @@ describe("concept/classes", () => {
     expect(html.includes("Core and preset rules remain utilities")).toEqual(true);
   });
 
-  it("renders root-only, multi-part, and extended recipes", () => {
+  it("renders single-element, multi-element, and same-shape extended recipes", () => {
     const html = renderToStaticMarkup(<Classes />);
+    const single = classNameFor(html, "single");
 
-    expect(classNameFor(html, "root-only").includes("d:inline-flex")).toEqual(true);
-    expect(classNameFor(html, "multi-root").includes("grid-columns:[auto_minmax(0,1fr)]")).toEqual(true);
+    expect(single.includes("d:inline-flex")).toEqual(true);
+    expect(single.includes("bg-color:teal-100")).toEqual(true);
+    expect(single.includes("font-weight:7x")).toEqual(true);
+    expect(single.includes("p-x:3x")).toEqual(true);
+    expect(single.includes("p-x:2x")).toEqual(false);
+    expect(classNameFor(html, "multi-frame").includes("grid-columns:[auto_minmax(0,1fr)]")).toEqual(true);
     expect(classNameFor(html, "multi-icon").includes("bg-color:green-100")).toEqual(true);
-    expect(classNameFor(html, "extended-root").includes("bg-color:teal-700")).toEqual(true);
+    expect(classNameFor(html, "extended-button").includes("bg-color:teal-700")).toEqual(true);
     expect(classNameFor(html, "extended-indicator").includes("w:3x")).toEqual(true);
   });
 
-  it("isolates a part selection while applying its compound and caller override", () => {
+  it("isolates a resolver selection while applying its compound and caller override", () => {
     const html = renderToStaticMarkup(<Classes />);
-    const localRoot = classNameFor(html, "local-root");
+    const localFrame = classNameFor(html, "local-frame");
     const siblingTitle = classNameFor(html, "local-sibling-title");
 
-    expect(localRoot.includes("bg-color:green-100")).toEqual(true);
-    expect(localRoot.includes("p:3")).toEqual(true);
-    expect(localRoot.includes("p:4")).toEqual(false);
-    expect(localRoot.includes("p:2")).toEqual(false);
+    expect(localFrame.includes("bg-color:green-100")).toEqual(true);
+    expect(localFrame.includes("p:3")).toEqual(true);
+    expect(localFrame.includes("p:4")).toEqual(false);
+    expect(localFrame.includes("p:2")).toEqual(false);
     expect(siblingTitle.includes("text-color:green-800")).toEqual(true);
     expect(siblingTitle.includes("text-color:green-900")).toEqual(false);
   });

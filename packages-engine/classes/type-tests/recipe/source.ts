@@ -10,7 +10,7 @@ const defineRecipe = createDefiner({
 
 function assertSourceEntryInference() {
   const normal = defineNormalRecipe({
-    parts: {
+    styles: {
       root: "",
       icon: "",
     },
@@ -23,7 +23,7 @@ function assertSourceEntryInference() {
     },
   });
   const generated = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -38,7 +38,7 @@ function assertSourceEntryInference() {
     merge: (...inputs) => inputs.join(" > "),
   });
   const custom = defineCustomRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -50,7 +50,7 @@ function assertSourceEntryInference() {
     },
   });
   const callableOptions = Object.assign(() => undefined, { merge: () => "" });
-  const callableDefinition = Object.assign(() => undefined, { parts: { root: "" } });
+  const callableDefinition = Object.assign(() => undefined, { styles: { root: "" } });
   const callableRecipeProps = Object.assign(() => undefined, { tone: "neutral" as const });
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
 
@@ -72,7 +72,7 @@ function assertSourceEntryInference() {
   // @ts-expect-error Public recipes reject callable props.
   normal(callableRecipeProps);
 
-  // @ts-expect-error Public part resolvers reject callable props.
+  // @ts-expect-error Public style resolvers reject callable props.
   normal().icon(callablePartProps);
 
   type NormalKeys = Assert<Equal<keyof NormalVariantProps<typeof normal>, "tone">>;
@@ -123,7 +123,7 @@ function assertNamedInterfaceInference() {
   const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
   const recipe = defineRecipe({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
-    parts: { icon: "", root: "" } as Parts,
+    styles: { icon: "", root: "" } as Parts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -193,7 +193,7 @@ function assertNamedTargetValidation() {
     tone: UnionInvalidValueChoices;
   }
 
-  const parts: Parts = { icon: "", root: "" };
+  const styles: Parts = { icon: "", root: "" };
   const optionalInvalidVariants: OptionalInvalidVariants = {
     tone: {
       neutral: { missing: undefined, root: "" },
@@ -214,22 +214,22 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  defineRecipe({ parts, variants: optionalInvalidVariants });
+  defineRecipe({ styles, variants: optionalInvalidVariants });
 
-  // @ts-expect-error Every branch of a named target union must use known parts.
-  defineRecipe({ parts, variants: unionInvalidVariants });
+  // @ts-expect-error Every branch of a named target union must use known styles.
+  defineRecipe({ styles, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  defineRecipe({ parts, variants: unionInvalidValueVariants });
+  defineRecipe({ styles, variants: unionInvalidValueVariants });
 
-  // @ts-expect-error Callable objects cannot masquerade as public parts records.
-  defineRecipe({ parts: callableParts });
+  // @ts-expect-error Callable objects cannot masquerade as public styles records.
+  defineRecipe({ styles: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  defineRecipe({ parts, variants: { tone: { neutral: callableTarget } } });
+  defineRecipe({ styles, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  defineRecipe({ compoundVariants: [callableCompoundEntry], parts, variants: { tone: { neutral: { root: "" } } } });
+  defineRecipe({ compoundVariants: [callableCompoundEntry], styles, variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;

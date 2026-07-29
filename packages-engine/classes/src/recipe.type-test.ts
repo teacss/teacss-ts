@@ -8,6 +8,113 @@ type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Val
 
 type Assert<Condition extends true> = Condition;
 
+function assertStylesModes() {
+  const plainSingle = defineRecipe({
+    styles: "p:2",
+  });
+  const plainSingleProps: VariantProps<typeof plainSingle> = {};
+
+  plainSingle({
+    className: ["p:4", { "d:block": true }],
+  });
+  void plainSingleProps;
+
+  type PlainSingleVariantKeys = Assert<Equal<Extract<keyof VariantProps<typeof plainSingle>, string | number>, never>>;
+  void (0 as unknown as PlainSingleVariantKeys);
+
+  // @ts-expect-error VariantProps remain a props object even when no variants are declared.
+  const primitivePlainSingleProps: VariantProps<typeof plainSingle> = 42;
+  void primitivePlainSingleProps;
+
+  // @ts-expect-error VariantProps excludes the caller className accepted by the recipe call.
+  const classNamePlainSingleProps: VariantProps<typeof plainSingle> = { className: "p:4" };
+  void classNamePlainSingleProps;
+
+  const single = defineRecipe({
+    styles: "d:inline-flex p:2",
+    variants: {
+      tone: {
+        neutral: "bg-color:gray-100",
+        accent: "bg-color:blue-500",
+      },
+    },
+    compoundVariants: [
+      {
+        tone: "accent",
+        className: "text-color:white",
+      },
+    ],
+  });
+  const singleResult = single({
+    tone: "accent",
+    className: "p:4",
+  });
+
+  type SingleResult = Assert<Equal<typeof singleResult, string>>;
+  type SingleVariantKeys = Assert<Equal<keyof VariantProps<typeof single>, "tone">>;
+  void (0 as unknown as SingleResult);
+  void (0 as unknown as SingleVariantKeys);
+
+  const multipart = defineRecipe({
+    styles: {
+      container: "d:grid",
+      header: "font-weight:700",
+    },
+  });
+  const multipartResult = multipart();
+
+  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "container" | "header">>;
+  void (0 as unknown as MultipartResultKeys);
+
+  // @ts-expect-error Multi-element recipe calls keep caller classes on a resolver.
+  multipart({ className: "p:4" });
+
+  // @ts-expect-error The superseded parts field is not a recipe definition field.
+  defineRecipe({ parts: { root: "" } });
+
+  // @ts-expect-error Top-level arrays are ambiguous and cannot select a styles mode.
+  defineRecipe({ styles: ["p:2"] });
+
+  // @ts-expect-error Multi-element styles require at least one named style.
+  defineRecipe({ styles: {} });
+
+  const singleChild = defineRecipe({
+    extend: single,
+    styles: "radius:2x",
+    variants: {
+      size: {
+        small: "p:1",
+      },
+    },
+  });
+  const multiChild = defineRecipe({
+    extend: multipart,
+    styles: {
+      icon: "inline-size:4x",
+    },
+  });
+
+  singleChild({ tone: "neutral", size: "small", className: ["p:2", { "d:block": true }] });
+  multiChild().container();
+  multiChild().icon();
+
+  // @ts-expect-error Single-element parents cannot be extended by object styles.
+  defineRecipe({ extend: single, styles: { icon: "" } });
+
+  // @ts-expect-error Multi-element parents cannot be extended by string styles.
+  defineRecipe({ extend: multipart, styles: "" });
+
+  // @ts-expect-error Single-element variant outputs must be primitive strings.
+  defineRecipe({ styles: "", variants: { tone: { neutral: ["p:2"] } } });
+
+  // @ts-expect-error Single-element compound output must be a primitive string.
+  defineRecipe({ styles: "", compoundVariants: [{ className: { root: "p:2" } }] });
+
+  const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
+  // @ts-expect-error Callers must narrow styles before selecting a recipe shape.
+  defineRecipe({ styles: ambiguousStyles });
+}
+
 function assertCreateDefinerOptions() {
   const defineCustomRecipe = createDefiner({
     merge(...inputs) {
@@ -16,7 +123,7 @@ function assertCreateDefinerOptions() {
   });
 
   defineCustomRecipe({
-    parts: {
+    styles: {
       root: "d:block",
     },
   });
@@ -188,7 +295,7 @@ function assertNamedInterfaceInputs() {
     conflicts: { keywords, overlaps },
     plugins: [{ conflicts: { keywords, overlaps }, group: (token) => (token.raw === "opaque" ? false : null), name: "named" }],
   });
-  const parts: Parts = { icon: "", root: "" };
+  const styles: Parts = { icon: "", root: "" };
   const variants: Variants = {
     tone: {
       accent: { icon: "" },
@@ -196,7 +303,7 @@ function assertNamedInterfaceInputs() {
     },
   };
   const compoundVariants: readonly CompoundEntry[] = [{ className: { root: "" }, tone: "neutral" }];
-  const recipe = defineRecipe({ compoundVariants, parts, variants });
+  const recipe = defineRecipe({ compoundVariants, styles, variants });
   const invalidVariants: InvalidVariants = { tone: { neutral: { missing: "", root: "" } } };
   const optionalInvalidVariants: OptionalInvalidVariants = { tone: { neutral: { missing: undefined, root: "" } } };
   const unionInvalidVariants: UnionInvalidVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { missing: "", root: "" } } };
@@ -218,60 +325,60 @@ function assertNamedInterfaceInputs() {
   const variantsWithArrayTarget = { tone: { neutral: arrayTarget } };
   const compoundsWithCallableTarget = [{ className: callableTarget, tone: "neutral" as const }];
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
-  const callableDefinition = Object.assign(() => undefined, { parts });
-  const arrayDefinition = Object.assign([], { parts });
+  const callableDefinition = Object.assign(() => undefined, { styles });
+  const arrayDefinition = Object.assign([], { styles });
   const callableRecipeProps = Object.assign(() => undefined, { tone: "accent" as const });
   const arrayRecipeProps = Object.assign([], { tone: "accent" as const });
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
   const arrayPartProps = Object.assign([], { className: "p:2", tone: "neutral" as const });
 
-  // @ts-expect-error Named choice outputs reject unknown part targets.
-  defineRecipe({ parts, variants: invalidVariants });
+  // @ts-expect-error Named choice outputs reject unknown style targets.
+  defineRecipe({ styles, variants: invalidVariants });
 
   // @ts-expect-error Optional unknown target keys cannot bypass named choice validation.
-  defineRecipe({ parts, variants: optionalInvalidVariants });
+  defineRecipe({ styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error An invalid branch cannot hide behind a safe union branch.
-  defineRecipe({ parts, variants: unionInvalidVariants });
+  defineRecipe({ styles, variants: unionInvalidVariants });
 
   // @ts-expect-error An invalid value cannot hide behind a safe union branch.
-  defineRecipe({ parts, variants: unionInvalidValueVariants });
+  defineRecipe({ styles, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Open choice targets cannot promise that every runtime key is a part.
-  defineRecipe({ parts, variants: openInvalidVariants });
+  defineRecipe({ styles, variants: openInvalidVariants });
 
-  // @ts-expect-error Named compound outputs reject unknown part targets.
-  defineRecipe({ compoundVariants: invalidCompoundVariants, parts, variants });
+  // @ts-expect-error Named compound outputs reject unknown style targets.
+  defineRecipe({ compoundVariants: invalidCompoundVariants, styles, variants });
 
   // @ts-expect-error An invalid compound branch cannot hide behind a safe union branch.
-  defineRecipe({ compoundVariants: unionInvalidCompoundVariants, parts, variants });
+  defineRecipe({ compoundVariants: unionInvalidCompoundVariants, styles, variants });
 
   // @ts-expect-error An invalid compound value cannot hide behind a safe union branch.
-  defineRecipe({ compoundVariants: unionInvalidValueCompoundVariants, parts, variants });
+  defineRecipe({ compoundVariants: unionInvalidValueCompoundVariants, styles, variants });
 
-  // @ts-expect-error Callable objects cannot masquerade as a parts record.
-  defineRecipe({ parts: callableParts });
+  // @ts-expect-error Callable objects cannot masquerade as a styles record.
+  defineRecipe({ styles: callableParts });
 
-  // @ts-expect-error Arrays cannot masquerade as a parts record.
-  defineRecipe({ parts: arrayParts });
+  // @ts-expect-error Arrays cannot masquerade as a styles record.
+  defineRecipe({ styles: arrayParts });
 
   // @ts-expect-error Callable objects cannot masquerade as a variants record.
-  defineRecipe({ parts, variants: callableVariants });
+  defineRecipe({ styles, variants: callableVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice table.
-  defineRecipe({ parts, variants: variantsWithCallableChoices });
+  defineRecipe({ styles, variants: variantsWithCallableChoices });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice target.
-  defineRecipe({ parts, variants: variantsWithCallableTarget });
+  defineRecipe({ styles, variants: variantsWithCallableTarget });
 
   // @ts-expect-error Arrays cannot masquerade as a choice target.
-  defineRecipe({ parts, variants: variantsWithArrayTarget });
+  defineRecipe({ styles, variants: variantsWithArrayTarget });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound target.
-  defineRecipe({ compoundVariants: compoundsWithCallableTarget, parts, variants });
+  defineRecipe({ compoundVariants: compoundsWithCallableTarget, styles, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound entry.
-  defineRecipe({ compoundVariants: [callableCompoundEntry], parts, variants });
+  defineRecipe({ compoundVariants: [callableCompoundEntry], styles, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a complete recipe definition.
   defineRecipe(callableDefinition);
@@ -285,13 +392,13 @@ function assertNamedInterfaceInputs() {
   // @ts-expect-error Arrays cannot masquerade as recipe props.
   recipe(arrayRecipeProps);
 
-  // @ts-expect-error Callable objects cannot masquerade as part props.
+  // @ts-expect-error Callable objects cannot masquerade as style resolver props.
   recipe().root(callablePartProps);
 
-  // @ts-expect-error Arrays cannot masquerade as part props.
+  // @ts-expect-error Arrays cannot masquerade as style resolver props.
   recipe().root(arrayPartProps);
 
-  defineRecipe({ compoundVariants: safeCompoundVariants, parts, variants: safeVariants });
+  defineRecipe({ compoundVariants: safeCompoundVariants, styles, variants: safeVariants });
 
   createMerger()(flags);
   createMerger({ conflicts })("p:1");
@@ -307,9 +414,9 @@ function assertNamedInterfaceInputs() {
   void (0 as unknown as Tone);
 }
 
-function assertPartsAndTargets() {
+function assertStylesAndTargets() {
   const rootOnly = defineRecipe({
-    parts: {
+    styles: {
       root: undefined,
     },
   });
@@ -331,22 +438,22 @@ function assertPartsAndTargets() {
   };
   void rootOnlyComponentProps;
 
-  // @ts-expect-error Root-only VariantProps reject primitive values.
+  // @ts-expect-error Object-mode VariantProps reject primitive values.
   const rootOnlyPrimitiveProps: VariantProps<typeof rootOnly> = 42;
   void rootOnlyPrimitiveProps;
 
-  // @ts-expect-error Root-only VariantProps reject unknown object fields.
+  // @ts-expect-error Object-mode VariantProps reject unknown object fields.
   const rootOnlyUnknownProps: VariantProps<typeof rootOnly> = { tone: "neutral" };
   void rootOnlyUnknownProps;
 
   // @ts-expect-error Recipe props do not accept caller classes.
   rootOnly({ className: "p:2" });
 
-  // @ts-expect-error Root-only recipes have no variant selections.
+  // @ts-expect-error This object-mode recipe has no variant selections.
   rootOnly({ tone: undefined });
 
   const multipart = defineRecipe({
-    parts: {
+    styles: {
       root: "d:flex",
       icon: "inline-size:4x",
       label: "",
@@ -395,35 +502,35 @@ function assertPartsAndTargets() {
   // @ts-expect-error Recipe result mappings are readonly.
   multipartResult.root = () => "";
 
-  // @ts-expect-error Part props reject the reserved class alias.
+  // @ts-expect-error Style resolver props reject the reserved class alias.
   multipartResult.root({ class: "p:2" });
 
   // @ts-expect-error Recipe props reject unknown variants.
   multipart({ unknown: "value" });
 
-  // @ts-expect-error Part props reject unknown variants.
+  // @ts-expect-error Style resolver props reject unknown variants.
   multipartResult.icon({ unknown: "value" });
 
-  // @ts-expect-error Every definition requires parts.
+  // @ts-expect-error Every definition requires styles.
   defineRecipe({});
 
-  // @ts-expect-error Every definition requires an own root part.
-  defineRecipe({ parts: { icon: "" } });
+  // @ts-expect-error Multi-element definitions require at least one named style.
+  defineRecipe({ styles: {} });
 
-  // @ts-expect-error Choice outputs must be part-target maps, not naked classes.
-  defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
+  // @ts-expect-error Choice outputs must be style-target maps, not naked classes.
+  defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
 
-  // @ts-expect-error Choice outputs reject unknown part targets.
-  defineRecipe({ parts: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+  // @ts-expect-error Choice outputs reject unknown style targets.
+  defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
-  // @ts-expect-error Compound outputs reject unknown part targets.
-  defineRecipe({ parts: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
+  // @ts-expect-error Compound outputs reject unknown style targets.
+  defineRecipe({ styles: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
 
+  // @ts-expect-error Compound conditions reject unknown variants.
   defineRecipe({
-    parts: { root: "" },
+    styles: { root: "" },
     compoundVariants: [
       {
-        // @ts-expect-error Compound conditions reject unknown variants.
         unknown: "value",
         className: { root: "p:2" },
       },
@@ -431,25 +538,25 @@ function assertPartsAndTargets() {
   });
 
   defineRecipe({
-    parts: { root: "" },
+    styles: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error Compound conditions require a non-empty array when written as OR.
     compoundVariants: [{ tone: [], className: { root: "p:2" } }],
   });
 
   defineRecipe({
-    parts: { root: "" },
+    styles: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error An own undefined compound condition is invalid.
     compoundVariants: [{ tone: undefined, className: { root: "p:2" } }],
   });
 
-  // @ts-expect-error Compound className requires at least one part target.
-  defineRecipe({ parts: { root: "" }, compoundVariants: [{ className: {} }] });
+  // @ts-expect-error Compound className requires at least one style target.
+  defineRecipe({ styles: { root: "" }, compoundVariants: [{ className: {} }] });
 
   const ignoredCompoundSymbol = Symbol("ignored-compound-field");
   defineRecipe({
-    parts: { root: "" },
+    styles: { root: "" },
     variants: {
       1: {
         0: {},
@@ -465,12 +572,12 @@ function assertPartsAndTargets() {
   });
 
   // @ts-expect-error Every variant requires at least one choice.
-  defineRecipe({ parts: { root: "" }, variants: { tone: {} } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: {} } });
 }
 
 function assertRecipeAndPartProps() {
   const recipe = defineRecipe({
-    parts: {
+    styles: {
       root: "d:flex",
       icon: "",
     },
@@ -561,13 +668,13 @@ function assertRecipeAndPartProps() {
   // @ts-expect-error Recipe calls do not accept ClassProp.
   recipe({ tone: "neutral", className: "p:2" });
 
-  // @ts-expect-error Part calls reject undeclared choices.
+  // @ts-expect-error Style resolver calls reject undeclared choices.
   result.root({ tone: "missing" });
 }
 
 function assertBooleanSelections() {
   const trueOnly = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -590,7 +697,7 @@ function assertBooleanSelections() {
     ],
   });
   const falseOnly = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -602,7 +709,7 @@ function assertBooleanSelections() {
     },
   });
   const bothSides = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -615,7 +722,7 @@ function assertBooleanSelections() {
     },
   });
   const nonBoolean = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -661,7 +768,7 @@ function assertBooleanSelections() {
 
 function assertNumericAndEmptySelections() {
   const canonicalNumbers = defineRecipe({
-    parts: {
+    styles: {
       root: "",
       0: "",
     },
@@ -685,7 +792,7 @@ function assertNumericAndEmptySelections() {
     },
   });
   const nonCanonicalNumbers = defineRecipe({
-    parts: {
+    styles: {
       root: "",
     },
     variants: {
@@ -754,7 +861,7 @@ function assertNumericAndEmptySelections() {
 
 function assertExtensionInference() {
   const parent = defineRecipe({
-    parts: {
+    styles: {
       root: "d:flex",
       icon: "inline-size:4x",
     },
@@ -773,7 +880,7 @@ function assertExtensionInference() {
   });
   const child = defineRecipe({
     extend: parent,
-    parts: {
+    styles: {
       root: "",
       label: "",
     },
@@ -814,7 +921,7 @@ function assertExtensionInference() {
   });
   const nested = defineRecipe({
     extend: child,
-    parts: {
+    styles: {
       root: "",
       badge: "",
     },
@@ -860,13 +967,13 @@ function assertExtensionInference() {
   // @ts-expect-error Extending does not add child choices to the parent recipe.
   parent({ tone: "accent" });
 
-  // @ts-expect-error Extending does not add child parts to the parent result.
+  // @ts-expect-error Extending does not add child styles to the parent result.
   parentResult.label();
 
   defineRecipe({
     // @ts-expect-error Arbitrary functions are not valid parents.
     extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
-    parts: {
+    styles: {
       root: "",
     },
   });
@@ -972,13 +1079,13 @@ function assertStableDefinitionSchemas() {
         }
   ) as { neutral: { root: string } } | { accent: { root: string } };
   const firstParent = defineRecipe({
-    parts: {
+    styles: {
       root: "",
       icon: "",
     },
   });
   const secondParent = defineRecipe({
-    parts: {
+    styles: {
       root: "",
       label: "",
     },
@@ -986,115 +1093,115 @@ function assertStableDefinitionSchemas() {
   const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
   const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
-  // @ts-expect-error Optional part keys can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ parts: optionalParts });
+  // @ts-expect-error Optional style keys can promise resolvers absent from the runtime snapshot.
+  defineRecipe({ styles: optionalParts });
 
   // @ts-expect-error Open string part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ parts: openParts });
+  defineRecipe({ styles: openParts });
 
   // @ts-expect-error Open numeric part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ parts: numericOpenParts });
+  defineRecipe({ styles: numericOpenParts });
 
   // @ts-expect-error Template part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ parts: templateOpenParts });
+  defineRecipe({ styles: templateOpenParts });
 
   // @ts-expect-error Union-valued part schemas do not have one stable runtime key set.
-  defineRecipe({ parts: unionParts });
+  defineRecipe({ styles: unionParts });
 
   // @ts-expect-error Optional variant keys can promise selectors absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: optionalVariants });
+  defineRecipe({ styles: { root: "" }, variants: optionalVariants });
 
   // @ts-expect-error Open variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: openVariants });
+  defineRecipe({ styles: { root: "" }, variants: openVariants });
 
   // @ts-expect-error Open numeric variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: numericOpenVariants });
+  defineRecipe({ styles: { root: "" }, variants: numericOpenVariants });
 
   // @ts-expect-error Template variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: templateOpenVariants });
+  defineRecipe({ styles: { root: "" }, variants: templateOpenVariants });
 
   // @ts-expect-error Union-valued variant schemas do not have one stable runtime key set.
-  defineRecipe({ parts: { root: "" }, variants: unionVariants });
+  defineRecipe({ styles: { root: "" }, variants: unionVariants });
 
   // @ts-expect-error Optional choice keys can promise selections absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: { tone: optionalChoices } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: optionalChoices } });
 
   // @ts-expect-error Open choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: { tone: openChoices } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: openChoices } });
 
   // @ts-expect-error Open numeric choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: { tone: numericOpenChoices } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
 
   // @ts-expect-error Template choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ parts: { root: "" }, variants: { tone: templateOpenChoices } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
 
   // @ts-expect-error Union-valued choice schemas do not have one stable runtime key set.
-  defineRecipe({ parts: { root: "" }, variants: { tone: unionChoices } });
+  defineRecipe({ styles: { root: "" }, variants: { tone: unionChoices } });
 
   // @ts-expect-error A union-valued parent cannot safely promise either parent API.
-  defineRecipe({ extend: unionParent, parts: { root: "" } });
+  defineRecipe({ extend: unionParent, styles: { root: "" } });
 
   // @ts-expect-error A conditional parent must be narrowed before extension.
-  defineRecipe({ extend: optionalParent, parts: { root: "" } });
+  defineRecipe({ extend: optionalParent, styles: { root: "" } });
 
-  // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own part key.
-  defineRecipe({ parts: { root: "", __proto__: "not-an-own-part" } });
+  // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own style key.
+  defineRecipe({ styles: { root: "", __proto__: "not-an-own-part" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own variant key.
-  defineRecipe({ parts: { root: "" }, variants: { __proto__: { enabled: {} } } });
+  defineRecipe({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own choice key.
-  defineRecipe({ parts: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+  defineRecipe({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 }
 
 function assertReservedAndUnknownFields() {
   // @ts-expect-error Part names must contain a non-whitespace character.
-  defineRecipe({ parts: { root: "", " \t": "" } });
+  defineRecipe({ styles: { root: "", " \t": "" } });
 
   // @ts-expect-error Variant names must contain a non-whitespace character.
-  defineRecipe({ parts: { root: "" }, variants: { "\n": { compact: {} } } });
+  defineRecipe({ styles: { root: "" }, variants: { "\n": { compact: {} } } });
 
   // @ts-expect-error class is a reserved part name.
-  defineRecipe({ parts: { root: "", class: "" } });
+  defineRecipe({ styles: { root: "", class: "" } });
 
   // @ts-expect-error className is a reserved part name.
-  defineRecipe({ parts: { root: "", className: "" } });
+  defineRecipe({ styles: { root: "", className: "" } });
 
   // @ts-expect-error then is a reserved part name.
-  defineRecipe({ parts: { root: "", then: "" } });
+  defineRecipe({ styles: { root: "", then: "" } });
 
   // @ts-expect-error toJSON is a reserved part name.
-  defineRecipe({ parts: { root: "", toJSON: "" } });
+  defineRecipe({ styles: { root: "", toJSON: "" } });
 
   // @ts-expect-error toString is a reserved part name.
-  defineRecipe({ parts: { root: "", toString: "" } });
+  defineRecipe({ styles: { root: "", toString: "" } });
 
   // @ts-expect-error valueOf is a reserved part name.
-  defineRecipe({ parts: { root: "", valueOf: "" } });
+  defineRecipe({ styles: { root: "", valueOf: "" } });
 
   // @ts-expect-error class is a reserved variant name.
-  defineRecipe({ parts: { root: "" }, variants: { class: { compact: {} } } });
+  defineRecipe({ styles: { root: "" }, variants: { class: { compact: {} } } });
 
   // @ts-expect-error className is a reserved variant name.
-  defineRecipe({ parts: { root: "" }, variants: { className: { compact: {} } } });
+  defineRecipe({ styles: { root: "" }, variants: { className: { compact: {} } } });
 
   // @ts-expect-error Fresh definitions reject unknown fields.
-  defineRecipe({ parts: { root: "" }, unknown: undefined });
+  defineRecipe({ styles: { root: "" }, unknown: undefined });
 
   // @ts-expect-error anatomy is superseded and is not accepted.
-  defineRecipe({ parts: { root: "" }, anatomy: undefined });
+  defineRecipe({ styles: { root: "" }, anatomy: undefined });
 
   // @ts-expect-error slots is superseded and is not accepted.
-  defineRecipe({ parts: { root: "" }, slots: undefined });
+  defineRecipe({ styles: { root: "" }, slots: undefined });
 
   // @ts-expect-error compoundSlots is superseded and is not accepted.
-  defineRecipe({ parts: { root: "" }, compoundSlots: undefined });
+  defineRecipe({ styles: { root: "" }, compoundSlots: undefined });
 
   // @ts-expect-error base is not a recipe definition field.
-  defineRecipe({ parts: { root: "" }, base: undefined });
+  defineRecipe({ styles: { root: "" }, base: undefined });
 
   // @ts-expect-error defaults is not a recipe definition field.
-  defineRecipe({ parts: { root: "" }, defaults: undefined });
+  defineRecipe({ styles: { root: "" }, defaults: undefined });
 }
 
 function assertOpaqueVariantProps() {
@@ -1117,7 +1224,7 @@ function assertOpaqueVariantProps() {
   defineRecipe({
     // @ts-expect-error A function that copies the legacy carrier signature is not an extendable recipe.
     extend: forgedCarrierFunction,
-    parts: {
+    styles: {
       root: "",
     },
   });
@@ -1130,7 +1237,7 @@ function assertSymbolKeysAreExcluded() {
   const targetSymbol = Symbol("target");
   const defaultSymbol = Symbol("default");
   const recipe = defineRecipe({
-    parts: {
+    styles: {
       root: "",
       [partSymbol]: "",
     },
@@ -1167,7 +1274,7 @@ function assertSymbolKeysAreExcluded() {
 
 void assertCreateDefinerOptions;
 void assertNamedInterfaceInputs;
-void assertPartsAndTargets;
+void assertStylesAndTargets;
 void assertRecipeAndPartProps;
 void assertBooleanSelections;
 void assertNumericAndEmptySelections;
@@ -1175,4 +1282,5 @@ void assertExtensionInference;
 void assertStableDefinitionSchemas;
 void assertReservedAndUnknownFields;
 void assertOpaqueVariantProps;
+void assertStylesModes;
 void assertSymbolKeysAreExcluded;

@@ -87,18 +87,61 @@ official `cn`:
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";
 
+const badge = dr({
+  styles: "d:inline-flex align-items:center p:2",
+  variants: {
+    tone: {
+      neutral: "bg-color:gray-100 text-color:gray-900",
+      accent: "bg-color:blue-500 text-color:white",
+    },
+    disabled: {
+      true: "opacity:50 pointer-events:none",
+    },
+  },
+  defaultVariants: {
+    tone: "neutral",
+    disabled: false,
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      disabled: true,
+      className: "font-weight:700",
+    },
+  ],
+});
+
+badge({
+  tone: "accent",
+  className: "p:4",
+}); // string
+
+type BadgeProps = VariantProps<typeof badge> & ClassProp;
+
+function badgeClassName({ className, ...variants }: BadgeProps) {
+  return badge({ ...variants, className });
+}
+```
+
+A primitive-string `styles` value defines a single-element recipe. Its variant
+choices and compound `className` values are also primitive strings. Calling it
+returns the merged string directly and accepts caller `className`.
+
+A non-empty object defines a multi-element recipe:
+
+```ts
 const button = dr({
-  parts: {
-    root: "d:inline-flex align-items:center p:2 p:4@md",
+  styles: {
+    control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
   },
   variants: {
     size: {
-      small: { root: "p:2", icon: "inline-size:3x" },
-      large: { root: "p:4", icon: "inline-size:5x" },
+      small: { control: "p:2", icon: "inline-size:3x" },
+      large: { control: "p:4", icon: "inline-size:5x" },
     },
     disabled: {
-      true: { root: "opacity:50 pointer-events:none" },
+      true: { control: "opacity:50 pointer-events:none" },
     },
   },
   defaultVariants: {
@@ -110,7 +153,7 @@ const button = dr({
       size: "large",
       disabled: true,
       className: {
-        root: "font-weight:700",
+        control: "font-weight:700",
         icon: "opacity:80",
       },
     },
@@ -118,32 +161,35 @@ const button = dr({
 });
 
 const styles = button({ size: "large" });
-styles.root({ disabled: true, className: "p:6" });
+styles.control({ disabled: true, className: "p:6" });
 styles.icon();
 
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
-  return button(variants).root({ className });
+  return button(variants).control({ className });
 }
 ```
 
-Every definition declares `parts.root`. A recipe call captures shared
-selections and returns one resolver per part; a part call may locally replace
-selections and append `className` without changing sibling resolvers. The
-single `"true"` choice makes `disabled` boolean-capable: `false` is a valid
-branchless state that contributes no variant fragment but can still match a
-compound. Responsive behavior remains in suffix-form class values such as
-`p:4@md`.
+Every key in the object form is an ordinary named style. `root` has no special
+meaning and is not required. Variant choices and compound `className` values
+are style-target maps. A recipe call captures shared selections and returns one
+resolver per named style; a resolver call may locally replace selections and
+append `className` without changing sibling resolvers. The retired `parts`
+field is not accepted.
 
-Children extend only recipes created by the exact same definer:
+In either mode, a single `"true"` choice makes `disabled` boolean-capable:
+`false` is a valid branchless state that contributes no variant fragment but
+can still match a compound. Responsive behavior remains in suffix-form class
+values such as `p:4@md`.
+
+Children extend only recipes created by the exact same definer and must keep
+the parent's `styles` shape:
 
 ```ts
-const primaryButton = dr({
-  extend: button,
-  parts: {
-    root: "bg-color:blue-500 text-color:white",
-  },
+const primaryBadge = dr({
+  extend: badge,
+  styles: "bg-color:blue-500 text-color:white",
 });
 ```
 
@@ -154,9 +200,9 @@ Its type-only `RecipeDefiner` return contract keeps that exported definer
 nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
-union-valued schemas and avoid open index signatures before passing parts,
-variants, choices, or parent recipes to `dr()` so the exposed resolver
-API always matches the runtime branch.
+union-valued schemas and avoid open index signatures before passing multi-style
+objects, variants, choices, or parent recipes to `dr()` so the exposed API
+always matches the runtime branch.
 
 ## Runtime Class Merging
 

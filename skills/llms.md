@@ -60,35 +60,44 @@ Generation rules:
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
-integration-owned definer such as `teacss#dr`. Core and preset rules
-remain utilities; multi-declaration rule-layer tokens are composite utilities.
+integration-owned `dr`, including `teacss#dr`. `createDefiner` constructs that
+integration-owned `dr`; it does not introduce another recipe concept. Core and
+preset rules remain utilities; multi-declaration rule-layer tokens are
+composite utilities. The retired Core structured recipe model is not current
+TeaCSS behavior.
 Use normal `teacss#dr` first; the integration creates it once from
 the official `cn`. `@teacss/classes` exports
 `createDefiner({ merge })` and no pre-bound definer; custom integrations
 create and export their own definer. `createDefiner` is not exported from
 `teacss`.
 
-Every recipe definition explicitly owns `parts.root`; additional parts,
-variant-choice fragments, and compound `className` output are part maps. A
-recipe call captures shared selections and returns lazy part resolvers. A part
-resolver accepts all selections plus `ClassProp`; its local selections and
-`className` affect only that invocation, and compounds are re-evaluated without
-mutating siblings. `ClassProp` exposes optional `className` only. Recipe calls
-do not accept caller classes, `class` is never an alias, and `class` plus
-`className` are reserved variant names.
+Every recipe definition owns `styles`. A primitive string selects
+single-element mode: variant choices and compound `className` values are
+primitive strings, the recipe call returns the merged string directly, and
+caller `className` belongs to that call. A non-empty object selects
+multi-element mode: all keys are ordinary named styles (`root` is not required
+or special), variant choices and compound `className` values are style-target
+maps, and the recipe call returns lazy style resolvers. A style resolver accepts
+all selections plus `ClassProp`; its local selections and `className` affect
+only that invocation, and compounds are re-evaluated without mutating siblings.
+The retired `parts` field is not an alias. `ClassProp` exposes optional
+`className` only, `class` is never an alias, and `class` plus `className` are
+reserved variant names.
 
 A one-sided boolean variant remains boolean-capable: the declared side is
 branch-backed, while the opposite boolean is a branchless state that emits no
-fragment but can drive defaults, recipe or part selections, and compounds. The
-undeclared opposite string remains invalid. Keep responsive behavior in static
+fragment but can drive defaults, recipe or style-local selections, and
+compounds. The undeclared opposite string remains invalid. Keep responsive
+behavior in static
 suffix conditions such as `p:4@md`; do not invent responsive recipe props.
 Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
-`className`, call the recipe with the remaining selections, and pass
-`className` to the selected part resolver.
+`className`, and pass it to the single-element recipe call or the selected
+multi-element style resolver.
 
 Extension accepts one parent created by the exact same definer, and every child
-still declares `parts.root`. Normal recipe libraries peer-depend on and
-externalize `teacss`; custom integrations peer-depend on `@teacss/classes` and
+keeps the parent's primitive-string or object `styles` shape. Normal recipe
+libraries peer-depend on and externalize `teacss`; custom integrations
+peer-depend on `@teacss/classes` and
 export the exact custom definer alongside extendable parents. Consumers
 deduplicate the integration that owns the definer. A recreated definer,
 duplicate or different-version runtime, or parent and definer loaded from

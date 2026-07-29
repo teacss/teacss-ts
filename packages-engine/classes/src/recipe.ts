@@ -60,30 +60,34 @@ type ValidateKnownKeys<Value, Keys extends PropertyKey> = IsAny<Value> extends t
 type ValidatePropsInput<Input, Props> = IsAny<Input> extends true ? unknown : true extends InvalidRecordShape<Exclude<Input, undefined>> ? never : Exclude<CanonicalKeys<Exclude<Input, undefined>>, CanonicalKeys<Props>> extends never ? unknown : never;
 
 type PartProps<Variants extends VariantSchema> = keyof Variants extends never ? ClassProp : VariantSelections<Variants> & ClassProp;
+type SingleRecipeProps<Variants extends VariantSchema> = VariantSelections<Variants> & ClassProp;
 
 type RecipeResult<Parts extends string, Variants extends VariantSchema> = {
   readonly [Part in Parts]: <const Input>(props?: Input & PartProps<Variants> & NoInfer<ValidatePropsInput<Input, PartProps<Variants>>>) => string;
 };
 
 type TeaRecipeResult<Parts extends string, Variants extends VariantSchema> = RecipeResult<Parts, Variants>;
-type TeaRecipe<Parts extends string, Variants extends VariantSchema> = (<const Input>(props?: Input & VariantSelections<Variants> & NoInfer<ValidatePropsInput<Input, VariantSelections<Variants>>>) => TeaRecipeResult<Parts, Variants>) & RecipeCarrier;
+type TeaSingleRecipe<Variants extends VariantSchema> = (<const Input>(props?: Input & SingleRecipeProps<Variants> & NoInfer<ValidatePropsInput<Input, SingleRecipeProps<Variants>>>) => string) & RecipeCarrier;
+type TeaMultipartRecipe<Parts extends string, Variants extends VariantSchema> = (<const Input>(props?: Input & VariantSelections<Variants> & NoInfer<ValidatePropsInput<Input, VariantSelections<Variants>>>) => TeaRecipeResult<Parts, Variants>) & RecipeCarrier;
 
 type BrandedRecipe = Function & RecipeCarrier;
+type SingleBrandedRecipe = BrandedRecipe & ((props?: any) => string);
+type MultipartBrandedRecipe = BrandedRecipe & ((props?: any) => Readonly<Record<string, (props?: any) => string>>);
 
 type SchemaFromSelections<Selections> = {
-  readonly [Name in Extract<keyof NonNullable<Selections>, string>]: Extract<NonNullable<Selections>[Name], string>;
+  readonly [Name in Exclude<Extract<keyof NonNullable<Selections>, string>, keyof ClassProp>]: Extract<NonNullable<Selections>[Name], string>;
 };
 type ParentSchema<Parent> = [Parent] extends [RecipeCarrier & ((props?: infer Selections) => infer Result)]
   ? {
-      readonly parts: Extract<keyof Result, string>;
+      readonly styles: Result extends string ? never : Extract<keyof Result, string>;
       readonly variants: SchemaFromSelections<Selections>;
     }
-  : { readonly parts: never; readonly variants: {} };
-type ParentParts<Parent> = Extract<ParentSchema<Parent>["parts"], string>;
+  : { readonly styles: never; readonly variants: {} };
+type ParentStyles<Parent> = Extract<ParentSchema<Parent>["styles"], string>;
 type ParentVariants<Parent> = ParentSchema<Parent>["variants"] extends infer Variants extends VariantSchema ? Variants : {};
-type PartsInput = RecordInput & { readonly root: ClassValue };
-type PartNames<Parts> = CanonicalKeys<Parts>;
-type EffectiveParts<Parent, Parts> = ParentParts<Parent> | PartNames<Parts>;
+type StylesInput = RecordInput;
+type PartNames<Styles> = CanonicalKeys<Styles>;
+type EffectiveParts<Parent, Styles> = ParentStyles<Parent> | PartNames<Styles>;
 type PartTargetMap<Parts extends string> = Readonly<Partial<Record<Parts, ClassValue>>>;
 type VariantsInput = RecordInput;
 
@@ -101,18 +105,24 @@ type MergeVariantSchemas<Parent, Child> = {
 
 type EffectiveVariants<Parent, Variants> = MergeVariantSchemas<ParentVariants<Parent>, OwnVariantSchema<Variants>>;
 
-type CompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
-  readonly className: PartTargetMap<NoInfer<Parts>>;
-} & {
+type CompoundConditions<Variants extends VariantSchema> = {
   readonly [Name in keyof Variants]?: VariantSelection<Extract<Variants[Name], string>> | readonly [VariantSelection<Extract<Variants[Name], string>>, ...VariantSelection<Extract<Variants[Name], string>>[]];
 };
 
-type InvalidPartNames<Parts> = Extract<PartNames<Parts>, ReservedPartName | StaticallyUnsafeSchemaName> | WhitespaceOnlyName<PartNames<Parts>>;
+type SingleCompoundDefinition<Variants extends VariantSchema> = {
+  readonly className: string;
+} & CompoundConditions<Variants>;
+
+type MultipartCompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
+  readonly className: PartTargetMap<NoInfer<Parts>>;
+} & CompoundConditions<Variants>;
+
+type InvalidPartNames<Styles> = Extract<PartNames<Styles>, ReservedPartName | StaticallyUnsafeSchemaName> | WhitespaceOnlyName<PartNames<Styles>>;
 type InvalidVariantNames<Variants> = Extract<CanonicalKeys<NonNullable<Variants>>, ReservedVariantName | StaticallyUnsafeSchemaName> | WhitespaceOnlyName<CanonicalKeys<NonNullable<Variants>>>;
 type InvalidChoiceNames<Choices> = Extract<CanonicalKeys<Choices>, StaticallyUnsafeSchemaName>;
-type AllowedPartNames<Parts> = InvalidPartNames<Parts> extends never ? unknown : never;
+type AllowedPartNames<Styles> = InvalidPartNames<Styles> extends never ? unknown : never;
 type AllowedVariantNames<Variants> = InvalidVariantNames<Variants> extends never ? unknown : never;
-type ValidateParts<Parts> = Parts extends Readonly<Record<Extract<keyof Parts, string | number>, ClassValue>> ? unknown : never;
+type ValidateStyles<Styles> = PartNames<Styles> extends never ? never : Styles extends Readonly<Record<Extract<keyof Styles, string | number>, ClassValue>> ? unknown : never;
 type PartTargetNames<Targets> = Targets extends unknown ? CanonicalKeys<Targets> : never;
 type ValidatePartTargetValues<Targets> = Targets extends RecordInput
   ? {
@@ -126,7 +136,19 @@ type InvalidPartTargetValueNames<Targets> = Targets extends RecordInput
   : never;
 type ValidatePartTargets<Targets, Parts extends string> =
   IsAny<Targets> extends true ? unknown : true extends InvalidRecordShape<Targets> ? never : [Targets] extends [RecordInput] ? (Exclude<PartTargetNames<Targets>, Parts> extends never ? (InvalidPartTargetValueNames<Targets> extends never ? ValidatePartTargetValues<Targets> : never) : never) : never;
-type ValidateChoices<Choices, Parts extends string> =
+type ValidateSingleChoices<Choices> =
+  ValidateStableSchema<Choices> extends never
+    ? never
+    : InvalidChoiceNames<Choices> extends never
+      ? CanonicalKeys<Choices> extends never
+        ? never
+        : Choices extends RecordInput
+          ? {
+              readonly [Name in keyof Choices]: Name extends symbol ? Choices[Name] : IsAny<Choices[Name]> extends true ? unknown : [Choices[Name]] extends [string] ? Choices[Name] : never;
+            }
+          : never
+      : never;
+type ValidateMultipartChoices<Choices, Parts extends string> =
   ValidateStableSchema<Choices> extends never
     ? never
     : InvalidChoiceNames<Choices> extends never
@@ -138,61 +160,100 @@ type ValidateChoices<Choices, Parts extends string> =
             }
           : never
       : never;
-type ValidateVariants<Variants, Parts extends string> = [Variants] extends [VariantsInput]
+type ValidateSingleVariants<Variants> = [Variants] extends [VariantsInput]
   ? {
-      readonly [Name in keyof Variants]: ValidateChoices<Variants[Name], Parts>;
+      readonly [Name in keyof Variants]: ValidateSingleChoices<Variants[Name]>;
+    }
+  : unknown;
+type ValidateMultipartVariants<Variants, Parts extends string> = [Variants] extends [VariantsInput]
+  ? {
+      readonly [Name in keyof Variants]: ValidateMultipartChoices<Variants[Name], Parts>;
     }
   : unknown;
 
 type ValidateCompoundCondition<Condition> = undefined extends Condition ? never : Condition extends readonly [] ? never : Condition;
-type ValidateCompoundOutput<Output, Parts extends string> = PartTargetNames<Output> extends never ? never : ValidatePartTargets<Output, Parts>;
-type ValidateCompoundEntry<Entry, Parts extends string, Variants extends VariantSchema> =
+type ValidateSingleCompoundOutput<Output> = IsAny<Output> extends true ? unknown : [Output] extends [string] ? Output : never;
+type ValidateMultipartCompoundOutput<Output, Parts extends string> = PartTargetNames<Output> extends never ? never : ValidatePartTargets<Output, Parts>;
+type ValidateSingleCompoundEntry<Entry, Variants extends VariantSchema> =
   true extends InvalidRecordShape<Entry>
     ? never
     : Entry extends RecordInput
       ? {
-          readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateCompoundOutput<Entry[Name], Parts> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
+          readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateSingleCompoundOutput<Entry[Name]> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
+        }
+      : never;
+type ValidateMultipartCompoundEntry<Entry, Parts extends string, Variants extends VariantSchema> =
+  true extends InvalidRecordShape<Entry>
+    ? never
+    : Entry extends RecordInput
+      ? {
+          readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateMultipartCompoundOutput<Entry[Name], Parts> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
         }
       : never;
 
-type ValidateCompounds<Compounds, Parts extends string, Variants extends VariantSchema> = Compounds extends readonly unknown[]
+type ValidateSingleCompounds<Compounds, Variants extends VariantSchema> = Compounds extends readonly unknown[]
   ? {
-      readonly [Index in keyof Compounds]: ValidateCompoundEntry<Compounds[Index], Parts, Variants>;
+      readonly [Index in keyof Compounds]: ValidateSingleCompoundEntry<Compounds[Index], Variants>;
+    }
+  : unknown;
+type ValidateMultipartCompounds<Compounds, Parts extends string, Variants extends VariantSchema> = Compounds extends readonly unknown[]
+  ? {
+      readonly [Index in keyof Compounds]: ValidateMultipartCompoundEntry<Compounds[Index], Parts, Variants>;
     }
   : unknown;
 
-type RecipeDefinition<Parts extends PartsInput, Parent extends BrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
-  readonly parts: Parts & ValidateParts<Parts> & ValidateStableSchema<Parts> & AllowedPartNames<Parts>;
-  readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateVariants<Variants, EffectiveParts<Parent, Parts>>) | undefined;
+type SingleRecipeDefinition<Style extends string, Parent extends SingleBrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined> = {
+  readonly styles: Style;
+  readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateSingleVariants<Variants>) | undefined;
   readonly defaultVariants?: DefinitionVariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>> | undefined;
-  readonly compoundVariants?: (Compounds & ValidateCompounds<Compounds, EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>) | undefined;
+  readonly compoundVariants?: (Compounds & ValidateSingleCompounds<Compounds, EffectiveVariants<Parent, Variants>>) | undefined;
   readonly extend?: (Parent & ValidateNonUnion<Parent>) | undefined;
 };
 
-type RecipeInference<Parts, Parent, Variants, Compounds> = {
-  readonly parts: Parts;
+type MultipartRecipeDefinition<Styles extends StylesInput, Parent extends MultipartBrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly MultipartCompoundDefinition<EffectiveParts<Parent, Styles>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
+  readonly styles: Styles & ValidateStyles<Styles> & ValidateStableSchema<Styles> & AllowedPartNames<Styles>;
+  readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateMultipartVariants<Variants, EffectiveParts<Parent, Styles>>) | undefined;
+  readonly defaultVariants?: DefinitionVariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>> | undefined;
+  readonly compoundVariants?: (Compounds & ValidateMultipartCompounds<Compounds, EffectiveParts<Parent, Styles>, EffectiveVariants<Parent, Variants>>) | undefined;
+  readonly extend?: (Parent & ValidateNonUnion<Parent>) | undefined;
+};
+
+type RecipeInference<Styles, Parent, Variants, Compounds> = {
+  readonly styles: Styles;
   readonly variants?: Variants | undefined;
   readonly compoundVariants?: Compounds | undefined;
   readonly extend?: Parent;
 };
 
-type ExtendedRecipeInference<Parts, Parent, Variants, Compounds> = Omit<RecipeInference<Parts, Parent, Variants, Compounds>, "extend"> & {
+type ExtendedRecipeInference<Styles, Parent, Variants, Compounds> = Omit<RecipeInference<Styles, Parent, Variants, Compounds>, "extend"> & {
   readonly extend: Parent;
 };
 
-type RecipeDefinitionField = "compoundVariants" | "defaultVariants" | "extend" | "parts" | "variants";
+type RecipeDefinitionField = "compoundVariants" | "defaultVariants" | "extend" | "styles" | "variants";
 type ValidateDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, RecipeDefinitionField>;
 
 export type RecipeDefiner = {
-  <const Parts extends PartsInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<undefined, Parts>, EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
-    definition: RecipeInference<Parts, undefined, Variants, Compounds> & Definition & NoInfer<RecipeDefinition<Parts, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
-  ): TeaRecipe<EffectiveParts<undefined, Parts>, EffectiveVariants<undefined, Variants>>;
-  <const Parent extends BrandedRecipe, const Parts extends PartsInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly CompoundDefinition<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
-    definition: ExtendedRecipeInference<Parts, Parent, Variants, Compounds> & Definition & NoInfer<RecipeDefinition<Parts, Parent, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
-  ): TeaRecipe<EffectiveParts<Parent, Parts>, EffectiveVariants<Parent, Variants>>;
+  <const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: RecipeInference<Style, undefined, Variants, Compounds> & Definition & NoInfer<SingleRecipeDefinition<Style, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
+  ): TeaSingleRecipe<EffectiveVariants<undefined, Variants>>;
+  <const Parent extends SingleBrandedRecipe, const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: ExtendedRecipeInference<Style, Parent, Variants, Compounds> & Definition & NoInfer<SingleRecipeDefinition<Style, Parent, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
+  ): TeaSingleRecipe<EffectiveVariants<Parent, Variants>>;
+  <const Styles extends StylesInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly MultipartCompoundDefinition<EffectiveParts<undefined, Styles>, EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: RecipeInference<Styles, undefined, Variants, Compounds> & Definition & NoInfer<MultipartRecipeDefinition<Styles, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
+  ): TeaMultipartRecipe<EffectiveParts<undefined, Styles>, EffectiveVariants<undefined, Variants>>;
+  <
+    const Parent extends MultipartBrandedRecipe,
+    const Styles extends StylesInput,
+    const Variants extends VariantsInput | undefined = undefined,
+    const Compounds extends readonly MultipartCompoundDefinition<EffectiveParts<Parent, Styles>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined,
+    const Definition = unknown,
+  >(
+    definition: ExtendedRecipeInference<Styles, Parent, Variants, Compounds> & Definition & NoInfer<MultipartRecipeDefinition<Styles, Parent, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
+  ): TeaMultipartRecipe<EffectiveParts<Parent, Styles>, EffectiveVariants<Parent, Variants>>;
 };
 
-export type VariantProps<Recipe> = Recipe extends RecipeCarrier & ((props?: infer Props) => unknown) ? Exclude<Props, undefined> : never;
+export type VariantProps<Recipe> = Recipe extends RecipeCarrier & ((props?: infer Props) => unknown) ? VariantSelections<SchemaFromSelections<Props>> : never;
 
 type PropertyRecord = Readonly<Record<string, unknown>>;
 type SelectionState = string | null | undefined;
@@ -219,17 +280,16 @@ interface CompoundPlan {
 
 interface CompiledPlan {
   readonly partNames: readonly string[];
-  readonly partIndexes: Readonly<Record<string, number>>;
   readonly baseFragmentsByPart: readonly (readonly string[] | undefined)[];
   readonly variants: readonly VariantPlan[];
-  readonly variantIndexes: Readonly<Record<string, number>>;
   readonly defaultStates: readonly SelectionState[];
   readonly compounds: readonly CompoundPlan[];
   readonly compoundsByPart: readonly (readonly CompoundPlan[] | undefined)[];
 }
 
 const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
-const DEFINITION_FIELDS = new Set(["parts", "variants", "defaultVariants", "compoundVariants", "extend"]);
+const STYLES_BOUNDARY = "definition.styles";
+const DEFINITION_FIELDS = new Set(["styles", "variants", "defaultVariants", "compoundVariants", "extend"]);
 const RESERVED_PART_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
 const RESERVED_VARIANT_NAMES = new Set(["class", "className"]);
 const SNAPSHOT_KEY_SET_THRESHOLD = 16;
@@ -401,28 +461,39 @@ function selectionState(value: unknown, variant: VariantPlan, boundary: string):
   throw recipeError(boundary, "expected null, a declared string or finite numeric choice, or a supported boolean state");
 }
 
-function compileParts(
-  partsValue: unknown,
+function compileStyles(
+  stylesValue: unknown,
   parent: CompiledPlan | undefined,
 ): {
   readonly names: string[];
   readonly indexes: Record<string, number>;
   readonly baseFragments: (readonly string[] | undefined)[];
 } {
-  const keys = assertSchemaRecord(partsValue, "definition.parts");
-  if (keys.length === 0) throw recipeError("definition.parts", "expected at least root");
-  if (!keys.includes("root")) throw recipeError("definition.parts.root", "required own enumerable part");
+  if (typeof stylesValue === "string") {
+    if (parent !== undefined && parent.partNames.length > 0) {
+      throw recipeError(STYLES_BOUNDARY, "must be a record when extending a multi-element recipe");
+    }
+    const baseFragments = parent === undefined ? createDenseSlots<readonly string[]>(1) : cloneFragments(parent.baseFragmentsByPart, 1);
+    appendFragment(baseFragments, 0, normalizeFragment(stylesValue));
+    return { names: [], indexes: Object.create(null), baseFragments };
+  }
+
+  const keys = assertSchemaRecord(stylesValue, STYLES_BOUNDARY);
+  if (parent !== undefined && parent.partNames.length === 0) {
+    throw recipeError(STYLES_BOUNDARY, "must be a string when extending a single-element recipe");
+  }
+  if (keys.length === 0) throw recipeError(STYLES_BOUNDARY, "expected at least one named style");
 
   for (const name of keys) {
-    assertNonWhitespaceName(name, `definition.parts.${name}`);
-    if (RESERVED_PART_NAMES.has(name)) throw recipeError(`definition.parts.${name}`, "reserved part name");
+    assertNonWhitespaceName(name, `definition.styles.${name}`);
+    if (RESERVED_PART_NAMES.has(name)) throw recipeError(`definition.styles.${name}`, "reserved style name");
   }
 
   const names = parent === undefined ? [] : [...parent.partNames];
   const indexes: Record<string, number> = Object.create(null);
   for (let index = 0; index < names.length; index++) indexes[names[index]] = index;
   const baseFragments = parent === undefined ? [] : cloneFragments(parent.baseFragmentsByPart);
-  const parts = partsValue as PropertyRecord;
+  const styles = stylesValue as PropertyRecord;
 
   for (const name of keys) {
     let index = indexes[name];
@@ -432,15 +503,34 @@ function compileParts(
       indexes[name] = index;
       appendOwnArrayValue(baseFragments, undefined);
     }
-    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(parts, name, `definition.parts.${name}`) as ClassValue));
+    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(styles, name, `definition.styles.${name}`) as ClassValue));
   }
 
   return { names, indexes, baseFragments };
 }
 
+function compileStyleOutput(fragmentsByPart: (readonly string[] | undefined)[], value: unknown, single: boolean, partIndexes: Readonly<Record<string, number>>, boundary: string, requireTarget: boolean): void {
+  if (single) {
+    if (typeof value !== "string") throw recipeError(boundary, "expected a primitive string");
+    appendFragment(fragmentsByPart, 0, normalizeFragment(value));
+    return;
+  }
+
+  const targetNames = assertSchemaRecord(value, boundary);
+  if (requireTarget && targetNames.length === 0) throw recipeError(boundary, "expected at least one style target");
+  const targetRecord = value as PropertyRecord;
+  for (const targetName of targetNames) {
+    const partIndex = partIndexes[targetName];
+    if (partIndex === undefined) throw recipeError(`${boundary}.${targetName}`, "unknown style target");
+    const targetBoundary = `${boundary}.${targetName}`;
+    appendFragment(fragmentsByPart, partIndex, normalizeFragment(readOwnEnumerableField(targetRecord, targetName, targetBoundary) as ClassValue));
+  }
+}
+
 function compileVariants(
   variantsValue: unknown,
   parent: CompiledPlan | undefined,
+  single: boolean,
   partIndexes: Readonly<Record<string, number>>,
   partCount: number,
 ): {
@@ -482,19 +572,9 @@ function compileVariants(
     for (const choiceName of choiceNames) {
       const choiceBoundary = `definition.variants.${name}.${choiceName}`;
       const targetValue = readOwnEnumerableField(choicesRecord, choiceName, choiceBoundary);
-      const targetNames = assertSchemaRecord(targetValue, choiceBoundary);
-      const targetRecord = targetValue as PropertyRecord;
       const previousChoice = mutableChoices[choiceName];
       const fragmentsByPart = previousChoice === undefined ? createDenseSlots<readonly string[]>(partCount) : cloneFragments(previousChoice.fragmentsByPart, partCount);
-
-      for (const targetName of targetNames) {
-        const partIndex = partIndexes[targetName];
-        if (partIndex === undefined) {
-          throw recipeError(`definition.variants.${name}.${choiceName}.${targetName}`, "unknown part target");
-        }
-        const targetBoundary = `${choiceBoundary}.${targetName}`;
-        appendFragment(fragmentsByPart, partIndex, normalizeFragment(readOwnEnumerableField(targetRecord, targetName, targetBoundary) as ClassValue));
-      }
+      compileStyleOutput(fragmentsByPart, targetValue, single, partIndexes, choiceBoundary, false);
 
       mutableChoices[choiceName] = { fragmentsByPart };
     }
@@ -551,7 +631,7 @@ function compileConditionStates(value: unknown, variant: VariantPlan, boundary: 
   return states;
 }
 
-function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, partIndexes: Readonly<Record<string, number>>, partCount: number, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
+function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, single: boolean, partIndexes: Readonly<Record<string, number>>, partCount: number, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
   const compounds =
     parent === undefined
       ? []
@@ -568,7 +648,9 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const entryBoundary = `definition.compoundVariants[${entryIndex}]`;
     const keys = assertSchemaRecord(entryValue, entryBoundary);
     const keySet = snapshotKeySet(keys);
-    if (!snapshotHasKey(keys, keySet, "className")) throw recipeError(`${entryBoundary}.className`, "required own enumerable part map");
+    if (!snapshotHasKey(keys, keySet, "className")) {
+      throw recipeError(`${entryBoundary}.className`, single ? "required own enumerable string" : "required own enumerable style map");
+    }
     for (const name of keys) {
       if (name === "className") continue;
       const variantIndex = variantIndexes[name];
@@ -588,16 +670,8 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     }
 
     const classNameValue = readOwnEnumerableField(record, "className", `${entryBoundary}.className`);
-    const targetNames = assertSchemaRecord(classNameValue, `${entryBoundary}.className`);
-    if (targetNames.length === 0) throw recipeError(`${entryBoundary}.className`, "expected at least one part target");
-    const targetRecord = classNameValue as PropertyRecord;
     const fragmentsByPart = createDenseSlots<readonly string[]>(partCount);
-    for (const targetName of targetNames) {
-      const partIndex = partIndexes[targetName];
-      if (partIndex === undefined) throw recipeError(`${entryBoundary}.className.${targetName}`, "unknown part target");
-      const targetBoundary = `${entryBoundary}.className.${targetName}`;
-      appendFragment(fragmentsByPart, partIndex, normalizeFragment(readOwnEnumerableField(targetRecord, targetName, targetBoundary) as ClassValue));
-    }
+    compileStyleOutput(fragmentsByPart, classNameValue, single, partIndexes, `${entryBoundary}.className`, true);
     appendOwnArrayValue(compounds, { conditions, fragmentsByPart });
   }
   return compounds;
@@ -608,7 +682,7 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   for (const key of keys) {
     if (!DEFINITION_FIELDS.has(key)) throw recipeError(`definition.${key}`, "unknown field");
   }
-  if (!keys.includes("parts")) throw recipeError("definition.parts", "required own enumerable field");
+  if (!keys.includes("styles")) throw recipeError(STYLES_BOUNDARY, "required own enumerable field");
   const definition = value as PropertyRecord;
 
   let parent: CompiledPlan | undefined;
@@ -621,16 +695,18 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
     }
   }
 
-  const compiledParts = compileParts(readOwnEnumerableField(definition, "parts", "definition.parts"), parent);
+  const compiledStyles = compileStyles(readOwnEnumerableField(definition, "styles", STYLES_BOUNDARY), parent);
+  const partCount = compiledStyles.baseFragments.length;
+  const single = compiledStyles.names.length === 0;
   const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", "definition.variants") : undefined;
-  const compiledVariants = compileVariants(variantsValue, parent, compiledParts.indexes, compiledParts.names.length);
+  const compiledVariants = compileVariants(variantsValue, parent, single, compiledStyles.indexes, partCount);
   const defaultsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", "definition.defaultVariants") : undefined;
   const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
   const compoundsValue = keys.includes("compoundVariants") ? readOwnEnumerableField(definition, "compoundVariants", "definition.compoundVariants") : undefined;
-  const compounds = compileCompounds(compoundsValue, parent, compiledParts.indexes, compiledParts.names.length, compiledVariants.variants, compiledVariants.indexes);
-  const compoundsByPart = createDenseSlots<CompoundPlan[]>(compiledParts.names.length);
+  const compounds = compileCompounds(compoundsValue, parent, single, compiledStyles.indexes, partCount, compiledVariants.variants, compiledVariants.indexes);
+  const compoundsByPart = createDenseSlots<CompoundPlan[]>(partCount);
   for (const compound of compounds) {
-    for (let partIndex = 0; partIndex < compiledParts.names.length; partIndex++) {
+    for (let partIndex = 0; partIndex < partCount; partIndex++) {
       if (compound.fragmentsByPart[partIndex] === undefined) continue;
       const partCompounds = (compoundsByPart[partIndex] ??= []);
       appendOwnArrayValue(partCompounds, compound);
@@ -638,11 +714,9 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   }
 
   return {
-    partNames: compiledParts.names,
-    partIndexes: compiledParts.indexes,
-    baseFragmentsByPart: compiledParts.baseFragments,
+    partNames: compiledStyles.names,
+    baseFragmentsByPart: compiledStyles.baseFragments,
     variants: compiledVariants.variants,
-    variantIndexes: compiledVariants.indexes,
     defaultStates,
     compounds,
     compoundsByPart,
@@ -654,7 +728,7 @@ function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly S
   const keys = assertPropsRecord(props, "recipe props");
   const keySet = snapshotKeySet(keys);
   if (snapshotHasKey(keys, keySet, "class")) throw recipeError("recipe props.class", "reserved field");
-  if (snapshotHasKey(keys, keySet, "className")) throw recipeError("recipe props.className", "caller classes belong to a part resolver");
+  if (snapshotHasKey(keys, keySet, "className")) throw recipeError("recipe props.className", "caller classes belong to a style resolver");
 
   const record = props as PropertyRecord;
   let states: SelectionState[] | undefined;
@@ -702,25 +776,25 @@ function appendFragments(inputs: ClassValue[], inputCount: number, fragments: re
   return inputCount;
 }
 
-function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger): string {
+function resolveStyle(plan: CompiledPlan, partIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger, propsBoundary: string, resultBoundary: string): string {
   let overrides: (SelectionState | undefined)[] | undefined;
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
-    const keys = assertPropsRecord(props, `part props.${plan.partNames[partIndex]}`);
+    const keys = assertPropsRecord(props, propsBoundary);
     const keySet = snapshotKeySet(keys);
-    if (snapshotHasKey(keys, keySet, "class")) throw recipeError(`part props.${plan.partNames[partIndex]}.class`, "reserved field");
+    if (snapshotHasKey(keys, keySet, "class")) throw recipeError(`${propsBoundary}.class`, "reserved field");
     const record = props as PropertyRecord;
     for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
       const variant = plan.variants[variantIndex];
       if (!snapshotHasKey(keys, keySet, variant.name)) continue;
-      const boundary = `part props.${plan.partNames[partIndex]}.${variant.name}`;
+      const boundary = `${propsBoundary}.${variant.name}`;
       const value = readOwnEnumerableField(record, variant.name, boundary);
       if (value === undefined) continue;
       overrides ??= createInlineBuffer<SelectionState>();
       setBufferedArrayIndex(overrides, variantIndex, selectionState(value, variant, boundary));
     }
     if (snapshotHasKey(keys, keySet, "className")) {
-      callerClassName = readOwnEnumerableField(record, "className", `part props.${plan.partNames[partIndex]}.className`) as ClassValue;
+      callerClassName = readOwnEnumerableField(record, "className", `${propsBoundary}.className`) as ClassValue;
     }
   }
 
@@ -742,19 +816,23 @@ function resolvePart(plan: CompiledPlan, partIndex: number, captured: readonly S
   inputs.length = inputCount;
 
   const output = Reflect.apply(merge, undefined, inputs);
-  if (typeof output !== "string") throw recipeError(`part result.${plan.partNames[partIndex]}`, "merger must return a primitive string");
+  if (typeof output !== "string") throw recipeError(resultBoundary, "merger must return a primitive string");
   return output;
 }
 
-function createRecipe(plan: CompiledPlan, merge: RecipeMerger): TeaRecipe<string, VariantSchema> {
+function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
+  if (plan.partNames.length === 0) {
+    return ((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, "recipe props", "recipe result")) as TeaSingleRecipe<VariantSchema>;
+  }
   return ((props?: unknown) => {
     const captured = captureRecipeSelections(props, plan);
     const result: Record<string, (props?: unknown) => string> = Object.create(null);
     for (let partIndex = 0; partIndex < plan.partNames.length; partIndex++) {
-      result[plan.partNames[partIndex]] = (partProps?: unknown) => resolvePart(plan, partIndex, captured, partProps, merge);
+      const name = plan.partNames[partIndex];
+      result[name] = (styleProps?: unknown) => resolveStyle(plan, partIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
     }
     return result;
-  }) as TeaRecipe<string, VariantSchema>;
+  }) as TeaMultipartRecipe<string, VariantSchema>;
 }
 
 export function createDefiner<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): RecipeDefiner;

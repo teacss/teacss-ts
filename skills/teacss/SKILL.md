@@ -51,13 +51,17 @@ make output easy to infer from the token text.
 - Reserve the term recipe for the typed runtime composition created by
   `dr`. Core and preset rules are utilities; call a rule-layer token
   that emits a coordinated declaration set a composite utility, not a recipe.
-- Every recipe definition, including an extending child, explicitly owns
-  `parts.root`. A recipe call captures shared variant selections and returns
-  part resolvers. Pass invocation-local selections and `className` to one part
-  resolver; they do not mutate siblings. `ClassProp` exposes optional
-  `className` only, recipe calls do not accept caller classes, and `class` is
-  not an alias. Use `VariantProps<typeof recipe> & ClassProp` and destructure
-  `className` before calling the recipe.
+- Every recipe definition owns `styles`. A primitive string creates a
+  single-element recipe whose variant choices and compound `className` values
+  are primitive strings; calling it returns a string and may include caller
+  `className`. A non-empty object creates a multi-element recipe whose ordinary
+  keys name styles; `root` is neither required nor special, variant choices and
+  compounds use style-target maps, and calling it returns style resolvers. Pass
+  invocation-local selections and `className` to one style resolver; they do
+  not mutate siblings. The retired `parts` field is not an alias. `ClassProp`
+  exposes optional `className` only, and `class` is not an alias. Use
+  `VariantProps<typeof recipe> & ClassProp` and pass `className` to the
+  single-element recipe call or selected multi-element resolver.
 - A one-sided `"true"` or `"false"` variant accepts both boolean states. The
   declared side emits its fragment; the opposite branchless boolean emits none
   but remains available to defaults, local selections, and compounds. Keep
@@ -66,8 +70,9 @@ make output easy to infer from the token text.
 - Extend only through the exact definer that created the parent. Recipe
   libraries peer-depend on and externalize the integration that owns that
   definer, consumers deduplicate it, and custom integrations export their exact
-  definer. Recreated definers, duplicate runtimes, different versions, or
-  mismatched provider-package instances do not preserve extension identity.
+  definer. An extending child keeps the parent's primitive-string or object
+  `styles` shape. Recreated definers, duplicate runtimes, different versions,
+  or mismatched provider-package instances do not preserve extension identity.
   `VariantProps` extraction does not require runtime identity.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box

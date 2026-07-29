@@ -506,7 +506,7 @@ const merge = (...values) => values.filter(Boolean).join("|");
 
 export const defineProviderRecipe = createDefiner({ merge });
 export const providerRecipe = defineProviderRecipe({
-  parts: {
+  styles: {
     root: "provider:base",
   },
 });
@@ -545,19 +545,19 @@ const sharedMerge = (...values) => values.filter(Boolean).join("|");
 const defineClassesRecipeA = classesA.createDefiner({ merge: sharedMerge });
 const defineClassesRecipeB = classesB.createDefiner({ merge: sharedMerge });
 const classesParent = defineClassesRecipeA({
-  parts: {
+  styles: {
     root: "classes:parent",
   },
 });
 const normalParent = normalA.dr({
-  parts: {
+  styles: {
     root: "normal:parent",
   },
 });
 const customA = createDefiner({ merge: sharedMerge });
 const customB = createDefiner({ merge: sharedMerge });
 const customParent = customA({
-  parts: {
+  styles: {
     root: "custom:parent",
   },
 });
@@ -566,7 +566,7 @@ const results = [
   capture("createDefiner across @teacss/classes runtime copies", () =>
     defineClassesRecipeB({
       extend: classesParent,
-      parts: {
+      styles: {
         root: "classes:child",
       },
     }),
@@ -574,7 +574,7 @@ const results = [
   capture("normal teacss runtime copies", () =>
     normalB.dr({
       extend: normalParent,
-      parts: {
+      styles: {
         root: "normal:child",
       },
     }),
@@ -582,7 +582,7 @@ const results = [
   capture("custom definers sharing one merger", () =>
     customB({
       extend: customParent,
-      parts: {
+      styles: {
         root: "custom:child",
       },
     }),
@@ -590,7 +590,7 @@ const results = [
   capture("physical custom-provider copies sharing @teacss/classes", () =>
     providerB.defineProviderRecipe({
       extend: providerA.providerRecipe,
-      parts: {
+      styles: {
         root: "provider:child",
       },
     }),

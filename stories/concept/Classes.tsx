@@ -26,14 +26,27 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
 }
 
 const statusRecipe = dr({
-  parts: {
-    root: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x radius:full bg-color:teal-100 text-color:teal-900 font-size:[12px] font-weight:7x",
+  styles: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x radius:full font-size:[12px]",
+  variants: {
+    tone: {
+      ready: "bg-color:teal-100 text-color:teal-900",
+      queued: "bg-color:gray-100 text-color:gray-700",
+    },
   },
+  defaultVariants: {
+    tone: "ready",
+  },
+  compoundVariants: [
+    {
+      tone: "ready",
+      className: "font-weight:7x",
+    },
+  ],
 });
 
 const noticeRecipe = dr({
-  parts: {
-    root: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid radius:2x",
+  styles: {
+    frame: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid radius:2x",
     icon: "d:grid place-items:center w:[36px] h:[36px] radius:full font-size:[15px] font-weight:7x",
     content: "d:grid gap:1x min-w:0",
     title: "m:0 font-size:[14px] font-weight:7x",
@@ -42,13 +55,13 @@ const noticeRecipe = dr({
   variants: {
     tone: {
       neutral: {
-        root: "border-color:gray-300",
+        frame: "border-color:gray-300",
         icon: "bg-color:gray-100 text-color:gray-800",
         title: "text-color:gray-900",
         message: "text-color:gray-700",
       },
       success: {
-        root: "border-color:green-500",
+        frame: "border-color:green-500",
         icon: "bg-color:green-100 text-color:green-800",
         title: "text-color:green-800",
         message: "text-color:green-700",
@@ -56,12 +69,12 @@ const noticeRecipe = dr({
     },
     density: {
       comfortable: {
-        root: "p:4",
+        frame: "p:4",
         icon: "w:[36px] h:[36px]",
         content: "gap:1x",
       },
       compact: {
-        root: "p:2",
+        frame: "p:2",
         icon: "w:[30px] h:[30px]",
         content: "gap:0",
       },
@@ -76,7 +89,7 @@ const noticeRecipe = dr({
       tone: "success",
       density: "compact",
       className: {
-        root: "bg-color:green-100",
+        frame: "bg-color:green-100",
         title: "text-color:green-900",
       },
     },
@@ -84,18 +97,18 @@ const noticeRecipe = dr({
 });
 
 const actionRecipe = dr({
-  parts: {
-    root: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 radius:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
+  styles: {
+    button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 radius:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
     indicator: "d:block w:2x h:2x radius:full bg-color:gray-500",
   },
   variants: {
     tone: {
       neutral: {
-        root: "border-color:gray-300 bg-color:gray-100 text-color:gray-900",
+        button: "border-color:gray-300 bg-color:gray-100 text-color:gray-900",
         indicator: "bg-color:gray-500",
       },
       accent: {
-        root: "border-color:teal-700 bg-color:teal-700 text-color:white",
+        button: "border-color:teal-700 bg-color:teal-700 text-color:white",
         indicator: "bg-color:white",
       },
     },
@@ -107,16 +120,16 @@ const actionRecipe = dr({
 
 const featuredActionRecipe = dr({
   extend: actionRecipe,
-  parts: {
-    root: "font-weight:7x",
+  styles: {
+    button: "font-weight:7x",
   },
   variants: {
     size: {
       regular: {
-        root: "font-size:[13px]",
+        button: "font-size:[13px]",
       },
       large: {
-        root: "p-y:3x p-x:4x font-size:[15px]",
+        button: "p-y:3x p-x:4x font-size:[15px]",
         indicator: "w:3x h:3x",
       },
     },
@@ -134,10 +147,10 @@ const classesSummary = [
 ] as const;
 
 const recipeSummary = [
-  { label: "Definition", value: "parts.root", copy: "Every recipe owns a root and may add named parts." },
+  { label: "Definition", value: "styles", copy: "Use one string or a non-empty map of named elements." },
   { label: "Selections", value: "variants", copy: "Calls capture typed choices, defaults, and compounds." },
-  { label: "Result", value: "part resolvers", copy: "Each part resolves independently to one class string." },
-  { label: "Caller classes", value: "className", copy: "Append them at the selected part resolver." },
+  { label: "Result", value: "string or resolvers", copy: "Single-element calls return a string; multi-element calls return named resolvers." },
+  { label: "Caller classes", value: "className", copy: "Pass them to a single call or one named resolver." },
 ] as const;
 
 const basicCnExample = `import { cn } from "teacss";
@@ -200,29 +213,40 @@ const exampleCardClassName = "box-sizing:border-box d:grid align-content:start g
 const exampleLabelClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
 
-const rootRecipeExample = `import { dr } from "teacss";
+const singleRecipeExample = `import { dr } from "teacss";
 
 const badge = dr({
-  parts: {
-    root: "d:inline-flex radius:full p-x:2x",
+  styles: "d:inline-flex radius:full p-x:2x",
+  variants: {
+    tone: {
+      ready: "bg-color:teal-100 text-color:teal-900",
+      queued: "bg-color:gray-100 text-color:gray-700",
+    },
   },
+  compoundVariants: [{
+    tone: "ready",
+    className: "font-weight:7x",
+  }],
 });
 
-badge().root();`;
+badge({
+  tone: "ready",
+  className: "p-x:3x",
+});`;
 
 const definitionExample = `const notice = dr({
-  parts: {
-    root: "d:grid gap:3x p:4",
+  styles: {
+    frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
     title: "font-weight:7x",
   },
   variants: {
     tone: {
-      neutral: { root: "border-color:gray-300" },
-      success: { root: "border-color:green-500" },
+      neutral: { frame: "border-color:gray-300" },
+      success: { frame: "border-color:green-500" },
     },
     compact: {
-      true: { root: "p:2" },
+      true: { frame: "p:2" },
     },
   },
   defaultVariants: {
@@ -232,21 +256,21 @@ const definitionExample = `const notice = dr({
   compoundVariants: [{
     tone: "success",
     compact: true,
-    className: { root: "bg-color:green-100" },
+    className: { frame: "bg-color:green-100" },
   }],
 });`;
 
-const resolverExample = `const styles = notice({
+const resolverExample = `const noticeStyles = notice({
   tone: "success",
   compact: false,
 });
 
-styles.root({
+noticeStyles.frame({
   compact: true,
   className: "p:3",
 });
 
-styles.icon(); // keeps the captured compact: false selection`;
+noticeStyles.icon(); // keeps the captured compact: false selection`;
 
 const componentPropsExample = `import {
   type ClassProp,
@@ -260,17 +284,22 @@ function noticeClassName({
   className,
   ...variants
 }: NoticeProps) {
-  return notice(variants).root({ className });
+  return notice(variants).frame({ className });
 }`;
 
-const extensionExample = `const featuredAction = dr({
+const extensionExample = `const featuredBadge = dr({
+  extend: badge,
+  styles: "outline-width:2",
+});
+
+const featuredAction = dr({
   extend: action,
-  parts: {
-    root: "font-weight:7x",
+  styles: {
+    button: "font-weight:7x",
   },
   variants: {
     size: {
-      large: { root: "p-y:3x p-x:4x" },
+      large: { button: "p-y:3x p-x:4x" },
     },
   },
 });`;
@@ -292,7 +321,10 @@ export function Classes() {
     compact,
     className: "p-x:4x",
   });
-  const status = statusRecipe();
+  const status = statusRecipe({
+    tone: "ready",
+    className: "p-x:3x",
+  });
   const notice = noticeRecipe({
     tone: "success",
     density: "comfortable",
@@ -305,8 +337,8 @@ export function Classes() {
     <GuidePage>
       <GuideHeader eyebrow="concept / classes" title="classes">
         <GuideLead>
-          <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>dr</GuideStrong> turns typed component choices into part-specific class strings. Both APIs return ordinary values for the <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>,
-          and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.
+          <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>dr</GuideStrong> turns typed component choices into one class string or a named resolver set. Both APIs return ordinary values for the{" "}
+          <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>, and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.
         </GuideLead>
       </GuideHeader>
 
@@ -362,15 +394,15 @@ export function Classes() {
       </GuideParagraph>
       <GuideSummary ariaLabel="dr API overview" items={recipeSummary} />
 
-      <GuideStep n={5} title="Define an explicit root">
+      <GuideStep n={5} title="Choose a styles shape">
         <GuideParagraph>
-          Every definition declares <code>parts.root</code>. Add named parts only when a component needs independently resolved class strings.
+          Use a class string in <code>styles</code> for one element, or a non-empty object for multiple named elements. Every object key is ordinary; no special <code>root</code> key is required.
         </GuideParagraph>
-        <GuideCode language="ts">{rootRecipeExample}</GuideCode>
+        <GuideCode language="ts">{singleRecipeExample}</GuideCode>
         <div className={exampleCardClassName}>
-          <p className={exampleLabelClassName}>Root-only recipe</p>
+          <p className={exampleLabelClassName}>Single-element recipe</p>
           <div>
-            <span className={status.root()} data-recipe-example="root-only">
+            <span className={status} data-recipe-example="single">
               Ready to ship
             </span>
           </div>
@@ -379,7 +411,7 @@ export function Classes() {
 
       <GuideStep n={6} title="Add variants, defaults, and compounds">
         <GuideParagraph>
-          Variant choices target part maps. Defaults fill omitted selections, while each compound contributes its <code>className</code> part map only when every declared condition matches.
+          Single-element variant choices and compound <code>className</code> values are strings. Multi-element recipes use style target maps, so each choice or compound can contribute classes to any named element. Defaults fill omitted selections.
         </GuideParagraph>
         <GuideCode language="ts">{definitionExample}</GuideCode>
         <GuideNote>
@@ -387,28 +419,28 @@ export function Classes() {
         </GuideNote>
       </GuideStep>
 
-      <GuideStep n={7} title="Resolve shared and part-local selections">
+      <GuideStep n={7} title="Resolve shared and element-local selections">
         <GuideParagraph>
-          A recipe call captures shared selections and returns one resolver per part. A resolver may adjust only its own selection and append caller <code>className</code> without changing a sibling.
+          A multi-element recipe call captures shared selections and returns one named resolver for every <code>styles</code> key. A resolver may adjust only its own selection and append caller <code>className</code> without changing a sibling.
         </GuideParagraph>
         <GuideCode language="ts">{resolverExample}</GuideCode>
         <div className={exampleGridClassName}>
           <div className={exampleCardClassName}>
             <p className={exampleLabelClassName}>Captured selections</p>
-            <article className={notice.root()} data-recipe-example="multi-root">
+            <article className={notice.frame()} data-recipe-example="multi-frame">
               <span className={notice.icon()} data-recipe-example="multi-icon" aria-hidden="true">
                 ✓
               </span>
               <div className={notice.content()}>
                 <h3 className={notice.title()}>Backup complete</h3>
-                <p className={notice.message()}>Every part resolves from the same comfortable success state.</p>
+                <p className={notice.message()}>Every named resolver uses the same comfortable success state.</p>
               </div>
             </article>
           </div>
 
           <div className={exampleCardClassName}>
-            <p className={exampleLabelClassName}>Local root selection</p>
-            <article className={notice.root({ density: "compact", className: "p:3" })} data-recipe-example="local-root">
+            <p className={exampleLabelClassName}>Local frame selection</p>
+            <article className={notice.frame({ density: "compact", className: "p:3" })} data-recipe-example="local-frame">
               <span className={notice.icon()} aria-hidden="true">
                 ✓
               </span>
@@ -416,7 +448,7 @@ export function Classes() {
                 <h3 className={notice.title()} data-recipe-example="local-sibling-title">
                   Backup complete
                 </h3>
-                <p className={notice.message()}>The root enters the compact compound and its caller spacing wins; this title keeps the captured selection.</p>
+                <p className={notice.message()}>The frame enters the compact compound and its caller spacing wins; this title keeps the captured selection.</p>
               </div>
             </article>
           </div>
@@ -425,21 +457,24 @@ export function Classes() {
 
       <GuideStep n={8} title="Type the component boundary">
         <GuideParagraph>
-          <code>VariantProps</code> extracts the recipe selections. Combine it with <code>ClassProp</code>, remove <code>className</code> before the recipe call, and pass that value to the selected part resolver.
+          <code>VariantProps</code> extracts recipe selections, and <code>ClassProp</code> supplies caller classes. A single-element recipe accepts both in its call. For a multi-element recipe, remove <code>className</code> before the recipe call and pass it to the selected resolver.
         </GuideParagraph>
         <GuideCode language="ts">{componentPropsExample}</GuideCode>
         <GuideNote>
-          Recipe calls accept selections only. Caller classes belong to a part resolver, and <code>class</code> is never a supported alias. Keep responsive and state behavior in static values such as <code>p:4@md</code>.
+          Multi-element recipe calls accept shared selections only, while each named resolver accepts local selections and <code>className</code>. Single-element recipe calls accept <code>className</code> directly. <code>class</code> is never a supported alias. Keep responsive and state behavior in static values such
+          as <code>p:4@md</code>.
         </GuideNote>
       </GuideStep>
 
-      <GuideStep n={9} title="Extend through the owning definer">
-        <GuideParagraph>A child keeps the parent parts, variants, defaults, and compounds, then adds its own definition. Extension succeeds only when the parent came from the exact same definer.</GuideParagraph>
+      <GuideStep n={9} title="Extend with the same shape">
+        <GuideParagraph>
+          A child keeps the parent styles, variants, defaults, and compounds, then adds its own definition. A string recipe extends with string <code>styles</code>; an object recipe extends with object <code>styles</code>. Extension succeeds only when the parent came from the exact same definer.
+        </GuideParagraph>
         <GuideCode language="ts">{extensionExample}</GuideCode>
         <div className={exampleCardClassName}>
           <p className={exampleLabelClassName}>Extended action</p>
           <div>
-            <button type="button" className={featuredAction.root()} data-recipe-example="extended-root">
+            <button type="button" className={featuredAction.button()} data-recipe-example="extended-button">
               <span className={featuredAction.indicator()} data-recipe-example="extended-indicator" aria-hidden="true" />
               Publish changes
             </button>

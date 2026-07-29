@@ -12,31 +12,69 @@ merger plugins.
 
 Most applications should use the normal definer from `teacss`. It is pre-bound
 to the official standard-and-icon `cn`, so conflicts are resolved inside each
-part:
+recipe output.
+
+Use a primitive string for `styles` when a recipe styles one element. Variant
+choices and compound outputs are strings, and calling the recipe returns the
+merged string directly. The call also accepts `className`:
 
 ```ts
 import { dr, type ClassProp, type VariantProps } from "teacss";
 
+const badge = dr({
+  styles: "d:inline-flex align-items:center radius:full p-x:2",
+  variants: {
+    tone: {
+      neutral: "bg-color:gray-100 text-color:gray-900",
+      accent: "bg-color:blue-500 text-color:white",
+    },
+  },
+  compoundVariants: [
+    {
+      tone: "accent",
+      className: "font-weight:700",
+    },
+  ],
+});
+
+badge({
+  tone: "accent",
+  className: "p-x:3",
+}); // "d:inline-flex align-items:center radius:full bg-color:blue-500 text-color:white font-weight:700 p-x:3"
+
+type BadgeProps = VariantProps<typeof badge> & ClassProp;
+
+function badgeClassName({ className, ...variants }: BadgeProps) {
+  return badge({ ...variants, className });
+}
+```
+
+Use a non-empty object for `styles` when a recipe has multiple elements. There
+is no distinguished or required `root` key: every declared key is an ordinary
+style name and becomes a resolver in the result. Variant choices and compound
+outputs target those names with maps:
+
+```ts
 const button = dr({
-  parts: {
-    root: "d:inline-flex align-items:center p:2 p:4@md",
+  styles: {
+    container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
     label: "",
   },
   variants: {
     size: {
       small: {
-        root: "p:2",
+        container: "p:2",
         icon: "inline-size:3x",
       },
       large: {
-        root: "p:4",
+        container: "p:4",
         icon: "inline-size:5x",
       },
     },
     disabled: {
       true: {
-        root: "opacity:50 pointer-events:none",
+        container: "opacity:50 pointer-events:none",
       },
     },
   },
@@ -49,7 +87,7 @@ const button = dr({
       size: "large",
       disabled: true,
       className: {
-        root: "font-weight:700",
+        container: "font-weight:700",
         icon: "opacity:80",
       },
     },
@@ -60,7 +98,7 @@ const large = button({
   size: "large",
 });
 
-large.root({
+large.container({
   disabled: true,
   className: "p:6",
 });
@@ -71,58 +109,58 @@ type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
   const styles = button(variants);
-  return styles.root({ className });
+  return styles.container({ className });
 }
 ```
 
-Every definition, including an extending child, declares an own
-`parts.root`. A root-only recipe is simply:
-
-```ts
-const badge = dr({
-  parts: {
-    root: "d:inline-flex radius:full p-x:2",
-  },
-});
-```
-
-A recipe call accepts only shared variant selections and returns a resolver for
-every part. Each resolver accepts all recipe selections plus `ClassProp`; its
-local selections and `className` apply only to that part invocation. Compounds
-are re-evaluated against that local selection without mutating the captured
-recipe result or sibling resolvers.
+For an object-style recipe, the recipe call accepts only shared variant
+selections. Each resolver accepts all recipe selections plus `ClassProp`; its
+local selections and `className` apply only to that resolver invocation.
+Compounds are re-evaluated against that local selection without mutating the
+captured recipe result or sibling resolvers. A string-style recipe has no
+resolver layer, so its recipe call accepts `className` and returns a string.
 
 The one-sided `disabled` variant above is boolean-capable. `true` is
 branch-backed and emits its fragment; boolean `false` is a distinct branchless
 state that emits no variant fragment but remains available to defaults,
-part-local selections, and compound matching. The undeclared string `"false"`
-is not an alias for that branchless state.
+resolver-local selections, and compound matching. The undeclared string
+`"false"` is not an alias for that branchless state.
 
 Responsive and stateful behavior stays in static TeaCSS class values using
 suffix conditions such as `p:4@md` and `bg-color:blue-600@hover`; recipe props
 do not introduce responsive objects.
 
-Recipes extend one parent created by the exact same definer:
+Recipes extend one parent created by the exact same definer and must preserve
+the parent's `styles` shape:
 
 ```ts
 const primaryButton = dr({
   extend: button,
-  parts: {
-    root: "bg-color:blue-500 text-color:white",
+  styles: {
+    container: "bg-color:blue-500 text-color:white",
   },
+});
+
+const strongBadge = dr({
+  extend: badge,
+  styles: "font-weight:700",
 });
 ```
 
 Typed definitions require one finite, statically stable schema. Optional,
-union-valued, or open index-signature key sets for `parts`, `variants`, or
-variant choices are rejected because they could promise resolvers or selections
-absent from the runtime branch. A union-typed `extend` parent is rejected for the
-same reason; narrow conditional definitions and parents before calling
-`dr()`. Finite required named interfaces are accepted without an
-artificial string index signature. `__proto__` is reserved as a statically
-unsafe schema name because ordinary object-literal syntax does not create a
-predictable own property for it; an explicitly constructed null-prototype
-runtime record can still carry that own name safely.
+union-valued, or open index-signature key sets for object `styles`, `variants`,
+or variant choices are rejected because they could promise resolvers or
+selections absent from the runtime branch. A `string | object` styles value and
+a union-typed `extend` parent must be narrowed before calling `dr()`. Finite
+required named interfaces are accepted without an artificial string index
+signature. `__proto__` is reserved as a statically unsafe schema name because
+ordinary object-literal syntax does not create a predictable own property for
+it; an explicitly constructed null-prototype runtime record can still carry
+that own name safely.
+
+Every definition, including an extending child, requires its own `styles`
+field. Object `styles` must contain at least one key. The superseded `parts`
+field is not accepted as a compatibility alias.
 
 ### Definer creation
 
@@ -137,9 +175,7 @@ export const merge = createMerger({ conflicts, plugins });
 export const dr = createDefiner({ merge });
 
 export const libraryButton = dr({
-  parts: {
-    root: "p:2",
-  },
+  styles: "p:2",
 });
 ```
 
