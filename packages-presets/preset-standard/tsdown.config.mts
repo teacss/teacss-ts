@@ -27,8 +27,8 @@ export default defineConfig({
   deps: {
     // The lightweight merge entry uses a tree-shaken helper at runtime.
     // Inline it so the browser-safe merger never reaches the authoring package.
-    alwaysBundle: ["@teacss/helpers", "@teacss/helpers/constants", "@teacss/helpers/css-value-syntax", "@teacss/helpers/value-resolvers"],
-    dts: { neverBundle: ["@teacss/helpers"] },
+    alwaysBundle: ["@teacss/rule-helpers", "@teacss/rule-helpers/constants", "@teacss/rule-helpers/css-value-syntax", "@teacss/rule-helpers/value-resolvers"],
+    dts: { neverBundle: ["@teacss/rule-helpers"] },
   },
   format: ["esm"],
   sourcemap: false,

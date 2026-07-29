@@ -271,7 +271,7 @@ theme variables, invert utility, or merge plugin. Select it with
 `@preset "articles"`. Its fixed rule is enumerable and prefix-suggestible
 through TeaCSS autocomplete.
 
-`@teacss/helpers` supplies framework-neutral builders, CSS identifier
+`@teacss/rule-helpers` supplies framework-neutral builders, CSS identifier
 primitives, and constants for preset authors. Reusable TeaCSS value resolvers
 and theme-variable helpers are available from `./value-resolvers`; lightweight
 top-level scanners are available from `./css-syntax`; complete CSS grammar
@@ -283,7 +283,7 @@ property-side pseudo and variant helper APIs are not exported.
 
 | Layer | Packages | Responsibility |
 | --- | --- | --- |
-| Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete`, `@teacss/helpers` | Parsing and generation, CSS-entry resolution, integration state, completion candidates, and shared rule/value/CSS grammar helpers. |
+| Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete`, `@teacss/rule-helpers` | Parsing and generation, CSS-entry resolution, integration state, completion candidates, and shared rule/value/CSS grammar helpers. |
 | Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |

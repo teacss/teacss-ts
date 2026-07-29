@@ -42,7 +42,7 @@ TeaCSS keeps three principles in view:
 │   ├── runtime/              # @teacss/runtime
 │   ├── classes/              # @teacss/classes
 │   ├── autocomplete/         # @teacss/autocomplete
-│   └── helpers/              # @teacss/helpers
+│   └── helpers/              # @teacss/rule-helpers
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-articles/      # @teacss/preset-articles

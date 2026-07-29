@@ -1,4 +1,4 @@
-# @teacss/helpers
+# @teacss/rule-helpers
 
 **Helpers for writing TeaCSS presets and directive transforms.**
 
@@ -30,7 +30,7 @@ import {
   routeGlobalKeywordsToExactRules,
   transformThemeFn,
   valueHandlers,
-} from "@teacss/helpers";
+} from "@teacss/rule-helpers";
 ```
 
 Use these helpers when a preset needs behavior compatible with TeaCSS's standard
@@ -78,7 +78,7 @@ import {
   resolveNumber,
   resolveThemeVariable,
   resolveTime,
-} from "@teacss/helpers/value-resolvers";
+} from "@teacss/rule-helpers/value-resolvers";
 ```
 
 Use `resolveThemeVariable` for typed theme groups, `resolveKeyword` for
@@ -100,7 +100,7 @@ import {
   findClosingParenthesis,
   splitTopLevelCommas,
   splitTopLevelWhitespace,
-} from "@teacss/helpers/css-syntax";
+} from "@teacss/rule-helpers/css-syntax";
 ```
 
 Import complete CSS value grammar from its separate subpath:
@@ -113,7 +113,7 @@ import {
   isCssLengthValue,
   isCssTimeValue,
   isValidDropShadowArgument,
-} from "@teacss/helpers/css-value-syntax";
+} from "@teacss/rule-helpers/css-value-syntax";
 ```
 
 `css-syntax` contains lightweight top-level scanning and splitting primitives.

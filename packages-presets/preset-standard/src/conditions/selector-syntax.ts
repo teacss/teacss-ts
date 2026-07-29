@@ -1,5 +1,5 @@
-import { consumeCssEscape, consumeCssIdentifier, consumeCssName, decodeCssIdentifier, isCssWhitespace } from "@teacss/helpers";
-import { findClosingParenthesis, splitTopLevelCommas } from "@teacss/helpers/css-syntax";
+import { consumeCssEscape, consumeCssIdentifier, consumeCssName, decodeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
+import { findClosingParenthesis, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 
 interface CompoundResult {
   end: number;

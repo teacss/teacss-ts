@@ -1,7 +1,7 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
-import { angleRE, defineProperty, h, lengthRE, makeGlobalRules, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/helpers";
-import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/helpers/css-syntax";
-import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "@teacss/helpers/css-value-syntax";
+import { angleRE, defineProperty, h, lengthRE, makeGlobalRules, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
+import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
+import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { placementMap } from "../helpers";
 import type { Theme } from "../types";

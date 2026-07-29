@@ -1,5 +1,5 @@
 import type { Arrayable } from "@teacss/core";
-import { resolveThemeVariable } from "@teacss/helpers/value-resolvers";
+import { resolveThemeVariable } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
 
 type ThemeVariableGroup = Record<string, string | readonly string[]>;

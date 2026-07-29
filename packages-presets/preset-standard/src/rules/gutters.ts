@@ -1,6 +1,6 @@
 import { type Rule, type RuleContext } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/helpers";
-import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";

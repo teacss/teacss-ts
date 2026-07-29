@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeGlobalRules } from "@teacss/helpers";
-import { splitTopLevelWhitespace } from "@teacss/helpers/css-syntax";
+import { h, makeGlobalRules } from "@teacss/rule-helpers";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
 import { resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 

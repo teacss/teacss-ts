@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { makeGlobalRules, makeGlobalValueRule } from "@teacss/helpers";
+import { makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { flexboxAlignMap, flexboxPlaceMap } from "../helpers";
 import type { Theme } from "../types";

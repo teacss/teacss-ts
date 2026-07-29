@@ -1,4 +1,4 @@
-import { cssNamedColors } from "@teacss/helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";

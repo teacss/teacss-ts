@@ -1,5 +1,5 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/helpers";
+import { hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
 import type { FunctionNode } from "css-tree";
 import { parse, walk } from "css-tree";
 

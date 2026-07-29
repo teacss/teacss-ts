@@ -1,5 +1,5 @@
-import { getOwn, h } from "@teacss/helpers";
-import { isCssEasingValue } from "@teacss/helpers/css-value-syntax";
+import { getOwn, h } from "@teacss/rule-helpers";
+import { isCssEasingValue } from "@teacss/rule-helpers/css-value-syntax";
 import { easingKeywords } from "../constants";
 import type { Theme } from "../types";
 

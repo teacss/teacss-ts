@@ -1,7 +1,7 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/helpers";
-import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
-import { resolveNumber } from "@teacss/helpers/value-resolvers";
+import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
+import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import { directionMap, directionSort, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 

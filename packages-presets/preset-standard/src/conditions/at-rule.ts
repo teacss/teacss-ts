@@ -11,7 +11,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { findClosingParenthesis } from "@teacss/helpers/css-syntax";
+import { findClosingParenthesis } from "@teacss/rule-helpers/css-syntax";
 
 /** At-rule names that take a raw parenthesized query. */
 const AT_RULES = new Set(["media", "supports", "container"]);

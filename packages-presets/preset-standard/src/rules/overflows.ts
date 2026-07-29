@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
-import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/helpers";
-import { isCssLengthValue, splitTopLevelWhitespace } from "@teacss/helpers/css-value-syntax";
+import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { isCssLengthValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { directionSize } from "../helpers";
 import type { Theme } from "../types";

@@ -15,11 +15,11 @@ const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integration
 const teacssManifest = JSON.parse(readFileSync(new URL("../packages-integrations/teacss/package.json", import.meta.url), "utf8"));
 
 describe("integration build configuration", () => {
-  it("declares the Storybook helper source dependency directly", () => {
-    expect(rootManifest.devDependencies["@teacss/helpers"]).toEqual("workspace:*");
-    expect(rootManifest.devDependencies["@teacss/rule-helpers"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(["./packages-engine/helpers/src/index.ts"]);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/rule-helpers"]).toEqual(undefined);
+  it("declares the Storybook rule-helper source dependency directly", () => {
+    expect(rootManifest.devDependencies["@teacss/rule-helpers"]).toEqual("workspace:*");
+    expect(rootManifest.devDependencies["@teacss/helpers"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/rule-helpers"]).toEqual(["./packages-engine/helpers/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(undefined);
   });
 
   it("keeps the articles preset and facade as explicit external package entries", () => {

@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, RuleContext } from "@teacss/core";
-import { getOwn, handler } from "@teacss/helpers";
-import { resolveNumber } from "@teacss/helpers/value-resolvers";
+import { getOwn, handler } from "@teacss/rule-helpers";
+import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
 import { type DirectionKey, directionMap, directionSort, isDirectionKey } from "./mappings";
 

@@ -1,4 +1,4 @@
-import { angleRE, getOwn, h, hueInterpolationMethods, lengthRE, polarColorSpace, rectangularColorSpace } from "@teacss/helpers";
+import { angleRE, getOwn, h, hueInterpolationMethods, lengthRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
 import { placementMap } from "./mappings";
 
 const HUE_METHODS = new Set(hueInterpolationMethods);

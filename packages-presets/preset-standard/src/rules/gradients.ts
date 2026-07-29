@@ -1,5 +1,5 @@
 import { type CSSObject, type CSSValueInput, type DynamicMatcher, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { angleRE, type CSSCustomPropertyName, defineProperty, h, lengthRE, percentRE } from "@teacss/helpers";
+import { angleRE, type CSSCustomPropertyName, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
 import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
 import { type MaskStopField, resolveMaskExplicitStopSyntax, resolveMaskInferredStopSyntax } from "../helpers/mask";
 import type { Theme } from "../types";

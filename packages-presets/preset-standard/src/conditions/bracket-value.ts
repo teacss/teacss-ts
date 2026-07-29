@@ -1,6 +1,6 @@
 import { normalizeArbitraryValue } from "@teacss/core";
-import { decodeArbitraryValue } from "@teacss/helpers";
-import { findClosingParenthesis } from "@teacss/helpers/css-syntax";
+import { decodeArbitraryValue } from "@teacss/rule-helpers";
+import { findClosingParenthesis } from "@teacss/rule-helpers/css-syntax";
 
 /** Decode a non-empty condition bracket while rejecting unbalanced functions or quotes. */
 export function decodeConditionBracket(value: string): string | undefined {

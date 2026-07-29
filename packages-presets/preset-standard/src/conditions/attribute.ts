@@ -12,8 +12,8 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { isCssIdentifier } from "@teacss/helpers";
-import { findFirstTopLevelDelimiter } from "@teacss/helpers/css-syntax";
+import { isCssIdentifier } from "@teacss/rule-helpers";
+import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 
 /** ARIA states exposed as booleans → `[aria-x="true"]`. */

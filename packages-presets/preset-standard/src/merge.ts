@@ -1,6 +1,6 @@
 import { type ConflictAtoms, type ConflictMeta, createMerger, type Merger, type MergerPlugin, MergerProtocolError, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "@teacss/classes";
-import { getOwn } from "@teacss/helpers";
-import { globalKeywords } from "@teacss/helpers/constants";
+import { getOwn } from "@teacss/rule-helpers";
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 // Shared merge vocabulary
