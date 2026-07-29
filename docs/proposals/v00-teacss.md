@@ -413,10 +413,12 @@ recipe call does not accept `class` or `className`.
 reserved style names cannot be declared as object-form styles. The retired
 `parts` definition field is rejected rather than treated as an alias.
 
-The top-level `styles` shape is the only mode discriminator: a primitive string
-always means single element, while a non-empty object always means multiple
-named styles. An object with only one key still returns a style-resolver object.
-Definition data is compiled into an immutable snapshot.
+For a definition without `extend`, the top-level `styles` value is the mode
+discriminator: a primitive string means single element, while a non-empty
+object means multiple named styles. An object with only one key still returns a
+style-resolver object. An extending child may omit `styles` and inherit the
+parent's mode and effective named styles. Definition data is compiled into an
+immutable snapshot.
 
 A variant whose effective choices include `"true"` or `"false"` is
 boolean-capable. For a one-sided `"true"` variant, boolean `true` is
@@ -455,7 +457,9 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 ```
 
 One parent may be extended through the exact definer that created it. A child
-must keep the parent's `styles` shape:
+may omit `styles` to inherit the parent's mode, base fragments, and existing
+named styles. If the child declares `styles`, it must keep the same
+primitive-string or object mode; an object child may add new style names:
 
 ```ts
 const primaryBadge = dr({
@@ -465,8 +469,12 @@ const primaryBadge = dr({
 
 const primaryButton = dr({
   extend: button,
-  styles: {
-    control: "bg-color:blue-500 text-color:white",
+  variants: {
+    emphasis: {
+      strong: {
+        control: "font-weight:700",
+      },
+    },
   },
 });
 ```

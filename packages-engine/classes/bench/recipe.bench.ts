@@ -210,7 +210,6 @@ const oneLevelRecipe = defineRecipe({
 
 const nestedRecipe = defineRecipe({
   extend: oneLevelRecipe,
-  styles: "border-width:1",
   variants: {
     tone: {
       accent: "outline-width:1",
@@ -235,7 +234,7 @@ function validateOutputs(): void {
   assertOutput("className override", classNameRecipe({ className: "p:6" }), "d:block p:2 p:6");
 
   assertOutput("one-level extension", oneLevelRecipe({ tone: "accent" }), "d:inline-flex p:2 font-weight:700 bg-color:blue-500 text-color:white");
-  assertOutput("nested extension", nestedRecipe({ tone: "accent" }), "d:inline-flex p:2 font-weight:700 border-width:1 bg-color:blue-500 text-color:white outline-width:1");
+  assertOutput("nested extension", nestedRecipe({ tone: "accent" }), "d:inline-flex p:2 font-weight:700 bg-color:blue-500 text-color:white outline-width:1");
 }
 
 let renderPropSelected = false;

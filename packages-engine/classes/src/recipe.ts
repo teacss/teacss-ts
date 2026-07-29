@@ -229,8 +229,15 @@ type ExtendedRecipeInference<Styles, Parent, Variants, Compounds> = Omit<RecipeI
   readonly extend: Parent;
 };
 
+type InheritedRecipeInference<Parent, Variants, Compounds> = Omit<ExtendedRecipeInference<never, Parent, Variants, Compounds>, "styles">;
+type InheritedSingleRecipeDefinition<Parent extends SingleBrandedRecipe, Variants extends VariantsInput | undefined, Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined> = Omit<SingleRecipeDefinition<string, Parent, Variants, Compounds>, "styles">;
+type InheritedMultipartRecipeDefinition<Parent extends MultipartBrandedRecipe, Variants extends VariantsInput | undefined, Compounds extends readonly MultipartCompoundDefinition<ParentStyles<Parent>, EffectiveVariants<Parent, Variants>>[] | undefined> = Omit<
+  MultipartRecipeDefinition<{}, Parent, Variants, Compounds>,
+  "styles"
+>;
 type RecipeDefinitionField = "compoundVariants" | "defaultVariants" | "extend" | "styles" | "variants";
 type ValidateDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, RecipeDefinitionField>;
+type ValidateInheritedDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, Exclude<RecipeDefinitionField, "styles">>;
 
 export type RecipeDefiner = {
   <const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
@@ -239,9 +246,15 @@ export type RecipeDefiner = {
   <const Parent extends SingleBrandedRecipe, const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
     definition: ExtendedRecipeInference<Style, Parent, Variants, Compounds> & Definition & NoInfer<SingleRecipeDefinition<Style, Parent, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
   ): TeaSingleRecipe<EffectiveVariants<Parent, Variants>>;
+  <const Parent extends SingleBrandedRecipe, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: InheritedRecipeInference<Parent, Variants, Compounds> & Definition & NoInfer<InheritedSingleRecipeDefinition<Parent, Variants, Compounds>> & NoInfer<ValidateInheritedDefinitionInput<Definition>>,
+  ): TeaSingleRecipe<EffectiveVariants<Parent, Variants>>;
   <const Styles extends StylesInput, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly MultipartCompoundDefinition<EffectiveParts<undefined, Styles>, EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
     definition: RecipeInference<Styles, undefined, Variants, Compounds> & Definition & NoInfer<MultipartRecipeDefinition<Styles, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
   ): TeaMultipartRecipe<EffectiveParts<undefined, Styles>, EffectiveVariants<undefined, Variants>>;
+  <const Parent extends MultipartBrandedRecipe, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly MultipartCompoundDefinition<ParentStyles<Parent>, EffectiveVariants<Parent, Variants>>[] | undefined = undefined, const Definition = unknown>(
+    definition: InheritedRecipeInference<Parent, Variants, Compounds> & Definition & NoInfer<InheritedMultipartRecipeDefinition<Parent, Variants, Compounds>> & NoInfer<ValidateInheritedDefinitionInput<Definition>>,
+  ): TeaMultipartRecipe<ParentStyles<Parent>, EffectiveVariants<Parent, Variants>>;
   <
     const Parent extends MultipartBrandedRecipe,
     const Styles extends StylesInput,
@@ -464,11 +477,13 @@ function selectionState(value: unknown, variant: VariantPlan, boundary: string):
 function compileStyles(
   stylesValue: unknown,
   parent: CompiledPlan | undefined,
+  inherit: boolean,
 ): {
   readonly names: string[];
   readonly indexes: Record<string, number>;
   readonly baseFragments: (readonly string[] | undefined)[];
 } {
+  if (inherit) stylesValue = parent!.partNames.length === 0 ? "" : {};
   if (typeof stylesValue === "string") {
     if (parent !== undefined && parent.partNames.length > 0) {
       throw recipeError(STYLES_BOUNDARY, "must be a record when extending a multi-element recipe");
@@ -482,7 +497,7 @@ function compileStyles(
   if (parent !== undefined && parent.partNames.length === 0) {
     throw recipeError(STYLES_BOUNDARY, "must be a string when extending a single-element recipe");
   }
-  if (keys.length === 0) throw recipeError(STYLES_BOUNDARY, "expected at least one named style");
+  if (!inherit && keys.length === 0) throw recipeError(STYLES_BOUNDARY, "expected at least one named style");
 
   for (const name of keys) {
     assertNonWhitespaceName(name, `definition.styles.${name}`);
@@ -682,7 +697,6 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   for (const key of keys) {
     if (!DEFINITION_FIELDS.has(key)) throw recipeError(`definition.${key}`, "unknown field");
   }
-  if (!keys.includes("styles")) throw recipeError(STYLES_BOUNDARY, "required own enumerable field");
   const definition = value as PropertyRecord;
 
   let parent: CompiledPlan | undefined;
@@ -695,7 +709,9 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
     }
   }
 
-  const compiledStyles = compileStyles(readOwnEnumerableField(definition, "styles", STYLES_BOUNDARY), parent);
+  const hasStyles = keys.includes("styles");
+  if (!hasStyles && parent === undefined) throw recipeError(STYLES_BOUNDARY, "required own enumerable field");
+  const compiledStyles = compileStyles(hasStyles ? readOwnEnumerableField(definition, "styles", STYLES_BOUNDARY) : undefined, parent, !hasStyles);
   const partCount = compiledStyles.baseFragments.length;
   const single = compiledStyles.names.length === 0;
   const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", "definition.variants") : undefined;

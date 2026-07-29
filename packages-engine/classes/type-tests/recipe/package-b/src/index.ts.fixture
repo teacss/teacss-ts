@@ -123,7 +123,6 @@ const normalNested = defineNormalRecipe({
 
 const normalSingleChild = defineNormalRecipe({
   extend: normalSingleParent,
-  styles: "align-items:center p:2",
   variants: {
     tone: {
       accent: "text-color:blue-700",
@@ -157,10 +156,6 @@ defineNormalRecipe({
 
 const customChild = defineCustomRecipe({
   extend: customParent,
-  styles: {
-    root: "custom-child-base",
-    label: "custom-child-label",
-  },
   variants: {
     tone: {
       base: {
@@ -218,7 +213,7 @@ function assertDeclarationInference() {
     tone: "accent",
     size: "large",
   });
-  customStyles.label({
+  customStyles.icon({
     tone: null,
     className: "custom-caller",
   });
@@ -286,7 +281,7 @@ function assertDeclarationInference() {
   type CompletedBoolean = Assert<Equal<NormalPropsFromClasses["active"], "true" | "false" | boolean | null | undefined>>;
   type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
-  type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon" | "label">>;
+  type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon">>;
   void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
   void (0 as unknown as NormalVariantKeys);
@@ -345,7 +340,7 @@ export function runRecipeFixture(): void {
     className: "p:4",
   });
 
-  assertEqual("normal single", normalSingle, "d:inline-flex align-items:center text-color:blue-700 p:4");
+  assertEqual("normal single", normalSingle, "d:inline-flex text-color:blue-700 p:4");
 
   const customStyles = customChild({
     tone: "base",
@@ -354,7 +349,7 @@ export function runRecipeFixture(): void {
     className: "custom-caller",
   });
 
-  assertEqual("custom root", customRoot, "custom-parent-base > custom-child-base > custom-parent-choice > custom-child-choice > custom-compound > custom-caller");
+  assertEqual("custom root", customRoot, "custom-parent-base > custom-parent-choice > custom-child-choice > custom-compound > custom-caller");
 
   console.log(
     JSON.stringify({

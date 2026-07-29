@@ -71,18 +71,20 @@ the official `cn`. `@teacss/classes` exports
 create and export their own definer. `createDefiner` is not exported from
 `teacss`.
 
-Every recipe definition owns `styles`. A primitive string selects
-single-element mode: variant choices and compound `className` values are
-primitive strings, the recipe call returns the merged string directly, and
+Every recipe definition without `extend` owns `styles`. A primitive string
+selects single-element mode: variant choices and compound `className` values
+are primitive strings, the recipe call returns the merged string directly, and
 caller `className` belongs to that call. A non-empty object selects
 multi-element mode: all keys are ordinary named styles (`root` is not required
 or special), variant choices and compound `className` values are style-target
-maps, and the recipe call returns lazy style resolvers. A style resolver accepts
-all selections plus `ClassProp`; its local selections and `className` affect
-only that invocation, and compounds are re-evaluated without mutating siblings.
-The retired `parts` field is not an alias. `ClassProp` exposes optional
-`className` only, `class` is never an alias, and `class` plus `className` are
-reserved variant names.
+maps, and the recipe call returns lazy style resolvers. An extending child may
+omit `styles` to inherit the parent mode, base fragments, and existing named
+styles. If declared, child `styles` must keep the same mode; an object child may
+add names. A style resolver accepts all selections plus `ClassProp`; its local
+selections and `className` affect only that invocation, and compounds are
+re-evaluated without mutating siblings. The retired `parts` field is not an
+alias. `ClassProp` exposes optional `className` only, `class` is never an alias,
+and `class` plus `className` are reserved variant names.
 
 A one-sided boolean variant remains boolean-capable: the declared side is
 branch-backed, while the opposite boolean is a branchless state that emits no
@@ -95,9 +97,9 @@ Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
 multi-element style resolver.
 
 Extension accepts one parent created by the exact same definer, and every child
-keeps the parent's primitive-string or object `styles` shape. Normal recipe
-libraries peer-depend on and externalize `teacss`; custom integrations
-peer-depend on `@teacss/classes` and
+inherits or explicitly keeps the parent's primitive-string or object mode.
+Normal recipe libraries peer-depend on and externalize `teacss`; custom
+integrations peer-depend on `@teacss/classes` and
 export the exact custom definer alongside extendable parents. Consumers
 deduplicate the integration that owns the definer. A recreated definer,
 duplicate or different-version runtime, or parent and definer loaded from

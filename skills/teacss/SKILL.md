@@ -51,12 +51,15 @@ make output easy to infer from the token text.
 - Reserve the term recipe for the typed runtime composition created by
   `dr`. Core and preset rules are utilities; call a rule-layer token
   that emits a coordinated declaration set a composite utility, not a recipe.
-- Every recipe definition owns `styles`. A primitive string creates a
-  single-element recipe whose variant choices and compound `className` values
-  are primitive strings; calling it returns a string and may include caller
-  `className`. A non-empty object creates a multi-element recipe whose ordinary
-  keys name styles; `root` is neither required nor special, variant choices and
-  compounds use style-target maps, and calling it returns style resolvers. Pass
+- Every recipe definition without `extend` owns `styles`. A primitive string
+  creates a single-element recipe whose variant choices and compound
+  `className` values are primitive strings; calling it returns a string and may
+  include caller `className`. A non-empty object creates a multi-element recipe
+  whose ordinary keys name styles; `root` is neither required nor special,
+  variant choices and compounds use style-target maps, and calling it returns
+  style resolvers. An extending child may omit `styles` to inherit the parent
+  mode, base fragments, and existing named styles. If declared, child `styles`
+  must keep the same string or object mode; an object child may add names. Pass
   invocation-local selections and `className` to one style resolver; they do
   not mutate siblings. The retired `parts` field is not an alias. `ClassProp`
   exposes optional `className` only, and `class` is not an alias. Use
@@ -70,10 +73,11 @@ make output easy to infer from the token text.
 - Extend only through the exact definer that created the parent. Recipe
   libraries peer-depend on and externalize the integration that owns that
   definer, consumers deduplicate it, and custom integrations export their exact
-  definer. An extending child keeps the parent's primitive-string or object
-  `styles` shape. Recreated definers, duplicate runtimes, different versions,
-  or mismatched provider-package instances do not preserve extension identity.
-  `VariantProps` extraction does not require runtime identity.
+  definer. An extending child inherits or explicitly keeps the parent's
+  primitive-string or object mode. Recreated definers, duplicate runtimes,
+  different versions, or mismatched provider-package instances do not preserve
+  extension identity. `VariantProps` extraction does not require runtime
+  identity.
 - Distinguish the standard preset's foundational reset preflight from
   element-local `reset:*` profiles. The preflight normalizes the universal box
   model and root environments; element profiles are explicit opt-in rules that

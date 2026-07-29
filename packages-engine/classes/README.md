@@ -130,14 +130,20 @@ Responsive and stateful behavior stays in static TeaCSS class values using
 suffix conditions such as `p:4@md` and `bg-color:blue-600@hover`; recipe props
 do not introduce responsive objects.
 
-Recipes extend one parent created by the exact same definer and must preserve
-the parent's `styles` shape:
+Recipes extend one parent created by the exact same definer. An extending child
+may omit `styles` to inherit the parent's string or object mode, base fragments,
+and existing named styles. If a child declares `styles`, it must preserve that
+mode; an object child may add new names:
 
 ```ts
 const primaryButton = dr({
   extend: button,
-  styles: {
-    container: "bg-color:blue-500 text-color:white",
+  variants: {
+    emphasis: {
+      strong: {
+        container: "font-weight:700",
+      },
+    },
   },
 });
 
@@ -158,9 +164,9 @@ ordinary object-literal syntax does not create a predictable own property for
 it; an explicitly constructed null-prototype runtime record can still carry
 that own name safely.
 
-Every definition, including an extending child, requires its own `styles`
-field. Object `styles` must contain at least one key. The superseded `parts`
-field is not accepted as a compatibility alias.
+Every definition without `extend` requires its own `styles` field. An explicitly
+declared object `styles` value must contain at least one key. The superseded
+`parts` field is not accepted as a compatibility alias.
 
 ### Definer creation
 

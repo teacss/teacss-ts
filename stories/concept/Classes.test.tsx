@@ -41,7 +41,7 @@ describe("concept/classes", () => {
     expect(html.includes("parts")).toEqual(false);
     expect(html.includes("string or resolvers")).toEqual(true);
     expect(html.includes("style target maps")).toEqual(true);
-    expect(html.includes("same shape")).toEqual(true);
+    expect(html.includes("same mode")).toEqual(true);
     expect(html.includes("VariantProps")).toEqual(true);
     expect(html.includes("ClassProp")).toEqual(true);
     expect(html.includes("extend")).toEqual(true);
@@ -51,7 +51,7 @@ describe("concept/classes", () => {
     expect(html.includes("Core and preset rules remain utilities")).toEqual(true);
   });
 
-  it("renders single-element, multi-element, and same-shape extended recipes", () => {
+  it("renders single-element, multi-element, and inherited-style recipes", () => {
     const html = renderToStaticMarkup(<Classes />);
     const single = classNameFor(html, "single");
 

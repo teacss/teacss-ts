@@ -120,9 +120,6 @@ const actionRecipe = dr({
 
 const featuredActionRecipe = dr({
   extend: actionRecipe,
-  styles: {
-    button: "font-weight:7x",
-  },
   variants: {
     size: {
       regular: {
@@ -147,7 +144,7 @@ const classesSummary = [
 ] as const;
 
 const recipeSummary = [
-  { label: "Definition", value: "styles", copy: "Use one string or a non-empty map of named elements." },
+  { label: "Definition", value: "styles", copy: "Root definitions select a string or object mode; children may inherit it." },
   { label: "Selections", value: "variants", copy: "Calls capture typed choices, defaults, and compounds." },
   { label: "Result", value: "string or resolvers", copy: "Single-element calls return a string; multi-element calls return named resolvers." },
   { label: "Caller classes", value: "className", copy: "Pass them to a single call or one named resolver." },
@@ -294,9 +291,6 @@ const extensionExample = `const featuredBadge = dr({
 
 const featuredAction = dr({
   extend: action,
-  styles: {
-    button: "font-weight:7x",
-  },
   variants: {
     size: {
       large: { button: "p-y:3x p-x:4x" },
@@ -394,7 +388,7 @@ export function Classes() {
       </GuideParagraph>
       <GuideSummary ariaLabel="dr API overview" items={recipeSummary} />
 
-      <GuideStep n={5} title="Choose a styles shape">
+      <GuideStep n={5} title="Choose a styles mode">
         <GuideParagraph>
           Use a class string in <code>styles</code> for one element, or a non-empty object for multiple named elements. Every object key is ordinary; no special <code>root</code> key is required.
         </GuideParagraph>
@@ -466,9 +460,10 @@ export function Classes() {
         </GuideNote>
       </GuideStep>
 
-      <GuideStep n={9} title="Extend with the same shape">
+      <GuideStep n={9} title="Extend without repeating styles">
         <GuideParagraph>
-          A child keeps the parent styles, variants, defaults, and compounds, then adds its own definition. A string recipe extends with string <code>styles</code>; an object recipe extends with object <code>styles</code>. Extension succeeds only when the parent came from the exact same definer.
+          A child keeps the parent styles, variants, defaults, and compounds, then adds its own definition. Omit <code>styles</code> to inherit the parent's string or object mode and existing named styles. When a child declares <code>styles</code>, it must keep that same mode; an object child may add more names.
+          Extension succeeds only when the parent came from the exact same definer.
         </GuideParagraph>
         <GuideCode language="ts">{extensionExample}</GuideCode>
         <div className={exampleCardClassName}>

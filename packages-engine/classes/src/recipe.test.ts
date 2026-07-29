@@ -55,7 +55,7 @@ describe("recipe composition", () => {
     expect(result.header()).toEqual("font-weight:700");
   });
 
-  it("extends recipes only through the same styles shape", () => {
+  it("extends recipes only through the same styles mode", () => {
     const singleParent = defineRecipe({
       styles: "p:2",
       variants: {
@@ -94,6 +94,140 @@ describe("recipe composition", () => {
     expect(multiChild().label()).toEqual("font-weight:700");
     expect(singleToMulti instanceof Error ? singleToMulti.message : undefined).toEqual("[TeaCSS recipe] definition.styles: must be a string when extending a single-element recipe");
     expect(multiToSingle instanceof Error ? multiToSingle.message : undefined).toEqual("[TeaCSS recipe] definition.styles: must be a record when extending a multi-element recipe");
+  });
+
+  it("inherits single-element styles when an extended recipe omits styles", () => {
+    const parent = defineRecipe({
+      styles: "parent-base",
+      variants: {
+        tone: {
+          neutral: "parent-neutral",
+          accent: "parent-accent",
+        },
+      },
+    });
+    const child = defineRecipe({
+      extend: parent,
+      variants: {
+        tone: {
+          accent: "child-accent",
+        },
+      },
+      compoundVariants: [
+        {
+          tone: "accent",
+          className: "child-compound",
+        },
+      ],
+    });
+
+    expect(child({ tone: "accent", className: "caller" })).toEqual("parent-base parent-accent child-accent child-compound caller");
+    expect(parent({ tone: "accent" })).toEqual("parent-base parent-accent");
+  });
+
+  it("inherits every named style when a multi-element child omits styles", () => {
+    const parent = defineRecipe({
+      styles: {
+        container: "parent-container",
+        icon: "parent-icon",
+      },
+      variants: {
+        size: {
+          sm: {
+            container: "parent-container-sm",
+          },
+        },
+      },
+    });
+    const child = defineRecipe({
+      extend: parent,
+      variants: {
+        size: {
+          sm: {
+            icon: "child-icon-sm",
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          size: "sm",
+          className: {
+            container: "child-container-compound",
+          },
+        },
+      ],
+    });
+
+    const result = child({ size: "sm" });
+
+    expect(Object.keys(result)).toEqual(["container", "icon"]);
+    expect(result.container()).toEqual("parent-container parent-container-sm child-container-compound");
+    expect(result.icon({ className: "caller" })).toEqual("parent-icon child-icon-sm caller");
+  });
+
+  it("preserves the inherited styles mode through consecutive omissions", () => {
+    const parent = defineRecipe({
+      styles: "parent-base",
+      variants: {
+        tone: {
+          accent: "parent-accent",
+        },
+      },
+    });
+    const child = defineRecipe({
+      extend: parent,
+      variants: {
+        tone: {
+          accent: "child-accent",
+        },
+      },
+    });
+    const grandchild = defineRecipe({
+      extend: child,
+      compoundVariants: [
+        {
+          tone: "accent",
+          className: "grandchild-compound",
+        },
+      ],
+    });
+
+    expect(grandchild({ tone: "accent" })).toEqual("parent-base parent-accent child-accent grandchild-compound");
+  });
+
+  it("validates extend before deciding whether omitted styles are allowed", () => {
+    const parent = defineRecipe({
+      styles: "parent-base",
+    });
+    const foreignDefiner = createDefiner({
+      merge: (...inputs) => toClassString(inputs),
+    });
+    const foreignParent = foreignDefiner({
+      styles: "foreign-base",
+    });
+    const extendFailure = new Error("extend getter failed");
+    const getterDefinition = Object.create(null, {
+      extend: {
+        enumerable: true,
+        get() {
+          throw extendFailure;
+        },
+      },
+    });
+
+    const missing = captureError(() => defineRecipe({} as never));
+    const undefinedExtend = captureError(() => defineRecipe({ extend: undefined } as never));
+    const undefinedStyles = captureError(() => defineRecipe({ extend: parent, styles: undefined } as never));
+    const invalidExtend = captureError(() => defineRecipe({ extend: null } as never));
+    const foreignExtend = captureError(() => defineRecipe({ extend: foreignParent } as never));
+    const throwingExtend = captureError(() => defineRecipe(getterDefinition as never));
+
+    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] definition.styles: required own enumerable field");
+    expect(undefinedExtend instanceof Error ? undefinedExtend.message : undefined).toEqual("[TeaCSS recipe] definition.styles: required own enumerable field");
+    expect(undefinedStyles instanceof Error ? undefinedStyles.message : undefined).toEqual("[TeaCSS recipe] definition.styles: expected a plain record");
+    expect(invalidExtend instanceof Error ? invalidExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
+    expect(foreignExtend instanceof Error ? foreignExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
+    expect(throwingExtend).toEqual(extendFailure);
   });
 
   it("requires primitive strings for single-element definition outputs", () => {
@@ -302,7 +436,7 @@ describe("recipe composition", () => {
     expect(captureError(() => createDefiner(options))).toEqual(getterFailure);
   });
 
-  it("requires the closed definition schema and a non-empty styles field", () => {
+  it("requires styles for standalone definitions and non-empty object styles", () => {
     const missingStyles = captureError(() => defineRecipe({} as never));
     const emptyStyles = captureError(() => defineRecipe({ styles: {} } as never));
     const oldParts = captureError(() => defineRecipe({ parts: { root: "" } } as never));

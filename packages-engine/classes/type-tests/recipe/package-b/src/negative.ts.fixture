@@ -92,6 +92,9 @@ const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 
 const singleParent = defineRecipe({ styles: "" });
 const multiParent = defineRecipe({ styles: { icon: "" } });
 
+// @ts-expect-error Published declarations still require styles without extend.
+defineRecipe({});
+
 // @ts-expect-error Published declarations reject the retired parts field through named values.
 defineRecipe(oldPartsDefinition);
 

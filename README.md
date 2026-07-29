@@ -183,13 +183,20 @@ In either mode, a single `"true"` choice makes `disabled` boolean-capable:
 can still match a compound. Responsive behavior remains in suffix-form class
 values such as `p:4@md`.
 
-Children extend only recipes created by the exact same definer and must keep
-the parent's `styles` shape:
+Definitions without `extend` must declare `styles`. A child may omit `styles`
+to inherit the parent's string or object mode, base fragments, and existing
+named styles. If the child declares `styles`, it must keep the same mode; an
+object child may add new style names. Children extend only recipes created by
+the exact same definer:
 
 ```ts
 const primaryBadge = dr({
   extend: badge,
-  styles: "bg-color:blue-500 text-color:white",
+  variants: {
+    emphasis: {
+      strong: "font-weight:700",
+    },
+  },
 });
 ```
 

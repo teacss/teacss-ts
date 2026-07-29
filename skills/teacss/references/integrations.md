@@ -470,8 +470,10 @@ optional `className`. A single-element recipe accepts it on the recipe call; a
 multi-element recipe accepts it only on the selected style resolver. `class`
 is never an alias.
 
-Extend one parent through the exact same definer. Every child keeps the
-parent's `styles` shape:
+Extend one parent through the exact same definer. A child may omit `styles` to
+inherit the parent's string or object mode, base fragments, and existing named
+styles. If a child declares `styles`, it must keep the same mode; an object
+child may add new names:
 
 ```ts
 const primaryBadge = dr({
@@ -481,8 +483,12 @@ const primaryBadge = dr({
 
 const primaryButton = dr({
   extend: button,
-  styles: {
-    control: "bg-color:blue-500 text-color:white",
+  variants: {
+    emphasis: {
+      strong: {
+        control: "font-weight:700",
+      },
+    },
   },
 });
 ```

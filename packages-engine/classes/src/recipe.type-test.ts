@@ -511,7 +511,7 @@ function assertStylesAndTargets() {
   // @ts-expect-error Style resolver props reject unknown variants.
   multipartResult.icon({ unknown: "value" });
 
-  // @ts-expect-error Every definition requires styles.
+  // @ts-expect-error Standalone definitions require styles.
   defineRecipe({});
 
   // @ts-expect-error Multi-element definitions require at least one named style.
@@ -979,6 +979,190 @@ function assertExtensionInference() {
   });
 }
 
+function assertExtensionInferenceWithoutStyles() {
+  const singleParent = defineRecipe({
+    styles: "d:inline-flex",
+    variants: {
+      tone: {
+        neutral: "color:gray-700",
+      },
+    },
+  });
+  const singleChild = defineRecipe({
+    extend: singleParent,
+    variants: {
+      tone: {
+        accent: "color:blue-700",
+      },
+      size: {
+        compact: "p:1",
+      },
+    },
+    defaultVariants: {
+      tone: "neutral",
+      size: "compact",
+    },
+    compoundVariants: [
+      {
+        tone: "accent",
+        size: "compact",
+        className: "font-weight:700",
+      },
+    ],
+  });
+  const inheritedSingle = defineRecipe({
+    extend: singleParent,
+  });
+  const explicitUndefinedStyles = {
+    extend: singleParent,
+    styles: undefined,
+  };
+
+  // @ts-expect-error Inherited styles may be omitted, but not explicitly set to undefined.
+  defineRecipe(explicitUndefinedStyles);
+  const singleResult = singleChild({
+    tone: "neutral",
+    size: "compact",
+    className: "p:2",
+  });
+  const inheritedSingleResult = inheritedSingle({
+    tone: "neutral",
+    className: "p:3",
+  });
+
+  type SingleResult = Assert<Equal<typeof singleResult, string>>;
+  type InheritedSingleResult = Assert<Equal<typeof inheritedSingleResult, string>>;
+  type SingleVariantKeys = Assert<Equal<keyof VariantProps<typeof singleChild>, "tone" | "size">>;
+  type SingleTone = Assert<Equal<VariantProps<typeof singleChild>["tone"], "neutral" | "accent" | null | undefined>>;
+  type InheritedSingleTone = Assert<Equal<VariantProps<typeof inheritedSingle>["tone"], "neutral" | null | undefined>>;
+  void (0 as unknown as SingleResult);
+  void (0 as unknown as InheritedSingleResult);
+  void (0 as unknown as SingleVariantKeys);
+  void (0 as unknown as SingleTone);
+  void (0 as unknown as InheritedSingleTone);
+
+  const multipartParent = defineRecipe({
+    styles: {
+      control: "d:flex",
+      icon: "inline-size:4x",
+    },
+    variants: {
+      tone: {
+        neutral: {
+          control: "color:gray-700",
+        },
+      },
+    },
+  });
+  const multipartChild = defineRecipe({
+    extend: multipartParent,
+    variants: {
+      tone: {
+        accent: {
+          icon: "color:blue-700",
+        },
+      },
+      size: {
+        compact: {
+          control: "p:1",
+        },
+      },
+    },
+    defaultVariants: {
+      tone: "neutral",
+      size: "compact",
+    },
+    compoundVariants: [
+      {
+        tone: "accent",
+        size: "compact",
+        className: {
+          control: "font-weight:700",
+          icon: "opacity:80",
+        },
+      },
+    ],
+  });
+  const inheritedMultipart = defineRecipe({
+    extend: multipartParent,
+  });
+  const variantsOnlyChild = defineRecipe({
+    extend: multipartParent,
+    variants: {
+      density: {
+        comfortable: {
+          control: "p:3",
+        },
+      },
+    },
+  });
+  const compoundsOnlyChild = defineRecipe({
+    extend: multipartParent,
+    compoundVariants: [
+      {
+        tone: "neutral",
+        className: {
+          icon: "opacity:80",
+        },
+      },
+    ],
+  });
+  const defaultsOnlyChild = defineRecipe({
+    extend: multipartParent,
+    defaultVariants: {
+      tone: "neutral",
+    },
+  });
+  const multipartResult = multipartChild({
+    tone: "neutral",
+    size: "compact",
+  });
+  const inheritedMultipartResult = inheritedMultipart({
+    tone: "neutral",
+  });
+
+  multipartResult.control({ tone: "accent", size: "compact" });
+  multipartResult.icon({ tone: "neutral", className: "opacity:50" });
+  variantsOnlyChild({ tone: "neutral", density: "comfortable" }).control();
+  compoundsOnlyChild({ tone: "neutral" }).icon();
+  defaultsOnlyChild().control();
+
+  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "control" | "icon">>;
+  type InheritedMultipartResultKeys = Assert<Equal<keyof typeof inheritedMultipartResult, "control" | "icon">>;
+  type MultipartVariantKeys = Assert<Equal<keyof VariantProps<typeof multipartChild>, "tone" | "size">>;
+  type MultipartTone = Assert<Equal<VariantProps<typeof multipartChild>["tone"], "neutral" | "accent" | null | undefined>>;
+  type InheritedMultipartTone = Assert<Equal<VariantProps<typeof inheritedMultipart>["tone"], "neutral" | null | undefined>>;
+  void (0 as unknown as MultipartResultKeys);
+  void (0 as unknown as InheritedMultipartResultKeys);
+  void (0 as unknown as MultipartVariantKeys);
+  void (0 as unknown as MultipartTone);
+  void (0 as unknown as InheritedMultipartTone);
+
+  const standaloneWithoutStyles = {
+    variants: {
+      tone: {
+        neutral: "color:gray-700",
+      },
+    },
+  };
+
+  // @ts-expect-error Standalone definitions still require styles.
+  defineRecipe(standaloneWithoutStyles);
+
+  const otherMultipartParent = defineRecipe({
+    styles: {
+      label: "",
+    },
+  });
+  const unionParent = Math.random() > 0.5 ? multipartParent : otherMultipartParent;
+
+  // @ts-expect-error A union-valued parent must be narrowed before inheriting styles.
+  defineRecipe({ extend: unionParent });
+
+  // @ts-expect-error Arbitrary functions remain invalid parents when styles are omitted.
+  defineRecipe({ extend: (_props?: { tone?: "neutral" }) => "not-a-recipe" });
+}
+
 function assertStableDefinitionSchemas() {
   const optionalParts: {
     root: string;
@@ -1279,6 +1463,7 @@ void assertRecipeAndPartProps;
 void assertBooleanSelections;
 void assertNumericAndEmptySelections;
 void assertExtensionInference;
+void assertExtensionInferenceWithoutStyles;
 void assertStableDefinitionSchemas;
 void assertReservedAndUnknownFields;
 void assertOpaqueVariantProps;

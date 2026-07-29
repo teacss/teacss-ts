@@ -206,15 +206,20 @@ fragment but can still drive defaults and compounds. Responsive behavior
 remains suffix-only inside static values, such as `p:4@md`; recipe props do not
 accept breakpoint objects.
 
-Every definition, including an extending child, requires its own `styles`
-field. Object `styles` must contain at least one key, and extension must preserve
-the parent's string or object shape:
+Every definition without `extend` requires its own `styles` field. An extending
+child may omit `styles` to inherit the parent's string or object mode, base
+fragments, and existing named styles. If a child declares `styles`, it must keep
+that mode; an object child may add new names:
 
 ```ts
 const primaryButton = dr({
   extend: button,
-  styles: {
-    container: "bg-color:blue-500 text-color:white",
+  variants: {
+    emphasis: {
+      strong: {
+        container: "font-weight:700",
+      },
+    },
   },
 });
 
