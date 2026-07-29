@@ -575,6 +575,95 @@ function assertStylesAndTargets() {
   defineRecipe({ styles: { root: "" }, variants: { tone: {} } });
 }
 
+function assertCompoundParts() {
+  const sharedParts = ["base", "icon"] as const;
+  const local = defineRecipe({
+    styles: {
+      base: "d:flex",
+      icon: "inline-size:4x",
+    },
+    variants: {
+      tone: {
+        neutral: {},
+        accent: {},
+      },
+    },
+    compoundVariants: [
+      {
+        tone: "accent",
+        parts: sharedParts,
+        className: "color:blue-700",
+      },
+    ],
+  });
+
+  local({ tone: "accent" }).base();
+  local().icon();
+
+  const parent = defineRecipe({
+    styles: {
+      base: "d:flex",
+      icon: "inline-size:4x",
+    },
+  });
+  const inherited = defineRecipe({
+    extend: parent,
+    compoundVariants: [
+      {
+        parts: ["base", "icon"],
+        className: "opacity:80",
+      },
+    ],
+  });
+  const extended = defineRecipe({
+    extend: parent,
+    styles: {
+      label: "font-weight:700",
+    },
+    compoundVariants: [
+      {
+        parts: ["base", "label"],
+        className: "color:blue-700",
+      },
+    ],
+  });
+
+  inherited().base();
+  inherited().icon();
+  extended().base();
+  extended().label();
+
+  // @ts-expect-error Shared compound parts must name declared styles.
+  defineRecipe({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "missing"], className: "p:2" }] });
+
+  // @ts-expect-error Shared compound parts require a non-empty tuple.
+  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+
+  // @ts-expect-error Shared compound parts must be an array.
+  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: "base", className: "p:2" }] });
+
+  // @ts-expect-error Shared compound parts require one primitive string className.
+  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: ["p:2"] }] });
+
+  // @ts-expect-error Shared compound parts cannot be combined with a style-target map.
+  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: { base: "p:2" } }] });
+
+  // @ts-expect-error A multi-element compound without parts still requires a style-target map.
+  defineRecipe({ styles: { base: "" }, compoundVariants: [{ className: "p:2" }] });
+
+  // @ts-expect-error Shared compound parts are only available to multi-element recipes.
+  defineRecipe({ styles: "d:flex", compoundVariants: [{ parts: ["base"], className: "p:2" }] });
+
+  const optionalPartsCompound: { parts?: readonly ["base"]; className: string } = {
+    className: "p:2",
+  };
+  // @ts-expect-error Optional parts cannot select a stable compound output form.
+  defineRecipe({ styles: { base: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+
+  // @ts-expect-error parts is reserved as the shared compound target selector.
+  defineRecipe({ styles: { base: "", icon: "" }, variants: { parts: { compact: {} } } });
+}
+
 function assertRecipeAndPartProps() {
   const recipe = defineRecipe({
     styles: {
@@ -1459,6 +1548,7 @@ function assertSymbolKeysAreExcluded() {
 void assertCreateDefinerOptions;
 void assertNamedInterfaceInputs;
 void assertStylesAndTargets;
+void assertCompoundParts;
 void assertRecipeAndPartProps;
 void assertBooleanSelections;
 void assertNumericAndEmptySelections;

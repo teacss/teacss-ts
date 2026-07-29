@@ -14,7 +14,7 @@ type RecipeDefinerOptions = {
   readonly prototype?: never;
 };
 type ReservedPartName = "class" | "className" | "then" | "toJSON" | "toString" | "valueOf";
-type ReservedVariantName = "class" | "className";
+type ReservedVariantName = "class" | "className" | "parts";
 type StaticallyUnsafeSchemaName = "__proto__";
 type CanonicalKey<Key> = Key extends string ? Key : Key extends number ? `${Key}` : never;
 type CanonicalKeys<Value> = CanonicalKey<Extract<keyof Value, string | number>>;
@@ -113,9 +113,17 @@ type SingleCompoundDefinition<Variants extends VariantSchema> = {
   readonly className: string;
 } & CompoundConditions<Variants>;
 
-type MultipartCompoundDefinition<Parts extends string, Variants extends VariantSchema> = {
-  readonly className: PartTargetMap<NoInfer<Parts>>;
-} & CompoundConditions<Variants>;
+type MultipartCompoundDefinition<Parts extends string, Variants extends VariantSchema> = (
+  | {
+      readonly className: PartTargetMap<NoInfer<Parts>>;
+      readonly parts?: never;
+    }
+  | {
+      readonly className: string;
+      readonly parts: readonly [NoInfer<Parts>, ...NoInfer<Parts>[]];
+    }
+) &
+  CompoundConditions<Variants>;
 
 type InvalidPartNames<Styles> = Extract<PartNames<Styles>, ReservedPartName | StaticallyUnsafeSchemaName> | WhitespaceOnlyName<PartNames<Styles>>;
 type InvalidVariantNames<Variants> = Extract<CanonicalKeys<NonNullable<Variants>>, ReservedVariantName | StaticallyUnsafeSchemaName> | WhitespaceOnlyName<CanonicalKeys<NonNullable<Variants>>>;
@@ -174,6 +182,7 @@ type ValidateMultipartVariants<Variants, Parts extends string> = [Variants] exte
 type ValidateCompoundCondition<Condition> = undefined extends Condition ? never : Condition extends readonly [] ? never : Condition;
 type ValidateSingleCompoundOutput<Output> = IsAny<Output> extends true ? unknown : [Output] extends [string] ? Output : never;
 type ValidateMultipartCompoundOutput<Output, Parts extends string> = PartTargetNames<Output> extends never ? never : ValidatePartTargets<Output, Parts>;
+type ValidateCompoundParts<Targets, Parts extends string> = IsAny<Targets> extends true ? unknown : Targets extends readonly [unknown, ...unknown[]] ? (Exclude<Targets[number], Parts> extends never ? Targets : never) : never;
 type ValidateSingleCompoundEntry<Entry, Variants extends VariantSchema> =
   true extends InvalidRecordShape<Entry>
     ? never
@@ -186,9 +195,23 @@ type ValidateMultipartCompoundEntry<Entry, Parts extends string, Variants extend
   true extends InvalidRecordShape<Entry>
     ? never
     : Entry extends RecordInput
-      ? {
-          readonly [Name in keyof Entry]: Name extends symbol ? Entry[Name] : Name extends "className" ? ValidateMultipartCompoundOutput<Entry[Name], Parts> : Name extends string | number ? (CanonicalKey<Name> extends keyof Variants ? ValidateCompoundCondition<Entry[Name]> : never) : never;
-        }
+      ? "parts" extends OptionalSchemaKeys<Entry>
+        ? never
+        : {
+            readonly [Name in keyof Entry]: Name extends symbol
+              ? Entry[Name]
+              : Name extends "className"
+                ? "parts" extends keyof Entry
+                  ? ValidateSingleCompoundOutput<Entry[Name]>
+                  : ValidateMultipartCompoundOutput<Entry[Name], Parts>
+                : Name extends "parts"
+                  ? ValidateCompoundParts<Entry[Name], Parts>
+                  : Name extends string | number
+                    ? CanonicalKey<Name> extends keyof Variants
+                      ? ValidateCompoundCondition<Entry[Name]>
+                      : never
+                    : never;
+          }
       : never;
 
 type ValidateSingleCompounds<Compounds, Variants extends VariantSchema> = Compounds extends readonly unknown[]
@@ -302,9 +325,19 @@ interface CompiledPlan {
 
 const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
 const STYLES_BOUNDARY = "definition.styles";
+const VARIANTS_BOUNDARY = "definition.variants";
+const DEFAULTS_BOUNDARY = "definition.defaultVariants";
+const COMPOUNDS_BOUNDARY = "definition.compoundVariants";
+const DEFINER_OPTIONS_BOUNDARY = "createDefiner options";
+const DEFINER_MERGE_BOUNDARY = `${DEFINER_OPTIONS_BOUNDARY}.merge`;
+const RECIPE_PROPS_BOUNDARY = "recipe props";
+const CLASS_NAME_FIELD = "className";
+const PARTS_FIELD = "parts";
+const NULL_NOT_ALLOWED = "null is not allowed";
+const REQUIRED_OWN_FIELD = "required own enumerable field";
 const DEFINITION_FIELDS = new Set(["styles", "variants", "defaultVariants", "compoundVariants", "extend"]);
 const RESERVED_PART_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
-const RESERVED_VARIANT_NAMES = new Set(["class", "className"]);
+const RESERVED_VARIANT_NAMES = new Set(["class", "className", "parts"]);
 const SNAPSHOT_KEY_SET_THRESHOLD = 16;
 
 function snapshotKeySet(keys: readonly string[]): ReadonlySet<string> | undefined {
@@ -500,8 +533,9 @@ function compileStyles(
   if (!inherit && keys.length === 0) throw recipeError(STYLES_BOUNDARY, "expected at least one named style");
 
   for (const name of keys) {
-    assertNonWhitespaceName(name, `definition.styles.${name}`);
-    if (RESERVED_PART_NAMES.has(name)) throw recipeError(`definition.styles.${name}`, "reserved style name");
+    const styleBoundary = `${STYLES_BOUNDARY}.${name}`;
+    assertNonWhitespaceName(name, styleBoundary);
+    if (RESERVED_PART_NAMES.has(name)) throw recipeError(styleBoundary, "reserved style name");
   }
 
   const names = parent === undefined ? [] : [...parent.partNames];
@@ -518,7 +552,7 @@ function compileStyles(
       indexes[name] = index;
       appendOwnArrayValue(baseFragments, undefined);
     }
-    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(styles, name, `definition.styles.${name}`) as ClassValue));
+    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(styles, name, `${STYLES_BOUNDARY}.${name}`) as ClassValue));
   }
 
   return { names, indexes, baseFragments };
@@ -556,17 +590,18 @@ function compileVariants(
   const indexes: Record<string, number> = Object.create(null);
   for (let index = 0; index < variants.length; index++) indexes[variants[index].name] = index;
   if (variantsValue === undefined) return { variants, indexes };
-  if (variantsValue === null) throw recipeError("definition.variants", "null is not allowed");
+  if (variantsValue === null) throw recipeError(VARIANTS_BOUNDARY, NULL_NOT_ALLOWED);
 
-  const variantNames = assertSchemaRecord(variantsValue, "definition.variants");
+  const variantNames = assertSchemaRecord(variantsValue, VARIANTS_BOUNDARY);
   const variantsRecord = variantsValue as PropertyRecord;
 
   for (const name of variantNames) {
-    assertNonWhitespaceName(name, `definition.variants.${name}`);
-    if (RESERVED_VARIANT_NAMES.has(name)) throw recipeError(`definition.variants.${name}`, "reserved variant name");
-    const choicesValue = readOwnEnumerableField(variantsRecord, name, `definition.variants.${name}`);
-    const choiceNames = assertSchemaRecord(choicesValue, `definition.variants.${name}`);
-    if (choiceNames.length === 0) throw recipeError(`definition.variants.${name}`, "expected at least one choice");
+    const variantBoundary = `${VARIANTS_BOUNDARY}.${name}`;
+    assertNonWhitespaceName(name, variantBoundary);
+    if (RESERVED_VARIANT_NAMES.has(name)) throw recipeError(variantBoundary, "reserved variant name");
+    const choicesValue = readOwnEnumerableField(variantsRecord, name, variantBoundary);
+    const choiceNames = assertSchemaRecord(choicesValue, variantBoundary);
+    if (choiceNames.length === 0) throw recipeError(variantBoundary, "expected at least one choice");
     const choicesRecord = choicesValue as PropertyRecord;
 
     let variantIndex = indexes[name];
@@ -585,7 +620,7 @@ function compileVariants(
     }
 
     for (const choiceName of choiceNames) {
-      const choiceBoundary = `definition.variants.${name}.${choiceName}`;
+      const choiceBoundary = `${variantBoundary}.${choiceName}`;
       const targetValue = readOwnEnumerableField(choicesRecord, choiceName, choiceBoundary);
       const previousChoice = mutableChoices[choiceName];
       const fragmentsByPart = previousChoice === undefined ? createDenseSlots<readonly string[]>(partCount) : cloneFragments(previousChoice.fragmentsByPart, partCount);
@@ -613,18 +648,18 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
     }
   }
   if (defaultsValue === undefined) return defaults;
-  if (defaultsValue === null) throw recipeError("definition.defaultVariants", "null is not allowed");
+  if (defaultsValue === null) throw recipeError(DEFAULTS_BOUNDARY, NULL_NOT_ALLOWED);
 
-  const keys = assertSchemaRecord(defaultsValue, "definition.defaultVariants");
+  const keys = assertSchemaRecord(defaultsValue, DEFAULTS_BOUNDARY);
   const keySet = snapshotKeySet(keys);
   for (const name of keys) {
-    if (variantIndexes[name] === undefined) throw recipeError(`definition.defaultVariants.${name}`, "unknown variant");
+    if (variantIndexes[name] === undefined) throw recipeError(`${DEFAULTS_BOUNDARY}.${name}`, "unknown variant");
   }
   const record = defaultsValue as PropertyRecord;
   for (let index = 0; index < variants.length; index++) {
     const variant = variants[index];
     if (!snapshotHasKey(keys, keySet, variant.name)) continue;
-    const boundary = `definition.defaultVariants.${variant.name}`;
+    const boundary = `${DEFAULTS_BOUNDARY}.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value !== undefined) defaults[index] = selectionState(value, variant, boundary);
   }
@@ -655,19 +690,20 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
           fragmentsByPart: cloneFragments(compound.fragmentsByPart, partCount),
         }));
   if (compoundsValue === undefined) return compounds;
-  if (compoundsValue === null) throw recipeError("definition.compoundVariants", "null is not allowed");
+  if (compoundsValue === null) throw recipeError(COMPOUNDS_BOUNDARY, NULL_NOT_ALLOWED);
 
-  const entries = assertDenseArray(compoundsValue, "definition.compoundVariants", true);
+  const entries = assertDenseArray(compoundsValue, COMPOUNDS_BOUNDARY, true);
   for (let entryIndex = 0; entryIndex < entries.length; entryIndex++) {
     const entryValue = entries[entryIndex];
-    const entryBoundary = `definition.compoundVariants[${entryIndex}]`;
+    const entryBoundary = `${COMPOUNDS_BOUNDARY}[${entryIndex}]`;
     const keys = assertSchemaRecord(entryValue, entryBoundary);
     const keySet = snapshotKeySet(keys);
-    if (!snapshotHasKey(keys, keySet, "className")) {
-      throw recipeError(`${entryBoundary}.className`, single ? "required own enumerable string" : "required own enumerable style map");
+    const hasParts = snapshotHasKey(keys, keySet, PARTS_FIELD);
+    if (!snapshotHasKey(keys, keySet, CLASS_NAME_FIELD)) {
+      throw recipeError(`${entryBoundary}.className`, single || hasParts ? "required own enumerable string" : "required own enumerable style map");
     }
     for (const name of keys) {
-      if (name === "className") continue;
+      if (name === CLASS_NAME_FIELD || name === PARTS_FIELD) continue;
       const variantIndex = variantIndexes[name];
       if (variantIndex === undefined) throw recipeError(`${entryBoundary}.${name}`, "unknown variant condition");
     }
@@ -684,9 +720,27 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
       });
     }
 
-    const classNameValue = readOwnEnumerableField(record, "className", `${entryBoundary}.className`);
+    const classNameBoundary = `${entryBoundary}.className`;
+    const classNameValue = readOwnEnumerableField(record, CLASS_NAME_FIELD, classNameBoundary);
     const fragmentsByPart = createDenseSlots<readonly string[]>(partCount);
-    compileStyleOutput(fragmentsByPart, classNameValue, single, partIndexes, `${entryBoundary}.className`, true);
+    if (hasParts) {
+      const partsBoundary = `${entryBoundary}.parts`;
+      if (single) throw recipeError(partsBoundary, "only valid for multi-element recipes");
+      if (typeof classNameValue !== "string") throw recipeError(classNameBoundary, "expected a primitive string when parts is present");
+      const targetNames = assertDenseArray(readOwnEnumerableField(record, PARTS_FIELD, partsBoundary), partsBoundary, false);
+      const fragment = normalizeFragment(classNameValue);
+      for (let targetIndex = 0; targetIndex < targetNames.length; targetIndex++) {
+        const targetName = targetNames[targetIndex];
+        const targetBoundary = `${partsBoundary}[${targetIndex}]`;
+        if (typeof targetName !== "string") throw recipeError(targetBoundary, "expected a declared style name");
+        const partIndex = partIndexes[targetName];
+        if (partIndex === undefined) throw recipeError(targetBoundary, "unknown style target");
+        if (targetNames.indexOf(targetName) !== targetIndex) throw recipeError(targetBoundary, `duplicate style target ${JSON.stringify(targetName)}`);
+        appendFragment(fragmentsByPart, partIndex, fragment);
+      }
+    } else {
+      compileStyleOutput(fragmentsByPart, classNameValue, single, partIndexes, classNameBoundary, true);
+    }
     appendOwnArrayValue(compounds, { conditions, fragmentsByPart });
   }
   return compounds;
@@ -710,15 +764,15 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   }
 
   const hasStyles = keys.includes("styles");
-  if (!hasStyles && parent === undefined) throw recipeError(STYLES_BOUNDARY, "required own enumerable field");
+  if (!hasStyles && parent === undefined) throw recipeError(STYLES_BOUNDARY, REQUIRED_OWN_FIELD);
   const compiledStyles = compileStyles(hasStyles ? readOwnEnumerableField(definition, "styles", STYLES_BOUNDARY) : undefined, parent, !hasStyles);
   const partCount = compiledStyles.baseFragments.length;
   const single = compiledStyles.names.length === 0;
-  const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", "definition.variants") : undefined;
+  const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", VARIANTS_BOUNDARY) : undefined;
   const compiledVariants = compileVariants(variantsValue, parent, single, compiledStyles.indexes, partCount);
-  const defaultsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", "definition.defaultVariants") : undefined;
+  const defaultsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", DEFAULTS_BOUNDARY) : undefined;
   const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
-  const compoundsValue = keys.includes("compoundVariants") ? readOwnEnumerableField(definition, "compoundVariants", "definition.compoundVariants") : undefined;
+  const compoundsValue = keys.includes("compoundVariants") ? readOwnEnumerableField(definition, "compoundVariants", COMPOUNDS_BOUNDARY) : undefined;
   const compounds = compileCompounds(compoundsValue, parent, single, compiledStyles.indexes, partCount, compiledVariants.variants, compiledVariants.indexes);
   const compoundsByPart = createDenseSlots<CompoundPlan[]>(partCount);
   for (const compound of compounds) {
@@ -741,17 +795,17 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
 
 function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly SelectionState[] {
   if (props === undefined) return plan.defaultStates;
-  const keys = assertPropsRecord(props, "recipe props");
+  const keys = assertPropsRecord(props, RECIPE_PROPS_BOUNDARY);
   const keySet = snapshotKeySet(keys);
-  if (snapshotHasKey(keys, keySet, "class")) throw recipeError("recipe props.class", "reserved field");
-  if (snapshotHasKey(keys, keySet, "className")) throw recipeError("recipe props.className", "caller classes belong to a style resolver");
+  if (snapshotHasKey(keys, keySet, "class")) throw recipeError(`${RECIPE_PROPS_BOUNDARY}.class`, "reserved field");
+  if (snapshotHasKey(keys, keySet, CLASS_NAME_FIELD)) throw recipeError(`${RECIPE_PROPS_BOUNDARY}.className`, "caller classes belong to a style resolver");
 
   const record = props as PropertyRecord;
   let states: SelectionState[] | undefined;
   for (let index = 0; index < plan.variants.length; index++) {
     const variant = plan.variants[index];
     if (!snapshotHasKey(keys, keySet, variant.name)) continue;
-    const boundary = `recipe props.${variant.name}`;
+    const boundary = `${RECIPE_PROPS_BOUNDARY}.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value === undefined) continue;
     states ??= [...plan.defaultStates];
@@ -838,7 +892,7 @@ function resolveStyle(plan: CompiledPlan, partIndex: number, captured: readonly 
 
 function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
   if (plan.partNames.length === 0) {
-    return ((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, "recipe props", "recipe result")) as TeaSingleRecipe<VariantSchema>;
+    return ((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>;
   }
   return ((props?: unknown) => {
     const captured = captureRecipeSelections(props, plan);
@@ -854,13 +908,13 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
 export function createDefiner<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): RecipeDefiner;
 export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner;
 export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner {
-  const keys = assertSchemaRecord(options, "createDefiner options");
+  const keys = assertSchemaRecord(options, DEFINER_OPTIONS_BOUNDARY);
   for (const key of keys) {
-    if (key !== "merge") throw recipeError("createDefiner options", `unknown field ${JSON.stringify(key)}`);
+    if (key !== "merge") throw recipeError(DEFINER_OPTIONS_BOUNDARY, `unknown field ${JSON.stringify(key)}`);
   }
-  if (!keys.includes("merge")) throw recipeError("createDefiner options.merge", "required own enumerable field");
-  const mergeValue = readOwnEnumerableField(options, "merge", "createDefiner options.merge");
-  if (typeof mergeValue !== "function") throw recipeError("createDefiner options.merge", "expected a callable merger");
+  if (!keys.includes("merge")) throw recipeError(DEFINER_MERGE_BOUNDARY, REQUIRED_OWN_FIELD);
+  const mergeValue = readOwnEnumerableField(options, "merge", DEFINER_MERGE_BOUNDARY);
+  if (typeof mergeValue !== "function") throw recipeError(DEFINER_MERGE_BOUNDARY, "expected a callable merger");
   const merge = mergeValue as RecipeMerger;
 
   const registry = new WeakMap<Function, CompiledPlan>();

@@ -38,7 +38,9 @@ describe("concept/classes", () => {
     expect(html.includes(">dr</strong>")).toEqual(true);
     expect(html.includes("defineRecipe")).toEqual(false);
     expect(html.includes("styles")).toEqual(true);
-    expect(html.includes("parts")).toEqual(false);
+    expect(html.includes("parts")).toEqual(true);
+    expect(html.includes("not a top-level alias")).toEqual(true);
+    expect(html.includes("cannot be a variant name")).toEqual(true);
     expect(html.includes("string or resolvers")).toEqual(true);
     expect(html.includes("style target maps")).toEqual(true);
     expect(html.includes("same mode")).toEqual(true);
@@ -62,6 +64,9 @@ describe("concept/classes", () => {
     expect(single.includes("p-x:2x")).toEqual(false);
     expect(classNameFor(html, "multi-frame").includes("grid-columns:[auto_minmax(0,1fr)]")).toEqual(true);
     expect(classNameFor(html, "multi-icon").includes("bg-color:green-100")).toEqual(true);
+    expect(classNameFor(html, "multi-title").includes("letter-spacing:[0]")).toEqual(true);
+    expect(classNameFor(html, "multi-message").includes("letter-spacing:[0]")).toEqual(true);
+    expect(classNameFor(html, "multi-frame").includes("letter-spacing:[0]")).toEqual(false);
     expect(classNameFor(html, "extended-button").includes("bg-color:teal-700")).toEqual(true);
     expect(classNameFor(html, "extended-indicator").includes("w:3x")).toEqual(true);
   });

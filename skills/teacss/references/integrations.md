@@ -415,8 +415,13 @@ const button = dr({
       disabled: true,
       className: {
         control: "font-weight:700",
-        icon: "opacity:80",
+        icon: "inline-size:6x",
       },
+    },
+    {
+      disabled: true,
+      parts: ["control", "icon"],
+      className: "opacity:80",
     },
   ],
 });
@@ -434,14 +439,21 @@ styles.label();
 ```
 
 Every object key is an ordinary named style. `root` may be used as a normal
-name, but is not required or special. Variant choices and compound `className`
-values are style-target maps. A recipe call accepts shared variant selections
-and returns one lazy resolver per effective named style. A resolver accepts
-every selection plus `ClassProp`. Its selections form a one-call local overlay,
-so the `disabled` override above re-evaluates compounds for `control` without
-changing `icon`, `label`, or a later control call. Its `className` appends only
-to that invocation. An object with one key remains multi-element and still
-returns a resolver object. The retired `parts` field is rejected.
+name, but is not required or special. Variant choices are always style-target
+maps. A compound either uses a non-empty `className` target map or broadcasts
+one primitive-string `className` through a non-empty `parts` array of effective
+style names. The array may name declared or inherited styles and must be dense,
+unique, and free of unknown names. The two forms are mutually exclusive, and
+matching entries contribute in compound declaration order.
+
+A recipe call accepts shared variant selections and returns one lazy resolver
+per effective named style. A resolver accepts every selection plus `ClassProp`.
+Its selections form a one-call local overlay, so the `disabled` override above
+re-evaluates compounds for `control` without changing `icon`, `label`, or a
+later control call. Its `className` appends only to that invocation. An object
+with one key remains multi-element and still returns a resolver object. `parts`
+is reserved as a variant name. Nested `compoundVariants[].parts` is supported;
+the retired top-level definition field `parts` remains rejected.
 
 The single `"true"` choice makes `disabled` boolean-capable. Boolean `true` is
 branch-backed. Boolean `false` is a distinct branchless state: it contributes

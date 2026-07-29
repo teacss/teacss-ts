@@ -76,15 +76,20 @@ selects single-element mode: variant choices and compound `className` values
 are primitive strings, the recipe call returns the merged string directly, and
 caller `className` belongs to that call. A non-empty object selects
 multi-element mode: all keys are ordinary named styles (`root` is not required
-or special), variant choices and compound `className` values are style-target
-maps, and the recipe call returns lazy style resolvers. An extending child may
-omit `styles` to inherit the parent mode, base fragments, and existing named
-styles. If declared, child `styles` must keep the same mode; an object child may
-add names. A style resolver accepts all selections plus `ClassProp`; its local
-selections and `className` affect only that invocation, and compounds are
-re-evaluated without mutating siblings. The retired `parts` field is not an
-alias. `ClassProp` exposes optional `className` only, `class` is never an alias,
-and `class` plus `className` are reserved variant names.
+or special), variant choices are always style-target maps, and the recipe call
+returns lazy style resolvers. A multi-element compound either uses a non-empty
+`className` target map or broadcasts one primitive-string `className` through a
+non-empty, dense, unique `parts` array of declared or inherited effective style
+names. The forms are mutually exclusive and matching compounds contribute in
+declaration order. An extending child may omit `styles` to inherit the parent
+mode, base fragments, and existing named styles. If declared, child `styles`
+must keep the same mode; an object child may add names. A style resolver accepts
+all selections plus `ClassProp`; its local selections and `className` affect
+only that invocation, and compounds are re-evaluated without mutating siblings.
+Nested `compoundVariants[].parts` is supported, but the retired top-level
+definition field `parts` is not an alias. `ClassProp` exposes optional
+`className` only, `class` is never an alias, and `class`, `className`, plus
+`parts` are reserved variant names.
 
 A one-sided boolean variant remains boolean-capable: the declared side is
 branch-backed, while the opposite boolean is a branchless state that emits no

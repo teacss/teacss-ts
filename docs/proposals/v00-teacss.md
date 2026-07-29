@@ -381,8 +381,13 @@ const button = dr({
       disabled: true,
       className: {
         control: "font-weight:700",
-        icon: "opacity:80",
+        icon: "inline-size:6x",
       },
+    },
+    {
+      disabled: true,
+      parts: ["control", "icon"],
+      className: "opacity:80",
     },
   ],
 });
@@ -399,19 +404,29 @@ styles.label();
 ```
 
 Every object key is an ordinary named style. `root` is allowed but has no
-special meaning and is not required. Multi-element variant choices and
-compound `className` values are style-target maps; omitted targets contribute
-nothing. The recipe call captures shared selections and lazily returns one
-readonly resolver per effective named style.
+special meaning and is not required. Multi-element variant choices are always
+style-target maps; omitted targets contribute nothing. Each compound uses
+exactly one of two forms: a non-empty `className` target map, or a
+primitive-string `className` paired with a non-empty `parts` array that
+broadcasts the class to every listed effective style. The array may name styles
+declared by the current recipe or inherited from its parent, and it must be
+dense, non-empty, duplicate-free, and free of unknown names. The forms are
+mutually exclusive. Matching compounds contribute to their selected styles in
+compound declaration order.
+
+The recipe call captures shared selections and lazily returns one readonly
+resolver per effective named style.
 
 Each style resolver accepts every effective variant plus `ClassProp`. A local
 selection overlays the captured recipe selection for that invocation only,
 re-evaluating compounds without changing sibling resolvers or later calls.
 `className` is read and appended only by the selected resolver; a multi-element
 recipe call does not accept `class` or `className`.
-`class` and `className` are reserved variant names; they and the remaining
-reserved style names cannot be declared as object-form styles. The retired
-`parts` definition field is rejected rather than treated as an alias.
+`class`, `className`, and `parts` are reserved variant names; the reserved style
+names cannot be declared as object-form styles. Nested
+`compoundVariants[].parts` is the broadcast target selector described above.
+The retired top-level definition field `parts` remains rejected rather than
+being treated as an alias for `styles`.
 
 For a definition without `extend`, the top-level `styles` value is the mode
 discriminator: a primitive string means single element, while a non-empty

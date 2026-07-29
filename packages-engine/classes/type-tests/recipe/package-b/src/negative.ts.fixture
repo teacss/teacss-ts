@@ -95,7 +95,7 @@ const multiParent = defineRecipe({ styles: { icon: "" } });
 // @ts-expect-error Published declarations still require styles without extend.
 defineRecipe({});
 
-// @ts-expect-error Published declarations reject the retired parts field through named values.
+// @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; only compound entries may use parts to broadcast a string.
 defineRecipe(oldPartsDefinition);
 
 // @ts-expect-error Published declarations require a string-or-object styles union to be narrowed.
@@ -106,6 +106,33 @@ defineRecipe({ extend: singleParent, styles: { icon: "" } });
 
 // @ts-expect-error Published declarations reject string styles when extending a multi-element parent.
 defineRecipe({ extend: multiParent, styles: "" });
+
+// @ts-expect-error Published declarations reject unknown broadcast targets.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root", "missing"], className: "p:2" }] });
+
+// @ts-expect-error Published declarations require at least one broadcast target.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+
+// @ts-expect-error Published declarations require broadcast parts to be an array.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: "root", className: "p:2" }] });
+
+// @ts-expect-error Published declarations require a primitive string when parts is present.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: ["p:2"] }] });
+
+// @ts-expect-error Published declarations do not combine broadcast parts with the precise target-map form.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: { root: "p:2" } }] });
+
+// @ts-expect-error Single-element compound entries cannot use parts.
+defineRecipe({ styles: "", compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+
+const optionalPartsCompound: { parts?: readonly ["root"]; className: string } = {
+  className: "p:2",
+};
+// @ts-expect-error Published declarations reject optional parts because the compound output form must be statically stable.
+defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+
+// @ts-expect-error parts is reserved for compound broadcast targets, not variant names.
+defineRecipe({ styles: { root: "" }, variants: { parts: { visible: { root: "" } } } });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };

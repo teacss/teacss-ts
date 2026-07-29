@@ -56,15 +56,21 @@ make output easy to infer from the token text.
   `className` values are primitive strings; calling it returns a string and may
   include caller `className`. A non-empty object creates a multi-element recipe
   whose ordinary keys name styles; `root` is neither required nor special,
-  variant choices and compounds use style-target maps, and calling it returns
-  style resolvers. An extending child may omit `styles` to inherit the parent
-  mode, base fragments, and existing named styles. If declared, child `styles`
-  must keep the same string or object mode; an object child may add names. Pass
-  invocation-local selections and `className` to one style resolver; they do
-  not mutate siblings. The retired `parts` field is not an alias. `ClassProp`
-  exposes optional `className` only, and `class` is not an alias. Use
-  `VariantProps<typeof recipe> & ClassProp` and pass `className` to the
-  single-element recipe call or selected multi-element resolver.
+  variant choices always use style-target maps, and calling it returns style
+  resolvers. A multi-element compound either uses a non-empty `className`
+  target map or pairs a primitive-string `className` with a non-empty, dense,
+  unique `parts` array of declared or inherited effective style names. Do not
+  combine the forms; matching compounds contribute in declaration order. An
+  extending child may omit `styles` to inherit the parent mode, base fragments,
+  and existing named styles. If declared, child `styles` must keep the same
+  string or object mode; an object child may add names. Pass invocation-local
+  selections and `className` to one style resolver; they do not mutate
+  siblings. `parts` is reserved as a variant name. Nested
+  `compoundVariants[].parts` is supported, but the retired top-level definition
+  field `parts` is not an alias. `ClassProp` exposes optional `className` only,
+  and `class` is not an alias. Use `VariantProps<typeof recipe> & ClassProp` and
+  pass `className` to the single-element recipe call or selected multi-element
+  resolver.
 - A one-sided `"true"` or `"false"` variant accepts both boolean states. The
   declared side emits its fragment; the opposite branchless boolean emits none
   but remains available to defaults, local selections, and compounds. Keep

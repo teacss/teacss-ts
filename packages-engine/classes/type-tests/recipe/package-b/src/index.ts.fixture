@@ -91,6 +91,12 @@ const normalChild = defineNormalRecipe({
         icon: "opacity:80",
       },
     },
+    {
+      tone: "accent",
+      size: "large",
+      parts: ["icon", "label"],
+      className: "outline-width:1",
+    },
   ],
 });
 
@@ -169,6 +175,11 @@ const customChild = defineCustomRecipe({
       className: {
         root: "custom-compound",
       },
+    },
+    {
+      tone: "base",
+      parts: ["root", "icon"],
+      className: "custom-broadcast",
     },
   ],
 });
@@ -331,8 +342,8 @@ export function runRecipeFixture(): void {
   const normalBadge = normalStyles.badge();
 
   assertEqual("normal root", normalRoot, "d:flex opacity:50 font-weight:700 p:8");
-  assertEqual("normal icon", normalIcon, "inline-size:4x opacity:80 color:red");
-  assertEqual("normal label", normalLabel, "color:blue-700 p:2");
+  assertEqual("normal icon", normalIcon, "inline-size:4x opacity:80 outline-width:1 color:red");
+  assertEqual("normal label", normalLabel, "color:blue-700 p:2 outline-width:1");
   assertEqual("normal badge", normalBadge, "font-weight:700 p:3");
 
   const normalSingle = normalSingleChild({
@@ -348,11 +359,14 @@ export function runRecipeFixture(): void {
   const customRoot = customStyles.root({
     className: "custom-caller",
   });
+  const customIcon = customStyles.icon();
 
-  assertEqual("custom root", customRoot, "custom-parent-base > custom-parent-choice > custom-child-choice > custom-compound > custom-caller");
+  assertEqual("custom root", customRoot, "custom-parent-base > custom-parent-choice > custom-child-choice > custom-compound > custom-broadcast > custom-caller");
+  assertEqual("custom icon", customIcon, "custom-parent-icon > custom-parent-icon-choice > custom-broadcast");
 
   console.log(
     JSON.stringify({
+      customIcon,
       customRoot,
       normalBadge,
       normalIcon,

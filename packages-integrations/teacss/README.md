@@ -172,8 +172,13 @@ const button = dr({
       disabled: true,
       className: {
         container: "font-weight:700",
-        icon: "opacity:80",
+        icon: "inline-size:6x",
       },
+    },
+    {
+      disabled: true,
+      parts: ["container", "icon"],
+      className: "opacity:80",
     },
   ],
 });
@@ -196,8 +201,13 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 ```
 
 There is no distinguished or required `root` key in object `styles`; every
-declared key is an ordinary style name. Variant choices and compound outputs
-are target maps, and a recipe call returns a readonly resolver for every name.
+declared key is an ordinary style name. Variant choices are always target maps.
+A compound either supplies a non-empty `className` target map, or pairs a
+primitive-string `className` with a non-empty `parts` array to broadcast that
+class to several effective named styles. `parts` may name declared or inherited
+styles and must be dense, unique, and free of unknown names. The two compound
+forms are mutually exclusive, and matching entries contribute in declaration
+order. A recipe call returns a readonly resolver for every name.
 Recipe-level selections are captured once. A resolver selection is local to
 that invocation, compounds are re-evaluated for it, and `className` appends only
 to that resolver. The one-sided `"true"` choice makes `disabled`
@@ -229,7 +239,9 @@ const strongBadge = dr({
 });
 ```
 
-The superseded `parts` field is not accepted as a compatibility alias.
+`parts` is reserved as a variant name. Nested `compoundVariants[].parts` is
+supported; the superseded top-level definition field `parts` is not accepted
+as a compatibility alias.
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
 integration creates its own `dr` from the official `cn`; custom

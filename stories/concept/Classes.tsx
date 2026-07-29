@@ -93,6 +93,11 @@ const noticeRecipe = dr({
         title: "text-color:green-900",
       },
     },
+    {
+      tone: "success",
+      parts: ["title", "message"],
+      className: "letter-spacing:[0]",
+    },
   ],
 });
 
@@ -236,6 +241,7 @@ const definitionExample = `const notice = dr({
     frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
     title: "font-weight:7x",
+    message: "line-height:[1.5]",
   },
   variants: {
     tone: {
@@ -250,11 +256,18 @@ const definitionExample = `const notice = dr({
     tone: "neutral",
     compact: false,
   },
-  compoundVariants: [{
-    tone: "success",
-    compact: true,
-    className: { frame: "bg-color:green-100" },
-  }],
+  compoundVariants: [
+    {
+      tone: "success",
+      compact: true,
+      className: { frame: "bg-color:green-100" },
+    },
+    {
+      tone: "success",
+      parts: ["title", "message"],
+      className: "letter-spacing:[0]",
+    },
+  ],
 });`;
 
 const resolverExample = `const noticeStyles = notice({
@@ -405,7 +418,8 @@ export function Classes() {
 
       <GuideStep n={6} title="Add variants, defaults, and compounds">
         <GuideParagraph>
-          Single-element variant choices and compound <code>className</code> values are strings. Multi-element recipes use style target maps, so each choice or compound can contribute classes to any named element. Defaults fill omitted selections.
+          Single-element variant choices and compound <code>className</code> values are strings. Multi-element variant choices are style target maps. A compound may use the same map form for precise per-element classes, or use <code>parts</code> with one string <code>className</code> to broadcast that class to several
+          named elements. This nested <code>parts</code> selector is not a top-level alias for <code>styles</code>, and <code>parts</code> cannot be a variant name. Defaults fill omitted selections.
         </GuideParagraph>
         <GuideCode language="ts">{definitionExample}</GuideCode>
         <GuideNote>
@@ -426,8 +440,12 @@ export function Classes() {
                 ✓
               </span>
               <div className={notice.content()}>
-                <h3 className={notice.title()}>Backup complete</h3>
-                <p className={notice.message()}>Every named resolver uses the same comfortable success state.</p>
+                <h3 className={notice.title()} data-recipe-example="multi-title">
+                  Backup complete
+                </h3>
+                <p className={notice.message()} data-recipe-example="multi-message">
+                  Every named resolver uses the same comfortable success state.
+                </p>
               </div>
             </article>
           </div>

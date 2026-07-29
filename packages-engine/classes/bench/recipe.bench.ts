@@ -78,7 +78,7 @@ const multiResult = multiRecipe({
   size: "large",
 });
 
-const tabs = defineRecipe({
+const tabsDefinition = {
   styles: {
     root: "d:flex gap:1",
     tab: "p:2 border-width:1",
@@ -107,8 +107,15 @@ const tabs = defineRecipe({
         tab: "bg-color:blue-100",
       },
     },
+    {
+      tone: "primary",
+      isSelected: true,
+      parts: ["root", "tab"],
+      className: "outline-width:1",
+    },
   ],
-});
+} as const;
+const tabs = defineRecipe(tabsDefinition);
 const tabsResult = tabs();
 const selectedTabsResult = tabs({
   isSelected: true,
@@ -225,10 +232,11 @@ function validateOutputs(): void {
   assertOutput("multi-element icon", multiResult.icon(), "inline-size:3x inline-size:4x");
   assertOutput("multi-element label", multiResult.label(), "font-size:1x font-size:2x");
 
-  assertOutput("render-prop selected", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100");
+  assertOutput("render-prop selected", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100 outline-width:1");
   assertOutput("render-prop branchless", tabsResult.tab({ isSelected: false }), "p:2 border-width:1 text-color:blue-700");
-  assertOutput("compound enter", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100");
+  assertOutput("compound enter", tabsResult.tab({ isSelected: true }), "p:2 border-width:1 text-color:blue-700 font-weight:700 bg-color:blue-100 outline-width:1");
   assertOutput("compound leave", selectedTabsResult.tab({ isSelected: false }), "p:2 border-width:1 text-color:blue-700");
+  assertOutput("broadcast target", tabsResult.root({ isSelected: true }), "d:flex gap:1 bg-color:blue-50 outline-width:1");
 
   assertOutput("many variants sparse override", manyVariants({ v11: "on" }), "d:block bench-v11:on");
   assertOutput("className override", classNameRecipe({ className: "p:6" }), "d:block p:2 p:6");
@@ -272,6 +280,14 @@ const benchmarks: readonly BenchmarkCase[] = [
         isSelected: renderPropSelected,
       });
     },
+  },
+  {
+    name: "multi/broadcast-definition",
+    run: () => defineRecipe(tabsDefinition),
+  },
+  {
+    name: "multi/broadcast-resolver",
+    run: () => tabsResult.root({ isSelected: true }),
   },
   {
     name: "multi/compound-enter",

@@ -51,8 +51,8 @@ function badgeClassName({ className, ...variants }: BadgeProps) {
 
 Use a non-empty object for `styles` when a recipe has multiple elements. There
 is no distinguished or required `root` key: every declared key is an ordinary
-style name and becomes a resolver in the result. Variant choices and compound
-outputs target those names with maps:
+style name and becomes a resolver in the result. Variant choices target those
+names with maps; compounds support a targeted map or a shared broadcast:
 
 ```ts
 const button = dr({
@@ -88,8 +88,13 @@ const button = dr({
       disabled: true,
       className: {
         container: "font-weight:700",
-        icon: "opacity:80",
+        icon: "inline-size:6x",
       },
+    },
+    {
+      disabled: true,
+      parts: ["container", "icon"],
+      className: "opacity:80",
     },
   ],
 });
@@ -119,6 +124,15 @@ local selections and `className` apply only to that resolver invocation.
 Compounds are re-evaluated against that local selection without mutating the
 captured recipe result or sibling resolvers. A string-style recipe has no
 resolver layer, so its recipe call accepts `className` and returns a string.
+
+Multi-element variant choices are always style-target maps. Each compound uses
+exactly one of two forms: a non-empty `className` target map, or a
+primitive-string `className` paired with a non-empty `parts` array that
+broadcasts the class to every listed effective style. `parts` may contain
+declared or inherited style names and must be dense, duplicate-free, and free
+of unknown names. Matching entries contribute to the selected styles in
+compound declaration order. The two forms cannot be combined, and `parts` is
+reserved as a variant name.
 
 The one-sided `disabled` variant above is boolean-capable. `true` is
 branch-backed and emits its fragment; boolean `false` is a distinct branchless
@@ -166,7 +180,8 @@ that own name safely.
 
 Every definition without `extend` requires its own `styles` field. An explicitly
 declared object `styles` value must contain at least one key. The superseded
-`parts` field is not accepted as a compatibility alias.
+top-level definition field `parts` is not accepted as a compatibility alias;
+it is distinct from supported nested `compoundVariants[].parts`.
 
 ### Definer creation
 
