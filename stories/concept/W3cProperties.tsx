@@ -116,9 +116,9 @@ function TeaCssCoverageCell({ note, property, status, syntax }: { status: W3cTea
 export function W3cProperties() {
   const summaryItems = [
     { label: "W3C properties", value: w3cPropertyCoverageSummary.total, copy: "All properties in the local W3C index snapshot." },
-    { label: "TeaCSS provided", value: w3cPropertyCoverageSummary.supported, copy: `${percent(w3cPropertyCoverageSummary.supported, w3cPropertyCoverageSummary.total)} through direct rules, aliases, recipes, or compatibility output.` },
+    { label: "TeaCSS provided", value: w3cPropertyCoverageSummary.supported, copy: `${percent(w3cPropertyCoverageSummary.supported, w3cPropertyCoverageSummary.total)} through direct rules, aliases, composite utilities, or compatibility output.` },
     { label: "Direct properties", value: w3cPropertyCoverageSummary.direct, copy: "Rules that directly emit the indexed property." },
-    { label: "Recipes", value: w3cPropertyCoverageSummary.recipe, copy: "Behavioral compositions that do not directly emit the indexed standard property." },
+    { label: "Composite utilities", value: w3cPropertyCoverageSummary.composite, copy: "Multi-declaration utilities that do not directly emit the indexed standard property." },
     { label: "Compatibility", value: w3cPropertyCoverageSummary.compatibility, copy: "Vendor-prefixed or legacy compatibility output." },
     { label: "Planned", value: w3cPropertyCoverageSummary.planned, copy: "Approved but not implemented in the current snapshot." },
     { label: "Not provided", value: w3cPropertyCoverageSummary.unsupported, copy: "Shorthands, legacy items, placeholders, or low-evidence draft entries." },
@@ -163,7 +163,11 @@ export function W3cProperties() {
                 <span>
                   {group.direct}/{group.total} direct
                 </span>
-                {group.recipe > 0 ? <span>{group.recipe} recipe</span> : null}
+                {group.composite > 0 ? (
+                  <span>
+                    {group.composite} composite {group.composite === 1 ? "utility" : "utilities"}
+                  </span>
+                ) : null}
                 {group.compatibility > 0 ? <span>{group.compatibility} compatibility</span> : null}
                 {group.planned > 0 ? <span>{group.planned} planned</span> : null}
                 {group.unsupported > 0 ? <span>{group.unsupported} not provided</span> : null}

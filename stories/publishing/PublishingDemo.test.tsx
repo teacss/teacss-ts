@@ -260,7 +260,7 @@ describe("BookmarkLevelPublishingDemo", () => {
 });
 
 describe("BookmarkLabelPublishingDemo", () => {
-  it("keeps bookmark label recipes on semantic headings without inventing generated labels", () => {
+  it("keeps bookmark label values on semantic headings without inventing generated labels", () => {
     const html = renderToStaticMarkup(<BookmarkLabelPublishingDemo />);
 
     expect(html.includes("bookmark-label:[content(text)]")).toEqual(true);

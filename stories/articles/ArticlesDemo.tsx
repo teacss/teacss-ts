@@ -9,14 +9,14 @@ export function ArticlesDemo(): ReactNode {
       title="article"
       intro={
         <>
-          The articles preset supplies one fixed, zero-specificity semantic recipe. Compose width, centering, root scale, inherited color, responsive changes, and descendant overrides with normal utilities. Its selector model follows{" "}
+          The articles preset supplies the fixed semantic-descendant utility <code>article:base</code> with zero-specificity selectors. Compose width, centering, root scale, inherited color, responsive changes, and descendant overrides with normal utilities. Its selector model follows{" "}
           <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
             W3C Selectors Level 4
           </a>
           .
         </>
       }
-      examplesNote="A finished editorial article showing the default article:base recipe."
+      examplesNote="A finished editorial article showing the fixed semantic-descendant utility article:base."
     >
       <div className="p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]">
         <article data-article-template="" className="article:base">
@@ -38,7 +38,7 @@ export function ArticlesDemo(): ReactNode {
           </figure>
 
           <h2>Start with readable structure</h2>
-          <p>Semantic HTML gives the article a useful shape before decoration arrives. A recipe can then establish rhythm while ordinary utilities continue to own width, color, and responsive scale.</p>
+          <p>Semantic HTML gives the article a useful shape before decoration arrives. The utility can then establish rhythm while ordinary utilities continue to own width, color, and responsive scale.</p>
           <blockquote>Good defaults do not remove choice. They make the common path feel considered before customization begins.</blockquote>
 
           <h2>A small publishing checklist</h2>

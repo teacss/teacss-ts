@@ -156,7 +156,7 @@ function counterGuidance(property: string, value: string) {
     if (value === "none") return "Clears named string capture on this element.";
     if (value === "[heading_content(text)]") return "Captures this element's text into a named string called heading for page headers or footers.";
     if (value === "[chapter_'_'counter(chapter)]") return "Builds a named string from a chapter label and the current chapter counter.";
-    return "Reads the named string capture recipe from a CSS variable.";
+    return "Reads the named-string capture value from a CSS variable.";
   }
 
   return `Sets ${property} to ${value}.`;
@@ -431,11 +431,11 @@ export function StringSetDemo() {
       <DemoSection label={tokenReferenceTitles.cssKeywords} note="none disables named-string capture for the element.">
         <PagedMediaSample className="string-set:none" title="No named string" detail="This heading is not captured for page furniture." />
       </DemoSection>
-      <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracketed content lists and a CSS variable carry the named-string capture recipe used by paged formatters.">
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracketed content lists and a CSS variable carry the named-string capture value used by paged formatters.">
         <div className={demoSampleGridClassName}>
           <PagedMediaSample className="string-set:[heading_content(text)]" title="Chapter title" detail="Captures the text content into the heading string." />
           <PagedMediaSample className="string-set:[chapter_'_'counter(chapter)]" title="Chapter counter" detail="Combines literal text and counter(chapter) for running headers." />
-          <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
+          <PagedMediaSample className="string-set:$strings" title="Theme capture value" detail="A variable can hold the capture value for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
         </div>
         <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
       </DemoSection>

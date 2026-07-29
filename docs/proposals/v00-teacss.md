@@ -130,7 +130,8 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   `teacss.entry`; otherwise `index.css` and `src/index.css` qualify only when
   they contain a top-level empty `@teacss` statement. No preset is implicit.
 - `@preset "standard"` selects the official standard vocabulary, and
-  `@preset "articles"` selects the official long-form recipe, while
+  `@preset "articles"` selects the fixed semantic-descendant utility
+  `article:base`, while
   `@preset "icons"` selects the official icon vocabulary. Each short name
   resolves from either `teacss` or its scoped preset package. Explicit package
   and local-file specifiers remain supported. `@source` declares include or
@@ -181,8 +182,8 @@ shortcuts form one last-token-wins merge family.
 The standard preset also includes the bare `truncate` text Shortcut. It
 expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
 built-in `shortcuts` layer, so later ordinary utilities can override any
-default. The existing `text-overflow:truncate` utilities-layer recipe remains
-supported.
+default. The existing `text-overflow:truncate` utilities-layer composite
+utility remains supported.
 
 The standard preset also includes the bare `skeleton` visual-placeholder
 Shortcut with this exact TeaCSS expansion:
@@ -246,16 +247,17 @@ mask or background utilities with no runtime script. Select it with
 `@preset "icons"`. Collection-prefix matching uses a packaged offline catalog,
 including `griddy-icons`, plus configured custom names.
 
-`@teacss/preset-articles` provides one zero-option `article:base` recipe for
-readable long-form HTML. It emits an explicitly ordered set of zero-specificity
-rules for supported semantic descendants and no declarations on the article
-scope itself. Applications compose width, centering, root typography, inherited
-color, responsive behavior, and descendant overrides with ordinary utilities.
+`@teacss/preset-articles` provides the fixed semantic-descendant utility
+`article:base` for readable long-form HTML. It emits an explicitly ordered set
+of zero-specificity rules for supported semantic descendants and no declarations
+on the article scope itself. Applications compose width, centering, root
+typography, inherited color, responsive behavior, and descendant overrides with
+ordinary utilities.
 Muted article values derive from `currentColor`; preset-standard is optional.
 The presence attribute `data-teacss-article-exclude` removes the marked element
 and its complete subtree from direct article selectors without resetting
 inheritance. Conditions resolve on the article scope before descendants are
-appended; pseudo-element article conditions remain unmatched. The recipe
+appended; pseudo-element article conditions remain unmatched. The utility
 defaults to the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the
 default layer order, ordinary utilities in the `utilities` layer emit later.
 The preset adds no options, compatibility vocabulary, preset-specific layer,
@@ -277,7 +279,7 @@ property-side pseudo and variant helper APIs are not exported.
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete` | Parsing and generation, CSS-entry resolution, integration state, and completion candidates. |
 | Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
-| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary, the fixed article recipe, and reusable preset-author mechanisms. |
+| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/rule-helpers` | Official vocabulary, the fixed semantic-descendant utility, and reusable preset-author mechanisms. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
 | Facade | `teacss` | Official `cn` and pre-bound `defineRecipe`, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
@@ -288,6 +290,11 @@ semantics, and `@teacss/runtime/source-generation` shares Node source
 aggregation. CLI, directives, inspector, language service/server, and the
 separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
+
+The term recipe is reserved for the typed runtime composition created by
+`@teacss/classes#defineRecipe` or its pre-bound `teacss#defineRecipe` facade.
+Core and preset rules remain utilities; rule-layer tokens that emit a
+coordinated declaration set are composite utilities, not recipes.
 
 ## Runtime Recipes
 

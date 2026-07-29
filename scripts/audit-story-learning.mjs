@@ -114,9 +114,9 @@ const companionStories = [
     storyPath: "stories/concept/classes.stories.tsx",
     exportName: "ClassesStory",
     displayName: "classes",
-    profile: "reference",
-    requiresCoreExamples: false,
-    requiresTokenReference: false,
+    profile: "guide",
+    minimumSections: 9,
+    minimumCodeSamples: 10,
   },
   { storyPath: "stories/concept/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
   { storyPath: "stories/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
@@ -162,7 +162,7 @@ function hasW3cLink(html) {
 
 function requiresW3cPropertyLink(property, kind) {
   const explicitlyHasNoW3cProperty = Object.hasOwn(w3cCssPropertyAliases, property) && w3cCssPropertyAliases[property] === null;
-  return kind !== "recipe" || !explicitlyHasNoW3cProperty;
+  return kind !== "composite" || !explicitlyHasNoW3cProperty;
 }
 
 function hasExplainedCoreGroups(html) {

@@ -38,7 +38,7 @@ describe("W3C coverage invariants", () => {
           group.pending === group.rows.filter((row) => row.teacss === "pending").length &&
           group.direct === group.rows.filter((row) => row.relation === "direct").length &&
           group.alias === group.rows.filter((row) => row.relation === "alias").length &&
-          group.recipe === group.rows.filter((row) => row.relation === "recipe").length &&
+          group.composite === group.rows.filter((row) => row.relation === "composite").length &&
           group.compatibility === group.rows.filter((row) => row.relation === "compatibility").length &&
           group.total === group.rows.length,
       ),
@@ -50,7 +50,7 @@ describe("W3C coverage invariants", () => {
       groups: 85,
       pending: 1,
       planned: 6,
-      recipe: 2,
+      composite: 2,
       supported: 572,
       total: 725,
       unsupported: 146,
@@ -83,11 +83,16 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("overlay")?.note.includes("user agent")).toEqual(true);
   });
 
-  it("distinguishes direct properties from recipes and compatibility output", () => {
+  it("distinguishes direct properties from composite utilities and compatibility output", () => {
     expect(coverageRow("display")?.relation).toEqual("direct");
-    expect(coverageRow("clip")?.relation).toEqual("recipe");
-    expect(coverageRow("line-clamp")?.relation).toEqual("recipe");
+    expect(coverageRow("clip")?.relation).toEqual("composite");
+    expect(coverageRow("line-clamp")?.relation).toEqual("composite");
     expect(coverageRow("-webkit-line-clamp")?.relation).toEqual("compatibility");
+  });
+
+  it("reserves recipe language for defineRecipe definitions", () => {
+    expect(coverageRows.filter((row) => row.note.includes("component-specific recipe")).map((row) => row.property)).toEqual([]);
+    expect(coverageRow("line-clamp")?.note.includes("compatibility composite utility")).toEqual(true);
   });
 
   it("reports exact W3C publication statuses without deriving TeaCSS maturity labels", () => {

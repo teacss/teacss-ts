@@ -72,8 +72,8 @@ truncate -> overflow:hidden text-overflow:ellipsis white-space:nowrap
 
 It emits in the built-in `shortcuts` layer. Later ordinary utilities can
 override any of the three defaults. The existing `text-overflow:truncate`
-utilities-layer recipe remains supported. Do not invent `text-truncate`,
-`truncate:*`, or multi-line variants.
+utilities-layer composite utility remains supported. Do not invent
+`text-truncate`, `truncate:*`, or multi-line variants.
 
 ## Skeleton Shortcut
 

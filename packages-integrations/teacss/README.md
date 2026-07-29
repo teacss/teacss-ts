@@ -50,8 +50,8 @@ Create a TeaCSS entry at `index.css` or `src/index.css`:
 ```
 
 Add `@preset "icons";` when the app uses the official icon vocabulary.
-Add `@preset "articles";` for the fixed `article:base` semantic-descendant
-recipe:
+Add `@preset "articles";` for the fixed semantic-descendant utility
+`article:base`:
 
 ```html
 <article
@@ -62,7 +62,7 @@ recipe:
 </article>
 ```
 
-The recipe defaults to TeaCSS's shared `shortcuts` layer
+The utility defaults to TeaCSS's shared `shortcuts` layer
 (`LAYER_SHORTCUTS`). Under the default layer order, ordinary utilities in the
 `utilities` layer emit later. The preset does not create an article-specific
 layer.

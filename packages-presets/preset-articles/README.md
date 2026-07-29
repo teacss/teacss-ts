@@ -1,7 +1,7 @@
 # @teacss/preset-articles
 
 The official TeaCSS preset for readable long-form HTML. It provides one fixed
-recipe, `article:base`, for semantic descendants.
+semantic-descendant utility, `article:base`.
 
 ## Usage
 
@@ -37,14 +37,14 @@ breakpoint behavior. Compose those decisions with ordinary utilities:
 </article>
 ```
 
-Autocomplete enumerates and prefix-suggests the fixed `article:base` recipe
-when this preset is configured.
+Autocomplete enumerates and prefix-suggests the fixed semantic-descendant
+utility `article:base` when this preset is configured.
 
-Recipe rules default to TeaCSS's built-in `shortcuts` layer
+The utility's rules default to TeaCSS's built-in `shortcuts` layer
 (`LAYER_SHORTCUTS`). Under the default layer order, they are emitted before
 ordinary utilities in the `utilities` layer. Article selectors also have zero
-specificity, so a normal targeted utility can override a normal recipe
-declaration. Conditions such as `article:base@hover`, `article:base@dark`, and
+specificity, so a normal targeted utility can override the article utility's
+declarations. Conditions such as `article:base@hover`, `article:base@dark`, and
 `article:base@md` apply to the article scope before semantic descendants are
 selected. Pseudo-element conditions do not represent an article scope and
 generate no article CSS.
@@ -59,7 +59,7 @@ Exclude application UI embedded in an article with the presence attribute:
 
 The marked element and its descendants receive no direct declarations from
 this preset. The marker does not reset inherited CSS or block application
-selectors, and a nested article recipe does not re-enable the excluded
+selectors, and a nested `article:base` utility does not re-enable the excluded
 subtree.
 
 ## JavaScript
@@ -79,7 +79,7 @@ the preset has no merge plugin.
 
 ## Status
 
-Pre-1.0. The recipe is intentionally fixed and has no article-specific size,
+Pre-1.0. The fixed semantic-descendant utility has no article-specific size,
 width, color, theme-mode, or invert vocabulary.
 
 ## License

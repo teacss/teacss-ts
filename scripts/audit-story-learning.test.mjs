@@ -38,14 +38,14 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
-  it("accepts an explicitly non-W3C TeaCSS recipe without a property link", () => {
+  it("accepts an explicitly non-W3C TeaCSS composite without a property link", () => {
     const resetHtml = completeHtml.replaceAll("display", "reset").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
 
     expect(
       inspectRenderedStory({
         category: "bases",
         property: "reset",
-        kind: "recipe",
+        kind: "composite",
         displayName: "reset",
         html: resetHtml,
         hasDemo: true,
@@ -55,14 +55,14 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
-  it("still requires a property link for recipes with a W3C property mapping", () => {
+  it("still requires a property link for composites with a W3C property mapping", () => {
     const screenReaderHtml = completeHtml.replaceAll("display", "screen-reader").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
 
     expect(
       inspectRenderedStory({
         category: "navigations",
         property: "screen-reader",
-        kind: "recipe",
+        kind: "composite",
         displayName: "screen-reader",
         html: screenReaderHtml,
         hasDemo: true,

@@ -2,7 +2,7 @@
 // biome-ignore-all format: coverage matrix keeps W3C module/property order stable.
 
 export type W3cTeaCssCoverage = "supported" | "planned" | "unsupported" | "pending";
-export type W3cTeaCssRelation = "direct" | "alias" | "recipe" | "compatibility" | "not-provided";
+export type W3cTeaCssRelation = "direct" | "alias" | "composite" | "compatibility" | "not-provided";
 
 export type W3cPropertyCoverageRow = {
   readonly property: string;
@@ -22,7 +22,7 @@ export type W3cPropertyCoverageGroup = {
   readonly pending: number;
   readonly direct: number;
   readonly alias: number;
-  readonly recipe: number;
+  readonly composite: number;
   readonly compatibility: number;
   readonly total: number;
   readonly rows: readonly W3cPropertyCoverageRow[];
@@ -2030,7 +2030,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "color-scheme:"
         ],
-        "note": "Supported because `color-scheme` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `color-scheme:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `color-scheme` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `color-scheme:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "forced-color-adjust",
@@ -2040,7 +2040,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "forced-color-adjust:"
         ],
-        "note": "Supported because `forced-color-adjust` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `forced-color-adjust:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `forced-color-adjust` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `forced-color-adjust:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "print-color-adjust",
@@ -2050,7 +2050,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "print-color-adjust:"
         ],
-        "note": "Supported because `print-color-adjust` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `print-color-adjust:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `print-color-adjust` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `print-color-adjust:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
   },
@@ -2611,7 +2611,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "field-sizing:"
         ],
-        "note": "Supported because `field-sizing` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `field-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `field-sizing` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `field-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "input-security",
@@ -3925,7 +3925,7 @@ const rawW3cPropertyCoverageGroups = [
         "property": "clip",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-clip",
         "teacss": "supported",
-        "relation": "recipe",
+        "relation": "composite",
         "w3cStatus": "CRD",
         "syntax": [
           "sr:"
@@ -4194,7 +4194,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "spatial-nav-action:"
         ],
-        "note": "Supported because `spatial-navigation-action` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-action:` prefix while emitting the standard `spatial-navigation-action` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-action` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-action:` prefix while emitting the standard `spatial-navigation-action` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "spatial-navigation-contain",
@@ -4204,7 +4204,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "spatial-nav-contain:"
         ],
-        "note": "Supported because `spatial-navigation-contain` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-contain:` prefix while emitting the standard `spatial-navigation-contain` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-contain` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-contain:` prefix while emitting the standard `spatial-navigation-contain` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "spatial-navigation-function",
@@ -4214,7 +4214,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "spatial-nav-function:"
         ],
-        "note": "Supported because `spatial-navigation-function` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-function:` prefix while emitting the standard `spatial-navigation-function` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-function` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-function:` prefix while emitting the standard `spatial-navigation-function` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
   },
@@ -4337,12 +4337,12 @@ const rawW3cPropertyCoverageGroups = [
         "property": "line-clamp",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-line-clamp",
         "teacss": "supported",
-        "relation": "recipe",
+        "relation": "composite",
         "w3cStatus": "WD",
         "syntax": [
           "line-clamp:"
         ],
-        "note": "Provided as a browser-gated compatibility recipe, not as direct standard-property output. `line-clamp:` currently emits `-webkit-line-clamp`, overflow clipping, `display: -webkit-box`, and vertical box orientation. The standard shorthand for `max-lines`, `block-ellipsis`, and `continue` remains unavailable until interoperable browser support makes direct output dependable."
+        "note": "Provided as a browser-gated compatibility composite utility, not as direct standard-property output. `line-clamp:` currently emits `-webkit-line-clamp`, overflow clipping, `display: -webkit-box`, and vertical box orientation. The standard shorthand for `max-lines`, `block-ellipsis`, and `continue` remains unavailable until interoperable browser support makes direct output dependable."
       },
       {
         "property": "max-lines",
@@ -6329,7 +6329,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "box-sizing:"
         ],
-        "note": "Supported because `box-sizing` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `box-sizing` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "caret-color",
@@ -6339,7 +6339,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "caret-color:"
         ],
-        "note": "Supported because `caret-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `caret-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `caret-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `caret-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "cursor",
@@ -6349,7 +6349,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "cursor:"
         ],
-        "note": "Supported because `cursor` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `cursor:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `cursor` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `cursor:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "outline",
@@ -6359,7 +6359,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "outline:"
         ],
-        "note": "Supported because `outline` is a common CSS shorthand that authors use as one coherent user-interface adjustment, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `outline:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `outline` is a common CSS shorthand that authors use as one coherent user-interface adjustment, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `outline:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "outline-color",
@@ -6369,7 +6369,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "outline-color:"
         ],
-        "note": "Supported because `outline-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `outline-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "outline-offset",
@@ -6389,7 +6389,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "outline-style:"
         ],
-        "note": "Supported because `outline-style` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-style:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `outline-style` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-style:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "outline-width",
@@ -6399,7 +6399,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "outline-width:"
         ],
-        "note": "Supported because `outline-width` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `outline-width` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `outline-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "resize",
@@ -6409,7 +6409,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "resize:"
         ],
-        "note": "Supported because `resize` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `resize:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
+        "note": "Supported because `resize` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `resize:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       },
       {
         "property": "text-overflow",
@@ -6434,7 +6434,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "accent-color:"
         ],
-        "note": "Supported because `accent-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `accent-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `accent-color` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `accent-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "appearance",
@@ -6444,7 +6444,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "appearance:"
         ],
-        "note": "Supported because `appearance` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `appearance:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `appearance` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `appearance:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "caret",
@@ -6472,7 +6472,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "caret-shape:"
         ],
-        "note": "Supported because `caret-shape` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `caret-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `caret-shape` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `caret-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "interactivity",
@@ -6482,7 +6482,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "interactivity:"
         ],
-        "note": "Supported because `interactivity` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interactivity:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `interactivity` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interactivity:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "interest-delay",
@@ -6500,7 +6500,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "interest-delay-end:"
         ],
-        "note": "Supported because `interest-delay-end` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interest-delay-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `interest-delay-end` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interest-delay-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "interest-delay-start",
@@ -6510,7 +6510,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "interest-delay-start:"
         ],
-        "note": "Supported because `interest-delay-start` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interest-delay-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `interest-delay-start` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interest-delay-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "nav-down",
@@ -6520,7 +6520,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "nav-down:"
         ],
-        "note": "Supported because `nav-down` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-down:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `nav-down` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-down:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "nav-left",
@@ -6530,7 +6530,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "nav-left:"
         ],
-        "note": "Supported because `nav-left` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-left:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `nav-left` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-left:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "nav-right",
@@ -6540,7 +6540,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "nav-right:"
         ],
-        "note": "Supported because `nav-right` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-right:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `nav-right` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-right:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "nav-up",
@@ -6550,7 +6550,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "nav-up:"
         ],
-        "note": "Supported because `nav-up` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-up:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `nav-up` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `nav-up:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "pointer-events",
@@ -6560,7 +6560,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "pointer-events:"
         ],
-        "note": "Supported because `pointer-events` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `pointer-events:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `pointer-events` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `pointer-events:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "user-select",
@@ -6570,7 +6570,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "user-select:"
         ],
-        "note": "Supported because `user-select` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `user-select:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `user-select` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `user-select:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific `defineRecipe` definition. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "window-drag",
@@ -7428,7 +7428,7 @@ function coverageCounts(rows: readonly W3cPropertyCoverageRow[]) {
     pending: rows.filter((row) => row.teacss === "pending").length,
     direct: rows.filter((row) => row.relation === "direct").length,
     alias: rows.filter((row) => row.relation === "alias").length,
-    recipe: rows.filter((row) => row.relation === "recipe").length,
+    composite: rows.filter((row) => row.relation === "composite").length,
     compatibility: rows.filter((row) => row.relation === "compatibility").length,
     total: rows.length,
   };
@@ -7447,11 +7447,11 @@ const summaryCounts = w3cPropertyCoverageGroups.reduce(
     pending: summary.pending + group.pending,
     direct: summary.direct + group.direct,
     alias: summary.alias + group.alias,
-    recipe: summary.recipe + group.recipe,
+    composite: summary.composite + group.composite,
     compatibility: summary.compatibility + group.compatibility,
     total: summary.total + group.total,
   }),
-  { supported: 0, planned: 0, unsupported: 0, pending: 0, direct: 0, alias: 0, recipe: 0, compatibility: 0, total: 0 },
+  { supported: 0, planned: 0, unsupported: 0, pending: 0, direct: 0, alias: 0, composite: 0, compatibility: 0, total: 0 },
 );
 
 export const w3cPropertyCoverageSummary = {

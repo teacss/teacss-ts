@@ -43,7 +43,7 @@ describe("beginner guide pages", () => {
   it("renders W3C coverage with stable and accessible row semantics", () => {
     const html = renderToStaticMarkup(<W3cProperties />);
     const directRow = html.match(/<tr[^>]*data-w3c-property="align-content"[\s\S]*?<\/tr>/)?.[0] ?? "";
-    const recipeRow = html.match(/<tr[^>]*data-w3c-property="clip"[\s\S]*?<\/tr>/)?.[0] ?? "";
+    const compositeRow = html.match(/<tr[^>]*data-w3c-property="clip"[\s\S]*?<\/tr>/)?.[0] ?? "";
     const compatibilityRow = html.match(/<tr[^>]*data-w3c-property="-webkit-line-clamp"[\s\S]*?<\/tr>/)?.[0] ?? "";
     const unsupportedRow = html.match(/<tr[^>]*data-w3c-property="azimuth"[\s\S]*?<\/tr>/)?.[0] ?? "";
 
@@ -60,9 +60,9 @@ describe("beginner guide pages", () => {
     expect(directRow.includes('aria-describedby="coverage-note-supported-align-content"')).toEqual(true);
     expect(directRow.includes("aria-label=")).toEqual(false);
     expect(directRow.includes('id="coverage-note-supported-align-content" role="tooltip"')).toEqual(true);
-    expect(recipeRow.includes('data-relation="recipe"')).toEqual(true);
-    expect(recipeRow.includes(">sr:</code>")).toEqual(true);
-    expect(recipeRow.includes(">Recipe<")).toEqual(false);
+    expect(compositeRow.includes('data-relation="composite"')).toEqual(true);
+    expect(compositeRow.includes(">sr:</code>")).toEqual(true);
+    expect(compositeRow.includes(">Composite utilities<")).toEqual(false);
     expect(compatibilityRow.includes('data-relation="compatibility"')).toEqual(true);
     expect(compatibilityRow.includes(">line-clamp:</code>")).toEqual(true);
     expect(compatibilityRow.includes(">Compatibility<")).toEqual(false);

@@ -16,7 +16,7 @@ it("exports one zero-option preset factory under the plural identity in the shor
   expect(preset.layer).toEqual(LAYER_SHORTCUTS);
 });
 
-it("emits the complete ordered article recipe without declarations on the scope", async () => {
+it("emits the complete ordered semantic-descendant utility without declarations on the scope", async () => {
   const generator = await createGenerator({
     presets: [presetArticles()],
   });

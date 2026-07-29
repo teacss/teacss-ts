@@ -53,12 +53,15 @@ Generation rules:
 | `@teacss/classes` | Generic runtime class joining, typed recipe composition, conflict resolution, extension hooks, and merger types. |
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
-| `@teacss/preset-articles` | Fixed zero-specificity `article:base` recipe for readable semantic descendants. |
+| `@teacss/preset-articles` | Fixed semantic-descendant utility `article:base` for readable long-form HTML. |
 | `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
+Reserve the term recipe for the typed runtime composition created by
+`@teacss/classes#defineRecipe` or `teacss#defineRecipe`. Core and preset rules
+remain utilities; multi-declaration rule-layer tokens are composite utilities.
 Use normal `teacss#defineRecipe` first; it is bound once to the official `cn`.
 Use standalone `@teacss/classes#defineRecipe` only when join-only output is
 intended, and `@teacss/classes#createDefiner({ merge })` only to bind an
@@ -107,13 +110,13 @@ with another `reset:*`. Use `reset:input-text` only for text-like inputs;
 generic `reset:input` and CSS `all:*` resets are unsupported. Document-root
 and shadow-host defaults belong to the standard preset's preflight.
 
-Select the official long-form recipe with `@preset "articles"` and use the
-singular utility `article:base`. It sets no declarations on the article scope;
-compose width, centering, root size, inherited color, breakpoints, and
-descendant overrides with normal utilities. Preset-owned descendant selectors
-default to the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the default
-layer order, they emit before normal utilities in the `utilities` layer. They
-have zero specificity and derive muted values from `currentColor`. Add the
+Select the fixed semantic-descendant utility `article:base` with
+`@preset "articles"`. It sets no declarations on the article scope; compose
+width, centering, root size, inherited color, breakpoints, and descendant
+overrides with normal utilities. Preset-owned descendant selectors default to
+the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the default layer
+order, they emit before normal utilities in the `utilities` layer. They have
+zero specificity and derive muted values from `currentColor`. Add the
 presence attribute
 `data-teacss-article-exclude` to keep an embedded UI subtree out of direct
 article selectors. Conditions resolve on the article scope; pseudo-element

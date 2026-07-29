@@ -77,6 +77,10 @@ matching `teacss/*` integration instead.
 
 ## Runtime Recipes
 
+In TeaCSS, a recipe means the typed runtime class composition created by
+`defineRecipe`. Core rules, preset rules, and multi-declaration utilities are
+not recipes.
+
 The all-in-one entry exports the normal `defineRecipe`, pre-bound to its exact
 official `cn`:
 
@@ -192,8 +196,8 @@ custom plugin metadata are needed.
 
 ## Standard Shortcuts
 
-The standard preset includes a finite set of bare Shortcuts. Layout recipes use
-`hstack`, `vstack`, `center`, and `inline-center`; `truncate` supplies
+The standard preset includes a finite set of bare Shortcuts. Layout shortcuts
+use `hstack`, `vstack`, `center`, and `inline-center`; `truncate` supplies
 single-line text truncation; and `skeleton` supplies a visual loading
 placeholder:
 
@@ -231,12 +235,13 @@ with normal utilities:
 </article>
 ```
 
-`article:base` styles only supported semantic descendants with zero-specificity
-defaults. Its rules default to the built-in `shortcuts` layer. Under the default
-layer order, they are emitted before ordinary utilities in the `utilities`
-layer. It does not set declarations on the article element. Use
+`article:base` is a fixed semantic-descendant utility that styles only supported
+semantic descendants with zero-specificity defaults. Its rules default to the
+built-in `shortcuts` layer. Under the default layer order, they are emitted
+before ordinary utilities in the `utilities` layer. It does not set declarations
+on the article element. Use
 `data-teacss-article-exclude` to keep an embedded application-UI subtree out of
-the recipe. Autocomplete enumerates and prefix-suggests `article:base` when the
+the utility. Autocomplete enumerates and prefix-suggests `article:base` when the
 preset is configured. Import the zero-option factory from
 `@teacss/preset-articles` or `teacss/preset-articles`; the root `teacss` entry
 does not re-export it.

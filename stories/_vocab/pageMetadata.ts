@@ -1,7 +1,7 @@
 import generatedMetadata from "./metadata.generated.json";
 
 export type VocabTier = "stable" | "advanced" | "experimental";
-export type VocabKind = "direct" | "shorthand" | "recipe" | "composer" | "mixed";
+export type VocabKind = "direct" | "shorthand" | "composite" | "composer" | "mixed";
 
 export type VocabPageMetadata = {
   tier: VocabTier;

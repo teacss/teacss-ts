@@ -11,7 +11,7 @@ const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-st
 const standardPresetReference = readFileSync(new URL("../skills/teacss/references/standard-preset.md", import.meta.url), "utf8");
 
 describe("preset-articles autocomplete", () => {
-  it("suggests the fixed article recipe", async () => {
+  it("suggests the fixed semantic-descendant utility", async () => {
     const generator = await createGenerator({ presets: [presetArticles()] });
     const autocomplete = createAutocomplete(generator);
 

@@ -2,7 +2,7 @@ export type VocabRow = {
   class: string;
   css: string;
   role?: "alias";
-  kind?: "direct" | "shorthand" | "recipe" | "composer";
+  kind?: "direct" | "shorthand" | "composite" | "composer";
   tier?: "stable" | "advanced" | "experimental";
   browserGate?: string;
 };

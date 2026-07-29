@@ -26,16 +26,16 @@ export type VocabGroup = {
   /** TeaCSS choice hierarchy shown in Storybook, independent of W3C publication status. Stable is the default. */
   tier?: "stable" | "advanced" | "experimental";
   /** How the utility relates to the CSS it emits. Direct is the default. */
-  kind?: "direct" | "shorthand" | "recipe" | "composer";
-  /** Token-level overrides for pages that intentionally mix direct rules with recipes or composers. */
-  tokenKinds?: Readonly<Record<string, "direct" | "shorthand" | "recipe" | "composer">>;
+  kind?: "direct" | "shorthand" | "composite" | "composer";
+  /** Token-level overrides for pages that intentionally mix direct rules with composites or composers. */
+  tokenKinds?: Readonly<Record<string, "direct" | "shorthand" | "composite" | "composer">>;
   /** Token-level TeaCSS recommendation tier overrides for values whose status differs from the rest of the page. */
   tokenTiers?: Readonly<Record<string, "stable" | "advanced" | "experimental">>;
   /** Token-level browser-support warnings, keyed by complete class token. */
   tokenBrowserGates?: Readonly<Record<string, string>>;
   /** Duplicate public spellings retained for compatibility, expressed as complete class tokens. */
   aliases?: readonly string[];
-  /** Distinct semantic recipes on this page may intentionally emit the same declarations. */
+  /** Distinct composite utilities on this page may intentionally emit the same declarations. */
   allowEquivalentDeclarations?: boolean;
   /** Concise browser-support warning shown for gated pages. */
   browserGate?: string;
@@ -126,7 +126,7 @@ export const categories: Record<string, VocabGroup[]> = {
       property: "reset",
       prefixes: ["reset"],
       values: ["h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "select", "textarea", "input-text", "li", "ol", "ul", "menu"],
-      kind: "recipe",
+      kind: "composite",
       allowEquivalentDeclarations: true,
     },
   ],
@@ -461,8 +461,8 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-a", "overflow-m-c", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-n"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
-    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"], tokenKinds: { "text-overflow:truncate": "recipe" } },
-    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "recipe", browserGate: "Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand." },
+    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"], tokenKinds: { "text-overflow:truncate": "composite" } },
+    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "composite", browserGate: "Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand." },
   ],
 
   scrolling: [
@@ -853,7 +853,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   navigations: [
-    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "recipe" },
+    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "composite" },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues, globals: true },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
     { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },

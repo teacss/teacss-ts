@@ -48,6 +48,9 @@ make output easy to infer from the token text.
   custom definer exported by a library.
   Never invent alternate recipe names, a `merger` option alias, or a
   `createDefiner` export from `teacss`.
+- Reserve the term recipe for the typed runtime composition created by
+  `defineRecipe`. Core and preset rules are utilities; call a rule-layer token
+  that emits a coordinated declaration set a composite utility, not a recipe.
 - Every recipe definition, including an extending child, explicitly owns
   `parts.root`. A recipe call captures shared variant selections and returns
   part resolvers. Pass invocation-local selections and `className` to one part
@@ -73,14 +76,14 @@ make output easy to infer from the token text.
   `reset:input-text` only for text-like inputs; `reset:input` is unsupported.
   On-demand mode keeps variables referenced by either generated utilities or
   the foundational reset.
-- Select `@preset "articles"` for the fixed `article:base` long-form recipe.
-  The recipe styles semantic descendants with zero specificity and sets no
-  declarations on the article scope. Compose width, centering, root typography,
-  color, breakpoints, and descendant overrides with normal utilities. Use the
-  presence attribute `data-teacss-article-exclude` for embedded application UI.
-  Do not invent article modifiers, options, compatibility prose vocabulary, an
-  invert utility, or a merge plugin.
-- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary, `@preset "articles"` for the official long-form recipe, and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
+- Select `@preset "articles"` for the fixed semantic-descendant utility
+  `article:base`. The utility styles semantic descendants with zero specificity
+  and sets no declarations on the article scope. Compose width, centering, root
+  typography, color, breakpoints, and descendant overrides with normal
+  utilities. Use the presence attribute `data-teacss-article-exclude` for
+  embedded application UI. Do not invent article modifiers, options,
+  compatibility prose vocabulary, an invert utility, or a merge plugin.
+- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary, `@preset "articles"` for the fixed semantic-descendant utility, and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
 - Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
 
 ## Start Here
@@ -88,7 +91,7 @@ make output easy to infer from the token text.
 1. For a first setup or installation answer, read [getting-started](references/getting-started.md).
 2. For utility syntax, conditions, values, grouping, theme variables, or directives, read [syntax](references/syntax.md).
 3. For standard utility families or Tailwind translation, read [standard-preset](references/standard-preset.md).
-4. For the `article:base` long-form recipe, read [articles-preset](references/articles-preset.md).
+4. For the fixed semantic-descendant utility `article:base`, read [articles-preset](references/articles-preset.md).
 5. For framework, build, CLI, icon, inspector, class merging, recipes, or editor setup, read [integrations](references/integrations.md).
 6. Choose the smallest reference that matches the task. Do not load every reference by default.
 

@@ -138,7 +138,8 @@ when you need local distribution in markup.
 ```
 
 - `@preset "standard"` selects the official standard preset,
-  `@preset "articles"` selects the fixed `article:base` long-form recipe, and
+  `@preset "articles"` selects the fixed semantic-descendant utility
+  `article:base`, and
   `@preset "icons"` selects the official icon preset. Other package and
   local-file specifiers remain supported, and every preset choice must be
   explicit.

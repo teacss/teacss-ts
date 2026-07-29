@@ -20,7 +20,7 @@ describe("Mask edge demo", () => {
     expect(html.includes("mask-x-to:")).toEqual(false);
   });
 
-  it("explains edge directions and mirrored axis recipes", () => {
+  it("explains edge directions and mirrored axis patterns", () => {
     const html = renderDemo(MaskEdgesDemo);
     const axisCoreRow = fragmentBetween(html, "Mirror one field · x / y", "Move the fade band · 1 / 9");
 

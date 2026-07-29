@@ -14,8 +14,8 @@
     },
     "reset": {
       "tier": "stable",
-      "kind": "recipe",
-      "kinds": ["recipe"],
+      "kind": "composite",
+      "kinds": ["composite"],
       "aliases": [],
       "forms": {
         "arbitrary": false,
@@ -5659,7 +5659,7 @@
     "text-overflow": {
       "tier": "stable",
       "kind": "mixed",
-      "kinds": ["direct", "recipe"],
+      "kinds": ["direct", "composite"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -5676,8 +5676,8 @@
     },
     "line-clamp": {
       "tier": "advanced",
-      "kind": "recipe",
-      "kinds": ["recipe"],
+      "kind": "composite",
+      "kinds": ["composite"],
       "aliases": [],
       "forms": {
         "arbitrary": false,
@@ -5691,7 +5691,7 @@
           "global": false
         }
       },
-      "browserGate": "Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand."
+      "browserGate": "Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand."
     }
   },
   "scrolling": {
@@ -11065,8 +11065,8 @@
   "navigations": {
     "screen-reader": {
       "tier": "stable",
-      "kind": "recipe",
-      "kinds": ["recipe"],
+      "kind": "composite",
+      "kinds": ["composite"],
       "aliases": [],
       "forms": {
         "arbitrary": false,

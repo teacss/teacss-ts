@@ -87,7 +87,7 @@ function publishingGuidance(property: string, value: string) {
   if (property === "box-decoration-break") return value === "clone" ? "Paints each fragmented line box with its own border and background." : "Slices the border and background across fragmented line boxes.";
   if (property === "running") return value === "none" ? "Leaves the element as normal content instead of capturing it for page furniture." : `Captures this element as the ${value} running header or footer source.`;
   if (property === "bookmark-level") return value === "none" ? "Keeps this element out of the generated bookmark outline." : `Creates a generated bookmark at level ${value}.`;
-  if (property === "bookmark-label") return value.startsWith("$") ? "Reads the bookmark label recipe from a CSS variable." : "Uses the supplied generated-content recipe as the bookmark label.";
+  if (property === "bookmark-label") return value.startsWith("$") ? "Reads the bookmark-label value from a CSS variable." : "Uses the supplied generated-content expression as the bookmark label.";
   if (property === "bookmark-state") return `Starts generated bookmarks in the ${value} state.`;
   if (property === "footnote-display") return `Lays out footnotes with ${value} display behavior.`;
   if (property === "footnote-policy") return `Uses ${value} keep behavior for footnote calls and content.`;
@@ -961,13 +961,13 @@ export function BookmarkLabelPublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-label" intro="Chooses the label text used by a generated document or PDF bookmark.">
       <DemoSection label="bookmark-label:[content(text)]" note="Uses the element's visible text as the bookmark label.">
-        <BookmarkFallback className="bookmark-label:[content(text)]" title="Visible title" detail="Authored recipe: the generated bookmark label comes from content(text)." />
+        <BookmarkFallback className="bookmark-label:[content(text)]" title="Visible title" detail="Authored value: the generated bookmark label comes from content(text)." />
       </DemoSection>
       <DemoSection label="bookmark-label:[attr(title)]" note="Uses an attribute value as the generated bookmark label.">
-        <BookmarkFallback className="bookmark-label:[attr(title)]" title="Attribute title" detail="Authored recipe: the generated bookmark label comes from attr(title)." />
+        <BookmarkFallback className="bookmark-label:[attr(title)]" title="Attribute title" detail="Authored value: the generated bookmark label comes from attr(title)." />
       </DemoSection>
-      <DemoSection label="bookmark-label:$label" note="Reads the label recipe from a CSS variable.">
-        <BookmarkFallback className="bookmark-label:$label" title="Template label" detail="Authored recipe: the generated label reads the --label variable." variables={{ ["--label" as string]: "content(text)" }} />
+      <DemoSection label="bookmark-label:$label" note="Reads the label value from a CSS variable.">
+        <BookmarkFallback className="bookmark-label:$label" title="Template label" detail="Authored value: the generated label reads the --label variable." variables={{ ["--label" as string]: "content(text)" }} />
       </DemoSection>
       <BrowserGatedNote>Generated bookmark labels are not exposed in this screen preview. The real classes remain on semantic headings for compatible PDF or document formatters.</BrowserGatedNote>
       <BrowserGatedCssNote property="bookmark-label" value="content(text)" effect="live PDF outline label generation" />

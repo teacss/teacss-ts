@@ -79,7 +79,7 @@ describe("gen-vocab script", () => {
     expect(rows.find((row) => row.class === "reset:ol")?.css).toEqual(rows.find((row) => row.class === "reset:ul")?.css);
     expect(rows.find((row) => row.class === "reset:ul")?.css).toEqual(rows.find((row) => row.class === "reset:menu")?.css);
     expect(rows.some((row) => row.role === "alias")).toEqual(false);
-    expect(metadata.bases.reset.kind).toEqual("recipe");
+    expect(metadata.bases.reset.kind).toEqual("composite");
     expect(metadata.bases.reset.prefixForms.reset).toEqual({ arbitrary: false, variable: false, global: false });
   });
 
@@ -296,8 +296,8 @@ describe("gen-vocab script", () => {
     expect(groupFor("typography", "text-align-last")?.tier).toEqual("advanced");
     expect(groupFor("typography", "text-wrap-mode")?.tier).toEqual("advanced");
     expect(groupFor("typography", "text-group-align")?.tier).toEqual("experimental");
-    expect(groupFor("overflows", "line-clamp")?.kind).toEqual("recipe");
-    expect(groupFor("navigations", "screen-reader")?.kind).toEqual("recipe");
+    expect(groupFor("overflows", "line-clamp")?.kind).toEqual("composite");
+    expect(groupFor("navigations", "screen-reader")?.kind).toEqual("composite");
     expect(groupFor("transforms", "translate-x")?.kind).toEqual("composer");
     expect(groupFor("decorations", "text-emphasis")?.kind).toEqual("shorthand");
     expect(groupFor("decorations", "text-stroke")?.kind).toEqual("shorthand");
@@ -388,10 +388,10 @@ describe("gen-vocab script", () => {
     expect(orphanedMetadata).toEqual([]);
     expect(invalidRoles).toEqual([]);
     expect(metadata.typography["text-group-align"].tier).toEqual("experimental");
-    expect(metadata.overflows["line-clamp"].kind).toEqual("recipe");
+    expect(metadata.overflows["line-clamp"].kind).toEqual("composite");
     expect(metadata.overflows["text-overflow"].kind).toEqual("mixed");
-    expect(metadata.overflows["text-overflow"].kinds).toEqual(["direct", "recipe"]);
-    expect(tables.overflows["text-overflow"].find((row) => row.class === "text-overflow:truncate")?.kind).toEqual("recipe");
+    expect(metadata.overflows["text-overflow"].kinds).toEqual(["direct", "composite"]);
+    expect(tables.overflows["text-overflow"].find((row) => row.class === "text-overflow:truncate")?.kind).toEqual("composite");
     expect(metadata.gradients["background-gradient"].kind).toEqual("composer");
     expect(metadata.filters.blur.kind).toEqual("composer");
     expect(metadata.scrollbars["scrollbar-thumb"].kind).toEqual("composer");

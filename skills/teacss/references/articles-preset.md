@@ -41,13 +41,13 @@ The root `teacss` entry does not export `presetArticles`.
 </article>
 ```
 
-`article:base` owns only a fixed semantic-descendant recipe. It deliberately
+`article:base` is one fixed semantic-descendant utility. It deliberately
 does not set declarations on the article element itself. Add width, centering,
 padding, font family, root size, root line height, inherited color, modes, and
 breakpoints with ordinary utilities. TeaCSS autocomplete enumerates and
 prefix-suggests `article:base` whenever the articles preset is configured.
 
-The recipe covers:
+The utility covers:
 
 - headings `h1` through `h6`;
 - paragraphs, links, block quotations, and horizontal rules;
@@ -64,7 +64,7 @@ declarations.
 Every preset-owned selector defaults to the built-in `shortcuts` layer and has
 zero specificity. Under the default layer order, normal utilities in the
 `utilities` layer emit later. Normal targeted utilities therefore override
-normal recipe declarations:
+normal utility declarations:
 
 ```html
 <article class="article:base font-size:3x@_h1">...</article>
@@ -82,7 +82,7 @@ article:base@md
 Pseudo-element conditions such as `article:base@::before` cannot represent an
 article scope and emit no CSS.
 
-`article:base!` makes the recipe declarations important when the composed
+`article:base!` makes the utility declarations important when the composed
 standard preset supplies important syntax. Treat that as an explicit cascade
 lock, not the normal customization path. Without native CSS-layer output, a
 corresponding important targeted utility can win through greater specificity.
@@ -104,14 +104,14 @@ precedence is reversed, so the earlier `shortcuts` layer outranks the later
 
 The presence attribute excludes the marked element and everything below it
 from direct preset-articles selectors. The boundary is absolute: nesting
-another `article:base` below it does not re-enable the recipe.
+another `article:base` below it does not re-enable the utility.
 
 The marker does not reset normal inheritance, block application CSS, or emit
 CSS of its own.
 
 ## Deliberate Boundaries
 
-The preset has one recipe and no options, merge plugin, size or color
+The preset has one fixed utility and no options, merge plugin, size or color
 modifiers, theme variables, invert mode, compatibility vocabulary, or
 article-specific breakpoints. Muted borders, backgrounds, and captions derive
 from inherited `currentColor`.

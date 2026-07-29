@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Classes } from "./Classes";
+import { Classes, cnDemoClassName } from "./Classes";
 
 function classNameFor(html: string, marker: string): string {
   const element = html.match(new RegExp(`<[^>]+data-recipe-example="${marker}"[^>]*>`))?.[0] ?? "";
@@ -8,6 +8,43 @@ function classNameFor(html: string, marker: string): string {
 }
 
 describe("concept/classes", () => {
+  it("composes conditional inputs and keeps the caller override last", () => {
+    const className = cnDemoClassName({
+      active: true,
+      compact: true,
+      className: "p-x:4x",
+    });
+
+    expect(className.includes("gap:1x")).toEqual(true);
+    expect(className.includes("gap:2x")).toEqual(false);
+    expect(className.includes("p-x:4x")).toEqual(true);
+    expect(className.includes("p-x:2x")).toEqual(false);
+    expect(className.includes("bg-color:teal-700")).toEqual(true);
+    expect(className.includes("bg-color:gray-100")).toEqual(false);
+    expect(className.includes("text-color:white")).toEqual(true);
+  });
+
+  it("renders an inspectable cn result and the combined nine-step usage guide", () => {
+    const html = renderToStaticMarkup(<Classes />);
+
+    expect((html.match(/data-learning-step=""/g) ?? []).length).toEqual(9);
+    expect((html.match(/data-learning-code=""/g) ?? []).length).toEqual(10);
+    expect(html.includes('data-cn-example="interactive"')).toEqual(true);
+    expect(html.includes('data-cn-output=""')).toEqual(true);
+    expect(html.includes("import")).toEqual(true);
+    expect(html.includes("cn")).toEqual(true);
+    expect(html.includes("p:invalid")).toEqual(true);
+    expect(html.includes("aria-pressed")).toEqual(true);
+    expect(html.includes("defineRecipe")).toEqual(true);
+    expect(html.includes("parts")).toEqual(true);
+    expect(html.includes("part resolver")).toEqual(true);
+    expect(html.includes("VariantProps")).toEqual(true);
+    expect(html.includes("ClassProp")).toEqual(true);
+    expect(html.includes("extend")).toEqual(true);
+    expect(html.includes("@teacss/classes")).toEqual(true);
+    expect(html.includes("Core and preset rules remain utilities")).toEqual(true);
+  });
+
   it("renders root-only, multi-part, and extended recipes", () => {
     const html = renderToStaticMarkup(<Classes />);
 
