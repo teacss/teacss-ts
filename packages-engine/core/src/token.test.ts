@@ -105,6 +105,14 @@ describe("parseClassToken — important", () => {
     expect(t.value).toBe("[a!b]");
     expect(t.important).toBe(false);
   });
+
+  test("a trailing ! inside an unclosed literal region is not important", () => {
+    const t = parseClassToken("content:[x!");
+
+    expect(t.body).toEqual("content:[x!");
+    expect(t.value).toEqual("[x!");
+    expect(t.important).toEqual(false);
+  });
 });
 
 describe("parseClassToken — conditions", () => {
@@ -133,6 +141,11 @@ describe("parseClassToken — conditions", () => {
     const t = parseClassToken("bg:red@!disabled");
     expect(t.conditions).toEqual(["!disabled"]);
     expect(t.important).toBe(false);
+
+    const important = parseClassToken("bg:red!@!disabled");
+    expect(important.value).toEqual("red");
+    expect(important.important).toEqual(true);
+    expect(important.conditions).toEqual(["!disabled"]);
   });
 
   test("keyword with a condition", () => {

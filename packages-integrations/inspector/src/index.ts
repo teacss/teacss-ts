@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import type { TeacssGenerator, TeacssPluginContext } from "@teacss/core";
-import { SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
+import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import type {} from "@vitejs/devtools-kit"; // type-only: augments vite's Plugin with `devtools` (erased at runtime)
 import sirv from "sirv";
 import type { Plugin, ViteDevServer } from "vite";
@@ -47,10 +47,11 @@ function tokenView(modules: Map<string, ModuleEntry>): ModuleTokens {
 }
 
 const MAX_REPL_INPUT = 50_000;
+const SKIP_COMMENT_MATCHER = new RegExp(`(//\\s*?${SKIP_START_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_START_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_START_COMMENT}\\s*?-->)[\\s\\S]*?(//\\s*?${SKIP_END_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_END_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_END_COMMENT}\\s*?-->)`, "g");
 
 function stripSkippedCode(code: string) {
   if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
-  return code.replace(SKIP_COMMENT_RE, "");
+  return code.replace(SKIP_COMMENT_MATCHER, "");
 }
 
 function configSummary(generator: TeacssGenerator): ConfigSummary {

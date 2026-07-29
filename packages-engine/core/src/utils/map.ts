@@ -1,3 +1,5 @@
+import { toArray } from "./basic";
+
 export class TwoKeyMap<K1, K2, V> {
   _map = new Map<K1, Map<K2, V>>();
 
@@ -26,12 +28,16 @@ export class TwoKeyMap<K1, K2, V> {
     return this;
   }
 
-  has(key1: K1, key2: K2) {
-    return this._map.get(key1)?.has(key2);
+  has(key1: K1, key2: K2): boolean {
+    return this._map.get(key1)?.has(key2) ?? false;
   }
 
-  delete(key1: K1, key2: K2) {
-    return this._map.get(key1)?.delete(key2) || false;
+  delete(key1: K1, key2: K2): boolean {
+    const m2 = this._map.get(key1);
+    if (!m2) return false;
+    const deleted = m2.delete(key2);
+    if (deleted && m2.size === 0) this._map.delete(key1);
+    return deleted;
   }
 
   deleteTop(key1: K1) {
@@ -50,17 +56,22 @@ export class TwoKeyMap<K1, K2, V> {
 export class BetterMap<K, V> extends Map<K, V> {
   getFallback(key: K, fallback: V): V {
     const v = this.get(key);
-    if (v === undefined) {
+    if (v === undefined && !this.has(key)) {
       this.set(key, fallback);
       return fallback;
     }
-    return v;
+    return v as V;
   }
 
   map<R>(mapFn: (value: V, key: K) => R): R[] {
     const result: R[] = [];
     this.forEach((v, k) => {
-      result.push(mapFn(v, k));
+      Object.defineProperty(result, result.length, {
+        configurable: true,
+        enumerable: true,
+        value: mapFn(v, k),
+        writable: true,
+      });
     });
     return result;
   }
@@ -68,7 +79,14 @@ export class BetterMap<K, V> extends Map<K, V> {
   flatMap<R extends readonly unknown[]>(mapFn: (value: V, key: K) => R): R[number][] {
     const result: R[number][] = [];
     this.forEach((v, k) => {
-      result.push(...mapFn(v, k));
+      for (const value of toArray(mapFn(v, k))) {
+        Object.defineProperty(result, result.length, {
+          configurable: true,
+          enumerable: true,
+          value,
+          writable: true,
+        });
+      }
     });
     return result;
   }

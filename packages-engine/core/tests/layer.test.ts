@@ -18,6 +18,21 @@ describe("layers", () => {
     expect(ordered[ordered.length - 1]).toBe(LAYER_UTILITIES);
   });
 
+  it("does not let callers mutate the canonical default layer order", async () => {
+    expect(Object.isFrozen(DEFAULT_LAYERS)).toEqual(true);
+    expect(Reflect.set(DEFAULT_LAYERS, LAYER_UTILITIES, -1_000)).toEqual(false);
+
+    const gen = await createGenerator({
+      rules: [
+        ["shortcut", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["utility", { color: "blue" }],
+      ],
+    });
+    const { css } = await gen.generate(["shortcut", "utility"], { preflights: false, minify: true });
+
+    expect(css.indexOf(".shortcut")).toBeLessThan(css.indexOf(".utility"));
+  });
+
   it("emits layers in ascending order; a later layer wins by source position", async () => {
     const gen = await createGenerator({
       rules: [
@@ -66,6 +81,30 @@ describe("layers", () => {
     expect(res.getLayer(LAYER_UTILITIES)).toContain(".df");
   });
 
+  it("getLayers ignores inherited values in sparse include and exclude arrays", async () => {
+    const gen = await createGenerator({ rules: [["plain", { color: "red" }]] });
+    const result = await gen.generate("plain", { preflights: false, minify: true });
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let included = "";
+    let excluded = "";
+
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        value: LAYER_UTILITIES,
+        writable: true,
+      });
+      included = result.getLayers(new Array<string>(1));
+      excluded = result.getLayers(undefined, new Array<string>(1));
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "0", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+    }
+
+    expect(included).toEqual("");
+    expect(excluded).toEqual(".plain{color:red;}");
+  });
+
   it("setLayer can replace a populated layer with empty content", async () => {
     const gen = await createGenerator({ rules: [["plain", { color: "red" }]] });
     const result = await gen.generate("plain", { preflights: false, minify: true });
@@ -74,6 +113,48 @@ describe("layers", () => {
 
     expect(result.getLayer(LAYER_UTILITIES)).toEqual("");
     expect(result.css).toEqual("");
+  });
+
+  it("preflights ignore optional layers inherited from Object.prototype", async () => {
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, "layer");
+    Object.defineProperty(Object.prototype, "layer", {
+      configurable: true,
+      value: "injected",
+    });
+
+    try {
+      const gen = await createGenerator({
+        preflights: [{ getCSS: () => "body{margin:0}" }],
+      });
+
+      const result = await gen.generate([], { minify: true });
+
+      expect(result.getLayer("preflights")).toEqual("body{margin:0}");
+      expect(result.getLayer("injected")).toEqual("");
+    } finally {
+      if (previous) Object.defineProperty(Object.prototype, "layer", previous);
+      else delete (Object.prototype as { layer?: unknown }).layer;
+    }
+  });
+
+  it("preflights retain class prototype fields", async () => {
+    class ClassPreflight {
+      get layer() {
+        return "class-layer";
+      }
+
+      getCSS() {
+        return "body{margin:0}";
+      }
+    }
+
+    const gen = await createGenerator({
+      preflights: [new ClassPreflight()],
+    });
+
+    const result = await gen.generate([], { minify: true });
+
+    expect(result.getLayer("class-layer")).toEqual("body{margin:0}");
   });
 
   it("outputToCssLayers wraps each layer in a native @layer block, in cascade order", async () => {
@@ -102,6 +183,21 @@ describe("layers", () => {
     const { css } = await gen.generate("plain", { preflights: false, minify: true });
 
     expect(css).toEqual(".plain{color:red;}");
+  });
+
+  it("ignores inherited outputToCssLayers options", async () => {
+    const outputToCssLayers = Object.create({
+      allLayers: true,
+      cssLayerName: () => null,
+    });
+    const gen = await createGenerator({
+      rules: [["plain", { color: "red" }]],
+      outputToCssLayers,
+    });
+
+    const { css } = await gen.generate("plain", { preflights: false, minify: true });
+
+    expect(css).toEqual("@layer utilities;@layer utilities{.plain{color:red;}}");
   });
 
   it("deduplicates native layer names shared by multiple internal layers", async () => {

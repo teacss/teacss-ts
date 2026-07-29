@@ -16,6 +16,63 @@ it("matches static rule names that overlap Object prototype keys", async () => {
   expect((await uno.generate(new Set(["0"]), { preflights: false })).css).toEqual("");
 });
 
+it("keeps static and dynamic rule priority in declaration order", async () => {
+  const dynamicLater = await createGenerator({
+    rules: [
+      ["foo", { color: "red" }],
+      [/^foo$/, () => ({ color: "blue" })],
+    ],
+  });
+  const staticLater = await createGenerator({
+    rules: [
+      [/^foo$/, () => ({ color: "blue" })],
+      ["foo", { color: "red" }],
+    ],
+  });
+  const emptyDynamicFallsBack = await createGenerator({
+    rules: [
+      ["foo", { color: "red" }],
+      [/^foo$/, () => undefined],
+    ],
+  });
+
+  expect((await dynamicLater.generate(["foo"], { minify: true, preflights: false })).css).toEqual(".foo{color:blue;}");
+  expect((await staticLater.generate(["foo"], { minify: true, preflights: false })).css).toEqual(".foo{color:red;}");
+  expect((await emptyDynamicFallsBack.generate(["foo"], { minify: true, preflights: false })).css).toEqual(".foo{color:red;}");
+});
+
+it("tries every overlapping rule prefix until one matches", async () => {
+  const generator = await createGenerator({
+    rules: [[/^foo$/, () => ({ color: "red" }), { prefix: ["x", "xy"] }]],
+  });
+
+  const result = await generator.generate(["xyfoo"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".xyfoo{color:red;}");
+});
+
+it("does not inherit rule metadata from Array.prototype", async () => {
+  const previous = Object.getOwnPropertyDescriptor(Array.prototype, "2");
+  let css = "";
+
+  try {
+    Object.defineProperty(Array.prototype, "2", {
+      configurable: true,
+      value: { prefix: "evil-" },
+      writable: true,
+    });
+    const generator = await createGenerator({
+      rules: [["safe", { color: "red" }]],
+    });
+    css = (await generator.generate(["safe", "evil-safe"], { minify: true, preflights: false })).css;
+  } finally {
+    if (previous) Object.defineProperty(Array.prototype, "2", previous);
+    else delete (Array.prototype as unknown as Record<number, unknown>)[2];
+  }
+
+  expect(css).toEqual(".safe{color:red;}");
+});
+
 it("rule-generator", async () => {
   const uno = await createGenerator({
     rules: [

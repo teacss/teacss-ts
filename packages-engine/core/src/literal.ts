@@ -77,13 +77,23 @@ export function expandUnderscores(content: string): string {
       i++;
       continue;
     }
+    if (ch === "\\" && i + 1 < content.length) {
+      out += ch + content[++i];
+      continue;
+    }
     if (quote) {
-      if (ch === "\\" && i + 1 < content.length) {
-        out += ch + content[++i];
-      } else {
-        if (ch === quote) quote = undefined;
-        out += ch === "_" && parenDepth === 0 ? " " : ch;
+      if (ch === quote) quote = undefined;
+      out += ch === "_" && parenDepth === 0 ? " " : ch;
+      continue;
+    }
+    if (ch === "/" && content[i + 1] === "*") {
+      const end = content.indexOf("*/", i + 2);
+      if (end === -1) {
+        out += content.slice(i);
+        break;
       }
+      out += content.slice(i, end + 2);
+      i = end + 1;
       continue;
     }
     if (ch === '"' || ch === "'") {
@@ -125,11 +135,20 @@ function functionStartAt(value: string, index: number): FunctionStart | undefine
   return value[open] === "(" ? { name: value.slice(index, open), open } : undefined;
 }
 
-function matchingParen(value: string, open: number): number | undefined {
-  let depth = 1;
+function parenthesisClosers(value: string): ReadonlyMap<number, number> {
+  const closers = new Map<number, number>();
+  const opens: number[] = [];
+  let blockComment = false;
   let quote: string | undefined;
-  for (let index = open + 1; index < value.length; index++) {
+  for (let index = 0; index < value.length; index++) {
     const char = value[index];
+    if (blockComment) {
+      if (char === "*" && value[index + 1] === "/") {
+        blockComment = false;
+        index++;
+      }
+      continue;
+    }
     if (quote) {
       if (char === "\\") index++;
       else if (char === quote) quote = undefined;
@@ -144,14 +163,17 @@ function matchingParen(value: string, open: number): number | undefined {
       continue;
     }
     if (char === "/" && value[index + 1] === "*") {
-      const close = value.indexOf("*/", index + 2);
-      if (close < 0) return;
-      index = close + 1;
+      blockComment = true;
+      index++;
       continue;
     }
-    if (char === "(") depth++;
-    else if (char === ")" && --depth === 0) return index;
+    if (char === "(") {
+      appendOwnArrayValue(opens, index);
+    } else if (char === ")" && opens.length > 0) {
+      closers.set(opens.pop()!, index);
+    }
   }
+  return closers;
 }
 
 function copyQuotedOrComment(value: string, index: number): number | undefined {
@@ -189,57 +211,15 @@ function isExponentSign(value: string, index: number, output: string): boolean {
   return /(?:^|[^-_a-zA-Z0-9.])(?:\d+(?:\.\d*)?|\.\d+)[eE]$/.test(output.trimEnd());
 }
 
-function spaceMathBody(value: string): string {
-  let output = "";
-  for (let index = 0; index < value.length; ) {
-    const protectedEnd = copyQuotedOrComment(value, index);
-    if (protectedEnd != null) {
-      output += value.slice(index, protectedEnd);
-      index = protectedEnd;
-      continue;
-    }
-
-    const fn = functionStartAt(value, index);
-    if (fn != null) {
-      const close = matchingParen(value, fn.open);
-      if (close == null) {
-        output += value.slice(index);
-        break;
-      }
-      if (fn.name.toLowerCase() === "url") {
-        output += value.slice(index, close + 1);
-      } else if (mathFunctionNames.has(fn.name.toLowerCase())) {
-        output += `${fn.name}(${spaceMathBody(value.slice(fn.open + 1, close))})`;
-      } else {
-        output += fn.name;
-        index = fn.open;
-        continue;
-      }
-      index = close + 1;
-      continue;
-    }
-
-    const char = value[index];
-    const operator = char === "+" || char === "-" || char === "*" || char === "/";
-    const commentStart = char === "/" && value[index + 1] === "*";
-    if (operator && !commentStart && !isExponentSign(value, index, output) && hasNumericOperandBefore(output)) {
-      if (!/\s/.test(output.at(-1) ?? "")) output += " ";
-      output += char;
-      if (!/\s/.test(value[index + 1] ?? "")) output += " ";
-    } else {
-      output += char;
-    }
-    index++;
-  }
-  return output;
-}
-
 /**
  * Add surrounding spaces to `+ - * /` operators inside balanced `calc()` /
  * `clamp()` / `min()` / `max()` functions without rewriting adjacent values,
  * quoted text, URLs, custom-property names, or numeric exponent signs.
  */
 export function spaceCalcOperators(str: string): string {
+  if (!str.includes("(")) return str;
+  const matchingClose = parenthesisClosers(str);
+  const mathClosers: number[] = [];
   let output = "";
   for (let index = 0; index < str.length; ) {
     const protectedEnd = copyQuotedOrComment(str, index);
@@ -250,27 +230,41 @@ export function spaceCalcOperators(str: string): string {
     }
 
     const fn = functionStartAt(str, index);
-    if (fn == null) {
-      output += str[index++];
-      continue;
-    }
-    const close = matchingParen(str, fn.open);
-    if (close == null) {
-      output += str.slice(index);
-      break;
-    }
-    if (fn.name.toLowerCase() === "url") {
-      output += str.slice(index, close + 1);
-      index = close + 1;
-      continue;
-    }
-    if (!mathFunctionNames.has(fn.name.toLowerCase())) {
+    if (fn != null) {
+      const close = matchingClose.get(fn.open);
+      if (close == null) {
+        output += str.slice(index);
+        break;
+      }
+      const name = fn.name.toLowerCase();
+      if (name === "url") {
+        output += str.slice(index, close + 1);
+        index = close + 1;
+        continue;
+      }
+      if (mathFunctionNames.has(name)) {
+        output += `${fn.name}(`;
+        appendOwnArrayValue(mathClosers, close);
+        index = fn.open + 1;
+        continue;
+      }
       output += fn.name;
       index = fn.open;
       continue;
     }
-    output += `${fn.name}(${spaceMathBody(str.slice(fn.open + 1, close))})`;
-    index = close + 1;
+
+    const char = str[index];
+    const operator = char === "+" || char === "-" || char === "*" || char === "/";
+    const commentStart = char === "/" && str[index + 1] === "*";
+    if (mathClosers.length > 0 && operator && !commentStart && !isExponentSign(str, index, output) && hasNumericOperandBefore(output)) {
+      if (!/\s/.test(output.at(-1) ?? "")) output += " ";
+      output += char;
+      if (!/\s/.test(str[index + 1] ?? "")) output += " ";
+    } else {
+      output += char;
+    }
+    if (index === mathClosers.at(-1)) mathClosers.pop();
+    index++;
   }
   return output;
 }

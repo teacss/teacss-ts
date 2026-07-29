@@ -73,6 +73,7 @@ export function parseClassToken(raw: string): ParsedClassToken {
   let quote: string | undefined;
   let firstColon = -1;
   let firstAt = -1;
+  let lastDepthZeroBang = -1;
   const atPositions: number[] = [];
 
   for (let i = 0; i < raw.length; i++) {
@@ -104,9 +105,13 @@ export function parseClassToken(raw: string): ParsedClassToken {
       if (ch === "@") {
         if (firstAt === -1) firstAt = i;
         appendOwnArrayValue(atPositions, i);
-      } else if (ch === ":" && firstColon === -1 && firstAt === -1) {
-        // Only the first depth-0 `:` that appears before any `@` splits the declaration.
-        firstColon = i;
+      } else if (firstAt === -1) {
+        if (ch === ":" && firstColon === -1) {
+          // Only the first depth-0 `:` that appears before any `@` splits the declaration.
+          firstColon = i;
+        } else if (ch === "!") {
+          lastDepthZeroBang = i;
+        }
       }
     }
   }
@@ -118,7 +123,7 @@ export function parseClassToken(raw: string): ParsedClassToken {
   // Trailing depth-0 `!` on the declaration segment = `!important`.
   // (A literal `!` in the value must be inside `[]`, so it stays at depth > 0.)
   let important = false;
-  if (declaration.endsWith("!")) {
+  if (lastDepthZeroBang === declEnd - 1) {
     important = true;
     declaration = declaration.slice(0, -1);
   }

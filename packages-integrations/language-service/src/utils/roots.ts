@@ -12,7 +12,7 @@ export function resolveWorkspaceRoots(root: string | string[] | undefined, optio
   const workspaceFolderPaths = normalizePaths(options.workspaceFolderPaths || []);
   const fallbackRoots = workspaceFolderPaths.length ? workspaceFolderPaths : normalizePaths([options.workspaceRootPath]);
 
-  const configuredRoots = toArray(root).filter(Boolean);
+  const configuredRoots = toArray(root).filter((value): value is string => typeof value === "string" && value.length > 0);
 
   if (!configuredRoots.length) return fallbackRoots;
 

@@ -76,6 +76,495 @@ it("prepares configuration and candidate extraction without mutating the live ge
   expect(Array.from((await generator.generate(["initial", "next"], { preflights: false })).matched)).toEqual(["next"]);
 });
 
+it("refreshes rule indexes when a prepared resolved config is edited before commit", async () => {
+  const generator = await createGenerator({ rules: [["initial", { color: "black" }]] });
+  const prepared = await generator.prepareConfig({ rules: [["before", { color: "red" }]] });
+  prepared.config.rules = [
+    ["after", { color: "blue" }],
+    [/^after:(.+)$/, ([, color]) => ({ color })],
+  ];
+
+  expect((await prepared.generator.generate(["before", "after", "after:green"], { preflights: false })).matched).toEqual(new Set(["after", "after:green"]));
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect(generator.config.rulesSize).toEqual(2);
+  expect(await generator.parseToken("before")).toEqual(undefined);
+  expect((await generator.parseToken("after"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect((await generator.parseToken("after:green"))?.map((utility) => utility[2])).toEqual(["color:green;"]);
+});
+
+it("refreshes rule indexes after in-place prepared rule edits", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [["before", { color: "red" }, { prefix: "old-" }]],
+  });
+  const rule = prepared.config.rules[0] as ["before" | "after", { color: string }, { prefix: string }];
+  rule[0] = "after";
+  rule[2].prefix = "new-";
+
+  const candidate = await prepared.generator.generate(["old-before", "new-after"], { preflights: false });
+
+  expect(candidate.matched).toEqual(new Set(["new-after"]));
+});
+
+it("ignores inherited entries when prepared rules are replaced with a sparse array", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["before", { color: "red" }]] });
+  prepared.config.rules = new Array(1);
+  const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+  let css = "";
+
+  try {
+    Object.defineProperty(Array.prototype, "0", {
+      configurable: true,
+      value: ["evil", { color: "red" }],
+      writable: true,
+    });
+    css = (await prepared.generator.generate("evil", { minify: true, preflights: false })).css;
+  } finally {
+    if (previous) Object.defineProperty(Array.prototype, "0", previous);
+    else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+  }
+
+  expect(css).toEqual("");
+});
+
+it("invalidates a prepared candidate cache after an in-place static rule body edit", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [["mutable", { color: "red" }]],
+  });
+  const body = prepared.config.rules[0][1] as { color: string };
+
+  expect((await prepared.generator.parseToken("mutable"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  body.color = "blue";
+
+  expect((await prepared.generator.parseToken("mutable"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("invalidates a prepared candidate cache after its theme changes", async () => {
+  const generator = await createGenerator<{ color: string }>();
+  const prepared = await generator.prepareConfig({
+    theme: { color: "red" },
+    rules: [[/^themed$/, (_match, context) => ({ color: context.theme.color })]],
+  });
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  prepared.config.theme.color = "blue";
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect((await generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("continues tracking a prepared config after it is committed", async () => {
+  const generator = await createGenerator<{ color: string }>();
+  const prepared = await generator.prepareConfig({
+    theme: { color: "red" },
+    rules: [[/^themed$/, (_match, context) => ({ color: context.theme.color })]],
+  });
+
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect((await generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  prepared.config.theme.color = "blue";
+
+  expect((await generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect((await generator.generate(["themed"], { minify: true, preflights: false })).css).toEqual(".themed{color:blue;}");
+});
+
+it("keeps committed prepared caches reliable for standard async rule functions", async () => {
+  let calls = 0;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        /^cached$/,
+        async () => {
+          calls++;
+          await Promise.resolve();
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect((await generator.parseToken("cached"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect((await generator.parseToken("cached"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(calls).toEqual(1);
+});
+
+it("invalidates a committed prepared cache after a blocklist RegExp is recompiled", async () => {
+  const blocklist = /^probe$/;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    blocklist: [blocklist],
+    rules: [["probe", { color: "red" }]],
+  });
+
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect(await generator.parseToken("probe")).toEqual(undefined);
+
+  blocklist.compile("^never$");
+
+  expect((await generator.parseToken("probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+});
+
+it("invalidates a prepared cache when a proxy changes an observed body value", async () => {
+  let color = "red";
+  const body = new Proxy(
+    { color: "target" },
+    {
+      get(target, key, receiver) {
+        return key === "color" ? color : Reflect.get(target, key, receiver);
+      },
+    },
+  );
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [["probe", body]],
+  });
+
+  expect((await prepared.generator.parseToken("probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  color = "blue";
+
+  expect((await prepared.generator.parseToken("probe"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("does not retry forever when a prepared custom RegExp exec records calls", async () => {
+  const matcher = Object.assign(/^probe$/, { calls: 0 });
+  Object.defineProperty(matcher, "exec", {
+    configurable: true,
+    value(input: string) {
+      matcher.calls++;
+      if (matcher.calls > 5) throw new Error("custom exec was retried");
+      return RegExp.prototype.exec.call(matcher, input);
+    },
+    writable: true,
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [[matcher, () => ({ color: "red" })]],
+  });
+
+  expect((await prepared.generator.parseToken("probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(matcher.calls).toEqual(1);
+});
+
+it("checks a prepared config snapshot at both generation boundaries", async () => {
+  let ownKeysReads = 0;
+  const themeTarget = Object.assign(Object.create({ marker: true }), { marker: true });
+  const theme = new Proxy(themeTarget, {
+    ownKeys(target) {
+      ownKeysReads++;
+      return Reflect.ownKeys(target);
+    },
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    theme,
+    rules: [[/^indexed:(\d+)$/, ([, value]) => ({ zIndex: value })]],
+  });
+  ownKeysReads = 0;
+
+  await prepared.generator.generate(["indexed:1", "indexed:2", "indexed:3"], { preflights: false });
+
+  expect(ownKeysReads).toEqual(2);
+});
+
+it("invalidates a prepared candidate parse cache for nonplain theme state", async () => {
+  class Theme {
+    #color = "red";
+
+    color() {
+      return this.#color;
+    }
+
+    setColor(color: string) {
+      this.#color = color;
+    }
+  }
+
+  const generator = await createGenerator<Theme>();
+  const prepared = await generator.prepareConfig({
+    theme: new Theme(),
+    rules: [[/^themed$/, (_match, context) => ({ color: context.theme.color() })]],
+  });
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  prepared.config.theme.setColor("blue");
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("invalidates a prepared candidate generation cache for nonplain theme state", async () => {
+  class Theme {
+    #color = "red";
+
+    color() {
+      return this.#color;
+    }
+
+    setColor(color: string) {
+      this.#color = color;
+    }
+  }
+
+  const generator = await createGenerator<Theme>();
+  const prepared = await generator.prepareConfig({
+    theme: new Theme(),
+    rules: [[/^themed$/, (_match, context) => ({ color: context.theme.color() })]],
+  });
+
+  expect((await prepared.generator.generate(["themed"], { minify: true, preflights: false })).css).toEqual(".themed{color:red;}");
+
+  prepared.config.theme.setColor("blue");
+
+  expect((await prepared.generator.generate(["themed"], { minify: true, preflights: false })).css).toEqual(".themed{color:blue;}");
+});
+
+it("invalidates a prepared candidate cache for nonplain rule body state", async () => {
+  class Body {
+    #color = "red";
+    declare readonly color: string;
+
+    constructor() {
+      Object.defineProperty(this, "color", {
+        enumerable: true,
+        get: () => this.#color,
+      });
+    }
+
+    setColor(color: string) {
+      this.#color = color;
+    }
+  }
+
+  const body = new Body();
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [["themed", body as unknown as { color: string }]],
+  });
+
+  expect((await prepared.generator.generate(["themed"], { minify: true, preflights: false })).css).toEqual(".themed{color:red;}");
+
+  body.setColor("blue");
+
+  expect((await prepared.generator.generate(["themed"], { minify: true, preflights: false })).css).toEqual(".themed{color:blue;}");
+});
+
+it("invalidates a prepared candidate cache for array length and non-enumerable theme state", async () => {
+  type Theme = string[] & { mode: string };
+
+  const generator = await createGenerator<Theme>();
+  const prepared = await generator.prepareConfig({
+    theme: ["red", "blue"] as unknown as Theme,
+    rules: [[/^themed$/, (_match, context) => ({ color: `${context.theme.at(-1)}-${context.theme.mode}` })]],
+  });
+  Object.defineProperty(prepared.config.theme, "mode", {
+    configurable: true,
+    enumerable: false,
+    value: "solid",
+    writable: true,
+  });
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue-solid;"]);
+
+  prepared.config.theme.length = 1;
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red-solid;"]);
+
+  prepared.config.theme.mode = "outline";
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red-outline;"]);
+});
+
+it("invalidates a prepared candidate cache for function-owned theme state", async () => {
+  type Theme = (() => void) & { color: string };
+
+  const theme = Object.assign(() => {}, { color: "red" }) as Theme;
+  const generator = await createGenerator<Theme>();
+  const prepared = await generator.prepareConfig({
+    theme,
+    rules: [[/^themed$/, (_match, context) => ({ color: context.theme.color })]],
+  });
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  prepared.config.theme.color = "blue";
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("refreshes prepared rule indexes after RegExp source and own exec changes", async () => {
+  const matcher = /^before$/;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [[matcher, () => ({ color: "red" })]],
+  });
+
+  expect((await prepared.generator.parseToken("before"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  matcher.compile("^after$");
+
+  expect(await prepared.generator.parseToken("before")).toEqual(undefined);
+  expect((await prepared.generator.parseToken("after"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+
+  Object.defineProperty(matcher, "exec", {
+    configurable: true,
+    value: (input: string) => /^final$/.exec(input),
+    writable: true,
+  });
+
+  expect(await prepared.generator.parseToken("after")).toEqual(undefined);
+  expect((await prepared.generator.parseToken("final"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+});
+
+it("does not let an old async prepared parse overwrite a replacement rules cache", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        /^mutable$/,
+        async () => {
+          markStarted();
+          await paused;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+
+  const staleParse = prepared.generator.parseToken("mutable");
+  await started;
+  prepared.config.rules = [["mutable", { color: "blue" }]];
+
+  const current = await prepared.generator.parseToken("mutable");
+  release();
+  const stale = await staleParse;
+  const cached = await prepared.generator.parseToken("mutable");
+
+  expect(current?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(stale?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(cached?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("does not let an old async prepared parse poison a mutated plain theme cache", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator<{ color: string }>();
+  const prepared = await generator.prepareConfig({
+    theme: { color: "red" },
+    rules: [
+      [
+        /^themed$/,
+        async (_match, context) => {
+          const color = context.theme.color;
+          if (color === "red") {
+            markStarted();
+            await paused;
+          }
+          return { color };
+        },
+      ],
+    ],
+  });
+
+  const staleParse = prepared.generator.parseToken("themed");
+  await started;
+  prepared.config.theme.color = "blue";
+
+  const current = await prepared.generator.parseToken("themed");
+  release();
+  const stale = await staleParse;
+  const cached = await prepared.generator.parseToken("themed");
+
+  expect(current?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(stale?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(cached?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("checks a public prepared parse while another generation is awaiting", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let pauseOnce = true;
+  const generator = await createGenerator<{ color: string }>();
+  const prepared = await generator.prepareConfig({
+    theme: { color: "red" },
+    rules: [
+      [/^themed$/, (_match, context) => ({ color: context.theme.color })],
+      [
+        /^slow$/,
+        () => {
+          if (pauseOnce) {
+            pauseOnce = false;
+            markStarted();
+            return paused.then(() => ({ display: "block" }));
+          }
+          return { display: "block" };
+        },
+      ],
+    ],
+  });
+
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  const generation = prepared.generator.generate(["slow"], { minify: true, preflights: false });
+  await started;
+  prepared.config.theme.color = "blue";
+
+  const concurrent = await prepared.generator.parseToken("themed");
+  release();
+  await generation;
+
+  expect(concurrent?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect((await prepared.generator.parseToken("themed"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
+it("keeps prepared-candidate parse caches when its rules are unchanged", async () => {
+  let calls = 0;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        /^cached$/,
+        () => {
+          calls++;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+
+  await prepared.generator.parseToken("cached");
+  await prepared.generator.parseToken("cached");
+
+  expect(calls).toEqual(1);
+});
+
 it("rejects a prepared configuration superseded by a newer update", async () => {
   const generator = await createGenerator({ rules: [["initial", { color: "blue" }]] });
   const stale = await generator.prepareConfig({ rules: [["stale", { color: "red" }]] });
@@ -118,4 +607,323 @@ it("commits configuration while isolating observer failures", async () => {
   } finally {
     report.mockRestore();
   }
+});
+
+it("configuration dispatch ignores inherited sparse listeners", async () => {
+  const generator = await createGenerator();
+  const calls: string[] = [];
+  const listeners = new Array<(config: unknown) => void>(1);
+  Object.setPrototypeOf(listeners, Object.assign([], { 0: () => calls.push("inherited") }));
+  generator.events.events.config = listeners;
+
+  await generator.setConfig({
+    rules: [["probe", { color: "red" }]],
+  });
+
+  expect(calls).toEqual([]);
+});
+
+it("reports asynchronous observer failures without rolling back the committed config", async () => {
+  const generator = await createGenerator({ rules: [["initial", { color: "blue" }]] });
+  const prepared = await generator.prepareConfig({ rules: [["next", { color: "green" }]] });
+  const report = spyOn(console, "error").mockImplementation(() => {});
+  let rejectObserver!: (error: Error) => void;
+  const observer = new Promise<void>((_resolve, reject) => {
+    rejectObserver = reject;
+  });
+  void observer.catch(() => {});
+  generator.events.on("config", async () => {
+    await observer;
+  });
+
+  try {
+    expect(generator.commitConfig(prepared)).toEqual(true);
+    rejectObserver(new Error("async observer failed"));
+    await Bun.sleep(0);
+
+    expect(Array.from((await generator.generate(["initial", "next"], { preflights: false })).matched)).toEqual(["next"]);
+    expect(report.mock.calls.length).toEqual(1);
+    expect(report.mock.calls[0]?.[1] instanceof AggregateError).toEqual(true);
+  } finally {
+    report.mockRestore();
+  }
+});
+
+it("does not execute an inherited extractor after a prepared array slot is deleted", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    extractorDefault: false,
+    extractors: [{ name: "removed", extract: () => ["injected"] }],
+  });
+  const removed = prepared.config.extractors[0];
+  Object.setPrototypeOf(prepared.config.extractors, Object.assign([], { 0: removed }));
+  delete prepared.config.extractors[0];
+
+  expect([...(await prepared.generator.applyExtractors("source"))]).toEqual([]);
+});
+
+it("does not execute inherited preprocessors, variants, or postprocessors from prepared arrays", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    preprocess: [() => "missing"],
+    variants: [
+      (input) => {
+        if (input.startsWith("old:")) return { matcher: input.slice(4) };
+      },
+    ],
+    postprocess: [(utility) => ({ ...utility, selector: ".inherited" })],
+    rules: [["token", { color: "red" }]],
+  });
+  const preprocessor = prepared.config.preprocess[0];
+  const variant = prepared.config.variants[0];
+  const postprocessor = prepared.config.postprocess[0];
+  Object.setPrototypeOf(prepared.config.preprocess, Object.assign([], { 0: preprocessor }));
+  Object.setPrototypeOf(prepared.config.variants, Object.assign([], { 0: variant }));
+  Object.setPrototypeOf(prepared.config.postprocess, Object.assign([], { 0: postprocessor }));
+  delete prepared.config.preprocess[0];
+  delete prepared.config.variants[0];
+  delete prepared.config.postprocess[0];
+
+  expect((await prepared.generator.generate(["token", "old:token"], { minify: true, preflights: false })).css).toEqual(".token{color:red;}");
+});
+
+it("does not execute an inherited preflight after a prepared array slot is deleted", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    preflights: [{ getCSS: () => "inherited{color:red;}" }],
+    rules: [["token", { color: "blue" }]],
+  });
+  const removed = prepared.config.preflights[0];
+  Object.setPrototypeOf(prepared.config.preflights, Object.assign([], { 0: removed }));
+  delete prepared.config.preflights[0];
+
+  expect((await prepared.generator.generate(["token"], { minify: true })).css).toEqual(".token{color:blue;}");
+});
+
+it("does not match inherited entries passed to expandConfiguredExpansions", async () => {
+  const generator = await createGenerator({ shortcuts: [["combo", "token"]], rules: [["token", { color: "red" }]] });
+  const entries = generator.config.shortcuts;
+  const removed = entries[0];
+  Object.setPrototypeOf(entries, Object.assign([], { 0: removed }));
+  delete entries[0];
+  const match = (await generator.matchVariants("combo"))[0];
+  const context = generator.makeContext("combo", match);
+
+  expect(await generator.expandConfiguredExpansions("combo", context, 5, entries, "shortcut")).toEqual(undefined);
+});
+
+it("refreshes a prepared rule array when its own slot is replaced by an inherited alias", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["token", { color: "red" }]] });
+  const rules = prepared.config.rules as unknown as (typeof prepared.config.rules)[number][];
+  const removed = rules[0];
+  Object.setPrototypeOf(rules, Object.assign([], { 0: removed }));
+  delete rules[0];
+
+  expect(await prepared.generator.parseToken("token")).toEqual(undefined);
+});
+
+it("refreshes a prepared rule when its own metadata slot is replaced by an inherited alias", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["token", { color: "red" }, { prefix: "old-" }]] });
+  const rule = prepared.config.rules[0];
+  const metadata = rule[2];
+  Object.setPrototypeOf(rule, Object.assign([], { 2: metadata }));
+  delete rule[2];
+
+  expect(await prepared.generator.parseToken("old-token")).toEqual(undefined);
+  expect((await prepared.generator.parseToken("token"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+});
+
+it("public extraction retries against the latest config without partially mutating its accumulator", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator({
+    extractorDefault: false,
+    extractors: [
+      {
+        name: "old",
+        async extract() {
+          markStarted();
+          await paused;
+          return ["old"];
+        },
+      },
+    ],
+  });
+  const accumulator = new Set(["existing"]);
+  const pending = generator.applyExtractors("source", undefined, accumulator);
+  await started;
+  await generator.setConfig({
+    extractorDefault: false,
+    extractors: [{ name: "new", extract: () => ["new"] }],
+  });
+  release();
+
+  expect([...(await pending)]).toEqual(["existing", "new"]);
+  expect([...accumulator]).toEqual(["existing", "new"]);
+});
+
+it("public variant matching retries against the latest config", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator({
+    variants: [
+      async (input) => {
+        markStarted();
+        await paused;
+        return { matcher: `old-${input}` };
+      },
+    ],
+  });
+  const pending = generator.matchVariants("token");
+  await started;
+  await generator.setConfig({
+    variants: [() => ({ matcher: "new-token" })],
+  });
+  release();
+
+  expect((await pending).map((match) => match[1])).toEqual(["new-token"]);
+});
+
+it("does not treat extractor-owned runtime counters as prepared config changes", async () => {
+  const extractor = {
+    calls: 0,
+    name: "counted",
+    extract() {
+      this.calls++;
+      return ["token"];
+    },
+  };
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    extractorDefault: false,
+    extractors: [extractor],
+    rules: [["token", { color: "red" }]],
+  });
+
+  expect((await prepared.generator.generate("source", { minify: true, preflights: false })).css).toEqual(".token{color:red;}");
+  expect(extractor.calls).toEqual(1);
+});
+
+it("does not treat rule-handler or sort callback counters as prepared config changes", async () => {
+  const handler = Object.assign(
+    () => {
+      handler.calls++;
+      return { color: "red" };
+    },
+    { calls: 0 },
+  );
+  const sortLayers = Object.assign(
+    (layers: string[]) => {
+      sortLayers.calls++;
+      return layers;
+    },
+    { calls: 0 },
+  );
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [[/^token$/, handler]],
+    sortLayers,
+  });
+
+  expect((await prepared.generator.generate(["token"], { minify: true, preflights: false })).css).toEqual(".token{color:red;}");
+  expect(handler.calls).toEqual(1);
+  expect(sortLayers.calls).toEqual(1);
+});
+
+it("does not treat RegExp lastIndex reset as a prepared rule change", async () => {
+  let calls = 0;
+  const matcher = /^token$/g;
+  matcher.lastIndex = 5;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        matcher,
+        () => {
+          calls++;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+
+  expect((await prepared.generator.generate(["token"], { minify: true, preflights: false })).css).toEqual(".token{color:red;}");
+  expect(calls).toEqual(1);
+});
+
+it("does not retry class hook accessors that return fresh bound functions", async () => {
+  class BoundExtractor {
+    name = "bound";
+    calls = 0;
+    reads = 0;
+
+    get extract() {
+      this.reads++;
+      return (() => {
+        this.calls++;
+        return ["x"];
+      }).bind(this);
+    }
+  }
+  const extractor = new BoundExtractor();
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ extractorDefault: false, extractors: [extractor] });
+
+  expect([...(await prepared.generator.applyExtractors("source"))]).toEqual(["x"]);
+  expect(extractor.reads).toEqual(1);
+  expect(extractor.calls).toEqual(1);
+});
+
+it("retries public parseUtil after current prepared rules change in flight", async () => {
+  let release!: () => void;
+  let started!: () => void;
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const entered = new Promise<void>((resolve) => {
+    started = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    details: true,
+    rules: [
+      [
+        /^x$/,
+        async () => {
+          started();
+          await paused;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const matched = (await candidate.matchVariants("x"))[0];
+  const context = candidate.makeContext("x", matched);
+  const pending = candidate.parseUtil(matched, context);
+  await entered;
+  prepared.config.rules = [["x", { color: "blue" }]];
+  release();
+
+  const parsed = await pending;
+  const bodies = parsed?.flatMap((utility) => candidate.stringifyUtil(utility, context) ?? []).map((utility) => utility[2]);
+  expect(bodies).toEqual(["color:blue;"]);
+  expect(context.rules?.length).toEqual(1);
+  expect(context.rules?.[0]?.[0]).toEqual("x");
+  expect(candidate.activatedRules.size).toEqual(1);
+  expect(candidate.activatedRules.values().next().value?.[0]).toEqual("x");
 });

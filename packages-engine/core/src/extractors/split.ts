@@ -1,10 +1,11 @@
 import { expandGroupsWithJsxPolicy, type SourceJsxPolicy } from "../group";
-import { appendOwnArrayValue, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
+import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
 
 // Split source on whitespace, quotes, backticks, semicolons, and braces.
-export const defaultSplitRE = /[\\:]?[\s'"`;{}]+/g;
+const defaultSplitMatcher = /[\\:]?[\s'"`;{}]+/g;
+export const defaultSplitRE = new RegExp(defaultSplitMatcher.source, defaultSplitMatcher.flags);
 
 // A different rule than the plain-whitespace split, for handling `:(...)` syntax.
 export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
@@ -194,20 +195,164 @@ function isHostComputedKeyBeforeStringArray(code: string, end: number): boolean 
   return code[valueStart] === "[" && isHostStringArrayStart(code, valueStart);
 }
 
+const hostRegexBoundaryCharacters = "=([{,:;!?&|+-*%^~<>";
+const hostRegexBoundaryWords = new Set(["await", "break", "case", "continue", "debugger", "delete", "do", "else", "in", "instanceof", "new", "of", "return", "throw", "typeof", "void", "yield"]);
+const hostRegexControlHeadWords = new Set(["for", "if", "while", "with"]);
+
+function isEscapedHostCharacter(code: string, index: number): boolean {
+  let slashes = 0;
+  while (index > 0 && code[--index] === "\\") slashes++;
+  return slashes % 2 === 1;
+}
+
+function followsHostControlHead(code: string, close: number): boolean {
+  let depth = 0;
+  for (let index = close; index >= 0; index--) {
+    const char = code[index];
+    if (char === '"' || char === "'" || char === "`") {
+      let opening = index - 1;
+      while (opening >= 0 && (code[opening] !== char || isEscapedHostCharacter(code, opening))) opening--;
+      if (opening < 0) return false;
+      index = opening;
+    } else if (char === "/" && code[index - 1] === "*") {
+      const opening = code.lastIndexOf("/*", index - 2);
+      if (opening < 0) return false;
+      index = opening;
+    } else if (char === ")") {
+      depth++;
+    } else if (char === "(") {
+      depth--;
+      if (depth !== 0) continue;
+
+      let wordEnd = index;
+      while (wordEnd > 0 && /\s/.test(code[wordEnd - 1])) wordEnd--;
+      let wordStart = wordEnd;
+      while (wordStart > 0 && /[\w$]/.test(code[wordStart - 1])) wordStart--;
+      if (wordStart > 0 && /[\w$.]/.test(code[wordStart - 1])) return false;
+      return hostRegexControlHeadWords.has(code.slice(wordStart, wordEnd));
+    }
+  }
+  return false;
+}
+
+function matchingHostBraceStart(code: string, close: number): number {
+  let depth = 0;
+  for (let index = close; index >= 0; index--) {
+    const char = code[index];
+    if (char === '"' || char === "'" || char === "`") {
+      let opening = index - 1;
+      while (opening >= 0 && (code[opening] !== char || isEscapedHostCharacter(code, opening))) opening--;
+      if (opening < 0) return -1;
+      index = opening;
+    } else if (char === "/" && code[index - 1] === "*") {
+      const opening = code.lastIndexOf("/*", index - 2);
+      if (opening < 0) return -1;
+      index = opening;
+    } else if (char === "}") {
+      depth++;
+    } else if (char === "{") {
+      depth--;
+      if (depth === 0) return index;
+    }
+  }
+  return -1;
+}
+
+function wordBefore(code: string, end: number): { start: number; value: string } {
+  while (end > 0 && /\s/.test(code[end - 1])) end--;
+  let start = end;
+  while (start > 0 && /[\w$]/.test(code[start - 1])) start--;
+  return { start, value: code.slice(start, end) };
+}
+
+function followsHostStatementBlock(code: string, close: number): boolean {
+  const open = matchingHostBraceStart(code, close);
+  if (open < 0) return false;
+  let before = open;
+  while (before > 0 && /\s/.test(code[before - 1])) before--;
+  if (before === 0) return true;
+
+  const character = code[before - 1];
+  if (character === ")") return true;
+  if (character === ">" && code[before - 2] === "=") return true;
+  if (";{}:".includes(character)) return true;
+
+  const immediate = wordBefore(code, before);
+  if (["catch", "class", "do", "else", "finally", "static", "try"].includes(immediate.value)) return true;
+  if (!immediate.value) return false;
+  return wordBefore(code, immediate.start).value === "class";
+}
+
+function startsHostRegexLiteral(code: string, slash: number): boolean {
+  if (code[slash + 1] === "/" || code[slash + 1] === "*") return false;
+  if (code[slash - 1] === "<" && (code[slash + 1] === ">" || /[A-Z_$]/i.test(code[slash + 1] ?? ""))) return false;
+  let before = slash - 1;
+  while (before >= 0 && /\s/.test(code[before])) before--;
+  if (before < 0) return true;
+  if ((code[before] === "+" || code[before] === "-") && code[before - 1] === code[before]) return false;
+  if (code[before] === "!" && before > 0 && /[\w$)\]]/.test(code[before - 1] ?? "")) return false;
+  if (code[before] === ">" && before > 0 && /[\w$)>]/.test(code[before - 1] ?? "")) return false;
+  if (hostRegexBoundaryCharacters.includes(code[before])) return true;
+  if (code[before] === ")" && followsHostControlHead(code, before)) return true;
+  if (code[before] === "}" && followsHostStatementBlock(code, before)) return true;
+
+  const wordEnd = before + 1;
+  while (before >= 0 && /[\w$]/.test(code[before])) before--;
+  const word = code.slice(before + 1, wordEnd);
+  if (hostRegexBoundaryWords.has(word)) return true;
+  return word === "default" && wordBefore(code, before + 1).value === "export";
+}
+
+function hostRegexLiteralEnd(code: string, slash: number): number {
+  let inClass = false;
+  for (let index = slash + 1; index < code.length; index++) {
+    const char = code[index];
+    if (isLineBreak(char)) return -1;
+    if (char === "\\") {
+      index++;
+    } else if (char === "[") {
+      inClass = true;
+    } else if (char === "]") {
+      inClass = false;
+    } else if (char === "/" && !inClass) {
+      index++;
+      while (/[a-z]/i.test(code[index] ?? "")) index++;
+      return index;
+    }
+  }
+  return -1;
+}
+
 function bracketRanges(code: string, preserveHostComputedKeys = false): Array<readonly [start: number, end: number]> {
   const stack: number[] = [];
   const candidates: Array<readonly [number, number]> = [];
   let quotedRanges: Array<readonly [number, number]> = [];
   let blockComment = false;
+  let hostRegexLikeBracket = false;
   let quote: string | undefined;
   let quoteStart = -1;
+  let rootEnd: number | undefined;
   let lastSplitBoundary = -1;
+  let tokenHasSlash = false;
+
   for (let i = 0; i < code.length; i++) {
     const ch = code[i];
+    if (!blockComment && !quote && ch === "/" && startsHostRegexLiteral(code, i)) {
+      const regexEnd = hostRegexLiteralEnd(code, i);
+      if (regexEnd !== -1) {
+        i = regexEnd - 1;
+        tokenHasSlash = false;
+        continue;
+      }
+    }
     if (stack.length === 0) {
+      if (isSplitBoundary(ch)) tokenHasSlash = false;
+      else if (ch === "/") tokenHasSlash = true;
       if (ch === "[") {
         appendOwnArrayValue(stack, i);
+        hostRegexLikeBracket = tokenHasSlash && code[i - 1] !== ":" && code[i - 1] !== "@";
         quotedRanges = [];
+        rootEnd = undefined;
       }
       continue;
     }
@@ -216,7 +361,32 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       stack.length = 0;
       quotedRanges = [];
       blockComment = false;
+      hostRegexLikeBracket = false;
       quote = undefined;
+      quoteStart = -1;
+      rootEnd = undefined;
+      continue;
+    }
+    if ((blockComment || quote) && /\s/.test(ch)) {
+      rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!, false, i);
+      if (rootEnd === undefined) {
+        stack.length = 0;
+        quotedRanges = [];
+        blockComment = false;
+        hostRegexLikeBracket = false;
+        quote = undefined;
+        quoteStart = -1;
+        continue;
+      }
+    }
+    // A host regex such as `/[[]/` contains a literal `[` inside its character
+    // class. Bracket nesting is meaningful for TeaCSS literals but not for
+    // regex character classes, so the inner `[` would otherwise leave this
+    // stack open and absorb a later, unrelated `content:[…]` token.
+    if (!blockComment && !quote && ch === "/" && hostRegexLikeBracket) {
+      stack.length = 0;
+      quotedRanges = [];
+      hostRegexLikeBracket = false;
       quoteStart = -1;
       continue;
     }
@@ -273,6 +443,8 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
         if (candidate) appendOwnArrayValue(candidates, [start, end]);
       }
       if (stack.length === 0) {
+        hostRegexLikeBracket = false;
+        rootEnd = undefined;
         if (!candidate) {
           // Host arrays stay unmasked, but their quoted elements may themselves
           // contain arbitrary TeaCSS values that still need atomic restoration.
@@ -325,6 +497,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
   let outerQuote: string | undefined;
   let quote: string | undefined;
   let recoverableBracketClose = -1;
+  let rootEnd: number | undefined;
 
   const recoverMalformedBracket = (): void => {
     if (recoverableBracketClose < 0 || stack.length === 0) return;
@@ -340,11 +513,15 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
         if (outerQuote !== "`" && isLineBreak(char)) outerQuote = undefined;
         else if (char === "\\") index = escapedCodeUnitEnd(code, index);
         else if (char === outerQuote) outerQuote = undefined;
-        else if (char === "(" && isAttachedFunctionStart(code, index)) appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote, start: index });
+        else if (char === "(" && isAttachedFunctionStart(code, index)) {
+          appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote, start: index });
+          rootEnd = undefined;
+        }
       } else if (char === '"' || char === "'" || char === "`") {
         outerQuote = char;
       } else if (char === "(" && isAttachedFunctionStart(code, index)) {
         appendOwnArrayValue(stack, { attached: true, containsGroupBrace: false, outerQuote: undefined, start: index });
+        rootEnd = undefined;
       }
       continue;
     }
@@ -355,7 +532,19 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
       blockComment = false;
       quote = undefined;
       if (outerQuote !== "`") outerQuote = undefined;
+      rootEnd = undefined;
       continue;
+    }
+    if ((quote || blockComment) && /\s/.test(char)) {
+      rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!.start, true, index);
+      if (rootEnd === undefined) {
+        stack.length = 0;
+        bracketClosers.length = 0;
+        blockComment = false;
+        quote = undefined;
+        recoverableBracketClose = -1;
+        continue;
+      }
     }
     if (quote) {
       if (char === "\\") index = escapedCodeUnitEnd(code, index);
@@ -409,6 +598,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
       const frame = stack.pop()!;
       if (frame.attached && frame.containsGroupBrace) appendOwnArrayValue(candidates, [frame.start, index + 1]);
       if (frame.containsGroupBrace && stack.length > 0) stack.at(-1)!.containsGroupBrace = true;
+      if (stack.length === 0) rootEnd = undefined;
     }
   }
   recoverMalformedBracket();
@@ -481,7 +671,7 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
   // host object value (`{content:[…];…}`). Mask those on the expanded text too.
   if (code.includes("[")) code = maskBracketRegions(code, skipMap);
   if (code.includes("(")) code = maskAttachedParentheses(code, skipMap);
-  const tokens = code.split(defaultSplitRE);
+  const tokens = code.split(defaultSplitMatcher);
   if (!skipMap.size) return tokens;
   return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));
 }

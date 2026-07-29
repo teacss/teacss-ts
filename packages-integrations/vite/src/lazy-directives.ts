@@ -1,4 +1,4 @@
-import { cssIdRE, type SourceCodeTransformer } from "@teacss/core";
+import { isCssId, type SourceCodeTransformer } from "@teacss/core";
 
 type LoadDirectivesTransformer = () => Promise<SourceCodeTransformer>;
 
@@ -17,7 +17,7 @@ export function createLazyDirectivesTransformer(load: LoadDirectivesTransformer 
 
   return {
     name: "@teacss/directives",
-    idFilter: (id) => cssIdRE.test(id),
+    idFilter: isCssId,
     async transform(code, id, context) {
       if (!hasDirectiveSyntax(code.original)) return;
       const transformer = await (transformerPromise ??= load());

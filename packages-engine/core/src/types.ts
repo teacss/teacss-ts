@@ -27,7 +27,7 @@ export interface LoadConfigResult<Config = any> {
 
 export type Awaitable<T> = T | Promise<T>;
 export type Arrayable<T> = T | T[];
-export type ToArray<T> = T extends (infer U)[] ? U[] : T[];
+export type ToArray<T> = T extends any[] ? T[number][] : T extends readonly (infer U)[] ? readonly U[] : T[];
 export type ArgumentType<T> = T extends (...args: infer A) => any ? A : never;
 export type Shift<T> = T extends [_: any, ...args: infer A] ? A : never;
 export type RestArgs<T> = Shift<ArgumentType<T>>;
@@ -87,7 +87,7 @@ export interface RuleContext<Theme extends object = object> {
    * Construct a custom CSS rule.
    * Variants and selector escaping will be handled automatically.
    */
-  constructCSS: (body: CSSEntries | CSSObject, overrideSelector?: string) => string;
+  constructCSS: (body: CSSEntriesInput | CSSObjectInput, overrideSelector?: string) => string;
   /**
    * Available only when `details` option is enabled.
    */
@@ -116,45 +116,45 @@ export interface ControlSymbols {
   /**
    * Prevent merging in shortcuts
    */
-  shortcutsNoMerge: typeof SymbolShortcutsNoMerge;
+  readonly shortcutsNoMerge: typeof SymbolShortcutsNoMerge;
   /**
    * Prevent merging in rules
    */
-  noMerge: typeof SymbolNoMerge;
+  readonly noMerge: typeof SymbolNoMerge;
   /**
    * Prevent applying the `scope` option to this rule/selector
    */
-  noScope: typeof SymbolNoScope;
+  readonly noScope: typeof SymbolNoScope;
   /**
    * Additional variants applied to this rule
    */
-  variants: typeof SymbolVariants;
+  readonly variants: typeof SymbolVariants;
   /**
    * Parent selector (`@media`, `@supports`, etc.)
    */
-  parent: typeof SymbolParent;
+  readonly parent: typeof SymbolParent;
   /**
    * Selector modifier
    */
-  selector: typeof SymbolSelector;
+  readonly selector: typeof SymbolSelector;
   /**
    * Layer modifier
    */
-  layer: typeof SymbolLayer;
+  readonly layer: typeof SymbolLayer;
   /**
    * Sort modifier
    */
-  sort: typeof SymbolSort;
+  readonly sort: typeof SymbolSort;
   /**
    * Custom css body modifier
    */
-  body: typeof SymbolBody;
+  readonly body: typeof SymbolBody;
 }
 
 export interface ControlSymbolsValue {
-  [SymbolShortcutsNoMerge]: true;
-  [SymbolNoMerge]: true;
-  [SymbolNoScope]: true;
+  [SymbolShortcutsNoMerge]: boolean;
+  [SymbolNoMerge]: boolean;
+  [SymbolNoScope]: boolean;
   [SymbolVariants]: VariantHandler[] | ((handlers: VariantHandler[]) => VariantHandler[]);
   [SymbolParent]: string;
   [SymbolSelector]: (selector: string) => string;
@@ -286,7 +286,7 @@ export type CSSValues = CSSValue | CSSValue[];
 export type DynamicMatcher<Theme extends object = object> = (match: RegExpMatchArray, context: Readonly<RuleContext<Theme>>) => Awaitable<CSSValueInput | string | (CSSValueInput | string)[] | undefined> | Generator<CSSValueInput | string | undefined> | AsyncGenerator<CSSValueInput | string | undefined>;
 
 export type DynamicRule<Theme extends object = object> = [RegExp, DynamicMatcher<Theme>, RuleMeta?];
-export type StaticRule = [string, CSSObject | CSSEntries | (CSSValueInput | string)[], RuleMeta?];
+export type StaticRule = [string, CSSObjectInput | CSSEntriesInput | (CSSValueInput | string)[], RuleMeta?];
 export type Rule<Theme extends object = object> = DynamicRule<Theme> | StaticRule;
 
 export type ExpansionValue = string | CSSValue;
@@ -338,7 +338,7 @@ export interface VariantHandlerContext {
   /**
    * Rewrite the output css body. The input come in [key,value][] pairs.
    */
-  entries: CSSEntries;
+  entries: CSSEntriesInput;
   /**
    * Provide a parent selector(e.g. media query) to the output css.
    */
@@ -378,11 +378,11 @@ export interface VariantHandler {
   /**
    * Rewrite the output selector. Often be used to append pseudo classes or parents.
    */
-  selector?: (input: string, body: CSSEntries) => string | undefined;
+  selector?: (input: string, body: CSSEntriesInput) => string | undefined;
   /**
    * Rewrite the output css body. The input come in [key,value][] pairs.
    */
-  body?: (body: CSSEntries) => CSSEntries | undefined;
+  body?: (body: CSSEntriesInput) => CSSEntriesInput | undefined;
   /**
    * Provide a parent selector(e.g. media query) to the output css.
    */
@@ -714,7 +714,9 @@ export interface GeneratorOptions {
 
 export interface UserOnlyOptions<Theme extends object = object> {
   /**
-   * The theme object, will be merged with the theme provides by presets
+   * Plain theme objects are deep-merged with preset themes. Non-plain themes
+   * are atomic; use `$reset` to replace one with a plain object or
+   * `extendTheme` for class-aware composition.
    */
   theme?: Theme;
 
@@ -956,13 +958,13 @@ export interface GenerateResult<T = Set<string>> {
   layers: string[];
   getLayer: (name?: string) => string | undefined;
   getLayers: (includes?: string[], excludes?: string[]) => string;
-  setLayer: (layer: string, callback: (content: string) => Promise<string>) => Promise<string>;
+  setLayer: (layer: string, callback: (content: string) => Awaitable<string>) => Promise<string>;
   matched: T;
 }
 
 export type VariantMatchedResult<Theme extends object = object> = [raw: string, current: string, variantHandlers: VariantHandler[], variants: Set<Variant<Theme>>];
 
-export type ParsedUtil = readonly [index: number, raw: string, entries: CSSEntries, meta: RuleMeta | undefined, variantHandlers: VariantHandler[]];
+export type ParsedUtil = readonly [index: number, raw: string, entries: CSSEntriesInput, meta: RuleMeta | undefined, variantHandlers: VariantHandler[]];
 
 export type RawUtil = readonly [index: number, rawCSS: string, meta: RuleMeta | undefined];
 
@@ -998,7 +1000,7 @@ export interface CliEntryItem {
 
 export interface UtilObject {
   selector: string;
-  entries: CSSEntries;
+  entries: CSSEntriesInput;
   parent: string | undefined;
   layer: string | undefined;
   sort: number | undefined;

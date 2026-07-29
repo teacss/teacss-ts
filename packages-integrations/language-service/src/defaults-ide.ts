@@ -1,4 +1,6 @@
-import { SKIP_COMMENT_RE } from "@teacss/core";
+import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
+
+const SKIP_COMMENT_MATCHER = new RegExp(`(//\\s*?${SKIP_START_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_START_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_START_COMMENT}\\s*?-->)[\\s\\S]*?(//\\s*?${SKIP_END_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_END_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_END_COMMENT}\\s*?-->)`, "g");
 
 function readQuoted(code: string, start: number, quote: string) {
   for (let i = start + 1; i < code.length; i++) {
@@ -77,4 +79,4 @@ export const defaultIdeMatchInclude: RegExp[] = [
 /**
  * Default match includes in getMatchedPositions for IDE
  */
-export const defaultIdeMatchExclude: RegExp[] = [SKIP_COMMENT_RE];
+export const defaultIdeMatchExclude: RegExp[] = [SKIP_COMMENT_MATCHER];

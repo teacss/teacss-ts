@@ -1,10 +1,16 @@
+import { BoundedMap } from "../bounded-cache";
 import { splitClassTokens } from "../literal";
 import { type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
+import { toArray } from "./basic";
 import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
 
-const regexCache: Record<string, RegExp> = {};
+const regexCache = new BoundedMap<string, RegExp>(256, undefined, true);
+
+function snapshotStrings(values: string[]): string[] {
+  return toArray(values).map((value) => value);
+}
 
 function startsWithSeparator(input: string, offset: number, separators: string[]): boolean {
   return separators.some((separator) => input.startsWith(separator, offset));
@@ -122,16 +128,21 @@ function maskBracketLiterals(input: string, separators: string[]): string {
   return masked.join("");
 }
 
-export function makeRegexClassGroup(separators = ["-", ":"]) {
+function getRegexClassGroup(separators: string[]): RegExp {
   const key = JSON.stringify(separators);
   const separatorSource = [...separators]
     .sort((a, b) => b.length - a.length)
     .map(escapeRegExp)
     .join("|");
   const bracketSource = "\\[[^\\]]*?\\]";
-  if (!regexCache[key]) regexCache[key] = new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm");
-  regexCache[key].lastIndex = 0;
-  return regexCache[key];
+  const matcher = regexCache.getOrInsert(key, separatorSource ? new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm") : new RegExp("(?!)", "gm"));
+  matcher.lastIndex = 0;
+  return matcher;
+}
+
+export function makeRegexClassGroup(separators = ["-", ":"]) {
+  const cached = getRegexClassGroup(snapshotStrings(separators));
+  return new RegExp(cached.source, cached.flags);
 }
 
 interface VariantGroup {
@@ -140,71 +151,77 @@ interface VariantGroup {
 }
 
 export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
-  const regexClassGroup = makeRegexClassGroup(separators);
+  const stableSeparators = snapshotStrings(separators);
+  const regexClassGroup = getRegexClassGroup(stableSeparators);
   let hasChanged = false;
-  let changedThisPass: boolean;
   const source = typeof str === "string" ? str : str.original;
   let content = source;
   const prefixes = new Set<string>();
   const groupsByOffset = new Map<number, VariantGroup>();
 
-  do {
-    changedThisPass = false;
-    const masked = maskBracketLiterals(content, separators);
-    let nextContent = "";
-    let previousEnd = 0;
-    regexClassGroup.lastIndex = 0;
-    let match: RegExpExecArray | null;
+  if (depth > 0) {
+    let masked = maskBracketLiterals(content, stableSeparators);
+    let changedThisPass: boolean;
+    if (stableSeparators.some((separator) => masked.includes(`${separator}(`))) {
+      do {
+        changedThisPass = false;
+        let nextContent = "";
+        let previousEnd = 0;
+        regexClassGroup.lastIndex = 0;
+        let match: RegExpExecArray | null;
 
-    while ((match = regexClassGroup.exec(masked))) {
-      const groupOffset = match.index;
-      const [maskedFrom, maskedPre, sep, maskedBody] = match;
+        while ((match = regexClassGroup.exec(masked))) {
+          const groupOffset = match.index;
+          const [maskedFrom, maskedPre, sep, maskedBody] = match;
 
-      hasChanged = true;
-      changedThisPass = true;
-      const from = content.slice(groupOffset, groupOffset + maskedFrom.length);
-      const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
-      prefixes.add(pre + sep);
-      const bodyOffset = groupOffset + pre.length + sep.length + 1;
-      const body = content.slice(bodyOffset, bodyOffset + maskedBody.length);
-      const group: VariantGroup = { length: from.length, items: [] };
-      groupsByOffset.set(groupOffset, group);
+          hasChanged = true;
+          changedThisPass = true;
+          const from = content.slice(groupOffset, groupOffset + maskedFrom.length);
+          const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
+          prefixes.add(pre + sep);
+          const bodyOffset = groupOffset + pre.length + sep.length + 1;
+          const body = content.slice(bodyOffset, bodyOffset + maskedBody.length);
+          const group: VariantGroup = { length: from.length, items: [] };
+          groupsByOffset.set(groupOffset, group);
 
-      let itemSearchOffset = 0;
-      for (const className of splitClassTokens(body)) {
-        const relativeItemOffset = body.indexOf(className, itemSearchOffset);
-        const itemOffset = bodyOffset + relativeItemOffset;
-        itemSearchOffset = relativeItemOffset + className.length;
-        let innerItems = groupsByOffset.get(itemOffset)?.items;
-        if (innerItems) {
-          // We won't need to look up this group from this offset again.
-          // It gets added to the current group below.
-          groupsByOffset.delete(itemOffset);
-        } else {
-          innerItems = [
-            {
-              offset: itemOffset,
-              length: className.length,
-              className,
-            },
-          ];
+          let itemSearchOffset = 0;
+          for (const className of splitClassTokens(body)) {
+            const relativeItemOffset = body.indexOf(className, itemSearchOffset);
+            const itemOffset = bodyOffset + relativeItemOffset;
+            itemSearchOffset = relativeItemOffset + className.length;
+            let innerItems = groupsByOffset.get(itemOffset)?.items;
+            if (innerItems) {
+              // We won't need to look up this group from this offset again.
+              // It gets added to the current group below.
+              groupsByOffset.delete(itemOffset);
+            } else {
+              innerItems = [
+                {
+                  offset: itemOffset,
+                  length: className.length,
+                  className,
+                },
+              ];
+            }
+            for (const item of innerItems) {
+              item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, (_match, important, body) => `${important}${pre}${sep}${body}`);
+              group.items.push(item);
+            }
+          }
+          // The replacement string just needs to be the same length (so it doesn't mess up offsets)
+          // and not contain any grouping/separator characters (so any outer groups will match on
+          // the next pass). The final value of `content` won't be used; we construct the final result
+          // below using groupsByOffset.
+          nextContent += content.slice(previousEnd, groupOffset);
+          nextContent += "$".repeat(from.length);
+          previousEnd = groupOffset + from.length;
         }
-        for (const item of innerItems) {
-          item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, (_match, important, body) => `${important}${pre}${sep}${body}`);
-          group.items.push(item);
-        }
-      }
-      // The replacement string just needs to be the same length (so it doesn't mess up offsets)
-      // and not contain any grouping/separator characters (so any outer groups will match on
-      // the next pass). The final value of `content` won't be used; we construct the final result
-      // below using groupsByOffset.
-      nextContent += content.slice(previousEnd, groupOffset);
-      nextContent += "$".repeat(from.length);
-      previousEnd = groupOffset + from.length;
+        if (changedThisPass) content = nextContent + content.slice(previousEnd);
+        depth -= 1;
+        if (changedThisPass && depth) masked = maskBracketLiterals(content, stableSeparators);
+      } while (changedThisPass && depth);
     }
-    if (changedThisPass) content = nextContent + content.slice(previousEnd);
-    depth -= 1;
-  } while (changedThisPass && depth);
+  }
 
   const orderedGroups = [...groupsByOffset].sort(([left], [right]) => left - right);
   let expanded: MagicStringLike | string;
@@ -242,7 +259,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
 export function collapseVariantGroup(str: string, prefixes: string[]): string {
   const collection = new Map<string, string[]>();
 
-  const sortedPrefix = [...prefixes].sort((a, b) => b.length - a.length);
+  const sortedPrefix = snapshotStrings(prefixes).sort((a, b) => b.length - a.length);
 
   const collapsed = splitClassTokens(str)
     .map((part) => {

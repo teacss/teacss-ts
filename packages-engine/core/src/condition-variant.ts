@@ -18,7 +18,7 @@
 import { BoundedMap, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import type { ConditionResolver } from "./condition";
 import { parseConditions, resolveConditions } from "./condition";
-import { type ConditionVariantParts, createConditionVariantHandle, registerConditionVariantHandler } from "./condition-variant-metadata";
+import { type ConditionVariantParts, createConditionVariantHandle, getVariantContextConfig, registerConditionVariantHandler } from "./condition-variant-metadata";
 import { parseClassToken } from "./token";
 import type { VariantHandler, VariantObject } from "./types";
 
@@ -57,9 +57,10 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
     return cache;
   };
 
-  const getDescriptor = (conditionsRaw: string[], theme?: object): ConditionDescriptor | null => {
-    const key = conditionsRaw.join("\0");
-    const cache = cacheOf(theme);
+  const getDescriptor = (conditionsRaw: string[], theme?: object, cacheOwner?: object): ConditionDescriptor | null => {
+    // Length-prefix every segment so embedded separators cannot alias another stack.
+    const key = conditionsRaw.map((condition) => `${condition.length}:${condition}`).join("");
+    const cache = cacheOf(cacheOwner ?? theme);
     const hit = cache.get(key);
     if (hit !== undefined) {
       setBoundedMapValue(cache, key, hit);
@@ -107,7 +108,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
       const parsed = parseClassToken(matcher);
       if (parsed.conditions.length === 0) return;
 
-      const descriptor = getDescriptor(parsed.conditions, context?.theme);
+      const descriptor = getDescriptor(parsed.conditions, context?.theme, getVariantContextConfig(context));
       if (!descriptor) return;
 
       // The declaration to hand to rule matching: body + optional important `!`.

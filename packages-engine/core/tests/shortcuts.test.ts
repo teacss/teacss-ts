@@ -44,6 +44,119 @@ describe("shortcut generation", () => {
     expect(css).toBe(".boxed{color:red;background-color:gray;}");
   });
 
+  it("does not expand shortcuts when the depth limit is non-positive", async () => {
+    const g = await gen({
+      rules: [["base", { color: "red" }]],
+      shortcuts: { combo: "base" },
+    });
+    const parent = (await g.matchVariants("combo"))[0];
+    const context = g.makeContext("combo", parent);
+
+    expect(await g.expandShortcut("combo", context, 0)).toEqual(undefined);
+    expect(await g.expandShortcut("combo", context, -1)).toEqual(undefined);
+  });
+
+  it("a prefixed shortcut expands prefixed static and dynamic rules", async () => {
+    const g = await gen({
+      warn: false,
+      presets: [
+        {
+          name: "prefixed",
+          prefix: "x-",
+          rules: [
+            ["base", { color: "red" }],
+            [/^space:(.+)$/, ([, value]) => ({ padding: value })],
+          ],
+          shortcuts: { combo: "base space:4px" },
+        },
+      ],
+    });
+
+    const result = await g.generate(["x-combo"], { minify: true, preflights: false });
+
+    expect(result.css).toEqual(".x-combo{color:red;padding:4px;}");
+    expect(result.getLayer("shortcuts")).toEqual(".x-combo{color:red;padding:4px;}");
+    expect(result.getLayer("utilities")).toEqual("");
+  });
+
+  it("a prefixed shortcut can recursively expand a sibling shortcut", async () => {
+    const g = await gen({
+      warn: false,
+      presets: [
+        {
+          name: "prefixed",
+          prefix: "x-",
+          rules: [["base", { color: "red" }]],
+          shortcuts: { inner: "base", outer: "inner" },
+        },
+      ],
+    });
+
+    const result = await g.generate(["x-outer"], { minify: true, preflights: false });
+
+    expect(result.css).toEqual(".x-outer{color:red;}");
+  });
+
+  it("tries every overlapping prefix for static and dynamic shortcuts", async () => {
+    const g = await gen({
+      rules: [["base", { color: "red" }]],
+      shortcuts: [
+        ["static", "base", { prefix: ["x", "xy"] }],
+        [/^dynamic$/, () => "base", { prefix: ["x", "xy"] }],
+      ],
+    });
+
+    const result = await g.generate(["xystatic", "xydynamic"], { minify: true, preflights: false });
+
+    expect(result.matched).toEqual(new Set(["xystatic", "xydynamic"]));
+    expect(result.css).toContain(".xystatic");
+    expect(result.css).toContain(".xydynamic");
+  });
+
+  it("uses the prefix that matched an overlapping prefixed shortcut", async () => {
+    const g = await gen({
+      rules: [
+        ["base", { color: "red" }, { prefix: "x" }],
+        ["base", { color: "blue" }, { prefix: "xy" }],
+      ],
+      shortcuts: [["combo", "base", { prefix: ["x", "xy"] }]],
+    });
+
+    const result = await g.generate(["xcombo", "xycombo"], { minify: true, preflights: false });
+
+    expect(result.css).toEqual(".xcombo{color:red;}.xycombo{color:blue;}");
+
+    const parent = (await g.matchVariants("xcombo"))[0];
+    const context = g.makeContext("xcombo", parent);
+    const expanded = await g.expandShortcut("xcombo", context);
+    const stringified = expanded && (await g.stringifyShortcuts(parent, context, expanded[0], expanded[1]));
+
+    expect(stringified?.map((item) => item[2])).toEqual(["color:red;"]);
+  });
+
+  it("hides shortcut contexts when details are disabled", async () => {
+    const g = await gen({
+      details: false,
+      rules: [["base", { color: "red" }]],
+      shortcuts: { combo: "base" },
+    });
+
+    const parsed = await g.parseToken("combo");
+
+    expect(parsed?.[0][5]).toEqual(undefined);
+  });
+
+  it("preserves mixed structured and raw output order inside a shortcut", async () => {
+    const g = await gen({
+      rules: [[/^multi$/, () => [{ color: "red" }, ".combo{color:blue;}"]]],
+      shortcuts: [["combo", "multi", { layer: "utilities" }]],
+    });
+
+    const result = await g.generate(["combo"], { minify: true, preflights: false });
+
+    expect(result.css).toEqual(".combo{color:red;}.combo{color:blue;}");
+  });
+
   it("keeps bracket-literal whitespace inside a shortcut utility", async () => {
     const g = await gen({
       rules: [[/^content:\[(.+)\]$/, ([, value]) => ({ content: value })]],

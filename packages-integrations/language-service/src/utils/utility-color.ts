@@ -1,4 +1,4 @@
-import { LAYER_UTILITIES, regexScopePlaceholder, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
+import { LAYER_UTILITIES, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
 import type { Color } from "vscode-languageserver-types";
 import { getOrCreateBoundedPromise, setBoundedMapValue } from "./bounded-map";
 import { getColorString, mayAffectColorString, parseColorToRGBA } from "./color";
@@ -59,6 +59,93 @@ function compareParsedUtilities(first: StringifiedUtil, second: StringifiedUtil)
   return first[0] - second[0] || (first[4]?.sort ?? 0) - (second[4]?.sort ?? 0) || comparePresentCodeUnits(first[5]?.currentSelector, second[5]?.currentSelector) || comparePresentCodeUnits(first[1], second[1]) || compareCodeUnits(first[2], second[2]);
 }
 
+function resolveScopePlaceholders(selector: string): string {
+  let comment = false;
+  let cursor = 0;
+  let quote: string | undefined;
+  let resolved = "";
+
+  for (let index = 0; index < selector.length; index++) {
+    const char = selector[index];
+    if (comment) {
+      if (char === "*" && selector[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === "/" && selector[index + 1] === "*") {
+      comment = true;
+      index++;
+      continue;
+    }
+    if (char === "\\") {
+      index++;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (!/\s/.test(char) || selector[index + 1] !== "$" || selector[index + 2] !== "$" || !/\s/.test(selector[index + 3] ?? "")) continue;
+
+    let end = index + 4;
+    while (end < selector.length && /\s/.test(selector[end])) end++;
+    resolved += `${selector.slice(cursor, index)} `;
+    cursor = end;
+    index = end - 1;
+  }
+
+  return cursor ? resolved + selector.slice(cursor) : selector;
+}
+
+function splitParentChain(parent: string): string[] {
+  const parents: string[] = [];
+  let brackets = 0;
+  let comment = false;
+  let parentheses = 0;
+  let quote: string | undefined;
+  let start = 0;
+
+  for (let index = 0; index < parent.length; index++) {
+    const char = parent[index];
+    if (comment) {
+      if (char === "*" && parent[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+    } else if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "/" && parent[index + 1] === "*") {
+      comment = true;
+      index++;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === "(") {
+      parentheses++;
+    } else if (char === ")") {
+      if (parentheses > 0) parentheses--;
+    } else if (char === "[") {
+      brackets++;
+    } else if (char === "]") {
+      if (brackets > 0) brackets--;
+    } else if (brackets === 0 && parentheses === 0 && parent.startsWith(" $$ ", index)) {
+      parents.push(parent.slice(start, index));
+      index += 3;
+      start = index + 1;
+    }
+  }
+
+  parents.push(parent.slice(start));
+  return parents;
+}
+
 function isColorRelevantFragment(fragment: string): boolean {
   const cached = colorRelevanceCache.get(fragment);
   if (cached !== undefined) return cached;
@@ -94,7 +181,7 @@ function mergeIdenticalRuleBodies(rules: PreparedColorRule[]): void {
 
 function serializeRules(items: StringifiedUtil[], mergeSelectors: boolean, keepAll: boolean): string {
   const sorted: PreparedColorRule[] = items.sort(compareParsedUtilities).map(([, selector, body, , meta, , variantNoMerge]) => {
-    const scopedSelector = selector && !meta?.noScope ? selector.replace(regexScopePlaceholder, " ") : selector;
+    const scopedSelector = selector && !meta?.noScope ? resolveScopePlaceholders(selector) : selector;
     return [scopedSelector == null ? [] : [[scopedSelector, meta?.sort ?? 0]], body, !!(variantNoMerge ?? meta?.noMerge)];
   });
   if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
@@ -145,7 +232,7 @@ function getOrderedParsedCSS(config: TeacssGenerator["config"], parentOrders: Re
       if (!rules) continue;
       if (!parent) output.push(rules);
       else {
-        const nestedParents = parent.split(" $$ ");
+        const nestedParents = splitParentChain(parent);
         output.push(`${nestedParents.join("{")}{${rules}${"}".repeat(nestedParents.length)}`);
       }
     }

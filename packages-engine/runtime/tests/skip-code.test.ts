@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { hash } from "@teacss/core";
-import { createSkipRestore, maskSkippedCode } from "../src/skip-code";
+import { hash, SKIP_COMMENT_RE } from "@teacss/core";
+import { createSkipRestore, maskSkippedCode, stripSkippedCode } from "../src/skip-code";
 
 test("restores mapped placeholders without changing placeholder-like source text", () => {
   const first = "/* @teacss-skip-start */first/* @teacss-skip-end */";
@@ -13,6 +13,21 @@ test("restores mapped placeholders without changing placeholder-like source text
   expect(skipMap.has(authoredMarker)).toEqual(false);
   expect(masked.startsWith(authoredPlaceholder)).toEqual(true);
   expect(createSkipRestore(masked, skipMap).code).toEqual(original);
+});
+
+test("runtime skip handling is isolated from mutations to Core's exported regex", () => {
+  const original = [SKIP_COMMENT_RE.source, SKIP_COMMENT_RE.flags] as const;
+  const code = "before/* @teacss-skip-start */hidden/* @teacss-skip-end */after";
+  let stripped = "";
+
+  try {
+    SKIP_COMMENT_RE.compile("^never$", "g");
+    stripped = stripSkippedCode(code);
+  } finally {
+    SKIP_COMMENT_RE.compile(...original);
+  }
+
+  expect(stripped).toEqual("beforeafter");
 });
 
 test("avoids authored end-placeholder collisions", () => {

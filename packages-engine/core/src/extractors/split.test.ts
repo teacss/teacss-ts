@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { hash } from "../utils/source";
-import { extractorSplit, splitCode } from "./split";
+import { defaultSplitRE, extractorSplit, splitCode } from "./split";
 
 /** Meaningful tokens only (drop the empties/markup the split leaves around). */
 const tokens = (code: string) => splitCode(code).filter(Boolean);
@@ -26,6 +26,20 @@ describe("splitCode — plain tokens (no brackets)", () => {
 
   it("keeps a colon-joined utility intact (`:` is not a boundary on its own)", () => {
     expect(splitCode("hover:p:4")).toEqual(["hover:p:4"]);
+  });
+
+  it("is not affected when a caller recompiles the exported split regex", () => {
+    const original = [defaultSplitRE.source, defaultSplitRE.flags] as const;
+    let result: string[] | undefined;
+
+    try {
+      defaultSplitRE.compile("^never$", "g");
+      result = splitCode("p:4 m:2");
+    } finally {
+      defaultSplitRE.compile(...original);
+    }
+
+    expect(result).toEqual(["p:4", "m:2"]);
   });
 });
 
@@ -76,6 +90,72 @@ describe("splitCode — bracket regions survive the split", () => {
   it("does not mask JavaScript arrays that contain class tokens", () => {
     expect(tokens('const classes = ["grid-columns:5", "grid-columns:6"]')).toEqual(expect.arrayContaining(["grid-columns:5", "grid-columns:6"]));
     expect(tokens(`const classes = ['content:["hi"]', 'p:4']`)).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
+  });
+
+  it("does not let a JavaScript regex character class absorb a later bracket literal", () => {
+    const leadingClass = tokens('const pattern = /[[]/; const classes = "content:[a b] p:4"');
+    const prefixedClass = tokens('const pattern = /prefix[[]/; const classes = "content:[c d] m:2"');
+
+    expect(leadingClass.includes("content:[a b]")).toEqual(true);
+    expect(leadingClass.includes("p:4")).toEqual(true);
+    expect(prefixedClass.includes("content:[c d]")).toEqual(true);
+    expect(prefixedClass.includes("m:2")).toEqual(true);
+  });
+
+  it("keeps tracking a host regex character class across split characters", () => {
+    const spaceInRegex = tokens('const pattern = /x [ []/; const classes = "content:[e f] p:8"');
+    const semicolonInRegex = tokens('const pattern = /x;[[]/; const classes = "content:[g h] m:4"');
+
+    expect(spaceInRegex.includes("content:[e f]")).toEqual(true);
+    expect(spaceInRegex.includes("p:8")).toEqual(true);
+    expect(semicolonInRegex.includes("content:[g h]")).toEqual(true);
+    expect(semicolonInRegex.includes("m:4")).toEqual(true);
+  });
+
+  it("recognizes host regex literals after control heads and instanceof", () => {
+    const afterIf = tokens('if (ready) /x [ []/.test(value); const classes = "content:[if value] p:4"');
+    const afterWhile = tokens('while (ready) /x;[[]/.test(value); const classes = "content:[while value] m:2"');
+    const afterInstanceof = tokens('value instanceof /x [ []/; const classes = "content:[instance value] d:flex"');
+
+    expect(afterIf.includes("content:[if value]")).toEqual(true);
+    expect(afterIf.includes("p:4")).toEqual(true);
+    expect(afterWhile.includes("content:[while value]")).toEqual(true);
+    expect(afterWhile.includes("m:2")).toEqual(true);
+    expect(afterInstanceof.includes("content:[instance value]")).toEqual(true);
+    expect(afterInstanceof.includes("d:flex")).toEqual(true);
+  });
+
+  it("recognizes host regex literals after statement blocks and restricted statements", () => {
+    const afterBlock = tokens('if (ready) {} /x [ []/.test(value); const classes = "content:[block value] p:4"');
+    const afterBreak = tokens('while (ready) { break\n/x [ []/.test(value); } const classes = "content:[break value] m:2"');
+    const afterDefault = tokens('export default /x [ []/; const classes = "content:[default value] d:flex"');
+
+    expect(afterBlock.includes("content:[block value]")).toEqual(true);
+    expect(afterBlock.includes("p:4")).toEqual(true);
+    expect(afterBreak.includes("content:[break value]")).toEqual(true);
+    expect(afterBreak.includes("m:2")).toEqual(true);
+    expect(afterDefault.includes("content:[default value]")).toEqual(true);
+    expect(afterDefault.includes("d:flex")).toEqual(true);
+  });
+
+  it("does not treat division after a call as a host regex literal", () => {
+    const result = tokens('const ratio = foo() / classes["content:[division value]"] / divisor; const utility = "d:flex"');
+    const afterObject = tokens('const ratio = {} / classes["content:[object division]"] / divisor; const utility = "m:2"');
+
+    expect(result.includes("content:[division value]")).toEqual(true);
+    expect(result.includes("d:flex")).toEqual(true);
+    expect(afterObject.includes("content:[object division]")).toEqual(true);
+    expect(afterObject.includes("m:2")).toEqual(true);
+  });
+
+  it("does not treat markup closing tags as host regex literals", () => {
+    const html = extractorSplit.extract!({ code: '</div><div class="content:[a b] p:4"></div>', id: "x.html" } as never) as string[];
+    const jsx = extractorSplit.extract!({ code: '</X><X className="content:[c d] m:2"/>', id: "x.jsx" } as never) as string[];
+
+    expect(html.includes("content:[a b]")).toEqual(true);
+    expect(html.includes("p:4")).toEqual(true);
+    expect(jsx.includes("content:[c d]")).toEqual(true);
+    expect(jsx.includes("m:2")).toEqual(true);
   });
 
   it("does not mask compact object string arrays that contain class tokens", () => {
@@ -133,6 +213,17 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(splitCode("broken:fn( valid:fn({a;b}) p:4")).toEqual(["broken:fn(", "valid:fn({a;b})", "p:4"]);
     expect(splitCode("broken:fn( p:4 custom:fn({a;b})")).toEqual(["broken:fn(", "p:4", "custom:fn({a;b})"]);
     expect(splitCode("broken:fn(\nvalid:fn({c;d}) m:2")).toEqual(["broken:fn(", "valid:fn({c;d})", "m:2"]);
+  });
+
+  it("recovers a later attached function after an unclosed quote or comment in an earlier token", () => {
+    expect(splitCode(`broken:fn('unterminated custom:fn({a;b}) p:4`)).toEqual(["broken:fn(", "unterminated", "custom:fn({a;b})", "p:4"]);
+    expect(splitCode(`broken:fn("unterminated custom:fn("{a;b}") p:4`)).toEqual(["broken:fn(", "unterminated", 'custom:fn("{a;b}")', "p:4"]);
+    expect(splitCode(`broken:fn(/*unterminated custom:fn({a;b}) p:4`)).toEqual(["broken:fn(/*unterminated", "custom:fn({a;b})", "p:4"]);
+  });
+
+  it("keeps attached-function-shaped text inside a balanced quoted function literal", () => {
+    expect(splitCode(`x:fn("hello custom:fn({a;b}) world") p:4`)).toEqual(['x:fn("hello custom:fn({a;b}) world")', "p:4"]);
+    expect(splitCode(`x:fn(a "hello custom:fn({a;b}) world"{c;d}) p:4`)).toEqual(['x:fn(a "hello custom:fn({a;b}) world"{c;d})', "p:4"]);
   });
 
   it("recovers at a host-string boundary after an unmatched attached function", () => {

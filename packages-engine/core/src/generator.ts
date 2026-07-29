@@ -1,10 +1,12 @@
 import { version } from "../package.json";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
-import { isConditionVariantHandler, mergeConditionVariantHandlers } from "./condition-variant-metadata";
+import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVariantContextConfig } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { splitClassTokens } from "./literal";
+import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
+import { refreshRuleIndex } from "./rule-index";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -12,7 +14,7 @@ import type {
   ControlSymbolsEntry,
   CSSEntries,
   CSSEntriesInput,
-  CSSObject,
+  CSSObjectInput,
   CSSValueInput,
   DynamicExpansionMatcher,
   ExpansionInlineValue,
@@ -41,22 +43,25 @@ import type {
   VariantHandlerContext,
   VariantMatchedResult,
 } from "./types";
-import { BetterMap, CountableSet, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, TwoKeyMap, toArray, uniq, VirtualKey, warnOnce } from "./utils";
+import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
 
-export const symbols: ControlSymbols = {
-  shortcutsNoMerge: "$$symbol-shortcut-no-merge" as unknown as ControlSymbols["shortcutsNoMerge"],
-  noMerge: "$$symbol-no-merge" as unknown as ControlSymbols["noMerge"],
-  noScope: "$$symbol-no-scope" as unknown as ControlSymbols["noScope"],
-  variants: "$$symbol-variants" as unknown as ControlSymbols["variants"],
-  parent: "$$symbol-parent" as unknown as ControlSymbols["parent"],
-  selector: "$$symbol-selector" as unknown as ControlSymbols["selector"],
-  layer: "$$symbol-layer" as unknown as ControlSymbols["layer"],
-  sort: "$$symbol-sort" as unknown as ControlSymbols["sort"],
-  body: "$$symbol-body" as unknown as ControlSymbols["body"],
-};
+export const symbols: ControlSymbols = Object.freeze({
+  shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
+  noMerge: Symbol.for("@teacss/core/no-merge") as unknown as ControlSymbols["noMerge"],
+  noScope: Symbol.for("@teacss/core/no-scope") as unknown as ControlSymbols["noScope"],
+  variants: Symbol.for("@teacss/core/variants") as unknown as ControlSymbols["variants"],
+  parent: Symbol.for("@teacss/core/parent") as unknown as ControlSymbols["parent"],
+  selector: Symbol.for("@teacss/core/selector") as unknown as ControlSymbols["selector"],
+  layer: Symbol.for("@teacss/core/layer") as unknown as ControlSymbols["layer"],
+  sort: Symbol.for("@teacss/core/sort") as unknown as ControlSymbols["sort"],
+  body: Symbol.for("@teacss/core/body") as unknown as ControlSymbols["body"],
+});
 
 type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
+type ExpansionResult = [(string | ExpansionInlineValue)[], RuleMeta | undefined];
+type ExpansionPrefixes = readonly (string | undefined)[];
+type InternalExpansionResult = [...ExpansionResult, matchedPrefixes: ExpansionPrefixes];
 
 export interface PreparedGeneratorConfig<Theme extends object = object> {
   readonly config: ResolvedConfig<Theme>;
@@ -75,15 +80,16 @@ export interface PreparedGeneratorConfig<Theme extends object = object> {
  * keep their existing (lexicographic) ordering.
  */
 function mediaWidthSortKey(parent: string): number | null {
-  const min = parent.match(/\(min-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
+  const min = parent.match(/\(\s*min-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
   if (min) return mediaLengthToPx(min[1], min[2]);
-  const max = parent.match(/\(max-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
+  const max = parent.match(/\(\s*max-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
   if (max) return -mediaLengthToPx(max[1], max[2]);
   return null;
 }
 function mediaLengthToPx(value: string, unit?: string): number {
   const n = Number.parseFloat(value);
-  return unit === "rem" || unit === "em" ? n * 16 : n;
+  const normalizedUnit = unit?.toLowerCase();
+  return normalizedUnit === "rem" || normalizedUnit === "em" ? n * 16 : n;
 }
 
 function compareCodeUnits(left: string, right: string): number {
@@ -94,10 +100,51 @@ function comparePresentCodeUnits(left: string | undefined, right: string | undef
   return compareCodeUnits(left ?? "", right ?? "");
 }
 
+function appendOwn<T>(target: T[], value: T): void {
+  Object.defineProperty(target, target.length, { configurable: true, enumerable: true, value, writable: true });
+}
+
+function appendOwnValues<T>(target: T[], values: Iterable<T>): void {
+  for (const value of values) appendOwn(target, value);
+}
+
+function prependOwn<T>(target: T[], value: T): void {
+  for (let index = target.length; index > 0; index--) {
+    if (Object.hasOwn(target, index - 1)) {
+      Object.defineProperty(target, index, { configurable: true, enumerable: true, value: target[index - 1], writable: true });
+    } else {
+      delete target[index];
+    }
+  }
+  Object.defineProperty(target, 0, { configurable: true, enumerable: true, value, writable: true });
+}
+
 function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
   const copied = new CountableSet<T>();
   for (const key of input) copied.setCount(key, input.getCount(key));
   return copied;
+}
+
+function copyExtractedSet<T>(input: Set<T> | CountableSet<T>): Set<T> | CountableSet<T> {
+  return isCountableSet<T>(input) ? copyCountableSet(input) : new Set(input);
+}
+
+function applyExtractedSetDelta<T>(target: Set<T> | CountableSet<T>, baseline: Set<T> | CountableSet<T>, source: Set<T> | CountableSet<T>): void {
+  if (isCountableSet<T>(target) && isCountableSet<T>(baseline) && isCountableSet<T>(source)) {
+    const keys = new Set([...baseline, ...source]);
+    for (const key of keys) {
+      const nextCount = target.getCount(key) + source.getCount(key) - baseline.getCount(key);
+      if (nextCount > 0) target.setCount(key, nextCount);
+      else target.delete(key);
+    }
+    return;
+  }
+  for (const key of baseline) {
+    if (!source.has(key)) target.delete(key);
+  }
+  for (const key of source) {
+    if (!baseline.has(key)) target.add(key);
+  }
 }
 
 function* positiveTokenPayloads<Theme extends object>(tokens: readonly string[], payloads: readonly (StringifiedUtil<Theme>[] | null | undefined)[]): IterableIterator<readonly [string, StringifiedUtil<Theme>[]]> {
@@ -113,6 +160,62 @@ function validateTokenConcurrency(concurrency: number | undefined) {
   }
 }
 
+function ownValue<T>(source: object, key: PropertyKey): T | undefined {
+  return Object.hasOwn(source, key) ? (Reflect.get(source, key) as T) : undefined;
+}
+
+function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
+  let owner: object | null = source;
+  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
+function classExtensionValue<T>(source: object, key: PropertyKey): T | undefined {
+  if (Object.hasOwn(source, key)) return Reflect.get(source, key) as T;
+  let owner = Object.getPrototypeOf(source);
+  if (owner === null || owner === Object.prototype) return;
+  const constructor = Object.getOwnPropertyDescriptor(owner, "constructor")?.value;
+  if (typeof constructor !== "function" || constructor === Object) return;
+  while (owner !== null && owner !== Object.prototype) {
+    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
+function ruleMetaValue<Key extends keyof RuleMeta>(meta: RuleMeta | undefined, key: Key): RuleMeta[Key] | undefined {
+  return meta ? extensionValue<RuleMeta[Key]>(meta, key) : undefined;
+}
+
+function ownGenerateOption<Key extends keyof GenerateOptions<boolean>>(options: GenerateOptions<boolean>, key: Key): GenerateOptions<boolean>[Key] | undefined {
+  return ownValue<GenerateOptions<boolean>[Key]>(options, key);
+}
+
+interface VariantHandlerSnapshot {
+  body: VariantHandler["body"];
+  handle: VariantHandler["handle"];
+  layer: VariantHandler["layer"];
+  order: VariantHandler["order"];
+  parent: VariantHandler["parent"];
+  selector: VariantHandler["selector"];
+  sort: VariantHandler["sort"];
+  source: VariantHandler;
+}
+
+function snapshotVariantHandler(source: VariantHandler): VariantHandlerSnapshot {
+  return {
+    body: extensionValue(source, "body"),
+    handle: extensionValue(source, "handle"),
+    layer: extensionValue(source, "layer"),
+    order: extensionValue(source, "order"),
+    parent: extensionValue(source, "parent"),
+    selector: extensionValue(source, "selector"),
+    sort: extensionValue(source, "sort"),
+    source,
+  };
+}
+
 async function mapWithConcurrency<Input, Output>(values: readonly Input[], concurrency: number | undefined, transform: (value: Input) => Promise<Output>): Promise<Output[]> {
   if (concurrency === undefined || concurrency >= values.length) return await Promise.all(values.map(transform));
 
@@ -123,7 +226,8 @@ async function mapWithConcurrency<Input, Output>(values: readonly Input[], concu
     while (!stopped && nextIndex < values.length) {
       const index = nextIndex++;
       try {
-        results[index] = await transform(values[index]);
+        const value = await transform(values[index]);
+        Object.defineProperty(results, index, { configurable: true, enumerable: true, value, writable: true });
       } catch (error) {
         stopped = true;
         throw error;
@@ -138,24 +242,60 @@ function normalizedSelector(selector: string | undefined, raw: string) {
   return selector?.replaceAll(toEscapedSelector(raw), "&");
 }
 
+function matchRegex(input: string, matcher: RegExp): RegExpExecArray | null {
+  const exec = matcher.exec;
+  const flags = intrinsicRegExpFlags(matcher);
+  if (!flags.includes("g") && !flags.includes("y")) return exec.call(matcher, input);
+
+  const lastIndex = Object.getOwnPropertyDescriptor(matcher, "lastIndex");
+  if (lastIndex?.writable === false) {
+    if (exec !== nativeRegExpExec) return exec.call(matcher, input);
+    const executable = new RegExp(intrinsicRegExpSource(matcher), flags);
+    return nativeRegExpExec.call(executable, input);
+  }
+
+  matcher.lastIndex = 0;
+  try {
+    return exec.call(matcher, input);
+  } finally {
+    if (Object.getOwnPropertyDescriptor(matcher, "lastIndex")?.writable !== false) matcher.lastIndex = 0;
+  }
+}
+
 function sameStringifiedUtils<Theme extends object>(left: readonly StringifiedUtil<Theme>[], leftRaw: string, right: readonly StringifiedUtil<Theme>[], rightRaw: string) {
-  return (
-    left.length === right.length &&
-    left.every((item, index) => {
-      const other = right[index];
-      return item[2] === other[2] && normalizedSelector(item[1], leftRaw) === normalizedSelector(other[1], rightRaw) && item[3] === other[3] && item[4]?.layer === other[4]?.layer && item[4]?.sort === other[4]?.sort && item[6] === other[6];
-    })
-  );
+  const leftItems = toArray(left as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple);
+  const rightItems = toArray(right as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple);
+  if (leftItems.length !== rightItems.length) return false;
+  for (let index = 0; index < leftItems.length; index++) {
+    const item = leftItems[index];
+    const other = rightItems[index];
+    if (
+      item[2] !== other[2] ||
+      normalizedSelector(item[1], leftRaw) !== normalizedSelector(other[1], rightRaw) ||
+      item[3] !== other[3] ||
+      ruleMetaValue(item[4], "layer") !== ruleMetaValue(other[4], "layer") ||
+      ruleMetaValue(item[4], "sort") !== ruleMetaValue(other[4], "sort") ||
+      !!ruleMetaValue(item[4], "noScope") !== !!ruleMetaValue(other[4], "noScope") ||
+      !!(item[6] ?? ruleMetaValue(item[4], "noMerge")) !== !!(other[6] ?? ruleMetaValue(other[4], "noMerge"))
+    )
+      return false;
+  }
+  return true;
 }
 
-function isShortcutNoMergeEntry(entry: CSSEntries[number]): boolean {
-  return (entry as unknown as ControlSymbolsEntry)[0] === symbols.shortcutsNoMerge;
+function isStringifiedUtilTuple<Theme extends object>(value: unknown): value is StringifiedUtil<Theme> {
+  return Array.isArray(value) && Object.hasOwn(value, 0) && Object.hasOwn(value, 1) && Object.hasOwn(value, 2) && Object.hasOwn(value, 3) && Object.hasOwn(value, 4) && Object.hasOwn(value, 5) && Object.hasOwn(value, 6);
 }
 
-function lastShortcutNoMergeValue(entries: CSSEntries): unknown {
+function isShortcutNoMergeEntry(entry: CSSEntriesInput[number]): boolean {
+  return Object.hasOwn(entry, 0) && (entry as unknown as ControlSymbolsEntry)[0] === symbols.shortcutsNoMerge;
+}
+
+function lastShortcutNoMergeValue(entries: CSSEntriesInput): unknown {
   for (let index = entries.length - 1; index >= 0; index--) {
+    if (!Object.hasOwn(entries, index)) continue;
     const entry = entries[index];
-    if (isShortcutNoMergeEntry(entry)) return (entry as unknown as ControlSymbolsEntry)[1];
+    if (isShortcutNoMergeEntry(entry)) return Object.hasOwn(entry, 1) ? (entry as unknown as ControlSymbolsEntry)[1] : undefined;
   }
 }
 
@@ -163,12 +303,12 @@ function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHand
   const combined = [...innerHandlers, ...outerHandlers];
   const conditionHandlers: VariantHandler[] = [];
   for (let index = outerHandlers.length - 1; index >= 0; index--) {
-    if (isConditionVariantHandler(outerHandlers[index])) conditionHandlers.push(outerHandlers[index]);
+    if (isConditionVariantHandler(outerHandlers[index])) appendOwn(conditionHandlers, outerHandlers[index]);
   }
   // Recursive expansions accumulate handlers from the leaf outward. Fold the
   // structured condition roles in the opposite, semantic outer-to-inner order.
   for (let index = innerHandlers.length - 1; index >= 0; index--) {
-    if (isConditionVariantHandler(innerHandlers[index])) conditionHandlers.push(innerHandlers[index]);
+    if (isConditionVariantHandler(innerHandlers[index])) appendOwn(conditionHandlers, innerHandlers[index]);
   }
   if (conditionHandlers.length < 2) return combined;
 
@@ -181,9 +321,9 @@ function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHand
   let insertedCondition = false;
   for (const handler of combined) {
     if (!isConditionVariantHandler(handler)) {
-      result.push(handler);
+      appendOwn(result, handler);
     } else if (!insertedCondition) {
-      result.push(mergedCondition);
+      appendOwn(result, mergedCondition);
       insertedCondition = true;
     }
   }
@@ -194,9 +334,16 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
   const targetsWithSelectors = new Map<string, PreparedRule>();
   const targetsWithoutSelectors = new Map<string, PreparedRule>();
   let writeIndex = 0;
+  let previousBody: string | undefined;
 
   for (const current of ascendingRules) {
     const [selectorSortPair, body, noMerge] = current;
+    if (previousBody !== undefined && body !== previousBody) {
+      targetsWithSelectors.clear();
+      targetsWithoutSelectors.clear();
+    }
+    previousBody = body;
+
     if (noMerge) {
       ascendingRules[writeIndex++] = current;
       continue;
@@ -211,7 +358,7 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
       continue;
     }
 
-    if (hasSelectors) target[0].push(...selectorSortPair);
+    if (hasSelectors) appendOwnValues(target[0], selectorSortPair);
   }
   ascendingRules.length = writeIndex;
 }
@@ -231,8 +378,569 @@ function compareParents(parentOrders: Map<string, number>, a: string, b: string)
   return compareCodeUnits(a, b);
 }
 
+function wrapWithParents(parent: string, css: string, nl = ""): string {
+  const parents = splitParentChain(parent);
+  return `${parents.join("{")}{${nl}${css}${nl}${"}".repeat(parents.length)}`;
+}
+
+function splitParentChain(parent: string): string[] {
+  const parents: string[] = [];
+  let brackets = 0;
+  let comment = false;
+  let parentheses = 0;
+  let quote: string | undefined;
+  let start = 0;
+  for (let index = 0; index < parent.length; index++) {
+    const char = parent[index];
+    if (comment) {
+      if (char === "*" && parent[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+    } else if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "/" && parent[index + 1] === "*") {
+      comment = true;
+      index++;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === "(") {
+      parentheses++;
+    } else if (char === ")") {
+      if (parentheses > 0) parentheses--;
+    } else if (char === "[") {
+      brackets++;
+    } else if (char === "]") {
+      if (brackets > 0) brackets--;
+    } else if (brackets === 0 && parentheses === 0 && parent.startsWith(" $$ ", index)) {
+      appendOwn(parents, parent.slice(start, index));
+      index += 3;
+      start = index + 1;
+    }
+  }
+  appendOwn(parents, parent.slice(start));
+  return parents;
+}
+
+function findScopePlaceholders(css: string): Array<readonly [start: number, end: number]> {
+  const ranges: Array<readonly [number, number]> = [];
+  let comment = false;
+  let quote: string | undefined;
+
+  for (let index = 0; index < css.length; index++) {
+    const char = css[index];
+    if (comment) {
+      if (char === "*" && css[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === "/" && css[index + 1] === "*") {
+      comment = true;
+      index++;
+      continue;
+    }
+    if (char === "\\") {
+      index++;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (!/\s/.test(char) || css[index + 1] !== "$" || css[index + 2] !== "$" || !/\s/.test(css[index + 3] ?? "")) continue;
+
+    let end = index + 4;
+    while (end < css.length && /\s/.test(css[end])) end++;
+    appendOwn(ranges, [index, end]);
+    index = end - 1;
+  }
+
+  return ranges;
+}
+
+function resolveScopePlaceholders(css: string, scope?: string): string {
+  const ranges = findScopePlaceholders(css);
+  if (!ranges.length) return css;
+
+  let cursor = 0;
+  let resolved = "";
+  for (const [start, end] of ranges) {
+    resolved += css.slice(cursor, start);
+    resolved += start === 0 || css[start - 1] === "{" || css[start - 1] === "," ? (scope ? `${scope} ` : "") : scope ? ` ${scope} ` : " ";
+    cursor = end;
+  }
+  return resolved + css.slice(cursor);
+}
+
+interface MutableObjectSnapshot {
+  complete: boolean;
+  kind: "object";
+  properties: MutablePropertySnapshot[];
+  prototype: object | null;
+  regexpFlags?: string;
+  regexpSource?: string;
+  value: object;
+}
+
+interface MutablePropertySnapshot {
+  configurable: boolean;
+  enumerable: boolean;
+  get?: (() => unknown) | undefined;
+  key: PropertyKey;
+  observedValue?: MutableValueSnapshot;
+  set?: ((value: unknown) => void) | undefined;
+  value?: MutableValueSnapshot;
+  writable?: boolean;
+}
+
+interface MutablePrimitiveSnapshot {
+  kind: "primitive";
+  value: unknown;
+}
+
+interface MutableIdentitySnapshot {
+  complete: boolean;
+  kind: "identity";
+  value: object;
+}
+
+interface RegExpExecSnapshot {
+  configurable: boolean;
+  enumerable: boolean;
+  get?: (() => RegExp["exec"]) | undefined;
+  owner: object;
+  set?: ((value: RegExp["exec"]) => void) | undefined;
+  value?: RegExp["exec"];
+  writable?: boolean;
+}
+
+interface MutableRegExpIdentitySnapshot {
+  complete: boolean;
+  exec: RegExpExecSnapshot | undefined;
+  flags: string;
+  kind: "regexp-identity";
+  source: string;
+  value: RegExp;
+}
+
+interface MutableSnapshotOptions {
+  functionsByIdentity?: boolean;
+  ignoreRegExpLastIndex?: boolean;
+}
+
+type MutableValueSnapshot = MutableIdentitySnapshot | MutableObjectSnapshot | MutablePrimitiveSnapshot | MutableRegExpIdentitySnapshot;
+
+const intrinsicFunctionPrototypes = new Set<object>([Function.prototype, Object.getPrototypeOf(async () => {}), Object.getPrototypeOf(function* () {}), Object.getPrototypeOf(async function* () {})]);
+const standardFunctionKeys = new Set<PropertyKey>(["arguments", "caller", "length", "name", "prototype"]);
+
+function hasOnlyStandardFunctionKeys(value: object): boolean {
+  return Reflect.ownKeys(value).every((key) => standardFunctionKeys.has(key));
+}
+
+function captureRegExpExec(value: RegExp): RegExpExecSnapshot | undefined {
+  let owner: object | null = value;
+  while (owner !== null) {
+    const descriptor = Object.getOwnPropertyDescriptor(owner, "exec");
+    if (descriptor) {
+      return {
+        configurable: !!descriptor.configurable,
+        enumerable: !!descriptor.enumerable,
+        get: "get" in descriptor ? (descriptor.get as (() => RegExp["exec"]) | undefined) : undefined,
+        owner,
+        set: "set" in descriptor ? (descriptor.set as ((value: RegExp["exec"]) => void) | undefined) : undefined,
+        value: "value" in descriptor ? (descriptor.value as RegExp["exec"]) : undefined,
+        writable: "value" in descriptor ? !!descriptor.writable : undefined,
+      };
+    }
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
+function isRegExpExecCurrent(value: RegExp, snapshot: RegExpExecSnapshot | undefined): boolean {
+  const current = captureRegExpExec(value);
+  return current?.owner === snapshot?.owner && current?.configurable === snapshot?.configurable && current?.enumerable === snapshot?.enumerable && current?.get === snapshot?.get && current?.set === snapshot?.set && current?.value === snapshot?.value && current?.writable === snapshot?.writable;
+}
+
+function hasOnlyStandardRegExpKeys(value: RegExp): boolean {
+  return Reflect.ownKeys(value).every((key) => key === "lastIndex");
+}
+
+function captureMutableValue(value: unknown, seen = new WeakMap<object, MutableObjectSnapshot>(), options: MutableSnapshotOptions = {}): MutableValueSnapshot {
+  if (value === null || (typeof value !== "object" && typeof value !== "function")) return { kind: "primitive", value };
+  if (options.functionsByIdentity && typeof value === "function") {
+    return { complete: hasOnlyStandardFunctionKeys(value), kind: "identity", value };
+  }
+  if (options.ignoreRegExpLastIndex && value instanceof RegExp) {
+    const exec = captureRegExpExec(value);
+    return {
+      complete: exec?.owner === RegExp.prototype && exec.value === nativeRegExpExec && Object.getPrototypeOf(value) === RegExp.prototype && hasOnlyStandardRegExpKeys(value),
+      exec,
+      flags: intrinsicRegExpFlags(value),
+      kind: "regexp-identity",
+      source: intrinsicRegExpSource(value),
+      value,
+    };
+  }
+
+  const existing = seen.get(value);
+  if (existing) return existing;
+
+  const prototype = Object.getPrototypeOf(value);
+  const regexp = prototype === RegExp.prototype ? (value as RegExp) : undefined;
+  const snapshot: MutableObjectSnapshot = {
+    complete: prototype === null || prototype === Object.prototype || prototype === Array.prototype || intrinsicFunctionPrototypes.has(prototype) || prototype === RegExp.prototype,
+    kind: "object",
+    properties: [],
+    prototype,
+    regexpFlags: regexp && intrinsicRegExpFlags(regexp),
+    regexpSource: regexp && intrinsicRegExpSource(regexp),
+    value,
+  };
+  seen.set(value, snapshot);
+  for (const key of Reflect.ownKeys(value)) {
+    if (options.ignoreRegExpLastIndex && regexp && key === "lastIndex") continue;
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor) continue;
+    const property: MutablePropertySnapshot = {
+      configurable: !!descriptor.configurable,
+      enumerable: !!descriptor.enumerable,
+      key,
+    };
+    if ("value" in descriptor) {
+      property.value = captureMutableValue(descriptor.value, seen, options);
+      if (!isMutableSnapshotComplete(property.value)) snapshot.complete = false;
+      try {
+        const observedValue = Reflect.get(value, key);
+        property.observedValue = captureMutableValue(observedValue, seen, options);
+        if (!Object.is(observedValue, descriptor.value) || !isMutableSnapshotComplete(property.observedValue)) snapshot.complete = false;
+      } catch {
+        // A Proxy can expose state that is not represented by its target's
+        // property descriptors. Treat an unreadable observation as uncacheable.
+        snapshot.complete = false;
+      }
+      property.writable = !!descriptor.writable;
+    } else {
+      snapshot.complete = false;
+      property.get = descriptor.get;
+      property.set = descriptor.set;
+    }
+    appendOwn(snapshot.properties, property);
+  }
+  return snapshot;
+}
+
+function isMutableValueCurrent(value: unknown, snapshot: MutableValueSnapshot, seen = new Map<MutableObjectSnapshot, object>()): boolean {
+  if (snapshot.kind === "primitive") return Object.is(value, snapshot.value);
+  if (snapshot.kind === "identity") return value === snapshot.value && (!snapshot.complete || hasOnlyStandardFunctionKeys(snapshot.value));
+  if (snapshot.kind === "regexp-identity") {
+    return value === snapshot.value && value instanceof RegExp && isRegExpExecCurrent(value, snapshot.exec) && intrinsicRegExpSource(value) === snapshot.source && intrinsicRegExpFlags(value) === snapshot.flags && (!snapshot.complete || hasOnlyStandardRegExpKeys(value));
+  }
+  if (value !== snapshot.value || value === null || (typeof value !== "object" && typeof value !== "function") || Object.getPrototypeOf(value) !== snapshot.prototype) return false;
+  if (snapshot.regexpSource !== undefined && (intrinsicRegExpSource(value as RegExp) !== snapshot.regexpSource || intrinsicRegExpFlags(value as RegExp) !== snapshot.regexpFlags)) return false;
+
+  const previous = seen.get(snapshot);
+  if (previous) return previous === value;
+  seen.set(snapshot, value);
+
+  const keys = Reflect.ownKeys(value).filter((key) => !(snapshot.regexpSource !== undefined && key === "lastIndex" && !snapshot.properties.some((property) => property.key === key)));
+  if (keys.length !== snapshot.properties.length) return false;
+  for (let index = 0; index < keys.length; index++) {
+    const property = snapshot.properties[index];
+    const key = keys[index];
+    if (key !== property.key) return false;
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !!descriptor.configurable !== property.configurable || !!descriptor.enumerable !== property.enumerable) return false;
+    if ("value" in descriptor) {
+      if (property.value === undefined || !!descriptor.writable !== property.writable || !isMutableValueCurrent(descriptor.value, property.value, seen)) return false;
+      if (property.observedValue !== undefined) {
+        let observedValue: unknown;
+        try {
+          observedValue = Reflect.get(value, key);
+        } catch {
+          return false;
+        }
+        if (!isMutableValueCurrent(observedValue, property.observedValue, seen)) return false;
+      }
+    } else if (property.value !== undefined || descriptor.get !== property.get || descriptor.set !== property.set) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isMutableSnapshotComplete(snapshot: MutableValueSnapshot): boolean {
+  return snapshot.kind === "primitive" || snapshot.complete;
+}
+
+interface IndexedRuleSnapshot<Theme extends object> {
+  body: Rule<Theme>[1];
+  bodySnapshot: MutableValueSnapshot;
+  matcherFlags: string | undefined;
+  matcherSnapshot: MutableValueSnapshot;
+  matcherSource: string | undefined;
+  matcher: Rule<Theme>[0];
+  meta: RuleMeta | undefined;
+  metaOwn: boolean;
+  metaSnapshot: MutableValueSnapshot;
+  rule: Rule<Theme>;
+}
+
+function captureRuleSnapshot<Theme extends object>(rules: readonly Rule<Theme>[]): IndexedRuleSnapshot<Theme>[] {
+  const snapshots = new Array<IndexedRuleSnapshot<Theme>>(rules.length);
+  for (let index = 0; index < rules.length; index++) {
+    if (!Object.hasOwn(rules, index)) continue;
+    const rule = rules[index];
+    const metaOwn = Object.hasOwn(rule, 2);
+    const meta = metaOwn ? rule[2] : undefined;
+    const matcherSnapshot = captureMutableValue(rule[0], undefined, { functionsByIdentity: true, ignoreRegExpLastIndex: true });
+    const snapshot: IndexedRuleSnapshot<Theme> = {
+      body: rule[1],
+      bodySnapshot: captureMutableValue(rule[1], undefined, { functionsByIdentity: true, ignoreRegExpLastIndex: true }),
+      matcherFlags: rule[0] instanceof RegExp ? intrinsicRegExpFlags(rule[0]) : undefined,
+      matcherSnapshot,
+      matcherSource: rule[0] instanceof RegExp ? intrinsicRegExpSource(rule[0]) : undefined,
+      matcher: rule[0],
+      meta,
+      metaOwn,
+      metaSnapshot: captureMutableValue(meta, undefined, { functionsByIdentity: true, ignoreRegExpLastIndex: true }),
+      rule,
+    };
+    Object.defineProperty(snapshots, index, {
+      configurable: true,
+      enumerable: true,
+      value: snapshot,
+      writable: true,
+    });
+  }
+  return snapshots;
+}
+
+function isRuleSnapshotCurrent<Theme extends object>(rules: readonly Rule<Theme>[], snapshots: readonly IndexedRuleSnapshot<Theme>[]): boolean {
+  if (rules.length !== snapshots.length) return false;
+  for (let index = 0; index < rules.length; index++) {
+    const ruleOwn = Object.hasOwn(rules, index);
+    if (ruleOwn !== Object.hasOwn(snapshots, index)) return false;
+    if (!ruleOwn) continue;
+    const rule = rules[index];
+    const snapshot = snapshots[index];
+    const metaOwn = Object.hasOwn(rule, 2);
+    const meta = metaOwn ? rule[2] : undefined;
+    if (!Object.hasOwn(rule, 0) || !Object.hasOwn(rule, 1) || metaOwn !== snapshot.metaOwn) return false;
+    if (
+      rule !== snapshot.rule ||
+      rule[0] !== snapshot.matcher ||
+      rule[1] !== snapshot.body ||
+      meta !== snapshot.meta ||
+      !isMutableValueCurrent(rule[0], snapshot.matcherSnapshot) ||
+      (rule[0] instanceof RegExp && (intrinsicRegExpSource(rule[0]) !== snapshot.matcherSource || intrinsicRegExpFlags(rule[0]) !== snapshot.matcherFlags))
+    )
+      return false;
+    if (!isMutableValueCurrent(rule[1], snapshot.bodySnapshot) || !isMutableValueCurrent(meta, snapshot.metaSnapshot)) return false;
+  }
+  return true;
+}
+
+function isRuleSnapshotComplete<Theme extends object>(snapshots: readonly IndexedRuleSnapshot<Theme>[]): boolean {
+  for (let index = 0; index < snapshots.length; index++) {
+    if (!Object.hasOwn(snapshots, index)) continue;
+    const { bodySnapshot, matcherSnapshot, metaSnapshot } = snapshots[index];
+    if (!isMutableSnapshotComplete(bodySnapshot) || !isMutableSnapshotComplete(matcherSnapshot) || !isMutableSnapshotComplete(metaSnapshot)) return false;
+  }
+  return true;
+}
+
+const preparedCacheConfigKeys = ["blocklist", "details", "envMode", "extractors", "layers", "mergeSelectors", "outputToCssLayers", "postprocess", "preflights", "preprocess", "safelist", "separators", "shortcuts", "shortcutsLayer", "sortLayers", "theme", "variants", "warn"] as const;
+type PreparedCacheConfigKey = (typeof preparedCacheConfigKeys)[number];
+interface PreparedCacheFieldSnapshot<Theme extends object> {
+  complete: boolean;
+  isCurrent: (config: ResolvedConfig<Theme>) => boolean;
+  key: PreparedCacheConfigKey;
+}
+type PreparedCacheSnapshot<Theme extends object = object> = PreparedCacheFieldSnapshot<Theme>[];
+
+function captureMutablePreparedField<Theme extends object>(config: ResolvedConfig<Theme>, key: PreparedCacheConfigKey, options: MutableSnapshotOptions = {}): PreparedCacheFieldSnapshot<Theme> {
+  const snapshot = captureMutableValue(config[key], undefined, options);
+  return {
+    complete: isMutableSnapshotComplete(snapshot),
+    isCurrent: (current) => isMutableValueCurrent(current[key], snapshot),
+    key,
+  };
+}
+
+interface ExtensionFieldSnapshot {
+  complete: boolean;
+  configurable?: boolean;
+  enumerable?: boolean;
+  get?: (() => unknown) | undefined;
+  owner?: object;
+  set?: ((value: unknown) => void) | undefined;
+  value?: MutableValueSnapshot;
+  writable?: boolean;
+}
+
+function extensionProperty(source: object, key: PropertyKey): { descriptor: PropertyDescriptor; owner: object } | undefined {
+  let owner: object | null = source;
+  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    const descriptor = Object.getOwnPropertyDescriptor(owner, key);
+    if (descriptor) return { descriptor, owner };
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
+function captureExtensionField(source: object, key: PropertyKey): ExtensionFieldSnapshot {
+  const property = extensionProperty(source, key);
+  if (!property) {
+    const value = captureMutableValue(undefined);
+    return { complete: true, value };
+  }
+  const { descriptor, owner } = property;
+  if (!("value" in descriptor)) {
+    return {
+      complete: false,
+      configurable: !!descriptor.configurable,
+      enumerable: !!descriptor.enumerable,
+      get: descriptor.get,
+      owner,
+      set: descriptor.set,
+    };
+  }
+  const value = captureMutableValue(descriptor.value, undefined, { functionsByIdentity: true, ignoreRegExpLastIndex: true });
+  return {
+    complete: isMutableSnapshotComplete(value),
+    configurable: !!descriptor.configurable,
+    enumerable: !!descriptor.enumerable,
+    owner,
+    value,
+    writable: !!descriptor.writable,
+  };
+}
+
+function isExtensionFieldCurrent(source: object, key: PropertyKey, snapshot: ExtensionFieldSnapshot): boolean {
+  const property = extensionProperty(source, key);
+  if (!property) return snapshot.owner === undefined && snapshot.value !== undefined && isMutableValueCurrent(undefined, snapshot.value);
+  const { descriptor, owner } = property;
+  if (owner !== snapshot.owner || !!descriptor.configurable !== snapshot.configurable || !!descriptor.enumerable !== snapshot.enumerable) return false;
+  if (!("value" in descriptor)) return snapshot.value === undefined && descriptor.get === snapshot.get && descriptor.set === snapshot.set;
+  return snapshot.value !== undefined && !!descriptor.writable === snapshot.writable && isMutableValueCurrent(descriptor.value, snapshot.value);
+}
+
+function captureKnownArrayPreparedField<Theme extends object>(config: ResolvedConfig<Theme>, key: PreparedCacheConfigKey, fields: readonly PropertyKey[]): PreparedCacheFieldSnapshot<Theme> {
+  const source = config[key];
+  if (!Array.isArray(source)) return captureMutablePreparedField(config, key, { functionsByIdentity: true, ignoreRegExpLastIndex: true });
+  const entries = Array.from({ length: source.length }, (_, index) => {
+    const own = Object.hasOwn(source, index);
+    const entry = own ? source[index] : undefined;
+    const values = own && entry != null && (typeof entry === "object" || typeof entry === "function") ? fields.map((field) => captureExtensionField(entry, field)) : fields.map(() => captureExtensionField(Object.create(null), ""));
+    return { entry, own, values };
+  });
+  const knownFields = new Set(fields);
+  const complete = entries.every(({ entry, own, values }) => {
+    if (!own || entry == null || (typeof entry !== "object" && typeof entry !== "function")) return true;
+    const prototype = Object.getPrototypeOf(entry);
+    return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(entry).every((field) => knownFields.has(field)) && values.every((valueSnapshot) => valueSnapshot.complete);
+  });
+  return {
+    complete,
+    isCurrent(current) {
+      const value = current[key];
+      if (value !== source || !Array.isArray(value) || value.length !== entries.length) return false;
+      for (let index = 0; index < entries.length; index++) {
+        const snapshot = entries[index];
+        if (Object.hasOwn(value, index) !== snapshot.own) return false;
+        if (!snapshot.own) continue;
+        const entry = value[index];
+        if (entry !== snapshot.entry) return false;
+        if (entry != null && (typeof entry === "object" || typeof entry === "function")) {
+          if (complete && ((Object.getPrototypeOf(entry) !== Object.prototype && Object.getPrototypeOf(entry) !== null) || !Reflect.ownKeys(entry).every((field) => knownFields.has(field)))) return false;
+          for (let fieldIndex = 0; fieldIndex < fields.length; fieldIndex++) {
+            if (!isExtensionFieldCurrent(entry, fields[fieldIndex], snapshot.values[fieldIndex])) return false;
+          }
+        }
+      }
+      return true;
+    },
+    key,
+  };
+}
+
+function captureKnownObjectPreparedField<Theme extends object>(config: ResolvedConfig<Theme>, key: PreparedCacheConfigKey, fields: readonly PropertyKey[]): PreparedCacheFieldSnapshot<Theme> {
+  const source = config[key];
+  if (source == null || (typeof source !== "object" && typeof source !== "function")) {
+    return {
+      complete: true,
+      isCurrent: (current) => Object.is(current[key], source),
+      key,
+    };
+  }
+  const values = fields.map((field) => captureExtensionField(source, field));
+  const knownFields = new Set(fields);
+  const prototype = Object.getPrototypeOf(source);
+  const complete = (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(source).every((field) => knownFields.has(field)) && values.every((snapshot) => snapshot.complete);
+  return {
+    complete,
+    isCurrent(current) {
+      const value = current[key];
+      if (value !== source || value == null || (typeof value !== "object" && typeof value !== "function")) return false;
+      if (complete && ((Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null) || !Reflect.ownKeys(value).every((field) => knownFields.has(field)))) return false;
+      return fields.every((field, index) => isExtensionFieldCurrent(value, field, values[index]));
+    },
+    key,
+  };
+}
+
+function capturePreparedCacheSnapshot<Theme extends object>(config: ResolvedConfig<Theme>): PreparedCacheSnapshot<Theme> {
+  return preparedCacheConfigKeys.map((key) => {
+    switch (key) {
+      case "extractors":
+        return captureKnownArrayPreparedField(config, key, ["name", "order", "extract"]);
+      case "preflights":
+        return captureKnownArrayPreparedField(config, key, ["getCSS", "layer"]);
+      case "variants":
+        return captureKnownArrayPreparedField(config, key, ["match", "multiPass", "order"]);
+      case "outputToCssLayers":
+        return captureKnownObjectPreparedField(config, key, ["allLayers", "cssLayerName"]);
+      case "shortcuts": {
+        const shortcuts = config.shortcuts as unknown as Rule<Theme>[];
+        const snapshot = captureRuleSnapshot(shortcuts);
+        return {
+          complete: isRuleSnapshotComplete(snapshot),
+          isCurrent: (current) => current.shortcuts === config.shortcuts && isRuleSnapshotCurrent(current.shortcuts as unknown as Rule<Theme>[], snapshot),
+          key,
+        };
+      }
+      case "sortLayers":
+        return captureMutablePreparedField(config, key, { functionsByIdentity: true, ignoreRegExpLastIndex: true });
+      case "blocklist":
+      case "postprocess":
+      case "preprocess":
+      case "safelist":
+        return captureMutablePreparedField(config, key, { functionsByIdentity: true, ignoreRegExpLastIndex: true });
+      default:
+        return captureMutablePreparedField(config, key);
+    }
+  });
+}
+
+function isPreparedCacheSnapshotCurrent<Theme extends object>(config: ResolvedConfig<Theme>, snapshots: PreparedCacheSnapshot<Theme>): boolean {
+  return snapshots.every((snapshot) => snapshot.isCurrent(config));
+}
+
+function isPreparedCacheSnapshotComplete<Theme extends object>(snapshots: PreparedCacheSnapshot<Theme>): boolean {
+  return snapshots.every(({ complete }) => complete);
+}
+
 interface GenerateResultOptions<Theme extends object, Matched> {
+  authoredOutputOrders: WeakMap<object, AuthoredOutputOrder>;
   config: ResolvedConfig<Theme>;
+  currentSelectors: WeakMap<object, string>;
   layerSet: Set<string>;
   matched: Matched;
   minify: boolean;
@@ -241,22 +949,183 @@ interface GenerateResultOptions<Theme extends object, Matched> {
   preflightsMap: Record<string, string>;
   scope: string | undefined;
   sheet: Map<string, StringifiedUtil<Theme>[]>;
+  shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
 }
 
-function createGenerateResult<Theme extends object, Matched>({ config, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
+interface AuthoredOutputOrder {
+  group: object;
+  index: number;
+}
+
+interface ConstructedCSSPart {
+  body: string;
+  layer: string | undefined;
+  noMerge: boolean | undefined;
+  parent: string | undefined;
+  parentOrder: number | undefined;
+  selector: string;
+  sort: number | undefined;
+}
+
+interface ShortcutMergeOrder<Theme extends object> {
+  components?: readonly StringifiedUtil<Theme>[];
+  flatten: boolean;
+  group: object;
+  original?: StringifiedUtil<Theme>;
+}
+
+function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
-  const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
-  const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b)));
-  const layers = sortLayers(Array.from(layerSet));
+  const configuredLayers = { ...config.layers };
+  const mergeSelectors = config.mergeSelectors;
+  const sortLayerNames = config.sortLayers;
+  const layerOrder = (layer: string) => (Object.hasOwn(configuredLayers, layer) ? (configuredLayers[layer] ?? 0) : 0);
+  const sortLayers = (layers: string[]) =>
+    toArray(
+      sortLayerNames.call(
+        config,
+        layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b)),
+      ),
+    ).map((layer) => layer);
+  const orderedLayers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
   const singleSheetLayer = layerSet.size === 1 ? layerSet.values().next().value : undefined;
   let singleLayerSheet: [string, StringifiedUtil<Theme>[]][] | undefined;
   let sheetByLayer: Map<string, [string, StringifiedUtil<Theme>[]][]> | undefined;
   const outputCssLayers = config.outputToCssLayers;
+  const cssLayerName = typeof outputCssLayers === "object" ? classExtensionValue<NonNullable<(typeof outputCssLayers)["cssLayerName"]>>(outputCssLayers, "cssLayerName") : undefined;
+  const outputAllCssLayers = typeof outputCssLayers === "object" ? classExtensionValue<boolean>(outputCssLayers, "allLayers") : undefined;
+  const allCssLayers = outputAllCssLayers ? sortLayers(Object.keys(configuredLayers)) : undefined;
+  const layerAliasCache = new Map<string, string | null>();
   const getLayerAlias = (layer: string) => {
+    const cached = layerAliasCache.get(layer);
+    if (cached !== undefined || layerAliasCache.has(layer)) return cached!;
     let alias: string | undefined | null = layer;
-    if (typeof outputCssLayers === "object") alias = outputCssLayers.cssLayerName?.(layer);
-    return alias === null ? null : (alias ?? layer);
+    if (cssLayerName && typeof outputCssLayers === "object") alias = cssLayerName.call(outputCssLayers, layer);
+    const resolved = alias === null ? null : (alias ?? layer);
+    layerAliasCache.set(layer, resolved);
+    return resolved;
+  };
+  if (outputCssLayers) {
+    for (const layer of uniq([...orderedLayers, ...(allCssLayers ?? [])])) getLayerAlias(layer);
+  }
+
+  const sortUtilities = (items: StringifiedUtil<Theme>[]): StringifiedUtil<Theme>[] => {
+    interface SortRecord {
+      authored: AuthoredOutputOrder | undefined;
+      body: string;
+      currentSelector: string | undefined;
+      item: StringifiedUtil<Theme>;
+      noMerge: boolean;
+      noScope: boolean;
+      ruleIndex: number;
+      selector: string | undefined;
+      sort: number;
+    }
+    interface SortBlock {
+      authoredGroup: object | undefined;
+      records: SortRecord[];
+      representative: SortRecord;
+    }
+
+    const compareRecords = (a: SortRecord, b: SortRecord) =>
+      a.ruleIndex - b.ruleIndex || a.sort - b.sort || comparePresentCodeUnits(a.currentSelector, b.currentSelector) || Number(b.noScope) - Number(a.noScope) || Number(b.noMerge) - Number(a.noMerge) || comparePresentCodeUnits(a.selector, b.selector) || comparePresentCodeUnits(a.body, b.body) || 0;
+    const sameAuthoredPriority = (a: SortRecord, b: SortRecord) => a.ruleIndex === b.ruleIndex && a.sort === b.sort;
+    const blocks: SortBlock[] = [];
+    const authoredBlocks = new Map<object, SortBlock[]>();
+
+    // Flatten shortcut declaration bundles before sorting. Components that stay
+    // adjacent are folded back together below, while any genuinely interleaved
+    // utility naturally keeps the bundle split. This uses the complete ordering
+    // relation (including selector metadata and ties) without an O(n²) barrier scan.
+    const sortableItems = items.flatMap((item) => shortcutMergeOrders.get(item)?.components ?? [item]);
+    for (const item of sortableItems) {
+      const record: SortRecord = {
+        authored: authoredOutputOrders.get(item),
+        body: item[2],
+        currentSelector: currentSelectors.get(item) ?? item[5]?.currentSelector,
+        item,
+        noMerge: !!(item[6] ?? ruleMetaValue(item[4], "noMerge")),
+        noScope: !!ruleMetaValue(item[4], "noScope"),
+        ruleIndex: item[0],
+        selector: item[1],
+        sort: ruleMetaValue(item[4], "sort") || 0,
+      };
+      const group = record.authored?.group;
+      if (!group) {
+        appendOwn(blocks, { authoredGroup: undefined, records: [record], representative: record });
+        continue;
+      }
+
+      const candidates = authoredBlocks.get(group);
+      // Authored order is a tie-breaker, not a replacement for rule/sort
+      // priority. Multi-output rules remain stable within one priority only.
+      const block = candidates?.find((candidate) => sameAuthoredPriority(candidate.records[0], record));
+      if (block) {
+        appendOwn(block.records, record);
+        if (compareRecords(record, block.representative) < 0) block.representative = record;
+      } else {
+        const created = { authoredGroup: group, records: [record], representative: record };
+        appendOwn(blocks, created);
+        if (candidates) appendOwn(candidates, created);
+        else authoredBlocks.set(group, [created]);
+      }
+    }
+
+    for (const block of blocks) {
+      if (block.authoredGroup) block.records.sort((a, b) => a.authored!.index - b.authored!.index || compareRecords(a, b));
+    }
+    blocks.sort((a, b) => {
+      const representative = compareRecords(a.representative, b.representative);
+      if (representative) return representative;
+      const aCanonical = [...a.records].sort(compareRecords);
+      const bCanonical = [...b.records].sort(compareRecords);
+      const length = Math.min(aCanonical.length, bCanonical.length);
+      for (let index = 0; index < length; index++) {
+        const compared = compareRecords(aCanonical[index], bCanonical[index]);
+        if (compared) return compared;
+      }
+      if (aCanonical.length !== bCanonical.length) return aCanonical.length - bCanonical.length;
+      for (let index = 0; index < a.records.length; index++) {
+        const compared = compareRecords(a.records[index], b.records[index]);
+        if (compared) return compared;
+      }
+      return 0;
+    });
+    const sortedItems = blocks.flatMap((block) => block.records.map((record) => record.item));
+
+    const globalPositions = new Map<object, number>();
+    for (let index = 0; index < sortedItems.length; index++) {
+      const item = sortedItems[index];
+      globalPositions.set(item, index);
+    }
+
+    const restorableGroups = new Set<object>();
+    for (const item of sortedItems) {
+      const order = shortcutMergeOrders.get(item);
+      const components = order?.components;
+      if (!order?.flatten || !order.original || !components?.length || restorableGroups.has(order.group)) continue;
+      const firstGlobalPosition = globalPositions.get(components[0]);
+      if (firstGlobalPosition === undefined) continue;
+      // Selector overlap (and shorthand/longhand interaction) is undecidable
+      // here. Re-fold only a strictly contiguous, unchanged component run.
+      if (components.every((component, index) => sortedItems[firstGlobalPosition + index] === component)) restorableGroups.add(order.group);
+    }
+
+    const emittedGroups = new Set<object>();
+    const result: StringifiedUtil<Theme>[] = [];
+    for (const item of sortedItems) {
+      const order = shortcutMergeOrders.get(item);
+      if (!order || !restorableGroups.has(order.group)) {
+        appendOwn(result, item);
+        continue;
+      }
+      if (!emittedGroups.has(order.group)) {
+        emittedGroups.add(order.group);
+        appendOwn(result, order.original!);
+      }
+    }
+    return result;
   };
 
   const getSheetByLayer = () => {
@@ -266,11 +1135,11 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     const sortedSheet = Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
     for (const [parent, items] of sortedSheet) {
       for (const item of items) {
-        const layer = item[4]?.layer || LAYER_UTILITIES;
+        const layer = ruleMetaValue(item[4], "layer") || LAYER_UTILITIES;
         const parents = indexed.get(layer);
         const latest = parents?.[parents.length - 1];
-        if (latest?.[0] === parent) latest[1].push(item);
-        else if (parents) parents.push([parent, [item]]);
+        if (latest?.[0] === parent) appendOwn(latest[1], item);
+        else if (parents) appendOwn(parents, [parent, [item]]);
         else indexed.set(layer, [[parent, [item]]]);
       }
     }
@@ -295,24 +1164,16 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
 
     let css = getLayerSheet(layer)
       .map(([parent, items]) => {
-        const sorted: PreparedRule[] = items
-          .sort((a, b) => {
-            return (
-              a[0] - b[0] || // rule index
-              (a[4]?.sort || 0) - (b[4]?.sort || 0) || // sort context
-              comparePresentCodeUnits(a[5]?.currentSelector, b[5]?.currentSelector) || // shortcuts
-              comparePresentCodeUnits(a[1], b[1]) || // selector
-              comparePresentCodeUnits(a[2], b[2]) || // body
-              0
-            );
-          })
-          .map(([, selector, body, , meta, , variantNoMerge]) => {
-            const scopedSelector = selector && !meta?.noScope ? applyScope(selector, scope) : selector;
-            const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, meta?.sort ?? 0]];
-            return [selectorSortPair, body, !!(variantNoMerge ?? meta?.noMerge)];
-          });
+        const sorted: PreparedRule[] = [];
+        for (const [, selector, body, , meta, , variantNoMerge] of sortUtilities(items)) {
+          if (selector === "") continue;
+          const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scope;
+          const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
+          const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
+          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge"))]);
+        }
         if (!sorted.length) return undefined;
-        if (config.mergeSelectors) mergeIdenticalRuleBodies(sorted);
+        if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
         const ruleLines: string[] = [];
         for (let index = sorted.length - 1; index >= 0; index--) {
           const [selectorSortPair, body] = sorted[index];
@@ -324,19 +1185,18 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
             for (const [selector] of selectorSortPair) {
               if (!selector || seen.has(selector)) continue;
               seen.add(selector);
-              selectors.push(selector);
+              appendOwn(selectors, selector);
             }
             selectorText = selectors.join(`,${nl}`);
           }
           const line = selectorText ? `${selectorText}{${body}}` : body;
-          if (line) ruleLines.push(line);
+          if (line) appendOwn(ruleLines, line);
         }
 
         const rules = Array.from(new Set(ruleLines)).reverse().join(nl);
         if (!parent) return rules;
 
-        const parents = parent.split(" $$ ");
-        return `${parents.join("{")}{${nl}${rules}${nl}${"}".repeat(parents.length)}`;
+        return wrapWithParents(parent, rules, nl);
       })
       .filter(Boolean)
       .join(nl);
@@ -353,20 +1213,22 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     return (layerCache[layer] = css ? layerMark + css : "");
   };
 
-  const getLayers = (includes = layers, excludes?: string[]) => {
-    const selectedLayers = includes.filter((layer) => !excludes?.includes(layer));
+  const getLayers = (includes = orderedLayers, excludes?: string[]) => {
+    const includedLayers = toArray(includes).map((layer) => layer);
+    const excludedLayers = new Set(toArray(excludes).map((layer) => layer));
+    const selectedLayers = includedLayers.filter((layer) => !excludedLayers.has(layer));
     const css = selectedLayers.map(getLayer).filter(Boolean);
 
     if (outputCssLayers) {
       let layerNames = selectedLayers;
-      if (typeof outputCssLayers === "object" && outputCssLayers.allLayers) layerNames = sortLayers(Object.keys(config.layers));
+      if (allCssLayers) layerNames = allCssLayers;
       const cssLayerNames = uniq(layerNames.map(getLayerAlias).filter(notNull));
-      if (cssLayerNames.length > 0) css.unshift(`@layer ${cssLayerNames.join(", ")};`);
+      if (cssLayerNames.length > 0) prependOwn(css, `@layer ${cssLayerNames.join(", ")};`);
     }
     return css.join(nl);
   };
 
-  const setLayer = async (layer: string, callback: (content: string) => Promise<string>) => {
+  const setLayer = async (layer: string, callback: (content: string) => string | Promise<string>) => {
     const content = await callback(getLayer(layer));
     layerCache[layer] = content;
     return content;
@@ -376,13 +1238,15 @@ function createGenerateResult<Theme extends object, Matched>({ config, layerSet,
     get css() {
       return getLayers();
     },
-    layers,
+    layers: [...orderedLayers],
     matched,
     getLayers,
     getLayer,
     setLayer,
   };
 }
+
+let constructingGeneratorFromFactory = false;
 
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
@@ -399,23 +1263,211 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   /** Property-prefix dispatch index for `config.rulesDynamic`, rebuilt when the config changes. */
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
+  private _expansionPrefixes = new WeakMap<object, ExpansionPrefixes>();
+  private _generationContexts = new WeakSet<RuleContext<Theme>>();
   private _configVersion = 0;
   private _collectionGeneration = 0;
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
+  private _indexedRules?: readonly Rule<Theme>[];
+  private _indexedRuleSnapshot?: IndexedRuleSnapshot<Theme>[];
+  private _preparedCacheSnapshot?: PreparedCacheSnapshot<Theme>;
+  private _preparedConfigMutable = false;
+  private _preparedCacheReliable = true;
+  private _startingGenerationParse = 0;
+  private _runtimeRevision = 0;
+  private _variantCacheOwner: object = {};
+  private _initialization?: Promise<void>;
+  private _constructedCSSResults = new WeakMap<RuleContext<Theme>, Map<string, ConstructedCSSPart[]>>();
+  private _constructedCSSSequence = 0;
+  private _parsedOutputOrders = new WeakMap<object, AuthoredOutputOrder>();
+  private _rawUtilMetadata = new WeakMap<RawUtil, ConstructedCSSPart>();
+  private _stringifiedCurrentSelectors = new WeakMap<object, string>();
+  private _stringifiedOutputOrders = new WeakMap<object, AuthoredOutputOrder>();
+  private _stringifiedParentOrders = new WeakMap<StringifiedUtil<Theme>, number>();
+  private _shortcutMergeOrders = new WeakMap<object, ShortcutMergeOrder<Theme>>();
+  private _utilParentOrders = new WeakMap<UtilObject, number>();
+
+  private reportConfigObserverErrors(errors: unknown[]) {
+    console.error("[@teacss/core] Configuration observer failed:", new AggregateError(errors, "Configuration observers failed"));
+  }
 
   private dispatchConfig(config: ResolvedConfig<Theme>) {
     const registered = Object.hasOwn(this.events.events, "config") ? this.events.events.config : undefined;
-    const listeners = Array.isArray(registered) ? [...registered] : [];
+    const listeners = Array.isArray(registered) ? toArray(registered).map((listener) => listener) : [];
     const errors: unknown[] = [];
     for (const listener of listeners) {
       try {
-        listener(config);
+        const result = listener(config) as unknown;
+        if (isThenable(result as Promise<void> | void)) {
+          void Promise.resolve(result).catch((error) => {
+            this.reportConfigObserverErrors([error]);
+          });
+        }
       } catch (error) {
-        errors.push(error);
+        appendOwn(errors, error);
       }
     }
     if (!errors.length) return;
-    console.error("[@teacss/core] Configuration observer failed:", new AggregateError(errors, "Configuration observers failed"));
+    this.reportConfigObserverErrors(errors);
+  }
+
+  private clearRuntimeCaches(invalidateInFlight: boolean) {
+    if (invalidateInFlight) this._runtimeRevision++;
+    this._variantCacheOwner = {};
+    this.blocked.clear();
+    this.parentOrders.clear();
+    this.activatedRules.clear();
+    this.cache.clear();
+  }
+
+  private ensureRuleIndexesCurrent(force = false) {
+    let cacheReset = false;
+    let invalidateInFlight = false;
+    let preparedSnapshotComplete = true;
+
+    if (this._preparedConfigMutable && force && this._preparedCacheSnapshot) {
+      const isCurrent = isPreparedCacheSnapshotCurrent(this.config, this._preparedCacheSnapshot);
+      if (!isCurrent) {
+        // Incomplete snapshots disable shared caching, but stable incomplete
+        // values are not synthetic configuration revisions. Only an observable
+        // identity/known-field change invalidates work already in flight.
+        invalidateInFlight = true;
+        this._preparedCacheSnapshot = capturePreparedCacheSnapshot(this.config);
+        cacheReset = true;
+      }
+      preparedSnapshotComplete = isPreparedCacheSnapshotComplete(this._preparedCacheSnapshot);
+    }
+
+    const sameRules = this._indexedRules === this.config.rules;
+    if (!force && sameRules) return;
+    const ruleSnapshotCurrent = sameRules && !!this._indexedRuleSnapshot && isRuleSnapshotCurrent(this.config.rules, this._indexedRuleSnapshot);
+    const refresh = !sameRules || !ruleSnapshotCurrent;
+    if (refresh) {
+      invalidateInFlight ||= !!this._indexedRules;
+      refreshRuleIndex(this.config);
+      this._indexedRules = this.config.rules;
+      this._indexedRuleSnapshot = captureRuleSnapshot(this.config.rules);
+      this._dynamicIndex = undefined;
+      cacheReset = true;
+    }
+
+    if (this._preparedConfigMutable) {
+      preparedSnapshotComplete = preparedSnapshotComplete && !!this._indexedRuleSnapshot && isRuleSnapshotComplete(this._indexedRuleSnapshot);
+      this._preparedCacheReliable = preparedSnapshotComplete;
+    }
+    if (cacheReset) this.clearRuntimeCaches(invalidateInFlight);
+  }
+
+  private collectParentOrders(payload: readonly StringifiedUtil<Theme>[], target: Map<string, number>) {
+    for (const item of toArray(payload as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple)) {
+      const parent = item[3];
+      const order = this._stringifiedParentOrders.get(item);
+      if (parent != null && order != null) {
+        const current = target.get(parent);
+        if (current === undefined || order < current) target.set(parent, order);
+      }
+    }
+  }
+
+  private transferOutputOrder(source: object, target: object) {
+    const order = this._parsedOutputOrders.get(source);
+    if (order) this._stringifiedOutputOrders.set(target, order);
+  }
+
+  private recordStringifiedContext(target: StringifiedUtil<Theme>, context: RuleContext<Theme> | undefined) {
+    if (context?.currentSelector !== undefined) this._stringifiedCurrentSelectors.set(target, context.currentSelector);
+  }
+
+  private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme> {
+    const sourceMeta = item[4];
+    let meta: RuleMeta | undefined;
+    if (sourceMeta) {
+      const descriptors = Object.getOwnPropertyDescriptors(sourceMeta);
+      if (materializeMeta) {
+        for (const key of Reflect.ownKeys(descriptors)) {
+          const descriptor = Object.getOwnPropertyDescriptor(sourceMeta, key);
+          if (!descriptor) {
+            delete descriptors[key as keyof typeof descriptors];
+            continue;
+          }
+          const value = "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key);
+          descriptors[key as keyof typeof descriptors] = {
+            configurable: !!descriptor.configurable,
+            enumerable: !!descriptor.enumerable,
+            value,
+            writable: true,
+          };
+        }
+      }
+      const prefix = descriptors.prefix;
+      if (prefix && "value" in prefix && Array.isArray(prefix.value)) prefix.value = [...toArray(prefix.value)];
+      const autocomplete = descriptors.autocomplete;
+      if (autocomplete && "value" in autocomplete && Array.isArray(autocomplete.value)) autocomplete.value = [...toArray(autocomplete.value)];
+      meta = Object.defineProperties(Object.create(null), descriptors);
+    }
+
+    const sourceContext = item[5];
+    const context = sourceContext
+      ? {
+          ...sourceContext,
+          theme: clone(sourceContext.theme),
+          variantHandlers: [...toArray(sourceContext.variantHandlers)],
+          variantMatch: [sourceContext.variantMatch[0], sourceContext.variantMatch[1], [...toArray(sourceContext.variantMatch[2])], new Set(sourceContext.variantMatch[3])] as VariantMatchedResult<Theme>,
+        }
+      : undefined;
+    if (sourceContext && context) {
+      if (Object.hasOwn(sourceContext, "rules")) context.rules = sourceContext.rules ? clone(toArray(sourceContext.rules)) : sourceContext.rules;
+      else delete context.rules;
+      if (Object.hasOwn(sourceContext, "shortcuts")) context.shortcuts = sourceContext.shortcuts ? clone(toArray(sourceContext.shortcuts)) : sourceContext.shortcuts;
+      else delete context.shortcuts;
+      if (Object.hasOwn(sourceContext, "variants")) context.variants = sourceContext.variants ? clone(toArray(sourceContext.variants)) : sourceContext.variants;
+      else delete context.variants;
+    }
+    const copied: StringifiedUtil<Theme> = [item[0], item[1], item[2], item[3], meta, context, item[6]];
+
+    if (transferMetadata) {
+      const currentSelector = this._stringifiedCurrentSelectors.get(item);
+      if (currentSelector !== undefined) this._stringifiedCurrentSelectors.set(copied, currentSelector);
+      const outputOrder = this._stringifiedOutputOrders.get(item);
+      if (outputOrder) this._stringifiedOutputOrders.set(copied, outputOrder);
+      const parentOrder = this._stringifiedParentOrders.get(item);
+      if (parentOrder !== undefined) this._stringifiedParentOrders.set(copied, parentOrder);
+    }
+
+    return copied;
+  }
+
+  private copyStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme>[] {
+    const sources = toArray(items as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple);
+    const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta));
+    if (transferMetadata) {
+      const copiedBySource = new Map<StringifiedUtil<Theme>, StringifiedUtil<Theme>>();
+      for (let index = 0; index < sources.length; index++) copiedBySource.set(sources[index], copies[index]);
+      const copiedOrders = new Map<object, ShortcutMergeOrder<Theme>>();
+      for (let index = 0; index < sources.length; index++) {
+        const order = this._shortcutMergeOrders.get(sources[index]);
+        if (!order) continue;
+        let copiedOrder = copiedOrders.get(order.group);
+        if (!copiedOrder) {
+          const copyMember = (member: StringifiedUtil<Theme>) => {
+            let copied = copiedBySource.get(member);
+            if (!copied) {
+              copied = this.copyStringifiedUtil(member, true, materializeMeta);
+              copiedBySource.set(member, copied);
+            }
+            return copied;
+          };
+          const components = order.components?.map(copyMember);
+          const original = order.original ? copyMember(order.original) : undefined;
+          copiedOrder = { ...order, components, group: {}, original };
+          copiedOrders.set(order.group, copiedOrder);
+          for (const member of components ?? []) this._shortcutMergeOrders.set(member, copiedOrder);
+          if (original) this._shortcutMergeOrders.set(original, copiedOrder);
+        }
+        this._shortcutMergeOrders.set(copies[index], copiedOrder);
+      }
+    }
+    return copies;
   }
 
   private getDynamicIndex(config: ResolvedConfig<Theme>) {
@@ -430,14 +1482,38 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     public defaults: UserConfigDefaults<Theme> = {},
   ) {}
 
+  protected async ensureInitialized(): Promise<void> {
+    if (this.config) return;
+    if (!this._initialization) {
+      this._initialization = (async () => {
+        const config = await resolveConfig(this.userConfig, this.defaults);
+        if (this.config) return;
+        this.config = config;
+        this._indexedRules = config.rules;
+        this._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
+        this.dispatchConfig(config);
+      })();
+    }
+    await this._initialization;
+  }
+
+  private static constructPublic<Theme extends object>(userConfig: UserConfig<Theme>, defaults: UserConfigDefaults<Theme>): TeacssGenerator<Theme> {
+    constructingGeneratorFromFactory = true;
+    try {
+      return new TeacssGenerator(userConfig, defaults);
+    } finally {
+      constructingGeneratorFromFactory = false;
+    }
+  }
+
   static async create<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<TeacssGeneratorInternal<Theme>> {
-    const tea = new TeacssGeneratorInternal(userConfig, defaults);
-    tea.config = await resolveConfig(tea.userConfig, tea.defaults);
-    tea.events.emit("config", tea.config);
+    const tea = TeacssGeneratorInternal.constructPublic(userConfig, defaults);
+    await tea.ensureInitialized();
     return tea;
   }
 
   async setConfig(userConfig?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<void> {
+    await this.ensureInitialized();
     // No-op on a falsy config (HMR/reload convenience): keep the current config
     // rather than resetting to an empty one.
     if (!userConfig) return;
@@ -448,11 +1524,17 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Resolve a candidate configuration without mutating this live generator. */
   async prepareConfig(userConfig: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<PreparedGeneratorConfig<Theme>> {
+    await this.ensureInitialized();
     const version = ++this._configVersion;
     const nextDefaults = defaults ?? this.defaults;
     const config = await resolveConfig(userConfig, nextDefaults);
-    const candidate = new TeacssGeneratorInternal(userConfig, nextDefaults);
+    const candidate = TeacssGeneratorInternal.constructPublic(userConfig, nextDefaults);
     candidate.config = config;
+    candidate._indexedRules = config.rules;
+    candidate._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
+    candidate._preparedCacheSnapshot = capturePreparedCacheSnapshot(config);
+    candidate._preparedConfigMutable = true;
+    candidate._preparedCacheReliable = isPreparedCacheSnapshotComplete(candidate._preparedCacheSnapshot) && isRuleSnapshotComplete(candidate._indexedRuleSnapshot);
     const prepared: PreparedGeneratorConfig<Theme> = Object.freeze({
       config,
       defaults: nextDefaults,
@@ -468,13 +1550,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   commitConfig(prepared: PreparedGeneratorConfig<Theme>): boolean {
     if (!this._preparedConfigs.delete(prepared) || prepared.version !== this._configVersion || prepared.generator.config !== prepared.config) return false;
 
+    const candidate = prepared.generator as TeacssGeneratorInternal<Theme>;
+    candidate.ensureRuleIndexesCurrent(true);
     this.defaults = prepared.defaults;
     this.userConfig = prepared.userConfig;
-    this.blocked.clear();
-    this.parentOrders.clear();
-    this.activatedRules.clear();
-    this.cache.clear();
+    this.clearRuntimeCaches(true);
     this.config = prepared.config;
+    this._indexedRules = candidate._indexedRules;
+    this._indexedRuleSnapshot = candidate._indexedRuleSnapshot;
+    this._preparedCacheSnapshot = candidate._preparedCacheSnapshot;
+    this._preparedConfigMutable = candidate._preparedConfigMutable;
+    this._preparedCacheReliable = candidate._preparedCacheReliable;
+    this._dynamicIndex = undefined;
     this.dispatchConfig(this.config);
     return true;
   }
@@ -482,7 +1569,28 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   applyExtractors(code: string, id?: string, extracted?: Set<string>): Promise<Set<string>>;
   applyExtractors(code: string, id?: string, extracted?: CountableSet<string>): Promise<CountableSet<string>>;
   async applyExtractors(code: string, id?: string, extracted: Set<string> | CountableSet<string> = new Set<string>()): Promise<Set<string> | CountableSet<string>> {
-    return await this.applyExtractorsForConfig(this.config, code, id, extracted);
+    return this.applyExtractorsCurrent(code, id, extracted, false);
+  }
+
+  private async applyExtractorsCurrent(code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>, _retrying: boolean): Promise<Set<string> | CountableSet<string>> {
+    await this.ensureInitialized();
+    this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
+    const config = this.config;
+    const runtimeRevision = this._runtimeRevision;
+    const baseline = copyExtractedSet(extracted);
+    const working = copyExtractedSet(baseline);
+    let result: Set<string> | CountableSet<string>;
+    try {
+      result = await this.applyExtractorsForConfig(config, code, id, working);
+    } catch (error) {
+      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted, true);
+      throw error;
+    }
+    if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted, true);
+    applyExtractedSetDelta(extracted, baseline, result);
+    return extracted;
   }
 
   private async applyExtractorsForConfig(config: ResolvedConfig<Theme>, code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
@@ -494,19 +1602,25 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       envMode: config.envMode,
     };
 
-    for (const extractor of config.extractors) {
-      const result = await extractor.extract?.(context);
+    for (const extractor of toArray(config.extractors)) {
+      const extract = extensionValue<NonNullable<(typeof extractor)["extract"]>>(extractor, "extract");
+      const result = await extract?.call(extractor, context);
 
       if (!result || result === extracted) continue;
 
       if (isCountableSet(result) && isCountableSet(extracted)) {
         for (const token of result) extracted.setCount(token, extracted.getCount(token) + result.getCount(token));
       } else {
-        for (const token of result) extracted.add(token);
+        for (const token of Array.isArray(result) ? toArray(result) : result) extracted.add(token);
       }
     }
 
     return extracted;
+  }
+
+  private requireInitialized(method: string): ResolvedConfig<Theme> {
+    if (this.config) return this.config;
+    throw new Error(`[Teacss] TeacssGenerator is not initialized; use await createGenerator() before calling ${method}().`);
   }
 
   private makeContextForConfig(raw: string, applied: VariantMatchedResult<Theme>, config: ResolvedConfig<Theme>): RuleContext<Theme> {
@@ -525,67 +1639,166 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   makeContext(raw: string, applied: VariantMatchedResult<Theme>): RuleContext<Theme> {
-    return this.makeContextForConfig(raw, applied, this.config);
+    return this.makeContextForConfig(raw, applied, this.requireInitialized("makeContext"));
   }
 
   private getContextConfig(context?: Readonly<RuleContext<Theme>>): ResolvedConfig<Theme> {
-    return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
+    return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.requireInitialized("this synchronous entrypoint");
   }
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
-    if (this.blocked.has(raw)) {
+    const generationCall = this._startingGenerationParse > 0;
+    const result = await this.parseTokenInternal(raw, alias, generationCall, false);
+    return result && !generationCall ? this.copyStringifiedUtils(result, true) : result;
+  }
+
+  private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, _retrying: boolean): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+    await this.ensureInitialized();
+    this.ensureRuleIndexesCurrent(this._preparedConfigMutable && !generationCall);
+    const config = this.config;
+    const runtimeRevision = this._runtimeRevision;
+    const cacheReliable = !this._preparedConfigMutable || this._preparedCacheReliable;
+    const sharedCache = cacheReliable && !alias;
+    const isStale = () => this.config !== config || this._runtimeRevision !== runtimeRevision;
+    const isStaleAfterError = () => {
+      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      return isStale();
+    };
+    const retry = () => this.parseTokenInternal(raw, alias, generationCall, true);
+
+    if (cacheReliable && this.blocked.has(raw)) {
       addBoundedSetValue(this.blocked, raw);
       return;
     }
 
-    const cacheKey = `${raw}${alias ? ` ${alias}` : ""}`;
+    const cacheKey = raw;
 
     // use caches if possible
-    const cached = this.cache.get(cacheKey);
-    if (cached !== undefined || this.cache.has(cacheKey)) {
+    const cached = sharedCache ? this.cache.get(cacheKey) : undefined;
+    if (sharedCache && (cached !== undefined || this.cache.has(cacheKey))) {
       setBoundedMapValue(this.cache, cacheKey, cached);
-      return cached;
+      const compactItems = cached ? toArray(cached) : cached;
+      if (!compactItems || compactItems.length === 0) return compactItems;
+      const cachedItems = compactItems.filter(isStringifiedUtilTuple);
+      if (cachedItems.length > 0) {
+        if (!generationCall) this.collectParentOrders(cachedItems, this.parentOrders);
+        return cachedItems;
+      }
+      this.cache.delete(cacheKey);
     }
 
-    const config = this.config;
     const source = raw;
-    const current = config.preprocess.reduce((acc, p) => p(acc) ?? acc, source);
+    let current = source;
+    for (const preprocess of toArray(config.preprocess)) {
+      let processed: string | undefined;
+      try {
+        processed = preprocess(current);
+      } catch (error) {
+        if (isStaleAfterError()) return retry();
+        throw error;
+      }
+      if (isStale()) return retry();
+      if (!processed) {
+        if (sharedCache) {
+          addBoundedSetValue(this.blocked, raw);
+          setBoundedMapValue(this.cache, cacheKey, null);
+        }
+        return;
+      }
+      current = processed;
+    }
 
-    if (this.isBlocked(current)) {
-      addBoundedSetValue(this.blocked, raw);
-      setBoundedMapValue(this.cache, cacheKey, null);
+    let currentBlocked: boolean;
+    try {
+      currentBlocked = this.isBlocked(current);
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
+    if (currentBlocked) {
+      if (sharedCache) {
+        addBoundedSetValue(this.blocked, raw);
+        setBoundedMapValue(this.cache, cacheKey, null);
+      }
       return;
     }
 
-    const variantResults = await this.matchVariantsForConfig(source, current, config);
-    if (this.config !== config) return this.parseToken(raw, alias);
+    let variantResults: readonly VariantMatchedResult<Theme>[];
+    try {
+      variantResults = await this.matchVariantsForConfig(source, current, config);
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
 
-    if (variantResults.every((i) => !i || this.isBlocked(i[1]))) {
-      addBoundedSetValue(this.blocked, raw);
-      setBoundedMapValue(this.cache, cacheKey, null);
+    let variantsBlocked: boolean;
+    try {
+      variantsBlocked = variantResults.every((i) => !i || this.isBlocked(i[1]));
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
+    if (variantsBlocked) {
+      if (sharedCache) {
+        addBoundedSetValue(this.blocked, raw);
+        setBoundedMapValue(this.cache, cacheKey, null);
+      }
       return;
     }
 
     const handleVariantResult = async (matched: VariantMatchedResult<Theme>) => {
       const context = this.makeContextForConfig(source, [alias || matched[0], matched[1], matched[2], matched[3]], config);
+      if (generationCall) this._generationContexts.add(context);
 
       if (config.details) context.variants = [...matched[3]];
 
       const expandedShortcut = await this.expandMatchedShortcut(context);
-      const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
+      const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
 
-      return utils;
+      return { direct: !expandedShortcut, utils };
     };
 
-    const result = variantResults.length === 1 ? ((await handleVariantResult(variantResults[0])) ?? []) : (await Promise.all(variantResults.map((i) => handleVariantResult(i)))).flat().filter((x) => !!x);
-    if (this.config !== config) return this.parseToken(raw, alias);
+    let handledResults: Awaited<ReturnType<typeof handleVariantResult>>[];
+    try {
+      handledResults = variantResults.length === 1 ? [await handleVariantResult(variantResults[0])] : await Promise.all(variantResults.map((i) => handleVariantResult(i)));
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
+    if (this._preparedConfigMutable && !generationCall) {
+      this.ensureRuleIndexesCurrent(true);
+      if (isStale()) return retry();
+    }
+    const result: StringifiedUtil<Theme>[] = [];
+    const directOutputGroup = {};
+    let directOutputIndex = 0;
+    for (const { direct, utils } of handledResults) {
+      for (const util of utils ?? []) {
+        if (direct) this._stringifiedOutputOrders.set(util, { group: directOutputGroup, index: directOutputIndex++ });
+        appendOwn(result, util);
+      }
+    }
     if (result?.length) {
-      setBoundedMapValue(this.cache, cacheKey, result);
+      if (!generationCall) this.collectParentOrders(result, this.parentOrders);
+      if (sharedCache) setBoundedMapValue(this.cache, cacheKey, result);
       return result;
     }
 
     // set null cache for unmatched result
-    setBoundedMapValue(this.cache, cacheKey, null);
+    if (sharedCache) setBoundedMapValue(this.cache, cacheKey, null);
+  }
+
+  private parseTokenForGeneration(raw: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+    this._startingGenerationParse++;
+    try {
+      return this.parseToken(raw);
+    } finally {
+      this._startingGenerationParse--;
+    }
   }
 
   /**
@@ -594,6 +1807,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
    * references can include aliases without reading the cache's tuple shape.
    */
   getCachedEquivalentTokens(raw: string): string[] {
+    if (this.config && this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
     const target = this.cache.get(raw);
     if (!target) return [raw];
 
@@ -606,32 +1820,71 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>>;
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<true>): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
-  async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
-    const config = this.config;
+  generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const collectionGeneration = isString(input) ? undefined : ++this._collectionGeneration;
-    const generationCache = collectionGeneration === undefined || !(this.cache instanceof BoundedMap) ? undefined : this.cache;
+    return this.generateInternal(input, options, false, collectionGeneration);
+  }
+
+  private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, _retrying: boolean, collectionGeneration: number | undefined): Promise<GenerateResult<unknown>> {
+    await this.ensureInitialized();
+    this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
+    const config = this.config;
+    const runtimeRevision = this._runtimeRevision;
+    const cacheReliable = !this._preparedConfigMutable || this._preparedCacheReliable;
+    const isStale = () => this.config !== config || this._runtimeRevision !== runtimeRevision;
+    const isStaleAfterError = () => {
+      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      return isStale();
+    };
+    const generationParentOrders = new Map<string, number>();
+    const generationCache = !cacheReliable || collectionGeneration === undefined || !(this.cache instanceof BoundedMap) ? undefined : this.cache;
     const cacheRevision = generationCache?.revision;
-    const retry = () => (options.extendedInfo ? this.generate(input, options as GenerateOptions<true>) : this.generate(input, options as GenerateOptions<false>));
-    const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false, tokenConcurrency } = options;
+    const id = ownGenerateOption(options, "id");
+    const scope = ownGenerateOption(options, "scope");
+    const preflightsOption = ownGenerateOption(options, "preflights");
+    const safelistOption = ownGenerateOption(options, "safelist");
+    const minifyOption = ownGenerateOption(options, "minify");
+    const extendedInfoOption = ownGenerateOption(options, "extendedInfo");
+    const tokenConcurrency = ownGenerateOption(options, "tokenConcurrency");
+    const preflights = preflightsOption === undefined ? true : preflightsOption;
+    const safelist = safelistOption === undefined ? true : safelistOption;
+    const minify = minifyOption === undefined ? false : minifyOption;
+    const extendedInfo = extendedInfoOption === undefined ? false : extendedInfoOption;
+    const retry = () => this.generateInternal(input, options, true, collectionGeneration);
     validateTokenConcurrency(tokenConcurrency);
 
-    const tokens: Set<string> | CountableSet<string> = isString(input) ? await this.applyExtractors(input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(input) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
-    if (this.config !== config) return retry();
-
-    if (safelist) {
-      const safelistContext: SafeListContext<Theme> = {
-        generator: this,
-        theme: config.theme,
-      };
-
-      config.safelist
-        .flatMap((s) => (typeof s === "function" ? s(safelistContext) : s))
-        .forEach((s) => {
-          // We don't want to increment count if token is already in the set
-          const trimmedS = s.trim();
-          if (trimmedS && !tokens.has(trimmedS)) tokens.add(trimmedS);
-        });
+    let tokens: Set<string> | CountableSet<string>;
+    try {
+      tokens = isString(input) ? await this.applyExtractorsForConfig(config, input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(toArray(input)) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
     }
+    if (isStale()) return retry();
+
+    try {
+      if (safelist) {
+        const safelistContext: SafeListContext<Theme> = {
+          generator: this,
+          theme: config.theme,
+        };
+
+        for (let index = 0; index < config.safelist.length; index++) {
+          if (!Object.hasOwn(config.safelist, index)) continue;
+          const configured = config.safelist[index];
+          const resolved = typeof configured === "function" ? configured(safelistContext) : configured;
+          for (const s of toArray(resolved)) {
+            // We don't want to increment count if token is already in the set
+            const trimmedS = s.trim();
+            if (trimmedS && !tokens.has(trimmedS)) tokens.add(trimmedS);
+          }
+        }
+      }
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
 
     const nl = minify ? "" : "\n";
 
@@ -639,91 +1892,163 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const matched = extendedInfo ? new Map<string, ExtendedTokenInfo<Theme>>() : new Set<string>();
 
     const sheet = new Map<string, StringifiedUtil<Theme>[]>();
-    let preflightsMap: Record<string, string> = {};
+    const generated: StringifiedUtil<Theme>[] = [];
+    const parentOrderUpdates = new Map<string, number>();
+    let preflightsMap: Record<string, string> = Object.create(null);
 
     const tokenValues = Array.from(tokens);
-    const tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseToken(raw));
-    if (this.config !== config) return retry();
+    let tokenPayloads: (StringifiedUtil<Theme>[] | null | undefined)[];
+    try {
+      tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseTokenForGeneration(raw));
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
     let positivePayloadCount = 0;
     let retainedKeysUnchanged = generationCache !== undefined;
 
-    // Token handlers may resolve in any order. Commit their results in input
-    // order so matched iteration and the preflight context stay deterministic.
-    for (let index = 0; index < tokenValues.length; index++) {
-      const raw = tokenValues[index];
-      const payload = tokenPayloads[index];
-      if (payload == null) continue;
-      positivePayloadCount++;
-      if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
+    try {
+      // Token handlers may resolve in any order. Commit their results in input
+      // order so matched iteration and the preflight context stay deterministic.
+      for (let index = 0; index < tokenValues.length; index++) {
+        const raw = tokenValues[index];
+        const payload = tokenPayloads[index];
+        if (payload == null) continue;
+        const generationPayload = this.copyStringifiedUtils(payload, true, true);
+        positivePayloadCount++;
+        if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
 
-      if (matched instanceof Map) {
-        matched.set(raw, {
-          data: payload,
-          count: isCountableSet(tokens) ? tokens.getCount(raw) : -1,
-        });
-      } else {
-        matched.add(raw);
-      }
+        if (matched instanceof Map) {
+          matched.set(raw, {
+            data: this.copyStringifiedUtils(generationPayload, false),
+            count: isCountableSet(tokens) ? tokens.getCount(raw) : -1,
+          });
+        } else {
+          matched.add(raw);
+        }
 
-      for (const item of payload) {
-        const parent = item[3] || "";
-        const layer = item[4]?.layer;
-        if (!sheet.has(parent)) sheet.set(parent, []);
-        sheet.get(parent)!.push(item);
-        if (layer) layerSet.add(layer);
+        this.collectParentOrders(generationPayload, parentOrderUpdates);
+        for (const item of generationPayload) {
+          appendOwn(generated, item);
+          const parent = item[3] || "";
+          const layer = ruleMetaValue(item[4], "layer");
+          if (!sheet.has(parent)) sheet.set(parent, []);
+          appendOwn(sheet.get(parent)!, item);
+          if (layer) layerSet.add(layer);
+        }
       }
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
+    for (const [parent, order] of parentOrderUpdates) {
+      generationParentOrders.set(parent, order);
+      const current = this.parentOrders.get(parent);
+      if (current === undefined || order < current) this.parentOrders.set(parent, order);
     }
 
     // Keep the outer await as a final checkpoint before accepting this config.
     // Synchronous materialization can schedule a config commit in a microtask.
-    await (async () => {
-      if (!preflights) return;
+    try {
+      await (async () => {
+        const configuredPreflights = toArray(config.preflights);
+        if (!preflights || !configuredPreflights.length) return;
 
-      const preflightContext: PreflightContext<Theme> = {
-        generator: this,
-        generated: Array.from(sheet.values()).flat(),
-        theme: config.theme,
-      };
+        const preflightContext: PreflightContext<Theme> = {
+          generator: this,
+          generated: this.copyStringifiedUtils(generated, false),
+          theme: config.theme,
+        };
 
-      const preflightLayerSet = new Set<string>();
-      const preflightsByLayer = new Map<string, typeof config.preflights>();
-      for (const preflight of config.preflights) {
-        const configuredLayer = preflight.layer;
-        // Registration defaults only `undefined`, while CSS routing historically
-        // treats an empty layer as the default. Keep both identities unchanged.
-        const declaredLayer = configuredLayer === undefined ? LAYER_PREFLIGHTS : configuredLayer;
-        layerSet.add(declaredLayer);
-        preflightLayerSet.add(declaredLayer);
+        const preflightLayerSet = new Set<string>();
+        const preflightsByLayer = new Map<string, typeof configuredPreflights>();
+        for (const preflight of configuredPreflights) {
+          const configuredLayer = extensionValue<string>(preflight, "layer");
+          const effectiveLayer = configuredLayer || LAYER_PREFLIGHTS;
+          layerSet.add(effectiveLayer);
+          preflightLayerSet.add(effectiveLayer);
+          const grouped = preflightsByLayer.get(effectiveLayer);
+          if (grouped) appendOwn(grouped, preflight);
+          else preflightsByLayer.set(effectiveLayer, [preflight]);
+        }
 
-        const effectiveLayer = configuredLayer || LAYER_PREFLIGHTS;
-        const grouped = preflightsByLayer.get(effectiveLayer);
-        if (grouped) grouped.push(preflight);
-        else preflightsByLayer.set(effectiveLayer, [preflight]);
-      }
-
-      preflightsMap = Object.fromEntries(
-        await Promise.all(
-          Array.from(preflightLayerSet).map(async (layer) => {
-            const preflights = await Promise.all((preflightsByLayer.get(layer) || []).map(async (i) => await i.getCSS(preflightContext)));
-            const css = preflights.filter(Boolean).join(nl);
-            return [layer, css];
-          }),
-        ),
-      );
-    })();
-    if (this.config !== config) return retry();
-
+        preflightsMap = Object.assign(
+          Object.create(null),
+          Object.fromEntries(
+            await Promise.all(
+              Array.from(preflightLayerSet).map(async (layer) => {
+                const preflights = await Promise.all(
+                  toArray(preflightsByLayer.get(layer) || []).map(async (preflight) => {
+                    const getCSS = extensionValue<NonNullable<(typeof preflight)["getCSS"]>>(preflight, "getCSS");
+                    return getCSS ? await getCSS.call(preflight, preflightContext) : undefined;
+                  }),
+                );
+                const css = preflights.filter(Boolean).join(nl);
+                return [layer, css];
+              }),
+            ),
+          ),
+        );
+      })();
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
+    let result: GenerateResult<unknown>;
+    try {
+      result = createGenerateResult({
+        authoredOutputOrders: this._stringifiedOutputOrders,
+        config,
+        currentSelectors: this._stringifiedCurrentSelectors,
+        layerSet,
+        matched,
+        minify,
+        parentOrders: generationParentOrders,
+        preflights,
+        preflightsMap,
+        scope,
+        sheet,
+        shortcutMergeOrders: this._shortcutMergeOrders,
+      });
+      // Let a callback-scheduled commit run before accepting this materialization.
+      await Promise.resolve();
+      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+    } catch (error) {
+      if (isStaleAfterError()) return retry();
+      throw error;
+    }
+    if (isStale()) return retry();
     if (generationCache && cacheRevision !== undefined && this.cache === generationCache && collectionGeneration === this._collectionGeneration) {
       if (!retainedKeysUnchanged || positivePayloadCount !== generationCache.retainedSize) {
         generationCache.replaceRetained(positiveTokenPayloads(tokenValues, tokenPayloads), cacheRevision);
       }
     }
-
-    return createGenerateResult({ config, layerSet, matched, minify, parentOrders: new Map(this.parentOrders), preflights, preflightsMap, scope, sheet });
+    return result;
   }
 
   async matchVariants(raw: string, current?: string): Promise<readonly VariantMatchedResult<Theme>[]> {
-    return this.matchVariantsForConfig(raw, current, this.config);
+    return this.matchVariantsCurrent(raw, current, false);
+  }
+
+  private async matchVariantsCurrent(raw: string, current: string | undefined, _retrying: boolean): Promise<readonly VariantMatchedResult<Theme>[]> {
+    await this.ensureInitialized();
+    this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
+    const config = this.config;
+    const runtimeRevision = this._runtimeRevision;
+    let result: readonly VariantMatchedResult<Theme>[];
+    try {
+      result = await this.matchVariantsForConfig(raw, current, config);
+    } catch (error) {
+      if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current, true);
+      throw error;
+    }
+    if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current, true);
+    return result;
   }
 
   private async matchVariantsForConfig(raw: string, current: string | undefined, config: ResolvedConfig<Theme>): Promise<readonly VariantMatchedResult<Theme>[]> {
@@ -732,6 +2057,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       theme: config.theme,
       generator: this,
     };
+    registerVariantContextConfig(context, this._variantCacheOwner);
+    const configuredVariants = toArray(config.variants);
 
     const match = async (result: VariantMatchedResult<Theme>): Promise<VariantMatchedResult<Theme>[]> => {
       let applied = true;
@@ -739,10 +2066,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       while (applied) {
         applied = false;
         const processed = result[1];
-        for (const v of config.variants) {
-          if (!v.multiPass && variants.has(v)) continue;
+        for (const v of configuredVariants) {
+          const multiPass = extensionValue<boolean>(v, "multiPass") ?? false;
+          if (!multiPass && variants.has(v)) continue;
           // Sync fast path: only await variants that actually return a thenable.
-          const matched = v.match(processed, context);
+          const variantMatch = extensionValue<NonNullable<(typeof v)["match"]>>(v, "match");
+          if (!variantMatch) continue;
+          const matched = variantMatch.call(v, processed, context);
           let handler = isThenable(matched) ? await matched : matched;
           if (!handler) continue;
           if (isString(handler)) {
@@ -753,14 +2083,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // If variant return an array of handlers,
           // we clone the matched result and branch the matching items
           if (Array.isArray(handler)) {
-            if (!handler.length) continue;
-            if (handler.length === 1) {
-              handler = handler[0];
+            const branchHandlers = toArray(handler).map((entry) => entry);
+            if (!branchHandlers.length) continue;
+            if (branchHandlers.length === 1) {
+              handler = branchHandlers[0];
             } else {
-              if (v.multiPass) throw new Error("multiPass can not be used together with array return variants");
+              if (multiPass) throw new Error("multiPass can not be used together with array return variants");
 
-              const clones = handler.map((h): VariantMatchedResult<Theme> => {
-                const _processed = h.matcher ?? processed;
+              const clones = branchHandlers.map((h): VariantMatchedResult<Theme> => {
+                const _processed = extensionValue<string>(h, "matcher") ?? processed;
                 const _handlers = [h, ...handlers];
                 const _variants = new Set(variants);
                 _variants.add(v);
@@ -770,8 +2101,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             }
           }
 
-          result[1] = handler.matcher ?? processed;
-          handlers.unshift(handler);
+          result[1] = extensionValue<string>(handler, "matcher") ?? processed;
+          prependOwn(handlers, handler);
           variants.add(v);
           applied = true;
           break;
@@ -790,7 +2121,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw), context?: Readonly<RuleContext<Theme>>): UtilObject[] {
     // Order by `order` only when there's more than one — a 0/1-length list is
     // already sorted, so skip the slice + sort allocations (the common case).
-    const ordered = variantHandlers.length > 1 ? variantHandlers.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) : variantHandlers;
+    const capturedHandlers = toArray(variantHandlers).map(snapshotVariantHandler);
+    const ordered = capturedHandlers.length > 1 ? capturedHandlers.sort((a, b) => (a.order || 0) - (b.order || 0)) : capturedHandlers;
     const initialVariantContext: VariantHandlerContext = {
       prefix: "",
       selector,
@@ -800,20 +2132,27 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const variantContextResult = ordered.length
       ? ordered.reduceRight(
           (previous, v) => (input: VariantHandlerContext) => {
-            const entries = v.body?.(input.entries) || input.entries;
-            const parents: [string | undefined, number | undefined] = Array.isArray(v.parent) ? v.parent : [v.parent, undefined];
+            const inputEntries = extensionValue<CSSEntriesInput>(input, "entries") ?? [];
+            const inputParent = extensionValue<string>(input, "parent");
+            const inputParentOrder = extensionValue<number>(input, "parentOrder");
+            const inputSelector = extensionValue<string>(input, "selector") ?? "";
+            const entries = v.body?.call(v.source, inputEntries) || inputEntries;
+            const parent = Array.isArray(v.parent) ? (Object.hasOwn(v.parent, 0) ? v.parent[0] : undefined) : v.parent;
+            const parentOrder = Array.isArray(v.parent) && Object.hasOwn(v.parent, 1) ? v.parent[1] : undefined;
+            const nextParent = parent || inputParent;
 
-            const selector = v.selector?.(input.selector, entries);
+            const selector = v.selector?.call(v.source, inputSelector, entries);
 
-            return (v.handle ?? defaultVariantHandler)(
+            return (v.handle ?? defaultVariantHandler).call(
+              v.source,
               {
                 ...input,
                 entries,
-                selector: selector || input.selector,
-                parent: parents[0] || input.parent,
-                parentOrder: parents[1] ?? input.parentOrder,
-                layer: v.layer || input.layer,
-                sort: v.sort ?? input.sort,
+                selector: selector ?? inputSelector,
+                parent: nextParent,
+                parentOrder: parentOrder ?? (nextParent === inputParent ? inputParentOrder : undefined),
+                layer: v.layer || extensionValue(input, "layer"),
+                sort: v.sort ?? extensionValue(input, "sort"),
               },
               previous,
             );
@@ -822,30 +2161,40 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         )(initialVariantContext)
       : initialVariantContext;
 
-    const { parent, parentOrder } = variantContextResult;
+    const parent = extensionValue<string>(variantContextResult, "parent");
+    const parentOrder = extensionValue<number>(variantContextResult, "parentOrder");
     const config = this.getContextConfig(context);
-    if (config === this.config && parent != null && parentOrder != null) this.parentOrders.set(parent, parentOrder);
 
     const obj: UtilObject = {
-      selector: [variantContextResult.prefix, variantContextResult.selector, variantContextResult.pseudo].join(""),
-      entries: variantContextResult.entries,
+      selector: [extensionValue<string>(variantContextResult, "prefix") ?? "", extensionValue<string>(variantContextResult, "selector") ?? "", extensionValue<string>(variantContextResult, "pseudo") ?? ""].join(""),
+      entries: extensionValue<CSSEntriesInput>(variantContextResult, "entries") ?? [],
       parent,
-      layer: variantContextResult.layer,
-      sort: variantContextResult.sort,
-      noMerge: variantContextResult.noMerge,
+      layer: extensionValue(variantContextResult, "layer"),
+      sort: extensionValue(variantContextResult, "sort"),
+      noMerge: extensionValue(variantContextResult, "noMerge"),
     };
+    if (parent != null && parentOrder != null) this._utilParentOrders.set(obj, parentOrder);
 
-    if (!config.postprocess.length) return [obj];
+    const postprocessors = toArray(config.postprocess);
+    if (!postprocessors.length) return [obj];
 
-    return config.postprocess.reduce<UtilObject[]>(
+    return postprocessors.reduce<UtilObject[]>(
       (utilities, p) => {
         const result: UtilObject[] = [];
         for (const util of utilities) {
+          const parentOrder = this._utilParentOrders.get(util);
+          const originalParent = util.parent;
+          if (parentOrder != null) this._utilParentOrders.delete(util);
           const processed = p(util);
           if (Array.isArray(processed)) {
-            result.push(...processed.filter(notNull));
+            for (const item of toArray(processed).filter(notNull)) {
+              if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
+              appendOwn(result, item);
+            }
           } else {
-            result.push(processed || util);
+            const item = processed || util;
+            if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
+            appendOwn(result, item);
           }
         }
         return result;
@@ -854,40 +2203,145 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     );
   }
 
-  constructCustomCSS(context: Readonly<RuleContext<Theme>>, body: CSSObject | CSSEntries, overrideSelector?: string): string {
+  constructCustomCSS(context: Readonly<RuleContext<Theme>>, body: CSSObjectInput | CSSEntriesInput, overrideSelector?: string): string {
     const normalizedBody = normalizeCSSEntries(body);
+    return this.constructNormalizedCSS(context, normalizedBody, overrideSelector);
+  }
+
+  private constructNormalizedCSS(context: Readonly<RuleContext<Theme>>, normalizedBody: CSSEntriesInput | string, overrideSelector?: string): string {
     if (isString(normalizedBody)) return normalizedBody;
 
-    return this.applyVariants([0, overrideSelector || context.rawSelector, normalizedBody, undefined, context.variantHandlers], undefined, undefined, undefined, context)
-      .map(({ selector, entries, parent }) => {
-        const cssBody = `${selector}{${entriesToCss(entries)}}`;
-        if (parent) return `${parent}{${cssBody}}`;
-        return cssBody;
+    const declarations: CSSEntries = [];
+    for (let index = 0; index < normalizedBody.length; index++) {
+      if (!Object.hasOwn(normalizedBody, index)) continue;
+      const entry = normalizedBody[index];
+      if (!Object.hasOwn(entry, 0)) continue;
+      const key = entry[0];
+      if (typeof key === "string") appendOwn(declarations, entry as CSSEntries[number]);
+      else if (key === symbols.body) appendOwn(declarations, [VirtualKey, Object.hasOwn(entry, 1) ? (entry[1] as string) : undefined]);
+    }
+
+    const parts = this.applyVariants([0, overrideSelector || context.rawSelector, declarations, undefined, context.variantHandlers], undefined, undefined, undefined, context)
+      .map((util): ConstructedCSSPart => {
+        const { selector, entries, parent, layer, sort, noMerge } = util;
+        return {
+          body: entriesToCss(entries),
+          layer,
+          noMerge,
+          parent,
+          parentOrder: this._utilParentOrders.get(util),
+          selector,
+          sort,
+        };
+      })
+      .filter((part) => !!part.body);
+    if (!parts.length) return "";
+    const rendered = parts
+      .map((part) => {
+        const rule = `${part.selector}{${part.body}}`;
+        return part.parent ? wrapWithParents(part.parent, rule) : rule;
       })
       .join("");
+    const target = context as RuleContext<Theme>;
+    let results = this._constructedCSSResults.get(target);
+    if (!results) {
+      results = new Map();
+      this._constructedCSSResults.set(target, results);
+    }
+    let tracked = rendered;
+    if (results.has(tracked)) {
+      // Primitive strings cannot carry provenance. Add CSS-whitespace-only
+      // identity when two constructCSS calls render identically so discarded
+      // calls cannot donate metadata to a later returned value.
+      const identity = (++this._constructedCSSSequence).toString(2).replaceAll("0", " ").replaceAll("1", "\t");
+      tracked = `${rendered}\n${identity}\n`;
+    }
+    results.set(tracked, parts);
+    return tracked;
   }
 
   async parseUtil(input: string | VariantMatchedResult<Theme>, context: RuleContext<Theme>, internal = false, shortcutPrefix?: string | string[] | undefined): Promise<(ParsedUtil | RawUtil)[] | undefined> {
+    await this.ensureInitialized();
+    const hadOwnContextRules = Object.hasOwn(context, "rules");
+    const initialContextRules = context.rules;
+    const initialContextRulesLength = initialContextRules?.length;
+    const restoreContextRules = () => {
+      if (initialContextRules && initialContextRulesLength !== undefined) {
+        initialContextRules.length = initialContextRulesLength;
+        context.rules = initialContextRules;
+      } else if (hadOwnContextRules) {
+        context.rules = initialContextRules;
+      } else {
+        delete context.rules;
+      }
+    };
+    const contextConfig = this.getContextConfig(context);
+    if (contextConfig === this.config && this._preparedConfigMutable && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const config = this.getContextConfig(context);
+    const tracksCurrentPreparedConfig = config === this.config && this._preparedConfigMutable && !this._generationContexts.has(context);
+    const runtimeRevision = this._runtimeRevision;
     const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
 
     const parse = async ([raw, processed, variantHandlers]: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
       if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
-      const scopeContext = {
+      const scopeContext: RuleContext<Theme> = {
         ...context,
         variantHandlers,
       };
       this._contextConfigs.set(scopeContext, this.getContextConfig(context));
+      let shortcutConstructContext: RuleContext<Theme> | undefined;
+      scopeContext.constructCSS = (...args) => {
+        if (!internal || !context.variantHandlers.length) return this.constructCustomCSS(scopeContext, ...args);
+        const normalizedBody = normalizeCSSEntries(args[0]);
+        if (!isString(normalizedBody) && lastShortcutNoMergeValue(normalizedBody)) {
+          return this.constructNormalizedCSS(scopeContext, normalizedBody, args[1]);
+        }
+        if (!shortcutConstructContext) {
+          shortcutConstructContext = {
+            ...scopeContext,
+            variantHandlers: mergeShortcutVariantHandlers(scopeContext.variantHandlers, context.variantHandlers),
+          };
+          this._contextConfigs.set(shortcutConstructContext, this.getContextConfig(context));
+        }
+        const rendered = this.constructNormalizedCSS(shortcutConstructContext, normalizedBody, args[1]);
+        const constructed = this._constructedCSSResults.get(shortcutConstructContext)?.get(rendered);
+        if (constructed) {
+          let results = this._constructedCSSResults.get(scopeContext);
+          if (!results) {
+            results = new Map();
+            this._constructedCSSResults.set(scopeContext, results);
+          }
+          results.set(rendered, constructed);
+        }
+        return rendered;
+      };
 
-      // use map to for static rules
-      const staticMatch = config.rulesStaticMap[processed];
-      if (staticMatch) {
-        if (staticMatch[1] && (internal || !staticMatch[2]?.internal)) {
-          return this.resolveCSSResult(raw, staticMatch[1], staticMatch, scopeContext);
+      // A shortcut expansion omits its preset prefix by design. Find the
+      // highest-priority static rule whose own prefix overlaps the shortcut;
+      // ordinary token matching keeps the O(1) exact lookup.
+      let staticMatch = config.rulesStaticMap[processed];
+      if (shortcutPrefix) {
+        staticMatch = undefined;
+        const shortcutPrefixes = toArray(shortcutPrefix);
+        for (let index = config.rules.length - 1; index >= 0; index--) {
+          const rule = config.rules[index];
+          if (!isStaticRule(rule) || rule[0] !== processed) continue;
+          const prefixes = ruleMetaValue(rule[2], "prefix");
+          if (!prefixes || toArray(prefixes).some((prefix) => shortcutPrefixes.includes(prefix))) {
+            staticMatch = rule;
+            break;
+          }
         }
       }
+      let staticPending = staticMatch;
+      const resolveStatic = () => {
+        const rule = staticPending;
+        staticPending = undefined;
+        if (!rule?.[1] || (!internal && ruleMetaValue(rule[2], "internal"))) return undefined;
+        return this.resolveCSSResult(raw, rule[1], rule, scopeContext);
+      };
 
       // Dispatch by property prefix: a `prop:value` token only scans its prefix
       // bucket (+ the prefix-less fallback) instead of all ~300 dynamic rules.
@@ -899,54 +2353,83 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       // match rules
       for (const rule of candidates) {
         const [matcher, handler, meta] = rule;
-        // ignore internal rules
-        if (meta?.internal && !internal) continue;
+        if ((ruleMetaValue(staticPending?.[2], "__index") ?? -1) > (ruleMetaValue(meta, "__index") ?? -1)) {
+          const resolved = resolveStatic();
+          if (resolved) return resolved;
+        }
 
-        // match prefix
-        let unprefixed = processed;
-        if (meta?.prefix) {
-          const prefixes = toArray(meta.prefix);
+        // ignore internal rules
+        if (ruleMetaValue(meta, "internal") && !internal) continue;
+
+        // Match every applicable prefix in author order. Overlapping prefixes
+        // such as `x` and `xy` may produce different matcher inputs.
+        let unprefixedCandidates = [processed];
+        const metaPrefix = ruleMetaValue(meta, "prefix");
+        if (metaPrefix) {
+          const prefixes = toArray(metaPrefix);
           if (shortcutPrefix) {
             const shortcutPrefixes = toArray(shortcutPrefix);
             if (!prefixes.some((i) => shortcutPrefixes.includes(i))) continue;
           } else {
-            const prefix = prefixes.find((i) => processed.startsWith(i));
-            if (prefix == null) continue;
-            unprefixed = processed.slice(prefix.length);
+            unprefixedCandidates = prefixes.filter((prefix) => processed.startsWith(prefix)).map((prefix) => processed.slice(prefix.length));
+            if (!unprefixedCandidates.length) continue;
           }
         }
 
-        // match rule
-        const match = unprefixed.match(matcher);
-        if (!match) continue;
+        for (const unprefixed of unprefixedCandidates) {
+          // match rule
+          const match = matchRegex(unprefixed, matcher);
+          if (!match) continue;
 
-        // Sync fast path: only await handlers that actually return a thenable.
-        const handled = handler(match, scopeContext);
-        let result = isThenable(handled) ? await handled : handled;
-        if (!result) continue;
+          // Sync fast path: only await handlers that actually return a thenable.
+          const handled = handler(match, scopeContext);
+          let result = isThenable(handled) ? await handled : handled;
+          if (!result) continue;
 
-        // Handle generator result
-        if (typeof result !== "string") {
-          if (Symbol.asyncIterator in result) {
-            const entries: (CSSValueInput | string)[] = [];
-            for await (const r of result) {
-              if (r) entries.push(r);
+          // Handle generator result
+          if (typeof result !== "string" && (typeof result === "object" || typeof result === "function")) {
+            const asyncIterator = !Array.isArray(result) ? extensionValue<() => AsyncIterator<CSSValueInput | string>>(result, Symbol.asyncIterator) : undefined;
+            const iterator = !Array.isArray(result) ? extensionValue<() => Iterator<CSSValueInput | string>>(result, Symbol.iterator) : undefined;
+            if (asyncIterator) {
+              const entries: (CSSValueInput | string)[] = [];
+              const values = asyncIterator.call(result);
+              for (;;) {
+                const next = await values.next();
+                if (next.done) break;
+                if (next.value) appendOwn(entries, next.value);
+              }
+              result = entries;
+            } else if (iterator) {
+              const entries: (CSSValueInput | string)[] = [];
+              const values = iterator.call(result);
+              for (;;) {
+                const next = values.next();
+                if (next.done) break;
+                if (next.value != null) appendOwn(entries, next.value);
+              }
+              result = entries;
             }
-            result = entries;
-          } else if (Symbol.iterator in result && !Array.isArray(result)) {
-            result = Array.from(result).filter(notNull);
           }
-        }
 
-        const resolvedResult = this.resolveCSSResult(raw, result, rule, scopeContext);
-        if (resolvedResult) {
-          return resolvedResult;
+          const resolvedResult = this.resolveCSSResult(raw, result as CSSValueInput | string | (CSSValueInput | string)[], rule, scopeContext);
+          if (resolvedResult) {
+            return resolvedResult;
+          }
         }
       }
+
+      return resolveStatic();
     };
 
     // Common case is a single variant result — skip the Promise.all/flat alloc.
     const parsed = variantResults.length === 1 ? ((await parse(variantResults[0])) ?? []) : (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
+    if (tracksCurrentPreparedConfig) {
+      this.ensureRuleIndexesCurrent(true);
+      if (this.config === config && this._runtimeRevision !== runtimeRevision) {
+        restoreContextRules();
+        return this.parseUtil(input, context, internal, shortcutPrefix);
+      }
+    }
     if (!parsed.length) return undefined;
 
     return parsed;
@@ -957,16 +2440,34 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (entries.length) {
       const config = this.getContextConfig(context);
       if (config.details) {
-        context.rules!.push(rule);
+        appendOwn(context.rules!, rule);
       }
       if (config === this.config) context.generator.activatedRules.add(rule);
       const meta = rule[2];
+      const outputGroup = {};
+      let outputIndex = 0;
+      const recordOutput = <T extends ParsedUtil | RawUtil>(parsed: T): T => {
+        this._parsedOutputOrders.set(parsed, { group: outputGroup, index: outputIndex++ });
+        return parsed;
+      };
 
-      return entries.map((css): ParsedUtil | RawUtil => {
-        if (isString(css)) return [meta!.__index!, css, meta];
+      return entries.flatMap((css): (ParsedUtil | RawUtil)[] => {
+        let parsed: ParsedUtil | RawUtil;
+        if (isString(css)) {
+          const constructed = this._constructedCSSResults.get(context)?.get(css);
+          if (constructed) {
+            return constructed.map((part) => {
+              const rawUtil: RawUtil = [ruleMetaValue(meta, "__index")!, part.body, meta];
+              this._rawUtilMetadata.set(rawUtil, part);
+              return recordOutput(rawUtil);
+            });
+          }
+          parsed = [ruleMetaValue(meta, "__index")!, css, meta];
+          return [recordOutput(parsed)];
+        }
 
         // Extract variants from special symbols
-        let resolvedEntries = css as CSSEntries;
+        const resolvedEntries: CSSEntriesInput = [];
         let variants = context.variantHandlers;
         let entryMeta = meta;
         const setVariant = (variant: (typeof variants)[number]) => {
@@ -978,41 +2479,53 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             ...partial,
           };
         };
-        for (const [index, entry] of css.entries()) {
-          switch (entry[0]) {
-            case symbols.variants:
-              if (typeof entry[1] === "function") {
-                variants = entry[1](variants) || variants;
+        for (let index = 0; index < css.length; index++) {
+          if (!Object.hasOwn(css, index)) continue;
+          const entry = css[index];
+          const key = Object.hasOwn(entry, 0) ? entry[0] : undefined;
+          const ownValue = () => (Object.hasOwn(entry, 1) ? entry[1] : undefined);
+          switch (key) {
+            case symbols.variants: {
+              const value = ownValue() as VariantHandler[] | ((handlers: VariantHandler[]) => VariantHandler[]);
+              if (typeof value === "function") {
+                const updated = value(variants);
+                if (updated) variants = toArray(updated).map((variant) => variant);
               } else {
-                variants = [...toArray(entry[1]), ...variants];
+                variants = [...toArray(value), ...variants];
               }
               break;
+            }
             case symbols.parent:
-              setVariant({ parent: entry[1] });
+              setVariant({ parent: ownValue() as string });
               break;
             case symbols.selector:
-              setVariant({ selector: entry[1] });
+              setVariant({ selector: ownValue() as (selector: string) => string });
               break;
             case symbols.layer:
-              setVariant({ layer: entry[1] });
+              setVariant({ layer: ownValue() as string });
               break;
             case symbols.sort:
-              setMeta({ sort: entry[1] });
+              setMeta({ sort: ownValue() as number });
               break;
             case symbols.noMerge:
-              setMeta({ noMerge: entry[1] });
+              setMeta({ noMerge: ownValue() as boolean });
               break;
             case symbols.noScope:
-              setMeta({ noScope: entry[1] });
+              setMeta({ noScope: ownValue() as boolean });
+              break;
+            case symbols.shortcutsNoMerge:
+              appendOwn(resolvedEntries, entry);
               break;
             case symbols.body:
-              if (resolvedEntries === css) resolvedEntries = [...resolvedEntries];
-              resolvedEntries[index] = [VirtualKey, entry[1] as string];
+              appendOwn(resolvedEntries, [VirtualKey, ownValue() as string]);
               break;
+            default:
+              if (typeof key === "string") appendOwn(resolvedEntries, entry as CSSEntries[number]);
           }
         }
 
-        return [meta!.__index!, raw, resolvedEntries, entryMeta, variants];
+        parsed = [ruleMetaValue(meta, "__index")!, raw, resolvedEntries, entryMeta, variants];
+        return [recordOutput(parsed)];
       });
     }
   };
@@ -1020,7 +2533,23 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   stringifyUtil(parsed?: ParsedUtil | RawUtil, context?: RuleContext<Theme>): StringifiedUtil<Theme>[] | undefined {
     if (!parsed) return;
     const config = this.getContextConfig(context);
-    if (isRawUtil(parsed)) return [[parsed[0], undefined, parsed[1], undefined, parsed[2], config.details ? context : undefined, undefined]];
+    if (isRawUtil(parsed)) {
+      const constructed = this._rawUtilMetadata.get(parsed);
+      let ruleMeta = parsed[2];
+      if (constructed?.layer !== undefined || constructed?.sort !== undefined) {
+        const meta = { ...(parsed[2] ?? {}) };
+        const metaLayer = ruleMetaValue(parsed[2], "layer");
+        const metaSort = ruleMetaValue(parsed[2], "sort");
+        delete meta.layer;
+        delete meta.sort;
+        ruleMeta = { ...meta, layer: constructed.layer ?? metaLayer, sort: constructed.sort ?? metaSort };
+      }
+      const stringified: StringifiedUtil<Theme> = [parsed[0], constructed?.selector, constructed?.body ?? parsed[1], constructed?.parent, ruleMeta, config.details ? context : undefined, constructed?.noMerge];
+      this.transferOutputOrder(parsed, stringified);
+      this.recordStringifiedContext(stringified, context);
+      if (constructed?.parent != null && constructed.parentOrder != null) this._stringifiedParentOrders.set(stringified, constructed.parentOrder);
+      return [stringified];
+    }
 
     const utilities = this.applyVariants(parsed, undefined, undefined, undefined, context);
     const result: StringifiedUtil<Theme>[] = [];
@@ -1039,16 +2568,22 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const { layer: metaLayer, sort: metaSort, ...meta } = parsed[3] ?? {};
         ruleMeta = { ...meta, layer: variantLayer ?? metaLayer, sort: variantSort ?? metaSort };
       }
-      result.push([parsed[0], selector, body, parent, ruleMeta, config.details ? context : undefined, noMerge]);
+      const stringified: StringifiedUtil<Theme> = [parsed[0], selector, body, parent, ruleMeta, config.details ? context : undefined, noMerge];
+      this.transferOutputOrder(parsed, stringified);
+      this.recordStringifiedContext(stringified, context);
+      const parentOrder = this._utilParentOrders.get(util);
+      if (parent != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
+      appendOwn(result, stringified);
     }
     return result;
   }
 
-  async expandShortcut(input: string, context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
+  async expandShortcut(input: string, context: RuleContext<Theme>, depth = 5): Promise<ExpansionResult | undefined> {
+    await this.ensureInitialized();
     return this.expandConfiguredExpansions(input, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
-  private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
+  private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<InternalExpansionResult | undefined> {
     return this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
@@ -1058,9 +2593,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     depth: number,
     entries: ExpansionEntry<Theme>[],
     label: "shortcut",
-    fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined>,
-  ): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
-    return this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback);
+    fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
+    inheritedPrefix?: string,
+  ): Promise<ExpansionResult | undefined> {
+    await this.ensureInitialized();
+    const expanded = await this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix);
+    if (!expanded) return;
+    const result: ExpansionResult = [expanded[0], expanded[1]];
+    this._expansionPrefixes.set(result, expanded[2]);
+    this._expansionPrefixes.set(result[0], expanded[2]);
+    return result;
   }
 
   private async expandConfiguredExpansionsForInput(
@@ -1069,59 +2611,61 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     depth: number,
     entries: ExpansionEntry<Theme>[],
     label: "shortcut",
-    fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined>,
-  ): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
-    if (depth === 0 || !entries.length) return;
+    fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
+    inheritedPrefix?: string,
+  ): Promise<InternalExpansionResult | undefined> {
+    const configuredEntries = toArray(entries);
+    if (depth <= 0 || !configuredEntries.length) return;
 
     const config = this.getContextConfig(context);
     const normalizedInput = isString(input) ? input : input[1];
     const recordExpansion = config.details
       ? (entry: ExpansionEntry<Theme>) => {
           context.shortcuts = context.shortcuts ?? [];
-          context.shortcuts.push(entry as Shortcut<Theme>);
+          appendOwn(context.shortcuts, entry as Shortcut<Theme>);
         }
       : noop;
 
     let meta: RuleMeta | undefined;
     let result: string | ExpansionValue[] | undefined;
-    let stringResult: string[] | undefined;
+    let stringResult: Array<{ prefix: string | undefined; value: string }> | undefined;
     let inlineResult: ExpansionInlineValue[] | undefined;
+    let matchedPrefix = inheritedPrefix;
 
-    for (const entry of entries) {
-      let unprefixed = normalizedInput;
-      if (entry[2]?.prefix) {
-        const prefixes = toArray(entry[2].prefix);
-        const prefix = prefixes.find((i) => normalizedInput.startsWith(i));
-        if (prefix == null) continue;
-        unprefixed = normalizedInput.slice(prefix.length);
+    expansionLoop: for (const entry of configuredEntries) {
+      if (!Array.isArray(entry) || !Object.hasOwn(entry, 0) || !Object.hasOwn(entry, 1)) continue;
+      const entryMeta = Object.hasOwn(entry, 2) ? entry[2] : undefined;
+      let unprefixedCandidates: Array<{ prefix: string | undefined; value: string }> = [{ prefix: inheritedPrefix, value: normalizedInput }];
+      if (entryMeta?.prefix) {
+        const prefixes = toArray(entryMeta.prefix);
+        unprefixedCandidates = prefixes.filter((prefix) => normalizedInput.startsWith(prefix)).map((prefix) => ({ prefix, value: normalizedInput.slice(prefix.length) }));
+        if (inheritedPrefix && prefixes.includes(inheritedPrefix)) appendOwn(unprefixedCandidates, { prefix: inheritedPrefix, value: normalizedInput });
+        if (!unprefixedCandidates.length) continue;
       }
-      if (isString(entry[0])) {
-        if (entry[0] === unprefixed) {
-          meta = meta || entry[2];
+
+      for (const candidate of unprefixedCandidates) {
+        if (isString(entry[0])) {
+          if (entry[0] !== candidate.value) continue;
           result = entry[1] as string | ExpansionValue[];
-          recordExpansion(entry);
-          break;
+        } else {
+          const match = matchRegex(candidate.value, entry[0]);
+          if (match) result = (entry[1] as DynamicExpansionMatcher<Theme>)(match, context);
         }
-      } else {
-        const match = unprefixed.match(entry[0]);
-        if (match) result = (entry[1] as DynamicExpansionMatcher<Theme>)(match, context);
-        if (result) {
-          meta = meta || entry[2];
-          recordExpansion(entry);
-          break;
-        }
+        if (!result) continue;
+        matchedPrefix = candidate.prefix;
+        meta = meta || entryMeta;
+        recordExpansion(entry);
+        break expansionLoop;
       }
     }
 
     if (result) {
-      stringResult = uniq(
-        toArray(result)
-          .filter(isString)
-          .flatMap((s) => splitClassTokens(expandVariantGroup(s.trim()))),
-      );
-      inlineResult = toArray(result)
-        .filter((i) => !isString(i))
-        .map((i) => ({ handles: [], value: i }));
+      const expansionValues = (isString(result) ? [result] : toArray(result)) as ExpansionValue[];
+      stringResult = expansionValues
+        .filter((value): value is string => isString(value))
+        .flatMap((value) => splitClassTokens(expandVariantGroup(value.trim(), config.separators)))
+        .map((value) => ({ prefix: matchedPrefix, value }));
+      inlineResult = expansionValues.filter((value): value is Exclude<ExpansionValue, string> => !isString(value)).map((value) => ({ handles: [], value }));
     }
 
     if (!result && isString(input)) {
@@ -1129,13 +2673,23 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
-          const expanded = await this.expandConfiguredExpansions(inputWithoutVariant, context, depth - 1, entries, label, fallback);
+          const expanded = await this.expandConfiguredExpansions(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix);
           if (expanded) {
+            const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
             stringResult = stringResult ?? [];
-            stringResult.push(...expanded[0].filter(isString).map((item) => raw.replace(inputWithoutVariant, item)));
+            for (let index = 0; index < expanded[0].length; index++) {
+              const item = expanded[0][index];
+              if (isString(item)) {
+                appendOwn(stringResult, {
+                  prefix: expandedPrefixes[index] ?? inheritedPrefix,
+                  value: raw.replace(inputWithoutVariant, item),
+                });
+              }
+            }
             inlineResult = inlineResult ?? [];
-            inlineResult.push(
-              ...(expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
+            appendOwnValues(
+              inlineResult,
+              (expanded[0].filter((i) => !isString(i)) as ExpansionInlineValue[]).map((item) => {
                 return { handles: [...item.handles, ...handles], value: item.value };
               }),
             );
@@ -1146,32 +2700,61 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     if (!stringResult?.length && !inlineResult?.length) return;
 
-    return [
-      [
-        await Promise.all(
-          uniq(toArray(stringResult)).map(async (s) => {
-            return (await this.expandConfiguredExpansions(s, context, depth - 1, entries, label, fallback))?.[0] || (await fallback?.(s, context, depth - 1))?.[0] || [s];
-          }),
-        ),
-        inlineResult ?? [],
-      ]
-        .flat(2)
-        .filter((x) => !!x),
-      meta,
-    ];
+    const seenStrings = new Map<string | undefined, Set<string>>();
+    const uniqueStrings = (stringResult ?? []).filter(({ prefix, value }) => {
+      let values = seenStrings.get(prefix);
+      if (!values) {
+        values = new Set();
+        seenStrings.set(prefix, values);
+      }
+      if (values.has(value)) return false;
+      values.add(value);
+      return true;
+    });
+    const resolvedStrings = (
+      await Promise.all(
+        uniqueStrings.map(async ({ prefix, value }) => {
+          const nested = await this.expandConfiguredExpansions(value, context, depth - 1, entries, label, fallback, prefix);
+          const fallbackResult = nested ? undefined : await fallback?.(value, context, depth - 1);
+          const expanded = nested ?? fallbackResult;
+          if (!expanded) return [{ prefix, value }];
+          const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
+          return expanded[0].map((expandedValue, index) => ({
+            prefix: expandedPrefixes[index] ?? prefix,
+            value: expandedValue,
+          }));
+        }),
+      )
+    ).flat();
+    const resolved = [...resolvedStrings, ...(inlineResult ?? []).map((value) => ({ prefix: matchedPrefix, value }))].filter(({ value }) => !!value);
+    return [resolved.map(({ value }) => value), meta, resolved.map(({ prefix }) => prefix)];
   }
 
-  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta): Promise<StringifiedUtil<Theme>[] | undefined> {
+  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta, matchedPrefixes?: ExpansionPrefixes): Promise<StringifiedUtil<Theme>[] | undefined> {
+    await this.ensureInitialized();
     const config = this.getContextConfig(context);
-    meta = meta ?? { layer: config.shortcutsLayer };
-    const layerMap = new BetterMap<string | undefined, TwoKeyMap<string, string | undefined, [[CSSEntries, boolean, number][], number]>>();
+    meta = { ...meta, layer: ruleMetaValue(meta, "layer") ?? config.shortcutsLayer };
+    const shortcutPrefixes = matchedPrefixes ?? this._expansionPrefixes.get(expanded) ?? [];
+    type SegmentEntry = [entries: CSSEntriesInput, noMerge: boolean, sort: number, ruleIndex: number];
+    interface SelectorSegment {
+      entries: SegmentEntry[];
+      noScope: boolean;
+      parent: string | undefined;
+      parentOrder: number | undefined;
+      selector: string;
+    }
+    interface LayerSegments {
+      ordered: SelectorSegment[];
+      streams: Map<string | undefined, SelectorSegment[]>;
+    }
+    const layerMap = new BetterMap<string | undefined, LayerSegments>();
 
     const parsed = (
       await Promise.all(
-        uniq(expanded).map(async (i) => {
+        expanded.map(async (i, index) => {
           const result = isString(i)
             ? // rule
-              ((await this.parseUtil(i, context, true, meta.prefix)) as ParsedUtil[])
+              ((await this.parseUtil(i, context, true, shortcutPrefixes[index] ?? ruleMetaValue(meta, "prefix"))) as (ParsedUtil | RawUtil)[])
             : // inline CSS value from an expansion
               [[Number.POSITIVE_INFINITY, "{inline}", normalizeCSSEntries(i.value), undefined, i.handles] as ParsedUtil];
 
@@ -1182,91 +2765,179 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     )
       .flat(1)
       .filter(Boolean)
+      // Shortcut declaration grouping historically follows rule priority, not
+      // the authored order of class names in the shortcut body.
       .sort((a, b) => a[0] - b[0]);
 
     // Async rule handlers above complete independently. Keep tooling details in
     // resolved rule order instead of exposing timing-dependent completion order.
     if (config.details && context.rules && context.rules.length > 1) {
-      context.rules.sort((a, b) => (a[2]?.__index ?? Number.POSITIVE_INFINITY) - (b[2]?.__index ?? Number.POSITIVE_INFINITY));
+      context.rules.sort((a, b) => (ruleMetaValue(a[2], "__index") ?? Number.POSITIVE_INFINITY) - (ruleMetaValue(b[2], "__index") ?? Number.POSITIVE_INFINITY));
     }
 
     const [raw, , parentVariants] = parent;
-    const rawStringifiedUtil: StringifiedUtil<Theme>[] = [];
+    const hasRawOutput = parsed.some(isRawUtil);
+    const shortcutOutputGroup = {};
+    let shortcutOutputIndex = 0;
+    const directStringifiedUtil: StringifiedUtil<Theme>[] = [];
+    const recordShortcutOutput = (stringified: StringifiedUtil<Theme>) => {
+      const components = this._shortcutMergeOrders.get(stringified)?.components;
+      if (!components?.length) {
+        this._stringifiedOutputOrders.set(stringified, { group: shortcutOutputGroup, index: shortcutOutputIndex++ });
+        return;
+      }
+
+      let firstOrder: AuthoredOutputOrder | undefined;
+      for (const component of components) {
+        const order = { group: shortcutOutputGroup, index: shortcutOutputIndex++ };
+        firstOrder ??= order;
+        this._stringifiedOutputOrders.set(component, order);
+      }
+      if (firstOrder) this._stringifiedOutputOrders.set(stringified, firstOrder);
+    };
+
     for (const item of parsed) {
       if (isRawUtil(item)) {
-        rawStringifiedUtil.push([item[0], undefined, item[1], undefined, item[2], context, undefined]);
+        const constructed = this._rawUtilMetadata.get(item);
+        const stringifiedMeta: RuleMeta = {
+          ...item[2],
+          ...meta,
+          layer: constructed?.layer ?? ruleMetaValue(meta, "layer"),
+          sort: constructed?.sort ?? ruleMetaValue(meta, "sort") ?? ruleMetaValue(item[2], "sort"),
+        };
+        const stringified: StringifiedUtil<Theme> = [item[0], constructed?.selector, constructed?.body ?? item[1], constructed?.parent, stringifiedMeta, config.details ? context : undefined, constructed?.noMerge];
+        this.recordStringifiedContext(stringified, context);
+        if (constructed?.parent != null && constructed.parentOrder != null) this._stringifiedParentOrders.set(stringified, constructed.parentOrder);
+        recordShortcutOutput(stringified);
+        appendOwn(directStringifiedUtil, stringified);
         continue;
       }
 
       const shortcutNoMerge = lastShortcutNoMergeValue(item[2]);
       const variants = shortcutNoMerge ? item[4] : mergeShortcutVariantHandlers(item[4], parentVariants);
-      for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw, undefined, context)) {
-        // find existing layer and merge
-        const selectorMap = layerMap.getFallback(layer ?? meta.layer, new TwoKeyMap());
-        // find existing selector/mediaQuery pair and merge
-        const mapItem = selectorMap.getFallback(selector, parent, [[], item[0]]);
-        // add entries
-        mapItem[0].push([entries, !!(noMerge ?? item[3]?.noMerge), sort ?? 0]);
+      for (const util of this.applyVariants(item, variants, raw, undefined, context)) {
+        const { selector, entries, parent, sort, noMerge, layer } = util;
+        const effectiveNoMerge = !!(noMerge ?? ruleMetaValue(meta, "noMerge") ?? ruleMetaValue(item[3], "noMerge"));
+        const effectiveNoScope = !!(ruleMetaValue(meta, "noScope") ?? ruleMetaValue(item[3], "noScope"));
+        const metaSort = ruleMetaValue(meta, "sort");
+        const metaLayer = ruleMetaValue(meta, "layer");
+        const effectiveSort = shortcutNoMerge ? (metaSort ?? 0) : (sort ?? metaSort ?? ruleMetaValue(item[3], "sort") ?? 0);
+        if (hasRawOutput) {
+          const body = entriesToCss(entries);
+          if (!body) continue;
+          const stringified: StringifiedUtil<Theme> = [item[0], selector, body, parent, { ...meta, noMerge: effectiveNoMerge, noScope: effectiveNoScope, sort: effectiveSort, layer: layer ?? metaLayer }, config.details ? context : undefined, undefined];
+          this.recordStringifiedContext(stringified, context);
+          const parentOrder = this._utilParentOrders.get(util);
+          if (parent != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
+          recordShortcutOutput(stringified);
+          appendOwn(directStringifiedUtil, stringified);
+          continue;
+        }
+        const layerSegments = layerMap.getFallback(layer ?? metaLayer, { ordered: [], streams: new Map() });
+        let stream = layerSegments.streams.get(parent);
+        if (!stream) {
+          stream = [];
+          layerSegments.streams.set(parent, stream);
+        }
+        let segment = stream[stream.length - 1];
+        if (!segment || segment.selector !== selector || segment.noScope !== effectiveNoScope) {
+          segment = { entries: [], noScope: effectiveNoScope, parent, parentOrder: undefined, selector };
+          appendOwn(stream, segment);
+          appendOwn(layerSegments.ordered, segment);
+        }
+        appendOwn(segment.entries, [entries, effectiveNoMerge, effectiveSort, item[0]]);
+        const parentOrder = this._utilParentOrders.get(util);
+        if (parentOrder != null && (segment.parentOrder == null || parentOrder < segment.parentOrder)) segment.parentOrder = parentOrder;
       }
     }
-    return rawStringifiedUtil.concat(
-      layerMap.flatMap((selectorMap, layer) => {
-        const grouped = selectorMap.map(([e, index], selector, joinedParents) => {
-          const stringify = (flatten: boolean, noMerge: boolean, entrySortPair: [CSSEntries, number][]): (StringifiedUtil<Theme> | undefined)[] => {
-            if (!entrySortPair.length) return [];
-            const maxSort = Math.max(...entrySortPair.map((e) => e[1]));
-            const entriesList = entrySortPair.map((e) => e[0]);
-            return (flatten ? [entriesList.flat(1)] : entriesList).map((entries: CSSEntries): StringifiedUtil<Theme> | undefined => {
-              const body = entriesToCss(entries);
-              if (body) return [index, selector, body, joinedParents, { ...meta, noMerge, sort: maxSort, layer }, context, undefined];
-              return undefined;
-            });
-          };
+    const groupedStringifiedUtil = layerMap.flatMap((layerSegments, layer) => {
+      const grouped = layerSegments.ordered.map(({ entries: segmentEntries, noScope, parentOrder, selector, parent: joinedParents }) => {
+        const stringify = (flatten: boolean, noMerge: boolean, entrySortPairs: Array<[CSSEntriesInput, number, number]>): (StringifiedUtil<Theme> | undefined)[] => {
+          if (!entrySortPairs.length) return [];
+          const maxSort = Math.max(...entrySortPairs.map((entry) => entry[1]));
+          const maxRuleIndex = Math.max(...entrySortPairs.map((entry) => entry[2]));
+          const stableEntrySortPairs = flatten && entrySortPairs.length > 1 ? entrySortPairs.map(([entries, sort, ruleIndex]) => [entries.map((entry) => [entry[0], entry[1]] as CSSEntriesInput[number]), sort, ruleIndex] as [CSSEntriesInput, number, number]) : entrySortPairs;
+          const entriesList = stableEntrySortPairs.map((entry) => entry[0]);
+          return (flatten ? [entriesList.flat(1)] : entriesList).map((entries: CSSEntriesInput, outputIndex): StringifiedUtil<Theme> | undefined => {
+            const body = entriesToCss(entries);
+            if (body) {
+              const stringifiedMeta: RuleMeta = { ...meta, noMerge, noScope, sort: maxSort, layer };
+              const stringified: StringifiedUtil<Theme> = [maxRuleIndex, selector, body, joinedParents, stringifiedMeta, config.details ? context : undefined, undefined];
+              this.recordStringifiedContext(stringified, context);
+              if (joinedParents != null && parentOrder != null) this._stringifiedParentOrders.set(stringified, parentOrder);
 
-          const noMergeSeparate: [CSSEntries, number][] = [];
-          const noMergeFlatten: [CSSEntries, number][] = [];
-          const mergeSeparate: [CSSEntries, number][] = [];
-          const mergeFlatten: [CSSEntries, number][] = [];
-          for (const [entries, noMerge, sort] of e) {
-            const separate = entries.some(isShortcutNoMergeEntry);
-            if (noMerge) (separate ? noMergeSeparate : noMergeFlatten).push([entries, sort]);
-            else (separate ? mergeSeparate : mergeFlatten).push([entries, sort]);
-          }
+              const componentPairs = flatten ? stableEntrySortPairs : [stableEntrySortPairs[outputIndex]];
+              const mergeOrder: ShortcutMergeOrder<Theme> = { flatten, group: {} };
+              const needsComponents = flatten && componentPairs.length > 1;
+              const components = needsComponents
+                ? componentPairs
+                    .map(([componentEntries, componentSort, componentRuleIndex]): StringifiedUtil<Theme> | undefined => {
+                      const componentBody = flatten ? entriesToCss(componentEntries) : body;
+                      if (!componentBody) return;
+                      const componentMeta: RuleMeta = { ...stringifiedMeta, sort: componentSort };
+                      const component: StringifiedUtil<Theme> = [componentRuleIndex, selector, componentBody, joinedParents, componentMeta, config.details ? context : undefined, undefined];
+                      this.recordStringifiedContext(component, context);
+                      if (joinedParents != null && parentOrder != null) this._stringifiedParentOrders.set(component, parentOrder);
+                      this._shortcutMergeOrders.set(component, mergeOrder);
+                      return component;
+                    })
+                    .filter(notNull)
+                : undefined;
+              mergeOrder.components = components;
+              mergeOrder.original = stringified;
+              this._shortcutMergeOrders.set(stringified, mergeOrder);
+              return stringified;
+            }
+            return undefined;
+          });
+        };
 
-          return [...stringify(false, true, noMergeSeparate), ...stringify(true, true, noMergeFlatten), ...stringify(false, false, mergeSeparate), ...stringify(true, false, mergeFlatten)];
-        });
-        return grouped.flat(1).filter(Boolean) as StringifiedUtil<Theme>[];
-      }),
-    );
+        const noMergeSeparate: Array<[CSSEntriesInput, number, number]> = [];
+        const noMergeFlatten: Array<[CSSEntriesInput, number, number]> = [];
+        const mergeSeparate: Array<[CSSEntriesInput, number, number]> = [];
+        const mergeFlatten: Array<[CSSEntriesInput, number, number]> = [];
+        for (const [entries, noMerge, sort, ruleIndex] of segmentEntries) {
+          const separate = toArray(entries).some(isShortcutNoMergeEntry);
+          if (noMerge) appendOwn(separate ? noMergeSeparate : noMergeFlatten, [entries, sort, ruleIndex]);
+          else appendOwn(separate ? mergeSeparate : mergeFlatten, [entries, sort, ruleIndex]);
+        }
+
+        const outputs = [...stringify(false, true, noMergeSeparate), ...stringify(true, true, noMergeFlatten), ...stringify(false, false, mergeSeparate), ...stringify(true, false, mergeFlatten)].filter(notNull);
+        return outputs;
+      });
+      return grouped.flat(1).filter(Boolean) as StringifiedUtil<Theme>[];
+    });
+    for (const stringified of groupedStringifiedUtil) recordShortcutOutput(stringified);
+    return directStringifiedUtil.concat(groupedStringifiedUtil);
   }
 
   isBlocked(raw: string): boolean {
     if (!raw) return true;
-    const { blocklist } = this.config;
+    const { blocklist } = this.requireInitialized("isBlocked");
     for (let index = 0; index < blocklist.length; index++) {
-      if (!(index in blocklist)) continue;
+      if (!Object.hasOwn(blocklist, index)) continue;
       const entry = blocklist[index];
-      if (this.matchesBlocklist(Array.isArray(entry) ? entry[0] : entry, raw)) return true;
+      const value = Array.isArray(entry) ? (Object.hasOwn(entry, 0) ? entry[0] : undefined) : entry;
+      if (value !== undefined && this.matchesBlocklist(value, raw)) return true;
     }
     return false;
   }
 
   getBlocked(raw: string): [BlocklistValue, BlocklistMeta | undefined] | undefined {
-    const rule = this.config.blocklist.find((e) => {
-      const v = Array.isArray(e) ? e[0] : e;
-      return this.matchesBlocklist(v, raw);
-    });
-
-    return rule ? (Array.isArray(rule) ? rule : [rule, undefined]) : undefined;
+    const { blocklist } = this.requireInitialized("getBlocked");
+    for (let index = 0; index < blocklist.length; index++) {
+      if (!Object.hasOwn(blocklist, index)) continue;
+      const entry = blocklist[index];
+      const value = Array.isArray(entry) ? (Object.hasOwn(entry, 0) ? entry[0] : undefined) : entry;
+      if (value === undefined || !this.matchesBlocklist(value, raw)) continue;
+      return [value, Array.isArray(entry) && Object.hasOwn(entry, 1) ? entry[1] : undefined];
+    }
   }
 
   private matchesBlocklist(value: BlocklistValue, raw: string): boolean {
     if (typeof value === "function") return !!value(raw);
     if (isString(value)) return value === raw;
-    value.lastIndex = 0;
-    const matched = value.test(raw);
-    value.lastIndex = 0;
-    return matched;
+    return matchRegex(raw, value) !== null;
   }
 }
 
@@ -1276,8 +2947,10 @@ export class TeacssGenerator<Theme extends object = object> extends TeacssGenera
    */
   constructor(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}) {
     super(userConfig, defaults);
-    // Route through `warnOnce` for the `[Teacss]` prefix + dedup, like every other core warning.
-    warnOnce("`new TeacssGenerator()` is deprecated, please use `createGenerator()` instead");
+    if (!constructingGeneratorFromFactory) {
+      // Route through `warnOnce` for the `[Teacss]` prefix + dedup, like every other core warning.
+      warnOnce("`new TeacssGenerator()` is deprecated, please use `createGenerator()` instead");
+    }
   }
 }
 
@@ -1287,15 +2960,59 @@ export async function createGenerator<Theme extends object = object>(config?: Us
 
 export const regexScopePlaceholder = /\s\$\$\s+/g;
 export function hasScopePlaceholder(css: string) {
-  regexScopePlaceholder.lastIndex = 0;
-  const matched = regexScopePlaceholder.test(css);
-  regexScopePlaceholder.lastIndex = 0;
-  return matched;
+  return findScopePlaceholders(css).length > 0;
+}
+
+function splitTopLevelSelectors(selector: string): string[] {
+  const selectors: string[] = [];
+  let brackets = 0;
+  let comment = false;
+  let parentheses = 0;
+  let quote: string | undefined;
+  let start = 0;
+
+  for (let index = 0; index < selector.length; index++) {
+    const char = selector[index];
+    if (comment) {
+      if (char === "*" && selector[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+    } else if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "/" && selector[index + 1] === "*") {
+      comment = true;
+      index++;
+    } else if (char === "\\") {
+      index++;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === "[") {
+      brackets++;
+    } else if (char === "]") {
+      if (brackets > 0) brackets--;
+    } else if (char === "(") {
+      parentheses++;
+    } else if (char === ")") {
+      if (parentheses > 0) parentheses--;
+    } else if (char === "," && brackets === 0 && parentheses === 0) {
+      appendOwn(selectors, selector.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  appendOwn(selectors, selector.slice(start).trim());
+  return selectors;
 }
 
 function applyScope(css: string, scope?: string) {
-  if (hasScopePlaceholder(css)) return css.replace(regexScopePlaceholder, scope ? ` ${scope} ` : " ");
-  else return scope ? `${scope} ${css}` : css;
+  return splitTopLevelSelectors(css)
+    .map((selector) => {
+      const scopeAwareSelector = selector.startsWith("$$") && /\s/.test(selector[2] ?? "") ? ` ${selector}` : selector;
+      if (!scope) return resolveScopePlaceholders(scopeAwareSelector);
+      return hasScopePlaceholder(scopeAwareSelector) ? resolveScopePlaceholders(scopeAwareSelector, scope) : `${scope} ${selector}`;
+    })
+    .join(",");
 }
 
 const attributifyRe = /^\[(.+?)(~?=)"(.*)"\]$/;

@@ -1,5 +1,5 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
-import { notNull, regexScopePlaceholder } from "@teacss/core";
+import { notNull } from "@teacss/core";
 import type { Rule, Selector, SelectorList } from "css-tree";
 import { clone, generate, parse, walk } from "css-tree";
 
@@ -38,6 +38,93 @@ export function formatMissingApplyTokens(missing: readonly string[]): string {
   return `[@teacss] @apply: no rule matched ${missing.map((name) => `"${name}"`).join(", ")}`;
 }
 
+function resolveScopePlaceholders(selector: string): string {
+  let comment = false;
+  let cursor = 0;
+  let quote: string | undefined;
+  let resolved = "";
+
+  for (let index = 0; index < selector.length; index++) {
+    const char = selector[index];
+    if (comment) {
+      if (char === "*" && selector[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === "/" && selector[index + 1] === "*") {
+      comment = true;
+      index++;
+      continue;
+    }
+    if (char === "\\") {
+      index++;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (!/\s/.test(char) || selector[index + 1] !== "$" || selector[index + 2] !== "$" || !/\s/.test(selector[index + 3] ?? "")) continue;
+
+    let end = index + 4;
+    while (end < selector.length && /\s/.test(selector[end])) end++;
+    resolved += `${selector.slice(cursor, index)} `;
+    cursor = end;
+    index = end - 1;
+  }
+
+  return cursor ? resolved + selector.slice(cursor) : selector;
+}
+
+function splitParentChain(parent: string): string[] {
+  const parents: string[] = [];
+  let brackets = 0;
+  let comment = false;
+  let parentheses = 0;
+  let quote: string | undefined;
+  let start = 0;
+
+  for (let index = 0; index < parent.length; index++) {
+    const char = parent[index];
+    if (comment) {
+      if (char === "*" && parent[index + 1] === "/") {
+        comment = false;
+        index++;
+      }
+    } else if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+    } else if (char === "/" && parent[index + 1] === "*") {
+      comment = true;
+      index++;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === "(") {
+      parentheses++;
+    } else if (char === ")") {
+      if (parentheses > 0) parentheses--;
+    } else if (char === "[") {
+      brackets++;
+    } else if (char === "]") {
+      if (brackets > 0) brackets--;
+    } else if (brackets === 0 && parentheses === 0 && parent.startsWith(" $$ ", index)) {
+      parents.push(parent.slice(start, index));
+      index += 3;
+      start = index + 1;
+    }
+  }
+
+  parents.push(parent.slice(start));
+  return parents;
+}
+
 export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>): PreparedApplyUtility[] {
   const utilities = tokens
     .flatMap(([, utilities]) => utilities ?? [])
@@ -73,7 +160,7 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
   }
 
   return merged.map(([, rawSelector, body, parent, meta]): PreparedApplyUtility => {
-    const selector = rawSelector?.replace(regexScopePlaceholder, " ") || rawSelector;
+    const selector = rawSelector ? resolveScopePlaceholders(rawSelector) : rawSelector;
     const noMerge = Boolean(selector && meta?.noMerge);
     if (parent || (selector && selector !== ".\\-") || noMerge) {
       return { kind: "standalone", selector, body, parent, noMerge };
@@ -102,8 +189,8 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
   let css = `${newSelector}{${utility.body}}`;
 
   if (utility.parent) {
-    if (utility.parent.includes(" $$ ")) {
-      const parents = utility.parent.split(" $$ ");
+    const parents = splitParentChain(utility.parent);
+    if (parents.length > 1) {
       css = `${parents.join("{")}{${css}${"}".repeat(parents.length)}`;
     } else if (utility.parent === ".\\-") {
       css = `${host.replacementSelector}{${css}}`;

@@ -52,6 +52,54 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
   test("structural conditions that cannot be negated leave the token unmatched", async () => {
     expect(await css("p:4@!::after", [])).toEqual("");
     expect(await css("p:4@!>li", [])).toEqual("");
+    expect(await css("p:4@!.item::before", [])).toEqual("");
+  });
+
+  test("structural conditions cannot escape into a selector list or CSS rule", async () => {
+    expect(await css("p:4@.item,body", [])).toEqual("");
+    expect(await css("p:4@>li,body", [])).toEqual("");
+    expect(await css("p:4@::before,body", [])).toEqual("");
+  });
+
+  test("shortcut composition rejects multiple pseudo-elements across condition handlers", async () => {
+    const gen = await createGenerator({
+      variants: [createConditionVariant([])],
+      shortcuts: { decorated: "p:4@>span::before" },
+      rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
+    });
+
+    expect(gen.generate("decorated@::after", { preflights: false, minify: true })).rejects.toThrow(/at most one pseudo-element/);
+  });
+
+  test("shortcut composition recognizes legacy target pseudo-elements", async () => {
+    const gen = await createGenerator({
+      variants: [createConditionVariant([])],
+      shortcuts: { decorated: "p:4@>span:before" },
+      rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
+    });
+
+    expect(gen.generate("decorated@::after", { preflights: false, minify: true })).rejects.toThrow(/at most one pseudo-element/);
+  });
+
+  test("shortcut composition keeps a validated pseudo-element chain as one contribution", async () => {
+    const chainResolvers: ConditionResolver[] = [(condition) => (condition.kind === "named" && condition.value === "chain" ? { suffix: "::slotted(*)::before" } : undefined), (condition) => (condition.kind === "named" && condition.value === "hi" ? { suffix: ":hover" } : undefined)];
+    const gen = await createGenerator({
+      variants: [createConditionVariant(chainResolvers)],
+      shortcuts: { decorated: "p:4@chain" },
+      rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
+    });
+
+    expect((await gen.generate("decorated@hi", { preflights: false, minify: true })).css).toEqual(".decorated\\@hi:hover::slotted(*)::before{padding:4px;}");
+  });
+
+  test("shortcut composition joins a functional pseudo-element chain across handlers", async () => {
+    const gen = await createGenerator({
+      variants: [createConditionVariant([])],
+      shortcuts: { decorated: "p:4@::part(tab)" },
+      rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
+    });
+
+    expect((await gen.generate("decorated@::before", { preflights: false, minify: true })).css).toEqual(".decorated\\@\\:\\:before::part(tab)::before{padding:4px;}");
   });
 
   test("reuses the resolved descriptor for the same condition stack across base tokens", async () => {
@@ -64,6 +112,29 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
     ];
     expect(await css("p:4@hi p:8@hi", resolvers)).toBe(".p\\:4\\@hi:hover{padding:4px;}.p\\:8\\@hi:hover{padding:8px;}");
     expect(calls).toBe(1);
+  });
+
+  test("descriptor cache distinguishes condition stacks containing NUL", async () => {
+    const resolvers: ConditionResolver[] = [
+      (condition) => {
+        if (condition.kind !== "named") return undefined;
+        if (condition.value === "left\0right") return { suffix: ".joined-left" };
+        if (condition.value === "tail") return { suffix: ".joined-tail" };
+        if (condition.value === "left") return { suffix: ".split-left" };
+        if (condition.value === "right\0tail") return { suffix: ".split-tail" };
+        return undefined;
+      },
+    ];
+    const gen = await createGenerator({
+      variants: [createConditionVariant(resolvers)],
+      rules: [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]],
+    });
+
+    const joined = (await gen.generate("p:4@left\0right@tail", { preflights: false, minify: true })).css;
+    const split = (await gen.generate("p:4@left@right\0tail", { preflights: false, minify: true })).css;
+
+    expect(joined.includes(".joined-left.joined-tail{padding:4px;}")).toEqual(true);
+    expect(split.includes(".split-left.split-tail{padding:4px;}")).toEqual(true);
   });
 
   test("does not reuse a theme-driven descriptor after setConfig", async () => {
@@ -88,6 +159,74 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
       rules: [...rules],
     });
 
+    expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
+  });
+
+  test("does not reuse a descriptor when setConfig retains the same extended theme object", async () => {
+    const theme = { bp: "10px" };
+    const variant = createConditionVariant<typeof theme>([
+      (cond, ctx) => {
+        if (cond.kind !== "named" || cond.value !== "bp") return undefined;
+        return { parent: `@media (min-width: ${(ctx.theme as typeof theme).bp})` };
+      },
+    ]);
+    const rules: Rule<typeof theme>[] = [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]];
+    const config = () => ({
+      theme,
+      extendTheme: () => theme,
+      variants: [variant],
+      rules: [...rules],
+    });
+    const gen = await createGenerator(config());
+
+    expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 10px){.p\\:4\\@bp{padding:4px;}}");
+
+    theme.bp = "20px";
+    await gen.setConfig(config());
+
+    expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
+  });
+
+  test("an old async variant cannot poison the condition cache for a newer config", async () => {
+    let releaseOldMatch!: () => void;
+    let reportOldMatchStarted!: () => void;
+    const oldMatchStarted = new Promise<void>((resolve) => {
+      reportOldMatchStarted = resolve;
+    });
+    const oldMatchBlocked = new Promise<void>((resolve) => {
+      releaseOldMatch = resolve;
+    });
+    let blockNextMatch = true;
+    const blocker = {
+      name: "async-blocker",
+      async match(matcher: string) {
+        if (!blockNextMatch || !matcher.endsWith("@bp")) return undefined;
+        blockNextMatch = false;
+        reportOldMatchStarted();
+        await oldMatchBlocked;
+        return undefined;
+      },
+    };
+    const condition = createConditionVariant<{ bp: string }>([
+      (cond, ctx) => {
+        if (cond.kind !== "named" || cond.value !== "bp") return;
+        return { parent: `@media (min-width: ${(ctx.theme as { bp: string }).bp})` };
+      },
+    ]);
+    const rules: Rule<{ bp: string }>[] = [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]];
+    const config = (bp: string) => ({
+      theme: { bp },
+      variants: [blocker, condition],
+      rules: [...rules],
+    });
+    const gen = await createGenerator(config("10px"));
+
+    const pending = gen.generate("p:4@bp", { preflights: false, minify: true });
+    await oldMatchStarted;
+    await gen.setConfig(config("20px"));
+    releaseOldMatch();
+
+    expect((await pending).css).toBe("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
     expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
   });
 });

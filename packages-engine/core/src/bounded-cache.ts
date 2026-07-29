@@ -189,6 +189,8 @@ export class BoundedMap<K, V> extends Map<K, V> {
     if (this._revision !== expectedRevision) return false;
 
     const next = new Map(entries);
+    if (this._revision !== expectedRevision) return false;
+    this.reconcileOrder();
     for (const key of this.retained) {
       if (next.has(key)) continue;
       super.delete(key);

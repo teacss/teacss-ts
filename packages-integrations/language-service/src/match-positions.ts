@@ -1,7 +1,8 @@
 import type { ExtractorContext, HighlightAnnotation, TeacssGenerator } from "@teacss/core";
-import { escapeRegExp, isAttributifySelector, splitWithVariantGroupRE } from "@teacss/core";
+import { escapeRegExp, isAttributifySelector } from "@teacss/core";
 import MagicString from "magic-string";
 
+const splitWithVariantGroupMatcher = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{0,64}?['"]\]\]?[\w:@-]{0,64}/g;
 
 const arbitraryPropertyRE = /\[(\\\W|[\w-]){1,64}:[^\s:]{0,64}?("\S{1,64}?"|'\S{1,64}?'|`\S{1,64}?`|[^\s:]{1,64}?)[^\s:]{0,64}?\)?\]/g;
@@ -313,7 +314,7 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   // highlight for plain classes
   let start = 0;
-  code.split(splitWithVariantGroupRE).forEach((i) => {
+  code.split(splitWithVariantGroupMatcher).forEach((i) => {
     const end = start + i.length;
     if (options.isPug) {
       result.push(...getPlainClassMatchedPositionsForPug(i, plain, start));

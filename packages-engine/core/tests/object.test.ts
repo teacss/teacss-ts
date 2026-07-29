@@ -18,6 +18,70 @@ describe("normalizeCSSEntries", () => {
       ]),
     ).toEqual([["color", "red"]]);
   });
+
+  it("ignores inherited numeric slots in sparse entry arrays", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let normalized: ReturnType<typeof normalizeCSSEntries> | undefined;
+    let values: ReturnType<typeof normalizeCSSValues> | undefined;
+    let cleared: ReturnType<typeof clearIdenticalEntries> | undefined;
+    let css: string | undefined;
+    let cloned: [string, string][] | undefined;
+
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        value: ["color", "red"],
+        writable: true,
+      });
+      const sparse = new Array<[string, string]>(1);
+      normalized = normalizeCSSEntries(sparse);
+      values = normalizeCSSValues(sparse);
+      cleared = clearIdenticalEntries(sparse);
+      css = entriesToCss(sparse);
+      cloned = clone(sparse);
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "0", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+    }
+
+    expect(normalized).toEqual([]);
+    expect(values).toEqual([[]]);
+    expect(cleared).toEqual([]);
+    expect(css).toEqual("");
+    expect(Object.hasOwn(cloned!, 0)).toEqual(true);
+    expect(cloned?.length).toEqual(1);
+    expect((cloned as unknown[] | undefined)?.[0]).toEqual(undefined);
+  });
+
+  it("ignores inherited values inside sparse entry tuples", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "1");
+    const entry = new Array<string>(2);
+    entry[0] = "color";
+    const entries = [entry] as [string, string][];
+    let normalized: ReturnType<typeof normalizeCSSEntries> | undefined;
+    let cleared: ReturnType<typeof clearIdenticalEntries> | undefined;
+    let css: string | undefined;
+
+    try {
+      Object.defineProperty(Array.prototype, "1", {
+        configurable: true,
+        value: "red",
+        writable: true,
+      });
+      normalized = normalizeCSSEntries(entries);
+      cleared = clearIdenticalEntries(entries);
+      css = entriesToCss(entries);
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "1", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[1];
+    }
+
+    expect(normalized).toEqual([]);
+    expect(cleared?.length).toEqual(1);
+    expect(cleared?.[0] === entry).toEqual(true);
+    expect(Object.hasOwn(cleared![0], 1)).toEqual(false);
+    expect(css).toEqual("");
+  });
 });
 
 describe("normalizeCSSValues", () => {
@@ -41,6 +105,11 @@ describe("normalizeCSSValues", () => {
 
   it("wraps a single object", () => {
     expect(normalizeCSSValues({ color: "red" })).toEqual([[["color", "red"]]]);
+  });
+
+  it("preserves empty values in a list of CSS values", () => {
+    expect(normalizeCSSValues([[]])).toEqual([[]]);
+    expect(normalizeCSSValues([[], []])).toEqual([[], []]);
   });
 });
 
@@ -76,6 +145,30 @@ describe("clearIdenticalEntries", () => {
     ).toEqual([
       ["a", "1"],
       ["a", "2"],
+    ]);
+  });
+
+  it("preserves a repeated value after the same property changes", () => {
+    expect(
+      clearIdenticalEntries([
+        ["color", "red"],
+        ["color", "blue"],
+        ["color", "red"],
+      ]),
+    ).toEqual([
+      ["color", "red"],
+      ["color", "blue"],
+      ["color", "red"],
+    ]);
+  });
+
+  it("preserves a repeated value after the same property changes on the indexed path", () => {
+    const controls = new Array<[string, string]>(128).fill(["$$control", "ignored"]);
+
+    expect(clearIdenticalEntries([...controls, ["color", "red"], ["color", "blue"], ["color", "red"]])).toEqual([
+      ["color", "red"],
+      ["color", "blue"],
+      ["color", "red"],
     ]);
   });
 
@@ -128,6 +221,43 @@ describe("entriesToCss", () => {
         ["color", "red"],
       ]),
     ).toBe("color:red;");
+  });
+
+  it("preserves the final declaration when a property returns to an earlier value", () => {
+    expect(
+      entriesToCss([
+        ["color", "red"],
+        ["color", "blue"],
+        ["color", "red"],
+      ]),
+    ).toEqual("color:red;color:blue;color:red;");
+  });
+
+  it("preserves repeated raw fragments whose position affects cascade", () => {
+    expect(
+      entriesToCss([
+        [VirtualKey, "color:red;"],
+        ["color", "blue"],
+        [VirtualKey, "color:red;"],
+      ]),
+    ).toEqual("color:red;color:blue;color:red;");
+  });
+
+  it("preserves declarations repeated across possible shorthand conflicts", () => {
+    expect(
+      entriesToCss([
+        ["color", "red"],
+        ["all", "unset"],
+        ["color", "red"],
+      ]),
+    ).toEqual("color:red;all:unset;color:red;");
+    expect(
+      entriesToCss([
+        ["margin-left", "1px"],
+        ["margin", "0"],
+        ["margin-left", "1px"],
+      ]),
+    ).toEqual("margin-left:1px;margin:0;margin-left:1px;");
   });
 
   it("returns empty string for null", () => {
@@ -201,14 +331,42 @@ describe("clone", () => {
     expect(clone(map) === map).toEqual(true);
   });
 
+  it("returns class instances as-is", () => {
+    class ValueBox {
+      constructor(public value: number) {}
+
+      read() {
+        return this.value;
+      }
+    }
+
+    const instance = new ValueBox(1);
+    const out = clone(instance);
+
+    expect(out === instance).toEqual(true);
+    expect(out.read()).toEqual(1);
+  });
+
   it("copies only own enumerable properties", () => {
     const symbol = Symbol("symbol");
-    const src = Object.assign(Object.create({ inherited: { value: 1 } }), { own: { value: 2 }, [symbol]: { value: 3 } });
+    const src = { own: { value: 2 }, [symbol]: { value: 3 } };
     Object.defineProperty(src, "hidden", { value: { value: 4 } });
     const out = clone(src);
 
-    expect(Reflect.ownKeys(out)).toEqual(["own"]);
+    expect(Reflect.ownKeys(out)).toEqual(["own", symbol]);
     expect(out.own).toEqual({ value: 2 });
+    expect(out[symbol]).toEqual({ value: 3 });
+  });
+
+  it("preserves enumerable symbol keys", () => {
+    const key = Symbol("theme");
+    const source = { [key]: { value: 1 } };
+    const out = clone(source);
+    out[key].value = 2;
+
+    expect(Reflect.ownKeys(out)).toEqual([key]);
+    expect(source[key]).toEqual({ value: 1 });
+    expect(out[key]).toEqual({ value: 2 });
   });
 
   it("deep clones an own __proto__ data property without changing the output prototype", () => {
@@ -240,5 +398,15 @@ describe("isStaticRule / isStaticShortcut", () => {
   it("detects static shortcuts by string matcher", () => {
     expect(isStaticShortcut(["btn", "p-4"])).toBe(true);
     expect(isStaticShortcut([/^btn-(.*)$/, () => ""])).toBe(false);
+  });
+
+  it("does not inherit a matcher into sparse rule and shortcut tuples", () => {
+    const sparseRule = new Array(2);
+    const sparseShortcut = new Array(2);
+    Object.setPrototypeOf(sparseRule, Object.assign([], { 0: "inherited" }));
+    Object.setPrototypeOf(sparseShortcut, Object.assign([], { 0: "inherited" }));
+
+    expect(isStaticRule(sparseRule as never)).toEqual(false);
+    expect(isStaticShortcut(sparseShortcut as never)).toEqual(false);
   });
 });

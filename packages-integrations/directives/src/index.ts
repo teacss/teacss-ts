@@ -1,5 +1,4 @@
-import type { SourceCodeTransformer } from "@teacss/core";
-import { cssIdRE } from "@teacss/core";
+import { isCssId, type SourceCodeTransformer } from "@teacss/core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesOptions } from "./types";
 
@@ -15,7 +14,7 @@ export default function transformerDirectives(options: TransformerDirectivesOpti
   return {
     name: "@teacss/directives",
     enforce: options.enforce,
-    idFilter: (id) => cssIdRE.test(id),
+    idFilter: isCssId,
     transform: (code, id, ctx) => transformDirectives(code, ctx.generator, options, id),
   };
 }

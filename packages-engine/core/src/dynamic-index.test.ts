@@ -66,6 +66,11 @@ test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the
   expect(dynamicRuleKeys([/^P:(.+)$/i, () => ({})])).toEqual(null); // flags can change which prefix reaches the rule
   expect(keys("^(?:foo)?:.*$")).toEqual(null); // an empty prefix must remain reachable for `:value`
   expect(dynamicRuleKeys([/^[:a]:(.+)$/, () => ({})])).toEqual(null); // a key containing `:` cannot be reached by first-colon dispatch
+  expect(keys("^foo:(.+)$|^bar:(.+)$")).toEqual(null); // independent top-level branches need the full fallback scan
+  expect(keys("^foo:?(.+)$")).toEqual(null); // an optional colon also matches colon-less tokens
+  expect(keys("^foo:*(.+)$")).toEqual(null); // a repeated colon may be absent
+  expect(keys("^foo:+(.+)$")).toEqual(null); // quantified separators stay on the exact fallback path
+  expect(keys("^foo:{1,2}(.+)$")).toEqual(null); // bounded separator repetition is not a single dispatch boundary
   // meta.prefix rules stay in the fallback regardless of shape
   expect(dynamicRuleKeys([/^p:(.+)$/, () => ({}), { prefix: "x-" }])).toBeNull();
 });
@@ -88,6 +93,24 @@ test("dynamic-rule index resolves both the prefix bucket and the alternation fal
   expect(body(await gen.parseToken("a-thing:5px"))).toContain("width:5px"); // bucket `a-thing`
   expect(body(await gen.parseToken("b-thing:9px"))).toContain("width:9px"); // bucket `b-thing`, other branch
   expect(await gen.parseToken("nomatch:x")).toBeFalsy(); // unknown prefix → empty bucket/fallback → no match
+});
+
+test("top-level regex alternatives with independent prefixes remain reachable", async () => {
+  const gen = await createGenerator({
+    rules: [[/^foo:(.+)$|^bar:(.+)$/, ([, foo, bar]) => ({ color: foo ?? bar })]],
+  });
+
+  expect(body(await gen.parseToken("foo:red"))).toEqual("color:red;");
+  expect(body(await gen.parseToken("bar:blue"))).toEqual("color:blue;");
+});
+
+test("an optional colon keeps colon-less matches reachable", async () => {
+  const gen = await createGenerator({
+    rules: [[/^tone:?(.+)$/, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await gen.parseToken("tonered"))).toEqual("color:red;");
+  expect(body(await gen.parseToken("tone:blue"))).toEqual("color:blue;");
 });
 
 test("dynamic-rule index preserves first-match priority (later-defined rule wins)", async () => {
@@ -119,6 +142,64 @@ test("flagged dynamic rules remain reachable outside their literal-case bucket",
   });
 
   expect(body(await gen.parseToken("p:red"))).toEqual("color:red;");
+});
+
+test("dynamic rules with custom RegExp execution stay on the full-scan path", async () => {
+  const matcher = /^foo:(.+)$/;
+  Object.defineProperty(matcher, "exec", {
+    configurable: true,
+    value: (input: string) => /^bar:(.+)$/.exec(input),
+    writable: true,
+  });
+  const gen = await createGenerator({
+    rules: [[matcher, ([, value]) => ({ color: value })]],
+  });
+
+  expect(dynamicRuleKeys([matcher, () => ({})])).toEqual(null);
+  expect(body(await gen.parseToken("bar:red"))).toEqual("color:red;");
+});
+
+test("dynamic-rule indexing does not invoke an own exec accessor", async () => {
+  const matcher = /^real:(.+)$/;
+  let reads = 0;
+  Object.defineProperty(matcher, "exec", {
+    configurable: true,
+    get() {
+      reads++;
+      return reads === 1 ? RegExp.prototype.exec : (input: string) => /^fake:(.+)$/.exec(input);
+    },
+  });
+
+  expect(dynamicRuleKeys([matcher, () => ({})])).toEqual(null);
+  expect(reads).toEqual(0);
+
+  const generator = await createGenerator({
+    rules: [[matcher, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await generator.parseToken("real:red"))).toEqual("color:red;");
+  expect(reads).toEqual(1);
+});
+
+test("dynamic-rule indexing uses intrinsic RegExp source and flags", async () => {
+  const sourceShadow = /^real:(.+)$/;
+  Object.defineProperty(sourceShadow, "source", { configurable: true, value: "^fake:(.+)$" });
+  const flagsShadow = /^real:(.+)$/i;
+  Object.defineProperty(flagsShadow, "flags", { configurable: true, value: "" });
+
+  expect(dynamicRuleKeys([sourceShadow, () => ({})])).toEqual(["real"]);
+  expect(dynamicRuleKeys([flagsShadow, () => ({})])).toEqual(null);
+
+  const sourceGenerator = await createGenerator({
+    rules: [[sourceShadow, ([, value]) => ({ color: value })]],
+  });
+  const flagsGenerator = await createGenerator({
+    rules: [[flagsShadow, ([, value]) => ({ color: value })]],
+  });
+
+  expect(body(await sourceGenerator.parseToken("real:red"))).toEqual("color:red;");
+  expect(body(await sourceGenerator.parseToken("fake:red"))).toEqual("");
+  expect(body(await flagsGenerator.parseToken("REAL:blue"))).toEqual("color:blue;");
 });
 
 test("dynamic rules with an empty prefix alternative match colon-leading tokens", async () => {

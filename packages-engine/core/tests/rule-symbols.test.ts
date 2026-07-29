@@ -1,6 +1,31 @@
 import { expect, it } from "bun:test";
-import type { VariantHandler } from "@teacss/core";
+import type { CSSEntriesInput, VariantHandler } from "@teacss/core";
 import { createGenerator, symbols } from "@teacss/core";
+
+it("keeps the exported control-symbol table immutable", async () => {
+  expect(Object.isFrozen(symbols)).toEqual(true);
+  expect(Reflect.set(symbols, "body", "color")).toEqual(false);
+
+  const generator = await createGenerator({ rules: [["plain", { color: "red" }]] });
+
+  expect((await generator.generate("plain", { minify: true, preflights: false })).css).toEqual(".plain{color:red;}");
+});
+
+it("preserves an explicitly empty selector from a control symbol", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "hidden",
+        [
+          [symbols.selector, () => ""],
+          ["color", "red"],
+        ] as CSSEntriesInput,
+      ],
+    ],
+  });
+
+  expect((await generator.generate("hidden", { minify: true, preflights: false })).css).toEqual("");
+});
 
 it("shortcuts-no-merge", async () => {
   const uno1 = await createGenerator({
@@ -59,8 +84,8 @@ it("shortcuts-no-merge", async () => {
   });
   expect((await uno2.generate("shortcut")).css).toMatchInlineSnapshot(`
       "/* layer: shortcuts */
-      .shortcut{color:red;background-color:red;}
-      .shortcut{font-weight:bold;}"
+      .shortcut{font-weight:bold;}
+      .shortcut{color:red;background-color:red;}"
     `);
 });
 
@@ -295,12 +320,12 @@ it("custom css body with apply variants", async () => {
 
   expect((await uno.generate("hover:foo")).css).toMatchInlineSnapshot(`
     "/* layer: utilities */
+    .hover\\:foo:hover{color:red;}
     .hover\\:foo:hover{
         color: blue;
         .bar {
           font-size: 1rem;
         }
-      }
-    .hover\\:foo:hover{color:red;}"
+      }"
   `);
 });

@@ -17,6 +17,7 @@ const maxQueryRecoveryCharacters = 60_000;
 const maxParsedTemplateProbes = 50_000;
 const maxParsedTemplateDiscoveryScans = 200_000;
 const maxAutocompleteCacheSize = 32_000_000;
+const maxAutocompleteCacheEntries = 5_000;
 const enumerationConcurrency = 128;
 const functionTemplateConcurrency = 32;
 const functionTemplatePrefixConcurrency = 8;
@@ -303,7 +304,7 @@ function selectSortedPrefixCandidates(candidates: readonly string[], input: stri
 export function createAutocomplete(generator: TeacssGenerator, options: AutocompleteOptions = {}): TeacssAutocomplete {
   const templateCache = new Map<string, ParsedAutocompleteTemplate>();
   const cache = new LRUCache<string, string[]>({
-    max: 5000,
+    max: maxAutocompleteCacheEntries,
     maxSize: maxAutocompleteCacheSize,
     sizeCalculation: (suggestions, input) => Math.max(1, input.length * 2 + suggestions.reduce((size, suggestion) => size + suggestion.length * 2 + 8, 0)),
   });
@@ -317,6 +318,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   let stableFuzzyCandidates: string[] = [];
   let stableFuzzyCharacters = 0;
   const indexedStaticUtils = new Set<string>();
+  const matchedUtils = new Set<string>();
 
   const templates: (AutoCompleteTemplate | AutoCompleteFunction)[] = [];
   const pendingSuggestions = new Map<string, Promise<string[]>>();
@@ -416,8 +418,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
             const sources =
               matchType === "fuzzy"
-                ? [suggestSelf(processed), suggestFromTemplates(processed, requestConfig, requestEpoch), suggestInstanceCache(processed), suggestStatic(processed)]
-                : [suggestSelf(processed), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed, requestConfig, requestEpoch)];
+                ? [suggestSelf(processed, requestConfig, requestEpoch), suggestFromTemplates(processed, requestConfig, requestEpoch), suggestInstanceCache(processed), suggestStatic(processed)]
+                : [suggestSelf(processed, requestConfig, requestEpoch), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed, requestConfig, requestEpoch)];
             const result = processSuggestions(await Promise.all(sources), variantPrefix, variantSuffix);
             return result;
           }),
@@ -489,8 +491,13 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     return null;
   }
 
-  async function suggestSelf(input: string) {
+  async function suggestSelf(input: string, requestConfig: TeacssGenerator["config"], requestEpoch: number) {
     const i = await generator.parseToken(input, "-");
+    if (i && !isStaleRequest(requestConfig, requestEpoch)) {
+      matchedUtils.delete(input);
+      matchedUtils.add(input);
+      if (matchedUtils.size > maxAutocompleteCacheEntries) matchedUtils.delete(matchedUtils.values().next().value!);
+    }
     return i ? [input] : [];
   }
 
@@ -516,6 +523,9 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     return selectPrefixSourceCandidates(iterateMatchingCacheKeys());
 
     function* iterateMatchingCacheKeys() {
+      for (const key of matchedUtils) {
+        if (key.startsWith(input)) yield key;
+      }
       for (const [raw, matched] of generator.cache) {
         if (!matched) continue;
         const key = raw.replace(/ -$/, "");
@@ -875,6 +885,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
     stableFuzzyCandidates = [];
     stableFuzzyCharacters = 0;
     indexedStaticUtils.clear();
+    matchedUtils.clear();
   }
 
   function ensureCurrentConfig() {

@@ -33,6 +33,26 @@ describe("parseCondition — first-char dispatch", () => {
     expect(parseCondition("!disabled")).toMatchObject({ kind: "named", value: "disabled", negate: true });
     expect(parseCondition("!.active")).toMatchObject({ kind: "self", value: ".active", negate: true });
   });
+
+  test("prototype pollution cannot turn a named condition into a target", () => {
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, "x");
+    Object.defineProperty(Object.prototype, "x", {
+      value: " inherited combinator ",
+      configurable: true,
+    });
+
+    try {
+      expect(parseCondition("x-custom")).toEqual({
+        raw: "x-custom",
+        kind: "named",
+        negate: false,
+        value: "x-custom",
+      });
+    } finally {
+      if (previous) Object.defineProperty(Object.prototype, "x", previous);
+      else delete (Object.prototype as { x?: unknown }).x;
+    }
+  });
 });
 
 describe("parseConditions — integrates with parseClassToken", () => {
@@ -49,6 +69,52 @@ describe("parseConditions — integrates with parseClassToken", () => {
     expect(conds).toHaveLength(1);
     expect(conds[0]).toMatchObject({ kind: "target", value: ">li::after" });
   });
+
+  test("public condition helpers ignore inherited sparse-array entries", () => {
+    const rawConditions = new Array<string>(1);
+    Object.setPrototypeOf(rawConditions, Object.assign([], { 0: "::after" }));
+    const parsedConditions = new Array<ReturnType<typeof parseCondition>>(1);
+    Object.setPrototypeOf(parsedConditions, Object.assign([], { 0: parseCondition("::after") }));
+    const resolvedConditions = new Array<{ suffix?: string }>(1);
+    Object.setPrototypeOf(resolvedConditions, Object.assign([], { 0: { suffix: ":hover" } }));
+    const resolvers = new Array<ConditionResolver>(1);
+    Object.setPrototypeOf(resolvers, Object.assign([], { 0: () => ({ suffix: ":hover" }) }));
+
+    expect(parseConditions(rawConditions)).toEqual([]);
+    expect(resolveConditions(parsedConditions, resolvers)).toEqual({ resolved: [], unresolved: [] });
+    expect(buildConditionSelector(".probe", resolvedConditions)).toEqual({ selector: ".probe", parents: [] });
+  });
+
+  test("resolved conditions ignore optional fields inherited from Object.prototype", () => {
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, "parent");
+    Object.defineProperty(Object.prototype, "parent", {
+      configurable: true,
+      value: "@media injected",
+    });
+
+    try {
+      const resolved = resolveConditions(parseConditions([".active"])).resolved;
+
+      expect(buildConditionSelector(".probe", resolved)).toEqual({ selector: ".probe.active", parents: [] });
+    } finally {
+      if (previous) Object.defineProperty(Object.prototype, "parent", previous);
+      else delete (Object.prototype as { parent?: unknown }).parent;
+    }
+  });
+
+  test("resolved conditions retain fields declared on a class prototype", () => {
+    class ClassCondition {
+      get suffix() {
+        return ":hover";
+      }
+    }
+    const resolver: ConditionResolver = () => new ClassCondition();
+
+    const resolved = resolveConditions(parseConditions(["class-condition"]), [resolver]).resolved;
+
+    expect(resolved).toEqual([{ suffix: ":hover" }]);
+    expect(buildConditionSelector(".probe", resolved)).toEqual({ selector: ".probe:hover", parents: [] });
+  });
 });
 
 describe("resolveConditions — core resolves structural kinds", () => {
@@ -58,9 +124,24 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolved).toEqual([{ suffix: ".is-dragging" }]);
   });
 
+  test("self pseudo-elements are normalized onto the styled element", () => {
+    expect(resolveConditions(parseConditions([".item::before"])).resolved).toEqual([{ suffix: ".item", pseudoElement: "::before" }]);
+    expect(resolveConditions(parseConditions(["#item:after"])).resolved).toEqual([{ suffix: "#item", pseudoElement: ":after" }]);
+
+    const { selector } = buildConditionSelector(".probe", resolveConditions(parseConditions([".item::before", ">li"])).resolved);
+    expect(selector).toEqual(".probe.item > li::before");
+    expect(() => resolveConditions(parseConditions([".item::before", "::after"]))).toThrow(/at most one pseudo-element/);
+  });
+
   test("negated self → :not()", () => {
     const { resolved } = resolveConditions(parseConditions(["!.active"]));
     expect(resolved).toEqual([{ suffix: ":not(.active)" }]);
+  });
+
+  test("negated self pseudo-elements stay unresolved", () => {
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!.item::before"]));
+    expect(resolved).toEqual([]);
+    expect(unresolved.map((condition) => condition.raw)).toEqual(["!.item::before"]);
   });
 
   test("pseudo-element → pseudoElement field", () => {
@@ -79,10 +160,60 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolved).toEqual([{ combinator: " > li:hover" }]);
   });
 
+  test("target pseudo-elements participate in the per-token limit", () => {
+    expect(resolveConditions(parseConditions([">li::before"])).resolved).toEqual([{ combinator: " > li", pseudoElement: "::before" }]);
+    expect(resolveConditions(parseConditions([">li::part(tab)::before"])).resolved).toEqual([{ combinator: " > li", pseudoElement: "::part(tab)::before" }]);
+    expect(resolveConditions(parseConditions(["::slotted(*)::before"])).resolved).toEqual([{ pseudoElement: "::slotted(*)::before" }]);
+    expect(() => resolveConditions(parseConditions([">li::before", "::after"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions([">li::before::after"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions([">li::slotted(*)::first-line"]))).toThrow(/at most one pseudo-element/);
+  });
+
+  test("supports functional pseudo-element chains split across condition segments", () => {
+    expect(resolveConditions(parseConditions(["::part(tab)", "::before"])).resolved).toEqual([{ pseudoElement: "::part(tab)" }, { pseudoElement: "::before" }]);
+    expect(resolveConditions(parseConditions(["::slotted(*)", "::after"])).resolved).toEqual([{ pseudoElement: "::slotted(*)" }, { pseudoElement: "::after" }]);
+    expect(() => resolveConditions(parseConditions(["::before", "::after"]))).toThrow(/at most one pseudo-element/);
+  });
+
+  test("requires part and slotted chain sources to use functional syntax", () => {
+    expect(() => resolveConditions(parseConditions(["::part::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::slotted::after"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::PART::marker"]))).toThrow(/at most one pseudo-element/);
+  });
+
+  test("legacy target pseudo-elements participate in the per-token limit", () => {
+    expect(resolveConditions(parseConditions([">li:before"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":before" }]);
+    expect(resolveConditions(parseConditions([">li:after"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":after" }]);
+    expect(resolveConditions(parseConditions([">li:first-line"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":first-line" }]);
+    expect(resolveConditions(parseConditions([">li:first-letter"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":first-letter" }]);
+    expect(resolveConditions(parseConditions([">li:BEFORE"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":BEFORE" }]);
+    expect(resolveConditions(parseConditions([">li:First-Line"])).resolved).toEqual([{ combinator: " > li", pseudoElement: ":First-Line" }]);
+    expect(() => resolveConditions(parseConditions([">li:before", "::after"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions([">li:AFTER", "::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions([">li:first-line:first-letter"]))).toThrow(/at most one pseudo-element/);
+  });
+
+  test("target pseudo-element scanning ignores CSS block comment contents", () => {
+    expect(resolveConditions(parseConditions([">li/* ::ignored [ */::before"])).resolved).toEqual([{ combinator: " > li/* ::ignored [ */", pseudoElement: "::before" }]);
+    expect(resolveConditions(parseConditions([">li/* [ignored */::before"])).resolved).toEqual([{ combinator: " > li/* [ignored */", pseudoElement: "::before" }]);
+    expect(resolveConditions(parseConditions([">li/* ::ignored [ */:after"])).resolved).toEqual([{ combinator: " > li/* ::ignored [ */", pseudoElement: ":after" }]);
+  });
+
   test("negated target combinators stay unresolved", () => {
     const { resolved, unresolved } = resolveConditions(parseConditions(["!>li:hover"]));
     expect(resolved).toEqual([]);
     expect(unresolved.map((condition) => condition.raw)).toEqual(["!>li:hover"]);
+  });
+
+  test("structural conditions reject selector-list and rule-boundary escapes", () => {
+    expect(resolveConditions(parseConditions([".item,body"])).unresolved.map((condition) => condition.raw)).toEqual([".item,body"]);
+    expect(resolveConditions(parseConditions([">li,body"])).unresolved.map((condition) => condition.raw)).toEqual([">li,body"]);
+    expect(resolveConditions(parseConditions(["::before,body"])).unresolved.map((condition) => condition.raw)).toEqual(["::before,body"]);
+    expect(resolveConditions(parseConditions([".item{color:red}"])).unresolved.map((condition) => condition.raw)).toEqual([".item{color:red}"]);
+  });
+
+  test("structural conditions reject crossed delimiter pairs", () => {
+    expect(resolveConditions(parseConditions([".item([)]"])).unresolved.map((condition) => condition.raw)).toEqual([".item([)]"]);
   });
 
   test("resolvers cannot reclaim negated core structural conditions", () => {
@@ -149,6 +280,21 @@ describe("resolveConditions — resolver hooks (vocabulary lives outside core)",
     expect(unresolved.map((condition) => condition.raw)).toEqual(["!mode"]);
   });
 
+  test("the positive ownership probe has a positive raw value", () => {
+    const rawAwareOwner: ConditionResolver = (condition) => {
+      if (condition.raw !== "mode" || condition.negate) return undefined;
+      return { prefix: ".mode " };
+    };
+    const fallback: ConditionResolver = (condition) => {
+      if (condition.raw !== "!mode") return undefined;
+      return { parent: "@media not (min-width: 40rem)" };
+    };
+
+    const { resolved, unresolved } = resolveConditions(parseConditions(["!mode"]), [rawAwareOwner, fallback]);
+    expect(resolved).toEqual([]);
+    expect(unresolved.map((condition) => condition.raw)).toEqual(["!mode"]);
+  });
+
   test("a resolver may own only the negative form", () => {
     const negativeOnly: ConditionResolver = (condition) => {
       if (condition.value !== "custom" || !condition.negate) return undefined;
@@ -158,6 +304,29 @@ describe("resolveConditions — resolver hooks (vocabulary lives outside core)",
     const { resolved, unresolved } = resolveConditions(parseConditions(["!custom"]), [negativeOnly]);
     expect(resolved).toEqual([{ suffix: ":not(:custom)" }]);
     expect(unresolved).toEqual([]);
+  });
+
+  test("resolver suffix pseudo-elements are normalized and counted", () => {
+    const suffixPseudo: ConditionResolver = (condition) => (condition.value === "decorated" ? { suffix: ".active::before" } : undefined);
+
+    expect(resolveConditions(parseConditions(["decorated"]), [suffixPseudo]).resolved).toEqual([{ suffix: ".active", pseudoElement: "::before" }]);
+    expect(() => resolveConditions(parseConditions(["decorated", "::after"]), [suffixPseudo])).toThrow(/at most one pseudo-element/);
+  });
+
+  test("resolver pseudoElement fields reject unsupported chains", () => {
+    const unsupported: ConditionResolver = (condition) => (condition.value === "decorated" ? { pseudoElement: "::before::after" } : undefined);
+    const supported: ConditionResolver = (condition) => (condition.value === "decorated" ? { pseudoElement: "::part(tab)::before" } : undefined);
+
+    expect(() => resolveConditions(parseConditions(["decorated"]), [unsupported])).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions(["decorated"]), [supported]).resolved).toEqual([{ pseudoElement: "::part(tab)::before" }]);
+  });
+
+  test("resolver suffixes reject unsupported pseudo-element chains after normalization", () => {
+    const unsupported: ConditionResolver = (condition) => (condition.value === "decorated" ? { suffix: ":hover::before::after" } : undefined);
+    const supported: ConditionResolver = (condition) => (condition.value === "decorated" ? { suffix: ":hover::slotted(*)::before" } : undefined);
+
+    expect(() => resolveConditions(parseConditions(["decorated"]), [unsupported])).toThrow(/at most one pseudo-element/);
+    expect(resolveConditions(parseConditions(["decorated"]), [supported]).resolved).toEqual([{ suffix: ":hover", pseudoElement: "::slotted(*)::before" }]);
   });
 });
 

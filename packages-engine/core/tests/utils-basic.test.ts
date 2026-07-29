@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { isString, toArray, uniq, uniqueBy } from "../src/utils";
+import type { Rule } from "../src/types";
+import { BetterMap, isString, toArray, uniq, uniqueBy, withLayer } from "../src/utils";
 
 describe("toArray", () => {
   it("wraps a non-array value", () => {
@@ -11,6 +12,34 @@ describe("toArray", () => {
   it("returns arrays as-is", () => {
     const arr = ["a", "b"];
     expect(toArray(arr)).toBe(arr);
+  });
+
+  it("accepts readonly arrays without nesting their type", () => {
+    const values: readonly string[] = ["a", "b"];
+    const result: readonly string[] = toArray(values);
+
+    expect(result).toEqual(["a", "b"]);
+  });
+
+  it("compacts sparse arrays without reading inherited numeric slots", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const sparse = new Array<string>(2);
+    sparse[1] = "own";
+    let result: string[] | undefined;
+
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        value: "inherited",
+        writable: true,
+      });
+      result = toArray(sparse);
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "0", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+    }
+
+    expect(result).toEqual(["own"]);
   });
 
   it("defaults to an empty array", () => {
@@ -30,6 +59,17 @@ describe("uniq", () => {
   });
 });
 
+describe("BetterMap", () => {
+  it("does not replace a present key whose value is undefined", () => {
+    const map = new BetterMap<string, string | undefined>();
+    map.set("present", undefined);
+
+    expect(map.getFallback("present", "fallback")).toEqual(undefined);
+    expect(map.get("present")).toEqual(undefined);
+    expect(map.has("present")).toEqual(true);
+  });
+});
+
 describe("uniqueBy", () => {
   it("dedupes by a custom equality function", () => {
     const input = [
@@ -46,6 +86,29 @@ describe("uniqueBy", () => {
   it("keeps everything when nothing is equal", () => {
     expect(uniqueBy([1, 2, 3], (a, b) => a === b)).toEqual([1, 2, 3]);
   });
+
+  it("creates own output slots when Array.prototype has a numeric setter", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    let swallowed = 0;
+    let result: number[] | undefined;
+
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        set() {
+          swallowed++;
+        },
+      });
+      result = uniqueBy([1], () => false);
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "0", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+    }
+
+    expect(result).toEqual([1]);
+    expect(Object.hasOwn(result!, 0)).toEqual(true);
+    expect(swallowed).toEqual(0);
+  });
 });
 
 describe("isString", () => {
@@ -57,5 +120,29 @@ describe("isString", () => {
     expect(isString(undefined)).toBe(false);
     expect(isString({})).toBe(false);
     expect(isString(["a"])).toBe(false);
+  });
+});
+
+describe("withLayer", () => {
+  it("creates own metadata instead of mutating an inherited tuple slot", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "2");
+    const inherited: Record<string, unknown> = {};
+    const rules: Rule[] = [["safe", { color: "red" }]];
+
+    try {
+      Object.defineProperty(Array.prototype, "2", {
+        configurable: true,
+        value: inherited,
+        writable: true,
+      });
+      withLayer("components", rules);
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "2", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[2];
+    }
+
+    expect(Object.hasOwn(rules[0], 2)).toEqual(true);
+    expect(rules[0][2]).toEqual({ layer: "components" });
+    expect(inherited).toEqual({});
   });
 });

@@ -123,6 +123,11 @@ pseudo-elements are hidden, and `data-inline-skeleton` applies a direct line
 height of `1` plus the standard sans family. The structural conditions inherit
 the left radius on a first child and the right radius on a second-to-last
 child. `animation:skeleton!` reuses the standard gray skeleton animation.
+Core emits these components in rule-priority order, so the generated CSS uses
+several `.skeleton` rules instead of one contiguous block. The
+`@keyframes skeleton` rule remains top-level and unconditional: outer
+conditions and `!` apply only to the shortcut declarations, and later
+interaction-reset rules may appear after the keyframes.
 
 The Shortcut emits in the built-in `shortcuts` layer. Its important visual
 reset declarations intentionally resist ordinary non-important utilities;

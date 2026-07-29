@@ -17,6 +17,45 @@ export function appendOwnArrayValue<Value>(target: Value[], value: Value): void 
   }
 }
 
+export function balancedLiteralEnd(input: string, start: number, allowBacktick = false, whitespaceFrom = start + 1): number | undefined {
+  const first = input[start];
+  if (first !== "[" && first !== "(") return;
+  let closers = first === "[" ? "]" : ")";
+  let blockComment = false;
+  let quote: string | undefined;
+
+  for (let index = start + 1; index < input.length; index++) {
+    const char = input[index];
+    if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") return;
+    if (blockComment) {
+      if (char === "*" && input[index + 1] === "/") {
+        blockComment = false;
+        index++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (index >= whitespaceFrom && /\s/.test(char)) return;
+    if (char === "\\") {
+      index++;
+    } else if (char === "/" && input[index + 1] === "*") {
+      blockComment = true;
+      index++;
+    } else if (char === '"' || char === "'" || (allowBacktick && char === "`")) {
+      quote = char;
+    } else if (char === "[" || char === "(") {
+      closers += char === "[" ? "]" : ")";
+    } else if (char === closers.at(-1)) {
+      closers = closers.slice(0, -1);
+      if (!closers) return index + 1;
+    }
+  }
+}
+
 function isEscaped(input: string, index: number): boolean {
   let backslashes = 0;
   while (input[index - backslashes - 1] === "\\") backslashes++;
@@ -161,6 +200,7 @@ export function isHostStringArrayValue(input: string, start: number, end: number
 export function attachedBracketRanges(input: string): BracketRange[] {
   const ranges: BracketRange[] = [];
   const stack: number[] = [];
+  const resumes = new Map<number, string | boolean>();
   let blockComment = false;
   let outerQuote: string | undefined;
   let quote: string | undefined;
@@ -181,6 +221,13 @@ export function attachedBracketRanges(input: string): BracketRange[] {
       } else if (!outerQuote && char === "[") {
         appendOwnArrayValue(stack, index);
       }
+      continue;
+    }
+    if ((quote || blockComment) && char === "[" && /[:@\s]/.test(input[index - 1])) {
+      appendOwnArrayValue(stack, index);
+      resumes.set(index, quote ?? blockComment);
+      blockComment = false;
+      quote = undefined;
       continue;
     }
     if (blockComment) {
@@ -206,9 +253,12 @@ export function attachedBracketRanges(input: string): BracketRange[] {
       appendOwnArrayValue(stack, index);
     } else if (char === "]") {
       const start = stack.pop()!;
-      if (input[start - 1] === ":" || input[start - 1] === "@" || input[index + 1] === ":") {
+      const resume = resumes.get(start);
+      if (/[:@]/.test(input[start - 1]) || input[index + 1] === ":") {
         appendOwnArrayValue(ranges, { end: index + 1, start });
       }
+      if (resume === true) blockComment = true;
+      else if (resume) quote = resume;
     }
   }
 

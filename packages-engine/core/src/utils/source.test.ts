@@ -107,6 +107,20 @@ describe("transformSkipCode / restoreSkipCode", () => {
     expect(restoreSkipCode(transformed, map)).toEqual(code);
   });
 
+  it("restores overlapping hash keys for alphanumeric and empty key flags", () => {
+    const matcher = /@skip\([^)]*\)/g;
+    const alphanumericCode = "a@skip(z)";
+    const alphanumericMap = new Map<string, string>();
+    const emptyCode = "x@skip(z)";
+    const emptyMap = new Map<string, string>();
+
+    const alphanumericTransformed = transformSkipCode(alphanumericCode, alphanumericMap, matcher, "a");
+    const emptyTransformed = transformSkipCode(emptyCode, emptyMap, matcher, "");
+
+    expect(restoreSkipCode(alphanumericTransformed, alphanumericMap)).toEqual(alphanumericCode);
+    expect(restoreSkipCode(emptyTransformed, emptyMap)).toEqual(emptyCode);
+  });
+
   it("restores caller-provided maps that do not use generated hash keys", () => {
     const map = new Map([
       ["A", "first"],
@@ -114,6 +128,15 @@ describe("transformSkipCode / restoreSkipCode", () => {
     ]);
 
     expect(restoreSkipCode("AA A", map)).toEqual("second first");
+  });
+
+  it("restores caller-provided replacements in one pass", () => {
+    const map = new Map([
+      ["A", "B"],
+      ["B", "C"],
+    ]);
+
+    expect(restoreSkipCode("A B", map)).toEqual("B C");
   });
 });
 
@@ -126,5 +149,47 @@ describe("replaceAsync", () => {
   it("returns the original string when there are no matches", async () => {
     const result = await replaceAsync("abc", /\d/g, async (d) => d);
     expect(result).toBe("abc");
+  });
+
+  it("passes the numeric match offset to the replacer", async () => {
+    const result = await replaceAsync("a1 b2", /\d/g, async (digit, offset) => `${digit}@${offset}`);
+
+    expect(result).toBe("a1@1 b2@4");
+  });
+
+  it("uses the original match set when the caller mutates the RegExp while replacements are pending", async () => {
+    let release!: () => void;
+    const paused = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const matcher = /a/g;
+    const pending = replaceAsync("a-a", matcher, async () => {
+      await paused;
+      return "x";
+    });
+
+    matcher.compile("b", "g");
+    release();
+
+    expect(await pending).toEqual("x-x");
+  });
+
+  it("matches native replacement behavior for overlapping custom exec results", async () => {
+    const matcher = /./g;
+    let call = 0;
+    Object.defineProperty(matcher, "exec", {
+      configurable: true,
+      value() {
+        if (call++ === 0) return Object.assign(["ab"], { index: 0, input: "abc" });
+        if (call === 2) return Object.assign(["bc"], { index: 1, input: "abc" });
+        return null;
+      },
+    });
+    let replacements = 0;
+
+    const result = await replaceAsync("abc", matcher, async () => `R${++replacements}`);
+
+    expect(result).toEqual("R1c");
+    expect(replacements).toEqual(2);
   });
 });

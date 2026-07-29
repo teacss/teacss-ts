@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { collapseVariantGroup, expandVariantGroup, parseVariantGroup } from "@teacss/core";
+import { collapseVariantGroup, expandVariantGroup, makeRegexClassGroup, parseVariantGroup } from "@teacss/core";
 
 describe("variant-group", () => {
   it("basic", async () => {
@@ -27,6 +27,63 @@ describe("variant-group", () => {
     expect(expandVariantGroup("dark::(a b)", [":", "::"])).toEqual("dark::a dark::b");
   });
 
+  it("does not expose the mutable regex instance used by later expansions", () => {
+    const exposed = makeRegexClassGroup();
+    exposed.compile("^never$", "g");
+    Object.defineProperty(exposed, "exec", {
+      configurable: true,
+      value: () => null,
+      writable: true,
+    });
+
+    const fresh = makeRegexClassGroup();
+
+    expect(fresh.source).not.toEqual("^never$");
+    expect(Object.hasOwn(fresh, "exec")).toEqual(false);
+    expect(expandVariantGroup("hover:(p:4 m:2)")).toEqual("hover:p:4 hover:m:2");
+  });
+
+  it("ignores inherited separators in sparse arrays", () => {
+    const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
+    const separators = new Array<string>(1);
+    let expanded = "";
+    let changed = true;
+
+    try {
+      Object.defineProperty(Array.prototype, "0", {
+        configurable: true,
+        value: ":",
+        writable: true,
+      });
+      expanded = expandVariantGroup("hover:(p:4 m:2)", separators);
+      changed = parseVariantGroup("hover:(p:4 m:2)", separators).hasChanged;
+    } finally {
+      if (previous) Object.defineProperty(Array.prototype, "0", previous);
+      else delete (Array.prototype as unknown as Record<number, unknown>)[0];
+    }
+
+    expect(expanded).toEqual("hover:(p:4 m:2)");
+    expect(changed).toEqual(false);
+  });
+
+  it("snapshots stateful separator values once before caching", () => {
+    const separators = new Array<string>(1);
+    let reads = 0;
+    Object.defineProperty(separators, "0", {
+      get() {
+        reads++;
+        return reads === 1 ? ":" : "-";
+      },
+    });
+
+    const stateful = expandVariantGroup("hover:(p:4 m:2)", separators);
+    const ordinary = expandVariantGroup("hover:(p:4 m:2)", [":"]);
+
+    expect(stateful).toEqual("hover:p:4 hover:m:2");
+    expect(ordinary).toEqual("hover:p:4 hover:m:2");
+    expect(reads).toEqual(1);
+  });
+
   it("tilde symbol", () => {
     expect(expandVariantGroup("a-(~ b c)")).toEqual("a a-b a-c");
   });
@@ -40,6 +97,25 @@ describe("variant-group", () => {
     expect(parseVariantGroup("a:(b c)").hasChanged).toEqual(true);
     expect(parseVariantGroup("a-(b c-(d e))").hasChanged).toEqual(true);
     expect(parseVariantGroup("a-(b c-(d e))", ["-", ":"], 1).hasChanged).toEqual(true);
+  });
+
+  it("does not expand groups when the depth limit is non-positive", () => {
+    const source = "a-(b c-(d e))";
+
+    expect(expandVariantGroup(source, ["-", ":"], 0)).toEqual(source);
+    expect(expandVariantGroup(source, ["-", ":"], -1)).toEqual(source);
+  });
+
+  it("leaves a long source without a group opening unchanged", () => {
+    const source = "ordinary-class ".repeat(1_024);
+
+    expect(expandVariantGroup(source)).toEqual(source);
+  });
+
+  it("leaves a long source whose only group opening is inside a bracket literal unchanged", () => {
+    const source = `${"ordinary-class".repeat(1_024)} content:[ignored:(inside)]`;
+
+    expect(expandVariantGroup(source)).toEqual(source);
   });
 
   it("keeps independent groups in source order when an earlier group is nested", () => {

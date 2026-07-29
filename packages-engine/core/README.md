@@ -73,6 +73,17 @@ bun add @teacss/classes
 import { createMerger } from "@teacss/classes";
 ```
 
+## Theme merging
+
+Plain theme objects from presets and user configuration are deep-merged. A
+non-plain theme, such as a class instance, is treated as one atomic value so its
+prototype and private state remain valid: a later non-plain theme replaces an
+earlier one, and an empty plain overlay leaves it unchanged. To replace it with
+a plain theme, use a top-level `{ $reset: true, ... }` value. To combine
+class-backed state with another theme, use `extendTheme` and perform the
+class-aware merge there. A non-empty plain overlay on a non-plain theme is
+rejected instead of manufacturing an invalid class instance.
+
 ## Transactional configuration
 
 Runtime integrations that reload configuration can stage work without mutating

@@ -1,3 +1,4 @@
+import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
 import type { DynamicRule } from "./types";
 
 // Internal (not re-exported from the package barrel): the match-time dispatch
@@ -20,12 +21,52 @@ const LITERAL_RE = /[a-zA-Z0-9_-]/;
 // returning `null` keeps matching exact by routing the rule through the fallback.
 const MAX_DYNAMIC_RULE_KEYS = 256;
 
+function ruleMetaValue<T>(meta: object | undefined, key: PropertyKey): T | undefined {
+  let owner: object | null | undefined = meta;
+  while (owner != null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    if (Object.hasOwn(owner, key)) return Reflect.get(meta!, key) as T;
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
 /** Cartesian append: every prefix in `a` concatenated with every suffix in `b`. */
 function cross(a: readonly string[], b: readonly string[]): string[] | null {
   if (b.length > 0 && a.length > MAX_DYNAMIC_RULE_KEYS / b.length) return null;
   const out: string[] = [];
   for (const x of a) for (const y of b) out.push(x + y);
   return out;
+}
+
+/** Whether the regex has independent top-level alternatives. */
+function hasTopLevelAlternation(source: string): boolean {
+  let escaped = false;
+  let groupDepth = 0;
+  let inClass = false;
+
+  for (let index = 1; index < source.length; index++) {
+    const char = source[index];
+    if (escaped) {
+      escaped = false;
+    } else if (char === "\\") {
+      escaped = true;
+    } else if (inClass) {
+      if (char === "]") inClass = false;
+    } else if (char === "[") {
+      inClass = true;
+    } else if (char === "(") {
+      groupDepth++;
+    } else if (char === ")") {
+      if (groupDepth > 0) groupDepth--;
+    } else if (char === "|" && groupDepth === 0) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function isSingleMandatoryColon(source: string, index: number): boolean {
+  return source[index] === ":" && !/[?*+{]/.test(source[index + 1] ?? "");
 }
 
 /**
@@ -39,16 +80,20 @@ function cross(a: readonly string[], b: readonly string[]): string[] | null {
  */
 function enumeratePrefix(source: string): string[] | null {
   if (!source.startsWith("^")) return null;
+  // `^foo:…$|^bar:…$` has more than one independently anchored prefix. The
+  // prefix parser below stops at the first mandatory colon, so such expressions
+  // must remain on the exact full-scan path.
+  if (hasTopLevelAlternation(source)) return null;
 
   // Most rules start with a plain `^property:` prefix. Avoid the general parser
   // and its intermediate cartesian arrays for this startup-critical path.
   let literalEnd = 1;
   while (literalEnd < source.length && LITERAL_RE.test(source[literalEnd])) literalEnd++;
-  if (literalEnd > 1 && source[literalEnd] === ":") return [source.slice(1, literalEnd)];
+  if (literalEnd > 1 && isSingleMandatoryColon(source, literalEnd)) return [source.slice(1, literalEnd)];
 
   const seq = parseSequence(source, 1, ":");
   // Must have stopped at a real, top-level, mandatory `:`.
-  if (!seq || source[seq.end] !== ":") return null;
+  if (!seq || !isSingleMandatoryColon(source, seq.end)) return null;
   // Dispatch uses the text before the first colon. Empty alternatives and keys
   // containing a colon cannot be represented by that lookup, so the entire
   // rule must stay on the fallback path.
@@ -136,13 +181,17 @@ function parseClass(src: string, i: number): { combos: string[]; end: number } |
  * `^<prefix>:` shape — those go to the prefix-less fallback bucket.
  */
 export function dynamicRuleKeys<Theme extends object>(rule: DynamicRule<Theme>): string[] | null {
-  if (rule[2]?.prefix) return null; // prefix-stripping rules: keep in the fallback
+  if (ruleMetaValue(rule[2], "prefix")) return null; // prefix-stripping rules: keep in the fallback
   const [matcher] = rule;
   if (!(matcher instanceof RegExp)) return null;
+  // The index is derived from the built-in RegExp source. A custom `exec`
+  // implementation (including a subclass override) may match a different
+  // prefix, so only ordinary RegExp instances are safe to bucket.
+  if (Object.hasOwn(matcher, "exec") || Object.getPrototypeOf(matcher) !== RegExp.prototype || matcher.exec !== nativeRegExpExec) return null;
   // Flags can change reachability (`i` changes case, `m` changes where `^`
   // matches). Keep flagged user rules on the conservative full-scan path.
-  if (matcher.flags) return null;
-  return enumeratePrefix(matcher.source);
+  if (intrinsicRegExpFlags(matcher)) return null;
+  return enumeratePrefix(intrinsicRegExpSource(matcher));
 }
 
 /**

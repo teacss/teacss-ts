@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cssIdRE, isAttributifySelector, isRawUtil, isValidSelector, normalizeVariant, notNull } from "../src/utils";
+import { attributifyRE, cssIdRE, isAttributifySelector, isCssId, isRawUtil, isValidSelector, normalizeVariant, notNull, validateFilterRE } from "../src/utils";
 
 describe("isAttributifySelector", () => {
   it("parses an attributify selector into [full, name, value]", () => {
@@ -32,6 +32,13 @@ describe("isRawUtil", () => {
     expect(isRawUtil([1, ".sel{}", {}] as any)).toBe(true);
     expect(isRawUtil([1, "p-4", [], 1] as any)).toBe(false);
   });
+
+  it("rejects sparse tuples with inherited values", () => {
+    const sparse = new Array(3);
+    Object.setPrototypeOf(sparse, Object.assign([], { 0: 1, 1: ".inherited{}", 2: undefined }));
+
+    expect(isRawUtil(sparse as never)).toEqual(false);
+  });
 });
 
 describe("notNull", () => {
@@ -61,5 +68,31 @@ describe("cssIdRE", () => {
     expect(cssIdRE.test("a.less")).toBe(true);
     expect(cssIdRE.test("a.ts")).toBe(false);
     expect(cssIdRE.test("a.cssx")).toBe(false);
+  });
+});
+
+describe("public regular expressions", () => {
+  it("cannot poison the helper implementations when callers recompile them", () => {
+    const originals = [attributifyRE, cssIdRE, validateFilterRE].map((matcher) => [matcher.source, matcher.flags] as const);
+    let attributifyMatched = false;
+    let cssMatched = false;
+    let selectorMatched = false;
+
+    try {
+      attributifyRE.compile("^never$");
+      cssIdRE.compile("^never$");
+      validateFilterRE.compile("^never$");
+      attributifyMatched = isAttributifySelector('[text="red"]') !== null;
+      cssMatched = isCssId("a.css");
+      selectorMatched = isValidSelector("p:4");
+    } finally {
+      attributifyRE.compile(...originals[0]);
+      cssIdRE.compile(...originals[1]);
+      validateFilterRE.compile(...originals[2]);
+    }
+
+    expect(attributifyMatched).toEqual(true);
+    expect(cssMatched).toEqual(true);
+    expect(selectorMatched).toEqual(true);
   });
 });

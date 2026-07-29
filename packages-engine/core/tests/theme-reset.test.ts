@@ -34,6 +34,14 @@ it("mergeDeep $reset: on the top-level patch replaces the whole object", () => {
   expect(mergeDeep<any>({ a: 1, b: 2 }, { $reset: true, c: 3 } as any)).toEqual({ c: 3 });
 });
 
+it("mergeDeep $reset: preserves enumerable symbol keys in replacement subtrees", () => {
+  const key = Symbol("theme");
+
+  expect(mergeDeep<any>({ nested: { old: true } }, { nested: { $reset: true, [key]: "value" } } as any)).toEqual({
+    nested: { [key]: "value" },
+  });
+});
+
 it("mergeDeep $reset: ignores an inherited reset marker", () => {
   const descriptor = Object.getOwnPropertyDescriptor(Object.prototype, "$reset");
   let result: Record<string, unknown>;

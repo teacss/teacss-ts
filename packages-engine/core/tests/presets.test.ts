@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type Preset } from "@teacss/core";
 
 it("normal presets", async () => {
   const uno = await createGenerator({
@@ -89,6 +89,26 @@ it("async function presets with async nested presets", async () => {
   `);
 });
 
+it("resolves a grouped nested preset entry", async () => {
+  const generator = await createGenerator({
+    presets: [
+      {
+        name: "root",
+        presets: [
+          [
+            {
+              name: "child",
+              rules: [["child", { color: "red" }]],
+            },
+          ],
+        ],
+      },
+    ],
+  });
+
+  expect((await generator.generate("child", { minify: true, preflights: false })).css).toEqual(".child{color:red;}");
+});
+
 it("reports a stable error when a preset factory resolves to a non-object", async () => {
   let message: string | undefined;
   try {
@@ -109,6 +129,37 @@ it("reports a stable error when a preset has no name", async () => {
   }
 
   expect(message).toEqual("Invalid TeaCSS preset: expected a non-empty string name.");
+});
+
+it("rejects an inherited preset name instead of accepting and then dropping it", async () => {
+  const preset = Object.assign(Object.create({ name: "inherited" }), {
+    rules: [["probe", { color: "red" }]],
+  });
+  let message: string | undefined;
+
+  try {
+    await createGenerator({ presets: [preset] });
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual("Invalid TeaCSS preset: expected a non-empty string name.");
+});
+
+it("snapshots an own preset name exactly once", async () => {
+  let nameReads = 0;
+  const preset: Preset = {
+    get name() {
+      nameReads++;
+      return nameReads === 1 ? "stable-name" : "";
+    },
+    rules: [["probe", { color: "red" }]],
+  };
+
+  const generator = await createGenerator({ presets: [preset] });
+
+  expect(generator.config.presets.map((item) => item.name)).toEqual(["stable-name"]);
+  expect(nameReads).toEqual(1);
 });
 
 it("reports a circular nested preset instead of recursing forever", async () => {

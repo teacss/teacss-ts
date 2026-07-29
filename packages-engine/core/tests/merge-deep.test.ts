@@ -57,6 +57,20 @@ it("replaces non-plain object values without flattening them", () => {
   expect(Object.is(result.value, replacement)).toEqual(true);
 });
 
+it("replaces top-level primitive and non-plain values atomically", () => {
+  const replacement = new Date(1);
+
+  expect(mergeDeep<number>(1, 2)).toEqual(2);
+  expect(mergeDeep<string>("before", "after")).toEqual("after");
+  expect(Object.is(mergeDeep(new Date(0), replacement), replacement)).toEqual(true);
+});
+
+it("preserves enumerable symbol keys while merging", () => {
+  const key = Symbol("theme");
+
+  expect(mergeDeep<Record<PropertyKey, unknown>>({ visible: true }, { [key]: "value" })).toEqual({ visible: true, [key]: "value" });
+});
+
 it("replaces a non-array original with an array patch when array merging is enabled", () => {
   expect(mergeDeep({ value: "original" } as any, { value: ["replacement"] } as any, true)).toEqual({
     value: ["replacement"],

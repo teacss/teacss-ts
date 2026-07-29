@@ -1,9 +1,10 @@
-import { SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
+import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import { applyTransformerPipeline, type createContext } from "@teacss/runtime";
 import type { FileEntryItem } from "./types";
 
 type CliContext = ReturnType<typeof createContext>;
 const MAX_TRANSFORM_STABILIZATION_PASSES = 64;
+const SKIP_COMMENT_MATCHER = new RegExp(`(//\\s*?${SKIP_START_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_START_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_START_COMMENT}\\s*?-->)[\\s\\S]*?(//\\s*?${SKIP_END_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_END_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_END_COMMENT}\\s*?-->)`, "g");
 
 export interface PreparedFileEntry {
   cacheRevision: number;
@@ -27,7 +28,7 @@ export interface FileEntryCacheState {
 
 function stripSkippedCode(code: string) {
   if (!code.includes(SKIP_START_COMMENT) || !code.includes(SKIP_END_COMMENT)) return code;
-  return code.replace(SKIP_COMMENT_RE, "");
+  return code.replace(SKIP_COMMENT_MATCHER, "");
 }
 
 function cachedFileInput(source: FileEntryItem): PreparedFileInput | undefined {

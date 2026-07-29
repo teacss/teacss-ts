@@ -62,6 +62,8 @@ Current language rules:
   query-bearing at-rule parents plus media types such as `@!print` use CSS
   `not`. Negated prefixes, targets, pseudo-elements, and at-rules without a
   negatable prelude such as `@starting-style` remain unmatched.
+- Conditions contributing different selector roles are assembled canonically;
+  conditions within the same role retain their authored order.
 - Core handles structural conditions on the subject (`@.class`, `@#id`,
   `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
   Presets resolve named and arbitrary conditions. An unresolved condition leaves
@@ -108,6 +110,10 @@ token set -> parse -> condition resolution -> normalization
   scheduling, not results.
 - Configuration candidates are prepared in isolation and committed only while
   current and valid; successful commits preserve the live generator identity.
+- Plain theme objects deep-merge. Non-plain themes are atomic: a later
+  non-plain value replaces the earlier value, `$reset` replaces it with a plain
+  theme, and class-aware composition belongs in `extendTheme`. A non-empty
+  plain overlay on a non-plain theme is rejected.
 - The default internal layer order is `imports`, `properties`, `preflights`,
   `shortcuts`, `primitives`, then `utilities`. Equal rule bodies may merge
   selectors, and internal layers can optionally emit as native CSS

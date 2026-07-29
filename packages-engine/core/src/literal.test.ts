@@ -23,6 +23,17 @@ describe("splitClassTokens", () => {
     expect(splitClassTokens('broken:" content:["hello world"] p:4')).toEqual(['broken:"', 'content:["hello world"]', "p:4"]);
   });
 
+  test("recovers later attached literals after an unclosed quote or comment inside a bracket token", () => {
+    expect(splitClassTokens(`broken:['unterminated content:["hello world"] p:4`)).toEqual(["broken:['unterminated", 'content:["hello world"]', "p:4"]);
+    expect(splitClassTokens(`broken:["unterminated content:["hello world"] p:4`)).toEqual(['broken:["unterminated', 'content:["hello world"]', "p:4"]);
+    expect(splitClassTokens(`broken:[/*unterminated content:["hello world"] p:4`)).toEqual(["broken:[/*unterminated", 'content:["hello world"]', "p:4"]);
+  });
+
+  test("keeps utility-shaped text inside a balanced quoted bracket literal", () => {
+    expect(splitClassTokens(`x:["hello content:[a b] world"] p:4`)).toEqual(['x:["hello content:[a b] world"]', "p:4"]);
+    expect(splitClassTokens(`x:[a "hello content:[b c] world"] p:4`)).toEqual(['x:[a "hello content:[b c] world"]', "p:4"]);
+  });
+
   test("treats escaped whitespace as the same class-list boundary", () => {
     expect(splitClassTokens(String.raw`broken:"\ content:["hello world"] content:["good"]`)).toEqual(['broken:"\\', 'content:["hello world"]', 'content:["good"]']);
   });
@@ -79,6 +90,11 @@ describe("expandUnderscores", () => {
   test("parentheses inside quoted strings do not shield underscores", () => {
     expect(expandUnderscores('"a(_b"')).toEqual('"a( b"');
   });
+
+  test("escaped parentheses do not change underscore expansion depth", () => {
+    expect(expandUnderscores(String.raw`a\(_b`)).toEqual(String.raw`a\( b`);
+    expect(expandUnderscores(String.raw`fn(a\)_b)`)).toEqual(String.raw`fn(a\)_b)`);
+  });
 });
 
 describe("spaceCalcOperators", () => {
@@ -132,6 +148,14 @@ describe("spaceCalcOperators", () => {
 
   test("does not match calc inside an escaped CSS identifier", () => {
     expect(spaceCalcOperators(String.raw`x\calc(1px+2px)`)).toEqual(String.raw`x\calc(1px+2px)`);
+  });
+
+  test("normalizes deeply nested math functions without recursive overflow", () => {
+    const depth = 25_000;
+    const value = `${"calc(".repeat(depth)}1px+2px${")".repeat(depth)}`;
+    const expected = `${"calc(".repeat(depth)}1px + 2px${")".repeat(depth)}`;
+
+    expect(spaceCalcOperators(value)).toEqual(expected);
   });
 });
 

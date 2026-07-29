@@ -19,6 +19,17 @@
  * presets own the vocabulary.
  */
 
+import { countTopLevelPseudoElements, findTopLevelPseudoElement, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { toArray } from "./utils/basic";
+
+function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
+  let owner: object | null = source;
+  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
 export type ConditionKind =
   /** `@.cls` / `@#id` — a class/id on the subject itself. */
@@ -51,6 +62,11 @@ const COMBINATORS: Record<string, string> = {
   "~": " ~ ",
 };
 
+function getCombinator(value: string): string | undefined {
+  const key = value[0];
+  return key !== undefined && Object.hasOwn(COMBINATORS, key) ? COMBINATORS[key] : undefined;
+}
+
 /**
  * Classify a single condition segment (without its leading `@`).
  *
@@ -65,7 +81,7 @@ export function parseCondition(raw: string): ParsedCondition {
   let kind: ConditionKind;
   if (value.startsWith("::")) kind = "pseudo-element";
   else if (value[0] === "." || value[0] === "#") kind = "self";
-  else if (value[0] in COMBINATORS) kind = "target";
+  else if (getCombinator(value) !== undefined) kind = "target";
   else if (value[0] === "[") kind = "arbitrary";
   else kind = "named";
 
@@ -74,7 +90,7 @@ export function parseCondition(raw: string): ParsedCondition {
 
 /** Classify a list of condition segments (e.g. `ParsedClassToken.conditions`). */
 export function parseConditions(conditions: string[]): ParsedCondition[] {
-  return conditions.map(parseCondition);
+  return toArray(conditions).map(parseCondition);
 }
 
 /**
@@ -110,12 +126,78 @@ export interface ConditionResolveContext {
  */
 export type ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveContext) => ResolvedCondition | undefined;
 
+function isSingleStructuralSelector(value: string): boolean {
+  const delimiters: ("[" | "(")[] = [];
+  let quote: string | undefined;
+
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+    if (quote) {
+      if (char === "\\") {
+        if (index + 1 >= value.length) return false;
+        index++;
+      } else if (char === quote) {
+        quote = undefined;
+      }
+      continue;
+    }
+    if (char === "\\") {
+      if (index + 1 >= value.length) return false;
+      index++;
+      continue;
+    }
+    if (char === "/" && value[index + 1] === "*") {
+      const end = value.indexOf("*/", index + 2);
+      if (end === -1) return false;
+      index = end + 1;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (char === "[") {
+      delimiters.push(char);
+      continue;
+    }
+    if (char === "]") {
+      if (delimiters.pop() !== "[") return false;
+      continue;
+    }
+    if (char === "(") {
+      delimiters.push(char);
+      continue;
+    }
+    if (char === ")") {
+      if (delimiters.pop() !== "(") return false;
+      continue;
+    }
+    if (delimiters.length === 0 && (char === "," || char === ";" || char === "{" || char === "}" || char === ">" || char === "+" || char === "~" || /\s/.test(char))) return false;
+  }
+
+  return quote === undefined && delimiters.length === 0;
+}
+
+function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
+  if (cond.kind !== "self" && cond.kind !== "pseudo-element" && cond.kind !== "target") return false;
+  const value = cond.kind === "target" ? cond.value.slice(1) : cond.value;
+  if (!value || (cond.kind === "self" && value.length === 1) || (cond.kind === "pseudo-element" && value.length === 2)) return true;
+  if (!isSingleStructuralSelector(value)) return true;
+  return cond.kind === "self" && cond.negate && findTopLevelPseudoElement(value) !== -1;
+}
+
 /** Resolve the purely-structural kinds that core owns (self, pseudo-element, target). */
 function resolveStructural(cond: ParsedCondition): ResolvedCondition | undefined {
   switch (cond.kind) {
     case "self": {
       // `@.cls` / `@#id` → subject suffix; `@!.cls` → :not(.cls).
-      return { suffix: cond.negate ? `:not(${cond.value})` : cond.value };
+      if (cond.negate) return { suffix: `:not(${cond.value})` };
+      const pseudoElementStart = findTopLevelPseudoElement(cond.value);
+      if (pseudoElementStart === -1) return { suffix: cond.value };
+      return {
+        suffix: cond.value.slice(0, pseudoElementStart),
+        pseudoElement: cond.value.slice(pseudoElementStart),
+      };
     }
     case "pseudo-element": {
       return { pseudoElement: cond.value };
@@ -124,13 +206,57 @@ function resolveStructural(cond: ParsedCondition): ResolvedCondition | undefined
       // First char is the combinator, the rest is the target selector (kept verbatim,
       // so `@>li:hover` keeps its state on the target — write the state onto the
       // target within the same segment).
-      const combinator = COMBINATORS[cond.value[0]];
+      const combinator = getCombinator(cond.value);
+      if (combinator === undefined) return undefined;
       const target = cond.value.slice(1);
-      return { combinator: `${combinator}${target}` };
+      const pseudoElementStart = findTopLevelPseudoElement(target);
+      if (pseudoElementStart === -1) return { combinator: `${combinator}${target}` };
+      return {
+        combinator: `${combinator}${target.slice(0, pseudoElementStart)}`,
+        pseudoElement: target.slice(pseudoElementStart),
+      };
     }
     default:
       return undefined;
   }
+}
+
+function snapshotResolvedCondition(condition: ResolvedCondition): ResolvedCondition {
+  const snapshot: ResolvedCondition = {};
+  const prefix = extensionValue<string>(condition, "prefix");
+  const suffix = extensionValue<string>(condition, "suffix");
+  const combinator = extensionValue<string>(condition, "combinator");
+  const pseudoElement = extensionValue<string>(condition, "pseudoElement");
+  const parent = extensionValue<string>(condition, "parent");
+  Object.defineProperties(snapshot, {
+    prefix: { configurable: true, enumerable: prefix !== undefined, value: prefix, writable: true },
+    suffix: { configurable: true, enumerable: suffix !== undefined, value: suffix, writable: true },
+    combinator: { configurable: true, enumerable: combinator !== undefined, value: combinator, writable: true },
+    pseudoElement: { configurable: true, enumerable: pseudoElement !== undefined, value: pseudoElement, writable: true },
+    parent: { configurable: true, enumerable: parent !== undefined, value: parent, writable: true },
+  });
+  return snapshot;
+}
+
+function normalizeResolvedCondition(condition: ResolvedCondition): ResolvedCondition {
+  const suffix = condition.suffix;
+  if (!suffix) return condition;
+  const pseudoElementStart = findTopLevelPseudoElement(suffix);
+  if (pseudoElementStart === -1) return condition;
+
+  return {
+    ...condition,
+    suffix: suffix.slice(0, pseudoElementStart) || undefined,
+    pseudoElement: `${suffix.slice(pseudoElementStart)}${condition.pseudoElement ?? ""}`,
+  };
+}
+
+function validatePseudoElementContribution(condition: ResolvedCondition): ResolvedCondition {
+  const pseudoElement = condition.pseudoElement;
+  if (!pseudoElement) return condition;
+  const pseudoElements = countTopLevelPseudoElements(pseudoElement);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  return condition;
 }
 
 export interface ResolveConditionsResult {
@@ -149,32 +275,40 @@ export interface ResolveConditionsResult {
  * Enforces at most one pseudo-element per token.
  */
 export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = [], theme?: object): ResolveConditionsResult {
-  const ctx: ConditionResolveContext = { conditions, theme };
+  const conditionList = toArray(conditions);
+  const resolverList = toArray(resolvers);
+  const ctx: ConditionResolveContext = { conditions: conditionList, theme };
   const resolved: ResolvedCondition[] = [];
   const unresolved: ParsedCondition[] = [];
 
-  for (const cond of conditions) {
-    if (cond.negate && (cond.kind === "pseudo-element" || cond.kind === "target")) {
+  for (const cond of conditionList) {
+    if (isInvalidStructuralCondition(cond) || (cond.negate && (cond.kind === "pseudo-element" || cond.kind === "target"))) {
       unresolved.push(cond);
       continue;
     }
+    if (cond.kind === "self" || cond.kind === "pseudo-element" || cond.kind === "target") {
+      const value = cond.kind === "target" ? cond.value.slice(1) : cond.value;
+      const pseudoElements = countTopLevelPseudoElements(value);
+      if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(value)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+    }
     let result = resolveStructural(cond);
     if (!result) {
-      for (const resolver of resolvers) {
+      for (const resolver of resolverList) {
         result = resolver(cond, ctx);
         if (result) break;
         // A resolver may own only a negative form. When it does not, probe the
         // positive form so an unsupported negation cannot fall through to a
         // different vocabulary.
-        if (cond.negate && resolver({ ...cond, negate: false }, ctx)) break;
+        if (cond.negate && resolver({ ...cond, raw: cond.value, negate: false }, ctx)) break;
       }
     }
-    if (result) resolved.push(result);
+    if (result) resolved.push(validatePseudoElementContribution(normalizeResolvedCondition(snapshotResolvedCondition(result))));
     else unresolved.push(cond);
   }
 
-  const pseudoElements = resolved.filter((r) => r.pseudoElement).length;
-  if (pseudoElements > 1) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
+  const pseudoElement = resolved.map((condition) => condition.pseudoElement ?? "").join("");
+  const pseudoElements = countTopLevelPseudoElements(pseudoElement);
+  if (pseudoElements > 1 && !isSupportedTopLevelPseudoElementChain(pseudoElement)) throw new Error(`[Teacss] a token may use at most one pseudo-element, found ${pseudoElements}`);
 
   return { resolved, unresolved };
 }
@@ -191,16 +325,17 @@ export interface BuiltConditionSelector {
  *
  *   `<prefixes><subject><suffixes><combinators><pseudoElement>`, wrapped by `<parents>`.
  *
- * Because assembly is by role (field), the output is **stable regardless of the
- * order conditions were written** — `a@_svg@group-hover@md` and `a@md@group-hover@_svg`
- * produce the same selector + parents. Within one role, source order is preserved.
+ * Assembly canonicalizes conditions that contribute different roles, so
+ * `a@_svg@group-hover@md` and `a@md@group-hover@_svg` produce the same selector
+ * + parents. Conditions within the same role retain their authored order.
  */
 export function buildConditionSelector(subject: string, resolved: ResolvedCondition[]): BuiltConditionSelector {
-  const prefixes = resolved.map((r) => r.prefix).filter(Boolean) as string[];
-  const suffixes = resolved.map((r) => r.suffix).filter(Boolean) as string[];
-  const combinators = resolved.map((r) => r.combinator).filter(Boolean) as string[];
-  const pseudoElements = resolved.map((r) => r.pseudoElement).filter(Boolean) as string[];
-  const parents = resolved.map((r) => r.parent).filter(Boolean) as string[];
+  const conditionList = toArray(resolved).map(snapshotResolvedCondition);
+  const prefixes = conditionList.map((r) => r.prefix).filter(Boolean) as string[];
+  const suffixes = conditionList.map((r) => r.suffix).filter(Boolean) as string[];
+  const combinators = conditionList.map((r) => r.combinator).filter(Boolean) as string[];
+  const pseudoElements = conditionList.map((r) => r.pseudoElement).filter(Boolean) as string[];
+  const parents = conditionList.map((r) => r.parent).filter(Boolean) as string[];
 
   const selector = `${prefixes.join("")}${subject}${suffixes.join("")}${combinators.join("")}${pseudoElements.join("")}`;
   return { selector, parents };

@@ -177,13 +177,34 @@ it("retains property-like color text emitted in a custom selector", async () => 
   expect((await getUtilityColor(generator, "selector-color")).colorString).toEqual(getColorString(generated));
 });
 
-it("normalizes the default selector scope placeholder before extracting colors", async () => {
+it("preserves quoted scope-like text while normalizing a real selector scope placeholder", async () => {
   const generator = await createGenerator({
-    rules: [[/^selector-scope$/, () => ({ [symbols.selector]: () => '[data-color="rgb(1 $$ 2 3)"]', padding: "1px" })]],
+    rules: [[/^selector-scope$/, () => ({ [symbols.selector]: () => '[data-color="rgb(1 $$ 2 3)"] $$ .child', padding: "1px" })]],
   });
 
   const generated = (await generator.generate(new Set(["selector-scope"]), { preflights: false, safelist: false })).css;
   expect((await getUtilityColor(generator, "selector-scope")).colorString).toEqual(getColorString(generated));
+});
+
+it("preserves commented scope-like text while normalizing a real selector scope placeholder", async () => {
+  const generator = await createGenerator({
+    rules: [[/^selector-comment$/, () => ({ [symbols.selector]: () => ".parent/* rgb(1 $$ 2 3) */ $$ .child", padding: "1px" })]],
+  });
+
+  const generated = (await generator.generate(new Set(["selector-comment"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector-comment")).colorString).toEqual(getColorString(generated));
+});
+
+it("splits composed parents only at top-level scope delimiters", async () => {
+  const generator = {
+    config: { layers: {}, mergeSelectors: true, sortLayers: (layers: string[]) => layers },
+    parentOrders: new Map<string, number>(),
+    async parseToken() {
+      return [[0, ".probe", "padding:1px;", '@supports "quoted $$ value" /* rgb(1 $$ 2 3) */ [bracket $$ value] (group $$ value) $$ @media (min-width:1px)', undefined, undefined, undefined]];
+    },
+  };
+
+  expect((await getUtilityColor(generator as never, "parent-scope")).colorString).toEqual("rgb(1 $$ 2 3)");
 });
 
 it("matches generated shortcut, condition, and arbitrary-color semantics", async () => {

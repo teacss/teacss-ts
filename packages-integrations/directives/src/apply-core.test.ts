@@ -47,6 +47,21 @@ test("prepareApplyUtilities groups entries with linear selector reads", () => {
   expect(selectorReads <= utilityCount * 3).toEqual(true);
 });
 
+test("prepareApplyUtilities replaces only real selector scope placeholders", () => {
+  const utilities = [[0, '[data-value=" $$ "]/* $$ */ $$ .child', "color:red;", undefined, {}]] as unknown as StringifiedUtil[];
+  const tokens: ResolvedApplyToken[] = [["probe", utilities]];
+
+  expect(prepareApplyUtilities(tokens, new Map())).toEqual([
+    {
+      kind: "standalone",
+      selector: '[data-value=" $$ "]/* $$ */ .child',
+      body: "color:red;",
+      parent: undefined,
+      noMerge: false,
+    },
+  ]);
+});
+
 test("renderStandaloneApplyUtility expands a parent scope placeholder with the host selector", () => {
   const rule = parse(".host{}", { context: "rule" }) as Rule;
 
@@ -66,4 +81,25 @@ test("renderStandaloneApplyUtility expands a parent scope placeholder with the h
       },
     ),
   ).toEqual(".host{.host{color:red;}}");
+});
+
+test("renderStandaloneApplyUtility splits composed parents only at top-level delimiters", () => {
+  const rule = parse(".host{}", { context: "rule" }) as Rule;
+
+  expect(
+    renderStandaloneApplyUtility(
+      {
+        prelude: rule.prelude as SelectorList,
+        selector: ".host",
+        replacementSelector: ".host",
+      },
+      {
+        kind: "standalone",
+        selector: undefined,
+        body: "color:red;",
+        parent: '@supports "quoted $$ value" /* $$ */ [bracket $$ value] (group $$ value) $$ @media (min-width:1px)',
+        noMerge: false,
+      },
+    ),
+  ).toEqual('@supports "quoted $$ value" /* $$ */ [bracket $$ value] (group $$ value){@media (min-width:1px){.host{color:red;}}}');
 });

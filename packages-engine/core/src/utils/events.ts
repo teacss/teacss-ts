@@ -1,5 +1,7 @@
 // port from https://github.com/ai/nanoevents
 
+import { toArray } from "./basic";
+
 type EventsMap = Record<string, any>;
 
 interface DefaultEvents extends EventsMap {
@@ -8,7 +10,15 @@ interface DefaultEvents extends EventsMap {
 
 export type Unsubscribe = () => void;
 
-export declare class Emitter<Events extends EventsMap = DefaultEvents> {
+function setEventValue(target: object, event: PropertyKey, value: unknown): void {
+  if (Object.hasOwn(target, event)) {
+    if (!Reflect.set(target, event, value)) throw new TypeError(`Cannot assign event "${String(event)}"`);
+  } else {
+    Object.defineProperty(target, event, { value, configurable: true, enumerable: true, writable: true });
+  }
+}
+
+export interface Emitter<Events extends EventsMap = DefaultEvents> {
   /**
    * Event names in keys and arrays with listeners in values.
    *
@@ -74,19 +84,32 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
   return {
     events: Object.create(null),
     emit(event, ...args) {
-      const listeners = Object.hasOwn(this.events, event) && Array.isArray(this.events[event]) ? this.events[event] : [];
-      listeners.forEach((i: any) => i(...args));
+      const candidate = Object.hasOwn(this.events, event) ? this.events[event] : undefined;
+      const registered = Array.isArray(candidate) ? candidate : [];
+      const listeners = toArray(registered).map((listener) => listener);
+      for (const listener of listeners) listener(...args);
     },
     on(event, cb) {
-      const existing = Object.hasOwn(this.events, event) ? this.events[event] : undefined;
+      const eventStore = this.events;
+      const existing = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
       const listeners = Array.isArray(existing) ? existing : [];
       if (!Array.isArray(existing)) {
-        Object.defineProperty(this.events, event, { value: listeners, configurable: true, enumerable: true, writable: true });
+        setEventValue(eventStore, event, listeners);
       }
-      listeners.push(cb);
+      Object.defineProperty(listeners, listeners.length, {
+        configurable: true,
+        enumerable: true,
+        value: cb,
+        writable: true,
+      });
       return () => {
-        const current = Object.hasOwn(this.events, event) && Array.isArray(this.events[event]) ? this.events[event]! : [];
-        Object.defineProperty(this.events, event, { value: current.filter((i: any) => i !== cb), configurable: true, enumerable: true, writable: true });
+        const candidate = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
+        const current = Array.isArray(candidate) ? candidate : [];
+        setEventValue(
+          eventStore,
+          event,
+          toArray(current).filter((i: any) => i !== cb),
+        );
       };
     },
   };

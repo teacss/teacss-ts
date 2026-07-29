@@ -1,7 +1,31 @@
 import { DEFAULT_LAYERS } from "./constants";
 import { extractorSplit } from "./extractors";
-import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
-import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq } from "./utils";
+import { cloneRuleEntry, indexRules, refreshRuleIndex } from "./rule-index";
+import type { AutoCompleteExtractor, AutoCompleteFunction, AutoCompleteTemplate, ContentOptions, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
+import { clone, isObject, mergeDeep, normalizeVariant, RESET_KEY, toArray, uniq } from "./utils";
+
+function ownValue<T>(source: object | null | undefined, key: PropertyKey): T | undefined {
+  return source != null && Object.hasOwn(source, key) ? (Reflect.get(source, key) as T) : undefined;
+}
+
+function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
+  let owner: object | null = source;
+  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
+    owner = Object.getPrototypeOf(owner);
+  }
+}
+
+function appendOwn<T>(target: T[], value: T): void {
+  Object.defineProperty(target, target.length, { configurable: true, enumerable: true, value, writable: true });
+}
+
+function prependOwn<T>(target: T[], value: T): void {
+  for (let index = target.length; index > 0; index--) {
+    Object.defineProperty(target, index, { configurable: true, enumerable: true, value: target[index - 1], writable: true });
+  }
+  Object.defineProperty(target, 0, { configurable: true, enumerable: true, value, writable: true });
+}
 
 function uniqueNamed<T extends { readonly name: string }>(entries: readonly T[]): T[] {
   const names = new Set<string>();
@@ -10,9 +34,19 @@ function uniqueNamed<T extends { readonly name: string }>(entries: readonly T[])
     const name = entry.name;
     if (names.has(name)) continue;
     names.add(name);
-    unique.push(entry);
+    appendOwn(unique, entry);
   }
   return unique;
+}
+
+function sortByExtensionOrder<T extends object>(entries: readonly T[]): T[] {
+  return Array.from(entries, (value, index) => ({
+    index,
+    order: extensionValue<number>(value, "order") || 0,
+    value,
+  }))
+    .sort((left, right) => left.order - right.order || left.index - right.index)
+    .map(({ value }) => value);
 }
 
 function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<Theme>, userConfig: UserConfig<Theme>): UserConfig<Theme> {
@@ -34,34 +68,25 @@ export function resolveShortcuts<Theme extends object = object>(shortcuts: UserS
   });
 }
 
-function cloneEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {
-  const cloned: unknown[] = [entry[0], entry[1]];
-  if (entry[2] !== undefined) cloned[2] = { ...entry[2] };
-  return cloned as unknown as T;
-}
-
-function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
-  const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = Object.create(null);
-  const rulesDynamic: DynamicRule<Theme>[] = [];
-
-  for (const [index, rule] of rules.entries()) {
-    const meta = rule[2] ?? (rule[2] = {});
-    meta.__index = index;
-
-    if (isStaticRule(rule)) {
-      const prefixes = toArray(meta.prefix ?? "");
-      prefixes.forEach((prefix) => {
-        rulesStaticMap[prefix + rule[0]] = rule;
-      });
-    } else {
-      rulesDynamic.unshift(rule);
-    }
-  }
-
-  return { rulesSize: rules.length, rulesDynamic, rulesStaticMap };
-}
-
 const resolvedPresets = new WeakSet<object>();
+
+function clonePresetWithName<Theme extends object>(preset: Preset<Theme>, name: string): Preset<Theme> {
+  const cloned = {} as Preset<Theme>;
+  for (const key of Reflect.ownKeys(preset)) {
+    if (key === "name") continue;
+    const descriptor = Object.getOwnPropertyDescriptor(preset, key);
+    if (!descriptor?.enumerable) continue;
+    const value = Reflect.get(preset, key);
+    Object.defineProperty(cloned, key, {
+      value: key === "prefix" && Array.isArray(value) ? [...toArray(value)] : value,
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    });
+  }
+  Object.defineProperty(cloned, "name", { value: name, configurable: true, enumerable: true, writable: true });
+  return cloned;
+}
 
 /**
  * Resolve a single preset, nested presets are ignored
@@ -73,25 +98,30 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
     const received = preset === null ? "null" : Array.isArray(preset) ? "array" : typeof preset;
     throw new TypeError(`Invalid TeaCSS preset: expected an object, received ${received}.`);
   }
-  if (typeof preset.name !== "string" || preset.name.trim() === "") {
+  const name = Object.hasOwn(preset, "name") ? Reflect.get(preset, "name") : undefined;
+  if (typeof name !== "string" || name.trim() === "") {
     throw new TypeError("Invalid TeaCSS preset: expected a non-empty string name.");
   }
 
   if (resolvedPresets.has(preset)) return preset;
 
-  preset = { ...preset };
+  preset = clonePresetWithName(preset, name);
   resolvedPresets.add(preset);
 
-  const shortcuts = preset.shortcuts ? resolveShortcuts(preset.shortcuts).map(cloneEntry) : undefined;
+  const presetShortcuts = ownValue<UserShortcuts<Theme>>(preset, "shortcuts");
+  const presetRules = ownValue<Rule<Theme>[]>(preset, "rules");
+  const shortcuts = presetShortcuts ? resolveShortcuts(presetShortcuts).map(cloneRuleEntry) : undefined;
   preset.shortcuts = shortcuts as any;
-  preset.rules = preset.rules?.map(cloneEntry);
+  preset.rules = presetRules ? toArray(presetRules).map(cloneRuleEntry) : undefined;
 
-  if (preset.prefix || preset.layer) {
+  const prefix = ownValue<string | string[]>(preset, "prefix");
+  const layer = ownValue<string>(preset, "layer");
+  if (prefix || layer) {
     const apply = (i: Rule<Theme> | Shortcut) => {
       if (!i[2]) i[2] = {};
       const meta = i[2];
-      if (meta.prefix == null && preset.prefix) meta.prefix = toArray(preset.prefix);
-      if (meta.layer == null && preset.layer) meta.layer = preset.layer;
+      if (extensionValue(meta, "prefix") == null && prefix) Object.defineProperty(meta, "prefix", { configurable: true, enumerable: true, value: [...toArray(prefix)], writable: true });
+      if (extensionValue(meta, "layer") == null && layer) Object.defineProperty(meta, "layer", { configurable: true, enumerable: true, value: layer, writable: true });
     };
     shortcuts?.forEach(apply);
     preset.rules?.forEach(apply);
@@ -113,8 +143,10 @@ async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactor
   const nextAncestors = new Set(ancestors);
   nextAncestors.add(preset);
   const root = await resolvePreset(preset);
-  if (!root.presets) return [root];
-  const nested = (await Promise.all((root.presets || []).flatMap(toArray).map((child) => resolvePresetsWithin(child, nextAncestors)))).flat();
+  const childPresets = ownValue<NonNullable<Preset<Theme>["presets"]>>(root, "presets");
+  if (!childPresets) return [root];
+  const children = toArray(childPresets).flatMap((child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? [...child] : [child]));
+  const nested = (await Promise.all(children.map((child) => resolvePresetsWithin(child, nextAncestors)))).flat();
   return [root, ...nested];
 }
 
@@ -132,24 +164,29 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
   const inline: ContentOptions["inline"][] = [];
 
   for (const options of optionsArray) {
-    if (options.pipeline === false) {
+    const pipeline = ownValue<ContentOptions["pipeline"]>(options, "pipeline");
+    const optionFilesystem = ownValue<ContentOptions["filesystem"]>(options, "filesystem");
+    const optionInline = ownValue<ContentOptions["inline"]>(options, "inline");
+    const pipelineInclude = pipeline && ownValue<FilterPattern>(pipeline, "include");
+    const pipelineExclude = pipeline && ownValue<FilterPattern>(pipeline, "exclude");
+    if (pipeline === false) {
       pipelineConfigured = true;
       pipelineDisabled = true;
     } else if (!pipelineDisabled) {
-      if (options.pipeline !== undefined) pipelineConfigured = true;
-      if (options.pipeline?.include) {
-        pipelineIncludes.push(options.pipeline.include);
+      if (pipeline !== undefined) pipelineConfigured = true;
+      if (pipelineInclude) {
+        appendOwn(pipelineIncludes, pipelineInclude);
       }
-      if (options.pipeline?.exclude) {
-        pipelineExcludes.push(options.pipeline.exclude);
+      if (pipelineExclude) {
+        appendOwn(pipelineExcludes, pipelineExclude);
       }
     }
 
-    if (options.filesystem) {
-      filesystem.push(options.filesystem);
+    if (optionFilesystem) {
+      appendOwn(filesystem, optionFilesystem);
     }
-    if (options.inline) {
-      inline.push(options.inline);
+    if (optionInline) {
+      appendOwn(inline, optionInline);
     }
   }
 
@@ -162,10 +199,10 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
     if (pipelineExcludes.length) mergedContent.pipeline.exclude = uniq(mergeFilterPatterns(...pipelineExcludes));
   }
   if (filesystem.length) {
-    mergedContent.filesystem = uniq(filesystem.flat()) as ContentOptions["filesystem"];
+    mergedContent.filesystem = uniq(filesystem.flatMap((value) => toArray(value))) as ContentOptions["filesystem"];
   }
   if (inline.length) {
-    mergedContent.inline = uniq(inline.flat()) as ContentOptions["inline"];
+    mergedContent.inline = uniq(inline.flatMap((value) => toArray(value))) as ContentOptions["inline"];
   }
 
   return mergedContent;
@@ -173,33 +210,53 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
   const config = mergeDefinedConfig(defaults, userConfig);
-  const rawPresets = uniqueNamed((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat());
+  const configuredPresets = ownValue<NonNullable<UserConfig<Theme>["presets"]>>(config, "presets") ?? [];
+  const rawPresets = uniqueNamed(
+    (
+      await Promise.all(
+        toArray(configuredPresets)
+          .flatMap((entry) => toArray(entry))
+          .map((preset) => resolvePresets(preset)),
+      )
+    ).flat(),
+  );
 
-  const sortedPresets = [...rawPresets.filter((p) => p.enforce === "pre"), ...rawPresets.filter((p) => !p.enforce), ...rawPresets.filter((p) => p.enforce === "post")];
+  const presetOrders = Array.from(rawPresets, (preset) => ({
+    enforce: ownValue<Preset<Theme>["enforce"]>(preset, "enforce"),
+    preset,
+  }));
+  const sortedPresets = [...presetOrders.filter(({ enforce }) => enforce === "pre"), ...presetOrders.filter(({ enforce }) => enforce == null), ...presetOrders.filter(({ enforce }) => enforce === "post")].map(({ preset }) => preset);
 
   const sources = [...sortedPresets, config];
   const sourcesReversed = [...sources].reverse();
 
-  const layers = sources.reduce<Record<string, number>>((result, source) => ({ ...result, ...source.layers }), { ...DEFAULT_LAYERS });
+  const layers = sources.reduce<Record<string, number>>((result, source) => ({ ...result, ...ownValue<Record<string, number>>(source, "layers") }), { ...DEFAULT_LAYERS });
 
   function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
-    return uniq(sources.flatMap((p) => toArray(p[key] || []) as any[])) as any;
+    return uniq(sources.flatMap((source) => toArray(ownValue(source, key)) as any[])) as any;
   }
 
   const extractors = getMerged("extractors");
-  let extractorDefault = sourcesReversed.find((i) => i.extractorDefault !== undefined)?.extractorDefault;
+  let extractorDefault = sourcesReversed.map((source) => ownValue<Required<UserConfig<Theme>>["extractorDefault"]>(source, "extractorDefault")).find((value) => value !== undefined);
   if (extractorDefault === undefined) extractorDefault = extractorSplit;
-  if (extractorDefault && !extractors.includes(extractorDefault)) extractors.unshift(extractorDefault);
+  if (extractorDefault && !extractors.includes(extractorDefault)) prependOwn(extractors, extractorDefault);
 
-  extractors.sort((a, b) => (a.order || 0) - (b.order || 0));
+  const sortedExtractors = sortByExtensionOrder(extractors);
 
-  const rules = getMerged("rules").map(cloneEntry);
+  const rules = getMerged("rules").map(cloneRuleEntry);
   const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules);
 
+  const autocompletes = sources.map((source) => ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(source, "autocomplete"));
+  const autocompleteValues = <T>(key: "templates" | "extractors"): T[] =>
+    autocompletes.flatMap((value): T[] => {
+      const configured = ownValue<T | T[]>(value, key);
+      if (configured === undefined) return [];
+      return Array.isArray(configured) ? [...configured] : [configured as T];
+    });
   const autocomplete = {
-    templates: uniq(sources.flatMap((p) => toArray(p.autocomplete?.templates))),
-    extractors: sources.flatMap((p) => toArray(p.autocomplete?.extractors)).sort((a, b) => (a.order || 0) - (b.order || 0)),
-    shorthands: mergeAutocompleteShorthands(sources.map((p) => p.autocomplete?.shorthands || {})),
+    templates: uniq(autocompleteValues<AutoCompleteFunction | AutoCompleteTemplate>("templates")),
+    extractors: sortByExtensionOrder(autocompleteValues<AutoCompleteExtractor>("extractors")),
+    shorthands: mergeAutocompleteShorthands(autocompletes.map((value) => ownValue<Record<string, string | string[]>>(value, "shorthands") || {})),
   };
 
   let separators = getMerged("separators");
@@ -207,18 +264,23 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const contents = getMerged("content");
   const content = mergeContentOptions(contents);
+  const details = sourcesReversed.map((source) => ownValue<UserConfig<Theme>["details"]>(source, "details")).find((value) => value !== undefined);
+  const outputToCssLayers = sourcesReversed.map((source) => ownValue<UserConfig<Theme>["outputToCssLayers"]>(source, "outputToCssLayers")).find((value) => value !== undefined);
+  const sortLayers = sourcesReversed.map((source) => ownValue<UserConfig<Theme>["sortLayers"]>(source, "sortLayers")).find((value) => value !== undefined);
+  const envMode = ownValue<UserConfig<Theme>["envMode"]>(config, "envMode") || "build";
 
   const resolved: ResolvedConfig<Theme> = {
     ...config,
-    mergeSelectors: config.mergeSelectors ?? true,
-    warn: config.warn ?? true,
-    sortLayers: config.sortLayers ?? ((layers) => layers),
+    mergeSelectors: ownValue<UserConfig<Theme>["mergeSelectors"]>(config, "mergeSelectors") ?? true,
+    warn: ownValue<UserConfig<Theme>["warn"]>(config, "warn") ?? true,
+    outputToCssLayers,
+    sortLayers: sortLayers ?? ((layers) => layers),
     blocklist: getMerged("blocklist"),
     presets: sortedPresets,
-    envMode: config.envMode || "build",
-    shortcutsLayer: config.shortcutsLayer || "shortcuts",
+    envMode,
+    shortcutsLayer: ownValue<UserConfig<Theme>["shortcutsLayer"]>(config, "shortcutsLayer") || "shortcuts",
     layers,
-    theme: mergeThemes(sources.map((p) => p.theme)),
+    theme: mergeThemes(sources.map((source) => ownValue<Theme>(source, "theme"))),
     rules,
     rulesSize,
     rulesDynamic,
@@ -227,14 +289,12 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     postprocess: getMerged("postprocess"),
     preflights: getMerged("preflights"),
     autocomplete,
-    variants: getMerged("variants")
-      .map(normalizeVariant)
-      .sort((a, b) => (a.order || 0) - (b.order || 0)),
-    shortcuts: resolveShortcuts(getMerged("shortcuts")).reverse(),
-    extractors,
+    variants: sortByExtensionOrder(getMerged("variants").map(normalizeVariant)),
+    shortcuts: resolveShortcuts(getMerged("shortcuts")).map(cloneRuleEntry).reverse(),
+    extractors: sortedExtractors,
     safelist: getMerged("safelist"),
     separators,
-    details: config.details ?? config.envMode === "dev",
+    details: details ?? envMode === "dev",
     content,
     transformers: uniqueNamed(getMerged("transformers")),
   };
@@ -244,7 +304,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   let hasConfigResolvedHooks = false;
   for (const source of sources) {
-    const hook = source.configResolved;
+    const hook = ownValue<UserConfig<Theme>["configResolved"]>(source, "configResolved");
     if (hook == null) continue;
     hasConfigResolvedHooks = true;
     hook(resolved);
@@ -254,12 +314,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   // have derived lookup tables, so refresh them after all hooks have run and clone
   // the final entries to keep hook-owned tuples/meta isolated from internal indexes.
   if (hasConfigResolvedHooks) {
-    const refreshedRules = resolved.rules.map(cloneEntry);
-    const refreshedIndex = indexRules(refreshedRules);
-    resolved.rules = refreshedRules;
-    resolved.rulesSize = refreshedIndex.rulesSize;
-    resolved.rulesStaticMap = refreshedIndex.rulesStaticMap;
-    resolved.rulesDynamic = refreshedIndex.rulesDynamic;
+    refreshRuleIndex(resolved);
   }
 
   return resolved;
@@ -268,24 +323,124 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 /**
  * Merge multiple configs into one, later ones have higher priority
  */
+function snapshotEnumerableObject<T extends object>(source: T): T {
+  const snapshot = {} as T;
+  for (const key of Reflect.ownKeys(source)) {
+    const descriptor = Object.getOwnPropertyDescriptor(source, key);
+    if (!descriptor?.enumerable) continue;
+    Object.defineProperty(snapshot, key, {
+      configurable: true,
+      enumerable: true,
+      value: Reflect.get(source, key),
+      writable: true,
+    });
+  }
+  return snapshot;
+}
+
+function snapshotOwnValue<T>(source: object, snapshot: object, key: PropertyKey): T | undefined {
+  return Object.hasOwn(snapshot, key) ? (Reflect.get(snapshot, key) as T) : ownValue<T>(source, key);
+}
+
+function defineOwnValue(target: object, key: PropertyKey, value: unknown): void {
+  Object.defineProperty(target, key, { configurable: true, enumerable: true, value, writable: true });
+}
+
+function normalizeMergeAutocomplete(autocomplete: NonNullable<UserConfig["autocomplete"]>): NonNullable<UserConfig["autocomplete"]> {
+  const normalized = snapshotEnumerableObject(autocomplete);
+  if (Object.hasOwn(autocomplete, "templates")) {
+    const templates = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["templates"]>(autocomplete, normalized, "templates");
+    if (templates === undefined) delete normalized.templates;
+    else defineOwnValue(normalized, "templates", toArray(templates));
+  }
+  if (Object.hasOwn(autocomplete, "extractors")) {
+    const extractors = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["extractors"]>(autocomplete, normalized, "extractors");
+    if (extractors === undefined) delete normalized.extractors;
+    else defineOwnValue(normalized, "extractors", toArray(extractors));
+  }
+  if (Object.hasOwn(autocomplete, "shorthands")) {
+    const shorthands = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["shorthands"]>(autocomplete, normalized, "shorthands");
+    if (shorthands === undefined) delete normalized.shorthands;
+    else defineOwnValue(normalized, "shorthands", shorthands);
+  }
+  return normalized;
+}
+
+function mergeAutocompleteOptions(earlier: NonNullable<UserConfig["autocomplete"]> = {}, later: NonNullable<UserConfig["autocomplete"]> = {}): NonNullable<UserConfig["autocomplete"]> {
+  const earlierShorthands = ownValue<NonNullable<UserConfig["autocomplete"]>["shorthands"]>(earlier, "shorthands");
+  const laterShorthands = ownValue<NonNullable<UserConfig["autocomplete"]>["shorthands"]>(later, "shorthands");
+  const earlierLists = { ...earlier };
+  const laterLists = { ...later };
+  delete earlierLists.shorthands;
+  delete laterLists.shorthands;
+  const merged = mergeDeep<NonNullable<UserConfig["autocomplete"]>>(earlierLists, laterLists, true);
+  if (earlierShorthands !== undefined || laterShorthands !== undefined) {
+    Object.defineProperty(merged, "shorthands", {
+      configurable: true,
+      enumerable: true,
+      value: { ...(earlierShorthands ?? {}), ...(laterShorthands ?? {}) },
+      writable: true,
+    });
+  }
+  return merged;
+}
+
+function normalizeMergeCli(cli: NonNullable<UserConfig["cli"]>): NonNullable<UserConfig["cli"]> {
+  const normalized = snapshotEnumerableObject(cli);
+  if (Object.hasOwn(cli, "entry")) {
+    const entry = snapshotOwnValue<NonNullable<UserConfig["cli"]>["entry"]>(cli, normalized, "entry");
+    if (entry === undefined) delete normalized.entry;
+    else defineOwnValue(normalized, "entry", toArray(entry));
+  }
+  return normalized;
+}
+
 export function mergeConfigs<Theme extends object = object>(configs: UserConfig<Theme>[]): UserConfig<Theme> {
-  const maybeArrays = ["shortcuts", "preprocess", "postprocess"];
-  const config = configs
+  const maybeArrays = ["shortcuts", "preprocess", "postprocess", "extendTheme", "separators"];
+  const config = toArray(configs)
     .map((config) =>
-      Object.entries(config).reduce<UserConfig<Theme>>(
-        (acc, [key, value]) => ({
-          ...acc,
-          [key]: maybeArrays.includes(key) ? toArray(value) : value,
-        }),
-        {},
-      ),
+      Object.entries(config).reduce<UserConfig<Theme>>((acc, [key, value]) => {
+        if (value === undefined) return acc;
+        const normalized = key === "autocomplete" && value ? normalizeMergeAutocomplete(value) : key === "cli" && value ? normalizeMergeCli(value) : maybeArrays.includes(key) ? toArray(value) : value;
+        return { ...acc, [key]: normalized };
+      }, {}),
     )
-    .reduce<UserConfig<Theme>>(({ theme: themeA, content: contentA, ...a }, { theme: themeB, content: contentB, ...b }) => {
+    .reduce<UserConfig<Theme>>((earlier, later) => {
+      const autocompleteA = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(earlier, "autocomplete");
+      const autocompleteB = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(later, "autocomplete");
+      const contentA = ownValue<NonNullable<UserConfig<Theme>["content"]>>(earlier, "content");
+      const contentB = ownValue<NonNullable<UserConfig<Theme>["content"]>>(later, "content");
+      const extractorDefaultA = ownValue<UserConfig<Theme>["extractorDefault"]>(earlier, "extractorDefault");
+      const extractorDefaultB = ownValue<UserConfig<Theme>["extractorDefault"]>(later, "extractorDefault");
+      const themeA = ownValue<Theme>(earlier, "theme");
+      const themeB = ownValue<Theme>(later, "theme");
+      const a = { ...earlier };
+      const b = { ...later };
+      delete a.autocomplete;
+      delete a.content;
+      delete a.extractorDefault;
+      delete a.theme;
+      delete b.autocomplete;
+      delete b.content;
+      delete b.extractorDefault;
+      delete b.theme;
       const c = mergeDeep<UserConfig<Theme>>(a, b, true);
 
-      if (themeA || themeB) c.theme = mergeThemes([themeA, themeB]);
+      if (autocompleteA || autocompleteB) {
+        Object.defineProperty(c, "autocomplete", { configurable: true, enumerable: true, value: mergeAutocompleteOptions(autocompleteA, autocompleteB), writable: true });
+      }
 
-      if (contentA || contentB) c.content = mergeContentOptions([contentA || {}, contentB || {}]);
+      if (themeA || themeB) {
+        Object.defineProperty(c, "theme", { configurable: true, enumerable: true, value: mergeThemes([themeA, themeB]), writable: true });
+      }
+
+      if (contentA || contentB) {
+        Object.defineProperty(c, "content", { configurable: true, enumerable: true, value: mergeContentOptions([contentA || {}, contentB || {}]), writable: true });
+      }
+
+      if (extractorDefaultA !== undefined || extractorDefaultB !== undefined) {
+        defineOwnValue(c, "extractorDefault", extractorDefaultB === undefined ? extractorDefaultA : extractorDefaultB);
+      }
 
       return c;
     }, {});
@@ -293,7 +448,17 @@ export function mergeConfigs<Theme extends object = object>(configs: UserConfig<
 }
 
 function mergeThemes<Theme extends object = object>(themes: (Theme | undefined)[]): Theme {
-  return themes.map((theme) => (theme ? clone(theme) : {})).reduce<Theme>((a, b) => mergeDeep(a, b), {} as Theme);
+  return themes.reduce<Theme>((merged, theme) => {
+    if (!theme) return merged;
+    const next = clone(theme);
+    if (!isObject(next)) return next;
+    if (!isObject(merged)) {
+      if (!Reflect.ownKeys(next).some((key) => Object.getOwnPropertyDescriptor(next, key)?.enumerable)) return merged;
+      if (Object.hasOwn(next, RESET_KEY) && Reflect.get(next, RESET_KEY)) return mergeDeep({} as Theme, next);
+      throw new TypeError("[Teacss] cannot safely merge a plain theme into a non-plain theme; use extendTheme for a class-aware merge or $reset to replace it.");
+    }
+    return mergeDeep(merged, next);
+  }, {} as Theme);
 }
 
 function mergeAutocompleteShorthands(shorthands: Record<string, string | string[]>[]) {
@@ -301,8 +466,10 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
     const rs: Record<string, string> = Object.create(null);
     for (const key of Object.keys(b)) {
       const value = b[key];
-      if (Array.isArray(value)) rs[key] = value.length === 1 ? (value[0] ?? "") : `(${value.join("|")})`;
-      else rs[key] = value;
+      if (Array.isArray(value)) {
+        const alternatives = toArray(value);
+        rs[key] = alternatives.length === 1 ? (alternatives[0] ?? "") : `(${alternatives.join("|")})`;
+      } else rs[key] = value;
     }
     return {
       ...a,
@@ -312,7 +479,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
 }
 
 function mergeFilterPatterns(...filterPatterns: FilterPattern[]): Array<string | RegExp> {
-  return filterPatterns.flatMap(flattenFilterPattern);
+  return filterPatterns.flatMap((pattern) => toArray(flattenFilterPattern(pattern)));
 }
 
 function flattenFilterPattern(pattern?: FilterPattern): Array<string | RegExp> {

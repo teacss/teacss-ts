@@ -1,6 +1,7 @@
-import { hash, SKIP_COMMENT_RE, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
+import { hash, SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import MagicString from "magic-string";
 
+const SKIP_COMMENT_MATCHER = new RegExp(`(//\\s*?${SKIP_START_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_START_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_START_COMMENT}\\s*?-->)[\\s\\S]*?(//\\s*?${SKIP_END_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_END_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_END_COMMENT}\\s*?-->)`, "g");
 const SKIP_PLACEHOLDER_RE = /\/\*~[\da-z]{6}/g;
 const SKIP_END_PLACEHOLDER_RE = /[\da-z]{6}~\*\//g;
 
@@ -14,7 +15,7 @@ export function maskSkippedCode(code: string, skipMap: Map<string, string>) {
   const sourceEndPlaceholders = new Set(code.match(SKIP_END_PLACEHOLDER_RE) ?? []);
   const occupied = new Set([...skipMap.keys(), ...sourcePlaceholders]);
   const placeholderBySkipped = new Map<string, string>();
-  return code.replace(SKIP_COMMENT_RE, (skipped) => {
+  return code.replace(SKIP_COMMENT_MATCHER, (skipped) => {
     const cached = placeholderBySkipped.get(skipped);
     if (cached) return createMaskedRegion(skipped, cached);
 
@@ -518,5 +519,5 @@ function normalizeMaskedRegion(actual: string, start: number, masked: string, no
 
 export function stripSkippedCode(code: string) {
   if (!hasCompleteSkipMarkers(code)) return code;
-  return code.replace(SKIP_COMMENT_RE, "");
+  return code.replace(SKIP_COMMENT_MATCHER, "");
 }
