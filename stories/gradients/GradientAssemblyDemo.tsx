@@ -59,7 +59,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     property: "background-gradient",
     typePrefix: "bg-g",
     scope: "bg",
-    intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
+    intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are included here and collected in common-gradient.",
     referenceNote: "Background gradient types, shared g-* values, and bg-g-* component and indexed-stop overrides.",
     sourceHint:
       "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-angle:45deg bg-g-from:45deg bg-g-at:top-right bg-g-pivot:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-1-color:teal-500 bg-g-1-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
@@ -68,8 +68,8 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     property: "border-gradient",
     typePrefix: "border-g",
     scope: "border",
-    intro: "Generated border gradients use `border-g:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
-    referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
+    intro: "Generated border gradients use `border-g:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are included here and collected in common-gradient. Add border width/style tokens to make the border visible.",
+    referenceNote: "Border gradient types, shared g-* values, and border-g-* component and indexed-stop overrides.",
     sourceHint:
       "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-angle:45deg border-g-from:45deg border-g-at:top-right border-g-pivot:top-right border-g-shape:circle border-g-in:oklch-longer border-g-1-color:teal-500 border-g-1-color:cyan-500 border-g-5-position:100% border-g-5-angle:180deg border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
@@ -536,20 +536,17 @@ function maskTokenReference() {
 
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
   const page = pages[property];
-  const reference =
-    page.property === "background-gradient" ? (
-      <>
-        {surfaceTokenReference(page)}
-        {sharedTokenReference()}
-      </>
-    ) : (
-      surfaceTokenReference(page)
-    );
+  const reference = (
+    <>
+      {surfaceTokenReference(page)}
+      {sharedTokenReference()}
+    </>
+  );
   return (
     <DemoCanvasWithReference
       title={page.property}
       intro={page.intro}
-      examplesNote={`Examples are grouped into ${page.typePrefix}:* types, ${page.scope}-g-* component overrides, and ${page.scope}-g-N-* indexed stop overrides. Shared g-* state is documented in common-gradient.`}
+      examplesNote={`Examples are grouped into ${page.typePrefix}:* types, ${page.scope}-g-* component overrides, and ${page.scope}-g-N-* indexed stop overrides. Shared g-* state is repeated in Token reference and collected in common-gradient.`}
       reference={reference}
       referenceNote={page.referenceNote}
     >
@@ -593,8 +590,13 @@ export function MaskGradientDemo() {
       title="mask-gradient"
       intro="Generated mask gradients support single-layer mask-g:<type> selectors and additive mask-g-<family> activators in a fixed linear → radial → conic source. Shared g-* and mask-g-* state provide fallbacks; mask-g-linear-*, mask-g-radial-*, and mask-g-conic-* provide family overrides."
       examplesNote="Eight groups cover every supported scenario boundary: single-layer selectors, single and combined family activators, shared/mask/family fallback scopes, components, variables and arbitrary fragments, independent 1 ... 9 stops, none, activation, custom sources, and composite ownership. The token reference below enumerates every supported form and value family."
-      reference={maskTokenReference()}
-      referenceNote="Exhaustive supported forms for fixed family activators, shared and mask-surface fallbacks, family-specific components, indexed stops, and stop disabling."
+      reference={
+        <>
+          {maskTokenReference()}
+          {sharedTokenReference()}
+        </>
+      }
+      referenceNote="Exhaustive supported forms for fixed family activators, shared g-* and mask-surface fallbacks, family-specific components, indexed stops, and stop disabling."
     >
       <CoreExampleGroups
         groups={maskExampleGroups()}

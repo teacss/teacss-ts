@@ -2208,47 +2208,47 @@
           "global": true
         },
         "g-1-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-2-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-3-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-4-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-5-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-6-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-7-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-8-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-9-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2656,47 +2656,47 @@
           "global": true
         },
         "g-1-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-2-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-3-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-4-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-5-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-6-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-7-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-8-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-9-position": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },

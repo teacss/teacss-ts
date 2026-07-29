@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { categories } from "../stories/_vocab/categories.ts";
@@ -29,6 +29,48 @@ function isolatedGeneratorSource(root) {
 }
 
 describe("gen-vocab script", () => {
+  it("deduplicates tokens within each property without dropping shared tokens from sibling properties", () => {
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));
+    const tempScript = join(tempDir, "gen-vocab-property-scope.mjs");
+    const source = isolatedGeneratorSource(root).replace(
+      'const TABLES_DIR = "stories/_vocab/tables.generated";',
+      'for (const category of Object.keys(categories)) delete categories[category];\ncategories.gradients = [\n  { property: "background-gradient", prefixes: ["g-to"], values: ["top"] },\n  { property: "background-gradient", prefixes: ["g-to"], values: ["top"] },\n  { property: "border-gradient", prefixes: ["g-to"], values: ["top"] },\n  { property: "mask-gradient", prefixes: ["g-to"], values: ["top"] },\n];\ncategories.typography = [];\n\nconst TABLES_DIR = "stories/_vocab/tables.generated";',
+    );
+    writeFileSync(tempScript, source);
+    mkdirSync(join(tempDir, "stories/typography"), { recursive: true });
+
+    try {
+      const result = spawnSync("bun", [tempScript], { cwd: tempDir, encoding: "utf8" });
+      const gradients = JSON.parse(readFileSync(join(tempDir, "stories/_vocab/tables.generated/gradients.json"), "utf8"));
+
+      expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
+      expect(gradients["background-gradient"]).toEqual([{ class: "g-to:top", css: "--T-g-linear:to top;" }]);
+      expect(gradients["border-gradient"]).toEqual([{ class: "g-to:top", css: "--T-g-linear:to top;" }]);
+      expect(gradients["mask-gradient"]).toEqual([{ class: "g-to:top", css: "--T-g-linear:to top;" }]);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("publishes shared gradient controls on every gradient surface page", () => {
+    const sharedDirection = { class: "g-to:top", css: "--T-g-linear:to top;" };
+
+    expect(tables.gradients["background-gradient"].find((row) => row.class === "g-to:top")).toEqual(sharedDirection);
+    expect(tables.gradients["border-gradient"].find((row) => row.class === "g-to:top")).toEqual(sharedDirection);
+    expect(tables.gradients["mask-gradient"].find((row) => row.class === "g-to:top")).toEqual(sharedDirection);
+  });
+
+  it("authors all five CSS-wide values for every border-radius prefix group", () => {
+    const radiusGroups = categories.borders.filter((group) => group.property === "border-radius");
+    const borderTokens = new Set(authoredTokens("borders"));
+
+    expect(radiusGroups.map((group) => group.globals)).toEqual([true, true, true]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius:${keyword}`))).toEqual([]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius-t:${keyword}`))).toEqual([]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius-tl:${keyword}`))).toEqual([]);
+  });
+
   it("publishes category-scoped tables and a lazy browser loader", () => {
     const sizing = JSON.parse(readFileSync("stories/_vocab/tables.generated/sizing.json", "utf8"));
     const loaderSource = readFileSync("stories/_vocab/tableLoaders.generated.ts", "utf8");
@@ -65,9 +107,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(19_745);
-    expect(new Set(generatedClasses).size).toEqual(19_745);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("842c3adbd604402ae3eb9b5e2cd80da8ca65ba6b76a26d33dbe66bdc39c1dfcd");
+    expect(generatedClasses.length).toEqual(20_377);
+    expect(new Set(generatedClasses).size).toEqual(19_813);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("6a526ab523664bd3feeb6bee796c2a798034d318eff6f4555001b7dcf98c8385");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {

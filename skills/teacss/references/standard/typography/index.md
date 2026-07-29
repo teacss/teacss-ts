@@ -1,0 +1,73 @@
+# Standard: typography
+
+This category contains 65 focused property references. Open only the property needed for the current task.
+
+| Property | Tier | Kind |
+| --- | --- | --- |
+| [`text-align`](text-align.md) | `stable` | `shorthand` |
+| [`text-align-last`](text-align-last.md) | `advanced` | `direct` |
+| [`text-align-all`](text-align-all.md) | `advanced` | `direct` |
+| [`text-group-align`](text-group-align.md) | `experimental` | `direct` |
+| [`text-justify`](text-justify.md) | `stable` | `direct` |
+| [`text-indent`](text-indent.md) | `stable` | `direct` |
+| [`line-height`](line-height.md) | `stable` | `direct` |
+| [`initial-letter`](initial-letter.md) | `stable` | `direct` |
+| [`initial-letter-align`](initial-letter-align.md) | `stable` | `direct` |
+| [`initial-letter-wrap`](initial-letter-wrap.md) | `stable` | `direct` |
+| [`text-box-trim`](text-box-trim.md) | `stable` | `direct` |
+| [`text-box-edge`](text-box-edge.md) | `stable` | `direct` |
+| [`text-wrap`](text-wrap.md) | `stable` | `shorthand` |
+| [`text-wrap-mode`](text-wrap-mode.md) | `advanced` | `direct` |
+| [`text-wrap-style`](text-wrap-style.md) | `advanced` | `direct` |
+| [`white-space`](white-space.md) | `stable` | `shorthand` |
+| [`white-space-collapse`](white-space-collapse.md) | `advanced` | `direct` |
+| [`white-space-trim`](white-space-trim.md) | `advanced` | `direct` |
+| [`wrap-before`](wrap-before.md) | `stable` | `direct` |
+| [`wrap-after`](wrap-after.md) | `stable` | `direct` |
+| [`wrap-inside`](wrap-inside.md) | `stable` | `direct` |
+| [`line-break`](line-break.md) | `stable` | `direct` |
+| [`overflow-wrap`](overflow-wrap.md) | `stable` | `direct` |
+| [`word-break`](word-break.md) | `stable` | `direct` |
+| [`text-color`](text-color.md) | `stable` | `direct` |
+| [`text-transform`](text-transform.md) | `stable` | `direct` |
+| [`text-autospace`](text-autospace.md) | `stable` | `direct` |
+| [`text-spacing`](text-spacing.md) | `stable` | `direct` |
+| [`text-spacing-trim`](text-spacing-trim.md) | `stable` | `direct` |
+| [`letter-spacing`](letter-spacing.md) | `stable` | `direct` |
+| [`word-spacing`](word-spacing.md) | `stable` | `direct` |
+| [`word-space-transform`](word-space-transform.md) | `stable` | `direct` |
+| [`tab-size`](tab-size.md) | `stable` | `direct` |
+| [`hyphens`](hyphens.md) | `stable` | `direct` |
+| [`hyphenate-character`](hyphenate-character.md) | `stable` | `direct` |
+| [`hyphenate-limit-zone`](hyphenate-limit-zone.md) | `stable` | `direct` |
+| [`hyphenate-limit-chars`](hyphenate-limit-chars.md) | `stable` | `direct` |
+| [`hyphenate-limit-lines`](hyphenate-limit-lines.md) | `stable` | `direct` |
+| [`hyphenate-limit-last`](hyphenate-limit-last.md) | `stable` | `direct` |
+| [`vertical-align`](vertical-align.md) | `stable` | `direct` |
+| [`line-grid`](line-grid.md) | `experimental` | `direct` |
+| [`line-snap`](line-snap.md) | `experimental` | `direct` |
+| [`line-fit-edge`](line-fit-edge.md) | `stable` | `direct` |
+| [`line-padding`](line-padding.md) | `stable` | `direct` |
+| [`line-height-step`](line-height-step.md) | `stable` | `direct` |
+| [`box-snap`](box-snap.md) | `experimental` | `direct` |
+| [`baseline-source`](baseline-source.md) | `stable` | `direct` |
+| [`baseline-shift`](baseline-shift.md) | `stable` | `direct` |
+| [`dominant-baseline`](dominant-baseline.md) | `stable` | `direct` |
+| [`alignment-baseline`](alignment-baseline.md) | `stable` | `direct` |
+| [`block-step`](block-step.md) | `stable` | `direct` |
+| [`block-step-size`](block-step-size.md) | `stable` | `direct` |
+| [`block-step-insert`](block-step-insert.md) | `stable` | `direct` |
+| [`block-step-align`](block-step-align.md) | `stable` | `direct` |
+| [`block-step-round`](block-step-round.md) | `stable` | `direct` |
+| [`inline-sizing`](inline-sizing.md) | `stable` | `direct` |
+| [`writing-mode`](writing-mode.md) | `stable` | `direct` |
+| [`direction`](direction.md) | `stable` | `direct` |
+| [`unicode-bidi`](unicode-bidi.md) | `stable` | `direct` |
+| [`text-orientation`](text-orientation.md) | `stable` | `direct` |
+| [`text-combine-upright`](text-combine-upright.md) | `stable` | `direct` |
+| [`ruby-position`](ruby-position.md) | `stable` | `direct` |
+| [`ruby-align`](ruby-align.md) | `stable` | `direct` |
+| [`ruby-merge`](ruby-merge.md) | `stable` | `direct` |
+| [`ruby-overhang`](ruby-overhang.md) | `stable` | `direct` |
+
+[Back to the Standard property index](../index.md).

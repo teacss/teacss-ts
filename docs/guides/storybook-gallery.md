@@ -21,6 +21,14 @@ stories/
   <group>/
     <Group>Demo.tsx            # optional exported per-property Core examples
     <group>.stories.tsx        # one static story per property (no demo story)
+skills/teacss/references/
+  standard/
+    index.md                   # generated category index
+    <group>/
+      index.md                 # generated property index for the category
+      <property>.md            # compact value families, prefix forms, status, usage
+  palette.md                   # generated palette grammar and semantic roles
+  coverage.md                  # generated W3C coverage summary and exceptions
 ```
 
 ## Steps to add a group or page
@@ -44,7 +52,7 @@ stories/
 
    Keep value sets property-aware: preferred and minimum sizes accept `auto`, maximum sizes accept `none`, and generated rows should not rely on invalid tokens being silently dropped.
 
-4. **Generate**: `bun run gen:vocab` → `tables.generated/<group>.json`, plus the aggregate audit entry and lazy Storybook loader. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
+4. **Generate**: `bun run gen:vocab` first writes `tables.generated/<group>.json`, the aggregate audit entry, and the lazy Storybook loader, then runs `gen:skill` to distill the same vocabulary into focused external-user references under `skills/teacss/references/standard/`. Skill references group values by grammar and retain only safe representative spellings; they do not duplicate Storybook's exhaustive token rows. The command also refreshes the generated palette grammar and W3C coverage summary. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook and skill files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
 5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Keep the default `meta` export as an object literal because Storybook's CSF indexer requires it. Use the shared `standardStory` helper for story name and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
    ```tsx
@@ -67,15 +75,16 @@ stories/
 - Inline `style` is allowed when the value is example data: CSS custom properties, dynamic dimensions, generated swatch colors, anchor/diagram geometry, complex background images, or selector/at-rule behavior that belongs in CSS.
 - Standard property pages must keep the order title → `Core examples` → `Token reference`. `Core examples` stays open by default; `Token reference` stays collapsed by default and must include every generated `data-token` row for the page.
 - Every visible page title must exactly match its Storybook sidebar name, and every introduction must explain the learning goal and link to the corresponding W3C CSS material. Concept reference pages such as `syntax`, `palette`, `condition`, and `responsive` use the same open `Core examples` and collapsed `Token reference` structure; task guides use numbered steps and runnable code samples instead of inventing token tables.
-- Adding or removing a rule means updating `stories/_vocab/categories.ts`, the matching story file, and then re-running `gen:vocab` (also runs inside `docs:build`). Updating syntax highlighting examples means re-running `gen:syntax`.
+- Adding or removing a rule means updating `stories/_vocab/categories.ts`, the matching story file, and then re-running `gen:vocab` (also runs inside `docs:build`). This refreshes both Storybook vocabulary data and the external TeaCSS skill references. Updating syntax highlighting examples means re-running `gen:syntax`.
 - These are TeaCSS utilities — no source attribution. The canonical mapping lives in [`stories/_vocab/categories.ts`](../../stories/_vocab/categories.ts).
 
 ## Verify
 
-- `bun run gen:vocab` — deterministic, every property page non-empty.
+- `bun run gen:vocab` — deterministic, every property page non-empty; also refreshes the per-property TeaCSS skill references.
+- `bun run gen:skill` — refreshes only the generated TeaCSS Standard, palette, and coverage references from current Storybook data.
 - `bun run gen:syntax` — deterministic syntax-highlighting segments for `concept/syntax`.
 - `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
-- `bun run check:generated` — verifies committed generated Storybook data is fresh.
+- `bun run check:generated` — verifies committed generated Storybook data, syntax segments, and TeaCSS skill references are fresh.
 - `bun run audit:stories` — reports Standard category/page/token counts, static story alignment, and pages that still need authored `Core examples`.
 - `bun run audit:learning` — discovers every Story export, renders every property and concept/guide page, and checks the title, introduction, W3C link, explained examples, complete small value sets, color grouping, and page-specific learning categories.
 - `bun run scripts/check-demo-classes.mjs` — runs the learning audit, reuses that rendered Storybook pass, and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.

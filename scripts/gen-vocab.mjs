@@ -37,17 +37,20 @@ const overlongTokens = [];
 const manifestErrors = [];
 for (const [category, groups] of Object.entries(categories)) {
   // Per category: one page (array) per `property`. Groups sharing a property
-  // merge; a `seen` set dedupes tokens across the whole category.
+  // merge, and each page dedupes its own tokens without hiding shared tokens
+  // from sibling property pages.
   const pages = {};
   const pageMetadata = {};
   const pageDefaultKinds = new Map();
   for (const group of groups) {
     if (group.kind != null && !pageDefaultKinds.has(group.property)) pageDefaultKinds.set(group.property, group.kind);
   }
-  const seen = new Set();
+  const seenByProperty = new Map();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
     const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {}, allowEquivalentDeclarations: false });
+    const seen = seenByProperty.get(group.property) ?? new Set();
+    seenByProperty.set(group.property, seen);
     if (group.tier != null) pageState.tiers.add(group.tier);
     if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);

@@ -5071,6 +5071,22 @@
       "css": "border-radius:inherit;"
     },
     {
+      "class": "radius:initial",
+      "css": "border-radius:initial;"
+    },
+    {
+      "class": "radius:revert",
+      "css": "border-radius:revert;"
+    },
+    {
+      "class": "radius:revert-layer",
+      "css": "border-radius:revert-layer;"
+    },
+    {
+      "class": "radius:unset",
+      "css": "border-radius:unset;"
+    },
+    {
       "class": "radius-t:none",
       "css": "border-top-left-radius:0px;border-top-right-radius:0px;"
     },
@@ -5117,6 +5133,22 @@
     {
       "class": "radius-t:inherit",
       "css": "border-top-left-radius:inherit;border-top-right-radius:inherit;"
+    },
+    {
+      "class": "radius-t:initial",
+      "css": "border-top-left-radius:initial;border-top-right-radius:initial;"
+    },
+    {
+      "class": "radius-t:revert",
+      "css": "border-top-left-radius:revert;border-top-right-radius:revert;"
+    },
+    {
+      "class": "radius-t:revert-layer",
+      "css": "border-top-left-radius:revert-layer;border-top-right-radius:revert-layer;"
+    },
+    {
+      "class": "radius-t:unset",
+      "css": "border-top-left-radius:unset;border-top-right-radius:unset;"
     },
     {
       "class": "radius-r:none",
@@ -5167,6 +5199,22 @@
       "css": "border-top-right-radius:inherit;border-bottom-right-radius:inherit;"
     },
     {
+      "class": "radius-r:initial",
+      "css": "border-top-right-radius:initial;border-bottom-right-radius:initial;"
+    },
+    {
+      "class": "radius-r:revert",
+      "css": "border-top-right-radius:revert;border-bottom-right-radius:revert;"
+    },
+    {
+      "class": "radius-r:revert-layer",
+      "css": "border-top-right-radius:revert-layer;border-bottom-right-radius:revert-layer;"
+    },
+    {
+      "class": "radius-r:unset",
+      "css": "border-top-right-radius:unset;border-bottom-right-radius:unset;"
+    },
+    {
       "class": "radius-b:none",
       "css": "border-bottom-right-radius:0px;border-bottom-left-radius:0px;"
     },
@@ -5213,6 +5261,22 @@
     {
       "class": "radius-b:inherit",
       "css": "border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;"
+    },
+    {
+      "class": "radius-b:initial",
+      "css": "border-bottom-right-radius:initial;border-bottom-left-radius:initial;"
+    },
+    {
+      "class": "radius-b:revert",
+      "css": "border-bottom-right-radius:revert;border-bottom-left-radius:revert;"
+    },
+    {
+      "class": "radius-b:revert-layer",
+      "css": "border-bottom-right-radius:revert-layer;border-bottom-left-radius:revert-layer;"
+    },
+    {
+      "class": "radius-b:unset",
+      "css": "border-bottom-right-radius:unset;border-bottom-left-radius:unset;"
     },
     {
       "class": "radius-l:none",
@@ -5263,6 +5327,22 @@
       "css": "border-top-left-radius:inherit;border-bottom-left-radius:inherit;"
     },
     {
+      "class": "radius-l:initial",
+      "css": "border-top-left-radius:initial;border-bottom-left-radius:initial;"
+    },
+    {
+      "class": "radius-l:revert",
+      "css": "border-top-left-radius:revert;border-bottom-left-radius:revert;"
+    },
+    {
+      "class": "radius-l:revert-layer",
+      "css": "border-top-left-radius:revert-layer;border-bottom-left-radius:revert-layer;"
+    },
+    {
+      "class": "radius-l:unset",
+      "css": "border-top-left-radius:unset;border-bottom-left-radius:unset;"
+    },
+    {
       "class": "radius-s:none",
       "css": "border-start-start-radius:0px;border-end-start-radius:0px;"
     },
@@ -5309,6 +5389,22 @@
     {
       "class": "radius-s:inherit",
       "css": "border-start-start-radius:inherit;border-end-start-radius:inherit;"
+    },
+    {
+      "class": "radius-s:initial",
+      "css": "border-start-start-radius:initial;border-end-start-radius:initial;"
+    },
+    {
+      "class": "radius-s:revert",
+      "css": "border-start-start-radius:revert;border-end-start-radius:revert;"
+    },
+    {
+      "class": "radius-s:revert-layer",
+      "css": "border-start-start-radius:revert-layer;border-end-start-radius:revert-layer;"
+    },
+    {
+      "class": "radius-s:unset",
+      "css": "border-start-start-radius:unset;border-end-start-radius:unset;"
     },
     {
       "class": "radius-e:none",
@@ -5359,6 +5455,22 @@
       "css": "border-start-end-radius:inherit;border-end-end-radius:inherit;"
     },
     {
+      "class": "radius-e:initial",
+      "css": "border-start-end-radius:initial;border-end-end-radius:initial;"
+    },
+    {
+      "class": "radius-e:revert",
+      "css": "border-start-end-radius:revert;border-end-end-radius:revert;"
+    },
+    {
+      "class": "radius-e:revert-layer",
+      "css": "border-start-end-radius:revert-layer;border-end-end-radius:revert-layer;"
+    },
+    {
+      "class": "radius-e:unset",
+      "css": "border-start-end-radius:unset;border-end-end-radius:unset;"
+    },
+    {
       "class": "radius-u:none",
       "css": "border-start-start-radius:0px;border-start-end-radius:0px;"
     },
@@ -5405,6 +5517,22 @@
     {
       "class": "radius-u:inherit",
       "css": "border-start-start-radius:inherit;border-start-end-radius:inherit;"
+    },
+    {
+      "class": "radius-u:initial",
+      "css": "border-start-start-radius:initial;border-start-end-radius:initial;"
+    },
+    {
+      "class": "radius-u:revert",
+      "css": "border-start-start-radius:revert;border-start-end-radius:revert;"
+    },
+    {
+      "class": "radius-u:revert-layer",
+      "css": "border-start-start-radius:revert-layer;border-start-end-radius:revert-layer;"
+    },
+    {
+      "class": "radius-u:unset",
+      "css": "border-start-start-radius:unset;border-start-end-radius:unset;"
     },
     {
       "class": "radius-n:none",
@@ -5455,6 +5583,22 @@
       "css": "border-end-start-radius:inherit;border-end-end-radius:inherit;"
     },
     {
+      "class": "radius-n:initial",
+      "css": "border-end-start-radius:initial;border-end-end-radius:initial;"
+    },
+    {
+      "class": "radius-n:revert",
+      "css": "border-end-start-radius:revert;border-end-end-radius:revert;"
+    },
+    {
+      "class": "radius-n:revert-layer",
+      "css": "border-end-start-radius:revert-layer;border-end-end-radius:revert-layer;"
+    },
+    {
+      "class": "radius-n:unset",
+      "css": "border-end-start-radius:unset;border-end-end-radius:unset;"
+    },
+    {
       "class": "radius-tl:none",
       "css": "border-top-left-radius:0px;"
     },
@@ -5497,6 +5641,22 @@
     {
       "class": "radius-tl:inherit",
       "css": "border-top-left-radius:inherit;"
+    },
+    {
+      "class": "radius-tl:initial",
+      "css": "border-top-left-radius:initial;"
+    },
+    {
+      "class": "radius-tl:revert",
+      "css": "border-top-left-radius:revert;"
+    },
+    {
+      "class": "radius-tl:revert-layer",
+      "css": "border-top-left-radius:revert-layer;"
+    },
+    {
+      "class": "radius-tl:unset",
+      "css": "border-top-left-radius:unset;"
     },
     {
       "class": "radius-tr:none",
@@ -5543,6 +5703,22 @@
       "css": "border-top-right-radius:inherit;"
     },
     {
+      "class": "radius-tr:initial",
+      "css": "border-top-right-radius:initial;"
+    },
+    {
+      "class": "radius-tr:revert",
+      "css": "border-top-right-radius:revert;"
+    },
+    {
+      "class": "radius-tr:revert-layer",
+      "css": "border-top-right-radius:revert-layer;"
+    },
+    {
+      "class": "radius-tr:unset",
+      "css": "border-top-right-radius:unset;"
+    },
+    {
       "class": "radius-br:none",
       "css": "border-bottom-right-radius:0px;"
     },
@@ -5585,6 +5761,22 @@
     {
       "class": "radius-br:inherit",
       "css": "border-bottom-right-radius:inherit;"
+    },
+    {
+      "class": "radius-br:initial",
+      "css": "border-bottom-right-radius:initial;"
+    },
+    {
+      "class": "radius-br:revert",
+      "css": "border-bottom-right-radius:revert;"
+    },
+    {
+      "class": "radius-br:revert-layer",
+      "css": "border-bottom-right-radius:revert-layer;"
+    },
+    {
+      "class": "radius-br:unset",
+      "css": "border-bottom-right-radius:unset;"
     },
     {
       "class": "radius-bl:none",
@@ -5631,6 +5823,22 @@
       "css": "border-bottom-left-radius:inherit;"
     },
     {
+      "class": "radius-bl:initial",
+      "css": "border-bottom-left-radius:initial;"
+    },
+    {
+      "class": "radius-bl:revert",
+      "css": "border-bottom-left-radius:revert;"
+    },
+    {
+      "class": "radius-bl:revert-layer",
+      "css": "border-bottom-left-radius:revert-layer;"
+    },
+    {
+      "class": "radius-bl:unset",
+      "css": "border-bottom-left-radius:unset;"
+    },
+    {
       "class": "radius-ss:none",
       "css": "border-start-start-radius:0px;"
     },
@@ -5673,6 +5881,22 @@
     {
       "class": "radius-ss:inherit",
       "css": "border-start-start-radius:inherit;"
+    },
+    {
+      "class": "radius-ss:initial",
+      "css": "border-start-start-radius:initial;"
+    },
+    {
+      "class": "radius-ss:revert",
+      "css": "border-start-start-radius:revert;"
+    },
+    {
+      "class": "radius-ss:revert-layer",
+      "css": "border-start-start-radius:revert-layer;"
+    },
+    {
+      "class": "radius-ss:unset",
+      "css": "border-start-start-radius:unset;"
     },
     {
       "class": "radius-se:none",
@@ -5719,6 +5943,22 @@
       "css": "border-start-end-radius:inherit;"
     },
     {
+      "class": "radius-se:initial",
+      "css": "border-start-end-radius:initial;"
+    },
+    {
+      "class": "radius-se:revert",
+      "css": "border-start-end-radius:revert;"
+    },
+    {
+      "class": "radius-se:revert-layer",
+      "css": "border-start-end-radius:revert-layer;"
+    },
+    {
+      "class": "radius-se:unset",
+      "css": "border-start-end-radius:unset;"
+    },
+    {
       "class": "radius-es:none",
       "css": "border-end-start-radius:0px;"
     },
@@ -5763,6 +6003,22 @@
       "css": "border-end-start-radius:inherit;"
     },
     {
+      "class": "radius-es:initial",
+      "css": "border-end-start-radius:initial;"
+    },
+    {
+      "class": "radius-es:revert",
+      "css": "border-end-start-radius:revert;"
+    },
+    {
+      "class": "radius-es:revert-layer",
+      "css": "border-end-start-radius:revert-layer;"
+    },
+    {
+      "class": "radius-es:unset",
+      "css": "border-end-start-radius:unset;"
+    },
+    {
       "class": "radius-ee:none",
       "css": "border-end-end-radius:0px;"
     },
@@ -5805,6 +6061,22 @@
     {
       "class": "radius-ee:inherit",
       "css": "border-end-end-radius:inherit;"
+    },
+    {
+      "class": "radius-ee:initial",
+      "css": "border-end-end-radius:initial;"
+    },
+    {
+      "class": "radius-ee:revert",
+      "css": "border-end-end-radius:revert;"
+    },
+    {
+      "class": "radius-ee:revert-layer",
+      "css": "border-end-end-radius:revert-layer;"
+    },
+    {
+      "class": "radius-ee:unset",
+      "css": "border-end-end-radius:unset;"
     }
   ],
   "corner": [

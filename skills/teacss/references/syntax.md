@@ -1,7 +1,21 @@
 # Syntax
 
-Use this reference when writing or explaining TeaCSS utilities, parsing tokens,
-conditions, values, grouping, theme variables, or directives.
+Use this reference for TeaCSS token shape, generic values, extraction, grouping,
+theme variables, and directives. Use the [Standard property index](standard/index.md)
+to confirm the values accepted by a specific property.
+
+## Contents
+
+- [Token Shape](#token-shape)
+- [Values](#values)
+- [Source Extraction](#source-extraction)
+- [Conditions And Responsive Design](#conditions-and-responsive-design)
+- [Grouping](#grouping)
+- [Shortcuts](#shortcuts)
+- [CSS Entry Directives](#css-entry-directives)
+- [`@apply` And CSS Helpers](#apply-and-css-helpers)
+- [Compile-Class Transformer](#compile-class-transformer)
+- [Layers](#layers)
 
 ## Token Shape
 
@@ -22,11 +36,15 @@ conditions, values, grouping, theme variables, or directives.
 
 ## Values
 
+- The property rule decides which value forms are valid. Look up the property in
+  the [Standard property index](standard/index.md) instead of assuming every
+  generic form works everywhere.
 - Scale behavior is rule-owned. For spacing rules, `p:4` means
   `calc(var(--spacing) * 4)`.
 - Negative values stay on the value side: `m:-4`.
-- Palette colors use semantic steps such as `red-500`, not `red-50`.
-- Color opacity uses an integer `/NN` from `0` through `100`: `bg-color:red-500/50`. Invalid or out-of-range modifiers emit no CSS.
+- Palette colors use semantic steps such as `red-500`, not `red-50`. See
+  [Palette](palette.md) for built-in families, steps, semantic roles, and
+  opacity modifiers.
 - CSS variables use `$name`: `m:$gap`.
 - CSS variable fallbacks use `|`: `m:$gap|1rem`.
 - Arbitrary values use `[]`; inside brackets `_` becomes a space and `\_` is a
@@ -49,37 +67,14 @@ for `.jsx`/`.tsx`/`.mdx`, applies TSX generic-arrow disambiguation only to
 `.tsx`, and conservatively auto-detects mixed documents. File-aware
 autocomplete follows the same unquoted attribute boundary.
 
-## Conditions
+## Conditions And Responsive Design
 
-The `@` axis represents every condition relative to the styled element.
-Multiple conditions are AND conditions.
-Conditions are suffix-only: write `p:4@hover` or `content:empty@::before`.
-Property-side forms such as `hover:p:4` and `before:content:empty` are not
-supported.
-
-| Pattern | Meaning |
-| --- | --- |
-| `@hover`, `@focus`, `@disabled` | pseudo-classes |
-| `@!disabled` | negated condition |
-| `@::before`, `@::after` | pseudo-elements |
-| `@>li`, `@_svg`, `@+span`, `@~span` | child, descendant, adjacent sibling, following sibling targets |
-| `@.is-open`, `@#main` | same-element class or id |
-| `@group-hover`, `@peer-checked` | relation conditions |
-| `@data-[state=open]`, `@aria-checked` | data and aria attributes |
-| `@md`, `@max-lg` | viewport breakpoints |
-| `@container-sm`, `@container-max-sm` | container queries |
-| `@media(...)`, `@supports(...)` | explicit at-rules |
-| `@[.parent_&]` | arbitrary selector |
-
-Negation is available only when CSS can express the negative form. Same-element
-and suffix conditions use `:not(...)`; query-bearing media, supports,
-container, and breakpoint parents use CSS `not`, as do media types such as
-`@!print` (`@media not print`). Negated relation/direction prefixes, target
-combinators, pseudo-elements, and at-rules without a negatable prelude such as
-`@starting-style` are unmatched.
-
-Preferred order is selector-first: target selector, then state/relation, then
-media or environment. Example: `rotate:90@_svg@group-hover@md`.
+Conditions use the suffix-only `@` axis: write `p:4@hover` or
+`content:empty@::before`. Multiple suffixes are ordered AND conditions. Read
+[Conditions](conditions.md) for selectors, states, relations, attributes,
+at-rules, negation, and ordering. Read
+[Responsive design](responsive.md) for viewport breakpoints, container
+queries, and responsive composition.
 
 ## Grouping
 
@@ -173,11 +168,8 @@ The directives transformer also handles `@screen`, `theme("...")`, and
 qualified Iconify value, such as `icon("carbon-sun")`; the corresponding class
 utility is `icon:carbon-sun`.
 
-`@screen` resolves names from `theme.breakpoint`. Custom names may contain
-hyphens, so `@screen tablet-wide`, `@screen lt-tablet-wide`, and
-`@screen at-tablet-wide` are valid. The `at-` form uses the next numerically
-sorted breakpoint as its upper bound; keep breakpoint values in one comparable
-CSS unit.
+`@screen` resolves names from `theme.breakpoint`; its exact breakpoint and
+range behavior is documented in [Responsive design](responsive.md).
 
 ## Compile-Class Transformer
 

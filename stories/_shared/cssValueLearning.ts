@@ -182,10 +182,10 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     "ruby-text-container": "Groups ruby annotation boxes.",
   },
   "flex-direction": {
-    row: "Lays flex items left-to-right in the inline direction.",
-    "row-reverse": "Lays flex items in the reverse inline direction.",
-    column: "Stacks flex items vertically from top to bottom.",
-    "column-reverse": "Stacks flex items vertically in reverse order.",
+    row: "Lays flex items along the inline axis.",
+    "row-reverse": "Lays flex items along the inline axis in reverse order.",
+    column: "Lays flex items along the block axis.",
+    "column-reverse": "Lays flex items along the block axis in reverse order.",
   },
   "flex-wrap": {
     nowrap: "Keeps flex items on one line, even when they overflow.",
@@ -533,8 +533,8 @@ function interfaceAndTypeExplanationFor(decl: CssLearningDeclaration): string | 
     if (decl.value === "none" || decl.value === "hidden") return `Suppresses border rendering with the ${decl.value} style.`;
     return `Draws border lines with the ${decl.value} style.`;
   }
-  if (decl.property === "font-size") return `Uses the ${decl.value} CSS font-size keyword.`;
-  if (decl.property === "font-weight") return `Uses the ${decl.value} CSS font-weight keyword.`;
+  if (decl.property === "font-size") return `Sets the font size to ${decl.value}.`;
+  if (decl.property === "font-weight") return `Sets the font weight to ${decl.value}.`;
   if (decl.property === "font-family") return `Uses the ${decl.value} font family stack.`;
   if (decl.property === "line-height") return `Sets line box height with ${decl.value}.`;
   if (decl.property === "line-grid") return `Sets the baseline grid source to ${decl.value}.`;
@@ -761,7 +761,7 @@ function typographyExplanationFor(decl: CssLearningDeclaration): string | null {
 }
 
 function wrappingAndGridExplanationFor(decl: CssLearningDeclaration): string | null {
-  if (decl.property === "zoom") return `Scales the element visually to ${decl.value}.`;
+  if (decl.property === "zoom") return `Controls element magnification and layout sizing with ${decl.value}.`;
   if (decl.property === "shape-outside") return `Shapes inline content wrapping around the float with ${decl.value}.`;
   if (decl.property === "shape-inside") return `Shapes content inside the block with ${decl.value}.`;
   if (decl.property === "shape-margin") return `Adds ${decl.value} margin around the float shape.`;

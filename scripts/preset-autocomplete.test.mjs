@@ -8,7 +8,7 @@ import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
-const standardPresetReference = readFileSync(new URL("../skills/teacss/references/standard-preset.md", import.meta.url), "utf8");
+const standardShortcutReference = readFileSync(new URL("../skills/teacss/references/standard-shortcuts.md", import.meta.url), "utf8");
 
 describe("preset-articles autocomplete", () => {
   it("suggests the fixed semantic-descendant utility", async () => {
@@ -111,7 +111,7 @@ backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
     expect(standardPresetReadme).toContain(documentedBareTokens);
-    expect(standardPresetReference).toContain(documentedBareTokens);
+    expect(standardShortcutReference).toContain(documentedBareTokens);
   });
 
   it("documents every emitted completion prefix in the generated vocabulary", async () => {

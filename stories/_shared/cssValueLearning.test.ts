@@ -50,6 +50,22 @@ describe("explainCssDeclarations", () => {
     expect(explainCssDeclarations("font-size:var(--font-size-lg);")).toEqual("Applies the lg font size token. Emits font-size: var(--font-size-lg).");
   });
 
+  it("describes font size and weight values without classifying them as keywords", () => {
+    expect(explainCssDeclarations("font-size:16px;")).toEqual("Sets the font size to 16px. Emits font-size: 16px.");
+    expect(explainCssDeclarations("font-weight:450;")).toEqual("Sets the font weight to 450. Emits font-weight: 450.");
+  });
+
+  it("describes flex direction through logical axes", () => {
+    expect(explainCssDeclarations("flex-direction:row;")).toEqual("Lays flex items along the inline axis. Emits flex-direction: row.");
+    expect(explainCssDeclarations("flex-direction:row-reverse;")).toEqual("Lays flex items along the inline axis in reverse order. Emits flex-direction: row-reverse.");
+    expect(explainCssDeclarations("flex-direction:column;")).toEqual("Lays flex items along the block axis. Emits flex-direction: column.");
+    expect(explainCssDeclarations("flex-direction:column-reverse;")).toEqual("Lays flex items along the block axis in reverse order. Emits flex-direction: column-reverse.");
+  });
+
+  it("describes zoom as layout-affecting magnification", () => {
+    expect(explainCssDeclarations("zoom:125%;")).toEqual("Controls element magnification and layout sizing with 125%. Emits zoom: 125%.");
+  });
+
   it("keeps color and opacity guidance distinct", () => {
     expect(explainCssDeclarations("border-color:var(--color-teal-500);")).toEqual("Applies a design-system color token as the border color. Emits border-color: var(--color-teal-500).");
     expect(explainCssDeclarations("opacity:50%;")).toEqual("Makes the element 50% opaque. Emits opacity: 50%.");

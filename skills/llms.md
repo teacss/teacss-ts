@@ -148,6 +148,7 @@ compatibility prose vocabulary, options, or a merge plugin.
 - Read `AGENTS.md` before modifying the repository.
 - Read `docs/proposals/v00-teacss.md` for the consolidated current syntax, design, package boundaries, and runtime behavior.
 - Read the relevant rule and test files plus `stories/_vocab/categories.ts` before changing `@teacss/preset-standard` rules.
+- Treat `skills/teacss/references/standard/**`, `palette.md`, and `coverage.md` as generated external-user guidance; do not hand-edit them. After changing Storybook vocabulary, run `bun run gen:vocab`, which also refreshes the skill. Use `bun run gen:skill` alone only when the generated vocabulary is already current and the change affects learning text, palette, or coverage.
 - Read `docs/proposals/v00-teacss.md` before changing language direction or locked behavior; define approved future behavior in a spec and update v00 only after implementation.
 - Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
 - When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.

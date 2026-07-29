@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
 
@@ -49,5 +51,23 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("mask-g-conic-pivot:center")).toEqual(true);
     expect(html.includes("mask-image:[radial-gradient(circle,black,transparent)]")).toEqual(true);
     expect(html.includes("mask-g-linear-0-color:")).toEqual(false);
+  });
+
+  it("keeps shared gradient values in every consuming property reference", () => {
+    const borderHtml = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <BorderGradientDemo />
+      </DemoAuditModeProvider>,
+    );
+    const maskHtml = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <MaskGradientDemo />
+      </DemoAuditModeProvider>,
+    );
+
+    expect(borderHtml.includes('data-token="g-to:top"')).toEqual(true);
+    expect(borderHtml.includes('data-token="g-1-position:0%"')).toEqual(true);
+    expect(maskHtml.includes('data-token="g-to:top"')).toEqual(true);
+    expect(maskHtml.includes('data-token="g-1-position:0%"')).toEqual(true);
   });
 });
