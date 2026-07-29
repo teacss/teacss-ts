@@ -18,7 +18,7 @@ describe("integration build configuration", () => {
   it("declares the Storybook rule-helper source dependency directly", () => {
     expect(rootManifest.devDependencies["@teacss/rule-helpers"]).toEqual("workspace:*");
     expect(rootManifest.devDependencies["@teacss/helpers"]).toEqual(undefined);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/rule-helpers"]).toEqual(["./packages-engine/helpers/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/rule-helpers"]).toEqual(["./packages-engine/rule-helpers/src/index.ts"]);
     expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(undefined);
   });
 
