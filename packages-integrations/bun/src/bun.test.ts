@@ -584,9 +584,10 @@ describe("@teacss/bun watchTeacssBuild", () => {
         },
       );
 
+      // `fs.watch` may deliver duplicate or delayed notifications, so require
+      // the stabilizing rebuild without constraining the total build count.
       await waitForBuildVersion(session, 2);
       expect(builtSources.slice(0, 2)).toEqual(["old\n", "new\n"]);
-      expect(session.version).toEqual(2);
     } finally {
       await session?.dispose();
       restoreBuild();
