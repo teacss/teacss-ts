@@ -3,9 +3,6 @@
   "version": "0.3.0",
   "description": "Pure-CSS Iconify icon utilities for TeaCSS — one class per icon, no runtime.",
   "homepage": "https://css.teasim.com",
-  "bugs": {
-    "email": "hi@billgo.me"
-  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

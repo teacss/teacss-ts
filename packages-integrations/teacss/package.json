@@ -3,9 +3,6 @@
   "version": "0.3.0",
   "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, presets, and opt-in build integration subpaths.",
   "homepage": "https://css.teasim.com",
-  "bugs": {
-    "email": "hi@billgo.me"
-  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

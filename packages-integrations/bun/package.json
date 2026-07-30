@@ -3,9 +3,6 @@
   "version": "0.3.0",
   "description": "Bun plugin for TeaCSS — generate utilities and inline @apply via Bun.build.",
   "homepage": "https://css.teasim.com",
-  "bugs": {
-    "email": "hi@billgo.me"
-  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

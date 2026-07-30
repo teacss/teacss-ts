@@ -80,11 +80,12 @@ describe("release configuration", () => {
     expect(readFileSync(".npmrc", "utf8")).toEqual(`registry=${NPM_REGISTRY}\n`);
   });
 
-  it("does not publish links to the private source repository", () => {
-    const publishable = readVersionedManifests().filter(({ path, manifest }) => path !== "package.json" && manifest.private !== true);
+  it("does not publish private source or issue contact metadata", () => {
+    const versioned = readVersionedManifests();
+    const publishable = versioned.filter(({ path, manifest }) => path !== "package.json" && manifest.private !== true);
 
     expect(publishable.every(({ manifest }) => manifest.repository === undefined)).toEqual(true);
-    expect(publishable.every(({ manifest }) => manifest.bugs?.email === "hi@billgo.me" && manifest.bugs?.url === undefined)).toEqual(true);
+    expect(versioned.every(({ manifest }) => manifest.bugs === undefined)).toEqual(true);
   });
 
   it("keeps manually managed TypeScript aliases out of Bun dependency updates", () => {

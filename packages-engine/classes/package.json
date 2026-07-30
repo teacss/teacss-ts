@@ -3,9 +3,6 @@
   "version": "0.3.0",
   "description": "TeaCSS class composition — typed recipes, nested class-value joining, and semantic conflict resolution.",
   "homepage": "https://css.teasim.com",
-  "bugs": {
-    "email": "hi@billgo.me"
-  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
