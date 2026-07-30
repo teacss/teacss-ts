@@ -1,12 +1,14 @@
-import { afterAll, describe, expect, it } from "bun:test";
+import { afterAll, describe, expect, it, spyOn } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import type { BuildConfig, BuildOutput, OnLoadArgs, OnLoadCallback, OnStartCallback, PluginBuilder, PluginConstraints } from "bun";
+import { consola } from "consola";
 import { pluginTeacss, watchTeacssBuild } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 // A component using TeaCSS classes, an entry that pulls in the virtual stylesheet
 // and a hand-written `.css` with `@apply`.
 writeFileSync(join(root, "App.tsx"), `export default () => <div class="p:4 bg-color:red-500" />;`);
@@ -1028,6 +1030,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
   });
 
   it("keeps watching and recovers after a config graph failure", async () => {
+    const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
     const base = join(import.meta.dir, ".tmp");
     mkdirSync(base, { recursive: true });
     const watchRoot = mkdtempSync(join(base, "watch-recovery-"));
@@ -1056,7 +1059,11 @@ describe("@teacss/bun watchTeacssBuild", () => {
       await waitForBuildVersion(session, 3);
 
       expect((await cssFrom(requireBuildResult(session))).includes("color: #00f")).toEqual(true);
+      expect(reportError.mock.calls.length).toEqual(1);
+      expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+      expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
     } finally {
+      reportError.mockRestore();
       await session.dispose();
       rmSync(watchRoot, { recursive: true, force: true });
     }

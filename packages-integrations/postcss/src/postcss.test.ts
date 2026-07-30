@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it, jest, spyOn } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,6 +6,7 @@ import { createGenerator, type PreflightContext } from "@teacss/core";
 import { transformDirectives } from "@teacss/directives";
 import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
+import { consola } from "consola";
 import MagicString from "magic-string";
 import postcss from "postcss";
 import { parseApply as parsePostcssApply } from "./apply";
@@ -15,12 +16,14 @@ import type { TeacssPostcssPluginOptions } from "./types";
 
 const dirs: string[] = [];
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 type PostcssDirectiveMap = NonNullable<TeacssPostcssPluginOptions["directiveMap"]>;
 // @ts-expect-error theme() is a declaration-value function, not a PostCSS at-rule directive.
 const directiveMapCannotRenameThemeFunction: PostcssDirectiveMap = { theme: "theme" };
 void directiveMapCannotRenameThemeFunction;
 
 afterEach(() => {
+  jest.restoreAllMocks();
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -846,6 +849,7 @@ it("publishes a changed preset graph with its new signature", async () => {
 });
 
 it("recovers after a missing local preset is created", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = repoTempDir("postcss-missing-preset-");
   const entry = join(dir, "index.css");
   const initialPreset = join(dir, "initial.mjs");
@@ -865,6 +869,11 @@ it("recovers after a missing local preset is created", async () => {
   const created = await processor.process(".brand { @apply brand-rule; }", { from });
   expect(created.css.includes("color:blue")).toEqual(true);
   expect(created.css.includes("color:red")).toEqual(false);
+  expect(reportError.mock.calls.length).toEqual(2);
+  expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
+  expect(reportError.mock.calls[1]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[1]?.[1] instanceof Error).toEqual(true);
 });
 
 it("reloads when CSS entry priority changes", async () => {

@@ -1,13 +1,15 @@
-import { afterEach, expect, it, spyOn } from "bun:test";
+import { afterEach, expect, it, jest, spyOn } from "bun:test";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
+import { consola } from "consola";
 import { build, createServer } from "vite";
 import { pluginTeacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
 const tempDirs: string[] = [];
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 const waitForEntryInvalidation = () => new Promise((resolve) => setTimeout(resolve, 30));
 
 function configTempDir(prefix: string) {
@@ -19,6 +21,7 @@ function configTempDir(prefix: string) {
 }
 
 afterEach(() => {
+  jest.restoreAllMocks();
   for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -566,6 +569,7 @@ it("watches and reloads a local preset dependency graph", async () => {
 });
 
 it("replaces stale preset graph sources while keeping the current graph and missing dependencies watched", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const configRoot = configTempDir("config-preset-graph-snapshot-");
   const entry = join(configRoot, "index.css");
   const preset = join(configRoot, "preset.mjs");
@@ -629,6 +633,9 @@ it("replaces stale preset graph sources while keeping the current graph and miss
     await main.watchChange.call({ addWatchFile() {} }, missingDependency, { event: "create" });
     expect(control.executions).toEqual(executionsAfterSwitch + 2);
     expect((await main.load(resolved)).includes("color:purple")).toEqual(true);
+    expect(reportError.mock.calls.length).toEqual(1);
+    expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+    expect(reportError.mock.calls[0]?.[1]).toBeTruthy();
   } finally {
     delete (globalThis as Record<string, unknown>)[controlKey];
   }
@@ -709,6 +716,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
 });
 
 it("watches recovery sources after staging fails and replays when a missing preset is created", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const configRoot = configTempDir("config-failed-recovery-watch-");
   const entry = join(configRoot, "index.css");
   const initialPreset = join(configRoot, "initial.mjs");
@@ -779,9 +787,13 @@ it("watches recovery sources after staging fails and replays when a missing pres
   expect(recoveredCss.includes("color:blue")).toEqual(true);
   expect(recoveredCss.includes("color:red")).toEqual(false);
   expect(invalidated).toEqual([moduleNode]);
+  expect(reportError.mock.calls.length).toEqual(1);
+  expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
 });
 
 it("recovers when a previously missing local preset is created", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const configRoot = configTempDir("config-missing-preset-");
   const entry = join(configRoot, "index.css");
   const initialPreset = join(configRoot, "initial.mjs");
@@ -804,6 +816,9 @@ it("recovers when a previously missing local preset is created", async () => {
   const recovered = await main.load(resolved);
   expect(recovered.includes("color:blue")).toEqual(true);
   expect(recovered.includes("color:red")).toEqual(false);
+  expect(reportError.mock.calls.length).toEqual(1);
+  expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
 });
 
 it("keeps CSS entry discovery when only Vite options are passed", async () => {

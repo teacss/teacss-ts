@@ -1,13 +1,15 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, spyOn } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { presetStandard } from "@teacss/preset-standard";
+import { consola } from "consola";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
 
 const CONFIG = { config: { presets: [presetStandard()] } };
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 /** Capture the single `api.transform` handler so it can be invoked directly. */
 function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}, addMissingDependency: (file: string) => void = () => {}, addContextDependency: (directory: string) => void = () => {}) {
@@ -530,6 +532,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   });
 
   it("keeps the last good file config and watches a missing transitive dependency", async () => {
+    const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-recovery-"));
     const entry = join(root, "index.css");
     const preset = join(root, "preset.mjs");
@@ -562,7 +565,11 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       const created = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
       expect(created.includes("color:blue")).toEqual(true);
       expect(created.includes("color:red")).toEqual(false);
+      expect(reportError.mock.calls.length).toEqual(1);
+      expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+      expect(reportError.mock.calls[0]?.[1]).toBeTruthy();
     } finally {
+      reportError.mockRestore();
       await rm(root, { recursive: true, force: true });
     }
   });

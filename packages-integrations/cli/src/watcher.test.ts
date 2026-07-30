@@ -301,6 +301,8 @@ it("keeps watching when a glob initially matches no files", async () => {
   const sourceDir = join(root, "src");
   const source = join(sourceDir, "index.html");
   const output = join(root, "tea.css");
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
 
   try {
     await build({ cwd: root, patterns: ["src/**/*.{ts,tsx,html}"], outFile: output, watch: true, preset: "standard", preflights: false });
@@ -310,10 +312,12 @@ it("keeps watching when a glob initially matches no files", async () => {
       writeFileSync(source, '<div class="p:4"></div>\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
       expect(readFileSync(output, "utf8").includes("padding:")).toEqual(true);
+      expect(reportWarning.mock.calls).toEqual([["No files matched the provided patterns."]]);
     } finally {
       await watcher.close();
     }
   } finally {
+    reportWarning.mockRestore();
     rmSync(root, { recursive: true, force: true });
   }
 });

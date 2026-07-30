@@ -1,16 +1,43 @@
-import { afterEach, expect, it } from "bun:test";
+import { afterEach, beforeEach, expect, it, spyOn } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { consola } from "consola";
 import { ContextManager } from "../src/index";
 
 function noop() {}
 
 const logger = { log: noop, warn: noop };
+const warn = consola.warn;
+const warnRaw = consola.warn.raw;
 
 const tempDirs: string[] = [];
+const configWarnings: string[] = [];
+let restoreWarning = noop;
+
+beforeEach(() => {
+  configWarnings.length = 0;
+  const reportWarning = spyOn(consola, "warn").mockImplementation(
+    Object.assign(
+      (...arguments_: unknown[]) => {
+        const output = String(arguments_[0]);
+        if (output.includes("[@teacss/config]") && output.includes("declares no @preset")) {
+          configWarnings.push(output);
+          return;
+        }
+        Reflect.apply(warn, consola, arguments_);
+      },
+      {
+        raw: (...arguments_: unknown[]) => Reflect.apply(warnRaw, consola, arguments_),
+      },
+    ),
+  );
+  restoreWarning = () => reportWarning.mockRestore();
+});
 
 afterEach(async () => {
+  restoreWarning();
+  restoreWarning = noop;
   await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
@@ -424,6 +451,9 @@ it("does not add an implicit preset to a CSS entry", async () => {
 
   expect(manager.contexts[0].generator.config.presets).toEqual([]);
   expect(manager.contexts[0].generator.config.rulesSize).toEqual(0);
+  expect(configWarnings.length).toEqual(2);
+  expect(configWarnings[0]?.includes("declares no @preset")).toEqual(true);
+  expect(configWarnings[1]?.includes("declares no @preset")).toEqual(true);
 });
 
 it("warns once when Yarn PnP setup fails across context reloads", async () => {
