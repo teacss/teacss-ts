@@ -90,11 +90,10 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("-webkit-line-clamp")?.relation).toEqual("compatibility");
   });
 
-  it("reserves recipe language for runtime recipe definitions", () => {
+  it("reserves recipe language for defineRecipe definitions", () => {
     expect(coverageRows.filter((row) => row.note.includes("component-specific recipe")).map((row) => row.property)).toEqual([]);
-    expect(coverageRows.filter((row) => row.note.includes("defineRecipe")).map((row) => row.property)).toEqual([]);
     expect(coverageRow("line-clamp")?.note.includes("compatibility composite utility")).toEqual(true);
-    expect(coverageRow("color-scheme")?.note.includes("component recipe definition")).toEqual(true);
+    expect(coverageRow("color-scheme")?.note.includes("component-specific `defineRecipe` definition")).toEqual(true);
   });
 
   it("reports exact W3C publication statuses without deriving TeaCSS maturity labels", () => {

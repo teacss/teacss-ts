@@ -1,5 +1,5 @@
 import { type ClassValue, createDefiner } from "@teacss/classes";
-import { dr as defineNormalRecipe } from "teacss";
+import { defineRecipe as defineNormalRecipe } from "teacss";
 
 export const normalParent = defineNormalRecipe({
   styles: {

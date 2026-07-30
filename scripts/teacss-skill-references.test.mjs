@@ -68,7 +68,8 @@ describe("TeaCSS skill", () => {
     expect(forbidden.filter((pattern) => pattern.test(published))).toEqual([]);
     expect(published.includes("teacss.config.*")).toEqual(true);
     expect(published.includes("no `@theme` directive")).toEqual(true);
-    expect(published.includes("`dr` is short for `defineRecipe`")).toEqual(true);
+    expect(published.includes("`defineRecipe` creates runtime class recipes")).toEqual(true);
+    expect(/\bdr\b/.test(published)).toEqual(false);
   });
 
   it("keeps every published entry point useful without repository documentation", () => {
@@ -76,7 +77,7 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, dr } from "teacss"', "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, defineRecipe } from "teacss"', "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
@@ -135,7 +136,7 @@ describe("TeaCSS skill", () => {
 
     expect(required.filter((phrase) => !classes.includes(phrase))).toEqual([]);
     expect(classes.includes("Every `styles` key is ordinary")).toEqual(false);
-    expect(classes.includes("separate `defineRecipe` export")).toEqual(true);
+    expect(classes.includes("through the integration's official")).toEqual(true);
   });
 
   it("distinguishes numeric spacing from named theme tokens", () => {

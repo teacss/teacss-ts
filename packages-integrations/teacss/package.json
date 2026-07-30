@@ -1,7 +1,7 @@
 {
   "name": "teacss",
   "version": "0.3.0",
-  "description": "The all-in-one TeaCSS entry with the official `cn`, `dr`, engine, presets, and build integrations. Use `@teacss/classes` for recipe factories and custom mergers.",
+  "description": "The all-in-one TeaCSS entry with the official `cn`, `defineRecipe`, engine, presets, and build integrations. Use `@teacss/classes` for recipe factories and custom mergers.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",

@@ -62,14 +62,13 @@ Generation rules:
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
-integration-owned `dr`, including `teacss#dr`. `createDefiner` constructs that
-integration-owned `dr`; it does not introduce another recipe concept. The name
-`dr` is short for `defineRecipe`; integrations export that concise name rather
-than a separate `defineRecipe` symbol. Core and preset rules remain utilities;
+integration-owned `defineRecipe`, including `teacss#defineRecipe`.
+`createDefiner` constructs that integration-owned `defineRecipe`; it does not
+introduce another recipe concept. Core and preset rules remain utilities;
 multi-declaration rule-layer tokens are composite utilities. The retired Core
 structured recipe model is not current TeaCSS behavior.
-Use normal `teacss#dr` first; the integration creates it once from
-the official `cn`. `@teacss/classes` exports
+Use `teacss#defineRecipe` in normal applications; the integration creates it
+once from the official `cn`. `@teacss/classes` exports
 `createDefiner({ merge })` and no pre-bound definer; custom integrations
 create and export their own definer. `createDefiner` is not exported from
 `teacss`.
@@ -118,11 +117,11 @@ runtime identity; only `extend` does.
 
 Import custom merger and plugin APIs only from `@teacss/classes`.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
-`mergePlugins` config. The default `teacss` entry exports `cn`, `dr`,
-`ClassProp`, `VariantProps`, and the Standard preset constant tables; there is
-no `teacss/constants` subpath. Use its `cn` for the standard vocabulary plus
-the canonical icon grammar. Use the preset-local `cn` exports for one
-vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
+`mergePlugins` config. The default `teacss` entry exports `cn`,
+`defineRecipe`, `ClassProp`, `VariantProps`, and the Standard preset constant
+tables; there is no `teacss/constants` subpath. Use its `cn` for the standard
+vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
+for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win,
 while current-element heading (`reset:h1` through `reset:h6`), link/control
 (`reset:a|button|select|input-text|textarea`), and list

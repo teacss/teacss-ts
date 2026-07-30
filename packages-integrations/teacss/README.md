@@ -109,14 +109,13 @@ Grouped utilities can share the same condition:
 
 ## Runtime Recipes
 
-The all-in-one entry exports the normal `dr`, bound once to its exact official
-`cn`. The name `dr` is short for `defineRecipe`; the integration exports that
-concise name rather than a separate `defineRecipe` symbol:
+The all-in-one entry exports `defineRecipe`, bound once to its exact official
+`cn`:
 
 ```ts
-import { dr, type ClassProp, type VariantProps } from "teacss";
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
 
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex align-items:center radius:full p-x:2",
   variants: {
     tone: {
@@ -151,7 +150,7 @@ choices and compound outputs are strings; the recipe call accepts variants plus
 Use a non-empty object `styles` value for multiple elements:
 
 ```ts
-const button = dr({
+const button = defineRecipe({
   styles: {
     container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -233,7 +232,7 @@ fragments, and existing named styles. If a child declares `styles`, it must keep
 that mode; an object child may add new names:
 
 ```ts
-const primaryButton = dr({
+const primaryButton = defineRecipe({
   extend: button,
   variants: {
     emphasis: {
@@ -244,7 +243,7 @@ const primaryButton = dr({
   },
 });
 
-const strongBadge = dr({
+const strongBadge = defineRecipe({
   extend: badge,
   styles: "font-weight:700",
 });
@@ -255,14 +254,14 @@ supported; the superseded top-level definition field `parts` is not accepted
 as a compatibility alias.
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
-integration creates its own `dr` from the official `cn`; custom
+integration creates its own `defineRecipe` from the official `cn`; custom
 integrations follow the same boundary with their own merger:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const dr = createDefiner({ merge });
+export const defineRecipe = createDefiner({ merge });
 ```
 
 `createDefiner` and its type-only `RecipeDefiner` return type are intentionally

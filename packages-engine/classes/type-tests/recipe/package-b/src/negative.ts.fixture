@@ -3,14 +3,14 @@ import { createDefiner, type VariantProps } from "@teacss/classes";
 // @ts-expect-error @teacss/classes exposes the factory, not an integration-owned definer.
 import { defineRecipe as removedDefineRecipe } from "@teacss/classes";
 
-// @ts-expect-error @teacss/classes does not own the teacss integration's short definer.
+// @ts-expect-error @teacss/classes does not expose any pre-bound dr definer.
 import { dr as removedDr } from "@teacss/classes";
 
 // @ts-expect-error createDefiner is owned only by @teacss/classes.
 import { createDefiner as createDefinerFromTeacss } from "teacss";
 
-// @ts-expect-error The old teacss definer name was removed in favor of dr.
-import { defineRecipe as removedTeacssDefineRecipe } from "teacss";
+// @ts-expect-error The short teacss definer name was removed in favor of defineRecipe.
+import { dr as removedTeacssDr } from "teacss";
 
 // @ts-expect-error Recipe is intentionally not a public type export.
 type PublicRecipe = import("@teacss/classes").Recipe;
@@ -221,7 +221,7 @@ defineRecipe({ styles: { root: "" }, variants: { state: { __proto__: { root: "" 
 void createDefinerFromTeacss;
 void removedDr;
 void removedDefineRecipe;
-void removedTeacssDefineRecipe;
+void removedTeacssDr;
 void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);
 void (0 as unknown as PublicRecipeDefiner);

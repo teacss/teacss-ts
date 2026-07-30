@@ -1,6 +1,6 @@
 ---
 name: teacss
-description: "Develop interfaces with TeaCSS: configure an application, write utilities and suffix conditions, use Standard values and presets, compose classes with cn and dr, integrate build tools, and debug editor or generation issues. Use whenever code contains TeaCSS classes, CSS entry directives, virtual:teacss.css, or TeaCSS package APIs."
+description: "Develop interfaces with TeaCSS: configure an application, write utilities and suffix conditions, use Standard values and presets, compose classes with cn and defineRecipe, integrate build tools, and debug editor or generation issues. Use whenever code contains TeaCSS classes, CSS entry directives, virtual:teacss.css, or TeaCSS package APIs."
 ---
 
 # TeaCSS
@@ -55,11 +55,11 @@ The CSS entry is the application configuration. TeaCSS has no
 Normal applications import both runtime helpers from `teacss`:
 
 ```ts
-import { cn, dr } from "teacss";
+import { cn, defineRecipe } from "teacss";
 
 cn("p:2", "p:4"); // "p:4"
 
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex p:2",
   variants: {
     tone: {
@@ -69,9 +69,8 @@ const badge = dr({
 });
 ```
 
-`cn` merges compatible TeaCSS conflicts but does not validate values. `dr` is
-short for `defineRecipe`; in TeaCSS, recipe refers only to runtime class
-composition created by a definer.
+`cn` merges compatible TeaCSS conflicts but does not validate values. In
+TeaCSS, `defineRecipe` creates runtime class recipes.
 
 ## Development references
 
@@ -86,7 +85,7 @@ composition created by a definer.
   [property reference](references/properties/index.md)
 - Gradients, filters, shadows, transforms, animation, overflow, and SVG:
   [composition](references/composition.md)
-- `cn`, `dr`, variants, named styles, compounds, types, and extension:
+- `cn`, `defineRecipe`, variants, named styles, compounds, types, and extension:
   [runtime classes](references/classes.md)
 - Icons and long-form articles: [optional presets](references/presets.md)
 - Astro, Rsbuild, Bun, PostCSS, and CLI:

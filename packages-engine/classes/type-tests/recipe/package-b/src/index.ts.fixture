@@ -2,7 +2,7 @@ import * as classesEntry from "@teacss/classes";
 import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
 import { customParent, defineCustomRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
 import * as normalEntry from "teacss";
-import { type ClassProp, dr as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+import { type ClassProp, defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
@@ -319,11 +319,11 @@ export function runRecipeFixture(): void {
   if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
     throw new Error("@teacss/classes exposes an integration-owned or superseded recipe runtime export");
   }
-  if ("createDefiner" in normalEntry || "defineRecipe" in normalEntry || "defineVariants" in normalEntry || "recipe" in normalEntry || "createRecipeDefiner" in normalEntry) {
+  if ("createDefiner" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "recipe" in normalEntry || "createRecipeDefiner" in normalEntry) {
     throw new Error("teacss exposes an advanced or superseded recipe runtime export");
   }
-  if (typeof normalEntry.dr !== "function") {
-    throw new Error("teacss does not expose its integration-owned dr");
+  if (typeof normalEntry.defineRecipe !== "function") {
+    throw new Error("teacss does not expose its integration-owned defineRecipe");
   }
 
   const normalStyles = normalNested({

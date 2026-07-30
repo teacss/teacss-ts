@@ -15,7 +15,7 @@ export const cn: Merger = createMerger({
 
 let boundRecipeDefiner: RecipeDefiner | undefined;
 
-export const dr = ((definition: unknown) => {
+export const defineRecipe = ((definition: unknown) => {
   boundRecipeDefiner ??= createDefiner({
     merge: cn,
   });

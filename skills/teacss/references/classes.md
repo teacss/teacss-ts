@@ -6,15 +6,15 @@ official Standard and icon vocabularies:
 ```ts
 import {
   cn,
-  dr,
+  defineRecipe,
   type ClassProp,
   type VariantProps,
 } from "teacss";
 ```
 
-`dr` is short for `defineRecipe`; there is no separate `defineRecipe` export.
-Use [integration-author APIs](integration-authors.md) only when building a
-custom integration.
+`defineRecipe` creates runtime class recipes through the integration's official
+merger. Use [integration-author APIs](integration-authors.md) only when
+building a custom integration.
 
 ## `cn`
 
@@ -80,12 +80,12 @@ cn("p:4", "p:invalid");
 A structurally recognized unsupported winner may therefore emit no CSS.
 Always choose values from the focused [property reference](properties/index.md).
 
-## Single-Element `dr`
+## Single-Element `defineRecipe`
 
 A string `styles` value defines one element:
 
 ```ts
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex gap:1x p-y:1x p-x:2x radius:full",
   variants: {
     tone: {
@@ -113,12 +113,12 @@ The call returns one merged string. Order is base styles, selected variants,
 matching compounds in declaration order, then caller `className`.
 Every recipe without `extend` must declare `styles`.
 
-## Multi-Element `dr`
+## Multi-Element `defineRecipe`
 
 An object `styles` value defines named elements:
 
 ```ts
-const notice = dr({
+const notice = defineRecipe({
   styles: {
     frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
@@ -237,7 +237,7 @@ single-element recipe or to one multi-element resolver.
 ## Extension
 
 ```ts
-const featuredNotice = dr({
+const featuredNotice = defineRecipe({
   extend: notice,
   variants: {
     emphasis: {

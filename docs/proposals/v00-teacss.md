@@ -288,7 +288,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn`, integration-owned `dr`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+| Facade | `teacss` | Official `cn`, integration-owned `defineRecipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive
@@ -298,27 +298,26 @@ separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
 The term recipe is reserved for typed runtime composition created by an
-integration-owned `dr`, including `teacss#dr`. `createDefiner` is the
-integration mechanism used to construct that `dr`, not a second recipe
-concept. The name `dr` is short for `defineRecipe`; integrations export that
-concise name rather than a separate `defineRecipe` symbol. Core and preset
-rules remain utilities; rule-layer tokens that emit a coordinated declaration
-set are composite utilities, not recipes. The retired Core structured-rule use
-of the word recipe has no public contract and must not be presented as the
-current recipe model.
+integration-owned `defineRecipe`, including `teacss#defineRecipe`.
+`createDefiner` is the integration mechanism used to construct that
+`defineRecipe`, not a second recipe concept. Core and preset rules remain
+utilities; rule-layer tokens that emit a coordinated declaration set are
+composite utilities, not recipes. The retired Core structured-rule use of the
+word recipe has no public contract and must not be presented as the current
+recipe model.
 
 ## Runtime Recipes
 
-The normal application entry is `teacss#dr`. It is bound once to the
+The normal application definer is `teacss#defineRecipe`. It is bound once to the
 exact official `cn`, so standard and icon conflicts resolve independently
 inside every resolved style.
 
 A primitive-string `styles` value defines a single-element recipe:
 
 ```ts
-import { dr, type ClassProp, type VariantProps } from "teacss";
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
 
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex align-items:center p:2",
   variants: {
     tone: {
@@ -356,7 +355,7 @@ the merged class string directly. `className` is appended for that call;
 A non-empty object `styles` value defines a multi-element recipe:
 
 ```ts
-const button = dr({
+const button = defineRecipe({
   styles: {
     control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -485,12 +484,12 @@ named styles. If the child declares `styles`, it must keep the same
 primitive-string or object mode; an object child may add new style names:
 
 ```ts
-const primaryBadge = dr({
+const primaryBadge = defineRecipe({
   extend: badge,
   styles: "bg-color:blue-500 text-color:white",
 });
 
-const primaryButton = dr({
+const primaryButton = defineRecipe({
   extend: button,
   variants: {
     emphasis: {
@@ -511,13 +510,13 @@ Typed definitions require a single finite, statically stable schema. Optional,
 union-valued, or open index-signature key sets for object-form styles, variants,
 or choices are rejected because they would expose resolvers or selections that
 may not exist in the selected runtime branch. A union-typed parent is likewise
-rejected; callers narrow conditional schemas and parents before `dr()`. Finite
+rejected; callers narrow conditional schemas and parents before `defineRecipe()`. Finite
 required named interfaces are accepted without a string index signature.
 `__proto__` is reserved as a statically unsafe schema name.
 
 `@teacss/classes` exports `createDefiner({ merge })` and no pre-bound
 definer. Each integration binds its own merger and exports the resulting
-definer; `teacss` lazily creates the official `dr` from its
+definer; `teacss` lazily creates the official `defineRecipe` from its
 standard-and-icon `cn` so `cn`-only consumers can tree-shake the recipe
 compiler. `createDefiner` is not exported from `teacss`, there is no default
 merger, and there is no `merger` option alias. The type-only

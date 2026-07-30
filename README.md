@@ -83,17 +83,16 @@ subpath.
 ## Runtime Recipes
 
 In TeaCSS, a recipe means the typed runtime class composition created by
-`dr`. The name `dr` is short for `defineRecipe`; integrations export that
-concise name rather than a separate `defineRecipe` symbol. Core rules, preset
-rules, and multi-declaration utilities are not recipes.
+`defineRecipe`. Core rules, preset rules, and multi-declaration utilities are
+not recipes.
 
-The all-in-one entry exports the normal `dr`, pre-bound to its exact
-official `cn`:
+The all-in-one entry exports `defineRecipe`, pre-bound to its exact official
+`cn`:
 
 ```ts
-import { dr, type ClassProp, type VariantProps } from "teacss";
+import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
 
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex align-items:center p:2",
   variants: {
     tone: {
@@ -136,7 +135,7 @@ returns the merged string directly and accepts caller `className`.
 A non-empty object defines a multi-element recipe:
 
 ```ts
-const button = dr({
+const button = defineRecipe({
   styles: {
     control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -209,7 +208,7 @@ object child may add new style names. Children extend only recipes created by
 the exact same definer:
 
 ```ts
-const primaryBadge = dr({
+const primaryBadge = defineRecipe({
   extend: badge,
   variants: {
     emphasis: {
@@ -227,7 +226,7 @@ nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
 union-valued schemas and avoid open index signatures before passing multi-style
-objects, variants, choices, or parent recipes to `dr()` so the exposed API
+objects, variants, choices, or parent recipes to `defineRecipe()` so the exposed API
 always matches the runtime branch.
 
 ## Runtime Class Merging

@@ -1,7 +1,7 @@
 # Integration Authors
 
 Use `@teacss/classes` only when building a custom integration or merger.
-Normal applications should import `cn` and `dr` from `teacss`.
+Normal applications should import `cn` and `defineRecipe` from `teacss`.
 
 ## Bind One Definer
 
@@ -20,7 +20,7 @@ const merge = createMerger({
   plugins: [pluginStandard, pluginIcon],
 });
 
-export const dr = createDefiner({ merge }) as RecipeDefiner;
+export const defineRecipe = createDefiner({ merge }) as RecipeDefiner;
 ```
 
 - `createDefiner` requires `merge`; there is no `merger` alias or default
@@ -37,7 +37,7 @@ The returned function owns the runtime identity used by `extend`. Export that
 exact definer beside every extendable parent. Recreating a definer from the
 same merger is not equivalent.
 
-Libraries using the official `dr` from `teacss` should peer-depend on and
+Libraries using the official `defineRecipe` from `teacss` should peer-depend on and
 externalize `teacss`. A custom integration should peer-depend on
 `@teacss/classes`, export its exact definer, and ensure consumers deduplicate
 the package that owns that definer. A duplicate integration instance can break

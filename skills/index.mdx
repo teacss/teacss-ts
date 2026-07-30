@@ -70,14 +70,14 @@ instead of inventing values or aliases.
 
 ## Component Classes
 
-The application package exports `cn` and `dr`:
+The application package exports `cn` and `defineRecipe`:
 
 ```ts
-import { cn, dr } from "teacss";
+import { cn, defineRecipe } from "teacss";
 
 cn("p:2", "p:4"); // "p:4"
 
-const badge = dr({
+const badge = defineRecipe({
   styles: "d:inline-flex p:2",
   variants: {
     tone: {
@@ -89,10 +89,9 @@ const badge = dr({
 badge({ tone: "info", className: "p:4" });
 ```
 
-`cn` merges compatible TeaCSS conflicts but does not validate values. `dr` is
-short for `defineRecipe`; recipe refers only to typed runtime class
-composition. A string `styles` value defines one element, while an object
-defines ordinary named elements.
+`cn` merges compatible TeaCSS conflicts but does not validate values.
+`defineRecipe` creates typed runtime class composition. A string `styles` value
+defines one element, while an object defines ordinary named elements.
 
 ## Bundled Documentation
 
@@ -105,7 +104,7 @@ All links below are part of the same independently published Skill:
 - [Conditions and responsive behavior](teacss/references/conditions.md)
 - [Standard values, colors, shortcuts, and resets](teacss/references/standard.md)
 - [Verified property and value reference](teacss/references/properties/index.md)
-- [Class composition with `cn` and `dr`](teacss/references/classes.md)
+- [Class composition with `cn` and `defineRecipe`](teacss/references/classes.md)
 - [Gradients, filters, shadows, transforms, and animation](teacss/references/composition.md)
 - [Optional presets](teacss/references/presets.md)
 - [Build integrations](teacss/references/integrations.md)
