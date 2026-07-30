@@ -1,16 +1,16 @@
 # `line-clamp`
 
-Limits text to a fixed number of lines and clips the overflow. TeaCSS exposes it through the line-clamp: token prefix.
+Limits text to a fixed number of lines and clips the overflow.
 
-Standard category: [overflows](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [overflows composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `line-clamp:` | numbers such as `1`, `2`, `3` | variable `$name` / `$name\|fallback` | `line-clamp:1`, `line-clamp:2`, `line-clamp:3` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `line-clamp:` | numbers such as `1`, `2`, `3`; variable `$name` / `$name\|fallback` | `line-clamp:1`, `line-clamp:2`, `line-clamp:3` |
 
 ## Notes
 

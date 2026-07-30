@@ -1,10 +1,10 @@
 # Standard: bases
 
-This category contains 2 focused property references. Open only the property needed for the current task.
+This category contains 2 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`variable`](variable.md) | `stable` | `direct` |
-| [`reset`](reset.md) | `stable` | `composite` |
+| [`variable`](variable.md) | `$gap:1rem`, `$brand:#0f766e`, `$x:$gap`, `m:$gap`, `p:$gap`, `w:$gap` | — |
+| [`reset`](reset.md) | `reset:` | `composite` |
 
 [Back to the Standard property index](../index.md).

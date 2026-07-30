@@ -1,13 +1,13 @@
 # `transform-style`
 
-Sets the visual style used by transform. TeaCSS exposes it through the transform-style: token prefix.
+Sets the visual style used by transform.
 
-Standard category: [transforms](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [transforms composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `transform-style:` | named forms `flat`, `preserve-3d`; arbitrary CSS `[value]` (e.g. `[preserve-3d]`); variable `$name` (e.g. `$transformStyle`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `transform-style:flat`, `transform-style:[preserve-3d]`, `transform-style:$transformStyle` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `transform-style:` | named forms `flat`, `preserve-3d`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `transform-style:flat`, `transform-style:[preserve-3d]`, `transform-style:$transformStyle` |

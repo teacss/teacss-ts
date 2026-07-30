@@ -1,13 +1,11 @@
 # `wrap-flow`
 
-Turns a block-level element into an exclusion that inline content can flow around. TeaCSS exposes it through the wrap-flow: token prefix.
+Turns a block-level element into an exclusion that inline content can flow around.
 
-Standard category: [wrapping](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `wrap-flow:` | named forms `auto`, `both`, `start`, `end`, `minimum`, `maximum`, `clear`; arbitrary CSS `[value]` (e.g. `[both]`); variable `$name` (e.g. `$flow`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `wrap-flow:auto`, `wrap-flow:[both]`, `wrap-flow:$flow` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `wrap-flow:` | named forms `auto`, `both`, `start`, `end`, `minimum`, `maximum`, `clear`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `wrap-flow:auto`, `wrap-flow:[both]`, `wrap-flow:$flow` |

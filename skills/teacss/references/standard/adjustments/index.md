@@ -1,26 +1,26 @@
 # Standard: adjustments
 
-This category contains 18 focused property references. Open only the property needed for the current task.
+This category contains 18 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`cursor`](cursor.md) | `stable` | `direct` |
-| [`pointer-events`](pointer-events.md) | `stable` | `direct` |
-| [`user-select`](user-select.md) | `stable` | `direct` |
-| [`touch-action`](touch-action.md) | `stable` | `direct` |
-| [`resize`](resize.md) | `stable` | `direct` |
-| [`interactivity`](interactivity.md) | `stable` | `direct` |
-| [`interest-delay-start`](interest-delay-start.md) | `stable` | `direct` |
-| [`interest-delay-end`](interest-delay-end.md) | `stable` | `direct` |
-| [`window-drag`](window-drag.md) | `experimental` | `direct` |
-| [`appearance`](appearance.md) | `stable` | `direct` |
-| [`field-sizing`](field-sizing.md) | `experimental` | `direct` |
-| [`accent-color`](accent-color.md) | `stable` | `direct` |
-| [`caret-color`](caret-color.md) | `stable` | `direct` |
-| [`caret-shape`](caret-shape.md) | `stable` | `direct` |
-| [`caret-animation`](caret-animation.md) | `stable` | `direct` |
-| [`color-scheme`](color-scheme.md) | `stable` | `direct` |
-| [`forced-color-adjust`](forced-color-adjust.md) | `stable` | `direct` |
-| [`print-color-adjust`](print-color-adjust.md) | `stable` | `direct` |
+| [`cursor`](cursor.md) | `cursor:` | — |
+| [`pointer-events`](pointer-events.md) | `pointer-events:` | — |
+| [`user-select`](user-select.md) | `user-select:` | — |
+| [`touch-action`](touch-action.md) | `touch-action:` | — |
+| [`resize`](resize.md) | `resize:` | — |
+| [`interactivity`](interactivity.md) | `interactivity:` | — |
+| [`interest-delay-start`](interest-delay-start.md) | `interest-delay-start:` | — |
+| [`interest-delay-end`](interest-delay-end.md) | `interest-delay-end:` | — |
+| [`window-drag`](window-drag.md) | `window-drag:` | `experimental`, `browser-gated` |
+| [`appearance`](appearance.md) | `appearance:` | — |
+| [`field-sizing`](field-sizing.md) | `field-sizing:` | `experimental`, `browser-gated` |
+| [`accent-color`](accent-color.md) | `accent-color:` | — |
+| [`caret-color`](caret-color.md) | `caret-color:` | — |
+| [`caret-shape`](caret-shape.md) | `caret-shape:` | — |
+| [`caret-animation`](caret-animation.md) | `caret-animation:` | — |
+| [`color-scheme`](color-scheme.md) | `color-scheme:` | — |
+| [`forced-color-adjust`](forced-color-adjust.md) | `forced-color-adjust:` | — |
+| [`print-color-adjust`](print-color-adjust.md) | `print-color-adjust:` | — |
 
 [Back to the Standard property index](../index.md).

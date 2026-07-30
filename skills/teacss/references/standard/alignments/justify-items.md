@@ -1,13 +1,11 @@
 # `justify-items`
 
-Controls justify items, positioning items or tracks along an alignment axis. TeaCSS exposes it through the justify-items: token prefix.
+Controls justify items, positioning items or tracks along an alignment axis.
 
-Standard category: [alignments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `justify-items:` | named forms `center`, `safe-center`, `start`, `end`, `safe-end`, `normal`, `stretch`; arbitrary CSS `[value]` (e.g. `[legacy_center]`); variable `$name` (e.g. `$alignment`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `justify-items:center`, `justify-items:[legacy_center]`, `justify-items:$alignment` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `justify-items:` | named forms `center`, `safe-center`, `start`, `end`, `safe-end`, `normal`, `stretch`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `justify-items:center`, `justify-items:[legacy_center]`, `justify-items:$alignment` |

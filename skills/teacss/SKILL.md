@@ -1,59 +1,87 @@
 ---
 name: teacss
-description: TeaCSS usage skill. Use when installing, configuring, or using TeaCSS; writing colon-syntax utilities; looking up Standard preset properties or values; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icon, inspector, runtime cn, recipe, or editor integrations; or working with CSS entry directives, conditions, responsive behavior, palettes, grouping, @apply, shortcuts, and article styling.
+description: "Use TeaCSS in application or integration code: install and configure build integrations, write colon-syntax utilities and suffix conditions, look up Standard prefixes and values, use cn/dr recipes, author custom definers, configure editor tooling, icons, or articles, and translate Tailwind classes. Use whenever a task reads or writes TeaCSS classes, CSS entries, or TeaCSS package APIs."
 ---
 
 # TeaCSS
 
-TeaCSS is an LLM-friendly atomic CSS toolkit. Its first principle is
-predictability over brevity: write utilities that look like CSS declarations and
-make output easy to infer from the token text.
+TeaCSS favors predictable, CSS-shaped utilities over short private aliases.
 
-## Stable Rules
+## Working Method
 
-- Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never invent dash syntax such as `p-4`.
-- Use the token shape `(property:value | keyword)[!](@cond)*`.
-- Put conditions after the utility: `p:4@hover` and `content:empty@::before`; never use property-side forms such as `hover:p:4` or `before:content:empty`.
-- Put negative values on the value side: `m:-4`, not `-m:4`.
-- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback.
-- Use `!` after the value for important output: `bg-color:red-500!`.
-- Treat multiple `@cond` segments as ordered AND conditions. Negate only forms
-  listed as representable in the conditions reference.
-- Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
-- Treat preset-owned bare tokens as a closed vocabulary. Do not infer bare
-  utilities from CSS keywords, values, or output layers.
-- Consult the focused Standard property reference before choosing a prefix or
-  value family. Value support, negative forms, percentages, arbitrary values,
-  variables, and CSS-wide keywords are property- and sometimes prefix-specific.
-- Use normal `teacss#cn` and `teacss#dr` for application components. `dr` is
-  short for `defineRecipe`; `@teacss/classes` exports `createDefiner({ merge })`
-  for integrations and does not export a pre-bound definer.
-- Reserve the term recipe for the typed runtime composition created by
-  `dr`. Core and preset rules remain utilities; coordinated multi-declaration
-  tokens are composite utilities, not recipes.
-- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Use `@preset "standard"` for the official standard vocabulary, `@preset "articles"` for the fixed semantic-descendant utility, and `@preset "icons"` for official icons. Do not introduce `teacss.config.*`.
-- Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
+1. Start with the primary reference for the task from the map below, then
+   follow only links required by that task.
+2. For a Standard utility, confirm the exact prefix, accepted value families,
+   and safe named spellings in one focused property file. From this skill
+   directory, search directly:
 
-## Progressive Disclosure
+   ```sh
+   rg --files references/standard | rg '/border-radius\.md$'
+   rg -l --glob '!**/index.md' --fixed-strings '`radius:`' references/standard
+   ```
 
-Choose the smallest reference that matches the task. For Standard utilities,
-open the Standard index, then one category index, then only the property file
-needed. Do not load the complete Standard tree.
+   Use a category index only to explore a CSS area or learn cross-property
+   composition. Do not load the complete Standard tree.
+3. Keep every candidate utility as a complete static token so source scanning
+   can discover it.
+4. Check the active CSS entry before assuming a preset, source glob, theme
+   value, or mode exists.
 
-| Task | Read |
-| --- | --- |
-| Understand TeaCSS goals, mental model, and core concepts | [concepts](references/concepts.md) |
-| Install TeaCSS and wire the first Vite app | [getting started](references/getting-started.md) |
-| Write token grammar, values, grouping, directives, `@apply`, or layers | [syntax](references/syntax.md) |
-| Choose or compose suffix conditions | [conditions](references/conditions.md) |
-| Use viewport breakpoints, ranges, or containers | [responsive design](references/responsive.md) |
-| Choose color families, steps, opacity, or theme modes | [palette](references/palette.md) |
-| Check whether a W3C property is provided, planned, or unsupported | [coverage](references/coverage.md) |
-| Use `cn`, `dr`, `ClassProp`, `VariantProps`, extension, or `createDefiner` | [classes](references/classes.md) |
-| Configure VS Code, language tooling, settings, commands, or troubleshooting | [editor tooling](references/editor-tooling.md) |
-| Configure Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icons, or inspector | [integrations](references/integrations.md) |
-| Understand shared Standard value grammar or translate Tailwind syntax | [Standard preset](references/standard-preset.md) |
-| Find a Standard property, its prefixes, value families, generic forms, status, or browser gate | [Standard property index](references/standard/index.md) |
-| Build background, border, mask, or edge gradients | [Standard gradients index](references/standard/gradients/index.md) |
-| Use `hstack`, `vstack`, `center`, `inline-center`, `truncate`, or `skeleton` | [Standard shortcuts](references/standard-shortcuts.md) |
-| Style semantic long-form content with `article:base` | [articles](references/articles-preset.md) |
+## Core Contract
+
+- Write `(property:value | keyword)[!](@condition)*`.
+- Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never `p-4`.
+- Put negatives on the value: `m:-4`, not `-m:4`.
+- Put conditions after the complete utility: `p:4@hover`,
+  `content:empty@::before`; never `hover:p:4`.
+- Treat multiple conditions as ordered AND conditions.
+- Put declaration importance before conditions: `bg-color:red-500!@hover`.
+- Use `$name` and `$name|fallback` for value-side CSS variables.
+- Treat `{decl;decl}@condition` as local expansion; the group emits no CSS.
+- Treat bare tokens as a closed preset-owned vocabulary.
+- Never infer that two prefixes accept the same values. Check the focused
+  property reference.
+- Configure applications through the CSS entry with `@preset`, `@source`,
+  optional `@custom`, and `@teacss`; do not create `teacss.config.*` or use
+  an unsupported `@theme` directive.
+- Import `cn` and `dr` from `teacss` in normal applications. `dr` is short for
+  `defineRecipe`; recipe refers only to typed runtime composition created by a
+  definer.
+
+## Reference Map
+
+### Start and integrate
+
+- First Vite app and CSS entry: [getting started](references/getting-started.md)
+- Astro, Rsbuild, Bun, PostCSS, CLI, icons, or inspector:
+  [integrations](references/integrations.md)
+- VS Code and language tooling: [editor tooling](references/editor-tooling.md)
+
+### Write utilities
+
+- Token grammar, values, grouping, directives, `@apply`, and layers:
+  [syntax](references/syntax.md)
+- States, relations, selectors, media, at-rules, or negation:
+  [conditions](references/conditions.md)
+- Viewport and container widths: [responsive design](references/responsive.md)
+- Exact Standard property or prefix: [property index](references/standard/index.md)
+- Shared Standard values and Tailwind translation:
+  [Standard preset](references/standard-preset.md)
+- Colors and semantic steps: [palette](references/palette.md)
+- Bare utilities such as `hstack`, `truncate`, and `skeleton`:
+  [Standard shortcuts](references/standard-shortcuts.md)
+- Gradient composition: [gradients](references/standard/gradients/index.md)
+- Long-form semantic HTML: [articles](references/articles-preset.md)
+
+### Compose runtime classes
+
+- Application `cn`, `dr`, variants, named styles, and extension:
+  [runtime classes](references/classes.md)
+- Custom merger or integration-owned `createDefiner`:
+  [custom definers](references/custom-definers.md)
+
+### Explain or audit
+
+- Design principles and public terminology: [concepts](references/concepts.md)
+- Provided, planned, and unsupported W3C properties:
+  [coverage](references/coverage.md)

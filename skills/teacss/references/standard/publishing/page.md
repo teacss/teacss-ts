@@ -1,16 +1,14 @@
 # `page`
 
-Assigns an element to a named page type for paged media and print output. TeaCSS exposes it through the page: token prefix.
+Assigns an element to a named page type for paged media and print output.
 
-Standard category: [publishing](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `page:` | named forms `auto`, `invoice`, `appendix`; arbitrary CSS `[value]` (e.g. `[narrow]`); variable `$name` (e.g. `$page`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `page:auto`, `page:[narrow]`, `page:$page` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `page:` | named forms `auto`, `invoice`, `appendix`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `page:auto`, `page:[narrow]`, `page:$page` |
 
 ## Notes
 

@@ -1,13 +1,13 @@
 # `scrollbar-width`
 
-Selects whether a scrollbar keeps its normal width, becomes thinner, or is hidden while the area remains scrollable. TeaCSS exposes it through the scrollbar-width: token prefix.
+Selects whether a scrollbar keeps its normal width, becomes thinner, or is hidden while the area remains scrollable.
 
-Standard category: [scrollbars](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [scrollbars composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `scrollbar-width:` | named forms `auto`, `thin`, `none` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `scrollbar-width:auto`, `scrollbar-width:thin`, `scrollbar-width:none` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `scrollbar-width:` | named forms `auto`, `thin`, `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scrollbar-width:auto`, `scrollbar-width:thin`, `scrollbar-width:none` |

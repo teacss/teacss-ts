@@ -1,13 +1,11 @@
 # `outline-style`
 
-Sets the stroke style used by an outline. TeaCSS exposes it through the outline-style: token prefix.
+Sets the stroke style used by an outline.
 
-Standard category: [outlines](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `outline-style:` | named forms `auto`, `none`, `dotted`, `dashed`, `solid`, `double`, `groove`, `ridge`, `inset`, `outset` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `outline-style:auto`, `outline-style:none`, `outline-style:dotted` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `outline-style:` | named forms `auto`, `none`, `dotted`, `dashed`, `solid`, `double`, `groove`, `ridge`, `inset`, `outset`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `outline-style:auto`, `outline-style:none`, `outline-style:dotted` |

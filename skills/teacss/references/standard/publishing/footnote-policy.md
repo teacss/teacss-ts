@@ -1,16 +1,14 @@
 # `footnote-policy`
 
-Controls how much of a referenced footnote must fit in the same page fragment. TeaCSS exposes it through the footnote-policy: token prefix.
+Controls how much of a referenced footnote must fit in the same page fragment.
 
-Standard category: [publishing](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `footnote-policy:` | named forms `auto`, `line`, `block`; variable `$name` (e.g. `$policy`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `footnote-policy:auto`, `footnote-policy:$policy`, `footnote-policy:line` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `footnote-policy:` | named forms `auto`, `line`, `block`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `footnote-policy:auto`, `footnote-policy:$policy`, `footnote-policy:line` |
 
 ## Notes
 

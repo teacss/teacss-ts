@@ -1,13 +1,11 @@
 # `text-rendering`
 
-Controls text rendering, one part of inline text layout, decoration, or rendering. TeaCSS exposes it through the text-rendering: token prefix.
+Controls text rendering, one part of inline text layout, decoration, or rendering.
 
-Standard category: [graphics](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `text-rendering:` | named forms `auto`, `optimizeSpeed`, `optimizeLegibility`, `geometricPrecision` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `text-rendering:auto`, `text-rendering:optimizeSpeed`, `text-rendering:optimizeLegibility` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `text-rendering:` | named forms `auto`, `optimizeSpeed`, `optimizeLegibility`, `geometricPrecision`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `text-rendering:auto`, `text-rendering:optimizeSpeed`, `text-rendering:optimizeLegibility` |

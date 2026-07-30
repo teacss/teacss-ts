@@ -1,18 +1,18 @@
 # Standard: transitions
 
-This category contains 10 focused property references. Open only the property needed for the current task.
+This category contains 10 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`transition`](transition.md) | `stable` | `shorthand` |
-| [`transition-property`](transition-property.md) | `stable` | `direct` |
-| [`transition-duration`](transition-duration.md) | `stable` | `direct` |
-| [`transition-timing-function`](transition-timing-function.md) | `stable` | `direct` |
-| [`transition-delay`](transition-delay.md) | `stable` | `direct` |
-| [`transition-behavior`](transition-behavior.md) | `stable` | `direct` |
-| [`view-transition-name`](view-transition-name.md) | `stable` | `direct` |
-| [`view-transition-class`](view-transition-class.md) | `stable` | `direct` |
-| [`view-transition-group`](view-transition-group.md) | `stable` | `direct` |
-| [`view-transition-scope`](view-transition-scope.md) | `experimental` | `direct` |
+| [`transition`](transition.md) | `transition:` | `shorthand` |
+| [`transition-property`](transition-property.md) | `transition-property:` | — |
+| [`transition-duration`](transition-duration.md) | `transition-duration:` | — |
+| [`transition-timing-function`](transition-timing-function.md) | `transition-timing:` | — |
+| [`transition-delay`](transition-delay.md) | `transition-delay:` | — |
+| [`transition-behavior`](transition-behavior.md) | `transition-behavior:` | — |
+| [`view-transition-name`](view-transition-name.md) | `view-transition-name:` | — |
+| [`view-transition-class`](view-transition-class.md) | `view-transition-class:` | — |
+| [`view-transition-group`](view-transition-group.md) | `view-transition-group:` | — |
+| [`view-transition-scope`](view-transition-scope.md) | `view-transition-scope:` | `experimental`, `browser-gated` |
 
 [Back to the Standard property index](../index.md).

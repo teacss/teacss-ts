@@ -1,16 +1,14 @@
 # `voice-duration`
 
-Controls voice duration, one part of CSS Speech aural rendering and speech synthesis. TeaCSS exposes it through the voice-duration: token prefix.
+Controls voice duration, one part of CSS Speech aural rendering and speech synthesis.
 
-Standard category: [speech](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `voice-duration:` | named forms `auto`; numbers such as `500`; times such as `1.25s` | variable `$name` / `$name\|fallback`, CSS-wide keywords | `voice-duration:auto`, `voice-duration:500`, `voice-duration:1.25s` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `voice-duration:` | named forms `auto`; numbers such as `500`; times such as `1.25s`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `voice-duration:auto`, `voice-duration:500`, `voice-duration:1.25s` |
 
 ## Notes
 

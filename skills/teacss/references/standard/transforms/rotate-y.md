@@ -1,16 +1,16 @@
 # `rotate-y`
 
-Rotates an element visually around its transform origin without changing the surrounding layout flow. TeaCSS exposes it through the rotate-y: token prefix.
+Rotates an element visually around its transform origin without changing the surrounding layout flow.
 
-Standard category: [transforms](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [transforms composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `rotate-y:` | numbers such as `45`, `90`, `180`; arbitrary CSS `[value]` (e.g. `[0.5turn]`); variable `$name` (e.g. `$rotateY`) | arbitrary `[value]`, variable `$name` / `$name\|fallback` | `rotate-y:45`, `rotate-y:[0.5turn]`, `rotate-y:$rotateY` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `rotate-y:` | numbers such as `45`, `90`, `180`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `rotate-y:45`, `rotate-y:[0.5turn]`, `rotate-y:$rotateY` |
 
 ## Notes
 

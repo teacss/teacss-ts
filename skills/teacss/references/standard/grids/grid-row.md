@@ -1,13 +1,11 @@
 # `grid-row`
 
-Controls grid row, one part of CSS Grid track sizing or item placement. TeaCSS exposes it through the grid-row: token prefix.
+Controls grid row, one part of CSS Grid track sizing or item placement.
 
-Standard category: [grids](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `grid-row:` | named forms `auto`; arbitrary CSS `[value]` (e.g. `[1/3]`, `[span_2/auto]`); variable `$name` (e.g. `$line`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `grid-row:auto`, `grid-row:[1/3]`, `grid-row:$line` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `grid-row:` | named forms `auto`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `grid-row:auto`, `grid-row:[1/3]`, `grid-row:$line` |

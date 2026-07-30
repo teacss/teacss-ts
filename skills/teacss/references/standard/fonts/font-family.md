@@ -1,13 +1,11 @@
 # `font-family`
 
-Controls font family, one part of text face selection or glyph rendering. TeaCSS exposes it through the font-family: token prefix.
+Controls font family, one part of text face selection or glyph rendering.
 
-Standard category: [fonts](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `font-family:` | named forms `sans`, `classic`, `mono`, `serif`, `sans-serif`, `monospace`, `cursive`, `fantasy`, `system-ui`, `ui-serif`, `ui-sans-serif`, `ui-monospace`, `ui-rounded`, `emoji`, `math`, `fangsong`; arbitrary CSS `[value]` (e.g. `[Inter]`); variable `$name` (e.g. `$family`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `font-family:sans`, `font-family:[Inter]`, `font-family:$family` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `font-family:` | named forms `sans`, `classic`, `mono`, `serif`, `sans-serif`, `monospace`, `cursive`, `fantasy`, `system-ui`, `ui-serif`, `ui-sans-serif`, `ui-monospace`, `ui-rounded`, `emoji`, `math`, `fangsong`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `font-family:sans`, `font-family:[Inter]`, `font-family:$family` |

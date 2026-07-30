@@ -1,13 +1,11 @@
 # `text-decoration-style`
 
-Sets the stroke style for text decoration lines. TeaCSS exposes it through the decoration-style: token prefix.
+Sets the stroke style for text decoration lines.
 
-Standard category: [decorations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `decoration-style:` | named forms `solid`, `double`, `dotted`, `dashed`, `wavy`; arbitrary CSS `[value]` (e.g. `[wavy]`); variable `$name` (e.g. `$style`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `decoration-style:solid`, `decoration-style:[wavy]`, `decoration-style:$style` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `decoration-style:` | named forms `solid`, `double`, `dotted`, `dashed`, `wavy`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `decoration-style:solid`, `decoration-style:[wavy]`, `decoration-style:$style` |

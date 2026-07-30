@@ -1,13 +1,11 @@
 # `grid-areas`
 
-Controls grid areas, one part of CSS Grid track sizing or item placement. TeaCSS exposes it through the grid-areas: token prefix.
+Controls grid areas, one part of CSS Grid track sizing or item placement.
 
-Standard category: [grids](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `grid-areas:` | named forms `none`; arbitrary CSS `[value]` (e.g. `[quoted:a_a]`); variable `$name` (e.g. `$layout`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `grid-areas:none`, `grid-areas:[quoted:a_a]`, `grid-areas:$layout` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `grid-areas:` | named forms `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `grid-areas:none`, `grid-areas:[quoted:a_a]`, `grid-areas:$layout` |

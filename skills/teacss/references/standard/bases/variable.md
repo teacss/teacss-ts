@@ -1,13 +1,11 @@
 # `variable`
 
-Defines or consumes CSS custom properties with TeaCSS variable syntax. TeaCSS exposes it through several token prefixes, including the $gap:, $brand:, and $x: forms.
+Defines a CSS custom property with TeaCSS syntax. This is a dynamic grammar, not a closed bare-token vocabulary.
 
-Standard category: [bases](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+| Form | Name and value | Examples |
+| --- | --- | --- |
+| `$<name>:<value>` | A non-empty name made from letters, digits, `_`, or `-`; use a plain token, bracketed CSS, `$other`, or `$other\|fallback` as the value | `$gap:1rem`, `$brand:#0f766e`, `$x:$gap`, `$shadow:[0_0_4px_red]` |
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `$gap:1rem`, `$brand:#0f766e`, `$x:$gap`, `m:$gap`, `p:$gap`, `w:$gap` | exact bare vocabulary (`$gap:1rem`, `$brand:#0f766e`, `$x:$gap`, `m:$gap`, `p:$gap`, `w:$gap`) | exact bare tokens | `$gap:1rem`, `$x:$gap`, `$brand:#0f766e` |
+To consume a variable, put `$name` or `$name|fallback` after a focused property prefix, such as `m:$gap`. Only use this value form when that property's accepted-forms row allows variables. See [syntax](../../syntax.md) for bracket and fallback encoding.

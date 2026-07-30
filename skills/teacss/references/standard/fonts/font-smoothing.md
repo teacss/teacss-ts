@@ -1,13 +1,11 @@
 # `font-smoothing`
 
-Controls font smoothing, one part of text face selection or glyph rendering. TeaCSS exposes it through the font-smoothing: token prefix.
+Controls font smoothing, one part of text face selection or glyph rendering.
 
-Standard category: [fonts](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `font-smoothing:` | named forms `antialiased`, `subpixel-antialiased` | no generic escape hatch | `font-smoothing:antialiased`, `font-smoothing:subpixel-antialiased` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `font-smoothing:` | named forms `antialiased`, `subpixel-antialiased` | `font-smoothing:antialiased`, `font-smoothing:subpixel-antialiased` |

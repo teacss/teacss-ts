@@ -1,16 +1,14 @@
 # `spatial-navigation-function`
 
-Chooses the algorithm used to pick the next directional focus target. TeaCSS exposes it through the spatial-nav-function: token prefix.
+Chooses the algorithm used to pick the next directional focus target.
 
-Standard category: [navigations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `spatial-nav-function:` | named forms `normal`, `grid` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `spatial-nav-function:normal`, `spatial-nav-function:grid` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `spatial-nav-function:` | named forms `normal`, `grid`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `spatial-nav-function:normal`, `spatial-nav-function:grid` |
 
 ## Notes
 

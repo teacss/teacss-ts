@@ -1,13 +1,11 @@
 # `anchor-name`
 
-Names an element as a CSS anchor so other positioned elements can refer to it. TeaCSS exposes it through the anchor-name: token prefix.
+Names an element as a CSS anchor so other positioned elements can refer to it.
 
-Standard category: [layouts](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `anchor-name:` | named forms `none`, `--anchor`, `--tooltip`; arbitrary CSS `[value]` (e.g. `[--anchor,_--tooltip]`); variable `$name` (e.g. `$anchor`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `anchor-name:none`, `anchor-name:[--anchor,_--tooltip]`, `anchor-name:$anchor` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `anchor-name:` | named forms `none`, `--anchor`, `--tooltip`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `anchor-name:none`, `anchor-name:[--anchor,_--tooltip]`, `anchor-name:$anchor` |

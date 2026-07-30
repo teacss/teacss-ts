@@ -1,47 +1,12 @@
 # Editor Tooling
 
-Use this reference when enabling TeaCSS language support, configuring the VS
-Code extension, or diagnosing empty completion and hover results.
+The VS Code extension bundles the TeaCSS language server and reads the same CSS
+entry as the build. Completion, hover CSS, colors, diagnostics, references, and
+semantic highlighting therefore follow the active presets, sources, and theme.
 
-## What The Editor Uses
+## Entry Discovery
 
-TeaCSS editor support reads the same CSS entry and preset configuration as the
-build pipeline. Completion, hover CSS, color swatches, references,
-diagnostics, and token highlighting therefore reflect the utilities the
-project can actually generate.
-
-The VS Code extension bundles the TeaCSS language server and engine. An
-application does not need editor-only runtime dependencies.
-
-The editor separates and colors the meaningful parts of a token:
-
-```txt
-bg-color:red-500!@hover
-^^^^^^^^ ^^^^^^^^ ^^^^^
-property value    priority and condition
-```
-
-Property, value, separators, `!`, `@` conditions, `$` variables, selector
-combinators, and bracket regions receive distinct semantic-token roles.
-
-## Keep The CSS Entry Discoverable
-
-The conventional entries are:
-
-```txt
-./index.css
-./src/index.css
-```
-
-A minimal entry is:
-
-```css
-@preset "standard";
-@source "./src/**/*.{ts,tsx,html}";
-@teacss;
-```
-
-If the entry lives elsewhere, declare the same path used by the build:
+Use `./index.css`, `./src/index.css`, or declare a custom path:
 
 ```json
 {
@@ -51,15 +16,19 @@ If the entry lives elsewhere, declare the same path used by the build:
 }
 ```
 
-The language tooling resolves completion and diagnostics from that entry's
-`@preset`, `@source`, and `@custom` data. The `@source` glob must include the
-document being edited.
+The entry needs an explicit preset, a source glob that includes the edited
+file, and the output marker:
 
-In a monorepo, use `teacss.root` when automatic workspace discovery cannot
-identify the package that owns the entry. It accepts `null`, one directory
-string, or an array of directory strings.
+```css
+@preset "standard";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
 
-## Main VS Code Settings
+In a monorepo, set `teacss.root` when automatic discovery cannot identify the
+package owning the entry. It accepts `null`, one directory, or an array.
+
+## Main Settings
 
 ```json
 {
@@ -75,73 +44,37 @@ string, or an array of directory strings.
 }
 ```
 
-| Setting | Behavior |
+| Setting | Purpose |
 | --- | --- |
-| `teacss.syntaxHighlight` | Enables semantic coloring for TeaCSS token parts. Default: `true`. |
-| `teacss.strictAnnotationMatch` | Annotates utilities only inside recognized class attributes. Default: `false`. |
-| `teacss.colorPreview` | Shows swatches for color utilities in documents and completion suggestions. Default: `false`. |
-| `teacss.autocomplete.matchType` | Uses predictable `"prefix"` matching or exploratory `"fuzzy"` matching. Default: `"prefix"`. |
-| `teacss.autocomplete.strict` | Offers completion only inside recognized class attributes. Default: `false`. |
-| `teacss.autocomplete.maxItems` | Caps completion results at an integer from `0` through `10000`. Default: `1000`. |
-| `teacss.root` | Selects one or more project roots for CSS-entry resolution. Default: `null`. |
-| `teacss.remToPxPreview` | Shows px equivalents for rem output in hover and completion. Default: `true`. |
-| `teacss.remToPxRatio` | Sets the positive root-font-size ratio used by rem-to-px previews. Default: `16`. |
+| `syntaxHighlight` | color TeaCSS token roles |
+| `strictAnnotationMatch` | annotate only recognized class attributes |
+| `colorPreview` | show resolved color swatches |
+| `remToPxPreview` / `remToPxRatio` | show px equivalents for rem output |
+| `autocomplete.matchType` | choose `prefix` or `fuzzy` matching |
+| `autocomplete.strict` | complete only recognized class attributes |
+| `autocomplete.maxItems` | cap results from `0` through `10000` |
+| `root` | select project roots for entry resolution |
 
-Keep `teacss.colorPreview` disabled when swatches are not useful. Besides
-reducing visual noise, this skips color resolution for completion candidates.
+All keys above use the `teacss.` prefix. Prefix matching is the predictable
+default. Keep color previews off when they add noise.
 
-## Completion, Hover, And References
+## Commands
 
-- **Completion** comes from configured presets and partial-token matching, not
-  from a fixed Tailwind-style list.
-- **Hover** shows the CSS emitted by a token such as `p:4` or
-  `bg-color:red-500@hover`.
-- **Color preview** shows the resolved color for supported color utilities.
-- **References** locate matching utilities across the active source graph.
-- **Diagnostics** report invalid syntax or values against the active
-  configuration.
-- **Semantic highlighting** colors the token grammar without changing source
-  text.
+- **TeaCSS: Reload** refreshes configuration in the current server after entry
+  or preset changes.
+- **TeaCSS: Restart Language Server** recreates the server when startup or
+  process state is the problem.
 
-The nearest nested CSS entry owns a document. Workspace folder changes and new
-conventional or `package.json#teacss.entry` files are detected without making
-application code depend on the language server.
+## Empty Completion Checklist
 
-## Reload And Restart
+1. Confirm the CSS entry is discoverable.
+2. Confirm it has `@preset`, matching `@source`, and `@teacss`.
+3. Confirm the edited file matches a source glob.
+4. Set `teacss.root` for ambiguous monorepos.
+5. Reload after moving the entry or changing presets.
+6. Restart if the server did not start.
+7. Type colon syntax such as `p:4`, not `p-4`.
 
-Use **TeaCSS: Reload** after moving the CSS entry or changing presets when you
-want the running server to reload configuration.
-
-Use **TeaCSS: Restart Language Server** to stop and start the language server,
-including when automatic startup did not find a project entry.
-
-These commands have different scopes: reload refreshes configuration in the
-current server; restart recreates the server process.
-
-## Troubleshoot Empty Completions
-
-Check these items in order:
-
-1. Confirm the project has a discoverable CSS entry.
-2. Confirm the entry includes `@preset`, at least one matching `@source`, and
-   `@teacss`.
-3. Confirm the `@source` glob includes the file being edited.
-4. In a monorepo, set `teacss.root` to the package directory that owns the
-   entry.
-5. Run **TeaCSS: Reload** after moving the entry or changing presets.
-6. Run **TeaCSS: Restart Language Server** if the server did not start.
-7. Type TeaCSS colon syntax such as `p:4`, not Tailwind-style `p-4`.
-
-## Tooling Packages
-
-Advanced tooling authors may use the individual packages:
-
-- `@teacss/language-service` provides completion, hover, colors, diagnostics,
-  semantic tokens, and references without owning a transport.
-- `@teacss/language-server` adapts the service to LSP over stdio.
-- `@teacss/autocomplete` provides partial-token completion support.
-
-Install the TeaCSS extension from the VS Code Marketplace. Its repository
-workspace is named `@teacss/vscode`, but that workspace is private and is not
-published as an npm package. Normal application users should not add the
-tooling packages as application dependencies.
+Advanced tooling authors may use `@teacss/language-service`,
+`@teacss/language-server`, and `@teacss/autocomplete`. Applications should
+install the VS Code extension rather than add these as runtime dependencies.

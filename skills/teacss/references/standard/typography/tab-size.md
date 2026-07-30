@@ -1,13 +1,11 @@
 # `tab-size`
 
-Sets the visual width of tab characters in text. TeaCSS exposes it through the tab-size: token prefix.
+Sets the visual width of tab characters in text.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `tab-size:` | numbers such as `0`, `1`, `2`; lengths such as `4px`, `2em`; arbitrary CSS `[value]` (e.g. `[4]`); variable `$name` (e.g. `$tabSize`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `tab-size:0`, `tab-size:[4]`, `tab-size:$tabSize` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `tab-size:` | numbers such as `0`, `1`, `2`; lengths such as `4px`, `2em`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `tab-size:0`, `tab-size:[4]`, `tab-size:$tabSize` |

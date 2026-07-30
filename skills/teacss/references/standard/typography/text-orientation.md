@@ -1,13 +1,11 @@
 # `text-orientation`
 
-Controls text orientation, one part of inline text layout, decoration, or rendering. TeaCSS exposes it through the text-orientation: token prefix.
+Controls text orientation, one part of inline text layout, decoration, or rendering.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `text-orientation:` | named forms `mixed`, `upright`, `sideways`; arbitrary CSS `[value]` (e.g. `[upright]`); variable `$name` (e.g. `$orientation`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `text-orientation:mixed`, `text-orientation:[upright]`, `text-orientation:$orientation` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `text-orientation:` | named forms `mixed`, `upright`, `sideways`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `text-orientation:mixed`, `text-orientation:[upright]`, `text-orientation:$orientation` |

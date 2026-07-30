@@ -1,16 +1,16 @@
 # `scale-z`
 
-Scales an element visually along one or more axes without changing the surrounding layout flow. TeaCSS exposes it through the scale-z: token prefix.
+Scales an element visually along one or more axes without changing the surrounding layout flow.
 
-Standard category: [transforms](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [transforms composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `scale-z:` | numbers such as `50`, `75`, `90`; arbitrary CSS `[value]` (e.g. `[1.25]`); variable `$name` (e.g. `$scaleZ`) | arbitrary `[value]`, variable `$name` / `$name\|fallback` | `scale-z:50`, `scale-z:[1.25]`, `scale-z:$scaleZ` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `scale-z:` | numbers such as `50`, `75`, `90`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `scale-z:50`, `scale-z:[1.25]`, `scale-z:$scaleZ` |
 
 ## Notes
 

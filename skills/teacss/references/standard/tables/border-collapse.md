@@ -1,13 +1,11 @@
 # `border-collapse`
 
-Controls border collapse, one part of the border drawn around the element. TeaCSS exposes it through the border-collapse: token prefix.
+Controls border collapse, one part of the border drawn around the element.
 
-Standard category: [tables](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `border-collapse:` | named forms `collapse`, `separate` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `border-collapse:collapse`, `border-collapse:separate` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `border-collapse:` | named forms `collapse`, `separate`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border-collapse:collapse`, `border-collapse:separate` |

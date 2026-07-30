@@ -1,13 +1,11 @@
 # `line-fit-edge`
 
-Chooses the font metrics used to measure inline box height in a line. TeaCSS exposes it through the line-fit-edge: token prefix.
+Chooses the font metrics used to measure inline box height in a line.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `line-fit-edge:` | named forms `leading`, `text`, `ideographic`, `ideographic-ink`; arbitrary CSS `[value]` (e.g. `[cap_alphabetic]`); variable `$name` (e.g. `$lineFitEdge`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `line-fit-edge:leading`, `line-fit-edge:[cap_alphabetic]`, `line-fit-edge:$lineFitEdge` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `line-fit-edge:` | named forms `leading`, `text`, `ideographic`, `ideographic-ink`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `line-fit-edge:leading`, `line-fit-edge:[cap_alphabetic]`, `line-fit-edge:$lineFitEdge` |

@@ -1,16 +1,14 @@
 # `bookmark-label`
 
-Sets the text label used for a generated document or PDF bookmark. TeaCSS exposes it through the bookmark-label: token prefix.
+Sets the text label used for a generated document or PDF bookmark.
 
-Standard category: [publishing](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `bookmark-label:` | arbitrary CSS `[value]` (e.g. `[content(text)]`, `[attr(title)]`); variable `$name` (e.g. `$label`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `bookmark-label:[content(text)]`, `bookmark-label:$label`, `bookmark-label:[attr(title)]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `bookmark-label:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `bookmark-label:[content(text)]`, `bookmark-label:$label`, `bookmark-label:[attr(title)]` |
 
 ## Notes
 

@@ -1,16 +1,14 @@
 # `running`
 
-Names an element as a running header or footer source for paged media. TeaCSS exposes it through the running: token prefix.
+Names an element as a running header or footer source for paged media.
 
-Standard category: [publishing](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `running:` | named forms `none`, `chapter`, `--folio`; variable `$name` (e.g. `$name`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `running:none`, `running:$name`, `running:--folio` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `running:` | named forms `none`, `chapter`, `--folio`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `running:none`, `running:$name`, `running:--folio` |
 
 ## Notes
 

@@ -1,16 +1,14 @@
 # `caret-color`
 
-Sets the color used by caret. TeaCSS exposes it through the caret-color: token prefix.
+Sets the color used by caret.
 
-Standard category: [adjustments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `caret-color:` | palette `<family>-<step>` ([families and roles](../../palette.md)); palette opacity `<family>-<step>/<opacity>` (e.g. `red-500/50`); named forms `auto`, `transparent`, `current`, `black`, `white`; arbitrary CSS `[value]` (e.g. `[#abc]`, `[black_white]`); variable `$name` with fallback (e.g. `$color`, `$color\|white`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `caret-color:auto`, `caret-color:red-500/50`, `caret-color:[#abc]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `caret-color:` | palette `<family>-<step>` ([families and roles](../../palette.md)); palette opacity `<family>-<step>/<opacity>` (e.g. `red-500/50`); named forms `auto`, `transparent`, `current`, `black`, `white`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `caret-color:auto`, `caret-color:red-500/50`, `caret-color:[#abc]` |
 
 ## Notes
 

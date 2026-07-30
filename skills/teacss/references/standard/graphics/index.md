@@ -1,16 +1,16 @@
 # Standard: graphics
 
-This category contains 8 focused property references. Open only the property needed for the current task.
+This category contains 8 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`aspect-ratio`](aspect-ratio.md) | `stable` | `direct` |
-| [`object-fit`](object-fit.md) | `stable` | `direct` |
-| [`object-position`](object-position.md) | `stable` | `direct` |
-| [`will-change`](will-change.md) | `stable` | `direct` |
-| [`dynamic-range-limit`](dynamic-range-limit.md) | `stable` | `direct` |
-| [`text-rendering`](text-rendering.md) | `stable` | `direct` |
-| [`image-rendering`](image-rendering.md) | `stable` | `direct` |
-| [`image-resolution`](image-resolution.md) | `stable` | `direct` |
+| [`aspect-ratio`](aspect-ratio.md) | `aspect-ratio:` | — |
+| [`object-fit`](object-fit.md) | `object-fit:` | — |
+| [`object-position`](object-position.md) | `object-position:` | — |
+| [`will-change`](will-change.md) | `will-change:` | — |
+| [`dynamic-range-limit`](dynamic-range-limit.md) | `dynamic-range-limit:` | — |
+| [`text-rendering`](text-rendering.md) | `text-rendering:` | — |
+| [`image-rendering`](image-rendering.md) | `image-rendering:` | — |
+| [`image-resolution`](image-resolution.md) | `image-resolution:` | — |
 
 [Back to the Standard property index](../index.md).

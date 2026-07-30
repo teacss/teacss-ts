@@ -1,16 +1,14 @@
 # `voice-family`
 
-Controls voice family, one part of CSS Speech aural rendering and speech synthesis. TeaCSS exposes it through the voice-family: token prefix.
+Controls voice family, one part of CSS Speech aural rendering and speech synthesis.
 
-Standard category: [speech](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `voice-family:` | named forms `preserve`, `male`, `female`, `neutral`; arbitrary CSS `[value]` (e.g. `[announcer]`, `[announcer,_old_male]`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `voice-family:preserve`, `voice-family:[announcer]`, `voice-family:male` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `voice-family:` | named forms `preserve`, `male`, `female`, `neutral`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `voice-family:preserve`, `voice-family:[announcer]`, `voice-family:male` |
 
 ## Notes
 

@@ -222,7 +222,7 @@ function summarizeNamedValues(values) {
   }
 
   const remaining = names.filter((name) => !familyMembers.has(name));
-  const remainder = remaining.length <= 16 ? remaining.map(code).join(", ") : `${compactExamples(remaining, 12)} (${remaining.length} other documented names)`;
+  const remainder = remaining.length <= 16 ? remaining.map(code).join(", ") : `${compactExamples(remaining, 12)} (${remaining.length - 12} additional documented names)`;
   return [`documented names (${names.length})`, ...families, remainder].filter(Boolean).join("; ");
 }
 
@@ -324,13 +324,15 @@ function valueProfiles(groups, pageMetadata) {
   return [...merged.values()].map((profile) => ({ ...profile, prefixes: unique(profile.prefixes) }));
 }
 
-function genericForms(profile) {
-  if (profile.bare) return "exact bare tokens";
-  const forms = [];
+function acceptedValues(profile) {
+  if (profile.bare) return `exact tokens ${profile.values.map(code).join(", ")}`;
+
+  const concrete = profile.values.filter((value) => !value.startsWith("[") && !value.startsWith("$") && !GLOBAL_KEYWORDS.has(value));
+  const forms = concrete.length ? [summarizeValueFamilies(concrete)] : [];
   if (profile.forms.arbitrary) forms.push("arbitrary `[value]`");
   if (profile.forms.variable) forms.push("variable `$name` / `$name|fallback`");
   if (profile.forms.global) forms.push("CSS-wide keywords");
-  return forms.join(", ") || "no generic escape hatch";
+  return forms.join("; ") || "no value is required";
 }
 
 function profileClasses(profile, rows) {
@@ -368,13 +370,12 @@ function representativeClasses(profile, rows, limit = 3) {
 function renderValueProfiles(groups, rows, pageMetadata) {
   const profiles = valueProfiles(groups, pageMetadata);
   return [
-    "| Form | Value families and representative spellings | Generic forms | Examples |",
-    "| --- | --- | --- | --- |",
+    "| Form | Accepted values | Examples |",
+    "| --- | --- | --- |",
     ...profiles.map((profile) => {
-      const form = profile.bare ? profile.values.map(code).join(", ") : profile.prefixes.map((prefix) => code(`${prefix}:`)).join(", ");
-      const values = profile.bare ? `exact bare vocabulary (${profile.values.map(code).join(", ")})` : summarizeValueFamilies(profile.values);
+      const form = profile.bare ? "bare token" : profile.prefixes.map((prefix) => code(`${prefix}:`)).join(", ");
       const examples = representativeClasses(profile, rows).map(code).join(", ") || "—";
-      return `| ${tableCell(form)} | ${tableCell(values)} | ${tableCell(genericForms(profile))} | ${tableCell(examples)} |`;
+      return `| ${tableCell(form)} | ${tableCell(acceptedValues(profile))} | ${tableCell(examples)} |`;
     }),
     "",
   ].join("\n");
@@ -493,26 +494,49 @@ export function renderCoverageReference({ groups = w3cPropertyCoverageGroups, sn
 }
 
 const PROPERTY_VALUE_GUIDANCE = {
+  "bases/reset":
+    "`reset:h1`…`reset:h6` unset heading fonts; `reset:a` normalizes link color and decoration; control profiles normalize native appearance, display, background, and typography; `reset:li` changes display and alignment; `reset:ol`, `reset:ul`, and `reset:menu` remove list markers. These are element-specific deltas layered on the foundational Standard preflight. With preflight disabled, only the profile delta emits—not a complete browser reset.",
   "backgrounds/background-color": "Palette values use the shared semantic steps. `current` maps to `currentColor`; an opacity suffix changes only this color value.",
   "borders/border-radius": "`radius:` targets all corners, side forms target two corners, and corner forms target one corner. Elliptical slash syntax is demonstrated only on the all-corner and side profiles.",
   "layouts/display": "`block`, `inline`, flex/grid, table, and ruby forms choose box behavior. `contents` removes the element's own box while keeping descendants; `none` removes the element from layout and painting.",
 };
 
+function renderVariableReference(pageMetadata) {
+  return [
+    "# `variable`",
+    "",
+    "Defines a CSS custom property with TeaCSS syntax. This is a dynamic grammar, not a closed bare-token vocabulary.",
+    "",
+    "## Accepted forms",
+    "",
+    "| Form | Name and value | Examples |",
+    "| --- | --- | --- |",
+    "| `$<name>:<value>` | A non-empty name made from letters, digits, `_`, or `-`; use a plain token, bracketed CSS, `$other`, or `$other\\|fallback` as the value | `$gap:1rem`, `$brand:#0f766e`, `$x:$gap`, `$shadow:[0_0_4px_red]` |",
+    "",
+    "To consume a variable, put `$name` or `$name|fallback` after a focused property prefix, such as `m:$gap`. Only use this value form when that property's accepted-forms row allows variables. See [syntax](../../syntax.md) for bracket and fallback encoding.",
+    "",
+    renderNotes(pageMetadata),
+    "",
+  ].join("\n");
+}
+
 export function renderPropertyReference({ category, property, groups, rows, pageMetadata }) {
-  const intro = learningIntroForProperty(category, property, rows).replace(/ Hover tokens for exact CSS\.$/, "");
+  if (category === "bases" && property === "variable") return renderVariableReference(pageMetadata);
+
+  const intro = learningIntroForProperty(category, property, rows).split(" TeaCSS exposes")[0];
   const matchingGroups = propertyGroups(groups, property);
   const guidance = PROPERTY_VALUE_GUIDANCE[`${category}/${property}`];
+  const hasCompositionGuide = Boolean(CATEGORY_GUIDANCE[category]);
 
   return [
     `# ${code(property)}`,
     "",
     intro,
     "",
-    `Standard category: [${category}](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).`,
+    ...(hasCompositionGuide ? [`See [${category} composition](index.md) before combining this form with related utilities.`, ""] : []),
+    "## Accepted forms",
     "",
-    "## Value model",
-    "",
-    "Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.",
+    "Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.",
     "",
     renderValueProfiles(matchingGroups, rows, pageMetadata),
     ...(guidance ? ["## Usage notes", "", guidance, ""] : []),
@@ -527,15 +551,18 @@ export function renderCategoryIndex({ category, groups, categoryMetadata }) {
   return [
     `# Standard: ${category}`,
     "",
-    `This category contains ${properties.length} focused property references. Open only the property needed for the current task.`,
+    `This category contains ${properties.length} focused property references. Stable, direct rules are the default; the Notes column shows exceptions.`,
     "",
-    ...(guidance ? [guidance, ""] : []),
-    "| Property | Tier | Kind |",
+    "| Property | Public forms | Notes |",
     "| --- | --- | --- |",
     ...properties.map((property) => {
-      return `| [${code(property)}](${property}.md) | ${code(categoryMetadata[property].tier)} | ${code(categoryMetadata[property].kind)} |`;
+      const propertyMetadata = categoryMetadata[property];
+      const publicForms = propertyGroups(groups, property).flatMap((group) => (group.bare ? group.values : group.prefixes.map((prefix) => `${prefix}:`)));
+      const notes = [propertyMetadata.tier !== "stable" ? propertyMetadata.tier : "", propertyMetadata.kind !== "direct" ? propertyMetadata.kind : "", propertyMetadata.browserGate ? "browser-gated" : ""].filter(Boolean);
+      return `| [${code(property)}](${property}.md) | ${unique(publicForms).map(code).join(", ")} | ${notes.map(code).join(", ") || "—"} |`;
     }),
     "",
+    ...(guidance ? [guidance, ""] : []),
     "[Back to the Standard property index](../index.md).",
     "",
   ].join("\n");
@@ -563,7 +590,7 @@ export function createStandardSkillReferences({ categoriesInput = categories, ta
         }),
       );
     }
-    categoryRows.push({ category, properties: properties.length });
+    categoryRows.push({ category, properties: properties.length, examples: properties.slice(0, 3) });
   }
 
   const propertyCount = categoryRows.reduce((total, row) => total + row.properties, 0);
@@ -574,11 +601,16 @@ export function createStandardSkillReferences({ categoriesInput = categories, ta
       "",
       `The standard preset documents ${propertyCount} focused property pages across ${categoryRows.length} categories.`,
       "",
-      "Choose one category, then open only the property needed. Each page explains public prefixes, value families, prefix-specific escape hatches, meaningful status, and representative valid tokens without enumerating every generated token.",
+      "Search directly when you know the CSS property or TeaCSS prefix; use a category index only when exploring a whole CSS area. Each property page gives prefix-specific value families, safe spellings, examples, and non-default status. From the skill directory:",
       "",
-      "| Category | Properties |",
-      "| --- | ---: |",
-      ...categoryRows.map((row) => `| [${row.category}](${row.category}/index.md) | ${row.properties} |`),
+      "```sh",
+      "rg --files references/standard | rg '/border-radius\\.md$'",
+      "rg -l --glob '!**/index.md' --fixed-strings '`radius:`' references/standard",
+      "```",
+      "",
+      "| Category | Properties | Representative concerns |",
+      "| --- | ---: | --- |",
+      ...categoryRows.map((row) => `| [${row.category}](${row.category}/index.md) | ${row.properties} | ${row.examples.map(code).join(", ")} |`),
       "",
       "For common value grammar and non-property Standard features, read [Standard preset](../standard-preset.md), [palette](../palette.md), [conditions](../conditions.md), [responsive design](../responsive.md), and [shortcuts](../standard-shortcuts.md).",
       "",

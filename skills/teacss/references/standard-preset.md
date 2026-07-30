@@ -1,130 +1,91 @@
 # Standard Preset
 
-Use this reference for conventions shared by the Standard preset. For a
-property's public prefixes, value families, generic forms, rule kind, stability
-tier, or browser gate, start from the
-[Standard property index](standard/index.md).
+This page explains shared conventions. A focused
+[property reference](standard/index.md) is the authority for each prefix,
+accepted value family, status, and browser gate.
 
-## Contents
+## Lookup Rules
 
-- [Lookup Workflow](#lookup-workflow)
-- [Vocabulary Principle](#vocabulary-principle)
-- [Shared Value Forms](#shared-value-forms)
-- [Direction Vocabulary](#direction-vocabulary)
-- [Preset-Level Behavior](#preset-level-behavior)
-- [Tailwind Translation Pattern](#tailwind-translation-pattern)
+- Search a focused property file directly when the CSS property is known.
+- Search the Standard tree for an exact backticked form when only a TeaCSS
+  prefix is known.
+- Open a category index for cross-property composition or exploration.
+- Never infer a prefix from a CSS property name.
+- Never assume two prefixes on the same property accept identical values.
 
-## Lookup Workflow
-
-1. Open the [Standard property index](standard/index.md).
-2. Choose the category that owns the CSS concern.
-3. Open only the needed property file.
-4. Check its prefix-specific value families, generic forms, representative
-   spellings, and non-default status.
-
-Do not infer a TeaCSS prefix from a CSS property name. Do not infer that a value
-accepted by one prefix is accepted by another prefix on the same page.
-
-The focused property references summarize the current Standard vocabulary for
-AI use. Named forms and examples are safe spellings rather than an exhaustive
-grammar; prefix-specific generic forms show where values may be authored. The
-[coverage reference](coverage.md) also lists planned and unsupported W3C
-properties and must not be treated as implemented vocabulary.
-
-## Vocabulary Principle
-
-TeaCSS prefers explicit one-prefix-to-one-property mappings. If brevity makes
-the emitted CSS harder to predict, use the clearer spelling.
-
-```txt
-bg-color:red-500       background-color
-text-color:slate-950   color
-font-weight:bold       font-weight
-grid-columns:3         grid-template-columns
-position-area:top      position-area
-```
-
-Official bare tokens form a closed, preset-owned vocabulary. CSS keywords do
-not automatically become bare utilities. Read
-[Standard shortcuts](standard-shortcuts.md) for the complete shortcut and bare
-token inventory.
-
-Property value data is also exported from
-`@teacss/preset-standard/constants`. Its `*Values` exports contain the common
-values owned by each property family; `globalKeywords` is separate. The
-`multiplierKeywords` export contains `1x` through `9x`; the misspelled
-`multiplerKeywords` name remains only as a deprecated compatibility alias.
+The coverage page lists unprovided W3C properties; it is not implemented
+vocabulary.
 
 ## Shared Value Forms
 
-The property reference decides which forms are supported for each prefix:
+Each focused row may allow some of:
 
-| Form | Example | Meaning |
-| --- | --- | --- |
-| Authored keyword or theme value | `d:flex`, `p:2x` | A finite value documented for that prefix |
-| Numeric or unit value | `p:4`, `w:10px` | A rule-owned numeric grammar; scaling and sign rules vary |
-| Fraction | `w:1/2` | Available only when the property reference lists it |
-| Arbitrary value | `w:[calc(100%_-_1rem)]` | Literal CSS grammar; `_` represents a space |
-| CSS variable | `w:$size` | Emits `var(--size)` |
-| Variable fallback | `w:$size|10rem` | Emits `var(--size, 10rem)` |
-| CSS-wide keyword | `w:inherit` | Available only when the prefix marks global support as `yes` |
-
-The five CSS-wide keywords are `inherit`, `initial`, `revert`,
-`revert-layer`, and `unset`. Their presence is property-specific. Arbitrary,
-variable, and global support can also differ between prefixes grouped on one
-property page, so use the prefix-specific table rather than the page summary.
-
-Negative values stay on the value side, but only properties that allow
-negative values accept them. The same restriction applies to percentages,
-`auto`, `none`, fractions, direct units, and CSS math.
-
-Read [syntax](syntax.md) for bracket parsing and variable syntax,
-[palette](palette.md) for named colors and opacity, and
-[responsive design](responsive.md) for breakpoint and container suffixes.
-
-## Direction Vocabulary
-
-Directional families share these conventions unless their property reference
-states otherwise:
-
-| Suffix | Meaning |
+| Form | Example |
 | --- | --- |
-| `x`, `y` | Physical horizontal and vertical axes |
-| `a`, `c` | Logical inline and block axes |
-| `s`, `e` | Inline start and inline end |
-| `u`, `n` | Block start and block end |
-| `t`, `r`, `b`, `l` | Physical top, right, bottom, and left |
+| named or theme value | `d:flex`, `p:2x` |
+| rule-owned number or unit | `p:4`, `w:10px` |
+| fraction | `w:1/2` |
+| arbitrary CSS | `w:[calc(100%_-_1rem)]` |
+| variable | `w:$size` |
+| variable fallback | `w:$size|10rem` |
+| CSS-wide keyword | `w:inherit` |
 
-Examples include `p-x:4`, `p-a:4`, `m-n:2`, `i-t:0`,
-`scroll-m-s:4`, and `border-u-color:red-500`. Compact physical aliases such
-as `pt:` and `mt:` are not Standard preset utilities.
+The CSS-wide keywords are `inherit`, `initial`, `revert`, `revert-layer`, and
+`unset`. Support for these forms is prefix-specific, as are negative values,
+percentages, `auto`, `none`, fractions, units, and CSS math.
 
-Logical corner utilities use `ss`, `se`, `es`, and `ee` for
-start-start, start-end, end-start, and end-end. Read the matching border or
-corner property file before choosing a directional spelling.
+Palette values and opacity live in [palette](palette.md). Bracket and variable
+encoding live in [syntax](syntax.md).
 
-## Preset-Level Behavior
+## Direction Suffixes
 
-The Standard preset emits a foundational preflight by default. It establishes
-the shared box model and document-root or shadow-host defaults, then emits
-theme variables. Element-local `reset:*` profiles are explicit utilities, not
-the preflight and not a generic CSS `all` reset. Read the
-[reset property reference](standard/bases/reset.md) for the current profiles
-and generated declarations.
+| Suffix | Axis or edge |
+| --- | --- |
+| `x`, `y` | physical horizontal, vertical |
+| `a`, `c` | logical inline, block |
+| `s`, `e` | inline start, end |
+| `u`, `n` | block start, end |
+| `t`, `r`, `b`, `l` | physical edges |
 
-Programmatic `preflight: "on-demand"` retains the foundational reset while
-limiting theme variables to those referenced by generated utilities or the
-reset. `preflight: false` disables reset and theme preflights; explicit
-`reset:*` utilities can still generate their element-specific declarations.
+Examples:
 
-Generated gradients have shared, surface, and mask-family state, so they need
-more than a single prefix lookup. Start from the
-[Standard gradients index](standard/gradients/index.md) and open only the
-background, border, mask, or edge reference needed.
+```txt
+p-x:4 p-a:4 m-n:2 i-t:0 scroll-m-s:4
+border-u-color:red-500
+```
 
-## Tailwind Translation Pattern
+Compact physical aliases such as `pt:` and `mt:` are not Standard utilities.
+Logical corners use `ss`, `se`, `es`, and `ee`; confirm the focused property
+before choosing one.
 
-Translate the intent, then confirm the TeaCSS property reference:
+## Bare Utilities
+
+Official no-colon tokens are a closed vocabulary. Read
+[Standard shortcuts](standard-shortcuts.md) for the exact inventory and
+behavior. Do not convert CSS keywords into bare utilities.
+
+## Preflight and Resets
+
+The Standard preset emits foundational preflight and theme variables by
+default:
+
+- default / `preflight: true`: reset and all theme variables;
+- `preflight: "on-demand"`: reset and only referenced theme variables;
+- `preflight: false`: neither preflight output.
+
+Element-local `reset:<profile>` utilities remain available even when preflight
+is disabled. They are explicit profiles, not a generic CSS `all` reset. Open
+[reset](standard/bases/reset.md) for the current profile vocabulary.
+
+## Gradient Composition
+
+Gradients share state across background, border, and mask composers. Start from
+the [gradient category guide](standard/gradients/index.md), then open the one
+focused background, border, mask, or edge page needed.
+
+## Tailwind Translation
+
+Translate intent, then confirm the focused TeaCSS property:
 
 ```txt
 p-4                 -> p:4
@@ -137,4 +98,9 @@ w-[50%]             -> w:[50%]
 size-4              -> w:4 h:4
 ```
 
-Never copy Tailwind syntax or assume a Tailwind shorthand has one TeaCSS alias.
+Do not copy Tailwind syntax or assume every Tailwind shorthand has one TeaCSS
+alias.
+
+Preset authors may import shared value constants from
+`@teacss/preset-standard/constants`; application code normally does not need
+them.

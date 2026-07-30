@@ -1,13 +1,13 @@
 # Standard: tables
 
-This category contains 5 focused property references. Open only the property needed for the current task.
+This category contains 5 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`table-layout`](table-layout.md) | `stable` | `direct` |
-| [`border-collapse`](border-collapse.md) | `stable` | `direct` |
-| [`border-spacing`](border-spacing.md) | `stable` | `composer` |
-| [`caption-side`](caption-side.md) | `stable` | `direct` |
-| [`empty-cells`](empty-cells.md) | `stable` | `direct` |
+| [`table-layout`](table-layout.md) | `table-layout:` | — |
+| [`border-collapse`](border-collapse.md) | `border-collapse:` | — |
+| [`border-spacing`](border-spacing.md) | `border-spacing:`, `border-spacing-x:`, `border-spacing-y:` | `composer` |
+| [`caption-side`](caption-side.md) | `caption-side:` | — |
+| [`empty-cells`](empty-cells.md) | `empty-cells:` | — |
 
 [Back to the Standard property index](../index.md).

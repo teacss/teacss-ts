@@ -1,13 +1,6 @@
 # Conditions
 
-Use this reference for TeaCSS selector states, relations, media features,
-arbitrary selectors, and condition composition. Responsive width conditions
-are summarized here and specified with their exact values in
-[Responsive Design](responsive.md).
-
-## Syntax
-
-A condition is a suffix on a complete utility or bare shortcut:
+Append each condition to a complete utility or bare token:
 
 ```txt
 bg-color:red-500@hover
@@ -16,377 +9,229 @@ truncate@focus
 bg-color:red-500@group-hover@hover@md
 ```
 
-The token shape is:
+- Every suffix must match; chains are AND, never OR.
+- Put declaration importance before conditions: `p:4!@hover`.
+- Put condition negation after its `@`: `p:4@!disabled`.
+- Unknown or invalid conditions leave the complete token unmatched.
+
+## Assembly
+
+TeaCSS normalizes conditions into:
 
 ```txt
-(property:value | bare-keyword)[!](@condition)*
+<context><classed subject><subject state><target><pseudo-element>
 ```
 
-- Put every condition after the utility. Write `p:4@hover`, never
-  `hover:p:4`.
-- Put declaration importance before the first condition:
-  `bg-color:red-500!@hover`.
-- Put condition negation immediately after its `@`:
-  `bg-color:red-500@!disabled`.
-- Separators inside balanced `[…]` and `(...)` regions belong to that region.
-  For example, the colon in `@supports(display:grid)` is not TeaCSS property
-  syntax.
-- Every condition in a chain must match. Condition chains are AND, never OR.
+Parent queries wrap the complete rule.
 
-## How Conditions Assemble
-
-TeaCSS resolves each condition to a CSS role, then assembles the selector in a
-fixed order:
-
-```txt
-<context prefixes><classed subject><subject suffixes><targets><pseudo-element>
-```
-
-Parent at-rules wrap that selector.
-
-| Role | TeaCSS forms | CSS position |
-| --- | --- | --- |
-| context prefix | `@group-hover`, `@peer-checked`, `@in-focus`, `@dark`, `@rtl` | before the classed subject |
-| subject suffix | `@hover`, `@data-active`, `@.is-active`, `@#main` | directly after the classed subject |
-| target | `@>li`, `@_p`, `@+span`, `@~span` | after the subject; the target receives the declaration |
-| pseudo-element | `@::before`, `@::marker` | on the final styled element |
-| parent | `@md`, `@print`, `@supports(...)` | at-rule around the complete rule |
-
-Different roles normalize to this order even when authored in another order.
-Contributions to the same role, and nested parent wrappers, retain authored
-order.
-
-```txt
-bg-color:red-500@group-hover@hover@md
-
-selector: .group:hover &:hover
-parent:   @media (min-width: 1024px)
-```
-
-An unknown or invalid condition leaves the complete token unmatched, so that
-token emits no CSS.
-
-## Named Pseudo-classes
-
-### Interaction
-
-| Condition | CSS |
+| Role | Representative forms |
 | --- | --- |
-| `@hover` | `&:hover` |
-| `@focus` | `&:focus` |
-| `@focus-visible` | `&:focus-visible` |
-| `@focus-within` | `&:focus-within` |
-| `@active` | `&:active` |
-| `@visited` | `&:visited` |
-| `@target` | `&:target` |
+| context | `@group-hover`, `@peer-checked`, `@in-focus`, `@dark`, `@rtl` |
+| subject | `@hover`, `@data-active`, `@.is-active`, `@#main` |
+| target | `@>li`, `@_p`, `@+span`, `@~span` |
+| pseudo-element | `@::before`, `@::marker` |
+| parent | `@md`, `@print`, `@supports(display:grid)` |
 
-### Form state
+Different roles normalize to this order; items within the same role keep
+authored order.
 
-| Condition | CSS |
-| --- | --- |
-| `@checked` | `&:checked` |
-| `@disabled` | `&:disabled` |
-| `@enabled` | `&:enabled` |
-| `@required` | `&:required` |
-| `@optional` | `&:optional` |
-| `@valid` | `&:valid` |
-| `@invalid` | `&:invalid` |
-| `@user-valid` | `&:user-valid` |
-| `@user-invalid` | `&:user-invalid` |
-| `@in-range` | `&:in-range` |
-| `@out-of-range` | `&:out-of-range` |
-| `@read-only` | `&:read-only` |
-| `@read-write` | `&:read-write` |
-| `@default` | `&:default` |
-| `@indeterminate` | `&:indeterminate` |
-| `@placeholder-shown` | `&:placeholder-shown` |
-| `@autofill` | `&:autofill` |
+## Named Subject States
 
-### Content and structure
+Use the closed names below. Most map to the same-named CSS pseudo-class; the
+short structural aliases map as noted.
 
-| Condition | CSS |
-| --- | --- |
-| `@empty` | `&:empty` |
-| `@root` | `&:root` |
-| `@first` | `&:first-child` |
-| `@last` | `&:last-child` |
-| `@only` | `&:only-child` |
-| `@odd` | `&:nth-child(odd)` |
-| `@even` | `&:nth-child(even)` |
-| `@first-of-type` | `&:first-of-type` |
-| `@last-of-type` | `&:last-of-type` |
-| `@only-of-type` | `&:only-of-type` |
+- Interaction: `@hover`, `@focus`, `@focus-visible`, `@focus-within`,
+  `@active`, `@visited`, `@target`.
+- Forms: `@checked`, `@disabled`, `@enabled`, `@required`, `@optional`,
+  `@valid`, `@invalid`, `@user-valid`, `@user-invalid`, `@in-range`,
+  `@out-of-range`, `@read-only`, `@read-write`, `@default`,
+  `@indeterminate`, `@placeholder-shown`, `@autofill`.
+- Structure: `@empty`, `@root`, `@first`, `@last`, `@only`, `@odd`, `@even`,
+  `@first-of-type`, `@last-of-type`, `@only-of-type`.
+- Attribute aliases: `@open` → `[open]`, `@inert` → `[inert]`.
 
-### Attribute-presence state aliases
-
-| Condition | CSS |
-| --- | --- |
-| `@open` | `&[open]` |
-| `@inert` | `&[inert]` |
-
-### Functional structural states
-
-Put the CSS argument in brackets. `_` decodes to a space.
-
-| Form | Example | CSS |
-| --- | --- | --- |
-| `@nth-[…]` | `@nth-[2n+1]` | `&:nth-child(2n+1)` |
-| `@nth-last-[…]` | `@nth-last-[3]` | `&:nth-last-child(3)` |
-| `@nth-of-type-[…]` | `@nth-of-type-[odd]` | `&:nth-of-type(odd)` |
-| `@nth-last-of-type-[…]` | `@nth-last-of-type-[2]` | `&:nth-last-of-type(2)` |
-
-The argument must be a valid `An+B` expression, optionally with a valid
-`of <selector-list>` clause:
+Functional structure uses a valid `An+B` argument in brackets:
 
 ```txt
-bg-color:red-500@nth-[2n+1_of_.item:not([hidden])]
+@nth-[…] @nth-last-[…] @nth-of-type-[…] @nth-last-of-type-[…]
+@nth-[2n+1]
+@nth-last-[3]
+@nth-of-type-[odd]
+@nth-last-of-type-[2]
+@nth-[2n+1_of_.item:not([hidden])]
 ```
 
-## ARIA And Data Attributes
+These correspond to `:nth-child`, `:nth-last-child`, `:nth-of-type`, and
+`:nth-last-of-type`. `_` decodes to a space.
 
-The complete named ARIA boolean inventory is `@aria-busy`, `@aria-checked`,
-`@aria-disabled`, `@aria-expanded`, `@aria-grabbed`, `@aria-hidden`,
-`@aria-pressed`, `@aria-readonly`, `@aria-required`, and `@aria-selected`.
+## ARIA and Data
 
-Each compiles to an explicit `"true"` comparison:
+Named ARIA booleans compare against `"true"`:
 
 ```txt
-@aria-checked   -> &[aria-checked="true"]
-@aria-expanded  -> &[aria-expanded="true"]
+@aria-busy @aria-checked @aria-disabled @aria-expanded @aria-grabbed
+@aria-hidden @aria-pressed @aria-readonly @aria-required @aria-selected
 ```
 
-Use brackets for another ARIA attribute or an explicit value:
+Use brackets for another key, explicit value, or presence check:
 
 ```txt
-@aria-[current=page]    -> &[aria-current="page"]
-@aria-[expanded=false]  -> &[aria-expanded="false"]
-@aria-[current]         -> &[aria-current]
+@aria-[current=page]
+@aria-[expanded=false]
+@data-active
+@data-[state=open]
 ```
 
-Any valid `data-*` identifier can be tested for presence. Bracket syntax
-supports an explicit key or `key=value`:
+Keys must be valid CSS identifiers. Generated attribute values are quoted
+safely.
+
+## Group, Peer, and Ancestor Relations
 
 ```txt
-@data-active        -> &[data-active]
-@data-[state=open]  -> &[data-state="open"]
-@data-[loading]     -> &[data-loading]
+@group-<state>
+@group-<state>/<name>
+@peer-<state>
+@peer-<state>/<name>
+@in-<state>
 ```
 
-Attribute keys must be valid CSS identifiers. Values are quoted safely in the
-generated selector.
+- `@group-*` requires ancestor marker class `group`; a named relation such as
+  `@group-hover/card` requires `group/card`.
+- `@peer-*` requires preceding-sibling marker class `peer`; a named relation
+  such as `@peer-checked/field` requires `peer/field`.
+- `in` matches any ancestor and needs no marker.
+- `<state>` may be a named pseudo-class, `has-[selector]`, or a named/arbitrary
+  ARIA or data condition.
+- `open` and `inert` are subject attribute aliases, not relation states.
+- Marker classes identify selector relationships and emit no CSS themselves.
 
-## Group, Peer, And Ancestor Relations
-
-Relation conditions place context before the classed subject.
-
-| Form | Requirement | CSS shape |
-| --- | --- | --- |
-| `@group-<state>` | an ancestor with class `group` | `.group<state> &` |
-| `@group-<state>/<name>` | an ancestor with class `group/<name>` | `.group\/<name><state> &` |
-| `@peer-<state>` | a preceding sibling with class `peer` | `.peer<state> ~ &` |
-| `@peer-<state>/<name>` | a preceding sibling with class `peer/<name>` | `.peer\/<name><state> ~ &` |
-| `@in-<state>` | any matching ancestor; no marker class | `:where(<state>) &` |
-
-`<state>` accepts:
-
-- every named pseudo-class in the pseudo-class tables above;
-- `has-[<selector>]`;
-- a named or arbitrary `aria-*` condition;
-- a presence or arbitrary `data-*` condition.
-
-`open` and `inert` are subject attribute aliases, not relational state names;
-forms such as `group-open` are not part of the relation grammar.
+Examples:
 
 ```html
 <article class="group/card">
-  <button class="text-color:blue-700@group-hover/card">
-    Hover the card
-  </button>
+  <a class="text-color:blue-700@group-hover/card">...</a>
 </article>
 
-<label>
-  <input class="peer" type="checkbox">
-  <span class="text-color:green-700@peer-checked">Selected</span>
-</label>
+<input class="peer" type="checkbox">
+<span class="text-color:green-700@peer-checked">...</span>
+
+<button class="outline-width:2@in-focus">...</button>
 ```
 
-Representative mappings:
+## Modes, Direction, and Environment
+
+Class-triggered modes and direction:
 
 ```txt
-@group-hover                 -> .group:hover &
-@group-has-[a]               -> .group:has(a) &
-@group-aria-checked          -> .group[aria-checked="true"] &
-@group-data-active           -> .group[data-active] &
-@peer-aria-[expanded=true]   -> .peer[aria-expanded="true"] ~ &
-@in-focus                    -> :where(:focus) &
-@in-aria-checked             -> :where([aria-checked="true"]) &
+@dark @light @rtl @ltr
 ```
 
-## Mode And Direction
+`@dark` and `@light` use configured ancestor selectors. They are not OS media
+queries; use `@os-dark` and `@os-light` for color-scheme preference. `@rtl` and
+`@ltr` match ancestors with the corresponding `dir` attribute.
 
-| Condition | CSS |
-| --- | --- |
-| `@dark` | `.dark &` by default |
-| `@light` | `.light &` by default |
-| `@rtl` | `[dir="rtl"] &` |
-| `@ltr` | `[dir="ltr"] &` |
+Closed environment/media names:
 
-`@dark` and `@light` are ancestor-selector modes, not operating-system media
-queries. Use `@os-dark` and `@os-light` for the user's color-scheme
-preference. Integrations may configure the ancestor selectors used by the two
-class-triggered modes.
+```txt
+@motion-reduce @motion-safe
+@contrast-more @contrast-less @forced-colors
+@portrait @landscape @print @starting
+@os-dark @os-light
+@transparency-safe @transparency-reduce
+@pointer-coarse @pointer-fine @pointer-none
+@any-pointer-coarse @any-pointer-fine @any-pointer-none
+@touch @stylus @inverted-colors @noscript
+```
 
-## Environment And Media Conditions
-
-| Condition | Generated parent |
-| --- | --- |
-| `@motion-reduce` | `@media (prefers-reduced-motion: reduce)` |
-| `@motion-safe` | `@media (prefers-reduced-motion: no-preference)` |
-| `@contrast-more` | `@media (prefers-contrast: more)` |
-| `@contrast-less` | `@media (prefers-contrast: less)` |
-| `@forced-colors` | `@media (forced-colors: active)` |
-| `@portrait` | `@media (orientation: portrait)` |
-| `@landscape` | `@media (orientation: landscape)` |
-| `@print` | `@media print` |
-| `@starting` | `@starting-style` |
-| `@os-dark` | `@media (prefers-color-scheme: dark)` |
-| `@os-light` | `@media (prefers-color-scheme: light)` |
-| `@transparency-safe` | `@media (prefers-reduced-transparency: no-preference)` |
-| `@transparency-reduce` | `@media (prefers-reduced-transparency: reduce)` |
-| `@pointer-coarse` | `@media (pointer: coarse)` |
-| `@pointer-fine` | `@media (pointer: fine)` |
-| `@pointer-none` | `@media (pointer: none)` |
-| `@any-pointer-coarse` | `@media (any-pointer: coarse)` |
-| `@any-pointer-fine` | `@media (any-pointer: fine)` |
-| `@any-pointer-none` | `@media (any-pointer: none)` |
-| `@touch` | `@media (hover: none) and (pointer: coarse)` |
-| `@stylus` | `@media (hover: none) and (pointer: fine)` |
-| `@inverted-colors` | `@media (inverted-colors: inverted)` |
-| `@noscript` | `@media (scripting: none)` |
-
-Environment conditions can be combined with selector and responsive
-conditions:
+They may compose with subject and responsive conditions:
 
 ```txt
 outline-width:2@focus-visible@contrast-more
 transition:none@motion-reduce
-bg-color:white@os-light@print
 ```
 
-## Viewport And Container Conditions
+## Responsive Conditions
 
-Viewport width conditions are `@xs`, `@sm`, `@md`, `@lg`, `@xl`,
-`@max-xs`, `@max-sm`, `@max-md`, `@max-lg`, `@max-xl`, `@min-[…]`, and
-`@max-[…]`.
-
-Container width conditions are `@container-sm`, `@container-md`,
-`@container-lg`, `@container-xl`, `@container-2xl`,
-`@container-max-sm`, `@container-max-md`, `@container-max-lg`,
-`@container-max-xl`, `@container-max-2xl`, `@container-min-[…]`, and
-`@container-max-[…]`. Append a name after `/`, as in
-`@container-sm/sidebar`.
-
-Bare breakpoint names target the viewport. Only `@container-*` targets a query
-container. See [Responsive Design](responsive.md) for exact values, inclusive
-range behavior, container setup, and examples.
-
-## Subject, Target, And Pseudo-element Selectors
-
-### Class or ID on the subject
+Viewport names:
 
 ```txt
-@.is-active  -> &.is-active
-@#main       -> &#main
+@xs @sm @md @lg @xl
+@max-xs @max-sm @max-md @max-lg @max-xl
+@min-[600px] @max-[80rem]
 ```
 
-### Related targets
-
-| Condition | CSS | Styled element |
-| --- | --- | --- |
-| `@>li` | `& > li` | each direct `li` child |
-| `@_p` | `& p` | each descendant `p` |
-| `@+span` | `& + span` | the next sibling `span` |
-| `@~span` | `& ~ span` | subsequent sibling `span` elements |
-| `@>*` | `& > *` | every direct child |
-| `@_*` | `& *` | every descendant |
-
-When a state belongs to the target, keep it in the target segment:
+Container names:
 
 ```txt
-text-color:red-500@>li:hover  -> & > li:hover
-text-color:red-500@>li@hover  -> &:hover > li
+@container-sm @container-md @container-lg @container-xl @container-2xl
+@container-max-sm @container-max-md @container-max-lg
+@container-max-xl @container-max-2xl
+@container-min-[475px] @container-max-[60rem]
+@container-sm/sidebar
 ```
 
-The second form applies `:hover` to the classed subject, not to each `li`.
+Bare breakpoint names target the viewport. `@container-*` targets a query
+container. Read [responsive design](responsive.md) for exact widths and setup.
 
-### Pseudo-elements
+## Subject, Target, and Pseudo-elements
 
-Use `@::<pseudo-element>` on the final styled element. Common forms are
-`@::before`, `@::after`, `@::marker`, `@::placeholder`, `@::selection`, and
-`@::backdrop`.
+Add a class or ID to the subject with `@.is-active` or `@#main`.
 
-Normally a complete token may contain one top-level pseudo-element. Valid CSS
-chains supported as one structural unit, such as `@::part(tab)::before` and
-`@::slotted(*)::before`, remain available.
+Target forms:
 
-## Arbitrary Selectors
+| Form | Target |
+| --- | --- |
+| `@>li` / `@>*` | direct child |
+| `@_p` / `@_*` | descendant |
+| `@+span` | next sibling |
+| `@~span` | subsequent siblings |
 
-Use `@[<selector>]` for a valid selector fragment relative to the classed
-subject:
+Keep target-owned state inside the target segment:
 
 ```txt
-@[>li.active]                                  -> &>li.active
-@[:where(:first-child)]                        -> &:where(:first-child)
-@[.parent_&]                                   -> .parent &
-@[.a_>_&]                                      -> .a > &
-@[[data-part=trigger][data-state=active]_~_&]  -> [data-part=trigger][data-state=active] ~ &
+text-color:red-500@>li:hover  # hovered li
+text-color:red-500@>li@hover  # hovered classed subject
 ```
 
-- `_` decodes to a space; escape it as `\_` when a literal underscore is
-  required.
-- `&` is implicit at the front when omitted.
-- Write one explicit `&` when the classed subject belongs elsewhere.
-- A top-level selector list is rejected; use one selector per condition.
-- The selector must be balanced and valid. Invalid selectors emit no CSS.
+Use `@::<name>` on the final styled element, for example `@::before`,
+`@::after`, `@::marker`, `@::placeholder`, `@::selection`, or `@::backdrop`.
+Supported structural chains such as `@::part(tab)::before` stay one condition.
 
-## Arbitrary At-rules
+## Arbitrary Selectors and At-rules
 
-Only these functional at-rule condition names are provided:
+Use one balanced selector relative to the classed subject:
 
 ```txt
-@media(min-width:600px)     -> @media (min-width:600px)
-@supports(display:grid)     -> @supports (display:grid)
-@container(min-width:30rem) -> @container (min-width:30rem)
+@[>li.active]
+@[:where(:first-child)]
+@[.parent_&]
+@[[data-state=active]_~_&]
 ```
 
-The non-empty, balanced query is passed through as the at-rule prelude.
+`_` decodes to a space. `&` is implicit at the front when omitted; otherwise
+write exactly one explicit `&`. Top-level selector lists are rejected.
+
+Only these functional at-rule names are available:
+
+```txt
+@media(min-width:600px)
+@supports(display:grid)
+@container(min-width:30rem)
+```
 
 ## Negation
 
-Negation is available only when the result can be represented predictably as a
-subject `:not(...)` or a negated query wrapper.
+Negate only a representable subject or query:
 
 ```txt
-@!disabled                  -> &:not(:disabled)
-@!open                      -> &:not([open])
-@!.is-active                -> &:not(.is-active)
-@!forced-colors             -> @media not (forced-colors: active)
-@!print                     -> @media not print
-@!md                        -> @media not (min-width: 1024px)
-@!supports(display:grid)    -> @supports not (display:grid)
+@!disabled
+@!open
+@!.is-active
+@!forced-colors
+@!print
+@!md
+@!supports(display:grid)
 ```
 
-Do not negate context prefixes (`group-*`, `peer-*`, `in-*`, `dark`, `light`,
-`rtl`, `ltr`), targets, pseudo-elements, or `@starting`. Those forms are left
-unmatched rather than silently changing meaning.
-
-## Composition Checklist
-
-- Use one utility body followed by zero or more condition suffixes.
-- Treat all suffixes as AND.
-- Put target-owned state in the target segment.
-- Distinguish `.dark`/`.light` modes from `os-dark`/`os-light` media.
-- Distinguish bare viewport breakpoints from `container-*` conditions.
-- Use `!` before conditions for declaration importance and after `@` for
-  condition negation.
-- Expect an invalid or unknown condition to produce no CSS for that token.
+Do not negate group/peer/in contexts, mode/direction contexts, targets,
+pseudo-elements, or `@starting`; unsupported negations remain unmatched.

@@ -1,16 +1,14 @@
 # `border`
 
-Controls border, one part of the border drawn around the element. TeaCSS exposes it through several token prefixes, including the border:, border-x:, and border-y: forms.
+Controls border, one part of the border drawn around the element.
 
-Standard category: [borders](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `border:`, `border-x:`, `border-y:`, `border-a:`, `border-c:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` | arbitrary CSS `[value]` (e.g. `[1px_solid_red]`); variable `$name` (e.g. `$border`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `border:[1px_solid_red]`, `border:$border`, `border-x:[1px_solid_red]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `border:`, `border-x:`, `border-y:`, `border-a:`, `border-c:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border:[1px_solid_red]`, `border:$border`, `border-x:[1px_solid_red]` |
 
 ## Notes
 

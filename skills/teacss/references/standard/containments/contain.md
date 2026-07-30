@@ -1,13 +1,11 @@
 # `contain`
 
-Limits how much the element's layout, paint, size, and style work can affect the rest of the page. TeaCSS exposes it through the contain: token prefix.
+Limits how much the element's layout, paint, size, and style work can affect the rest of the page.
 
-Standard category: [containments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `contain:` | named forms `none`, `strict`, `content`, `size`, `inline-size`, `layout`, `style`, `paint` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `contain:none`, `contain:strict`, `contain:content` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `contain:` | named forms `none`, `strict`, `content`, `size`, `inline-size`, `layout`, `style`, `paint`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `contain:none`, `contain:strict`, `contain:content` |

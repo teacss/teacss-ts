@@ -1,16 +1,16 @@
 # `scrollbar-track`
 
-Controls scrollbar track, one part of scrolling behavior or scrollbar presentation. TeaCSS exposes it through the scrollbar-track: token prefix.
+Controls scrollbar track, one part of scrolling behavior or scrollbar presentation.
 
-Standard category: [scrollbars](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [scrollbars composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `scrollbar-track:` | palette `<family>-<step>` ([families and roles](../../palette.md)); palette opacity `<family>-<step>/<opacity>` (e.g. `red-500/50`); named forms `transparent`, `current`, `black`, `white`; arbitrary CSS `[value]` (e.g. `[#abc]`); variable `$name` with fallback (e.g. `$color`, `$color\|white`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `scrollbar-track:gray-100`, `scrollbar-track:red-500/50`, `scrollbar-track:[#abc]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `scrollbar-track:` | palette `<family>-<step>` ([families and roles](../../palette.md)); palette opacity `<family>-<step>/<opacity>` (e.g. `red-500/50`); named forms `transparent`, `current`, `black`, `white`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scrollbar-track:gray-100`, `scrollbar-track:red-500/50`, `scrollbar-track:[#abc]` |
 
 ## Notes
 

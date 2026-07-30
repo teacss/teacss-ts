@@ -1,16 +1,14 @@
 # `text-align-last`
 
-Controls text align last, one part of inline text layout, decoration, or rendering. TeaCSS exposes it through the text-align-last: token prefix.
+Controls text align last, one part of inline text layout, decoration, or rendering.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `text-align-last:` | named forms `auto`, `start`, `end`, `left`, `right`, `center`, `justify`, `match-parent`; arbitrary CSS `[value]` (e.g. `[center]`); variable `$name` (e.g. `$alignLast`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `text-align-last:auto`, `text-align-last:[center]`, `text-align-last:$alignLast` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `text-align-last:` | named forms `auto`, `start`, `end`, `left`, `right`, `center`, `justify`, `match-parent`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `text-align-last:auto`, `text-align-last:[center]`, `text-align-last:$alignLast` |
 
 ## Notes
 

@@ -1,13 +1,13 @@
 # `fill-rule`
 
-Chooses the algorithm that decides which parts of an SVG shape count as the inside of the fill. TeaCSS exposes it through the fill-rule: token prefix.
+Chooses the algorithm that decides which parts of an SVG shape count as the inside of the fill.
 
-Standard category: [svgs](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [svgs composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `fill-rule:` | named forms `nonzero`, `evenodd` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `fill-rule:nonzero`, `fill-rule:evenodd` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `fill-rule:` | named forms `nonzero`, `evenodd`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `fill-rule:nonzero`, `fill-rule:evenodd` |

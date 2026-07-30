@@ -1,13 +1,11 @@
 # `interest-delay-end`
 
-Sets the delay before interest-triggered UI closes. TeaCSS exposes it through the interest-delay-end: token prefix.
+Sets the delay before interest-triggered UI closes.
 
-Standard category: [adjustments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `interest-delay-end:` | named forms `normal`; numbers such as `100`, `200`; arbitrary CSS `[value]` (e.g. `[0.4s]`); variable `$name` (e.g. `$interestDelayEnd`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `interest-delay-end:normal`, `interest-delay-end:[0.4s]`, `interest-delay-end:$interestDelayEnd` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `interest-delay-end:` | named forms `normal`; numbers such as `100`, `200`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `interest-delay-end:normal`, `interest-delay-end:[0.4s]`, `interest-delay-end:$interestDelayEnd` |

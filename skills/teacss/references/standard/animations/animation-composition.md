@@ -1,13 +1,13 @@
 # `animation-composition`
 
-Controls animation composition, one part of how CSS animations run over time. TeaCSS exposes it through the animation-composition: token prefix.
+Controls animation composition, one part of how CSS animations run over time.
 
-Standard category: [animations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [animations composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `animation-composition:` | named forms `replace`, `add`, `accumulate`; arbitrary CSS `[value]` (e.g. `[replace,_add]`); variable `$name` (e.g. `$composition`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `animation-composition:replace`, `animation-composition:[replace,_add]`, `animation-composition:$composition` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `animation-composition:` | named forms `replace`, `add`, `accumulate`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `animation-composition:replace`, `animation-composition:[replace,_add]`, `animation-composition:$composition` |

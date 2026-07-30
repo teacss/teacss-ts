@@ -1,21 +1,21 @@
 # Standard: layouts
 
-This category contains 13 focused property references. Open only the property needed for the current task.
+This category contains 13 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`display`](display.md) | `stable` | `direct` |
-| [`visibility`](visibility.md) | `stable` | `direct` |
-| [`position`](position.md) | `stable` | `direct` |
-| [`box-sizing`](box-sizing.md) | `stable` | `direct` |
-| [`float`](float.md) | `stable` | `direct` |
-| [`clear`](clear.md) | `stable` | `direct` |
-| [`z-index`](z-index.md) | `stable` | `direct` |
-| [`anchor-name`](anchor-name.md) | `stable` | `direct` |
-| [`anchor-scope`](anchor-scope.md) | `stable` | `direct` |
-| [`position-anchor`](position-anchor.md) | `stable` | `direct` |
-| [`position-area`](position-area.md) | `stable` | `direct` |
-| [`position-visibility`](position-visibility.md) | `stable` | `direct` |
-| [`position-try`](position-try.md) | `stable` | `direct` |
+| [`display`](display.md) | `d:` | — |
+| [`visibility`](visibility.md) | `vis:` | — |
+| [`position`](position.md) | `static`, `fixed`, `absolute`, `relative`, `sticky`, `position:` | — |
+| [`box-sizing`](box-sizing.md) | `box-sizing:` | — |
+| [`float`](float.md) | `float:` | — |
+| [`clear`](clear.md) | `clear:` | — |
+| [`z-index`](z-index.md) | `z-index:` | — |
+| [`anchor-name`](anchor-name.md) | `anchor-name:` | — |
+| [`anchor-scope`](anchor-scope.md) | `anchor-scope:` | — |
+| [`position-anchor`](position-anchor.md) | `position-anchor:` | — |
+| [`position-area`](position-area.md) | `position-area:` | — |
+| [`position-visibility`](position-visibility.md) | `position-vis:` | — |
+| [`position-try`](position-try.md) | `position-try:` | — |
 
 [Back to the Standard property index](../index.md).

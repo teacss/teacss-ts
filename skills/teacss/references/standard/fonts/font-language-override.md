@@ -1,13 +1,11 @@
 # `font-language-override`
 
-Overrides the OpenType language system tag used for language-specific glyph substitution. TeaCSS exposes it through the font-language-override: token prefix.
+Overrides the OpenType language system tag used for language-specific glyph substitution.
 
-Standard category: [fonts](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `font-language-override:` | named forms `normal`; arbitrary CSS `[value]` (e.g. `["SRB"]`); variable `$name` (e.g. `$lang`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `font-language-override:normal`, `font-language-override:["SRB"]`, `font-language-override:$lang` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `font-language-override:` | named forms `normal`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `font-language-override:normal`, `font-language-override:["SRB"]`, `font-language-override:$lang` |

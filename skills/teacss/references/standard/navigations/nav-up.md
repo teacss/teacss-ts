@@ -1,16 +1,14 @@
 # `nav-up`
 
-Declares the directional focus target when focus moves upward. TeaCSS exposes it through the nav-up: token prefix.
+Declares the directional focus target when focus moves upward.
 
-Standard category: [navigations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `nav-up:` | named forms `auto`; arbitrary CSS `[value]` (e.g. `[#next_current]`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `nav-up:auto`, `nav-up:[#next_current]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `nav-up:` | named forms `auto`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `nav-up:auto`, `nav-up:[#next_current]` |
 
 ## Notes
 

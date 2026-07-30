@@ -1,16 +1,14 @@
 # `bookmark-state`
 
-Chooses whether a generated document bookmark starts open or closed. TeaCSS exposes it through the bookmark-state: token prefix.
+Chooses whether a generated document bookmark starts open or closed.
 
-Standard category: [publishing](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `bookmark-state:` | named forms `open`, `closed`; variable `$name` (e.g. `$state`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `bookmark-state:open`, `bookmark-state:$state`, `bookmark-state:closed` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `bookmark-state:` | named forms `open`, `closed`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `bookmark-state:open`, `bookmark-state:$state`, `bookmark-state:closed` |
 
 ## Notes
 

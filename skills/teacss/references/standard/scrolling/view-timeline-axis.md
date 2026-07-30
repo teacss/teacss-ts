@@ -1,13 +1,11 @@
 # `view-timeline-axis`
 
-Chooses the axis used to measure a view progress timeline. TeaCSS exposes it through the view-timeline-axis: token prefix.
+Chooses the axis used to measure a view progress timeline.
 
-Standard category: [scrolling](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `view-timeline-axis:` | named forms `block`, `inline`, `x`, `y` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `view-timeline-axis:block`, `view-timeline-axis:inline`, `view-timeline-axis:x` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `view-timeline-axis:` | named forms `block`, `inline`, `x`, `y`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `view-timeline-axis:block`, `view-timeline-axis:inline`, `view-timeline-axis:x` |

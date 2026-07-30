@@ -1,6 +1,14 @@
 # Standard: scrollbars
 
-This category contains 5 focused property references. Open only the property needed for the current task.
+This category contains 5 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
+
+| Property | Public forms | Notes |
+| --- | --- | --- |
+| [`scrollbar-width`](scrollbar-width.md) | `scrollbar-width:` | — |
+| [`scrollbar-color`](scrollbar-color.md) | `scrollbar-color:` | — |
+| [`scrollbar-thumb`](scrollbar-thumb.md) | `scrollbar-thumb:` | `composer` |
+| [`scrollbar-track`](scrollbar-track.md) | `scrollbar-track:` | `composer` |
+| [`scrollbar-gutter`](scrollbar-gutter.md) | `scrollbar-gutter:` | — |
 
 ## Element and value model
 
@@ -11,13 +19,5 @@ Put scrollbar classes on the element that actually scrolls. These utilities writ
 Scrollbar appearance varies by browser and by platforms that use overlay scrollbars. `scrollbar-width:none` hides the scrollbar UI but leaves the element scrollable.
 
 Example: `overflow-y:auto scrollbar-width:thin scrollbar-thumb:teal-500 scrollbar-track:teal-100`. Complete-value form: `scrollbar-color:[#0f766e_#ccfbf1]`.
-
-| Property | Tier | Kind |
-| --- | --- | --- |
-| [`scrollbar-width`](scrollbar-width.md) | `stable` | `direct` |
-| [`scrollbar-color`](scrollbar-color.md) | `stable` | `direct` |
-| [`scrollbar-thumb`](scrollbar-thumb.md) | `stable` | `composer` |
-| [`scrollbar-track`](scrollbar-track.md) | `stable` | `composer` |
-| [`scrollbar-gutter`](scrollbar-gutter.md) | `stable` | `direct` |
 
 [Back to the Standard property index](../index.md).

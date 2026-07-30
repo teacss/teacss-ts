@@ -1,13 +1,13 @@
 # `animation-timeline`
 
-Controls animation timeline, one part of how CSS animations run over time. TeaCSS exposes it through the animation-timeline: token prefix.
+Controls animation timeline, one part of how CSS animations run over time.
 
-Standard category: [animations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [animations composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `animation-timeline:` | named forms `auto`, `none`, `--reveal`; arbitrary CSS `[value]` (e.g. `[scroll()]`, `[view()]`); variable `$name` (e.g. `$timeline`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `animation-timeline:auto`, `animation-timeline:[scroll()]`, `animation-timeline:$timeline` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `animation-timeline:` | named forms `auto`, `none`, `--reveal`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `animation-timeline:auto`, `animation-timeline:[scroll()]`, `animation-timeline:$timeline` |

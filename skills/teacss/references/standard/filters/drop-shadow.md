@@ -1,16 +1,16 @@
 # `drop-shadow`
 
-Applies a drop shadow filter to the element, changing rendered pixels without changing layout. TeaCSS exposes it through the drop-shadow: token prefix.
+Applies a drop shadow filter to the element, changing rendered pixels without changing layout.
 
-Standard category: [filters](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [filters composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `drop-shadow:` | theme scale `1x…5x`; named forms `none` | variable `$name` / `$name\|fallback` | `drop-shadow:none`, `drop-shadow:1x`, `drop-shadow:2x` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `drop-shadow:` | theme scale `1x…5x`; named forms `none`; variable `$name` / `$name\|fallback` | `drop-shadow:none`, `drop-shadow:1x`, `drop-shadow:2x` |
 
 ## Notes
 

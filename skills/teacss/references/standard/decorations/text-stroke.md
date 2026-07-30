@@ -1,16 +1,14 @@
 # `text-stroke`
 
-Controls text stroke, one part of inline text layout, decoration, or rendering. TeaCSS exposes it through the text-stroke: token prefix.
+Controls text stroke, one part of inline text layout, decoration, or rendering.
 
-Standard category: [decorations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `text-stroke:` | arbitrary CSS `[value]` (e.g. `[1px_currentColor]`, `[2px_red]`); variable `$name` (e.g. `$value`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `text-stroke:[1px_currentColor]`, `text-stroke:$value`, `text-stroke:[2px_red]` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `text-stroke:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `text-stroke:[1px_currentColor]`, `text-stroke:$value`, `text-stroke:[2px_red]` |
 
 ## Notes
 

@@ -1,13 +1,11 @@
 # `quotes`
 
-Sets the quotation marks inserted by open-quote and close-quote content. TeaCSS exposes it through the quotes: token prefix.
+Sets the quotation marks inserted by open-quote and close-quote content.
 
-Standard category: [contents](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `quotes:` | named forms `none`, `auto`; variable `$name` (e.g. `$q`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `quotes:none`, `quotes:$q`, `quotes:auto` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `quotes:` | named forms `none`, `auto`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `quotes:none`, `quotes:$q`, `quotes:auto` |

@@ -1,16 +1,16 @@
 # `filter-opacity`
 
-Sets the opacity used by filter. TeaCSS exposes it through the filter-opacity: token prefix.
+Sets the opacity used by filter.
 
-Standard category: [filters](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [filters composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `filter-opacity:` | numbers such as `0`, `5`, `10` | variable `$name` / `$name\|fallback` | `filter-opacity:0`, `filter-opacity:5`, `filter-opacity:10` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `filter-opacity:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `filter-opacity:0`, `filter-opacity:5`, `filter-opacity:10` |
 
 ## Notes
 

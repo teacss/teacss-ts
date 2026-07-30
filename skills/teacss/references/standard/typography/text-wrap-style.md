@@ -1,16 +1,14 @@
 # `text-wrap-style`
 
-Sets the visual style used by text wrap. TeaCSS exposes it through the text-wrap-style: token prefix.
+Sets the visual style used by text wrap.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `text-wrap-style:` | named forms `auto`, `balance`, `stable`, `pretty`, `avoid-orphans`; arbitrary CSS `[value]` (e.g. `[pretty]`); variable `$name` (e.g. `$wrapStyle`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `text-wrap-style:auto`, `text-wrap-style:[pretty]`, `text-wrap-style:$wrapStyle` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `text-wrap-style:` | named forms `auto`, `balance`, `stable`, `pretty`, `avoid-orphans`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `text-wrap-style:auto`, `text-wrap-style:[pretty]`, `text-wrap-style:$wrapStyle` |
 
 ## Notes
 

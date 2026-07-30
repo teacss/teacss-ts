@@ -1,13 +1,11 @@
 # `border-image-width`
 
-Sets the width used by border image. TeaCSS exposes it through the border-image-width: token prefix.
+Sets the width used by border image.
 
-Standard category: [borders](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `border-image-width:` | numbers such as `0`, `1`, `2`; arbitrary CSS `[value]` (e.g. `[10px]`); variable `$name` (e.g. `$width`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `border-image-width:0`, `border-image-width:[10px]`, `border-image-width:$width` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `border-image-width:` | numbers such as `0`, `1`, `2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border-image-width:0`, `border-image-width:[10px]`, `border-image-width:$width` |

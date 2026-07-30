@@ -1,13 +1,11 @@
 # `border-boundary`
 
-Constrains border drawing to a parent or round display boundary. TeaCSS exposes it through the border-boundary: token prefix.
+Constrains border drawing to a parent or round display boundary.
 
-Standard category: [wrapping](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `border-boundary:` | named forms `none`, `parent`, `display`; variable `$name` (e.g. `$mode`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `border-boundary:none`, `border-boundary:$mode`, `border-boundary:parent` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `border-boundary:` | named forms `none`, `parent`, `display`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border-boundary:none`, `border-boundary:$mode`, `border-boundary:parent` |

@@ -1,13 +1,13 @@
 # `animation-duration`
 
-Controls animation duration, one part of how CSS animations run over time. TeaCSS exposes it through the animation-duration: token prefix.
+Controls animation duration, one part of how CSS animations run over time.
 
-Standard category: [animations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [animations composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `animation-duration:` | named forms `auto`; numbers such as `0`, `200`, `300`; arbitrary CSS `[value]` (e.g. `[2s]`); variable `$name` (e.g. `$duration`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `animation-duration:auto`, `animation-duration:[2s]`, `animation-duration:$duration` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `animation-duration:` | named forms `auto`; numbers such as `0`, `200`, `300`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `animation-duration:auto`, `animation-duration:[2s]`, `animation-duration:$duration` |

@@ -1,13 +1,11 @@
 # `hyphens`
 
-Controls whether words may be hyphenated when they wrap across lines. TeaCSS exposes it through the hyphens: token prefix.
+Controls whether words may be hyphenated when they wrap across lines.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `hyphens:` | named forms `none`, `manual`, `auto`; arbitrary CSS `[value]` (e.g. `[manual]`); variable `$name` (e.g. `$hyphens`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `hyphens:none`, `hyphens:[manual]`, `hyphens:$hyphens` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `hyphens:` | named forms `none`, `manual`, `auto`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `hyphens:none`, `hyphens:[manual]`, `hyphens:$hyphens` |

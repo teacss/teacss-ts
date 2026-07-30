@@ -1,16 +1,16 @@
 # `skew`
 
-Skews an element visually along one or more axes without changing the surrounding layout flow. TeaCSS exposes it through the skew: token prefix.
+Skews an element visually along one or more axes without changing the surrounding layout flow.
 
-Standard category: [transforms](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [transforms composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `skew:` | numbers such as `3`, `6`, `12`; arbitrary CSS `[value]` (e.g. `[12deg_6deg]`); variable `$name` (e.g. `$skew`) | arbitrary `[value]`, variable `$name` / `$name\|fallback` | `skew:3`, `skew:[12deg_6deg]`, `skew:$skew` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `skew:` | numbers such as `3`, `6`, `12`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `skew:3`, `skew:[12deg_6deg]`, `skew:$skew` |
 
 ## Notes
 

@@ -1,13 +1,11 @@
 # `container-name`
 
-Names this element as a query container so container rules can target it. TeaCSS exposes it through the container-name: token prefix.
+Names this element as a query container so container rules can target it.
 
-Standard category: [containments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `container-name:` | named forms `none`, `sidebar`, `main`, `card` | variable `$name` / `$name\|fallback`, CSS-wide keywords | `container-name:none`, `container-name:sidebar`, `container-name:main` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `container-name:` | named forms `none`, `sidebar`, `main`, `card`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `container-name:none`, `container-name:sidebar`, `container-name:main` |

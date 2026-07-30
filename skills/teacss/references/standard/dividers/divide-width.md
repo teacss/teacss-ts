@@ -1,16 +1,14 @@
 # `divide-width`
 
-Sets the width used by divide. TeaCSS exposes it through the divide-x-width: and divide-y-width: token prefixes.
+Sets the width used by divide.
 
-Standard category: [dividers](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `divide-x-width:`, `divide-y-width:` | numbers such as `0`, `1`, `2` | variable `$name` / `$name\|fallback`, CSS-wide keywords | `divide-x-width:0`, `divide-x-width:1`, `divide-x-width:2` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `divide-x-width:`, `divide-y-width:` | numbers such as `0`, `1`, `2`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `divide-x-width:0`, `divide-x-width:1`, `divide-x-width:2` |
 
 ## Notes
 

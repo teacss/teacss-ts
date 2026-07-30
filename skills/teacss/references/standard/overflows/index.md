@@ -1,6 +1,14 @@
 # Standard: overflows
 
-This category contains 5 focused property references. Open only the property needed for the current task.
+This category contains 5 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
+
+| Property | Public forms | Notes |
+| --- | --- | --- |
+| [`overflow`](overflow.md) | `overflow:`, `overflow-x:`, `overflow-y:`, `overflow-a:`, `overflow-c:` | — |
+| [`overflow-anchor`](overflow-anchor.md) | `overflow-anchor:` | — |
+| [`overflow-clip-margin`](overflow-clip-margin.md) | `overflow-m:`, `overflow-m-x:`, `overflow-m-y:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-t:`, `overflow-m-r:`, `overflow-m-b:`, `overflow-m-l:`, `overflow-m-s:`, `overflow-m-e:`, `overflow-m-u:`, `overflow-m-n:` | — |
+| [`text-overflow`](text-overflow.md) | `text-overflow:` | `mixed` |
+| [`line-clamp`](line-clamp.md) | `line-clamp:` | `advanced`, `composite`, `browser-gated` |
 
 ## Truncation composition
 
@@ -11,13 +19,5 @@ This category contains 5 focused property references. Open only the property nee
 `line-clamp:N` is a multi-line compatibility composite that writes overflow, legacy WebKit box display and orientation, and the clamp count. Prefer `text-overflow:truncate` for exactly one line, and keep the complete content available to assistive technology.
 
 Examples: `text-overflow:truncate w:full max-w:[260px]` and `line-clamp:3 max-w:[250px]`.
-
-| Property | Tier | Kind |
-| --- | --- | --- |
-| [`overflow`](overflow.md) | `stable` | `direct` |
-| [`overflow-anchor`](overflow-anchor.md) | `stable` | `direct` |
-| [`overflow-clip-margin`](overflow-clip-margin.md) | `stable` | `direct` |
-| [`text-overflow`](text-overflow.md) | `stable` | `mixed` |
-| [`line-clamp`](line-clamp.md) | `advanced` | `composite` |
 
 [Back to the Standard property index](../index.md).

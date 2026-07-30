@@ -1,13 +1,11 @@
 # `string-set`
 
-Captures text into a named string that paged media can reuse in running headers or footers. TeaCSS exposes it through the string-set: token prefix.
+Captures text into a named string that paged media can reuse in running headers or footers.
 
-Standard category: [contents](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `string-set:` | named forms `none`; arbitrary CSS `[value]` (e.g. `[heading_content(text)]`, `[chapter_'_'counter(chapter)]`); variable `$name` (e.g. `$strings`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `string-set:none`, `string-set:[heading_content(text)]`, `string-set:$strings` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `string-set:` | named forms `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `string-set:none`, `string-set:[heading_content(text)]`, `string-set:$strings` |

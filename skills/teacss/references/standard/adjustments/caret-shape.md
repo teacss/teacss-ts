@@ -1,13 +1,11 @@
 # `caret-shape`
 
-Chooses the shape of the text insertion caret where the browser supports it. TeaCSS exposes it through the caret-shape: token prefix.
+Chooses the shape of the text insertion caret where the browser supports it.
 
-Standard category: [adjustments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `caret-shape:` | named forms `auto`, `bar`, `block`, `underscore`; arbitrary CSS `[value]` (e.g. `[bar]`); variable `$name` (e.g. `$caretShape`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `caret-shape:auto`, `caret-shape:[bar]`, `caret-shape:$caretShape` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `caret-shape:` | named forms `auto`, `bar`, `block`, `underscore`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `caret-shape:auto`, `caret-shape:[bar]`, `caret-shape:$caretShape` |

@@ -1,16 +1,14 @@
 # `rule-overlap`
 
-Chooses whether row-direction or column-direction gap decorations paint on top at intersections. TeaCSS exposes it through the rule-overlap: token prefix.
+Chooses whether row-direction or column-direction gap decorations paint on top at intersections.
 
-Standard category: [gutters](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `rule-overlap:` | named forms `row-over-column`, `column-over-row` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `rule-overlap:row-over-column`, `rule-overlap:column-over-row` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `rule-overlap:` | named forms `row-over-column`, `column-over-row`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-overlap:row-over-column`, `rule-overlap:column-over-row` |
 
 ## Notes
 

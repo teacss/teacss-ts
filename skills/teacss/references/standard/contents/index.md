@@ -1,18 +1,18 @@
 # Standard: contents
 
-This category contains 10 focused property references. Open only the property needed for the current task.
+This category contains 10 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`content`](content.md) | `stable` | `direct` |
-| [`quotes`](quotes.md) | `stable` | `direct` |
-| [`string-set`](string-set.md) | `stable` | `direct` |
-| [`list-style-type`](list-style-type.md) | `stable` | `direct` |
-| [`list-style-position`](list-style-position.md) | `stable` | `direct` |
-| [`list-style-image`](list-style-image.md) | `stable` | `direct` |
-| [`marker-side`](marker-side.md) | `stable` | `direct` |
-| [`counter-increment`](counter-increment.md) | `stable` | `direct` |
-| [`counter-reset`](counter-reset.md) | `stable` | `direct` |
-| [`counter-set`](counter-set.md) | `stable` | `direct` |
+| [`content`](content.md) | `content:` | — |
+| [`quotes`](quotes.md) | `quotes:` | — |
+| [`string-set`](string-set.md) | `string-set:` | — |
+| [`list-style-type`](list-style-type.md) | `list-style-type:` | — |
+| [`list-style-position`](list-style-position.md) | `list-style-position:` | — |
+| [`list-style-image`](list-style-image.md) | `list-style-image:` | — |
+| [`marker-side`](marker-side.md) | `marker-side:` | — |
+| [`counter-increment`](counter-increment.md) | `counter-increment:` | — |
+| [`counter-reset`](counter-reset.md) | `counter-reset:` | — |
+| [`counter-set`](counter-set.md) | `counter-set:` | — |
 
 [Back to the Standard property index](../index.md).

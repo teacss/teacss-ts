@@ -1,6 +1,34 @@
 # Standard: filters
 
-This category contains 25 focused property references. Open only the property needed for the current task.
+This category contains 25 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
+
+| Property | Public forms | Notes |
+| --- | --- | --- |
+| [`blur`](blur.md) | `blur:` | `composer` |
+| [`brightness`](brightness.md) | `brightness:` | `composer` |
+| [`contrast`](contrast.md) | `contrast:` | `composer` |
+| [`grayscale`](grayscale.md) | `grayscale:` | `composer` |
+| [`invert`](invert.md) | `invert:` | `composer` |
+| [`filter-opacity`](filter-opacity.md) | `filter-opacity:` | `composer` |
+| [`saturate`](saturate.md) | `saturate:` | `composer` |
+| [`sepia`](sepia.md) | `sepia:` | `composer` |
+| [`hue-rotate`](hue-rotate.md) | `hue-rotate:` | `composer` |
+| [`drop-shadow`](drop-shadow.md) | `drop-shadow:` | `composer` |
+| [`filter`](filter.md) | `filter:` | — |
+| [`backdrop-blur`](backdrop-blur.md) | `backdrop-blur:` | `composer` |
+| [`backdrop-brightness`](backdrop-brightness.md) | `backdrop-brightness:` | `composer` |
+| [`backdrop-contrast`](backdrop-contrast.md) | `backdrop-contrast:` | `composer` |
+| [`backdrop-grayscale`](backdrop-grayscale.md) | `backdrop-grayscale:` | `composer` |
+| [`backdrop-invert`](backdrop-invert.md) | `backdrop-invert:` | `composer` |
+| [`backdrop-saturate`](backdrop-saturate.md) | `backdrop-saturate:` | `composer` |
+| [`backdrop-sepia`](backdrop-sepia.md) | `backdrop-sepia:` | `composer` |
+| [`backdrop-hue-rotate`](backdrop-hue-rotate.md) | `backdrop-hue-rotate:` | `composer` |
+| [`backdrop-opacity`](backdrop-opacity.md) | `backdrop-opacity:` | `composer` |
+| [`backdrop-filter`](backdrop-filter.md) | `backdrop-filter:` | — |
+| [`color-interpolation-filters`](color-interpolation-filters.md) | `color-interpolation-filters:` | — |
+| [`flood-color`](flood-color.md) | `flood-color:` | — |
+| [`flood-opacity`](flood-opacity.md) | `flood-opacity:` | — |
+| [`lighting-color`](lighting-color.md) | `lighting-color:` | — |
 
 ## Composition
 
@@ -13,33 +41,5 @@ Foreground component utilities compose into one fixed pipeline: blur → brightn
 Use `drop-shadow:` for an alpha-aware shadow on icons, clipped shapes, and transparent images; use `shadow:` for the element box. `color-interpolation-filters:`, `flood-color:`, `flood-opacity:`, and `lighting-color:` target SVG filter primitives and do not join either CSS filter pipeline.
 
 Examples: `blur:3x brightness:150 saturate:150`, `filter:[brightness(1.5)_blur(8px)]`, and `backdrop-blur:4x backdrop-saturate:150`.
-
-| Property | Tier | Kind |
-| --- | --- | --- |
-| [`blur`](blur.md) | `stable` | `composer` |
-| [`brightness`](brightness.md) | `stable` | `composer` |
-| [`contrast`](contrast.md) | `stable` | `composer` |
-| [`grayscale`](grayscale.md) | `stable` | `composer` |
-| [`invert`](invert.md) | `stable` | `composer` |
-| [`filter-opacity`](filter-opacity.md) | `stable` | `composer` |
-| [`saturate`](saturate.md) | `stable` | `composer` |
-| [`sepia`](sepia.md) | `stable` | `composer` |
-| [`hue-rotate`](hue-rotate.md) | `stable` | `composer` |
-| [`drop-shadow`](drop-shadow.md) | `stable` | `composer` |
-| [`filter`](filter.md) | `stable` | `direct` |
-| [`backdrop-blur`](backdrop-blur.md) | `stable` | `composer` |
-| [`backdrop-brightness`](backdrop-brightness.md) | `stable` | `composer` |
-| [`backdrop-contrast`](backdrop-contrast.md) | `stable` | `composer` |
-| [`backdrop-grayscale`](backdrop-grayscale.md) | `stable` | `composer` |
-| [`backdrop-invert`](backdrop-invert.md) | `stable` | `composer` |
-| [`backdrop-saturate`](backdrop-saturate.md) | `stable` | `composer` |
-| [`backdrop-sepia`](backdrop-sepia.md) | `stable` | `composer` |
-| [`backdrop-hue-rotate`](backdrop-hue-rotate.md) | `stable` | `composer` |
-| [`backdrop-opacity`](backdrop-opacity.md) | `stable` | `composer` |
-| [`backdrop-filter`](backdrop-filter.md) | `stable` | `direct` |
-| [`color-interpolation-filters`](color-interpolation-filters.md) | `stable` | `direct` |
-| [`flood-color`](flood-color.md) | `stable` | `direct` |
-| [`flood-opacity`](flood-opacity.md) | `stable` | `direct` |
-| [`lighting-color`](lighting-color.md) | `stable` | `direct` |
 
 [Back to the Standard property index](../index.md).

@@ -1,13 +1,11 @@
 # `hyphenate-character`
 
-Sets the character inserted when the browser hyphenates a word. TeaCSS exposes it through the hyphenate-character: token prefix.
+Sets the character inserted when the browser hyphenates a word.
 
-Standard category: [typography](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `hyphenate-character:` | named forms `auto`; variable `$name` (e.g. `$hy`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `hyphenate-character:auto`, `hyphenate-character:$hy` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `hyphenate-character:` | named forms `auto`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `hyphenate-character:auto`, `hyphenate-character:$hy` |

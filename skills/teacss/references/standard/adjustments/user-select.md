@@ -1,13 +1,11 @@
 # `user-select`
 
-Controls user select, changing how users can interact with the element. TeaCSS exposes it through the user-select: token prefix.
+Controls user select, changing how users can interact with the element.
 
-Standard category: [adjustments](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `user-select:` | named forms `auto`, `text`, `none`, `contain`, `all`; arbitrary CSS `[value]` (e.g. `[contain]`); variable `$name` (e.g. `$userSelect`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `user-select:auto`, `user-select:[contain]`, `user-select:$userSelect` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `user-select:` | named forms `auto`, `text`, `none`, `contain`, `all`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `user-select:auto`, `user-select:[contain]`, `user-select:$userSelect` |

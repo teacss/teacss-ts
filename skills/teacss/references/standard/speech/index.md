@@ -1,23 +1,23 @@
 # Standard: speech
 
-This category contains 15 focused property references. Open only the property needed for the current task.
+This category contains 15 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`speak`](speak.md) | `stable` | `direct` |
-| [`voice-family`](voice-family.md) | `advanced` | `direct` |
-| [`voice-rate`](voice-rate.md) | `advanced` | `direct` |
-| [`voice-pitch`](voice-pitch.md) | `advanced` | `direct` |
-| [`voice-range`](voice-range.md) | `advanced` | `direct` |
-| [`voice-volume`](voice-volume.md) | `advanced` | `direct` |
-| [`voice-stress`](voice-stress.md) | `advanced` | `direct` |
-| [`voice-balance`](voice-balance.md) | `advanced` | `direct` |
-| [`voice-duration`](voice-duration.md) | `advanced` | `direct` |
-| [`pause-before`](pause-before.md) | `stable` | `direct` |
-| [`pause-after`](pause-after.md) | `stable` | `direct` |
-| [`rest-before`](rest-before.md) | `stable` | `direct` |
-| [`rest-after`](rest-after.md) | `stable` | `direct` |
-| [`cue-before`](cue-before.md) | `stable` | `direct` |
-| [`cue-after`](cue-after.md) | `stable` | `direct` |
+| [`speak`](speak.md) | `speak:` | — |
+| [`voice-family`](voice-family.md) | `voice-family:` | `advanced`, `browser-gated` |
+| [`voice-rate`](voice-rate.md) | `voice-rate:` | `advanced`, `browser-gated` |
+| [`voice-pitch`](voice-pitch.md) | `voice-pitch:` | `advanced`, `browser-gated` |
+| [`voice-range`](voice-range.md) | `voice-range:` | `advanced`, `browser-gated` |
+| [`voice-volume`](voice-volume.md) | `voice-volume:` | `advanced`, `browser-gated` |
+| [`voice-stress`](voice-stress.md) | `voice-stress:` | `advanced`, `browser-gated` |
+| [`voice-balance`](voice-balance.md) | `voice-balance:` | `advanced`, `browser-gated` |
+| [`voice-duration`](voice-duration.md) | `voice-duration:` | `advanced`, `browser-gated` |
+| [`pause-before`](pause-before.md) | `pause-before:` | — |
+| [`pause-after`](pause-after.md) | `pause-after:` | — |
+| [`rest-before`](rest-before.md) | `rest-before:` | — |
+| [`rest-after`](rest-after.md) | `rest-after:` | — |
+| [`cue-before`](cue-before.md) | `cue-before:` | — |
+| [`cue-after`](cue-after.md) | `cue-after:` | — |
 
 [Back to the Standard property index](../index.md).

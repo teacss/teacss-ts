@@ -1,16 +1,14 @@
 # `spatial-navigation-action`
 
-Chooses whether directional navigation in a scroll container moves focus or scrolls. TeaCSS exposes it through the spatial-nav-action: token prefix.
+Chooses whether directional navigation in a scroll container moves focus or scrolls.
 
-Standard category: [navigations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `spatial-nav-action:` | named forms `auto`, `focus`, `scroll` | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `spatial-nav-action:auto`, `spatial-nav-action:focus`, `spatial-nav-action:scroll` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `spatial-nav-action:` | named forms `auto`, `focus`, `scroll`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `spatial-nav-action:auto`, `spatial-nav-action:focus`, `spatial-nav-action:scroll` |
 
 ## Notes
 

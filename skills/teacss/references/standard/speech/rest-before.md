@@ -1,13 +1,11 @@
 # `rest-before`
 
-Controls rest before, one part of CSS Speech aural rendering and speech synthesis. TeaCSS exposes it through the rest-before: token prefix.
+Controls rest before, one part of CSS Speech aural rendering and speech synthesis.
 
-Standard category: [speech](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `rest-before:` | named forms `none`, `x-weak`, `weak`, `medium`, `strong`, `x-strong`; numbers such as `120`; times such as `1s` | variable `$name` / `$name\|fallback`, CSS-wide keywords | `rest-before:none`, `rest-before:x-weak`, `rest-before:weak` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `rest-before:` | named forms `none`, `x-weak`, `weak`, `medium`, `strong`, `x-strong`; numbers such as `120`; times such as `1s`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rest-before:none`, `rest-before:x-weak`, `rest-before:weak` |

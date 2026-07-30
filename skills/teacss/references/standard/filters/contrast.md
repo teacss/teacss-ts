@@ -1,16 +1,16 @@
 # `contrast`
 
-Applies a contrast filter to the element, changing rendered pixels without changing layout. TeaCSS exposes it through the contrast: token prefix.
+Applies a contrast filter to the element, changing rendered pixels without changing layout.
 
-Standard category: [filters](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [filters composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `contrast:` | numbers such as `0`, `5`, `10` | variable `$name` / `$name\|fallback` | `contrast:0`, `contrast:5`, `contrast:10` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `contrast:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `contrast:0`, `contrast:5`, `contrast:10` |
 
 ## Notes
 

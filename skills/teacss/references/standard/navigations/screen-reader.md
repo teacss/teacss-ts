@@ -1,16 +1,14 @@
 # `screen-reader`
 
-Provides utilities for visually hiding content while keeping it available to assistive technology, or restoring it visually. TeaCSS exposes it through the sr: token prefix.
+Provides utilities for visually hiding content while keeping it available to assistive technology, or restoring it visually.
 
-Standard category: [navigations](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `sr:` | named forms `only`, `visible` | no generic escape hatch | `sr:only`, `sr:visible` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `sr:` | named forms `only`, `visible` | `sr:only`, `sr:visible` |
 
 ## Notes
 

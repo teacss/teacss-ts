@@ -1,16 +1,14 @@
 # `view-transition-scope`
 
-Limits the scope that contributes to a View Transition. TeaCSS exposes it through the view-transition-scope: token prefix.
+Limits the scope that contributes to a View Transition.
 
-Standard category: [transitions](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+## Accepted forms
 
-## Value model
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
-
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `view-transition-scope:` | named forms `none`, `all`; arbitrary CSS `[value]` (e.g. `[none]`); variable `$name` (e.g. `$viewTransitionScope`) | arbitrary `[value]`, variable `$name` / `$name\|fallback`, CSS-wide keywords | `view-transition-scope:none`, `view-transition-scope:[none]`, `view-transition-scope:$viewTransitionScope` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `view-transition-scope:` | named forms `none`, `all`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `view-transition-scope:none`, `view-transition-scope:[none]`, `view-transition-scope:$viewTransitionScope` |
 
 ## Notes
 

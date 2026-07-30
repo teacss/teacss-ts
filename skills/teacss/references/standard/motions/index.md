@@ -1,13 +1,13 @@
 # Standard: motions
 
-This category contains 5 focused property references. Open only the property needed for the current task.
+This category contains 5 focused property references. Stable, direct rules are the default; the Notes column shows exceptions.
 
-| Property | Tier | Kind |
+| Property | Public forms | Notes |
 | --- | --- | --- |
-| [`offset-path`](offset-path.md) | `stable` | `direct` |
-| [`offset-distance`](offset-distance.md) | `stable` | `direct` |
-| [`offset-rotate`](offset-rotate.md) | `stable` | `direct` |
-| [`offset-anchor`](offset-anchor.md) | `stable` | `direct` |
-| [`offset-position`](offset-position.md) | `stable` | `direct` |
+| [`offset-path`](offset-path.md) | `offset-path:` | — |
+| [`offset-distance`](offset-distance.md) | `offset-distance:` | — |
+| [`offset-rotate`](offset-rotate.md) | `offset-rotate:` | — |
+| [`offset-anchor`](offset-anchor.md) | `offset-anchor:` | — |
+| [`offset-position`](offset-position.md) | `offset-position:` | — |
 
 [Back to the Standard property index](../index.md).

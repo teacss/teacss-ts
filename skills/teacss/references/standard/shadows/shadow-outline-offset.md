@@ -1,16 +1,16 @@
 # `shadow-outline-offset`
 
-Adds space between a shadow outline effect and the element by setting the outline offset width. TeaCSS exposes it through the shadow-outline-offset: token prefix.
+Adds space between a shadow outline effect and the element by setting the outline offset width.
 
-Standard category: [shadows](index.md). Apply shared importance and suffix conditions through the [syntax reference](../../syntax.md).
+See [shadows composition](index.md) before combining this form with related utilities.
 
-## Value model
+## Accepted forms
 
-Rows summarize value families. Named forms and examples are safe spellings, not an exhaustive grammar; generic forms are prefix-specific.
+Names shown are valid; do not infer others. Custom values require a listed arbitrary or variable form.
 
-| Form | Value families and representative spellings | Generic forms | Examples |
-| --- | --- | --- | --- |
-| `shadow-outline-offset:` | numbers such as `0`, `1`, `2` | variable `$name` / `$name\|fallback` | `shadow-outline-offset:0`, `shadow-outline-offset:1`, `shadow-outline-offset:2` |
+| Form | Accepted values | Examples |
+| --- | --- | --- |
+| `shadow-outline-offset:` | numbers such as `0`, `1`, `2`; variable `$name` / `$name\|fallback` | `shadow-outline-offset:0`, `shadow-outline-offset:1`, `shadow-outline-offset:2` |
 
 ## Notes
 
