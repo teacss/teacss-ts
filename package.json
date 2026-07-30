@@ -58,7 +58,7 @@
     "@rsbuild/core": "^2.1.8",
     "@rsbuild/plugin-react": "^2.1.0",
     "@rsbuild/plugin-svgr": "^2.0.5",
-    "@storybook/addon-themes": "^10.5.4",
+    "@storybook/addon-themes": "^10.5.5",
     "@storybook/react": "^10.5.4",
     "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
