@@ -1,7 +1,10 @@
 import { createDefiner, type VariantProps } from "@teacss/classes";
 
 // @ts-expect-error @teacss/classes exposes the factory, not an integration-owned definer.
-import { defineRecipe as removedDefineRecipe } from "@teacss/classes";
+import { defineRecipe as removedClassesDefineRecipe } from "@teacss/classes";
+
+// @ts-expect-error @teacss/classes exposes the factory, not a pre-bound recipe.
+import { recipe as removedClassesRecipe } from "@teacss/classes";
 
 // @ts-expect-error @teacss/classes does not expose any pre-bound dr definer.
 import { dr as removedDr } from "@teacss/classes";
@@ -9,7 +12,10 @@ import { dr as removedDr } from "@teacss/classes";
 // @ts-expect-error createDefiner is owned only by @teacss/classes.
 import { createDefiner as createDefinerFromTeacss } from "teacss";
 
-// @ts-expect-error The short teacss definer name was removed in favor of defineRecipe.
+// @ts-expect-error The previous teacss definer name was removed in favor of recipe.
+import { defineRecipe as removedTeacssDefineRecipe } from "teacss";
+
+// @ts-expect-error The short teacss definer name was removed in favor of recipe.
 import { dr as removedTeacssDr } from "teacss";
 
 // @ts-expect-error Recipe is intentionally not a public type export.
@@ -24,7 +30,7 @@ type PublicRecipeMerger = import("@teacss/classes").RecipeMerger;
 // @ts-expect-error PartProps is intentionally not a public type export.
 type PublicPartProps = import("@teacss/classes").PartProps;
 
-const defineRecipe = createDefiner({
+const fixtureDefiner = createDefiner({
   merge: () => "",
 });
 
@@ -44,7 +50,7 @@ createDefiner({ merge: "not-callable" });
 // @ts-expect-error Fresh createDefiner options reject unknown fields.
 createDefiner({ merge: () => "", unknown: undefined });
 
-defineRecipe({
+fixtureDefiner({
   // @ts-expect-error Arbitrary functions are not branded recipes.
   extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
   styles: {
@@ -58,7 +64,7 @@ const forgedCarrierFunction = (_marker: "@teacss/classes/recipe-state/v1", _impo
 // @ts-expect-error A copied legacy carrier signature is not a Recipe and extracts never.
 const forgedCarrierProps: VariantProps<typeof forgedCarrierFunction> = { tone: "neutral" };
 
-defineRecipe({
+fixtureDefiner({
   // @ts-expect-error A copied legacy carrier signature is not an extendable Recipe.
   extend: forgedCarrierFunction,
   styles: {
@@ -66,7 +72,7 @@ defineRecipe({
   },
 });
 
-const choices = defineRecipe({
+const choices = fixtureDefiner({
   styles: {
     root: "",
   },
@@ -81,7 +87,7 @@ const choices = defineRecipe({
 choices({ tone: "missing" });
 
 // @ts-expect-error Package declarations reject unknown targets.
-defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
 const oldPartsDefinition = {
   parts: {
@@ -89,50 +95,50 @@ const oldPartsDefinition = {
   },
 };
 const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
-const singleParent = defineRecipe({ styles: "" });
-const multiParent = defineRecipe({ styles: { icon: "" } });
+const singleParent = fixtureDefiner({ styles: "" });
+const multiParent = fixtureDefiner({ styles: { icon: "" } });
 
 // @ts-expect-error Published declarations still require styles without extend.
-defineRecipe({});
+fixtureDefiner({});
 
 // @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; only compound entries may use parts to broadcast a string.
-defineRecipe(oldPartsDefinition);
+fixtureDefiner(oldPartsDefinition);
 
 // @ts-expect-error Published declarations require a string-or-object styles union to be narrowed.
-defineRecipe({ styles: ambiguousStyles });
+fixtureDefiner({ styles: ambiguousStyles });
 
 // @ts-expect-error Published declarations reject object styles when extending a single-element parent.
-defineRecipe({ extend: singleParent, styles: { icon: "" } });
+fixtureDefiner({ extend: singleParent, styles: { icon: "" } });
 
 // @ts-expect-error Published declarations reject string styles when extending a multi-element parent.
-defineRecipe({ extend: multiParent, styles: "" });
+fixtureDefiner({ extend: multiParent, styles: "" });
 
 // @ts-expect-error Published declarations reject unknown broadcast targets.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root", "missing"], className: "p:2" }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root", "missing"], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require at least one broadcast target.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require broadcast parts to be an array.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: "root", className: "p:2" }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: "root", className: "p:2" }] });
 
 // @ts-expect-error Published declarations require a primitive string when parts is present.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: ["p:2"] }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: ["p:2"] }] });
 
 // @ts-expect-error Published declarations do not combine broadcast parts with the precise target-map form.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: { root: "p:2" } }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: { root: "p:2" } }] });
 
 // @ts-expect-error Single-element compound entries cannot use parts.
-defineRecipe({ styles: "", compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+fixtureDefiner({ styles: "", compoundVariants: [{ parts: ["root"], className: "p:2" }] });
 
 const optionalPartsCompound: { parts?: readonly ["root"]; className: string } = {
   className: "p:2",
 };
 // @ts-expect-error Published declarations reject optional parts because the compound output form must be statically stable.
-defineRecipe({ styles: { root: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
 
 // @ts-expect-error parts is reserved for compound broadcast targets, not variant names.
-defineRecipe({ styles: { root: "" }, variants: { parts: { visible: { root: "" } } } });
+fixtureDefiner({ styles: { root: "" }, variants: { parts: { visible: { root: "" } } } });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };
@@ -153,74 +159,76 @@ const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = { 
 const unionChoices = (Math.random() > 0.5 ? { neutral: { root: "" } } : { accent: { root: "" } }) as
   | { neutral: { root: string } }
   | { accent: { root: string } };
-const firstParent = defineRecipe({ styles: { root: "", icon: "" } });
-const secondParent = defineRecipe({ styles: { root: "", label: "" } });
+const firstParent = fixtureDefiner({ styles: { root: "", icon: "" } });
+const secondParent = fixtureDefiner({ styles: { root: "", label: "" } });
 const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
 const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
 // @ts-expect-error Published declarations reject optional part keys.
-defineRecipe({ styles: optionalParts });
+fixtureDefiner({ styles: optionalParts });
 
 // @ts-expect-error Published declarations reject open string part indexes.
-defineRecipe({ styles: openParts });
+fixtureDefiner({ styles: openParts });
 
 // @ts-expect-error Published declarations reject open numeric part indexes.
-defineRecipe({ styles: numericOpenParts });
+fixtureDefiner({ styles: numericOpenParts });
 
 // @ts-expect-error Published declarations reject template part indexes.
-defineRecipe({ styles: templateOpenParts });
+fixtureDefiner({ styles: templateOpenParts });
 
 // @ts-expect-error Published declarations reject union-valued part schemas.
-defineRecipe({ styles: unionParts });
+fixtureDefiner({ styles: unionParts });
 
 // @ts-expect-error Published declarations reject optional variant keys.
-defineRecipe({ styles: { root: "" }, variants: optionalVariants });
+fixtureDefiner({ styles: { root: "" }, variants: optionalVariants });
 
 // @ts-expect-error Published declarations reject open variant indexes.
-defineRecipe({ styles: { root: "" }, variants: openVariants });
+fixtureDefiner({ styles: { root: "" }, variants: openVariants });
 
 // @ts-expect-error Published declarations reject open numeric variant indexes.
-defineRecipe({ styles: { root: "" }, variants: numericOpenVariants });
+fixtureDefiner({ styles: { root: "" }, variants: numericOpenVariants });
 
 // @ts-expect-error Published declarations reject template variant indexes.
-defineRecipe({ styles: { root: "" }, variants: templateOpenVariants });
+fixtureDefiner({ styles: { root: "" }, variants: templateOpenVariants });
 
 // @ts-expect-error Published declarations reject union-valued variant schemas.
-defineRecipe({ styles: { root: "" }, variants: unionVariants });
+fixtureDefiner({ styles: { root: "" }, variants: unionVariants });
 
 // @ts-expect-error Published declarations reject optional choice keys.
-defineRecipe({ styles: { root: "" }, variants: { tone: optionalChoices } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: optionalChoices } });
 
 // @ts-expect-error Published declarations reject open choice indexes.
-defineRecipe({ styles: { root: "" }, variants: { tone: openChoices } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: openChoices } });
 
 // @ts-expect-error Published declarations reject open numeric choice indexes.
-defineRecipe({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
 
 // @ts-expect-error Published declarations reject template choice indexes.
-defineRecipe({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
 
 // @ts-expect-error Published declarations reject union-valued choice schemas.
-defineRecipe({ styles: { root: "" }, variants: { tone: unionChoices } });
+fixtureDefiner({ styles: { root: "" }, variants: { tone: unionChoices } });
 
 // @ts-expect-error Published declarations reject union-valued parents.
-defineRecipe({ extend: unionParent, styles: { root: "" } });
+fixtureDefiner({ extend: unionParent, styles: { root: "" } });
 
 // @ts-expect-error Published declarations require conditional parents to be narrowed.
-defineRecipe({ extend: optionalParent, styles: { root: "" } });
+fixtureDefiner({ extend: optionalParent, styles: { root: "" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ part spelling.
-defineRecipe({ styles: { root: "", __proto__: "not-an-own-part" } });
+fixtureDefiner({ styles: { root: "", __proto__: "not-an-own-part" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ variant spelling.
-defineRecipe({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
+fixtureDefiner({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
-defineRecipe({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+fixtureDefiner({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 
 void createDefinerFromTeacss;
 void removedDr;
-void removedDefineRecipe;
+void removedClassesDefineRecipe;
+void removedClassesRecipe;
+void removedTeacssDefineRecipe;
 void removedTeacssDr;
 void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);

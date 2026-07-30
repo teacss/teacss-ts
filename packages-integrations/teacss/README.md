@@ -7,7 +7,7 @@ Readable utilities for humans. Predictable syntax for AI agents.
 ## Purpose
 
 `teacss` is the application-facing, all-in-one package. Its root entry provides
-the official `cn` and `defineRecipe` runtime helpers plus Standard preset
+the official `cn` and `recipe` runtime helpers plus Standard preset
 constant tables, while its subpaths expose the engine, official presets, and
 supported build integrations from one dependency.
 
@@ -121,13 +121,13 @@ Grouped utilities can share the same condition:
 
 ## Runtime Recipes
 
-The all-in-one entry exports `defineRecipe`, bound once to its exact official
+The all-in-one entry exports `recipe`, bound once to its exact official
 `cn`:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { recipe, type ClassProp, type VariantProps } from "teacss";
 
-const badge = defineRecipe({
+const badge = recipe({
   styles: "d:inline-flex align-items:center radius:full p-x:2",
   variants: {
     tone: {
@@ -162,7 +162,7 @@ choices and compound outputs are strings; the recipe call accepts variants plus
 Use a non-empty object `styles` value for multiple elements:
 
 ```ts
-const button = defineRecipe({
+const button = recipe({
   styles: {
     container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -244,7 +244,7 @@ fragments, and existing named styles. If a child declares `styles`, it must keep
 that mode; an object child may add new names:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = recipe({
   extend: button,
   variants: {
     emphasis: {
@@ -255,7 +255,7 @@ const primaryButton = defineRecipe({
   },
 });
 
-const strongBadge = defineRecipe({
+const strongBadge = recipe({
   extend: badge,
   styles: "font-weight:700",
 });
@@ -266,14 +266,14 @@ supported; the superseded top-level definition field `parts` is not accepted
 as a compatibility alias.
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
-integration creates its own `defineRecipe` from the official `cn`; custom
+integration creates its own `recipe` from the official `cn`; custom
 integrations follow the same boundary with their own merger:
 
 ```ts
 import { createDefiner, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });
+export const recipe = createDefiner({ merge });
 ```
 
 `createDefiner` and its type-only `RecipeDefiner` return type are intentionally

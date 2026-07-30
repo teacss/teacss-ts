@@ -549,7 +549,7 @@ const classesParent = defineClassesRecipeA({
     root: "classes:parent",
   },
 });
-const normalParent = normalA.defineRecipe({
+const normalParent = normalA.recipe({
   styles: {
     root: "normal:parent",
   },
@@ -572,7 +572,7 @@ const results = [
     }),
   ),
   capture("normal teacss runtime copies", () =>
-    normalB.defineRecipe({
+    normalB.recipe({
       extend: normalParent,
       styles: {
         root: "normal:child",

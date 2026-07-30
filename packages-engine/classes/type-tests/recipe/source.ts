@@ -1,15 +1,15 @@
 import { type ConflictMeta, createDefiner, createMerger, type VariantProps } from "@teacss/classes";
-import { defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+import { type VariantProps as NormalVariantProps, recipe as normalRecipe } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
 
-const defineRecipe = createDefiner({
+const fixtureDefiner = createDefiner({
   merge: () => "",
 });
 
 function assertSourceEntryInference() {
-  const normal = defineNormalRecipe({
+  const normal = normalRecipe({
     styles: {
       root: "",
       icon: "",
@@ -22,7 +22,7 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const generated = defineRecipe({
+  const generated = fixtureDefiner({
     styles: {
       root: "",
     },
@@ -34,10 +34,10 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const defineCustomRecipe = createDefiner({
+  const customRecipe = createDefiner({
     merge: (...inputs) => inputs.join(" > "),
   });
-  const custom = defineCustomRecipe({
+  const custom = customRecipe({
     styles: {
       root: "",
     },
@@ -67,7 +67,7 @@ function assertSourceEntryInference() {
   void invalidExtractedDefinerOptions;
 
   // @ts-expect-error Generated definers reject callable definitions.
-  defineRecipe(callableDefinition);
+  fixtureDefiner(callableDefinition);
 
   // @ts-expect-error Public recipes reject callable props.
   normal(callableRecipeProps);
@@ -121,7 +121,7 @@ function assertNamedInterfaceInference() {
   const conflicts: ConflictMeta<Keywords, Overlaps> = { keywords, overlaps };
   const invalidKeywords: InvalidKeywords = { p: Symbol("invalid") };
   const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
-  const recipe = defineRecipe({
+  const recipe = fixtureDefiner({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
     styles: { icon: "", root: "" } as Parts,
     variants: {
@@ -214,22 +214,22 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  defineRecipe({ styles, variants: optionalInvalidVariants });
+  fixtureDefiner({ styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use known styles.
-  defineRecipe({ styles, variants: unionInvalidVariants });
+  fixtureDefiner({ styles, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  defineRecipe({ styles, variants: unionInvalidValueVariants });
+  fixtureDefiner({ styles, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as public styles records.
-  defineRecipe({ styles: callableParts });
+  fixtureDefiner({ styles: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  defineRecipe({ styles, variants: { tone: { neutral: callableTarget } } });
+  fixtureDefiner({ styles, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  defineRecipe({ compoundVariants: [callableCompoundEntry], styles, variants: { tone: { neutral: { root: "" } } } });
+  fixtureDefiner({ compoundVariants: [callableCompoundEntry], styles, variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;

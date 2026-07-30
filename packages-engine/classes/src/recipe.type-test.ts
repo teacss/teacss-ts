@@ -1,6 +1,6 @@
 import { type ClassProp, type ConflictMeta, createDefiner, createMerger, type VariantProps } from "./index";
 
-const defineRecipe = createDefiner({
+const typeTestDefiner = createDefiner({
   merge: () => "",
 });
 
@@ -9,7 +9,7 @@ type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Val
 type Assert<Condition extends true> = Condition;
 
 function assertStylesModes() {
-  const plainSingle = defineRecipe({
+  const plainSingle = typeTestDefiner({
     styles: "p:2",
   });
   const plainSingleProps: VariantProps<typeof plainSingle> = {};
@@ -30,7 +30,7 @@ function assertStylesModes() {
   const classNamePlainSingleProps: VariantProps<typeof plainSingle> = { className: "p:4" };
   void classNamePlainSingleProps;
 
-  const single = defineRecipe({
+  const single = typeTestDefiner({
     styles: "d:inline-flex p:2",
     variants: {
       tone: {
@@ -55,7 +55,7 @@ function assertStylesModes() {
   void (0 as unknown as SingleResult);
   void (0 as unknown as SingleVariantKeys);
 
-  const multipart = defineRecipe({
+  const multipart = typeTestDefiner({
     styles: {
       container: "d:grid",
       header: "font-weight:700",
@@ -70,15 +70,15 @@ function assertStylesModes() {
   multipart({ className: "p:4" });
 
   // @ts-expect-error The superseded parts field is not a recipe definition field.
-  defineRecipe({ parts: { root: "" } });
+  typeTestDefiner({ parts: { root: "" } });
 
   // @ts-expect-error Top-level arrays are ambiguous and cannot select a styles mode.
-  defineRecipe({ styles: ["p:2"] });
+  typeTestDefiner({ styles: ["p:2"] });
 
   // @ts-expect-error Multi-element styles require at least one named style.
-  defineRecipe({ styles: {} });
+  typeTestDefiner({ styles: {} });
 
-  const singleChild = defineRecipe({
+  const singleChild = typeTestDefiner({
     extend: single,
     styles: "radius:2x",
     variants: {
@@ -87,7 +87,7 @@ function assertStylesModes() {
       },
     },
   });
-  const multiChild = defineRecipe({
+  const multiChild = typeTestDefiner({
     extend: multipart,
     styles: {
       icon: "inline-size:4x",
@@ -99,20 +99,20 @@ function assertStylesModes() {
   multiChild().icon();
 
   // @ts-expect-error Single-element parents cannot be extended by object styles.
-  defineRecipe({ extend: single, styles: { icon: "" } });
+  typeTestDefiner({ extend: single, styles: { icon: "" } });
 
   // @ts-expect-error Multi-element parents cannot be extended by string styles.
-  defineRecipe({ extend: multipart, styles: "" });
+  typeTestDefiner({ extend: multipart, styles: "" });
 
   // @ts-expect-error Single-element variant outputs must be primitive strings.
-  defineRecipe({ styles: "", variants: { tone: { neutral: ["p:2"] } } });
+  typeTestDefiner({ styles: "", variants: { tone: { neutral: ["p:2"] } } });
 
   // @ts-expect-error Single-element compound output must be a primitive string.
-  defineRecipe({ styles: "", compoundVariants: [{ className: { root: "p:2" } }] });
+  typeTestDefiner({ styles: "", compoundVariants: [{ className: { root: "p:2" } }] });
 
   const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
   // @ts-expect-error Callers must narrow styles before selecting a recipe shape.
-  defineRecipe({ styles: ambiguousStyles });
+  typeTestDefiner({ styles: ambiguousStyles });
 }
 
 function assertCreateDefinerOptions() {
@@ -303,7 +303,7 @@ function assertNamedInterfaceInputs() {
     },
   };
   const compoundVariants: readonly CompoundEntry[] = [{ className: { root: "" }, tone: "neutral" }];
-  const recipe = defineRecipe({ compoundVariants, styles, variants });
+  const recipe = typeTestDefiner({ compoundVariants, styles, variants });
   const invalidVariants: InvalidVariants = { tone: { neutral: { missing: "", root: "" } } };
   const optionalInvalidVariants: OptionalInvalidVariants = { tone: { neutral: { missing: undefined, root: "" } } };
   const unionInvalidVariants: UnionInvalidVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { missing: "", root: "" } } };
@@ -333,58 +333,58 @@ function assertNamedInterfaceInputs() {
   const arrayPartProps = Object.assign([], { className: "p:2", tone: "neutral" as const });
 
   // @ts-expect-error Named choice outputs reject unknown style targets.
-  defineRecipe({ styles, variants: invalidVariants });
+  typeTestDefiner({ styles, variants: invalidVariants });
 
   // @ts-expect-error Optional unknown target keys cannot bypass named choice validation.
-  defineRecipe({ styles, variants: optionalInvalidVariants });
+  typeTestDefiner({ styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error An invalid branch cannot hide behind a safe union branch.
-  defineRecipe({ styles, variants: unionInvalidVariants });
+  typeTestDefiner({ styles, variants: unionInvalidVariants });
 
   // @ts-expect-error An invalid value cannot hide behind a safe union branch.
-  defineRecipe({ styles, variants: unionInvalidValueVariants });
+  typeTestDefiner({ styles, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Open choice targets cannot promise that every runtime key is a part.
-  defineRecipe({ styles, variants: openInvalidVariants });
+  typeTestDefiner({ styles, variants: openInvalidVariants });
 
   // @ts-expect-error Named compound outputs reject unknown style targets.
-  defineRecipe({ compoundVariants: invalidCompoundVariants, styles, variants });
+  typeTestDefiner({ compoundVariants: invalidCompoundVariants, styles, variants });
 
   // @ts-expect-error An invalid compound branch cannot hide behind a safe union branch.
-  defineRecipe({ compoundVariants: unionInvalidCompoundVariants, styles, variants });
+  typeTestDefiner({ compoundVariants: unionInvalidCompoundVariants, styles, variants });
 
   // @ts-expect-error An invalid compound value cannot hide behind a safe union branch.
-  defineRecipe({ compoundVariants: unionInvalidValueCompoundVariants, styles, variants });
+  typeTestDefiner({ compoundVariants: unionInvalidValueCompoundVariants, styles, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a styles record.
-  defineRecipe({ styles: callableParts });
+  typeTestDefiner({ styles: callableParts });
 
   // @ts-expect-error Arrays cannot masquerade as a styles record.
-  defineRecipe({ styles: arrayParts });
+  typeTestDefiner({ styles: arrayParts });
 
   // @ts-expect-error Callable objects cannot masquerade as a variants record.
-  defineRecipe({ styles, variants: callableVariants });
+  typeTestDefiner({ styles, variants: callableVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice table.
-  defineRecipe({ styles, variants: variantsWithCallableChoices });
+  typeTestDefiner({ styles, variants: variantsWithCallableChoices });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice target.
-  defineRecipe({ styles, variants: variantsWithCallableTarget });
+  typeTestDefiner({ styles, variants: variantsWithCallableTarget });
 
   // @ts-expect-error Arrays cannot masquerade as a choice target.
-  defineRecipe({ styles, variants: variantsWithArrayTarget });
+  typeTestDefiner({ styles, variants: variantsWithArrayTarget });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound target.
-  defineRecipe({ compoundVariants: compoundsWithCallableTarget, styles, variants });
+  typeTestDefiner({ compoundVariants: compoundsWithCallableTarget, styles, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound entry.
-  defineRecipe({ compoundVariants: [callableCompoundEntry], styles, variants });
+  typeTestDefiner({ compoundVariants: [callableCompoundEntry], styles, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a complete recipe definition.
-  defineRecipe(callableDefinition);
+  typeTestDefiner(callableDefinition);
 
   // @ts-expect-error Arrays cannot masquerade as a complete recipe definition.
-  defineRecipe(arrayDefinition);
+  typeTestDefiner(arrayDefinition);
 
   // @ts-expect-error Callable objects cannot masquerade as recipe props.
   recipe(callableRecipeProps);
@@ -398,7 +398,7 @@ function assertNamedInterfaceInputs() {
   // @ts-expect-error Arrays cannot masquerade as style resolver props.
   recipe().root(arrayPartProps);
 
-  defineRecipe({ compoundVariants: safeCompoundVariants, styles, variants: safeVariants });
+  typeTestDefiner({ compoundVariants: safeCompoundVariants, styles, variants: safeVariants });
 
   createMerger()(flags);
   createMerger({ conflicts })("p:1");
@@ -415,7 +415,7 @@ function assertNamedInterfaceInputs() {
 }
 
 function assertStylesAndTargets() {
-  const rootOnly = defineRecipe({
+  const rootOnly = typeTestDefiner({
     styles: {
       root: undefined,
     },
@@ -452,7 +452,7 @@ function assertStylesAndTargets() {
   // @ts-expect-error This object-mode recipe has no variant selections.
   rootOnly({ tone: undefined });
 
-  const multipart = defineRecipe({
+  const multipart = typeTestDefiner({
     styles: {
       root: "d:flex",
       icon: "inline-size:4x",
@@ -512,22 +512,22 @@ function assertStylesAndTargets() {
   multipartResult.icon({ unknown: "value" });
 
   // @ts-expect-error Standalone definitions require styles.
-  defineRecipe({});
+  typeTestDefiner({});
 
   // @ts-expect-error Multi-element definitions require at least one named style.
-  defineRecipe({ styles: {} });
+  typeTestDefiner({ styles: {} });
 
   // @ts-expect-error Choice outputs must be style-target maps, not naked classes.
-  defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
 
   // @ts-expect-error Choice outputs reject unknown style targets.
-  defineRecipe({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
   // @ts-expect-error Compound outputs reject unknown style targets.
-  defineRecipe({ styles: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
+  typeTestDefiner({ styles: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
 
   // @ts-expect-error Compound conditions reject unknown variants.
-  defineRecipe({
+  typeTestDefiner({
     styles: { root: "" },
     compoundVariants: [
       {
@@ -537,14 +537,14 @@ function assertStylesAndTargets() {
     ],
   });
 
-  defineRecipe({
+  typeTestDefiner({
     styles: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error Compound conditions require a non-empty array when written as OR.
     compoundVariants: [{ tone: [], className: { root: "p:2" } }],
   });
 
-  defineRecipe({
+  typeTestDefiner({
     styles: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error An own undefined compound condition is invalid.
@@ -552,10 +552,10 @@ function assertStylesAndTargets() {
   });
 
   // @ts-expect-error Compound className requires at least one style target.
-  defineRecipe({ styles: { root: "" }, compoundVariants: [{ className: {} }] });
+  typeTestDefiner({ styles: { root: "" }, compoundVariants: [{ className: {} }] });
 
   const ignoredCompoundSymbol = Symbol("ignored-compound-field");
-  defineRecipe({
+  typeTestDefiner({
     styles: { root: "" },
     variants: {
       1: {
@@ -572,12 +572,12 @@ function assertStylesAndTargets() {
   });
 
   // @ts-expect-error Every variant requires at least one choice.
-  defineRecipe({ styles: { root: "" }, variants: { tone: {} } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: {} } });
 }
 
 function assertCompoundParts() {
   const sharedParts = ["base", "icon"] as const;
-  const local = defineRecipe({
+  const local = typeTestDefiner({
     styles: {
       base: "d:flex",
       icon: "inline-size:4x",
@@ -600,13 +600,13 @@ function assertCompoundParts() {
   local({ tone: "accent" }).base();
   local().icon();
 
-  const parent = defineRecipe({
+  const parent = typeTestDefiner({
     styles: {
       base: "d:flex",
       icon: "inline-size:4x",
     },
   });
-  const inherited = defineRecipe({
+  const inherited = typeTestDefiner({
     extend: parent,
     compoundVariants: [
       {
@@ -615,7 +615,7 @@ function assertCompoundParts() {
       },
     ],
   });
-  const extended = defineRecipe({
+  const extended = typeTestDefiner({
     extend: parent,
     styles: {
       label: "font-weight:700",
@@ -634,38 +634,38 @@ function assertCompoundParts() {
   extended().label();
 
   // @ts-expect-error Shared compound parts must name declared styles.
-  defineRecipe({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "missing"], className: "p:2" }] });
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "missing"], className: "p:2" }] });
 
   // @ts-expect-error Shared compound parts require a non-empty tuple.
-  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
 
   // @ts-expect-error Shared compound parts must be an array.
-  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: "base", className: "p:2" }] });
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: "base", className: "p:2" }] });
 
   // @ts-expect-error Shared compound parts require one primitive string className.
-  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: ["p:2"] }] });
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: ["p:2"] }] });
 
   // @ts-expect-error Shared compound parts cannot be combined with a style-target map.
-  defineRecipe({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: { base: "p:2" } }] });
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: { base: "p:2" } }] });
 
   // @ts-expect-error A multi-element compound without parts still requires a style-target map.
-  defineRecipe({ styles: { base: "" }, compoundVariants: [{ className: "p:2" }] });
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ className: "p:2" }] });
 
   // @ts-expect-error Shared compound parts are only available to multi-element recipes.
-  defineRecipe({ styles: "d:flex", compoundVariants: [{ parts: ["base"], className: "p:2" }] });
+  typeTestDefiner({ styles: "d:flex", compoundVariants: [{ parts: ["base"], className: "p:2" }] });
 
   const optionalPartsCompound: { parts?: readonly ["base"]; className: string } = {
     className: "p:2",
   };
   // @ts-expect-error Optional parts cannot select a stable compound output form.
-  defineRecipe({ styles: { base: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
 
   // @ts-expect-error parts is reserved as the shared compound target selector.
-  defineRecipe({ styles: { base: "", icon: "" }, variants: { parts: { compact: {} } } });
+  typeTestDefiner({ styles: { base: "", icon: "" }, variants: { parts: { compact: {} } } });
 }
 
 function assertRecipeAndPartProps() {
-  const recipe = defineRecipe({
+  const recipe = typeTestDefiner({
     styles: {
       root: "d:flex",
       icon: "",
@@ -762,7 +762,7 @@ function assertRecipeAndPartProps() {
 }
 
 function assertBooleanSelections() {
-  const trueOnly = defineRecipe({
+  const trueOnly = typeTestDefiner({
     styles: {
       root: "",
     },
@@ -785,7 +785,7 @@ function assertBooleanSelections() {
       },
     ],
   });
-  const falseOnly = defineRecipe({
+  const falseOnly = typeTestDefiner({
     styles: {
       root: "",
     },
@@ -797,7 +797,7 @@ function assertBooleanSelections() {
       },
     },
   });
-  const bothSides = defineRecipe({
+  const bothSides = typeTestDefiner({
     styles: {
       root: "",
     },
@@ -810,7 +810,7 @@ function assertBooleanSelections() {
       },
     },
   });
-  const nonBoolean = defineRecipe({
+  const nonBoolean = typeTestDefiner({
     styles: {
       root: "",
     },
@@ -856,7 +856,7 @@ function assertBooleanSelections() {
 }
 
 function assertNumericAndEmptySelections() {
-  const canonicalNumbers = defineRecipe({
+  const canonicalNumbers = typeTestDefiner({
     styles: {
       root: "",
       0: "",
@@ -880,7 +880,7 @@ function assertNumericAndEmptySelections() {
       empty: "",
     },
   });
-  const nonCanonicalNumbers = defineRecipe({
+  const nonCanonicalNumbers = typeTestDefiner({
     styles: {
       root: "",
     },
@@ -949,7 +949,7 @@ function assertNumericAndEmptySelections() {
 }
 
 function assertExtensionInference() {
-  const parent = defineRecipe({
+  const parent = typeTestDefiner({
     styles: {
       root: "d:flex",
       icon: "inline-size:4x",
@@ -967,7 +967,7 @@ function assertExtensionInference() {
       },
     },
   });
-  const child = defineRecipe({
+  const child = typeTestDefiner({
     extend: parent,
     styles: {
       root: "",
@@ -1008,7 +1008,7 @@ function assertExtensionInference() {
       },
     ],
   });
-  const nested = defineRecipe({
+  const nested = typeTestDefiner({
     extend: child,
     styles: {
       root: "",
@@ -1059,7 +1059,7 @@ function assertExtensionInference() {
   // @ts-expect-error Extending does not add child styles to the parent result.
   parentResult.label();
 
-  defineRecipe({
+  typeTestDefiner({
     // @ts-expect-error Arbitrary functions are not valid parents.
     extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
     styles: {
@@ -1069,7 +1069,7 @@ function assertExtensionInference() {
 }
 
 function assertExtensionInferenceWithoutStyles() {
-  const singleParent = defineRecipe({
+  const singleParent = typeTestDefiner({
     styles: "d:inline-flex",
     variants: {
       tone: {
@@ -1077,7 +1077,7 @@ function assertExtensionInferenceWithoutStyles() {
       },
     },
   });
-  const singleChild = defineRecipe({
+  const singleChild = typeTestDefiner({
     extend: singleParent,
     variants: {
       tone: {
@@ -1099,7 +1099,7 @@ function assertExtensionInferenceWithoutStyles() {
       },
     ],
   });
-  const inheritedSingle = defineRecipe({
+  const inheritedSingle = typeTestDefiner({
     extend: singleParent,
   });
   const explicitUndefinedStyles = {
@@ -1108,7 +1108,7 @@ function assertExtensionInferenceWithoutStyles() {
   };
 
   // @ts-expect-error Inherited styles may be omitted, but not explicitly set to undefined.
-  defineRecipe(explicitUndefinedStyles);
+  typeTestDefiner(explicitUndefinedStyles);
   const singleResult = singleChild({
     tone: "neutral",
     size: "compact",
@@ -1130,7 +1130,7 @@ function assertExtensionInferenceWithoutStyles() {
   void (0 as unknown as SingleTone);
   void (0 as unknown as InheritedSingleTone);
 
-  const multipartParent = defineRecipe({
+  const multipartParent = typeTestDefiner({
     styles: {
       control: "d:flex",
       icon: "inline-size:4x",
@@ -1143,7 +1143,7 @@ function assertExtensionInferenceWithoutStyles() {
       },
     },
   });
-  const multipartChild = defineRecipe({
+  const multipartChild = typeTestDefiner({
     extend: multipartParent,
     variants: {
       tone: {
@@ -1172,10 +1172,10 @@ function assertExtensionInferenceWithoutStyles() {
       },
     ],
   });
-  const inheritedMultipart = defineRecipe({
+  const inheritedMultipart = typeTestDefiner({
     extend: multipartParent,
   });
-  const variantsOnlyChild = defineRecipe({
+  const variantsOnlyChild = typeTestDefiner({
     extend: multipartParent,
     variants: {
       density: {
@@ -1185,7 +1185,7 @@ function assertExtensionInferenceWithoutStyles() {
       },
     },
   });
-  const compoundsOnlyChild = defineRecipe({
+  const compoundsOnlyChild = typeTestDefiner({
     extend: multipartParent,
     compoundVariants: [
       {
@@ -1196,7 +1196,7 @@ function assertExtensionInferenceWithoutStyles() {
       },
     ],
   });
-  const defaultsOnlyChild = defineRecipe({
+  const defaultsOnlyChild = typeTestDefiner({
     extend: multipartParent,
     defaultVariants: {
       tone: "neutral",
@@ -1236,9 +1236,9 @@ function assertExtensionInferenceWithoutStyles() {
   };
 
   // @ts-expect-error Standalone definitions still require styles.
-  defineRecipe(standaloneWithoutStyles);
+  typeTestDefiner(standaloneWithoutStyles);
 
-  const otherMultipartParent = defineRecipe({
+  const otherMultipartParent = typeTestDefiner({
     styles: {
       label: "",
     },
@@ -1246,10 +1246,10 @@ function assertExtensionInferenceWithoutStyles() {
   const unionParent = Math.random() > 0.5 ? multipartParent : otherMultipartParent;
 
   // @ts-expect-error A union-valued parent must be narrowed before inheriting styles.
-  defineRecipe({ extend: unionParent });
+  typeTestDefiner({ extend: unionParent });
 
   // @ts-expect-error Arbitrary functions remain invalid parents when styles are omitted.
-  defineRecipe({ extend: (_props?: { tone?: "neutral" }) => "not-a-recipe" });
+  typeTestDefiner({ extend: (_props?: { tone?: "neutral" }) => "not-a-recipe" });
 }
 
 function assertStableDefinitionSchemas() {
@@ -1351,13 +1351,13 @@ function assertStableDefinitionSchemas() {
           },
         }
   ) as { neutral: { root: string } } | { accent: { root: string } };
-  const firstParent = defineRecipe({
+  const firstParent = typeTestDefiner({
     styles: {
       root: "",
       icon: "",
     },
   });
-  const secondParent = defineRecipe({
+  const secondParent = typeTestDefiner({
     styles: {
       root: "",
       label: "",
@@ -1367,114 +1367,114 @@ function assertStableDefinitionSchemas() {
   const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
   // @ts-expect-error Optional style keys can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ styles: optionalParts });
+  typeTestDefiner({ styles: optionalParts });
 
   // @ts-expect-error Open string part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ styles: openParts });
+  typeTestDefiner({ styles: openParts });
 
   // @ts-expect-error Open numeric part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ styles: numericOpenParts });
+  typeTestDefiner({ styles: numericOpenParts });
 
   // @ts-expect-error Template part indexes can promise resolvers absent from the runtime snapshot.
-  defineRecipe({ styles: templateOpenParts });
+  typeTestDefiner({ styles: templateOpenParts });
 
   // @ts-expect-error Union-valued part schemas do not have one stable runtime key set.
-  defineRecipe({ styles: unionParts });
+  typeTestDefiner({ styles: unionParts });
 
   // @ts-expect-error Optional variant keys can promise selectors absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: optionalVariants });
+  typeTestDefiner({ styles: { root: "" }, variants: optionalVariants });
 
   // @ts-expect-error Open variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: openVariants });
+  typeTestDefiner({ styles: { root: "" }, variants: openVariants });
 
   // @ts-expect-error Open numeric variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: numericOpenVariants });
+  typeTestDefiner({ styles: { root: "" }, variants: numericOpenVariants });
 
   // @ts-expect-error Template variant indexes can promise selectors absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: templateOpenVariants });
+  typeTestDefiner({ styles: { root: "" }, variants: templateOpenVariants });
 
   // @ts-expect-error Union-valued variant schemas do not have one stable runtime key set.
-  defineRecipe({ styles: { root: "" }, variants: unionVariants });
+  typeTestDefiner({ styles: { root: "" }, variants: unionVariants });
 
   // @ts-expect-error Optional choice keys can promise selections absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: { tone: optionalChoices } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: optionalChoices } });
 
   // @ts-expect-error Open choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: { tone: openChoices } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: openChoices } });
 
   // @ts-expect-error Open numeric choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
 
   // @ts-expect-error Template choice indexes can promise selections absent from the runtime snapshot.
-  defineRecipe({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
 
   // @ts-expect-error Union-valued choice schemas do not have one stable runtime key set.
-  defineRecipe({ styles: { root: "" }, variants: { tone: unionChoices } });
+  typeTestDefiner({ styles: { root: "" }, variants: { tone: unionChoices } });
 
   // @ts-expect-error A union-valued parent cannot safely promise either parent API.
-  defineRecipe({ extend: unionParent, styles: { root: "" } });
+  typeTestDefiner({ extend: unionParent, styles: { root: "" } });
 
   // @ts-expect-error A conditional parent must be narrowed before extension.
-  defineRecipe({ extend: optionalParent, styles: { root: "" } });
+  typeTestDefiner({ extend: optionalParent, styles: { root: "" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own style key.
-  defineRecipe({ styles: { root: "", __proto__: "not-an-own-part" } });
+  typeTestDefiner({ styles: { root: "", __proto__: "not-an-own-part" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own variant key.
-  defineRecipe({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own choice key.
-  defineRecipe({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 }
 
 function assertReservedAndUnknownFields() {
   // @ts-expect-error Part names must contain a non-whitespace character.
-  defineRecipe({ styles: { root: "", " \t": "" } });
+  typeTestDefiner({ styles: { root: "", " \t": "" } });
 
   // @ts-expect-error Variant names must contain a non-whitespace character.
-  defineRecipe({ styles: { root: "" }, variants: { "\n": { compact: {} } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { "\n": { compact: {} } } });
 
   // @ts-expect-error class is a reserved part name.
-  defineRecipe({ styles: { root: "", class: "" } });
+  typeTestDefiner({ styles: { root: "", class: "" } });
 
   // @ts-expect-error className is a reserved part name.
-  defineRecipe({ styles: { root: "", className: "" } });
+  typeTestDefiner({ styles: { root: "", className: "" } });
 
   // @ts-expect-error then is a reserved part name.
-  defineRecipe({ styles: { root: "", then: "" } });
+  typeTestDefiner({ styles: { root: "", then: "" } });
 
   // @ts-expect-error toJSON is a reserved part name.
-  defineRecipe({ styles: { root: "", toJSON: "" } });
+  typeTestDefiner({ styles: { root: "", toJSON: "" } });
 
   // @ts-expect-error toString is a reserved part name.
-  defineRecipe({ styles: { root: "", toString: "" } });
+  typeTestDefiner({ styles: { root: "", toString: "" } });
 
   // @ts-expect-error valueOf is a reserved part name.
-  defineRecipe({ styles: { root: "", valueOf: "" } });
+  typeTestDefiner({ styles: { root: "", valueOf: "" } });
 
   // @ts-expect-error class is a reserved variant name.
-  defineRecipe({ styles: { root: "" }, variants: { class: { compact: {} } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { class: { compact: {} } } });
 
   // @ts-expect-error className is a reserved variant name.
-  defineRecipe({ styles: { root: "" }, variants: { className: { compact: {} } } });
+  typeTestDefiner({ styles: { root: "" }, variants: { className: { compact: {} } } });
 
   // @ts-expect-error Fresh definitions reject unknown fields.
-  defineRecipe({ styles: { root: "" }, unknown: undefined });
+  typeTestDefiner({ styles: { root: "" }, unknown: undefined });
 
   // @ts-expect-error anatomy is superseded and is not accepted.
-  defineRecipe({ styles: { root: "" }, anatomy: undefined });
+  typeTestDefiner({ styles: { root: "" }, anatomy: undefined });
 
   // @ts-expect-error slots is superseded and is not accepted.
-  defineRecipe({ styles: { root: "" }, slots: undefined });
+  typeTestDefiner({ styles: { root: "" }, slots: undefined });
 
   // @ts-expect-error compoundSlots is superseded and is not accepted.
-  defineRecipe({ styles: { root: "" }, compoundSlots: undefined });
+  typeTestDefiner({ styles: { root: "" }, compoundSlots: undefined });
 
   // @ts-expect-error base is not a recipe definition field.
-  defineRecipe({ styles: { root: "" }, base: undefined });
+  typeTestDefiner({ styles: { root: "" }, base: undefined });
 
   // @ts-expect-error defaults is not a recipe definition field.
-  defineRecipe({ styles: { root: "" }, defaults: undefined });
+  typeTestDefiner({ styles: { root: "" }, defaults: undefined });
 }
 
 function assertOpaqueVariantProps() {
@@ -1494,7 +1494,7 @@ function assertOpaqueVariantProps() {
   void (0 as unknown as ForgedCarrierProps);
   void (0 as unknown as NonFunctionProps);
 
-  defineRecipe({
+  typeTestDefiner({
     // @ts-expect-error A function that copies the legacy carrier signature is not an extendable recipe.
     extend: forgedCarrierFunction,
     styles: {
@@ -1509,7 +1509,7 @@ function assertSymbolKeysAreExcluded() {
   const choiceSymbol = Symbol("choice");
   const targetSymbol = Symbol("target");
   const defaultSymbol = Symbol("default");
-  const recipe = defineRecipe({
+  const recipe = typeTestDefiner({
     styles: {
       root: "",
       [partSymbol]: "",

@@ -35,7 +35,8 @@ describe("concept/classes", () => {
     expect(html.includes("cn")).toEqual(true);
     expect(html.includes("p:invalid")).toEqual(true);
     expect(html.includes("aria-pressed")).toEqual(true);
-    expect(html.includes(">defineRecipe</strong>")).toEqual(true);
+    expect(html.includes(">recipe</strong>")).toEqual(true);
+    expect(html.includes(">defineRecipe</strong>")).toEqual(false);
     expect(html.includes(">dr</strong>")).toEqual(false);
     expect(html.includes("short for")).toEqual(false);
     expect(html.includes("styles")).toEqual(true);

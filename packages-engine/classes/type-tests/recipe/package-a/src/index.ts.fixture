@@ -1,7 +1,7 @@
 import { type ClassValue, createDefiner } from "@teacss/classes";
-import { defineRecipe as defineNormalRecipe } from "teacss";
+import { recipe as normalRecipe } from "teacss";
 
-export const normalParent = defineNormalRecipe({
+export const normalParent = normalRecipe({
   styles: {
     root: "d:block p:1",
     icon: "inline-size:4x color:gray-500",
@@ -25,7 +25,7 @@ export const normalParent = defineNormalRecipe({
   },
 });
 
-export const normalSingleParent = defineNormalRecipe({
+export const normalSingleParent = normalRecipe({
   styles: "d:inline-flex p:1",
   variants: {
     tone: {
@@ -41,11 +41,11 @@ function customMerge(...inputs: ClassValue[]): string {
   return inputs.filter((input): input is string => typeof input === "string" && input.length > 0).join(" > ");
 }
 
-export const defineCustomRecipe = createDefiner({
+export const customRecipe = createDefiner({
   merge: customMerge,
 });
 
-export const customParent = defineCustomRecipe({
+export const customParent = customRecipe({
   styles: {
     root: "custom-parent-base",
     icon: "custom-parent-icon",

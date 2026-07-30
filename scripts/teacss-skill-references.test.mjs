@@ -68,7 +68,8 @@ describe("TeaCSS skill", () => {
     expect(forbidden.filter((pattern) => pattern.test(published))).toEqual([]);
     expect(published.includes("teacss.config.*")).toEqual(true);
     expect(published.includes("no `@theme` directive")).toEqual(true);
-    expect(published.includes("`defineRecipe` creates runtime class recipes")).toEqual(true);
+    expect(published.includes("`recipe` creates runtime class recipes")).toEqual(true);
+    expect(published.includes("defineRecipe")).toEqual(false);
     expect(/\bdr\b/.test(published)).toEqual(false);
   });
 
@@ -77,10 +78,11 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, defineRecipe } from "teacss"', "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, recipe } from "teacss"', "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
+    expect(entries.includes("defineRecipe")).toEqual(false);
     expect(contract.includes("## Bundled Reference Map")).toEqual(true);
   });
 

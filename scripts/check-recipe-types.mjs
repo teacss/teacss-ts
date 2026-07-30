@@ -110,7 +110,7 @@ function assertBareImports(packageRoot) {
 
 function assertNamedRecipeDefiner(packageRoot) {
   const declaration = readFileSync(join(packageRoot, "dist/index.d.ts"), "utf8");
-  if (!/export declare const defineCustomRecipe: import\(["']@teacss\/classes["']\)\.RecipeDefiner;/.test(declaration)) {
+  if (!/export declare const customRecipe: import\(["']@teacss\/classes["']\)\.RecipeDefiner;/.test(declaration)) {
     fail("package A declaration must retain the named @teacss/classes RecipeDefiner return type");
   }
 }

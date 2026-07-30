@@ -12,13 +12,13 @@ merger plugins.
 
 It is the low-level package for custom integration and merger authors.
 Applications and component libraries built on the official vocabulary use the
-pre-bound `cn` and `defineRecipe` exports from `teacss`. This package does not
+pre-bound `cn` and `recipe` exports from `teacss`. This package does not
 generate CSS, validate whether a class value is supported, or own the Standard
 and icon vocabularies.
 
 ## Recipe composition
 
-Most applications should use `defineRecipe` from `teacss`. It is pre-bound to
+Most applications should use `recipe` from `teacss`. It is pre-bound to
 the official standard-and-icon `cn`, so conflicts are resolved inside each
 recipe output.
 
@@ -27,9 +27,9 @@ choices and compound outputs are strings, and calling the recipe returns the
 merged string directly. The call also accepts `className`:
 
 ```ts
-import { defineRecipe, type ClassProp, type VariantProps } from "teacss";
+import { recipe, type ClassProp, type VariantProps } from "teacss";
 
-const badge = defineRecipe({
+const badge = recipe({
   styles: "d:inline-flex align-items:center radius:full p-x:2",
   variants: {
     tone: {
@@ -63,7 +63,7 @@ style name and becomes a resolver in the result. Variant choices target those
 names with maps; compounds support a targeted map or a shared broadcast:
 
 ```ts
-const button = defineRecipe({
+const button = recipe({
   styles: {
     container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
@@ -158,7 +158,7 @@ and existing named styles. If a child declares `styles`, it must preserve that
 mode; an object child may add new names:
 
 ```ts
-const primaryButton = defineRecipe({
+const primaryButton = recipe({
   extend: button,
   variants: {
     emphasis: {
@@ -169,7 +169,7 @@ const primaryButton = defineRecipe({
   },
 });
 
-const strongBadge = defineRecipe({
+const strongBadge = recipe({
   extend: badge,
   styles: "font-weight:700",
 });
@@ -179,7 +179,7 @@ Typed definitions require one finite, statically stable schema. Optional,
 union-valued, or open index-signature key sets for object `styles`, `variants`,
 or variant choices are rejected because they could promise resolvers or
 selections absent from the runtime branch. A `string | object` styles value and
-a union-typed `extend` parent must be narrowed before calling `defineRecipe()`. Finite
+a union-typed `extend` parent must be narrowed before calling `recipe()`. Finite
 required named interfaces are accepted without an artificial string index
 signature. `__proto__` is reserved as a statically unsafe schema name because
 ordinary object-literal syntax does not create a predictable own property for
@@ -201,9 +201,9 @@ result under the name appropriate for that integration:
 import { createDefiner, createMerger } from "@teacss/classes";
 
 export const merge = createMerger({ conflicts, plugins });
-export const defineRecipe = createDefiner({ merge });
+export const recipe = createDefiner({ merge });
 
-export const libraryButton = defineRecipe({
+export const libraryButton = recipe({
   styles: "p:2",
 });
 ```

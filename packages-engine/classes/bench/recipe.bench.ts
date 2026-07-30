@@ -2,7 +2,7 @@ import { cpus } from "node:os";
 import { createDefiner } from "../src/index";
 import { toClassString } from "../src/merge";
 
-const defineRecipe = createDefiner({
+const benchmarkDefiner = createDefiner({
   merge: (...inputs) => toClassString(inputs),
 });
 
@@ -46,13 +46,13 @@ const singleDefinition = {
   },
 } as const;
 
-const singleRecipe = defineRecipe(singleDefinition);
+const singleRecipe = benchmarkDefiner(singleDefinition);
 const singleProps = {
   tone: "danger",
 } as const;
 const singleResult = singleRecipe(singleProps);
 
-const multiRecipe = defineRecipe({
+const multiRecipe = benchmarkDefiner({
   styles: {
     root: "d:flex gap:2",
     icon: "inline-size:3x",
@@ -115,13 +115,13 @@ const tabsDefinition = {
     },
   ],
 } as const;
-const tabs = defineRecipe(tabsDefinition);
+const tabs = benchmarkDefiner(tabsDefinition);
 const tabsResult = tabs();
 const selectedTabsResult = tabs({
   isSelected: true,
 });
 
-const manyVariants = defineRecipe({
+const manyVariants = benchmarkDefiner({
   styles: "d:block",
   variants: {
     v0: {
@@ -188,11 +188,11 @@ const manyVariants = defineRecipe({
     v11: "off",
   },
 });
-const classNameRecipe = defineRecipe({
+const classNameRecipe = benchmarkDefiner({
   styles: "d:block p:2",
 });
 
-const baseRecipe = defineRecipe({
+const baseRecipe = benchmarkDefiner({
   styles: "d:inline-flex p:2",
   variants: {
     tone: {
@@ -205,7 +205,7 @@ const baseRecipe = defineRecipe({
   },
 });
 
-const oneLevelRecipe = defineRecipe({
+const oneLevelRecipe = benchmarkDefiner({
   extend: baseRecipe,
   styles: "font-weight:700",
   variants: {
@@ -215,7 +215,7 @@ const oneLevelRecipe = defineRecipe({
   },
 });
 
-const nestedRecipe = defineRecipe({
+const nestedRecipe = benchmarkDefiner({
   extend: oneLevelRecipe,
   variants: {
     tone: {
@@ -225,7 +225,7 @@ const nestedRecipe = defineRecipe({
 });
 
 function validateOutputs(): void {
-  assertOutput("single definition", defineRecipe(singleDefinition)({ tone: "danger" }), "d:inline-flex p:2 bg-color:red-500");
+  assertOutput("single definition", benchmarkDefiner(singleDefinition)({ tone: "danger" }), "d:inline-flex p:2 bg-color:red-500");
   assertOutput("single recipe call", singleResult, "d:inline-flex p:2 bg-color:red-500");
 
   assertOutput("multi-element root", multiResult.root(), "d:flex gap:2 p:4");
@@ -250,7 +250,7 @@ let renderPropSelected = false;
 const benchmarks: readonly BenchmarkCase[] = [
   {
     name: "single/definition",
-    run: () => defineRecipe(singleDefinition),
+    run: () => benchmarkDefiner(singleDefinition),
   },
   {
     name: "single/recipe-call",
@@ -283,7 +283,7 @@ const benchmarks: readonly BenchmarkCase[] = [
   },
   {
     name: "multi/broadcast-definition",
-    run: () => defineRecipe(tabsDefinition),
+    run: () => benchmarkDefiner(tabsDefinition),
   },
   {
     name: "multi/broadcast-resolver",

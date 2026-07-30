@@ -62,12 +62,12 @@ Generation rules:
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
-integration-owned `defineRecipe`, including `teacss#defineRecipe`.
-`createDefiner` constructs that integration-owned `defineRecipe`; it does not
+integration-owned `recipe`, including `teacss#recipe`.
+`createDefiner` constructs that integration-owned `recipe`; it does not
 introduce another recipe concept. Core and preset rules remain utilities;
 multi-declaration rule-layer tokens are composite utilities. The retired Core
 structured recipe model is not current TeaCSS behavior.
-Use `teacss#defineRecipe` in normal applications; the integration creates it
+Use `teacss#recipe` in normal applications; the integration creates it
 once from the official `cn`. `@teacss/classes` exports
 `createDefiner({ merge })` and no pre-bound definer; custom integrations
 create and export their own definer. `createDefiner` is not exported from
@@ -118,7 +118,7 @@ runtime identity; only `extend` does.
 Import custom merger and plugin APIs only from `@teacss/classes`.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
 `mergePlugins` config. The default `teacss` entry exports `cn`,
-`defineRecipe`, `ClassProp`, `VariantProps`, and the Standard preset constant
+`recipe`, `ClassProp`, `VariantProps`, and the Standard preset constant
 tables; there is no `teacss/constants` subpath. Use its `cn` for the standard
 vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with

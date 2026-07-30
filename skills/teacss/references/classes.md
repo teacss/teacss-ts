@@ -6,13 +6,13 @@ official Standard and icon vocabularies:
 ```ts
 import {
   cn,
-  defineRecipe,
+  recipe,
   type ClassProp,
   type VariantProps,
 } from "teacss";
 ```
 
-`defineRecipe` creates runtime class recipes through the integration's official
+`recipe` creates runtime class recipes through the integration's official
 merger. Use [integration-author APIs](integration-authors.md) only when
 building a custom integration.
 
@@ -80,12 +80,12 @@ cn("p:4", "p:invalid");
 A structurally recognized unsupported winner may therefore emit no CSS.
 Always choose values from the focused [property reference](properties/index.md).
 
-## Single-Element `defineRecipe`
+## Single-Element `recipe`
 
 A string `styles` value defines one element:
 
 ```ts
-const badge = defineRecipe({
+const badge = recipe({
   styles: "d:inline-flex gap:1x p-y:1x p-x:2x radius:full",
   variants: {
     tone: {
@@ -113,12 +113,12 @@ The call returns one merged string. Order is base styles, selected variants,
 matching compounds in declaration order, then caller `className`.
 Every recipe without `extend` must declare `styles`.
 
-## Multi-Element `defineRecipe`
+## Multi-Element `recipe`
 
 An object `styles` value defines named elements:
 
 ```ts
-const notice = defineRecipe({
+const notice = recipe({
   styles: {
     frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
@@ -237,7 +237,7 @@ single-element recipe or to one multi-element resolver.
 ## Extension
 
 ```ts
-const featuredNotice = defineRecipe({
+const featuredNotice = recipe({
   extend: notice,
   variants: {
     emphasis: {

@@ -1,8 +1,8 @@
 import * as classesEntry from "@teacss/classes";
 import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
-import { customParent, defineCustomRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
+import { customParent, customRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
 import * as normalEntry from "teacss";
-import { type ClassProp, defineRecipe as defineNormalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+import { type ClassProp, recipe as normalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
@@ -39,7 +39,7 @@ interface InvalidValueUnionVariants {
   tone: InvalidValueUnionChoices;
 }
 
-const namedInterfaceRecipe = defineCustomRecipe({
+const namedInterfaceRecipe = customRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
   styles: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
@@ -50,7 +50,7 @@ const namedInterfaceRecipe = defineCustomRecipe({
   } as NamedVariants,
 });
 
-const normalChild = defineNormalRecipe({
+const normalChild = normalRecipe({
   extend: normalParent,
   styles: {
     root: "d:flex p:3",
@@ -100,7 +100,7 @@ const normalChild = defineNormalRecipe({
   ],
 });
 
-const normalNested = defineNormalRecipe({
+const normalNested = normalRecipe({
   extend: normalChild,
   styles: {
     root: "",
@@ -127,7 +127,7 @@ const normalNested = defineNormalRecipe({
   ],
 });
 
-const normalSingleChild = defineNormalRecipe({
+const normalSingleChild = normalRecipe({
   extend: normalSingleParent,
   variants: {
     tone: {
@@ -136,7 +136,7 @@ const normalSingleChild = defineNormalRecipe({
   },
 });
 
-const exactOptionalRecipe = defineNormalRecipe({
+const exactOptionalRecipe = normalRecipe({
   styles: {
     root: "",
   },
@@ -150,7 +150,7 @@ const exactOptionalRecipe = defineNormalRecipe({
   },
 });
 
-defineNormalRecipe({
+normalRecipe({
   styles: {
     root: "",
   },
@@ -160,7 +160,7 @@ defineNormalRecipe({
   extend: undefined,
 });
 
-const customChild = defineCustomRecipe({
+const customChild = customRecipe({
   extend: customParent,
   variants: {
     tone: {
@@ -244,7 +244,7 @@ function assertDeclarationInference() {
   void (0 as unknown as NormalSingleVariantKeys);
   void (0 as unknown as NormalSingleClassNameIsNotVariant);
 
-  defineNormalRecipe({
+  normalRecipe({
     styles: {
       root: "",
     },
@@ -260,7 +260,7 @@ function assertDeclarationInference() {
   const invalidNamedCompounds: readonly InvalidNamedCompound[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
 
   // @ts-expect-error Built declarations reject unknown named compound targets.
-  defineCustomRecipe({
+  customRecipe({
     compoundVariants: invalidNamedCompounds,
     styles: { icon: "", root: "" } as NamedParts,
     variants: {
@@ -277,7 +277,7 @@ function assertDeclarationInference() {
     },
   };
 
-  defineCustomRecipe({
+  customRecipe({
     styles: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
@@ -319,11 +319,11 @@ export function runRecipeFixture(): void {
   if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
     throw new Error("@teacss/classes exposes an integration-owned or superseded recipe runtime export");
   }
-  if ("createDefiner" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "recipe" in normalEntry || "createRecipeDefiner" in normalEntry) {
+  if ("createDefiner" in normalEntry || "defineRecipe" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "createRecipeDefiner" in normalEntry) {
     throw new Error("teacss exposes an advanced or superseded recipe runtime export");
   }
-  if (typeof normalEntry.defineRecipe !== "function") {
-    throw new Error("teacss does not expose its integration-owned defineRecipe");
+  if (typeof normalEntry.recipe !== "function") {
+    throw new Error("teacss does not expose its integration-owned recipe");
   }
 
   const normalStyles = normalNested({
