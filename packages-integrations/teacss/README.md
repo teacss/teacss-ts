@@ -4,6 +4,18 @@
 
 Readable utilities for humans. Predictable syntax for AI agents.
 
+## Purpose
+
+`teacss` is the application-facing, all-in-one package. Its root entry provides
+the official `cn` and `defineRecipe` runtime helpers plus Standard preset
+constant tables, while its subpaths expose the engine, official presets, and
+supported build integrations from one dependency.
+
+Use it for normal TeaCSS applications. Preset authors, custom integration
+authors, and tooling authors should import the narrower `@teacss/*` packages
+that own those extension APIs; the root entry intentionally does not expose
+low-level factories such as `createDefiner`.
+
 TeaCSS is an atomic CSS toolkit designed around a simple idea: utility classes should read like CSS declarations. Its primary audience is large language models, so every language and design tradeoff is judged first by whether a model can reliably predict the output. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that remains easy for developers to read and easy for AI agents to generate, validate, and reason about. Predictability takes precedence over brevity.
 
 ## Philosophy

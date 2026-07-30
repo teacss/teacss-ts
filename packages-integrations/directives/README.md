@@ -2,8 +2,16 @@
 
 **CSS directive transforms for TeaCSS.**
 
+## Purpose
+
 This package expands authoring helpers such as `@apply`, `@screen`,
 `theme(...)`, and `icon(...)` before CSS is emitted by integrations.
+
+It is a shared implementation for TeaCSS build-integration authors. The main
+entry provides the source-transformer and CSS-entry helpers used by official
+pipelines, while `@teacss/directives/core` exposes adapter-neutral primitives
+for other CSS ASTs. It does not own source scanning, watching, or bundler
+lifecycle; applications should normally select a build integration instead.
 
 ## Usage
 

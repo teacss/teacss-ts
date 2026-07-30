@@ -2,8 +2,17 @@
 
 **Vite plugin for TeaCSS.**
 
+## Purpose
+
 The plugin scans Vite modules, generates utilities, transforms TeaCSS CSS
 directives, and serves the generated stylesheet as `virtual:teacss.css`.
+
+Use this package when Vite owns the application's module graph and development
+or production build. It owns TeaCSS extraction, stylesheet HMR, and final CSS
+asset generation inside Vite; Astro applications should use `@teacss/astro` for
+Astro lifecycle and automatic page injection, while the optional
+`@teacss/inspector` only observes this plugin's development context.
+
 Production builds collect every transformed module before finalizing the
 stylesheet, run generated rules through the configured Vite CSS transform and
 minifier, and derive hashed asset names from the final CSS. Dependent JavaScript

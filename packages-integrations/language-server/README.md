@@ -2,7 +2,16 @@
 
 **LSP server for TeaCSS editor features.**
 
+## Purpose
+
 The server wraps `@teacss/language-service` and speaks over stdio.
+
+Use this package when an editor client needs a standalone TeaCSS Language
+Server Protocol process or when an editor adapter needs the exported capability
+registrars. It owns LSP transport, workspace settings, document synchronization,
+and config watchers; `@teacss/language-service` owns the transport-neutral
+feature calculations, while `@teacss/vscode` supplies the ready-made VS Code
+host.
 
 ## Usage
 

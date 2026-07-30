@@ -2,8 +2,15 @@
 
 **Bun build plugin for TeaCSS.**
 
+## Purpose
+
 The plugin emits `virtual:teacss.css`, resolves CSS-entry configuration, and
 transforms TeaCSS CSS directives.
+
+Use this package when an application or build tool runs through `Bun.build`,
+including programmatic watch builds. It owns Bun's plugin and watcher
+lifecycles; use `@teacss/cli` for standalone CSS output, or the matching
+framework integration when another build system owns the module graph.
 
 ## Usage
 

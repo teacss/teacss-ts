@@ -2,7 +2,15 @@
 
 **Command-line tools for TeaCSS.**
 
+## Purpose
+
 The CLI scans source files, generates CSS, and watches for changes.
+
+Use this package from a shell, build script, or Node process when TeaCSS should
+write a standalone CSS file without a bundler integration. It owns command-line
+arguments, output files, and CLI watch sessions; Vite, Astro, Rsbuild, Bun, and
+PostCSS projects should use their matching integrations for build-pipeline
+lifecycle and invalidation.
 
 ## Usage
 

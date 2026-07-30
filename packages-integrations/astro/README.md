@@ -2,8 +2,15 @@
 
 **Astro integration for TeaCSS.**
 
+## Purpose
+
 The integration registers the TeaCSS Vite plugin and injects the generated
 stylesheet into Astro pages.
+
+Use this package when an Astro application should configure TeaCSS through
+Astro's `integrations` array. It owns the Astro lifecycle and page injection
+around `@teacss/vite`; non-Astro Vite applications should use the Vite
+integration directly.
 
 ## Usage
 

@@ -2,8 +2,16 @@
 
 **PostCSS integration for TeaCSS.**
 
+## Purpose
+
 The plugin runs TeaCSS during the PostCSS pipeline, transforms TeaCSS CSS
 directives, and injects generated utilities into the current stylesheet.
+
+Use this package when PostCSS is the application's CSS build boundary. It owns
+TeaCSS's PostCSS plugin behavior and reports file and directory dependencies to
+the surrounding runner; the runner remains responsible for file watching and
+rebuilds. Projects whose Vite, Astro, Rsbuild, or Bun integration already owns
+TeaCSS generation do not need to add this plugin as a second pipeline.
 
 ## Usage
 

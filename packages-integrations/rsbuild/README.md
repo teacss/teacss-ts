@@ -2,8 +2,16 @@
 
 **Rsbuild integration for TeaCSS.**
 
+## Purpose
+
 The plugin replaces `@teacss` in the configured CSS entry with generated
 utilities and can optimize the result with `lightningcss`.
+
+Use this package in Rsbuild applications that want TeaCSS generation,
+dependency tracking, directive transforms, and CSS optimization in the Rsbuild
+lifecycle. It is a native Rsbuild plugin and does not require the PostCSS
+integration; non-Rsbuild projects should choose the adapter for their own build
+tool.
 
 ## Usage
 

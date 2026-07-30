@@ -2,8 +2,16 @@
 
 **Development inspector for TeaCSS Vite projects.**
 
+## Purpose
+
 The inspector mounts a small UI at `/__teacss` and exposes project, module, and
 REPL data from the live TeaCSS generator context.
+
+Use this package alongside `@teacss/vite` when developers need to inspect the
+current dev server's scanned modules and generated CSS. It consumes the Vite
+plugin's live TeaCSS context and runs only during development; it neither
+generates the application's production stylesheet nor provides editor
+language features.
 
 ## Usage
 

@@ -2,8 +2,16 @@
 
 **Transport-neutral editor intelligence for TeaCSS.**
 
+## Purpose
+
 The service accepts documents and positions, then returns
 `vscode-languageserver-types` data without owning an LSP connection.
+
+Use this package when building an editor integration, playground, or other tool
+that needs TeaCSS completion, hover, color, reference, diagnostic, or semantic
+token data in-process. It owns project-context resolution and feature
+calculation; `@teacss/language-server` adds LSP transport and workspace
+watchers, and `@teacss/vscode` provides the VS Code extension lifecycle.
 
 ## Usage
 
