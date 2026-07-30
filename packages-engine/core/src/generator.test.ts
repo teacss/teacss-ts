@@ -2953,25 +2953,15 @@ test("generation retries when the config changes during synchronous materializat
   expect(result.css).toEqual(".changing{color:blue;}");
 });
 
-test("factory returns the public class and the deprecated constructor lazily initializes", async () => {
-  const factory = await createGenerator({ rules: [["factory", { color: "red" }]] });
-  const deprecated = new TeacssGenerator({ rules: [["deprecated", { color: "blue" }]] });
+test("factory returns an initialized public generator", async () => {
+  const generator = await createGenerator({ rules: [["factory", { color: "red" }]] });
 
-  expect(factory instanceof TeacssGenerator).toEqual(true);
-  expect((await deprecated.generate("deprecated", { minify: true, preflights: false })).css).toEqual(".deprecated{color:blue;}");
+  expect(generator instanceof TeacssGenerator).toEqual(true);
+  expect((await generator.generate("factory", { minify: true, preflights: false })).css).toEqual(".factory{color:red;}");
 });
 
-test("deprecated constructor sync entrypoints fail with an actionable initialization error", () => {
-  const generator = new TeacssGenerator({ blocklist: ["blocked"] });
-  const applied: VariantMatchedResult = ["x", "x", [], new Set()];
-
-  expect(() => generator.isBlocked("blocked")).toThrow(/not initialized.*createGenerator/);
-  expect(() => generator.getBlocked("blocked")).toThrow(/not initialized.*createGenerator/);
-  expect(() => generator.makeContext("x", applied)).toThrow(/not initialized.*createGenerator/);
-});
-
-test("deprecated constructor lazily initializes direct async parsing entrypoints", async () => {
-  const generator = new TeacssGenerator({ rules: [["x", { color: "red" }]] });
+test("factory-created generator supports direct async parsing entrypoints", async () => {
+  const generator = await createGenerator({ rules: [["x", { color: "red" }]] });
   const applied: VariantMatchedResult = ["x", "x", [], new Set()];
   const context = {
     constructCSS: () => "",

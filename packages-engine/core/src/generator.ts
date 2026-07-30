@@ -1246,8 +1246,6 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   };
 }
 
-let constructingGeneratorFromFactory = false;
-
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
   public readonly events = createNanoEvents<{
@@ -1498,12 +1496,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private static constructPublic<Theme extends object>(userConfig: UserConfig<Theme>, defaults: UserConfigDefaults<Theme>): TeacssGenerator<Theme> {
-    constructingGeneratorFromFactory = true;
-    try {
-      return new TeacssGenerator(userConfig, defaults);
-    } finally {
-      constructingGeneratorFromFactory = false;
-    }
+    return new TeacssGenerator(userConfig, defaults);
   }
 
   static async create<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<TeacssGeneratorInternal<Theme>> {
@@ -2947,10 +2940,6 @@ export class TeacssGenerator<Theme extends object = object> extends TeacssGenera
    */
   constructor(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}) {
     super(userConfig, defaults);
-    if (!constructingGeneratorFromFactory) {
-      // Route through `warnOnce` for the `[Teacss]` prefix + dedup, like every other core warning.
-      warnOnce("`new TeacssGenerator()` is deprecated, please use `createGenerator()` instead");
-    }
   }
 }
 
