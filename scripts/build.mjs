@@ -2,7 +2,18 @@
 import { spawnSync } from "node:child_process";
 import { utimesSync } from "node:fs";
 
-const result = spawnSync("bunx", ["nx", "run-many", "--target", "build", "--exclude", "@example/*", "--outputStyle", "static", ...process.argv.slice(2)], { stdio: "inherit" });
+const buildEnvironment = { ...process.env };
+if (buildEnvironment.NO_COLOR !== undefined || buildEnvironment.FORCE_COLOR === "0") {
+  // Nx rewrites FORCE_COLOR=0 to NO_COLOR, then injects FORCE_COLOR into task processes.
+  // The equivalent "false" spelling keeps Node from receiving both variables.
+  if (buildEnvironment.FORCE_COLOR === undefined || buildEnvironment.FORCE_COLOR === "0") buildEnvironment.FORCE_COLOR = "false";
+  delete buildEnvironment.NO_COLOR;
+}
+
+const result = spawnSync("bunx", ["nx", "run-many", "--target", "build", "--exclude", "@example/*", "--outputStyle", "static", ...process.argv.slice(2)], {
+  env: buildEnvironment,
+  stdio: "inherit",
+});
 if (result.status !== 0) process.exit(result.status ?? 1);
 
 // Package builds replace their dist directories. A running Storybook can see a
