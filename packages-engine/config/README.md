@@ -2,9 +2,16 @@
 
 **CSS-entry configuration for TeaCSS.**
 
+## Purpose
+
 TeaCSS does not use `teacss.config.*`. Configuration is resolved from the CSS
 entry: `package.json` `teacss.entry`, then `index.css`, then `src/index.css`.
 Only existing regular files qualify as entry candidates.
+
+`@teacss/config` provides that discovery, directive parsing, preset resolution,
+and recovery behavior to build and editor integrations. It does not scan
+application modules, generate CSS, or own a build tool's watch lifecycle; those
+consumers use its resolved config and source-dependency list.
 
 ## Usage
 

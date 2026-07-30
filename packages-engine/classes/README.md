@@ -2,11 +2,18 @@
 
 **Typed class composition and semantic merging for TeaCSS.**
 
+## Purpose
+
 This package joins nested class-value inputs and removes earlier TeaCSS tokens
 that are overridden by later tokens under the same condition sequence. The
 algorithm is independent of CSS generation and ships with no runtime
 dependencies: callers provide vocabulary-specific conflict metadata and optional
 merger plugins.
+
+It is the low-level package for integration and component-library authors; most
+applications use the pre-bound `cn` and `defineRecipe` exports from `teacss`.
+It does not generate CSS, validate whether a class value is supported, or own
+the Standard and icon vocabularies.
 
 ## Recipe composition
 

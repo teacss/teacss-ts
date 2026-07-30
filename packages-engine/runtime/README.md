@@ -2,9 +2,16 @@
 
 **Shared runtime for TeaCSS build integrations.**
 
+## Purpose
+
 This package creates generator contexts, loads CSS-entry configuration, tracks
 source modules, and runs source transformers. It keeps build-pipeline concerns
 out of `@teacss/core` and preset packages.
+
+CLI, build-tool, and editor integrations use it as the shared stateful
+orchestration layer around `@teacss/config` and `@teacss/core`. It does not
+define utility vocabulary or provide application-facing class composition, and
+applications should normally use a concrete TeaCSS integration instead.
 
 Use `applyTransformerPipeline` for the standard `pre` → `default` → `post`
 sequence; `applyTransformers` remains available when an integration needs one

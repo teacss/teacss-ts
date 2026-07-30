@@ -2,11 +2,17 @@
 
 **The framework-neutral TeaCSS engine.**
 
+## Purpose
+
 `@teacss/core` parses colon-syntax tokens, resolves the shared `@` condition
 axis, matches rules, and emits layered CSS. It owns mechanism only; presets own
-the vocabulary. A negated condition stays unmatched when its owning resolver
-cannot express a negative form; it is never silently emitted as the positive
-condition.
+the vocabulary.
+
+Preset, integration, and tooling authors use this package directly. It does
+not discover filesystem configuration, manage build-tool module lifecycles, or
+provide runtime class composition; higher-level packages own those boundaries.
+A negated condition stays unmatched when its owning resolver cannot express a
+negative form; it is never silently emitted as the positive condition.
 
 ## Usage
 

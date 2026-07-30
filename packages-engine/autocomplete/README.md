@@ -2,8 +2,15 @@
 
 **Completion suggestions for TeaCSS tooling.**
 
-Given a configured generator, this package returns utility completions for
-partial tokens or positions inside a source file.
+## Purpose
+
+`@teacss/autocomplete` turns the autocomplete metadata from a configured
+TeaCSS generator into bounded utility suggestions for partial tokens and cursor
+positions. It is intended for language-service and editor-tooling authors.
+
+It does not discover CSS-entry configuration, define a utility vocabulary,
+generate CSS, or implement an editor protocol. Callers supply the configured
+generator and decide how suggestions are transported and presented.
 
 ## Usage
 
