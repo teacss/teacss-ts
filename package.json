@@ -55,7 +55,7 @@
     "@devjskit/biome-config": "^0.2.2",
     "@devjskit/rimraf": "^1.0.0",
     "@nx/js": "^23.1.0",
-    "@rsbuild/core": "^2.1.8",
+    "@rsbuild/core": "^2.1.9",
     "@rsbuild/plugin-react": "^2.1.0",
     "@rsbuild/plugin-svgr": "^2.0.5",
     "@storybook/addon-themes": "^10.5.4",
