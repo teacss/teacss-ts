@@ -13,7 +13,7 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 
 Run the narrowest useful set:
 
-- **Release-style coverage** — `bun run verify` is the shared CI and Nx release gate. It runs the dependency audit, lint, typecheck, dependency-ordered build, packaging checks, example builds, and the root `bun run test` command. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
+- **Release-style coverage** — `bun run verify` is the local and Nx release gate. It runs the dependency audit, lint, typecheck, dependency-ordered build, packaging checks, example builds, and the root `bun run test` command. The root Bun test discovery already includes standard-preset rule tests, so the gate does not run them twice.
 - **Behavior changes** — start with the affected test file or `bun run test:rules` for the standard preset; add `bun run build` / `bun run typecheck` when types or build wiring change. Finish with `bun run verify`. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
@@ -90,7 +90,7 @@ Bun install; package-manifest analysis still builds the workspace graph.
 
 ## Docs site (Cloudflare Pages)
 
-`bun run docs:build` uses the Nx workspace graph to build the Storybook integration and its dependencies, refreshes and audits the generated gallery data, then builds the Storybook site (`storybook-static/`). CI runs it in parallel with `verify` so gallery-only failures are caught before merging without extending the critical path; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
+`bun run docs:build` uses the Nx workspace graph to build the Storybook integration and its dependencies, refreshes and audits the generated gallery data, then builds the Storybook site (`storybook-static/`). Run it locally for documentation or gallery changes. The deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
 
 `bun run docs:start` builds the same dependency subgraph and starts Storybook on port 3000. Storybook's exact-port mode exits instead of selecting a different port when 3000 is already occupied. Both that dependency build and a successful root `bun run build` refresh the root CSS entry after every package `dist` is available again, so an already-running Storybook recovers from the temporary missing-output window without being restarted.
 
