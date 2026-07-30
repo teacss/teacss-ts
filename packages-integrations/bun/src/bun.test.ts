@@ -961,9 +961,9 @@ describe("@teacss/bun watchTeacssBuild", () => {
 
     const successful = fakeBuildOutput(true);
     delete successful.metafile;
-    let buildCalls = 0;
+    const builtEntries: string[] = [];
     const restoreBuild = replaceBunBuild(async () => {
-      buildCalls++;
+      builtEntries.push(readFileSync(entry, "utf8"));
       return successful;
     });
 
@@ -980,8 +980,9 @@ describe("@teacss/bun watchTeacssBuild", () => {
       await Bun.sleep(20);
       writeFileSync(entry, "export const changed = true;\n");
       await waitForBuildVersion(session, 2);
-      expect(buildCalls).toEqual(2);
-      expect(session.version).toEqual(2);
+      // `fs.watch` may deliver duplicate or delayed notifications. Verify the
+      // required rebuild input without constraining stabilization build count.
+      expect(builtEntries.slice(0, 2)).toEqual(["export {};\n", "export const changed = true;\n"]);
     } finally {
       await session?.dispose();
       restoreBuild();
