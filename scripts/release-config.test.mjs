@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PACKAGE_GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
@@ -77,7 +77,8 @@ describe("release configuration", () => {
     expect(root.packageManager).toEqual("bun@1.3.14");
     expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
     expect(root.scripts.release).toEqual(`npm whoami --registry=${NPM_REGISTRY} && bun run prepare:release && bun run verify && NX_DAEMON=false bunx nx release publish`);
-    expect(readFileSync(".npmrc", "utf8")).toEqual(`registry=${NPM_REGISTRY}\n`);
+    expect(existsSync(".npmrc")).toEqual(false);
+    expect(readFileSync(".gitignore", "utf8").split("\n")).toContain(".npmrc");
   });
 
   it("does not publish private source or issue contact metadata", () => {
