@@ -4,7 +4,9 @@
 
 ## Purpose
 
-The server wraps `@teacss/language-service` and speaks over stdio.
+The server wraps `@teacss/language-service` as a Language Server Protocol host.
+Its standalone `server` entry can run over stdio, while the bundled VS Code
+host runs the same server over Node IPC.
 
 Use this package when an editor client needs a standalone TeaCSS Language
 Server Protocol process or when an editor adapter needs the exported capability
