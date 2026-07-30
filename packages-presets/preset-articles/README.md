@@ -1,7 +1,19 @@
 # @teacss/preset-articles
 
-The official TeaCSS preset for readable long-form HTML. It provides one fixed
-semantic-descendant utility, `article:base`.
+## Purpose
+
+`@teacss/preset-articles` is the official opt-in content preset for blogs,
+documentation, CMS output, and other pages whose semantic long-form HTML needs
+a readable baseline. It provides one fixed semantic-descendant utility,
+`article:base`, which styles supported descendants without adding declarations
+to the article scope itself.
+
+This package does not implement TeaCSS parsing or generation; that remains the
+role of `@teacss/core`. It also does not replace
+`@teacss/preset-standard`, which supplies the ordinary layout, size, color, and
+condition utilities used to style the article scope, and it does not include
+the Iconify vocabulary from `@teacss/preset-icons`. There are no
+article-specific modifiers, theme, or merge plugin.
 
 ## Usage
 

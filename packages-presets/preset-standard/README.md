@@ -2,8 +2,21 @@
 
 **The standard TeaCSS vocabulary.**
 
-This preset provides common utility rules, theme tokens, condition resolvers,
-shortcuts, preflights, and class-merge metadata.
+## Purpose
+
+`@teacss/preset-standard` is the official general-purpose vocabulary for
+application authors who want TeaCSS utilities for layout, spacing, sizing,
+typography, color, interaction, and related everyday CSS. It provides the
+preset factory, theme defaults, condition aliases, shortcuts, preflights,
+public value constants, and Standard-specific class-merge metadata.
+
+This package defines vocabulary and preset behavior, not the engine or config
+loader: `@teacss/core` owns parsing, rule matching, and CSS generation, while
+`@teacss/config` resolves CSS-entry directives for integrations. The
+`article:base` long-form content utility and the
+`icon:<collection>-<icon>` vocabulary remain opt-in features of
+`@teacss/preset-articles` and `@teacss/preset-icons`; this preset does not
+bundle either one.
 
 ## Usage
 

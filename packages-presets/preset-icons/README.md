@@ -2,8 +2,20 @@
 
 **Pure-CSS icon utilities for TeaCSS.**
 
-Icons are backed by Iconify collections and render through CSS masks or
-backgrounds. No runtime script is required.
+## Purpose
+
+`@teacss/preset-icons` is the official opt-in icon preset for application
+authors who want Iconify assets compiled from
+`icon:<collection>-<icon-name>` classes. It loads installed, custom, or CDN
+collection data, emits icons as CSS masks or backgrounds, and exposes
+icon-specific merge metadata for custom runtime mergers. The generated icons
+require no client-side runtime script.
+
+This package owns only the icon vocabulary and its loading behavior:
+`@teacss/core` owns parsing and CSS generation,
+`@teacss/preset-standard` supplies general utilities, themes, conditions, and
+preflights, and `@teacss/preset-articles` supplies long-form content styling.
+None of those other preset vocabularies are bundled here.
 
 ## Usage
 
