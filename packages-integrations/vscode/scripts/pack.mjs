@@ -11,11 +11,17 @@ import { createExtensionStage } from "./pack-stage.mjs";
 
 const pkgDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const workspaceRoot = join(pkgDir, "..", "..");
+const vsceCliPath = join(pkgDir, "node_modules", "@vscode", "vsce", "vsce");
 
 execFileSync("bun", ["run", "build"], { cwd: pkgDir, stdio: "inherit" });
 const stage = createExtensionStage(pkgDir, workspaceRoot);
+const outputPath = join(pkgDir, "teacss.vsix");
 try {
-  execFileSync("bunx", ["@vscode/vsce", "package", "--no-dependencies", "--out", join(pkgDir, "teacss.vsix")], { cwd: stage, stdio: "inherit" });
+  rmSync(outputPath, { force: true });
+  execFileSync(process.execPath, [vsceCliPath, "package", "--no-dependencies", "--allow-missing-repository", "--out", outputPath], {
+    cwd: stage,
+    stdio: "inherit",
+  });
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }

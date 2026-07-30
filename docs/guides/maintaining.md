@@ -91,6 +91,50 @@ command blindly. Follow
 [Recovering a Partial npm Release](npm-release-recovery.md) to inventory the
 registry and publish only the missing projects from the exact release commit.
 
+## Publishing to the VS Code Marketplace
+
+The VS Code extension is released separately from npm. Its Marketplace
+publisher is `yiqilaitech`, and the staged Marketplace extension ID is
+`yiqilaitech.teacss`. The workspace manifest keeps the package name
+`@teacss/vscode`; the packaging script changes only the isolated staging copy
+to the unscoped name required by VS Code.
+
+Authenticate the publisher once with `vsce`. Use a Marketplace Personal Access
+Token, never an npm token or a credential stored in this repository:
+
+```bash
+node packages-integrations/vscode/node_modules/@vscode/vsce/vsce login yiqilaitech
+```
+
+Preview the complete local flow without authenticating or uploading:
+
+```bash
+bun run release:vscode --dry-run
+```
+
+Publish the current extension version:
+
+```bash
+bun run release:vscode
+```
+
+The release command verifies access to the publisher before doing expensive
+work, normalizes published executables, runs the full `verify` gate, builds an
+isolated `packages-integrations/vscode/teacss.vsix`, and uploads that exact
+artifact. It never reads or writes a token itself; `vsce` uses its saved login
+or the `VSCE_PAT` environment variable. The command removes `VSCE_PAT` from
+the environment used by verification, builds, tests, and packaging; only the
+publisher-access check and final upload can receive it. Packaging explicitly
+accepts the intentionally omitted repository metadata, so the flow does not
+pause for an interactive confirmation. All three `vsce` operations use the
+workspace copy fixed by `bun.lock`; the release does not download a different
+CLI version.
+
+Marketplace versions are immutable. Update the workspace versions before a new
+release; this command does not change versions, create a commit, or push Git.
+Do not rerun a completed publish for the same version. If the upload fails,
+check whether `yiqilaitech.teacss` already shows that version before retrying.
+
 ## TypeScript 7 transition
 
 The root workspace intentionally installs two TypeScript lines side by side:

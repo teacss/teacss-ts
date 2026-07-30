@@ -77,6 +77,7 @@ describe("release configuration", () => {
     expect(root.packageManager).toEqual("bun@1.3.14");
     expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
     expect(root.scripts.release).toEqual(`npm whoami --registry=${NPM_REGISTRY} && bun run prepare:release && bun run verify && NX_DAEMON=false bunx nx release publish`);
+    expect(root.scripts["release:vscode"]).toEqual("node scripts/release-vscode.mjs");
     expect(existsSync(".npmrc")).toEqual(false);
     expect(readFileSync(".gitignore", "utf8").split("\n")).toContain(".npmrc");
   });

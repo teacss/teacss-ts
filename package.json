@@ -35,6 +35,7 @@
     "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
     "prepare:release": "node scripts/prepare-release.mjs",
     "release": "npm whoami --registry=https://registry.npmjs.org/ && bun run prepare:release && bun run verify && NX_DAEMON=false bunx nx release publish",
+    "release:vscode": "node scripts/release-vscode.mjs",
     "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
