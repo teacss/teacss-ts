@@ -86,4 +86,11 @@ describe("release configuration", () => {
     expect(publishable.every(({ manifest }) => manifest.repository === undefined)).toEqual(true);
     expect(publishable.every(({ manifest }) => manifest.bugs?.email === "hi@billgo.me" && manifest.bugs?.url === undefined)).toEqual(true);
   });
+
+  it("keeps manually managed TypeScript aliases out of Bun dependency updates", () => {
+    const dependabot = readFileSync(".github/dependabot.yml", "utf8");
+
+    expect(dependabot.includes("package-ecosystem: bun")).toEqual(true);
+    expect(dependabot.includes("- dependency-name: typescript\n      - dependency-name: typescript-7")).toEqual(true);
+  });
 });

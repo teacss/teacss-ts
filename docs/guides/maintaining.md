@@ -51,6 +51,11 @@ Dependabot checks the Bun workspace and GitHub Actions dependencies weekly.
 Dependency pull requests must pass the complete verification workflow before
 merge.
 
+The Bun updater intentionally ignores the `typescript` and `typescript-7`
+aliases. It cannot resolve the aliased TypeScript 7 package correctly and must
+not replace the TypeScript 6 compiler-API dependency with TypeScript 7. Review
+and update both lines manually under the transition rules below.
+
 ## Publishing to npmjs
 
 All versioned workspace manifests use the root manifest version. Before a
