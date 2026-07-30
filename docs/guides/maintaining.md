@@ -39,16 +39,14 @@ its upstream path can resolve a compatible patched release.
 
 If you can't run verification, say so explicitly.
 
-## Continuous verification
+## Dependency updates
 
-GitHub Actions runs the same `bun run verify` gate for every pull request and
-every push to `master`. The workflow uses Node.js 22.12.0, Bun 1.3.14, and
-`bun install --frozen-lockfile` so its toolchain and dependency graph are
-repeatable. Keep those versions aligned with the supported package engines and
-the repository's Bun type dependency when updating the toolchain.
+The repository does not define a GitHub CI workflow. Run the complete
+`bun run verify` gate locally before merging pull requests or pushing
+`master`.
 
 Dependabot checks the Bun workspace and GitHub Actions dependencies weekly.
-Dependency pull requests must pass the complete verification workflow before
+Dependency pull requests must pass the same local verification gate before
 merge.
 
 The Bun updater intentionally ignores the `typescript` and `typescript-7`

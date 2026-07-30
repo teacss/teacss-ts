@@ -638,7 +638,7 @@ omitted nested fields, roots contain only strings, rem ratios remain finite and
 positive, and completion limits are clamped to whole numbers from `0` through
 `10,000`.
 
-`bun run verify` is the local, CI, and release gate: dependency audit, lint,
+`bun run verify` is the local and release gate: dependency audit, lint,
 typecheck, dependency-ordered builds, packaging checks, example builds,
 generated-artifact checks, and tests. Every public workspace package must have
 a built `dist`; the packaging check inspects Bun's actual tarballs, including
