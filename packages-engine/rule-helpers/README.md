@@ -8,9 +8,11 @@ This package provides reusable rule builders, TeaCSS value resolvers, CSS value
 grammar, theme helpers, and shared constants for preset authors.
 
 Preset and directive authors use these helpers to implement behavior consistent
-with TeaCSS parsing and value conventions. The package does not choose public
-utility prefixes, theme schemas, or allowed values, register a preset, or run
-CSS generation; the calling preset or integration owns those decisions.
+with TeaCSS parsing and value conventions. The package does not choose a
+preset's public utility prefixes, theme schema, or vocabulary-specific scales
+and aliases, register a preset, or run CSS generation; the calling preset or
+integration selects the generic building blocks and owns those public
+vocabulary decisions.
 
 ## Usage
 

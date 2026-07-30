@@ -10,10 +10,11 @@ algorithm is independent of CSS generation and ships with no runtime
 dependencies: callers provide vocabulary-specific conflict metadata and optional
 merger plugins.
 
-It is the low-level package for integration and component-library authors; most
-applications use the pre-bound `cn` and `defineRecipe` exports from `teacss`.
-It does not generate CSS, validate whether a class value is supported, or own
-the Standard and icon vocabularies.
+It is the low-level package for custom integration and merger authors.
+Applications and component libraries built on the official vocabulary use the
+pre-bound `cn` and `defineRecipe` exports from `teacss`. This package does not
+generate CSS, validate whether a class value is supported, or own the Standard
+and icon vocabularies.
 
 ## Recipe composition
 
