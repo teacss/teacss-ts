@@ -13,10 +13,18 @@ the surrounding runner; the runner remains responsible for file watching and
 rebuilds. Projects whose Vite, Astro, Rsbuild, or Bun integration already owns
 TeaCSS generation do not need to add this plugin as a second pipeline.
 
+PostCSS is a host peer rather than a bundled runtime. Install one compatible
+PostCSS 8 copy in the application:
+
+```sh
+bun add teacss
+bun add -d @teacss/postcss postcss
+```
+
 ## Usage
 
 ```js
-import { pluginTeacss } from "@teacss/postcss";
+import { pluginTeacss } from "teacss/postcss";
 
 export default {
   plugins: [pluginTeacss()],
@@ -44,4 +52,6 @@ the CSS entry directory, including when the discovered entry is nested at
 
 ## Status
 
-Pre-1.0. Use the all-in-one `teacss/postcss` subpath for most apps.
+Pre-1.0. Install `@teacss/postcss` beside `teacss`, then use the stable
+`teacss/postcss` facade subpath in applications. Integration authors may import
+`@teacss/postcss` directly when they intentionally do not use the facade.

@@ -4,8 +4,9 @@
   "private": true,
   "description": "Workspace for the TeaCSS packages.",
   "homepage": "https://css.teasim.com",
-  "bugs": "https://github.com/teacss/teacss/issues",
-  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "bugs": {
+    "email": "hi@billgo.me"
+  },
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
   "type": "module",
@@ -35,7 +36,8 @@
     "gen:w3c-css": "bun run scripts/gen-w3c-css-links.mjs",
     "lint": "bunx biome check --write . && bun run sort:packages",
     "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
-    "release": "npm whoami --registry=https://registry.npmjs.org/ && bun run verify && NX_DAEMON=false bunx nx release publish",
+    "prepare:release": "node scripts/prepare-release.mjs",
+    "release": "npm whoami --registry=https://registry.npmjs.org/ && bun run prepare:release && bun run verify && NX_DAEMON=false bunx nx release publish",
     "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
@@ -78,6 +80,7 @@
     "typescript-7": "npm:typescript@^7.0.2",
     "unrun": "^0.3.1"
   },
+  "packageManager": "bun@1.3.14",
   "catalog": {
     "@iconify/types": "^2.0.0",
     "@iconify/utils": "^3.1.4",

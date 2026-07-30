@@ -25,8 +25,8 @@ None of those other preset vocabularies are bundled here.
 @teacss;
 ```
 
-The `icons` short name works with either the all-in-one `teacss` package or a
-direct `@teacss/preset-icons` installation.
+The `icons` short name works with either the application-facing `teacss`
+package or a direct `@teacss/preset-icons` installation.
 
 ```html
 <span class="icon:carbon-sun"></span>
@@ -83,10 +83,11 @@ const cn = createMerger({ plugins: [pluginIcon] });
 iconCn("icon:carbon-sun", "icon:not-real-name"); // "icon:not-real-name"
 ```
 
-The all-in-one `cn` from `teacss` already composes this plugin with the standard
-vocabulary. The zero-config `cn` from `@teacss/preset-standard/merge` remains
-standard-only. Runtime merging checks only the canonical lexical grammar, not
-whether a collection or icon is installed. Canonical nonexistent resources
+The application `cn` from `teacss` already composes this plugin with the
+standard vocabulary. The zero-config `cn` from
+`@teacss/preset-standard/merge` remains standard-only. Runtime merging checks
+only the canonical lexical grammar, not whether a collection or icon is
+installed. Canonical nonexistent resources
 merge normally; non-canonical `icon:*` declarations are opaque, so different
 raw strings survive and exact duplicates keep their last position. The bare
 keyword `icon` has no canonical value and is opaque as well.

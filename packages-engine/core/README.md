@@ -17,7 +17,7 @@ negative form; it is never silently emitted as the positive condition.
 ## Usage
 
 ```sh
-bun add @teacss/core
+bun add @teacss/core @teacss/preset-standard
 ```
 
 ```ts

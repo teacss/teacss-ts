@@ -735,14 +735,6 @@ export interface UserOnlyOptions<Theme extends object = object> {
   envMode?: "dev" | "build";
 
   /**
-   * @deprecated TeaCSS does not read this option, so it has no effect. It is
-   * retained only for configuration compatibility.
-   */
-  legacy?: {
-    renderModernChunks: boolean;
-  };
-
-  /**
    * Custom prefix for virtual modules
    *
    * @default '__tea'
@@ -902,18 +894,6 @@ export interface ContentOptions {
  * For other modules to aggregate the options
  */
 export interface PluginOptions {
-  /**
-   * @deprecated TeaCSS resolves configuration from the CSS entry. This option
-   * is retained for configuration compatibility and has no effect.
-   */
-  configFile?: string | false;
-
-  /**
-   * @deprecated TeaCSS tracks the CSS entry and its preset graph directly.
-   * This option is retained for configuration compatibility and has no effect.
-   */
-  configDeps?: string[];
-
   /**
    * Custom transformers to the source code
    */

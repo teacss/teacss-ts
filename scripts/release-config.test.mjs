@@ -74,7 +74,16 @@ describe("release configuration", () => {
   it("uses one authenticated command and keeps credentials out of the repository", () => {
     const root = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(root.scripts.release).toEqual(`npm whoami --registry=${NPM_REGISTRY} && bun run verify && NX_DAEMON=false bunx nx release publish`);
+    expect(root.packageManager).toEqual("bun@1.3.14");
+    expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
+    expect(root.scripts.release).toEqual(`npm whoami --registry=${NPM_REGISTRY} && bun run prepare:release && bun run verify && NX_DAEMON=false bunx nx release publish`);
     expect(readFileSync(".npmrc", "utf8")).toEqual(`registry=${NPM_REGISTRY}\n`);
+  });
+
+  it("does not publish links to the private source repository", () => {
+    const publishable = readVersionedManifests().filter(({ path, manifest }) => path !== "package.json" && manifest.private !== true);
+
+    expect(publishable.every(({ manifest }) => manifest.repository === undefined)).toEqual(true);
+    expect(publishable.every(({ manifest }) => manifest.bugs?.email === "hi@billgo.me" && manifest.bugs?.url === undefined)).toEqual(true);
   });
 });

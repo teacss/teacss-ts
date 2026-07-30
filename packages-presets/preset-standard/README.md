@@ -216,8 +216,8 @@ const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
 Existing code may still use
 `createStandardMerger({ plugins: [pluginIcon] })`; it delegates to that
 same direct plugin composition without hidden transforms or metadata. The
-zero-config `cn` from this package remains standard-only. The all-in-one `cn`
-from `teacss` includes the official icon plugin by default.
+zero-config `cn` from this package remains standard-only. The application
+`cn` from `teacss` includes the official icon plugin by default.
 
 ## Vocabulary
 

@@ -14,6 +14,51 @@ TeaCSS keeps three principles in view:
 * **Clarity over cleverness.** Classes should be readable first, compact only when that does not hide intent.
 * **One model over exceptions.** State, responsive behavior, relations, and arbitrary selectors all use the same trailing `@` condition axis. Write `p:4@hover`, never `hover:p:4`.
 
+## Quick Start
+
+Install the application package plus the adapter and host tool used by the
+project. For Vite:
+
+```sh
+bun add teacss
+bun add -d @teacss/vite vite
+```
+
+Create a CSS entry:
+
+```css
+@preset "standard";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Register the adapter and import the generated stylesheet once:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { pluginTeacss } from "teacss/vite";
+
+export default defineConfig({
+  plugins: [pluginTeacss()],
+});
+
+// src/main.ts
+import "virtual:teacss.css";
+```
+
+See the [setup](skills/teacss/references/setup.md) and
+[integration](skills/teacss/references/integrations.md) references for the
+complete workflow and other supported build systems.
+
+## Release Information
+
+- [TeaCSS 0.3.0 release notes and migration](docs/knowledge/v03-release-and-migration.md)
+  describe the new runtime, package, configuration, integration, and utility
+  contracts for users of the previous npm lines.
+- Maintainers recovering an interrupted multi-package publish should follow
+  the [partial npm release runbook](docs/guides/npm-release-recovery.md).
+
 ## Repository Map
 
 ```txt
@@ -73,7 +118,8 @@ TeaCSS keeps three principles in view:
 Advanced integration authors can reuse adapter-neutral directive behavior from
 `@teacss/directives/core` and Node source aggregation from
 `@teacss/runtime/source-generation`. Applications should normally use the
-matching `teacss/*` integration instead.
+matching `teacss/*` integration after installing its opt-in `@teacss/*`
+adapter peer.
 
 The root `teacss` entry also re-exports Standard preset constant tables such as
 `breakpointKeywords` and `primaryColors`. They mirror
@@ -86,8 +132,7 @@ In TeaCSS, a recipe means the typed runtime class composition created by
 `recipe`. Core rules, preset rules, and multi-declaration utilities are
 not recipes.
 
-The all-in-one entry exports `recipe`, pre-bound to its exact official
-`cn`:
+The application entry exports `recipe`, pre-bound to its exact official `cn`:
 
 ```ts
 import { recipe, type ClassProp, type VariantProps } from "teacss";
@@ -231,7 +276,7 @@ always matches the runtime branch.
 
 ## Runtime Class Merging
 
-The all-in-one package exports a merger composed from the standard and icon
+The application package exports a merger composed from the standard and icon
 vocabularies:
 
 ```ts

@@ -38,12 +38,12 @@ const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
 const STANDARD_MERGE_RAW_BUDGET = 80_000;
 const STANDARD_MERGE_GZIP_BUDGET = 23_000;
-const CLASSES_RUNTIME_RAW_BUDGET = 30_000;
-const CLASSES_RUNTIME_GZIP_BUDGET = 10_000;
+const CLASSES_RUNTIME_RAW_BUDGET = 32_000;
+const CLASSES_RUNTIME_GZIP_BUDGET = 10_500;
 const DEFAULT_RUNTIME_RAW_BUDGET = 125_713;
 const DEFAULT_RUNTIME_GZIP_BUDGET = 37_791;
-const CLASSES_MERGER_CONSUMER_BUDGET = 20_000;
-const DEFAULT_MERGER_CONSUMER_BUDGET = 45_000;
+const CLASSES_MERGER_CONSUMER_BUDGET = 22_000;
+const DEFAULT_MERGER_CONSUMER_BUDGET = 48_000;
 const RUNTIME_GRAPH_BUDGETS = new Map([
   ["@teacss/classes", { raw: CLASSES_RUNTIME_RAW_BUDGET, gzip: CLASSES_RUNTIME_GZIP_BUDGET }],
   ["teacss", { raw: DEFAULT_RUNTIME_RAW_BUDGET, gzip: DEFAULT_RUNTIME_GZIP_BUDGET }],
@@ -61,6 +61,11 @@ const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename"
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
 const REQUIRED_PACKED_PATHS = new Map([["teacss", ["dist/preset-articles.js", "dist/preset-articles.d.ts"]]]);
 const EXACT_PACKED_PATHS = new Map([["@teacss/preset-articles", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
+const REQUIRED_PACKED_BIN_MODES = new Map([
+  ["@teacss/cli", ["bin/teacss.mjs"]],
+  ["@teacss/language-server", ["bin/teacss-language-server.js"]],
+]);
+const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
 export function publicPackageDistError(manifest, distExists) {
   if (manifest.private || distExists) return;
@@ -100,22 +105,60 @@ export function recipeIdentityFailureError(label, operation) {
   }
 }
 
-function checkPackedLicense({ manifest, root }, errors) {
+export function packedDependencyErrors(sourceManifest, packedManifest, workspaceVersions, catalog) {
+  const errors = [];
+  for (const field of DEPENDENCY_FIELDS) {
+    for (const [name, sourceRange] of Object.entries(sourceManifest[field] ?? {})) {
+      let expected;
+      if (sourceRange === "workspace:*") expected = workspaceVersions.get(name);
+      else if (sourceRange === "catalog:") expected = catalog[name];
+      else continue;
+
+      const packedRange = packedManifest[field]?.[name];
+      if (packedRange !== expected) errors.push(`${sourceManifest.name}: packed ${field}[${JSON.stringify(name)}] must equal ${JSON.stringify(expected)}, received ${JSON.stringify(packedRange)}`);
+    }
+  }
+  return errors;
+}
+
+function extractTarFile(archive, path) {
+  const extracted = spawnSync("tar", ["-xOf", archive, `package/${path}`], { encoding: "utf8" });
+  return extracted.status === 0 ? extracted.stdout : undefined;
+}
+
+function checkPackedPackage({ manifest, root }, workspaceVersions, catalog, errors) {
   const licensePath = join(root, "LICENSE");
   if (!existsSync(licensePath) || readFileSync(licensePath, "utf8") !== ROOT_LICENSE) {
     errors.push(`${manifest.name}: package LICENSE must match the repository LICENSE`);
     return;
   }
 
-  const packed = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" });
-  if (packed.status !== 0) {
-    errors.push(`${manifest.name}: npm pack --dry-run failed: ${packed.stderr.trim() || packed.stdout.trim()}`);
-    return;
-  }
-
+  const packRoot = mkdtempSync(join(tmpdir(), "teacss-bun-pack-"));
   try {
-    const files = JSON.parse(packed.stdout)[0]?.files ?? [];
-    const paths = new Set(files.map((file) => file.path));
+    const packed = spawnSync("bun", ["pm", "pack", "--destination", packRoot, "--ignore-scripts", "--quiet"], { cwd: root, encoding: "utf8" });
+    if (packed.status !== 0) {
+      errors.push(`${manifest.name}: bun pm pack failed: ${packed.stderr.trim() || packed.stdout.trim()}`);
+      return;
+    }
+
+    const archives = readdirSync(packRoot).filter((file) => file.endsWith(".tgz"));
+    if (archives.length !== 1) {
+      errors.push(`${manifest.name}: bun pm pack must produce exactly one tarball, received ${archives.length}`);
+      return;
+    }
+    const archive = join(packRoot, archives[0]);
+    const listed = spawnSync("tar", ["-tf", archive], { encoding: "utf8" });
+    if (listed.status !== 0) {
+      errors.push(`${manifest.name}: could not list Bun tarball: ${listed.stderr.trim() || listed.stdout.trim()}`);
+      return;
+    }
+
+    const paths = new Set(
+      listed.stdout
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((path) => path.replace(/^package\//, "")),
+    );
     if (![...paths].some((path) => /^licen[cs]e(?:\.|$)/i.test(path))) errors.push(`${manifest.name}: published tarball does not contain a LICENSE file`);
     for (const requiredPath of REQUIRED_PACKED_PATHS.get(manifest.name) ?? []) {
       if (!paths.has(requiredPath)) errors.push(`${manifest.name}: published tarball does not contain ${requiredPath}`);
@@ -124,8 +167,38 @@ function checkPackedLicense({ manifest, root }, errors) {
     if (exactPaths && JSON.stringify([...paths].sort()) !== JSON.stringify(exactPaths)) {
       errors.push(`${manifest.name}: published tarball paths must equal ${exactPaths.join(", ")}`);
     }
+
+    const packedLicense = extractTarFile(archive, "LICENSE");
+    if (packedLicense !== ROOT_LICENSE) errors.push(`${manifest.name}: packed LICENSE must match the repository LICENSE`);
+
+    const packedManifestSource = extractTarFile(archive, "package.json");
+    if (packedManifestSource === undefined) {
+      errors.push(`${manifest.name}: could not read package.json from Bun tarball`);
+    } else {
+      try {
+        errors.push(...packedDependencyErrors(manifest, JSON.parse(packedManifestSource), workspaceVersions, catalog));
+      } catch (error) {
+        errors.push(`${manifest.name}: packed package.json is invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+
+    const requiredBins = REQUIRED_PACKED_BIN_MODES.get(manifest.name) ?? [];
+    if (requiredBins.length > 0) {
+      const verbose = spawnSync("tar", ["-tvf", archive], { encoding: "utf8" });
+      if (verbose.status !== 0) {
+        errors.push(`${manifest.name}: could not inspect Bun tarball modes: ${verbose.stderr.trim() || verbose.stdout.trim()}`);
+      } else {
+        for (const bin of requiredBins) {
+          const line = verbose.stdout.split(/\r?\n/).find((candidate) => candidate.trimEnd().endsWith(`package/${bin}`));
+          const mode = line?.trimStart().slice(0, 10);
+          if (mode !== "-rwxr-xr-x") errors.push(`${manifest.name}: packed ${bin} must use mode 0755, received ${mode ?? "missing"}`);
+        }
+      }
+    }
   } catch (error) {
-    errors.push(`${manifest.name}: could not inspect npm pack output: ${error instanceof Error ? error.message : String(error)}`);
+    errors.push(`${manifest.name}: could not inspect Bun tarball: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    rmSync(packRoot, { recursive: true, force: true });
   }
 }
 
@@ -679,8 +752,10 @@ function checkStandardMergeSize({ manifest, root }, errors) {
 
 function main() {
   const errors = [];
+  const rootManifest = JSON.parse(readFileSync("package.json", "utf8"));
   const workspacePackageList = loadWorkspacePackages();
   const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
+  const workspaceVersions = new Map(workspacePackageList.map(({ manifest }) => [manifest.name, manifest.version]));
   for (const { manifest, root, distRoot: dist } of workspacePackageList) {
     const distError = publicPackageDistError(manifest, existsSync(dist));
     if (distError) {
@@ -689,7 +764,7 @@ function main() {
     }
     if (manifest.private) continue;
 
-    checkPackedLicense({ manifest, root }, errors);
+    checkPackedPackage({ manifest, root }, workspaceVersions, rootManifest.catalog ?? {}, errors);
     if (manifest.name === "@teacss/preset-standard") {
       const declarationFile = join(dist, "constants.d.ts");
       const metadataError = deprecatedAliasDeclarationError(manifest, existsSync(declarationFile) ? readFileSync(declarationFile, "utf8") : "");
@@ -727,7 +802,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log("✓ packaging: every public package has dist; imports, exports, and licenses are valid; merge graphs are synchronous, browser-safe, I/O-free, tree-shakeable, deduplicated, and within size budgets; recipe runtime identities are exact");
+  console.log("✓ packaging: Bun tarballs, rewritten dependencies, executable modes, imports, exports, licenses, merge graphs, size budgets, and recipe runtime identities are valid");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -11,4 +11,7 @@ Detailed operational material kept out of `AGENTS.md` so it stays concise: how t
 ## Index
 
 - [Maintaining](maintaining.md): documentation-editing conventions and the verification workflow before submitting.
+- [Recovering a Partial npm Release](npm-release-recovery.md): inventory and
+  safely complete a fixed-version release when only some of the 20 public
+  packages reached npm.
 - [Authoring a Rules Gallery Page](storybook-gallery.md): how to add a category's demo + generated per-property reference pages to the Storybook gallery.

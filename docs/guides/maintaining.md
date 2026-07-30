@@ -39,6 +39,18 @@ its upstream path can resolve a compatible patched release.
 
 If you can't run verification, say so explicitly.
 
+## Continuous verification
+
+GitHub Actions runs the same `bun run verify` gate for every pull request and
+every push to `master`. The workflow uses Node.js 22.12.0, Bun 1.3.14, and
+`bun install --frozen-lockfile` so its toolchain and dependency graph are
+repeatable. Keep those versions aligned with the supported package engines and
+the repository's Bun type dependency when updating the toolchain.
+
+Dependabot checks the Bun workspace and GitHub Actions dependencies weekly.
+Dependency pull requests must pass the complete verification workflow before
+merge.
+
 ## Publishing to npmjs
 
 All versioned workspace manifests use the root manifest version. Before a
@@ -64,11 +76,17 @@ Publish the current manifest version with one command:
 bun run release
 ```
 
-The command verifies the npmjs identity, runs the full `verify` gate, and then
-uses Nx to publish every public package to `https://registry.npmjs.org/` with
-the `latest` tag. Nx follows workspace dependency order; Bun replaces
-`workspace:*` dependencies with the matching package version while packing.
-Private workspaces such as `@teacss/vscode` are not published.
+The command verifies the npmjs identity, normalizes published executables to
+mode `0755`, runs the full `verify` gate, and then uses Nx to publish every
+public package to `https://registry.npmjs.org/` with the `latest` tag. Nx
+follows workspace dependency order; Bun replaces `workspace:*` dependencies
+with the matching package version while packing. Private workspaces such as
+`@teacss/vscode` are not published.
+
+If publishing stops after only some packages reach npm, do not rerun the full
+command blindly. Follow
+[Recovering a Partial npm Release](npm-release-recovery.md) to inventory the
+registry and publish only the missing projects from the exact release commit.
 
 ## TypeScript 7 transition
 

@@ -32,7 +32,7 @@ it("resolves config from the index.css entry and merges defaults", async () => {
   // @preset provides the theme namespaces; @custom registers a palette step.
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
-  const result = await loadConfig(dir, dir, [], { details: true } as any);
+  const result = await loadConfig(dir, dir, { details: true } as any);
   const config = result.config as any;
 
   expect(result.sources.length).toBe(1);

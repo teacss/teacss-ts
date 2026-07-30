@@ -16,12 +16,6 @@ export * from "./resolveEntryConfig";
 export { getPresetSourcesFromError as getConfigSourcesFromError, resolvePresets } from "./resolvePresets";
 export * from "./scanCustom";
 
-/**
- * @deprecated CSS-entry configuration ignores additional config sources. This
- * type remains exported only for call-site compatibility.
- */
-export type LoadConfigSource = unknown;
-
 export interface LoadConfigResult<U> {
   config: U;
   /** Files that drive the config (CSS entry plus bounded local preset graph). */
@@ -89,7 +83,7 @@ export function findEntry(root: string): string | undefined {
  * empty config (just the caller's `defaults`). An entry that declares no
  * `@preset` warns: config never reaches for a specific preset itself.
  */
-export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, _legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
+export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
   if (typeof configOrPath !== "string") {
     return { config: mergeDefinedConfig(defaults, configOrPath), sources: [] };
   }
@@ -144,14 +138,14 @@ export function createRecoveryConfigLoader<U extends UserConfig>() {
     }
   };
 
-  return (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
+  return (cwd = process.cwd(), configOrPath: string | U = cwd, defaults: UserConfigDefaults = {}) => {
     const target = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : undefined;
     const inlineConfig = typeof configOrPath === "object" && configOrPath !== null ? configOrPath : undefined;
     const requestVersion = target ? (requestVersions.get(target) ?? 0) + 1 : inlineConfig ? (inlineRequestVersions.get(inlineConfig) ?? 0) + 1 : 0;
     if (target) requestVersions.set(target, requestVersion);
     else if (inlineConfig) inlineRequestVersions.set(inlineConfig, requestVersion);
 
-    const request = loadConfig<U>(cwd, configOrPath, legacySources, defaults).then(
+    const request = loadConfig<U>(cwd, configOrPath, defaults).then(
       (result) => {
         if (target && requestVersions.get(target) === requestVersion) lastResolved.set(target, result);
         else if (inlineConfig && inlineRequestVersions.get(inlineConfig) === requestVersion) lastInlineResolved.set(inlineConfig, result);

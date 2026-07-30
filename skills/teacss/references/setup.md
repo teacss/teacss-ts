@@ -1,12 +1,14 @@
 # Setup
 
-Use the app-level `teacss` package unless a low-level integration guide
-explicitly requires a scoped package.
+Use the app-level `teacss` package with the scoped adapter required by the
+active build system. Adapters are optional peers and must be installed
+explicitly.
 
 ## Vite
 
 ```sh
 bun add teacss
+bun add -d @teacss/vite vite
 ```
 
 ```ts

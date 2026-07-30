@@ -48,8 +48,8 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["teacss/constants"]).toEqual(undefined);
   });
 
-  it("generates language-server declarations only for the public library entry", () => {
-    expect(languageServerConfig.dts).toEqual({ entry: ["src/index.ts"] });
+  it("generates language-server declarations for every public code entry", () => {
+    expect(languageServerConfig.dts).toEqual({ entry: ["src/index.ts", "src/server.ts"] });
   });
 
   it("allows only the language-server dependencies intentionally included in its application bundle", () => {

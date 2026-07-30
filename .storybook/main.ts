@@ -81,6 +81,8 @@ const legacyStoryRedirectScript = `
 `;
 
 const config: StorybookConfig = {
+  title: "TeaCSS",
+
   stories: ["../stories/**/*.stories.tsx"],
 
   staticDirs: [{ from: "../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
@@ -90,7 +92,7 @@ const config: StorybookConfig = {
   experimental_indexers: experimentalIndexers,
 
   docs: {
-    defaultName: "@teasim/styles",
+    defaultName: "TeaCSS",
   },
 
   typescript: {

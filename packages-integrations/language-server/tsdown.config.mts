@@ -18,8 +18,9 @@ export default defineConfig({
   exports: true,
   minify: true,
   clean: true,
-  // The side-effect-only server entry is executable code, not a typed API.
-  dts: { entry: ["src/index.ts"] },
+  // Keep declarations beside both public code exports. The server declaration
+  // is intentionally empty, but lets TypeScript resolve the side-effect entry.
+  dts: { entry: ["src/index.ts", "src/server.ts"] },
   fixedExtension: false,
   outExtensions: () => ({
     js: ".js",

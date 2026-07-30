@@ -17,7 +17,7 @@ tool.
 
 ```ts
 import { defineConfig } from "@rsbuild/core";
-import { pluginTeacss } from "@teacss/rsbuild";
+import { pluginTeacss } from "teacss/rsbuild";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
@@ -42,4 +42,6 @@ exported for integration tests and advanced tooling.
 
 ## Status
 
-Pre-1.0. Use the all-in-one `teacss/rsbuild` subpath for most apps.
+Pre-1.0. Install `@teacss/rsbuild` beside `teacss`, then use the stable
+`teacss/rsbuild` facade subpath in applications. Integration authors may import
+`@teacss/rsbuild` directly when they intentionally do not use the facade.

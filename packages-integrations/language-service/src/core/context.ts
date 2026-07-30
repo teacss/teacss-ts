@@ -217,7 +217,7 @@ export class ContextManager {
 
     if (!this.discoveredConfigs.has(dir)) this.log(`🛠 Resolving config for ${dir}`);
 
-    const context = createContext(dir, {}, [], (result) => {
+    const context = createContext(dir, {}, (result) => {
       result.config.details = true;
     });
 

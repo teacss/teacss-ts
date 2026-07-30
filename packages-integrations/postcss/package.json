@@ -3,8 +3,9 @@
   "version": "0.3.0",
   "description": "PostCSS plugin for TeaCSS — generate utilities within a PostCSS pipeline.",
   "homepage": "https://css.teasim.com",
-  "bugs": "https://github.com/teacss/teacss/issues",
-  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "bugs": {
+    "email": "hi@billgo.me"
+  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
@@ -31,13 +32,13 @@
     "@teacss/rule-helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "css-tree": "catalog:",
-    "postcss": "catalog:",
     "tinyglobby": "catalog:"
   },
   "devDependencies": {
     "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
-    "magic-string": "catalog:"
+    "magic-string": "catalog:",
+    "postcss": "catalog:"
   },
   "peerDependencies": {
     "postcss": "^8.4.21"

@@ -16,7 +16,7 @@ integration directly.
 
 ```ts
 import { defineConfig } from "astro/config";
-import { pluginTeacss } from "@teacss/astro";
+import { pluginTeacss } from "teacss/astro";
 
 export default defineConfig({
   integrations: [pluginTeacss()],
@@ -38,4 +38,6 @@ All string values are complete module statements, not bare paths.
 
 ## Status
 
-Pre-1.0. Use the all-in-one `teacss/astro` subpath for most apps.
+Pre-1.0. Install `@teacss/astro` beside `teacss`, then use the stable
+`teacss/astro` facade subpath in applications. Integration authors may import
+`@teacss/astro` directly when they intentionally do not use the facade.

@@ -19,6 +19,7 @@ const fonts = {
 const managerThemes = {
   light: create({
     base: "light",
+    brandTitle: "TeaCSS",
     colorPrimary: "#0f766e",
     colorSecondary: "#0f766e",
     appBg: "#ffffff",
@@ -47,6 +48,7 @@ const managerThemes = {
   }),
   dark: create({
     base: "dark",
+    brandTitle: "TeaCSS",
     colorPrimary: "#5eead4",
     colorSecondary: "#5eead4",
     appBg: "#0a0a0b",
@@ -74,6 +76,20 @@ const managerThemes = {
     inputTextColor: "#ededee",
   }),
 } satisfies Record<"light" | "dark", ThemeVars>;
+
+const updateDocumentTitle = () => {
+  const title = document.title;
+  const nextTitle = title === "Storybook" || title === "TeaCSS - Storybook" ? "TeaCSS" : title.replace(/ ⋅ Storybook$/, " · TeaCSS");
+
+  if (title !== nextTitle) document.title = nextTitle;
+};
+
+new MutationObserver(updateDocumentTitle).observe(document.head, {
+  childList: true,
+  characterData: true,
+  subtree: true,
+});
+updateDocumentTitle();
 
 const resolveTheme = (globals?: StorybookGlobals): ThemeVars => (globals?.theme === "dark" ? managerThemes.dark : managerThemes.light);
 

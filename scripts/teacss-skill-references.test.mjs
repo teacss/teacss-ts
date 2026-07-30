@@ -57,6 +57,8 @@ describe("TeaCSS skill", () => {
     expect(skill.includes("## Write utilities")).toEqual(true);
     expect(skill.includes("## Configure an application")).toEqual(true);
     expect(skill.includes("## Compose component classes")).toEqual(true);
+    expect(skill.includes("Build adapters are optional")).toEqual(true);
+    expect(skill.includes("installing `teacss` alone does not install one")).toEqual(true);
   });
 
   it("contains user development guidance rather than repository process", () => {
@@ -103,6 +105,7 @@ describe("TeaCSS skill", () => {
     expect(conditions.includes("Standard defaults them to `.dark`")).toEqual(true);
     expect(conditions.includes("and `.light`; only programmatic")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);
+    expect(integrations.includes("bun add -d @teacss/vite vite")).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
     expect(integrations.includes('watchTeacssBuild } from "teacss/bun"')).toEqual(true);
     expect(integrations.includes("await session.dispose()")).toEqual(true);

@@ -6,15 +6,36 @@ Readable utilities for humans. Predictable syntax for AI agents.
 
 ## Purpose
 
-`teacss` is the application-facing, all-in-one package. Its root entry provides
-the official `cn` and `recipe` runtime helpers plus Standard preset
-constant tables, while its subpaths expose the engine, official presets, and
-supported build integrations from one dependency.
+`teacss` is the application-facing package. Its root entry provides the
+official `cn` and `recipe` runtime helpers plus Standard preset constant
+tables, while its subpaths expose the engine, official presets, and supported
+build integrations.
 
 Use it for normal TeaCSS applications. Preset authors, custom integration
 authors, and tooling authors should import the narrower `@teacss/*` packages
 that own those extension APIs; the root entry intentionally does not expose
 low-level factories such as `createDefiner`.
+
+The base installation contains the runtime class helpers, engine core, and
+official presets. Build integrations are opt-in peers so installing `teacss`
+does not also install unused Astro, Vite, Rsbuild, or PostCSS tooling. Install
+the matching `@teacss/*` integration package beside `teacss`; the stable
+`teacss/*` subpath then re-exports that package:
+
+| Build boundary | Additional installation | Import |
+| --- | --- | --- |
+| Vite | `bun add -d @teacss/vite vite` | `teacss/vite` |
+| Astro | `bun add -d @teacss/astro astro vite` | `teacss/astro` |
+| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `teacss/rsbuild` |
+| PostCSS | `bun add -d @teacss/postcss postcss` | `teacss/postcss` |
+| Bun Build | `bun add -d @teacss/bun` | `teacss/bun` |
+
+The standalone CLI is intentionally separate because `teacss` has no CLI
+subpath or executable:
+
+```sh
+bun add -d @teacss/cli
+```
 
 TeaCSS is an atomic CSS toolkit designed around a simple idea: utility classes should read like CSS declarations. Its primary audience is large language models, so every language and design tradeoff is judged first by whether a model can reliably predict the output. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that remains easy for developers to read and easy for AI agents to generate, validate, and reason about. Predictability takes precedence over brevity.
 
@@ -37,10 +58,12 @@ skills update teacss
 
 Restart Codex after installing the skill.
 
-Install the all-in-one package:
+Install the application package and the integration used by the project. For
+Vite:
 
 ```sh
 bun add teacss
+bun add -d @teacss/vite vite
 ```
 
 Use the Vite integration:
@@ -121,7 +144,7 @@ Grouped utilities can share the same condition:
 
 ## Runtime Recipes
 
-The all-in-one entry exports `recipe`, bound once to its exact official
+The application entry exports `recipe`, bound once to its exact official
 `cn`:
 
 ```ts
@@ -290,7 +313,7 @@ extraction does not need runtime identity; `extend` does.
 
 ## Runtime Class Merging
 
-Use the all-in-one runtime merger for component class names. It understands the
+Use the application runtime merger for component class names. It understands the
 standard vocabulary and canonical `icon:<collection>-<icon-name>` utilities:
 
 ```ts

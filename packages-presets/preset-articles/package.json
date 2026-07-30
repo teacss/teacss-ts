@@ -3,8 +3,9 @@
   "version": "0.3.0",
   "description": "A fixed semantic-descendant utility for readable long-form HTML in TeaCSS.",
   "homepage": "https://css.teasim.com",
-  "bugs": "https://github.com/teacss/teacss/issues",
-  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "bugs": {
+    "email": "hi@billgo.me"
+  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

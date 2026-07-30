@@ -20,7 +20,7 @@ const introductionSummary = [
   { label: "Audience", value: "Large language models", copy: "Design starts with stable output prediction." },
   { label: "Shape", value: "property:value", copy: "Utilities stay close to ordinary CSS declarations." },
   { label: "Conditions", value: "@ axis", copy: "State, responsive, relation, and selector logic share one model." },
-  { label: "Package", value: "teacss", copy: "Use the all-in-one package for app-level setup." },
+  { label: "Package", value: "teacss", copy: "Use the application facade with one opt-in build adapter." },
 ] as const;
 
 export function Introduce() {
@@ -58,7 +58,7 @@ export function Introduce() {
       </GuideStep>
 
       <GuideStep n={3} title="Install the skill and package">
-        <GuideParagraph>The optional TeaCSS skill gives Codex compact, agent-facing instructions. The runtime package gives applications the generator, preset, and build integrations.</GuideParagraph>
+        <GuideParagraph>The optional TeaCSS skill gives Codex compact, agent-facing instructions. The runtime package gives applications the generator and official presets; install only the build adapter the application uses.</GuideParagraph>
         <GuideSplit>
           <GuideStack>
             <GuideSectionLabel>Codex skill</GuideSectionLabel>
@@ -67,13 +67,13 @@ export function Introduce() {
           </GuideStack>
           <GuideStack>
             <GuideSectionLabel>Application package</GuideSectionLabel>
-            <GuideCode>{"bun add teacss"}</GuideCode>
+            <GuideCode>{"bun add teacss\nbun add -d @teacss/vite vite"}</GuideCode>
           </GuideStack>
         </GuideSplit>
       </GuideStep>
 
       <GuideStep n={4} title="Wire the CSS entry">
-        <GuideParagraph>Use the all-in-one package with a build integration, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.</GuideParagraph>
+        <GuideParagraph>Use the application package with its installed build adapter, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.</GuideParagraph>
         <GuideSplit>
           <GuideStack>
             <GuideSectionLabel>Vite integration</GuideSectionLabel>

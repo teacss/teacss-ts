@@ -145,6 +145,8 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   `@teacss` marks generated-CSS insertion. There is no `@theme` at-rule.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
+  Its public loaders accept the CSS entry or inline config plus caller defaults;
+  they do not expose ignored extra-config-source arguments.
 - `@teacss/runtime` owns module, token, transformer, and task state shared by
   integrations. It runs the `pre -> default -> post` transformer pipeline,
   stages reloads in isolation, and atomically publishes config, modules, and
@@ -296,6 +298,14 @@ semantics, and `@teacss/runtime/source-generation` shares Node source
 aggregation. CLI, directives, inspector, language service/server, and the
 separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
+
+The facade installs its runtime class helpers, engine core, and official
+presets directly. Build adapters are optional peers: an application installs
+the matching `@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`,
+`@teacss/postcss`, or `@teacss/bun` package before importing the corresponding
+`teacss/*` facade subpath. The CLI remains a separate `@teacss/cli`
+installation. This keeps unused build hosts out of an application's dependency
+graph.
 
 The term recipe is reserved for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.
@@ -628,9 +638,12 @@ omitted nested fields, roots contain only strings, rem ratios remain finite and
 positive, and completion limits are clamped to whole numbers from `0` through
 `10,000`.
 
-`bun run verify` is the local and release gate: dependency audit, lint,
+`bun run verify` is the local, CI, and release gate: dependency audit, lint,
 typecheck, dependency-ordered builds, packaging checks, example builds,
 generated-artifact checks, and tests. Every public workspace package must have
-a built `dist`; dependency-audit allowances are exact advisory,
+a built `dist`; the packaging check inspects Bun's actual tarballs, including
+rewritten workspace/catalog ranges and executable modes. Public declarations
+retain JSDoc so working migration aliases remain visibly deprecated.
+Dependency-audit allowances are exact advisory,
 package-version, and dependency-path tuples rather than global advisory
 suppression.

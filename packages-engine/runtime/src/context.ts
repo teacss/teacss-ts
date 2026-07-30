@@ -1,6 +1,6 @@
 import { dirname, resolve } from "node:path";
 import process from "node:process";
-import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
+import type { LoadConfigResult } from "@teacss/config";
 import { createRecoveryConfigLoader, getConfigSourcesFromError } from "@teacss/config";
 import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
@@ -180,7 +180,7 @@ function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: R
   });
 }
 
-export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, extraConfigSources: LoadConfigSource[] = [], resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
+export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
   let context: TeacssPluginContext<Config>;
   let root = process.cwd();
   let rawConfig = {} as Config;
@@ -460,7 +460,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     await _generator;
     let result: LoadConfigResult<Config>;
     try {
-      result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
+      result = await loadConfig(requestRoot, configOrPath, defaults);
     } catch (error) {
       if (version === reloadVersion) configFileList = getConfigSourcesFromError(error);
       throw error;

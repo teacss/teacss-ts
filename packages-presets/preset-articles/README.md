@@ -86,7 +86,7 @@ presetArticles === namedPresetArticles;
 ```
 
 The same exports are available from `teacss/preset-articles` when using the
-all-in-one package. The root `teacss` entry does not re-export the factory, and
+application package. The root `teacss` entry does not re-export the factory, and
 the preset has no merge plugin.
 
 ## Status

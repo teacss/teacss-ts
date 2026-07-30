@@ -12,10 +12,18 @@ including programmatic watch builds. It owns Bun's plugin and watcher
 lifecycles; use `@teacss/cli` for standalone CSS output, or the matching
 framework integration when another build system owns the module graph.
 
+For an application using the stable facade import, install the adapter beside
+`teacss`:
+
+```sh
+bun add teacss
+bun add -d @teacss/bun
+```
+
 ## Usage
 
 ```ts
-import { pluginTeacss } from "@teacss/bun";
+import { pluginTeacss } from "teacss/bun";
 
 await Bun.build({
   entrypoints: ["./src/index.ts"],
@@ -31,7 +39,7 @@ the Bun module graph together with the CSS entry, resolved config dependencies,
 and positive `@source` roots:
 
 ```ts
-import { watchTeacssBuild } from "@teacss/bun";
+import { watchTeacssBuild } from "teacss/bun";
 
 const session = await watchTeacssBuild(
   {
@@ -83,4 +91,7 @@ import "virtual:teacss.css";
 
 ## Status
 
-Pre-1.0. Source transformers such as `:css:` compile-class are not run here.
+Pre-1.0. Install `@teacss/bun` beside `teacss`, then use the stable
+`teacss/bun` facade subpath in applications. Source transformers such as
+`:css:` compile-class are not run here. Integration authors may import
+`@teacss/bun` directly when they intentionally do not use the facade.

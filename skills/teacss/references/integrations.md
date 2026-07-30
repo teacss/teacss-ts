@@ -1,15 +1,17 @@
 # Build Integrations
 
-Install `teacss`, create the [CSS entry](setup.md#css-entry), and use the
-adapter that matches the build system.
+Install `teacss`, the matching `@teacss/*` adapter, and its host dependency.
+Then create the [CSS entry](setup.md#css-entry) and use the stable `teacss/*`
+facade import. Adapters are optional peers so installing `teacss` does not
+pull in build systems the application does not use.
 
-| Build system | Import |
-| --- | --- |
-| Vite | `teacss/vite` |
-| Astro | `teacss/astro` |
-| Rsbuild | `teacss/rsbuild` |
-| Bun Build | `teacss/bun` |
-| PostCSS | `teacss/postcss` |
+| Build system | Additional installation | Import |
+| --- | --- | --- |
+| Vite | `bun add -d @teacss/vite vite` | `teacss/vite` |
+| Astro | `bun add -d @teacss/astro astro vite` | `teacss/astro` |
+| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `teacss/rsbuild` |
+| Bun Build | `bun add -d @teacss/bun` | `teacss/bun` |
+| PostCSS | `bun add -d @teacss/postcss postcss` | `teacss/postcss` |
 
 ## Astro
 
@@ -117,9 +119,9 @@ dependency messages when the runner supports them.
 
 ```sh
 bun add -d @teacss/cli
-teacss "src/**/*.{ts,tsx,html}" -o tea.css
-teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
-teacss "src/**/*.{ts,tsx,html}" -o tea.css --rewrite
+bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css
+bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --rewrite
 ```
 
 The CLI resolves the same CSS entry as the build integrations. Import, link,

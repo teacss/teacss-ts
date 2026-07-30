@@ -50,7 +50,7 @@
       "teacss/vite": ["./packages-integrations/teacss/src/vite.ts"]
     },
     "types": ["bun-types"],
-    "removeComments": true,
+    "removeComments": false,
     "noEmit": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,

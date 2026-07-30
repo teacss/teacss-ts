@@ -9,7 +9,7 @@ const setupSummary = [
     value: "teacss",
     copy: (
       <>
-        Runtime <code>cn</code>, integrations, and the standard preset.
+        Runtime <code>cn</code>, official presets, and opt-in integrations.
       </>
     ),
   },
@@ -47,21 +47,21 @@ export function Using() {
 
       <GuideStep n={1} title="Install the package" first>
         <GuideParagraph>
-          Most applications only need <code>teacss</code>. Add <code>@teacss/cli</code> only when you want to generate a standalone CSS file without a bundler.
+          Install <code>teacss</code> for the application runtime, then add the adapter and host used by the build. Adapters are optional peers, so unused build systems are not installed.
         </GuideParagraph>
         <GuideChoiceGrid>
           <GuideChoice
             title="Application package"
             copy={
               <>
-                Includes the runtime <code>cn</code> helper, integration subpaths, and <code>teacss/preset-standard</code>.
+                Includes the runtime <code>cn</code> helper, official presets, and stable integration subpaths. This Vite example installs the peer that backs <code>teacss/vite</code>.
               </>
             }
           >
-            <GuideCode language="shell">{`npm install teacss\n# or\nbun add teacss`}</GuideCode>
+            <GuideCode language="shell">{`bun add teacss\nbun add -d @teacss/vite vite`}</GuideCode>
           </GuideChoice>
           <GuideChoice title="Standalone CSS output" ariaLabel="Standalone CLI" copy="Use this path for a watched CSS file, design-system package, or no-bundler workflow.">
-            <GuideCode language="shell">{`bun add -d @teacss/cli\nteacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d @teacss/cli\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
           </GuideChoice>
         </GuideChoiceGrid>
       </GuideStep>
@@ -93,7 +93,9 @@ export function Using() {
       </GuideStep>
 
       <GuideStep n={3} title="Connect the build integration">
-        <GuideParagraph>Register the integration for your host. With Vite, add the plugin and import the generated virtual stylesheet once from the app entry.</GuideParagraph>
+        <GuideParagraph>
+          Register the installed integration for your host. With Vite, <code>@teacss/vite</code> backs the stable <code>teacss/vite</code> facade; import the generated virtual stylesheet once from the app entry.
+        </GuideParagraph>
         <GuideSplit>
           <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "teacss/vite";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
           <GuideCode>{`// your entry, once\nimport "virtual:teacss.css";`}</GuideCode>

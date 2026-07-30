@@ -1,3 +1,9 @@
 # 知识库（Knowledge）
 
-本目录当前仅保留索引，暂无主题文档。
+本目录保存面向用户和维护者的背景、发布说明与迁移参考。
+
+## Index
+
+- [TeaCSS 0.3.0 Release Notes and Migration](v03-release-and-migration.md):
+  the new package, configuration, syntax, and integration contracts, with a
+  reversible migration checklist for users of the previous npm lines.

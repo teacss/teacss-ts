@@ -37,8 +37,9 @@ Use this grammar:
 
 ## Configure an application
 
-Install `teacss`, add the integration for the active build tool, and create a
-CSS entry:
+Install `teacss`, explicitly install the scoped `@teacss/*` adapter and host
+tool used by the build, and create a CSS entry. Build adapters are optional
+peers; installing `teacss` alone does not install one.
 
 ```css
 @preset "standard";

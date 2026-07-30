@@ -1,10 +1,11 @@
 {
   "name": "teacss",
   "version": "0.3.0",
-  "description": "The all-in-one TeaCSS entry with the official `cn`, `recipe`, engine, presets, and build integrations. Use `@teacss/classes` for recipe factories and custom mergers.",
+  "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, presets, and opt-in build integration subpaths.",
   "homepage": "https://css.teasim.com",
-  "bugs": "https://github.com/teacss/teacss/issues",
-  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "bugs": {
+    "email": "hi@billgo.me"
+  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
@@ -33,35 +34,33 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
-    "@teacss/astro": "workspace:*",
-    "@teacss/bun": "workspace:*",
     "@teacss/classes": "workspace:*",
-    "@teacss/cli": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/postcss": "workspace:*",
     "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
-    "@teacss/preset-standard": "workspace:*",
+    "@teacss/preset-standard": "workspace:*"
+  },
+  "peerDependencies": {
+    "@teacss/astro": "workspace:*",
+    "@teacss/bun": "workspace:*",
+    "@teacss/postcss": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
     "@teacss/vite": "workspace:*"
   },
-  "peerDependencies": {
-    "@rsbuild/core": "^2",
-    "astro": ">=7.0.0",
-    "postcss": "^8.4.21",
-    "vite": ">=8.0.0"
-  },
   "peerDependenciesMeta": {
-    "@rsbuild/core": {
+    "@teacss/astro": {
       "optional": true
     },
-    "astro": {
+    "@teacss/bun": {
       "optional": true
     },
-    "postcss": {
+    "@teacss/postcss": {
       "optional": true
     },
-    "vite": {
+    "@teacss/rsbuild": {
+      "optional": true
+    },
+    "@teacss/vite": {
       "optional": true
     }
   },

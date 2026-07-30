@@ -3,8 +3,9 @@
   "version": "0.3.0",
   "description": "Command-line interface for TeaCSS — scan content and generate CSS, with watch mode.",
   "homepage": "https://css.teasim.com",
-  "bugs": "https://github.com/teacss/teacss/issues",
-  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "bugs": {
+    "email": "hi@billgo.me"
+  },
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",

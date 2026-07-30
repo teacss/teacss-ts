@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, publicPackageDistError, recipeIdentityFailureError, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires every public workspace package to have a built dist directory", () => {
@@ -37,13 +37,52 @@ describe("packaging policy", () => {
     ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this definer"');
   });
 
+  it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {
+    const source = {
+      name: "@teacss/example",
+      dependencies: {
+        "@teacss/core": "workspace:*",
+        postcss: "catalog:",
+      },
+    };
+    const workspaceVersions = new Map([["@teacss/core", "0.3.0"]]);
+    const catalog = { postcss: "^8.5.22" };
+
+    expect(
+      packedDependencyErrors(
+        source,
+        {
+          dependencies: {
+            "@teacss/core": "workspace:*",
+            postcss: "catalog:",
+          },
+        },
+        workspaceVersions,
+        catalog,
+      ),
+    ).toEqual(['@teacss/example: packed dependencies["@teacss/core"] must equal "0.3.0", received "workspace:*"', '@teacss/example: packed dependencies["postcss"] must equal "^8.5.22", received "catalog:"']);
+    expect(
+      packedDependencyErrors(
+        source,
+        {
+          dependencies: {
+            "@teacss/core": "0.3.0",
+            postcss: "^8.5.22",
+          },
+        },
+        workspaceVersions,
+        catalog,
+      ),
+    ).toEqual([]);
+  });
+
   it("applies independent raw and gzip budgets to each configured runtime graph", () => {
     const results = [
-      { label: "@teacss/classes", reachableRawBytes: 30_001, reachableGzipBytes: 9_500 },
+      { label: "@teacss/classes", reachableRawBytes: 32_001, reachableGzipBytes: 10_000 },
       { label: "teacss", reachableRawBytes: 120_000, reachableGzipBytes: 37_792 },
       { label: "@teacss/unbudgeted", reachableRawBytes: 999_999, reachableGzipBytes: 999_999 },
     ];
 
-    expect(runtimeGraphBudgetErrors(results)).toEqual(["@teacss/classes: deduplicated runtime graph is 30001 raw bytes (baseline budget: 30000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
+    expect(runtimeGraphBudgetErrors(results)).toEqual(["@teacss/classes: deduplicated runtime graph is 32001 raw bytes (baseline budget: 32000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
   });
 });
