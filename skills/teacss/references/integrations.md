@@ -72,7 +72,31 @@ Import `virtual:teacss.css` from the application entry. Bun Build does not run
 source transformers such as the `:css:` compile-class transformer.
 
 Use `watchTeacssBuild()` when a programmatic build must watch the CSS entry and
-source graph. Dispose the returned session when finished.
+source graph:
+
+```ts
+import { watchTeacssBuild } from "teacss/bun";
+
+const session = await watchTeacssBuild(
+  {
+    entrypoints: ["./src/index.ts"],
+    outdir: "./dist",
+  },
+  {
+    configOrPath: "./index.css",
+    onBuild: (result) => console.log(result.outputs),
+    onError: (error) => console.error(error),
+  },
+);
+
+// Keep the session for the lifetime of the watcher.
+// During application shutdown:
+await session.dispose();
+```
+
+The session exposes the latest successful `result`, background `error`, and
+successful-build `version`. `dispose()` stops only that session and waits for
+active work to finish.
 
 ## PostCSS
 
@@ -95,10 +119,13 @@ dependency messages when the runner supports them.
 bun add -d @teacss/cli
 teacss "src/**/*.{ts,tsx,html}" -o tea.css
 teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+teacss "src/**/*.{ts,tsx,html}" -o tea.css --rewrite
 ```
 
 The CLI resolves the same CSS entry as the build integrations. Import, link,
 or otherwise include the generated `tea.css` in the application; writing the
-file does not load it automatically.
+file does not load it automatically. `--rewrite` updates source files after
+source transformers such as `:css:` run; use it intentionally because it
+modifies those files.
 
 Class sorting is an editor feature, not a CLI command.

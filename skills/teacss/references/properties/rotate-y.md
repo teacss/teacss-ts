@@ -13,4 +13,3 @@ See [transform composition](../composition.md#transforms) before combining this 
 ## Notes
 
 - Tier: `advanced`
-- Rule kind: `composer`

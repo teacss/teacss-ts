@@ -48,7 +48,91 @@ only `extend` does.
 
 ## Related Low-Level APIs
 
-Custom CSS adapters can reuse directive behavior from
-`@teacss/directives/core`. Node integrations can reuse source aggregation from
-`@teacss/runtime/source-generation`. Application code should use the matching
-`teacss/*` integration instead.
+Custom CSS adapters can reuse the directive primitives:
+
+```ts
+import {
+  type ApplyHost,
+  formatMissingApplyTokens,
+  missingApplyTokens,
+  prepareApplyUtilities,
+  renderStandaloneApplyUtility,
+  resolveApplyTokens,
+  resolveCssFunction,
+  resolveScreenQuery,
+} from "@teacss/directives/core";
+import type { TeacssGenerator } from "@teacss/core";
+```
+
+The minimal `@apply` flow is asynchronous and must branch on the prepared
+utility kind:
+
+```ts
+async function compileApply(
+  classNames: string[],
+  generator: TeacssGenerator,
+  host: ApplyHost,
+) {
+  const resolved = await resolveApplyTokens(classNames, generator);
+  const missing = missingApplyTokens(resolved);
+  if (missing.length) throw new Error(formatMissingApplyTokens(missing));
+
+  return prepareApplyUtilities(resolved, generator.parentOrders).map(
+    (utility) =>
+      utility.kind === "inline"
+        ? utility.body
+        : renderStandaloneApplyUtility(host, utility),
+  );
+}
+```
+
+`inline` bodies can be inserted into the host declaration block.
+`standalone` utilities carry a selector or parent condition and must be
+rendered with the parsed host selector information in `ApplyHost`.
+
+`resolveCssFunction(generator, node, readSourceRange, throwOnMissing)` resolves
+one CSS-tree `FunctionNode` for `theme()` or `icon()` without mutating source.
+`readSourceRange(start, end)` must return the original source slice for those
+offsets. The final boolean defaults to `true`; pass `false` to receive
+`undefined` for a missing value instead of throwing. When the result is
+`undefined`, the adapter must leave the original function source unchanged:
+
+```ts
+import type { FunctionNode } from "css-tree";
+
+async function resolveFunction(
+  generator: TeacssGenerator,
+  node: FunctionNode,
+  source: string,
+) {
+  return await resolveCssFunction(
+    generator,
+    node,
+    (start, end) => source.slice(start, end),
+    true,
+  );
+}
+```
+
+- `resolveScreenQuery(name, theme)` returns the media condition for `md`,
+  `lt-md`, or `at-md`-style breakpoint names.
+
+Node-based adapters can reuse source aggregation:
+
+```ts
+import {
+  DEFAULT_SOURCE_IGNORE,
+  generateSources,
+  readSourceFile,
+} from "@teacss/runtime/source-generation";
+```
+
+`DEFAULT_SOURCE_IGNORE` excludes dependency and common build-output
+directories. `readSourceFile()` treats a file that disappeared during a watch
+cycle as empty and rethrows other read errors. `generateSources(generator,
+files, sources, options?)` runs the generator's extractors per indexed file,
+unions the tokens, then generates once; keep `files[index]` aligned with
+`sources[index]`.
+
+These APIs are for adapter authors. Application code should use the matching
+`teacss/*` integration.

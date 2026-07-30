@@ -12,6 +12,4 @@ See [shadow composition](../composition.md#shadows) before combining this form w
 
 ## Notes
 
-- Rule kind: `mixed`
-- Token kinds: `composer`, `direct`
 - `text-shadow:[0_1px_2px_3px_red_inset]`: `experimental` — CSS Text Decoration Level 4 spread and inset text shadows have limited browser support.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../packages-presets/preset-standard/src/conditions/vocabulary.ts";
@@ -8,7 +8,8 @@ import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts
 import { theme } from "../packages-presets/preset-standard/src/themes/index.ts";
 import { createPropertyIndex } from "./gen-teacss-skill-references.mjs";
 
-const skillDir = join(import.meta.dir, "../skills/teacss");
+const skillsDir = join(import.meta.dir, "../skills");
+const skillDir = join(skillsDir, "teacss");
 const referencesDir = join(skillDir, "references");
 const propertiesDir = join(referencesDir, "properties");
 
@@ -21,7 +22,7 @@ function markdownFiles(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) files.push(...markdownFiles(path));
-    else if (entry.name.endsWith(".md")) files.push(path);
+    else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) files.push(path);
   }
   return files;
 }
@@ -70,8 +71,21 @@ describe("TeaCSS skill", () => {
     expect(published.includes("`dr` is short for `defineRecipe`")).toEqual(true);
   });
 
+  it("keeps every published entry point useful without repository documentation", () => {
+    const index = read(join(skillsDir, "index.mdx"));
+    const contract = read(join(skillsDir, "llms.md"));
+    const entries = `${index}\n${contract}`;
+    const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
+    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, dr } from "teacss"', "Accepted values are prefix-specific"];
+
+    expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
+    expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
+    expect(contract.includes("## Bundled Reference Map")).toEqual(true);
+  });
+
   it("documents complete setup wiring and source-relative entry paths", () => {
     const setup = read(join(referencesDir, "setup.md"));
+    const conditions = read(join(referencesDir, "conditions.md"));
     const integrations = read(join(referencesDir, "integrations.md"));
     const tooling = read(join(referencesDir, "tooling.md"));
 
@@ -79,9 +93,40 @@ describe("TeaCSS skill", () => {
     expect(setup.includes("`@source` globs are relative to the CSS entry")).toEqual(true);
     expect(setup.includes('use `@source "./**/*.{ts,tsx,html}"`')).toEqual(true);
     expect(setup.includes("top-level empty `@teacss;`")).toEqual(true);
+    expect(setup.includes("`@custom` is not a general CSS-variable container")).toEqual(true);
+    expect(setup.includes("--font-family-<name>")).toEqual(true);
+    expect(setup.includes("Mode blocks are color-only")).toEqual(true);
+    expect(setup.includes("`@os-dark` follows the operating-system preference")).toEqual(true);
+    expect(conditions.includes("Standard defaults them to `.dark`")).toEqual(true);
+    expect(conditions.includes("and `.light`; only programmatic")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
+    expect(integrations.includes('watchTeacssBuild } from "teacss/bun"')).toEqual(true);
+    expect(integrations.includes("await session.dispose()")).toEqual(true);
     expect(tooling.includes("bun add -d @teacss/inspector")).toEqual(true);
+  });
+
+  it("documents source-transform and low-level integration boundaries", () => {
+    const syntax = read(join(referencesDir, "syntax.md"));
+    const integrationAuthors = read(join(referencesDir, "integration-authors.md"));
+    const requiredSyntax = ["Vite | transforms loaded source modules", "Astro | supported through its Vite integration", "CLI | transforms scanned input", "Rsbuild | unsupported", "Bun Build | unsupported", "PostCSS | unsupported", "`theme()` reads a dot-separated path", "`@screen lt-md`", "`--rewrite`"];
+    const requiredLowLevel = [
+      "await resolveApplyTokens",
+      "missingApplyTokens(resolved)",
+      "formatMissingApplyTokens(missing)",
+      'utility.kind === "inline"',
+      "renderStandaloneApplyUtility(host, utility)",
+      "resolveCssFunction(",
+      "(start, end) => source.slice(start, end)",
+      "resolveScreenQuery",
+      "DEFAULT_SOURCE_IGNORE",
+      "generateSources",
+      "readSourceFile",
+      "keep `files[index]` aligned",
+    ];
+
+    expect(requiredSyntax.filter((phrase) => !syntax.includes(phrase))).toEqual([]);
+    expect(requiredLowLevel.filter((phrase) => !integrationAuthors.includes(phrase))).toEqual([]);
   });
 
   it("documents the runtime class API without widening its schemas", () => {
@@ -101,6 +146,11 @@ describe("TeaCSS skill", () => {
     expect(standard.includes("calc(var(--spacing) * 4)")).toEqual(true);
     expect(standard.includes("`5x` is `1.5rem`")).toEqual(true);
     expect(standard.includes("not a linear numeric sequence")).toEqual(true);
+    expect(standard.includes("| container `1c…9c` (rem) | 16 | 20 | 28 | 42 | 48 | 56 | 64 | 72 | 80 |")).toEqual(true);
+    expect(standard.includes("| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 |")).toEqual(true);
+    expect(standard.includes("| font weight | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |")).toEqual(true);
+    expect(standard.includes("`transition-duration:75` → `75ms`")).toEqual(true);
+    expect(standard.includes("`brightness:50` → `50%`")).toEqual(true);
   });
 
   it("keeps a flat property reference independent from presentation categories", () => {
@@ -117,6 +167,25 @@ describe("TeaCSS skill", () => {
     expect(invalidPages.length).toEqual(0);
     expect(missingRoutes.map((entry) => entry.name)).toEqual([]);
     expect(index).toEqual(createPropertyIndex());
+    expect(index.includes("authoritative for built-in names")).toEqual(true);
+    expect(index.includes("editor completion")).toEqual(false);
+    expect(index.includes("`Tier: experimental` marks")).toEqual(true);
+    expect(propertyFiles.filter((entry) => /(?:Rule kind|Token kinds):/.test(read(join(propertiesDir, entry.name)))).map((entry) => entry.name)).toEqual([]);
+    expect(propertyFiles.filter((entry) => /## Notes\s*$/.test(read(join(propertiesDir, entry.name)))).map((entry) => entry.name)).toEqual([]);
+  });
+
+  it("keeps the documented radius scale complete", async () => {
+    const radius = read(join(propertiesDir, "border-radius.md"));
+    const corner = read(join(propertiesDir, "corner.md"));
+    const keys = Object.keys(theme.radius);
+    const range = `${keys[0]}…${keys.at(-1)}`;
+    const tokens = keys.flatMap((value) => [`radius:${value}`, `corner:${value}`]);
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
+
+    expect(radius.includes(`theme scale \`${range}\``)).toEqual(true);
+    expect(corner.includes(`theme scale \`${range}\``)).toEqual(true);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
   it("documents core spacing families that cannot be inferred from theme names", async () => {
@@ -215,22 +284,52 @@ describe("TeaCSS skill", () => {
     expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
-  it("keeps every relative Markdown link resolvable", () => {
+  it("keeps published Markdown and MDX self-contained", () => {
     const broken = [];
+    const escaped = [];
+    const external = [];
+    const externalReferences = [];
+    const mdxDependencies = [];
+    const repositoryDependencies = [];
 
-    for (const file of markdownFiles(skillDir)) {
+    for (const file of markdownFiles(skillsDir)) {
       const source = read(file);
-      for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
-        const target = match[1];
-        if (/^(?:https?:|mailto:|#)/.test(target)) continue;
-        const targetPath = target.split("#")[0];
-        if (!targetPath.endsWith(".md")) continue;
+      const prose = source.replace(/```[\s\S]*?```/g, "");
+      if (/(?:https?:\/\/|www\.)/i.test(prose)) {
+        externalReferences.push(relative(skillsDir, file));
+      }
+      if (/(?:^|[\s("'`])(?:\.\.\/)*(?:AGENTS\.md|README\.md|docs\/|stories\/|packages-(?:engine|integrations|presets)\/)/m.test(prose)) {
+        repositoryDependencies.push(relative(skillsDir, file));
+      }
+      for (const match of prose.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+        const target = match[1].trim();
+        if (target.startsWith("#")) continue;
+        if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) {
+          external.push(`${relative(skillsDir, file)}: ${target}`);
+          continue;
+        }
+        const targetPath = target.split(/[?#]/)[0].replace(/^<|>$/g, "");
+        if (!targetPath) continue;
         const path = resolve(dirname(file), targetPath);
-        if (!existsSync(path)) broken.push(`${file}: ${target}`);
+        const fromSkills = relative(skillsDir, path);
+        if (fromSkills === ".." || fromSkills.startsWith("../") || isAbsolute(fromSkills)) {
+          escaped.push(`${relative(skillsDir, file)}: ${target}`);
+        } else if (!existsSync(path)) {
+          broken.push(`${relative(skillsDir, file)}: ${target}`);
+        }
+      }
+
+      if (/^(?:import|export)\s+.+\sfrom\s+["'][^"']+["'];?\s*$/m.test(prose)) {
+        mdxDependencies.push(relative(skillsDir, file));
       }
     }
 
     expect(broken).toEqual([]);
+    expect(escaped).toEqual([]);
+    expect(external).toEqual([]);
+    expect(externalReferences).toEqual([]);
+    expect(mdxDependencies).toEqual([]);
+    expect(repositoryDependencies).toEqual([]);
   });
 
   it("stays compact when references are loaded by development task", () => {

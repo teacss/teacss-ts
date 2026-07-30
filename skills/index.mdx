@@ -1,19 +1,112 @@
-# TeaCSS Skills
+# TeaCSS
 
-TeaCSS skills provide compact, agent-facing instructions for working in this repository.
+TeaCSS is an atomic CSS toolkit designed for predictable generation by
+developers and language models. Utilities resemble CSS declarations, and every
+state, selector, or responsive condition uses the same trailing `@` syntax.
 
-## Start Here
+## Quick Start
 
-- Read [../README.md](../README.md) for the workspace entry point.
-- Read [../AGENTS.md](../AGENTS.md) for repository operating rules.
-- Read [llms.md](./llms.md) for the compact TeaCSS contract.
-- Use [teacss/SKILL.md](./teacss/SKILL.md) when the runtime supports skills.
+Install the application package:
 
-## Reference Map
+```sh
+bun add teacss
+```
 
-| File | Purpose |
-| --- | --- |
-| `skills/llms.md` | Thin machine-readable contract for TeaCSS syntax, package boundaries, and generation rules. |
-| `skills/teacss/SKILL.md` | Published external-user guidance for applying TeaCSS in projects; repository maintenance rules stay in `AGENTS.md`. |
-| `docs/proposals/v00-teacss.md` | Single consolidated record of current v0 syntax, design, package boundaries, and runtime behavior. |
-| `docs/specs/` | Executable behavior contracts. |
+For Vite, register the plugin:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { pluginTeacss } from "teacss/vite";
+
+export default defineConfig({
+  plugins: [pluginTeacss()],
+});
+```
+
+Create `index.css` at the project root:
+
+```css
+@preset "standard";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Import the generated stylesheet once from the application entry:
+
+```ts
+import "virtual:teacss.css";
+```
+
+TeaCSS has no implicit preset, `teacss.config.*`, or `@theme` directive. The
+CSS entry selects vocabularies, source files, custom theme values, and the
+generated-CSS insertion point.
+
+## Utility Syntax
+
+```txt
+(property:value | keyword)[!](@condition)*
+```
+
+```html
+<button class="d:inline-flex p:4 bg-color:red-500 bg-color:red-600@hover">
+  Save
+</button>
+```
+
+- Use `p:4`, never `p-4`.
+- Put negatives on the value: `m-t:-2`.
+- Put conditions after the complete utility: `p:4@md`.
+- Put importance before conditions: `p:4!@hover`.
+- Combine conditions as ordered AND conditions:
+  `bg-color:red-600@hover@md`.
+- Use `[CSS_value]` for arbitrary CSS and `_` for spaces:
+  `w:[calc(100%_-_1rem)]`.
+- Use `$name` or `$name|fallback` for CSS variable values.
+- Keep complete candidate tokens statically visible to source scanning.
+
+Accepted values are prefix-specific. Use the bundled property reference
+instead of inventing values or aliases.
+
+## Component Classes
+
+The application package exports `cn` and `dr`:
+
+```ts
+import { cn, dr } from "teacss";
+
+cn("p:2", "p:4"); // "p:4"
+
+const badge = dr({
+  styles: "d:inline-flex p:2",
+  variants: {
+    tone: {
+      info: "bg-color:blue-100 text-color:blue-900",
+    },
+  },
+});
+
+badge({ tone: "info", className: "p:4" });
+```
+
+`cn` merges compatible TeaCSS conflicts but does not validate values. `dr` is
+short for `defineRecipe`; recipe refers only to typed runtime class
+composition. A string `styles` value defines one element, while an object
+defines ordinary named elements.
+
+## Bundled Documentation
+
+All links below are part of the same independently published Skill:
+
+- [Agent entry point](teacss/SKILL.md)
+- [Detailed LLM usage contract](llms.md)
+- [Application setup and CSS entry](teacss/references/setup.md)
+- [Language syntax and scanning](teacss/references/syntax.md)
+- [Conditions and responsive behavior](teacss/references/conditions.md)
+- [Standard values, colors, shortcuts, and resets](teacss/references/standard.md)
+- [Verified property and value reference](teacss/references/properties/index.md)
+- [Class composition with `cn` and `dr`](teacss/references/classes.md)
+- [Gradients, filters, shadows, transforms, and animation](teacss/references/composition.md)
+- [Optional presets](teacss/references/presets.md)
+- [Build integrations](teacss/references/integrations.md)
+- [Editor tooling and troubleshooting](teacss/references/tooling.md)

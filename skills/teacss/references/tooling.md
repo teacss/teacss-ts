@@ -2,9 +2,11 @@
 
 ## VS Code
 
-The TeaCSS extension bundles the language server. Completion, hover CSS,
-colors, diagnostics, references, and semantic highlighting follow the active
-CSS entry, presets, sources, and theme.
+Install the extension named **TeaCSS**, whose extension identifier is
+`yiqilaitech.teacss`. It bundles the language server, so the application does
+not need an editor-only runtime dependency. Completion, hover CSS, colors,
+diagnostics, references, and semantic highlighting follow the active CSS
+entry, presets, sources, and theme.
 
 Use root `index.css`, `src/index.css`, or declare a custom entry:
 
@@ -55,6 +57,23 @@ If completion is empty, confirm:
 3. Its `@source` glob includes the edited file relative to the entry.
 4. `teacss.root` identifies the right monorepo package.
 5. The token uses TeaCSS syntax such as `p:4`, not `p-4`.
+
+## Missing generated CSS
+
+Check the full path from configuration to the page:
+
+1. The integration discovers the intended CSS entry.
+2. The entry contains a top-level empty `@teacss;`.
+3. It selects the preset that owns the utility.
+4. Its entry-relative `@source` glob includes the source file and extension.
+5. The candidate is one complete static token rather than a runtime-built
+   fragment.
+6. The prefix and value appear in the bundled property reference.
+7. The generated stylesheet is imported or linked by the application.
+
+For `icon:*`, also install the matching `@iconify-json/<collection>` package.
+For `:css:`, confirm the active integration is listed as supported in the
+[compile-class matrix](syntax.md#compile-class-transformer).
 
 ## Vite inspector
 

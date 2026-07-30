@@ -9,7 +9,3 @@ See [filter composition](../composition.md#filters) before combining this form w
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `backdrop-grayscale:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `backdrop-grayscale:0`, `backdrop-grayscale:5`, `backdrop-grayscale:10` |
-
-## Notes
-
-- Rule kind: `composer`

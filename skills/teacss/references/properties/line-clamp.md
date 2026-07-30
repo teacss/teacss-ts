@@ -13,5 +13,4 @@ See [overflow composition](../composition.md#truncation-and-overflow) before com
 ## Notes
 
 - Tier: `advanced`
-- Rule kind: `composite`
 - Browser gate: Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand.

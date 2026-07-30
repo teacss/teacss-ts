@@ -9,7 +9,3 @@ See [shadow composition](../composition.md#shadows) before combining this form w
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `inset-shadow-color:` | palette `<family>-<step>` ([families and roles](../standard.md#colors)); palette opacity `<family>-<step>/<opacity>` (e.g. `red-500/50`); named forms `transparent`, `current`, `black`, `white`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `inset-shadow-color:gray-100`, `inset-shadow-color:red-500/50`, `inset-shadow-color:[#abc]` |
-
-## Notes
-
-- Rule kind: `composer`

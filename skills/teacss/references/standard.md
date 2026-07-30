@@ -30,17 +30,42 @@ An `Nx` value such as `p:4x` selects a named theme token:
 p:4x -> var(--spacing-4x)
 ```
 
-The default `1x…9x` spacing tokens are not a linear numeric sequence after
-`4x`; for example `5x` is `1.5rem` and `9x` is `4rem`. Choose numeric values
-for multiplication and `Nx` values for the named design scale. Other suffix
-scales such as `1c…9c` belong to their own properties and are not container
-breakpoints.
+The default named scales are:
+
+| Scale | `1x` / `1c` | `2x` / `2c` | `3x` / `3c` | `4x` / `4c` | `5x` / `5c` | `6x` / `6c` | `7x` / `7c` | `8x` / `8c` | `9x` / `9c` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spacing (rem) | .25 | .5 | .75 | 1 | 1.5 | 2 | 2.5 | 3 | 4 |
+| container `1c…9c` (rem) | 16 | 20 | 28 | 42 | 48 | 56 | 64 | 72 | 80 |
+| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 |
+| font size (rem) | .75 | .875 | 1 | 1.125 | 1.25 | 1.5 | 1.75 | 2.25 | 3.75 |
+| font weight | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
+| line height (rem) | 1 | 1.25 | 1.5 | 1.625 | 1.75 | 1.875 | 2.25 | 2.5 | 3.75 |
+| letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
+| word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
+
+The spacing scale is not a linear numeric sequence after `4x`; for example,
+`5x` is `1.5rem`. Radius values are multiplied by `--T-radius-factor`, whose
+default is `1`. The `1c…9c` scale is a sizing scale, not the responsive
+breakpoint scale.
+
+Unqualified numbers also have prefix-specific meaning:
+
+| Property family | Example meaning |
+| --- | --- |
+| spacing | `p:4` → `calc(var(--spacing) * 4)` |
+| size | `w:4` → `calc(var(--spacing) * 4)`; sizing also accepts `4x`, `4c`, and fractions where listed |
+| time | `transition-duration:75` → `75ms` |
+| angle | `rotate:45` → `45deg` |
+| pixel width | `border-width:2` → `2px` |
+| percentage-like filter | `brightness:50` → `50%` |
+
+Do not transfer one row's numeric meaning to another prefix.
 
 The CSS-wide keywords are `inherit`, `initial`, `revert`, `revert-layer`, and
-`unset`. Prefer verified forms from the
-[property reference](properties/index.md), and use editor completion to
-confirm additional named values. Arbitrary values, variables, globals,
-negatives, percentages, fractions, `auto`, and `none` remain prefix-specific.
+`unset`. The [property reference](properties/index.md) is authoritative for
+each prefix's built-in named values and open value forms. Do not infer an
+unlisted named value. Arbitrary values, variables, globals, negatives,
+percentages, fractions, `auto`, and `none` remain prefix-specific.
 
 ## Directions
 
@@ -117,6 +142,11 @@ Do not infer another bare token from a CSS keyword.
 | `inline-center` | `d:inline-flex align-items:center justify-content:center` |
 | `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
 | `skeleton` | visual loading-placeholder reset and animation |
+| `static`, `relative`, `absolute`, `fixed`, `sticky` | set the matching CSS `position` value |
+| `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
+| `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
+| `backdrop-grayscale`, `backdrop-invert`, `backdrop-sepia` | apply the matching backdrop filter at `100%` |
+| `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | reverse the edge used by the matching sibling `space-*:<size>` utility; they do not create a gap alone |
 
 Conditions and importance apply to the complete shortcut:
 
@@ -133,11 +163,18 @@ truncate overflow:visible
 ```
 
 `truncate` still needs constrained or shrinkable inline space. `skeleton`
-provides visuals only; add loading and accessibility semantics in markup.
+provides visuals only; add loading and accessibility semantics in markup. It
+hides descendants and renders an empty element as a block; add
+`data-inline-skeleton` when an inline text-shaped placeholder is required.
 
 ## Preflight and element resets
 
-Standard emits foundational preflight and theme variables by default.
+Standard emits foundational preflight and theme variables by default. The
+reset applies border-box sizing, removes default margins and padding, gives
+borders a predictable zero-width solid baseline, and establishes root
+typography and rendering defaults. Element-specific semantics remain opt-in
+through `reset:<profile>`.
+
 Programmatic `presetStandard()` users can choose:
 
 - default or `preflight: true`: reset and all theme variables;

@@ -9,7 +9,3 @@ See [filter composition](../composition.md#filters) before combining this form w
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `invert:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `invert:0`, `invert:5`, `invert:10` |
-
-## Notes
-
-- Rule kind: `composer`

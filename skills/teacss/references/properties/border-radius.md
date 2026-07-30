@@ -6,8 +6,8 @@ Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `radius:`, `radius-t:`, `radius-r:`, `radius-b:`, `radius-l:`, `radius-s:`, `radius-e:`, `radius-u:`, `radius-n:` | theme scale `1x…6x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `radius:none`, `radius:[10px_20px/30px_40px]`, `radius:[10px_20px]` |
-| `radius-tl:`, `radius-tr:`, `radius-br:`, `radius-bl:`, `radius-ss:`, `radius-se:`, `radius-es:`, `radius-ee:` | theme scale `1x…6x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `radius-tl:none`, `radius-tl:[10px_20px]`, `radius-tl:$edgeRadius` |
+| `radius:`, `radius-t:`, `radius-r:`, `radius-b:`, `radius-l:`, `radius-s:`, `radius-e:`, `radius-u:`, `radius-n:` | theme scale `1x…9x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `radius:none`, `radius:7x`, `radius:[10px_20px/30px_40px]` |
+| `radius-tl:`, `radius-tr:`, `radius-br:`, `radius-bl:`, `radius-ss:`, `radius-se:`, `radius-es:`, `radius-ee:` | theme scale `1x…9x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `radius-tl:none`, `radius-tl:9x`, `radius-tl:$edgeRadius` |
 
 ## Usage notes
 

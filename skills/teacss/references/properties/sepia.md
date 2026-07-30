@@ -9,7 +9,3 @@ See [filter composition](../composition.md#filters) before combining this form w
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `sepia:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `sepia:0`, `sepia:5`, `sepia:10` |
-
-## Notes
-
-- Rule kind: `composer`

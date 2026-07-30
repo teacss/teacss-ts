@@ -9,7 +9,3 @@ See [transform composition](../composition.md#transforms) before combining this 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `skew:` | numbers such as `3`, `6`, `12`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `skew:3`, `skew:[12deg_6deg]`, `skew:$skew` |
-
-## Notes
-
-- Rule kind: `composer`

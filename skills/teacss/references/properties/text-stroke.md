@@ -11,5 +11,4 @@ Controls text stroke, one part of inline text layout, decoration, or rendering.
 ## Notes
 
 - Tier: `advanced`
-- Rule kind: `shorthand`
 - Browser gate: Non-standard WebKit-prefixed shorthand; confirm browser support before production use.

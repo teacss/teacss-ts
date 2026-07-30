@@ -126,9 +126,11 @@ Class-triggered modes and direction:
 @dark @light @rtl @ltr
 ```
 
-`@dark` and `@light` use configured ancestor selectors. They are not OS media
-queries; use `@os-dark` and `@os-light` for color-scheme preference. `@rtl` and
-`@ltr` match ancestors with the corresponding `dir` attribute.
+`@dark` and `@light` use ancestor selectors. Standard defaults them to `.dark`
+and `.light`; only programmatic `presetStandard({ modeSelectors })`
+integrations can replace those selectors. They are not OS media queries; use
+`@os-dark` and `@os-light` for color-scheme preference. `@rtl` and `@ltr`
+match ancestors with the corresponding `dir` attribute.
 
 Closed environment/media names:
 

@@ -11,7 +11,3 @@ Applies an explicit current-element profile that removes selected browser defaul
 ## Usage notes
 
 `reset:h1`…`reset:h6` unset heading fonts; `reset:a` normalizes link color and decoration; control profiles normalize native appearance, display, background, and typography; `reset:li` changes display and alignment; `reset:ol`, `reset:ul`, and `reset:menu` remove list markers. These are element-specific deltas layered on the foundational Standard preflight. With preflight disabled, only the profile delta emits—not a complete browser reset.
-
-## Notes
-
-- Rule kind: `composite`

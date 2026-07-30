@@ -6,7 +6,9 @@ TeaCSS is an LLM-friendly atomic CSS toolkit with a unified `@` condition axis.
 
 TeaCSS is pre-1.0 and under active development. Syntax, package APIs, CLI behavior, and preset vocabulary may change before a stable release.
 
-Present behavior as current only when it is implemented, and update the current docs in the same change. Approved future behavior belongs in an active spec and must not be presented as implemented.
+Treat this independently published Skill and its bundled references as the
+current usage contract. Do not infer undocumented aliases, values, exports,
+configuration fields, or future behavior.
 
 ## Core Syntax Contract
 
@@ -143,31 +145,25 @@ article conditions emit no CSS. The factory is available from
 entry. Do not invent article size/color modifiers, an invert utility,
 compatibility prose vocabulary, options, or a merge plugin.
 
-## Documentation Contract
+## Bundled Reference Map
 
-- Read `AGENTS.md` before modifying the repository.
-- Read `docs/proposals/v00-teacss.md` for the consolidated current syntax, design, package boundaries, and runtime behavior.
-- Read the relevant rule and test files before changing
-  `@teacss/preset-standard`; update Storybook vocabulary separately when its
-  gallery contract changes.
-- Treat `skills/teacss` as external-user development guidance, independent
-  from Storybook's taxonomy and coverage pages. Property reference files are
-  hand-authored against the public preset behavior; after adding, removing, or
-  renaming one, run `bun run gen:skill` to refresh their flat prefix index.
-- Read `docs/proposals/v00-teacss.md` before changing language direction or locked behavior; define approved future behavior in a spec and update v00 only after implementation.
-- Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
-- When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.
+Use only documentation distributed with this Skill:
 
-## Verification Contract
-
-Use the repository commands when relevant:
-
-```bash
-bun run verify
-bun test
-bun run test:rules
-bun run build
-bun run typecheck
-```
-
-For documentation-only changes, inspect affected links, file paths, command names, and package names.
+- Start with [the Agent entry point](teacss/SKILL.md).
+- Configure an application with [setup](teacss/references/setup.md).
+- Resolve language questions with
+  [syntax](teacss/references/syntax.md) and
+  [conditions](teacss/references/conditions.md).
+- Choose Standard values from
+  [the Standard guide](teacss/references/standard.md) and
+  [the property index](teacss/references/properties/index.md).
+- Compose components with
+  [runtime classes](teacss/references/classes.md).
+- Use advanced utility families through
+  [composition](teacss/references/composition.md).
+- Select optional vocabularies from
+  [presets](teacss/references/presets.md).
+- Configure non-Vite tools with
+  [build integrations](teacss/references/integrations.md).
+- Diagnose editor or generation behavior with
+  [tooling](teacss/references/tooling.md).

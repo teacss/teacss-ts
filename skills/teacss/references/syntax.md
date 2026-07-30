@@ -91,9 +91,27 @@ they contain spaces.
 ```
 
 Conditioned tokens become host-scoped sibling rules. Supported directive
-pipelines also resolve `@screen`, `theme("...")`, and `icon("...")`.
-`icon()` receives a raw qualified Iconify value such as
-`icon("carbon-sun")`; the class form is `icon:carbon-sun`.
+pipelines also resolve `@screen`, `theme("...")`, and `icon("...")`:
+
+```css
+.card {
+  padding: theme("spacing.4x", 1rem);
+  @screen md {
+    padding: theme("spacing.6x");
+  }
+}
+
+.icon {
+  background-image: icon("carbon-sun");
+}
+```
+
+`theme()` reads a dot-separated path from the active theme and accepts an
+optional CSS fallback after the comma. `@screen md`, `@screen lt-md`, and
+`@screen at-md` mean the minimum, below, and bounded named breakpoint ranges.
+`icon()` requires the icons preset and the corresponding Iconify collection;
+its argument is the raw qualified name, while the class form is
+`icon:carbon-sun`.
 
 ## Shortcuts
 
@@ -108,15 +126,25 @@ presets may use the lower-level custom shortcut API.
 
 ## Compile-Class Transformer
 
-Supported source pipelines can replace a `:css:` trigger with one generated
-`css-*` shortcut:
+The Standard preset enables compile-class by default. It can replace a
+`:css:` trigger with one generated `css-*` shortcut:
 
 ```html
 <div class=":css: d:flex p:4 bg-color:red-500"></div>
 ```
 
-Verify that the selected integration runs source transformers before using
-this feature. The Bun build integration does not.
+Support is integration-specific:
+
+| Integration | `:css:` behavior |
+| --- | --- |
+| Vite | transforms loaded source modules during the build |
+| Astro | supported through its Vite integration |
+| CLI | transforms scanned input; pass `--rewrite` to persist the generated class in source files |
+| Rsbuild | unsupported; its adapter extracts classes but does not transform source |
+| Bun Build | unsupported |
+| PostCSS | unsupported |
+
+Do not leave `:css:` in source handled by an unsupported integration.
 
 ## Layers
 

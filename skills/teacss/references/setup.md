@@ -62,12 +62,41 @@ The entry is the TeaCSS configuration source:
 - `@preset` selects every vocabulary explicitly. There is no default preset.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{ts,tsx,html}"`, not `./src/**/*`.
+- Include every source extension the application actually uses, such as
+  `js`, `jsx`, `ts`, `tsx`, `html`, `astro`, `vue`, or `svelte`.
 - A leading `!` excludes matching sources.
-- `@custom` registers theme variables and optional mode overrides.
+- `@custom` registers theme variables. In Standard, the base block defines the
+  default light values and `@custom dark` overrides color values under a
+  `.dark` ancestor.
 - `@teacss;` is the generated-CSS insertion point.
 - Native `@import` remains native CSS.
 
 TeaCSS has no `teacss.config.*` and no `@theme` directive.
+
+`@custom` is not a general CSS-variable container. It accepts namespaces
+provided by the active presets. Standard's scalar theme namespaces are:
+
+```txt
+--color-<family>-<step>  --color-<semantic-role>
+--spacing                --spacing-<name>
+--breakpoint-<name>      --container-<name>      --radius-<name>
+--font-family-<name>     --font-weight-<name>    --font-size-<name>
+--line-height-<name>     --letter-spacing-<name> --word-spacing-<name>
+--shadow-<name>          --inset-shadow-<name>   --text-shadow-<name>
+--blur-<name>            --timing-<name>
+```
+
+Palette steps are limited to `100`, `150`, `200`, `300`, `400`, `500`, `600`,
+`700`, `800`, `850`, `900`, and `950`. A name outside the active theme
+namespaces, or a palette color with another numeric step, is not registered as
+a TeaCSS theme value. Define an ordinary application variable in native CSS,
+or attach it to an element with the
+[`$name:value` utility](properties/variable.md), instead.
+
+Mode blocks are color-only: use `@custom dark` for palette or semantic color
+overrides. The ancestor `.dark` activates both those variables and `@dark`
+utilities. `@os-dark` follows the operating-system preference and does not
+activate the dark theme variables by itself.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 `./src/index.css`. A conventional entry is discovered only when it contains a
@@ -75,8 +104,8 @@ top-level empty `@teacss;`. An explicit `package.json#teacss.entry` must point
 to an existing file.
 
 Use `bg-color:brand-500` after registering the matching color variable. Value
-support remains prefix-specific; check the
-[property reference](properties/index.md).
+support remains prefix-specific; the
+[property reference](properties/index.md) lists the accepted forms.
 
 For another build system, continue with
 [build integrations](integrations.md).

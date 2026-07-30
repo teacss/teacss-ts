@@ -41,7 +41,3 @@ back-in-up back-in-down back-in-right back-in-left
 back-out-up back-out-down back-out-right back-out-left
 spinner skeleton
 ```
-
-## Notes
-
-- Rule kind: `shorthand`

@@ -20,7 +20,3 @@ See [gradient composition](../composition.md#gradients) before combining this fo
 | `g-1-position:`, `g-2-position:`, `g-3-position:`, `g-4-position:`, `g-5-position:`, `g-6-position:`, `g-7-position:`, `g-8-position:`, `g-9-position:`, `border-g-1-position:`, `border-g-2-position:`, `border-g-3-position:`, `border-g-4-position:`, `border-g-5-position:`, `border-g-6-position:`, `border-g-7-position:`, `border-g-8-position:`, `border-g-9-position:` | percentages such as `0%`, `10%`, `50%`; lengths such as `24px`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `g-1-position:0%`, `g-1-position:[24px]`, `g-1-position:$position` |
 | `g-1-angle:`, `g-2-angle:`, `g-3-angle:`, `g-4-angle:`, `g-5-angle:`, `g-6-angle:`, `g-7-angle:`, `g-8-angle:`, `g-9-angle:`, `border-g-1-angle:`, `border-g-2-angle:`, `border-g-3-angle:`, `border-g-4-angle:`, `border-g-5-angle:`, `border-g-6-angle:`, `border-g-7-angle:`, `border-g-8-angle:`, `border-g-9-angle:` | percentages such as `0%`, `10%`, `50%`; angles such as `0deg`, `180deg`, `0.5turn`; variable `$name` / `$name\|fallback` | `g-1-angle:0%`, `g-1-angle:$position`, `g-1-angle:10%` |
 | `g-1:`, `g-2:`, `g-3:`, `g-4:`, `g-5:`, `g-6:`, `g-7:`, `g-8:`, `g-9:`, `border-g-1:`, `border-g-2:`, `border-g-3:`, `border-g-4:`, `border-g-5:`, `border-g-6:`, `border-g-7:`, `border-g-8:`, `border-g-9:` | named forms `none` | `g-1:none`, `g-2:none`, `g-3:none` |
-
-## Notes
-
-- Rule kind: `composer`

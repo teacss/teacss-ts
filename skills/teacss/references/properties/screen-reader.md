@@ -7,7 +7,3 @@ Provides utilities for visually hiding content while keeping it available to ass
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `sr:` | named forms `only`, `visible` | `sr:only`, `sr:visible` |
-
-## Notes
-
-- Rule kind: `composite`

@@ -9,7 +9,3 @@ See [filter composition](../composition.md#filters) before combining this form w
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `blur:` | theme scale `1x…6x`; named forms `none`; variable `$name` / `$name\|fallback` | `blur:none`, `blur:1x`, `blur:2x` |
-
-## Notes
-
-- Rule kind: `composer`
