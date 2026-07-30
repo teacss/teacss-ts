@@ -1,17 +1,18 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../packages-presets/preset-standard/src/conditions/vocabulary.ts";
 import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts";
-import { categories } from "../stories/_vocab/categories.ts";
-import metadata from "../stories/_vocab/metadata.generated.json";
-import { w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "../stories/concept/w3cPropertyCoverage.ts";
-import { renderCoverageReference, summarizeValueFamilies } from "./gen-teacss-skill-references.mjs";
+import { theme } from "../packages-presets/preset-standard/src/themes/index.ts";
+import { createPropertyIndex } from "./gen-teacss-skill-references.mjs";
 
-const referencesDir = join(import.meta.dir, "../skills/teacss/references");
-const standardDir = join(referencesDir, "standard");
+const skillDir = join(import.meta.dir, "../skills/teacss");
+const referencesDir = join(skillDir, "references");
+const propertiesDir = join(referencesDir, "properties");
 
-function readReference(path) {
+function read(path) {
   return existsSync(path) ? readFileSync(path, "utf8") : "";
 }
 
@@ -30,10 +31,20 @@ function includesExactCondition(source, token) {
   return new RegExp(`${escaped}(?![\\w\\-/\\[])`).test(source);
 }
 
-describe("TeaCSS skill references", () => {
-  it("keeps skill discovery metadata valid and aligned", () => {
-    const skill = readReference(join(referencesDir, "../SKILL.md"));
-    const openai = readReference(join(referencesDir, "../agents/openai.yaml"));
+function propertyExamples(source) {
+  const examples = [];
+  for (const line of source.split("\n")) {
+    const cell = line.match(/^\| .*? \| .*? \| (.*) \|$/)?.[1];
+    if (!cell || cell === "Examples") continue;
+    for (const match of cell.matchAll(/`([^`]+)`/g)) examples.push(match[1].replaceAll("\\|", "|"));
+  }
+  return examples;
+}
+
+describe("TeaCSS skill", () => {
+  it("keeps discovery metadata valid and development-focused", () => {
+    const skill = read(join(skillDir, "SKILL.md"));
+    const openai = read(join(skillDir, "agents/openai.yaml"));
     const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/)?.[1].split("\n") ?? [];
     const shortDescription = openai.match(/short_description: "([^"]+)"/)?.[1] ?? "";
 
@@ -42,182 +53,121 @@ describe("TeaCSS skill references", () => {
     expect(/^description: "[^"]+"$/.test(frontmatter[1] ?? "")).toEqual(true);
     expect(shortDescription.length >= 25 && shortDescription.length <= 64).toEqual(true);
     expect(openai.includes("$teacss")).toEqual(true);
+    expect(skill.includes("## Write utilities")).toEqual(true);
+    expect(skill.includes("## Configure an application")).toEqual(true);
+    expect(skill.includes("## Compose component classes")).toEqual(true);
   });
 
-  it("mirrors every Standard Story property in one focused reference file", () => {
-    const expectedEntries = ["index.md", ...Object.keys(categories)].sort();
-    const actualEntries = existsSync(standardDir) ? readdirSync(standardDir).sort() : [];
-    const mismatchedCategoryFiles = [];
+  it("contains user development guidance rather than repository process", () => {
+    const published = markdownFiles(skillDir)
+      .map((path) => read(path))
+      .join("\n");
+    const forbidden = [/## Working Method/i, /Storybook/i, /coverage snapshot/i, /W3C properties:/i, /bun run gen:skill/i, /bun run verify/i, /rg --files/i, /stories\//i];
 
-    for (const [category, groups] of Object.entries(categories)) {
-      const categoryDir = join(standardDir, category);
-      const expectedFiles = ["index.md", ...new Set(groups.map((group) => `${group.property}.md`))].sort();
-      const actualFiles = existsSync(categoryDir) && statSync(categoryDir).isDirectory() ? readdirSync(categoryDir).sort() : [];
-      if (JSON.stringify(actualFiles) !== JSON.stringify(expectedFiles)) mismatchedCategoryFiles.push(category);
-    }
-
-    expect(actualEntries).toEqual(expectedEntries);
-    expect(mismatchedCategoryFiles).toEqual([]);
+    expect(forbidden.filter((pattern) => pattern.test(published))).toEqual([]);
+    expect(published.includes("teacss.config.*")).toEqual(true);
+    expect(published.includes("no `@theme` directive")).toEqual(true);
+    expect(published.includes("`dr` is short for `defineRecipe`")).toEqual(true);
   });
 
-  it("lets category indexes locate every exact property form", () => {
-    const missingRoutes = [];
+  it("documents complete setup wiring and source-relative entry paths", () => {
+    const setup = read(join(referencesDir, "setup.md"));
+    const integrations = read(join(referencesDir, "integrations.md"));
+    const tooling = read(join(referencesDir, "tooling.md"));
 
-    for (const [category, groups] of Object.entries(categories)) {
-      const reference = readReference(join(standardDir, category, "index.md"));
-      for (const group of groups) {
-        if (!reference.includes(`](${group.property}.md)`)) missingRoutes.push(`${category}/${group.property}/link`);
-        for (const form of group.bare ? group.values : group.prefixes.map((prefix) => `${prefix}:`)) {
-          if (!reference.includes(`\`${form}\``)) missingRoutes.push(`${category}/${group.property}/${form}`);
-        }
-      }
-    }
-
-    expect(missingRoutes).toEqual([]);
+    expect(setup.includes("Create `index.css` at the project root")).toEqual(true);
+    expect(setup.includes("`@source` globs are relative to the CSS entry")).toEqual(true);
+    expect(setup.includes('use `@source "./**/*.{ts,tsx,html}"`')).toEqual(true);
+    expect(setup.includes("top-level empty `@teacss;`")).toEqual(true);
+    expect(integrations.includes('import "./index.css";')).toEqual(true);
+    expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
+    expect(tooling.includes("bun add -d @teacss/inspector")).toEqual(true);
   });
 
-  it("documents every Standard property and public prefix as a compact value model", () => {
-    const missingProperties = [];
-    const missingPrefixes = [];
-    const missingBareTokens = [];
-    const expandedTokenTables = [];
+  it("documents the runtime class API without widening its schemas", () => {
+    const classes = read(join(referencesDir, "classes.md"));
+    const required = ["`root` is not required or special", "`__proto__`", "`toJSON`", "non-empty array to match any listed choice", 'canonical numeric choice key such as `"2"`', "Pass no top-level `className` to a multi-element recipe call", "exact definer function"];
 
-    for (const [category, groups] of Object.entries(categories)) {
-      const properties = [...new Set(groups.map((group) => group.property))];
-
-      for (const property of properties) {
-        const reference = readReference(join(standardDir, category, `${property}.md`));
-        if (!reference.includes(`# \`${property}\``)) missingProperties.push(`${category}/${property}`);
-        if (!reference.includes("## Accepted forms")) missingProperties.push(`${category}/${property}/accepted-forms`);
-        if (reference.includes("## Token reference")) expandedTokenTables.push(`${category}/${property}`);
-        if (reference.includes("| Generic forms |")) expandedTokenTables.push(`${category}/${property}/duplicated-generic-forms`);
-        if (reference.includes("TeaCSS exposes it through")) expandedTokenTables.push(`${category}/${property}/duplicated-prefix-summary`);
-
-        for (const group of groups.filter((group) => group.property === property)) {
-          for (const prefix of group.prefixes) {
-            if (!reference.includes(`\`${prefix}:\``)) missingPrefixes.push(`${category}/${property}/${prefix}`);
-          }
-          if (group.bare && !(category === "bases" && property === "variable")) {
-            for (const token of group.values) {
-              if (!reference.includes(`\`${token}\``)) missingBareTokens.push(`${category}/${property}/${token}`);
-            }
-          }
-        }
-      }
-    }
-
-    expect(missingProperties).toEqual([]);
-    expect(missingPrefixes).toEqual([]);
-    expect(missingBareTokens).toEqual([]);
-    expect(expandedTokenTables).toEqual([]);
+    expect(required.filter((phrase) => !classes.includes(phrase))).toEqual([]);
+    expect(classes.includes("Every `styles` key is ordinary")).toEqual(false);
+    expect(classes.includes("separate `defineRecipe` export")).toEqual(true);
   });
 
-  it("summarizes repeated value families without widening their demonstrated range", () => {
-    const summary = summarizeValueFamilies(["1x", "2x", "3x", "4x", "5x", "6x", "-1x", "-2x", "25%", "2rem", "[calc(100%_-_1rem)]", "$size", "$size|2rem"]);
-    const sparseNegative = summarizeValueFamilies(["-1x", "-3x"]);
-    const namedGroup = summarizeValueFamilies(["inline", "inline-block", "inline-flex", "inline-grid", "block", "flex", "grid", "flow", "flow-root", "list-item", "contents", "none", "table", "ruby", "math", "run-in", "ruby-base"]);
+  it("distinguishes numeric spacing from named theme tokens", () => {
+    const standard = read(join(referencesDir, "standard.md"));
 
-    expect(summary).toContain("`1x…6x`");
-    expect(summary).not.toContain("`1x…9x`");
-    expect(summary).toContain("`-1x…-2x`");
-    expect(summary).toContain("percentages");
-    expect(summary).toContain("lengths");
-    expect(summary).toContain("arbitrary CSS");
-    expect(summary).toContain("variable");
-    expect(summary).toContain("fallback");
-    expect(sparseNegative).toContain("`-1x`, `-3x`");
-    expect(sparseNegative).not.toContain("`-1x…-3x`");
-    expect(namedGroup).toContain("`inline` name group");
-    expect(namedGroup).not.toContain("`inline-*`");
+    expect(standard.includes("`p:4`")).toEqual(true);
+    expect(standard.includes("`p:4x`")).toEqual(true);
+    expect(standard.includes("calc(var(--spacing) * 4)")).toEqual(true);
+    expect(standard.includes("`5x` is `1.5rem`")).toEqual(true);
+    expect(standard.includes("not a linear numeric sequence")).toEqual(true);
   });
 
-  it("documents finite name summaries without misleading remainder counts", () => {
-    const blendMode = readReference(join(standardDir, "compositing/background-blend-mode.md"));
+  it("keeps a flat property reference independent from presentation categories", () => {
+    const entries = readdirSync(propertiesDir, { withFileTypes: true });
+    const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md"));
+    const directories = entries.filter((entry) => entry.isDirectory());
+    const propertyFiles = files.filter((entry) => entry.name !== "index.md");
+    const invalidPages = propertyFiles.map((entry) => read(join(propertiesDir, entry.name))).filter((source) => !/^# `[^`]+`$/m.test(source) || !source.includes("## Accepted forms"));
+    const index = read(join(propertiesDir, "index.md"));
+    const missingRoutes = propertyFiles.filter((entry) => !index.includes(`](${entry.name})`));
 
-    expect(blendMode).toContain("(5 additional documented names)");
-    expect(blendMode).not.toContain("(17 other documented names)");
+    expect(directories.map((entry) => entry.name)).toEqual([]);
+    expect(propertyFiles.length > 0).toEqual(true);
+    expect(invalidPages.length).toEqual(0);
+    expect(missingRoutes.map((entry) => entry.name)).toEqual([]);
+    expect(index).toEqual(createPropertyIndex());
   });
 
-  it("documents dynamic variables and reset profiles as behavior, not token dumps", () => {
-    const variable = readReference(join(standardDir, "bases/variable.md"));
-    const reset = readReference(join(standardDir, "bases/reset.md"));
-
-    expect(variable).toContain("dynamic grammar");
-    expect(variable).toContain("`$<name>:<value>`");
-    expect(variable).toContain("[syntax](../../syntax.md)");
-    expect(variable).not.toContain("exact tokens");
-    expect(variable).not.toContain("`p:$gap`");
-    expect(reset).toContain("element-specific deltas");
-    expect(reset).toContain("With preflight disabled");
-  });
-
-  it("keeps exact prefix capabilities and non-default status visible", () => {
-    const missingCapabilities = [];
-    const missingStatus = [];
-
-    for (const [category, pages] of Object.entries(metadata)) {
-      for (const [property, pageMetadata] of Object.entries(pages)) {
-        const reference = readReference(join(standardDir, category, `${property}.md`));
-        for (const [prefix, forms] of Object.entries(pageMetadata.prefixForms)) {
-          const row = reference.split("\n").find((line) => line.startsWith("| ") && line.includes(`\`${prefix}:\``)) ?? "";
-          if (forms.arbitrary !== row.includes("arbitrary `[value]`")) missingCapabilities.push(`${category}/${property}/${prefix}/arbitrary`);
-          if (forms.variable !== row.includes("variable `$name`")) missingCapabilities.push(`${category}/${property}/${prefix}/variable`);
-          if (forms.global !== row.includes("CSS-wide keywords")) missingCapabilities.push(`${category}/${property}/${prefix}/global`);
-        }
-        if (pageMetadata.tier !== "stable" && !reference.includes(`Tier: \`${pageMetadata.tier}\``)) missingStatus.push(`${category}/${property}/tier`);
-        if (pageMetadata.kind !== "direct" && !reference.includes(`Rule kind: \`${pageMetadata.kind}\``)) missingStatus.push(`${category}/${property}/kind`);
-        if (pageMetadata.browserGate && !reference.includes(pageMetadata.browserGate)) missingStatus.push(`${category}/${property}/browser-gate`);
-        for (const alias of pageMetadata.aliases) {
-          if (!reference.includes(`\`${alias}\``)) missingStatus.push(`${category}/${property}/${alias}`);
-        }
-      }
-    }
-
-    expect(missingCapabilities).toEqual([]);
-    expect(missingStatus).toEqual([]);
-  });
-
-  it("keeps mixed generic-form support attached to the correct prefixes", () => {
-    const borderSpacing = readReference(join(standardDir, "tables/border-spacing.md"));
-    const allAxes = borderSpacing.split("\n").find((line) => line.startsWith("| `border-spacing:` "));
-    const individualAxes = borderSpacing.split("\n").find((line) => line.startsWith("| `border-spacing-x:`, `border-spacing-y:` "));
-
-    expect(allAxes).toContain("CSS-wide keywords");
-    expect(individualAxes).not.toContain("CSS-wide keywords");
-  });
-
-  it("preserves cross-property composition guidance from Standard Stories", () => {
-    const guidance = {
-      animations: ["top-level `@keyframes`", "`animation-name:<name>`", "There is no public `keyframes:<name>` utility"],
-      filters: ["blur → brightness → contrast", "`filter:none`", "The bare `filter` and `backdrop-filter` tokens are not provided"],
-      gradients: ["`g-*` → `{bg|border|mask}-g-*`", "indexes `1` through `9`", "`mask-g-linear`, `mask-g-radial`, and `mask-g-conic`"],
-      overflows: ["`text-overflow:truncate`", "The bare `truncate` shortcut", "`line-clamp:N`"],
-      scrollbars: ["`scrollbar-thumb:*` and `scrollbar-track:*`", "`::-webkit-scrollbar*`", "`scrollbar-width:none`"],
-      shadows: ["independent slots in one composed `box-shadow` stack", "`shadow:none` and `inset-shadow:none`", "`box-shadow:` is not a current Standard utility"],
-      svgs: ["color-only utilities", "`url(#paint-server)`", "`marker-start:`, `marker-mid:`, and `marker-end:`"],
-      transforms: ["translate → rotate → scale", "`transform:none` clears only that list", "`zoom:` is the exception"],
+  it("documents core spacing families that cannot be inferred from theme names", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const cases = {
+      "inset.md": {
+        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "auto"],
+        tokens: ["i:4", "i:-4", "i:4x", "i:-4x", "i:10px", "i:-10%", "i:1/2", "i:auto"],
+      },
+      "margin.md": {
+        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "auto", "full"],
+        tokens: ["m:4", "m:-4", "m:4x", "m:-4x", "m:10px", "m:-10%", "m:1/2", "m:auto", "m:full"],
+      },
+      "space.md": {
+        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "full"],
+        tokens: ["space-x:4", "space-x:-4", "space-x:4x", "space-x:-4x", "space-x:10px", "space-x:-10%", "space-x:1/2", "space-x:full"],
+      },
     };
-    const missingGuidance = [];
-    const missingGuideLinks = [];
+    const missingDocumentation = [];
+    const tokens = [];
 
-    for (const [category, phrases] of Object.entries(guidance)) {
-      const reference = readReference(join(standardDir, category, "index.md"));
-      for (const phrase of phrases) {
-        if (!reference.includes(phrase)) missingGuidance.push(`${category}/${phrase}`);
-      }
-      for (const property of new Set(categories[category].map((group) => group.property))) {
-        const propertyReference = readReference(join(standardDir, category, `${property}.md`));
-        if (!propertyReference.includes(`[${category} composition](index.md)`)) missingGuideLinks.push(`${category}/${property}`);
-      }
+    for (const [file, { forms, tokens: fileTokens }] of Object.entries(cases)) {
+      const source = read(join(propertiesDir, file));
+      tokens.push(...fileTokens);
+      for (const form of forms) if (!source.includes(form)) missingDocumentation.push(`${file}: ${form}`);
     }
 
-    expect(missingGuidance).toEqual([]);
-    expect(missingGuideLinks).toEqual([]);
+    const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
+    expect(missingDocumentation).toEqual([]);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
-  it("keeps closed condition names and a semantic palette grammar", () => {
-    const conditions = readReference(join(referencesDir, "conditions.md"));
-    const palette = readReference(join(referencesDir, "palette.md"));
+  it("lists closed named vocabularies instead of unusable remainder counts", async () => {
+    const propertySources = markdownFiles(propertiesDir)
+      .map((path) => read(path))
+      .join("\n");
+    const animation = read(join(propertiesDir, "animation.md"));
+    const animationNames = Object.keys(theme.animation.keyframes);
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const tokens = animationNames.map((name) => `animation:${name}`);
+    const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
+
+    expect(propertySources.includes("documented names")).toEqual(false);
+    expect(propertySources.includes("additional documented names")).toEqual(false);
+    expect(animationNames.filter((name) => !animation.includes(name))).toEqual([]);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
+  });
+
+  it("keeps closed condition names and the semantic color grammar available", () => {
+    const conditions = read(join(referencesDir, "conditions.md"));
+    const standard = read(join(referencesDir, "standard.md"));
     const missingConditions = [
       ...Object.keys(PSEUDO_CLASSES).map((name) => `@${name}`),
       ...Object.keys(PSEUDO_FUNCTIONS).map((name) => `@${name}-[…]`),
@@ -229,151 +179,79 @@ describe("TeaCSS skill references", () => {
     ].filter((token) => !includesExactCondition(conditions, token));
     const families = Object.keys(colors);
     const steps = Object.keys(colors[families[0]]);
-    const missingPaletteGrammar = [...families, ...steps].filter((value) => !palette.includes(`\`${value}\``));
+    const missingColors = [...families, ...steps].filter((value) => !standard.includes(value));
 
     expect(missingConditions).toEqual([]);
-    expect(missingPaletteGrammar).toEqual([]);
-    expect(palette).toContain("`<family>-<step>`");
-    expect(palette).not.toContain("oklch(");
-    expect(Buffer.byteLength(palette)).toBeLessThan(8_000);
+    expect(missingColors).toEqual([]);
+    expect(standard.includes("oklch(")).toEqual(false);
   });
 
-  it("keeps coverage decisions concise while naming every non-provided property", () => {
-    const coverage = renderCoverageReference();
-    const nonProvided = w3cPropertyCoverageGroups.flatMap((group) => group.rows.filter((row) => row.teacss !== "supported"));
-    const specialMappings = w3cPropertyCoverageGroups.flatMap((group) => group.rows.filter((row) => row.teacss === "supported" && row.relation !== "direct"));
-    const missingNonProvided = nonProvided.filter((row) => !coverage.includes(`\`${row.property}\``));
-    const missingMappings = specialMappings.filter((row) => !coverage.includes(`\`${row.property}\``) || row.syntax.some((syntax) => !coverage.includes(`\`${syntax}\``)));
+  it("keeps representative Skill examples executable by Standard", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "hstack", "truncate", "container-type:inline-size", "grid-columns:2@container-sm"];
+    const { matched } = await generator.generate(tokens, {
+      minify: true,
+      preflights: false,
+    });
 
-    expect(missingNonProvided).toEqual([]);
-    expect(missingMappings).toEqual([]);
-    expect(Buffer.byteLength(coverage)).toBeLessThan(30_000);
-    expect(/storybook/i.test(coverage)).toEqual(false);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
-  it("stays within an AI-oriented context budget", () => {
-    const standardFiles = markdownFiles(standardDir);
-    const skillFiles = markdownFiles(join(referencesDir, ".."));
-    const standardSizes = standardFiles.map((path) => statSync(path).size);
-    const standardBytes = standardSizes.reduce((sum, size) => sum + size, 0);
-    const standardLines = standardFiles.reduce((sum, path) => sum + readFileSync(path, "utf8").split("\n").length, 0);
-    const skillBytes = skillFiles.reduce((sum, path) => sum + statSync(path).size, 0);
-    const skillLines = skillFiles.reduce((sum, path) => sum + readFileSync(path, "utf8").split("\n").length, 0);
+  it("keeps every property example executable by Standard", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const tokens = [
+      ...new Set(
+        markdownFiles(propertiesDir)
+          .filter((path) => !path.endsWith("/index.md"))
+          .flatMap((path) => propertyExamples(read(path))),
+      ),
+    ];
+    const { matched } = await generator.generate(tokens, {
+      minify: true,
+      preflights: false,
+    });
 
-    expect(standardBytes).toBeLessThan(350_000);
-    expect(Math.max(...standardSizes)).toBeLessThan(20_000);
-    expect(standardLines).toBeLessThan(12_000);
-    expect(skillBytes).toBeLessThan(430_000);
-    expect(skillLines).toBeLessThan(14_000);
+    expect(tokens.length > 1_000).toEqual(true);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
-  it("keeps every root-to-property browsing path compact", () => {
-    const rootSize = statSync(join(standardDir, "index.md")).size;
-    const oversizedPaths = [];
+  it("keeps every relative Markdown link resolvable", () => {
+    const broken = [];
 
-    for (const [category, groups] of Object.entries(categories)) {
-      const categorySize = statSync(join(standardDir, category, "index.md")).size;
-      for (const property of new Set(groups.map((group) => group.property))) {
-        const propertySize = statSync(join(standardDir, category, `${property}.md`)).size;
-        if (rootSize + categorySize + propertySize >= 20_000) oversizedPaths.push(`${category}/${property}`);
+    for (const file of markdownFiles(skillDir)) {
+      const source = read(file);
+      for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+        const target = match[1];
+        if (/^(?:https?:|mailto:|#)/.test(target)) continue;
+        const targetPath = target.split("#")[0];
+        if (!targetPath.endsWith(".md")) continue;
+        const path = resolve(dirname(file), targetPath);
+        if (!existsSync(path)) broken.push(`${file}: ${target}`);
       }
     }
 
-    expect(oversizedPaths).toEqual([]);
+    expect(broken).toEqual([]);
   });
 
-  it("keeps hand-authored guidance small enough to load by task", () => {
-    const skillRoot = join(referencesDir, "..");
-    const generated = new Set([...markdownFiles(standardDir), join(referencesDir, "palette.md"), join(referencesDir, "coverage.md")]);
-    const handAuthored = markdownFiles(skillRoot).filter((path) => !generated.has(path));
-    const sizes = handAuthored.map((path) => statSync(path).size);
-    const lines = handAuthored.reduce((sum, path) => sum + readFileSync(path, "utf8").split("\n").length, 0);
+  it("stays compact when references are loaded by development task", () => {
+    const allFiles = markdownFiles(skillDir);
+    const propertyFiles = markdownFiles(propertiesDir);
+    const primaryFiles = allFiles.filter((path) => !path.startsWith(`${propertiesDir}/`));
+    const propertySizes = propertyFiles.map((path) => statSync(path).size);
+    const primaryBytes = primaryFiles.reduce((total, path) => total + statSync(path).size, 0);
+    const propertyBytes = propertySizes.reduce((total, size) => total + size, 0);
 
-    expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(50_000);
-    expect(Math.max(...sizes)).toBeLessThan(8_000);
-    expect(lines).toBeLessThan(2_000);
+    expect(primaryBytes < 70_000).toEqual(true);
+    expect(propertyBytes < 350_000).toEqual(true);
+    expect(Math.max(...propertySizes) < 45_000).toEqual(true);
+    expect(statSync(join(skillDir, "SKILL.md")).size < 6_000).toEqual(true);
   });
 
-  it("keeps generated references free of trailing blank lines", () => {
-    const generatedFiles = [...markdownFiles(standardDir), join(referencesDir, "palette.md"), join(referencesDir, "coverage.md")];
-    const trailingBlankLines = generatedFiles.filter((path) => readFileSync(path, "utf8").endsWith("\n\n"));
+  it("keeps the Skill generator and contract tests independent from stories", () => {
+    const generator = read(join(import.meta.dir, "gen-teacss-skill-references.mjs"));
+    const test = read(import.meta.path);
 
-    expect(trailingBlankLines).toEqual([]);
-  });
-
-  it("routes every Concept and companion Story through a focused reference", () => {
-    const skill = readReference(join(referencesDir, "../SKILL.md"));
-    const concepts = readReference(join(referencesDir, "concepts.md"));
-    const classes = readReference(join(referencesDir, "classes.md"));
-    const customDefiners = readReference(join(referencesDir, "custom-definers.md"));
-    const editors = readReference(join(referencesDir, "editor-tooling.md"));
-    const coverage = readReference(join(referencesDir, "coverage.md"));
-
-    expect(skill).toContain("references/concepts.md");
-    expect(skill).toContain("references/classes.md");
-    expect(skill).toContain("references/custom-definers.md");
-    expect(skill).toContain("references/editor-tooling.md");
-    expect(skill).toContain("references/palette.md");
-    expect(skill).toContain("references/coverage.md");
-    expect(skill).toContain("references/conditions.md");
-    expect(skill).toContain("references/responsive.md");
-    expect(skill).toContain("references/standard-shortcuts.md");
-    expect(skill).toContain("references/articles-preset.md");
-    expect(skill).toContain("references/getting-started.md");
-    expect(skill).toContain("references/syntax.md");
-    expect(skill).toContain("references/standard/gradients/index.md");
-    expect(concepts).toContain("Predictability over brevity");
-    expect(concepts).toContain("Clarity over cleverness");
-    expect(concepts).toContain("One model over exceptions");
-    expect(classes).toContain('cn("p:2@hover", "p:4@hover")');
-    expect(customDefiners).toContain("createDefiner({ merge })");
-    expect(editors).toContain("remToPxPreview");
-    expect(coverage).toContain(`Coverage snapshot: ${w3cPropertyCoverageSnapshotAt}`);
-    expect(coverage).toContain(`W3C properties: ${w3cPropertyCoverageSummary.total}`);
-    expect(coverage).toContain(`TeaCSS provided: ${w3cPropertyCoverageSummary.supported}`);
-  });
-
-  it("uses task-first routing and direct Standard lookup", () => {
-    const skill = readReference(join(referencesDir, "../SKILL.md"));
-    const standardIndex = readReference(join(standardDir, "index.md"));
-    const integrations = readReference(join(referencesDir, "integrations.md"));
-    const classes = readReference(join(referencesDir, "classes.md"));
-    const customDefiners = readReference(join(referencesDir, "custom-definers.md"));
-
-    expect(skill).toContain("## Working Method");
-    expect(skill).toContain("## Reference Map");
-    expect(skill).toContain("rg --files references/standard");
-    expect(skill).toContain("--glob '!**/index.md'");
-    expect(skill).not.toContain("## Progressive Disclosure");
-    expect(standardIndex).toContain("Search directly");
-    expect(integrations).toContain("[getting started](getting-started.md)");
-    expect(integrations).not.toContain("## Vite");
-    expect(integrations).not.toContain("## Local Preset Transform Cache");
-    expect(classes).not.toContain("## Create An Integration-Owned Definer");
-    expect(customDefiners).toContain("createDefiner({ merge })");
-  });
-
-  it("keeps every relative Markdown link inside the published skill resolvable", () => {
-    const brokenLinks = [];
-    const pendingDirectories = [join(referencesDir, "..")];
-
-    while (pendingDirectories.length) {
-      const directory = pendingDirectories.pop();
-      for (const entry of readdirSync(directory, { withFileTypes: true })) {
-        const path = join(directory, entry.name);
-        if (entry.isDirectory()) {
-          pendingDirectories.push(path);
-          continue;
-        }
-        if (!entry.name.endsWith(".md")) continue;
-        const source = readFileSync(path, "utf8");
-        for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+\.md(?:#[^)]+)?)\)/g)) {
-          const target = match[1].split("#")[0];
-          if (!existsSync(join(directory, target))) brokenLinks.push(`${path}:${target}`);
-        }
-      }
-    }
-
-    expect(brokenLinks).toEqual([]);
+    expect(/from\s+["']\.\.\/stories\//.test(generator)).toEqual(false);
+    expect(/from\s+["']\.\.\/stories\//.test(test)).toEqual(false);
   });
 });

@@ -1,7 +1,7 @@
 # Syntax
 
 Use this reference for language-level behavior. A focused
-[Standard property file](standard/index.md) remains the authority for accepted
+[property file](properties/index.md) remains the authority for accepted
 prefixes and values.
 
 ## Tokens and Values
@@ -35,8 +35,8 @@ content:empty@::before
 ```
 
 Multiple suffixes are ordered AND conditions. Read
-[conditions](conditions.md) for selector and query composition, or
-[responsive design](responsive.md) for exact viewport and container widths.
+[conditions](conditions.md) for selector, media, viewport, and container
+composition.
 
 ## Grouping
 

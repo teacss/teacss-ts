@@ -13,7 +13,8 @@ import {
 ```
 
 `dr` is short for `defineRecipe`; there is no separate `defineRecipe` export.
-Use [custom definers](custom-definers.md) only when authoring an integration.
+Use [integration-author APIs](integration-authors.md) only when building a
+custom integration.
 
 ## `cn`
 
@@ -77,7 +78,7 @@ cn("p:4", "p:invalid");
 ```
 
 A structurally recognized unsupported winner may therefore emit no CSS.
-Always choose values from the focused Standard property reference.
+Always choose values from the focused [property reference](properties/index.md).
 
 ## Single-Element `dr`
 
@@ -161,8 +162,11 @@ const notice = dr({
 });
 ```
 
-Every `styles` key is ordinary. `root` is not required or special, and an
-object with one key is still multi-element mode.
+`root` is not required or special, and an object with one key is still
+multi-element mode. Style names cannot be empty or whitespace-only, `class`,
+`className`, `then`, `toJSON`, `toString`, or `valueOf`. Avoid `__proto__` in
+ordinary object literals because JavaScript does not create it as a normal own
+data key; low-level null-prototype objects are an advanced escape hatch.
 
 Multi-element choices are style-target maps. Calling the recipe captures shared
 selections and returns one resolver per effective style:
@@ -201,6 +205,10 @@ alias for `styles`.
 
 - Defaults fill omitted selections.
 - Passing `null` disables a selection.
+- A compound condition may use a non-empty array to match any listed choice:
+  `{ tone: ["ready", "queued"], className: "shadow:2x" }`.
+- A canonical numeric choice key such as `"2"` accepts the number `2` as a
+  selection as well as the string `"2"`.
 - Declaring either `"true"` or `"false"` makes both booleans valid. The
   undeclared side is branchless but may still select compounds.
 - The opposite string is not an alias for the opposite boolean.

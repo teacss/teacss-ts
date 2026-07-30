@@ -1,8 +1,7 @@
-# Integrations
+# Build Integrations
 
-Most applications install `teacss` and import the plugin matching their build
-system. The minimal Vite path lives in [getting started](getting-started.md);
-this page covers the alternatives.
+Install `teacss`, create the [CSS entry](setup.md#css-entry), and use the
+adapter that matches the build system.
 
 | Build system | Import |
 | --- | --- |
@@ -11,9 +10,6 @@ this page covers the alternatives.
 | Rsbuild | `teacss/rsbuild` |
 | Bun Build | `teacss/bun` |
 | PostCSS | `teacss/postcss` |
-
-Use scoped packages only for low-level tooling. See
-[custom definers](custom-definers.md) for integration-author APIs.
 
 ## Astro
 
@@ -28,7 +24,7 @@ export default defineConfig({
 
 Astro injects the generated stylesheet by default. Use `injectEntry: false`
 only when importing `virtual:teacss.css` manually. A string `injectEntry`
-replaces the default module statement; use `injectExtra` to add modules while
+replaces the default module statement; `injectExtra` adds modules while
 keeping it.
 
 ## Rsbuild
@@ -40,6 +36,22 @@ import { pluginTeacss } from "teacss/rsbuild";
 export default defineConfig({
   plugins: [pluginTeacss()],
 });
+```
+
+For example, place the CSS entry beside `src/index.tsx`:
+
+```css
+/* src/index.css */
+@preset "standard";
+@source "./**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Then import it so Rsbuild processes and replaces its `@teacss;` marker:
+
+```ts
+// src/index.tsx
+import "./index.css";
 ```
 
 Positive `@source` globs participate in rebuild tracking.
@@ -56,11 +68,11 @@ await Bun.build({
 });
 ```
 
-Import `virtual:teacss.css` from the app entry. Bun Build does not run source
-transformers such as the `:css:` compile-class transformer.
+Import `virtual:teacss.css` from the application entry. Bun Build does not run
+source transformers such as the `:css:` compile-class transformer.
 
-Use `watchTeacssBuild()` when a programmatic build must also watch the TeaCSS
-entry and source graph. Dispose its returned session when finished.
+Use `watchTeacssBuild()` when a programmatic build must watch the CSS entry and
+source graph. Dispose the returned session when finished.
 
 ## PostCSS
 
@@ -72,9 +84,10 @@ export default {
 };
 ```
 
-The plugin transforms TeaCSS directives and injects generated utilities at
-`@teacss;`. Positive `@source` globs resolve from the CSS entry directory and
-produce dependency messages when the runner supports them.
+Process and include the CSS entry in the application stylesheet pipeline. The
+plugin resolves TeaCSS directives and injects utilities at `@teacss;`.
+Positive `@source` globs resolve from the CSS entry directory and produce
+dependency messages when the runner supports them.
 
 ## CLI
 
@@ -84,61 +97,8 @@ teacss "src/**/*.{ts,tsx,html}" -o tea.css
 teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 ```
 
-The CLI resolves the same CSS entry as build integrations. Class sorting is an
-editor feature, not a CLI command.
+The CLI resolves the same CSS entry as the build integrations. Import, link,
+or otherwise include the generated `tea.css` in the application; writing the
+file does not load it automatically.
 
-## Icons
-
-Select the icon preset and install each Iconify JSON collection used:
-
-```css
-@preset "standard";
-@preset "icons";
-@teacss;
-```
-
-```sh
-bun add @iconify-json/carbon
-```
-
-```html
-<span class="icon:carbon-sun"></span>
-<span class="icon:carbon-moon@dark"></span>
-```
-
-The only class grammar is:
-
-```txt
-icon:<collection>-<icon-name>
-```
-
-The value always includes its collection. Optional `?mask`, `?bg`, or `?auto`
-suffixes override icon mode. CSS helpers receive the raw qualified value:
-
-```css
-.logo {
-  background-image: icon("carbon-sun");
-}
-```
-
-Do not generate `i-carbon-sun`, `i-carbon:sun`, `icon:carbon:sun`, or custom
-prefixes.
-
-## Inspector
-
-Add the development-only inspector beside the Vite plugin:
-
-```ts
-import { pluginInspector } from "@teacss/inspector";
-import { pluginTeacss } from "teacss/vite";
-
-export default {
-  plugins: [pluginTeacss(), pluginInspector()],
-};
-```
-
-Open `/__teacss/` on the running Vite dev server. The inspector reflects
-modules loaded by that server and is not a production dependency.
-
-Read [editor tooling](editor-tooling.md) for completion, hover, diagnostics,
-references, and sorting.
+Class sorting is an editor feature, not a CLI command.

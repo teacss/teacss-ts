@@ -152,26 +152,62 @@ transition:none@motion-reduce
 
 ## Responsive Conditions
 
-Viewport names:
+Put the default layout on the bare utility, then add suffix overrides:
 
 ```txt
-@xs @sm @md @lg @xl
-@max-xs @max-sm @max-md @max-lg @max-xl
+flex-direction:column flex-direction:row@md
+```
+
+Named viewport widths:
+
+| Minimum | Maximum | Width |
+| --- | --- | ---: |
+| `@xs` | `@max-xs` | `520px` |
+| `@sm` | `@max-sm` | `768px` |
+| `@md` | `@max-md` | `1024px` |
+| `@lg` | `@max-lg` | `1280px` |
+| `@xl` | `@max-xl` | `1640px` |
+
+Minimum names mean that width and wider; `@sm` does not mean small screens.
+Maximum queries are inclusive. Stack them for a closed range:
+
+```txt
+d:none d:flex@md@max-lg
 @min-[600px] @max-[80rem]
 ```
 
-Container names:
+Arbitrary viewport widths accept valid CSS lengths and unitless zero, not
+percentages.
 
-```txt
-@container-sm @container-md @container-lg @container-xl @container-2xl
-@container-max-sm @container-max-md @container-max-lg
-@container-max-xl @container-max-2xl
-@container-min-[475px] @container-max-[60rem]
-@container-sm/sidebar
+Named container widths:
+
+| Minimum | Maximum | Width |
+| --- | --- | ---: |
+| `@container-sm` | `@container-max-sm` | `24rem` |
+| `@container-md` | `@container-max-md` | `28rem` |
+| `@container-lg` | `@container-max-lg` | `32rem` |
+| `@container-xl` | `@container-max-xl` | `36rem` |
+| `@container-2xl` | `@container-max-2xl` | `42rem` |
+
+Establish the container before querying it:
+
+```html
+<section class="container-type:inline-size">
+  <div class="grid-columns:1 grid-columns:2@container-sm">...</div>
+</section>
 ```
 
-Bare breakpoint names target the viewport. `@container-*` targets a query
-container. Read [responsive design](responsive.md) for exact widths and setup.
+For a named container:
+
+```html
+<aside class="container-name:sidebar container-type:inline-size">
+  <nav class="grid-columns:2@container-sm/sidebar">...</nav>
+</aside>
+```
+
+Arbitrary forms are `@container-min-[475px]`,
+`@container-max-[60rem]`, and `@container-min-[475px]/sidebar`. Container
+breakpoints are unrelated to Standard size values `1c…9c`.
 
 ## Subject, Target, and Pseudo-elements
 

@@ -4,11 +4,11 @@ import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
 import { presetArticles } from "@teacss/preset-articles";
 import { presetStandard } from "@teacss/preset-standard";
-import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
-const standardShortcutReference = readFileSync(new URL("../skills/teacss/references/standard-shortcuts.md", import.meta.url), "utf8");
+const standardReference = readFileSync(new URL("../skills/teacss/references/standard.md", import.meta.url), "utf8");
+const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
 
 describe("preset-articles autocomplete", () => {
   it("suggests the fixed semantic-descendant utility", async () => {
@@ -111,13 +111,13 @@ backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
     expect(standardPresetReadme).toContain(documentedBareTokens);
-    expect(standardShortcutReference).toContain(documentedBareTokens);
+    expect(standardReference).toContain(documentedBareTokens);
   });
 
-  it("documents every emitted completion prefix in the generated vocabulary", async () => {
+  it("documents every emitted completion prefix in the property reference", async () => {
     const generator = await generatorPromise;
     const autocomplete = createAutocomplete(generator);
-    const documentedPrefixes = new Set(Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))));
+    const documentedPrefixes = new Set([...propertyIndex.matchAll(/`([^`\s]+):`/g)].map((match) => match[1]));
     const missingPrefixes = new Set();
 
     for (const token of await autocomplete.enumerate()) {

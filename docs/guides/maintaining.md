@@ -17,7 +17,11 @@ Run the narrowest useful set:
 - **Behavior changes** — start with the affected test file or `bun run test:rules` for the standard preset; add `bun run build` / `bun run typecheck` when types or build wiring change. Finish with `bun run verify`. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
 - **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
-- **Generated TeaCSS skill references** — compact Standard value-family models, palette grammar, and the W3C coverage summary are derived from Storybook sources. They are optimized for AI lookup rather than copied token tables. After a vocabulary change, run `bun run gen:vocab`; it refreshes vocabulary data and then the skill. Use `bun run gen:skill` alone only for learning-text, palette, or coverage changes when vocabulary data is already current. Never hand-edit generated references; `bun run check:generated` rejects stale output.
+- **TeaCSS skill** — `skills/teacss` teaches external users how to develop with
+  TeaCSS and is independent from Storybook's page taxonomy. Keep its
+  task-oriented references aligned with public APIs. Standard property files
+  are focused, hand-authored references; `bun run gen:skill` refreshes only
+  their flat prefix index, and `bun run check:generated` rejects a stale index.
 
 The dependency audit does not use advisory-wide `--ignore` flags. Its local
 policy in `scripts/audit-dependencies.mjs` permits only the reviewed
