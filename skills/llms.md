@@ -118,10 +118,11 @@ runtime identity; only `extend` does.
 
 Import custom merger and plugin APIs only from `@teacss/classes`.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
-`mergePlugins` config. The default `teacss` entry exports `cn`,
-`dr`, `ClassProp`, and `VariantProps`; use its `cn` for the standard
-vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
-for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
+`mergePlugins` config. The default `teacss` entry exports `cn`, `dr`,
+`ClassProp`, `VariantProps`, and the Standard preset constant tables; there is
+no `teacss/constants` subpath. Use its `cn` for the standard vocabulary plus
+the canonical icon grammar. Use the preset-local `cn` exports for one
+vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win,
 while current-element heading (`reset:h1` through `reset:h6`), link/control
 (`reset:a|button|select|input-text|textarea`), and list

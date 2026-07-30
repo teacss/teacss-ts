@@ -19,7 +19,7 @@ export default defineConfig({
   format: ["esm"],
   platform: "node",
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-articles", "@teacss/preset-standard", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/preset-icons/merge", "@teacss/vite", "@teacss/postcss", "@teacss/astro", "@teacss/rsbuild", "@teacss/bun"],
+    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-articles", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/preset-icons/merge", "@teacss/vite", "@teacss/postcss", "@teacss/astro", "@teacss/rsbuild", "@teacss/bun"],
   },
   sourcemap: false,
   treeshake: true,

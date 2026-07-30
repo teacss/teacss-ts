@@ -75,6 +75,11 @@ Advanced integration authors can reuse adapter-neutral directive behavior from
 `@teacss/runtime/source-generation`. Applications should normally use the
 matching `teacss/*` integration instead.
 
+The root `teacss` entry also re-exports Standard preset constant tables such as
+`breakpointKeywords` and `primaryColors`. They mirror
+`@teacss/preset-standard/constants`; there is no separate `teacss/constants`
+subpath.
+
 ## Runtime Recipes
 
 In TeaCSS, a recipe means the typed runtime class composition created by

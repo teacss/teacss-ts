@@ -3,6 +3,16 @@
 The Standard preset provides TeaCSS's default utility vocabulary, theme, color
 palette, conditions, shortcuts, preflight, and element reset profiles.
 
+For programmatic tooling, the root `teacss` entry re-exports Standard constant
+tables such as `breakpointKeywords` and `primaryColors`:
+
+```ts
+import { breakpointKeywords, primaryColors } from "teacss";
+```
+
+These are the same exports as `@teacss/preset-standard/constants`. Do not
+invent a `teacss/constants` subpath.
+
 ## Values
 
 Accepted values are prefix-specific. A utility may accept only some of:

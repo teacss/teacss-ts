@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createMerger } from "@teacss/classes";
 import { cn as iconCn, pluginIcon } from "@teacss/preset-icons/merge";
+import { breakpointKeywords, globalKeywords } from "@teacss/preset-standard/constants";
 import { pluginStandard, cn as standardCn } from "@teacss/preset-standard/merge";
 import * as ts from "typescript";
 import * as coreEntry from "./core";
@@ -42,6 +43,7 @@ function emitDeclaration(fileName: string): string {
       "@teacss/classes": ["packages-engine/classes/src/index.ts"],
       "@teacss/preset-icons/merge": ["packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
+      "@teacss/preset-standard/constants": ["packages-presets/preset-standard/src/constants.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
       "@teacss/rule-helpers": ["packages-engine/rule-helpers/src/index.ts"],
     },
@@ -115,6 +117,16 @@ describe("teacss meta-package", () => {
     expect("createRecipeDefiner" in defaultEntry).toEqual(false);
   });
 
+  it("the default entry re-exports the standard constants", () => {
+    const entry = defaultEntry as typeof defaultEntry & {
+      breakpointKeywords?: typeof breakpointKeywords;
+      globalKeywords?: typeof globalKeywords;
+    };
+
+    expect(entry.breakpointKeywords).toEqual(breakpointKeywords);
+    expect(entry.globalKeywords).toEqual(globalKeywords);
+  });
+
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
@@ -170,6 +182,7 @@ describe("teacss meta-package", () => {
 
     expect(declaration).toContain('import { type Merger, type RecipeDefiner } from "@teacss/classes";');
     expect(declaration).toContain('export type { ClassProp, VariantProps } from "@teacss/classes";');
+    expect(declaration).toContain('export * from "@teacss/preset-standard/constants";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).toContain("declare const dr: RecipeDefiner;");
     expect(declaration).not.toContain("defineRecipe");

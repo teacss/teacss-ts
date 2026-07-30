@@ -89,6 +89,16 @@ Then write TeaCSS utilities in your markup:
 </button>
 ```
 
+The root entry also re-exports the Standard preset's constant tables for
+programmatic use:
+
+```ts
+import { breakpointKeywords, primaryColors } from "teacss";
+```
+
+These are the same exports as `@teacss/preset-standard/constants`; there is no
+separate `teacss/constants` subpath.
+
 Grouped utilities can share the same condition:
 
 ```html

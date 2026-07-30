@@ -41,6 +41,13 @@ describe("integration build configuration", () => {
     expect(teacssManifest.exports["./preset-articles"]).toEqual("./dist/preset-articles.js");
   });
 
+  it("keeps Standard constants on the teacss root entry without a facade subpath", () => {
+    expect(teacssConfig.entry.constants).toEqual(undefined);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-standard/constants")).toEqual(true);
+    expect(teacssManifest.exports["./constants"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/constants"]).toEqual(undefined);
+  });
+
   it("generates language-server declarations only for the public library entry", () => {
     expect(languageServerConfig.dts).toEqual({ entry: ["src/index.ts"] });
   });
