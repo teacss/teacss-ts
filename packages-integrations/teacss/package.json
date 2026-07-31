@@ -1,7 +1,7 @@
 {
   "name": "teacss",
   "version": "0.3.0",
-  "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, presets, and opt-in build integration subpaths.",
+  "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, and preset subpaths.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
@@ -10,15 +10,10 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
-    "./astro": "./dist/astro.js",
-    "./bun": "./dist/bun.js",
     "./core": "./dist/core.js",
-    "./postcss": "./dist/postcss.js",
     "./preset-articles": "./dist/preset-articles.js",
     "./preset-icons": "./dist/preset-icons.js",
     "./preset-standard": "./dist/preset-standard.js",
-    "./rsbuild": "./dist/rsbuild.js",
-    "./vite": "./dist/vite.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -36,30 +31,6 @@
     "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-standard": "workspace:*"
-  },
-  "peerDependencies": {
-    "@teacss/astro": "workspace:*",
-    "@teacss/bun": "workspace:*",
-    "@teacss/postcss": "workspace:*",
-    "@teacss/rsbuild": "workspace:*",
-    "@teacss/vite": "workspace:*"
-  },
-  "peerDependenciesMeta": {
-    "@teacss/astro": {
-      "optional": true
-    },
-    "@teacss/bun": {
-      "optional": true
-    },
-    "@teacss/postcss": {
-      "optional": true
-    },
-    "@teacss/rsbuild": {
-      "optional": true
-    },
-    "@teacss/vite": {
-      "optional": true
-    }
   },
   "engines": {
     "node": ">=22.12.0"

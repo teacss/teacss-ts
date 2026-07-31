@@ -13,6 +13,7 @@
     "teacss": "workspace:*"
   },
   "devDependencies": {
+    "@teacss/astro": "workspace:*",
     "typescript": "^7.0.2"
   }
 }

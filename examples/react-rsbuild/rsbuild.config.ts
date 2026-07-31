@@ -1,6 +1,6 @@
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { pluginTeacss } from "teacss/rsbuild";
+import { pluginTeacss } from "@teacss/rsbuild";
 
 export default defineConfig({
   source: {

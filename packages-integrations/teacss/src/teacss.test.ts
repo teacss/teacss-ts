@@ -14,7 +14,6 @@ import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
-import { pluginTeacss } from "./vite";
 
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.
@@ -232,12 +231,6 @@ describe("teacss meta-package", () => {
     const css = (await generator.generate("p:4 bg-color:red-500", { preflights: false })).css;
     expect(css).toContain("padding");
     expect(css).toContain("background-color");
-  });
-
-  it("teacss/vite re-exports the Vite plugin pair", () => {
-    expect(typeof pluginTeacss).toEqual("function");
-    const plugins = pluginTeacss({ presets: [presetStandard()] });
-    expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api"]);
   });
 
   it("teacss/preset-icons re-exports presetIcons", () => {

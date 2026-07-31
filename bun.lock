@@ -43,6 +43,7 @@
         "teacss": "workspace:*",
       },
       "devDependencies": {
+        "@teacss/astro": "workspace:*",
         "typescript": "^7.0.2",
       },
     },
@@ -67,6 +68,7 @@
       "devDependencies": {
         "@rsbuild/core": "^2.1.8",
         "@rsbuild/plugin-react": "^2.1.0",
+        "@teacss/rsbuild": "workspace:*",
         "@types/react": "^19.2.17",
         "@types/react-dom": "^19.2.3",
         "typescript": "^7.0.2",
@@ -95,6 +97,7 @@
         "teacss": "workspace:*",
       },
       "devDependencies": {
+        "@teacss/vite": "workspace:*",
         "@types/react": "^19.2.17",
         "@types/react-dom": "^19.2.3",
         "typescript": "^7.0.2",
@@ -333,20 +336,6 @@
         "@teacss/preset-icons": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
       },
-      "peerDependencies": {
-        "@teacss/astro": "workspace:*",
-        "@teacss/bun": "workspace:*",
-        "@teacss/postcss": "workspace:*",
-        "@teacss/rsbuild": "workspace:*",
-        "@teacss/vite": "workspace:*",
-      },
-      "optionalPeers": [
-        "@teacss/astro",
-        "@teacss/bun",
-        "@teacss/postcss",
-        "@teacss/rsbuild",
-        "@teacss/vite",
-      ],
     },
     "packages-integrations/vite": {
       "name": "@teacss/vite",

@@ -48,6 +48,24 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["teacss/constants"]).toEqual(undefined);
   });
 
+  it("does not build or alias adapter facade subpaths from teacss", () => {
+    expect(teacssConfig.entry.astro).toEqual(undefined);
+    expect(teacssConfig.entry.bun).toEqual(undefined);
+    expect(teacssConfig.entry.postcss).toEqual(undefined);
+    expect(teacssConfig.entry.rsbuild).toEqual(undefined);
+    expect(teacssConfig.entry.vite).toEqual(undefined);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/astro")).toEqual(false);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/bun")).toEqual(false);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/postcss")).toEqual(false);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/rsbuild")).toEqual(false);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/vite")).toEqual(false);
+    expect(rootTsconfig.compilerOptions.paths["teacss/astro"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/bun"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/postcss"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/rsbuild"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/vite"]).toEqual(undefined);
+  });
+
   it("generates language-server declarations for every public code entry", () => {
     expect(languageServerConfig.dts).toEqual({ entry: ["src/index.ts", "src/server.ts"] });
   });

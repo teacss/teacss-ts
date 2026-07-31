@@ -16,6 +16,7 @@
   "devDependencies": {
     "@rsbuild/core": "^2.1.8",
     "@rsbuild/plugin-react": "^2.1.0",
+    "@teacss/rsbuild": "workspace:*",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "typescript": "^7.0.2"

@@ -13,7 +13,7 @@ function App() {
         <p className="text:sm font-weight:6x text-color:brand-500">React + Vite</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS from the public meta package</h1>
         <p className="m-t:3 line-height:relaxed text-color:slate-850">
-          This example imports the Vite integration from <code>teacss/vite</code>, the generated stylesheet from
+          This example imports the Vite integration from <code>@teacss/vite</code>, the generated stylesheet from
           <code>virtual:teacss.css</code>, and the runtime merger from <code>teacss</code>.
         </p>
 

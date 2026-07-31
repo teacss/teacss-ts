@@ -7,9 +7,9 @@ nearby for side-by-side integration comparison.
 
 ## Projects
 
-- `react-vite`: React + Vite using `teacss/vite`.
-- `react-rsbuild`: React + Rsbuild using `teacss/rsbuild`.
-- `astro-basic`: Astro using `teacss/astro`.
+- `react-vite`: React + Vite using `@teacss/vite`.
+- `react-rsbuild`: React + Rsbuild using `@teacss/rsbuild`.
+- `astro-basic`: Astro using `@teacss/astro`.
 - `react-tailwind`: React + Tailwind comparison fixture.
 - `astro-tailwind`: Astro + Tailwind comparison fixture.
 

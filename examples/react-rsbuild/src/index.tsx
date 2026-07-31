@@ -13,7 +13,7 @@ function App() {
         <p className="text:sm font-weight:6x text-color:rs-500">React + Rsbuild</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS through a normal CSS entry</h1>
         <p className="m-t:3 line-height:relaxed text-color:slate-850">
-          This example imports the Rsbuild integration from <code>teacss/rsbuild</code>, then lets the plugin replace <code>@teacss</code> inside <code>index.css</code>.
+          This example imports the Rsbuild integration from <code>@teacss/rsbuild</code>, then lets the plugin replace <code>@teacss</code> inside <code>index.css</code>.
         </p>
 
         <div className={cn("m-t:5 radius:3x border-width:1 border-style:solid border-color:slate-500 p:4", active && "bg-color:rs-500 text-color:white")}>
