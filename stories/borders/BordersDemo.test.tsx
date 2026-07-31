@@ -36,8 +36,8 @@ describe("border story presentation", () => {
     expect(html.includes(">Logical side shorthands</h4>")).toEqual(true);
     expect(html.includes(">Physical corners</h4>")).toEqual(true);
     expect(html.includes(">Logical corners</h4>")).toEqual(true);
-    expect(html.includes("radius:[10px_20px/16px_32px]")).toEqual(true);
-    expect(html.includes("radius-tl:[10px_20px/30px_40px]")).toEqual(false);
+    expect(html.includes("rd:[10px_20px/16px_32px]")).toEqual(true);
+    expect(html.includes("rd-tl:[10px_20px/30px_40px]")).toEqual(false);
     expect(html.includes("rounded:")).toEqual(false);
   });
 
@@ -98,7 +98,7 @@ describe("border story presentation", () => {
     expect(countOccurrences(cornerHtml, 'data-corner-example-row=""')).toEqual(6);
     expect(countOccurrences(shapeHtml, 'data-cornershape-example-row=""')).toEqual(6);
     expect(cornerHtml.includes("corner:[14px_bevel]")).toEqual(true);
-    expect(cornerHtml.includes("radius:$cornerRadius corner:$corner")).toEqual(true);
+    expect(cornerHtml.includes("rd:$cornerRadius corner:$corner")).toEqual(true);
     expect(shapeHtml.includes("corner-shape:[round_scoop_bevel_notch]")).toEqual(true);
   });
 });

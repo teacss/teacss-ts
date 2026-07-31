@@ -121,7 +121,7 @@ function BoxSizingSample({ className, label }: { className: string; label: strin
       <div className={`${surfaceClassName} min-h:[128px] p:[14px]`}>
         <div className="d:grid gap:2x justify-items:start">
           <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">declared width: 160px</span>
-          <span aria-hidden="true" className="w:[160px] h:[5px] radius:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
+          <span aria-hidden="true" className="w:[160px] h:[5px] rd:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
           <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:[#134e4a]`} data-box-sizing-target={className}>
             {label}
           </div>

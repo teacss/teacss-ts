@@ -4,8 +4,8 @@ import { demoFrameClassName, demoSampleGridClassName, demoWrapRowClassName, Labe
 import { type RuleGuidanceRow, type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 
-const chipClassName = "d:inline-block p-y:2x p-x:3x radius:[6px]";
-const unpaddedChipClassName = "d:inline-block radius:[6px]";
+const chipClassName = "d:inline-block p-y:2x p-x:3x rd:[6px]";
+const unpaddedChipClassName = "d:inline-block rd:[6px]";
 const valueChipClassName = `${chipClassName} min-w:[128px] text-align:center text-color:white`;
 const whiteChipClassName = `${chipClassName} bg-color:white border-width:1 border-style:solid border-color:gray-200`;
 const brandBorderChipClassName = `${chipClassName} text-color:gray-900 bg-color:white border-width:2 border-style:solid`;

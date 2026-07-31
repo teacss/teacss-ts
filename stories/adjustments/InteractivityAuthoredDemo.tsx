@@ -18,7 +18,7 @@ const editableInputClassName = "box-sizing:border-box min-w:0 border-width:1 bor
 const appearanceControlClassName = "box-sizing:border-box w:[220px] max-w:full font-family:inherit font-size:inherit line-height:inherit";
 const gesturePadClassName = `${frameClassName} box-sizing:border-box w:[210px] h:[132px] overflow:auto`;
 const gestureContentBaseClassName = "box-sizing:border-box d:grid gap:2x place-items:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const gestureLineBaseClassName = "d:block radius:full";
+const gestureLineBaseClassName = "d:block rd:full";
 const resizeBoxClassName = `${frameClassName} box-sizing:border-box w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
 const caretPreviewClassName = `${frameClassName} w:[210px] d:grid gap:2x`;
 const popoverClassName = `${frameClassName} m:0 max-w:[240px] bg-color:Canvas text-color:CanvasText`;
@@ -351,9 +351,9 @@ export function WindowDragDemo() {
       <DemoSection label="window-drag:move" note="A custom title bar can become the drag region.">
         <Surface className="window-drag:move" title="drag region" detail="move the app window" sizeClassName="w:[320px]">
           <div className="d:flex gap:[6px]">
-            <span className="w:[10px] h:[10px] radius:full bg-color:red-500" />
-            <span className="w:[10px] h:[10px] radius:full bg-color:amber-500" />
-            <span className="w:[10px] h:[10px] radius:full bg-color:green-500" />
+            <span className="w:[10px] h:[10px] rd:full bg-color:red-500" />
+            <span className="w:[10px] h:[10px] rd:full bg-color:amber-500" />
+            <span className="w:[10px] h:[10px] rd:full bg-color:green-500" />
           </div>
         </Surface>
       </DemoSection>
@@ -379,7 +379,7 @@ export function AppearanceDemo() {
       </DemoSection>
       <DemoSection label="appearance:none" note="Removes native chrome so the control can match a custom system.">
         <LabeledSample label="appearance:none">
-          <select aria-label="Custom appearance select" className={`appearance:none ${frameClassName} w:[220px] border-width:2 border-style:solid border-color:teal-700 radius:0`} defaultValue="custom">
+          <select aria-label="Custom appearance select" className={`appearance:none ${frameClassName} w:[220px] border-width:2 border-style:solid border-color:teal-700 rd:0`} defaultValue="custom">
             <option value="custom">custom select</option>
           </select>
         </LabeledSample>

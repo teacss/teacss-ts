@@ -29,7 +29,7 @@ const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor
 const scrollingLinkClassName = "text-color:#0f766e";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
 const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[220px] min-w:0 h:[100px] p:2x`;

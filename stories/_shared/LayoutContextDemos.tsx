@@ -250,19 +250,19 @@ function FigureImage({ className, caption, intrinsicFixture, src = photo }: { cl
 function ColumnArticle() {
   return (
     <>
-      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
         <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Lead</strong>
         Opening copy sets the topic and gives the formatter enough text to wrap.
       </p>
-      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
         <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Detail</strong>
         The next block continues in the following column when the class creates one.
       </p>
-      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
         <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Quote</strong>
         Short fragments make the column breaks easy to scan in a compact preview.
       </p>
-      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
         <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Note</strong>
         Width tokens behave as preferred column measures instead of fixed counts.
       </p>
@@ -635,7 +635,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
   const hasMargin = className.includes("shape-margin");
   const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
   const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
-  const shapeClassName = shapeKind === "circle" ? "radius:full clip-path:[circle(50%)]" : "";
+  const shapeClassName = shapeKind === "circle" ? "rd:full clip-path:[circle(50%)]" : "";
   const marginClassName = hasMargin ? "m-e:[28px] shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
   return (
     <LabeledSample label={className}>
@@ -1010,7 +1010,7 @@ export function OverflowAnchorDemo() {
 
 function overflowClipMarginGuideClassNames(className: string): string[] {
   const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
-  const base = "position:absolute bg-color:[#f59e0b] radius:[2px] opacity:85 pointer-events:none";
+  const base = "position:absolute bg-color:[#f59e0b] rd:[2px] opacity:85 pointer-events:none";
   const leftSide = `${base} i-t:[6px] i-b:[6px] i-l:[5px] w:[4px]`;
   const rightSide = `${base} i-t:[6px] i-b:[6px] i-r:[5px] w:[4px]`;
   const topSide = `${base} i-t:[5px] i-l:[6px] i-r:[6px] h:[4px]`;

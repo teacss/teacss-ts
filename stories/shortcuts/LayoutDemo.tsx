@@ -2,7 +2,7 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoFrameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 
 const examplesClassName = "d:grid gap:4x";
-const itemClassName = "box-sizing:border-box p-x:3x p-y:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_42%,transparent)] font-size:[12px] font-weight:7x";
+const itemClassName = "box-sizing:border-box p-x:3x p-y:2x rd:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_42%,transparent)] font-size:[12px] font-weight:7x";
 
 export function LayoutDemo() {
   return (

@@ -17,7 +17,7 @@ import outlinesTable from "../_vocab/tables.generated/outlines.json";
 const boxClassName = "d:inline-block p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageBoxClassName = "box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageGradientSourceClassName = "border-image-source:[linear-gradient(45deg,#0f766e,#ec4899)]";
-const outlineBoxClassName = "box-sizing:border-box min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] radius:[6px]";
+const outlineBoxClassName = "box-sizing:border-box min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] rd:[6px]";
 const surfaceClassName = "bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const bordersTable = { ...bordersGeneratedTable, ...outlinesTable, ...dividersTable } as GeneratedVocabTable;
 
@@ -176,30 +176,30 @@ function divideWidthGuidance(value: string, className: string) {
 }
 
 const radiusCssProperties: Record<string, string> = {
-  radius: "border-radius",
-  "radius-t": "border-top-left-radius + border-top-right-radius",
-  "radius-r": "border-top-right-radius + border-bottom-right-radius",
-  "radius-b": "border-bottom-right-radius + border-bottom-left-radius",
-  "radius-l": "border-top-left-radius + border-bottom-left-radius",
-  "radius-s": "border-start-start-radius + border-end-start-radius",
-  "radius-e": "border-start-end-radius + border-end-end-radius",
-  "radius-u": "border-start-start-radius + border-start-end-radius",
-  "radius-n": "border-end-start-radius + border-end-end-radius",
-  "radius-tl": "border-top-left-radius",
-  "radius-tr": "border-top-right-radius",
-  "radius-br": "border-bottom-right-radius",
-  "radius-bl": "border-bottom-left-radius",
-  "radius-ss": "border-start-start-radius",
-  "radius-se": "border-start-end-radius",
-  "radius-es": "border-end-start-radius",
-  "radius-ee": "border-end-end-radius",
+  rd: "border-radius",
+  "rd-t": "border-top-left-radius + border-top-right-radius",
+  "rd-r": "border-top-right-radius + border-bottom-right-radius",
+  "rd-b": "border-bottom-right-radius + border-bottom-left-radius",
+  "rd-l": "border-top-left-radius + border-bottom-left-radius",
+  "rd-s": "border-start-start-radius + border-end-start-radius",
+  "rd-e": "border-start-end-radius + border-end-end-radius",
+  "rd-u": "border-start-start-radius + border-start-end-radius",
+  "rd-n": "border-end-start-radius + border-end-end-radius",
+  "rd-tl": "border-top-left-radius",
+  "rd-tr": "border-top-right-radius",
+  "rd-br": "border-bottom-right-radius",
+  "rd-bl": "border-bottom-left-radius",
+  "rd-ss": "border-start-start-radius",
+  "rd-se": "border-start-end-radius",
+  "rd-es": "border-end-start-radius",
+  "rd-ee": "border-end-end-radius",
 };
 const radiusPrefixes = Object.keys(radiusCssProperties);
 const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
 const borderRadiusExampleBaseClassName = "border-width:2 border-style:solid border-color:teal-500";
 const borderRadiusExamplesNote = "Each example focuses on one radius authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, emitted corner properties, and global keywords. Open when you need the full generated surface.";
-const borderRadiusSourceHint = "radius:[10px_20px/16px_32px]";
+const borderRadiusSourceHint = "rd:[10px_20px/16px_32px]";
 
 function radiusCssProperty(className: string) {
   const token = className.slice(0, className.indexOf(":"));
@@ -212,7 +212,7 @@ function radiusPrefix(className: string) {
 
 function radiusTarget(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  const key = token.replace(/^radius-?/, "");
+  const key = token.replace(/^rd-?/, "");
   if (key === "") return "all corners";
   if (key === "t") return "the top corner pair";
   if (key === "r") return "the right corner pair";
@@ -235,7 +235,7 @@ function radiusTarget(className: string) {
 
 function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  return /^radius-(?:t|r|b|l|s|e|u|n)$/.test(token);
+  return /^rd-(?:t|r|b|l|s|e|u|n)$/.test(token);
 }
 
 function isRadiusThemeRow(row: GeneratedGuidanceRow) {
@@ -294,33 +294,33 @@ function radiusSample(className: string, children?: ReactNode): BorderSample {
 const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "All corners",
-    note: "radius:* writes border-radius for every corner. Use none for square corners, scale tokens for normal rounding, and full for pill ends.",
-    samples: [radiusSample("radius:none", "none"), radiusSample("radius:1x", "1x"), radiusSample("radius:3x", "3x"), radiusSample("radius:full", "pill")],
+    note: "rd:* writes border-radius for every corner. Use none for square corners, scale tokens for normal rounding, and full for pill ends.",
+    samples: [radiusSample("rd:none", "none"), radiusSample("rd:1x", "1x"), radiusSample("rd:3x", "3x"), radiusSample("rd:full", "pill")],
   },
   {
     title: "Physical side shorthands",
-    note: "radius-t:, radius-r:, radius-b:, and radius-l: expand to the two browser-supported corner longhands on that physical side.",
-    samples: [radiusSample("radius-t:4x", "top"), radiusSample("radius-r:4x", "right"), radiusSample("radius-b:4x", "bottom"), radiusSample("radius-l:4x", "left")],
+    note: "rd-t:, rd-r:, rd-b:, and rd-l: expand to the two browser-supported corner longhands on that physical side.",
+    samples: [radiusSample("rd-t:4x", "top"), radiusSample("rd-r:4x", "right"), radiusSample("rd-b:4x", "bottom"), radiusSample("rd-l:4x", "left")],
   },
   {
     title: "Logical side shorthands",
-    note: "radius-s:, radius-e:, radius-u:, and radius-n: expand to the two logical corner longhands on that inline or block side.",
-    samples: [radiusSample("radius-s:4x", "inline start"), radiusSample("radius-e:4x", "inline end"), radiusSample("radius-u:4x", "block start"), radiusSample("radius-n:4x", "block end")],
+    note: "rd-s:, rd-e:, rd-u:, and rd-n: expand to the two logical corner longhands on that inline or block side.",
+    samples: [radiusSample("rd-s:4x", "inline start"), radiusSample("rd-e:4x", "inline end"), radiusSample("rd-u:4x", "block start"), radiusSample("rd-n:4x", "block end")],
   },
   {
     title: "Physical corners",
     note: "Physical corner tokens target one concrete corner. Combine them when opposite or adjacent corners need different rounding.",
-    samples: [radiusSample("radius-tl:4x", "top left"), radiusSample("radius-tr:4x", "top right"), radiusSample("radius-br:4x", "bottom right"), radiusSample("radius-bl:4x", "bottom left")],
+    samples: [radiusSample("rd-tl:4x", "top left"), radiusSample("rd-tr:4x", "top right"), radiusSample("rd-br:4x", "bottom right"), radiusSample("rd-bl:4x", "bottom left")],
   },
   {
     title: "Logical corners",
     note: "Logical corner tokens use CSS logical corner pairs: ss, se, es, and ee for start-start, start-end, end-start, and end-end.",
-    samples: [radiusSample("radius-ss:4x", "start start"), radiusSample("radius-se:4x", "start end"), radiusSample("radius-es:4x", "end start"), radiusSample("radius-ee:4x", "end end")],
+    samples: [radiusSample("rd-ss:4x", "start start"), radiusSample("rd-se:4x", "start end"), radiusSample("rd-es:4x", "end start"), radiusSample("rd-ee:4x", "end end")],
   },
   {
     title: "Supported value forms",
     note: "The all-corner shorthand accepts CSS slash syntax, side shorthands split paired horizontal and vertical radii across their two corners, and a single corner uses a space-separated horizontal/vertical pair.",
-    samples: [radiusSample("radius:[10px_20px/16px_32px]", "all corners"), radiusSample("radius-u:[10px_28px/16px_32px]", "side pair"), radiusSample("radius-tl:[10px_16px]", "single corner"), radiusSample("radius:$edgeRadius", "variable")],
+    samples: [radiusSample("rd:[10px_20px/16px_32px]", "all corners"), radiusSample("rd-u:[10px_28px/16px_32px]", "side pair"), radiusSample("rd-tl:[10px_16px]", "single corner"), radiusSample("rd:$edgeRadius", "variable")],
   },
 ];
 
@@ -328,7 +328,7 @@ function BorderRadiusExamplesSection() {
   return <CoreExampleGroups groups={borderRadiusExampleGroups} listAttribute="data-borderradius-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-borderradius-example-row" sourceHint={borderRadiusSourceHint} />;
 }
 
-const cornerShapeExampleBaseClassName = "radius:4x border-width:4 border-style:solid border-color:teal-500";
+const cornerShapeExampleBaseClassName = "rd:4x border-width:4 border-style:solid border-color:teal-500";
 const cornerShapeExampleSampleClassName = "min-w:[120px] text-align:center";
 const cornerShapeExamplesNote = "Each example focuses on one corner-shape authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const cornerShapeSourceHint = "corner-shape:[round_scoop_bevel_notch] corner-t-shape:[scoop_notch] corner-s-shape:bevel corner-e-shape:[squircle_square] corner-tl-shape:superellipse(2)";
@@ -399,7 +399,7 @@ const cornerExampleBaseClassName = "border-width:4 border-style:solid border-col
 const cornerExampleSampleClassName = "min-w:[140px] text-align:center";
 const cornerExamplesNote = "Each example focuses on one corner authoring form. Current browsers may ignore the corner shorthand, so every sample also has a radius-only placeholder that keeps the affected corner area visible without pretending to reproduce bevel, scoop, notch, or superellipse shapes.";
 const cornerSourceHint =
-  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-n:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner radius:[14px] radius-t:[10px_26px] radius-r:[14px] radius-b:[14px] radius-l:[14px] radius-s:[14px] radius-e:[14px] radius-u:[14px] radius-n:2x radius-tl:[18px] radius-tr:[14px] radius-br:[14px] radius-bl:[14px] radius-ss:[14px] radius-se:[18px] radius-es:[14px] radius-ee:[14px]";
+  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-n:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner rd:[14px] rd-t:[10px_26px] rd-r:[14px] rd-b:[14px] rd-l:[14px] rd-s:[14px] rd-e:[14px] rd-u:[14px] rd-n:2x rd-tl:[18px] rd-tr:[14px] rd-br:[14px] rd-bl:[14px] rd-ss:[14px] rd-se:[18px] rd-es:[14px] rd-ee:[14px]";
 const cornerShapeValueTokens = new Set(["round", "scoop", "bevel", "notch", "square", "squircle"]);
 
 function cornerRadiusFallbackValue(value: string) {
@@ -419,7 +419,7 @@ function cornerRadiusFallbackClassName(className: string) {
   if (colonIndex === -1) return "";
 
   const prefix = className.slice(0, colonIndex);
-  const radiusPrefix = prefix === "corner" ? "radius" : prefix.replace(/^corner-/, "radius-");
+  const radiusPrefix = prefix === "corner" ? "rd" : prefix.replace(/^corner-/, "rd-");
   const radiusValue = cornerRadiusFallbackValue(className.slice(colonIndex + 1));
   return radiusValue ? `${radiusPrefix}:${radiusValue}` : "";
 }
@@ -466,7 +466,7 @@ const cornerExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "corner accepts none, radius scale tokens, bracketed radius-plus-shape values, CSS variables, and global cascade keywords.",
-    samples: [cornerSample("corner:none", "none"), cornerSample("corner:2x", "scale"), cornerSample("corner:[14px_bevel]", "bracket"), cornerSample("corner:$corner", "variable", { "--corner": "14px bevel", "--cornerRadius": "14px" } as CSSProperties, "radius:$cornerRadius")],
+    samples: [cornerSample("corner:none", "none"), cornerSample("corner:2x", "scale"), cornerSample("corner:[14px_bevel]", "bracket"), cornerSample("corner:$corner", "variable", { "--corner": "14px bevel", "--cornerRadius": "14px" } as CSSProperties, "rd:$cornerRadius")],
   },
 ];
 
@@ -1461,9 +1461,9 @@ export function BorderImageSourceDemo() {
     const previewClassName = source === "gradient" ? "bg-image:[linear-gradient(red,blue)]" : "border:[1px_dashed_currentColor] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 
     return (
-      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] radius:2x">
+      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="d:grid gap:2x justify-items:center">
-          <div className={`d:grid place-items:center w:[120px] h:[64px] radius:1x ${previewClassName}`}>{source === "none" ? "none" : null}</div>
+          <div className={`d:grid place-items:center w:[120px] h:[64px] rd:1x ${previewClassName}`}>{source === "none" ? "none" : null}</div>
           <span className="font-size:[12px] opacity:70">border-image-source</span>
         </div>
         <span aria-hidden="true" className="font-size:[24px] opacity:50">
@@ -1508,7 +1508,7 @@ export function BorderImageSliceDemo() {
 
   function SliceSample({ className, children, result }: { className: string; children: ReactNode; result: ReactNode }) {
     return (
-      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] radius:2x">
+      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="d:grid gap:2x justify-items:center">
           <img src={nineSliceSourceUrl} alt="90 by 90 source split into nine colored regions" width={90} height={90} className="d:block" />
           <span className="font-size:[12px] opacity:70">90×90 source · cut at 30</span>
@@ -1553,7 +1553,7 @@ export function BorderImageSliceDemo() {
 export function BorderImageWidthDemo() {
   function WidthSample({ className, children }: { className: string; children: ReactNode }) {
     return (
-      <div className="d:inline-grid gap:[10px] justify-items:center p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] radius:2x">
+      <div className="d:inline-grid gap:[10px] justify-items:center p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="position:relative">
           <div className={`${borderImageBoxClassName} w:[220px] h:[104px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-width-box="">
             {children}
@@ -1588,7 +1588,7 @@ export function BorderImageWidthDemo() {
 export function BorderImageOutsetDemo() {
   function OutsetSample({ className, children }: { className: string; children: ReactNode }) {
     return (
-      <div className="d:inline-grid gap:[10px] justify-items:center p:6x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] radius:2x">
+      <div className="d:inline-grid gap:[10px] justify-items:center p:6x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="position:relative">
           <div className={`${borderImageBoxClassName} w:[184px] h:[76px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-outset-box="">
             {children}

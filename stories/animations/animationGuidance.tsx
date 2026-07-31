@@ -19,9 +19,9 @@ export type AuthoredAnimationRow = Omit<AnimationDemoRow, "css" | "value">;
 export type AnimationExampleGroup = CoreExampleGroup<ReactNode>;
 
 const animationsTable = animationsGeneratedTable as GeneratedVocabTable;
-const replayControlsClassName = "d:flex flex-wrap:wrap flex-basis:full align-items:center gap:[8px_12px] min-w:0 p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_13%,transparent)] radius:2x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const replayControlsClassName = "d:flex flex-wrap:wrap flex-basis:full align-items:center gap:[8px_12px] min-w:0 p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_13%,transparent)] rd:2x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const replayButtonClassName =
-  "d:inline-flex align-items:center justify-content:center min-h:[36px] p-y:[7px] p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+  "d:inline-flex align-items:center justify-content:center min-h:[36px] p-y:[7px] p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const replayNoteClassName = "m:0 flex:1 min-w:[min(100%,22rem)] font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 function animationFallbackGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);

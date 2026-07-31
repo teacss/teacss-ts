@@ -15,7 +15,7 @@ const directIntros: Record<string, string> = {
   "border-width": "Sets the thickness of the border line.",
   "border-gradient": "Builds a generated border-image gradient from `border-g:*` and shared `g-*` component tokens.",
   "mask-gradient": "Builds one mask-image layer from a `mask-g:<type>` selector, or fixed linear, radial, and conic layers from additive `mask-g-<family>` activators, shared `g-*` state, and mask/family overrides.",
-  "border-radius": "Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-b:/radius-l: for two-corner side shorthands, and radius-tl:/radius-ss: style tokens for one corner.",
+  "border-radius": "Rounds border corners. Use rd: for every corner, rd-t:/rd-r:/rd-b:/rd-l: for two-corner side shorthands, and rd-tl:/rd-ss: style tokens for one corner.",
   "border-shape": "Replaces the normal rectangular border path with one or two CSS basic shapes. It is separate from border-radius and corner-shape.",
   shadow: "Adds a themed or complete outer-shadow layer to TeaCSS's composed box-shadow stack.",
   "box-decoration-break": "Controls whether borders, padding, backgrounds, and shadows are drawn as one continuous box or separately for each fragment when inline content wraps.",

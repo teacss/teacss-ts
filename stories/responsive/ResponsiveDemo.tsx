@@ -40,7 +40,7 @@ const rangeBannerClassName = "d:none d:flex@md@max-lg p-y:2x p-x:3x bg-color:[co
 const arbitraryBannerClassName = "bg-color:slate-200 bg-color:sky-500@min-[600px] p-y:[10px] p-x:3x font-family:mono font-size:[12px]";
 const containerControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:2x m-b:3x";
 const containerButtonClassName =
-  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const queryContainerClassName = "container-type:inline-size box-sizing:border-box max-w:full overflow:auto p:3x border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const responsiveReferenceClassName = "d:grid gap:6x max-w:[860px] font-family:sans font-size:[14px] line-height:[1.5]";
 const responsiveReferenceStackClassName = "d:grid gap:1x min-w:0";

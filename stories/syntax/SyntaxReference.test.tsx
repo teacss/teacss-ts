@@ -53,9 +53,9 @@ describe("SyntaxReference", () => {
 
     expect(html.includes('aria-label="Syntax reference totals"')).toEqual(false);
     expect(html.includes(`${total} generated examples across ${segments.length} grammar groups`)).toEqual(true);
-    expect(sectionClassName.includes("radius:")).toEqual(false);
+    expect(sectionClassName.includes("rd:")).toEqual(false);
     expect(sectionClassName.includes("bg-color:$syntax-panel-background")).toEqual(false);
-    expect(tokenClassName.includes("radius:")).toEqual(false);
+    expect(tokenClassName.includes("rd:")).toEqual(false);
     expect(tokenClassName.includes("bg-color:")).toEqual(false);
   });
 });
