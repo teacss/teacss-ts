@@ -9,7 +9,7 @@ const setupSummary = [
     value: "teacss",
     copy: (
       <>
-        Runtime <code>cn</code>, official presets, and opt-in integrations.
+        Runtime <code>cn</code> and official presets; build adapters are separate packages.
       </>
     ),
   },
@@ -47,14 +47,14 @@ export function Using() {
 
       <GuideStep n={1} title="Install the package" first>
         <GuideParagraph>
-          Install <code>teacss</code> for the application runtime, then add the adapter and host used by the build. Adapters are optional peers, so unused build systems are not installed.
+          Install <code>teacss</code> for the application runtime, then add the separate adapter and host used by the build. Each build adapter is owned and imported through its direct <code>@teacss/*</code> package.
         </GuideParagraph>
         <GuideChoiceGrid>
           <GuideChoice
             title="Application package"
             copy={
               <>
-                Includes the runtime <code>cn</code> helper, official presets, and stable integration subpaths. This Vite example installs the peer that backs <code>teacss/vite</code>.
+                Includes the runtime <code>cn</code> helper and official presets. This Vite example installs the independently owned <code>@teacss/vite</code> adapter.
               </>
             }
           >
@@ -94,10 +94,10 @@ export function Using() {
 
       <GuideStep n={3} title="Connect the build integration">
         <GuideParagraph>
-          Register the installed integration for your host. With Vite, <code>@teacss/vite</code> backs the stable <code>teacss/vite</code> facade; import the generated virtual stylesheet once from the app entry.
+          Register the installed integration for your host by importing its direct <code>@teacss/*</code> package. With Vite, import <code>@teacss/vite</code>, then import the generated virtual stylesheet once from the app entry.
         </GuideParagraph>
         <GuideSplit>
-          <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "teacss/vite";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
+          <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "@teacss/vite";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
           <GuideCode>{`// your entry, once\nimport "virtual:teacss.css";`}</GuideCode>
         </GuideSplit>
         <GuideTable>
@@ -110,19 +110,19 @@ export function Using() {
           <tbody>
             <tr>
               <td>
-                <code>teacss/vite</code>
+                <code>@teacss/vite</code>
               </td>
               <td>Vite apps that can import the generated virtual stylesheet.</td>
             </tr>
             <tr>
               <td>
-                <code>teacss/rsbuild</code>
+                <code>@teacss/rsbuild</code>
               </td>
               <td>Rsbuild apps that import the real CSS entry.</td>
             </tr>
             <tr>
               <td>
-                <code>teacss/astro</code>, <code>teacss/postcss</code>, <code>teacss/bun</code>
+                <code>@teacss/astro</code>, <code>@teacss/postcss</code>, <code>@teacss/bun</code>
               </td>
               <td>Astro integration, CSS transforms, or Bun build plugins.</td>
             </tr>
