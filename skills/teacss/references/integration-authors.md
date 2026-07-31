@@ -134,5 +134,6 @@ files, sources, options?)` runs the generator's extractors per indexed file,
 unions the tokens, then generates once; keep `files[index]` aligned with
 `sources[index]`.
 
-These APIs are for adapter authors. Application code should use the matching
-`teacss/*` integration.
+These APIs are for adapter authors. Application code should separately install
+the matching scoped `@teacss/*` adapter and its host, then import the adapter
+directly.

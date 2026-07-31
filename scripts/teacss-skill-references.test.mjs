@@ -57,8 +57,9 @@ describe("TeaCSS skill", () => {
     expect(skill.includes("## Write utilities")).toEqual(true);
     expect(skill.includes("## Configure an application")).toEqual(true);
     expect(skill.includes("## Compose component classes")).toEqual(true);
-    expect(skill.includes("Build adapters are optional")).toEqual(true);
-    expect(skill.includes("installing `teacss` alone does not install one")).toEqual(true);
+    expect(skill.includes("separately install the scoped `@teacss/*` adapter")).toEqual(true);
+    expect(skill.includes("Installing `teacss` alone does not install either build dependency")).toEqual(true);
+    expect(skill.includes("Build adapters are optional")).toEqual(false);
   });
 
   it("contains user development guidance rather than repository process", () => {
@@ -80,7 +81,7 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, recipe } from "teacss"', "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn, recipe } from "teacss"', "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
@@ -93,8 +94,10 @@ describe("TeaCSS skill", () => {
     const conditions = read(join(referencesDir, "conditions.md"));
     const integrations = read(join(referencesDir, "integrations.md"));
     const tooling = read(join(referencesDir, "tooling.md"));
+    const adapterGuidance = `${setup}\n${integrations}\n${tooling}`;
 
     expect(setup.includes("Create `index.css` at the project root")).toEqual(true);
+    expect(setup.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
     expect(setup.includes("`@source` globs are relative to the CSS entry")).toEqual(true);
     expect(setup.includes('use `@source "./**/*.{ts,tsx,html}"`')).toEqual(true);
     expect(setup.includes("top-level empty `@teacss;`")).toEqual(true);
@@ -107,9 +110,21 @@ describe("TeaCSS skill", () => {
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("bun add -d @teacss/vite vite")).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
-    expect(integrations.includes('watchTeacssBuild } from "teacss/bun"')).toEqual(true);
+    expect(integrations.includes('pluginTeacss } from "@teacss/astro"')).toEqual(true);
+    expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
+    expect(integrations.includes('pluginTeacss } from "@teacss/bun"')).toEqual(true);
+    expect(integrations.includes('watchTeacssBuild } from "@teacss/bun"')).toEqual(true);
+    expect(integrations.includes('pluginTeacss } from "@teacss/postcss"')).toEqual(true);
+    expect(tooling.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
     expect(integrations.includes("await session.dispose()")).toEqual(true);
     expect(tooling.includes("bun add -d @teacss/inspector")).toEqual(true);
+    expect(adapterGuidance.includes('from "teacss/vite"')).toEqual(false);
+    expect(adapterGuidance.includes('from "teacss/astro"')).toEqual(false);
+    expect(adapterGuidance.includes('from "teacss/rsbuild"')).toEqual(false);
+    expect(adapterGuidance.includes('from "teacss/bun"')).toEqual(false);
+    expect(adapterGuidance.includes('from "teacss/postcss"')).toEqual(false);
+    expect(/\boptional peers?\b/i.test(adapterGuidance)).toEqual(false);
+    expect(/\bfacade import\b/i.test(adapterGuidance)).toEqual(false);
   });
 
   it("documents source-transform and low-level integration boundaries", () => {

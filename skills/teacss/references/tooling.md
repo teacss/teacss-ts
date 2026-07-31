@@ -85,7 +85,7 @@ bun add -d @teacss/inspector
 
 ```ts
 import { pluginInspector } from "@teacss/inspector";
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default {
   plugins: [pluginTeacss(), pluginInspector()],

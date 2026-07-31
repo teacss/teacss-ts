@@ -1,8 +1,8 @@
 # Setup
 
 Use the app-level `teacss` package with the scoped adapter required by the
-active build system. Adapters are optional peers and must be installed
-explicitly.
+active build system. Install the adapter and its host tool separately from
+`teacss`; the application package does not install either build dependency.
 
 ## Vite
 
@@ -14,7 +14,7 @@ bun add -d @teacss/vite vite
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
   plugins: [pluginTeacss()],

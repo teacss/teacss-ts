@@ -6,7 +6,8 @@ state, selector, or responsive condition uses the same trailing `@` syntax.
 
 ## Quick Start
 
-Install the application package and the adapter used by the build. For Vite:
+Install the application package, then separately install the adapter package
+and host tool used by the build. For Vite:
 
 ```sh
 bun add teacss
@@ -18,7 +19,7 @@ For Vite, register the plugin:
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
   plugins: [pluginTeacss()],

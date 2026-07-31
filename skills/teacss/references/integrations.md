@@ -1,23 +1,23 @@
 # Build Integrations
 
-Install `teacss`, the matching `@teacss/*` adapter, and its host dependency.
-Then create the [CSS entry](setup.md#css-entry) and use the stable `teacss/*`
-facade import. Adapters are optional peers so installing `teacss` does not
-pull in build systems the application does not use.
+Install `teacss`, the matching `@teacss/*` adapter, and its host tool as
+separate dependencies. Then create the [CSS entry](setup.md#css-entry) and
+import the adapter directly from its scoped package. Installing `teacss`
+alone does not install the adapter or its host.
 
-| Build system | Additional installation | Import |
+| Build system | Additional installation | Adapter import |
 | --- | --- | --- |
-| Vite | `bun add -d @teacss/vite vite` | `teacss/vite` |
-| Astro | `bun add -d @teacss/astro astro vite` | `teacss/astro` |
-| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `teacss/rsbuild` |
-| Bun Build | `bun add -d @teacss/bun` | `teacss/bun` |
-| PostCSS | `bun add -d @teacss/postcss postcss` | `teacss/postcss` |
+| Vite | `bun add -d @teacss/vite vite` | `@teacss/vite` |
+| Astro | `bun add -d @teacss/astro astro vite` | `@teacss/astro` |
+| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
+| Bun Build | `bun add -d @teacss/bun` (Bun is the host) | `@teacss/bun` |
+| PostCSS | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` |
 
 ## Astro
 
 ```ts
 import { defineConfig } from "astro/config";
-import { pluginTeacss } from "teacss/astro";
+import { pluginTeacss } from "@teacss/astro";
 
 export default defineConfig({
   integrations: [pluginTeacss()],
@@ -33,7 +33,7 @@ keeping it.
 
 ```ts
 import { defineConfig } from "@rsbuild/core";
-import { pluginTeacss } from "teacss/rsbuild";
+import { pluginTeacss } from "@teacss/rsbuild";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
@@ -61,7 +61,7 @@ Positive `@source` globs participate in rebuild tracking.
 ## Bun Build
 
 ```ts
-import { pluginTeacss } from "teacss/bun";
+import { pluginTeacss } from "@teacss/bun";
 
 await Bun.build({
   entrypoints: ["./src/index.ts"],
@@ -77,7 +77,7 @@ Use `watchTeacssBuild()` when a programmatic build must watch the CSS entry and
 source graph:
 
 ```ts
-import { watchTeacssBuild } from "teacss/bun";
+import { watchTeacssBuild } from "@teacss/bun";
 
 const session = await watchTeacssBuild(
   {
@@ -103,7 +103,7 @@ active work to finish.
 ## PostCSS
 
 ```js
-import { pluginTeacss } from "teacss/postcss";
+import { pluginTeacss } from "@teacss/postcss";
 
 export default {
   plugins: [pluginTeacss()],
