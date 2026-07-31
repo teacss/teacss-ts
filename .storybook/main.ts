@@ -5,10 +5,11 @@ import type { Indexer } from "storybook/internal/types";
 import type { StorybookConfig } from "storybook-react-rsbuild";
 import { parseDirectStandardStoryExports } from "../stories/_vocab/standardStorySource";
 
-const recipeRuntimeAliases = {
+const storybookAliases = {
   "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
   "@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js", import.meta.url)),
   "@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js", import.meta.url)),
+  "@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)),
   teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)),
 };
 
@@ -130,7 +131,7 @@ const config: StorybookConfig = {
       ...rsbuildConfig,
       resolve: {
         ...rsbuildConfig.resolve,
-        alias: [...(Array.isArray(aliases) ? aliases : aliases === undefined ? [] : [aliases]), recipeRuntimeAliases],
+        alias: [...(Array.isArray(aliases) ? aliases : aliases === undefined ? [] : [aliases]), storybookAliases],
         aliasStrategy: "prefer-alias",
       },
     };

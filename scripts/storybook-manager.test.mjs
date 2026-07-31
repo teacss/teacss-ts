@@ -61,6 +61,12 @@ describe("Storybook preview config", () => {
     expect(source).toContain('"@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js"');
   });
 
+  it("resolves story constants from source across workspace package rebuilds", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('"@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts"');
+  });
+
   it("indexes standard sidebar stories with property-only names", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
