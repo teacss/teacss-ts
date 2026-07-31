@@ -16,6 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.65-direct-build-integration-imports.md`](v00.65-direct-build-integration-imports.md)
-  (P1, accepted): remove build-adapter facades from `teacss` and require
-  applications to import the owning scoped adapter packages directly.
+There are no active specs.
