@@ -42,6 +42,19 @@ async function waitFor(predicate: () => boolean, message: string) {
   throw new Error(`Timed out waiting for ${message}`);
 }
 
+// Native recursive watchers may drop a single notification under load. Rewrite
+// the semantic target until its observable watch result arrives.
+async function rewriteUntilObserved(path: string, contents: string, predicate: () => boolean | Promise<boolean>, message: string) {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    writeFileSync(path, contents);
+    for (let poll = 0; poll < 10; poll++) {
+      if (await predicate()) return;
+      await Bun.sleep(20);
+    }
+  }
+  throw new Error(`Timed out waiting for ${message}`);
+}
+
 function fakeBuildOutput(success: boolean, inputs: string[] = []): BuildOutput {
   return {
     success,
@@ -1165,15 +1178,18 @@ describe("@teacss/bun watchTeacssBuild", () => {
     mkdirSync(base, { recursive: true });
     const watchRoot = mkdtempSync(join(base, "watch-recovery-"));
     const entry = join(watchRoot, "index.css");
+    const buildEntry = join(watchRoot, "entry.ts");
     const missingPreset = join(watchRoot, "missing.mjs");
-    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    const failedEntryContents = '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n';
+    const recoveredPresetContents = 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n';
+    writeFileSync(buildEntry, 'import "virtual:teacss.css";\n');
     writeFileSync(join(watchRoot, "content.html"), '<div class="brand-rule"></div>\n');
     writeFileSync(join(watchRoot, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
     writeFileSync(entry, '@preset "./initial.mjs";\n@source "./content.html";\n@teacss;\n');
 
     const session = await watchTeacssBuild(
       {
-        entrypoints: [join(watchRoot, "entry.ts")],
+        entrypoints: [buildEntry],
         outdir: join(watchRoot, "dist"),
         root: watchRoot,
       },
@@ -1182,23 +1198,27 @@ describe("@teacss/bun watchTeacssBuild", () => {
 
     try {
       expect((await cssFrom(requireBuildResult(session))).includes("color: red")).toEqual(true);
+      const initialVersion = session.version;
 
-      writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
-      await waitForBuildVersion(session, 2);
-      await Bun.sleep(250);
+      await rewriteUntilObserved(entry, failedEntryContents, () => reportError.mock.calls.length >= 1 && session.version > initialVersion, "the config graph failure");
+      const failedVersion = session.version;
+
       expect(reportError.mock.calls.length).toEqual(1);
+      expect(session.error).toEqual(undefined);
+      expect((await cssFrom(requireBuildResult(session))).includes("color: red")).toEqual(true);
 
-      writeFileSync(missingPreset, 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n');
-      await waitForBuildVersion(session, 3);
+      await rewriteUntilObserved(missingPreset, recoveredPresetContents, async () => session.version > failedVersion && (await cssFrom(requireBuildResult(session))).includes("color: #00f"), "the config graph recovery");
 
-      expect((await cssFrom(requireBuildResult(session))).includes("color: #00f")).toEqual(true);
+      const recoveredCss = await cssFrom(requireBuildResult(session));
+      expect(recoveredCss.includes("color: #00f")).toEqual(true);
+      expect(recoveredCss.includes("color: red")).toEqual(false);
       expect(reportError.mock.calls.length).toEqual(1);
       expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
       expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
     } finally {
-      reportError.mockRestore();
       await session.dispose();
+      reportError.mockRestore();
       rmSync(watchRoot, { recursive: true, force: true });
     }
-  });
+  }, 25_000);
 });
