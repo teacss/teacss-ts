@@ -80,7 +80,7 @@ function assertStylesModes() {
 
   const singleChild = typeTestDefiner({
     extend: single,
-    styles: "radius:2x",
+    styles: "rd:2x",
     variants: {
       size: {
         small: "p:1",

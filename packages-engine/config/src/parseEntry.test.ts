@@ -157,7 +157,7 @@ describe("parseEntry — ignores non-TeaCSS CSS", () => {
     expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
   });
   test("@recipe is no longer a TeaCSS entry directive", () => {
-    const out = parseEntry(`@recipe btn { @apply d:inline-flex p:4 radius:2x; }`);
+    const out = parseEntry(`@recipe btn { @apply d:inline-flex p:4 rd:2x; }`);
     expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
   });
 });

@@ -40,7 +40,7 @@ describe("generateEntry (e2e)", () => {
   });
 
   test("@recipe is no longer compiled into a named class", async () => {
-    const entry = `@preset "${PRESET}";\n@recipe btn { @apply d:inline-flex p:4 radius:2x; }\n@teacss;`;
+    const entry = `@preset "${PRESET}";\n@recipe btn { @apply d:inline-flex p:4 rd:2x; }\n@teacss;`;
     const { layers, matched } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
     expect(layers).not.toContain(".btn");
     expect(matched).toBe(0);

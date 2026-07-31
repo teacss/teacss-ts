@@ -66,7 +66,7 @@ describe("recipe composition", () => {
     });
     const singleChild = testDefiner({
       extend: singleParent,
-      styles: "radius:2x",
+      styles: "rd:2x",
       variants: {
         tone: {
           accent: "bg-color:blue-500",
@@ -88,7 +88,7 @@ describe("recipe composition", () => {
     const singleToMulti = captureError(() => testDefiner({ extend: singleParent, styles: { container: "" } } as never));
     const multiToSingle = captureError(() => testDefiner({ extend: multiParent, styles: "" } as never));
 
-    expect(singleChild({ tone: "accent" })).toEqual("p:2 radius:2x bg-color:blue-500");
+    expect(singleChild({ tone: "accent" })).toEqual("p:2 rd:2x bg-color:blue-500");
     expect(Object.keys(multiChild())).toEqual(["container", "label"]);
     expect(multiChild().container()).toEqual("d:grid");
     expect(multiChild().label()).toEqual("font-weight:700");
