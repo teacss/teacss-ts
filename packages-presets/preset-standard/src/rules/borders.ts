@@ -370,32 +370,32 @@ export const borders: Rule<Theme>[] = [
   cornerValueRule(/^corner-(t|r|b|l|s|e|u|n):(.+)$/, "corner-(t|r|b|l|s|e|u|n):[]"),
   cornerValueRule(/^corner-(tl|tr|br|bl|ss|se|es|ee):(.+)$/, "corner-(tl|tr|br|bl|ss|se|es|ee):[]"),
 
-  // ── radius — no bare `radius`, no legacy `rounded-*` aliases ───────────────
+  // ── rd — no bare `rd`, no legacy `radius-*` or `rounded-*` aliases ─────────
   // Side tokens emit the two browser-supported corner longhands they own;
   // corner tokens emit the corresponding single corner longhand.
   [
-    /^radius:(.+)$/,
+    /^rd:(.+)$/,
     ([, value]: string[], { theme }: RuleContext<Theme>) => {
       const radius = radiusValue(value, theme);
       return radius == null ? undefined : { "border-radius": radius };
     },
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius:[]"] },
+    { autocomplete: ["rd:$radius", "rd:full", "rd:none", "rd:[]"] },
   ],
   [
-    /^radius-(t|r|b|l|s|e|u|n):(.+)$/,
+    /^rd-(t|r|b|l|s|e|u|n):(.+)$/,
     ([, side, value]: string[], { theme }: RuleContext<Theme>) => {
       const radius = radiusSideValue(value, theme);
       return radius == null ? undefined : radiusDeclarationsForSuffix(side, radius);
     },
-    { autocomplete: ["radius-(t|r|b|l|s|e|u|n):$radius", "radius-(t|r|b|l|s|e|u|n):[]"] },
+    { autocomplete: ["rd-(t|r|b|l|s|e|u|n):$radius", "rd-(t|r|b|l|s|e|u|n):[]"] },
   ],
   [
-    /^radius-(tl|tr|br|bl|ss|se|es|ee):(.+)$/,
+    /^rd-(tl|tr|br|bl|ss|se|es|ee):(.+)$/,
     ([, corner, value]: string[], { theme }: RuleContext<Theme>) => {
       const radius = radiusCornerValue(value, theme);
       return radius == null ? undefined : radiusDeclarationsForSuffix(corner, radius);
     },
-    { autocomplete: ["radius-(tl|tr|br|bl|ss|se|es|ee):$radius", "radius-(tl|tr|br|bl|ss|se|es|ee):[]"] },
+    { autocomplete: ["rd-(tl|tr|br|bl|ss|se|es|ee):$radius", "rd-(tl|tr|br|bl|ss|se|es|ee):[]"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

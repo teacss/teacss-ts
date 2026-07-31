@@ -260,7 +260,7 @@ function radiusAndCornerOverlaps(): [Overlaps, Overlaps, Overlaps] {
     const radiusAtoms = source.map((corner) => `border-${corner}-radius`);
     const shapeAtoms = source.map((corner) => `corner-${corner}-shape`);
     const corner = prefixDirection("corner", key);
-    radii[prefixDirection("radius", key)] = radiusAtoms;
+    radii[prefixDirection("rd", key)] = radiusAtoms;
     shapes[`${corner}-shape`] = shapeAtoms;
     corners[corner] = [...radiusAtoms, ...shapeAtoms];
   }
