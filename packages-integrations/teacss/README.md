@@ -148,7 +148,7 @@ The application entry exports `recipe`, bound once to its exact official
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center radius:full p-x:2",
+  styles: "d:inline-flex align-items:center rd:full p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",

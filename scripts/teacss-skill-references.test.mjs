@@ -200,7 +200,7 @@ describe("TeaCSS skill", () => {
     const corner = read(join(propertiesDir, "corner.md"));
     const keys = Object.keys(theme.radius);
     const range = `${keys[0]}…${keys.at(-1)}`;
-    const tokens = keys.flatMap((value) => [`radius:${value}`, `corner:${value}`]);
+    const tokens = keys.flatMap((value) => [`rd:${value}`, `corner:${value}`]);
     const generator = await createGenerator({ presets: [presetStandard()] });
     const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
 

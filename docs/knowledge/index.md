@@ -4,6 +4,9 @@
 
 ## Index
 
+- [Radius Utility Prefix Migration](radius-prefix-migration.md): move Standard
+  border-radius classes from the former long-form family to the closed `rd*`
+  family without renaming theme or native CSS radius concepts.
 - [Build Integration Import Migration](build-integration-import-migration.md):
   move applications from retired `teacss/*` adapter facades to the owning
   `@teacss/*` packages.

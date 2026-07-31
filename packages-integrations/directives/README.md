@@ -17,7 +17,7 @@ lifecycle; applications should normally select a build integration instead.
 
 ```css
 .button {
-  @apply p-x:4 p-y:2 radius:2 content:["hello world"];
+  @apply p-x:4 p-y:2 rd:2 content:["hello world"];
   color: theme("colors.red.500");
   background-image: icon("carbon-sun");
 }

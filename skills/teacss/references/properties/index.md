@@ -71,7 +71,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`border-image-slice`](border-image-slice.md) | `border-image-slice:` |
 | [`border-image-source`](border-image-source.md) | `border-image-source:` |
 | [`border-image-width`](border-image-width.md) | `border-image-width:` |
-| [`border-radius`](border-radius.md) | `radius:`, `radius-t:`, `radius-r:`, `radius-b:`, `radius-l:`, `radius-s:`, `radius-e:`, `radius-u:`, `radius-n:`, `radius-tl:`, `radius-tr:`, `radius-br:`, `radius-bl:`, `radius-ss:`, `radius-se:`, `radius-es:`, `radius-ee:` |
+| [`border-radius`](border-radius.md) | `rd:`, `rd-t:`, `rd-r:`, `rd-b:`, `rd-l:`, `rd-s:`, `rd-e:`, `rd-u:`, `rd-n:`, `rd-tl:`, `rd-tr:`, `rd-br:`, `rd-bl:`, `rd-ss:`, `rd-se:`, `rd-es:`, `rd-ee:` |
 | [`border-repeat`](border-repeat.md) | `border-repeat:` |
 | [`border-shape`](border-shape.md) | `border-shape:` |
 | [`border-spacing`](border-spacing.md) | `border-spacing:`, `border-spacing-x:`, `border-spacing-y:` |

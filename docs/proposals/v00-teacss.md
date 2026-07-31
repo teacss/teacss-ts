@@ -178,6 +178,13 @@ Withdrawn draft property names are not retained as compatibility utilities:
 `item-direction:*`, `item-track:*`, `item-wrap:*`, `item-cross:*`, and
 `item-pack:*` generate no CSS.
 
+The Standard border-radius vocabulary uses the closed `rd:*` family, including
+physical and logical side forms such as `rd-t:` and `rd-s:`, plus corner forms
+such as `rd-tl:` and `rd-ss:`. No earlier long-form spelling is retained as a
+compatibility alias. This class-prefix change does not rename
+`theme.radius`, generated `--radius-*` variables, native CSS radius properties,
+or the separate `corner:*` and `corner-shape:*` families.
+
 The standard preset includes four fixed, theme-neutral flexbox shortcuts:
 `hstack` expands to `d:flex flex-direction:row align-items:center`, `vstack`
 expands to `d:flex flex-direction:column`, and `center` expands to
@@ -197,7 +204,7 @@ The standard preset also includes the bare `skeleton` visual-placeholder
 Shortcut with this exact TeaCSS expansion:
 
 ```txt
-radius:1x
+rd:1x
 border-style:none!
 bg-image:none!
 bg-clip:border-box!
@@ -217,8 +224,8 @@ vis:hidden!@>*
 d:block@empty
 h:3x@empty
 
-radius-l:inherit@[:where(:first-child)]
-radius-r:inherit@[:where(:nth-last-child(2))]
+rd-l:inherit@[:where(:first-child)]
+rd-r:inherit@[:where(:nth-last-child(2))]
 
 line-height:1@[:where([data-inline-skeleton])]
 font-family:sans@[:where([data-inline-skeleton])]

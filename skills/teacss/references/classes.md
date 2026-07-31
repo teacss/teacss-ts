@@ -86,7 +86,7 @@ A string `styles` value defines one element:
 
 ```ts
 const badge = recipe({
-  styles: "d:inline-flex gap:1x p-y:1x p-x:2x radius:full",
+  styles: "d:inline-flex gap:1x p-y:1x p-x:2x rd:full",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",

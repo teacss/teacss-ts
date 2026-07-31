@@ -53,6 +53,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [Radius utility prefix migration](docs/knowledge/radius-prefix-migration.md)
+  maps the former long-form class family to the canonical `rd*` prefixes while
+  preserving theme and native CSS radius names.
 - [Build integration import migration](docs/knowledge/build-integration-import-migration.md)
   maps the retired `teacss/*` adapter facades to their direct `@teacss/*`
   package imports.

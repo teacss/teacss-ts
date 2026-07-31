@@ -30,7 +30,7 @@ merged string directly. The call also accepts `className`:
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center radius:full p-x:2",
+  styles: "d:inline-flex align-items:center rd:full p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -48,7 +48,7 @@ const badge = recipe({
 badge({
   tone: "accent",
   className: "p-x:3",
-}); // "d:inline-flex align-items:center radius:full bg-color:blue-500 text-color:white font-weight:700 p-x:3"
+}); // "d:inline-flex align-items:center rd:full bg-color:blue-500 text-color:white font-weight:700 p-x:3"
 
 type BadgeProps = VariantProps<typeof badge> & ClassProp;
 
