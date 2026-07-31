@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const PACKAGE_GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
@@ -9,19 +10,38 @@ function readManifest(path) {
   return { path, manifest: JSON.parse(readFileSync(path, "utf8")) };
 }
 
+function listPackageManifestPaths(group) {
+  return readdirSync(group, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join(group, entry.name, "package.json"))
+    .filter(existsSync);
+}
+
 function readVersionedManifests() {
   const paths = ["package.json"];
 
-  for (const group of PACKAGE_GROUPS) {
-    for (const entry of readdirSync(group, { withFileTypes: true })) {
-      if (entry.isDirectory()) paths.push(join(group, entry.name, "package.json"));
-    }
-  }
+  for (const group of PACKAGE_GROUPS) paths.push(...listPackageManifestPaths(group));
 
   return paths.map(readManifest).filter(({ manifest }) => manifest.version !== undefined);
 }
 
 describe("release configuration", () => {
+  it("ignores stale workspace directories without a package manifest", () => {
+    const temporaryRoot = mkdtempSync(join(tmpdir(), "teacss-release-config-"));
+    const packageGroup = join(temporaryRoot, "packages");
+    const packageDirectory = join(packageGroup, "package");
+
+    mkdirSync(packageDirectory, { recursive: true });
+    mkdirSync(join(packageGroup, "stale", "dist"), { recursive: true });
+    writeFileSync(join(packageDirectory, "package.json"), "{}");
+
+    try {
+      expect(listPackageManifestPaths(packageGroup)).toEqual([join(packageDirectory, "package.json")]);
+    } finally {
+      rmSync(temporaryRoot, { force: true, recursive: true });
+    }
+  });
+
   it("keeps every versioned package at 0.3.1", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
