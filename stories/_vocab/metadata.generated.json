@@ -4290,87 +4290,87 @@
         "global": true
       },
       "prefixForms": {
-        "radius": {
+        "rd": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-t": {
+        "rd-t": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-r": {
+        "rd-r": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-b": {
+        "rd-b": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-l": {
+        "rd-l": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-s": {
+        "rd-s": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-e": {
+        "rd-e": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-u": {
+        "rd-u": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-n": {
+        "rd-n": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-tl": {
+        "rd-tl": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-tr": {
+        "rd-tr": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-br": {
+        "rd-br": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-bl": {
+        "rd-bl": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-ss": {
+        "rd-ss": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-se": {
+        "rd-se": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-es": {
+        "rd-es": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "radius-ee": {
+        "rd-ee": {
           "arbitrary": true,
           "variable": true,
           "global": true

@@ -66,9 +66,10 @@ describe("gen-vocab script", () => {
     const borderTokens = new Set(authoredTokens("borders"));
 
     expect(radiusGroups.map((group) => group.globals)).toEqual([true, true, true]);
-    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius:${keyword}`))).toEqual([]);
-    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius-t:${keyword}`))).toEqual([]);
-    expect(globalKeywords.filter((keyword) => !borderTokens.has(`radius-tl:${keyword}`))).toEqual([]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`rd:${keyword}`))).toEqual([]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`rd-t:${keyword}`))).toEqual([]);
+    expect(globalKeywords.filter((keyword) => !borderTokens.has(`rd-tl:${keyword}`))).toEqual([]);
+    expect([...borderTokens].filter((token) => /^radius(?:-|:)/.test(token))).toEqual([]);
   });
 
   it("publishes category-scoped tables and a lazy browser loader", () => {
@@ -109,7 +110,7 @@ describe("gen-vocab script", () => {
     expect(mismatchedGlobals).toEqual([]);
     expect(generatedClasses.length).toEqual(20_377);
     expect(new Set(generatedClasses).size).toEqual(19_813);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("6a526ab523664bd3feeb6bee796c2a798034d318eff6f4555001b7dcf98c8385");
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("214781fd7ddc6748f95aa1efec6e939583386815b8aea24cc8ee7fbaab280a9b");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {

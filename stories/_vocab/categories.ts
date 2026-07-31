@@ -65,8 +65,8 @@ const gapRuleInsetShorthandValues = [...gapRuleInsetEndpointValues, "[2px_4px]"]
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
 const gapRuleVisibilityItemsValues = [...c.gapRuleVisibilityItemsValues, "$visibility"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
-const borderRadiusSidePrefixes = ["radius-t", "radius-r", "radius-b", "radius-l", "radius-s", "radius-e", "radius-u", "radius-n"];
-const borderRadiusCornerPrefixes = ["radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-ss", "radius-se", "radius-es", "radius-ee"];
+const borderRadiusSidePrefixes = ["rd-t", "rd-r", "rd-b", "rd-l", "rd-s", "rd-e", "rd-u", "rd-n"];
+const borderRadiusCornerPrefixes = ["rd-tl", "rd-tr", "rd-br", "rd-bl", "rd-ss", "rd-se", "rd-es", "rd-ee"];
 const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "$edgeRadius"] as const;
 const borderRadiusShorthandValues = [...borderRadiusValues, "[10px_20px/30px_40px]"] as const;
 const cornerSidePrefixes = ["corner-t", "corner-r", "corner-b", "corner-l", "corner-s", "corner-e", "corner-u", "corner-n"];
@@ -368,7 +368,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-image-width", prefixes: ["border-image-width"], values: ["0", "1", "2", "3", "4", "[10px]", "$width"], globals: true },
     { property: "border-image-outset", prefixes: ["border-image-outset"], values: ["0", "1", "2", "3", "4", "[7px]", "$outset"], globals: true },
     { property: "border-repeat", prefixes: ["border-repeat"], values: [...c.borderImageRepeatValues, "[stretch_round]", "$repeat"], globals: true },
-    { property: "border-radius", prefixes: ["radius"], values: borderRadiusShorthandValues, globals: true },
+    { property: "border-radius", prefixes: ["rd"], values: borderRadiusShorthandValues, globals: true },
     { property: "border-radius", prefixes: borderRadiusSidePrefixes, values: borderRadiusShorthandValues, globals: true },
     { property: "border-radius", prefixes: borderRadiusCornerPrefixes, values: borderRadiusValues, globals: true },
     { property: "corner", prefixes: cornerPrefixes, values: cornerValues, globals: true },
