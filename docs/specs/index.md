@@ -16,5 +16,4 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.66-rd-radius-prefix.md`](v00.66-rd-radius-prefix.md) — accepted, P1:
-  replace the Standard border-radius utility family with the `rd*` prefix.
+There are no active specs.
