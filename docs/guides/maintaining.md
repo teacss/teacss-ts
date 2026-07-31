@@ -118,17 +118,20 @@ Publish the current extension version:
 bun run release:vscode
 ```
 
-The release command verifies access to the publisher before doing expensive
-work, normalizes published executables, runs the full `verify` gate, builds an
-isolated `packages-integrations/vscode/teacss.vsix`, and uploads that exact
-artifact. It never reads or writes a token itself; `vsce` uses its saved login
-or the `VSCE_PAT` environment variable. The command removes `VSCE_PAT` from
-the environment used by verification, builds, tests, and packaging; only the
-publisher-access check and final upload can receive it. Packaging explicitly
-accepts the intentionally omitted repository metadata, so the flow does not
-pause for an interactive confirmation. All three `vsce` operations use the
-workspace copy fixed by `bun.lock`; the release does not download a different
-CLI version.
+Run `bun run verify` before releasing when the current commit has not already
+passed the repository gate. The release command itself stays focused on the
+extension: it builds an isolated
+`packages-integrations/vscode/teacss.vsix`, confirms that artifact exists, and
+uploads that exact file. It does not repeat the full workspace audit, build,
+example, and test suite.
+
+The command never reads or writes a token itself; `vsce` uses its saved login
+or the `VSCE_PAT` environment variable. It removes `VSCE_PAT` from the
+environment used by the local build and packaging step, so only the final
+upload can receive it. Packaging explicitly accepts the intentionally omitted
+repository metadata, so the flow does not pause for an interactive
+confirmation. Both `vsce` operations use the workspace copy fixed by
+`bun.lock`; the release does not download a different CLI version.
 
 Marketplace versions are immutable. Update the workspace versions before a new
 release; this command does not change versions, create a commit, or push Git.

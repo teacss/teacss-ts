@@ -8,7 +8,7 @@ const vsixPath = join(workspaceRoot, "packages-integrations", "vscode", "teacss.
 const vsceCliPath = join(workspaceRoot, "packages-integrations", "vscode", "node_modules", "@vscode", "vsce", "vsce");
 
 describe("VS Code Marketplace release", () => {
-  it("verifies authentication, checks the workspace, packages the extension, and publishes the VSIX", () => {
+  it("packages the extension and publishes the exact VSIX", () => {
     const commands = [];
 
     releaseVscode({
@@ -21,24 +21,6 @@ describe("VS Code Marketplace release", () => {
     });
 
     expect(commands).toEqual([
-      {
-        command: process.execPath,
-        args: [vsceCliPath, "verify-pat", "yiqilaitech"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin", VSCE_PAT: "test-only" },
-      },
-      {
-        command: "bun",
-        args: ["run", "prepare:release"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
-      {
-        command: "bun",
-        args: ["run", "verify"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
       {
         command: "bun",
         args: ["run", "--filter", "@teacss/vscode", "package"],
@@ -71,18 +53,6 @@ describe("VS Code Marketplace release", () => {
     expect(commands).toEqual([
       {
         command: "bun",
-        args: ["run", "prepare:release"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
-      {
-        command: "bun",
-        args: ["run", "verify"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
-      {
-        command: "bun",
         args: ["run", "--filter", "@teacss/vscode", "package"],
         cwd: workspaceRoot,
         environment: { PATH: "/test/bin" },
@@ -106,24 +76,6 @@ describe("VS Code Marketplace release", () => {
     ).toThrow(`VSIX was not created at ${vsixPath}`);
 
     expect(commands).toEqual([
-      {
-        command: process.execPath,
-        args: [vsceCliPath, "verify-pat", "yiqilaitech"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin", VSCE_PAT: "test-only" },
-      },
-      {
-        command: "bun",
-        args: ["run", "prepare:release"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
-      {
-        command: "bun",
-        args: ["run", "verify"],
-        cwd: workspaceRoot,
-        environment: { PATH: "/test/bin" },
-      },
       {
         command: "bun",
         args: ["run", "--filter", "@teacss/vscode", "package"],

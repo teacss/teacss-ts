@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,7 +7,6 @@ const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const extensionDir = join(workspaceRoot, "packages-integrations", "vscode");
 const vsixPath = join(extensionDir, "teacss.vsix");
 const vsceCliPath = join(extensionDir, "node_modules", "@vscode", "vsce", "vsce");
-const extensionManifest = JSON.parse(readFileSync(join(extensionDir, "package.json"), "utf8"));
 
 function executeCommand(command, args, options) {
   execFileSync(command, args, { ...options, stdio: "inherit" });
@@ -31,12 +30,6 @@ export function releaseVscode({ artifactExists = existsSync, dryRun = false, env
   const marketplaceOptions = { cwd: workspaceRoot, env: environment };
   const localOptions = { cwd: workspaceRoot, env: withoutMarketplaceToken(environment) };
 
-  if (!dryRun) {
-    runCommand(process.execPath, [vsceCliPath, "verify-pat", extensionManifest.publisher], marketplaceOptions);
-  }
-
-  runCommand("bun", ["run", "prepare:release"], localOptions);
-  runCommand("bun", ["run", "verify"], localOptions);
   runCommand("bun", ["run", "--filter", "@teacss/vscode", "package"], localOptions);
 
   if (!artifactExists(vsixPath)) {
