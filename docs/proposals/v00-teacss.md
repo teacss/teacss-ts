@@ -290,7 +290,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn`, integration-owned `recipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, `vite`, `astro`, `rsbuild`, `postcss`, and `bun` subpaths. |
+| Facade | `teacss` | Official `cn`, integration-owned `recipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, and `preset-icons` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive
@@ -300,12 +300,12 @@ separately packaged private VS Code extension are not implied `teacss/*`
 subpaths.
 
 The facade installs its runtime class helpers, engine core, and official
-presets directly. Build adapters are optional peers: an application installs
-the matching `@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`,
-`@teacss/postcss`, or `@teacss/bun` package before importing the corresponding
-`teacss/*` facade subpath. The CLI remains a separate `@teacss/cli`
-installation. This keeps unused build hosts out of an application's dependency
-graph.
+presets directly. It has no build-adapter exports or adapter dependency
+declarations. An application installs and imports the matching
+`@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`, `@teacss/postcss`, or
+`@teacss/bun` package directly. The CLI remains a separate `@teacss/cli`
+installation. This keeps build ownership explicit and unused hosts out of an
+application's dependency graph.
 
 The term recipe is reserved for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.

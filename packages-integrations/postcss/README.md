@@ -24,7 +24,7 @@ bun add -d @teacss/postcss postcss
 ## Usage
 
 ```js
-import { pluginTeacss } from "teacss/postcss";
+import { pluginTeacss } from "@teacss/postcss";
 
 export default {
   plugins: [pluginTeacss()],
@@ -52,6 +52,5 @@ the CSS entry directory, including when the discovered entry is nested at
 
 ## Status
 
-Pre-1.0. Install `@teacss/postcss` beside `teacss`, then use the stable
-`teacss/postcss` facade subpath in applications. Integration authors may import
-`@teacss/postcss` directly when they intentionally do not use the facade.
+Pre-1.0. `@teacss/postcss` is the owning PostCSS adapter. Applications install
+it beside the `teacss` runtime and import it directly from `@teacss/postcss`.

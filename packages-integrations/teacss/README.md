@@ -8,8 +8,7 @@ Readable utilities for humans. Predictable syntax for AI agents.
 
 `teacss` is the application-facing package. Its root entry provides the
 official `cn` and `recipe` runtime helpers plus Standard preset constant
-tables, while its subpaths expose the engine, official presets, and supported
-build integrations.
+tables, while its subpaths expose the engine and official presets.
 
 Use it for normal TeaCSS applications. Preset authors, custom integration
 authors, and tooling authors should import the narrower `@teacss/*` packages
@@ -17,18 +16,16 @@ that own those extension APIs; the root entry intentionally does not expose
 low-level factories such as `createDefiner`.
 
 The base installation contains the runtime class helpers, engine core, and
-official presets. Build integrations are opt-in peers so installing `teacss`
-does not also install unused Astro, Vite, Rsbuild, or PostCSS tooling. Install
-the matching `@teacss/*` integration package beside `teacss`; the stable
-`teacss/*` subpath then re-exports that package:
+official presets. Build integrations are separate packages, so install and
+import the one owned by the selected build boundary directly:
 
 | Build boundary | Additional installation | Import |
 | --- | --- | --- |
-| Vite | `bun add -d @teacss/vite vite` | `teacss/vite` |
-| Astro | `bun add -d @teacss/astro astro vite` | `teacss/astro` |
-| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `teacss/rsbuild` |
-| PostCSS | `bun add -d @teacss/postcss postcss` | `teacss/postcss` |
-| Bun Build | `bun add -d @teacss/bun` | `teacss/bun` |
+| Vite | `bun add -d @teacss/vite vite` | `@teacss/vite` |
+| Astro | `bun add -d @teacss/astro astro vite` | `@teacss/astro` |
+| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
+| PostCSS | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` |
+| Bun Build | `bun add -d @teacss/bun` | `@teacss/bun` |
 
 The standalone CLI is intentionally separate because `teacss` has no CLI
 subpath or executable:
@@ -69,7 +66,7 @@ bun add -d @teacss/vite vite
 Use the Vite integration:
 
 ```ts
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default {
   plugins: [pluginTeacss()],

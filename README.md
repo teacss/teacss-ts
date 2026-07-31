@@ -37,7 +37,7 @@ Register the adapter and import the generated stylesheet once:
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
@@ -53,6 +53,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [Build integration import migration](docs/knowledge/build-integration-import-migration.md)
+  maps the retired `teacss/*` adapter facades to their direct `@teacss/*`
+  package imports.
 - [TeaCSS 0.3.0 release notes and migration](docs/knowledge/v03-release-and-migration.md)
   describe the new runtime, package, configuration, integration, and utility
   contracts for users of the previous npm lines.
@@ -117,9 +120,8 @@ complete workflow and other supported build systems.
 
 Advanced integration authors can reuse adapter-neutral directive behavior from
 `@teacss/directives/core` and Node source aggregation from
-`@teacss/runtime/source-generation`. Applications should normally use the
-matching `teacss/*` integration after installing its opt-in `@teacss/*`
-adapter peer.
+`@teacss/runtime/source-generation`. Applications import the matching
+`@teacss/*` build adapter directly after installing it with its host tool.
 
 The root `teacss` entry also re-exports Standard preset constant tables such as
 `breakpointKeywords` and `primaryColors`. They mirror

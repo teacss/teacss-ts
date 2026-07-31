@@ -24,7 +24,7 @@ currently has no build sourcemap.
 
 ```ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
   plugins: [pluginTeacss()],
@@ -45,6 +45,5 @@ Configure TeaCSS in `index.css` or `src/index.css`:
 
 ## Status
 
-Pre-1.0. Install `@teacss/vite` beside `teacss`, then use the stable
-`teacss/vite` facade subpath in applications. Integration authors may import
-`@teacss/vite` directly when they intentionally do not use the facade.
+Pre-1.0. `@teacss/vite` is the owning Vite adapter. Applications install it
+beside the `teacss` runtime and import it directly from `@teacss/vite`.

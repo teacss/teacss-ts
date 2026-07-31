@@ -1,5 +1,10 @@
 # TeaCSS 0.3.0 Release Notes and Migration
 
+> This document records the published 0.3.0 contract, including its adapter
+> facade subpaths. Current source and later releases use direct scoped adapter
+> imports; see the
+> [build integration import migration](build-integration-import-migration.md).
+
 TeaCSS 0.3.0 is a new engine, package layout, configuration model, and utility
 language. It is not a drop-in update for applications using
 `teacss@0.2.0-alpha.14` or `@teacss/postcss@0.1.0`.
