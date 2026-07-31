@@ -33,7 +33,8 @@
   "devDependencies": {
     "@rsbuild/core": "^2.1.8",
     "@teacss/preset-articles": "workspace:*",
-    "@teacss/preset-standard": "workspace:*"
+    "@teacss/preset-standard": "workspace:*",
+    "consola": "catalog:"
   },
   "peerDependencies": {
     "@rsbuild/core": "^2"

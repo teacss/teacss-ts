@@ -34,6 +34,7 @@
   "devDependencies": {
     "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
+    "consola": "catalog:",
     "magic-string": "catalog:",
     "postcss": "catalog:"
   },

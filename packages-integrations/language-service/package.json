@@ -33,7 +33,8 @@
   },
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
-    "@teacss/preset-standard": "workspace:*"
+    "@teacss/preset-standard": "workspace:*",
+    "consola": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"

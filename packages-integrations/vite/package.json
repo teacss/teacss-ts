@@ -29,6 +29,7 @@
     "lightningcss": "catalog:"
   },
   "devDependencies": {
+    "consola": "catalog:",
     "vite": "catalog:"
   },
   "peerDependencies": {
