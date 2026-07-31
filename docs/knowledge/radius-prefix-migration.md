@@ -108,7 +108,7 @@ prose, and internal semantic names.
 Search application source for any retired class prefix. For example:
 
 ```sh
-rg -n --pcre2 '(?<![A-Za-z0-9_-])radius(?:-(?:tl|tr|br|bl|ss|se|es|ee|t|r|b|l|s|e|u|n))?:' src
+rg -n --pcre2 '(?<![A-Za-z0-9_-])radius(?:-(?:tl|tr|br|bl|ss|se|es|ee|t|r|b|l|s|e|u|n))?:(?![\s{])' src
 ```
 
 Run the search against every application source directory that can contain
