@@ -54,17 +54,27 @@ aliases. It cannot resolve the aliased TypeScript 7 package correctly and must
 not replace the TypeScript 6 compiler-API dependency with TypeScript 7. Review
 and update both lines manually under the transition rules below.
 
-## Publishing to npmjs
+## Publishing npm packages and the VS Code extension
 
 All versioned workspace manifests use the root manifest version. Before a
 release, update them together; `bun run verify` checks that the release
-configuration remains valid.
+configuration remains valid. The root release publishes the 20 public packages
+to npm first, then publishes the private `@teacss/vscode` workspace as
+`yiqilaitech.teacss` on the VS Code Marketplace.
 
 Authenticate once with npmjs before publishing. Keep the credential in your
 user-level npm configuration or secret manager, never in this repository:
 
 ```bash
 npm login --registry=https://registry.npmjs.org/
+```
+
+Authenticate the Marketplace publisher with the workspace copy of `vsce`.
+Use a Marketplace Personal Access Token, never an npm token or a credential
+stored in this repository:
+
+```bash
+node packages-integrations/vscode/node_modules/@vscode/vsce/vsce login yiqilaitech
 ```
 
 Preview the complete release without publishing:
@@ -83,28 +93,29 @@ The command verifies the npmjs identity, normalizes published executables to
 mode `0755`, runs the full `verify` gate, and then uses Nx to publish every
 public package to `https://registry.npmjs.org/` with the `latest` tag. Nx
 follows workspace dependency order; Bun replaces `workspace:*` dependencies
-with the matching package version while packing. Private workspaces such as
-`@teacss/vscode` are not published.
+with the matching package version while packing. Only after Nx succeeds does
+the command build `packages-integrations/vscode/teacss.vsix` and upload that
+exact artifact to the VS Code Marketplace. `--dry-run` is applied explicitly
+to both channels: npm packages and the VSIX are packed, but nothing is
+uploaded.
 
 If publishing stops after only some packages reach npm, do not rerun the full
 command blindly. Follow
 [Recovering a Partial npm Release](npm-release-recovery.md) to inventory the
-registry and publish only the missing projects from the exact release commit.
+registry, publish only the missing projects from the exact release commit, and
+then publish the extension separately. The Marketplace step is not started
+when Nx reports an npm failure.
 
-## Publishing to the VS Code Marketplace
+If all npm packages publish but the Marketplace upload fails, do not rerun the
+root release. Check whether `yiqilaitech.teacss` already contains the version,
+then retry only `bun run release:vscode` when it is still missing.
 
-The VS Code extension is released separately from npm. Its Marketplace
-publisher is `yiqilaitech`, and the staged Marketplace extension ID is
-`yiqilaitech.teacss`. The workspace manifest keeps the package name
-`@teacss/vscode`; the packaging script changes only the isolated staging copy
-to the unscoped name required by VS Code.
+## Publishing only to the VS Code Marketplace
 
-Authenticate the publisher once with `vsce`. Use a Marketplace Personal Access
-Token, never an npm token or a credential stored in this repository:
-
-```bash
-node packages-integrations/vscode/node_modules/@vscode/vsce/vsce login yiqilaitech
-```
+The independent command remains available for Marketplace-only previews and
+recovery. The workspace manifest keeps the package name `@teacss/vscode`; the
+packaging script changes only the isolated staging copy to the unscoped name
+required by VS Code.
 
 Preview the complete local flow without authenticating or uploading:
 
@@ -125,13 +136,14 @@ extension: it builds an isolated
 uploads that exact file. It does not repeat the full workspace audit, build,
 example, and test suite.
 
-The command never reads or writes a token itself; `vsce` uses its saved login
-or the `VSCE_PAT` environment variable. It removes `VSCE_PAT` from the
-environment used by the local build and packaging step, so only the final
-upload can receive it. Packaging explicitly accepts the intentionally omitted
-repository metadata, so the flow does not pause for an interactive
-confirmation. Both `vsce` operations use the workspace copy fixed by
-`bun.lock`; the release does not download a different CLI version.
+Neither release command reads or writes a token itself; `vsce` uses its saved
+login or the `VSCE_PAT` environment variable. The root orchestrator keeps
+`VSCE_PAT` out of npm, preparation, verification, and Nx commands. The
+Marketplace release then removes it from the local build and packaging step,
+so only the final upload can receive it. Packaging explicitly accepts the
+intentionally omitted repository metadata, so the flow does not pause for an
+interactive confirmation. Both `vsce` operations use the workspace copy fixed
+by `bun.lock`; the release does not download a different CLI version.
 
 Marketplace versions are immutable. Update the workspace versions before a new
 release; this command does not change versions, create a commit, or push Git.

@@ -3,7 +3,8 @@
 The Nx fixed release group contains 20 public npm packages. A network,
 authentication, permission, or registry failure can therefore leave one
 version published for only part of the group. `@teacss/vscode` is private and
-is not part of this recovery process.
+is not part of the npm inventory. The root release does not start its VS Code
+Marketplace step unless the complete Nx npm publish command succeeds.
 
 Use this runbook only from the exact clean commit that produced the release.
 Published npm versions are immutable: never try to overwrite a package,
@@ -195,8 +196,19 @@ Finally, create a clean temporary consumer outside the repository, install
 exports and run its production build. Verify at least one generated utility
 and one runtime `cn`/`recipe` result.
 
-Create and push the annotated release tag only after all 20 packages and the
-consumer smoke test pass:
+If the root release stopped during npm publishing, preview and publish the VS
+Code extension after all 20 packages and the consumer smoke test pass:
+
+```sh
+bun run release:vscode --dry-run
+bun run release:vscode
+```
+
+Marketplace versions are immutable. If `yiqilaitech.teacss` already contains
+the release version, do not publish it again.
+
+Create and push the annotated release tag only after the npm packages, VS Code
+extension, and consumer smoke test pass:
 
 ```sh
 git tag -a v0.3.1 -m "TeaCSS 0.3.1"
