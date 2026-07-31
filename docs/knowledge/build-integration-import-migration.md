@@ -49,7 +49,7 @@ production build. Search source and build configuration for the retired
 specifier before removing any now-unused dependency metadata:
 
 ```sh
-rg 'teacss/(astro|bun|postcss|rsbuild|vite)'
+rg --pcre2 '(?<!@)teacss/(astro|bun|postcss|rsbuild|vite)'
 ```
 
 To roll back, restore the former import specifier together with a package
