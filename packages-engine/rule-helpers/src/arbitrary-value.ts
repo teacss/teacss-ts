@@ -1,5 +1,8 @@
-import { isCssIdentifier, isCssNameCharacter } from "./css-identifier";
+import { cssLengthUnits } from "./constants";
+import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace } from "./css-identifier";
 import { bracketTypeRe } from "./css-value-patterns";
+
+const attrTypeNames = new Set([...cssLengthUnits, "angle", "color", "dpcm", "deg", "dpi", "dppx", "flex", "fr", "frequency", "grad", "hz", "integer", "khz", "length", "ms", "number", "percentage", "rad", "raw-string", "resolution", "s", "string", "time", "turn", "url", "x"]);
 
 export function isBareDashedIdentifier(value: string): boolean {
   return value.length > 2 && value.startsWith("--") && isCssIdentifier(value);
@@ -84,38 +87,69 @@ function isEscaped(value: string, index: number): boolean {
   return backslashes % 2 === 1;
 }
 
-function hasFunctionBoundary(value: string, start: number): boolean {
+function hasIdentifierBoundary(value: string, start: number): boolean {
   if (start === 0) return true;
   const previous = value[start - 1];
   if (previous === "_" && !isEscaped(value, start - 1)) return true;
   return previous !== "\\" && !isCssNameCharacter(previous);
 }
 
-/** Convert TeaCSS underscore spaces while keeping complete url() contents literal. */
-function decodeUnderscores(value: string): string {
-  const output: string[] = [];
-  let plainStart = 0;
-  const urlFunctionRe = /url\(/gi;
-
-  let match: RegExpExecArray | null;
-  while ((match = urlFunctionRe.exec(value)) !== null) {
-    const urlStart = match.index;
-    if (!hasFunctionBoundary(value, urlStart)) continue;
-
-    output.push(decodePlainUnderscores(value.slice(plainStart, urlStart)));
-    const urlEnd = findFunctionEnd(value, urlStart + 4);
-    if (urlEnd === undefined) {
-      output.push(decodePlainUnderscores(value.slice(urlStart)));
-      return output.join("");
-    }
-
-    output.push(value.slice(urlStart, urlEnd));
-    plainStart = urlEnd;
-    urlFunctionRe.lastIndex = urlEnd;
+function protectIdentifierUnderscores(value: string, start: number, end: number, protectedIndexes: Set<number>): void {
+  for (let index = start; index < end; index++) {
+    if (value[index] === "_" && !isEscaped(value, index) && !followsHexEscape(value, index)) protectedIndexes.add(index);
   }
+}
 
-  output.push(decodePlainUnderscores(value.slice(plainStart)));
-  return output.join("");
+function followsHexEscape(value: string, index: number): boolean {
+  let cursor = index - 1;
+  let digits = 0;
+  while (cursor >= 0 && digits < 6 && /[0-9a-f]/i.test(value[cursor])) {
+    cursor--;
+    digits++;
+  }
+  return digits > 0 && value[cursor] === "\\" && !isEscaped(value, cursor);
+}
+
+function lastUnescapedUnderscore(value: string, start: number, end: number): number {
+  let index = value.lastIndexOf("_", end - 1);
+  while (index >= start && isEscaped(value, index)) index = value.lastIndexOf("_", index - 1);
+  return index;
+}
+
+function attrNameEnd(value: string, start: number, identifierEnd: number): number {
+  const separator = lastUnescapedUnderscore(value, start, identifierEnd);
+  if (separator < start) return identifierEnd;
+  if (separator === identifierEnd - 1 && value[identifierEnd] === "%") return separator;
+  const type = decodeCssIdentifier(value.slice(separator + 1, identifierEnd)).toLowerCase();
+  if (attrTypeNames.has(type) || (type === "type" && value[identifierEnd] === "(")) return separator;
+  return identifierEnd;
+}
+
+function isDecimalDigit(character: string | undefined): boolean {
+  return character != null && character >= "0" && character <= "9";
+}
+
+function envNameEnd(value: string, start: number, identifierEnd: number): number {
+  const indexedAfterIdentifier = isDecimalDigit(value[identifierEnd]) || (value[identifierEnd] === "+" && isDecimalDigit(value[identifierEnd + 1]));
+  if (value[identifierEnd - 1] === "_" && !isEscaped(value, identifierEnd - 1) && indexedAfterIdentifier) return identifierEnd - 1;
+
+  let cursor = identifierEnd;
+  while (cursor > start && isDecimalDigit(value[cursor - 1])) cursor--;
+  if (cursor === identifierEnd) return identifierEnd;
+
+  let separator = identifierEnd;
+  while (cursor > start && value[cursor - 1] === "_" && !isEscaped(value, cursor - 1)) {
+    separator = --cursor;
+    const digitsEnd = cursor;
+    while (cursor > start && isDecimalDigit(value[cursor - 1])) cursor--;
+    if (cursor === digitsEnd) break;
+  }
+  return separator;
+}
+
+interface LiteralRange {
+  end: number;
+  start: number;
 }
 
 function normalizeCalculation(calculation: string): string {
@@ -136,7 +170,7 @@ function normalizeMathFunctions(value: string): string {
   let match: RegExpExecArray | null;
 
   while ((match = mathFunctionRe.exec(value)) !== null) {
-    if (!hasFunctionBoundary(value, match.index)) continue;
+    if (!hasIdentifierBoundary(value, match.index)) continue;
     const end = findFunctionEnd(value, mathFunctionRe.lastIndex);
     if (end == null) continue;
 
@@ -148,6 +182,108 @@ function normalizeMathFunctions(value: string): string {
   if (copiedUntil === 0) return value;
   output.push(value.slice(copiedUntil));
   return output.join("");
+}
+
+function nonStructuralEnd(value: string, start: number): number | undefined {
+  const quote = value[start];
+  if (quote === '"' || quote === "'") {
+    for (let index = start + 1; index < value.length; index++) {
+      if (value[index] === "\\") index++;
+      else if (value[index] === quote) return index + 1;
+    }
+    return value.length;
+  }
+  if (value[start] === "/" && value[start + 1] === "*") {
+    const close = value.indexOf("*/", start + 2);
+    return close < 0 ? value.length : close + 2;
+  }
+}
+
+function skipArgumentTrivia(value: string, start: number): number {
+  let index = start;
+  while (index < value.length) {
+    if (isCssWhitespace(value[index]) || (value[index] === "_" && !isEscaped(value, index))) {
+      index++;
+      continue;
+    }
+    if (value[index] !== "/" || value[index + 1] !== "*") return index;
+    const commentEnd = nonStructuralEnd(value, index);
+    if (commentEnd == null) return index;
+    index = commentEnd;
+  }
+  return index;
+}
+
+function collectProtectedUnderscores(value: string): { indexes: ReadonlySet<number>; literals: LiteralRange[] } {
+  const indexes = new Set<number>();
+  const literals: LiteralRange[] = [];
+
+  for (let index = 0; index < value.length; ) {
+    const opaqueEnd = nonStructuralEnd(value, index);
+    if (opaqueEnd != null) {
+      index = opaqueEnd;
+      continue;
+    }
+    const identifierEnd = consumeCssIdentifier(value, index);
+    if (identifierEnd == null || !hasIdentifierBoundary(value, index)) {
+      index++;
+      continue;
+    }
+
+    const identifier = decodeCssIdentifier(value.slice(index, identifierEnd));
+
+    if (value[identifierEnd] !== "(") {
+      index = identifierEnd;
+      continue;
+    }
+
+    const name = identifier.toLowerCase();
+    if (name === "url") {
+      const end = findFunctionEnd(value, identifierEnd + 1);
+      if (end == null) break;
+      literals.push({ start: index, end });
+      index = end;
+      continue;
+    }
+
+    if (name === "attr" || name === "env" || name === "var") {
+      const argumentStart = skipArgumentTrivia(value, identifierEnd + 1);
+      const argumentEnd = consumeCssIdentifier(value, argumentStart);
+      if (argumentEnd != null) {
+        const protectedEnd = name === "attr" ? attrNameEnd(value, argumentStart, argumentEnd) : name === "env" ? envNameEnd(value, argumentStart, argumentEnd) : argumentEnd;
+        protectIdentifierUnderscores(value, argumentStart, protectedEnd, indexes);
+      }
+    }
+
+    index = identifierEnd + 1;
+  }
+
+  return { indexes, literals };
+}
+
+/** Convert TeaCSS underscore spaces while preserving unambiguous CSS identifiers. */
+function decodeUnderscores(value: string): string {
+  const protectedUnderscores = collectProtectedUnderscores(value);
+  let literalIndex = 0;
+  let decoded = "";
+
+  for (let index = 0; index < value.length; index++) {
+    const literal = protectedUnderscores.literals[literalIndex];
+    if (literal && index === literal.start) {
+      decoded += value.slice(literal.start, literal.end);
+      index = literal.end - 1;
+      literalIndex++;
+      continue;
+    }
+    if (value[index] === "\\" && value[index + 1] === "_") {
+      decoded += "_";
+      index++;
+      continue;
+    }
+    decoded += value[index] === "_" && !protectedUnderscores.indexes.has(index) ? " " : value[index];
+  }
+
+  return decoded;
 }
 
 function findFunctionEnd(value: string, start: number): number | undefined {

@@ -16,7 +16,9 @@ prefixes and values.
 - Put declaration importance after the value: `p:4!@hover`.
 - Use `$name` and `$name|fallback` for value-side CSS variables.
 - Use `[CSS_value]` for arbitrary values. `_` decodes to a space and `\_`
-  preserves an underscore.
+  preserves an underscore. Unambiguous identifiers in `var()`, `attr()`, and
+  `env()` also keep their underscores, such as `var(--my_var)`; use `\_` when
+  an underscore could also separate CSS value components.
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
 - Treat bare keywords as a closed preset vocabulary.
 

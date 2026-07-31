@@ -105,6 +105,11 @@ function createService(rootPath = workspaceContext.rootPath): TeacssLanguageServ
     void refreshSemanticTokens();
     void refreshOpenDiagnostics();
   };
+  const handleConfigSourcesChange = () => {
+    if (managedContextChanges) return;
+    void updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
+  };
+  nextService.events.on("reload", handleConfigSourcesChange);
   nextService.events.on("contextLoaded", handleContextChange);
   nextService.events.on("contextReload", handleContextChange);
   nextService.events.on("contextUnload", handleContextChange);
@@ -118,7 +123,7 @@ async function createServiceForConfiguredRoots(roots: string[]) {
 }
 
 function getConfigSourceFiles(): string[] {
-  return service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
+  return service?.contextManager.configSources ?? [];
 }
 
 function getConfigRoots(): string[] {

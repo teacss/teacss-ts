@@ -266,6 +266,25 @@ it("keeps config sources synchronized across multiple roots and unloads", async 
   expect(manager.configSources).toEqual([entryB]);
 });
 
+it("keeps failed config sources so a missing local preset can trigger recovery", async () => {
+  const workspaceRoot = await createTempWorkspace();
+  const entry = path.join(workspaceRoot, "index.css");
+  const missingPreset = path.join(workspaceRoot, "missing.mjs");
+  await writeFile(entry, '@preset "./missing.mjs";\n@teacss;\n');
+
+  const manager = new ContextManager(workspaceRoot, logger);
+  await manager.ready;
+
+  expect(manager.contexts).toEqual([]);
+  expect([...manager.configSources].sort()).toEqual([entry, missingPreset].sort());
+
+  await writeFile(missingPreset, 'export default { name: "recovered", rules: [] };\n');
+  await manager.reload();
+
+  expect(manager.contexts.length).toEqual(1);
+  expect(manager.configSources.map((file) => path.basename(file)).sort()).toEqual(["index.css", "missing.mjs"]);
+});
+
 it("unloads every context when the workspace root list becomes empty", async () => {
   const workspaceRoot = await createTempWorkspace();
   const entry = path.join(workspaceRoot, "index.css");

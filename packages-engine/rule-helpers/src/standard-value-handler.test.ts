@@ -32,6 +32,7 @@ describe("value handler", () => {
     expect(h.bracket("[calc(1*2)]")).toEqual("calc(1 * 2)");
 
     expect(h.bracket("[calc(var(--min-width)_-_2_*_var(--col-gap))]")).toEqual("calc(var(--min-width) - 2 * var(--col-gap))");
+    expect(h.bracket("[calc(1e-3px+2px)]")).toEqual("calc(1e - 3px + 2px)");
   });
 
   it("bracket curly", () => {
@@ -50,8 +51,26 @@ describe("value handler", () => {
     expect(h.bracket("[\\_b]")).toEqual("_b");
     expect(h.bracket("[url(a_b)]")).toEqual("url(a_b)");
     expect(h.bracket("[url(a\\_b)]")).toEqual("url(a\\_b)");
-    expect(h.bracket("[var(--A_B)]")).toEqual("var(--A B)");
+    expect(h.bracket("[var(--A_B)]")).toEqual("var(--A_B)");
     expect(h.bracket("[var(--A\\_B)]")).toEqual("var(--A_B)");
+    expect(h.bracket("[var(--theme_name,_red_blue)]")).toEqual("var(--theme_name, red blue)");
+    expect(h.bracket("[var( --my_var)]")).toEqual("var( --my_var)");
+    expect(h.bracket("[var(/**/--my_var)]")).toEqual("var(/**/--my_var)");
+    expect(h.bracket("[var(_--my_var)]")).toEqual("var( --my_var)");
+    expect(h.bracket("[var(\\_--my_var)]")).toEqual("var(_--my_var)");
+    expect(h.bracket("[attr(data_label)]")).toEqual("attr(data_label)");
+    expect(h.bracket("[attr( data_label)]")).toEqual("attr( data_label)");
+    expect(h.bracket("[attr(_data_label)]")).toEqual("attr( data_label)");
+    expect(h.bracket("[attr(data-size_em)]")).toEqual("attr(data-size em)");
+    expect(h.bracket("[attr(data-src_url)]")).toEqual("attr(data-src url)");
+    expect(h.bracket("[attr(data-size_%)]")).toEqual("attr(data-size %)");
+    expect(h.bracket("[attr(data_label,_fallback_value)]")).toEqual("attr(data_label, fallback value)");
+    expect(h.bracket("[env(safe_area_inset_top,_0px)]")).toEqual("env(safe_area_inset_top, 0px)");
+    expect(h.bracket("[env(/**/ safe_area_inset_top,_0px)]")).toEqual("env(/**/ safe_area_inset_top, 0px)");
+    expect(h.bracket("[env(_/**/_safe_area)]")).toEqual("env( /**/ safe_area)");
+    expect(h.bracket("[--custom_name]")).toEqual("var(--custom_name)");
+    expect(h.bracket('["var(--my_var)"]')).toEqual('"var(--my var)"');
+    expect(h.bracket("[/* var(--my_var) */]")).toEqual("/* var(--my var) */");
   });
 
   it("bracket string-type", () => {

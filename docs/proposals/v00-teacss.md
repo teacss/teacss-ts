@@ -68,8 +68,10 @@ Current language rules:
   `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
   Presets resolve named and arbitrary conditions. An unresolved condition leaves
   the token unmatched.
-- `()` and `[]` are literal regions. At parenthesis depth zero inside `[]`,
-  `_` means a space and `\_` means a literal underscore.
+- `()` and `[]` are literal regions. Inside `[]`, `_` means a space and `\_`
+  means a literal underscore. Unambiguous identifier positions preserve `_`,
+  including `var(--my_var)`, `attr(data_label)`, and
+  `env(safe_area_inset_top)`; ambiguous positions continue to use `\_`.
 - Class-list composition surfaces split on whitespace only outside attached
   `[]` literal regions. This shared boundary covers runtime merging, shortcuts,
   variant groups, `@apply`, and compile-class without changing their quote or
@@ -609,6 +611,9 @@ cn("d:block", "reset:li"); // "d:block reset:li"
 ## Tooling and Quality Gate
 
 Build integrations share the CSS entry, runtime, generator, and directives.
+Implicit source discovery skips dependency and common build-output directories;
+an explicit `@source` is authoritative and may include those directories, while
+an adapter's explicitly configured ignore patterns still apply.
 Vite production builds finalize generated rules after module collection, pass
 them through the configured CSS transform/minifier, and hash the final
 stylesheet together with dependent JavaScript references. PostCSS directory

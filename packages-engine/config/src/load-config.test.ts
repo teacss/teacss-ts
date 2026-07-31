@@ -272,6 +272,76 @@ it("recovery loader returns the last good config when resolution throws", async 
   expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
 });
 
+it("recovery loader reports an unchanged failed state only once", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+
+  try {
+    const load = createRecoveryConfigLoader();
+    await load(dir, dir);
+    writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+
+    await load(dir, dir);
+    await load(dir, dir);
+
+    expect(reportError.mock.calls.length).toEqual(1);
+  } finally {
+    reportError.mockRestore();
+  }
+});
+
+it("recovery loader reports changed input even when the error text is unchanged", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+
+  try {
+    const load = createRecoveryConfigLoader();
+    await load(dir, dir);
+    writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+    await load(dir, dir);
+
+    writeFileSync(entry, '@preset "./missing-preset.mjs";\n\n@teacss;\n');
+    await load(dir, dir);
+
+    const firstError = reportError.mock.calls[0]?.[1];
+    const secondError = reportError.mock.calls[1]?.[1];
+    expect(firstError instanceof Error).toEqual(true);
+    expect(secondError instanceof Error).toEqual(true);
+    expect((secondError as Error).message).toEqual((firstError as Error).message);
+    expect(reportError.mock.calls.length).toEqual(2);
+  } finally {
+    reportError.mockRestore();
+  }
+});
+
+it("recovery loader reports the same failed state again after a successful load", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  const entry = join(dir, "index.css");
+  const preset = join(dir, "recoverable-preset.mjs");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+
+  try {
+    const load = createRecoveryConfigLoader();
+    await load(dir, dir);
+    writeFileSync(entry, '@preset "./recoverable-preset.mjs";\n@teacss;\n');
+    await load(dir, dir);
+
+    writeFileSync(preset, 'export default { name: "recovered" };\n');
+    await load(dir, dir);
+    rmSync(preset);
+    await load(dir, dir);
+
+    expect(reportError.mock.calls.length).toEqual(2);
+  } finally {
+    reportError.mockRestore();
+  }
+});
+
 it("recovery loader exposes a missing local preset as a config source", async () => {
   spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();

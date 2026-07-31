@@ -88,6 +88,9 @@ import "virtual:teacss.css";
 @teacss;
 ```
 
+Default source discovery skips dependency and common build-output directories.
+Explicit `@source` globs remain authoritative and can include those directories.
+
 ## Status
 
 Pre-1.0. `@teacss/bun` is the owning Bun adapter. Applications import it

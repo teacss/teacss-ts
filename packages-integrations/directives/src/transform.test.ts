@@ -39,6 +39,24 @@ it("preserves whitespace inside an arbitrary @apply value", async () => {
   expect(code.toString().includes("@apply")).toEqual(false);
 });
 
+it("keeps an at sign inside an arbitrary @apply declaration", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString('.btn{@apply content:["@"];}');
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual('.btn{content:"@";}');
+});
+
+it("keeps URL credentials inside an arbitrary @apply declaration", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{@apply bg-image:[url(https://user@example.com/a.png)];}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn{background-image:url(https://user@example.com/a.png);}");
+});
+
 it("preserves literal escapes inside an arbitrary @apply value", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(String.raw`.btn{ @apply content:[a\_b]; }`);
@@ -95,6 +113,31 @@ it("inlines a selector-less raw @apply rule even when noMerge is set", async () 
   await transformDirectives(code, generator, {}, "test.css");
 
   expect(code.toString()).toEqual(".btn{color:red;}");
+});
+
+it("emits a selector-less raw top-level at-rule outside the @apply host", async () => {
+  const generator = await createGenerator({
+    rules: [[/^raw-keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"]],
+  });
+  const code = new MagicString(".btn{@apply raw-keyframes;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual("@keyframes pulse{from{opacity:0}to{opacity:1}}");
+});
+
+it("keeps inline declarations inside the host when mixed with a raw top-level at-rule", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [/^raw-declaration$/, () => "color:red;"],
+      [/^raw-keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"],
+    ],
+  });
+  const code = new MagicString(".btn{@apply raw-declaration raw-keyframes;}");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toEqual(".btn{color:red;}@keyframes pulse{from{opacity:0}to{opacity:1}}");
 });
 
 it("splits a mixed @apply: plain decls inline, conditioned token to a sibling rule", async () => {

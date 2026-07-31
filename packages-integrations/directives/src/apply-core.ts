@@ -1,16 +1,20 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { notNull } from "@teacss/core";
-import type { Rule, Selector, SelectorList } from "css-tree";
+import type { DeclarationList, Rule, Selector, SelectorList } from "css-tree";
 import { clone, generate, parse, walk } from "css-tree";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
-type MergedApplyUtility = Writeable<StringifiedUtil>;
-type ApplyGroupIndex = Map<string | undefined, Map<string | undefined, MergedApplyUtility>>;
+interface MergedApplyUtility {
+  readonly topLevel: boolean;
+  readonly value: Writeable<StringifiedUtil>;
+}
+type ApplyGroupIndex = Map<string | undefined, Map<string | undefined, Map<boolean, MergedApplyUtility>>>;
 const APPLY_GROUP_INDEX_THRESHOLD = 64;
 
 export type ResolvedApplyToken = readonly [name: string, utilities: Awaited<ReturnType<TeacssGenerator["parseToken"]>>];
 export type PreparedApplyUtility =
   | { readonly kind: "inline"; readonly body: string }
+  | { readonly kind: "top-level"; readonly body: string }
   | {
       readonly kind: "standalone";
       readonly selector: string | undefined;
@@ -24,6 +28,18 @@ export interface ApplyHost {
   readonly prelude: SelectorList;
   readonly selector: string;
   readonly replacementSelector: string;
+}
+
+function isTopLevelAtRuleBody(body: string): boolean {
+  try {
+    const declarations = parse(body, { context: "declarationList" }) as DeclarationList;
+    for (const child of declarations.children) {
+      if (child.type === "Atrule") return true;
+    }
+  } catch {
+    // Keep malformed raw declarations on the existing inline path.
+  }
+  return false;
 }
 
 export async function resolveApplyTokens(classNames: readonly string[], generator: TeacssGenerator): Promise<ResolvedApplyToken[]> {
@@ -147,21 +163,23 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
 
     const selector = utility[1];
     const parent = utility[3];
-    const target = groupIndex ? groupIndex.get(parent)?.get(selector) : merged.find((candidate) => candidate[1] === selector && candidate[3] === parent);
+    const topLevel = selector === undefined && parent === undefined && isTopLevelAtRuleBody(utility[2]);
+    const target = groupIndex ? groupIndex.get(parent)?.get(selector)?.get(topLevel) : merged.find((candidate) => candidate.value[1] === selector && candidate.value[3] === parent && candidate.topLevel === topLevel);
     if (target) {
-      target[2] += utility[2];
+      target.value[2] += utility[2];
       continue;
     }
 
-    const prepared: MergedApplyUtility = [...utility];
+    const prepared: MergedApplyUtility = { topLevel, value: [...utility] };
     merged.push(prepared);
 
     if (groupIndex) addApplyGroup(groupIndex, prepared);
   }
 
-  return merged.map(([, rawSelector, body, parent, meta]): PreparedApplyUtility => {
+  return merged.map(({ topLevel, value: [, rawSelector, body, parent, meta] }): PreparedApplyUtility => {
     const selector = rawSelector ? resolveScopePlaceholders(rawSelector) : rawSelector;
     const noMerge = Boolean(selector && meta?.noMerge);
+    if (topLevel) return { kind: "top-level", body };
     if (parent || (selector && selector !== ".\\-") || noMerge) {
       return { kind: "standalone", selector, body, parent, noMerge };
     }
@@ -170,13 +188,19 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
 }
 
 function addApplyGroup(index: ApplyGroupIndex, group: MergedApplyUtility): void {
-  const parent = group[3];
+  const parent = group.value[3];
   let selectors = index.get(parent);
   if (!selectors) {
     selectors = new Map();
     index.set(parent, selectors);
   }
-  selectors.set(group[1], group);
+  const selector = group.value[1];
+  let classifications = selectors.get(selector);
+  if (!classifications) {
+    classifications = new Map();
+    selectors.set(selector, classifications);
+  }
+  classifications.set(group.topLevel, group);
 }
 
 export function renderStandaloneApplyUtility(host: ApplyHost, utility: StandaloneApplyUtility): string {

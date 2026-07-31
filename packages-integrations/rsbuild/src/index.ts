@@ -103,23 +103,26 @@ async function readContent(cwd: string, globs: string[], ignore: string[]): Prom
  * the match count, and the absolute paths scanned (for watch registration).
  */
 export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number; files: string[] }> {
-  const [{ defaultFilesystemGlobs }, generator] = await Promise.all([import("@teacss/runtime"), resolveGenerator(options)]);
-  return generateWithGenerator(options, generator, defaultFilesystemGlobs);
+  const [{ defaultFilesystemGlobs }, resolved] = await Promise.all([import("@teacss/runtime"), resolveGeneratorWithSources(options)]);
+  return generateWithGenerator(options, resolved.generator, defaultFilesystemGlobs, resolved.sources);
 }
 
-async function generateWithGenerator(options: TeacssGenerateOptions, generator: TeacssGenerator, defaultGlobs?: string[]): Promise<{ css: string; utilities: number; files: string[] }> {
-  const { cwd = process.cwd(), contents, ignore = DEFAULT_SOURCE_IGNORE } = options;
+async function generateWithGenerator(options: TeacssGenerateOptions, generator: TeacssGenerator, defaultGlobs?: string[], configSources: readonly string[] = []): Promise<{ css: string; utilities: number; files: string[] }> {
+  const { cwd = process.cwd(), contents } = options;
   const defaultFilesystemGlobs = defaultGlobs ?? (await import("@teacss/runtime")).defaultFilesystemGlobs;
+  const scanRoot = configSources[0] ? dirname(configSources[0]) : cwd;
 
-  const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
-  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(cwd, globs, ignore);
+  const configuredGlobs = generator.config.content?.filesystem;
+  const globs = configuredGlobs ?? defaultFilesystemGlobs;
+  const ignore = options.ignore ?? (configuredGlobs === undefined ? DEFAULT_SOURCE_IGNORE : []);
+  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(scanRoot, globs, ignore);
 
   const result = await generateSources(generator, files, sources);
   return { css: result.getLayers() || "", utilities: result.matched.size, files };
 }
 
 /** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir. */
-export function makeReadSources(base: string, ignore: string[] = DEFAULT_SOURCE_IGNORE) {
+export function makeReadSources(base: string, ignore: string[] = []) {
   return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
     const { glob } = await import("tinyglobby");
     const files = await glob(includes, { cwd: base, absolute: true, ignore: [...excludes, ...ignore] });
@@ -452,7 +455,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
           presetDependencies = Array.from(new Set([...resolvedPackagePresetDependencies, ...state.sources]));
         } else {
           activeGenerator ??= await getApplyGenerator(environment.name);
-          const out = await generateWithGenerator(generateOptions, activeGenerator.generator);
+          const out = await generateWithGenerator(generateOptions, activeGenerator.generator, undefined, activeGenerator.sources);
           const { spliceEntry } = await import("@teacss/directives");
           replaced = spliceEntry(working, out.css);
           utilities = out.utilities;

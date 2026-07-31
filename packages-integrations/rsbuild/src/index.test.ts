@@ -157,6 +157,26 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     }
   });
 
+  it("honors an explicit @source inside a default-ignored directory", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-explicit-ignored-source-"));
+    const sourceDirectory = join(root, "node_modules", "fixture");
+    await mkdir(sourceDirectory, { recursive: true });
+    await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["p:4", { padding: "1rem" }]] };\n');
+    await writeFile(join(sourceDirectory, "content.html"), '<div class="p:4"></div>\n');
+    const run = harness(pluginTeacss());
+
+    try {
+      const output = text(await run('@preset "./preset.mjs";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n', join(root, "index.css")));
+      const runWithIgnore = harness(pluginTeacss({ ignore: ["**/node_modules/**"] }));
+      const ignoredOutput = text(await runWithIgnore('@preset "./preset.mjs";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n', join(root, "index.css")));
+
+      expect(output.includes(".p\\:4")).toEqual(true);
+      expect(ignoredOutput.includes(".p\\:4")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("registers the icons preset alias as a watch dependency", async () => {
     const dependencies: string[] = [];
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-icons-facade-"));
@@ -732,6 +752,49 @@ describe("@teacss/rsbuild generate", () => {
     });
 
     expect(css.includes(".source\\:matched")).toEqual(true);
+  });
+
+  it("resolves @source globs from a nested CSS entry directory", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-nested-entry-"));
+    const entryDirectory = join(root, "config");
+    const sourceDirectory = join(entryDirectory, "src");
+    await mkdir(sourceDirectory, { recursive: true });
+    await writeFile(join(entryDirectory, "preset.mjs"), 'export default { name: "fixture", rules: [["p:4", { padding: "1rem" }]] };\n');
+    await writeFile(join(entryDirectory, "index.css"), '@preset "./preset.mjs";\n@source "./src/**/*.html";\n@teacss;\n');
+    await writeFile(join(sourceDirectory, "content.html"), '<div class="p:4"></div>\n');
+
+    try {
+      const result = await generate({ cwd: root, configPath: join("config", "index.css") });
+
+      expect(result.files).toEqual([join(sourceDirectory, "content.html")]);
+      expect(result.css.includes(".p\\:4")).toEqual(true);
+      expect(result.utilities).toEqual(1);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("scans an explicit @source inside a default-ignored directory", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-generate-explicit-ignored-"));
+    const sourceDirectory = join(root, "node_modules", "fixture");
+    const source = join(sourceDirectory, "content.html");
+    await mkdir(sourceDirectory, { recursive: true });
+    await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["p:4", { padding: "1rem" }]] };\n');
+    await writeFile(join(root, "index.css"), '@preset "./preset.mjs";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n');
+    await writeFile(source, '<div class="p:4"></div>\n');
+
+    try {
+      const result = await generate({ cwd: root, configPath: "index.css" });
+      const ignored = await generate({ cwd: root, configPath: "index.css", ignore: ["**/node_modules/**"] });
+
+      expect(result.files).toEqual([source]);
+      expect(result.css.includes(".p\\:4")).toEqual(true);
+      expect(result.utilities).toEqual(1);
+      expect(ignored.files).toEqual([]);
+      expect(ignored.utilities).toEqual(0);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 
   it("reports unreadable scanned files instead of treating them as empty", async () => {

@@ -145,6 +145,38 @@ describe("@teacss/bun plugin", () => {
     expect(css).not.toContain(".d\\:grid");
   });
 
+  it("honors explicit @source globs inside default-ignored directories", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const projectRoot = mkdtempSync(join(base, "explicit-ignored-source-"));
+    mkdirSync(join(projectRoot, "node_modules", "fixture"), { recursive: true });
+    mkdirSync(join(projectRoot, "dist"), { recursive: true });
+    mkdirSync(join(projectRoot, "build"), { recursive: true });
+    mkdirSync(join(projectRoot, "storybook-static"), { recursive: true });
+    writeFileSync(join(projectRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(projectRoot, "index.css"), '@preset "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@source "./dist/**/*.html";\n@source "./build/**/*.html";\n@source "./storybook-static/**/*.html";\n@teacss;\n');
+    writeFileSync(join(projectRoot, "node_modules", "fixture", "content.html"), '<div class="p:1"></div>\n');
+    writeFileSync(join(projectRoot, "dist", "content.html"), '<div class="m:2"></div>\n');
+    writeFileSync(join(projectRoot, "build", "content.html"), '<div class="d:grid"></div>\n');
+    writeFileSync(join(projectRoot, "storybook-static", "content.html"), '<div class="position:absolute"></div>\n');
+
+    try {
+      const out = await Bun.build({
+        entrypoints: [join(projectRoot, "entry.ts")],
+        root: projectRoot,
+        plugins: [pluginTeacss(join(projectRoot, "index.css"))],
+      });
+      const css = await cssFrom(out);
+
+      expect(css.includes(".p\\:1")).toEqual(true);
+      expect(css.includes(".m\\:2")).toEqual(true);
+      expect(css.includes(".d\\:grid")).toEqual(true);
+      expect(css.includes(".position\\:absolute")).toEqual(true);
+    } finally {
+      rmSync(projectRoot, { recursive: true, force: true });
+    }
+  });
+
   it("passes scanned file ids to custom extractors", async () => {
     const out = await Bun.build({
       entrypoints: [join(root, "entry.ts")],
@@ -1030,6 +1062,103 @@ describe("@teacss/bun watchTeacssBuild", () => {
     }
   });
 
+  it("discovers a CSS entry created after watch startup", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const watchRoot = mkdtempSync(join(base, "watch-entry-discovery-"));
+    const entry = join(watchRoot, "index.css");
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="p:4"></div>\n');
+
+    const session = await watchTeacssBuild(
+      {
+        entrypoints: [join(watchRoot, "entry.ts")],
+        root: watchRoot,
+      },
+      { debounce: 10 },
+    );
+
+    try {
+      await Bun.sleep(150);
+      const stableVersion = session.version;
+      expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(false);
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+      await waitForBuildVersion(session, stableVersion + 1);
+
+      expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(true);
+    } finally {
+      await session.dispose();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("loads an explicit CSS entry created after watch startup", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const watchRoot = mkdtempSync(join(base, "watch-explicit-entry-"));
+    const entry = join(watchRoot, "custom.css");
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="p:4"></div>\n');
+
+    const session = await watchTeacssBuild(
+      {
+        entrypoints: [join(watchRoot, "entry.ts")],
+        root: watchRoot,
+      },
+      { configOrPath: entry, debounce: 10 },
+    );
+
+    try {
+      await Bun.sleep(150);
+      const stableVersion = session.version;
+      expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(false);
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+      await waitForBuildVersion(session, stableVersion + 1);
+
+      expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(true);
+    } finally {
+      await session.dispose();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("watches an explicit @source inside a default-ignored directory", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const watchRoot = mkdtempSync(join(base, "watch-explicit-ignored-source-"));
+    const sourceDirectory = join(watchRoot, "node_modules", "fixture");
+    const source = join(sourceDirectory, "content.html");
+    const entry = join(watchRoot, "index.css");
+    mkdirSync(sourceDirectory, { recursive: true });
+    writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(source, '<div class="p:4"></div>\n');
+    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n');
+
+    const session = await watchTeacssBuild(
+      {
+        entrypoints: [join(watchRoot, "entry.ts")],
+        outdir: join(watchRoot, "dist"),
+        root: watchRoot,
+      },
+      { configOrPath: entry, debounce: 10 },
+    );
+
+    try {
+      expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(true);
+
+      writeFileSync(source, '<div class="m:2"></div>\n');
+      await waitForBuildVersion(session, 2);
+      const css = await cssFrom(requireBuildResult(session));
+      expect(css.includes(".m\\:2")).toEqual(true);
+      expect(css.includes(".p\\:4")).toEqual(false);
+    } finally {
+      await session.dispose();
+      rmSync(watchRoot, { recursive: true, force: true });
+    }
+  });
+
   it("keeps watching and recovers after a config graph failure", async () => {
     const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
     const base = join(import.meta.dir, ".tmp");
@@ -1056,6 +1185,9 @@ describe("@teacss/bun watchTeacssBuild", () => {
 
       writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
       await waitForBuildVersion(session, 2);
+      await Bun.sleep(250);
+      expect(reportError.mock.calls.length).toEqual(1);
+
       writeFileSync(missingPreset, 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n');
       await waitForBuildVersion(session, 3);
 

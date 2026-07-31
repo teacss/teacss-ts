@@ -761,6 +761,67 @@ it("registers fallback watchers for CSS entry sources before an entry exists", a
   }
 }, 10000);
 
+it("re-registers watchers after dynamically discovering a broken nested config", async () => {
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-watch-broken-nested-"));
+  const nested = join(dir, "packages", "app");
+  const missingPreset = join(nested, "missing.mjs");
+  const file = join(nested, "src", "App.tsx");
+  const code = '<div className="p:4" />\n';
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(nested, "index.css"), '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
+  const missingPresetBaseUri = pathToFileURL(nested).href;
+  const watcherSnapshots: any[][] = [];
+  let discoveryRequested = false;
+  let followupTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", {
+          processId: process.pid,
+          rootUri,
+          workspaceFolders: [{ uri: rootUri, name: "demo" }],
+          capabilities: { workspace: { didChangeWatchedFiles: { dynamicRegistration: true } } },
+        });
+        api.notify("initialized", {});
+      },
+      [1, 2, 3],
+      {
+        onServerRequest(message, api) {
+          if (message.method !== "client/registerCapability") return;
+          watcherSnapshots.push(message.params.registrations.flatMap((registration: any) => registration.registerOptions.watchers));
+          if (discoveryRequested) return;
+          discoveryRequested = true;
+          api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "typescriptreact", version: 1, text: code } });
+          api.request(2, "teacss/getMatchedCount", { uri });
+        },
+        onServerResponse(message, api) {
+          if (message.id !== 2) return;
+          followupTimer = setTimeout(() => api.request(3, "teacss/getMatchedCount", { uri }), 250);
+        },
+        timeoutMs: 3000,
+      },
+    );
+
+    expect(responses.get(2).result).toEqual({ count: 1 });
+    expect(watcherSnapshots.length >= 2).toEqual(true);
+    expect(watcherSnapshots.at(-1)?.some((watcher) => watcher.globPattern?.baseUri === missingPresetBaseUri && watcher.globPattern?.pattern === "missing.mjs")).toEqual(true);
+    expect(existsSync(missingPreset)).toEqual(false);
+  } finally {
+    clearTimeout(followupTimer);
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 10000);
+
 it("filters unrelated CSS changes before fallback config reload work", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

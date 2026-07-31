@@ -95,7 +95,9 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
   let hasInlineUtility = false;
   const standaloneCss: string[] = [];
   for (const utility of utils) {
-    if (utility.kind === "standalone") {
+    if (utility.kind === "top-level") {
+      standaloneCss.push(utility.body);
+    } else if (utility.kind === "standalone") {
       if (!applyHost) {
         const prelude = node.prelude as SelectorList;
         applyHost = {
@@ -108,10 +110,8 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
       standaloneCss.push(css);
     } else {
       hasInlineUtility = true;
-      // If nested css was scoped, put them last.
-      if (utility.body.includes("@")) code.appendRight(original.length, utility.body);
       // Keep the insertion anchored outside the range removed for this directive.
-      else code.appendLeft(childNode.loc!.start.offset, utility.body);
+      code.appendLeft(childNode.loc!.start.offset, utility.body);
     }
   }
   consumedRange[1] = childNode.loc!.end.offset + semicolonOffset;

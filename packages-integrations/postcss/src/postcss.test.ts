@@ -869,11 +869,9 @@ it("recovers after a missing local preset is created", async () => {
   const created = await processor.process(".brand { @apply brand-rule; }", { from });
   expect(created.css.includes("color:blue")).toEqual(true);
   expect(created.css.includes("color:red")).toEqual(false);
-  expect(reportError.mock.calls.length).toEqual(2);
+  expect(reportError.mock.calls.length).toEqual(1);
   expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
   expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
-  expect(reportError.mock.calls[1]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
-  expect(reportError.mock.calls[1]?.[1] instanceof Error).toEqual(true);
 });
 
 it("reloads when CSS entry priority changes", async () => {

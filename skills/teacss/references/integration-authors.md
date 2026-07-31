@@ -128,11 +128,13 @@ import {
 ```
 
 `DEFAULT_SOURCE_IGNORE` excludes dependency and common build-output
-directories. `readSourceFile()` treats a file that disappeared during a watch
-cycle as empty and rethrows other read errors. `generateSources(generator,
-files, sources, options?)` runs the generator's extractors per indexed file,
-unions the tokens, then generates once; keep `files[index]` aligned with
-`sources[index]`.
+directories during implicit source discovery. Do not apply it to explicit
+`@source` globs; those are authoritative unless the application or adapter
+supplies its own ignore patterns. `readSourceFile()` treats a file that
+disappeared during a watch cycle as empty and rethrows other read errors.
+`generateSources(generator, files, sources, options?)` runs the generator's
+extractors per indexed file, unions the tokens, then generates once. For indexed
+inputs, keep `files[index]` aligned with `sources[index]`.
 
 These APIs are for adapter authors. Application code should separately install
 the matching scoped `@teacss/*` adapter and its host, then import the adapter

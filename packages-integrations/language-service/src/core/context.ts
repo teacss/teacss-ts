@@ -31,6 +31,7 @@ export class ContextManager {
   private loadingContexts = new Map<string, { lifecycleVersion?: number; loadVersion: number; promise: Promise<UnoContext> }>();
   private contextLoadVersions = new Map<string, number>();
   private contextReloadDisposers = new Map<TeacssPluginContext<UserConfig<any>>, () => void>();
+  private failedConfigSources = new Map<string, string[]>();
   private discoveredConfigs = new Set<string>();
   private yarnPnpSetupFailures = new Set<string>();
   private lifecycleVersion = 0;
@@ -128,6 +129,7 @@ export class ContextManager {
     if (context === undefined) return;
 
     this.contextsMap.delete(configDir);
+    this.failedConfigSources.delete(configDir);
     this.syncConfigSources();
     if (!context) return;
 
@@ -138,7 +140,9 @@ export class ContextManager {
   }
 
   private syncConfigSources() {
-    const sources = Array.from(new Set(this.contexts.flatMap((context) => context.getConfigFileList())));
+    const activeSources = this.contexts.flatMap((context) => context.getConfigFileList());
+    const failedSources = Array.from(this.failedConfigSources.values()).flat();
+    const sources = Array.from(new Set([...activeSources, ...failedSources]));
     this.configSources.splice(0, this.configSources.length, ...sources);
   }
 
@@ -228,10 +232,12 @@ export class ContextManager {
       if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
       this.warn(`⚠️ Error on loading config. Config directory: ${dir}`);
       this.warn(String(e.stack ?? e));
+      this.failedConfigSources.set(dir, context.getConfigFileList());
       return this.finishLoading(dir, null, lifecycleVersion, loadVersion);
     }
 
     if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
+    this.failedConfigSources.delete(dir);
 
     if (!sources.length) {
       this.log(`ℹ️ No config sources found in ${dir}`);

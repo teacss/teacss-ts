@@ -52,4 +52,10 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[[10px]")).toEqual(undefined);
     expect(decodeArbitraryValue(undefined as unknown as string)).toEqual(undefined);
   });
+
+  it("decodes long attr identifiers without quadratic rescanning", () => {
+    const attribute = `data${"_x".repeat(19_999)}`;
+
+    expect(decodeArbitraryValue(`[attr(${attribute}_x)]`)).toEqual(`attr(${attribute} x)`);
+  }, 750);
 });

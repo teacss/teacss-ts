@@ -16,6 +16,10 @@ const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;
 const CSS_RE = /\.css$/;
 const NAMESPACE = "teacss";
 
+function sourceScan(filesystem: string[] | undefined): { globs: string[]; ignore: string[] } {
+  return filesystem === undefined ? { globs: defaultFilesystemGlobs, ignore: DEFAULT_SOURCE_IGNORE } : { globs: filesystem, ignore: [] };
+}
+
 /**
  * Bun plugin for TeaCSS. Use it with `Bun.build` (or a `bunfig.toml` preload):
  *
@@ -82,8 +86,8 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
       build.onLoad({ filter: /.*/, namespace: NAMESPACE }, () =>
         trackLoad(async () => {
           const config = await ctx.getConfig();
-          const globs = config.content?.filesystem ?? defaultFilesystemGlobs;
-          const files = await glob(globs, { cwd: scanRoot(), absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
+          const { globs, ignore } = sourceScan(config.content?.filesystem);
+          const files = await glob(globs, { cwd: scanRoot(), absolute: true, ignore });
           const sources = files.map(readSourceFile);
           const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
           return { contents: css, loader: "css" as const };
@@ -177,8 +181,8 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   }
 
   async function sourceFiles(): Promise<string[]> {
-    const globs = ctx.generator.config.content?.filesystem ?? defaultFilesystemGlobs;
-    return await glob(globs, { cwd: scanRoot(), absolute: true, ignore: DEFAULT_SOURCE_IGNORE });
+    const { globs, ignore } = sourceScan(ctx.generator.config.content?.filesystem);
+    return await glob(globs, { cwd: scanRoot(), absolute: true, ignore });
   }
 
   function configForBuild(config: UserConfig<object>): UserConfig<object> {
