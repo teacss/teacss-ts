@@ -39,14 +39,16 @@ describe("concept/classes", () => {
     expect(html.includes(">defineRecipe</strong>")).toEqual(false);
     expect(html.includes(">dr</strong>")).toEqual(false);
     expect(html.includes("short for")).toEqual(false);
-    expect(html.includes("styles")).toEqual(true);
+    expect(html.includes("Choose a className mode")).toEqual(true);
     expect(html.includes("parts")).toEqual(true);
+    expect(html.includes("<code>styles</code>")).toEqual(true);
     expect(html.includes("styleKeys")).toEqual(true);
+    expect(html.includes("classKeys")).toEqual(true);
     expect(html.includes("not a top-level alias")).toEqual(true);
     expect(html.includes("cannot be a variant name")).toEqual(true);
     expect(html.includes("ordinary variant name")).toEqual(true);
     expect(html.includes("string or resolvers")).toEqual(true);
-    expect(html.includes("style target maps")).toEqual(true);
+    expect(html.includes("class target maps")).toEqual(true);
     expect(html.includes("same mode")).toEqual(true);
     expect(html.includes("VariantProps")).toEqual(true);
     expect(html.includes("ClassProp")).toEqual(true);
@@ -57,7 +59,7 @@ describe("concept/classes", () => {
     expect(html.includes("Core and preset rules remain utilities")).toEqual(true);
   });
 
-  it("renders single-element, multi-element, and inherited-style recipes", () => {
+  it("renders single-element, multi-element, and inherited-class recipes", () => {
     const html = renderToStaticMarkup(<Classes />);
     const single = classNameFor(html, "single");
 

@@ -61,7 +61,7 @@ import { cn, recipe } from "teacss";
 cn("p:2", "p:4"); // "p:4"
 
 const badge = recipe({
-  styles: "d:inline-flex p:2",
+  className: "d:inline-flex p:2",
   variants: {
     tone: {
       info: "bg-color:blue-100 text-color:blue-900",
@@ -86,7 +86,7 @@ TeaCSS, `recipe` creates runtime class recipes.
   [property reference](references/properties/index.md)
 - Gradients, filters, shadows, transforms, animation, overflow, and SVG:
   [composition](references/composition.md)
-- `cn`, `recipe`, variants, named styles, compounds, types, and extension:
+- `cn`, `recipe`, variants, named classes, compounds, types, and extension:
   [runtime classes](references/classes.md)
 - Icons and long-form articles: [optional presets](references/presets.md)
 - Astro, Rsbuild, Bun, PostCSS, and CLI:

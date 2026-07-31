@@ -10,7 +10,7 @@ const fixtureDefiner = createDefiner({
 
 function assertSourceEntryInference() {
   const normal = normalRecipe({
-    styles: {
+    className: {
       root: "",
       icon: "",
     },
@@ -23,7 +23,7 @@ function assertSourceEntryInference() {
     },
   });
   const generated = fixtureDefiner({
-    styles: {
+    className: {
       root: "",
     },
     variants: {
@@ -38,7 +38,7 @@ function assertSourceEntryInference() {
     merge: (...inputs) => inputs.join(" > "),
   });
   const custom = customRecipe({
-    styles: {
+    className: {
       root: "",
     },
     variants: {
@@ -50,7 +50,7 @@ function assertSourceEntryInference() {
     },
   });
   const callableOptions = Object.assign(() => undefined, { merge: () => "" });
-  const callableDefinition = Object.assign(() => undefined, { styles: { root: "" } });
+  const callableDefinition = Object.assign(() => undefined, { className: { root: "" } });
   const callableRecipeProps = Object.assign(() => undefined, { tone: "neutral" as const });
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
 
@@ -123,7 +123,7 @@ function assertNamedInterfaceInference() {
   const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
   const recipe = fixtureDefiner({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
-    styles: { icon: "", root: "" } as Parts,
+    className: { icon: "", root: "" } as Parts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -214,22 +214,22 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  fixtureDefiner({ styles, variants: optionalInvalidVariants });
+  fixtureDefiner({ className: styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use known styles.
-  fixtureDefiner({ styles, variants: unionInvalidVariants });
+  fixtureDefiner({ className: styles, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  fixtureDefiner({ styles, variants: unionInvalidValueVariants });
+  fixtureDefiner({ className: styles, variants: unionInvalidValueVariants });
 
-  // @ts-expect-error Callable objects cannot masquerade as public styles records.
-  fixtureDefiner({ styles: callableParts });
+  // @ts-expect-error Callable objects cannot masquerade as public className records.
+  fixtureDefiner({ className: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  fixtureDefiner({ styles, variants: { tone: { neutral: callableTarget } } });
+  fixtureDefiner({ className: styles, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  fixtureDefiner({ compoundVariants: [callableCompoundEntry], styles, variants: { tone: { neutral: { root: "" } } } });
+  fixtureDefiner({ className: styles, compoundVariants: [callableCompoundEntry], variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;

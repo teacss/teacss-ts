@@ -53,7 +53,7 @@ createDefiner({ merge: () => "", unknown: undefined });
 fixtureDefiner({
   // @ts-expect-error Arbitrary functions are not branded recipes.
   extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
-  styles: {
+  className: {
     root: "",
   },
 });
@@ -67,13 +67,13 @@ const forgedCarrierProps: VariantProps<typeof forgedCarrierFunction> = { tone: "
 fixtureDefiner({
   // @ts-expect-error A copied legacy carrier signature is not an extendable Recipe.
   extend: forgedCarrierFunction,
-  styles: {
+  className: {
     root: "",
   },
 });
 
 const choices = fixtureDefiner({
-  styles: {
+  className: {
     root: "",
   },
   variants: {
@@ -87,64 +87,75 @@ const choices = fixtureDefiner({
 choices({ tone: "missing" });
 
 // @ts-expect-error Package declarations reject unknown targets.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
 const oldPartsDefinition = {
   parts: {
     root: "",
   },
 };
+const oldStylesDefinition = {
+  styles: {
+    root: "",
+  },
+};
 const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
-const singleParent = fixtureDefiner({ styles: "" });
-const multiParent = fixtureDefiner({ styles: { icon: "" } });
+const singleParent = fixtureDefiner({ className: "" });
+const multiParent = fixtureDefiner({ className: { icon: "" } });
 
-// @ts-expect-error Published declarations still require styles without extend.
+// @ts-expect-error Published declarations still require className without extend.
 fixtureDefiner({});
 
-// @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; compound broadcasts use styleKeys.
+// @ts-expect-error Published declarations reject the retired top-level styles field rather than accepting a compatibility alias.
+fixtureDefiner(oldStylesDefinition);
+
+// @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; compound broadcasts use classKeys.
 fixtureDefiner(oldPartsDefinition);
 
-// @ts-expect-error Published declarations require a string-or-object styles union to be narrowed.
-fixtureDefiner({ styles: ambiguousStyles });
+// @ts-expect-error Published declarations require a string-or-object className union to be narrowed.
+fixtureDefiner({ className: ambiguousStyles });
 
-// @ts-expect-error Published declarations reject object styles when extending a single-element parent.
-fixtureDefiner({ extend: singleParent, styles: { icon: "" } });
+// @ts-expect-error Published declarations reject object className when extending a single-element parent.
+fixtureDefiner({ className: { icon: "" }, extend: singleParent });
 
-// @ts-expect-error Published declarations reject string styles when extending a multi-element parent.
-fixtureDefiner({ extend: multiParent, styles: "" });
+// @ts-expect-error Published declarations reject string className when extending a multi-element parent.
+fixtureDefiner({ className: "", extend: multiParent });
 
 // @ts-expect-error Published declarations reject unknown broadcast targets.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root", "missing"], className: "p:2" }] });
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "missing"], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require at least one broadcast target.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: [], className: "p:2" }] });
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "p:2" }] });
 
 // @ts-expect-error Published declarations reject duplicate broadcast targets.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root", "root"], className: "p:2" }] });
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "root"], className: "p:2" }] });
 
-// @ts-expect-error Published declarations require broadcast styleKeys to be an array.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: "root", className: "p:2" }] });
+// @ts-expect-error Published declarations require broadcast classKeys to be an array.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: "root", className: "p:2" }] });
 
-// @ts-expect-error Published declarations require a primitive string when styleKeys is present.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: ["p:2"] }] });
+// @ts-expect-error Published declarations require a primitive string when classKeys is present.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: ["p:2"] }] });
 
-// @ts-expect-error Published declarations do not combine broadcast styleKeys with the precise target-map form.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: { root: "p:2" } }] });
+// @ts-expect-error Published declarations do not combine broadcast classKeys with the precise target-map form.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: { root: "p:2" } }] });
 
-// @ts-expect-error Single-element compound entries cannot use styleKeys.
-fixtureDefiner({ styles: "", compoundVariants: [{ styleKeys: ["root"], className: "p:2" }] });
+// @ts-expect-error Single-element compound entries cannot use classKeys.
+fixtureDefiner({ className: "", compoundVariants: [{ classKeys: ["root"], className: "p:2" }] });
 
-const optionalStyleKeysCompound: { styleKeys?: readonly ["root"]; className: string } = {
+const optionalClassKeysCompound: { classKeys?: readonly ["root"]; className: string } = {
   className: "p:2",
 };
-// @ts-expect-error Published declarations reject optional styleKeys because the compound output form must be statically stable.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [optionalStyleKeysCompound] });
+// @ts-expect-error Published declarations reject optional classKeys because the compound output form must be statically stable.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [optionalClassKeysCompound] });
 
-// @ts-expect-error Legacy nested parts is not a compatibility alias for the styleKeys selector.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+// @ts-expect-error Legacy nested styleKeys is not a compatibility alias for the classKeys selector.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: "p:2" }] });
 
-// @ts-expect-error styleKeys is reserved for compound broadcast targets, not variant names.
-fixtureDefiner({ styles: { root: "" }, variants: { styleKeys: { visible: { root: "" } } } });
+// @ts-expect-error Legacy nested parts is not a compatibility alias for the classKeys selector.
+fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+
+// @ts-expect-error classKeys is reserved for compound broadcast targets, not variant names.
+fixtureDefiner({ className: { root: "" }, variants: { classKeys: { visible: { root: "" } } } });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };
@@ -165,70 +176,70 @@ const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = { 
 const unionChoices = (Math.random() > 0.5 ? { neutral: { root: "" } } : { accent: { root: "" } }) as
   | { neutral: { root: string } }
   | { accent: { root: string } };
-const firstParent = fixtureDefiner({ styles: { root: "", icon: "" } });
-const secondParent = fixtureDefiner({ styles: { root: "", label: "" } });
+const firstParent = fixtureDefiner({ className: { root: "", icon: "" } });
+const secondParent = fixtureDefiner({ className: { root: "", label: "" } });
 const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
 const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
 // @ts-expect-error Published declarations reject optional part keys.
-fixtureDefiner({ styles: optionalParts });
+fixtureDefiner({ className: optionalParts });
 
 // @ts-expect-error Published declarations reject open string part indexes.
-fixtureDefiner({ styles: openParts });
+fixtureDefiner({ className: openParts });
 
 // @ts-expect-error Published declarations reject open numeric part indexes.
-fixtureDefiner({ styles: numericOpenParts });
+fixtureDefiner({ className: numericOpenParts });
 
 // @ts-expect-error Published declarations reject template part indexes.
-fixtureDefiner({ styles: templateOpenParts });
+fixtureDefiner({ className: templateOpenParts });
 
 // @ts-expect-error Published declarations reject union-valued part schemas.
-fixtureDefiner({ styles: unionParts });
+fixtureDefiner({ className: unionParts });
 
 // @ts-expect-error Published declarations reject optional variant keys.
-fixtureDefiner({ styles: { root: "" }, variants: optionalVariants });
+fixtureDefiner({ className: { root: "" }, variants: optionalVariants });
 
 // @ts-expect-error Published declarations reject open variant indexes.
-fixtureDefiner({ styles: { root: "" }, variants: openVariants });
+fixtureDefiner({ className: { root: "" }, variants: openVariants });
 
 // @ts-expect-error Published declarations reject open numeric variant indexes.
-fixtureDefiner({ styles: { root: "" }, variants: numericOpenVariants });
+fixtureDefiner({ className: { root: "" }, variants: numericOpenVariants });
 
 // @ts-expect-error Published declarations reject template variant indexes.
-fixtureDefiner({ styles: { root: "" }, variants: templateOpenVariants });
+fixtureDefiner({ className: { root: "" }, variants: templateOpenVariants });
 
 // @ts-expect-error Published declarations reject union-valued variant schemas.
-fixtureDefiner({ styles: { root: "" }, variants: unionVariants });
+fixtureDefiner({ className: { root: "" }, variants: unionVariants });
 
 // @ts-expect-error Published declarations reject optional choice keys.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: optionalChoices } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: optionalChoices } });
 
 // @ts-expect-error Published declarations reject open choice indexes.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: openChoices } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: openChoices } });
 
 // @ts-expect-error Published declarations reject open numeric choice indexes.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: numericOpenChoices } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: numericOpenChoices } });
 
 // @ts-expect-error Published declarations reject template choice indexes.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: templateOpenChoices } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: templateOpenChoices } });
 
 // @ts-expect-error Published declarations reject union-valued choice schemas.
-fixtureDefiner({ styles: { root: "" }, variants: { tone: unionChoices } });
+fixtureDefiner({ className: { root: "" }, variants: { tone: unionChoices } });
 
 // @ts-expect-error Published declarations reject union-valued parents.
-fixtureDefiner({ extend: unionParent, styles: { root: "" } });
+fixtureDefiner({ className: { root: "" }, extend: unionParent });
 
 // @ts-expect-error Published declarations require conditional parents to be narrowed.
-fixtureDefiner({ extend: optionalParent, styles: { root: "" } });
+fixtureDefiner({ className: { root: "" }, extend: optionalParent });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ part spelling.
-fixtureDefiner({ styles: { root: "", __proto__: "not-an-own-part" } });
+fixtureDefiner({ className: { root: "", __proto__: "not-an-own-part" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ variant spelling.
-fixtureDefiner({ styles: { root: "" }, variants: { __proto__: { enabled: {} } } });
+fixtureDefiner({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
-fixtureDefiner({ styles: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+fixtureDefiner({ className: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 
 void createDefinerFromTeacss;
 void removedDr;

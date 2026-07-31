@@ -73,36 +73,42 @@ once from the official `cn`. `@teacss/classes` exports
 create and export their own definer. `createDefiner` is not exported from
 `teacss`.
 
-Every recipe definition without `extend` owns `styles`. A primitive string
-selects single-element mode: variant choices and compound `className` values
-are primitive strings, the recipe call returns the merged string directly, and
-caller `className` belongs to that call. A non-empty object selects
-multi-element mode: all keys are ordinary named styles (`root` is not required
-or special), variant choices are always style-target maps, and the recipe call
-returns lazy style resolvers. A multi-element compound either uses a non-empty
-`className` target map or broadcasts one primitive-string `className` through a
-non-empty, dense, unique `styleKeys` array of declared or inherited effective
-style names. The forms are mutually exclusive and matching compounds contribute
-in declaration order. An extending child may omit `styles` to inherit the
-parent mode, base fragments, and existing named styles. If declared, child
-`styles` must keep the same mode; an object child may add names. A style resolver
-accepts all selections plus `ClassProp`; its local selections and `className`
-affect only that invocation, and compounds are re-evaluated without mutating
-siblings. Nested `compoundVariants[].styleKeys` is supported, but the retired
-top-level definition field `parts` is not an alias. `ClassProp` exposes optional
-`className` only, `class` is never an alias, and `class`, `className`, plus
-`styleKeys` are reserved variant names. `parts` remains available as an ordinary
-variant name.
+Every recipe definition without `extend` owns a top-level `className`. A
+primitive string selects single-element mode: variant choices and compound
+`className` values are primitive strings, the recipe call returns the merged
+string directly, and caller `className` belongs to that call. A non-empty
+object selects multi-element mode: all keys are ordinary named classes (`root`
+is not required or special), variant choices are always class-target maps, and
+the recipe call returns lazy named resolvers. A multi-element compound either
+uses a non-empty `className` target map or broadcasts one primitive-string
+`className` through a non-empty, dense, unique `classKeys` array of declared or
+inherited effective class names. The forms are mutually exclusive and matching
+compounds contribute in declaration order. An extending child may omit
+`className` to inherit the parent mode, base fragments, and existing named
+classes. If declared, child `className` must keep the same mode; an object child
+may add names. A named resolver accepts all selections plus `ClassProp`; its
+local selections and `className` affect only that invocation, and compounds
+are re-evaluated without mutating siblings.
+
+Interpret `className` at its structural boundary: `definition.className`
+supplies base classes and selects the recipe mode;
+`compoundVariants[].className` supplies a compound output; and caller
+`className` belongs to a single-element recipe call or one named resolver.
+Nested `compoundVariants[].classKeys` is the only broadcast target selector.
+The retired top-level `styles` field and former nested `parts` selector are not
+aliases. `ClassProp` exposes optional `className` only, `class` is never an
+alias, and `class`, `className`, plus `classKeys` are reserved variant names.
+`parts`, `styles`, and `styleKeys` remain available as ordinary variant names.
 
 A one-sided boolean variant remains boolean-capable: the declared side is
 branch-backed, while the opposite boolean is a branchless state that emits no
-fragment but can drive defaults, recipe or style-local selections, and
+fragment but can drive defaults, recipe or resolver-local selections, and
 compounds. The undeclared opposite string remains invalid. Keep responsive
 behavior in static
 suffix conditions such as `p:4@md`; do not invent responsive recipe props.
 Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
 `className`, and pass it to the single-element recipe call or the selected
-multi-element style resolver.
+multi-element named resolver.
 
 Extension accepts one parent created by the exact same definer, and every child
 inherits or explicitly keeps the parent's primitive-string or object mode.

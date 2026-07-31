@@ -22,15 +22,16 @@ Most applications should use `recipe` from `teacss`. It is pre-bound to
 the official standard-and-icon `cn`, so conflicts are resolved inside each
 recipe output.
 
-Use a primitive string for `styles` when a recipe styles one element. Variant
-choices and compound outputs are strings, and calling the recipe returns the
-merged string directly. The call also accepts `className`:
+Use a primitive string for the top-level `className` when a recipe styles one
+element. Variant choices and compound outputs are strings, and calling the
+recipe returns the merged string directly. The call also accepts caller
+`className`:
 
 ```ts
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center rd:full p-x:2",
+  className: "d:inline-flex align-items:center rd:full p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -57,14 +58,15 @@ function badgeClassName({ className, ...variants }: BadgeProps) {
 }
 ```
 
-Use a non-empty object for `styles` when a recipe has multiple elements. There
-is no distinguished or required `root` key: every declared key is an ordinary
-style name and becomes a resolver in the result. Variant choices target those
-names with maps; compounds support a targeted map or a shared broadcast:
+Use a non-empty object for the top-level `className` when a recipe has multiple
+elements. There is no distinguished or required `root` key: every declared key
+is an ordinary named class and becomes a resolver in the result. Variant
+choices target those names with maps; compounds support a targeted map or a
+shared broadcast:
 
 ```ts
 const button = recipe({
-  styles: {
+  className: {
     container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
     label: "",
@@ -101,7 +103,7 @@ const button = recipe({
     },
     {
       disabled: true,
-      styleKeys: ["container", "icon"],
+      classKeys: ["container", "icon"],
       className: "opacity:80",
     },
   ],
@@ -121,27 +123,34 @@ large.label();
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
-  const styles = button(variants);
-  return styles.container({ className });
+  const classes = button(variants);
+  return classes.container({ className });
 }
 ```
 
-For an object-style recipe, the recipe call accepts only shared variant
+For an object-form recipe, the recipe call accepts only shared variant
 selections. Each resolver accepts all recipe selections plus `ClassProp`; its
 local selections and `className` apply only to that resolver invocation.
 Compounds are re-evaluated against that local selection without mutating the
-captured recipe result or sibling resolvers. A string-style recipe has no
+captured recipe result or sibling resolvers. A string-form recipe has no
 resolver layer, so its recipe call accepts `className` and returns a string.
 
-Multi-element variant choices are always style-target maps. Each compound uses
+Multi-element variant choices are always class-target maps. Each compound uses
 exactly one of two forms: a non-empty `className` target map, or a
-primitive-string `className` paired with a non-empty `styleKeys` array that
-broadcasts the class to every listed effective style. `styleKeys` may contain
-declared or inherited style names and must be dense, duplicate-free, and free
-of unknown names. Matching entries contribute to the selected styles in
-compound declaration order. The two forms cannot be combined. `styleKeys` is
-reserved as a variant name, while `parts` is available as an ordinary variant
-name.
+primitive-string `className` paired with a non-empty `classKeys` array that
+broadcasts the class to every listed effective named class. `classKeys` may
+contain declared or inherited class names and must be dense, duplicate-free,
+and free of unknown names. Matching entries contribute to the selected classes
+in compound declaration order. The two forms cannot be combined. `classKeys`
+is reserved as a variant name, while `parts`, `styles`, and `styleKeys` are
+available as ordinary variant names.
+
+The field name `className` is intentionally reused only at distinct
+boundaries: top-level `definition.className` supplies base classes and selects
+string or object mode; `compoundVariants[].className` supplies a compound
+output; and caller `className` is accepted by a single-element recipe call or a
+named resolver. A multi-element recipe call does not accept caller
+`className`.
 
 The one-sided `disabled` variant above is boolean-capable. `true` is
 branch-backed and emits its fragment; boolean `false` is a distinct branchless
@@ -154,9 +163,9 @@ suffix conditions such as `p:4@md` and `bg-color:blue-600@hover`; recipe props
 do not introduce responsive objects.
 
 Recipes extend one parent created by the exact same definer. An extending child
-may omit `styles` to inherit the parent's string or object mode, base fragments,
-and existing named styles. If a child declares `styles`, it must preserve that
-mode; an object child may add new names:
+may omit `className` to inherit the parent's string or object mode, base
+fragments, and existing named classes. If a child declares `className`, it must
+preserve that mode; an object child may add new names:
 
 ```ts
 const primaryButton = recipe({
@@ -172,25 +181,26 @@ const primaryButton = recipe({
 
 const strongBadge = recipe({
   extend: badge,
-  styles: "font-weight:700",
+  className: "font-weight:700",
 });
 ```
 
 Typed definitions require one finite, statically stable schema. Optional,
-union-valued, or open index-signature key sets for object `styles`, `variants`,
-or variant choices are rejected because they could promise resolvers or
-selections absent from the runtime branch. A `string | object` styles value and
-a union-typed `extend` parent must be narrowed before calling `recipe()`. Finite
-required named interfaces are accepted without an artificial string index
-signature. `__proto__` is reserved as a statically unsafe schema name because
-ordinary object-literal syntax does not create a predictable own property for
-it; an explicitly constructed null-prototype runtime record can still carry
-that own name safely.
+union-valued, or open index-signature key sets for object-form `className`,
+`variants`, or variant choices are rejected because they could promise
+resolvers or selections absent from the runtime branch. A `string | object`
+`className` value and a union-typed `extend` parent must be narrowed before
+calling `recipe()`. Finite required named interfaces are accepted without an
+artificial string index signature. `__proto__` is reserved as a statically
+unsafe schema name because ordinary object-literal syntax does not create a
+predictable own property for it; an explicitly constructed null-prototype
+runtime record can still carry that own name safely.
 
-Every definition without `extend` requires its own `styles` field. An explicitly
-declared object `styles` value must contain at least one key. The superseded
-top-level definition field `parts` is not accepted as a compatibility alias;
-it is distinct from supported nested `compoundVariants[].styleKeys`.
+Every definition without `extend` requires its own `className` field. An
+explicitly declared object `className` value must contain at least one key. The
+retired top-level definition field `styles` and former nested compound selector
+`parts` are not compatibility aliases; broadcast compounds use
+`compoundVariants[].classKeys`.
 
 ### Definer creation
 
@@ -205,7 +215,7 @@ export const merge = createMerger({ conflicts, plugins });
 export const recipe = createDefiner({ merge });
 
 export const libraryButton = recipe({
-  styles: "p:2",
+  className: "p:2",
 });
 ```
 

@@ -2,7 +2,7 @@ import { type ClassValue, createDefiner } from "@teacss/classes";
 import { recipe as normalRecipe } from "teacss";
 
 export const normalParent = normalRecipe({
-  styles: {
+  className: {
     root: "d:block p:1",
     icon: "inline-size:4x color:gray-500",
   },
@@ -26,7 +26,7 @@ export const normalParent = normalRecipe({
 });
 
 export const normalSingleParent = normalRecipe({
-  styles: "d:inline-flex p:1",
+  className: "d:inline-flex p:1",
   variants: {
     tone: {
       neutral: "text-color:gray-700",
@@ -46,7 +46,7 @@ export const customRecipe = createDefiner({
 });
 
 export const customParent = customRecipe({
-  styles: {
+  className: {
     root: "custom-parent-base",
     icon: "custom-parent-icon",
   },

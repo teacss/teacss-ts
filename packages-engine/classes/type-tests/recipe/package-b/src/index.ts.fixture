@@ -41,7 +41,7 @@ interface InvalidValueUnionVariants {
 
 const namedInterfaceRecipe = customRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
-  styles: { icon: "named-icon", root: "named-root" } as NamedParts,
+  className: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
     tone: {
       accent: { icon: "named-accent" },
@@ -52,7 +52,7 @@ const namedInterfaceRecipe = customRecipe({
 
 const normalChild = normalRecipe({
   extend: normalParent,
-  styles: {
+  className: {
     root: "d:flex p:3",
     label: "p:1",
   },
@@ -94,7 +94,7 @@ const normalChild = normalRecipe({
     {
       tone: "accent",
       size: "large",
-      styleKeys: ["icon", "label"],
+      classKeys: ["icon", "label"],
       className: "outline-width:1",
     },
   ],
@@ -102,7 +102,7 @@ const normalChild = normalRecipe({
 
 const normalNested = normalRecipe({
   extend: normalChild,
-  styles: {
+  className: {
     root: "",
     badge: "p:1",
   },
@@ -137,7 +137,7 @@ const normalSingleChild = normalRecipe({
 });
 
 const exactOptionalRecipe = normalRecipe({
-  styles: {
+  className: {
     root: "",
   },
   variants: {
@@ -150,12 +150,12 @@ const exactOptionalRecipe = normalRecipe({
   },
 });
 
-const partsVariantRecipe = normalRecipe({
-  styles: {
+const styleKeysVariantRecipe = normalRecipe({
+  className: {
     root: "d:flex",
   },
   variants: {
-    parts: {
+    styleKeys: {
       active: {
         root: "opacity:100",
       },
@@ -163,15 +163,15 @@ const partsVariantRecipe = normalRecipe({
   },
   compoundVariants: [
     {
-      parts: "active",
-      styleKeys: ["root"],
+      styleKeys: "active",
+      classKeys: ["root"],
       className: "outline-width:1",
     },
   ],
 });
 
 normalRecipe({
-  styles: {
+  className: {
     root: "",
   },
   variants: undefined,
@@ -198,14 +198,14 @@ const customChild = customRecipe({
     },
     {
       tone: "base",
-      styleKeys: ["root", "icon"],
+      classKeys: ["root", "icon"],
       className: "custom-broadcast",
     },
   ],
 });
 
 function assertDeclarationInference() {
-  const wideStyleKeys = [
+  const wideClassKeys = [
     "style00",
     "style01",
     "style02",
@@ -271,12 +271,12 @@ function assertDeclarationInference() {
     "style62",
     "style63",
   ] as const;
-  const wideStyles = {} as { readonly [StyleKey in (typeof wideStyleKeys)[number]]: string };
+  const wideStyles = {} as { readonly [ClassKey in (typeof wideClassKeys)[number]]: string };
   normalRecipe({
-    styles: wideStyles,
+    className: wideStyles,
     compoundVariants: [
       {
-        styleKeys: wideStyleKeys,
+        classKeys: wideClassKeys,
         className: "outline-width:1",
       },
     ],
@@ -299,7 +299,7 @@ function assertDeclarationInference() {
     className: "p:8",
   };
   const exactOptionalStyles = exactOptionalRecipe({ tone: undefined });
-  const partsVariantStyles = partsVariantRecipe({ parts: "active" });
+  const styleKeysVariantStyles = styleKeysVariantRecipe({ styleKeys: "active" });
   const explicitUndefinedProps: NormalVariantProps<typeof exactOptionalRecipe> = {
     tone: undefined,
   };
@@ -333,7 +333,7 @@ function assertDeclarationInference() {
   exactOptionalRecipe(explicitUndefinedProps);
   exactOptionalRecipe.call(undefined, { tone: undefined });
   exactOptionalRecipe.apply(undefined, [{ tone: undefined }]);
-  partsVariantStyles.root({ parts: null });
+  styleKeysVariantStyles.root({ styleKeys: null });
 
   type NormalSingleProps = NormalVariantProps<typeof normalSingleChild>;
   type NormalSingleReturn = Assert<Equal<typeof normalSingleClassName, string>>;
@@ -344,7 +344,7 @@ function assertDeclarationInference() {
   void (0 as unknown as NormalSingleClassNameIsNotVariant);
 
   normalRecipe({
-    styles: {
+    className: {
       root: "",
     },
     variants: {
@@ -361,7 +361,7 @@ function assertDeclarationInference() {
   // @ts-expect-error Built declarations reject unknown named compound targets.
   customRecipe({
     compoundVariants: invalidNamedCompounds,
-    styles: { icon: "", root: "" } as NamedParts,
+    className: { icon: "", root: "" } as NamedParts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -377,7 +377,7 @@ function assertDeclarationInference() {
   };
 
   customRecipe({
-    styles: { icon: "", root: "" } as NamedParts,
+    className: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
   });
@@ -392,7 +392,7 @@ function assertDeclarationInference() {
   type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
   type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon">>;
-  type PartsVariantKeys = Assert<Equal<keyof NormalVariantProps<typeof partsVariantRecipe>, "parts">>;
+  type StyleKeysVariantKeys = Assert<Equal<keyof NormalVariantProps<typeof styleKeysVariantRecipe>, "styleKeys">>;
   void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
   void (0 as unknown as NormalVariantKeys);
@@ -401,7 +401,7 @@ function assertDeclarationInference() {
   void (0 as unknown as ExactOptionalParameters);
   void (0 as unknown as ExactOptionalReturn);
   void (0 as unknown as CustomPartKeys);
-  void (0 as unknown as PartsVariantKeys);
+  void (0 as unknown as StyleKeysVariantKeys);
 
   // @ts-expect-error Child choices do not mutate the package A parent declaration.
   normalParent({ tone: "accent" });
@@ -454,11 +454,11 @@ export function runRecipeFixture(): void {
 
   assertEqual("normal single", normalSingle, "d:inline-flex text-color:blue-700 p:4");
 
-  const partsVariantRoot = partsVariantRecipe({
-    parts: "active",
+  const styleKeysVariantRoot = styleKeysVariantRecipe({
+    styleKeys: "active",
   }).root();
 
-  assertEqual("parts variant with styleKeys", partsVariantRoot, "d:flex opacity:100 outline-width:1");
+  assertEqual("styleKeys variant with classKeys", styleKeysVariantRoot, "d:flex opacity:100 outline-width:1");
 
   const customStyles = customChild({
     tone: "base",
@@ -480,7 +480,7 @@ export function runRecipeFixture(): void {
       normalLabel,
       normalRoot,
       normalSingle,
-      partsVariantRoot,
+      styleKeysVariantRoot,
     }),
   );
 }

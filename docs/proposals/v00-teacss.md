@@ -327,15 +327,15 @@ recipe model.
 
 The normal application definer is `teacss#recipe`. It is bound once to the
 exact official `cn`, so standard and icon conflicts resolve independently
-inside every resolved style.
+inside every resolved class.
 
-A primitive-string `styles` value defines a single-element recipe:
+A primitive-string top-level `className` value defines a single-element recipe:
 
 ```ts
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center p:2",
+  className: "d:inline-flex align-items:center p:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -369,11 +369,11 @@ strings. The recipe call accepts shared selections plus `ClassProp` and returns
 the merged class string directly. `className` is appended for that call;
 `class` is never an alias.
 
-A non-empty object `styles` value defines a multi-element recipe:
+A non-empty object top-level `className` value defines a multi-element recipe:
 
 ```ts
 const button = recipe({
-  styles: {
+  className: {
     control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
     label: "",
@@ -410,62 +410,70 @@ const button = recipe({
     },
     {
       disabled: true,
-      styleKeys: ["control", "icon"],
+      classKeys: ["control", "icon"],
       className: "opacity:80",
     },
   ],
 });
-const styles = button({
+const classes = button({
   size: "large",
 });
 
-styles.control({
+classes.control({
   disabled: true,
   className: "p:6",
 });
-styles.icon();
-styles.label();
+classes.icon();
+classes.label();
 ```
 
-Every object key is an ordinary named style. `root` is allowed but has no
+Every object key is an ordinary named class. `root` is allowed but has no
 special meaning and is not required. Multi-element variant choices are always
-style-target maps; omitted targets contribute nothing. Each compound uses
+class-target maps; omitted targets contribute nothing. Each compound uses
 exactly one of two forms: a non-empty `className` target map, or a
-primitive-string `className` paired with a non-empty `styleKeys` array that
-broadcasts the class to every listed effective style. The array may name styles
-declared by the current recipe or inherited from its parent, and it must be
-dense, non-empty, duplicate-free, and free of unknown names. The forms are
-mutually exclusive. Matching compounds contribute to their selected styles in
-compound declaration order.
+primitive-string `className` paired with a non-empty `classKeys` array that
+broadcasts the class to every listed effective named class. The array may name
+classes declared by the current recipe or inherited from its parent, and it
+must be dense, non-empty, duplicate-free, and free of unknown names. The forms
+are mutually exclusive. Matching compounds contribute to their selected
+classes in compound declaration order.
 
 The recipe call captures shared selections and lazily returns one readonly
-resolver per effective named style.
+resolver per effective named class.
 
-Each style resolver accepts every effective variant plus `ClassProp`. A local
+Each named resolver accepts every effective variant plus `ClassProp`. A local
 selection overlays the captured recipe selection for that invocation only,
 re-evaluating compounds without changing sibling resolvers or later calls.
 `className` is read and appended only by the selected resolver; a multi-element
 recipe call does not accept `class` or `className`.
-`class`, `className`, and `styleKeys` are reserved variant names; `parts` is
-available as an ordinary variant name. The reserved style names cannot be
-declared as object-form styles. Nested `compoundVariants[].styleKeys` is the
-broadcast target selector described above. The retired top-level definition
-field `parts` remains rejected rather than being treated as an alias for
-`styles`.
+`class`, `className`, and `classKeys` are reserved variant names; `parts`,
+`styles`, and `styleKeys` are available as ordinary variant names. Named class
+keys cannot be `class`, `className`, `then`, `toJSON`, `toString`, or
+`valueOf`. Nested `compoundVariants[].classKeys` is the broadcast target
+selector described above. The retired top-level definition field `styles` and
+former nested `parts` selector are not aliases.
 
-For a definition without `extend`, the top-level `styles` value is the mode
+For a definition without `extend`, the top-level `className` value is the mode
 discriminator: a primitive string means single element, while a non-empty
-object means multiple named styles. An object with only one key still returns a
-style-resolver object. An extending child may omit `styles` and inherit the
-parent's mode and effective named styles. Definition data is compiled into an
-immutable snapshot.
+object means multiple named classes. An object with only one key still returns
+a class-resolver object. An extending child may omit `className` and inherit
+the parent's mode and effective named classes. Definition data is compiled
+into an immutable snapshot.
+
+The repeated `className` spelling is resolved by its boundary.
+`definition.className` supplies base classes and selects the string or object
+mode. `compoundVariants[].className` supplies the compound output: a string in
+single-element mode, and either a named-class target map or a string paired
+with `classKeys` in multi-element mode. Caller `className` is accepted by a
+single-element recipe call or one named resolver; a multi-element recipe call
+itself accepts shared selections only.
 
 A variant whose effective choices include `"true"` or `"false"` is
 boolean-capable. For a one-sided `"true"` variant, boolean `true` is
 branch-backed while boolean `false` is a distinct branchless state. The
 branchless side contributes no variant fragment but remains available to
-defaults, recipe selections, style-local selections, and compound matching. The
-undeclared string `"false"` remains invalid. `null` explicitly disables a
+defaults, recipe selections, resolver-local selections, and compound matching.
+The undeclared string `"false"` remains invalid. `null` explicitly disables a
 selection; omission or `undefined` falls through to the applicable default or
 captured selection.
 
@@ -485,26 +493,26 @@ function badgeClassName({ className, ...variants }: BadgeProps) {
 }
 ```
 
-A multi-element component passes it to the selected style resolver:
+A multi-element component passes it to the selected named resolver:
 
 ```ts
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
 function buttonClassName({ className, ...variants }: ButtonProps) {
-  const styles = button(variants);
-  return styles.control({ className });
+  const classes = button(variants);
+  return classes.control({ className });
 }
 ```
 
 One parent may be extended through the exact definer that created it. A child
-may omit `styles` to inherit the parent's mode, base fragments, and existing
-named styles. If the child declares `styles`, it must keep the same
-primitive-string or object mode; an object child may add new style names:
+may omit `className` to inherit the parent's mode, base fragments, and existing
+named classes. If the child declares `className`, it must keep the same
+primitive-string or object mode; an object child may add new class names:
 
 ```ts
 const primaryBadge = recipe({
   extend: badge,
-  styles: "bg-color:blue-500 text-color:white",
+  className: "bg-color:blue-500 text-color:white",
 });
 
 const primaryButton = recipe({
@@ -519,18 +527,19 @@ const primaryButton = recipe({
 });
 ```
 
-Parent styles, variants, choices, compounds, and defaults are inherited under
-the documented parent-first ordering, while child declarations extend or
-replace their corresponding state. Cross-mode extension is rejected, and
+Parent base classes, variants, choices, compounds, and defaults are inherited
+under the documented parent-first ordering, while child declarations extend
+or replace their corresponding state. Cross-mode extension is rejected, and
 extension chains are flattened at definition time.
 
 Typed definitions require a single finite, statically stable schema. Optional,
-union-valued, or open index-signature key sets for object-form styles, variants,
-or choices are rejected because they would expose resolvers or selections that
-may not exist in the selected runtime branch. A union-typed parent is likewise
-rejected; callers narrow conditional schemas and parents before `recipe()`. Finite
-required named interfaces are accepted without a string index signature.
-`__proto__` is reserved as a statically unsafe schema name.
+union-valued, or open index-signature key sets for object-form `className`
+maps, variants, or choices are rejected because they would expose resolvers or
+selections that may not exist in the selected runtime branch. A union-typed
+parent is likewise rejected; callers narrow conditional schemas and parents
+before `recipe()`. Finite required named interfaces are accepted without a
+string index signature. `__proto__` is reserved as a statically unsafe schema
+name.
 
 `@teacss/classes` exports `createDefiner({ merge })` and no pre-bound
 definer. Each integration binds its own merger and exports the resulting

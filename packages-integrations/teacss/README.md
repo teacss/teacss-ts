@@ -148,7 +148,7 @@ The application entry exports `recipe`, bound once to its exact official
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center rd:full p-x:2",
+  className: "d:inline-flex align-items:center rd:full p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -175,15 +175,15 @@ function badgeClassName({ className, ...variants }: BadgeProps) {
 }
 ```
 
-A primitive string `styles` value selects the single-element form. Its variant
-choices and compound outputs are strings; the recipe call accepts variants plus
-`className` and returns the merged string directly.
+A primitive string top-level `className` value selects the single-element form.
+Its variant choices and compound outputs are strings; the recipe call accepts
+variants plus caller `className` and returns the merged string directly.
 
-Use a non-empty object `styles` value for multiple elements:
+Use a non-empty object top-level `className` value for multiple elements:
 
 ```ts
 const button = recipe({
-  styles: {
+  className: {
     container: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
   },
@@ -219,21 +219,21 @@ const button = recipe({
     },
     {
       disabled: true,
-      styleKeys: ["container", "icon"],
+      classKeys: ["container", "icon"],
       className: "opacity:80",
     },
   ],
 });
 
-const styles = button({
+const classes = button({
   size: "large",
 });
 
-styles.container({
+classes.container({
   disabled: true,
   className: "p:6",
 });
-styles.icon();
+classes.icon();
 
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
@@ -242,14 +242,15 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 }
 ```
 
-There is no distinguished or required `root` key in object `styles`; every
-declared key is an ordinary style name. Variant choices are always target maps.
-A compound either supplies a non-empty `className` target map, or pairs a
-primitive-string `className` with a non-empty `styleKeys` array to broadcast
-that class to several effective named styles. `styleKeys` may name declared or
-inherited styles and must be dense, unique, and free of unknown names. The two
-compound forms are mutually exclusive, and matching entries contribute in
-declaration order. A recipe call returns a readonly resolver for every name.
+There is no distinguished or required `root` key in an object-form top-level
+`className`; every declared key is an ordinary named class. Variant choices are
+always target maps. A compound either supplies a non-empty `className` target
+map, or pairs a primitive-string `className` with a non-empty `classKeys` array
+to broadcast that class to several effective named classes. `classKeys` may
+name declared or inherited classes and must be dense, unique, and free of
+unknown names. The two compound forms are mutually exclusive, and matching
+entries contribute in declaration order. A recipe call returns a readonly
+resolver for every name.
 Recipe-level selections are captured once. A resolver selection is local to
 that invocation, compounds are re-evaluated for it, and `className` appends only
 to that resolver. The one-sided `"true"` choice makes `disabled`
@@ -258,10 +259,10 @@ fragment but can still drive defaults and compounds. Responsive behavior
 remains suffix-only inside static values, such as `p:4@md`; recipe props do not
 accept breakpoint objects.
 
-Every definition without `extend` requires its own `styles` field. An extending
-child may omit `styles` to inherit the parent's string or object mode, base
-fragments, and existing named styles. If a child declares `styles`, it must keep
-that mode; an object child may add new names:
+Every definition without `extend` requires its own `className` field. An
+extending child may omit `className` to inherit the parent's string or object
+mode, base fragments, and existing named classes. If a child declares
+`className`, it must keep that mode; an object child may add new names:
 
 ```ts
 const primaryButton = recipe({
@@ -277,14 +278,20 @@ const primaryButton = recipe({
 
 const strongBadge = recipe({
   extend: badge,
-  styles: "font-weight:700",
+  className: "font-weight:700",
 });
 ```
 
-`styleKeys` is reserved as a variant name, while `parts` is available as an
-ordinary variant name. Nested `compoundVariants[].styleKeys` is supported; the
-superseded top-level definition field `parts` is not accepted as a compatibility
-alias.
+`classKeys` is reserved as a variant name, while `parts`, `styles`, and
+`styleKeys` are available as ordinary variant names. Nested
+`compoundVariants[].classKeys` is supported; the retired top-level definition
+field `styles` and former nested `parts` selector are not compatibility aliases.
+
+The repeated `className` spelling is separated by boundary:
+`definition.className` supplies base classes and selects string or object mode,
+`compoundVariants[].className` supplies a compound output, and caller
+`className` is accepted by a single-element recipe call or one named resolver.
+A multi-element recipe call itself accepts shared selections only.
 
 `@teacss/classes` exports the factory rather than a pre-bound definer. This
 integration creates its own `recipe` from the official `cn`; custom

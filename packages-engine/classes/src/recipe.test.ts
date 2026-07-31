@@ -17,9 +17,9 @@ function captureError(run: () => unknown): unknown {
 }
 
 describe("recipe composition", () => {
-  it("uses a string styles field for single-element recipes", () => {
+  it("uses a string className field for single-element recipes", () => {
     const button = testDefiner({
-      styles: "d:inline-flex p:2",
+      className: "d:inline-flex p:2",
       variants: {
         tone: {
           neutral: "bg-color:gray-100",
@@ -32,21 +32,18 @@ describe("recipe composition", () => {
           className: "text-color:white",
         },
       ],
-    } as never) as unknown as (props?: { readonly className?: string; readonly tone?: "accent" | "neutral" }) => string;
+    });
 
     expect(button({ tone: "accent", className: "p:4" })).toEqual("d:inline-flex p:2 bg-color:blue-500 text-color:white p:4");
   });
 
-  it("uses an object styles field for multi-element recipes", () => {
+  it("uses an object className field for multi-element recipes", () => {
     const card = testDefiner({
-      styles: {
+      className: {
         container: "d:grid",
         header: "font-weight:700",
       },
-    } as never) as unknown as () => {
-      readonly container: () => string;
-      readonly header: () => string;
-    };
+    });
 
     const result = card();
 
@@ -55,9 +52,27 @@ describe("recipe composition", () => {
     expect(result.header()).toEqual("font-weight:700");
   });
 
-  it("extends recipes only through the same styles mode", () => {
+  it("allows classKeys as a named class key", () => {
+    const recipe = testDefiner({
+      className: {
+        classKeys: "base",
+        label: "label",
+      },
+      compoundVariants: [
+        {
+          classKeys: ["classKeys"],
+          className: "broadcast",
+        },
+      ],
+    });
+
+    expect(recipe().classKeys()).toEqual("base broadcast");
+    expect(recipe().label()).toEqual("label");
+  });
+
+  it("extends recipes only through the same className mode", () => {
     const singleParent = testDefiner({
-      styles: "p:2",
+      className: "p:2",
       variants: {
         tone: {
           neutral: "bg-color:gray-100",
@@ -66,7 +81,7 @@ describe("recipe composition", () => {
     });
     const singleChild = testDefiner({
       extend: singleParent,
-      styles: "rd:2x",
+      className: "rd:2x",
       variants: {
         tone: {
           accent: "bg-color:blue-500",
@@ -74,31 +89,31 @@ describe("recipe composition", () => {
       },
     });
     const multiParent = testDefiner({
-      styles: {
+      className: {
         container: "d:grid",
       },
     });
     const multiChild = testDefiner({
       extend: multiParent,
-      styles: {
+      className: {
         label: "font-weight:700",
       },
     });
 
-    const singleToMulti = captureError(() => testDefiner({ extend: singleParent, styles: { container: "" } } as never));
-    const multiToSingle = captureError(() => testDefiner({ extend: multiParent, styles: "" } as never));
+    const singleToMulti = captureError(() => testDefiner({ extend: singleParent, className: { container: "" } } as never));
+    const multiToSingle = captureError(() => testDefiner({ extend: multiParent, className: "" } as never));
 
     expect(singleChild({ tone: "accent" })).toEqual("p:2 rd:2x bg-color:blue-500");
     expect(Object.keys(multiChild())).toEqual(["container", "label"]);
     expect(multiChild().container()).toEqual("d:grid");
     expect(multiChild().label()).toEqual("font-weight:700");
-    expect(singleToMulti instanceof Error ? singleToMulti.message : undefined).toEqual("[TeaCSS recipe] definition.styles: must be a string when extending a single-element recipe");
-    expect(multiToSingle instanceof Error ? multiToSingle.message : undefined).toEqual("[TeaCSS recipe] definition.styles: must be a record when extending a multi-element recipe");
+    expect(singleToMulti instanceof Error ? singleToMulti.message : undefined).toEqual("[TeaCSS recipe] definition.className: must be a string when extending a single-element recipe");
+    expect(multiToSingle instanceof Error ? multiToSingle.message : undefined).toEqual("[TeaCSS recipe] definition.className: must be a record when extending a multi-element recipe");
   });
 
-  it("inherits single-element styles when an extended recipe omits styles", () => {
+  it("inherits single-element classes when an extended recipe omits className", () => {
     const parent = testDefiner({
-      styles: "parent-base",
+      className: "parent-base",
       variants: {
         tone: {
           neutral: "parent-neutral",
@@ -125,9 +140,9 @@ describe("recipe composition", () => {
     expect(parent({ tone: "accent" })).toEqual("parent-base parent-accent");
   });
 
-  it("inherits every named style when a multi-element child omits styles", () => {
+  it("inherits every named class when a multi-element child omits className", () => {
     const parent = testDefiner({
-      styles: {
+      className: {
         container: "parent-container",
         icon: "parent-icon",
       },
@@ -165,9 +180,9 @@ describe("recipe composition", () => {
     expect(result.icon({ className: "caller" })).toEqual("parent-icon child-icon-sm caller");
   });
 
-  it("preserves the inherited styles mode through consecutive omissions", () => {
+  it("preserves the inherited className mode through consecutive omissions", () => {
     const parent = testDefiner({
-      styles: "parent-base",
+      className: "parent-base",
       variants: {
         tone: {
           accent: "parent-accent",
@@ -195,15 +210,15 @@ describe("recipe composition", () => {
     expect(grandchild({ tone: "accent" })).toEqual("parent-base parent-accent child-accent grandchild-compound");
   });
 
-  it("validates extend before deciding whether omitted styles are allowed", () => {
+  it("validates extend before deciding whether an omitted className is allowed", () => {
     const parent = testDefiner({
-      styles: "parent-base",
+      className: "parent-base",
     });
     const foreignDefiner = createDefiner({
       merge: (...inputs) => toClassString(inputs),
     });
     const foreignParent = foreignDefiner({
-      styles: "foreign-base",
+      className: "foreign-base",
     });
     const extendFailure = new Error("extend getter failed");
     const getterDefinition = Object.create(null, {
@@ -217,14 +232,14 @@ describe("recipe composition", () => {
 
     const missing = captureError(() => testDefiner({} as never));
     const undefinedExtend = captureError(() => testDefiner({ extend: undefined } as never));
-    const undefinedStyles = captureError(() => testDefiner({ extend: parent, styles: undefined } as never));
+    const undefinedClassName = captureError(() => testDefiner({ extend: parent, className: undefined } as never));
     const invalidExtend = captureError(() => testDefiner({ extend: null } as never));
     const foreignExtend = captureError(() => testDefiner({ extend: foreignParent } as never));
     const throwingExtend = captureError(() => testDefiner(getterDefinition as never));
 
-    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] definition.styles: required own enumerable field");
-    expect(undefinedExtend instanceof Error ? undefinedExtend.message : undefined).toEqual("[TeaCSS recipe] definition.styles: required own enumerable field");
-    expect(undefinedStyles instanceof Error ? undefinedStyles.message : undefined).toEqual("[TeaCSS recipe] definition.styles: expected a plain record");
+    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
+    expect(undefinedExtend instanceof Error ? undefinedExtend.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
+    expect(undefinedClassName instanceof Error ? undefinedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: expected a plain record");
     expect(invalidExtend instanceof Error ? invalidExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
     expect(foreignExtend instanceof Error ? foreignExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
     expect(throwingExtend).toEqual(extendFailure);
@@ -233,7 +248,7 @@ describe("recipe composition", () => {
   it("requires primitive strings for single-element definition outputs", () => {
     const arrayChoice = captureError(() =>
       testDefiner({
-        styles: "",
+        className: "",
         variants: {
           tone: {
             neutral: ["p:2"],
@@ -243,7 +258,7 @@ describe("recipe composition", () => {
     );
     const mappedCompound = captureError(() =>
       testDefiner({
-        styles: "",
+        className: "",
         compoundVariants: [
           {
             className: { root: "p:2" },
@@ -251,7 +266,7 @@ describe("recipe composition", () => {
         ],
       } as never),
     );
-    const reservedClass = testDefiner({ styles: "p:2" });
+    const reservedClass = testDefiner({ className: "p:2" });
     const classError = captureError(() => reservedClass({ class: "p:4" } as never));
 
     expect(arrayChoice instanceof Error ? arrayChoice.message : undefined).toEqual("[TeaCSS recipe] definition.variants.tone.neutral: expected a primitive string");
@@ -268,7 +283,7 @@ describe("recipe composition", () => {
       },
     });
     const badge = defineOrderedRecipe({
-      styles: "base",
+      className: "base",
       variants: {
         tone: {
           accent: "variant",
@@ -288,14 +303,14 @@ describe("recipe composition", () => {
     expect(calls).toEqual([["base", "variant", "compound", callerClassName]]);
   });
 
-  it("keeps object mode for one or many named styles", () => {
+  it("keeps object mode for one or many named classes", () => {
     const badge = testDefiner({
-      styles: {
+      className: {
         label: "p:2",
       },
     });
     const card = testDefiner({
-      styles: {
+      className: {
         container: "d:grid",
         header: "font-weight:700",
       },
@@ -322,7 +337,7 @@ describe("recipe composition", () => {
     };
     const defineCustomRecipe = createDefiner({ merge });
     const button = defineCustomRecipe({
-      styles: {
+      className: {
         root: ["p:2", { "d:flex": true }],
         icon: "",
       },
@@ -384,7 +399,7 @@ describe("recipe composition", () => {
     const array = captureError(() => createDefiner([] as never));
     const customPrototype = captureError(() => createDefiner(Object.create({ merge: () => "" }) as never));
     const nonStringDefiner = createDefiner({ merge: () => 42 as never });
-    const nonString = captureError(() => nonStringDefiner({ styles: { root: "" } })().root());
+    const nonString = captureError(() => nonStringDefiner({ className: { root: "" } })().root());
 
     expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] createDefiner options.merge: required own enumerable field");
     expect(nonCallable instanceof Error ? nonCallable.message : undefined).toEqual("[TeaCSS recipe] createDefiner options.merge: expected a callable merger");
@@ -411,7 +426,7 @@ describe("recipe composition", () => {
 
     const defineCustomRecipe = createDefiner(options as never);
 
-    expect(defineCustomRecipe({ styles: { root: "p:2" } })().root()).toEqual("p:2");
+    expect(defineCustomRecipe({ className: { root: "p:2" } })().root()).toEqual("p:2");
   });
 
   it("propagates merger and participating accessor exceptions unchanged", () => {
@@ -422,7 +437,7 @@ describe("recipe composition", () => {
         throw mergeFailure;
       },
     });
-    const result = defineFailingRecipe({ styles: { root: "" } })();
+    const result = defineFailingRecipe({ className: { root: "" } })();
     const options = Object.create(null, {
       merge: {
         enumerable: true,
@@ -436,20 +451,20 @@ describe("recipe composition", () => {
     expect(captureError(() => createDefiner(options))).toEqual(getterFailure);
   });
 
-  it("requires styles for standalone definitions and non-empty object styles", () => {
-    const missingStyles = captureError(() => testDefiner({} as never));
-    const emptyStyles = captureError(() => testDefiner({ styles: {} } as never));
+  it("requires className for standalone definitions and non-empty named-class maps", () => {
+    const missingClassName = captureError(() => testDefiner({} as never));
+    const emptyClassName = captureError(() => testDefiner({ className: {} } as never));
     const oldParts = captureError(() => testDefiner({ parts: { root: "" } } as never));
-    const withoutRoot = testDefiner({ styles: { icon: "inline-size:4x" } });
-    const anatomy = captureError(() => testDefiner({ styles: { root: "" }, anatomy: undefined } as never));
-    const slots = captureError(() => testDefiner({ styles: { root: "" }, slots: undefined } as never));
-    const compoundSlots = captureError(() => testDefiner({ styles: { root: "" }, compoundSlots: undefined } as never));
-    const nullVariants = captureError(() => testDefiner({ styles: { root: "" }, variants: null } as never));
-    const nullDefaults = captureError(() => testDefiner({ styles: { root: "" }, defaultVariants: null } as never));
-    const nullCompounds = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: null } as never));
+    const withoutRoot = testDefiner({ className: { icon: "inline-size:4x" } });
+    const anatomy = captureError(() => testDefiner({ className: { root: "" }, anatomy: undefined } as never));
+    const slots = captureError(() => testDefiner({ className: { root: "" }, slots: undefined } as never));
+    const compoundSlots = captureError(() => testDefiner({ className: { root: "" }, compoundSlots: undefined } as never));
+    const nullVariants = captureError(() => testDefiner({ className: { root: "" }, variants: null } as never));
+    const nullDefaults = captureError(() => testDefiner({ className: { root: "" }, defaultVariants: null } as never));
+    const nullCompounds = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: null } as never));
 
-    expect(missingStyles instanceof Error ? missingStyles.message : undefined).toEqual("[TeaCSS recipe] definition.styles: required own enumerable field");
-    expect(emptyStyles instanceof Error ? emptyStyles.message : undefined).toEqual("[TeaCSS recipe] definition.styles: expected at least one named style");
+    expect(missingClassName instanceof Error ? missingClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
+    expect(emptyClassName instanceof Error ? emptyClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: expected at least one named class");
     expect(oldParts instanceof Error ? oldParts.message : undefined).toEqual("[TeaCSS recipe] definition.parts: unknown field");
     expect(withoutRoot().icon()).toEqual("inline-size:4x");
     expect(anatomy instanceof Error ? anatomy.message : undefined).toEqual("[TeaCSS recipe] definition.anatomy: unknown field");
@@ -462,12 +477,12 @@ describe("recipe composition", () => {
 
   it("accepts omitted or undefined optional definition fields", () => {
     const omitted = testDefiner({
-      styles: {
+      className: {
         root: "",
       },
     });
     const explicit = testDefiner({
-      styles: {
+      className: {
         root: "",
       },
       variants: undefined,
@@ -481,14 +496,14 @@ describe("recipe composition", () => {
   });
 
   it("rejects reserved and whitespace schema names", () => {
-    const classPart = captureError(() => testDefiner({ styles: { root: "", class: "" } } as never));
-    const classNamePart = captureError(() => testDefiner({ styles: { root: "", className: "" } } as never));
-    const thenPart = captureError(() => testDefiner({ styles: { root: "", then: "" } } as never));
-    const toJSONPart = captureError(() => testDefiner({ styles: { root: "", toJSON: "" } } as never));
-    const toStringPart = captureError(() => testDefiner({ styles: { root: "", toString: "" } } as never));
-    const valueOfPart = captureError(() => testDefiner({ styles: { root: "", valueOf: "" } } as never));
-    const whitespacePart = captureError(() => testDefiner({ styles: { root: "", " \t": "" } } as never));
-    const whitespaceVariant = captureError(() => testDefiner({ styles: { root: "" }, variants: { "\n": { yes: {} } } } as never));
+    const classPart = captureError(() => testDefiner({ className: { root: "", class: "" } } as never));
+    const classNamePart = captureError(() => testDefiner({ className: { root: "", className: "" } } as never));
+    const thenPart = captureError(() => testDefiner({ className: { root: "", then: "" } } as never));
+    const toJSONPart = captureError(() => testDefiner({ className: { root: "", toJSON: "" } } as never));
+    const toStringPart = captureError(() => testDefiner({ className: { root: "", toString: "" } } as never));
+    const valueOfPart = captureError(() => testDefiner({ className: { root: "", valueOf: "" } } as never));
+    const whitespacePart = captureError(() => testDefiner({ className: { root: "", " \t": "" } } as never));
+    const whitespaceVariant = captureError(() => testDefiner({ className: { root: "" }, variants: { "\n": { yes: {} } } } as never));
 
     expect(classPart instanceof TypeError).toEqual(true);
     expect(classNamePart instanceof TypeError).toEqual(true);
@@ -520,7 +535,7 @@ describe("recipe composition", () => {
     };
     const compoundVariants = [compound];
     const recipe = testDefiner({
-      styles,
+      className: styles,
       variants,
       defaultVariants,
       compoundVariants,
@@ -563,7 +578,7 @@ describe("recipe composition", () => {
 
     let error: unknown;
     try {
-      error = captureError(() => testDefiner({ styles } as never));
+      error = captureError(() => testDefiner({ className: styles } as never));
     } finally {
       if (previousDescriptor === undefined) {
         Reflect.deleteProperty(Object.prototype, "icon");
@@ -572,7 +587,7 @@ describe("recipe composition", () => {
       }
     }
 
-    expect(error instanceof Error ? error.message : undefined).toEqual("[TeaCSS recipe] definition.styles.icon: expected an own enumerable field");
+    expect(error instanceof Error ? error.message : undefined).toEqual("[TeaCSS recipe] definition.className.icon: expected an own enumerable field");
     expect(prototypeReads).toEqual(0);
   });
 
@@ -598,7 +613,7 @@ describe("recipe composition", () => {
       },
     });
 
-    const recipe = testDefiner({ styles });
+    const recipe = testDefiner({ className: styles });
 
     expect(recipe().root()).toEqual("safe");
     expect(prototypeReads).toEqual(0);
@@ -624,7 +639,7 @@ describe("recipe composition", () => {
       state: choices,
     });
     const recipe = testDefiner({
-      styles,
+      className: styles,
       variants,
     }) as unknown as (props?: unknown) => Readonly<Record<string, () => string>>;
 
@@ -637,7 +652,7 @@ describe("recipe composition", () => {
 
   it("applies ordinary object-literal __proto__ semantics without creating phantom schema keys", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "root-base",
         __proto__: "not-an-own-part",
       },
@@ -660,7 +675,7 @@ describe("recipe composition", () => {
 
     try {
       const recipe = testDefiner({
-        styles: {
+        className: {
           root: "base",
         },
         variants: {
@@ -697,7 +712,7 @@ describe("recipe composition", () => {
 
     try {
       const recipe = testDefiner({
-        styles: {
+        className: {
           root: "",
         },
         variants: {
@@ -733,7 +748,7 @@ describe("recipe composition", () => {
 
     try {
       result = testDefiner({
-        styles: {
+        className: {
           root: "base",
         },
       })() as Record<string, () => string>;
@@ -752,7 +767,7 @@ describe("recipe composition", () => {
   it("does not let numeric Array.prototype accessors replace class fragments", () => {
     const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
     const resolveRoot = testDefiner({
-      styles: {
+      className: {
         root: "base",
       },
     })().root;
@@ -802,7 +817,7 @@ describe("recipe composition", () => {
 
     try {
       const parent = testDefiner({
-        styles: {
+        className: {
           root: "parent",
           icon: "icon",
         },
@@ -841,7 +856,7 @@ describe("recipe composition", () => {
       });
       const child = testDefiner({
         extend: parent,
-        styles: {
+        className: {
           root: "child",
           label: "label",
         },
@@ -913,7 +928,7 @@ describe("recipe composition", () => {
 
     try {
       const recipe = testDefiner({
-        styles: {
+        className: {
           root: "base",
           icon: "icon",
         },
@@ -969,7 +984,7 @@ describe("recipe composition", () => {
 
     try {
       const recipe = testDefiner({
-        styles: {
+        className: {
           root: "base",
         },
         variants: {
@@ -1059,12 +1074,12 @@ describe("recipe composition", () => {
     const customChoices = Object.create({ yes: {} });
     const sparseCompounds = new Array(1);
     const sparseCondition = new Array(1);
-    const partsError = captureError(() => testDefiner({ styles: customParts } as never));
-    const choicesError = captureError(() => testDefiner({ styles: { root: "" }, variants: { tone: customChoices } } as never));
-    const compoundsError = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: sparseCompounds } as never));
+    const partsError = captureError(() => testDefiner({ className: customParts } as never));
+    const choicesError = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: customChoices } } as never));
+    const compoundsError = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: sparseCompounds } as never));
     const conditionError = captureError(() =>
       testDefiner({
-        styles: { root: "" },
+        className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: sparseCondition, className: { root: "" } }],
       } as never),
@@ -1089,7 +1104,7 @@ describe("recipe composition", () => {
     });
     const error = captureError(() =>
       testDefiner({
-        styles: { root: "" },
+        className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: emptyCondition, className: { root: "" } }],
       } as never),
@@ -1106,7 +1121,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = testDefiner({
-      styles: { root: "base" },
+      className: { root: "base" },
       variants: {
         tone: {
           primary: { root: "primary" },
@@ -1129,7 +1144,7 @@ describe("recipe composition", () => {
       props[name] = "enabled";
       variants[name] = { enabled: {} };
     }
-    const recipe = testDefiner({ styles: { root: "" }, variants } as never) as unknown as (props?: unknown) => { readonly root: (props?: unknown) => string };
+    const recipe = testDefiner({ className: { root: "" }, variants } as never) as unknown as (props?: unknown) => { readonly root: (props?: unknown) => string };
     const startedAt = performance.now();
     const result = recipe(props as never);
 
@@ -1138,13 +1153,13 @@ describe("recipe composition", () => {
   });
 
   it("rejects empty choices, naked outputs, unknown targets, and invalid defaults", () => {
-    const emptyChoices = captureError(() => testDefiner({ styles: { root: "" }, variants: { tone: {} } } as never));
-    const nakedChoice = captureError(() => testDefiner({ styles: { root: "" }, variants: { tone: { primary: "primary" } } } as never));
-    const unknownChoiceTarget = captureError(() => testDefiner({ styles: { root: "" }, variants: { tone: { primary: { icon: "icon" } } } } as never));
-    const unknownDefaultVariant = captureError(() => testDefiner({ styles: { root: "" }, defaultVariants: { tone: "primary" } } as never));
+    const emptyChoices = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: {} } } as never));
+    const nakedChoice = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: { primary: "primary" } } } as never));
+    const unknownChoiceTarget = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: { primary: { icon: "icon" } } } } as never));
+    const unknownDefaultVariant = captureError(() => testDefiner({ className: { root: "" }, defaultVariants: { tone: "primary" } } as never));
     const unknownDefaultChoice = captureError(() =>
       testDefiner({
-        styles: { root: "" },
+        className: { root: "" },
         variants: { tone: { primary: {} } },
         defaultVariants: { tone: "danger" },
       } as never),
@@ -1170,7 +1185,7 @@ describe("recipe composition", () => {
       },
     });
     const definitionTarget = Object.create(prototype) as Record<PropertyKey, unknown>;
-    definitionTarget.styles = { root: "root" };
+    definitionTarget.className = { root: "root" };
     Object.defineProperty(definitionTarget, "slots", {
       get() {
         hiddenReads++;
@@ -1199,7 +1214,7 @@ describe("recipe composition", () => {
 
   it("uses normal JavaScript key ordering for recipe results", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "",
         10: "",
         2: "",
@@ -1212,7 +1227,7 @@ describe("recipe composition", () => {
 
   it("resolves the complete selection table and rejects unknown runtime values", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "base",
       },
       variants: {
@@ -1257,7 +1272,7 @@ describe("recipe composition", () => {
 
   it("canonicalizes boolean and numeric selections for compounds", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "",
       },
       variants: {
@@ -1282,7 +1297,7 @@ describe("recipe composition", () => {
 
   it("distinguishes unselected, disabled, and branchless boolean states", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "",
       },
       variants: {
@@ -1305,7 +1320,7 @@ describe("recipe composition", () => {
     expect(recipe({ visible: null }).root()).toEqual("null-compound");
   });
 
-  it("broadcasts a compound className to selected styles and preserves merge order", () => {
+  it("broadcasts a compound className to selected classes and preserves merge order", () => {
     const calls: unknown[][] = [];
     const defineBroadcastRecipe = createDefiner({
       merge(...inputs) {
@@ -1314,7 +1329,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = defineBroadcastRecipe({
-      styles: {
+      className: {
         base: "base",
         icon: "icon",
         label: "label",
@@ -1336,7 +1351,7 @@ describe("recipe composition", () => {
       compoundVariants: [
         {
           tone: "accent",
-          styleKeys: ["base", "icon"],
+          classKeys: ["base", "icon"],
           className: "shared-compound",
         },
         {
@@ -1360,9 +1375,9 @@ describe("recipe composition", () => {
     ]);
   });
 
-  it("broadcasts child compounds to inherited styles", () => {
+  it("broadcasts child compounds to inherited classes", () => {
     const parent = testDefiner({
-      styles: {
+      className: {
         base: "parent-base",
         icon: "parent-icon",
       },
@@ -1380,7 +1395,7 @@ describe("recipe composition", () => {
       compoundVariants: [
         {
           tone: "accent",
-          styleKeys: ["base", "icon"],
+          classKeys: ["base", "icon"],
           className: "child-compound",
         },
       ],
@@ -1392,45 +1407,45 @@ describe("recipe composition", () => {
     expect(parent({ tone: "accent" }).icon()).toEqual("parent-icon parent-icon-accent");
   });
 
-  it("validates broadcast compound style key lists", () => {
-    const sparseStyleKeys = ["base", "deleted", "icon"];
-    delete sparseStyleKeys[1];
-    const hiddenStyleKeys = ["base"];
-    Object.defineProperty(hiddenStyleKeys, 0, {
+  it("validates broadcast compound class key lists", () => {
+    const sparseClassKeys = ["base", "deleted", "icon"];
+    delete sparseClassKeys[1];
+    const hiddenClassKeys = ["base"];
+    Object.defineProperty(hiddenClassKeys, 0, {
       configurable: true,
       enumerable: false,
       value: "base",
       writable: true,
     });
 
-    const empty = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: [], className: "shared" }] } as never));
-    const sparse = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: sparseStyleKeys, className: "shared" }] } as never));
-    const hidden = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: hiddenStyleKeys, className: "shared" }] } as never));
-    const nonString = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: [0], className: "shared" }] } as never));
-    const unknown = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["missing"], className: "shared" }] } as never));
-    const duplicate = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["base", "base"], className: "shared" }] } as never));
+    const empty = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "shared" }] } as never));
+    const sparse = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: sparseClassKeys, className: "shared" }] } as never));
+    const hidden = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: hiddenClassKeys, className: "shared" }] } as never));
+    const nonString = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [0], className: "shared" }] } as never));
+    const unknown = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["missing"], className: "shared" }] } as never));
+    const duplicate = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "base"], className: "shared" }] } as never));
 
-    expect(empty instanceof Error ? empty.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a non-empty array");
-    expect(sparse instanceof Error ? sparse.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a dense own-indexed array");
-    expect(hidden instanceof Error ? hidden.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a dense own-indexed array");
-    expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys[0]: expected a declared style name");
-    expect(unknown instanceof Error ? unknown.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys[0]: unknown style target");
-    expect(duplicate instanceof Error ? duplicate.message : undefined).toEqual('[TeaCSS recipe] definition.compoundVariants[0].styleKeys[1]: duplicate style target "base"');
+    expect(empty instanceof Error ? empty.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: expected a non-empty array");
+    expect(sparse instanceof Error ? sparse.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: expected a dense own-indexed array");
+    expect(hidden instanceof Error ? hidden.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: expected a dense own-indexed array");
+    expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys[0]: expected a declared class name");
+    expect(unknown instanceof Error ? unknown.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys[0]: unknown class target");
+    expect(duplicate instanceof Error ? duplicate.message : undefined).toEqual('[TeaCSS recipe] definition.compoundVariants[0].classKeys[1]: duplicate class target "base"');
   });
 
-  it("rejects invalid broadcast compound forms and reserves the styleKeys variant name", () => {
-    const single = captureError(() => testDefiner({ styles: "base", compoundVariants: [{ styleKeys: ["base"], className: "shared" }] } as never));
+  it("rejects invalid broadcast compound forms and reserves the classKeys variant name", () => {
+    const single = captureError(() => testDefiner({ className: "base", compoundVariants: [{ classKeys: ["base"], className: "shared" }] } as never));
     const mappedClassName = captureError(() =>
       testDefiner({
-        styles: { base: "", icon: "" },
-        compoundVariants: [{ styleKeys: ["base", "icon"], className: { base: "mapped" } }],
+        className: { base: "", icon: "" },
+        compoundVariants: [{ classKeys: ["base", "icon"], className: { base: "mapped" } }],
       } as never),
     );
-    const styleKeysVariant = captureError(() =>
+    const classKeysVariant = captureError(() =>
       testDefiner({
-        styles: { base: "" },
+        className: { base: "" },
         variants: {
-          styleKeys: {
+          classKeys: {
             active: {
               base: "active",
             },
@@ -1439,14 +1454,55 @@ describe("recipe composition", () => {
       } as never),
     );
 
-    expect(single instanceof Error ? single.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: only valid for multi-element recipes");
-    expect(mappedClassName instanceof Error ? mappedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].className: expected a primitive string when styleKeys is present");
-    expect(styleKeysVariant instanceof Error ? styleKeysVariant.message : undefined).toEqual("[TeaCSS recipe] definition.variants.styleKeys: reserved variant name");
+    expect(single instanceof Error ? single.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: only valid for multi-element recipes");
+    expect(mappedClassName instanceof Error ? mappedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].className: expected a primitive string when classKeys is present");
+    expect(classKeysVariant instanceof Error ? classKeysVariant.message : undefined).toEqual("[TeaCSS recipe] definition.variants.classKeys: reserved variant name");
+  });
+
+  it("rejects legacy recipe fields while allowing styles and styleKeys as ordinary variants", () => {
+    const recipe = testDefiner({
+      className: {
+        base: "base",
+        icon: "icon",
+      },
+      variants: {
+        styles: {
+          active: {
+            base: "styles-active",
+          },
+        },
+        styleKeys: {
+          shared: {
+            icon: "style-keys-shared",
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          styles: "active",
+          styleKeys: "shared",
+          classKeys: ["base", "icon"],
+          className: "compound",
+        },
+      ],
+    });
+    const legacyDefinition = captureError(() => testDefiner({ styles: "legacy" } as never));
+    const legacySelector = captureError(() =>
+      testDefiner({
+        className: { base: "" },
+        compoundVariants: [{ styleKeys: ["base"], className: "legacy" }],
+      } as never),
+    );
+
+    expect(recipe({ styles: "active", styleKeys: "shared" }).base()).toEqual("base styles-active compound");
+    expect(recipe({ styles: "active", styleKeys: "shared" }).icon()).toEqual("icon style-keys-shared compound");
+    expect(legacyDefinition instanceof Error ? legacyDefinition.message : undefined).toEqual("[TeaCSS recipe] definition.styles: unknown field");
+    expect(legacySelector instanceof Error ? legacySelector.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: unknown variant condition");
   });
 
   it("treats parts as a variant condition rather than a broadcast selector", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         base: "base",
         icon: "icon",
       },
@@ -1461,14 +1517,14 @@ describe("recipe composition", () => {
       compoundVariants: [
         {
           parts: "active",
-          styleKeys: ["base", "icon"],
+          classKeys: ["base", "icon"],
           className: "shared-compound",
         },
       ],
     });
     const oldSelector = captureError(() =>
       testDefiner({
-        styles: { base: "", icon: "" },
+        className: { base: "", icon: "" },
         compoundVariants: [{ parts: ["base", "icon"], className: "shared" }],
       } as never),
     );
@@ -1479,20 +1535,20 @@ describe("recipe composition", () => {
   });
 
   it("validates compound entries, conditions, and targets", () => {
-    const missingClassName = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: [{}] } as never));
-    const emptyClassName = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: [{ className: {} }] } as never));
-    const nakedClassName = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: [{ className: "p:2" }] } as never));
-    const unknownVariant = captureError(() => testDefiner({ styles: { root: "" }, compoundVariants: [{ tone: "primary", className: { root: "" } }] } as never));
+    const missingClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{}] } as never));
+    const emptyClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ className: {} }] } as never));
+    const nakedClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ className: "p:2" }] } as never));
+    const unknownVariant = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ tone: "primary", className: { root: "" } }] } as never));
     const undefinedCondition = captureError(() =>
       testDefiner({
-        styles: { root: "" },
+        className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: undefined, className: { root: "" } }],
       } as never),
     );
     const emptyCondition = captureError(() =>
       testDefiner({
-        styles: { root: "" },
+        className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: [], className: { root: "" } }],
       } as never),
@@ -1515,7 +1571,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = defineCustomRecipe({
-      styles: {
+      className: {
         root: "root-base",
         icon: "icon-base",
       },
@@ -1549,7 +1605,7 @@ describe("recipe composition", () => {
 
   it("applies sparse part selections locally and re-evaluates target compounds", () => {
     const recipe = testDefiner({
-      styles: {
+      className: {
         root: "root",
         icon: "icon",
       },
@@ -1632,7 +1688,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = testDefiner({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: { root: "primary" },
@@ -1685,7 +1741,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = testDefiner({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: { root: "primary" },
@@ -1707,7 +1763,7 @@ describe("recipe composition", () => {
   it("observes style resolver props in the specified fixed-key order", () => {
     const events: string[] = [];
     const recipe = testDefiner({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: { root: "primary" },
@@ -1761,7 +1817,7 @@ describe("recipe composition", () => {
       },
     });
     const recipe = defineCustomRecipe({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: {},
@@ -1798,7 +1854,7 @@ describe("recipe composition", () => {
   it("rejects recipe class fields before reading declared selections", () => {
     let toneReads = 0;
     const recipe = testDefiner({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: {},
@@ -1845,7 +1901,7 @@ describe("recipe composition", () => {
         throw classNameFailure;
       },
     });
-    const recipe = testDefiner({ styles: { root: "" } });
+    const recipe = testDefiner({ className: { root: "" } });
 
     expect(captureError(() => testDefiner(definition as never))).toEqual(prototypeFailure);
     expect(captureError(() => recipe(recipeProps))).toEqual(ownKeysFailure);
@@ -1853,7 +1909,7 @@ describe("recipe composition", () => {
   });
 
   it("keeps the type-only recipe carrier absent from runtime objects", () => {
-    const recipe = testDefiner({ styles: { root: "" } });
+    const recipe = testDefiner({ className: { root: "" } });
 
     expect(Object.keys(recipe)).toEqual([]);
     expect(Object.getOwnPropertySymbols(recipe)).toEqual([]);
@@ -1868,7 +1924,7 @@ describe("recipe composition", () => {
       },
     });
     const result = defineCustomRecipe({
-      styles: {
+      className: {
         root: "",
       },
     })();
@@ -1881,7 +1937,7 @@ describe("recipe composition", () => {
 
   it("extends one parent with parent-first unions, defaults, and compounds", () => {
     const parent = testDefiner({
-      styles: {
+      className: {
         root: "parent-root p:1",
         icon: "parent-icon",
       },
@@ -1915,7 +1971,7 @@ describe("recipe composition", () => {
     });
     const child = testDefiner({
       extend: parent,
-      styles: {
+      className: {
         root: "child-root p:3",
         label: "child-label",
       },
@@ -1946,7 +2002,7 @@ describe("recipe composition", () => {
     });
     const nested = testDefiner({
       extend: child,
-      styles: {
+      className: {
         root: "nested-root",
       },
     });
@@ -1961,7 +2017,7 @@ describe("recipe composition", () => {
 
   it("allows child defaults to inherit, replace, or disable parent defaults", () => {
     const parent = testDefiner({
-      styles: { root: "" },
+      className: { root: "" },
       variants: {
         tone: {
           primary: { root: "primary" },
@@ -1974,21 +2030,21 @@ describe("recipe composition", () => {
     });
     const inherited = testDefiner({
       extend: parent,
-      styles: { root: "" },
+      className: { root: "" },
       defaultVariants: {
         tone: undefined,
       },
     });
     const replaced = testDefiner({
       extend: parent,
-      styles: { root: "" },
+      className: { root: "" },
       defaultVariants: {
         tone: "danger",
       },
     });
     const disabled = testDefiner({
       extend: parent,
-      styles: { root: "" },
+      className: { root: "" },
       defaultVariants: {
         tone: null,
       },
@@ -2003,12 +2059,12 @@ describe("recipe composition", () => {
     const merge = (...inputs: unknown[]) => inputs.join(" ");
     const first = createDefiner({ merge });
     const second = createDefiner({ merge });
-    const localParent = testDefiner({ styles: { root: "" } });
-    const customParent = first({ styles: { root: "" } });
+    const localParent = testDefiner({ className: { root: "" } });
+    const customParent = first({ className: { root: "" } });
 
-    const localError = captureError(() => first({ extend: localParent, styles: { root: "" } }));
-    const customError = captureError(() => second({ extend: customParent, styles: { root: "" } }));
-    const wrappedError = captureError(() => first({ extend: ((props?: unknown) => customParent(props as never)) as typeof customParent, styles: { root: "" } }));
+    const localError = captureError(() => first({ extend: localParent, className: { root: "" } }));
+    const customError = captureError(() => second({ extend: customParent, className: { root: "" } }));
+    const wrappedError = captureError(() => first({ extend: ((props?: unknown) => customParent(props as never)) as typeof customParent, className: { root: "" } }));
 
     expect(localError instanceof Error ? localError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
     expect(customError instanceof Error ? customError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");

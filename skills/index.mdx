@@ -80,7 +80,7 @@ import { cn, recipe } from "teacss";
 cn("p:2", "p:4"); // "p:4"
 
 const badge = recipe({
-  styles: "d:inline-flex p:2",
+  className: "d:inline-flex p:2",
   variants: {
     tone: {
       info: "bg-color:blue-100 text-color:blue-900",
@@ -92,8 +92,9 @@ badge({ tone: "info", className: "p:4" });
 ```
 
 `cn` merges compatible TeaCSS conflicts but does not validate values.
-`recipe` creates typed runtime class composition. A string `styles` value
-defines one element, while an object defines ordinary named elements.
+`recipe` creates typed runtime class composition. A string top-level
+`className` defines one element, while an object defines ordinary named
+classes.
 
 ## Bundled Documentation
 

@@ -34,7 +34,7 @@ function median(values: readonly number[]): number {
 }
 
 const singleDefinition = {
-  styles: "d:inline-flex p:2",
+  className: "d:inline-flex p:2",
   variants: {
     tone: {
       primary: "bg-color:blue-500",
@@ -53,7 +53,7 @@ const singleProps = {
 const singleResult = singleRecipe(singleProps);
 
 const multiRecipe = benchmarkDefiner({
-  styles: {
+  className: {
     root: "d:flex gap:2",
     icon: "inline-size:3x",
     label: "font-size:1x",
@@ -79,7 +79,7 @@ const multiResult = multiRecipe({
 });
 
 const tabsDefinition = {
-  styles: {
+  className: {
     root: "d:flex gap:1",
     tab: "p:2 border-width:1",
   },
@@ -110,7 +110,7 @@ const tabsDefinition = {
     {
       tone: "primary",
       isSelected: true,
-      styleKeys: ["root", "tab"],
+      classKeys: ["root", "tab"],
       className: "outline-width:1",
     },
   ],
@@ -122,7 +122,7 @@ const selectedTabsResult = tabs({
 });
 
 const manyVariants = benchmarkDefiner({
-  styles: "d:block",
+  className: "d:block",
   variants: {
     v0: {
       off: "",
@@ -189,11 +189,11 @@ const manyVariants = benchmarkDefiner({
   },
 });
 const classNameRecipe = benchmarkDefiner({
-  styles: "d:block p:2",
+  className: "d:block p:2",
 });
 
 const baseRecipe = benchmarkDefiner({
-  styles: "d:inline-flex p:2",
+  className: "d:inline-flex p:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100",
@@ -207,7 +207,7 @@ const baseRecipe = benchmarkDefiner({
 
 const oneLevelRecipe = benchmarkDefiner({
   extend: baseRecipe,
-  styles: "font-weight:700",
+  className: "font-weight:700",
   variants: {
     tone: {
       accent: "text-color:white",

@@ -4,9 +4,10 @@
 
 ## Index
 
-- [Recipe Compound Style-Key Migration](recipe-style-keys-migration.md):
-  update multi-element recipe broadcast compounds from `parts` to `styleKeys`
-  while freeing `parts` and reserving `styleKeys` as a variant name.
+- [Recipe Class-Field Migration](recipe-class-fields-migration.md): update
+  top-level recipe bases from `styles` to `className`, update multi-element
+  compound broadcasts from `parts` to `classKeys`, and align the reserved
+  variant names.
 - [Radius Utility Prefix Migration](radius-prefix-migration.md): move Standard
   border-radius classes from the former long-form family to the closed `rd*`
   family without renaming theme or native CSS radius concepts.

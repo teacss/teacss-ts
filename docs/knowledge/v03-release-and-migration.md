@@ -4,6 +4,9 @@
 > facade subpaths. Current source and later releases use direct scoped adapter
 > imports; see the
 > [build integration import migration](build-integration-import-migration.md).
+> Applications moving from this historical recipe contract to 0.3.1 must also
+> follow the
+> [recipe class-field migration](recipe-class-fields-migration.md).
 
 TeaCSS 0.3.0 is a new engine, package layout, configuration model, and utility
 language. It is not a drop-in update for applications using

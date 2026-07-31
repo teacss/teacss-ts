@@ -53,9 +53,10 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
-- [Recipe compound style-key migration](docs/knowledge/recipe-style-keys-migration.md)
-  moves multi-element compound broadcast selectors from `parts` to `styleKeys`
-  and updates the reserved variant name.
+- [Recipe class-field migration](docs/knowledge/recipe-class-fields-migration.md)
+  moves top-level recipe bases from `styles` to `className`, moves compound
+  broadcast selectors from `parts` to `classKeys`, and updates the reserved
+  variant names.
 - [Radius utility prefix migration](docs/knowledge/radius-prefix-migration.md)
   maps the former long-form class family to the canonical `rd*` prefixes while
   preserving theme and native CSS radius names.
@@ -146,7 +147,7 @@ The application entry exports `recipe`, pre-bound to its exact official `cn`:
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  styles: "d:inline-flex align-items:center p:2",
+  className: "d:inline-flex align-items:center p:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -181,15 +182,15 @@ function badgeClassName({ className, ...variants }: BadgeProps) {
 }
 ```
 
-A primitive-string `styles` value defines a single-element recipe. Its variant
-choices and compound `className` values are also primitive strings. Calling it
-returns the merged string directly and accepts caller `className`.
+A primitive-string top-level `className` value defines a single-element recipe.
+Its variant choices and compound `className` values are also primitive strings.
+Calling it returns the merged string directly and accepts caller `className`.
 
 A non-empty object defines a multi-element recipe:
 
 ```ts
 const button = recipe({
-  styles: {
+  className: {
     control: "d:inline-flex align-items:center p:2 p:4@md",
     icon: "inline-size:4x",
   },
@@ -217,15 +218,15 @@ const button = recipe({
     },
     {
       disabled: true,
-      styleKeys: ["control", "icon"],
+      classKeys: ["control", "icon"],
       className: "opacity:80",
     },
   ],
 });
 
-const styles = button({ size: "large" });
-styles.control({ disabled: true, className: "p:6" });
-styles.icon();
+const classes = button({ size: "large" });
+classes.control({ disabled: true, className: "p:6" });
+classes.icon();
 
 type ButtonProps = VariantProps<typeof button> & ClassProp;
 
@@ -234,32 +235,38 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 }
 ```
 
-Every key in the object form is an ordinary named style. `root` has no special
-meaning and is not required. Variant choices are always style-target maps. A
+Every key in the object form is an ordinary named class. `root` has no special
+meaning and is not required. Variant choices are always class-target maps. A
 multi-element compound either uses a non-empty `className` target map, or pairs
-a primitive-string `className` with a non-empty `styleKeys` array to broadcast
-that class to several effective named styles. The array may name declared or
-inherited styles and must be dense and duplicate-free. Matching compounds
-contribute to each selected style in compound declaration order. These two
+a primitive-string `className` with a non-empty `classKeys` array to broadcast
+that class to several effective named classes. The array may name declared or
+inherited classes and must be dense and duplicate-free. Matching compounds
+contribute to each selected class in compound declaration order. These two
 compound forms are mutually exclusive.
 
 A recipe call captures shared selections and returns one resolver per named
-style; a resolver call may locally replace selections and append `className`
-without changing sibling resolvers. `styleKeys` is reserved as a variant name;
-`parts` is available as an ordinary variant name. Nested
-`compoundVariants[].styleKeys` is supported; the retired top-level definition
-field `parts` remains rejected.
+class; a resolver call may locally replace selections and append `className`
+without changing sibling resolvers. `classKeys` is reserved as a variant name;
+`parts`, `styles`, and `styleKeys` are available as ordinary variant names.
+Nested `compoundVariants[].classKeys` is supported; the retired top-level
+definition field `styles` and former nested `parts` selector are not aliases.
+
+The repeated `className` spelling has a boundary-specific meaning:
+`definition.className` selects the recipe mode and supplies base classes,
+`compoundVariants[].className` supplies a matching compound output, and caller
+`className` is accepted by a single-element recipe call or one named resolver.
+A multi-element recipe call itself accepts shared selections only.
 
 In either mode, a single `"true"` choice makes `disabled` boolean-capable:
 `false` is a valid branchless state that contributes no variant fragment but
 can still match a compound. Responsive behavior remains in suffix-form class
 values such as `p:4@md`.
 
-Definitions without `extend` must declare `styles`. A child may omit `styles`
-to inherit the parent's string or object mode, base fragments, and existing
-named styles. If the child declares `styles`, it must keep the same mode; an
-object child may add new style names. Children extend only recipes created by
-the exact same definer:
+Definitions without `extend` must declare `className`. A child may omit
+`className` to inherit the parent's string or object mode, base fragments, and
+existing named classes. If the child declares `className`, it must keep the
+same mode; an object child may add new class names. Children extend only
+recipes created by the exact same definer:
 
 ```ts
 const primaryBadge = recipe({
@@ -279,8 +286,8 @@ Its type-only `RecipeDefiner` return contract keeps that exported definer
 nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or
-union-valued schemas and avoid open index signatures before passing multi-style
-objects, variants, choices, or parent recipes to `recipe()` so the exposed API
+union-valued schemas and avoid open index signatures before passing named-class
+maps, variants, choices, or parent recipes to `recipe()` so the exposed API
 always matches the runtime branch.
 
 ## Runtime Class Merging

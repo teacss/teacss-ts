@@ -73,7 +73,7 @@ describe("teacss meta-package", () => {
 
   it("the default entry exposes recipes bound to the exact official merger", () => {
     const badge = recipe({
-      styles: "d:inline-flex p:2",
+      className: "d:inline-flex p:2",
       variants: {
         size: {
           small: "p:2",
@@ -82,7 +82,7 @@ describe("teacss meta-package", () => {
       },
     });
     const button = recipe({
-      styles: {
+      className: {
         container: "d:inline-flex p:2",
         icon: "p:8 icon:carbon-sun",
       },
