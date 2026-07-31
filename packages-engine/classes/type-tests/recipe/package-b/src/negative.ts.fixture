@@ -101,7 +101,7 @@ const multiParent = fixtureDefiner({ styles: { icon: "" } });
 // @ts-expect-error Published declarations still require styles without extend.
 fixtureDefiner({});
 
-// @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; only compound entries may use parts to broadcast a string.
+// @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; compound broadcasts use styleKeys.
 fixtureDefiner(oldPartsDefinition);
 
 // @ts-expect-error Published declarations require a string-or-object styles union to be narrowed.
@@ -114,31 +114,37 @@ fixtureDefiner({ extend: singleParent, styles: { icon: "" } });
 fixtureDefiner({ extend: multiParent, styles: "" });
 
 // @ts-expect-error Published declarations reject unknown broadcast targets.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root", "missing"], className: "p:2" }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root", "missing"], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require at least one broadcast target.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: [], className: "p:2" }] });
 
-// @ts-expect-error Published declarations require broadcast parts to be an array.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: "root", className: "p:2" }] });
+// @ts-expect-error Published declarations reject duplicate broadcast targets.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root", "root"], className: "p:2" }] });
 
-// @ts-expect-error Published declarations require a primitive string when parts is present.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: ["p:2"] }] });
+// @ts-expect-error Published declarations require broadcast styleKeys to be an array.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: "root", className: "p:2" }] });
 
-// @ts-expect-error Published declarations do not combine broadcast parts with the precise target-map form.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: { root: "p:2" } }] });
+// @ts-expect-error Published declarations require a primitive string when styleKeys is present.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: ["p:2"] }] });
 
-// @ts-expect-error Single-element compound entries cannot use parts.
-fixtureDefiner({ styles: "", compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+// @ts-expect-error Published declarations do not combine broadcast styleKeys with the precise target-map form.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: { root: "p:2" } }] });
 
-const optionalPartsCompound: { parts?: readonly ["root"]; className: string } = {
+// @ts-expect-error Single-element compound entries cannot use styleKeys.
+fixtureDefiner({ styles: "", compoundVariants: [{ styleKeys: ["root"], className: "p:2" }] });
+
+const optionalStyleKeysCompound: { styleKeys?: readonly ["root"]; className: string } = {
   className: "p:2",
 };
-// @ts-expect-error Published declarations reject optional parts because the compound output form must be statically stable.
-fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+// @ts-expect-error Published declarations reject optional styleKeys because the compound output form must be statically stable.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [optionalStyleKeysCompound] });
 
-// @ts-expect-error parts is reserved for compound broadcast targets, not variant names.
-fixtureDefiner({ styles: { root: "" }, variants: { parts: { visible: { root: "" } } } });
+// @ts-expect-error Legacy nested parts is not a compatibility alias for the styleKeys selector.
+fixtureDefiner({ styles: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+
+// @ts-expect-error styleKeys is reserved for compound broadcast targets, not variant names.
+fixtureDefiner({ styles: { root: "" }, variants: { styleKeys: { visible: { root: "" } } } });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };

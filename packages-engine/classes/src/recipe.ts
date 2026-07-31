@@ -14,7 +14,7 @@ type RecipeDefinerOptions = {
   readonly prototype?: never;
 };
 type ReservedPartName = "class" | "className" | "then" | "toJSON" | "toString" | "valueOf";
-type ReservedVariantName = "class" | "className" | "parts";
+type ReservedVariantName = "class" | "className" | "styleKeys";
 type StaticallyUnsafeSchemaName = "__proto__";
 type CanonicalKey<Key> = Key extends string ? Key : Key extends number ? `${Key}` : never;
 type CanonicalKeys<Value> = CanonicalKey<Extract<keyof Value, string | number>>;
@@ -116,11 +116,11 @@ type SingleCompoundDefinition<Variants extends VariantSchema> = {
 type MultipartCompoundDefinition<Parts extends string, Variants extends VariantSchema> = (
   | {
       readonly className: PartTargetMap<NoInfer<Parts>>;
-      readonly parts?: never;
+      readonly styleKeys?: never;
     }
   | {
       readonly className: string;
-      readonly parts: readonly [NoInfer<Parts>, ...NoInfer<Parts>[]];
+      readonly styleKeys: readonly [NoInfer<Parts>, ...NoInfer<Parts>[]];
     }
 ) &
   CompoundConditions<Variants>;
@@ -182,7 +182,8 @@ type ValidateMultipartVariants<Variants, Parts extends string> = [Variants] exte
 type ValidateCompoundCondition<Condition> = undefined extends Condition ? never : Condition extends readonly [] ? never : Condition;
 type ValidateSingleCompoundOutput<Output> = IsAny<Output> extends true ? unknown : [Output] extends [string] ? Output : never;
 type ValidateMultipartCompoundOutput<Output, Parts extends string> = PartTargetNames<Output> extends never ? never : ValidatePartTargets<Output, Parts>;
-type ValidateCompoundParts<Targets, Parts extends string> = IsAny<Targets> extends true ? unknown : Targets extends readonly [unknown, ...unknown[]] ? (Exclude<Targets[number], Parts> extends never ? Targets : never) : never;
+type HasDuplicateStyleKeys<Targets extends readonly unknown[], Seen = never> = Targets extends readonly [infer Target, ...infer Rest] ? (Extract<Target, Seen> extends never ? HasDuplicateStyleKeys<Rest, Seen | Target> : true) : false;
+type ValidateCompoundStyleKeys<Targets, Parts extends string> = IsAny<Targets> extends true ? unknown : Targets extends readonly [unknown, ...unknown[]] ? (Exclude<Targets[number], Parts> extends never ? (HasDuplicateStyleKeys<Targets> extends false ? Targets : never) : never) : never;
 type ValidateSingleCompoundEntry<Entry, Variants extends VariantSchema> =
   true extends InvalidRecordShape<Entry>
     ? never
@@ -195,17 +196,17 @@ type ValidateMultipartCompoundEntry<Entry, Parts extends string, Variants extend
   true extends InvalidRecordShape<Entry>
     ? never
     : Entry extends RecordInput
-      ? "parts" extends OptionalSchemaKeys<Entry>
+      ? "styleKeys" extends OptionalSchemaKeys<Entry>
         ? never
         : {
             readonly [Name in keyof Entry]: Name extends symbol
               ? Entry[Name]
               : Name extends "className"
-                ? "parts" extends keyof Entry
+                ? "styleKeys" extends keyof Entry
                   ? ValidateSingleCompoundOutput<Entry[Name]>
                   : ValidateMultipartCompoundOutput<Entry[Name], Parts>
-                : Name extends "parts"
-                  ? ValidateCompoundParts<Entry[Name], Parts>
+                : Name extends "styleKeys"
+                  ? ValidateCompoundStyleKeys<Entry[Name], Parts>
                   : Name extends string | number
                     ? CanonicalKey<Name> extends keyof Variants
                       ? ValidateCompoundCondition<Entry[Name]>
@@ -332,12 +333,12 @@ const DEFINER_OPTIONS_BOUNDARY = "createDefiner options";
 const DEFINER_MERGE_BOUNDARY = `${DEFINER_OPTIONS_BOUNDARY}.merge`;
 const RECIPE_PROPS_BOUNDARY = "recipe props";
 const CLASS_NAME_FIELD = "className";
-const PARTS_FIELD = "parts";
+const STYLE_KEYS_FIELD = "styleKeys";
 const NULL_NOT_ALLOWED = "null is not allowed";
 const REQUIRED_OWN_FIELD = "required own enumerable field";
 const DEFINITION_FIELDS = new Set(["styles", "variants", "defaultVariants", "compoundVariants", "extend"]);
 const RESERVED_PART_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
-const RESERVED_VARIANT_NAMES = new Set(["class", "className", "parts"]);
+const RESERVED_VARIANT_NAMES = new Set(["class", "className", "styleKeys"]);
 const SNAPSHOT_KEY_SET_THRESHOLD = 16;
 
 function snapshotKeySet(keys: readonly string[]): ReadonlySet<string> | undefined {
@@ -698,12 +699,12 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const entryBoundary = `${COMPOUNDS_BOUNDARY}[${entryIndex}]`;
     const keys = assertSchemaRecord(entryValue, entryBoundary);
     const keySet = snapshotKeySet(keys);
-    const hasParts = snapshotHasKey(keys, keySet, PARTS_FIELD);
+    const hasStyleKeys = snapshotHasKey(keys, keySet, STYLE_KEYS_FIELD);
     if (!snapshotHasKey(keys, keySet, CLASS_NAME_FIELD)) {
-      throw recipeError(`${entryBoundary}.className`, single || hasParts ? "required own enumerable string" : "required own enumerable style map");
+      throw recipeError(`${entryBoundary}.className`, single || hasStyleKeys ? "required own enumerable string" : "required own enumerable style map");
     }
     for (const name of keys) {
-      if (name === CLASS_NAME_FIELD || name === PARTS_FIELD) continue;
+      if (name === CLASS_NAME_FIELD || name === STYLE_KEYS_FIELD) continue;
       const variantIndex = variantIndexes[name];
       if (variantIndex === undefined) throw recipeError(`${entryBoundary}.${name}`, "unknown variant condition");
     }
@@ -723,15 +724,15 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
     const classNameBoundary = `${entryBoundary}.className`;
     const classNameValue = readOwnEnumerableField(record, CLASS_NAME_FIELD, classNameBoundary);
     const fragmentsByPart = createDenseSlots<readonly string[]>(partCount);
-    if (hasParts) {
-      const partsBoundary = `${entryBoundary}.parts`;
-      if (single) throw recipeError(partsBoundary, "only valid for multi-element recipes");
-      if (typeof classNameValue !== "string") throw recipeError(classNameBoundary, "expected a primitive string when parts is present");
-      const targetNames = assertDenseArray(readOwnEnumerableField(record, PARTS_FIELD, partsBoundary), partsBoundary, false);
+    if (hasStyleKeys) {
+      const styleKeysBoundary = `${entryBoundary}.styleKeys`;
+      if (single) throw recipeError(styleKeysBoundary, "only valid for multi-element recipes");
+      if (typeof classNameValue !== "string") throw recipeError(classNameBoundary, "expected a primitive string when styleKeys is present");
+      const targetNames = assertDenseArray(readOwnEnumerableField(record, STYLE_KEYS_FIELD, styleKeysBoundary), styleKeysBoundary, false);
       const fragment = normalizeFragment(classNameValue);
       for (let targetIndex = 0; targetIndex < targetNames.length; targetIndex++) {
         const targetName = targetNames[targetIndex];
-        const targetBoundary = `${partsBoundary}[${targetIndex}]`;
+        const targetBoundary = `${styleKeysBoundary}[${targetIndex}]`;
         if (typeof targetName !== "string") throw recipeError(targetBoundary, "expected a declared style name");
         const partIndex = partIndexes[targetName];
         if (partIndex === undefined) throw recipeError(targetBoundary, "unknown style target");

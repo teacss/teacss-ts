@@ -90,7 +90,7 @@ const level4 = recipe({
     {
       variant0: "value0",
       variant4: "value4",
-      parts: ["part0", "part4"],
+      styleKeys: ["part0", "part4"],
       className: "outline-width:1",
     },
   ],

@@ -410,7 +410,7 @@ const button = recipe({
     },
     {
       disabled: true,
-      parts: ["control", "icon"],
+      styleKeys: ["control", "icon"],
       className: "opacity:80",
     },
   ],
@@ -431,7 +431,7 @@ Every object key is an ordinary named style. `root` is allowed but has no
 special meaning and is not required. Multi-element variant choices are always
 style-target maps; omitted targets contribute nothing. Each compound uses
 exactly one of two forms: a non-empty `className` target map, or a
-primitive-string `className` paired with a non-empty `parts` array that
+primitive-string `className` paired with a non-empty `styleKeys` array that
 broadcasts the class to every listed effective style. The array may name styles
 declared by the current recipe or inherited from its parent, and it must be
 dense, non-empty, duplicate-free, and free of unknown names. The forms are
@@ -446,11 +446,12 @@ selection overlays the captured recipe selection for that invocation only,
 re-evaluating compounds without changing sibling resolvers or later calls.
 `className` is read and appended only by the selected resolver; a multi-element
 recipe call does not accept `class` or `className`.
-`class`, `className`, and `parts` are reserved variant names; the reserved style
-names cannot be declared as object-form styles. Nested
-`compoundVariants[].parts` is the broadcast target selector described above.
-The retired top-level definition field `parts` remains rejected rather than
-being treated as an alias for `styles`.
+`class`, `className`, and `styleKeys` are reserved variant names; `parts` is
+available as an ordinary variant name. The reserved style names cannot be
+declared as object-form styles. Nested `compoundVariants[].styleKeys` is the
+broadcast target selector described above. The retired top-level definition
+field `parts` remains rejected rather than being treated as an alias for
+`styles`.
 
 For a definition without `extend`, the top-level `styles` value is the mode
 discriminator: a primitive string means single element, while a non-empty

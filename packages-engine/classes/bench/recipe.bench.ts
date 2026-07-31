@@ -110,7 +110,7 @@ const tabsDefinition = {
     {
       tone: "primary",
       isSelected: true,
-      parts: ["root", "tab"],
+      styleKeys: ["root", "tab"],
       className: "outline-width:1",
     },
   ],

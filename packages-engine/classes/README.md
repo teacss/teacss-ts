@@ -101,7 +101,7 @@ const button = recipe({
     },
     {
       disabled: true,
-      parts: ["container", "icon"],
+      styleKeys: ["container", "icon"],
       className: "opacity:80",
     },
   ],
@@ -135,12 +135,13 @@ resolver layer, so its recipe call accepts `className` and returns a string.
 
 Multi-element variant choices are always style-target maps. Each compound uses
 exactly one of two forms: a non-empty `className` target map, or a
-primitive-string `className` paired with a non-empty `parts` array that
-broadcasts the class to every listed effective style. `parts` may contain
+primitive-string `className` paired with a non-empty `styleKeys` array that
+broadcasts the class to every listed effective style. `styleKeys` may contain
 declared or inherited style names and must be dense, duplicate-free, and free
 of unknown names. Matching entries contribute to the selected styles in
-compound declaration order. The two forms cannot be combined, and `parts` is
-reserved as a variant name.
+compound declaration order. The two forms cannot be combined. `styleKeys` is
+reserved as a variant name, while `parts` is available as an ordinary variant
+name.
 
 The one-sided `disabled` variant above is boolean-capable. `true` is
 branch-backed and emits its fragment; boolean `false` is a distinct branchless
@@ -189,7 +190,7 @@ that own name safely.
 Every definition without `extend` requires its own `styles` field. An explicitly
 declared object `styles` value must contain at least one key. The superseded
 top-level definition field `parts` is not accepted as a compatibility alias;
-it is distinct from supported nested `compoundVariants[].parts`.
+it is distinct from supported nested `compoundVariants[].styleKeys`.
 
 ### Definer creation
 

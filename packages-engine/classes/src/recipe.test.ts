@@ -1336,7 +1336,7 @@ describe("recipe composition", () => {
       compoundVariants: [
         {
           tone: "accent",
-          parts: ["base", "icon"],
+          styleKeys: ["base", "icon"],
           className: "shared-compound",
         },
         {
@@ -1380,7 +1380,7 @@ describe("recipe composition", () => {
       compoundVariants: [
         {
           tone: "accent",
-          parts: ["base", "icon"],
+          styleKeys: ["base", "icon"],
           className: "child-compound",
         },
       ],
@@ -1392,45 +1392,45 @@ describe("recipe composition", () => {
     expect(parent({ tone: "accent" }).icon()).toEqual("parent-icon parent-icon-accent");
   });
 
-  it("validates broadcast compound part lists", () => {
-    const sparseParts = ["base", "deleted", "icon"];
-    delete sparseParts[1];
-    const hiddenParts = ["base"];
-    Object.defineProperty(hiddenParts, 0, {
+  it("validates broadcast compound style key lists", () => {
+    const sparseStyleKeys = ["base", "deleted", "icon"];
+    delete sparseStyleKeys[1];
+    const hiddenStyleKeys = ["base"];
+    Object.defineProperty(hiddenStyleKeys, 0, {
       configurable: true,
       enumerable: false,
       value: "base",
       writable: true,
     });
 
-    const empty = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: [], className: "shared" }] } as never));
-    const sparse = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: sparseParts, className: "shared" }] } as never));
-    const hidden = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: hiddenParts, className: "shared" }] } as never));
-    const nonString = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: [0], className: "shared" }] } as never));
-    const unknown = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["missing"], className: "shared" }] } as never));
-    const duplicate = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "base"], className: "shared" }] } as never));
+    const empty = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: [], className: "shared" }] } as never));
+    const sparse = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: sparseStyleKeys, className: "shared" }] } as never));
+    const hidden = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: hiddenStyleKeys, className: "shared" }] } as never));
+    const nonString = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: [0], className: "shared" }] } as never));
+    const unknown = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["missing"], className: "shared" }] } as never));
+    const duplicate = captureError(() => testDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["base", "base"], className: "shared" }] } as never));
 
-    expect(empty instanceof Error ? empty.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts: expected a non-empty array");
-    expect(sparse instanceof Error ? sparse.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts: expected a dense own-indexed array");
-    expect(hidden instanceof Error ? hidden.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts: expected a dense own-indexed array");
-    expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts[0]: expected a declared style name");
-    expect(unknown instanceof Error ? unknown.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts[0]: unknown style target");
-    expect(duplicate instanceof Error ? duplicate.message : undefined).toEqual('[TeaCSS recipe] definition.compoundVariants[0].parts[1]: duplicate style target "base"');
+    expect(empty instanceof Error ? empty.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a non-empty array");
+    expect(sparse instanceof Error ? sparse.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a dense own-indexed array");
+    expect(hidden instanceof Error ? hidden.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: expected a dense own-indexed array");
+    expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys[0]: expected a declared style name");
+    expect(unknown instanceof Error ? unknown.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys[0]: unknown style target");
+    expect(duplicate instanceof Error ? duplicate.message : undefined).toEqual('[TeaCSS recipe] definition.compoundVariants[0].styleKeys[1]: duplicate style target "base"');
   });
 
-  it("rejects invalid broadcast compound forms and reserves the parts variant name", () => {
-    const single = captureError(() => testDefiner({ styles: "base", compoundVariants: [{ parts: ["base"], className: "shared" }] } as never));
+  it("rejects invalid broadcast compound forms and reserves the styleKeys variant name", () => {
+    const single = captureError(() => testDefiner({ styles: "base", compoundVariants: [{ styleKeys: ["base"], className: "shared" }] } as never));
     const mappedClassName = captureError(() =>
       testDefiner({
         styles: { base: "", icon: "" },
-        compoundVariants: [{ parts: ["base", "icon"], className: { base: "mapped" } }],
+        compoundVariants: [{ styleKeys: ["base", "icon"], className: { base: "mapped" } }],
       } as never),
     );
-    const partsVariant = captureError(() =>
+    const styleKeysVariant = captureError(() =>
       testDefiner({
         styles: { base: "" },
         variants: {
-          parts: {
+          styleKeys: {
             active: {
               base: "active",
             },
@@ -1439,9 +1439,43 @@ describe("recipe composition", () => {
       } as never),
     );
 
-    expect(single instanceof Error ? single.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts: only valid for multi-element recipes");
-    expect(mappedClassName instanceof Error ? mappedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].className: expected a primitive string when parts is present");
-    expect(partsVariant instanceof Error ? partsVariant.message : undefined).toEqual("[TeaCSS recipe] definition.variants.parts: reserved variant name");
+    expect(single instanceof Error ? single.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].styleKeys: only valid for multi-element recipes");
+    expect(mappedClassName instanceof Error ? mappedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].className: expected a primitive string when styleKeys is present");
+    expect(styleKeysVariant instanceof Error ? styleKeysVariant.message : undefined).toEqual("[TeaCSS recipe] definition.variants.styleKeys: reserved variant name");
+  });
+
+  it("treats parts as a variant condition rather than a broadcast selector", () => {
+    const recipe = testDefiner({
+      styles: {
+        base: "base",
+        icon: "icon",
+      },
+      variants: {
+        parts: {
+          active: {
+            base: "base-active",
+            icon: "icon-active",
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          parts: "active",
+          styleKeys: ["base", "icon"],
+          className: "shared-compound",
+        },
+      ],
+    });
+    const oldSelector = captureError(() =>
+      testDefiner({
+        styles: { base: "", icon: "" },
+        compoundVariants: [{ parts: ["base", "icon"], className: "shared" }],
+      } as never),
+    );
+
+    expect(recipe({ parts: "active" }).base()).toEqual("base base-active shared-compound");
+    expect(recipe({ parts: "active" }).icon()).toEqual("icon icon-active shared-compound");
+    expect(oldSelector instanceof Error ? oldSelector.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].parts: unknown variant condition");
   });
 
   it("validates compound entries, conditions, and targets", () => {

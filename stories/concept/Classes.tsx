@@ -95,7 +95,7 @@ const noticeRecipe = recipe({
     },
     {
       tone: "success",
-      parts: ["title", "message"],
+      styleKeys: ["title", "message"],
       className: "letter-spacing:[0]",
     },
   ],
@@ -264,7 +264,7 @@ const definitionExample = `const notice = recipe({
     },
     {
       tone: "success",
-      parts: ["title", "message"],
+      styleKeys: ["title", "message"],
       className: "letter-spacing:[0]",
     },
   ],
@@ -418,8 +418,8 @@ export function Classes() {
 
       <GuideStep n={6} title="Add variants, defaults, and compounds">
         <GuideParagraph>
-          Single-element variant choices and compound <code>className</code> values are strings. Multi-element variant choices are style target maps. A compound may use the same map form for precise per-element classes, or use <code>parts</code> with one string <code>className</code> to broadcast that class to several
-          named elements. This nested <code>parts</code> selector is not a top-level alias for <code>styles</code>, and <code>parts</code> cannot be a variant name. Defaults fill omitted selections.
+          Single-element variant choices and compound <code>className</code> values are strings. Multi-element variant choices are style target maps. A compound may use the same map form for precise per-element classes, or use <code>styleKeys</code> with one string <code>className</code> to broadcast that class to
+          several named elements. This nested <code>styleKeys</code> selector is not a top-level alias for <code>styles</code>, and <code>styleKeys</code> cannot be a variant name. The name <code>parts</code> remains available as an ordinary variant name. Defaults fill omitted selections.
         </GuideParagraph>
         <GuideCode language="ts">{definitionExample}</GuideCode>
         <GuideNote>

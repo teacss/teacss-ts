@@ -155,7 +155,7 @@ const notice = recipe({
     },
     {
       tone: "success",
-      parts: ["title", "message"],
+      styleKeys: ["title", "message"],
       className: "letter-spacing:[0]",
     },
   ],
@@ -189,17 +189,17 @@ A resolver may replace selections for that invocation and append its own
 `className`. It does not mutate captured selections or sibling resolvers.
 Pass no top-level `className` to a multi-element recipe call.
 
-### Compound `parts`
+### Compound `styleKeys`
 
 A multi-element compound uses exactly one output form:
 
 - a non-empty `className` target map; or
-- one string `className` plus a non-empty `parts` array that broadcasts it.
+- one string `className` plus a non-empty `styleKeys` array that broadcasts it.
 
-`parts` may contain declared or inherited style names and must be dense,
-unique, and valid. It is reserved as a variant name. Only nested
-`compoundVariants[].parts` is supported; retired top-level `parts` is not an
-alias for `styles`.
+`styleKeys` may contain declared or inherited style names and must be dense,
+unique, and valid. It is reserved as a variant name, while `parts` is available
+as an ordinary variant name. Only nested `compoundVariants[].styleKeys` is
+supported; retired top-level `parts` is not an alias for `styles`.
 
 ## Selection Semantics
 
@@ -212,7 +212,8 @@ alias for `styles`.
 - Declaring either `"true"` or `"false"` makes both booleans valid. The
   undeclared side is branchless but may still select compounds.
 - The opposite string is not an alias for the opposite boolean.
-- `class`, `className`, and `parts` are reserved variant names.
+- `class`, `className`, and `styleKeys` are reserved variant names; `parts` is
+  available as an ordinary variant name.
 - Keep responsive and state behavior in static class values such as
   `p:2 p:4@md`; do not invent responsive recipe props.
 

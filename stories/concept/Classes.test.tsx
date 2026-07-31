@@ -41,8 +41,10 @@ describe("concept/classes", () => {
     expect(html.includes("short for")).toEqual(false);
     expect(html.includes("styles")).toEqual(true);
     expect(html.includes("parts")).toEqual(true);
+    expect(html.includes("styleKeys")).toEqual(true);
     expect(html.includes("not a top-level alias")).toEqual(true);
     expect(html.includes("cannot be a variant name")).toEqual(true);
+    expect(html.includes("ordinary variant name")).toEqual(true);
     expect(html.includes("string or resolvers")).toEqual(true);
     expect(html.includes("style target maps")).toEqual(true);
     expect(html.includes("same mode")).toEqual(true);

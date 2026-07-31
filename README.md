@@ -53,6 +53,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [Recipe compound style-key migration](docs/knowledge/recipe-style-keys-migration.md)
+  moves multi-element compound broadcast selectors from `parts` to `styleKeys`
+  and updates the reserved variant name.
 - [Radius utility prefix migration](docs/knowledge/radius-prefix-migration.md)
   maps the former long-form class family to the canonical `rd*` prefixes while
   preserving theme and native CSS radius names.
@@ -214,7 +217,7 @@ const button = recipe({
     },
     {
       disabled: true,
-      parts: ["control", "icon"],
+      styleKeys: ["control", "icon"],
       className: "opacity:80",
     },
   ],
@@ -234,17 +237,18 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 Every key in the object form is an ordinary named style. `root` has no special
 meaning and is not required. Variant choices are always style-target maps. A
 multi-element compound either uses a non-empty `className` target map, or pairs
-a primitive-string `className` with a non-empty `parts` array to broadcast that
-class to several effective named styles. The array may name declared or
+a primitive-string `className` with a non-empty `styleKeys` array to broadcast
+that class to several effective named styles. The array may name declared or
 inherited styles and must be dense and duplicate-free. Matching compounds
 contribute to each selected style in compound declaration order. These two
 compound forms are mutually exclusive.
 
 A recipe call captures shared selections and returns one resolver per named
 style; a resolver call may locally replace selections and append `className`
-without changing sibling resolvers. `parts` is reserved as a variant name.
-Nested `compoundVariants[].parts` is supported; the retired top-level
-definition field `parts` remains rejected.
+without changing sibling resolvers. `styleKeys` is reserved as a variant name;
+`parts` is available as an ordinary variant name. Nested
+`compoundVariants[].styleKeys` is supported; the retired top-level definition
+field `parts` remains rejected.
 
 In either mode, a single `"true"` choice makes `disabled` boolean-capable:
 `false` is a valid branchless state that contributes no variant fragment but

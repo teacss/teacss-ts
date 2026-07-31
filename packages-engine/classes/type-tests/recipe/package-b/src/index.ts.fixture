@@ -94,7 +94,7 @@ const normalChild = normalRecipe({
     {
       tone: "accent",
       size: "large",
-      parts: ["icon", "label"],
+      styleKeys: ["icon", "label"],
       className: "outline-width:1",
     },
   ],
@@ -150,6 +150,26 @@ const exactOptionalRecipe = normalRecipe({
   },
 });
 
+const partsVariantRecipe = normalRecipe({
+  styles: {
+    root: "d:flex",
+  },
+  variants: {
+    parts: {
+      active: {
+        root: "opacity:100",
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      parts: "active",
+      styleKeys: ["root"],
+      className: "outline-width:1",
+    },
+  ],
+});
+
 normalRecipe({
   styles: {
     root: "",
@@ -178,13 +198,90 @@ const customChild = customRecipe({
     },
     {
       tone: "base",
-      parts: ["root", "icon"],
+      styleKeys: ["root", "icon"],
       className: "custom-broadcast",
     },
   ],
 });
 
 function assertDeclarationInference() {
+  const wideStyleKeys = [
+    "style00",
+    "style01",
+    "style02",
+    "style03",
+    "style04",
+    "style05",
+    "style06",
+    "style07",
+    "style08",
+    "style09",
+    "style10",
+    "style11",
+    "style12",
+    "style13",
+    "style14",
+    "style15",
+    "style16",
+    "style17",
+    "style18",
+    "style19",
+    "style20",
+    "style21",
+    "style22",
+    "style23",
+    "style24",
+    "style25",
+    "style26",
+    "style27",
+    "style28",
+    "style29",
+    "style30",
+    "style31",
+    "style32",
+    "style33",
+    "style34",
+    "style35",
+    "style36",
+    "style37",
+    "style38",
+    "style39",
+    "style40",
+    "style41",
+    "style42",
+    "style43",
+    "style44",
+    "style45",
+    "style46",
+    "style47",
+    "style48",
+    "style49",
+    "style50",
+    "style51",
+    "style52",
+    "style53",
+    "style54",
+    "style55",
+    "style56",
+    "style57",
+    "style58",
+    "style59",
+    "style60",
+    "style61",
+    "style62",
+    "style63",
+  ] as const;
+  const wideStyles = {} as { readonly [StyleKey in (typeof wideStyleKeys)[number]]: string };
+  normalRecipe({
+    styles: wideStyles,
+    compoundVariants: [
+      {
+        styleKeys: wideStyleKeys,
+        className: "outline-width:1",
+      },
+    ],
+  });
+
   const normalStyles = normalNested({
     tone: "neutral",
     active: true,
@@ -202,6 +299,7 @@ function assertDeclarationInference() {
     className: "p:8",
   };
   const exactOptionalStyles = exactOptionalRecipe({ tone: undefined });
+  const partsVariantStyles = partsVariantRecipe({ parts: "active" });
   const explicitUndefinedProps: NormalVariantProps<typeof exactOptionalRecipe> = {
     tone: undefined,
   };
@@ -235,6 +333,7 @@ function assertDeclarationInference() {
   exactOptionalRecipe(explicitUndefinedProps);
   exactOptionalRecipe.call(undefined, { tone: undefined });
   exactOptionalRecipe.apply(undefined, [{ tone: undefined }]);
+  partsVariantStyles.root({ parts: null });
 
   type NormalSingleProps = NormalVariantProps<typeof normalSingleChild>;
   type NormalSingleReturn = Assert<Equal<typeof normalSingleClassName, string>>;
@@ -293,6 +392,7 @@ function assertDeclarationInference() {
   type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
   type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon">>;
+  type PartsVariantKeys = Assert<Equal<keyof NormalVariantProps<typeof partsVariantRecipe>, "parts">>;
   void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
   void (0 as unknown as NormalVariantKeys);
@@ -301,6 +401,7 @@ function assertDeclarationInference() {
   void (0 as unknown as ExactOptionalParameters);
   void (0 as unknown as ExactOptionalReturn);
   void (0 as unknown as CustomPartKeys);
+  void (0 as unknown as PartsVariantKeys);
 
   // @ts-expect-error Child choices do not mutate the package A parent declaration.
   normalParent({ tone: "accent" });
@@ -353,6 +454,12 @@ export function runRecipeFixture(): void {
 
   assertEqual("normal single", normalSingle, "d:inline-flex text-color:blue-700 p:4");
 
+  const partsVariantRoot = partsVariantRecipe({
+    parts: "active",
+  }).root();
+
+  assertEqual("parts variant with styleKeys", partsVariantRoot, "d:flex opacity:100 outline-width:1");
+
   const customStyles = customChild({
     tone: "base",
   });
@@ -373,6 +480,7 @@ export function runRecipeFixture(): void {
       normalLabel,
       normalRoot,
       normalSingle,
+      partsVariantRoot,
     }),
   );
 }

@@ -69,7 +69,7 @@ function assertStylesModes() {
   // @ts-expect-error Multi-element recipe calls keep caller classes on a resolver.
   multipart({ className: "p:4" });
 
-  // @ts-expect-error The superseded parts field is not a recipe definition field.
+  // @ts-expect-error The superseded top-level parts field is not a recipe definition field.
   typeTestDefiner({ parts: { root: "" } });
 
   // @ts-expect-error Top-level arrays are ambiguous and cannot select a styles mode.
@@ -575,8 +575,8 @@ function assertStylesAndTargets() {
   typeTestDefiner({ styles: { root: "" }, variants: { tone: {} } });
 }
 
-function assertCompoundParts() {
-  const sharedParts = ["base", "icon"] as const;
+function assertCompoundStyleKeys() {
+  const sharedStyleKeys = ["base", "icon"] as const;
   const local = typeTestDefiner({
     styles: {
       base: "d:flex",
@@ -591,7 +591,7 @@ function assertCompoundParts() {
     compoundVariants: [
       {
         tone: "accent",
-        parts: sharedParts,
+        styleKeys: sharedStyleKeys,
         className: "color:blue-700",
       },
     ],
@@ -610,7 +610,7 @@ function assertCompoundParts() {
     extend: parent,
     compoundVariants: [
       {
-        parts: ["base", "icon"],
+        styleKeys: ["base", "icon"],
         className: "opacity:80",
       },
     ],
@@ -622,7 +622,7 @@ function assertCompoundParts() {
     },
     compoundVariants: [
       {
-        parts: ["base", "label"],
+        styleKeys: ["base", "label"],
         className: "color:blue-700",
       },
     ],
@@ -633,35 +633,61 @@ function assertCompoundParts() {
   extended().base();
   extended().label();
 
-  // @ts-expect-error Shared compound parts must name declared styles.
-  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "missing"], className: "p:2" }] });
+  // @ts-expect-error Shared compound styleKeys must name declared styles.
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["base", "missing"], className: "p:2" }] });
 
-  // @ts-expect-error Shared compound parts require a non-empty tuple.
-  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: [], className: "p:2" }] });
+  // @ts-expect-error Shared compound styleKeys require a non-empty tuple.
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ styleKeys: [], className: "p:2" }] });
 
-  // @ts-expect-error Shared compound parts must be an array.
-  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: "base", className: "p:2" }] });
+  // @ts-expect-error Shared compound styleKeys must not repeat a style.
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ styleKeys: ["base", "base"], className: "p:2" }] });
 
-  // @ts-expect-error Shared compound parts require one primitive string className.
-  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: ["p:2"] }] });
+  // @ts-expect-error Shared compound styleKeys must be an array.
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ styleKeys: "base", className: "p:2" }] });
 
-  // @ts-expect-error Shared compound parts cannot be combined with a style-target map.
-  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ parts: ["base"], className: { base: "p:2" } }] });
+  // @ts-expect-error Shared compound styleKeys require one primitive string className.
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ styleKeys: ["base"], className: ["p:2"] }] });
 
-  // @ts-expect-error A multi-element compound without parts still requires a style-target map.
+  // @ts-expect-error Shared compound styleKeys cannot be combined with a style-target map.
+  typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ styleKeys: ["base"], className: { base: "p:2" } }] });
+
+  // @ts-expect-error A multi-element compound without styleKeys still requires a style-target map.
   typeTestDefiner({ styles: { base: "" }, compoundVariants: [{ className: "p:2" }] });
 
-  // @ts-expect-error Shared compound parts are only available to multi-element recipes.
-  typeTestDefiner({ styles: "d:flex", compoundVariants: [{ parts: ["base"], className: "p:2" }] });
+  // @ts-expect-error Shared compound styleKeys are only available to multi-element recipes.
+  typeTestDefiner({ styles: "d:flex", compoundVariants: [{ styleKeys: ["base"], className: "p:2" }] });
 
-  const optionalPartsCompound: { parts?: readonly ["base"]; className: string } = {
+  const optionalStyleKeysCompound: { styleKeys?: readonly ["base"]; className: string } = {
     className: "p:2",
   };
-  // @ts-expect-error Optional parts cannot select a stable compound output form.
-  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [optionalPartsCompound] });
+  // @ts-expect-error Optional styleKeys cannot select a stable compound output form.
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [optionalStyleKeysCompound] });
 
-  // @ts-expect-error parts is reserved as the shared compound target selector.
-  typeTestDefiner({ styles: { base: "", icon: "" }, variants: { parts: { compact: {} } } });
+  // @ts-expect-error Legacy compound parts is not a styleKeys alias.
+  typeTestDefiner({ styles: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "icon"], className: "p:2" }] });
+
+  const partsVariant = typeTestDefiner({
+    styles: { base: "", icon: "" },
+    variants: {
+      parts: {
+        compact: {
+          base: "p:1",
+          icon: "p:1",
+        },
+      },
+    },
+    compoundVariants: [
+      {
+        parts: "compact",
+        styleKeys: ["base", "icon"],
+        className: "p:2",
+      },
+    ],
+  });
+  partsVariant({ parts: "compact" }).base();
+
+  // @ts-expect-error styleKeys is reserved as the shared compound target selector.
+  typeTestDefiner({ styles: { base: "", icon: "" }, variants: { styleKeys: { compact: {} } } });
 }
 
 function assertRecipeAndPartProps() {
@@ -1548,7 +1574,7 @@ function assertSymbolKeysAreExcluded() {
 void assertCreateDefinerOptions;
 void assertNamedInterfaceInputs;
 void assertStylesAndTargets;
-void assertCompoundParts;
+void assertCompoundStyleKeys;
 void assertRecipeAndPartProps;
 void assertBooleanSelections;
 void assertNumericAndEmptySelections;
