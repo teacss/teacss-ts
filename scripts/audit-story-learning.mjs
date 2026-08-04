@@ -295,7 +295,9 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
     for (const storyExport of storyExports) {
       const story = module[storyExport.exportName];
       const rows = tablesInput[category]?.[storyExport.property] ?? [];
-      const kind = categoriesInput[category].find((page) => page.property === storyExport.property)?.kind ?? "direct";
+      // Groups sharing a property merge into one page; the page kind is the
+      // first *declared* kind, mirroring gen-vocab.mjs's pageDefaultKinds.
+      const kind = categoriesInput[category].find((page) => page.property === storyExport.property && page.kind != null)?.kind ?? "direct";
       const displayName = story?.name ?? storyExport.property;
       const html = story?.render ? await renderStory(story) : "";
       if (story?.render) onRenderedStory?.({ storyPath: `stories/${category}/${category}.stories.tsx`, exportName: storyExport.exportName, html });

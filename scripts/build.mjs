@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import { utimesSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const buildEnvironment = { ...process.env };
 if (buildEnvironment.NO_COLOR !== undefined || buildEnvironment.FORCE_COLOR === "0") {
@@ -21,6 +23,6 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 // until the source entry changes. Refresh the entry only after every package is
 // available again so the existing dev server rebuilds against complete output.
 const now = new Date();
-utimesSync("index.css", now, now);
+utimesSync(resolve(fileURLToPath(import.meta.url), "../../index.css"), now, now);
 
 console.log("\n✓ workspace packages built in dependency order");

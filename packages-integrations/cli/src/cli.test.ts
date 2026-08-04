@@ -65,6 +65,21 @@ it("`teacss <glob> --stdout --preset standard` generates CSS with no config", ()
   expect(res.stdout).not.toContain("TeaCSS for production");
 });
 
+it("applies the documented standard preset fallback when --preset is omitted", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stdout).toContain("padding");
+});
+
 it("rejects --stdout together with --out-file", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);

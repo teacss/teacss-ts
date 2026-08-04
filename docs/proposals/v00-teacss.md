@@ -1,6 +1,6 @@
 # TeaCSS v0 - Current State
 
-Status: implemented, workspace version 0.3.1, pre-1.0.
+Status: implemented, workspace version 0.3.2, pre-1.0.
 
 Syntax, package boundaries, integrations, and vocabulary may change before the
 first stable release. Implemented changes update this record.

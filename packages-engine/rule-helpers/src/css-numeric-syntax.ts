@@ -158,7 +158,7 @@ function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, 
       return type;
     }
 
-    const number = value.slice(index).match(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i)?.[0];
+    const number = value.slice(index).match(/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/i)?.[0];
     if (number != null) {
       index += number.length;
       if (value[index] === "%") {

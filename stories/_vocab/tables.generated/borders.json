@@ -5216,67 +5216,67 @@
     },
     {
       "class": "rd-b:none",
-      "css": "border-bottom-right-radius:0px;border-bottom-left-radius:0px;"
+      "css": "border-bottom-left-radius:0px;border-bottom-right-radius:0px;"
     },
     {
       "class": "rd-b:full",
-      "css": "border-bottom-right-radius:calc(infinity * 1px);border-bottom-left-radius:calc(infinity * 1px);"
+      "css": "border-bottom-left-radius:calc(infinity * 1px);border-bottom-right-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-b:1x",
-      "css": "border-bottom-right-radius:var(--radius-1x);border-bottom-left-radius:var(--radius-1x);"
+      "css": "border-bottom-left-radius:var(--radius-1x);border-bottom-right-radius:var(--radius-1x);"
     },
     {
       "class": "rd-b:2x",
-      "css": "border-bottom-right-radius:var(--radius-2x);border-bottom-left-radius:var(--radius-2x);"
+      "css": "border-bottom-left-radius:var(--radius-2x);border-bottom-right-radius:var(--radius-2x);"
     },
     {
       "class": "rd-b:3x",
-      "css": "border-bottom-right-radius:var(--radius-3x);border-bottom-left-radius:var(--radius-3x);"
+      "css": "border-bottom-left-radius:var(--radius-3x);border-bottom-right-radius:var(--radius-3x);"
     },
     {
       "class": "rd-b:4x",
-      "css": "border-bottom-right-radius:var(--radius-4x);border-bottom-left-radius:var(--radius-4x);"
+      "css": "border-bottom-left-radius:var(--radius-4x);border-bottom-right-radius:var(--radius-4x);"
     },
     {
       "class": "rd-b:5x",
-      "css": "border-bottom-right-radius:var(--radius-5x);border-bottom-left-radius:var(--radius-5x);"
+      "css": "border-bottom-left-radius:var(--radius-5x);border-bottom-right-radius:var(--radius-5x);"
     },
     {
       "class": "rd-b:6x",
-      "css": "border-bottom-right-radius:var(--radius-6x);border-bottom-left-radius:var(--radius-6x);"
+      "css": "border-bottom-left-radius:var(--radius-6x);border-bottom-right-radius:var(--radius-6x);"
     },
     {
       "class": "rd-b:[10px_20px]",
-      "css": "border-bottom-right-radius:10px;border-bottom-left-radius:20px;"
+      "css": "border-bottom-left-radius:10px;border-bottom-right-radius:20px;"
     },
     {
       "class": "rd-b:$edgeRadius",
-      "css": "border-bottom-right-radius:var(--edgeRadius);border-bottom-left-radius:var(--edgeRadius);"
+      "css": "border-bottom-left-radius:var(--edgeRadius);border-bottom-right-radius:var(--edgeRadius);"
     },
     {
       "class": "rd-b:[10px_20px/30px_40px]",
-      "css": "border-bottom-right-radius:10px 30px;border-bottom-left-radius:20px 40px;"
+      "css": "border-bottom-left-radius:10px 30px;border-bottom-right-radius:20px 40px;"
     },
     {
       "class": "rd-b:inherit",
-      "css": "border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;"
+      "css": "border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;"
     },
     {
       "class": "rd-b:initial",
-      "css": "border-bottom-right-radius:initial;border-bottom-left-radius:initial;"
+      "css": "border-bottom-left-radius:initial;border-bottom-right-radius:initial;"
     },
     {
       "class": "rd-b:revert",
-      "css": "border-bottom-right-radius:revert;border-bottom-left-radius:revert;"
+      "css": "border-bottom-left-radius:revert;border-bottom-right-radius:revert;"
     },
     {
       "class": "rd-b:revert-layer",
-      "css": "border-bottom-right-radius:revert-layer;border-bottom-left-radius:revert-layer;"
+      "css": "border-bottom-left-radius:revert-layer;border-bottom-right-radius:revert-layer;"
     },
     {
       "class": "rd-b:unset",
-      "css": "border-bottom-right-radius:unset;border-bottom-left-radius:unset;"
+      "css": "border-bottom-left-radius:unset;border-bottom-right-radius:unset;"
     },
     {
       "class": "rd-l:none",

@@ -3,7 +3,7 @@
 // tokenizer and writes role-tagged segments to segments.generated.json.
 // Browser bundles can't import the tokenizer (it pulls @teacss/core → node:crypto),
 // so we pre-tokenize here, mirroring scripts/gen-vocab.mjs. Run: bun run gen:syntax
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "../packages-engine/core/src/index.ts";
 import { createSegmentClassifier } from "../packages-integrations/language-service/src/utils/classifier.ts";
 import { getTokenSegments } from "../packages-integrations/language-service/src/utils/tokenSegments.ts";
@@ -59,8 +59,7 @@ const out = SECTIONS.map((sec) => ({
 const serialized = `${JSON.stringify(out, null, 2)}\n`;
 
 if (check) {
-  const current = readFileSync(OUT, "utf8");
-  if (current !== serialized) {
+  if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== serialized) {
     console.error(`✖ ${OUT} is stale. Run: bun run gen:syntax`);
     process.exit(1);
   }

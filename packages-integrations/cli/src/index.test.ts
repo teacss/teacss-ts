@@ -72,6 +72,36 @@ it("keeps CSS sources in scan order when reads overlap", async () => {
   }
 });
 
+it("tolerates a source file deleted between globbing and reading", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-enoent-"));
+  const first = join(root, "first.html");
+  const second = join(root, "second.html");
+  const output = join(root, "tea.css");
+  const readFile = fs.readFile.bind(fs);
+  writeFileSync(first, '<div class="p:4"></div>\n');
+  writeFileSync(second, '<div class="m:2"></div>\n');
+
+  const mockReadFile = async (...arguments_: Parameters<typeof fs.readFile>) => {
+    if (String(arguments_[0]) === first) {
+      const error = Object.assign(new Error(`ENOENT: no such file or directory, open '${first}'`), { code: "ENOENT" });
+      throw error;
+    }
+    return await readFile(...arguments_);
+  };
+  const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
+
+  try {
+    await build({ cwd: root, patterns: ["*.html"], outFile: output, preset: "standard", preflights: false });
+    const css = readFileSync(output, "utf8");
+
+    expect(css.includes("margin:")).toEqual(true);
+    expect(css.includes("padding:")).toEqual(false);
+  } finally {
+    readSource.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("reports the first source read error in scan order", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-error-"));
   const first = join(root, "first.html");

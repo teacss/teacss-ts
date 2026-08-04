@@ -313,11 +313,13 @@ function decode(value: string): string | undefined {
   let fragment = value.slice(type?.[0].length ?? 1, -1);
   if (!fragment || fragment === '=""' || !hasBalancedSquareBrackets(fragment)) return;
 
-  if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   const hintedType = type?.[1];
+  // The literal hints keep the fragment as text — a bare dashed identifier
+  // must not be rewritten into a var() reference inside a string.
   if (hintedType === "string") return decodePlainUnderscores(fragment);
   if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
 
+  if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   return normalizeMathFunctions(decodeUnderscores(fragment));
 }
 

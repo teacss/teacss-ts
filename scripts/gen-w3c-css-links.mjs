@@ -2,7 +2,7 @@
 // official W3C CSS property index JSON. This is intentionally not part of the
 // default generated check because the source is remote.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const SOURCE_URL = "https://www.w3.org/Style/CSS/all-properties.en.json";
 const OUT = "stories/_shared/w3cCssPropertyLinks.generated.ts";
@@ -63,8 +63,7 @@ export const w3cCssPropertyLinks: Record<string, string> = ${JSON.stringify(link
 `;
 
 if (check) {
-  const current = readFileSync(OUT, "utf8");
-  if (current !== serialized) {
+  if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== serialized) {
     console.error(`✖ ${OUT} is stale. Run: bun run gen:w3c-css`);
     process.exit(1);
   }

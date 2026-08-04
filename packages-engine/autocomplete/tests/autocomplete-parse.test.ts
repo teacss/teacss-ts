@@ -9,6 +9,22 @@ describe("autocomplete-parse", () => {
     expect(parsed.errors.map((error) => error.message)).toEqual(["Unknown template shorthand: <missing-value>"]);
   });
 
+  it("rejects a theme path whose final segment is not a keyed object", () => {
+    const theme = { colors: { white: "#fff", red: { 100: "a" } }, fonts: { sans: ["Inter", "ui-sans"] } };
+
+    const stringLeaf = parseAutocomplete("bg-$colors.white", theme);
+    expect(stringLeaf.errors.map((error) => error.message)).toEqual(["Invalid theme path: colors.white"]);
+    expect(stringLeaf.suggest("bg-", "prefix")).toEqual([]);
+
+    const arrayLeaf = parseAutocomplete("f-$fonts.sans", theme);
+    expect(arrayLeaf.errors.map((error) => error.message)).toEqual(["Invalid theme path: fonts.sans"]);
+    expect(arrayLeaf.suggest("f-", "prefix")).toEqual([]);
+
+    const objectLeaf = parseAutocomplete("bg-$colors.red", theme);
+    expect(objectLeaf.errors).toEqual([]);
+    expect(objectLeaf.suggest("bg-", "prefix")).toEqual(["bg-100"]);
+  });
+
   it("keeps CSS function parentheses literal when they are not an alternative group", () => {
     const parsed = parseAutocomplete("marker-start:url(#arrow)");
 

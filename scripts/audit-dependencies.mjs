@@ -3,34 +3,9 @@ import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LEGACY_BRACE_PATHS = [
-  "brace-expansion@1.1.16 > minimatch@3.1.5 > glob@7.2.3 > @devjskit/rimraf@1.0.0 > dev @teacss/workspace",
-  "brace-expansion@1.1.16 > minimatch@3.1.5 > glob@7.2.3 > rimraf@3.0.2 > flat-cache@3.2.0 > @storybook/react-docgen-typescript-plugin@1.0.1 > storybook-react-rsbuild@3.3.4 > dev @teacss/workspace",
-];
-const NX_BRACE_PATHS = [
-  "brace-expansion@5.0.6 > nx@23.1.0 > @nx/workspace@23.1.0 > @nx/js@23.1.0 > dev @teacss/workspace",
-  "brace-expansion@5.0.6 > nx@23.1.0 > dev @teacss/workspace",
-  "brace-expansion@5.0.6 > nx@23.1.0 > peer @nx/devkit@23.1.0 > @nx/js@23.1.0 > dev @teacss/workspace",
-  "brace-expansion@5.0.6 > nx@23.1.0 > peer @nx/devkit@23.1.0 > @nx/workspace@23.1.0 > @nx/js@23.1.0 > dev @teacss/workspace",
-];
-
-export const EXACT_AUDIT_ALLOWANCES = [
-  {
-    advisoryId: "GHSA-3jxr-9vmj-r5cp",
-    packageName: "brace-expansion",
-    pathsByVersion: {
-      "5.0.6": NX_BRACE_PATHS,
-    },
-  },
-  {
-    advisoryId: "GHSA-mh99-v99m-4gvg",
-    packageName: "brace-expansion",
-    pathsByVersion: {
-      "1.1.16": LEGACY_BRACE_PATHS,
-      "5.0.6": NX_BRACE_PATHS,
-    },
-  },
-];
+// Every previously allowed advisory has a patched version inside its parents'
+// semver ranges, so the lockfile pins the fixes and no allowance remains.
+export const EXACT_AUDIT_ALLOWANCES = [];
 
 function dependencyLabel(line, markerIndex) {
   return line

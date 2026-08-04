@@ -188,6 +188,21 @@ describe("shortcut generation", () => {
     expect(css).toContain("color:red");
   });
 
+  it("keeps dollar sequences literal when re-attaching a condition to a nested expansion", async () => {
+    const g = await gen({
+      rules: [[/^content:\[(.*)\]$/, ([, c]) => ({ content: c })]],
+      variants: [
+        {
+          name: "hover",
+          match: (m) => (m.endsWith("@hover") ? { matcher: m.slice(0, -"@hover".length), selector: (s) => `${s}:hover` } : undefined),
+        },
+      ],
+      shortcuts: { price: "price-base@hover", "price-base": "content:['$$9.99']" },
+    });
+    const css = (await g.generate("price", { preflights: false, minify: true })).getLayer("shortcuts");
+    expect(css).toEqual(".price:hover{content:'$$9.99';}");
+  });
+
   const conditionResolvers: ConditionResolver[] = [
     (condition) => (condition.kind === "named" && condition.value === "hover" ? { suffix: ":hover" } : undefined),
     (condition) => (condition.kind === "named" && condition.value === "group-hover" ? { prefix: ".group:hover " } : undefined),

@@ -77,7 +77,7 @@ const cssProps = [
   "border-radius",
 ];
 
-function round(n: number) {
+export function round(n: number) {
   return +n.toFixed(10);
 }
 
@@ -190,7 +190,9 @@ export function fraction(str: string) {
 export function spacing(str: string) {
   const v = fraction(str) || number(str);
   if (v == null) return;
-  const n = String(v).endsWith("%") ? Number(String(v).slice(0, -1)) / 100 : Number(v);
+  // Re-round after the /100 step: dividing the rounded percentage string
+  // reintroduces binary float noise (1/3 → 0.33333333333299997).
+  const n = String(v).endsWith("%") ? round(Number(String(v).slice(0, -1)) / 100) : Number(v);
   return n === 0 ? "0" : `calc(var(--spacing) * ${n})`;
 }
 
