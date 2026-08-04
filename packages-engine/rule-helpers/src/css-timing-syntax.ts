@@ -1,5 +1,6 @@
 import { cssNumberRe, cssPercentageRe, inferNumericFunction } from "./css-numeric-syntax";
 import { splitTopLevelCommas, splitTopLevelWhitespace } from "./css-syntax";
+import { normalizedCssIdentifier } from "./css-value-tokenizer";
 
 const cssEasingKeywords = new Set(["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]);
 
@@ -21,9 +22,10 @@ function isCssPercentageValue(value: string): boolean {
   return type === "percentage" || type === "unknown";
 }
 
+// CSS function names and keywords are ASCII case-insensitive.
 function easingFunctionArguments(value: string, name: string): string | undefined {
   const prefix = `${name}(`;
-  return value.startsWith(prefix) && value.endsWith(")") ? value.slice(prefix.length, -1) : undefined;
+  return value.slice(0, prefix.length).toLowerCase() === prefix && value.endsWith(")") ? value.slice(prefix.length, -1) : undefined;
 }
 
 function isCubicBezier(value: string): boolean {
@@ -40,7 +42,7 @@ function isSteps(value: string): boolean {
   const components = splitTopLevelCommas(args);
   if (components.length < 1 || components.length > 2) return false;
   const count = components[0];
-  const position = components[1] ?? "end";
+  const position = normalizedCssIdentifier(components[1] ?? "end");
   const positions = new Set(["jump-start", "jump-end", "jump-none", "jump-both", "start", "end"]);
   if (!positions.has(position)) return false;
   if (cssNumberRe.test(count)) return Number.isInteger(Number(count)) && Number(count) >= (position === "jump-none" ? 2 : 1);
@@ -63,5 +65,5 @@ function isLinear(value: string): boolean {
 
 export function isCssEasingValue(value: string): boolean {
   const items = splitTopLevelCommas(value);
-  return items.length > 0 && items.every((item) => cssEasingKeywords.has(item) || isCubicBezier(item) || isSteps(item) || isLinear(item) || inferNumericFunction(item, new Set()) === "unknown");
+  return items.length > 0 && items.every((item) => cssEasingKeywords.has(normalizedCssIdentifier(item)) || isCubicBezier(item) || isSteps(item) || isLinear(item) || inferNumericFunction(item, new Set()) === "unknown");
 }

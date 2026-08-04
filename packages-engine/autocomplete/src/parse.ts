@@ -158,13 +158,21 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
         parts.push({
           type: "theme",
           objects: m[1].split("|").map((i) => {
-            return i.split(".").reduce((v, k) => {
+            const resolved = i.split(".").reduce((v, k) => {
               if (!k || v == null || typeof v !== "object" || !Object.hasOwn(v, k) || !v[k]) {
                 errors.push(new AutocompleteParseError(`Invalid theme key: ${k}`, m.input));
                 return {};
               }
               return v[k];
             }, theme);
+            // The final hop must resolve to a keyed object as well — enumerating
+            // a string or array with Object.keys would suggest character or
+            // element indices instead of surfacing the config mistake.
+            if (resolved == null || typeof resolved !== "object" || Array.isArray(resolved)) {
+              errors.push(new AutocompleteParseError(`Invalid theme path: ${i}`, m.input));
+              return {};
+            }
+            return resolved;
           }),
         });
       },

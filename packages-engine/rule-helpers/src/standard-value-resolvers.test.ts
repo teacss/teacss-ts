@@ -37,6 +37,16 @@ describe("value handlers (individual)", () => {
     expect(v.fraction("1e2/4e1")).toEqual("250%");
   });
 
+  it("spacing: multiplies --spacing by a rounded multiplier, without float noise for repeating fractions", () => {
+    expect(v.spacing("4")).toEqual("calc(var(--spacing) * 4)");
+    expect(v.spacing("1/2")).toEqual("calc(var(--spacing) * 0.5)");
+    expect(v.spacing("1/3")).toEqual("calc(var(--spacing) * 0.3333333333)");
+    expect(v.spacing("2/3")).toEqual("calc(var(--spacing) * 0.6666666667)");
+    expect(v.spacing("-1/3")).toEqual("calc(var(--spacing) * -0.3333333333)");
+    expect(v.spacing("full")).toEqual("calc(var(--spacing) * 1)");
+    expect(v.spacing("0")).toEqual("0");
+  });
+
   it("alpha: decimals stay unitless while integer scale values become percentages", () => {
     expect(v.alpha(".5")).toEqual(".5");
     expect(v.alpha("0.25")).toEqual("0.25");

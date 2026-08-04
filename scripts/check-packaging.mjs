@@ -112,7 +112,12 @@ export function packedDependencyErrors(sourceManifest, packedManifest, workspace
       let expected;
       if (sourceRange === "workspace:*") expected = workspaceVersions.get(name);
       else if (sourceRange === "catalog:") expected = catalog[name];
-      else continue;
+      else if (sourceRange.startsWith("workspace:") || sourceRange.startsWith("catalog:")) {
+        // Fail closed: an unrecognized protocol form would otherwise skip
+        // verification entirely and could ship unresolved in the tarball.
+        errors.push(`${sourceManifest.name}: source ${field}[${JSON.stringify(name)}] uses unsupported range ${JSON.stringify(sourceRange)}; use "workspace:*" or "catalog:"`);
+        continue;
+      } else continue;
 
       const packedRange = packedManifest[field]?.[name];
       if (packedRange !== expected) errors.push(`${sourceManifest.name}: packed ${field}[${JSON.stringify(name)}] must equal ${JSON.stringify(expected)}, received ${JSON.stringify(packedRange)}`);
@@ -214,7 +219,7 @@ function distPublishedCodeFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) distPublishedCodeFiles(p, out);
-    else if (/\.(?:[cm]?js|d\.m?ts)$/.test(e.name)) out.push(p);
+    else if (/\.(?:[cm]?js|d\.[cm]?ts)$/.test(e.name)) out.push(p);
   }
   return out;
 }

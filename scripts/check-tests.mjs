@@ -38,7 +38,9 @@ const count = (src, re) => (src.match(re) ?? []).length;
 
 const packages = GROUPS.filter((group) => existsSync(group)).flatMap((group) =>
   readdirSync(group, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
+    // Stale directories left behind by renames carry no manifest and are not
+    // workspace packages — the same rule the release config applies.
+    .filter((e) => e.isDirectory() && existsSync(join(group, e.name, "package.json")))
     .map((e) => ({ name: e.name, dir: join(group, e.name) })),
 );
 

@@ -11,7 +11,10 @@ function isNonEmpty(value: string | undefined): boolean {
 }
 
 function resolveNumericPosition(value: string): string | undefined {
-  const number = h.fraction.number(value);
+  // Bare numbers ride the spacing scale. Fractions and `full` fall through to
+  // the percentage resolver (`h.fraction`) like the sizing utilities — a
+  // percentage must not be multiplied into the spacing length.
+  const number = h.number(value);
   return number == null ? undefined : `calc(var(--spacing) * ${number})`;
 }
 

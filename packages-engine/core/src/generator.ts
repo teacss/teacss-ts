@@ -2675,7 +2675,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               if (isString(item)) {
                 appendOwn(stringResult, {
                   prefix: expandedPrefixes[index] ?? inheritedPrefix,
-                  value: raw.replace(inputWithoutVariant, item),
+                  // A function replacer keeps `$` sequences in the expansion literal.
+                  value: raw.replace(inputWithoutVariant, () => item),
                 });
               }
             }

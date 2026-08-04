@@ -42,6 +42,9 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[string:hello__world]")).toEqual("hello  world");
     expect(decodeArbitraryValue("[quoted:hello_world]")).toEqual('"hello world"');
     expect(decodeArbitraryValue("[quoted:hello__world]")).toEqual('"hello  world"');
+    expect(decodeArbitraryValue("[string:--foo]")).toEqual("--foo");
+    expect(decodeArbitraryValue("[quoted:--foo]")).toEqual('"--foo"');
+    expect(decodeArbitraryValue("[quoted:--a_b]")).toEqual('"--a b"');
   });
 
   it("keeps variable, quote, bracket, and malformed handling unchanged", () => {

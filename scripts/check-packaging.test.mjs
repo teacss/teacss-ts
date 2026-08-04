@@ -45,7 +45,7 @@ describe("packaging policy", () => {
         postcss: "catalog:",
       },
     };
-    const workspaceVersions = new Map([["@teacss/core", "0.3.1"]]);
+    const workspaceVersions = new Map([["@teacss/core", "0.3.2"]]);
     const catalog = { postcss: "^8.5.22" };
 
     expect(
@@ -60,13 +60,13 @@ describe("packaging policy", () => {
         workspaceVersions,
         catalog,
       ),
-    ).toEqual(['@teacss/example: packed dependencies["@teacss/core"] must equal "0.3.1", received "workspace:*"', '@teacss/example: packed dependencies["postcss"] must equal "^8.5.22", received "catalog:"']);
+    ).toEqual(['@teacss/example: packed dependencies["@teacss/core"] must equal "0.3.2", received "workspace:*"', '@teacss/example: packed dependencies["postcss"] must equal "^8.5.22", received "catalog:"']);
     expect(
       packedDependencyErrors(
         source,
         {
           dependencies: {
-            "@teacss/core": "0.3.1",
+            "@teacss/core": "0.3.2",
             postcss: "^8.5.22",
           },
         },
@@ -74,6 +74,16 @@ describe("packaging policy", () => {
         catalog,
       ),
     ).toEqual([]);
+  });
+
+  it("rejects unsupported workspace and catalog range forms instead of skipping them", () => {
+    const workspaceVersions = new Map([["@teacss/core", "0.3.2"]]);
+    const catalog = { postcss: "^8.5.22" };
+    const packed = { dependencies: { "@teacss/core": "workspace:^", postcss: "catalog:build" } };
+
+    expect(packedDependencyErrors({ name: "@teacss/example", dependencies: { "@teacss/core": "workspace:^" } }, packed, workspaceVersions, catalog)).toEqual(['@teacss/example: source dependencies["@teacss/core"] uses unsupported range "workspace:^"; use "workspace:*" or "catalog:"']);
+    expect(packedDependencyErrors({ name: "@teacss/example", dependencies: { postcss: "catalog:build" } }, packed, workspaceVersions, catalog)).toEqual(['@teacss/example: source dependencies["postcss"] uses unsupported range "catalog:build"; use "workspace:*" or "catalog:"']);
+    expect(packedDependencyErrors({ name: "@teacss/example", dependencies: { postcss: "^8.5.22" } }, packed, workspaceVersions, catalog)).toEqual([]);
   });
 
   it("applies independent raw and gzip budgets to each configured runtime graph", () => {

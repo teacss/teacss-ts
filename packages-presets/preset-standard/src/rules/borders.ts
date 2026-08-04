@@ -27,10 +27,17 @@ for (const direction of directionKeys) {
   };
 }
 
+// Declaration order is reading order (start-to-end per side), so a two-value
+// side like `rd-b:[a_b]` always assigns left/top/start first — unlike the
+// clockwise canonical order used for merge conflicts, which would flip `b`.
+const RADIUS_DECLARATION_ORDER = ["top-left", "top-right", "bottom-left", "bottom-right", "start-start", "start-end", "end-start", "end-end"];
 const RADIUS_PROPERTIES_BY_SUFFIX: Record<string, readonly string[]> = {};
 const CORNER_PROPERTY_BY_KEY: Record<string, string> = {};
 for (const suffix of radiusConflictKeys) {
-  RADIUS_PROPERTIES_BY_SUFFIX[suffix] = radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`);
+  RADIUS_PROPERTIES_BY_SUFFIX[suffix] = radiusCornersForConflict(suffix)
+    .slice()
+    .sort((a, b) => RADIUS_DECLARATION_ORDER.indexOf(a) - RADIUS_DECLARATION_ORDER.indexOf(b))
+    .map((corner) => `border-${corner}-radius`);
   if (!suffix) continue;
 
   const propertySuffix = suffix.length === 1 && isDirectionKey(suffix) ? directionMap[suffix][0] : cornerMap[suffix]?.[0];

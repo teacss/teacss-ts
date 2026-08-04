@@ -51,6 +51,15 @@ describe("CSS numeric facade", () => {
     expect(isCssLengthPercentageValue("min(10%, 2rem)")).toEqual(true);
     expect(isCssLengthValue("min(10%, 2rem)")).toEqual(false);
   });
+
+  it("rejects a trailing bare dot inside math functions (a CSS number never ends in '.')", () => {
+    expect(isCssLengthValue("calc(1.px)")).toEqual(false);
+    expect(isCssLengthValue("min(1.px, 2px)")).toEqual(false);
+    expect(inferNumericFunction("calc(1.)", new Set())).toEqual(undefined);
+    expect(isCssLengthValue("calc(1.5px)")).toEqual(true);
+    expect(isCssLengthValue("calc(.5px)")).toEqual(true);
+    expect(isCssLengthValue("calc(1e2px)")).toEqual(true);
+  });
 });
 
 describe("CSS color facade", () => {

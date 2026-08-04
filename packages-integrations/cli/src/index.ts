@@ -25,7 +25,12 @@ async function readFilesInOrder(files: readonly string[], consume: (file: string
     const results = await Promise.allSettled(batch.map((file) => fs.readFile(file, "utf-8")));
     for (let index = 0; index < results.length; index++) {
       const result = results[index]!;
-      if (result.status === "rejected") throw result.reason;
+      if (result.status === "rejected") {
+        // Tolerate a file deleted between globbing and reading, like the
+        // rsbuild and postcss integrations do.
+        if ((result.reason as NodeJS.ErrnoException | undefined)?.code === "ENOENT") continue;
+        throw result.reason;
+      }
       consume(batch[index]!, result.value);
     }
   }
@@ -85,7 +90,10 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
 }
 
 export async function initializeConfig(options: CliOptions) {
-  const { cwd = process.cwd(), config: configPath, preset } = options;
+  // The CLI parses with `ignoreOptionDefaultValue`, so the documented
+  // `--preset` default never reaches `options` — restore it here like the
+  // other option fallbacks (`--no-preset` still disables it with `false`).
+  const { cwd = process.cwd(), config: configPath, preset = "standard" } = options;
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()] });
@@ -211,8 +219,10 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
     if (disposed) return;
     const currentBuild = (async () => {
       if (rescanBeforeBuild) {
-        rescanBeforeBuild = false;
+        // Clear the flag only after the rescan succeeds — a throw here is only
+        // logged, and nothing else re-arms the flag for the next build.
         await parseEntries(options, fileCache);
+        rescanBeforeBuild = false;
       }
       if (disposed) return;
       return generate(options);
@@ -319,7 +329,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       let operationError: unknown;
       try {
         await ctx.reloadConfig();
-        await applyFallbackPreset(ctx, _options.preset);
+        await applyFallbackPreset(ctx, _options.preset ?? "standard");
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);

@@ -138,13 +138,11 @@ if (check) {
     console.error(`✖ generated vocabulary tables are stale: ${paths.join(", ")}. Run: bun run gen:vocab`);
     process.exit(1);
   }
-  const currentMetadata = readFileSync(METADATA_OUT, "utf8");
-  if (currentMetadata !== metadataSerialized) {
+  if (!existsSync(METADATA_OUT) || readFileSync(METADATA_OUT, "utf8") !== metadataSerialized) {
     console.error(`✖ ${METADATA_OUT} is stale. Run: bun run gen:vocab`);
     process.exit(1);
   }
-  const currentTypographySource = readFileSync(TYPOGRAPHY_SOURCE_OUT, "utf8");
-  if (currentTypographySource !== typographySourceSerialized) {
+  if (!existsSync(TYPOGRAPHY_SOURCE_OUT) || readFileSync(TYPOGRAPHY_SOURCE_OUT, "utf8") !== typographySourceSerialized) {
     console.error(`✖ ${TYPOGRAPHY_SOURCE_OUT} is stale. Run: bun run gen:vocab`);
     process.exit(1);
   }

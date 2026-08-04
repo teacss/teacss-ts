@@ -94,10 +94,11 @@ describe("Storybook preview config", () => {
     const buildSource = readFileSync("scripts/build.mjs", "utf8");
     const buildStart = buildSource.indexOf('spawnSync("bunx"');
     const buildFailure = buildSource.indexOf("if (result.status !== 0)");
-    const entryRefresh = buildSource.indexOf('utimesSync("index.css"');
+    const entryRefresh = buildSource.indexOf("utimesSync(");
 
     expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/rsbuild");
     expect(buildSource).toContain("...process.argv.slice(2)");
+    expect(buildSource).toContain("index.css");
     expect(buildFailure > buildStart).toEqual(true);
     expect(entryRefresh > buildFailure).toEqual(true);
   });

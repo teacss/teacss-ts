@@ -91,6 +91,10 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-color:red/101", "");
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
   assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
+  assertRule("mask-t-1-position:4", `.mask-t-1-position\\:4{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:calc(var(--spacing) * 4);}`);
+  assertRule("mask-t-1-position:1/2", `.mask-t-1-position\\:1\\/2{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
+  assertRule("mask-t-1-position:1/3", `.mask-t-1-position\\:1\\/3{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:33.3333333333%;}`);
+  assertRule("mask-t-9-position:full", `.mask-t-9-position\\:full{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:100%;}`);
   assertRule("mask-t-9-color:transparent", `.mask-t-9-color\\:transparent{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-color:transparent;}`);
   assertRule("mask-t-9-position:$fade|80%", `.mask-t-9-position\\:\\$fade\\|80\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:var(--fade, 80%);}`);
   assertRule("mask-x-1-color:black", `.mask-x-1-color\\:black{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-color:black;${MASK_EDGE_RIGHT}--T-mask-r-1-color:black;}`);
