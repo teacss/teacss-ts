@@ -43,18 +43,18 @@ type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelect
 /**
  * Read-only introspection snapshot carried by every recipe function so
  * tooling (dead-token guards, docs generators, Storybook controls) can
- * enumerate the variant space without parsing source. Field names mirror the
- * definition surface: `elements` lists the declared `className` object keys
- * (empty for single-element recipes), `variants` maps each axis to its choice
- * names, `defaultVariants` reports declared defaults (booleans in their
- * normalized `"true"`/`"false"` spelling), and `compoundVariants` counts the
- * declared compound entries.
+ * enumerate the variant space without parsing source. `slots` lists the
+ * declared `className` object keys (empty for single-element recipes),
+ * `variants` maps each axis to its choice names, `defaultVariants` reports
+ * declared defaults (booleans in their normalized `"true"`/`"false"`
+ * spelling), and `compoundVariantCount` counts the declared compound
+ * entries.
  */
 export interface RecipeIntrospection {
-  readonly elements: readonly string[];
+  readonly slots: readonly string[];
   readonly variants: Readonly<Record<string, readonly string[]>>;
   readonly defaultVariants: Readonly<Record<string, string>>;
-  readonly compoundVariants: number;
+  readonly compoundVariantCount: number;
 }
 
 type RecipeCarrier = {
@@ -921,10 +921,10 @@ function buildRecipeIntrospection(plan: CompiledPlan): RecipeIntrospection {
     if (typeof state === "string") setIntrospectionField(defaults, plan.variants[index].name, state);
   }
   return Object.freeze({
-    elements: Object.freeze([...plan.partNames]),
+    slots: Object.freeze([...plan.partNames]),
     variants: Object.freeze(variants),
     defaultVariants: Object.freeze(defaults),
-    compoundVariants: plan.compounds.length,
+    compoundVariantCount: plan.compounds.length,
   });
 }
 

@@ -252,10 +252,10 @@ without parsing source:
 ```ts
 const introspection: RecipeIntrospection = notice.config;
 
-introspection.elements; // declared className object keys; [] for single-element
+introspection.slots; // declared className object keys; [] for single-element
 introspection.variants; // axis -> choice names
 introspection.defaultVariants; // declared defaults; booleans as "true"/"false"
-introspection.compoundVariants; // declared compound entry count
+introspection.compoundVariantCount; // declared compound entry count
 ```
 
 Extension reflects the merged variant space in the child's snapshot.
