@@ -131,6 +131,10 @@ in the CSS entry with `@shortcut`:
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 ```
 
+Prefer declaring a shortcut over repeating the same utility fragment across
+elements or components: one declaration keeps the fragment consistent, and
+edits land in one place instead of every copy.
+
 Later declarations of the same name win. Integrations that construct Core
 presets may also use the lower-level custom shortcut API (`shortcuts` in a
 programmatic `UserConfig`).

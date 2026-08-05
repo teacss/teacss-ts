@@ -46,6 +46,28 @@ Generation rules:
 - Preserve `()` and `[]` literal-region parsing rules.
 - Use `icon:<collection>-<icon-name>` for preset-icons utilities, such as
   `icon:carbon-sun`; do not invent `i-*`, custom-prefix, or second-colon forms.
+- Treat unmatched tokens as silent: they emit no CSS and no error. Confirm
+  every unfamiliar prefix and value in the bundled property reference before
+  writing it, and enable unmatched-token diagnostics (`unmatched: "warn"` /
+  `"error"` in config, `--unmatched error` on the CLI) during development and
+  CI.
+- Do not port spellings from other frameworks. Frequent mismatches: `d:flex`
+  not `flex`, `z-index:10` not `z:10`, `i-t:0` not `top:0`, `vis:hidden` not
+  `visibility:hidden`, `border-width:0` not `border:none`, gradient stop
+  colors are numbered (`g-1-color:red-500`), and `g-to:`/`g-from:` take a
+  direction/angle, never a color. Numeric meaning is prefix-specific:
+  `scale:105` is a percentage (`scale:1.05` means `1.05%`) and
+  `line-height:6` is the unitless multiplier `6`.
+- Select palette colors by role, not appearance: one neutral family per
+  application for surfaces/borders/text, steps `100–150` backgrounds,
+  `200–400` UI backgrounds, `500–700` borders, `800–850` solids, `900–950`
+  text. Palette variables flip in dark mode automatically — never hand-write
+  `@dark` step swaps. Register custom families with `@custom` before use: an
+  unregistered family-step (and a bare semantic role name such as
+  `bg-color:background`) emits its literal text as invalid CSS.
+- Declare repeated utility fragments once as an application `@shortcut` and
+  write the bare name, instead of duplicating the class string across
+  elements.
 
 ## Package Boundary Contract
 

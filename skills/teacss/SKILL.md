@@ -35,6 +35,26 @@ Use this grammar:
   bare aliases or assume a prefix accepts a value without checking its
   property reference.
 
+## Prevent silent failures
+
+A token that matches no rule emits no CSS and no error; the class simply has
+no effect. Three habits keep output correct:
+
+1. Before writing an unfamiliar prefix or value, confirm it in the
+   [property reference](references/properties/index.md); each file lists the
+   exact accepted forms. Do not port a name from another framework — the
+   [Tailwind translation table](references/standard.md#translating-tailwind-intent)
+   covers the common utilities whose habitual spelling does not match, and its
+   false-friends list covers tokens that match with a different meaning.
+2. Watch for the highest-frequency traps: `d:flex` not `flex`,
+   `z-index:10` not `z:10`, `i-t:0` not `top:0`, `vis:hidden` not
+   `visibility:hidden`, `border-width:0` not `border:none`, gradient stops
+   are `g-1-color:red-500` never `g-from:red-500`.
+3. Turn on unmatched-token diagnostics while developing or in CI: set
+   `unmatched: "warn"` (or `"error"` to fail the build) in the config, or pass
+   `--unmatched error` to the CLI. Each report includes near-miss suggestions.
+   See [tooling](references/tooling.md#unmatched-token-diagnostics).
+
 ## Configure an application
 
 Install `teacss`, then separately install the scoped `@teacss/*` adapter and
@@ -72,6 +92,19 @@ const badge = recipe({
 
 `cn` merges compatible TeaCSS conflicts but does not validate values. In
 TeaCSS, `recipe` creates runtime class recipes.
+
+When the same utility fragment repeats across elements, declare it once as
+an application shortcut in the CSS entry instead of copying the string:
+
+```css
+@shortcut card-surface "bg-color:gray-150 border-width:1 border-color:gray-500 rd:4x";
+```
+
+Then write the bare name (`card-surface`) wherever the fragment applies;
+conditions attach to the whole shortcut (`card-surface@md`). Choose by
+shape: `recipe` for a typed variant API owned by one component, `@shortcut`
+for a shared static fragment used across components, plain utilities for
+one-off styling. See [shortcuts](references/syntax.md#shortcuts).
 
 ## Development references
 
