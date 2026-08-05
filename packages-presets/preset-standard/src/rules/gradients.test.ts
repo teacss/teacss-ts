@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities, tester } from "../../tests/testers";
+import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
 
 const MASK_EDGE_BASE = "mask-image:var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t);mask-composite:intersect;";
 const MASK_EDGE_TOP = "--T-mask-t:linear-gradient(to top, var(--T-mask-t-1-color) var(--T-mask-t-1-position), var(--T-mask-t-9-color) var(--T-mask-t-9-position));";
@@ -106,7 +106,7 @@ describe("mask edge indexed explicit stops", () => {
 
 describe("mask edge custom property registrations", () => {
   it("registers only the two edge stop indexes", async () => {
-    const css = (await tester.properties("mask-t-9-position:80%")) ?? "";
+    const css = (await (await testerPromise).properties("mask-t-9-position:80%")) ?? "";
     expect(css.includes('@property --T-mask-t-1-position{syntax:"<length-percentage>";inherits:false;initial-value:0%;}')).toEqual(true);
     expect(css.includes('@property --T-mask-t-9-position{syntax:"<length-percentage>";inherits:false;initial-value:100%;}')).toEqual(true);
     expect(css.includes('@property --T-mask-t-1-color{syntax:"<color>";inherits:false;initial-value:black;}')).toEqual(true);
@@ -156,7 +156,7 @@ describe("generated gradient surface tokens", () => {
 
 describe("generated mask gradient fixed family layers", () => {
   it("uses one fixed linear-radial-conic source for every mask activator", async () => {
-    const css = (await tester.rule(new Set(["mask-g-linear"]))) ?? "";
+    const css = (await (await testerPromise).rule(new Set(["mask-g-linear"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -165,7 +165,7 @@ describe("generated mask gradient fixed family layers", () => {
   });
 
   it("keeps different generated mask families in the same fixed source", async () => {
-    const css = (await tester.rule(new Set(["mask-g-conic", "mask-g-linear", "mask-g-radial"]))) ?? "";
+    const css = (await (await testerPromise).rule(new Set(["mask-g-conic", "mask-g-linear", "mask-g-radial"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -202,7 +202,7 @@ describe("generated mask gradient fixed family layers", () => {
   assertMatched("mask-g-radial-shape:-24px", []);
 
   it("keeps family, mask-surface, and shared fallback state in order", async () => {
-    const css = await tester.css("mask-g-linear mask-g-radial g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
+    const css = await (await testerPromise).css("mask-g-linear mask-g-radial g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
 
     expect(css.includes("var(--T-g-mask-linear-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
     expect(css.includes("var(--T-g-mask-radial-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
@@ -283,7 +283,7 @@ describe("generated gradient shared components", () => {
 
 describe("gradient custom property registrations", () => {
   it("registers every mask surface component exactly once", async () => {
-    const css = (await tester.properties("mask-g-to:right")) ?? "";
+    const css = (await (await testerPromise).properties("mask-g-to:right")) ?? "";
 
     expect(css.match(/@property --T-g-mask-linear\{/g)?.length).toEqual(1);
     expect(css.match(/@property --T-g-mask-conic\{/g)?.length).toEqual(1);
@@ -475,7 +475,7 @@ describe("removed gradient vocabulary", () => {
 
 describe("generated gradient component properties", () => {
   it("uses explicit position and angle stop-position dimensions", async () => {
-    const css = await tester.css("g-5-position:50% g-5-angle:50% bg-g-5-position:20px border-g-5-angle:180deg g-6:none");
+    const css = await (await testerPromise).css("g-5-position:50% g-5-angle:50% bg-g-5-position:20px border-g-5-angle:180deg g-6:none");
 
     expect(css.includes("--T-g-5-at-position:50%")).toEqual(true);
     expect(css.includes("--T-g-5-at-angle:50%")).toEqual(true);
@@ -496,7 +496,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("keeps CSS variable positions in their explicitly named domain", async () => {
-    const css = await tester.css("g-5-position:$position g-5-angle:$rotation");
+    const css = await (await testerPromise).css("g-5-position:$position g-5-angle:$rotation");
 
     expect(css.includes("--T-g-5-at-position:var(--position)")).toEqual(true);
     expect(css.includes("--T-g-5-at-angle:var(--rotation)")).toEqual(true);
@@ -505,7 +505,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("registers component variables as non-inheriting without theme-dependent initial values", async () => {
-    const css = await tester.css("bg-g:linear border-g:linear g-in:oklab g-1-color:red-500");
+    const css = await (await testerPromise).css("bg-g:linear border-g:linear g-in:oklab g-1-color:red-500");
 
     expect(css).toContain('@property --T-g-in{syntax:"*";inherits:false;}');
     expect(css).toContain('@property --T-g-bg-in{syntax:"*";inherits:false;}');
@@ -520,21 +520,21 @@ describe("generated gradient component properties", () => {
   });
 
   it("uses endpoint default positions when only stop colors are authored", async () => {
-    const css = await tester.css("bg-g:linear g-1-color:teal-500 g-9-color:pink-500");
+    const css = await (await testerPromise).css("bg-g:linear g-1-color:teal-500 g-9-color:pink-500");
 
     expect(css).toContain("var(--T-g-bg-1-at-position,var(--T-g-1-at-position,0%))");
     expect(css).toContain("var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%))");
   });
 
   it("keeps shared stop defaults consistent when mask only changes a position", async () => {
-    const css = await tester.css("mask-g-linear g-1-position:20%");
+    const css = await (await testerPromise).css("mask-g-linear g-1-position:20%");
 
     expect(css).toContain("var(--T-g-mask-1-color,var(--T-g-1-color,transparent))");
     expect(css).not.toContain("black");
   });
 
   it("allows endpoint fragments to be explicitly disabled", async () => {
-    const css = await tester.css("bg-g:linear g-1:none g-5-color:orange-400 g-9-color:pink-500");
+    const css = await (await testerPromise).css("bg-g:linear g-1:none g-5-color:orange-400 g-9-color:pink-500");
 
     expect(css).toContain("var(--T-g-bg-1-position,var(--T-g-1-position,");
     expect(css).toContain("--T-g-1-position: ;");

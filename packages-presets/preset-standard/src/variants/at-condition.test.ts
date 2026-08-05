@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { assertRule, tester } from "../../tests/testers";
+import { assertRule, testerPromise } from "../../tests/testers";
 
 /**
  * Integration: the `@` condition axis wired into the live generator.
@@ -63,13 +63,13 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@data-[x.y=z]", "");
 
   test("arbitrary pseudo-elements participate in the per-token limit", async () => {
-    expect(tester.generate("d:block@[::before]@::after")).rejects.toThrow(/at most one pseudo-element/);
-    expect(tester.generate("d:block@::after@[::before]")).rejects.toThrow(/at most one pseudo-element/);
+    expect((await testerPromise).generate("d:block@[::before]@::after")).rejects.toThrow(/at most one pseudo-element/);
+    expect((await testerPromise).generate("d:block@::after@[::before]")).rejects.toThrow(/at most one pseudo-element/);
   });
 
   test("direct structural pseudo-elements retain supported chains", async () => {
-    const slotted = await tester.generate("d:block@::slotted(*)::before");
-    const part = await tester.generate("d:block@::part(tab)::before");
+    const slotted = await (await testerPromise).generate("d:block@::slotted(*)::before");
+    const part = await (await testerPromise).generate("d:block@::part(tab)::before");
 
     expect(slotted.css).toContain("::slotted(*)::before");
     expect(part.css).toContain("::part(tab)::before");
@@ -77,7 +77,7 @@ describe("@ condition axis — live generator integration", () => {
 
   test("deeply nested arbitrary selectors fail closed within the parser budget", async () => {
     const nested = `${":not(".repeat(6_400)}.a${")".repeat(6_400)}`;
-    const result = await tester.generate(`d:block@[:not(${nested})]`);
+    const result = await (await testerPromise).generate(`d:block@[:not(${nested})]`);
     expect(result.css).toEqual("");
     expect([...result.matched]).toEqual([]);
   }, 1_000);
