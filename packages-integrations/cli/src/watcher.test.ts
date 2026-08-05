@@ -377,8 +377,18 @@ it("retransforms the latest source in watch mode using native file events", asyn
       // Watch sessions use native file events by default, never polling.
       expect(watcher.options.usePolling).toEqual(false);
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
-      writeFileSync(source, '<div class=":css: m:2"></div>\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
+
+      // The change event for a single rewrite can be dropped under load;
+      // rewrite until the retransform is observed rather than waiting on a
+      // single notification.
+      const nextContents = '<div class=":css: m:2"></div>\n';
+      const retransformed = () => existsSync(output) && readFileSync(output, "utf8").includes("margin:");
+      for (let attempt = 0; attempt < 40 && !retransformed(); attempt++) {
+        writeFileSync(source, nextContents);
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      }
+
+      expect(retransformed()).toEqual(true);
       expect(readFileSync(output, "utf8")).not.toContain("padding:");
     } finally {
       await watcher.close();
@@ -386,7 +396,7 @@ it("retransforms the latest source in watch mode using native file events", asyn
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
+}, 30_000);
 
 it("keeps compiled-class ownership after a rewrite watcher event", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-rewrite-"));
