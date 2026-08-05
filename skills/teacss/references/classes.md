@@ -260,6 +260,23 @@ introspection.compoundVariantCount; // declared compound entry count
 
 Extension reflects the merged variant space in the child's snapshot.
 
+## Pass-through attributes
+
+When a component accepts recipe props plus arbitrary DOM attributes, strip
+the component-owned names before spreading with `omitOwnedAttributes` from
+`@teacss/classes` (not exported from the default `teacss` entry):
+
+```ts
+import { omitOwnedAttributes } from "@teacss/classes";
+
+const rest = omitOwnedAttributes(props, ["tone", "size", "className"]);
+// spread `rest` onto the element; tone/size/className stay component-owned
+```
+
+Names compare case-insensitively (`onClick` and `onclick` collide on the
+same HTML attribute). The input object is not mutated; only own enumerable
+entries are copied, and symbol-keyed entries are preserved.
+
 ## Extension
 
 ```ts
