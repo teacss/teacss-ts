@@ -205,6 +205,8 @@ interface CompiledPlugins {
   readonly groups: readonly NamedHook<GroupHook>[];
   readonly finalizers: readonly NamedHook<FinalizeHook>[];
   readonly resolvers: readonly CompiledResolver[];
+  /** True when every resolver is family-scoped; permits the linear winner pass. */
+  readonly allResolversScoped: boolean;
 }
 
 interface StaticEntry {
@@ -267,7 +269,8 @@ function snapshotOptionalOwnValue(receiver: object, property: PropertyKey): unkn
   return value === MISSING_OWN_VALUE ? undefined : value;
 }
 
-function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
+/** Internal (also used by recipe.ts): define an own data element even when the index is prototype-shadowed. */
+export function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
   Object.defineProperty(target, index, {
     configurable: true,
     enumerable: true,
@@ -276,7 +279,8 @@ function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): 
   });
 }
 
-function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
+/** Internal (also used by recipe.ts): append as an own element, resisting Array.prototype pollution. */
+export function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
   const index = target.length;
   if (index in target) {
     setOwnArrayIndex(target, index, value);
@@ -507,7 +511,7 @@ function compilePlugins(input: readonly MergerPlugin[]): CompiledPlugins {
     if (resolveHook !== undefined) appendOwnArrayValue(resolvers, { name, hook: resolveHook, family: familyHook });
   }
 
-  return { metadata, tokens, groups, finalizers, resolvers };
+  return { metadata, tokens, groups, finalizers, resolvers, allResolversScoped: resolvers.every((resolver) => resolver.family !== undefined) };
 }
 
 function composeConflicts(conflicts: ConflictMeta | undefined, plugins: readonly CompiledPlugin[]): ComposedConflicts {
@@ -602,37 +606,33 @@ function classifyResolverFamilies(view: MergerTokenView, resolvers: readonly Com
 
 function classifyOccurrence(raw: string, id: number, hooks: readonly NamedHook<GroupHook>[], resolvers: readonly CompiledResolver[], conflicts: ComposedConflicts, viewToken: (raw: string) => MergerTokenView): RankedOccurrence {
   const view = viewToken(raw);
-  let occurrence: Omit<RankedOccurrence, "resolverFamilies">;
 
   for (const plugin of hooks) {
     const hook = plugin.hook;
     const result: unknown = hook(view);
     if (result === null) continue;
     if (result === MERGE_OPAQUE) {
-      occurrence = { id, view, atoms: [], atomSet: null, dynamic: true, opaque: true };
-      return { ...occurrence, resolverFamilies: null };
+      return { id, view, atoms: [], atomSet: null, dynamic: true, opaque: true, resolverFamilies: null };
     }
     const atoms = normalizeAtoms(result, false);
     if (atoms === null) {
       throw new MergerProtocolError("INVALID_GROUP_RESULT", `plugin "${plugin.name}" group() must return null, MERGE_OPAQUE, or at least one non-empty atom`, plugin.name, "group");
     }
-    occurrence = { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, dynamic: true, opaque: false };
-    return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
+    return { id, view, atoms, atomSet: atoms.length > ATOM_SET_THRESHOLD ? new Set(atoms) : null, dynamic: true, opaque: false, resolverFamilies: classifyResolverFamilies(view, resolvers) };
   }
 
   const entry = view.keyword ? conflicts.keywords.get(view.prefix) : conflicts.overlaps.get(view.prefix);
   if (entry !== undefined) {
-    occurrence = { id, view, atoms: entry.atoms, atomSet: entry.atomSet, opaque: false };
-    return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
+    return { id, view, atoms: entry.atoms, atomSet: entry.atomSet, opaque: false, resolverFamilies: classifyResolverFamilies(view, resolvers) };
   }
-  occurrence = {
+  return {
     id,
     view,
     atoms: [view.keyword ? `@teacss/classes:keyword:${view.prefix}` : `@teacss/classes:declaration:${view.prefix}`],
     atomSet: null,
     opaque: false,
+    resolverFamilies: classifyResolverFamilies(view, resolvers),
   };
-  return { ...occurrence, resolverFamilies: classifyResolverFamilies(view, resolvers) };
 }
 
 function exactDedupeOpaque(occurrences: readonly RankedOccurrence[], dropped: Uint8Array): void {
@@ -741,8 +741,10 @@ function resolveLinearWinners(occurrences: readonly RankedOccurrence[], dropped:
   for (const occurrence of occurrences) {
     if (occurrence.opaque || dropped[occurrence.id] !== 0) continue;
 
-    const winners = singletonWinnerMap(conditions, occurrence.view.conditions);
-    const key = staticPrefix ? `${occurrence.view.keyword ? "keyword" : "declaration"}:${occurrence.view.prefix}` : occurrence.atoms[0];
+    // Static-prefix mode partitions by (conditions, keywordness, prefix); the
+    // keyword/declaration winner maps encode keywordness without a concat key.
+    const winners = staticPrefix ? directWinnerMap(conditions, occurrence.view.conditions, occurrence.view.keyword) : singletonWinnerMap(conditions, occurrence.view.conditions);
+    const key = staticPrefix ? occurrence.view.prefix : occurrence.atoms[0];
     const previousId = winners.get(key);
     if (previousId === undefined) {
       winners.set(key, occurrence.id);
@@ -937,7 +939,7 @@ function mergeTokens(initialTokens: readonly string[], conflicts: ComposedConfli
   let hasOpaque = false;
   // Scoped resolvers declare exactly which occurrences they can observe. This
   // permits a linear winner pass only when every family is null for this run.
-  const trackLinear = rawTokens.length >= PAIR_INDEX_THRESHOLD && plugins.resolvers.every((resolver) => resolver.family !== undefined);
+  const trackLinear = rawTokens.length >= PAIR_INDEX_THRESHOLD && plugins.allResolversScoped;
   let allSingletons = trackLinear;
   let allSameStaticPrefix = trackLinear;
   let firstStaticPrefix: string | undefined;

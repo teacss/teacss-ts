@@ -1,4 +1,4 @@
-import { type ClassValue, toClassString } from "./merge";
+import { appendOwnArrayValue, type ClassValue, setOwnArrayIndex, toClassString } from "./merge";
 
 export type ClassProp = {
   className?: ClassValue;
@@ -439,26 +439,18 @@ function appendFragment(target: (readonly string[] | undefined)[], index: number
   target[index] = existing === undefined ? [fragment] : [...existing, fragment];
 }
 
-function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
-  Object.defineProperty(target, index, {
-    configurable: true,
-    enumerable: true,
-    value,
-    writable: true,
-  });
-}
-
-function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
-  const index = target.length;
-  if (index in target) {
-    setOwnArrayIndex(target, index, value);
-  } else {
-    target[index] = value;
-  }
-}
-
 function createDenseSlots<Value>(length: number): (Value | undefined)[] {
-  return Array.from({ length }, () => undefined);
+  // Own elements at every index, like Array.from, without its per-slot
+  // callback; the `in` check keeps density under Array.prototype pollution.
+  const slots = new Array<Value | undefined>(length);
+  for (let index = 0; index < length; index++) {
+    if (index in slots) {
+      setOwnArrayIndex(slots, index, undefined);
+    } else {
+      slots[index] = undefined;
+    }
+  }
+  return slots;
 }
 
 function createInlineBuffer<Value>(): (Value | undefined)[] {
@@ -895,8 +887,11 @@ function resolveStyle(plan: CompiledPlan, partIndex: number, captured: readonly 
     const choice = plan.variants[variantIndex].choices[state];
     if (choice !== undefined) inputCount = appendFragments(inputs, inputCount, choice.fragmentsByPart[partIndex]);
   }
-  for (const compound of plan.compoundsByPart[partIndex] ?? []) {
-    if (compoundMatches(compound, captured, overrides)) inputCount = appendFragments(inputs, inputCount, compound.fragmentsByPart[partIndex]);
+  const partCompounds = plan.compoundsByPart[partIndex];
+  if (partCompounds !== undefined) {
+    for (const compound of partCompounds) {
+      if (compoundMatches(compound, captured, overrides)) inputCount = appendFragments(inputs, inputCount, compound.fragmentsByPart[partIndex]);
+    }
   }
   if (callerClassName !== undefined) {
     setBufferedArrayIndex(inputs, inputCount, callerClassName);
