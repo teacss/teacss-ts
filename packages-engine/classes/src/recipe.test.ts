@@ -42,7 +42,7 @@ describe("recipe introspection", () => {
     expect(Object.hasOwn(button.config.variants, "tone")).toEqual(true);
   });
 
-  it("reports part names for multipart recipes", () => {
+  it("reports slot names for multi-element recipes", () => {
     const field = testDefiner({
       className: { root: "d:grid", label: "font-weight:600" },
       variants: { size: { sm: { root: "gap:1" }, lg: { root: "gap:3" } } },
@@ -612,7 +612,7 @@ describe("recipe composition", () => {
     expect(recipe().root()).toEqual("base retained tone-primary compound-primary");
   });
 
-  it("rejects a part deleted after key capture without reading its prototype fallback", () => {
+  it("rejects a slot deleted after key capture without reading its prototype fallback", () => {
     const previousDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "icon");
     const styles: Record<string, unknown> = {};
     let prototypeReads = 0;
@@ -652,7 +652,7 @@ describe("recipe composition", () => {
     expect(prototypeReads).toEqual(0);
   });
 
-  it("snapshots a Proxy part descriptor before its trap deletes the property", () => {
+  it("snapshots a Proxy slot descriptor before its trap deletes the property", () => {
     const target = Object.assign(Object.create({ root: "polluted" }), { root: "safe" }) as { root: string };
     let descriptorReads = 0;
     let prototypeReads = 0;
@@ -715,7 +715,7 @@ describe("recipe composition", () => {
     const recipe = testDefiner({
       className: {
         root: "root-base",
-        __proto__: "not-an-own-part",
+        __proto__: "not-an-own-slot",
       },
     } as never) as unknown as () => { readonly root: () => string };
     const result = recipe();
@@ -1131,11 +1131,11 @@ describe("recipe composition", () => {
   });
 
   it("rejects non-plain schema records and sparse schema arrays", () => {
-    const customParts = Object.create({ root: "" });
+    const customSlots = Object.create({ root: "" });
     const customChoices = Object.create({ yes: {} });
     const sparseCompounds = new Array(1);
     const sparseCondition = new Array(1);
-    const partsError = captureError(() => testDefiner({ className: customParts } as never));
+    const slotsError = captureError(() => testDefiner({ className: customSlots } as never));
     const choicesError = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: customChoices } } as never));
     const compoundsError = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: sparseCompounds } as never));
     const conditionError = captureError(() =>
@@ -1146,7 +1146,7 @@ describe("recipe composition", () => {
       } as never),
     );
 
-    expect(partsError instanceof TypeError).toEqual(true);
+    expect(slotsError instanceof TypeError).toEqual(true);
     expect(choicesError instanceof TypeError).toEqual(true);
     expect(compoundsError instanceof TypeError).toEqual(true);
     expect(conditionError instanceof TypeError).toEqual(true);
@@ -1664,7 +1664,7 @@ describe("recipe composition", () => {
     ]);
   });
 
-  it("applies sparse part selections locally and re-evaluates target compounds", () => {
+  it("applies sparse slot selections locally and re-evaluates target compounds", () => {
     const recipe = testDefiner({
       className: {
         root: "root",
@@ -1956,7 +1956,7 @@ describe("recipe composition", () => {
         },
       },
     );
-    const partProps = Object.defineProperty({}, "className", {
+    const slotProps = Object.defineProperty({}, "className", {
       enumerable: true,
       get() {
         throw classNameFailure;
@@ -1966,7 +1966,7 @@ describe("recipe composition", () => {
 
     expect(captureError(() => testDefiner(definition as never))).toEqual(prototypeFailure);
     expect(captureError(() => recipe(recipeProps))).toEqual(ownKeysFailure);
-    expect(captureError(() => recipe().root(partProps))).toEqual(classNameFailure);
+    expect(captureError(() => recipe().root(slotProps))).toEqual(classNameFailure);
   });
 
   it("keeps the type-only recipe carrier absent from runtime objects", () => {
