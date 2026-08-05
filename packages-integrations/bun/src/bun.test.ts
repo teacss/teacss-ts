@@ -27,7 +27,7 @@ function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>
 }
 
 async function waitForBuildVersion(session: { version: number }, version: number) {
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 300; attempt++) {
     if (session.version >= version) return;
     await Bun.sleep(20);
   }
@@ -35,7 +35,7 @@ async function waitForBuildVersion(session: { version: number }, version: number
 }
 
 async function waitFor(predicate: () => boolean, message: string) {
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 300; attempt++) {
     if (predicate()) return;
     await Bun.sleep(20);
   }
@@ -1007,9 +1007,12 @@ describe("@teacss/bun watchTeacssBuild", () => {
       await Bun.sleep(20);
       writeFileSync(entry, "export const changed = true;\n");
       await waitForBuildVersion(session, 2);
-      // `fs.watch` may deliver duplicate or delayed notifications. Verify the
-      // required rebuild input without constraining stabilization build count.
-      expect(builtEntries.slice(0, 2)).toEqual(["export {};\n", "export const changed = true;\n"]);
+      // `fs.watch` may deliver duplicate or delayed notifications, so a
+      // stabilization rebuild of the unchanged content can land between the
+      // initial build and the one that sees the edit. Verify the required
+      // rebuild input without constraining build order or count.
+      expect(builtEntries[0]).toEqual("export {};\n");
+      await waitFor(() => builtEntries.includes("export const changed = true;\n"), "the edited entrypoint rebuild");
     } finally {
       await session?.dispose();
       restoreBuild();

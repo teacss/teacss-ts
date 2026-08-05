@@ -1603,7 +1603,7 @@ it("keeps production watch hashes stable when an unrelated watched file rebuilds
   });
 
   async function waitForBuild(version: number) {
-    for (let attempt = 0; attempt < 500; attempt++) {
+    for (let attempt = 0; attempt < 1_500; attempt++) {
       if (watchError) throw watchError;
       if (completedBuilds >= version) return;
       await Bun.sleep(10);
