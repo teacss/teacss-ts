@@ -77,9 +77,9 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:auto", { flex: "1 1 auto" }],
   ["flex:none", { flex: "0 0 auto" }],
   // flex-direction: colon syntax only.
-  ...makeGlobalRules("flex-direction", constants.flexDirectionValues),
+  ...makeGlobalRules("flex-direction", constants.flexDirectionValues, { escapeHatch: true }),
   // flex-wrap: colon syntax only.
-  ...makeGlobalRules("flex-wrap", constants.flexWrapValues),
+  ...makeGlobalRules("flex-wrap", constants.flexWrapValues, { escapeHatch: true }),
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],

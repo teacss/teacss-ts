@@ -91,6 +91,72 @@ it("rejects --stdout together with --out-file", () => {
   expect(res.stderr).toContain("Cannot use --stdout and --out-file at the same time");
 });
 
+it("fails the build under --unmatched error and lists suggestions", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "error"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(1);
+  expect(res.stderr).toContain("matched no rule");
+  expect(res.stderr).toContain("text-decoration-line:underline");
+  expect(res.stderr).toContain("decoration-line:underline");
+});
+
+it("stays silent about unmatched tokens under --unmatched off", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "off"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stderr).not.toContain("unmatched");
+});
+
+it("warns about unmatched token-shaped candidates by default", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stderr).toContain("text-decoration-line:underline");
+  expect(res.stderr).toContain("decoration-line:underline");
+});
+
+it("scans a scoped fragment @shortcut token and composes its inner condition", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-fragment-"));
+  dirs.push(dir);
+  const presetSpecifier = join(repoRoot, "packages-presets/preset-standard/dist/index.js").replaceAll("\\", "/");
+  writeFileSync(join(dir, "entry.css"), `@preset "${presetSpecifier}";\n@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n@source "./index.html";\n@teacss;\n`);
+  writeFileSync(join(dir, "index.html"), '<div class="popup-surface@[&::picker(select)]"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "-c", "entry.css"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stdout).toContain("::picker(select){padding:");
+  expect(res.stdout).toContain(":hover::picker(select){background-color:");
+});
+
 it("rejects an invalid --split-css mode", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);

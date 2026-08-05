@@ -795,6 +795,14 @@
       "css": "position-visibility:anchor-visible;"
     },
     {
+      "class": "position-vis:anchors-valid",
+      "css": "position-visibility:anchors-valid;"
+    },
+    {
+      "class": "position-vis:anchors-visible",
+      "css": "position-visibility:anchors-visible;"
+    },
+    {
       "class": "position-vis:no-overflow",
       "css": "position-visibility:no-overflow;"
     },

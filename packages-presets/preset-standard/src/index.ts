@@ -63,6 +63,10 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     name: "@teacss/preset-standard",
     rules,
     blocklist: [blocksCommaCssVarFallback],
+    // Resets establish a neutral baseline, so they sort before shortcuts and
+    // utilities: pairing `reset:button` with a display-setting shortcut must
+    // yield the shortcut's display.
+    layers: { resets: -60 },
     shortcuts,
     theme,
     variants: variants(resolvedOptions),

@@ -1,6 +1,6 @@
 # TeaCSS v0 - Current State
 
-Status: implemented, workspace version 0.3.2, pre-1.0.
+Status: implemented, workspace version 0.3.3, pre-1.0.
 
 Syntax, package boundaries, integrations, and vocabulary may change before the
 first stable release. Implemented changes update this record.
@@ -117,11 +117,21 @@ token set -> parse -> condition resolution -> normalization
   theme, and class-aware composition belongs in `extendTheme`. A non-empty
   plain overlay on a non-plain theme is rejected.
 - The default internal layer order is `imports`, `properties`, `preflights`,
-  `shortcuts`, `primitives`, then `utilities`. Equal rule bodies may merge
-  selectors, and internal layers can optionally emit as native CSS
-  `@layer`s.
-- Generation returns layered CSS and matched-token data. Unmatched or
-  unsupported values emit no CSS.
+  `shortcuts`, `primitives`, then `utilities`; the Standard preset adds a
+  `resets` layer between `preflights` and `shortcuts`. Equal rule bodies may
+  merge selectors — except selectors containing a vendor-prefixed pseudo
+  (`::-`/`:-` at a real pseudo position), which always emit as their own rule
+  so a foreign-vendor pseudo cannot drop an unrelated selector's rule. Internal
+  layers can optionally emit as native CSS `@layer`s.
+- Generation returns layered CSS, matched-token data, and
+  `diagnostics.unmatched` — token-shaped candidates that matched no rule, with
+  lazily computed near-miss suggestions. The `unmatched` config option
+  (`"warn" | "error" | "off"`, core default `"off"`) reports them; build
+  integrations default to `"warn"`, and the CLI adds `--unmatched <mode>` with
+  `error` failing the build. Unmatched or unsupported values emit no CSS.
+- `generate()` expands group syntax (`{a;b}@cond`) in explicit token-list
+  inputs exactly as the source scanner does, so API validation matches build
+  behavior.
 
 ## CSS Entry and Runtime
 
@@ -131,6 +141,7 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 @preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @custom { --color-brand-500: #0f766e; }
+@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 @teacss;
 ```
 
@@ -144,7 +155,11 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   resolves from either `teacss` or its scoped preset package. Explicit package
   and local-file specifiers remain supported. `@source` declares include or
   exclude source globs; `@custom` defines theme variables and mode overrides;
-  `@teacss` marks generated-CSS insertion. There is no `@theme` at-rule.
+  `@shortcut <name> "<expansion>"` declares an application shortcut (later
+  declarations of a name win) — the scoped-fragment mechanism: a
+  `fragment@condition` token composes the fragment's inner conditions under
+  the outer scope; `@teacss` marks generated-CSS insertion. There is no
+  `@theme` at-rule.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
   Its public loaders accept the CSS entry or inline config plus caller defaults;
@@ -257,7 +272,19 @@ variables referenced by generated utilities or the reset itself;
 `reset:*` profiles remain explicit utilities and still generate without the
 preflight. Implemented profiles cover `reset:h1`–`reset:h6`,
 `reset:a|button|select|input-text|textarea`, and `reset:li|ol|ul|menu`. There is
-no generic `reset:input` or CSS `all` reset.
+no generic `reset:input` or CSS `all` reset. Resets emit into the `resets`
+layer, ordered before `shortcuts`, so any shortcut or utility that sets the
+same property wins the cascade.
+
+Standard keyword vocabularies keep the escape hatch open: every direct
+`prefix → property` rule accepts `[…]` and `$var` forms validated
+syntactically only (balanced brackets, parentheses, and quotes), never against
+the keyword table. `position-vis:*` accepts both Anchor Positioning keyword
+generations (`anchor-valid`/`anchor-visible` and the shipped-browser
+`anchors-valid`/`anchors-visible`), each emitted verbatim. `letter-spacing:*`
+carries the optical `Nx` ladder paired with `font-size:Nx` (larger steps are
+tighter) plus the width-ordered intent keywords
+`tighter | tight | wide | wider`.
 
 `@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
 mask or background utilities with no runtime script. Select it with
@@ -330,6 +357,15 @@ recipe model.
 The normal application definer is `teacss#recipe`. It is bound once to the
 exact official `cn`, so standard and icon conflicts resolve independently
 inside every resolved class.
+
+Every recipe function carries a read-only, non-enumerable, deep-frozen
+`config` introspection snapshot (`RecipeIntrospection`): `elements` lists the
+declared `className` object keys (empty for single-element recipes),
+`variants` maps each axis to its choice names, `defaultVariants` reports
+declared defaults with booleans normalized to `"true"`/`"false"`, and
+`compoundVariants` counts the declared compound entries. Extension reflects
+the merged variant space. Tooling enumerates the full variant surface from
+`config` instead of parsing source.
 
 A primitive-string top-level `className` value defines a single-element recipe:
 

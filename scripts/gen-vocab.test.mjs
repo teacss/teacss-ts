@@ -108,9 +108,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_377);
-    expect(new Set(generatedClasses).size).toEqual(19_813);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("214781fd7ddc6748f95aa1efec6e939583386815b8aea24cc8ee7fbaab280a9b");
+    expect(generatedClasses.length).toEqual(20_383);
+    expect(new Set(generatedClasses).size).toEqual(19_819);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("6de27b660f46ad192290bdc557f4e2ff548b227f621bd72ca4d0c087edab418a");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {

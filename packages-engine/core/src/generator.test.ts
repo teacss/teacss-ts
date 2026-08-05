@@ -3122,6 +3122,42 @@ test("CSS layer aliases are resolved once per result", async () => {
   expect(calls).toEqual(1);
 });
 
+test("vendor-prefixed pseudo selectors never join a merged selector list", async () => {
+  const generator = await createGenerator({
+    mergeSelectors: true,
+    rules: [["a", { color: "red" }]],
+    variants: [
+      (matcher) => (matcher.endsWith("@moz") ? { matcher: matcher.slice(0, -4), selector: (s) => `${s}::-moz-color-swatch` } : undefined),
+      (matcher) => (matcher.endsWith("@wk") ? { matcher: matcher.slice(0, -3), selector: (s) => `${s}::-webkit-color-swatch` } : undefined),
+      (matcher) => (matcher.endsWith("@focusring") ? { matcher: matcher.slice(0, -10), selector: (s) => `${s}:-moz-focusring` } : undefined),
+      (matcher) => (matcher.endsWith("@before") ? { matcher: matcher.slice(0, -7), selector: (s) => `${s}::before` } : undefined),
+    ],
+  });
+
+  // A vendor pseudo merged with a plain selector would drop the whole list in
+  // engines that reject the foreign pseudo — each stands as its own rule.
+  const vendor = (await generator.generate(["a", "a@moz", "a@wk", "a@focusring"], { minify: true, preflights: false })).css;
+  expect(vendor).toEqual(".a{color:red;}.a\\@focusring:-moz-focusring{color:red;}.a\\@moz::-moz-color-swatch{color:red;}.a\\@wk::-webkit-color-swatch{color:red;}");
+
+  // Non-vendor pseudos keep merging, and escaped class-name text alone
+  // (`\:\:-moz-…` inside the class) does not disable merging.
+  const plain = (await generator.generate(["a", "a@before"], { minify: true, preflights: false })).css;
+  expect(plain).toEqual(".a,.a\\@before::before{color:red;}");
+});
+
+test("escaped vendor-pseudo text inside a class name alone still merges", async () => {
+  const generator = await createGenerator({
+    mergeSelectors: true,
+    rules: [
+      ["x::-moz-thing", { color: "red" }],
+      ["y", { color: "red" }],
+    ],
+  });
+
+  const css = (await generator.generate(["x::-moz-thing", "y"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(".x\\:\\:-moz-thing,.y{color:red;}");
+});
+
 test("generated results snapshot mergeSelectors before lazy CSS rendering", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({

@@ -54,6 +54,30 @@ describe("resolveEntryConfig", () => {
     expect(result.getLayer("utilities")).toEqual(".inset-shadow\\:soft{--T-inset-shadow:inset 0 2px 4px var(--T-inset-shadow-color, #0003);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}");
   });
 
+  test("@shortcut registers a scoped-fragment shortcut that composes under conditions", async () => {
+    const { createGenerator } = await import("@teacss/core");
+    const { config } = await resolveEntryConfig(
+      `
+@preset "@teacss/preset-standard";
+@shortcut popup-surface "p:1 bg-color:gray-200@hover";
+@teacss;
+`,
+      here,
+    );
+
+    expect(config.shortcuts).toEqual({ "popup-surface": "p:1 bg-color:gray-200@hover" });
+
+    const gen = await createGenerator(config);
+    const css = String((await gen.generate(["popup-surface@[&::picker(select)]"], { preflights: false, minify: true })).css);
+    expect(css).toContain("::picker(select){padding:calc(var(--spacing) * 1);}");
+    expect(css).toContain(":hover::picker(select){background-color:var(--color-gray-200);}");
+  });
+
+  test("later @shortcut declarations of the same name win", async () => {
+    const { config } = await resolveEntryConfig(`@shortcut a "p:1";\n@shortcut a "p:2";\n@teacss;`, here);
+    expect(config.shortcuts).toEqual({ a: "p:2" });
+  });
+
   test("no @preset → no implicit default; resolves to zero presets", async () => {
     const { config } = await resolveEntryConfig("@teacss;", here);
     expect(config.presets?.length ?? 0).toBe(0);

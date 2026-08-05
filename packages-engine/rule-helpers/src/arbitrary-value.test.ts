@@ -47,6 +47,15 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[quoted:--a_b]")).toEqual('"--a b"');
   });
 
+  it("rejects unbalanced parentheses outside strings, which would swallow following rules", () => {
+    expect(decodeArbitraryValue("[a(b]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[a)b]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[url(x)]")).toEqual("url(x)");
+    expect(decodeArbitraryValue("['(']")).toEqual("'('");
+    expect(decodeArbitraryValue("[quoted:a(b]")).toEqual('"a(b"');
+    expect(decodeArbitraryValue("[string:a(b]")).toEqual("a(b");
+  });
+
   it("keeps variable, quote, bracket, and malformed handling unchanged", () => {
     expect(decodeArbitraryValue("[--space]")).toEqual("var(--space)");
     expect(decodeArbitraryValue('["]"]')).toEqual('"]"');
