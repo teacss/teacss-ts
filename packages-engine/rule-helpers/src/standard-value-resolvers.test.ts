@@ -102,8 +102,27 @@ describe("value handlers (individual)", () => {
     expect(v.cssvar("$foo")).toBe("var(--foo)");
     expect(v.cssvar("$foo|red")).toBe("var(--foo, red)");
     expect(v.cssvar("$foo|rgb(0,0,0)")).toBe("var(--foo, rgb(0,0,0))");
+    expect(v.cssvar("$foo|1px,2px")).toBe("var(--foo, 1px,2px)");
     expect(v.cssvar("$foo,red")).toBeUndefined();
+    expect(v.cssvar("$foo|")).toBeUndefined();
     expect(v.cssvar("plain")).toBeUndefined();
+  });
+
+  it("cssvar: $var fallbacks resolve recursively", () => {
+    expect(v.cssvar("$a|$b")).toBe("var(--a, var(--b))");
+    expect(v.cssvar("$a|$b-c")).toBe("var(--a, var(--b-c))");
+    expect(v.cssvar("$a|$b_c")).toBe("var(--a, var(--b_c))");
+    expect(v.cssvar("$a|$b|2px")).toBe("var(--a, var(--b, 2px))");
+    expect(v.cssvar("$a|$b|$c")).toBe("var(--a, var(--b, var(--c)))");
+    expect(v.cssvar("$a|$b|$c|red")).toBe("var(--a, var(--b, var(--c, red)))");
+    expect(v.cssvar("$a|$b|1px,2px")).toBe("var(--a, var(--b, 1px,2px))");
+    // A `$`-prefixed fallback that cannot resolve rejects the whole token.
+    expect(v.cssvar("$a|$")).toBeUndefined();
+    expect(v.cssvar("$a|$b,red")).toBeUndefined();
+    expect(v.cssvar("$a|$b|")).toBeUndefined();
+    // Embedded `$` inside a larger fallback is left as-is: the engine never
+    // substitutes `$var` occurrences embedded in other text.
+    expect(v.cssvar("$a|calc($b+1px)")).toBe("var(--a, calc($b+1px))");
   });
 
   it("time / degree with default units and 0 handling", () => {

@@ -151,16 +151,22 @@ describe("translate", () => {
 
 describe("rotate", () => {
   assertRule("rotate:45", ".rotate\\:45{rotate:45deg;}");
-  assertRule("rotate:0", ".rotate\\:0{rotate:0;}");
+  // The rotate PROPERTY grammar has no unitless zero, so bare 0 emits as 0deg.
+  assertRule("rotate:0", ".rotate\\:0{rotate:0deg;}");
+  assertRule("rotate:[0]", ".rotate\\:\\[0\\]{rotate:0deg;}");
   assertRule("rotate:-45", ".rotate\\:-45{rotate:-45deg;}");
   assertRule("rotate:none", ".rotate\\:none{rotate:none;}");
   assertRule("rotate:[0.5turn]", ".rotate\\:\\[0\\.5turn\\]{rotate:0.5turn;}");
   assertRule("rotate:[x_45deg]", ".rotate\\:\\[x_45deg\\]{rotate:x 45deg;}");
+  assertRule("rotate:[x_0]", ".rotate\\:\\[x_0\\]{rotate:x 0deg;}");
   assertRule("rotate:[1_1_0_45deg]", ".rotate\\:\\[1_1_0_45deg\\]{rotate:1 1 0 45deg;}");
+  assertRule("rotate:[1_1_0_0]", ".rotate\\:\\[1_1_0_0\\]{rotate:1 1 0 0deg;}");
   assertRule("rotate:[1deg_2deg]", "");
   assertRule("rotate:[calc(1px)]", "");
   assertRule("rotate:$x", ".rotate\\:\\$x{rotate:var(--x);}");
   assertRule("rotate:inherit", ".rotate\\:inherit{rotate:inherit;}");
+  // Transform FUNCTIONS accept unitless zero, so rotateX(0) stays as-is.
+  assertRule("rotate-x:0", `.rotate-x\\:0{--T-rotate-x:rotateX(0);transform:${TF};}`);
   assertRule("rotate-x:90", `.rotate-x\\:90{--T-rotate-x:rotateX(90deg);transform:${TF};}`);
   assertRule("rotate-y:90", `.rotate-y\\:90{--T-rotate-y:rotateY(90deg);transform:${TF};}`);
   assertRule("rotate-z:90", `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}`);
@@ -233,6 +239,8 @@ describe("scale", () => {
 
 describe("skew", () => {
   assertRule("skew:6", `.skew\\:6{--T-skew:skew(6deg);transform:${TF};}`);
+  // The skew() transform FUNCTION accepts unitless zero.
+  assertRule("skew:0", `.skew\\:0{--T-skew:skew(0);transform:${TF};}`);
   assertRule("skew:[0.5turn]", `.skew\\:\\[0\\.5turn\\]{--T-skew:skew(0.5turn);transform:${TF};}`);
   assertRule("skew:[1deg_2deg]", `.skew\\:\\[1deg_2deg\\]{--T-skew:skew(1deg, 2deg);transform:${TF};}`);
   assertRule("skew:[1deg_2deg_3deg]", "");
@@ -305,6 +313,8 @@ describe("zoom", () => {
   assertRule("zoom:100", ".zoom\\:100{zoom:100;}");
   assertRule("zoom:150", ".zoom\\:150{zoom:150;}");
   assertRule("zoom:1.5", ".zoom\\:1\\.5{zoom:1.5;}");
+  assertRule("zoom:1.", "");
+  assertRule("zoom:1.%", "");
   assertRule("zoom:50%", ".zoom\\:50\\%{zoom:50%;}");
   assertRule("zoom:-50", "");
   assertRule("zoom:-0.5", "");

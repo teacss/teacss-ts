@@ -70,6 +70,9 @@ describe("padding spacing rules", () => {
   assertRule("p:10cqmax", ".p\\:10cqmax{padding:10cqmax;}");
   assertRule("p:[--my-var]", ".p\\:\\[--my-var\\]{padding:var(--my-var);}");
   assertRule("p:[2px_4px]", ".p\\:\\[2px_4px\\]{padding:2px 4px;}");
+  assertRule("p:[1px_2px_3px]", ".p\\:\\[1px_2px_3px\\]{padding:1px 2px 3px;}");
+  assertRule("p:[1px_2px_3px_4px]", ".p\\:\\[1px_2px_3px_4px\\]{padding:1px 2px 3px 4px;}");
+  assertRule("p:[1px_2px_3px_4px_5px]", "");
   assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
   assertRule("p:$value", ".p\\:\\$value{padding:var(--value);}");
   assertRule("p:$x|2px", ".p\\:\\$x\\|2px{padding:var(--x, 2px);}");
@@ -105,6 +108,23 @@ describe("padding spacing rules", () => {
   assertRule("p-l:4", ".p-l\\:4{padding-left:calc(var(--spacing) * 4);}");
   assertRule("p-t:auto", "");
   assertRule("p-a:-2", "");
+
+  // Direction budgets: single-side longhands take one component, the logical
+  // pair shorthands take two, and the paired physical suffixes set one-value longhands.
+  assertRule("p-t:[2px_4px]", "");
+  assertRule("p-r:[2px_4px]", "");
+  assertRule("p-b:[2px_4px]", "");
+  assertRule("p-l:[2px_4px]", "");
+  assertRule("p-s:[2px_4px]", "");
+  assertRule("p-e:[2px_4px]", "");
+  assertRule("p-u:[2px_4px]", "");
+  assertRule("p-n:[2px_4px]", "");
+  assertRule("p-x:[2px_4px]", "");
+  assertRule("p-y:[2px_4px]", "");
+  assertRule("p-a:[2px_4px]", ".p-a\\:\\[2px_4px\\]{padding-inline:2px 4px;}");
+  assertRule("p-c:[2px_4px]", ".p-c\\:\\[2px_4px\\]{padding-block:2px 4px;}");
+  assertRule("p-a:[1px_2px_3px]", "");
+  assertRule("p-c:[1px_2px_3px]", "");
 });
 
 describe("padding merge conflicts", () => {
@@ -246,6 +266,9 @@ describe("margin spacing rules", () => {
   assertRule("m:10cqmax", ".m\\:10cqmax{margin:10cqmax;}");
   assertRule("m:[--my-var]", ".m\\:\\[--my-var\\]{margin:var(--my-var);}");
   assertRule("m:[2px_4px]", ".m\\:\\[2px_4px\\]{margin:2px 4px;}");
+  assertRule("m:[1px_2px_3px]", ".m\\:\\[1px_2px_3px\\]{margin:1px 2px 3px;}");
+  assertRule("m:[1px_2px_3px_4px]", ".m\\:\\[1px_2px_3px_4px\\]{margin:1px 2px 3px 4px;}");
+  assertRule("m:[1px_2px_3px_4px_5px]", "");
   assertRule("m:[calc(1rem_+_2px)]", ".m\\:\\[calc\\(1rem_\\+_2px\\)\\]{margin:calc(1rem + 2px);}");
   assertRule("m:$value", ".m\\:\\$value{margin:var(--value);}");
   assertRule("m:$x|2px", ".m\\:\\$x\\|2px{margin:var(--x, 2px);}");
@@ -270,6 +293,23 @@ describe("margin spacing rules", () => {
   assertRule("m-r:4", ".m-r\\:4{margin-right:calc(var(--spacing) * 4);}");
   assertRule("m-b:4", ".m-b\\:4{margin-bottom:calc(var(--spacing) * 4);}");
   assertRule("m-l:4", ".m-l\\:4{margin-left:calc(var(--spacing) * 4);}");
+
+  // Direction budgets: single-side longhands take one component, the logical
+  // pair shorthands take two, and the paired physical suffixes set one-value longhands.
+  assertRule("m-t:[2px_4px]", "");
+  assertRule("m-r:[2px_4px]", "");
+  assertRule("m-b:[2px_4px]", "");
+  assertRule("m-l:[2px_4px]", "");
+  assertRule("m-s:[2px_4px]", "");
+  assertRule("m-e:[2px_4px]", "");
+  assertRule("m-u:[2px_4px]", "");
+  assertRule("m-n:[2px_4px]", "");
+  assertRule("m-x:[2px_4px]", "");
+  assertRule("m-y:[2px_4px]", "");
+  assertRule("m-a:[2px_4px]", ".m-a\\:\\[2px_4px\\]{margin-inline:2px 4px;}");
+  assertRule("m-c:[2px_4px]", ".m-c\\:\\[2px_4px\\]{margin-block:2px 4px;}");
+  assertRule("m-a:[1px_2px_3px]", "");
+  assertRule("m-c:[1px_2px_3px]", "");
 });
 
 describe("margin merge conflicts", () => {
@@ -315,6 +355,27 @@ describe("inset spacing rules", () => {
   assertRule("i-r:-2x", ".i-r\\:-2x{right:calc(var(--spacing-2x) * -1);}");
   assertRule("i-b:inherit", ".i-b\\:inherit{bottom:inherit;}");
   assertRule("i-l:[10px]", ".i-l\\:\\[10px\\]{left:10px;}");
+
+  // Direction budgets: only the `inset` / `inset-inline` / `inset-block`
+  // shorthands accept multi-component lists; every single edge takes one value.
+  assertRule("i:[2px_4px]", ".i\\:\\[2px_4px\\]{inset:2px 4px;}");
+  assertRule("i:[1px_2px_3px]", ".i\\:\\[1px_2px_3px\\]{inset:1px 2px 3px;}");
+  assertRule("i:[1px_2px_3px_4px]", ".i\\:\\[1px_2px_3px_4px\\]{inset:1px 2px 3px 4px;}");
+  assertRule("i:[1px_2px_3px_4px_5px]", "");
+  assertRule("i-t:[2px_4px]", "");
+  assertRule("i-r:[2px_4px]", "");
+  assertRule("i-b:[2px_4px]", "");
+  assertRule("i-l:[2px_4px]", "");
+  assertRule("i-s:[2px_4px]", "");
+  assertRule("i-e:[2px_4px]", "");
+  assertRule("i-u:[2px_4px]", "");
+  assertRule("i-n:[2px_4px]", "");
+  assertRule("i-x:[2px_4px]", "");
+  assertRule("i-y:[2px_4px]", "");
+  assertRule("i-a:[2px_4px]", ".i-a\\:\\[2px_4px\\]{inset-inline:2px 4px;}");
+  assertRule("i-c:[2px_4px]", ".i-c\\:\\[2px_4px\\]{inset-block:2px 4px;}");
+  assertRule("i-a:[1px_2px_3px]", "");
+  assertRule("i-c:[1px_2px_3px]", "");
 });
 
 describe("inset merge conflicts", () => {

@@ -1,13 +1,15 @@
 import type { Variant } from "@teacss/core";
-import type { ConditionResolverOptions } from "../conditions";
+import { type ConditionResolverOptions, DEFAULT_CONTAINERS } from "../conditions";
 import type { PresetStandardOptions, Theme } from "../types";
 import { variantAtCondition } from "./at-condition";
 import { importantVariant } from "./important";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
-  // `@dark` / `@light` are always class-triggered; pass through any custom mode selectors.
+  // `@dark` / `@light` are always class-triggered; pass through any custom mode
+  // selectors. User `containers` merge over the default `@container-*` scale.
   const conditionOptions: ConditionResolverOptions = {
     modeSelectors: options.modeSelectors,
+    containers: { ...DEFAULT_CONTAINERS, ...options.containers },
   };
 
   // There is no property-side negative variant (`-m:4`); negative values are

@@ -37,6 +37,20 @@ describe("width sizing rules", () => {
   assertRule("w:[-2px]", "");
   assertRule("w:[calc(-2px)]", ".w\\:\\[calc\\(-2px\\)\\]{width:calc(-2px);}");
   assertRule("w:[NONE]", "");
+
+  // Sizing properties are single-value; multi-component lists never match.
+  assertRule("w:[10px_20px]", "");
+  assertRule("h:[10px_20px]", "");
+  assertRule("min-w:[10px_20px]", "");
+  assertRule("max-w:[10px_20px]", "");
+  assertRule("min-h:[10px_20px]", "");
+  assertRule("max-h:[10px_20px]", "");
+  assertRule("inline-size:[10px_20px]", "");
+  assertRule("block-size:[10px_20px]", "");
+  assertRule("min-inline-size:[10px_20px]", "");
+  assertRule("max-inline-size:[10px_20px]", "");
+  assertRule("min-block-size:[10px_20px]", "");
+  assertRule("max-block-size:[10px_20px]", "");
 });
 
 describe("width clamp sizing rules", () => {

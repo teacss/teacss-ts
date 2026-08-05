@@ -273,6 +273,20 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
   assertRule("rule-row-width:[repeat(2,_1px,_3px)]", ".rule-row-width\\:\\[repeat\\(2\\,_1px\\,_3px\\)\\]{row-rule-width:repeat(2, 1px, 3px);}");
   assertRule("row-rule-width:thick", "");
 
+  // `<line-width>` is nonnegative, matching border-width / outline-width / stroke-width.
+  assertRule("rule-width:-2", "");
+  assertRule("rule-width:-2px", "");
+  assertRule("rule-width:[-2px]", "");
+  assertRule("rule-width:[1px,_-2px]", "");
+  assertRule("rule-column-width:-2", "");
+  assertRule("rule-column-width:-2px", "");
+  assertRule("rule-column-width:[-2px]", "");
+  assertRule("rule-column-width:[1px,_-2px]", "");
+  assertRule("rule-row-width:-2", "");
+  assertRule("rule-row-width:-2px", "");
+  assertRule("rule-row-width:[-2px]", "");
+  assertRule("rule-row-width:[1px,_-2px]", "");
+
   assertMerge(["rule-color:red-800", "rule-column-color:blue-800"], "rule-color:red-800 rule-column-color:blue-800");
   assertMerge(["rule-column-color:blue-800", "rule-color:red-800"], "rule-color:red-800");
   assertMerge(["rule-color:red-800", "rule-row-color:blue-800"], "rule-color:red-800 rule-row-color:blue-800");

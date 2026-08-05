@@ -267,9 +267,14 @@ function scopedComponentAutocomplete(name: string, values: readonly string[]): s
   return scopedGradientAutocomplete(values.map((value) => `${name}:${value}`));
 }
 
+const mathFunctionRE = /^(?:calc|min|max|clamp)\(/i;
+
 function resolveStopPosition(kind: StopPositionKind, value: string): string | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
   if (raw.startsWith("var(") || percentRE.test(raw)) return raw;
+  // Bracketed math functions pass through as deferred arbitrary values; bare
+  // literals stay restricted to the stop kind's dimension.
+  if (value[0] === "[" && mathFunctionRE.test(raw)) return raw;
   if (kind === "angle") return angleRE.test(raw) ? raw : undefined;
   return lengthRE.test(raw) ? raw : undefined;
 }

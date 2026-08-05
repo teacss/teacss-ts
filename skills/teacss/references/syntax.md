@@ -14,7 +14,9 @@ prefixes and values.
 - Keep `()` and `[]` as literal regions.
 - Put negatives on the value side: `m:-4`.
 - Put declaration importance after the value: `p:4!@hover`.
-- Use `$name` and `$name|fallback` for value-side CSS variables.
+- Use `$name` and `$name|fallback` for value-side CSS variables. A fallback
+  that is itself `$name` nests recursively: `$a|$b|2px` emits
+  `var(--a, var(--b, 2px))`.
 - Use `[CSS_value]` for arbitrary values. `_` decodes to a space and `\_`
   preserves an underscore. Unambiguous identifiers in `var()`, `attr()`, and
   `env()` also keep their underscores, such as `var(--my_var)`; use `\_` when

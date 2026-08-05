@@ -66,7 +66,10 @@ export function resolveGradientShapeComponent(value: string): string | undefined
     const fragment = h.bracket(value);
     return fragment != null && fragment.trim().length > 0 && !/(?:^|\s)(?:at|in)(?=\s|$)/.test(fragment) ? fragment : undefined;
   }
-  if (gradientRadialShapeSizes.has(value) || lengthRE.test(value)) return value;
+  if (gradientRadialShapeSizes.has(value)) return value;
+  // radial-gradient explicit sizes are <length [0,inf]>; a negative bare
+  // length would invalidate the whole gradient at use time.
+  if (lengthRE.test(value) && value[0] !== "-") return value;
 }
 
 export function resolveGradientInComponent(value: string): string | undefined {

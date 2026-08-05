@@ -2,7 +2,7 @@ import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
 import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
-import { directionMap, directionSort, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
+import { directionMap, directionMaximumComponents, directionSort, insetEdgeMap, resolveSpacingValue, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -71,9 +71,9 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
     matcher,
     ([, matchedDirection, size]: string[], context: RuleContext<Theme>): CSSValueInput | undefined => {
       const { symbols, theme } = context;
-      const v = property === "inset" ? resolveInsetValue(size, theme) : property === "padding" ? resolvePaddingValue(size, theme) : resolveSpacingValue(size, theme);
-      if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
+      const v = property === "inset" ? resolveInsetValue(size, theme, direction) : property === "padding" ? resolvePaddingValue(size, theme, direction) : resolveSpacingValue(size, theme, directionMaximumComponents(direction));
+      if (v == null) return;
       if (property === "inset") {
         return {
           [symbols.sort]: directionSort(direction),
@@ -89,12 +89,12 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
   ];
 }
 
-function resolvePaddingValue(size: string, theme: Theme): string | number | undefined {
+function resolvePaddingValue(size: string, theme: Theme, direction: SpacingDirection): string | number | undefined {
   const arbitrary = h.bracket(size);
   if (arbitrary != null) {
     if (h.global(normalizedCssIdentifier(arbitrary.trim())) != null) return arbitrary;
     const components = splitTopLevelWhitespace(arbitrary);
-    return components.length >= 1 && components.length <= 4 && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
+    return components.length >= 1 && components.length <= directionMaximumComponents(direction) && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
   }
   if (size === "auto" || size.startsWith("-")) return;
   const fraction = h.fraction(size);
@@ -105,13 +105,13 @@ function resolvePaddingValue(size: string, theme: Theme): string | number | unde
 // Inset values mirror the spacing scale for integers/named keys, but fractions
 // resolve to containing-block percentages (`i-t:1/2` -> 50%). `full` is not a
 // CSS inset keyword, so keep it out of this resolver even though spacing accepts it.
-function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
+function resolveInsetValue(size: string, theme: Theme, direction: SpacingDirection): string | number | undefined {
   if (size === "full") return;
   if (/^-?\d+\/\d+$/.test(size)) {
     const pct = h.fraction(size);
     if (pct != null) return pct;
   }
-  return resolveSpacingValue(size, theme);
+  return resolveSpacingValue(size, theme, directionMaximumComponents(direction));
 }
 
 export const spacing: Rule<Theme>[] = [

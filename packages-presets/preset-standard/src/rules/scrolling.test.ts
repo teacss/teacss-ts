@@ -171,10 +171,50 @@ describe("scroll-padding", () => {
   assertRule("scroll-p:0", ".scroll-p\\:0{scroll-padding:0;}");
   assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-p:a", "");
+  assertRule("scroll-p:auto", ".scroll-p\\:auto{scroll-padding:auto;}");
+  assertRule("scroll-p-t:auto", ".scroll-p-t\\:auto{scroll-padding-top:auto;}");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
+  assertRule("scroll-p:[10%]", ".scroll-p\\:\\[10\\%\\]{scroll-padding:10%;}");
+  assertRule("scroll-p:[auto_2px]", ".scroll-p\\:\\[auto_2px\\]{scroll-padding:auto 2px;}");
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
+  assertRule("scroll-p:$x|2px", ".scroll-p\\:\\$x\\|2px{scroll-padding:var(--x, 2px);}");
+  assertRule("scroll-p:$x|auto", ".scroll-p\\:\\$x\\|auto{scroll-padding:var(--x, auto);}");
+  assertRule("scroll-p:$x|-2px", "");
+  assertRule("scroll-p:inherit", ".scroll-p\\:inherit{scroll-padding:inherit;}");
+
+  // Range is `[0,∞]`: every negative form is rejected, not only bare numerals.
   assertRule("scroll-p:-4", "");
+  assertRule("scroll-p:-0.5", "");
+  assertRule("scroll-p:-1x", "");
+  assertRule("scroll-p:-1/2", "");
+  assertRule("scroll-p:1/-2", "");
   assertRule("scroll-p:[-10px]", "");
+  assertRule("scroll-p:[-10%]", "");
+  assertRule("scroll-p:[10px_-2px]", "");
+  assertRule("scroll-p-t:-4", "");
+  // Math functions keep CSS's computed-value clamping behavior.
+  assertRule("scroll-p:[calc(-2px)]", ".scroll-p\\:\\[calc\\(-2px\\)\\]{scroll-padding:calc(-2px);}");
+
+  // Direction budgets mirror scroll-margin: shorthand takes up to four
+  // components, logical pairs take two, and every other suffix takes one.
+  assertRule("scroll-p:[1px_2px]", ".scroll-p\\:\\[1px_2px\\]{scroll-padding:1px 2px;}");
+  assertRule("scroll-p:[1px_2px_3px_4px]", ".scroll-p\\:\\[1px_2px_3px_4px\\]{scroll-padding:1px 2px 3px 4px;}");
+  assertRule("scroll-p:[1px_2px_3px_4px_5px]", "");
+  assertRule("scroll-p-a:[1px_2px]", ".scroll-p-a\\:\\[1px_2px\\]{scroll-padding-inline:1px 2px;}");
+  assertRule("scroll-p-c:[1px_2px]", ".scroll-p-c\\:\\[1px_2px\\]{scroll-padding-block:1px 2px;}");
+  assertRule("scroll-p-a:[1px_2px_3px]", "");
+  assertRule("scroll-p-c:[1px_2px_3px]", "");
+  assertRule("scroll-p-t:[1px_2px]", "");
+  assertRule("scroll-p-r:[1px_2px]", "");
+  assertRule("scroll-p-b:[1px_2px]", "");
+  assertRule("scroll-p-l:[1px_2px]", "");
+  assertRule("scroll-p-s:[1px_2px]", "");
+  assertRule("scroll-p-e:[1px_2px]", "");
+  assertRule("scroll-p-u:[1px_2px]", "");
+  assertRule("scroll-p-n:[1px_2px]", "");
+  assertRule("scroll-p-x:[1px_2px]", "");
+  assertRule("scroll-p-y:[1px_2px]", "");
+
   assertRule("scroll-px:4", "");
   assertRule("scroll-ps:4", "");
 
@@ -262,6 +302,13 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-axis:foo", "");
   assertRule("view-timeline-inset:auto", ".view-timeline-inset\\:auto{view-timeline-inset:auto;}");
   assertRule("view-timeline-inset:a", "");
+  // Bare numbers use the spacing scale, matching `gap:` / `p:`.
+  assertRule("view-timeline-inset:4", ".view-timeline-inset\\:4{view-timeline-inset:calc(var(--spacing) * 4);}");
+  assertRule("view-timeline-inset:0.5", ".view-timeline-inset\\:0\\.5{view-timeline-inset:calc(var(--spacing) * 0.5);}");
+  assertRule("view-timeline-inset:0", ".view-timeline-inset\\:0{view-timeline-inset:0;}");
+  assertRule("view-timeline-inset:-4", ".view-timeline-inset\\:-4{view-timeline-inset:calc(var(--spacing) * -4);}");
+  assertRule("view-timeline-inset:1/2", ".view-timeline-inset\\:1\\/2{view-timeline-inset:calc(var(--spacing) * 0.5);}");
+  assertRule("view-timeline-inset:10px", ".view-timeline-inset\\:10px{view-timeline-inset:10px;}");
   assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
   assertRule("scroll-timeline:--t", "");

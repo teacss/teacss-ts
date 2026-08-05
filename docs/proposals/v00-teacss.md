@@ -52,8 +52,11 @@ Current language rules:
   four `space-*-reverse` modifiers. The five position keywords are direct
   utilities; their `position:*` forms remain supported, and both spellings
   share the same merge footprint.
-- `$name` references a CSS variable, `$name|fallback` adds a fallback,
-  `$name:value` defines one, and a trailing `!` requests important output.
+- `$name` references a CSS variable, `$name|fallback` adds a fallback, and a
+  fallback that is itself `$name` resolves recursively, so `$a|$b|2px` emits
+  `var(--a, var(--b, 2px))`;
+  `$name:value` defines a variable, and a trailing `!` requests important
+  output.
 - Conditions always follow the utility: write `p:4@hover` and
   `content:empty@::before`, never `hover:p:4` or
   `before:content:empty`. Multiple conditions are ordered AND conditions;

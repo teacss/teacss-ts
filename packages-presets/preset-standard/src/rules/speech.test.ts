@@ -10,16 +10,35 @@ describe("css speech aural box properties", () => {
   assertRule("pause:$boundary", "");
   assertRule("pause:inherit", "");
   assertRule("pause:strong", "");
+  assertRule("pause-before:[calc(1s+1s)]", ".pause-before\\:\\[calc\\(1s\\+1s\\)\\]{pause-before:calc(1s + 1s);}");
+  assertRule("pause-before:[var(--t)]", ".pause-before\\:\\[var\\(--t\\)\\]{pause-before:var(--t);}");
+  assertRule("pause-before:[calc(1s*2)]", ".pause-before\\:\\[calc\\(1s\\*2\\)\\]{pause-before:calc(1s * 2);}");
+  assertRule("pause-after:[calc(1s+1s)]", ".pause-after\\:\\[calc\\(1s\\+1s\\)\\]{pause-after:calc(1s + 1s);}");
+  assertRule("pause-after:[var(--t)]", ".pause-after\\:\\[var\\(--t\\)\\]{pause-after:var(--t);}");
+  assertRule("pause-after:[calc(1s*2)]", ".pause-after\\:\\[calc\\(1s\\*2\\)\\]{pause-after:calc(1s * 2);}");
   assertRule("pause-before:-1s", "");
   assertRule("pause-before:[-1s]", "");
+  assertRule("pause-after:-1s", "");
+  assertRule("pause-after:[-1s]", "");
+  // Single <time> only: comma lists stay rejected.
+  assertRule("pause-before:[1s,2s]", "");
 
   assertRule("rest-before:x-weak", ".rest-before\\:x-weak{rest-before:x-weak;}");
   assertRule("rest-before:120", ".rest-before\\:120{rest-before:120ms;}");
   assertRule("rest-after:x-strong", ".rest-after\\:x-strong{rest-after:x-strong;}");
+  assertRule("rest-before:[calc(1s+1s)]", ".rest-before\\:\\[calc\\(1s\\+1s\\)\\]{rest-before:calc(1s + 1s);}");
+  assertRule("rest-before:[var(--t)]", ".rest-before\\:\\[var\\(--t\\)\\]{rest-before:var(--t);}");
+  assertRule("rest-before:[calc(1s*2)]", ".rest-before\\:\\[calc\\(1s\\*2\\)\\]{rest-before:calc(1s * 2);}");
+  assertRule("rest-after:[calc(1s+1s)]", ".rest-after\\:\\[calc\\(1s\\+1s\\)\\]{rest-after:calc(1s + 1s);}");
+  assertRule("rest-after:[var(--t)]", ".rest-after\\:\\[var\\(--t\\)\\]{rest-after:var(--t);}");
+  assertRule("rest-after:[calc(1s*2)]", ".rest-after\\:\\[calc\\(1s\\*2\\)\\]{rest-after:calc(1s * 2);}");
   assertRule("rest:[80ms_120ms]", "");
   assertRule("rest:$space", "");
   assertRule("rest:none", "");
   assertRule("rest-after:-50", "");
+  assertRule("rest-before:-1s", "");
+  assertRule("rest-before:[-1s]", "");
+  assertRule("rest-after:[-1s]", "");
 
   assertRule("cue-before:none", ".cue-before\\:none{cue-before:none;}");
   assertRule("cue-before:url(#chime)", ".cue-before\\:url\\(\\#chime\\){cue-before:url(#chime);}");
@@ -45,6 +64,9 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-duration:auto", ".voice-duration\\:auto{voice-duration:auto;}");
   assertRule("voice-duration:500", ".voice-duration\\:500{voice-duration:500ms;}");
   assertRule("voice-duration:1.25s", ".voice-duration\\:1\\.25s{voice-duration:1.25s;}");
+  assertRule("voice-duration:[calc(1s+1s)]", ".voice-duration\\:\\[calc\\(1s\\+1s\\)\\]{voice-duration:calc(1s + 1s);}");
+  assertRule("voice-duration:[var(--t)]", ".voice-duration\\:\\[var\\(--t\\)\\]{voice-duration:var(--t);}");
+  assertRule("voice-duration:[calc(1s*2)]", ".voice-duration\\:\\[calc\\(1s\\*2\\)\\]{voice-duration:calc(1s * 2);}");
   assertRule("voice-duration:-1s", "");
   assertRule("voice-duration:[-1s]", "");
 

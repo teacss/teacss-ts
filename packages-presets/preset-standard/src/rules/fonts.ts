@@ -61,7 +61,10 @@ function resolveFontStretch(value: string): string | undefined {
 
 function angleWithinObliqueRange(value: string): boolean {
   if (!isCssAngleValue(value)) return false;
-  const match = /^([+-]?(?:\d+|\d*\.\d+))(deg|grad|rad|turn)$/i.exec(value);
+  // Same literal shape as `cssAngleRe` (including e-notation) with the number
+  // captured; a non-match here is a substitution (var()/calc()) whose angle is
+  // resolved later, so the range cannot be checked statically.
+  const match = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(deg|grad|rad|turn)$/i.exec(value);
   if (match == null) return true;
   const amount = Number(match[1]);
   const unit = match[2].toLowerCase();

@@ -15,7 +15,13 @@ const DIVIDE_PROPERTIES: CSSValueInput[] = [
   defineProperty("--T-divide-x-width", { syntax: "<length>", initialValue: "0px" }),
   defineProperty("--T-divide-y-width", { syntax: "<length>", initialValue: "0px" }),
   defineProperty("--T-divide-style", { initialValue: "solid" }),
-  defineProperty("--T-divide-color", { syntax: "<color>", initialValue: "currentColor" }),
+  // --T-divide-color is registered with universal syntax and NO initial-value: a
+  // `currentColor` initial-value is not computationally independent, so browsers
+  // would drop the whole @property rule and the variable would inherit, bleeding
+  // an outer divide color into nested divide containers. Unset, the var() is
+  // guaranteed-invalid and each border-*-color falls back to its initial
+  // currentcolor, preserving the default behavior with `inherits: false` intact.
+  defineProperty("--T-divide-color"),
 ];
 const DIVIDE_COMPOSITION = {
   "border-right-width": "var(--T-divide-x-width)",

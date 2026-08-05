@@ -2,8 +2,10 @@
  * Container-query conditions for the `@` condition axis.
  *
  * The `container-` prefix distinguishes container queries from viewport
- * breakpoints such as bare `@sm`. Values come from `theme.container`. Each
- * produces an `@container` at-rule `parent` wrapper:
+ * breakpoints such as bare `@sm`. Values come from the preset's `containers`
+ * option merged over `DEFAULT_CONTAINERS` (the `theme.container` key is the
+ * unrelated `1c…9c` sizing scale). Each produces an `@container` at-rule
+ * `parent` wrapper:
  *   container-sm          -> @container (min-width: <value>)
  *   container-max-sm      -> @container (max-width: <value>)
  *   container-min-[475px] -> @container (min-width: 475px)

@@ -152,7 +152,18 @@ describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:min", ".grid-auto-columns\\:min{grid-auto-columns:min-content;}");
   assertRule("grid-auto-columns:max", ".grid-auto-columns\\:max{grid-auto-columns:max-content;}");
   assertRule("grid-auto-columns:fr", ".grid-auto-columns\\:fr{grid-auto-columns:minmax(0,1fr);}");
+  // Bare numbers and fractions use the spacing scale, matching `gap:` / `p:`;
+  // `<track-size>` is nonnegative, so negative forms never match.
+  assertRule("grid-auto-columns:4", ".grid-auto-columns\\:4{grid-auto-columns:calc(var(--spacing) * 4);}");
+  assertRule("grid-auto-columns:0.5", ".grid-auto-columns\\:0\\.5{grid-auto-columns:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-columns:0", ".grid-auto-columns\\:0{grid-auto-columns:0;}");
+  assertRule("grid-auto-columns:1/2", ".grid-auto-columns\\:1\\/2{grid-auto-columns:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-columns:10px", ".grid-auto-columns\\:10px{grid-auto-columns:10px;}");
   assertRule("grid-auto-columns:-4", "");
+  assertRule("grid-auto-columns:-0.5", "");
+  assertRule("grid-auto-columns:-1/2", "");
+  assertRule("grid-auto-columns:1/-2", "");
+  assertRule("grid-auto-columns:-10px", "");
   assertRule("grid-auto-columns:[200px]", ".grid-auto-columns\\:\\[200px\\]{grid-auto-columns:200px;}");
   assertRule("grid-auto-columns:[calc(1rem_-_2rem)]", ".grid-auto-columns\\:\\[calc\\(1rem_-_2rem\\)\\]{grid-auto-columns:calc(1rem - 2rem);}");
   assertRule("grid-auto-columns:$x", ".grid-auto-columns\\:\\$x{grid-auto-columns:var(--x);}");
@@ -169,7 +180,18 @@ describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:min", ".grid-auto-rows\\:min{grid-auto-rows:min-content;}");
   assertRule("grid-auto-rows:max", ".grid-auto-rows\\:max{grid-auto-rows:max-content;}");
   assertRule("grid-auto-rows:fr", ".grid-auto-rows\\:fr{grid-auto-rows:minmax(0,1fr);}");
+  // Bare numbers and fractions use the spacing scale, matching `gap:` / `p:`;
+  // `<track-size>` is nonnegative, so negative forms never match.
+  assertRule("grid-auto-rows:4", ".grid-auto-rows\\:4{grid-auto-rows:calc(var(--spacing) * 4);}");
+  assertRule("grid-auto-rows:0.5", ".grid-auto-rows\\:0\\.5{grid-auto-rows:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-rows:0", ".grid-auto-rows\\:0{grid-auto-rows:0;}");
+  assertRule("grid-auto-rows:1/2", ".grid-auto-rows\\:1\\/2{grid-auto-rows:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-rows:10px", ".grid-auto-rows\\:10px{grid-auto-rows:10px;}");
   assertRule("grid-auto-rows:-4", "");
+  assertRule("grid-auto-rows:-0.5", "");
+  assertRule("grid-auto-rows:-1/2", "");
+  assertRule("grid-auto-rows:1/-2", "");
+  assertRule("grid-auto-rows:-10px", "");
   assertRule("grid-auto-rows:[200px]", ".grid-auto-rows\\:\\[200px\\]{grid-auto-rows:200px;}");
   assertRule("grid-auto-rows:$x", ".grid-auto-rows\\:\\$x{grid-auto-rows:var(--x);}");
   assertRule("grid-auto-rows:inherit", ".grid-auto-rows\\:inherit{grid-auto-rows:inherit;}");

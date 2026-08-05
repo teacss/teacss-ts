@@ -451,8 +451,11 @@ function consumePseudo(value: string, start: number, depth: number): PseudoResul
   if (hasForbiddenSelectorToken(body)) return;
 
   const nestedDepth = depth + 1;
-  if (nestedDepth > MAX_SELECTOR_NESTING && ["not", "host", "slotted", "nth-child", "nth-last-child", "cue", "cue-region"].includes(name)) return;
+  if (nestedDepth > MAX_SELECTOR_NESTING && ["not", "has", "host", "slotted", "nth-child", "nth-last-child", "cue", "cue-region"].includes(name)) return;
   if (name === "not" && !isValidSelectorList(body, true, false, false, nestedDepth)) return;
+  // `:has()` takes an unforgiving relative selector list; unlike `:is()`/`:where()`
+  // (forgiving lists), an invalid body invalidates the whole selector.
+  if (name === "has" && !isValidSelectorList(body, true, true, false, nestedDepth)) return;
   if ((name === "host" || name === "slotted") && !isValidCompoundSelector(body, nestedDepth)) return;
   if (["nth-child", "nth-last-child", "nth-of-type", "nth-last-of-type", "nth-col", "nth-last-col"].includes(name) && !isValidNthArgumentAtDepth(name, body, nestedDepth)) return;
   if (name === "lang" && !isValidLangArgument(body)) return;

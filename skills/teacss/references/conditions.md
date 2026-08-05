@@ -102,6 +102,9 @@ safely.
 - `in` matches any ancestor and needs no marker.
 - `<state>` may be a named pseudo-class, `has-[selector]`, or a named/arbitrary
   ARIA or data condition.
+- `has-[…]` takes a relative selector list (`has-[img]`, `has-[>img]`,
+  `has-[img,>a]`); `_` decodes to a space. An invalid selector body leaves the
+  complete token unmatched.
 - `open` and `inert` are subject attribute aliases, not relation states.
 - Marker classes identify selector relationships and emit no CSS themselves.
 
@@ -209,7 +212,11 @@ For a named container:
 
 Arbitrary forms are `@container-min-[475px]`,
 `@container-max-[60rem]`, and `@container-min-[475px]/sidebar`. Container
-breakpoints are unrelated to Standard size values `1c…9c`.
+breakpoints are unrelated to Standard size values `1c…9c`. The named widths
+above are defaults; only programmatic `presetStandard({ containers })`
+integrations can override a size or add a name (merged over the defaults),
+e.g. `{ containers: { sm: "30rem", card: "20rem" } }` enables
+`@container-card`.
 
 ## Subject, Target, and Pseudo-elements
 
@@ -255,7 +262,11 @@ Only these functional at-rule names are available:
 @media(min-width:600px)
 @supports(display:grid)
 @container(min-width:30rem)
+@media((min-width:600px)_and_(max-width:800px))
 ```
+
+In queries, a top-level `_` decodes to a space (`\_` stays an underscore; `_`
+inside nested parentheses stays literal), matching bracket values.
 
 ## Negation
 

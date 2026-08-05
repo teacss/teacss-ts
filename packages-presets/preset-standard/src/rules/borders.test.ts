@@ -151,6 +151,22 @@ describe("border-color (full + directional, full color grammar)", () => {
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}");
   assertRule("border-a-color:blue", ".border-a-color\\:blue{border-inline-color:blue;}");
+  assertRule("border-y-color:blue", ".border-y-color\\:blue{border-top-color:blue;border-bottom-color:blue;}");
+  assertRule("border-c-color:blue", ".border-c-color\\:blue{border-block-color:blue;}");
+  assertRule("border-s-color:blue", ".border-s-color\\:blue{border-inline-start-color:blue;}");
+  assertRule("border-e-color:blue", ".border-e-color\\:blue{border-inline-end-color:blue;}");
+  assertRule("border-u-color:blue", ".border-u-color\\:blue{border-block-start-color:blue;}");
+  assertRule("border-n-color:blue", ".border-n-color\\:blue{border-block-end-color:blue;}");
+  assertRule("border-r-color:blue", ".border-r-color\\:blue{border-right-color:blue;}");
+  assertRule("border-b-color:blue", ".border-b-color\\:blue{border-bottom-color:blue;}");
+  assertRule("border-l-color:blue", ".border-l-color\\:blue{border-left-color:blue;}");
+
+  // The direction segment is all-or-nothing: an empty `border--color:` form is malformed.
+  assertRule("border--color:red", "");
+  assertRule("border--color:red/50", "");
+  assertRule("border--color:blue-800", "");
+  assertRule("border--color:[#abc]", "");
+  assertRule("border--color:$x", "");
 });
 
 describe("dynamic directional border CSS order", () => {

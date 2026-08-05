@@ -39,6 +39,10 @@ describe("offset-rotate", () => {
   assertRule("offset-rotate:reverse", ".offset-rotate\\:reverse{offset-rotate:reverse;}");
   assertRule("offset-rotate:90", ".offset-rotate\\:90{offset-rotate:90deg;}");
   assertRule("offset-rotate:90deg", ".offset-rotate\\:90deg{offset-rotate:90deg;}");
+  // The offset-rotate grammar has no unitless zero, so bare 0 emits as 0deg.
+  assertRule("offset-rotate:0", ".offset-rotate\\:0{offset-rotate:0deg;}");
+  assertRule("offset-rotate:[0]", ".offset-rotate\\:\\[0\\]{offset-rotate:0deg;}");
+  assertRule("offset-rotate:[auto_0]", ".offset-rotate\\:\\[auto_0\\]{offset-rotate:auto 0deg;}");
   assertRule("offset-rotate:[auto_90deg]", ".offset-rotate\\:\\[auto_90deg\\]{offset-rotate:auto 90deg;}");
   assertRule("offset-rotate:[90deg_auto]", ".offset-rotate\\:\\[90deg_auto\\]{offset-rotate:90deg auto;}");
   assertRule("offset-rotate:[auto_reverse]", "");

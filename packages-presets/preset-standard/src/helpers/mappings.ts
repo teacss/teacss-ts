@@ -28,6 +28,15 @@ export function directionSort(direction: DirectionKey): number {
   return directionConflictMap[direction].length === 1 ? 2 : 1;
 }
 
+/**
+ * Arbitrary-value component budget for a direction suffix: the bare form maps
+ * to a four-value shorthand, `a`/`c` map to two-value logical-pair shorthands,
+ * and every other suffix maps to single-value longhands.
+ */
+export function directionMaximumComponents(direction: DirectionKey): number {
+  return direction === "" ? 4 : direction === "a" || direction === "c" ? 2 : 1;
+}
+
 export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {
   "": ["top", "right", "bottom", "left", "inline-start", "inline-end", "block-start", "block-end"],
   x: ["left", "right"],

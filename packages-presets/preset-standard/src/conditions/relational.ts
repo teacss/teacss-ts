@@ -10,20 +10,39 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { escapeSelector } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
-import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
+import { findFirstTopLevelDelimiter, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 import { resolveAttrSuffix } from "./attribute";
 import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";
-import { isWithinSelectorNestingBudget } from "./selector-syntax";
+import { isValidSelector, isWithinSelectorNestingBudget } from "./selector-syntax";
+
+/**
+ * Validate a `:has()` body as a relative selector list: each comma-separated
+ * item may lead with a combinator, and the rest must be a valid selector
+ * without relative combinators or pseudo-elements — the same constraints
+ * `isValidSelector` applies to a `:not(…)` body.
+ */
+function isValidHasBody(body: string): boolean {
+  const items = splitTopLevelCommas(body);
+  return (
+    items.length > 0 &&
+    items.every((item) => {
+      const stripped = item.trimStart();
+      const rest = ">+~".includes(stripped[0] ?? "") ? stripped.slice(1) : stripped;
+      return isValidSelector(`:not(${rest})`);
+    })
+  );
+}
 
 /** Resolve a `<pseudo>` / `has-[…]` / `aria-*` / `data-*` state segment to its CSS selector suffix. */
 function resolveStateSegment(state: string): string | undefined {
-  // group-has-[…] / peer-has-[…]
+  // group-has-[…] / peer-has-[…]; an invalid body leaves the condition unresolved
   if (state.startsWith("has-")) {
     const rawSelector = state.slice(4);
     if (!isWithinSelectorNestingBudget(rawSelector)) return undefined;
     const selector = decodeConditionBracket(rawSelector);
-    if (selector != null) return `:has(${selector})`;
+    if (selector != null && isValidHasBody(selector)) return `:has(${selector})`;
+    return undefined;
   }
   // group-hover / peer-checked (pseudo) → group-aria-checked / peer-data-active (attribute)
   return getOwn(PSEUDO_CLASSES, state) ?? resolveAttrSuffix(state);

@@ -22,6 +22,22 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-name:123", "");
   assertRule("container-name:[sidebar_123]", "");
   assertRule("container-name:default", "");
+
+  // css-contain-3 also reserves the query combinators, case-insensitively.
+  assertRule("container-name:and", "");
+  assertRule("container-name:or", "");
+  assertRule("container-name:not", "");
+  assertRule("container-name:AND", "");
+  assertRule("container-name:Or", "");
+  assertRule("container-name:NoT", "");
+  assertRule("container-name:NONE", "");
+  assertRule("container-name:[card_and]", "");
+  assertRule("container-name:[card_or]", "");
+  assertRule("container-name:[card_not]", "");
+  assertRule("container-name:[card_none]", "");
+  assertRule("container-name:[and_card]", "");
+  assertRule("container-name:android", ".container-name\\:android{container-name:android;}");
+  assertRule("container-name:nothing", ".container-name\\:nothing{container-name:nothing;}");
 });
 
 describe("content-visibility (content-visibility / content-vis)", () => {

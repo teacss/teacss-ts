@@ -133,6 +133,21 @@ describe("arbitrary at-rule conditions", () => {
     expect(build("x@media( print )", ".x").parents).toEqual(["@media ( print )"]);
   });
 
+  test("at-rule queries decode underscores like bracket values", () => {
+    expect(build("d:flex@media((min-width:600px)_and_(max-width:800px))", ".d\\:flex").parents).toEqual(["@media ((min-width:600px) and (max-width:800px))"]);
+    expect(build("x@media(not_print)", ".x").parents).toEqual(["@media (not print)"]);
+    expect(build("x@container(min-width:30rem)_", ".x").unresolved.map((condition) => condition.value)).toEqual(["container(min-width:30rem)_"]);
+  });
+
+  test("escaped underscores and nested-paren underscores stay literal", () => {
+    expect(build("x@supports(font-family:my\\_font)", ".x").parents).toEqual(["@supports (font-family:my_font)"]);
+    expect(build("x@media((min-resolution:_2dppx))", ".x").parents).toEqual(["@media ((min-resolution:_2dppx))"]);
+  });
+
+  test("underscore-only queries are whitespace-only after decoding and stay unresolved", () => {
+    expect(build("x@media(_)", ".x").unresolved.map((condition) => condition.value)).toEqual(["media(_)"]);
+  });
+
   test("raw at-rules reject unbalanced query structure", () => {
     expect(build("x@media((x)", ".x").unresolved.map((condition) => condition.value)).toEqual(["media((x)"]);
     expect(build("x@media(x))", ".x").unresolved.map((condition) => condition.value)).toEqual(["media(x))"]);

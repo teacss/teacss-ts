@@ -1,8 +1,8 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { areCssSubstitutionFallbacksValid, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { areCssSubstitutionFallbacksValid, isCssLengthValue, isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
-import { directionSize, resolveSpacingValue } from "../helpers";
+import { directionMaximumComponents, directionSize, resolveSpacingValue } from "../helpers";
 import type { DirectionKey } from "../helpers/mappings";
 import type { Theme } from "../types";
 
@@ -37,10 +37,41 @@ function dashedIdentList(value: string): string | undefined {
   return parts.every((part) => part.startsWith("--") && h.customIdent(part) != null) ? parts.join(",") : undefined;
 }
 
-function resolveScrollPaddingValue(value: string, { theme }: RuleContext<Theme>): string | number | undefined {
+// scroll-padding components are `auto | <length-percentage [0,∞]>`.
+function isScrollPaddingSyntax(value: string, maximumComponents: number): boolean {
+  if (h.global(value.trim()) != null) return true;
+  const components = splitTopLevelWhitespace(value);
+  return components.length >= 1 && components.length <= maximumComponents && components.every((component) => component === "auto" || isNonnegativeCssLengthPercentageValue(component));
+}
+
+function isScrollPaddingValue(value: string, maximumComponents: number): boolean {
+  return areCssSubstitutionFallbacksValid(value, (candidate) => isScrollPaddingSyntax(candidate, maximumComponents));
+}
+
+function resolveScrollPaddingValue(value: string, { theme }: RuleContext<Theme>, direction: DirectionKey): string | number | undefined {
+  const maximumComponents = directionMaximumComponents(direction);
+  const variable = h.cssvar(value);
+  if (variable != null) {
+    const separator = value.indexOf("|");
+    if (separator < 0) return variable;
+    const fallback = value.slice(separator + 1);
+    return h.global(fallback) != null || isScrollPaddingValue(fallback, maximumComponents) ? variable : undefined;
+  }
+
+  const global = h.global(value);
+  if (global != null) return global;
+
   const arbitrary = h.bracket(value);
-  if (isNegativeNumericLiteral(arbitrary ?? value)) return;
-  return resolveSpacingValue(value, theme);
+  if (arbitrary != null) return isScrollPaddingValue(arbitrary, maximumComponents) ? arbitrary : undefined;
+
+  // Negative spacing-scale keys, numbers, and fractions resolve to negative
+  // lengths, which the [0,∞] range forbids.
+  if (value.startsWith("-")) return;
+  const fraction = h.fraction(value);
+  if (typeof fraction === "string" && fraction.startsWith("-")) return;
+
+  const resolved = resolveSpacingValue(value, theme);
+  return resolved != null && isScrollPaddingValue(String(resolved), maximumComponents) ? resolved : undefined;
 }
 
 function isScrollMarginSyntax(value: string, maximumComponents: number): boolean {
@@ -56,7 +87,7 @@ function isScrollMarginValue(value: string, maximumComponents: number): boolean 
 function resolveScrollMarginValue(value: string, { theme }: RuleContext<Theme>, direction: DirectionKey): string | number | undefined {
   if (value === "auto" || value === "full") return;
 
-  const maximumComponents = direction === "" ? 4 : direction === "a" || direction === "c" ? 2 : 1;
+  const maximumComponents = directionMaximumComponents(direction);
   const variable = h.cssvar(value);
   if (variable != null) {
     const separator = value.indexOf("|");
@@ -123,8 +154,9 @@ export const scrolling: Rule<Theme>[] = [
   [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
   makeGlobalValueRule(/^scroll-timeline-axis:(.+)$/, "scroll-timeline-axis", "scroll-timeline-axis:[]"),
   makeGlobalValueRule(/^view-timeline-axis:(.+)$/, "view-timeline-axis", "view-timeline-axis:[]"),
-  // view-timeline-inset: `[ auto | <length-percentage> ]{1,2}` (pairs via `[…]`).
-  [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
+  // view-timeline-inset: `[ auto | <length-percentage> ]{1,2}` (pairs via `[…]`);
+  // bare numbers use the spacing scale like `gap:` / `p:`.
+  [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.spacing.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
   makeGlobalValueRule(/^scroll-marker-group:(.+)$/, "scroll-marker-group", ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"]),
   makeGlobalValueRule(/^scroll-target-group:(.+)$/, "scroll-target-group", ["scroll-target-group:auto", "scroll-target-group:none"]),
   makeGlobalValueRule(/^scroll-initial-target:(.+)$/, "scroll-initial-target", ["scroll-initial-target:none", "scroll-initial-target:nearest"]),

@@ -1,7 +1,7 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
 import { angleRE, defineProperty, h, lengthRE, makeGlobalRules, makeGlobalValueRule, makeStaticRules, numberWithUnitRE } from "@teacss/rule-helpers";
 import { hasTopLevelDelimiter, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-syntax";
-import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
+import { cssNumberRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { placementMap } from "../helpers";
 import type { Theme } from "../types";
@@ -52,7 +52,7 @@ function perspectiveValue(value: string): string | undefined {
 }
 
 function isNonNegativeZoom(value: string): boolean {
-  const match = value.match(/^(\d+(?:\.\d*)?|\.\d+)(%)?$/);
+  const match = value.match(/^(\d+(?:\.\d+)?|\.\d+)(%)?$/);
   return match != null && Number(match[1]) >= 0;
 }
 
@@ -80,6 +80,19 @@ function isScaleComponent(value: string): boolean {
 
 function isAngleValue(value: string): boolean {
   return value === "0" || angleRE.test(value) || isCssAngleOrZeroValue(value);
+}
+
+function isUnitlessZero(value: string): boolean {
+  return cssNumberRe.test(value) && Number(value) === 0;
+}
+
+// The `rotate` PROPERTY grammar has no unitless zero (unlike transform
+// functions such as rotateX(0)), so a bare 0 angle must be emitted as 0deg.
+// The angle is always the last component of a valid rotate value.
+function normalizeRotateProperty(value: string): string {
+  const parts = splitTopLevelWhitespace(value);
+  if (!isUnitlessZero(parts[parts.length - 1])) return value;
+  return [...parts.slice(0, -1), "0deg"].join(" ");
 }
 
 function isRotateValue(value: string): boolean {
@@ -142,7 +155,11 @@ const rotateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   if (resolved == null) return;
   // global keywords can't sit inside a function/var() — apply to the composed property directly.
   if (typeof resolved === "string" && h.global(resolved) != null) return axis ? undefined : { rotate: resolved };
-  if (!axis) return isRotateValue(String(resolved)) || /^var\(/.test(String(resolved)) ? { rotate: resolved } : undefined;
+  if (!axis) {
+    const stringValue = String(resolved);
+    if (isRotateValue(stringValue)) return { rotate: normalizeRotateProperty(stringValue) };
+    return /^var\(/.test(stringValue) ? { rotate: resolved } : undefined;
+  }
   if (!isAngleValue(String(resolved))) return;
   return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${resolved})`, transform: TRANSFORM_CSS }, ...transformProps];
 };

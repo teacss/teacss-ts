@@ -1,8 +1,9 @@
 import type { CSSValueInput, DynamicMatcher, RuleContext } from "@teacss/core";
 import { getOwn, handler } from "@teacss/rule-helpers";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
-import { type DirectionKey, directionMap, directionSort, isDirectionKey } from "./mappings";
+import { type DirectionKey, directionMap, directionMaximumComponents, directionSort, isDirectionKey } from "./mappings";
 
 type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, direction: DirectionKey) => string | number | undefined;
 
@@ -14,9 +15,12 @@ type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, directi
  * - `1x` (named scale key) → `var(--spacing-1x)`
  * - `full` / `auto` / fraction / `[…]` / `$x` → via the value handler chain
  *
+ * Bracket values are limited to `maximumComponents` whitespace-separated
+ * components so direction-suffixed longhands cannot receive shorthand lists.
+ *
  * Returns `undefined` when nothing matches (caller drops the declaration).
  */
-export function resolveSpacingValue(size: string, theme: Theme): string | number | undefined {
+export function resolveSpacingValue(size: string, theme: Theme, maximumComponents = 4): string | number | undefined {
   const spacing = getOwn(theme as unknown as Record<string, Theme["spacing"]>, "spacing");
   // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
   // Numeric negatives (`m:-4`) are handled by resolveNumber below; this branch
@@ -34,10 +38,16 @@ export function resolveSpacingValue(size: string, theme: Theme): string | number
     return `var(--spacing-${size})`;
   }
 
-  return handler.bracket.cssvar.global.auto.fraction.rem(size);
+  const arbitrary = handler.bracket(size);
+  if (arbitrary != null) {
+    const components = splitTopLevelWhitespace(arbitrary);
+    return components.length >= 1 && components.length <= maximumComponents ? arbitrary : undefined;
+  }
+
+  return handler.cssvar.global.auto.fraction.rem(size);
 }
 
-export function directionSize(propertyPrefix: string, resolveValue: DirectionSizeResolver = (size, { theme }) => resolveSpacingValue(size, theme)): DynamicMatcher<Theme> {
+export function directionSize(propertyPrefix: string, resolveValue: DirectionSizeResolver = (size, { theme }, direction) => resolveSpacingValue(size, theme, directionMaximumComponents(direction))): DynamicMatcher<Theme> {
   return (([_, direction = "", size]: string[], context): CSSValueInput | undefined => {
     if (!isDirectionKey(direction)) return;
     const v = resolveValue(size, context, direction);

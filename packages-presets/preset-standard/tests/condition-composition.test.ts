@@ -41,6 +41,22 @@ describe("relational conditions", () => {
     expect(build("x@peer-has-[:not(.active]", ".x").unresolved.map((condition) => condition.value)).toEqual(["peer-has-[:not(.active]"]);
   });
 
+  test("relational has arguments reject invalid selector bodies", () => {
+    expect(build("x@group-has-[a@b]", ".x").unresolved.map((condition) => condition.value)).toEqual(["group-has-[a@b]"]);
+    expect(build("x@peer-has-[.a..b~~]", ".x").unresolved.map((condition) => condition.value)).toEqual(["peer-has-[.a..b~~]"]);
+    expect(build("x@group-has-[>>><<]", ".x").unresolved.map((condition) => condition.value)).toEqual(["group-has-[>>><<]"]);
+    expect(build("x@in-has-[.x{top:0}]", ".x").unresolved.map((condition) => condition.value)).toEqual(["in-has-[.x{top:0}]"]);
+    expect(build("x@group-has-[::before]", ".x").unresolved.map((condition) => condition.value)).toEqual(["group-has-[::before]"]);
+  });
+
+  test("relational has arguments accept relative combinators and selector lists", () => {
+    expect(build("x@group-has-[img]", ".x").selector).toEqual(".group:has(img) .x");
+    expect(build("x@group-has-[>img]", ".x").selector).toEqual(".group:has(>img) .x");
+    expect(build("x@group-has-[+img]", ".x").selector).toEqual(".group:has(+img) .x");
+    expect(build("x@group-has-[~img]", ".x").selector).toEqual(".group:has(~img) .x");
+    expect(build("x@group-has-[img,>a]", ".x").selector).toEqual(".group:has(img,>a) .x");
+  });
+
   test("named relational markers ignore slashes inside bracket arguments", () => {
     expect(build('x@group-has-[[href="/docs"]]/card', ".x").selector).toEqual('.group\\/card:has([href="/docs"]) .x');
   });

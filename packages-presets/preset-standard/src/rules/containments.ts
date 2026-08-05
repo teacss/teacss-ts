@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, isNegativeNumericLiteral, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -24,13 +24,17 @@ function resolveContainIntrinsicValue(theme: Theme | undefined, value: string): 
   return components.length === 2 && components[0] === "auto" && isSize(components[1]) ? resolved : undefined;
 }
 
+// css-contain-3 excludes `none` plus the query combinators `and`, `or`, and
+// `not` from `<custom-ident>` container names (idents match case-insensitively).
+const reservedContainerNames = new Set(["none", "and", "or", "not"]);
+
 function resolveContainerName(value: string): string | undefined {
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   if (value === "none" || h.global(value) != null) return value;
   const candidate = h.bracket(value) ?? value;
   const names = splitTopLevelWhitespace(candidate);
-  return names.length > 0 && names.every((name) => h.customIdent(name) != null && name !== "none") ? candidate : undefined;
+  return names.length > 0 && names.every((name) => h.customIdent(name) != null && !reservedContainerNames.has(normalizedCssIdentifier(name))) ? candidate : undefined;
 }
 
 /**
