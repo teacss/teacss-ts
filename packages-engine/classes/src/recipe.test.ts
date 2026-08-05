@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import * as classes from "./index";
-import { type ClassProp, type ConflictMeta, createDefiner, createMerger, type VariantProps } from "./index";
+import { type ClassProp, type ConflictMeta, createMerger, createReciper, type VariantProps } from "./index";
 import { toClassString } from "./merge";
 
-const testDefiner = createDefiner({
+const testReciper = createReciper({
   merge: (...inputs) => toClassString(inputs),
 });
 
@@ -18,7 +18,7 @@ function captureError(run: () => unknown): unknown {
 
 describe("recipe introspection", () => {
   it("exposes a frozen, non-enumerable config snapshot", () => {
-    const button = testDefiner({
+    const button = testReciper({
       className: "d:inline-flex",
       variants: {
         tone: { neutral: "bg-color:gray-100", accent: "bg-color:blue-500" },
@@ -43,7 +43,7 @@ describe("recipe introspection", () => {
   });
 
   it("reports slot names for multi-element recipes", () => {
-    const field = testDefiner({
+    const field = testReciper({
       className: { root: "d:grid", label: "font-weight:600" },
       variants: { size: { sm: { root: "gap:1" }, lg: { root: "gap:3" } } },
     });
@@ -55,12 +55,12 @@ describe("recipe introspection", () => {
   });
 
   it("reflects the merged variant space after extension, and every combination resolves", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: "p:2",
       variants: { tone: { neutral: "bg-color:gray-100", accent: "bg-color:blue-500" } },
       defaultVariants: { tone: "neutral" },
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       variants: { size: { sm: "h:8", lg: "h:12" } },
       defaultVariants: { size: "sm" },
@@ -79,7 +79,7 @@ describe("recipe introspection", () => {
 
 describe("recipe composition", () => {
   it("uses a string className field for single-element recipes", () => {
-    const button = testDefiner({
+    const button = testReciper({
       className: "d:inline-flex p:2",
       variants: {
         tone: {
@@ -99,7 +99,7 @@ describe("recipe composition", () => {
   });
 
   it("uses an object className field for multi-element recipes", () => {
-    const card = testDefiner({
+    const card = testReciper({
       className: {
         container: "d:grid",
         header: "font-weight:700",
@@ -114,7 +114,7 @@ describe("recipe composition", () => {
   });
 
   it("allows classKeys as a named class key", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         classKeys: "base",
         label: "label",
@@ -132,7 +132,7 @@ describe("recipe composition", () => {
   });
 
   it("extends recipes only through the same className mode", () => {
-    const singleParent = testDefiner({
+    const singleParent = testReciper({
       className: "p:2",
       variants: {
         tone: {
@@ -140,7 +140,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const singleChild = testDefiner({
+    const singleChild = testReciper({
       extend: singleParent,
       className: "rd:2x",
       variants: {
@@ -149,20 +149,20 @@ describe("recipe composition", () => {
         },
       },
     });
-    const multiParent = testDefiner({
+    const multiParent = testReciper({
       className: {
         container: "d:grid",
       },
     });
-    const multiChild = testDefiner({
+    const multiChild = testReciper({
       extend: multiParent,
       className: {
         label: "font-weight:700",
       },
     });
 
-    const singleToMulti = captureError(() => testDefiner({ extend: singleParent, className: { container: "" } } as never));
-    const multiToSingle = captureError(() => testDefiner({ extend: multiParent, className: "" } as never));
+    const singleToMulti = captureError(() => testReciper({ extend: singleParent, className: { container: "" } } as never));
+    const multiToSingle = captureError(() => testReciper({ extend: multiParent, className: "" } as never));
 
     expect(singleChild({ tone: "accent" })).toEqual("p:2 rd:2x bg-color:blue-500");
     expect(Object.keys(multiChild())).toEqual(["container", "label"]);
@@ -173,7 +173,7 @@ describe("recipe composition", () => {
   });
 
   it("inherits single-element classes when an extended recipe omits className", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: "parent-base",
       variants: {
         tone: {
@@ -182,7 +182,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       variants: {
         tone: {
@@ -202,7 +202,7 @@ describe("recipe composition", () => {
   });
 
   it("inherits every named class when a multi-element child omits className", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: {
         container: "parent-container",
         icon: "parent-icon",
@@ -215,7 +215,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       variants: {
         size: {
@@ -242,7 +242,7 @@ describe("recipe composition", () => {
   });
 
   it("preserves the inherited className mode through consecutive omissions", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: "parent-base",
       variants: {
         tone: {
@@ -250,7 +250,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       variants: {
         tone: {
@@ -258,7 +258,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const grandchild = testDefiner({
+    const grandchild = testReciper({
       extend: child,
       compoundVariants: [
         {
@@ -272,13 +272,13 @@ describe("recipe composition", () => {
   });
 
   it("validates extend before deciding whether an omitted className is allowed", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: "parent-base",
     });
-    const foreignDefiner = createDefiner({
+    const foreignReciper = createReciper({
       merge: (...inputs) => toClassString(inputs),
     });
-    const foreignParent = foreignDefiner({
+    const foreignParent = foreignReciper({
       className: "foreign-base",
     });
     const extendFailure = new Error("extend getter failed");
@@ -291,24 +291,24 @@ describe("recipe composition", () => {
       },
     });
 
-    const missing = captureError(() => testDefiner({} as never));
-    const undefinedExtend = captureError(() => testDefiner({ extend: undefined } as never));
-    const undefinedClassName = captureError(() => testDefiner({ extend: parent, className: undefined } as never));
-    const invalidExtend = captureError(() => testDefiner({ extend: null } as never));
-    const foreignExtend = captureError(() => testDefiner({ extend: foreignParent } as never));
-    const throwingExtend = captureError(() => testDefiner(getterDefinition as never));
+    const missing = captureError(() => testReciper({} as never));
+    const undefinedExtend = captureError(() => testReciper({ extend: undefined } as never));
+    const undefinedClassName = captureError(() => testReciper({ extend: parent, className: undefined } as never));
+    const invalidExtend = captureError(() => testReciper({ extend: null } as never));
+    const foreignExtend = captureError(() => testReciper({ extend: foreignParent } as never));
+    const throwingExtend = captureError(() => testReciper(getterDefinition as never));
 
     expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
     expect(undefinedExtend instanceof Error ? undefinedExtend.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
     expect(undefinedClassName instanceof Error ? undefinedClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: expected a plain record");
-    expect(invalidExtend instanceof Error ? invalidExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
-    expect(foreignExtend instanceof Error ? foreignExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
+    expect(invalidExtend instanceof Error ? invalidExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
+    expect(foreignExtend instanceof Error ? foreignExtend.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
     expect(throwingExtend).toEqual(extendFailure);
   });
 
   it("requires primitive strings for single-element definition outputs", () => {
     const arrayChoice = captureError(() =>
-      testDefiner({
+      testReciper({
         className: "",
         variants: {
           tone: {
@@ -318,7 +318,7 @@ describe("recipe composition", () => {
       } as never),
     );
     const mappedCompound = captureError(() =>
-      testDefiner({
+      testReciper({
         className: "",
         compoundVariants: [
           {
@@ -327,7 +327,7 @@ describe("recipe composition", () => {
         ],
       } as never),
     );
-    const reservedClass = testDefiner({ className: "p:2" });
+    const reservedClass = testReciper({ className: "p:2" });
     const classError = captureError(() => reservedClass({ class: "p:4" } as never));
 
     expect(arrayChoice instanceof Error ? arrayChoice.message : undefined).toEqual("[TeaCSS recipe] definition.variants.tone.neutral: expected a primitive string");
@@ -337,7 +337,7 @@ describe("recipe composition", () => {
 
   it("passes single-element fragments to its merger once in documented order", () => {
     const calls: unknown[][] = [];
-    const defineOrderedRecipe = createDefiner({
+    const defineOrderedRecipe = createReciper({
       merge: (...inputs) => {
         calls.push(inputs);
         return inputs.join("|");
@@ -365,12 +365,12 @@ describe("recipe composition", () => {
   });
 
   it("keeps object mode for one or many named classes", () => {
-    const badge = testDefiner({
+    const badge = testReciper({
       className: {
         label: "p:2",
       },
     });
-    const card = testDefiner({
+    const card = testReciper({
       className: {
         container: "d:grid",
         header: "font-weight:700",
@@ -396,7 +396,7 @@ describe("recipe composition", () => {
       calls.push(inputs);
       return inputs.join("|");
     };
-    const defineCustomRecipe = createDefiner({ merge });
+    const defineCustomRecipe = createReciper({ merge });
     const button = defineCustomRecipe({
       className: {
         root: ["p:2", { "d:flex": true }],
@@ -413,7 +413,7 @@ describe("recipe composition", () => {
     expect(receivers).toEqual([undefined, undefined]);
   });
 
-  it("validates createDefiner options before reading merge", () => {
+  it("validates createReciper options before reading merge", () => {
     let mergeReads = 0;
     const options = {
       unknown: undefined,
@@ -423,10 +423,10 @@ describe("recipe composition", () => {
       },
     };
 
-    const error = captureError(() => createDefiner(options as never));
+    const error = captureError(() => createReciper(options as never));
 
     expect(error instanceof TypeError).toEqual(true);
-    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createDefiner options:") : false).toEqual(true);
+    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createReciper options:") : false).toEqual(true);
     expect(mergeReads).toEqual(0);
   });
 
@@ -439,14 +439,14 @@ describe("recipe composition", () => {
       },
     };
 
-    const error = captureError(() => createDefiner(options as never));
+    const error = captureError(() => createReciper(options as never));
 
     expect(error instanceof TypeError).toEqual(true);
-    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createDefiner options:") : false).toEqual(true);
+    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createReciper options:") : false).toEqual(true);
     expect(mergerReads).toEqual(0);
   });
 
-  it("exposes the recipe factory without an integration-owned definer", () => {
+  it("exposes the recipe factory without an integration-owned reciper", () => {
     expect("defineRecipe" in classes).toEqual(false);
     expect("defineVariants" in classes).toEqual(false);
     expect("recipe" in classes).toEqual(false);
@@ -454,22 +454,22 @@ describe("recipe composition", () => {
     expect("createRecipeDefiner" in classes).toEqual(false);
   });
 
-  it("validates createDefiner records and callable merger results", () => {
-    const missing = captureError(() => createDefiner({} as never));
-    const nonCallable = captureError(() => createDefiner({ merge: "no" } as never));
-    const array = captureError(() => createDefiner([] as never));
-    const customPrototype = captureError(() => createDefiner(Object.create({ merge: () => "" }) as never));
-    const nonStringDefiner = createDefiner({ merge: () => 42 as never });
-    const nonString = captureError(() => nonStringDefiner({ className: { root: "" } })().root());
+  it("validates createReciper records and callable merger results", () => {
+    const missing = captureError(() => createReciper({} as never));
+    const nonCallable = captureError(() => createReciper({ merge: "no" } as never));
+    const array = captureError(() => createReciper([] as never));
+    const customPrototype = captureError(() => createReciper(Object.create({ merge: () => "" }) as never));
+    const nonStringReciper = createReciper({ merge: () => 42 as never });
+    const nonString = captureError(() => nonStringReciper({ className: { root: "" } })().root());
 
-    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] createDefiner options.merge: required own enumerable field");
-    expect(nonCallable instanceof Error ? nonCallable.message : undefined).toEqual("[TeaCSS recipe] createDefiner options.merge: expected a callable merger");
+    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] createReciper options.merge: required own enumerable field");
+    expect(nonCallable instanceof Error ? nonCallable.message : undefined).toEqual("[TeaCSS recipe] createReciper options.merge: expected a callable merger");
     expect(array instanceof TypeError).toEqual(true);
     expect(customPrototype instanceof TypeError).toEqual(true);
     expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] style result.root: merger must return a primitive string");
   });
 
-  it("ignores inherited, non-enumerable, and symbol createDefiner options", () => {
+  it("ignores inherited, non-enumerable, and symbol createReciper options", () => {
     const symbol = Symbol("ignored");
     const options = Object.create(null) as Record<PropertyKey, unknown>;
     Object.defineProperty(options, "ignored", {
@@ -485,7 +485,7 @@ describe("recipe composition", () => {
     });
     options.merge = (...inputs: unknown[]) => inputs.join(" ");
 
-    const defineCustomRecipe = createDefiner(options as never);
+    const defineCustomRecipe = createReciper(options as never);
 
     expect(defineCustomRecipe({ className: { root: "p:2" } })().root()).toEqual("p:2");
   });
@@ -493,7 +493,7 @@ describe("recipe composition", () => {
   it("propagates merger and participating accessor exceptions unchanged", () => {
     const mergeFailure = new Error("merge failed");
     const getterFailure = new Error("getter failed");
-    const defineFailingRecipe = createDefiner({
+    const defineFailingRecipe = createReciper({
       merge() {
         throw mergeFailure;
       },
@@ -509,20 +509,20 @@ describe("recipe composition", () => {
     });
 
     expect(captureError(() => result.root())).toEqual(mergeFailure);
-    expect(captureError(() => createDefiner(options))).toEqual(getterFailure);
+    expect(captureError(() => createReciper(options))).toEqual(getterFailure);
   });
 
   it("requires className for standalone definitions and non-empty named-class maps", () => {
-    const missingClassName = captureError(() => testDefiner({} as never));
-    const emptyClassName = captureError(() => testDefiner({ className: {} } as never));
-    const oldParts = captureError(() => testDefiner({ parts: { root: "" } } as never));
-    const withoutRoot = testDefiner({ className: { icon: "inline-size:4x" } });
-    const anatomy = captureError(() => testDefiner({ className: { root: "" }, anatomy: undefined } as never));
-    const slots = captureError(() => testDefiner({ className: { root: "" }, slots: undefined } as never));
-    const compoundSlots = captureError(() => testDefiner({ className: { root: "" }, compoundSlots: undefined } as never));
-    const nullVariants = captureError(() => testDefiner({ className: { root: "" }, variants: null } as never));
-    const nullDefaults = captureError(() => testDefiner({ className: { root: "" }, defaultVariants: null } as never));
-    const nullCompounds = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: null } as never));
+    const missingClassName = captureError(() => testReciper({} as never));
+    const emptyClassName = captureError(() => testReciper({ className: {} } as never));
+    const oldParts = captureError(() => testReciper({ parts: { root: "" } } as never));
+    const withoutRoot = testReciper({ className: { icon: "inline-size:4x" } });
+    const anatomy = captureError(() => testReciper({ className: { root: "" }, anatomy: undefined } as never));
+    const slots = captureError(() => testReciper({ className: { root: "" }, slots: undefined } as never));
+    const compoundSlots = captureError(() => testReciper({ className: { root: "" }, compoundSlots: undefined } as never));
+    const nullVariants = captureError(() => testReciper({ className: { root: "" }, variants: null } as never));
+    const nullDefaults = captureError(() => testReciper({ className: { root: "" }, defaultVariants: null } as never));
+    const nullCompounds = captureError(() => testReciper({ className: { root: "" }, compoundVariants: null } as never));
 
     expect(missingClassName instanceof Error ? missingClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: required own enumerable field");
     expect(emptyClassName instanceof Error ? emptyClassName.message : undefined).toEqual("[TeaCSS recipe] definition.className: expected at least one named class");
@@ -537,12 +537,12 @@ describe("recipe composition", () => {
   });
 
   it("accepts omitted or undefined optional definition fields", () => {
-    const omitted = testDefiner({
+    const omitted = testReciper({
       className: {
         root: "",
       },
     });
-    const explicit = testDefiner({
+    const explicit = testReciper({
       className: {
         root: "",
       },
@@ -557,14 +557,14 @@ describe("recipe composition", () => {
   });
 
   it("rejects reserved and whitespace schema names", () => {
-    const classPart = captureError(() => testDefiner({ className: { root: "", class: "" } } as never));
-    const classNamePart = captureError(() => testDefiner({ className: { root: "", className: "" } } as never));
-    const thenPart = captureError(() => testDefiner({ className: { root: "", then: "" } } as never));
-    const toJSONPart = captureError(() => testDefiner({ className: { root: "", toJSON: "" } } as never));
-    const toStringPart = captureError(() => testDefiner({ className: { root: "", toString: "" } } as never));
-    const valueOfPart = captureError(() => testDefiner({ className: { root: "", valueOf: "" } } as never));
-    const whitespacePart = captureError(() => testDefiner({ className: { root: "", " \t": "" } } as never));
-    const whitespaceVariant = captureError(() => testDefiner({ className: { root: "" }, variants: { "\n": { yes: {} } } } as never));
+    const classPart = captureError(() => testReciper({ className: { root: "", class: "" } } as never));
+    const classNamePart = captureError(() => testReciper({ className: { root: "", className: "" } } as never));
+    const thenPart = captureError(() => testReciper({ className: { root: "", then: "" } } as never));
+    const toJSONPart = captureError(() => testReciper({ className: { root: "", toJSON: "" } } as never));
+    const toStringPart = captureError(() => testReciper({ className: { root: "", toString: "" } } as never));
+    const valueOfPart = captureError(() => testReciper({ className: { root: "", valueOf: "" } } as never));
+    const whitespacePart = captureError(() => testReciper({ className: { root: "", " \t": "" } } as never));
+    const whitespaceVariant = captureError(() => testReciper({ className: { root: "" }, variants: { "\n": { yes: {} } } } as never));
 
     expect(classPart instanceof TypeError).toEqual(true);
     expect(classNamePart instanceof TypeError).toEqual(true);
@@ -595,7 +595,7 @@ describe("recipe composition", () => {
       },
     };
     const compoundVariants = [compound];
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: styles,
       variants,
       defaultVariants,
@@ -639,7 +639,7 @@ describe("recipe composition", () => {
 
     let error: unknown;
     try {
-      error = captureError(() => testDefiner({ className: styles } as never));
+      error = captureError(() => testReciper({ className: styles } as never));
     } finally {
       if (previousDescriptor === undefined) {
         Reflect.deleteProperty(Object.prototype, "icon");
@@ -674,7 +674,7 @@ describe("recipe composition", () => {
       },
     });
 
-    const recipe = testDefiner({ className: styles });
+    const recipe = testReciper({ className: styles });
 
     expect(recipe().root()).toEqual("safe");
     expect(prototypeReads).toEqual(0);
@@ -699,7 +699,7 @@ describe("recipe composition", () => {
     const variants = Object.assign(Object.create(null), {
       state: choices,
     });
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: styles,
       variants,
     }) as unknown as (props?: unknown) => Readonly<Record<string, () => string>>;
@@ -712,7 +712,7 @@ describe("recipe composition", () => {
   });
 
   it("applies ordinary object-literal __proto__ semantics without creating phantom schema keys", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "root-base",
         __proto__: "not-an-own-slot",
@@ -735,7 +735,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      const recipe = testDefiner({
+      const recipe = testReciper({
         className: {
           root: "base",
         },
@@ -772,7 +772,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      const recipe = testDefiner({
+      const recipe = testReciper({
         className: {
           root: "",
         },
@@ -808,7 +808,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      result = testDefiner({
+      result = testReciper({
         className: {
           root: "base",
         },
@@ -827,7 +827,7 @@ describe("recipe composition", () => {
 
   it("does not let numeric Array.prototype accessors replace class fragments", () => {
     const previousDescriptor = Object.getOwnPropertyDescriptor(Array.prototype, "0");
-    const resolveRoot = testDefiner({
+    const resolveRoot = testReciper({
       className: {
         root: "base",
       },
@@ -877,7 +877,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      const parent = testDefiner({
+      const parent = testReciper({
         className: {
           root: "parent",
           icon: "icon",
@@ -915,7 +915,7 @@ describe("recipe composition", () => {
           },
         ],
       });
-      const child = testDefiner({
+      const child = testReciper({
         extend: parent,
         className: {
           root: "child",
@@ -988,7 +988,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      const recipe = testDefiner({
+      const recipe = testReciper({
         className: {
           root: "base",
           icon: "icon",
@@ -1044,7 +1044,7 @@ describe("recipe composition", () => {
     });
 
     try {
-      const recipe = testDefiner({
+      const recipe = testReciper({
         className: {
           root: "base",
         },
@@ -1135,11 +1135,11 @@ describe("recipe composition", () => {
     const customChoices = Object.create({ yes: {} });
     const sparseCompounds = new Array(1);
     const sparseCondition = new Array(1);
-    const slotsError = captureError(() => testDefiner({ className: customSlots } as never));
-    const choicesError = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: customChoices } } as never));
-    const compoundsError = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: sparseCompounds } as never));
+    const slotsError = captureError(() => testReciper({ className: customSlots } as never));
+    const choicesError = captureError(() => testReciper({ className: { root: "" }, variants: { tone: customChoices } } as never));
+    const compoundsError = captureError(() => testReciper({ className: { root: "" }, compoundVariants: sparseCompounds } as never));
     const conditionError = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: sparseCondition, className: { root: "" } }],
@@ -1164,7 +1164,7 @@ describe("recipe composition", () => {
       },
     });
     const error = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: emptyCondition, className: { root: "" } }],
@@ -1181,7 +1181,7 @@ describe("recipe composition", () => {
         return ["1", "0", "length"];
       },
     });
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: { root: "base" },
       variants: {
         tone: {
@@ -1205,7 +1205,7 @@ describe("recipe composition", () => {
       props[name] = "enabled";
       variants[name] = { enabled: {} };
     }
-    const recipe = testDefiner({ className: { root: "" }, variants } as never) as unknown as (props?: unknown) => { readonly root: (props?: unknown) => string };
+    const recipe = testReciper({ className: { root: "" }, variants } as never) as unknown as (props?: unknown) => { readonly root: (props?: unknown) => string };
     const startedAt = performance.now();
     const result = recipe(props as never);
 
@@ -1214,12 +1214,12 @@ describe("recipe composition", () => {
   });
 
   it("rejects empty choices, naked outputs, unknown targets, and invalid defaults", () => {
-    const emptyChoices = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: {} } } as never));
-    const nakedChoice = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: { primary: "primary" } } } as never));
-    const unknownChoiceTarget = captureError(() => testDefiner({ className: { root: "" }, variants: { tone: { primary: { icon: "icon" } } } } as never));
-    const unknownDefaultVariant = captureError(() => testDefiner({ className: { root: "" }, defaultVariants: { tone: "primary" } } as never));
+    const emptyChoices = captureError(() => testReciper({ className: { root: "" }, variants: { tone: {} } } as never));
+    const nakedChoice = captureError(() => testReciper({ className: { root: "" }, variants: { tone: { primary: "primary" } } } as never));
+    const unknownChoiceTarget = captureError(() => testReciper({ className: { root: "" }, variants: { tone: { primary: { icon: "icon" } } } } as never));
+    const unknownDefaultVariant = captureError(() => testReciper({ className: { root: "" }, defaultVariants: { tone: "primary" } } as never));
     const unknownDefaultChoice = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { root: "" },
         variants: { tone: { primary: {} } },
         defaultVariants: { tone: "danger" },
@@ -1266,7 +1266,7 @@ describe("recipe composition", () => {
       },
     });
 
-    const recipe = testDefiner(definition as never) as unknown as () => { readonly root: () => string };
+    const recipe = testReciper(definition as never) as unknown as () => { readonly root: () => string };
     expect(recipe().root()).toEqual("root");
     expect(inheritedReads).toEqual(0);
     expect(hiddenReads).toEqual(0);
@@ -1274,7 +1274,7 @@ describe("recipe composition", () => {
   });
 
   it("uses normal JavaScript key ordering for recipe results", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "",
         10: "",
@@ -1287,7 +1287,7 @@ describe("recipe composition", () => {
   });
 
   it("resolves the complete selection table and rejects unknown runtime values", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "base",
       },
@@ -1332,7 +1332,7 @@ describe("recipe composition", () => {
   });
 
   it("canonicalizes boolean and numeric selections for compounds", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "",
       },
@@ -1357,7 +1357,7 @@ describe("recipe composition", () => {
   });
 
   it("distinguishes unselected, disabled, and branchless boolean states", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "",
       },
@@ -1383,7 +1383,7 @@ describe("recipe composition", () => {
 
   it("broadcasts a compound className to selected classes and preserves merge order", () => {
     const calls: unknown[][] = [];
-    const defineBroadcastRecipe = createDefiner({
+    const defineBroadcastRecipe = createReciper({
       merge(...inputs) {
         calls.push(inputs);
         return inputs.join("|");
@@ -1437,7 +1437,7 @@ describe("recipe composition", () => {
   });
 
   it("broadcasts child compounds to inherited classes", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: {
         base: "parent-base",
         icon: "parent-icon",
@@ -1451,7 +1451,7 @@ describe("recipe composition", () => {
         },
       },
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       compoundVariants: [
         {
@@ -1479,12 +1479,12 @@ describe("recipe composition", () => {
       writable: true,
     });
 
-    const empty = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "shared" }] } as never));
-    const sparse = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: sparseClassKeys, className: "shared" }] } as never));
-    const hidden = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: hiddenClassKeys, className: "shared" }] } as never));
-    const nonString = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [0], className: "shared" }] } as never));
-    const unknown = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["missing"], className: "shared" }] } as never));
-    const duplicate = captureError(() => testDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "base"], className: "shared" }] } as never));
+    const empty = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "shared" }] } as never));
+    const sparse = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: sparseClassKeys, className: "shared" }] } as never));
+    const hidden = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: hiddenClassKeys, className: "shared" }] } as never));
+    const nonString = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: [0], className: "shared" }] } as never));
+    const unknown = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["missing"], className: "shared" }] } as never));
+    const duplicate = captureError(() => testReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "base"], className: "shared" }] } as never));
 
     expect(empty instanceof Error ? empty.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: expected a non-empty array");
     expect(sparse instanceof Error ? sparse.message : undefined).toEqual("[TeaCSS recipe] definition.compoundVariants[0].classKeys: expected a dense own-indexed array");
@@ -1495,15 +1495,15 @@ describe("recipe composition", () => {
   });
 
   it("rejects invalid broadcast compound forms and reserves the classKeys variant name", () => {
-    const single = captureError(() => testDefiner({ className: "base", compoundVariants: [{ classKeys: ["base"], className: "shared" }] } as never));
+    const single = captureError(() => testReciper({ className: "base", compoundVariants: [{ classKeys: ["base"], className: "shared" }] } as never));
     const mappedClassName = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { base: "", icon: "" },
         compoundVariants: [{ classKeys: ["base", "icon"], className: { base: "mapped" } }],
       } as never),
     );
     const classKeysVariant = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { base: "" },
         variants: {
           classKeys: {
@@ -1521,7 +1521,7 @@ describe("recipe composition", () => {
   });
 
   it("rejects legacy recipe fields while allowing styles and styleKeys as ordinary variants", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         base: "base",
         icon: "icon",
@@ -1547,9 +1547,9 @@ describe("recipe composition", () => {
         },
       ],
     });
-    const legacyDefinition = captureError(() => testDefiner({ styles: "legacy" } as never));
+    const legacyDefinition = captureError(() => testReciper({ styles: "legacy" } as never));
     const legacySelector = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { base: "" },
         compoundVariants: [{ styleKeys: ["base"], className: "legacy" }],
       } as never),
@@ -1562,7 +1562,7 @@ describe("recipe composition", () => {
   });
 
   it("treats parts as a variant condition rather than a broadcast selector", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         base: "base",
         icon: "icon",
@@ -1584,7 +1584,7 @@ describe("recipe composition", () => {
       ],
     });
     const oldSelector = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { base: "", icon: "" },
         compoundVariants: [{ parts: ["base", "icon"], className: "shared" }],
       } as never),
@@ -1596,19 +1596,19 @@ describe("recipe composition", () => {
   });
 
   it("validates compound entries, conditions, and targets", () => {
-    const missingClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{}] } as never));
-    const emptyClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ className: {} }] } as never));
-    const nakedClassName = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ className: "p:2" }] } as never));
-    const unknownVariant = captureError(() => testDefiner({ className: { root: "" }, compoundVariants: [{ tone: "primary", className: { root: "" } }] } as never));
+    const missingClassName = captureError(() => testReciper({ className: { root: "" }, compoundVariants: [{}] } as never));
+    const emptyClassName = captureError(() => testReciper({ className: { root: "" }, compoundVariants: [{ className: {} }] } as never));
+    const nakedClassName = captureError(() => testReciper({ className: { root: "" }, compoundVariants: [{ className: "p:2" }] } as never));
+    const unknownVariant = captureError(() => testReciper({ className: { root: "" }, compoundVariants: [{ tone: "primary", className: { root: "" } }] } as never));
     const undefinedCondition = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: undefined, className: { root: "" } }],
       } as never),
     );
     const emptyCondition = captureError(() =>
-      testDefiner({
+      testReciper({
         className: { root: "" },
         variants: { tone: { primary: {} } },
         compoundVariants: [{ tone: [], className: { root: "" } }],
@@ -1625,7 +1625,7 @@ describe("recipe composition", () => {
 
   it("orders base, variants, compounds, and caller className per target", () => {
     const calls: unknown[][] = [];
-    const defineCustomRecipe = createDefiner({
+    const defineCustomRecipe = createReciper({
       merge(...inputs) {
         calls.push(inputs);
         return inputs.join(" ");
@@ -1665,7 +1665,7 @@ describe("recipe composition", () => {
   });
 
   it("applies sparse slot selections locally and re-evaluates target compounds", () => {
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: {
         root: "root",
         icon: "icon",
@@ -1748,7 +1748,7 @@ describe("recipe composition", () => {
         return "ignored";
       },
     });
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: { root: "" },
       variants: {
         tone: {
@@ -1801,7 +1801,7 @@ describe("recipe composition", () => {
         return "ignored";
       },
     });
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: { root: "" },
       variants: {
         tone: {
@@ -1823,7 +1823,7 @@ describe("recipe composition", () => {
 
   it("observes style resolver props in the specified fixed-key order", () => {
     const events: string[] = [];
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: { root: "" },
       variants: {
         tone: {
@@ -1871,7 +1871,7 @@ describe("recipe composition", () => {
     let selectionReads = 0;
     let classNameReads = 0;
     let mergeCalls = 0;
-    const defineCustomRecipe = createDefiner({
+    const defineCustomRecipe = createReciper({
       merge() {
         mergeCalls++;
         return "";
@@ -1914,7 +1914,7 @@ describe("recipe composition", () => {
 
   it("rejects recipe class fields before reading declared selections", () => {
     let toneReads = 0;
-    const recipe = testDefiner({
+    const recipe = testReciper({
       className: { root: "" },
       variants: {
         tone: {
@@ -1962,15 +1962,15 @@ describe("recipe composition", () => {
         throw classNameFailure;
       },
     });
-    const recipe = testDefiner({ className: { root: "" } });
+    const recipe = testReciper({ className: { root: "" } });
 
-    expect(captureError(() => testDefiner(definition as never))).toEqual(prototypeFailure);
+    expect(captureError(() => testReciper(definition as never))).toEqual(prototypeFailure);
     expect(captureError(() => recipe(recipeProps))).toEqual(ownKeysFailure);
     expect(captureError(() => recipe().root(slotProps))).toEqual(classNameFailure);
   });
 
   it("keeps the type-only recipe carrier absent from runtime objects", () => {
-    const recipe = testDefiner({ className: { root: "" } });
+    const recipe = testReciper({ className: { root: "" } });
 
     expect(Object.keys(recipe)).toEqual([]);
     expect(Object.getOwnPropertySymbols(recipe)).toEqual([]);
@@ -1978,7 +1978,7 @@ describe("recipe composition", () => {
 
   it("calls the merger exactly once for successful empty and non-empty styles", () => {
     const calls: unknown[][] = [];
-    const defineCustomRecipe = createDefiner({
+    const defineCustomRecipe = createReciper({
       merge(...inputs) {
         calls.push(inputs);
         return "";
@@ -1997,7 +1997,7 @@ describe("recipe composition", () => {
   });
 
   it("extends one parent with parent-first unions, defaults, and compounds", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: {
         root: "parent-root p:1",
         icon: "parent-icon",
@@ -2030,7 +2030,7 @@ describe("recipe composition", () => {
         },
       ],
     });
-    const child = testDefiner({
+    const child = testReciper({
       extend: parent,
       className: {
         root: "child-root p:3",
@@ -2061,7 +2061,7 @@ describe("recipe composition", () => {
         },
       ],
     });
-    const nested = testDefiner({
+    const nested = testReciper({
       extend: child,
       className: {
         root: "nested-root",
@@ -2077,7 +2077,7 @@ describe("recipe composition", () => {
   });
 
   it("allows child defaults to inherit, replace, or disable parent defaults", () => {
-    const parent = testDefiner({
+    const parent = testReciper({
       className: { root: "" },
       variants: {
         tone: {
@@ -2089,21 +2089,21 @@ describe("recipe composition", () => {
         tone: "primary",
       },
     });
-    const inherited = testDefiner({
+    const inherited = testReciper({
       extend: parent,
       className: { root: "" },
       defaultVariants: {
         tone: undefined,
       },
     });
-    const replaced = testDefiner({
+    const replaced = testReciper({
       extend: parent,
       className: { root: "" },
       defaultVariants: {
         tone: "danger",
       },
     });
-    const disabled = testDefiner({
+    const disabled = testReciper({
       extend: parent,
       className: { root: "" },
       defaultVariants: {
@@ -2116,20 +2116,20 @@ describe("recipe composition", () => {
     expect(disabled().root()).toEqual("");
   });
 
-  it("rejects extension across exact definer identities", () => {
+  it("rejects extension across exact reciper identities", () => {
     const merge = (...inputs: unknown[]) => inputs.join(" ");
-    const first = createDefiner({ merge });
-    const second = createDefiner({ merge });
-    const localParent = testDefiner({ className: { root: "" } });
+    const first = createReciper({ merge });
+    const second = createReciper({ merge });
+    const localParent = testReciper({ className: { root: "" } });
     const customParent = first({ className: { root: "" } });
 
     const localError = captureError(() => first({ extend: localParent, className: { root: "" } }));
     const customError = captureError(() => second({ extend: customParent, className: { root: "" } }));
     const wrappedError = captureError(() => first({ extend: ((props?: unknown) => customParent(props as never)) as typeof customParent, className: { root: "" } }));
 
-    expect(localError instanceof Error ? localError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
-    expect(customError instanceof Error ? customError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
-    expect(wrappedError instanceof Error ? wrappedError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact definer");
+    expect(localError instanceof Error ? localError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
+    expect(customError instanceof Error ? customError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
+    expect(wrappedError instanceof Error ? wrappedError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
   });
 });
 
@@ -2139,7 +2139,7 @@ describe("recipe composition", () => {
 // runtime behavior of every scenario is covered by the tests above.
 // ---------------------------------------------------------------------------
 
-const typeTestDefiner = createDefiner({
+const typeTestReciper = createReciper({
   merge: () => "",
 });
 
@@ -2148,7 +2148,7 @@ type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Val
 type Assert<Condition extends true> = Condition;
 
 function assertClassNameModes() {
-  const plainSingle = typeTestDefiner({
+  const plainSingle = typeTestReciper({
     className: "p:2",
   });
   const plainSingleProps: VariantProps<typeof plainSingle> = {};
@@ -2169,7 +2169,7 @@ function assertClassNameModes() {
   const classNamePlainSingleProps: VariantProps<typeof plainSingle> = { className: "p:4" };
   void classNamePlainSingleProps;
 
-  const single = typeTestDefiner({
+  const single = typeTestReciper({
     className: "d:inline-flex p:2",
     variants: {
       tone: {
@@ -2194,7 +2194,7 @@ function assertClassNameModes() {
   void (0 as unknown as SingleResult);
   void (0 as unknown as SingleVariantKeys);
 
-  const multiElement = typeTestDefiner({
+  const multiElement = typeTestReciper({
     className: {
       container: "d:grid",
       header: "font-weight:700",
@@ -2209,15 +2209,15 @@ function assertClassNameModes() {
   multiElement({ className: "p:4" });
 
   // @ts-expect-error The superseded top-level parts field is not a recipe definition field.
-  typeTestDefiner({ parts: { root: "" } });
+  typeTestReciper({ parts: { root: "" } });
 
   // @ts-expect-error Top-level arrays are ambiguous and cannot select a className mode.
-  typeTestDefiner({ className: ["p:2"] });
+  typeTestReciper({ className: ["p:2"] });
 
   // @ts-expect-error Multi-element className maps require at least one named class.
-  typeTestDefiner({ className: {} });
+  typeTestReciper({ className: {} });
 
-  const singleChild = typeTestDefiner({
+  const singleChild = typeTestReciper({
     extend: single,
     className: "rd:2x",
     variants: {
@@ -2226,7 +2226,7 @@ function assertClassNameModes() {
       },
     },
   });
-  const multiChild = typeTestDefiner({
+  const multiChild = typeTestReciper({
     extend: multiElement,
     className: {
       icon: "inline-size:4x",
@@ -2238,24 +2238,24 @@ function assertClassNameModes() {
   multiChild().icon();
 
   // @ts-expect-error Single-element parents cannot be extended by object className maps.
-  typeTestDefiner({ extend: single, className: { icon: "" } });
+  typeTestReciper({ extend: single, className: { icon: "" } });
 
   // @ts-expect-error Multi-element parents cannot be extended by string className values.
-  typeTestDefiner({ extend: multiElement, className: "" });
+  typeTestReciper({ extend: multiElement, className: "" });
 
   // @ts-expect-error Single-element variant outputs must be primitive strings.
-  typeTestDefiner({ className: "", variants: { tone: { neutral: ["p:2"] } } });
+  typeTestReciper({ className: "", variants: { tone: { neutral: ["p:2"] } } });
 
   // @ts-expect-error Single-element compound output must be a primitive string.
-  typeTestDefiner({ className: "", compoundVariants: [{ className: { root: "p:2" } }] });
+  typeTestReciper({ className: "", compoundVariants: [{ className: { root: "p:2" } }] });
 
   const ambiguousClassName: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
   // @ts-expect-error Callers must narrow className before selecting a recipe shape.
-  typeTestDefiner({ className: ambiguousClassName });
+  typeTestReciper({ className: ambiguousClassName });
 }
 
-function assertCreateDefinerOptions() {
-  const defineCustomRecipe = createDefiner({
+function assertCreateReciperOptions() {
+  const defineCustomRecipe = createReciper({
     merge(...inputs) {
       return inputs.join(" ");
     },
@@ -2267,37 +2267,37 @@ function assertCreateDefinerOptions() {
     },
   });
 
-  // @ts-expect-error createDefiner requires an options record.
-  createDefiner();
+  // @ts-expect-error createReciper requires an options record.
+  createReciper();
 
-  // @ts-expect-error createDefiner requires merge.
-  createDefiner({});
+  // @ts-expect-error createReciper requires merge.
+  createReciper({});
 
   // @ts-expect-error merge must be callable.
-  createDefiner({ merge: "not-callable" });
+  createReciper({ merge: "not-callable" });
 
   // @ts-expect-error merger is not a compatibility alias.
-  createDefiner({ merger: (...inputs: unknown[]) => inputs.join(" ") });
+  createReciper({ merger: (...inputs: unknown[]) => inputs.join(" ") });
 
   // @ts-expect-error Fresh options literals reject unknown fields.
-  createDefiner({ merge: () => "", unknown: undefined });
+  createReciper({ merge: () => "", unknown: undefined });
 
   const callableOptions = Object.assign(() => undefined, { merge: () => "" });
   const arrayOptions = Object.assign([], { merge: () => "" });
 
-  // @ts-expect-error Callable objects cannot masquerade as createDefiner options.
-  createDefiner(callableOptions);
+  // @ts-expect-error Callable objects cannot masquerade as createReciper options.
+  createReciper(callableOptions);
 
-  // @ts-expect-error Arrays cannot masquerade as createDefiner options.
-  createDefiner(arrayOptions);
+  // @ts-expect-error Arrays cannot masquerade as createReciper options.
+  createReciper(arrayOptions);
 
-  type ExtractedDefinerOptions = Parameters<typeof createDefiner>[0];
-  // @ts-expect-error Extracted createDefiner options retain the non-callable record contract.
-  const invalidExtractedDefinerOptions: ExtractedDefinerOptions = callableOptions;
-  // @ts-expect-error Extracted createDefiner options retain the non-array record contract.
-  const invalidExtractedArrayOptions: ExtractedDefinerOptions = arrayOptions;
+  type ExtractedReciperOptions = Parameters<typeof createReciper>[0];
+  // @ts-expect-error Extracted createReciper options retain the non-callable record contract.
+  const invalidExtractedReciperOptions: ExtractedReciperOptions = callableOptions;
+  // @ts-expect-error Extracted createReciper options retain the non-array record contract.
+  const invalidExtractedArrayOptions: ExtractedReciperOptions = arrayOptions;
   void invalidExtractedArrayOptions;
-  void invalidExtractedDefinerOptions;
+  void invalidExtractedReciperOptions;
 }
 
 function assertNamedInterfaceInputs() {
@@ -2442,7 +2442,7 @@ function assertNamedInterfaceInputs() {
     },
   };
   const compoundVariants: readonly CompoundEntry[] = [{ className: { root: "" }, tone: "neutral" }];
-  const recipe = typeTestDefiner({ className: styles, compoundVariants, variants });
+  const recipe = typeTestReciper({ className: styles, compoundVariants, variants });
   const invalidVariants: InvalidVariants = { tone: { neutral: { missing: "", root: "" } } };
   const optionalInvalidVariants: OptionalInvalidVariants = { tone: { neutral: { missing: undefined, root: "" } } };
   const unionInvalidVariants: UnionInvalidVariants = { tone: { neutral: Math.random() > 0.5 ? { root: "" } : { missing: "", root: "" } } };
@@ -2472,58 +2472,58 @@ function assertNamedInterfaceInputs() {
   const arrayPartProps = Object.assign([], { className: "p:2", tone: "neutral" as const });
 
   // @ts-expect-error Named choice outputs reject unknown class targets.
-  typeTestDefiner({ className: styles, variants: invalidVariants });
+  typeTestReciper({ className: styles, variants: invalidVariants });
 
   // @ts-expect-error Optional unknown target keys cannot bypass named choice validation.
-  typeTestDefiner({ className: styles, variants: optionalInvalidVariants });
+  typeTestReciper({ className: styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error An invalid branch cannot hide behind a safe union branch.
-  typeTestDefiner({ className: styles, variants: unionInvalidVariants });
+  typeTestReciper({ className: styles, variants: unionInvalidVariants });
 
   // @ts-expect-error An invalid value cannot hide behind a safe union branch.
-  typeTestDefiner({ className: styles, variants: unionInvalidValueVariants });
+  typeTestReciper({ className: styles, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Open choice targets cannot promise that every runtime key is a slot.
-  typeTestDefiner({ className: styles, variants: openInvalidVariants });
+  typeTestReciper({ className: styles, variants: openInvalidVariants });
 
   // @ts-expect-error Named compound outputs reject unknown class targets.
-  typeTestDefiner({ className: styles, compoundVariants: invalidCompoundVariants, variants });
+  typeTestReciper({ className: styles, compoundVariants: invalidCompoundVariants, variants });
 
   // @ts-expect-error An invalid compound branch cannot hide behind a safe union branch.
-  typeTestDefiner({ className: styles, compoundVariants: unionInvalidCompoundVariants, variants });
+  typeTestReciper({ className: styles, compoundVariants: unionInvalidCompoundVariants, variants });
 
   // @ts-expect-error An invalid compound value cannot hide behind a safe union branch.
-  typeTestDefiner({ className: styles, compoundVariants: unionInvalidValueCompoundVariants, variants });
+  typeTestReciper({ className: styles, compoundVariants: unionInvalidValueCompoundVariants, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a className record.
-  typeTestDefiner({ className: callableParts });
+  typeTestReciper({ className: callableParts });
 
   // @ts-expect-error Arrays cannot masquerade as a className record.
-  typeTestDefiner({ className: arrayParts });
+  typeTestReciper({ className: arrayParts });
 
   // @ts-expect-error Callable objects cannot masquerade as a variants record.
-  typeTestDefiner({ className: styles, variants: callableVariants });
+  typeTestReciper({ className: styles, variants: callableVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice table.
-  typeTestDefiner({ className: styles, variants: variantsWithCallableChoices });
+  typeTestReciper({ className: styles, variants: variantsWithCallableChoices });
 
   // @ts-expect-error Callable objects cannot masquerade as a choice target.
-  typeTestDefiner({ className: styles, variants: variantsWithCallableTarget });
+  typeTestReciper({ className: styles, variants: variantsWithCallableTarget });
 
   // @ts-expect-error Arrays cannot masquerade as a choice target.
-  typeTestDefiner({ className: styles, variants: variantsWithArrayTarget });
+  typeTestReciper({ className: styles, variants: variantsWithArrayTarget });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound target.
-  typeTestDefiner({ className: styles, compoundVariants: compoundsWithCallableTarget, variants });
+  typeTestReciper({ className: styles, compoundVariants: compoundsWithCallableTarget, variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a compound entry.
-  typeTestDefiner({ className: styles, compoundVariants: [callableCompoundEntry], variants });
+  typeTestReciper({ className: styles, compoundVariants: [callableCompoundEntry], variants });
 
   // @ts-expect-error Callable objects cannot masquerade as a complete recipe definition.
-  typeTestDefiner(callableDefinition);
+  typeTestReciper(callableDefinition);
 
   // @ts-expect-error Arrays cannot masquerade as a complete recipe definition.
-  typeTestDefiner(arrayDefinition);
+  typeTestReciper(arrayDefinition);
 
   // @ts-expect-error Callable objects cannot masquerade as recipe props.
   recipe(callableRecipeProps);
@@ -2537,7 +2537,7 @@ function assertNamedInterfaceInputs() {
   // @ts-expect-error Arrays cannot masquerade as style resolver props.
   recipe().root(arrayPartProps);
 
-  typeTestDefiner({ className: styles, compoundVariants: safeCompoundVariants, variants: safeVariants });
+  typeTestReciper({ className: styles, compoundVariants: safeCompoundVariants, variants: safeVariants });
 
   createMerger()(flags);
   createMerger({ conflicts })("p:1");
@@ -2554,7 +2554,7 @@ function assertNamedInterfaceInputs() {
 }
 
 function assertClassNamesAndTargets() {
-  const rootOnly = typeTestDefiner({
+  const rootOnly = typeTestReciper({
     className: {
       root: undefined,
     },
@@ -2591,7 +2591,7 @@ function assertClassNamesAndTargets() {
   // @ts-expect-error This object-mode recipe has no variant selections.
   rootOnly({ tone: undefined });
 
-  const multiElement = typeTestDefiner({
+  const multiElement = typeTestReciper({
     className: {
       root: "d:flex",
       icon: "inline-size:4x",
@@ -2651,22 +2651,22 @@ function assertClassNamesAndTargets() {
   multiElementResult.icon({ unknown: "value" });
 
   // @ts-expect-error Standalone definitions require className.
-  typeTestDefiner({});
+  typeTestReciper({});
 
   // @ts-expect-error Multi-element definitions require at least one named class.
-  typeTestDefiner({ className: {} });
+  typeTestReciper({ className: {} });
 
   // @ts-expect-error Choice outputs must be class-target maps, not naked classes.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: { neutral: "bg-color:gray-100" } } });
 
   // @ts-expect-error Choice outputs reject unknown class targets.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
   // @ts-expect-error Compound outputs reject unknown class targets.
-  typeTestDefiner({ className: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
+  typeTestReciper({ className: { root: "" }, compoundVariants: [{ className: { missing: "p:2" } }] });
 
   // @ts-expect-error Compound conditions reject unknown variants.
-  typeTestDefiner({
+  typeTestReciper({
     className: { root: "" },
     compoundVariants: [
       {
@@ -2676,14 +2676,14 @@ function assertClassNamesAndTargets() {
     ],
   });
 
-  typeTestDefiner({
+  typeTestReciper({
     className: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error Compound conditions require a non-empty array when written as OR.
     compoundVariants: [{ tone: [], className: { root: "p:2" } }],
   });
 
-  typeTestDefiner({
+  typeTestReciper({
     className: { root: "" },
     variants: { tone: { neutral: {} } },
     // @ts-expect-error An own undefined compound condition is invalid.
@@ -2691,10 +2691,10 @@ function assertClassNamesAndTargets() {
   });
 
   // @ts-expect-error Compound className requires at least one class target.
-  typeTestDefiner({ className: { root: "" }, compoundVariants: [{ className: {} }] });
+  typeTestReciper({ className: { root: "" }, compoundVariants: [{ className: {} }] });
 
   const ignoredCompoundSymbol = Symbol("ignored-compound-field");
-  typeTestDefiner({
+  typeTestReciper({
     className: { root: "" },
     variants: {
       1: {
@@ -2711,12 +2711,12 @@ function assertClassNamesAndTargets() {
   });
 
   // @ts-expect-error Every variant requires at least one choice.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: {} } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: {} } });
 }
 
 function assertCompoundClassKeys() {
   const sharedClassKeys = ["base", "icon"] as const;
-  const local = typeTestDefiner({
+  const local = typeTestReciper({
     className: {
       base: "d:flex",
       icon: "inline-size:4x",
@@ -2739,13 +2739,13 @@ function assertCompoundClassKeys() {
   local({ tone: "accent" }).base();
   local().icon();
 
-  const parent = typeTestDefiner({
+  const parent = typeTestReciper({
     className: {
       base: "d:flex",
       icon: "inline-size:4x",
     },
   });
-  const inherited = typeTestDefiner({
+  const inherited = typeTestReciper({
     extend: parent,
     compoundVariants: [
       {
@@ -2754,7 +2754,7 @@ function assertCompoundClassKeys() {
       },
     ],
   });
-  const extended = typeTestDefiner({
+  const extended = typeTestReciper({
     extend: parent,
     className: {
       label: "font-weight:700",
@@ -2773,39 +2773,39 @@ function assertCompoundClassKeys() {
   extended().label();
 
   // @ts-expect-error Shared compound classKeys must name declared classes.
-  typeTestDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "missing"], className: "p:2" }] });
+  typeTestReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "missing"], className: "p:2" }] });
 
   // @ts-expect-error Shared compound classKeys require a non-empty tuple.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ classKeys: [], className: "p:2" }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ classKeys: [], className: "p:2" }] });
 
   // @ts-expect-error Shared compound classKeys must not repeat a class.
-  typeTestDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "base"], className: "p:2" }] });
+  typeTestReciper({ className: { base: "", icon: "" }, compoundVariants: [{ classKeys: ["base", "base"], className: "p:2" }] });
 
   // @ts-expect-error Shared compound classKeys must be an array.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ classKeys: "base", className: "p:2" }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ classKeys: "base", className: "p:2" }] });
 
   // @ts-expect-error Shared compound classKeys require one primitive string className.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ classKeys: ["base"], className: ["p:2"] }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ classKeys: ["base"], className: ["p:2"] }] });
 
   // @ts-expect-error Shared compound classKeys cannot be combined with a style-target map.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ classKeys: ["base"], className: { base: "p:2" } }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ classKeys: ["base"], className: { base: "p:2" } }] });
 
   // @ts-expect-error A multi-element compound without classKeys still requires a style-target map.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ className: "p:2" }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ className: "p:2" }] });
 
   // @ts-expect-error Shared compound classKeys are only available to multi-element recipes.
-  typeTestDefiner({ className: "d:flex", compoundVariants: [{ classKeys: ["base"], className: "p:2" }] });
+  typeTestReciper({ className: "d:flex", compoundVariants: [{ classKeys: ["base"], className: "p:2" }] });
 
   const optionalClassKeysCompound: { classKeys?: readonly ["base"]; className: string } = {
     className: "p:2",
   };
   // @ts-expect-error Optional classKeys cannot select a stable compound output form.
-  typeTestDefiner({ className: { base: "", icon: "" }, compoundVariants: [optionalClassKeysCompound] });
+  typeTestReciper({ className: { base: "", icon: "" }, compoundVariants: [optionalClassKeysCompound] });
 
   // @ts-expect-error Legacy compound parts is not a classKeys alias.
-  typeTestDefiner({ className: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "icon"], className: "p:2" }] });
+  typeTestReciper({ className: { base: "", icon: "" }, compoundVariants: [{ parts: ["base", "icon"], className: "p:2" }] });
 
-  const partsVariant = typeTestDefiner({
+  const partsVariant = typeTestReciper({
     className: { base: "", icon: "" },
     variants: {
       parts: {
@@ -2825,7 +2825,7 @@ function assertCompoundClassKeys() {
   });
   partsVariant({ parts: "compact" }).base();
 
-  const releasedVariants = typeTestDefiner({
+  const releasedVariants = typeTestReciper({
     className: { base: "", icon: "" },
     variants: {
       styles: {
@@ -2851,17 +2851,17 @@ function assertCompoundClassKeys() {
   releasedVariants({ styles: "active", styleKeys: "shared" }).base();
 
   // @ts-expect-error Legacy top-level styles is not a className alias.
-  typeTestDefiner({ styles: "d:flex" });
+  typeTestReciper({ styles: "d:flex" });
 
   // @ts-expect-error Legacy styleKeys is not a broadcast selector.
-  typeTestDefiner({ className: { base: "" }, compoundVariants: [{ styleKeys: ["base"], className: "p:2" }] });
+  typeTestReciper({ className: { base: "" }, compoundVariants: [{ styleKeys: ["base"], className: "p:2" }] });
 
   // @ts-expect-error classKeys is reserved as the shared compound target selector.
-  typeTestDefiner({ className: { base: "", icon: "" }, variants: { classKeys: { compact: {} } } });
+  typeTestReciper({ className: { base: "", icon: "" }, variants: { classKeys: { compact: {} } } });
 }
 
 function assertRecipeAndPartProps() {
-  const recipe = typeTestDefiner({
+  const recipe = typeTestReciper({
     className: {
       root: "d:flex",
       icon: "",
@@ -2958,7 +2958,7 @@ function assertRecipeAndPartProps() {
 }
 
 function assertBooleanSelections() {
-  const trueOnly = typeTestDefiner({
+  const trueOnly = typeTestReciper({
     className: {
       root: "",
     },
@@ -2981,7 +2981,7 @@ function assertBooleanSelections() {
       },
     ],
   });
-  const falseOnly = typeTestDefiner({
+  const falseOnly = typeTestReciper({
     className: {
       root: "",
     },
@@ -2993,7 +2993,7 @@ function assertBooleanSelections() {
       },
     },
   });
-  const bothSides = typeTestDefiner({
+  const bothSides = typeTestReciper({
     className: {
       root: "",
     },
@@ -3006,7 +3006,7 @@ function assertBooleanSelections() {
       },
     },
   });
-  const nonBoolean = typeTestDefiner({
+  const nonBoolean = typeTestReciper({
     className: {
       root: "",
     },
@@ -3052,7 +3052,7 @@ function assertBooleanSelections() {
 }
 
 function assertNumericAndEmptySelections() {
-  const canonicalNumbers = typeTestDefiner({
+  const canonicalNumbers = typeTestReciper({
     className: {
       root: "",
       0: "",
@@ -3076,7 +3076,7 @@ function assertNumericAndEmptySelections() {
       empty: "",
     },
   });
-  const nonCanonicalNumbers = typeTestDefiner({
+  const nonCanonicalNumbers = typeTestReciper({
     className: {
       root: "",
     },
@@ -3145,7 +3145,7 @@ function assertNumericAndEmptySelections() {
 }
 
 function assertExtensionInference() {
-  const parent = typeTestDefiner({
+  const parent = typeTestReciper({
     className: {
       root: "d:flex",
       icon: "inline-size:4x",
@@ -3163,7 +3163,7 @@ function assertExtensionInference() {
       },
     },
   });
-  const child = typeTestDefiner({
+  const child = typeTestReciper({
     extend: parent,
     className: {
       root: "",
@@ -3204,7 +3204,7 @@ function assertExtensionInference() {
       },
     ],
   });
-  const nested = typeTestDefiner({
+  const nested = typeTestReciper({
     extend: child,
     className: {
       root: "",
@@ -3255,7 +3255,7 @@ function assertExtensionInference() {
   // @ts-expect-error Extending does not add child classes to the parent result.
   parentResult.label();
 
-  typeTestDefiner({
+  typeTestReciper({
     // @ts-expect-error Arbitrary functions are not valid parents.
     extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
     className: {
@@ -3265,7 +3265,7 @@ function assertExtensionInference() {
 }
 
 function assertExtensionInferenceWithoutClassName() {
-  const singleParent = typeTestDefiner({
+  const singleParent = typeTestReciper({
     className: "d:inline-flex",
     variants: {
       tone: {
@@ -3273,7 +3273,7 @@ function assertExtensionInferenceWithoutClassName() {
       },
     },
   });
-  const singleChild = typeTestDefiner({
+  const singleChild = typeTestReciper({
     extend: singleParent,
     variants: {
       tone: {
@@ -3295,7 +3295,7 @@ function assertExtensionInferenceWithoutClassName() {
       },
     ],
   });
-  const inheritedSingle = typeTestDefiner({
+  const inheritedSingle = typeTestReciper({
     extend: singleParent,
   });
   const explicitUndefinedClassName = {
@@ -3304,7 +3304,7 @@ function assertExtensionInferenceWithoutClassName() {
   };
 
   // @ts-expect-error Inherited className may be omitted, but not explicitly set to undefined.
-  typeTestDefiner(explicitUndefinedClassName);
+  typeTestReciper(explicitUndefinedClassName);
   const singleResult = singleChild({
     tone: "neutral",
     size: "compact",
@@ -3326,7 +3326,7 @@ function assertExtensionInferenceWithoutClassName() {
   void (0 as unknown as SingleTone);
   void (0 as unknown as InheritedSingleTone);
 
-  const multiElementParent = typeTestDefiner({
+  const multiElementParent = typeTestReciper({
     className: {
       control: "d:flex",
       icon: "inline-size:4x",
@@ -3339,7 +3339,7 @@ function assertExtensionInferenceWithoutClassName() {
       },
     },
   });
-  const multiElementChild = typeTestDefiner({
+  const multiElementChild = typeTestReciper({
     extend: multiElementParent,
     variants: {
       tone: {
@@ -3368,10 +3368,10 @@ function assertExtensionInferenceWithoutClassName() {
       },
     ],
   });
-  const inheritedMultiElement = typeTestDefiner({
+  const inheritedMultiElement = typeTestReciper({
     extend: multiElementParent,
   });
-  const variantsOnlyChild = typeTestDefiner({
+  const variantsOnlyChild = typeTestReciper({
     extend: multiElementParent,
     variants: {
       density: {
@@ -3381,7 +3381,7 @@ function assertExtensionInferenceWithoutClassName() {
       },
     },
   });
-  const compoundsOnlyChild = typeTestDefiner({
+  const compoundsOnlyChild = typeTestReciper({
     extend: multiElementParent,
     compoundVariants: [
       {
@@ -3392,7 +3392,7 @@ function assertExtensionInferenceWithoutClassName() {
       },
     ],
   });
-  const defaultsOnlyChild = typeTestDefiner({
+  const defaultsOnlyChild = typeTestReciper({
     extend: multiElementParent,
     defaultVariants: {
       tone: "neutral",
@@ -3432,9 +3432,9 @@ function assertExtensionInferenceWithoutClassName() {
   };
 
   // @ts-expect-error Standalone definitions still require className.
-  typeTestDefiner(standaloneWithoutClassName);
+  typeTestReciper(standaloneWithoutClassName);
 
-  const otherMultiElementParent = typeTestDefiner({
+  const otherMultiElementParent = typeTestReciper({
     className: {
       label: "",
     },
@@ -3442,10 +3442,10 @@ function assertExtensionInferenceWithoutClassName() {
   const unionParent = Math.random() > 0.5 ? multiElementParent : otherMultiElementParent;
 
   // @ts-expect-error A union-valued parent must be narrowed before inheriting className.
-  typeTestDefiner({ extend: unionParent });
+  typeTestReciper({ extend: unionParent });
 
   // @ts-expect-error Arbitrary functions remain invalid parents when className is omitted.
-  typeTestDefiner({ extend: (_props?: { tone?: "neutral" }) => "not-a-recipe" });
+  typeTestReciper({ extend: (_props?: { tone?: "neutral" }) => "not-a-recipe" });
 }
 
 function assertStableDefinitionSchemas() {
@@ -3547,13 +3547,13 @@ function assertStableDefinitionSchemas() {
           },
         }
   ) as { neutral: { root: string } } | { accent: { root: string } };
-  const firstParent = typeTestDefiner({
+  const firstParent = typeTestReciper({
     className: {
       root: "",
       icon: "",
     },
   });
-  const secondParent = typeTestDefiner({
+  const secondParent = typeTestReciper({
     className: {
       root: "",
       label: "",
@@ -3563,114 +3563,114 @@ function assertStableDefinitionSchemas() {
   const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
   // @ts-expect-error Optional class keys can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: optionalSlots });
+  typeTestReciper({ className: optionalSlots });
 
   // @ts-expect-error Open string slot indexes can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: openSlots });
+  typeTestReciper({ className: openSlots });
 
   // @ts-expect-error Open numeric slot indexes can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: numericOpenParts });
+  typeTestReciper({ className: numericOpenParts });
 
   // @ts-expect-error Template slot indexes can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: templateOpenSlots });
+  typeTestReciper({ className: templateOpenSlots });
 
   // @ts-expect-error Union-valued slot schemas do not have one stable runtime key set.
-  typeTestDefiner({ className: unionSlots });
+  typeTestReciper({ className: unionSlots });
 
   // @ts-expect-error Optional variant keys can promise selectors absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: optionalVariants });
+  typeTestReciper({ className: { root: "" }, variants: optionalVariants });
 
   // @ts-expect-error Open variant indexes can promise selectors absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: openVariants });
+  typeTestReciper({ className: { root: "" }, variants: openVariants });
 
   // @ts-expect-error Open numeric variant indexes can promise selectors absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: numericOpenVariants });
+  typeTestReciper({ className: { root: "" }, variants: numericOpenVariants });
 
   // @ts-expect-error Template variant indexes can promise selectors absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: templateOpenVariants });
+  typeTestReciper({ className: { root: "" }, variants: templateOpenVariants });
 
   // @ts-expect-error Union-valued variant schemas do not have one stable runtime key set.
-  typeTestDefiner({ className: { root: "" }, variants: unionVariants });
+  typeTestReciper({ className: { root: "" }, variants: unionVariants });
 
   // @ts-expect-error Optional choice keys can promise selections absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: optionalChoices } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: optionalChoices } });
 
   // @ts-expect-error Open choice indexes can promise selections absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: openChoices } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: openChoices } });
 
   // @ts-expect-error Open numeric choice indexes can promise selections absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: numericOpenChoices } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: numericOpenChoices } });
 
   // @ts-expect-error Template choice indexes can promise selections absent from the runtime snapshot.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: templateOpenChoices } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: templateOpenChoices } });
 
   // @ts-expect-error Union-valued choice schemas do not have one stable runtime key set.
-  typeTestDefiner({ className: { root: "" }, variants: { tone: unionChoices } });
+  typeTestReciper({ className: { root: "" }, variants: { tone: unionChoices } });
 
   // @ts-expect-error A union-valued parent cannot safely promise either parent API.
-  typeTestDefiner({ extend: unionParent, className: { root: "" } });
+  typeTestReciper({ extend: unionParent, className: { root: "" } });
 
   // @ts-expect-error A conditional parent must be narrowed before extension.
-  typeTestDefiner({ extend: optionalParent, className: { root: "" } });
+  typeTestReciper({ extend: optionalParent, className: { root: "" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own class key.
-  typeTestDefiner({ className: { root: "", __proto__: "not-an-own-slot" } });
+  typeTestReciper({ className: { root: "", __proto__: "not-an-own-slot" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own variant key.
-  typeTestDefiner({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
+  typeTestReciper({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own choice key.
-  typeTestDefiner({ className: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+  typeTestReciper({ className: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 }
 
 function assertReservedAndUnknownFields() {
   // @ts-expect-error Part names must contain a non-whitespace character.
-  typeTestDefiner({ className: { root: "", " \t": "" } });
+  typeTestReciper({ className: { root: "", " \t": "" } });
 
   // @ts-expect-error Variant names must contain a non-whitespace character.
-  typeTestDefiner({ className: { root: "" }, variants: { "\n": { compact: {} } } });
+  typeTestReciper({ className: { root: "" }, variants: { "\n": { compact: {} } } });
 
   // @ts-expect-error class is a reserved slot name.
-  typeTestDefiner({ className: { root: "", class: "" } });
+  typeTestReciper({ className: { root: "", class: "" } });
 
   // @ts-expect-error className is a reserved slot name.
-  typeTestDefiner({ className: { root: "", className: "" } });
+  typeTestReciper({ className: { root: "", className: "" } });
 
   // @ts-expect-error then is a reserved slot name.
-  typeTestDefiner({ className: { root: "", then: "" } });
+  typeTestReciper({ className: { root: "", then: "" } });
 
   // @ts-expect-error toJSON is a reserved slot name.
-  typeTestDefiner({ className: { root: "", toJSON: "" } });
+  typeTestReciper({ className: { root: "", toJSON: "" } });
 
   // @ts-expect-error toString is a reserved slot name.
-  typeTestDefiner({ className: { root: "", toString: "" } });
+  typeTestReciper({ className: { root: "", toString: "" } });
 
   // @ts-expect-error valueOf is a reserved slot name.
-  typeTestDefiner({ className: { root: "", valueOf: "" } });
+  typeTestReciper({ className: { root: "", valueOf: "" } });
 
   // @ts-expect-error class is a reserved variant name.
-  typeTestDefiner({ className: { root: "" }, variants: { class: { compact: {} } } });
+  typeTestReciper({ className: { root: "" }, variants: { class: { compact: {} } } });
 
   // @ts-expect-error className is a reserved variant name.
-  typeTestDefiner({ className: { root: "" }, variants: { className: { compact: {} } } });
+  typeTestReciper({ className: { root: "" }, variants: { className: { compact: {} } } });
 
   // @ts-expect-error Fresh definitions reject unknown fields.
-  typeTestDefiner({ className: { root: "" }, unknown: undefined });
+  typeTestReciper({ className: { root: "" }, unknown: undefined });
 
   // @ts-expect-error anatomy is superseded and is not accepted.
-  typeTestDefiner({ className: { root: "" }, anatomy: undefined });
+  typeTestReciper({ className: { root: "" }, anatomy: undefined });
 
   // @ts-expect-error slots is superseded and is not accepted.
-  typeTestDefiner({ className: { root: "" }, slots: undefined });
+  typeTestReciper({ className: { root: "" }, slots: undefined });
 
   // @ts-expect-error compoundSlots is superseded and is not accepted.
-  typeTestDefiner({ className: { root: "" }, compoundSlots: undefined });
+  typeTestReciper({ className: { root: "" }, compoundSlots: undefined });
 
   // @ts-expect-error base is not a recipe definition field.
-  typeTestDefiner({ className: { root: "" }, base: undefined });
+  typeTestReciper({ className: { root: "" }, base: undefined });
 
   // @ts-expect-error defaults is not a recipe definition field.
-  typeTestDefiner({ className: { root: "" }, defaults: undefined });
+  typeTestReciper({ className: { root: "" }, defaults: undefined });
 }
 
 function assertOpaqueVariantProps() {
@@ -3690,7 +3690,7 @@ function assertOpaqueVariantProps() {
   void (0 as unknown as ForgedCarrierProps);
   void (0 as unknown as NonFunctionProps);
 
-  typeTestDefiner({
+  typeTestReciper({
     // @ts-expect-error A function that copies the legacy carrier signature is not an extendable recipe.
     extend: forgedCarrierFunction,
     className: {
@@ -3705,7 +3705,7 @@ function assertSymbolKeysAreExcluded() {
   const choiceSymbol = Symbol("choice");
   const targetSymbol = Symbol("target");
   const defaultSymbol = Symbol("default");
-  const recipe = typeTestDefiner({
+  const recipe = typeTestReciper({
     className: {
       root: "",
       [slotSymbol]: "",
@@ -3741,7 +3741,7 @@ function assertSymbolKeysAreExcluded() {
   void (0 as unknown as SymbolChoiceKeys);
 }
 
-void assertCreateDefinerOptions;
+void assertCreateReciperOptions;
 void assertNamedInterfaceInputs;
 void assertClassNamesAndTargets;
 void assertCompoundClassKeys;

@@ -354,7 +354,7 @@ application's dependency graph.
 
 The term recipe is reserved for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.
-`createDefiner` is the integration mechanism used to construct that
+`createReciper` is the integration mechanism used to construct that
 `recipe`, not a second recipe concept. Core and preset rules remain
 utilities; rule-layer tokens that emit a coordinated declaration set are
 composite utilities, not recipes. The retired Core structured-rule use of the
@@ -363,7 +363,7 @@ recipe model.
 
 ## Runtime Recipes
 
-The normal application definer is `teacss#recipe`. It is bound once to the
+The normal application reciper is `teacss#recipe`. It is bound once to the
 exact official `cn`, so standard and icon conflicts resolve independently
 inside every resolved class.
 
@@ -552,7 +552,7 @@ function buttonClassName({ className, ...variants }: ButtonProps) {
 }
 ```
 
-One parent may be extended through the exact definer that created it. A child
+One parent may be extended through the exact reciper that created it. A child
 may omit `className` to inherit the parent's mode, base fragments, and existing
 named classes. If the child declares `className`, it must keep the same
 primitive-string or object mode; an object child may add new class names:
@@ -589,14 +589,14 @@ before `recipe()`. Finite required named interfaces are accepted without a
 string index signature. `__proto__` is reserved as a statically unsafe schema
 name.
 
-`@teacss/classes` exports `createDefiner({ merge })` and no pre-bound
-definer. Each integration binds its own merger and exports the resulting
-definer; `teacss` lazily creates the official `recipe` from its
+`@teacss/classes` exports `createReciper({ merge })` and no pre-bound
+reciper. Each integration binds its own merger and exports the resulting
+reciper; `teacss` lazily creates the official `recipe` from its
 standard-and-icon `cn` so `cn`-only consumers can tree-shake the recipe
-compiler. `createDefiner` is not exported from `teacss`, there is no default
+compiler. `createReciper` is not exported from `teacss`, there is no default
 merger, and there is no `merger` option alias. The type-only
-`RecipeDefiner` return type is exported from `@teacss/classes` so downstream
-declaration builds can name an integration-owned definer without expanding its
+`Reciper` return type is exported from `@teacss/classes` so downstream
+declaration builds can name an integration-owned reciper without expanding its
 generic contract.
 
 `@teacss/classes` also exports the attribute helper
@@ -608,15 +608,15 @@ are preserved. Component authors use it to strip component-owned attributes
 before spreading the rest onto an element. It is not exported from the
 default `teacss` entry.
 
-Each definer owns a private exact-identity extension registry. Recreating a
-custom definer with the same merger, loading another physical or versioned
-runtime, or using a parent and definer from different loaded provider-package
+Each reciper owns a private exact-identity extension registry. Recreating a
+custom reciper with the same merger, loading another physical or versioned
+runtime, or using a parent and reciper from different loaded provider-package
 instances does not preserve extension identity even when TypeScript
 declarations are compatible. Normal recipe libraries therefore peer-depend on
 and externalize `teacss`. Custom integrations peer-depend on
-`@teacss/classes`, export the exact definer used for every parent intended for
+`@teacss/classes`, export the exact reciper used for every parent intended for
 downstream extension, and are themselves deduplicated by consumers.
-Deduplicating only `@teacss/classes` is insufficient when the custom-definer
+Deduplicating only `@teacss/classes` is insufficient when the custom-reciper
 provider itself is duplicated. `VariantProps` extraction does not require
 runtime identity; only `extend` does.
 

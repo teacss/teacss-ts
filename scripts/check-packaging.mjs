@@ -578,11 +578,11 @@ function checkRecipeRuntimeIdentity(workspacePackages, errors) {
     copyBuiltPackage(teacssPackage, join(fixtureRoot, "normal-a/node_modules/teacss"));
     copyBuiltPackage(teacssPackage, join(fixtureRoot, "normal-b/node_modules/teacss"));
 
-    const providerSource = `import { createDefiner } from "@teacss/classes";
+    const providerSource = `import { createReciper } from "@teacss/classes";
 
 const merge = (...values) => values.filter(Boolean).join("|");
 
-export const defineProviderRecipe = createDefiner({ merge });
+export const defineProviderRecipe = createReciper({ merge });
 export const providerRecipe = defineProviderRecipe({
   className: {
     root: "provider:base",
@@ -598,7 +598,7 @@ export const providerRecipe = defineProviderRecipe({
 
     const fixtureSource = `import * as classesA from "./classes-a/node_modules/@teacss/classes/dist/index.js";
 import * as classesB from "./classes-b/node_modules/@teacss/classes/dist/index.js";
-import { createDefiner } from "@teacss/classes";
+import { createReciper } from "@teacss/classes";
 import * as normalA from "./normal-a/node_modules/teacss/dist/index.js";
 import * as normalB from "./normal-b/node_modules/teacss/dist/index.js";
 import * as providerA from "./provider-a/index.js";
@@ -620,8 +620,8 @@ function capture(label, operation) {
 }
 
 const sharedMerge = (...values) => values.filter(Boolean).join("|");
-const defineClassesRecipeA = classesA.createDefiner({ merge: sharedMerge });
-const defineClassesRecipeB = classesB.createDefiner({ merge: sharedMerge });
+const defineClassesRecipeA = classesA.createReciper({ merge: sharedMerge });
+const defineClassesRecipeB = classesB.createReciper({ merge: sharedMerge });
 const classesParent = defineClassesRecipeA({
   className: {
     root: "classes:parent",
@@ -632,8 +632,8 @@ const normalParent = normalA.recipe({
     root: "normal:parent",
   },
 });
-const customA = createDefiner({ merge: sharedMerge });
-const customB = createDefiner({ merge: sharedMerge });
+const customA = createReciper({ merge: sharedMerge });
+const customB = createReciper({ merge: sharedMerge });
 const customParent = customA({
   className: {
     root: "custom:parent",
@@ -641,7 +641,7 @@ const customParent = customA({
 });
 
 const results = [
-  capture("createDefiner across @teacss/classes runtime copies", () =>
+  capture("createReciper across @teacss/classes runtime copies", () =>
     defineClassesRecipeB({
       extend: classesParent,
       className: {
@@ -657,7 +657,7 @@ const results = [
       },
     }),
   ),
-  capture("custom definers sharing one merger", () =>
+  capture("custom recipers sharing one merger", () =>
     customB({
       extend: customParent,
       className: {

@@ -1,28 +1,28 @@
-import { createDefiner, type VariantProps } from "@teacss/classes";
+import { createReciper, type VariantProps } from "@teacss/classes";
 
-// @ts-expect-error @teacss/classes exposes the factory, not an integration-owned definer.
+// @ts-expect-error @teacss/classes exposes the factory, not an integration-owned reciper.
 import { defineRecipe as removedClassesDefineRecipe } from "@teacss/classes";
 
 // @ts-expect-error @teacss/classes exposes the factory, not a pre-bound recipe.
 import { recipe as removedClassesRecipe } from "@teacss/classes";
 
-// @ts-expect-error @teacss/classes does not expose any pre-bound dr definer.
+// @ts-expect-error @teacss/classes does not expose any pre-bound dr reciper.
 import { dr as removedDr } from "@teacss/classes";
 
-// @ts-expect-error createDefiner is owned only by @teacss/classes.
-import { createDefiner as createDefinerFromTeacss } from "teacss";
+// @ts-expect-error createReciper is owned only by @teacss/classes.
+import { createReciper as createReciperFromTeacss } from "teacss";
 
-// @ts-expect-error The previous teacss definer name was removed in favor of recipe.
+// @ts-expect-error The previous teacss reciper name was removed in favor of recipe.
 import { defineRecipe as removedTeacssDefineRecipe } from "teacss";
 
-// @ts-expect-error The short teacss definer name was removed in favor of recipe.
+// @ts-expect-error The short teacss reciper name was removed in favor of recipe.
 import { dr as removedTeacssDr } from "teacss";
 
 // @ts-expect-error Recipe is intentionally not a public type export.
 type PublicRecipe = import("@teacss/classes").Recipe;
 
-// Custom definers retain a nameable public type across declaration builds.
-type PublicRecipeDefiner = import("@teacss/classes").RecipeDefiner;
+// Custom recipers retain a nameable public type across declaration builds.
+type PublicReciper = import("@teacss/classes").Reciper;
 
 // @ts-expect-error RecipeMerger is intentionally not a public type export.
 type PublicRecipeMerger = import("@teacss/classes").RecipeMerger;
@@ -30,27 +30,27 @@ type PublicRecipeMerger = import("@teacss/classes").RecipeMerger;
 // @ts-expect-error PartProps is intentionally not a public type export.
 type PublicPartProps = import("@teacss/classes").PartProps;
 
-const fixtureDefiner = createDefiner({
+const fixtureReciper = createReciper({
   merge: () => "",
 });
 
-createDefiner({
+createReciper({
   merge: (...inputs) => inputs.join(" "),
 });
 
-// @ts-expect-error createDefiner options require merge.
-createDefiner({});
+// @ts-expect-error createReciper options require merge.
+createReciper({});
 
 // @ts-expect-error merger is not a compatibility alias.
-createDefiner({ merger: (...inputs: unknown[]) => inputs.join(" ") });
+createReciper({ merger: (...inputs: unknown[]) => inputs.join(" ") });
 
 // @ts-expect-error merge must be callable.
-createDefiner({ merge: "not-callable" });
+createReciper({ merge: "not-callable" });
 
-// @ts-expect-error Fresh createDefiner options reject unknown fields.
-createDefiner({ merge: () => "", unknown: undefined });
+// @ts-expect-error Fresh createReciper options reject unknown fields.
+createReciper({ merge: () => "", unknown: undefined });
 
-fixtureDefiner({
+fixtureReciper({
   // @ts-expect-error Arbitrary functions are not branded recipes.
   extend: (_props?: { tone?: "neutral" }) => "not-a-recipe",
   className: {
@@ -64,7 +64,7 @@ const forgedCarrierFunction = (_marker: "@teacss/classes/recipe-state/v1", _impo
 // @ts-expect-error A copied legacy carrier signature is not a Recipe and extracts never.
 const forgedCarrierProps: VariantProps<typeof forgedCarrierFunction> = { tone: "neutral" };
 
-fixtureDefiner({
+fixtureReciper({
   // @ts-expect-error A copied legacy carrier signature is not an extendable Recipe.
   extend: forgedCarrierFunction,
   className: {
@@ -72,7 +72,7 @@ fixtureDefiner({
   },
 });
 
-const choices = fixtureDefiner({
+const choices = fixtureReciper({
   className: {
     root: "",
   },
@@ -87,7 +87,7 @@ const choices = fixtureDefiner({
 choices({ tone: "missing" });
 
 // @ts-expect-error Package declarations reject unknown targets.
-fixtureDefiner({ className: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
+fixtureReciper({ className: { root: "" }, variants: { tone: { neutral: { missing: "p:2" } } } });
 
 const oldPartsDefinition = {
   parts: {
@@ -100,62 +100,62 @@ const oldStylesDefinition = {
   },
 };
 const ambiguousStyles: string | { readonly icon: string } = Math.random() > 0.5 ? "" : { icon: "" };
-const singleParent = fixtureDefiner({ className: "" });
-const multiParent = fixtureDefiner({ className: { icon: "" } });
+const singleParent = fixtureReciper({ className: "" });
+const multiParent = fixtureReciper({ className: { icon: "" } });
 
 // @ts-expect-error Published declarations still require className without extend.
-fixtureDefiner({});
+fixtureReciper({});
 
 // @ts-expect-error Published declarations reject the retired top-level styles field rather than accepting a compatibility alias.
-fixtureDefiner(oldStylesDefinition);
+fixtureReciper(oldStylesDefinition);
 
 // @ts-expect-error Published declarations reject the retired top-level recipe-definition parts field; compound broadcasts use classKeys.
-fixtureDefiner(oldPartsDefinition);
+fixtureReciper(oldPartsDefinition);
 
 // @ts-expect-error Published declarations require a string-or-object className union to be narrowed.
-fixtureDefiner({ className: ambiguousStyles });
+fixtureReciper({ className: ambiguousStyles });
 
 // @ts-expect-error Published declarations reject object className when extending a single-element parent.
-fixtureDefiner({ className: { icon: "" }, extend: singleParent });
+fixtureReciper({ className: { icon: "" }, extend: singleParent });
 
 // @ts-expect-error Published declarations reject string className when extending a multi-element parent.
-fixtureDefiner({ className: "", extend: multiParent });
+fixtureReciper({ className: "", extend: multiParent });
 
 // @ts-expect-error Published declarations reject unknown broadcast targets.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "missing"], className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "missing"], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require at least one broadcast target.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: [], className: "p:2" }] });
 
 // @ts-expect-error Published declarations reject duplicate broadcast targets.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "root"], className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root", "root"], className: "p:2" }] });
 
 // @ts-expect-error Published declarations require broadcast classKeys to be an array.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: "root", className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: "root", className: "p:2" }] });
 
 // @ts-expect-error Published declarations require a primitive string when classKeys is present.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: ["p:2"] }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: ["p:2"] }] });
 
 // @ts-expect-error Published declarations do not combine broadcast classKeys with the precise target-map form.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: { root: "p:2" } }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ classKeys: ["root"], className: { root: "p:2" } }] });
 
 // @ts-expect-error Single-element compound entries cannot use classKeys.
-fixtureDefiner({ className: "", compoundVariants: [{ classKeys: ["root"], className: "p:2" }] });
+fixtureReciper({ className: "", compoundVariants: [{ classKeys: ["root"], className: "p:2" }] });
 
 const optionalClassKeysCompound: { classKeys?: readonly ["root"]; className: string } = {
   className: "p:2",
 };
 // @ts-expect-error Published declarations reject optional classKeys because the compound output form must be statically stable.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [optionalClassKeysCompound] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [optionalClassKeysCompound] });
 
 // @ts-expect-error Legacy nested styleKeys is not a compatibility alias for the classKeys selector.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ styleKeys: ["root"], className: "p:2" }] });
 
 // @ts-expect-error Legacy nested parts is not a compatibility alias for the classKeys selector.
-fixtureDefiner({ className: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: "p:2" }] });
+fixtureReciper({ className: { root: "", icon: "" }, compoundVariants: [{ parts: ["root"], className: "p:2" }] });
 
 // @ts-expect-error classKeys is reserved for compound broadcast targets, not variant names.
-fixtureDefiner({ className: { root: "" }, variants: { classKeys: { visible: { root: "" } } } });
+fixtureReciper({ className: { root: "" }, variants: { classKeys: { visible: { root: "" } } } });
 
 const optionalParts: { root: string; icon?: string } = { root: "" };
 const openParts: Record<string, string> & { root: string } = { root: "" };
@@ -176,72 +176,72 @@ const templateOpenChoices: { [Name: `choice-${string}`]: { root: string } } = { 
 const unionChoices = (Math.random() > 0.5 ? { neutral: { root: "" } } : { accent: { root: "" } }) as
   | { neutral: { root: string } }
   | { accent: { root: string } };
-const firstParent = fixtureDefiner({ className: { root: "", icon: "" } });
-const secondParent = fixtureDefiner({ className: { root: "", label: "" } });
+const firstParent = fixtureReciper({ className: { root: "", icon: "" } });
+const secondParent = fixtureReciper({ className: { root: "", label: "" } });
 const unionParent = Math.random() > 0.5 ? firstParent : secondParent;
 const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
 // @ts-expect-error Published declarations reject optional part keys.
-fixtureDefiner({ className: optionalParts });
+fixtureReciper({ className: optionalParts });
 
 // @ts-expect-error Published declarations reject open string part indexes.
-fixtureDefiner({ className: openParts });
+fixtureReciper({ className: openParts });
 
 // @ts-expect-error Published declarations reject open numeric part indexes.
-fixtureDefiner({ className: numericOpenParts });
+fixtureReciper({ className: numericOpenParts });
 
 // @ts-expect-error Published declarations reject template part indexes.
-fixtureDefiner({ className: templateOpenParts });
+fixtureReciper({ className: templateOpenParts });
 
 // @ts-expect-error Published declarations reject union-valued part schemas.
-fixtureDefiner({ className: unionParts });
+fixtureReciper({ className: unionParts });
 
 // @ts-expect-error Published declarations reject optional variant keys.
-fixtureDefiner({ className: { root: "" }, variants: optionalVariants });
+fixtureReciper({ className: { root: "" }, variants: optionalVariants });
 
 // @ts-expect-error Published declarations reject open variant indexes.
-fixtureDefiner({ className: { root: "" }, variants: openVariants });
+fixtureReciper({ className: { root: "" }, variants: openVariants });
 
 // @ts-expect-error Published declarations reject open numeric variant indexes.
-fixtureDefiner({ className: { root: "" }, variants: numericOpenVariants });
+fixtureReciper({ className: { root: "" }, variants: numericOpenVariants });
 
 // @ts-expect-error Published declarations reject template variant indexes.
-fixtureDefiner({ className: { root: "" }, variants: templateOpenVariants });
+fixtureReciper({ className: { root: "" }, variants: templateOpenVariants });
 
 // @ts-expect-error Published declarations reject union-valued variant schemas.
-fixtureDefiner({ className: { root: "" }, variants: unionVariants });
+fixtureReciper({ className: { root: "" }, variants: unionVariants });
 
 // @ts-expect-error Published declarations reject optional choice keys.
-fixtureDefiner({ className: { root: "" }, variants: { tone: optionalChoices } });
+fixtureReciper({ className: { root: "" }, variants: { tone: optionalChoices } });
 
 // @ts-expect-error Published declarations reject open choice indexes.
-fixtureDefiner({ className: { root: "" }, variants: { tone: openChoices } });
+fixtureReciper({ className: { root: "" }, variants: { tone: openChoices } });
 
 // @ts-expect-error Published declarations reject open numeric choice indexes.
-fixtureDefiner({ className: { root: "" }, variants: { tone: numericOpenChoices } });
+fixtureReciper({ className: { root: "" }, variants: { tone: numericOpenChoices } });
 
 // @ts-expect-error Published declarations reject template choice indexes.
-fixtureDefiner({ className: { root: "" }, variants: { tone: templateOpenChoices } });
+fixtureReciper({ className: { root: "" }, variants: { tone: templateOpenChoices } });
 
 // @ts-expect-error Published declarations reject union-valued choice schemas.
-fixtureDefiner({ className: { root: "" }, variants: { tone: unionChoices } });
+fixtureReciper({ className: { root: "" }, variants: { tone: unionChoices } });
 
 // @ts-expect-error Published declarations reject union-valued parents.
-fixtureDefiner({ className: { root: "" }, extend: unionParent });
+fixtureReciper({ className: { root: "" }, extend: unionParent });
 
 // @ts-expect-error Published declarations require conditional parents to be narrowed.
-fixtureDefiner({ className: { root: "" }, extend: optionalParent });
+fixtureReciper({ className: { root: "" }, extend: optionalParent });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ part spelling.
-fixtureDefiner({ className: { root: "", __proto__: "not-an-own-part" } });
+fixtureReciper({ className: { root: "", __proto__: "not-an-own-part" } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ variant spelling.
-fixtureDefiner({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
+fixtureReciper({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
-fixtureDefiner({ className: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
+fixtureReciper({ className: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 
-void createDefinerFromTeacss;
+void createReciperFromTeacss;
 void removedDr;
 void removedClassesDefineRecipe;
 void removedClassesRecipe;
@@ -249,6 +249,6 @@ void removedTeacssDefineRecipe;
 void removedTeacssDr;
 void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);
-void (0 as unknown as PublicRecipeDefiner);
+void (0 as unknown as PublicReciper);
 void (0 as unknown as PublicRecipeMerger);
 void (0 as unknown as PublicPartProps);

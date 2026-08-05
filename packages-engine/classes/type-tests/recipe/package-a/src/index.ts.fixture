@@ -1,4 +1,4 @@
-import { type ClassValue, createDefiner } from "@teacss/classes";
+import { type ClassValue, createReciper } from "@teacss/classes";
 import { recipe as normalRecipe } from "teacss";
 
 export const normalParent = normalRecipe({
@@ -41,7 +41,7 @@ function customMerge(...inputs: ClassValue[]): string {
   return inputs.filter((input): input is string => typeof input === "string" && input.length > 0).join(" > ");
 }
 
-export const customRecipe = createDefiner({
+export const customRecipe = createReciper({
   merge: customMerge,
 });
 

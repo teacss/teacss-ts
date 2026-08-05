@@ -108,10 +108,10 @@ function assertBareImports(packageRoot) {
   if (!/(?:from\s*|import\s*)["']@teacss\/classes["']/.test(javascript)) fail("package A output must retain a bare @teacss/classes import");
 }
 
-function assertNamedRecipeDefiner(packageRoot) {
+function assertNamedReciper(packageRoot) {
   const declaration = readFileSync(join(packageRoot, "dist/index.d.ts"), "utf8");
-  if (!/export declare const customRecipe: import\(["']@teacss\/classes["']\)\.RecipeDefiner;/.test(declaration)) {
-    fail("package A declaration must retain the named @teacss/classes RecipeDefiner return type");
+  if (!/export declare const customRecipe: import\(["']@teacss\/classes["']\)\.Reciper;/.test(declaration)) {
+    fail("package A declaration must retain the named @teacss/classes Reciper return type");
   }
 }
 
@@ -182,7 +182,7 @@ function assertDuplicateRuntimeBoundary(temporaryRoot, packageA) {
   });
   if (executed.status === 0) fail("duplicate-runtime package B must reject extension at runtime");
   const output = [executed.stdout, executed.stderr].filter(Boolean).join("\n");
-  const expected = "TypeError: [TeaCSS recipe] definition.extend: expected a recipe from this exact definer";
+  const expected = "TypeError: [TeaCSS recipe] definition.extend: expected a recipe from this exact reciper";
   if (!output.includes(expected)) {
     fail(`duplicate-runtime package B failed for the wrong reason:\n${output.trim()}`);
   }
@@ -210,7 +210,7 @@ function main() {
     assertPackageAPeers(packageA);
     runTsc(CONSUMER_TSC, ["-p", "tsconfig.json"], packageA, "package A declaration build");
     assertBareImports(packageA);
-    assertNamedRecipeDefiner(packageA);
+    assertNamedReciper(packageA);
     installPackageA(packageA, temporaryRoot);
 
     const packageB = copyFixturePackage("package-b", temporaryRoot);

@@ -162,7 +162,7 @@ Responsive and stateful behavior stays in static TeaCSS class values using
 suffix conditions such as `p:4@md` and `bg-color:blue-600@hover`; recipe props
 do not introduce responsive objects.
 
-Recipes extend one parent created by the exact same definer. An extending child
+Recipes extend one parent created by the exact same reciper. An extending child
 may omit `className` to inherit the parent's string or object mode, base
 fragments, and existing named classes. If a child declares `className`, it must
 preserve that mode; an object child may add new names:
@@ -202,37 +202,37 @@ retired top-level definition field `styles` and former nested compound selector
 `parts` are not compatibility aliases; broadcast compounds use
 `compoundVariants[].classKeys`.
 
-### Definer creation
+### Reciper creation
 
-`@teacss/classes` exports the `createDefiner` factory and no pre-bound
-definer. Each integration binds its own merger once and exports the
+`@teacss/classes` exports the `createReciper` factory and no pre-bound
+reciper. Each integration binds its own merger once and exports the
 result under the name appropriate for that integration:
 
 ```ts
-import { createDefiner, createMerger } from "@teacss/classes";
+import { createReciper, createMerger } from "@teacss/classes";
 
 export const merge = createMerger({ conflicts, plugins });
-export const recipe = createDefiner({ merge });
+export const recipe = createReciper({ merge });
 
 export const libraryButton = recipe({
   className: "p:2",
 });
 ```
 
-`createDefiner` accepts the required `merge` field; there is no default merger
-and no `merger` alias. Extension identity belongs to the exact definer function,
-not merely to the merger. Its return type is the type-only `RecipeDefiner`
-export, so an integration can re-export its definer without inlining the
+`createReciper` accepts the required `merge` field; there is no default merger
+and no `merger` alias. Extension identity belongs to the exact reciper function,
+not merely to the merger. Its return type is the type-only `Reciper`
+export, so an integration can re-export its reciper without inlining the
 complete generic recipe contract into generated declarations.
 
 Libraries that export official recipes for downstream extension peer-depend on
-and externalize `teacss`, which owns the official definer. A custom integration
-peer-depends on `@teacss/classes` and exports the exact definer used to create
+and externalize `teacss`, which owns the official reciper. A custom integration
+peer-depends on `@teacss/classes` and exports the exact reciper used to create
 its parents. Consumers deduplicate that owning integration. Recreating a
-definer, loading another physical or versioned runtime, or loading the parent
-and definer from different provider-package instances breaks extension
+reciper, loading another physical or versioned runtime, or loading the parent
+and reciper from different provider-package instances breaks extension
 identity even when declarations and merger behavior match. Deduplicating only
-`@teacss/classes` does not repair a duplicated custom-definer provider.
+`@teacss/classes` does not repair a duplicated custom-reciper provider.
 `VariantProps` extraction is type-only and needs no runtime identity; only
 `extend` has this exact-identity requirement.
 

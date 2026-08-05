@@ -13,7 +13,7 @@ tables, while its subpaths expose the engine and official presets.
 Use it for normal TeaCSS applications. Preset authors, custom integration
 authors, and tooling authors should import the narrower `@teacss/*` packages
 that own those extension APIs; the root entry intentionally does not expose
-low-level factories such as `createDefiner`.
+low-level factories such as `createReciper`.
 
 The base installation contains the runtime class helpers, engine core, and
 official presets. Build integrations are separate packages, so install and
@@ -293,27 +293,27 @@ The repeated `className` spelling is separated by boundary:
 `className` is accepted by a single-element recipe call or one named resolver.
 A multi-element recipe call itself accepts shared selections only.
 
-`@teacss/classes` exports the factory rather than a pre-bound definer. This
+`@teacss/classes` exports the factory rather than a pre-bound reciper. This
 integration creates its own `recipe` from the official `cn`; custom
 integrations follow the same boundary with their own merger:
 
 ```ts
-import { createDefiner, createMerger } from "@teacss/classes";
+import { createReciper, createMerger } from "@teacss/classes";
 
 const merge = createMerger({ conflicts, plugins });
-export const recipe = createDefiner({ merge });
+export const recipe = createReciper({ merge });
 ```
 
-`createDefiner` and its type-only `RecipeDefiner` return type are intentionally
+`createReciper` and its type-only `Reciper` return type are intentionally
 available only from `@teacss/classes`; the named return type keeps declarations
-for exported integration-owned definers compact. Normal recipe libraries
+for exported integration-owned recipers compact. Normal recipe libraries
 peer-depend on and externalize `teacss`. A custom integration peer-depends on
-`@teacss/classes` and exports the exact definer used for extendable parents.
-Consumers deduplicate the owning integration. Recreating a definer, loading
-another runtime copy or version, or resolving the parent and definer from
+`@teacss/classes` and exports the exact reciper used for extendable parents.
+Consumers deduplicate the owning integration. Recreating a reciper, loading
+another runtime copy or version, or resolving the parent and reciper from
 different provider-package instances breaks extension identity even if the
 declarations and merger are compatible. Deduplicating only `@teacss/classes`
-is insufficient for a duplicated custom-definer provider. `VariantProps`
+is insufficient for a duplicated custom-reciper provider. `VariantProps`
 extraction does not need runtime identity; `extend` does.
 
 ## Runtime Class Merging

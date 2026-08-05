@@ -125,4 +125,4 @@ one-off styling. See [shortcuts](references/syntax.md#shortcuts).
 - Astro, Rsbuild, Bun, PostCSS, and CLI:
   [build integrations](references/integrations.md)
 - VS Code, inspector, and troubleshooting: [tooling](references/tooling.md)
-- Custom merger or definer authors: [integration authors](references/integration-authors.md)
+- Custom merger or reciper authors: [integration authors](references/integration-authors.md)

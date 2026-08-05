@@ -5,7 +5,7 @@ export type ClassProp = {
 };
 
 type RecipeMerger = (this: void, ...inputs: ClassValue[]) => string;
-type RecipeDefinerOptions = {
+type ReciperOptions = {
   readonly apply?: never;
   readonly bind?: never;
   readonly call?: never;
@@ -281,7 +281,7 @@ type RecipeDefinitionField = "className" | "compoundVariants" | "defaultVariants
 type ValidateDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, RecipeDefinitionField>;
 type ValidateInheritedDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, Exclude<RecipeDefinitionField, "className">>;
 
-export type RecipeDefiner = {
+export type Reciper = {
   <const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
     definition: RecipeInference<Style, undefined, Variants, Compounds> & Definition & NoInfer<SingleRecipeDefinition<Style, undefined, Variants, Compounds>> & NoInfer<ValidateDefinitionInput<Definition>>,
   ): TeaSingleRecipe<EffectiveVariants<undefined, Variants>>;
@@ -347,8 +347,8 @@ const CLASS_NAME_BOUNDARY = "definition.className";
 const VARIANTS_BOUNDARY = "definition.variants";
 const DEFAULTS_BOUNDARY = "definition.defaultVariants";
 const COMPOUNDS_BOUNDARY = "definition.compoundVariants";
-const DEFINER_OPTIONS_BOUNDARY = "createDefiner options";
-const DEFINER_MERGE_BOUNDARY = `${DEFINER_OPTIONS_BOUNDARY}.merge`;
+const RECIPER_OPTIONS_BOUNDARY = "createReciper options";
+const RECIPER_MERGE_BOUNDARY = `${RECIPER_OPTIONS_BOUNDARY}.merge`;
 const RECIPE_PROPS_BOUNDARY = "recipe props";
 const CLASS_NAME_FIELD = "className";
 const CLASS_KEYS_FIELD = "classKeys";
@@ -769,7 +769,7 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
     const extend = readOwnEnumerableField(definition, "extend", "definition.extend");
     if (extend !== undefined) {
       if (typeof extend !== "function" || (parent = registry.get(extend)) === undefined) {
-        throw recipeError("definition.extend", "expected a recipe from this exact definer");
+        throw recipeError("definition.extend", "expected a recipe from this exact reciper");
       }
     }
   }
@@ -956,16 +956,16 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
   );
 }
 
-export function createDefiner<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): RecipeDefiner;
-export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner;
-export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner {
-  const keys = assertSchemaRecord(options, DEFINER_OPTIONS_BOUNDARY);
+export function createReciper<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): Reciper;
+export function createReciper(options: ReciperOptions): Reciper;
+export function createReciper(options: ReciperOptions): Reciper {
+  const keys = assertSchemaRecord(options, RECIPER_OPTIONS_BOUNDARY);
   for (const key of keys) {
-    if (key !== "merge") throw recipeError(DEFINER_OPTIONS_BOUNDARY, `unknown field ${JSON.stringify(key)}`);
+    if (key !== "merge") throw recipeError(RECIPER_OPTIONS_BOUNDARY, `unknown field ${JSON.stringify(key)}`);
   }
-  if (!keys.includes("merge")) throw recipeError(DEFINER_MERGE_BOUNDARY, REQUIRED_OWN_FIELD);
-  const mergeValue = readOwnEnumerableField(options, "merge", DEFINER_MERGE_BOUNDARY);
-  if (typeof mergeValue !== "function") throw recipeError(DEFINER_MERGE_BOUNDARY, "expected a callable merger");
+  if (!keys.includes("merge")) throw recipeError(RECIPER_MERGE_BOUNDARY, REQUIRED_OWN_FIELD);
+  const mergeValue = readOwnEnumerableField(options, "merge", RECIPER_MERGE_BOUNDARY);
+  if (typeof mergeValue !== "function") throw recipeError(RECIPER_MERGE_BOUNDARY, "expected a callable merger");
   const merge = mergeValue as RecipeMerger;
 
   const registry = new WeakMap<Function, CompiledPlan>();
@@ -974,5 +974,5 @@ export function createDefiner(options: RecipeDefinerOptions): RecipeDefiner {
     const recipe = createRecipe(plan, merge);
     registry.set(recipe, plan);
     return recipe;
-  }) as RecipeDefiner;
+  }) as Reciper;
 }
