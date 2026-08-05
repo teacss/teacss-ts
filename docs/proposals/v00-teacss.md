@@ -599,6 +599,15 @@ merger, and there is no `merger` option alias. The type-only
 declaration builds can name an integration-owned definer without expanding its
 generic contract.
 
+`@teacss/classes` also exports the attribute helper
+`omitOwnedAttributes(attributes, ownedNames)`: it returns a shallow copy of
+`attributes` without the entries whose names appear in `ownedNames`, compared
+case-insensitively (HTML attribute names are case-insensitive). The input is
+not mutated, only own enumerable entries are copied, and symbol-keyed entries
+are preserved. Component authors use it to strip component-owned attributes
+before spreading the rest onto an element. It is not exported from the
+default `teacss` entry.
+
 Each definer owns a private exact-identity extension registry. Recreating a
 custom definer with the same merger, loading another physical or versioned
 runtime, or using a parent and definer from different loaded provider-package
