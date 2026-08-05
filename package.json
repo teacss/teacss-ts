@@ -37,7 +37,7 @@
     "release": "node scripts/release.mjs",
     "release:vscode": "node scripts/release-vscode.mjs",
     "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\"",
-    "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --parallel --only-failures",
+    "test": "node scripts/test-runner.mjs",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
     "test:serial": "bun test",
     "typecheck": "bun node_modules/typescript-7/bin/tsc -p tsconfig.json --noEmit && bun node_modules/typescript-7/bin/tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit",
