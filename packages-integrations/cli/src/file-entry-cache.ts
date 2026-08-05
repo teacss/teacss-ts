@@ -1,4 +1,4 @@
-import { SKIP_END_COMMENT, SKIP_START_COMMENT, type UnmatchedTokenDiagnostic } from "@teacss/core";
+import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 import { applyTransformerPipeline, type createContext } from "@teacss/runtime";
 import type { FileEntryItem } from "./types";
 
@@ -13,10 +13,9 @@ export interface PreparedFileEntry {
   sourceCode: string;
   tokens: Set<string>;
   transformedCode?: string;
-  unmatched: readonly UnmatchedTokenDiagnostic[];
 }
 
-type PreparedFileInput = Omit<PreparedFileEntry, "tokens" | "unmatched">;
+type PreparedFileInput = Omit<PreparedFileEntry, "tokens">;
 
 export interface FileEntryCacheState {
   context?: CliContext;
@@ -102,11 +101,10 @@ async function transformFileInput(ctx: CliContext, source: FileEntryItem): Promi
 
 async function matchFileInput(ctx: CliContext, source: FileEntryItem, prepared: PreparedFileInput, tokenEpoch: number): Promise<PreparedFileEntry> {
   if (isPreparedCurrent(source, prepared) && source.tokens !== undefined && source.tokenEpoch === tokenEpoch) {
-    return { ...prepared, tokens: source.tokens, unmatched: source.unmatched ?? [] };
+    return { ...prepared, tokens: source.tokens };
   }
 
   let tokens = new Set<string>();
-  let unmatched: readonly UnmatchedTokenDiagnostic[] = [];
   if (prepared.input && !source.id.endsWith(".css")) {
     const result = await ctx.generator.generate(prepared.input, {
       preflights: false,
@@ -115,15 +113,13 @@ async function matchFileInput(ctx: CliContext, source: FileEntryItem, prepared: 
       id: source.id,
     });
     tokens = result.matched;
-    unmatched = result.diagnostics.unmatched;
   }
 
   if (isPreparedCurrent(source, prepared)) {
     source.tokenEpoch = tokenEpoch;
     source.tokens = tokens;
-    source.unmatched = unmatched;
   }
-  return { ...prepared, tokens, unmatched };
+  return { ...prepared, tokens };
 }
 
 export async function prepareFileEntry(ctx: CliContext, source: FileEntryItem): Promise<PreparedFileEntry> {

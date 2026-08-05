@@ -1,4 +1,4 @@
-import type { CliEntryItem, TeacssPluginContext, UnmatchedTokenDiagnostic, UserConfig } from "@teacss/core";
+import type { CliEntryItem, TeacssPluginContext, UserConfig } from "@teacss/core";
 
 /** Mark some properties as required, leaving others unchanged */
 declare type MarkRequired<T, RK extends keyof T> = Omit<T, RK> & Required<Pick<T, RK>>;
@@ -74,7 +74,7 @@ export interface CliOptions extends CliGenericOptions {
    * Built-in preset to use as a fallback when the resolved config supplies none.
    */
   preset?: "standard";
-  /** Unmatched-token reporting: warn (default), error (fail the build), or off. */
+  /** Opt-in unmatched-token reporting: warn, error (fail the build), or off (default). */
   unmatched?: "warn" | "error" | "off";
 }
 
@@ -104,6 +104,5 @@ export interface FileEntryItem {
   /** Global transform epoch used to validate the cached matched-token set. */
   tokenEpoch?: number;
   tokens?: Set<string>;
-  unmatched?: readonly UnmatchedTokenDiagnostic[];
   transformedCode?: string;
 }

@@ -123,12 +123,16 @@ token set -> parse -> condition resolution -> normalization
   (`::-`/`:-` at a real pseudo position), which always emit as their own rule
   so a foreign-vendor pseudo cannot drop an unrelated selector's rule. Internal
   layers can optionally emit as native CSS `@layer`s.
-- Generation returns layered CSS, matched-token data, and
-  `diagnostics.unmatched` — token-shaped candidates that matched no rule, with
-  lazily computed near-miss suggestions. The `unmatched` config option
-  (`"warn" | "error" | "off"`, core default `"off"`) reports them; build
-  integrations default to `"warn"`, and the CLI adds `--unmatched <mode>` with
-  `error` failing the build. Unmatched or unsupported values emit no CSS.
+- Generation returns layered CSS and matched-token data. Unmatched or
+  unsupported values emit no CSS and stay silent by default. The opt-in
+  `unmatched` config option (`"warn" | "error"`, default `"off"` everywhere —
+  core, integrations, and the CLI's `--unmatched <mode>`) collects
+  token-shaped candidates that matched no rule onto `diagnostics.unmatched`
+  with lazily computed near-miss suggestions; only candidates with a known or
+  near-known prefix are reported, blocklisted and matched-but-empty tokens
+  never are, and `"error"` fails generation after listing the full set. With
+  the default `"off"` nothing is collected and generation pays no diagnostic
+  cost.
 - `generate()` expands group syntax (`{a;b}@cond`) in explicit token-list
   inputs exactly as the source scanner does, so API validation matches build
   behavior.
@@ -278,8 +282,10 @@ same property wins the cascade.
 
 Standard keyword vocabularies keep the escape hatch open: every direct
 `prefix → property` rule accepts `[…]` and `$var` forms validated
-syntactically only (balanced brackets, parentheses, and quotes), never against
-the keyword table. `position-vis:*` accepts both Anchor Positioning keyword
+syntactically only (balanced brackets, parentheses, braces, and quotes, and no
+top-level `;`), never against the keyword table — bracket values are emitted
+verbatim, so static `valueMap` normalizations such as `grid-auto-flow:row-dense`
+→ `row dense` do not apply inside `[…]`. `position-vis:*` accepts both Anchor Positioning keyword
 generations (`anchor-valid`/`anchor-visible` and the shipped-browser
 `anchors-valid`/`anchors-visible`), each emitted verbatim. `letter-spacing:*`
 carries the optical `Nx` ladder paired with `font-size:Nx` (larger steps are

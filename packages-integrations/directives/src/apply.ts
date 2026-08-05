@@ -1,4 +1,5 @@
 import { expandVariantGroup, splitClassTokens } from "@teacss/core";
+import { transformThemeFn } from "@teacss/rule-helpers";
 import type { CssNode, Rule, SelectorList } from "css-tree";
 import { generate } from "css-tree";
 import { type ApplyHost, formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "./apply-core";
@@ -68,6 +69,11 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
   if (!body) return;
 
   body = removeComments(body);
+
+  // Resolve `theme()` before token parsing: the utility bodies are emitted
+  // from this text, and the tree-walking function handler cannot reach into a
+  // removed declaration.
+  body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true);
 
   const classNames = splitClassTokens(expandVariantGroup(body));
 

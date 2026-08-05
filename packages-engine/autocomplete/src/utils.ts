@@ -70,6 +70,7 @@ function findTagStart(text: string): TagStart | undefined {
   let latest: TagStart | undefined;
   let markupContext = false;
   let quote: string | undefined;
+  let braceDepth = 0;
   let index = 0;
   while (index < text.length) {
     if (latest) {
@@ -79,7 +80,13 @@ function findTagStart(text: string): TagStart | undefined {
         else if (character === quote) quote = undefined;
       } else if (character === '"' || character === "'") {
         quote = character;
-      } else if (character === ">") {
+      } else if (character === "{") {
+        // JSX expression container: a `>` inside (`onClick={() => go()}`,
+        // `hidden={a > b}`) does not close the tag.
+        braceDepth++;
+      } else if (character === "}") {
+        if (braceDepth > 0) braceDepth--;
+      } else if (character === ">" && braceDepth === 0) {
         latest = undefined;
         markupContext = true;
       }
@@ -100,7 +107,10 @@ function findTagStart(text: string): TagStart | undefined {
     if (index < text.length && !/[\s/>]/.test(text.charAt(index))) continue;
 
     const name = text.slice(nameStart, index);
-    if (isLikelyMarkupStart(text, start, name, markupContext)) latest = { name, start };
+    if (isLikelyMarkupStart(text, start, name, markupContext)) {
+      latest = { name, start };
+      braceDepth = 0;
+    }
   }
   return latest;
 }

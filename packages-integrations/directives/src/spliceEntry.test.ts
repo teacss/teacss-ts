@@ -6,8 +6,8 @@ describe("spliceEntry", () => {
     expect(spliceEntry(`@teacss;`, `.a{color:red}`)).toBe(`.a{color:red}`);
   });
 
-  test("@preset / @source / @custom are stripped; @recipe is left as ordinary unsupported CSS", () => {
-    const out = spliceEntry(`@preset "@teacss/preset-standard";\n@source "./src/**";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@recipe btn { @apply p:4; }\n@teacss;`, `LAYERS`);
+  test("@preset / @source / @shortcut / @custom are stripped; @recipe is left as ordinary unsupported CSS", () => {
+    const out = spliceEntry(`@preset "@teacss/preset-standard";\n@source "./src/**";\n@shortcut popup-surface "p:1 rd:2x";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@recipe btn { @apply p:4; }\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@preset");
     expect(out).not.toContain("@source");
     expect(out).not.toContain("@custom");

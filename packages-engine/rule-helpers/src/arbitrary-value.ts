@@ -42,25 +42,40 @@ function hasBalancedSquareBrackets(value: string): boolean {
   return depth === 0;
 }
 
-// An unclosed `(` in an emitted declaration swallows the rule's closing brace
-// and every following rule, so CSS-value fragments must balance parentheses.
-// Quoted strings and escapes are exempt, matching the bracket scan above.
-function hasBalancedParentheses(value: string): boolean {
-  let depth = 0;
-  let quote: string | undefined;
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
+// Emitted declaration values must not be able to break out of their rule: an
+// unclosed `(` swallows the closing brace and every following rule, an
+// unbalanced `{`/`}` or a top-level `;` splices new declarations or rules into
+// the sheet. Quoted strings and escapes are exempt; `;` is only rejected at
+// paren/brace depth 0 so `url(data:image/png;base64,…)` stays writable. Like
+// the bracket scan above, an unterminated quote replays its trailing region
+// without quote state instead of hiding the rest of the value.
+function hasSafeDeclarationStructure(value: string): boolean {
+  const scan = (start: number, honorQuotes: boolean): boolean | number => {
+    let depth = 0;
+    let quote: string | undefined;
+    for (let index = start; index < value.length; index++) {
+      const character = value[index];
+      if (quote) {
+        if (character === "\\") index++;
+        else if (character === quote) quote = undefined;
+        continue;
+      }
+      if (honorQuotes && (character === '"' || character === "'")) quote = character;
+      else if (character === "\\") index++;
+      else if (character === "(" || character === "{") depth++;
+      else if (character === ")" || character === "}") {
+        if (--depth < 0) return false;
+      } else if (character === ";" && depth === 0) return false;
     }
-    if (character === '"' || character === "'") quote = character;
-    else if (character === "\\") index++;
-    else if (character === "(") depth++;
-    else if (character === ")" && --depth < 0) return false;
-  }
-  return depth === 0;
+    if (quote !== undefined) return value.length;
+    return depth === 0;
+  };
+
+  const result = scan(0, true);
+  if (typeof result === "boolean") return result;
+  // Unterminated quote: replay from the start without quote handling so the
+  // odd quote (e.g. `url(/img/o'brien.png)`) cannot mask real structure.
+  return scan(0, false) === true;
 }
 
 /** @internal Return a plain bracket body only when decoding cannot change it. */
@@ -77,11 +92,14 @@ function decodePlainArbitraryValue(value: string): string | undefined {
       case 40: // (
       case 41: // )
       case 58: // :
+      case 59: // ;
       case 91: // [
       case 92: // \
       case 93: // ]
       case 95: // _
       case 96: // `
+      case 123: // {
+      case 125: // }
         return;
     }
   }
@@ -335,12 +353,14 @@ function decode(value: string): string | undefined {
   if (!fragment || fragment === '=""' || !hasBalancedSquareBrackets(fragment)) return;
 
   const hintedType = type?.[1];
-  // The literal hints keep the fragment as text — a bare dashed identifier
+  // The `quoted:` hint emits a quoted, escaped CSS string — structurally inert.
+  if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
+  // Everything else — including the raw-text `string:` hint — lands unquoted
+  // in a declaration value and must not be able to break out of it.
+  if (!hasSafeDeclarationStructure(fragment)) return;
+  // The literal hint keeps the fragment as text — a bare dashed identifier
   // must not be rewritten into a var() reference inside a string.
   if (hintedType === "string") return decodePlainUnderscores(fragment);
-  if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
-
-  if (!hasBalancedParentheses(fragment)) return;
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   return normalizeMathFunctions(decodeUnderscores(fragment));
 }

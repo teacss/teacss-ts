@@ -909,15 +909,21 @@ function resolveStyle(plan: CompiledPlan, partIndex: number, captured: readonly 
   return output;
 }
 
+// The snapshot objects keep `Object.prototype` so the public
+// `Readonly<Record<…>>` typing holds (`hasOwnProperty` etc. work); axis names
+// that collide with prototype members — including `__proto__` — are written
+// with `defineProperty`, which creates own data properties unconditionally.
+function setIntrospectionField<Value>(target: Record<string, Value>, key: string, value: Value): void {
+  Object.defineProperty(target, key, { value, configurable: true, enumerable: true, writable: true });
+}
+
 function buildRecipeIntrospection(plan: CompiledPlan): RecipeIntrospection {
-  // Null prototypes keep `__proto__`-named axes safe; freezing detaches the
-  // snapshot from the recipe's internal plan.
-  const variants: Record<string, readonly string[]> = Object.create(null);
-  for (const variant of plan.variants) variants[variant.name] = Object.freeze(Object.keys(variant.choices));
-  const defaults: Record<string, string> = Object.create(null);
+  const variants: Record<string, readonly string[]> = {};
+  for (const variant of plan.variants) setIntrospectionField(variants, variant.name, Object.freeze(Object.keys(variant.choices)));
+  const defaults: Record<string, string> = {};
   for (let index = 0; index < plan.variants.length; index++) {
     const state = plan.defaultStates[index];
-    if (typeof state === "string") defaults[plan.variants[index].name] = state;
+    if (typeof state === "string") setIntrospectionField(defaults, plan.variants[index].name, state);
   }
   return Object.freeze({
     elements: Object.freeze([...plan.partNames]),

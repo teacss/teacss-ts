@@ -894,6 +894,24 @@ describe("defaults", () => {
     expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
   });
 
+  it("keeps anonymous-extraction tokens across later module extractions and reloads", async () => {
+    const ctx = createContext({
+      extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
+    });
+    await ctx.ready;
+    await ctx.extract("anonymous-token");
+    await ctx.extract("module-token", "app.tsx");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["anonymous-token", "module-token"]);
+
+    await ctx.reloadConfig();
+    expect(Array.from(ctx.tokens).sort()).toEqual(["anonymous-token", "module-token"]);
+
+    // A deleted anonymous token stays deleted through the next rebuild.
+    ctx.tokens.delete("anonymous-token");
+    await ctx.extract("second-token", "second.tsx");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["module-token", "second-token"]);
+  });
+
   it("rebuilds before a first module when the public token set was mutated", async () => {
     const ctx = createContext({
       extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],

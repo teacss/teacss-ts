@@ -19,6 +19,26 @@ it("expands @apply into the utilities' declarations", async () => {
   expect(out).not.toContain("@apply");
 });
 
+it("resolves theme() inside @apply arbitrary values", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()], theme: { colors: { brand: { 500: "#0f766e" } } } });
+
+  const plain = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]; }');
+  await transformDirectives(plain, generator, {}, "test.css");
+  expect(plain.toString()).toContain("background-color:#0f766e");
+  expect(plain.toString()).not.toContain("theme(");
+
+  const variable = new MagicString('.btn{ --at-apply: bg-color:[theme("colors.brand.500")]; }');
+  await transformDirectives(variable, generator, {}, "test.css");
+  expect(variable.toString()).toContain("background-color:#0f766e");
+  expect(variable.toString()).not.toContain("theme(");
+
+  const conditioned = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500")]@hover; }');
+  await transformDirectives(conditioned, generator, {}, "test.css");
+  expect(conditioned.toString()).toContain(":hover");
+  expect(conditioned.toString()).toContain("background-color:#0f766e");
+  expect(conditioned.toString()).not.toContain("theme(");
+});
+
 it("preserves URL slashes inside an arbitrary @apply value", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply bg-image:[url(https://example.com/a.png)]; }");

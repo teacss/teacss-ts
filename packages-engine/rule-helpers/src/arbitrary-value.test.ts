@@ -47,13 +47,27 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[quoted:--a_b]")).toEqual('"--a b"');
   });
 
-  it("rejects unbalanced parentheses outside strings, which would swallow following rules", () => {
+  it("rejects values that could break out of their declaration, in every unquoted path", () => {
     expect(decodeArbitraryValue("[a(b]")).toEqual(undefined);
     expect(decodeArbitraryValue("[a)b]")).toEqual(undefined);
     expect(decodeArbitraryValue("[url(x)]")).toEqual("url(x)");
     expect(decodeArbitraryValue("['(']")).toEqual("'('");
+    // The raw-text `string:` hint is just as unquoted as the plain path.
+    expect(decodeArbitraryValue("[string:a(b]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[string:x;}.evil{color:red]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[x;}.evil{color:red]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[a;b]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[}x{]")).toEqual(undefined);
+    // The `quoted:` hint emits an escaped CSS string — structurally inert.
     expect(decodeArbitraryValue("[quoted:a(b]")).toEqual('"a(b"');
-    expect(decodeArbitraryValue("[string:a(b]")).toEqual("a(b");
+    expect(decodeArbitraryValue("[quoted:x;}.evil{]")).toEqual('"x;}.evil{"');
+    // Semicolons inside parens stay writable (data URIs), as do balanced braces.
+    expect(decodeArbitraryValue("[url(data:image/png;base64,AAA=)]")).toEqual("url(data:image/png;base64,AAA=)");
+    expect(decodeArbitraryValue("[string:{a:1}]")).toEqual("{a:1}");
+    // An unterminated quote replays the tail instead of masking real structure.
+    expect(decodeArbitraryValue("[url(/img/o'brien.png)]")).toEqual("url(/img/o'brien.png)");
+    expect(decodeArbitraryValue("[url(/img/rock'n'roll.png)]")).toEqual("url(/img/rock'n'roll.png)");
+    expect(decodeArbitraryValue("[o'brien(]")).toEqual(undefined);
   });
 
   it("keeps variable, quote, bracket, and malformed handling unchanged", () => {

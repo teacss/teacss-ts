@@ -47,7 +47,7 @@ describe("bounded edit distance", () => {
 
 describe("generate() diagnostics", () => {
   it("reports unmatched token-shaped candidates with near-miss suggestions", async () => {
-    const generator = await createGenerator({ rules: RULES });
+    const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
     const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "align-items:flex-start", "overscroll-behavior:contain", "h:0", "card", "active"], { preflights: false });
 
     const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
@@ -60,10 +60,43 @@ describe("generate() diagnostics", () => {
   });
 
   it("keeps diagnostics off the warning path by default and excludes blocklisted tokens", async () => {
-    const generator = await createGenerator({ rules: RULES, blocklist: ["nope:blocked"], warn: false });
-    const result = await generator.generate(["nope:blocked", "nope:unmatched"], { preflights: false });
+    const generator = await createGenerator({ rules: RULES, blocklist: ["align-items:blocked"], unmatched: "warn", warn: false });
+    const result = await generator.generate(["align-items:blocked", "align-items:startt"], { preflights: false });
 
-    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual(["nope:unmatched"]);
+    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual(["align-items:startt"]);
+  });
+
+  it("stays silent and collects nothing under the default off mode", async () => {
+    const generator = await createGenerator({ rules: RULES });
+    const result = await generator.generate(["text-decoration-line:underline", "align-items:flex-start"], { preflights: false });
+
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
+  it("never diagnoses import specifiers, URLs, or unrelated word:word noise", async () => {
+    const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
+    const result = await generator.generate(["node:fs", "bun:test", "https://example.com/docs", "a:1", "fix:later", "mailto:hi@example.com"], { preflights: false });
+
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
+  it("does not diagnose a token whose exact static rule matched but emitted nothing, and never suggests the token itself", async () => {
+    const generator = await createGenerator({ rules: [...RULES, ["empty:body", {}] as [string, Record<string, string>]], unmatched: "warn", warn: false });
+    const result = await generator.generate(["empty:body"], { preflights: false });
+
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
+  it("refreshes suggestions after an in-place rule change on a mutable config", async () => {
+    const generator = await createGenerator({ warn: false });
+    await generator.setConfig({ rules: [["align-items:start", { "align-items": "start" }]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["align-items:startt"], { preflights: false })).diagnostics.unmatched[0]?.suggestions).toEqual(["align-items:start"]);
+
+    const mutableRules = generator.config.rules as unknown as [string, Record<string, string>][];
+    mutableRules.splice(0, mutableRules.length);
+    mutableRules.push(["align-items:center", { "align-items": "center" }]);
+    const refreshed = await generator.generate(["align-items:centerr"], { preflights: false });
+    expect(refreshed.diagnostics.unmatched[0]?.suggestions).toEqual(["align-items:center"]);
   });
 
   it("throws with the full list in error mode", async () => {

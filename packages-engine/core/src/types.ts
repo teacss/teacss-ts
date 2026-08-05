@@ -714,10 +714,12 @@ export interface GeneratorOptions {
 
 export interface UserOnlyOptions<Theme extends object = object> {
   /**
-   * How to report token-shaped candidates that match no rule. `"warn"` logs
-   * each once with near-miss suggestions, `"error"` throws after the full
-   * list is collected, `"off"` only records them on
-   * `GenerateResult.diagnostics`.
+   * Opt-in reporting for token-shaped candidates that match no rule. With the
+   * default `"off"`, unmatched tokens stay silent, nothing is collected, and
+   * generation pays no diagnostic cost. `"warn"` logs each once with
+   * near-miss suggestions (respecting `warn: false`); `"error"` throws after
+   * the full list is collected. `GenerateResult.diagnostics` is populated
+   * only when this option is enabled.
    *
    * @default "off"
    */
@@ -959,7 +961,7 @@ export interface GenerateResult<T = Set<string>> {
   getLayers: (includes?: string[], excludes?: string[]) => string;
   setLayer: (layer: string, callback: (content: string) => Awaitable<string>) => Promise<string>;
   matched: T;
-  /** Token-shaped candidates that matched no rule; suggestions compute lazily on first read. */
+  /** Token-shaped candidates that matched no rule; populated only when the opt-in `unmatched` option is enabled, suggestions compute lazily on first read. */
   diagnostics: GenerateDiagnostics;
 }
 
