@@ -55,19 +55,19 @@ function assertClassNameModes() {
   void (0 as unknown as SingleResult);
   void (0 as unknown as SingleVariantKeys);
 
-  const multipart = typeTestDefiner({
+  const multiElement = typeTestDefiner({
     className: {
       container: "d:grid",
       header: "font-weight:700",
     },
   });
-  const multipartResult = multipart();
+  const multiElementResult = multiElement();
 
-  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "container" | "header">>;
-  void (0 as unknown as MultipartResultKeys);
+  type MultiElementResultKeys = Assert<Equal<keyof typeof multiElementResult, "container" | "header">>;
+  void (0 as unknown as MultiElementResultKeys);
 
   // @ts-expect-error Multi-element recipe calls keep caller classes on a resolver.
-  multipart({ className: "p:4" });
+  multiElement({ className: "p:4" });
 
   // @ts-expect-error The superseded top-level parts field is not a recipe definition field.
   typeTestDefiner({ parts: { root: "" } });
@@ -88,7 +88,7 @@ function assertClassNameModes() {
     },
   });
   const multiChild = typeTestDefiner({
-    extend: multipart,
+    extend: multiElement,
     className: {
       icon: "inline-size:4x",
     },
@@ -102,7 +102,7 @@ function assertClassNameModes() {
   typeTestDefiner({ extend: single, className: { icon: "" } });
 
   // @ts-expect-error Multi-element parents cannot be extended by string className values.
-  typeTestDefiner({ extend: multipart, className: "" });
+  typeTestDefiner({ extend: multiElement, className: "" });
 
   // @ts-expect-error Single-element variant outputs must be primitive strings.
   typeTestDefiner({ className: "", variants: { tone: { neutral: ["p:2"] } } });
@@ -344,7 +344,7 @@ function assertNamedInterfaceInputs() {
   // @ts-expect-error An invalid value cannot hide behind a safe union branch.
   typeTestDefiner({ className: styles, variants: unionInvalidValueVariants });
 
-  // @ts-expect-error Open choice targets cannot promise that every runtime key is a part.
+  // @ts-expect-error Open choice targets cannot promise that every runtime key is a slot.
   typeTestDefiner({ className: styles, variants: openInvalidVariants });
 
   // @ts-expect-error Named compound outputs reject unknown class targets.
@@ -452,7 +452,7 @@ function assertClassNamesAndTargets() {
   // @ts-expect-error This object-mode recipe has no variant selections.
   rootOnly({ tone: undefined });
 
-  const multipart = typeTestDefiner({
+  const multiElement = typeTestDefiner({
     className: {
       root: "d:flex",
       icon: "inline-size:4x",
@@ -485,31 +485,31 @@ function assertClassNamesAndTargets() {
       },
     ],
   });
-  const multipartResult = multipart({ tone: "accent" });
+  const multiElementResult = multiElement({ tone: "accent" });
 
-  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "root" | "icon" | "label" | "0">>;
-  type MultipartVariantKeys = Assert<Equal<keyof VariantProps<typeof multipart>, "tone" | "compoundOnly">>;
-  type MultipartTone = Assert<Equal<VariantProps<typeof multipart>["tone"], "neutral" | "accent" | null | undefined>>;
-  void (0 as unknown as MultipartResultKeys);
-  void (0 as unknown as MultipartVariantKeys);
-  void (0 as unknown as MultipartTone);
+  type MultiElementResultKeys = Assert<Equal<keyof typeof multiElementResult, "root" | "icon" | "label" | "0">>;
+  type MultiElementVariantKeys = Assert<Equal<keyof VariantProps<typeof multiElement>, "tone" | "compoundOnly">>;
+  type MultiElementTone = Assert<Equal<VariantProps<typeof multiElement>["tone"], "neutral" | "accent" | null | undefined>>;
+  void (0 as unknown as MultiElementResultKeys);
+  void (0 as unknown as MultiElementVariantKeys);
+  void (0 as unknown as MultiElementTone);
 
-  multipartResult.root({ compoundOnly: "on" });
-  multipartResult.icon({ tone: "accent", compoundOnly: "on", className: "opacity:50" });
-  multipartResult.label({ tone: null });
-  multipartResult[0]({ tone: "neutral" });
+  multiElementResult.root({ compoundOnly: "on" });
+  multiElementResult.icon({ tone: "accent", compoundOnly: "on", className: "opacity:50" });
+  multiElementResult.label({ tone: null });
+  multiElementResult[0]({ tone: "neutral" });
 
   // @ts-expect-error Recipe result mappings are readonly.
-  multipartResult.root = () => "";
+  multiElementResult.root = () => "";
 
   // @ts-expect-error Style resolver props reject the reserved class alias.
-  multipartResult.root({ class: "p:2" });
+  multiElementResult.root({ class: "p:2" });
 
   // @ts-expect-error Recipe props reject unknown variants.
-  multipart({ unknown: "value" });
+  multiElement({ unknown: "value" });
 
   // @ts-expect-error Style resolver props reject unknown variants.
-  multipartResult.icon({ unknown: "value" });
+  multiElementResult.icon({ unknown: "value" });
 
   // @ts-expect-error Standalone definitions require className.
   typeTestDefiner({});
@@ -1187,7 +1187,7 @@ function assertExtensionInferenceWithoutClassName() {
   void (0 as unknown as SingleTone);
   void (0 as unknown as InheritedSingleTone);
 
-  const multipartParent = typeTestDefiner({
+  const multiElementParent = typeTestDefiner({
     className: {
       control: "d:flex",
       icon: "inline-size:4x",
@@ -1200,8 +1200,8 @@ function assertExtensionInferenceWithoutClassName() {
       },
     },
   });
-  const multipartChild = typeTestDefiner({
-    extend: multipartParent,
+  const multiElementChild = typeTestDefiner({
+    extend: multiElementParent,
     variants: {
       tone: {
         accent: {
@@ -1229,11 +1229,11 @@ function assertExtensionInferenceWithoutClassName() {
       },
     ],
   });
-  const inheritedMultipart = typeTestDefiner({
-    extend: multipartParent,
+  const inheritedMultiElement = typeTestDefiner({
+    extend: multiElementParent,
   });
   const variantsOnlyChild = typeTestDefiner({
-    extend: multipartParent,
+    extend: multiElementParent,
     variants: {
       density: {
         comfortable: {
@@ -1243,7 +1243,7 @@ function assertExtensionInferenceWithoutClassName() {
     },
   });
   const compoundsOnlyChild = typeTestDefiner({
-    extend: multipartParent,
+    extend: multiElementParent,
     compoundVariants: [
       {
         tone: "neutral",
@@ -1254,35 +1254,35 @@ function assertExtensionInferenceWithoutClassName() {
     ],
   });
   const defaultsOnlyChild = typeTestDefiner({
-    extend: multipartParent,
+    extend: multiElementParent,
     defaultVariants: {
       tone: "neutral",
     },
   });
-  const multipartResult = multipartChild({
+  const multiElementResult = multiElementChild({
     tone: "neutral",
     size: "compact",
   });
-  const inheritedMultipartResult = inheritedMultipart({
+  const inheritedMultiElementResult = inheritedMultiElement({
     tone: "neutral",
   });
 
-  multipartResult.control({ tone: "accent", size: "compact" });
-  multipartResult.icon({ tone: "neutral", className: "opacity:50" });
+  multiElementResult.control({ tone: "accent", size: "compact" });
+  multiElementResult.icon({ tone: "neutral", className: "opacity:50" });
   variantsOnlyChild({ tone: "neutral", density: "comfortable" }).control();
   compoundsOnlyChild({ tone: "neutral" }).icon();
   defaultsOnlyChild().control();
 
-  type MultipartResultKeys = Assert<Equal<keyof typeof multipartResult, "control" | "icon">>;
-  type InheritedMultipartResultKeys = Assert<Equal<keyof typeof inheritedMultipartResult, "control" | "icon">>;
-  type MultipartVariantKeys = Assert<Equal<keyof VariantProps<typeof multipartChild>, "tone" | "size">>;
-  type MultipartTone = Assert<Equal<VariantProps<typeof multipartChild>["tone"], "neutral" | "accent" | null | undefined>>;
-  type InheritedMultipartTone = Assert<Equal<VariantProps<typeof inheritedMultipart>["tone"], "neutral" | null | undefined>>;
-  void (0 as unknown as MultipartResultKeys);
-  void (0 as unknown as InheritedMultipartResultKeys);
-  void (0 as unknown as MultipartVariantKeys);
-  void (0 as unknown as MultipartTone);
-  void (0 as unknown as InheritedMultipartTone);
+  type MultiElementResultKeys = Assert<Equal<keyof typeof multiElementResult, "control" | "icon">>;
+  type InheritedMultiElementResultKeys = Assert<Equal<keyof typeof inheritedMultiElementResult, "control" | "icon">>;
+  type MultiElementVariantKeys = Assert<Equal<keyof VariantProps<typeof multiElementChild>, "tone" | "size">>;
+  type MultiElementTone = Assert<Equal<VariantProps<typeof multiElementChild>["tone"], "neutral" | "accent" | null | undefined>>;
+  type InheritedMultiElementTone = Assert<Equal<VariantProps<typeof inheritedMultiElement>["tone"], "neutral" | null | undefined>>;
+  void (0 as unknown as MultiElementResultKeys);
+  void (0 as unknown as InheritedMultiElementResultKeys);
+  void (0 as unknown as MultiElementVariantKeys);
+  void (0 as unknown as MultiElementTone);
+  void (0 as unknown as InheritedMultiElementTone);
 
   const standaloneWithoutClassName = {
     variants: {
@@ -1295,12 +1295,12 @@ function assertExtensionInferenceWithoutClassName() {
   // @ts-expect-error Standalone definitions still require className.
   typeTestDefiner(standaloneWithoutClassName);
 
-  const otherMultipartParent = typeTestDefiner({
+  const otherMultiElementParent = typeTestDefiner({
     className: {
       label: "",
     },
   });
-  const unionParent = Math.random() > 0.5 ? multipartParent : otherMultipartParent;
+  const unionParent = Math.random() > 0.5 ? multiElementParent : otherMultiElementParent;
 
   // @ts-expect-error A union-valued parent must be narrowed before inheriting className.
   typeTestDefiner({ extend: unionParent });
@@ -1310,22 +1310,22 @@ function assertExtensionInferenceWithoutClassName() {
 }
 
 function assertStableDefinitionSchemas() {
-  const optionalParts: {
+  const optionalSlots: {
     root: string;
     icon?: string;
   } = {
     root: "",
   };
-  const openParts: Record<string, string> & { root: string } = {
+  const openSlots: Record<string, string> & { root: string } = {
     root: "",
   };
   const numericOpenParts: Record<number, string> & { root: string } = {
     root: "",
   };
-  const templateOpenParts: { root: string } & { [Name: `part-${string}`]: string } = {
+  const templateOpenSlots: { root: string } & { [Name: `slot-${string}`]: string } = {
     root: "",
   };
-  const unionParts = (
+  const unionSlots = (
     Math.random() > 0.5
       ? {
           root: "",
@@ -1424,19 +1424,19 @@ function assertStableDefinitionSchemas() {
   const optionalParent = Math.random() > 0.5 ? firstParent : undefined;
 
   // @ts-expect-error Optional class keys can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: optionalParts });
+  typeTestDefiner({ className: optionalSlots });
 
-  // @ts-expect-error Open string part indexes can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: openParts });
+  // @ts-expect-error Open string slot indexes can promise resolvers absent from the runtime snapshot.
+  typeTestDefiner({ className: openSlots });
 
-  // @ts-expect-error Open numeric part indexes can promise resolvers absent from the runtime snapshot.
+  // @ts-expect-error Open numeric slot indexes can promise resolvers absent from the runtime snapshot.
   typeTestDefiner({ className: numericOpenParts });
 
-  // @ts-expect-error Template part indexes can promise resolvers absent from the runtime snapshot.
-  typeTestDefiner({ className: templateOpenParts });
+  // @ts-expect-error Template slot indexes can promise resolvers absent from the runtime snapshot.
+  typeTestDefiner({ className: templateOpenSlots });
 
-  // @ts-expect-error Union-valued part schemas do not have one stable runtime key set.
-  typeTestDefiner({ className: unionParts });
+  // @ts-expect-error Union-valued slot schemas do not have one stable runtime key set.
+  typeTestDefiner({ className: unionSlots });
 
   // @ts-expect-error Optional variant keys can promise selectors absent from the runtime snapshot.
   typeTestDefiner({ className: { root: "" }, variants: optionalVariants });
@@ -1475,7 +1475,7 @@ function assertStableDefinitionSchemas() {
   typeTestDefiner({ extend: optionalParent, className: { root: "" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own class key.
-  typeTestDefiner({ className: { root: "", __proto__: "not-an-own-part" } });
+  typeTestDefiner({ className: { root: "", __proto__: "not-an-own-slot" } });
 
   // @ts-expect-error Ordinary object-literal __proto__ syntax does not create an own variant key.
   typeTestDefiner({ className: { root: "" }, variants: { __proto__: { enabled: {} } } });
@@ -1491,22 +1491,22 @@ function assertReservedAndUnknownFields() {
   // @ts-expect-error Variant names must contain a non-whitespace character.
   typeTestDefiner({ className: { root: "" }, variants: { "\n": { compact: {} } } });
 
-  // @ts-expect-error class is a reserved part name.
+  // @ts-expect-error class is a reserved slot name.
   typeTestDefiner({ className: { root: "", class: "" } });
 
-  // @ts-expect-error className is a reserved part name.
+  // @ts-expect-error className is a reserved slot name.
   typeTestDefiner({ className: { root: "", className: "" } });
 
-  // @ts-expect-error then is a reserved part name.
+  // @ts-expect-error then is a reserved slot name.
   typeTestDefiner({ className: { root: "", then: "" } });
 
-  // @ts-expect-error toJSON is a reserved part name.
+  // @ts-expect-error toJSON is a reserved slot name.
   typeTestDefiner({ className: { root: "", toJSON: "" } });
 
-  // @ts-expect-error toString is a reserved part name.
+  // @ts-expect-error toString is a reserved slot name.
   typeTestDefiner({ className: { root: "", toString: "" } });
 
-  // @ts-expect-error valueOf is a reserved part name.
+  // @ts-expect-error valueOf is a reserved slot name.
   typeTestDefiner({ className: { root: "", valueOf: "" } });
 
   // @ts-expect-error class is a reserved variant name.
@@ -1537,7 +1537,7 @@ function assertReservedAndUnknownFields() {
 function assertOpaqueVariantProps() {
   const plainStringFunction = (_props?: { tone?: "neutral" }) => "classes";
   const lookalikeResultFunction = (_props?: { tone?: "neutral" }) => ({
-    root: (_partProps?: { tone?: "neutral"; className?: string }) => "classes",
+    root: (_slotProps?: { tone?: "neutral"; className?: string }) => "classes",
   });
   type ForgedRecipeState = readonly ["@teacss/classes/recipe-state/v1", "root", { readonly tone: "neutral" }];
   const forgedCarrierFunction = (_marker: "@teacss/classes/recipe-state/v1", _impossible: never): ForgedRecipeState => ["@teacss/classes/recipe-state/v1", "root", { tone: "neutral" }];
@@ -1561,7 +1561,7 @@ function assertOpaqueVariantProps() {
 }
 
 function assertSymbolKeysAreExcluded() {
-  const partSymbol = Symbol("part");
+  const slotSymbol = Symbol("slot");
   const variantSymbol = Symbol("variant");
   const choiceSymbol = Symbol("choice");
   const targetSymbol = Symbol("target");
@@ -1569,7 +1569,7 @@ function assertSymbolKeysAreExcluded() {
   const recipe = typeTestDefiner({
     className: {
       root: "",
-      [partSymbol]: "",
+      [slotSymbol]: "",
     },
     variants: {
       tone: {
