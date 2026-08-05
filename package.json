@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
-    "@devjskit/biome-config": "^0.2.2",
+    "@devjskit/biome-config": "^0.3.0",
     "@devjskit/rimraf": "^1.0.0",
     "@nx/js": "^23.1.0",
     "@rsbuild/core": "^2.1.8",
