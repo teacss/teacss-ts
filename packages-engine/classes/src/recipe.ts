@@ -495,7 +495,7 @@ function cloneVariants(source: readonly VariantPlan[], slotCount: number): Varia
   });
 }
 
-function selectionState(value: unknown, variant: VariantPlan, boundary: string): SelectionState {
+function normalizeSelection(value: unknown, variant: VariantPlan, boundary: string): SelectionState {
   if (value === null) return null;
   if (typeof value === "string") {
     if (!propertyIsEnumerable.call(variant.choices, value)) {
@@ -672,7 +672,7 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
     if (!snapshotHasKey(keys, keySet, variant.name)) continue;
     const boundary = `${DEFAULTS_BOUNDARY}.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
-    if (value !== undefined) defaults[index] = selectionState(value, variant, boundary);
+    if (value !== undefined) defaults[index] = normalizeSelection(value, variant, boundary);
   }
   return defaults;
 }
@@ -680,14 +680,14 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
 function compileConditionStates(value: unknown, variant: VariantPlan, boundary: string): readonly SelectionState[] {
   if (!Array.isArray(value)) {
     if (value === undefined) throw recipeError(boundary, "undefined is not a condition");
-    return [selectionState(value, variant, boundary)];
+    return [normalizeSelection(value, variant, boundary)];
   }
   const values = assertDenseArray(value, boundary, false);
   const states: SelectionState[] = [];
   for (let index = 0; index < values.length; index++) {
     const member = values[index];
     if (member === undefined) throw recipeError(`${boundary}[${index}]`, "undefined is not a condition");
-    appendOwnArrayValue(states, selectionState(member, variant, `${boundary}[${index}]`));
+    appendOwnArrayValue(states, normalizeSelection(member, variant, `${boundary}[${index}]`));
   }
   return states;
 }
@@ -820,7 +820,7 @@ function captureRecipeSelections(props: unknown, plan: CompiledPlan): readonly S
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value === undefined) continue;
     states ??= [...plan.defaultStates];
-    states[index] = selectionState(value, variant, boundary);
+    states[index] = normalizeSelection(value, variant, boundary);
   }
   return states ?? plan.defaultStates;
 }
@@ -857,7 +857,7 @@ function appendFragments(inputs: ClassValue[], inputCount: number, fragments: re
   return inputCount;
 }
 
-function resolveStyle(plan: CompiledPlan, slotIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger, propsBoundary: string, resultBoundary: string): string {
+function resolveSlotStyle(plan: CompiledPlan, slotIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger, propsBoundary: string, resultBoundary: string): string {
   let overrides: (SelectionState | undefined)[] | undefined;
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
@@ -872,7 +872,7 @@ function resolveStyle(plan: CompiledPlan, slotIndex: number, captured: readonly 
       const value = readOwnEnumerableField(record, variant.name, boundary);
       if (value === undefined) continue;
       overrides ??= createInlineBuffer<SelectionState>();
-      setBufferedArrayIndex(overrides, variantIndex, selectionState(value, variant, boundary));
+      setBufferedArrayIndex(overrides, variantIndex, normalizeSelection(value, variant, boundary));
     }
     if (snapshotHasKey(keys, keySet, "className")) {
       callerClassName = readOwnEnumerableField(record, "className", `${propsBoundary}.className`) as ClassValue;
@@ -940,7 +940,7 @@ function attachRecipeIntrospection<Fn extends Function>(recipe: Fn, plan: Compil
 
 function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
   if (plan.slotNames.length === 0) {
-    return attachRecipeIntrospection(((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>, plan);
+    return attachRecipeIntrospection(((props?: unknown) => resolveSlotStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>, plan);
   }
   return attachRecipeIntrospection(
     ((props?: unknown) => {
@@ -948,7 +948,7 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
       const result: Record<string, (props?: unknown) => string> = Object.create(null);
       for (let slotIndex = 0; slotIndex < plan.slotNames.length; slotIndex++) {
         const name = plan.slotNames[slotIndex];
-        result[name] = (styleProps?: unknown) => resolveStyle(plan, slotIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
+        result[name] = (styleProps?: unknown) => resolveSlotStyle(plan, slotIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
       }
       return result;
     }) as TeaMultiElementRecipe<string, VariantSchema>,
