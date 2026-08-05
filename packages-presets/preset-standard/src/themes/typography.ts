@@ -46,6 +46,9 @@ export const lineHeight = {
   "9x": "3.75rem",
 } satisfies Record<string, string>;
 
+// Optical-tracking ladder: `letter-spacing:Nx` pairs with `font-size:Nx`, so
+// larger steps are TIGHTER (display sizes track tighter). This is not a width
+// ladder — for width-ordered intent use `tighter`/`tight`/`wide`/`wider`.
 export const letterSpacing = {
   "1x": "0.0025em",
   "2x": "0em",

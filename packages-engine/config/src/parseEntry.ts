@@ -20,6 +20,13 @@ export interface EntryCustomBlock {
   declarations: EntryCustomDecl[];
 }
 
+export interface EntryShortcut {
+  /** Shortcut class name, e.g. `popup-surface`. */
+  name: string;
+  /** The shortcut's token expansion, e.g. `p:1 rd:2x bg-color:gray-200@hover`. */
+  expansion: string;
+}
+
 export interface EntryConfig {
   /** `@preset "<spec>"` specifiers, in source order. */
   presets: string[];
@@ -27,6 +34,8 @@ export interface EntryConfig {
   sources: EntrySource[];
   /** `@custom {}` / `@custom <mode> {}` blocks, in source order. */
   custom: EntryCustomBlock[];
+  /** `@shortcut <name> "<expansion>"` entries, in source order. */
+  shortcuts: EntryShortcut[];
   /** Whether a `@teacss;` placeholder is present. */
   hasTeacss: boolean;
 }
@@ -75,6 +84,7 @@ export function parseEntry(css: string): EntryConfig {
   const topLevelAtRules = scanTopLevelAtRules(css);
   const presets: string[] = [];
   const sources: EntrySource[] = [];
+  const shortcuts: EntryShortcut[] = [];
   let hasCustom = false;
   let hasTeacss = false;
 
@@ -82,7 +92,18 @@ export function parseEntry(css: string): EntryConfig {
     if (rule.name === "custom" && rule.terminator === "block") hasCustom = true;
     else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
 
-    if (rule.terminator !== ";" || (rule.name !== "preset" && rule.name !== "source")) continue;
+    if (rule.terminator !== ";") continue;
+    if (rule.name === "shortcut") {
+      // `@shortcut <name> "<expansion>";` — name is the bare class, expansion
+      // is the quoted token list it stands for.
+      const spaceIndex = rule.prelude.search(/\s/);
+      if (spaceIndex <= 0) continue;
+      const name = rule.prelude.slice(0, spaceIndex);
+      const expansion = quotedPrelude(rule.prelude.slice(spaceIndex).trimStart())?.trim();
+      if (name && expansion) shortcuts.push({ name, expansion });
+      continue;
+    }
+    if (rule.name !== "preset" && rule.name !== "source") continue;
     const value = quotedPrelude(rule.prelude)?.trim();
     if (!value) continue;
     if (rule.name === "preset") {
@@ -101,5 +122,5 @@ export function parseEntry(css: string): EntryConfig {
       }))
     : [];
 
-  return { presets, sources, custom, hasTeacss };
+  return { presets, sources, custom, shortcuts, hasTeacss };
 }

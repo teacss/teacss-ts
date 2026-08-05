@@ -48,6 +48,12 @@ export function assertUtilities(input: string, expected: string) {
   });
 }
 
+export function assertReset(input: string | string[], expected: string) {
+  it(`${input}`, async () => {
+    await tester.assertLayer(input, "resets", expected);
+  });
+}
+
 export function assertMatched(input: string, expected: string[]) {
   it(`${input}`, async () => {
     await tester.assertMatched(input, expected);

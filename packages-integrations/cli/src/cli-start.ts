@@ -29,6 +29,7 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
     .option("--debug", "Enable debug mode", { default: false })
     .option("--split-css [mode]", `Whether to output CSS files scanned from patterns to outFile. Options: ${green("true")}, ${green("false")}, ${green("multi")}, ${green("single")}`, { default: true })
     .option("--preset [default-preset]", `Use the ${green("standard")} preset as a fallback when the config supplies none.`, { default: "standard" })
+    .option("--unmatched [mode]", `Unmatched-token reporting: ${green("warn")}, ${green("error")} (fail the build), or ${green("off")}.`, { default: "warn" })
     .action(async (patterns: Array<string>, flags) => {
       Object.assign(options, {
         cwd,
@@ -39,6 +40,9 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
       if (String(options.splitCss) === "false") options.splitCss = false;
       if (options.splitCss !== undefined && options.splitCss !== true && options.splitCss !== false && options.splitCss !== "multi" && options.splitCss !== "single") {
         throw new PrettyError(`Invalid --split-css mode "${String(options.splitCss)}". Expected true, false, multi, or single.`);
+      }
+      if (options.unmatched !== undefined && options.unmatched !== "warn" && options.unmatched !== "error" && options.unmatched !== "off") {
+        throw new PrettyError(`Invalid --unmatched mode "${String(options.unmatched)}". Expected warn, error, or off.`);
       }
 
       if (patterns) options.patterns = patterns;

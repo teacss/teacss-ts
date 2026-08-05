@@ -42,6 +42,27 @@ function hasBalancedSquareBrackets(value: string): boolean {
   return depth === 0;
 }
 
+// An unclosed `(` in an emitted declaration swallows the rule's closing brace
+// and every following rule, so CSS-value fragments must balance parentheses.
+// Quoted strings and escapes are exempt, matching the bracket scan above.
+function hasBalancedParentheses(value: string): boolean {
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = 0; index < value.length; index++) {
+    const character = value[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "\\") index++;
+    else if (character === "(") depth++;
+    else if (character === ")" && --depth < 0) return false;
+  }
+  return depth === 0;
+}
+
 /** @internal Return a plain bracket body only when decoding cannot change it. */
 function decodePlainArbitraryValue(value: string): string | undefined {
   if (!value) return;
@@ -319,6 +340,7 @@ function decode(value: string): string | undefined {
   if (hintedType === "string") return decodePlainUnderscores(fragment);
   if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
 
+  if (!hasBalancedParentheses(fragment)) return;
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
   return normalizeMathFunctions(decodeUnderscores(fragment));
 }

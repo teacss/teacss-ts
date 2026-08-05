@@ -38,7 +38,8 @@ describe("visibility", () => {
   assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
   assertRule("vis:collapse", ".vis\\:collapse{visibility:collapse;}");
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
-  assertRule("vis:$x", "");
+  assertRule("vis:$x", ".vis\\:\\$x{visibility:var(--x);}");
+  assertRule("vis:[collapse]", ".vis\\:\\[collapse\\]{visibility:collapse;}");
 
   assertMerge(["vis:visible", "vis:hidden"], "vis:hidden");
 });
@@ -199,12 +200,12 @@ describe("position-visibility", () => {
   assertRule("position-vis:[ANCHOR-VALID_NO-OVERFLOW]", ".position-vis\\:\\[ANCHOR-VALID_NO-OVERFLOW\\]{position-visibility:ANCHOR-VALID NO-OVERFLOW;}");
   assertRule("position-vis:[ALWAYS]", ".position-vis\\:\\[ALWAYS\\]{position-visibility:ALWAYS;}");
   assertRule("position-vis:[VAR(--vis)]", ".position-vis\\:\\[VAR\\(--vis\\)\\]{position-visibility:VAR(--vis);}");
-  assertRule("position-vis:anchors-valid", "");
-  assertRule("position-vis:anchors-visible", "");
-  assertRule("position-vis:[anchors-valid_no-overflow]", "");
-  assertRule("position-vis:[anchors-visible_no-overflow]", "");
-  assertRule("position-vis:[anchors-valid_anchor-valid]", "");
-  assertRule("position-vis:[anchor-valid_anchor-valid]", "");
+  assertRule("position-vis:anchors-valid", ".position-vis\\:anchors-valid{position-visibility:anchors-valid;}");
+  assertRule("position-vis:anchors-visible", ".position-vis\\:anchors-visible{position-visibility:anchors-visible;}");
+  assertRule("position-vis:[anchors-valid_no-overflow]", ".position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchors-valid no-overflow;}");
+  assertRule("position-vis:[anchors-visible_no-overflow]", ".position-vis\\:\\[anchors-visible_no-overflow\\]{position-visibility:anchors-visible no-overflow;}");
+  assertRule("position-vis:[anchors-valid_anchor-valid]", ".position-vis\\:\\[anchors-valid_anchor-valid\\]{position-visibility:anchors-valid anchor-valid;}");
+  assertRule("position-vis:[anchor-valid_anchor-valid]", ".position-vis\\:\\[anchor-valid_anchor-valid\\]{position-visibility:anchor-valid anchor-valid;}");
   assertRule("position-vis:$vis", ".position-vis\\:\\$vis{position-visibility:var(--vis);}");
   assertRule("position-vis:inherit", ".position-vis\\:inherit{position-visibility:inherit;}");
   assertRule("position-vis:hidden", "");

@@ -16,6 +16,64 @@ function captureError(run: () => unknown): unknown {
   return undefined;
 }
 
+describe("recipe introspection", () => {
+  it("exposes a frozen, non-enumerable config snapshot", () => {
+    const button = testDefiner({
+      className: "d:inline-flex",
+      variants: {
+        tone: { neutral: "bg-color:gray-100", accent: "bg-color:blue-500" },
+        disabled: { true: "opacity:50", false: "" },
+      },
+      defaultVariants: { tone: "neutral", disabled: false },
+      compoundVariants: [{ tone: "accent", disabled: "true", className: "text-color:white" }],
+    });
+
+    expect(button.config.elements).toEqual([]);
+    expect(button.config.variants).toEqual({ tone: ["neutral", "accent"], disabled: ["true", "false"] });
+    expect(button.config.defaultVariants).toEqual({ tone: "neutral", disabled: "false" });
+    expect(button.config.compoundVariants).toEqual(1);
+    expect(Object.isFrozen(button.config)).toEqual(true);
+    expect(Object.isFrozen(button.config.variants)).toEqual(true);
+    expect(Object.isFrozen(button.config.variants.tone)).toEqual(true);
+    expect(Object.propertyIsEnumerable.call(button, "config")).toEqual(false);
+    expect(Object.keys(button)).toEqual([]);
+  });
+
+  it("reports part names for multipart recipes", () => {
+    const field = testDefiner({
+      className: { root: "d:grid", label: "font-weight:600" },
+      variants: { size: { sm: { root: "gap:1" }, lg: { root: "gap:3" } } },
+    });
+
+    expect(field.config.elements).toEqual(["root", "label"]);
+    expect(field.config.variants).toEqual({ size: ["sm", "lg"] });
+    expect(field.config.defaultVariants).toEqual({});
+    expect(field.config.compoundVariants).toEqual(0);
+  });
+
+  it("reflects the merged variant space after extension, and every combination resolves", () => {
+    const parent = testDefiner({
+      className: "p:2",
+      variants: { tone: { neutral: "bg-color:gray-100", accent: "bg-color:blue-500" } },
+      defaultVariants: { tone: "neutral" },
+    });
+    const child = testDefiner({
+      extend: parent,
+      variants: { size: { sm: "h:8", lg: "h:12" } },
+      defaultVariants: { size: "sm" },
+    });
+
+    expect(child.config.variants).toEqual({ tone: ["neutral", "accent"], size: ["sm", "lg"] });
+    expect(child.config.defaultVariants).toEqual({ tone: "neutral", size: "sm" });
+
+    for (const [axis, options] of Object.entries(child.config.variants)) {
+      for (const option of options) {
+        expect(typeof (child as (props?: unknown) => string)({ [axis]: option })).toEqual("string");
+      }
+    }
+  });
+});
+
 describe("recipe composition", () => {
   it("uses a string className field for single-element recipes", () => {
     const button = testDefiner({

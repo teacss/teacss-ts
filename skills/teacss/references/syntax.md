@@ -122,9 +122,38 @@ shortcut mechanism is syntax-neutral. A condition on a shortcut applies to
 the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.
 
-The application CSS entry has no `shortcuts` configuration field. Normal
-applications use preset-owned shortcuts; integrations that construct Core
-presets may use the lower-level custom shortcut API.
+Official preset shortcuts come from presets; applications declare their own
+in the CSS entry with `@shortcut`:
+
+```css
+@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
+```
+
+Later declarations of the same name win. Integrations that construct Core
+presets may also use the lower-level custom shortcut API (`shortcuts` in a
+programmatic `UserConfig`).
+
+### Shared scoped fragments
+
+A component library that reuses a token fragment under different scopes
+declares it once as a shortcut and writes `fragment@condition` as a single
+literal token:
+
+```css
+@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
+```
+
+```ts
+const nativePicker = "popup-surface@supports(appearance:base-select)@::picker(select)";
+```
+
+The scanner sees one literal token, and the engine composes the fragment's own
+inner conditions correctly under the outer scope (`bg-color:gray-200@hover`
+becomes `:hover::picker(select)`, not a mechanical suffix). Runtime string
+concatenation (`fragment.split(" ").map((t) => t + scope)`) can never work:
+the scanner reads source text, and composed class names never appear in it.
+Use plain string constants for unconditioned inline composition, and shortcuts
+for conditioned reuse.
 
 ## Compile-Class Transformer
 
@@ -154,8 +183,13 @@ Default order:
 
 ```txt
 imports(-200) properties(-150) preflights(-100)
-shortcuts(-50) primitives(-10) utilities(0)
+resets(-60) shortcuts(-50) primitives(-10) utilities(0)
 ```
+
+`reset:*` utilities live in the `resets` layer, so pairing a reset with any
+shortcut or utility that sets the same property yields the later layer's
+value — `reset:button inline-center` renders with the shortcut's
+`display:inline-flex`.
 
 Later normal layers win. Important declarations beat normal declarations;
 native CSS layers reverse layer priority among important declarations.

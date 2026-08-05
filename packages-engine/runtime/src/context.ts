@@ -180,7 +180,11 @@ function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: R
   });
 }
 
-export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
+export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, contextDefaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
+  // Build integrations report unmatched token-shaped candidates by default —
+  // silence is the wrong default for a build tool (config can still say
+  // `unmatched: "off"` or `"error"`). Core's own programmatic default stays "off".
+  const defaults: UserConfigDefaults = { unmatched: "warn", ...contextDefaults };
   let context: TeacssPluginContext<Config>;
   let root = process.cwd();
   let rawConfig = {} as Config;

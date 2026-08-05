@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, isBareDashedIdentifier, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 
@@ -39,18 +39,10 @@ function positionAnchorValue(value: string): string | undefined {
   return h.bracket(value) ?? h.cssvar.global(value) ?? (positionAnchorKeywords.has(value) ? value : dashedIdent(value));
 }
 
-const positionVisibilityComponents = new Set(["anchor-valid", "anchor-visible", "no-overflow"]);
 function positionVisibilityValue(value: string): string | undefined {
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) {
-    const normalized = normalizedCssIdentifier(arbitrary.trim());
-    if (h.global(normalized) != null || /^var\(/i.test(arbitrary)) return arbitrary;
-    if (normalized === "always") return arbitrary;
-    const components = splitTopLevelWhitespace(arbitrary).map(normalizedCssIdentifier);
-    if (components.length === 0 || new Set(components).size !== components.length || !components.every((component) => positionVisibilityComponents.has(component))) return;
-    return arbitrary;
-  }
-  return h.cssvar.global(value);
+  // Brackets are the escape hatch: syntactic validation only, never the
+  // keyword table — a stale table must not make correct CSS unwritable.
+  return h.bracket.cssvar.global(value);
 }
 
 const positionTryOrderKeywords = new Set(["normal", "most-width", "most-height", "most-block-size", "most-inline-size"]);
@@ -61,12 +53,12 @@ function positionTryValue(value: string): string | undefined {
 }
 
 export const layouts: Rule<Theme>[] = [
-  ...makeGlobalRules("box-sizing", constants.boxSizingValues),
+  ...makeGlobalRules("box-sizing", constants.boxSizingValues, { escapeHatch: true }),
   ...makeStaticRules("d", constants.displayValues, { property: "display" }),
-  ...makeGlobalRules("vis", constants.visibilityValues, { property: "visibility" }),
-  ...makeGlobalRules("float", constants.floatValues),
-  ...makeGlobalRules("clear", constants.clearValues),
-  ...makeGlobalRules(["position", false], constants.positionValues),
+  ...makeGlobalRules("vis", constants.visibilityValues, { property: "visibility", escapeHatch: true }),
+  ...makeGlobalRules("float", constants.floatValues, { escapeHatch: true }),
+  ...makeGlobalRules("clear", constants.clearValues, { escapeHatch: true }),
+  ...makeGlobalRules(["position", false], constants.positionValues, { escapeHatch: true }),
   ...makeStaticRules("z-index", constants.zIndexValues),
   ...makeGlobalRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),
@@ -80,5 +72,5 @@ export const layouts: Rule<Theme>[] = [
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
   [/^position-try:(.+)$/, ([, v]) => ({ "position-try": positionTryValue(v) }), { autocomplete: ["position-try:flip-block", "position-try:[most-height_flip-block]", "position-try:[]"] }],
-  [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": positionVisibilityValue(v) }), { autocomplete: ["position-vis:always", "position-vis:anchor-visible", "position-vis:[anchor-valid_no-overflow]"] }],
+  [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": positionVisibilityValue(v) }), { autocomplete: ["position-vis:always", "position-vis:anchor-visible", "position-vis:anchors-visible", "position-vis:[anchor-valid_no-overflow]", "position-vis:[]"] }],
 ];

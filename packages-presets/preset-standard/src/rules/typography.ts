@@ -5,6 +5,8 @@ import * as constants from "../constants";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
+const letterSpacingIntentKeywords: Record<string, string> = { tighter: "-0.05em", tight: "-0.025em", wide: "0.025em", wider: "0.05em" };
+
 function nonNegativeLength(value: string): string | undefined {
   const arbitrary = h.bracket.cssvar.global(value);
   if (arbitrary != null) {
@@ -191,8 +193,15 @@ export const typography: Rule<Theme>[] = [
   [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
-  // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
-  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveStandardThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letterSpacing" }],
+  // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; intent keyword → fixed em; bare number → spacing-scale length; `[…]`/`$var` passthrough.
+  // The `Nx` ladder pairs optically with `font-size:Nx` (display sizes track
+  // tighter), so larger steps are tighter; the intent keywords below are the
+  // width-ordered spellings.
+  [
+    /^letter-spacing:(.+)$/,
+    ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveStandardThemeVariable(theme, "letterSpacing", s) ?? (Object.hasOwn(letterSpacingIntentKeywords, s) ? letterSpacingIntentKeywords[s] : undefined) ?? h.bracket.cssvar.spacing.global.rem(s)) }),
+    { autocomplete: ["letter-spacing:$letterSpacing", "letter-spacing:(tighter|tight|wide|wider)"] },
+  ],
   // word-spacing: `word-spacing:`. W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveStandardThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$wordSpacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.

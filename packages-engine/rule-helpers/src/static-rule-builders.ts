@@ -31,6 +31,13 @@ export interface StaticRuleOptions {
   meta?: RuleMeta;
   /** Extra values to skip in `false` bare mode (global keywords are always skipped). E.g. `["none"]` for display. */
   bareExclude?: readonly StaticRuleValue[];
+  /**
+   * Append one `name:[…]` / `name:$var` fallback rule per prefix. The escape
+   * hatch is validated syntactically only — never against the enum — so a
+   * stale keyword table cannot make correct CSS unwritable. Only for rules
+   * whose value maps onto a single CSS property.
+   */
+  escapeHatch?: boolean;
 }
 
 /** A class prefix, or `false` to also emit each value as a bare class (`flex` → `display:flex`). */

@@ -1,5 +1,6 @@
 import { escapeRegExp, isStaticRule, type Rule, type RuleMeta, toArray } from "@teacss/core";
 import { globalKeywords } from "./constants";
+import { bracket, cssvar } from "./standard-value-resolvers";
 import { createStaticRuleBodyResolver, makeStaticRules, normalizeStaticRuleNames, type StaticRuleNames, type StaticRuleOptions, type StaticRuleValue } from "./static-rule-builders";
 
 const globalKeywordPattern = globalKeywords.join("|");
@@ -50,6 +51,18 @@ export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticR
     };
     const globalRule: Rule = [new RegExp(`^${escapeRegExp(name)}:(${globalKeywordPattern})$`), ([, value]) => bodyFor(value), meta];
     rules.push(globalRule);
+  }
+
+  if (options.escapeHatch) {
+    const property = (options.property ?? ruleNames[0] ?? "").trim();
+    if (!property) throw new Error("escapeHatch requires a rule name or property");
+    for (const name of ruleNames) {
+      const meta: RuleMeta = {
+        ...options.meta,
+        autocomplete: [...autocomplete, ...prefixes.map((prefix) => `${prefix}${name}:[]`)],
+      };
+      rules.push([new RegExp(`^${escapeRegExp(name)}:(.+)$`), ([, value]) => ({ [property]: bracket(value) ?? cssvar(value) }), meta]);
+    }
   }
 
   return rules;

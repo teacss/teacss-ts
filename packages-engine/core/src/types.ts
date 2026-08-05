@@ -714,6 +714,16 @@ export interface GeneratorOptions {
 
 export interface UserOnlyOptions<Theme extends object = object> {
   /**
+   * How to report token-shaped candidates that match no rule. `"warn"` logs
+   * each once with near-miss suggestions, `"error"` throws after the full
+   * list is collected, `"off"` only records them on
+   * `GenerateResult.diagnostics`.
+   *
+   * @default "off"
+   */
+  unmatched?: "warn" | "error" | "off";
+
+  /**
    * Plain theme objects are deep-merged with preset themes. Non-plain themes
    * are atomic; use `$reset` to replace one with a plain object or
    * `extendTheme` for class-aware composition.
@@ -933,6 +943,15 @@ export interface ResolvedConfig<Theme extends object = object> extends Omit<Requ
   separators: string[];
 }
 
+export interface UnmatchedTokenDiagnostic {
+  token: string;
+  suggestions: string[];
+}
+
+export interface GenerateDiagnostics {
+  unmatched: UnmatchedTokenDiagnostic[];
+}
+
 export interface GenerateResult<T = Set<string>> {
   css: string;
   layers: string[];
@@ -940,6 +959,8 @@ export interface GenerateResult<T = Set<string>> {
   getLayers: (includes?: string[], excludes?: string[]) => string;
   setLayer: (layer: string, callback: (content: string) => Awaitable<string>) => Promise<string>;
   matched: T;
+  /** Token-shaped candidates that matched no rule; suggestions compute lazily on first read. */
+  diagnostics: GenerateDiagnostics;
 }
 
 export type VariantMatchedResult<Theme extends object = object> = [raw: string, current: string, variantHandlers: VariantHandler[], variants: Set<Variant<Theme>>];

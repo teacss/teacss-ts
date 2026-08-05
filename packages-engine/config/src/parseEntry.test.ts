@@ -131,10 +131,10 @@ describe("parseEntry — @teacss", () => {
     expect(parseEntry(`.example { content: "@teacss;"; }\n"@teacss;"`).hasTeacss).toEqual(false);
   });
   test("similarly named at-rules do not match entry directives", () => {
-    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
   });
   test("only an empty statement is an entry placeholder", () => {
-    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
     expect(parseEntry(`@teacss /* comment */;`).hasTeacss).toEqual(true);
   });
 });
@@ -147,18 +147,18 @@ describe("parseEntry — ignores non-TeaCSS CSS", () => {
 @custom { --spacing: 9rem; }
 @teacss;
 */`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
   });
   test("native @import and plain rules are ignored", () => {
     const out = parseEntry(`@import "./reset.css";\n.foo { color: red }\n@media (min-width: 600px) { .bar { display: flex } }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
   });
   test("garbage input → empty result, no throw", () => {
-    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
   });
   test("@recipe is no longer a TeaCSS entry directive", () => {
     const out = parseEntry(`@recipe btn { @apply d:inline-flex p:4 rd:2x; }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
   });
 });
 
@@ -194,5 +194,28 @@ describe("parseEntry — full entry", () => {
       { mode: "dark", declarations: [{ property: "--color-slate-500", value: "#94a3b8" }] },
     ]);
     expect(out.hasTeacss).toBe(true);
+  });
+});
+
+describe("parseEntry — @shortcut", () => {
+  test("name plus quoted expansion", () => {
+    expect(parseEntry(`@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";`).shortcuts).toEqual([{ name: "popup-surface", expansion: "p:1 rd:2x bg-color:gray-200@hover" }]);
+  });
+  test("multiple, in source order, single quotes work too", () => {
+    const out = parseEntry(`@shortcut a "p:1";\n@shortcut b 'm:2';`);
+    expect(out.shortcuts).toEqual([
+      { name: "a", expansion: "p:1" },
+      { name: "b", expansion: "m:2" },
+    ]);
+  });
+  test("rejects missing name, missing expansion, unquoted expansion, and trailing prelude content", () => {
+    expect(parseEntry(`@shortcut "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut lonely;`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut a p:1;`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut a "p:1" extra;`).shortcuts).toEqual([]);
+  });
+  test("no @shortcut → empty; text inside strings is ignored", () => {
+    expect(parseEntry(`@teacss;`).shortcuts).toEqual([]);
+    expect(parseEntry(`.x { content: '@shortcut fake "p:1"'; }`).shortcuts).toEqual([]);
   });
 });

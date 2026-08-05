@@ -3095,6 +3095,22 @@
       "css": "letter-spacing:var(--letter-spacing-9x);"
     },
     {
+      "class": "letter-spacing:tighter",
+      "css": "letter-spacing:-0.05em;"
+    },
+    {
+      "class": "letter-spacing:tight",
+      "css": "letter-spacing:-0.025em;"
+    },
+    {
+      "class": "letter-spacing:wide",
+      "css": "letter-spacing:0.025em;"
+    },
+    {
+      "class": "letter-spacing:wider",
+      "css": "letter-spacing:0.05em;"
+    },
+    {
       "class": "letter-spacing:normal",
       "css": "letter-spacing:normal;"
     },
@@ -3107,8 +3123,8 @@
       "css": "letter-spacing:2px;"
     },
     {
-      "class": "letter-spacing:-0.05em",
-      "css": "letter-spacing:-0.05em;"
+      "class": "letter-spacing:-0.1em",
+      "css": "letter-spacing:-0.1em;"
     },
     {
       "class": "letter-spacing:1",

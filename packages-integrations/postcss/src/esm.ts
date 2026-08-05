@@ -216,7 +216,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
         if (resolvedSignature === expectedSignature) {
           stableResolved = resolved;
           next = {
-            generator: await createGenerator(resolved.config),
+            generator: await createGenerator(resolved.config, { unmatched: "warn" }),
             signature: resolvedSignature,
             sources: resolved.sources,
             entryDir: resolved.sources[0] ? dirname(resolved.sources[0]) : cwd,

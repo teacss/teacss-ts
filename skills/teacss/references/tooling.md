@@ -75,6 +75,16 @@ For `icon:*`, also install the matching `@iconify-json/<collection>` package.
 For `:css:`, confirm the active integration is listed as supported in the
 [compile-class matrix](syntax.md#compile-class-transformer).
 
+## Unmatched-token diagnostics
+
+Build integrations warn once per token-shaped candidate that matches no rule,
+with near-miss suggestions (`text-decoration-line:underline` → did you mean
+`decoration-line:underline`?). Configure with `unmatched: "warn" | "error" |
+"off"` in the config file, or `--unmatched <mode>` on the CLI — `error` fails
+the build after listing every unmatched token, for CI. Programmatic consumers
+read `result.diagnostics.unmatched` from `generate()`; suggestions compute
+lazily on first read.
+
 ## Vite inspector
 
 Install the development-only inspector:

@@ -12,7 +12,7 @@ import type { Theme } from "../types";
  */
 export const compositing: Rule<Theme>[] = [
   // ── isolation ────────────────────────────────────────────────────────────────
-  ...makeGlobalRules("isolation", constants.isolationValues),
+  ...makeGlobalRules("isolation", constants.isolationValues, { escapeHatch: true }),
 
   // ── mix-blend-mode ─────────────────────────────────────────────────────────
   ...makeStaticRules("mix-blend-mode", constants.mixBlendModeValues),

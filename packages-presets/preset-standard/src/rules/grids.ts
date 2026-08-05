@@ -39,7 +39,7 @@ function gridAutoTrackValue(value: string): string | undefined {
 
 export const grids: Rule<Theme>[] = [
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeGlobalRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+  ...makeGlobalRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" }, escapeHatch: true }),
 
   // ── grid templates ─────────────────────────────────────────────────────────
   [

@@ -40,8 +40,26 @@ type VariantSelections<Variants extends VariantSchema> = keyof Variants extends 
 
 type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelections<Variants> & Readonly<Record<symbol, unknown>>;
 
+/**
+ * Read-only introspection snapshot carried by every recipe function so
+ * tooling (dead-token guards, docs generators, Storybook controls) can
+ * enumerate the variant space without parsing source. Field names mirror the
+ * definition surface: `elements` lists the declared `className` object keys
+ * (empty for single-element recipes), `variants` maps each axis to its choice
+ * names, `defaultVariants` reports declared defaults (booleans in their
+ * normalized `"true"`/`"false"` spelling), and `compoundVariants` counts the
+ * declared compound entries.
+ */
+export interface RecipeIntrospection {
+  readonly elements: readonly string[];
+  readonly variants: Readonly<Record<string, readonly string[]>>;
+  readonly defaultVariants: Readonly<Record<string, string>>;
+  readonly compoundVariants: number;
+}
+
 type RecipeCarrier = {
   readonly [Symbol.unscopables]: never;
+  readonly config: RecipeIntrospection;
 };
 
 type IsAny<Value> = 0 extends 1 & Value ? true : false;
@@ -891,19 +909,50 @@ function resolveStyle(plan: CompiledPlan, partIndex: number, captured: readonly 
   return output;
 }
 
+function buildRecipeIntrospection(plan: CompiledPlan): RecipeIntrospection {
+  // Null prototypes keep `__proto__`-named axes safe; freezing detaches the
+  // snapshot from the recipe's internal plan.
+  const variants: Record<string, readonly string[]> = Object.create(null);
+  for (const variant of plan.variants) variants[variant.name] = Object.freeze(Object.keys(variant.choices));
+  const defaults: Record<string, string> = Object.create(null);
+  for (let index = 0; index < plan.variants.length; index++) {
+    const state = plan.defaultStates[index];
+    if (typeof state === "string") defaults[plan.variants[index].name] = state;
+  }
+  return Object.freeze({
+    elements: Object.freeze([...plan.partNames]),
+    variants: Object.freeze(variants),
+    defaultVariants: Object.freeze(defaults),
+    compoundVariants: plan.compounds.length,
+  });
+}
+
+function attachRecipeIntrospection<Fn extends Function>(recipe: Fn, plan: CompiledPlan): Fn {
+  Object.defineProperty(recipe, "config", {
+    value: buildRecipeIntrospection(plan),
+    configurable: false,
+    enumerable: false,
+    writable: false,
+  });
+  return recipe;
+}
+
 function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
   if (plan.partNames.length === 0) {
-    return ((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>;
+    return attachRecipeIntrospection(((props?: unknown) => resolveStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>, plan);
   }
-  return ((props?: unknown) => {
-    const captured = captureRecipeSelections(props, plan);
-    const result: Record<string, (props?: unknown) => string> = Object.create(null);
-    for (let partIndex = 0; partIndex < plan.partNames.length; partIndex++) {
-      const name = plan.partNames[partIndex];
-      result[name] = (styleProps?: unknown) => resolveStyle(plan, partIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
-    }
-    return result;
-  }) as TeaMultipartRecipe<string, VariantSchema>;
+  return attachRecipeIntrospection(
+    ((props?: unknown) => {
+      const captured = captureRecipeSelections(props, plan);
+      const result: Record<string, (props?: unknown) => string> = Object.create(null);
+      for (let partIndex = 0; partIndex < plan.partNames.length; partIndex++) {
+        const name = plan.partNames[partIndex];
+        result[name] = (styleProps?: unknown) => resolveStyle(plan, partIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
+      }
+      return result;
+    }) as TeaMultipartRecipe<string, VariantSchema>,
+    plan,
+  );
 }
 
 export function createDefiner<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): RecipeDefiner;

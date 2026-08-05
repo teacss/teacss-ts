@@ -45,7 +45,7 @@ describe("packaging policy", () => {
         postcss: "catalog:",
       },
     };
-    const workspaceVersions = new Map([["@teacss/core", "0.3.2"]]);
+    const workspaceVersions = new Map([["@teacss/core", "0.3.3"]]);
     const catalog = { postcss: "^8.5.22" };
 
     expect(
@@ -60,13 +60,13 @@ describe("packaging policy", () => {
         workspaceVersions,
         catalog,
       ),
-    ).toEqual(['@teacss/example: packed dependencies["@teacss/core"] must equal "0.3.2", received "workspace:*"', '@teacss/example: packed dependencies["postcss"] must equal "^8.5.22", received "catalog:"']);
+    ).toEqual(['@teacss/example: packed dependencies["@teacss/core"] must equal "0.3.3", received "workspace:*"', '@teacss/example: packed dependencies["postcss"] must equal "^8.5.22", received "catalog:"']);
     expect(
       packedDependencyErrors(
         source,
         {
           dependencies: {
-            "@teacss/core": "0.3.2",
+            "@teacss/core": "0.3.3",
             postcss: "^8.5.22",
           },
         },
@@ -77,7 +77,7 @@ describe("packaging policy", () => {
   });
 
   it("rejects unsupported workspace and catalog range forms instead of skipping them", () => {
-    const workspaceVersions = new Map([["@teacss/core", "0.3.2"]]);
+    const workspaceVersions = new Map([["@teacss/core", "0.3.3"]]);
     const catalog = { postcss: "^8.5.22" };
     const packed = { dependencies: { "@teacss/core": "workspace:^", postcss: "catalog:build" } };
 

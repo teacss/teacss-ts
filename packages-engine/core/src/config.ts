@@ -273,6 +273,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     ...config,
     mergeSelectors: ownValue<UserConfig<Theme>["mergeSelectors"]>(config, "mergeSelectors") ?? true,
     warn: ownValue<UserConfig<Theme>["warn"]>(config, "warn") ?? true,
+    unmatched: ownValue<UserConfig<Theme>["unmatched"]>(config, "unmatched") ?? "off",
     outputToCssLayers,
     sortLayers: sortLayers ?? ((layers) => layers),
     blocklist: getMerged("blocklist"),

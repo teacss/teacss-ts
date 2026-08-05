@@ -4,6 +4,7 @@ import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVaria
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
+import { expandGroups } from "./group";
 import { splitClassTokens } from "./literal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
@@ -21,6 +22,7 @@ import type {
   ExpansionValue,
   ExtendedTokenInfo,
   ExtractorContext,
+  GenerateDiagnostics,
   GenerateOptions,
   GenerateResult,
   ParsedUtil,
@@ -45,6 +47,7 @@ import type {
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
+import { isTokenShaped, suggestForToken } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -329,6 +332,39 @@ function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHand
   }
   return result;
 }
+
+/**
+ * Expand group syntax (`{a;b}@cond`) in explicit token-list inputs so
+ * `generate()` validates the same forms the source scanner builds — a string
+ * that works in a build must not report "no match" through the API.
+ */
+function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens: T): T {
+  let expanded: string[] | undefined;
+  for (const token of tokens) {
+    if (!token.includes("{")) continue;
+    expanded ??= [];
+    expanded.push(token);
+  }
+  if (!expanded) return tokens;
+  for (const token of expanded) {
+    const parts = splitClassTokens(expandGroups(token));
+    if (parts.length === 1 && parts[0] === token) continue;
+    const count = isCountableSet(tokens) ? tokens.getCount(token) : 1;
+    tokens.delete(token);
+    for (const part of parts) {
+      if (isCountableSet(tokens)) tokens.setCount(part, tokens.getCount(part) + count);
+      else tokens.add(part);
+    }
+  }
+  return tokens;
+}
+
+// A selector list is discarded in full when any selector fails to parse, and
+// browsers reject other vendors' pseudos — merging a vendor-prefixed selector
+// with a plain one silently drops the plain rule. Such selectors never merge.
+// The lookbehind skips escaped class-name text (`\:\:-moz-…`), matching only a
+// real pseudo position.
+const fragileVendorPseudoRe = /(?<!\\)::?-[a-zA-Z]/;
 
 function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
   const targetsWithSelectors = new Map<string, PreparedRule>();
@@ -757,7 +793,7 @@ function isRuleSnapshotComplete<Theme extends object>(snapshots: readonly Indexe
   return true;
 }
 
-const preparedCacheConfigKeys = ["blocklist", "details", "envMode", "extractors", "layers", "mergeSelectors", "outputToCssLayers", "postprocess", "preflights", "preprocess", "safelist", "separators", "shortcuts", "shortcutsLayer", "sortLayers", "theme", "variants", "warn"] as const;
+const preparedCacheConfigKeys = ["blocklist", "details", "envMode", "extractors", "layers", "mergeSelectors", "outputToCssLayers", "postprocess", "preflights", "preprocess", "safelist", "separators", "shortcuts", "shortcutsLayer", "sortLayers", "theme", "unmatched", "variants", "warn"] as const;
 type PreparedCacheConfigKey = (typeof preparedCacheConfigKeys)[number];
 interface PreparedCacheFieldSnapshot<Theme extends object> {
   complete: boolean;
@@ -950,6 +986,7 @@ interface GenerateResultOptions<Theme extends object, Matched> {
   scope: string | undefined;
   sheet: Map<string, StringifiedUtil<Theme>[]>;
   shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
+  unmatchedTokens: readonly string[];
 }
 
 interface AuthoredOutputOrder {
@@ -974,7 +1011,7 @@ interface ShortcutMergeOrder<Theme extends object> {
   original?: StringifiedUtil<Theme>;
 }
 
-function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
+function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, unmatchedTokens }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const configuredLayers = { ...config.layers };
   const mergeSelectors = config.mergeSelectors;
@@ -1170,7 +1207,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
           const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scope;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
-          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge"))]);
+          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && fragileVendorPseudoRe.test(scopedSelector))]);
         }
         if (!sorted.length) return undefined;
         if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
@@ -1234,6 +1271,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     return content;
   };
 
+  let diagnostics: GenerateDiagnostics | undefined;
   return {
     get css() {
       return getLayers();
@@ -1243,6 +1281,12 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     getLayers,
     getLayer,
     setLayer,
+    // Suggestions are computed on first read only — the non-diagnostic path
+    // pays nothing beyond carrying the unmatched token list.
+    get diagnostics() {
+      diagnostics ??= { unmatched: unmatchedTokens.map((token) => ({ token, suggestions: suggestForToken(token, config) })) };
+      return diagnostics;
+    },
   };
 }
 
@@ -1848,7 +1892,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     let tokens: Set<string> | CountableSet<string>;
     try {
-      tokens = isString(input) ? await this.applyExtractorsForConfig(config, input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(toArray(input)) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
+      tokens = isString(input)
+        ? await this.applyExtractorsForConfig(config, input, id, extendedInfo ? new CountableSet<string>() : new Set<string>())
+        : Array.isArray(input)
+          ? expandInputGroups(new Set<string>(toArray(input)))
+          : isCountableSet(input)
+            ? expandInputGroups(copyCountableSet(input))
+            : expandInputGroups(new Set(input));
     } catch (error) {
       if (isStaleAfterError()) return retry();
       throw error;
@@ -1900,6 +1950,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (isStale()) return retry();
     let positivePayloadCount = 0;
     let retainedKeysUnchanged = generationCache !== undefined;
+    const unmatchedTokens: string[] = [];
 
     try {
       // Token handlers may resolve in any order. Commit their results in input
@@ -1907,7 +1958,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       for (let index = 0; index < tokenValues.length; index++) {
         const raw = tokenValues[index];
         const payload = tokenPayloads[index];
-        if (payload == null) continue;
+        if (payload == null) {
+          // Diagnose only token-shaped candidates: extracted source text is
+          // mostly not TeaCSS, and blocklisted tokens keep their own warning.
+          if (isTokenShaped(raw) && !this.isBlocked(raw)) appendOwn(unmatchedTokens, raw);
+          continue;
+        }
         const generationPayload = this.copyStringifiedUtils(payload, true, true);
         positivePayloadCount++;
         if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
@@ -1990,6 +2046,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       throw error;
     }
     if (isStale()) return retry();
+    if (unmatchedTokens.length && config.unmatched !== "off" && config.unmatched !== undefined) {
+      const describe = (token: string) => {
+        const suggestions = suggestForToken(token, config);
+        return suggestions.length ? `"${token}" (did you mean ${suggestions.map((s) => `"${s}"`).join(", ")}?)` : `"${token}"`;
+      };
+      if (config.unmatched === "error") {
+        throw new Error(`[@teacss/core] ${unmatchedTokens.length} token${unmatchedTokens.length === 1 ? "" : "s"} matched no rule: ${unmatchedTokens.map(describe).join("; ")}`);
+      }
+      for (const token of unmatchedTokens) warnOnce(`unmatched token ${describe(token)}`);
+    }
     let result: GenerateResult<unknown>;
     try {
       result = createGenerateResult({
@@ -2005,6 +2071,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         scope,
         sheet,
         shortcutMergeOrders: this._shortcutMergeOrders,
+        unmatchedTokens,
       });
       // Let a callback-scheduled commit run before accepting this materialization.
       await Promise.resolve();

@@ -139,7 +139,9 @@ export const decorationStyleValues = ["solid", "double", "dotted", "dashed", "wa
 export const decorationThicknessValues = ["auto", "from-font"] as const;
 export const underlineOffsetValues = ["auto"] as const;
 export const underlinePositionValues = ["auto", "under", "left", "right"] as const;
-export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "normal", "0.1em", "2px", "-0.05em", "1", "[0.1em]", "$letterSpacing"] as const;
+// The `Nx` ladder pairs optically with the `font-size` ladder — larger steps
+// are tighter. The intent keywords are the width-ordered spellings.
+export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "tighter", "tight", "wide", "wider", "normal", "0.1em", "2px", "-0.1em", "1", "[0.1em]", "$letterSpacing"] as const;
 export const leadingTrimValues = ["normal", "start", "end", "both"] as const;
 export const lineHeightValues = ["1", "normal", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "1.5", "24px", "50%", "[1.4]", "$lineHeight"] as const;
 export const lineClampValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
@@ -342,7 +344,10 @@ export const wrapThroughValues = ["wrap", "none"] as const;
 export const pageValues = ["auto"] as const;
 export const anchorScopeValues = ["none", "all"] as const;
 export const positionTryOrderValues = ["normal", "most-width", "most-height", "most-block-size", "most-inline-size"] as const;
-export const positionVisibilityValues = ["always", "anchor-valid", "anchor-visible", "no-overflow"] as const;
+// Anchor Positioning renamed the plural keywords to singular; shipped
+// browsers still implement the plural generation, so both pass through
+// verbatim until major engines accept the singular forms.
+export const positionVisibilityValues = ["always", "anchor-valid", "anchor-visible", "anchors-valid", "anchors-visible", "no-overflow"] as const;
 export const minIntrinsicSizingValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic"] as const;
 export const interpolateSizeValues = ["numeric-only", "allow-keywords"] as const;
 export const scrollMarkerGroupValues = ["none", "before", "after", "links", "tabs"] as const;
