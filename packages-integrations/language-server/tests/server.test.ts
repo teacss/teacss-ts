@@ -123,7 +123,7 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
   });
 }
 
-it("resolves config from the index.css entry and emits semantic tokens", async () => {
+it("resolves config from the index.css entry, emits semantic tokens, and refreshes after a manual config reload", async () => {
   // Inside the repo tree so the entry's implicit default preset-standard resolves
   // from the hoisted node_modules (the bundled server no longer ships it).
   const tmpBase = join(here, ".tmp");
@@ -137,7 +137,7 @@ it("resolves config from the index.css entry and emits semantic tokens", async (
   const rootUri = pathToFileURL(dir).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
-  let requestedTokens = false;
+  let refreshRequests = 0;
   try {
     const responses = await lspSession(
       child,
@@ -151,51 +151,75 @@ it("resolves config from the index.css entry and emits semantic tokens", async (
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
       },
-      [1, 2],
+      [1, 2, 3],
       {
         onServerRequest(message, api) {
-          if (message.method !== "workspace/semanticTokens/refresh" || requestedTokens) return;
-          requestedTokens = true;
-          api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+          if (message.method !== "workspace/semanticTokens/refresh") return;
+          refreshRequests++;
+          if (refreshRequests === 1) api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
         },
+        onServerResponse(message, api) {
+          // Reuse the warm session to confirm a manual reload succeeds and
+          // triggers a second client-side semantic-token refresh.
+          if (message.id === 2) api.request(3, "teacss/reloadConfig", {});
+        },
+        ready: () => refreshRequests === 2,
       },
     );
 
     expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
     const data: number[] = responses.get(2).result?.data ?? [];
     expect(data.length).toBeGreaterThan(0);
+    expect(responses.get(3).result).toEqual({ success: true });
+    expect(refreshRequests).toEqual(2);
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }
 }, 20000);
 
-it("waits for a slow initial context before serving semantic tokens", async () => {
+it("waits for a slow initial context before serving semantic tokens and publishing diagnostics", async () => {
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-slow-"));
   writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default () => ({ name: "slow", rules: [["p:4", { padding: "1rem" }]] });\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./preset.mjs";\n@teacss;\n');
+  const entry = join(dir, "index.css");
+  const entryCode = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
+  writeFileSync(entry, entryCode);
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
+  const entryUri = pathToFileURL(entry).href;
   const rootUri = pathToFileURL(dir).href;
+  let diagnostics: unknown[] | undefined;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
   try {
+    // One slow-preset session covers both early-request paths: a semantic-token
+    // request and a CSS entry didOpen arriving before the context finished loading.
     const responses = await lspSession(
       child,
       (api) => {
         api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
         api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri: entryUri, languageId: "css", version: 1, text: entryCode } });
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
         api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
       },
       [1, 2],
+      {
+        onServerNotification(message) {
+          // Capture the FIRST publish for the entry: the server must not push
+          // premature empty diagnostics while the slow context is loading.
+          if (message.method === "textDocument/publishDiagnostics" && message.params.uri === entryUri && diagnostics === undefined) diagnostics = message.params.diagnostics;
+        },
+        ready: () => diagnostics !== undefined,
+      },
     );
 
     expect(((responses.get(2).result?.data ?? []) as number[]).length > 0).toEqual(true);
+    expect(diagnostics?.length).toEqual(1);
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
@@ -243,43 +267,6 @@ it("applies delayed workspace settings without waiting for watcher registration"
     expect(responses.get(2).result).toEqual({ data: [] });
   } finally {
     clearTimeout(followupTimer);
-    child.kill();
-    rmSync(dir, { recursive: true, force: true });
-  }
-}, 10000);
-
-it("waits for a slow initial context before publishing diagnostics", async () => {
-  const tmpBase = join(here, ".tmp");
-  mkdirSync(tmpBase, { recursive: true });
-  const dir = mkdtempSync(join(tmpBase, "ls-diagnostics-"));
-  writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default { name: "slow" };\n');
-  const file = join(dir, "index.css");
-  const code = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
-  writeFileSync(file, code);
-  const uri = pathToFileURL(file).href;
-  const rootUri = pathToFileURL(dir).href;
-  let diagnostics: unknown[] | undefined;
-
-  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
-  try {
-    await lspSession(
-      child,
-      (api) => {
-        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
-        api.notify("initialized", {});
-        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "css", version: 1, text: code } });
-      },
-      [1],
-      {
-        onServerNotification(message) {
-          if (message.method === "textDocument/publishDiagnostics") diagnostics = message.params.diagnostics;
-        },
-        ready: () => diagnostics !== undefined,
-      },
-    );
-
-    expect(diagnostics?.length).toEqual(1);
-  } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }
@@ -940,50 +927,6 @@ it("switches an open document when a watched nested custom entry is created", as
     expect(watchers.some((watcher: any) => watcher.globPattern === "**/*.css")).toEqual(false);
     expect(responses.get(2).result).toEqual({ count: 1 });
     expect(responses.get(3).result).toEqual({ count: 0 });
-  } finally {
-    child.kill();
-    rmSync(dir, { recursive: true, force: true });
-  }
-}, 10000);
-
-it("asks semantic-token clients to refresh after initialization and a manual config reload", async () => {
-  const tmpBase = join(here, ".tmp");
-  mkdirSync(tmpBase, { recursive: true });
-  const dir = mkdtempSync(join(tmpBase, "ls-refresh-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
-  const rootUri = pathToFileURL(dir).href;
-  let refreshRequests = 0;
-  let reloadRequested = false;
-
-  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
-  try {
-    const responses = await lspSession(
-      child,
-      (api) => {
-        api.request(1, "initialize", {
-          processId: process.pid,
-          rootUri,
-          workspaceFolders: [{ uri: rootUri, name: "demo" }],
-          capabilities: { workspace: { semanticTokens: { refreshSupport: true } } },
-        });
-        api.notify("initialized", {});
-      },
-      [1, 2],
-      {
-        onServerRequest(message, api) {
-          if (message.method !== "workspace/semanticTokens/refresh") return;
-          refreshRequests++;
-          if (!reloadRequested) {
-            reloadRequested = true;
-            api.request(2, "teacss/reloadConfig", {});
-          }
-        },
-        ready: () => refreshRequests === 2,
-      },
-    );
-
-    expect(responses.get(2).result).toEqual({ success: true });
-    expect(refreshRequests).toEqual(2);
   } finally {
     child.kill();
     rmSync(dir, { recursive: true, force: true });

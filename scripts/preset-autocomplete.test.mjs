@@ -6,6 +6,10 @@ import { presetArticles } from "@teacss/preset-articles";
 import { presetStandard } from "@teacss/preset-standard";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
+// Shared across the enumerate-based tests: building the full suggestion index is
+// the expensive part (~0.5s per fresh instance), so compute it once per run.
+const autocompletePromise = generatorPromise.then((generator) => createAutocomplete(generator));
+const enumeratedTokensPromise = autocompletePromise.then(async (autocomplete) => [...(await autocomplete.enumerate())]);
 const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-standard/README.md", import.meta.url), "utf8");
 const standardReference = readFileSync(new URL("../skills/teacss/references/standard.md", import.meta.url), "utf8");
 const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
@@ -73,9 +77,7 @@ describe("preset-standard autocomplete", () => {
   });
 
   it("documents the complete built-in bare token inventory", async () => {
-    const generator = await generatorPromise;
-    const autocomplete = createAutocomplete(generator);
-    const bareUtilities = [...(await autocomplete.enumerate())].filter((token) => !token.includes(":")).sort();
+    const bareUtilities = (await enumeratedTokensPromise).filter((token) => !token.includes(":")).sort();
 
     expect(bareUtilities).toEqual([
       "absolute",
@@ -116,11 +118,10 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
   it("documents every emitted completion prefix in the property reference", async () => {
     const generator = await generatorPromise;
-    const autocomplete = createAutocomplete(generator);
     const documentedPrefixes = new Set([...propertyIndex.matchAll(/`([^`\s]+):`/g)].map((match) => match[1]));
     const missingPrefixes = new Set();
 
-    for (const token of await autocomplete.enumerate()) {
+    for (const token of await enumeratedTokensPromise) {
       const separator = token.indexOf(":");
       if (separator < 1) continue;
       const prefix = token.slice(0, separator);
@@ -134,8 +135,8 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
   it("keeps complete suggestions aligned with tokens that emit CSS", async () => {
     const generator = await generatorPromise;
-    const autocomplete = createAutocomplete(generator);
-    const completeSuggestions = [...(await autocomplete.enumerate())].filter((token) => !token.endsWith(":") && !token.endsWith(":[]") && !token.endsWith(":$") && !token.includes("<"));
+    const autocomplete = await autocompletePromise;
+    const completeSuggestions = (await enumeratedTokensPromise).filter((token) => !token.endsWith(":") && !token.endsWith(":[]") && !token.endsWith(":$") && !token.includes("<"));
     const { matched } = await generator.generate(completeSuggestions, { preflights: false });
     const invalidSuggestions = [];
 

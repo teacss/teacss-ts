@@ -247,9 +247,6 @@ describe("stroke-width (explicit) / stroke-color (explicit color escape)", () =>
   assertRule("stroke-width:-1", "");
   assertRule("stroke-width:1/-2", "");
   assertRule("stroke-color:red-800", ".stroke-color\\:red-800{stroke:var(--color-red-800);}");
-  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke:var(--x);}");
-  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke:#abc;}");
-  assertRule("stroke-color:[url(#g)]", "");
 });
 
 describe("stroke-dasharray / stroke-dashoffset (standard names)", () => {

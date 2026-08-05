@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -53,14 +53,6 @@ function findCollidingIdentities(
   throw new Error("Could not find colliding cache identities");
 }
 
-function runNode(script: string, extraEnv: Record<string, string> = {}): ChildResult {
-  const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], {
-    encoding: "utf8",
-    env: { ...process.env, TEACSS_PRESET_TRANSFORM_CACHE: "true", ...extraEnv },
-  });
-  return { status: result.status, stderr: result.stderr, stdout: result.stdout.trim() };
-}
-
 function observedResolveScript(preset: string, base: string): string {
   return `
     const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)});
@@ -93,134 +85,174 @@ async function runConcurrentNode(script: string): Promise<ChildResult> {
   });
 }
 
+interface ObservedRun {
+  result: { name: string; writes: number };
+  status: number | null;
+}
+
+async function observedRun(preset: string, base: string): Promise<ObservedRun> {
+  const child = await runConcurrentNode(observedResolveScript(preset, base));
+  if (child.status !== 0) throw new Error(`observed resolve failed (${child.status}): ${child.stderr}`);
+  return { result: JSON.parse(child.stdout), status: child.status };
+}
+
+// Cross-process disk-cache scenarios need real node child processes. Each
+// scenario below is an independent chain of sequential child runs on its own
+// temporary cache root; the chains are started eagerly at module load and run
+// in parallel with each other (and with the in-process tests), so the file's
+// wall-clock time is bounded by the slowest chain, not the sum of all spawns.
+
+// Chain: cold miss, warm cross-process hit that still reevaluates the module,
+// then a miss for an in-place source edit that preserves mtime and byte length
+// ("first" and "other" have the same length).
+async function runTransformReuseChain() {
+  const { cacheDirectory, root } = prepareCacheRoot("teacss-disk-hit-");
+  const preset = join(root, "preset.mjs");
+  const fixedTime = 1_700_000_000;
+  const source = (name: string) => `globalThis.__teacssDiskHit = (globalThis.__teacssDiskHit ?? 0) + 1; export default { name: ${JSON.stringify(name)} + ":" + globalThis.__teacssDiskHit };\n`;
+
+  try {
+    writeFileSync(preset, source("first"));
+    utimesSync(preset, fixedTime, fixedTime);
+    const cold = await observedRun(preset, root);
+    const warm = await observedRun(preset, root);
+    writeFileSync(preset, source("other"));
+    utimesSync(preset, fixedTime, fixedTime);
+    const edited = await observedRun(preset, root);
+    return { cachePopulated: readdirSync(cacheDirectory).length > 0, cold, edited, warm };
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+}
+
+// Chain: prime the cache with a top-level-await entry, then reuse it from a
+// second process where the same module is a dependency.
+async function runTlaRoleChangeChain() {
+  const { root } = prepareCacheRoot("teacss-disk-tla-");
+  const dependency = join(root, "dependency.mjs");
+  const preset = join(root, "preset.mjs");
+
+  try {
+    writeFileSync(dependency, 'export const name = await Promise.resolve("entry"); export default { name };\n');
+    writeFileSync(preset, 'import { name } from "./dependency.mjs"; export default { name };\n');
+    const prime = await runConcurrentNode(`const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)}); const [preset] = await resolvePresets([${JSON.stringify(dependency)}], ${JSON.stringify(root)}); if (preset.name !== "entry") process.exit(1);`);
+    const roleChange = await runConcurrentNode(
+      `const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)}); let message = ""; try { await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)}); } catch (error) { message = String(error); } if (!message.includes("Top-level await is only supported in the local preset entry module")) process.exit(1);`,
+    );
+    return { prime, roleChange };
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+}
+
+// Chain: the same policy-error script runs in two processes; the second run
+// reports identical errors from the populated cache.
+async function runPolicyErrorChain() {
+  const { root } = prepareCacheRoot("teacss-disk-policy-");
+  const dependency = join(root, "dependency.cjs");
+  const dynamicPreset = join(root, "dynamic.mjs");
+  const nestedPreset = join(root, "nested.cjs");
+  const nonliteralPreset = join(root, "nonliteral.cjs");
+
+  try {
+    writeFileSync(dependency, 'module.exports = { name: "dependency" };\n');
+    writeFileSync(dynamicPreset, 'const dependency = await import("./dependency.cjs"); export default dependency.default;\n');
+    writeFileSync(nestedPreset, 'module.exports = () => require("./dependency.cjs");\n');
+    writeFileSync(nonliteralPreset, 'const file = "./dependency.cjs"; module.exports = require(file);\n');
+    const script = `
+      const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)});
+      const cases = [
+        [${JSON.stringify(dynamicPreset)}, "Dynamic imports are not supported"],
+        [${JSON.stringify(nestedPreset)}, "only supported at module top level"],
+        [${JSON.stringify(nonliteralPreset)}, "specifiers must be string literals"],
+      ];
+      for (const [file, expected] of cases) {
+        let message = "";
+        try { await resolvePresets([file], ${JSON.stringify(root)}); } catch (error) { message = String(error); }
+        if (!message.includes(expected)) process.exit(1);
+      }
+    `;
+    return { cold: await runConcurrentNode(script), warm: await runConcurrentNode(script) };
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+}
+
+// Chain: the same evaluation script runs in two processes; the second run
+// serves transforms from the cache but must still reexecute CommonJS, JSON,
+// and external ESM modules.
+async function runReevaluationChain() {
+  const { root } = prepareCacheRoot("teacss-disk-evaluation-");
+  const externalRoot = join(root, "node_modules", "external-counter");
+  const data = join(root, "data.json");
+  const commonjs = join(root, "local.cjs");
+  const preset = join(root, "preset.mjs");
+
+  try {
+    mkdirSync(externalRoot);
+    writeFileSync(join(root, "package.json"), '{ "type": "module" }\n');
+    writeFileSync(join(externalRoot, "package.json"), '{ "name": "external-counter", "type": "module", "exports": "./index.mjs" }\n');
+    writeFileSync(join(externalRoot, "index.mjs"), 'globalThis.__teacssExternal = (globalThis.__teacssExternal ?? 0) + 1; export const external = "external" + globalThis.__teacssExternal;\n');
+    writeFileSync(data, '{ "suffix": "one" }\n');
+    writeFileSync(commonjs, 'const data = require("./data.json"); globalThis.__teacssLocal = (globalThis.__teacssLocal ?? 0) + 1; module.exports = { local: "local" + globalThis.__teacssLocal + ":" + data.suffix };\n');
+    writeFileSync(preset, 'import local from "./local.cjs"; import { external } from "external-counter"; export default { name: local.local + ":" + external };\n');
+    const script = `
+      import { writeFileSync } from "node:fs";
+      const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)});
+      const [first] = await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)});
+      writeFileSync(${JSON.stringify(data)}, '{ "suffix": "two" }\\n');
+      const [second] = await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)});
+      if (first.name !== "local1:one:external1" || second.name !== "local2:two:external2") process.exit(1);
+    `;
+    const cold = await runConcurrentNode(script);
+    writeFileSync(data, '{ "suffix": "one" }\n');
+    return { cold, warm: await runConcurrentNode(script) };
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+}
+
+const transformReuseChain = runTransformReuseChain();
+const tlaRoleChangeChain = runTlaRoleChangeChain();
+const policyErrorChain = runPolicyErrorChain();
+const reevaluationChain = runReevaluationChain();
+// Mark early rejections as handled; the awaiting tests still observe them.
+for (const chain of [transformReuseChain, tlaRoleChangeChain, policyErrorChain, reevaluationChain]) chain.catch(() => {});
+
 describe("preset transform disk cache", () => {
-  test("reuses a transform in a second process without caching module evaluation", () => {
-    const { cacheDirectory, root } = prepareCacheRoot("teacss-disk-hit-");
-    const preset = join(root, "preset.mjs");
+  test("reuses a transform in a second process and misses on an in-place source edit", async () => {
+    const { cachePopulated, cold, edited, warm } = await transformReuseChain;
 
-    try {
-      writeFileSync(preset, "globalThis.__teacssDiskHit = (globalThis.__teacssDiskHit ?? 0) + 1; export default { name: String(globalThis.__teacssDiskHit) };\n");
-      const first = runNode(observedResolveScript(preset, root));
-      const second = runNode(observedResolveScript(preset, root));
-      const firstResult = JSON.parse(first.stdout);
-      const secondResult = JSON.parse(second.stdout);
-
-      expect(first.status).toEqual(0);
-      expect(second.status).toEqual(0);
-      expect(firstResult.name).toEqual("1");
-      expect(firstResult.writes > 0).toEqual(true);
-      expect(secondResult).toEqual({ name: "1", writes: 0 });
-      expect(readdirSync(cacheDirectory).length > 0).toEqual(true);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
+    expect(cold.result.name).toEqual("first:1");
+    expect(cold.result.writes > 0).toEqual(true);
+    // The warm process reuses the transform (writes: 0) but reevaluates the
+    // module: its counter restarts at 1.
+    expect(warm.result).toEqual({ name: "first:1", writes: 0 });
+    // Same mtime and byte length, different content: the cache must miss.
+    expect(edited.result.name).toEqual("other:1");
+    expect(edited.result.writes > 0).toEqual(true);
+    expect(cachePopulated).toEqual(true);
   });
 
-  test("misses when source changes with the same timestamp and byte length", () => {
-    const { root } = prepareCacheRoot("teacss-disk-source-");
-    const preset = join(root, "preset.mjs");
-    const fixedTime = 1_700_000_000;
+  test("revalidates cached top-level-await facts after an entry-to-dependency role change", async () => {
+    const { prime, roleChange } = await tlaRoleChangeChain;
 
-    try {
-      writeFileSync(preset, 'export default { name: "first" };\n');
-      utimesSync(preset, fixedTime, fixedTime);
-      const first = JSON.parse(runNode(observedResolveScript(preset, root)).stdout);
-      writeFileSync(preset, 'export default { name: "other" };\n');
-      utimesSync(preset, fixedTime, fixedTime);
-      const second = JSON.parse(runNode(observedResolveScript(preset, root)).stdout);
-
-      expect(first.name).toEqual("first");
-      expect(first.writes > 0).toEqual(true);
-      expect(second.name).toEqual("other");
-      expect(second.writes > 0).toEqual(true);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
+    expect(prime.status).toEqual(0);
+    expect(roleChange.status).toEqual(0);
   });
 
-  test("revalidates cached top-level-await facts after an entry-to-dependency role change", () => {
-    const { root } = prepareCacheRoot("teacss-disk-tla-");
-    const dependency = join(root, "dependency.mjs");
-    const preset = join(root, "preset.mjs");
+  test("preserves dynamic-import and CommonJS policy errors across processes", async () => {
+    const { cold, warm } = await policyErrorChain;
 
-    try {
-      writeFileSync(dependency, 'export const name = await Promise.resolve("entry"); export default { name };\n');
-      writeFileSync(preset, 'import { name } from "./dependency.mjs"; export default { name };\n');
-      const prime = runNode(`const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)}); const [preset] = await resolvePresets([${JSON.stringify(dependency)}], ${JSON.stringify(root)}); if (preset.name !== "entry") process.exit(1);`);
-      const roleChange = runNode(
-        `const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)}); let message = ""; try { await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)}); } catch (error) { message = String(error); } if (!message.includes("Top-level await is only supported in the local preset entry module")) process.exit(1);`,
-      );
-
-      expect(prime.status).toEqual(0);
-      expect(roleChange.status).toEqual(0);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
+    expect(cold.status).toEqual(0);
+    expect(warm.status).toEqual(0);
   });
 
-  test("preserves dynamic-import and CommonJS policy errors across processes", () => {
-    const { root } = prepareCacheRoot("teacss-disk-policy-");
-    const dependency = join(root, "dependency.cjs");
-    const dynamicPreset = join(root, "dynamic.mjs");
-    const nestedPreset = join(root, "nested.cjs");
-    const nonliteralPreset = join(root, "nonliteral.cjs");
+  test("cached code still reexecutes CommonJS, JSON, and external ESM modules", async () => {
+    const { cold, warm } = await reevaluationChain;
 
-    try {
-      writeFileSync(dependency, 'module.exports = { name: "dependency" };\n');
-      writeFileSync(dynamicPreset, 'const dependency = await import("./dependency.cjs"); export default dependency.default;\n');
-      writeFileSync(nestedPreset, 'module.exports = () => require("./dependency.cjs");\n');
-      writeFileSync(nonliteralPreset, 'const file = "./dependency.cjs"; module.exports = require(file);\n');
-      const script = `
-        const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)});
-        const cases = [
-          [${JSON.stringify(dynamicPreset)}, "Dynamic imports are not supported"],
-          [${JSON.stringify(nestedPreset)}, "only supported at module top level"],
-          [${JSON.stringify(nonliteralPreset)}, "specifiers must be string literals"],
-        ];
-        for (const [file, expected] of cases) {
-          let message = "";
-          try { await resolvePresets([file], ${JSON.stringify(root)}); } catch (error) { message = String(error); }
-          if (!message.includes(expected)) process.exit(1);
-        }
-      `;
-
-      expect(runNode(script).status).toEqual(0);
-      expect(runNode(script).status).toEqual(0);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
-  });
-
-  test("cached code still reexecutes CommonJS, JSON, and external ESM modules", () => {
-    const { root } = prepareCacheRoot("teacss-disk-evaluation-");
-    const externalRoot = join(root, "node_modules", "external-counter");
-    const data = join(root, "data.json");
-    const commonjs = join(root, "local.cjs");
-    const preset = join(root, "preset.mjs");
-
-    try {
-      mkdirSync(externalRoot);
-      writeFileSync(join(root, "package.json"), '{ "type": "module" }\n');
-      writeFileSync(join(externalRoot, "package.json"), '{ "name": "external-counter", "type": "module", "exports": "./index.mjs" }\n');
-      writeFileSync(join(externalRoot, "index.mjs"), 'globalThis.__teacssExternal = (globalThis.__teacssExternal ?? 0) + 1; export const external = "external" + globalThis.__teacssExternal;\n');
-      writeFileSync(data, '{ "suffix": "one" }\n');
-      writeFileSync(commonjs, 'const data = require("./data.json"); globalThis.__teacssLocal = (globalThis.__teacssLocal ?? 0) + 1; module.exports = { local: "local" + globalThis.__teacssLocal + ":" + data.suffix };\n');
-      writeFileSync(preset, 'import local from "./local.cjs"; import { external } from "external-counter"; export default { name: local.local + ":" + external };\n');
-      const script = `
-        import { writeFileSync } from "node:fs";
-        const { resolvePresets } = await import(${JSON.stringify(resolvePresetsUrl)});
-        const [first] = await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)});
-        writeFileSync(${JSON.stringify(data)}, '{ "suffix": "two" }\\n');
-        const [second] = await resolvePresets([${JSON.stringify(preset)}], ${JSON.stringify(root)});
-        if (first.name !== "local1:one:external1" || second.name !== "local2:two:external2") process.exit(1);
-      `;
-
-      expect(runNode(script).status).toEqual(0);
-      writeFileSync(data, '{ "suffix": "one" }\n');
-      expect(runNode(script).status).toEqual(0);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
+    expect(cold.status).toEqual(0);
+    expect(warm.status).toEqual(0);
   });
 
   test("stores colliding keys separately and probes past corrupt or untrusted slots", () => {
@@ -325,34 +357,9 @@ describe("preset transform disk cache", () => {
     }
   });
 
-  test("converges a current active set after same-fingerprint history fills every slot", () => {
-    const { root } = prepareCacheRoot("teacss-disk-active-set-");
-    const entry = join(root, "preset.mjs");
-    const active: PresetTransformDiskCacheIdentity[] = [];
-
-    try {
-      const history = createPresetTransformDiskCache(entry, resolvePresetsUrl);
-      if (!history) throw new Error("Expected history disk cache");
-      for (let index = 0; index < 256; index++) {
-        history.write({ filename: entry, mode: `history-mode-${index}`, source: `history-source-${index}` }, { code: `history-${index}`, facts: validFacts });
-      }
-
-      const session = { protectedSlotsByDirectory: new Map<string, Set<number>>() };
-      const current = createPresetTransformDiskCache(entry, resolvePresetsUrl, session);
-      if (!current) throw new Error("Expected current disk cache");
-      for (let index = 0; index < 96; index++) {
-        const identity = { filename: entry, mode: `active-mode-${index}`, source: `active-source-${index}` };
-        active.push(identity);
-        if (!current.read(identity)) current.write(identity, { code: `active-${index}`, facts: validFacts });
-      }
-
-      const warm = createPresetTransformDiskCache(entry, resolvePresetsUrl);
-      expect(active.filter((identity) => warm?.read(identity) === undefined).length).toEqual(0);
-    } finally {
-      rmSync(root, { force: true, recursive: true });
-    }
-  });
-
+  // Single-session convergence of a partial active set over a full
+  // same-fingerprint history is covered by the shared-session test below;
+  // full-set convergence by the protected-capacity test after it.
   test("shares active-slot protection between cache instances in one resolution session", () => {
     const { root } = prepareCacheRoot("teacss-disk-shared-session-");
     const firstEntry = join(root, "first-preset.mjs");
@@ -473,7 +480,9 @@ describe("preset transform disk cache", () => {
 
     try {
       const [first, second] = await Promise.all([runConcurrentNode(writer("first")), runConcurrentNode(writer("second"))]);
-      const result = runNode(reader);
+      // The reader must be a node process too: cache fingerprints include the
+      // runtime, so the bun test process cannot read node-written entries.
+      const result = await runConcurrentNode(reader);
 
       expect(first.status).toEqual(0);
       expect(second.status).toEqual(0);
@@ -513,9 +522,11 @@ describe("preset transform disk cache", () => {
       });
       expect(cache?.read(oversizedIdentity)).toEqual(undefined);
 
-      const disabled = runNode(`const { createPresetTransformDiskCache } = await import(${JSON.stringify(diskCacheUrl)}); console.log(JSON.stringify(createPresetTransformDiskCache(${JSON.stringify(entry)}, ${JSON.stringify(resolvePresetsUrl)}) === undefined));`, { TEACSS_PRESET_TRANSFORM_CACHE: "false" });
-      expect(disabled.status).toEqual(0);
-      expect(JSON.parse(disabled.stdout)).toEqual(true);
+      // The env gate short-circuits before any disk or fingerprint work, so
+      // checking it in-process is equivalent to the former child process.
+      process.env.TEACSS_PRESET_TRANSFORM_CACHE = "false";
+      expect(createPresetTransformDiskCache(entry, resolvePresetsUrl)).toEqual(undefined);
+      process.env.TEACSS_PRESET_TRANSFORM_CACHE = "true";
 
       rmSync(cacheDirectory, { force: true, recursive: true });
       mkdirSync(cacheDirectory, { mode: 0o500, recursive: true });

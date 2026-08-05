@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,6 +7,206 @@ import { pathToFileURL } from "node:url";
 import { addPresetSourcesToError, getPresetSourcesFromError, resolvePresetGraph, resolvePresets } from "./resolvePresets";
 
 const here = import.meta.dir;
+const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
+
+interface NodeChildResult {
+  status: number | null;
+  stderr: string;
+  stdout: string;
+}
+
+function runNodeChild(args: string[], extraEnv: Record<string, string> = {}): Promise<NodeChildResult> {
+  return new Promise((resolve) => {
+    const child = spawn("node", args, { env: { ...process.env, ...extraEnv }, stdio: ["ignore", "pipe", "pipe"] });
+    let stderr = "";
+    let stdout = "";
+    child.stderr.on("data", (chunk) => (stderr += chunk));
+    child.stdout.on("data", (chunk) => (stdout += chunk));
+    child.on("close", (status) => resolve({ status, stderr, stdout: stdout.trim() }));
+  });
+}
+
+function runEvalChild(script: string, extraEnv: Record<string, string> = {}): Promise<NodeChildResult> {
+  return runNodeChild(["--experimental-strip-types", "--input-type=module", "--eval", script], extraEnv);
+}
+
+// The scenarios below need a real node child process (native module cache,
+// require() tracking, custom loaders). Each is an independent chain with its
+// own fixture directory, started eagerly at module load so the children run
+// in parallel with each other and with the in-process tests instead of
+// serializing one blocking spawn per test.
+
+const bareNoJitiChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-bare-no-jiti-"));
+  const loaderFile = join(directory, "block-jiti-loader.mjs");
+
+  try {
+    writeFileSync(loaderFile, 'export async function resolve(specifier, context, nextResolve) {\n  if (specifier === "jiti") throw new Error("runtime Jiti import blocked");\n  return nextResolve(specifier, context);\n}\n');
+    const script = `
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const [preset] = await resolvePresets(["@teacss/preset-standard"], ${JSON.stringify(here)});
+      if (preset.name !== "@teacss/preset-standard") process.exit(1);
+    `;
+    return await runNodeChild(["--experimental-strip-types", "--experimental-loader", pathToFileURL(loaderFile).href, "--input-type=module", "--eval", script]);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const transformModeChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
+  const dependencyFile = join(directory, "dependency.mjs");
+  const presetFile = join(directory, "preset.mjs");
+
+  try {
+    mkdirSync(join(directory, "node_modules"));
+    writeFileSync(dependencyFile, 'export const name = "shared-transform";\n');
+    writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
+    const script = `
+      import { readdirSync } from "node:fs";
+      import { join } from "node:path";
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const [preset] = await resolvePresets([${JSON.stringify(presetFile)}], ${JSON.stringify(directory)});
+      const cacheDirectory = join(${JSON.stringify(directory)}, "node_modules/.cache/teacss/preset-transform");
+      const cacheEntries = readdirSync(cacheDirectory).filter((file) => file.endsWith(".json")).length;
+      console.log(JSON.stringify({ cacheEntries, name: preset.name }));
+    `;
+    return await runEvalChild(script, { TEACSS_PRESET_TRANSFORM_CACHE: "true" });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const entryTlaChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-tla-"));
+  const presetFile = join(directory, "preset.mjs");
+
+  try {
+    writeFileSync(presetFile, 'const name = await Promise.resolve("top-level-await");\nexport default { name };\n');
+    const script = `
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const [preset] = await resolvePresets([${JSON.stringify(presetFile)}], ${JSON.stringify(directory)});
+      if (preset.name !== "top-level-await") process.exit(1);
+    `;
+    return await runEvalChild(script);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const entryReloadChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-reload-"));
+  const presetFile = join(directory, "preset.mjs");
+  const fixedTime = 1_700_000_000;
+
+  try {
+    writeFileSync(presetFile, 'export default () => ({ name: "first" });\n');
+    utimesSync(presetFile, fixedTime, fixedTime);
+    const script = `
+      import { utimesSync, writeFileSync } from "node:fs";
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const presetFile = ${JSON.stringify(presetFile)};
+      const directory = ${JSON.stringify(directory)};
+      const [first] = await resolvePresets([presetFile], directory);
+      writeFileSync(presetFile, 'export default () => ({ name: "second" });\\n');
+      utimesSync(presetFile, ${fixedTime}, ${fixedTime});
+      const [second] = await resolvePresets([presetFile], directory);
+      if (first.name !== "first" || second.name !== "second") process.exit(1);
+    `;
+    return await runEvalChild(script);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const esmDependencyReloadChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-dependency-reload-"));
+  const dependencyFile = join(directory, "dependency.mjs");
+  const presetFile = join(directory, "preset.mjs");
+
+  try {
+    writeFileSync(dependencyFile, 'export const name = "first";\n');
+    writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
+    const script = `
+      import { writeFileSync } from "node:fs";
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const dependencyFile = ${JSON.stringify(dependencyFile)};
+      const presetFile = ${JSON.stringify(presetFile)};
+      const directory = ${JSON.stringify(directory)};
+      const [first] = await resolvePresets([presetFile], directory);
+      writeFileSync(dependencyFile, 'export const name = "second";\\n');
+      const [second] = await resolvePresets([presetFile], directory);
+      if (first.name !== "first" || second.name !== "second") process.exit(1);
+    `;
+    return await runEvalChild(script);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const cjsDependencyReloadChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-cjs-reload-"));
+  const dependencyFile = join(directory, "dependency.cjs");
+  const presetFile = join(directory, "preset.cjs");
+
+  try {
+    writeFileSync(dependencyFile, 'module.exports = { name: "first" };\n');
+    writeFileSync(presetFile, 'const dependency = require("./dependency.cjs");\nmodule.exports = { name: dependency.name };\n');
+    const script = `
+      import { writeFileSync } from "node:fs";
+      import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+      const dependencyFile = ${JSON.stringify(dependencyFile)};
+      const presetFile = ${JSON.stringify(presetFile)};
+      const directory = ${JSON.stringify(directory)};
+      const [first] = await resolvePresets([presetFile], directory);
+      writeFileSync(dependencyFile, 'module.exports = { name: "second" };\\n');
+      const [second] = await resolvePresets([presetFile], directory);
+      if (first.name !== "first" || second.name !== "second") process.exit(1);
+    `;
+    return await runEvalChild(script);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+const nativeDependencyReloadChain = (async () => {
+  const directory = mkdtempSync(join(tmpdir(), "teacss-preset-native-dependency-reload-"));
+  const commonjsFile = join(directory, "dependency.cjs");
+  const jsonFile = join(directory, "dependency.json");
+  const presetFile = join(directory, "preset.mjs");
+
+  try {
+    writeFileSync(commonjsFile, 'module.exports = { name: "stale" };\n');
+    writeFileSync(jsonFile, '{ "suffix": "zero" }\n');
+    writeFileSync(presetFile, 'import dependency from "./dependency.cjs";\nimport data from "./dependency.json";\nexport default { name: dependency.name + ":" + data.suffix };\n');
+    const script = `
+      import { realpathSync, writeFileSync } from "node:fs";
+      import { createRequire } from "node:module";
+      import { resolvePresetGraph } from ${JSON.stringify(moduleUrl)};
+      const commonjsFile = ${JSON.stringify(commonjsFile)};
+      const jsonFile = ${JSON.stringify(jsonFile)};
+      const presetFile = ${JSON.stringify(presetFile)};
+      const directory = ${JSON.stringify(directory)};
+      const require = createRequire(presetFile);
+      require(commonjsFile);
+      require(jsonFile);
+      writeFileSync(commonjsFile, 'module.exports = { name: "first" };\\n');
+      writeFileSync(jsonFile, '{ "suffix": "one" }\\n');
+      const first = await resolvePresetGraph([presetFile], directory);
+      writeFileSync(commonjsFile, 'module.exports = { name: "second" };\\n');
+      writeFileSync(jsonFile, '{ "suffix": "two" }\\n');
+      const second = await resolvePresetGraph([presetFile], directory);
+      const tracked = first.sources.includes(realpathSync(commonjsFile)) && first.sources.includes(realpathSync(jsonFile));
+      if (!tracked || first.presets[0].name !== "first:one" || second.presets[0].name !== "second:two") process.exit(1);
+    `;
+    return await runEvalChild(script);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+})();
+
+// Mark early rejections as handled; the awaiting tests still observe them.
+for (const chain of [bareNoJitiChain, transformModeChain, entryTlaChain, entryReloadChain, esmDependencyReloadChain, cjsDependencyReloadChain, nativeDependencyReloadChain]) chain.catch(() => {});
 
 function observePrepareStackTraceWrites() {
   const descriptor = Object.getOwnPropertyDescriptor(Error, "prepareStackTrace");
@@ -61,24 +261,8 @@ describe("resolvePresets", () => {
     expect(await resolvePresets([], here)).toEqual([]);
   });
 
-  test("resolves bare package presets without importing Jiti", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-bare-no-jiti-"));
-    const loaderFile = join(directory, "block-jiti-loader.mjs");
-
-    try {
-      writeFileSync(loaderFile, 'export async function resolve(specifier, context, nextResolve) {\n  if (specifier === "jiti") throw new Error("runtime Jiti import blocked");\n  return nextResolve(specifier, context);\n}\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const [preset] = await resolvePresets(["@teacss/preset-standard"], ${JSON.stringify(here)});
-        if (preset.name !== "@teacss/preset-standard") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--experimental-loader", pathToFileURL(loaderFile).href, "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("resolves bare package presets without importing Jiti", async () => {
+    expect((await bareNoJitiChain).status).toEqual(0);
   });
 
   test("resolves standard through the all-in-one package dependency", async () => {
@@ -141,59 +325,19 @@ describe("resolvePresets", () => {
     }
   });
 
-  test("reuses equivalent graph-analysis transforms during evaluation", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-transform-mode-"));
-    const dependencyFile = join(directory, "dependency.mjs");
-    const presetFile = join(directory, "preset.mjs");
+  test("reuses equivalent graph-analysis transforms during evaluation", async () => {
+    const result = await transformModeChain;
 
-    try {
-      mkdirSync(join(directory, "node_modules"));
-      writeFileSync(dependencyFile, 'export const name = "shared-transform";\n');
-      writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { readdirSync } from "node:fs";
-        import { join } from "node:path";
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const [preset] = await resolvePresets([${JSON.stringify(presetFile)}], ${JSON.stringify(directory)});
-        const cacheDirectory = join(${JSON.stringify(directory)}, "node_modules/.cache/teacss/preset-transform");
-        const cacheEntries = readdirSync(cacheDirectory).filter((file) => file.endsWith(".json")).length;
-        console.log(JSON.stringify({ cacheEntries, name: preset.name }));
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], {
-        encoding: "utf8",
-        env: { ...process.env, TEACSS_PRESET_TRANSFORM_CACHE: "true" },
-      });
-
-      expect(result.status).toEqual(0);
-      expect(JSON.parse(result.stdout.trim())).toEqual({ cacheEntries: 2, name: "shared-transform" });
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+    expect(result.status).toEqual(0);
+    expect(JSON.parse(result.stdout)).toEqual({ cacheEntries: 2, name: "shared-transform" });
   });
 
   test("missing default export → throws a clear error", async () => {
     expect(resolvePresets(["./__fixtures__/no-such-preset.ts"], here)).rejects.toThrow();
   });
 
-  test("supports top-level await in a local preset entry", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-tla-"));
-    const presetFile = join(directory, "preset.mjs");
-
-    try {
-      writeFileSync(presetFile, 'const name = await Promise.resolve("top-level-await");\nexport default { name };\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const [preset] = await resolvePresets([${JSON.stringify(presetFile)}], ${JSON.stringify(directory)});
-        if (preset.name !== "top-level-await") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("supports top-level await in a local preset entry", async () => {
+    expect((await entryTlaChain).status).toEqual(0);
   });
 
   test("reexecutes an unchanged local preset when its transform is reusable", async () => {
@@ -247,127 +391,20 @@ describe("resolvePresets", () => {
     }
   });
 
-  test("reloads a preset entry when its timestamp is preserved", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-reload-"));
-    const presetFile = join(directory, "preset.mjs");
-    const fixedTime = 1_700_000_000;
-
-    try {
-      writeFileSync(presetFile, 'export default () => ({ name: "first" });\n');
-      utimesSync(presetFile, fixedTime, fixedTime);
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { utimesSync, writeFileSync } from "node:fs";
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const presetFile = ${JSON.stringify(presetFile)};
-        const directory = ${JSON.stringify(directory)};
-        const [first] = await resolvePresets([presetFile], directory);
-        writeFileSync(presetFile, 'export default () => ({ name: "second" });\\n');
-        utimesSync(presetFile, ${fixedTime}, ${fixedTime});
-        const [second] = await resolvePresets([presetFile], directory);
-        if (first.name !== "first" || second.name !== "second") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("reloads a preset entry when its timestamp is preserved", async () => {
+    expect((await entryReloadChain).status).toEqual(0);
   });
 
-  test("reloads a preset when a transitive ESM dependency changes", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-dependency-reload-"));
-    const dependencyFile = join(directory, "dependency.mjs");
-    const presetFile = join(directory, "preset.mjs");
-
-    try {
-      writeFileSync(dependencyFile, 'export const name = "first";\n');
-      writeFileSync(presetFile, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { writeFileSync } from "node:fs";
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const dependencyFile = ${JSON.stringify(dependencyFile)};
-        const presetFile = ${JSON.stringify(presetFile)};
-        const directory = ${JSON.stringify(directory)};
-        const [first] = await resolvePresets([presetFile], directory);
-        writeFileSync(dependencyFile, 'export const name = "second";\\n');
-        const [second] = await resolvePresets([presetFile], directory);
-        if (first.name !== "first" || second.name !== "second") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("reloads a preset when a transitive ESM dependency changes", async () => {
+    expect((await esmDependencyReloadChain).status).toEqual(0);
   });
 
-  test("reloads a top-level literal CommonJS dependency", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-cjs-reload-"));
-    const dependencyFile = join(directory, "dependency.cjs");
-    const presetFile = join(directory, "preset.cjs");
-
-    try {
-      writeFileSync(dependencyFile, 'module.exports = { name: "first" };\n');
-      writeFileSync(presetFile, 'const dependency = require("./dependency.cjs");\nmodule.exports = { name: dependency.name };\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { writeFileSync } from "node:fs";
-        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
-        const dependencyFile = ${JSON.stringify(dependencyFile)};
-        const presetFile = ${JSON.stringify(presetFile)};
-        const directory = ${JSON.stringify(directory)};
-        const [first] = await resolvePresets([presetFile], directory);
-        writeFileSync(dependencyFile, 'module.exports = { name: "second" };\\n');
-        const [second] = await resolvePresets([presetFile], directory);
-        if (first.name !== "first" || second.name !== "second") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("reloads a top-level literal CommonJS dependency", async () => {
+    expect((await cjsDependencyReloadChain).status).toEqual(0);
   });
 
-  test("tracks and reloads transitive CommonJS and JSON dependencies in Node", () => {
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-native-dependency-reload-"));
-    const commonjsFile = join(directory, "dependency.cjs");
-    const jsonFile = join(directory, "dependency.json");
-    const presetFile = join(directory, "preset.mjs");
-
-    try {
-      writeFileSync(commonjsFile, 'module.exports = { name: "stale" };\n');
-      writeFileSync(jsonFile, '{ "suffix": "zero" }\n');
-      writeFileSync(presetFile, 'import dependency from "./dependency.cjs";\nimport data from "./dependency.json";\nexport default { name: dependency.name + ":" + data.suffix };\n');
-      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
-      const script = `
-        import { realpathSync, writeFileSync } from "node:fs";
-        import { createRequire } from "node:module";
-        import { resolvePresetGraph } from ${JSON.stringify(moduleUrl)};
-        const commonjsFile = ${JSON.stringify(commonjsFile)};
-        const jsonFile = ${JSON.stringify(jsonFile)};
-        const presetFile = ${JSON.stringify(presetFile)};
-        const directory = ${JSON.stringify(directory)};
-        const require = createRequire(presetFile);
-        require(commonjsFile);
-        require(jsonFile);
-        writeFileSync(commonjsFile, 'module.exports = { name: "first" };\\n');
-        writeFileSync(jsonFile, '{ "suffix": "one" }\\n');
-        const first = await resolvePresetGraph([presetFile], directory);
-        writeFileSync(commonjsFile, 'module.exports = { name: "second" };\\n');
-        writeFileSync(jsonFile, '{ "suffix": "two" }\\n');
-        const second = await resolvePresetGraph([presetFile], directory);
-        const tracked = first.sources.includes(realpathSync(commonjsFile)) && first.sources.includes(realpathSync(jsonFile));
-        if (!tracked || first.presets[0].name !== "first:one" || second.presets[0].name !== "second:two") process.exit(1);
-      `;
-      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
-
-      expect(result.status).toEqual(0);
-    } finally {
-      rmSync(directory, { recursive: true, force: true });
-    }
+  test("tracks and reloads transitive CommonJS and JSON dependencies in Node", async () => {
+    expect((await nativeDependencyReloadChain).status).toEqual(0);
   });
 
   test("rejects dynamic imports instead of returning a stale untracked graph", async () => {
