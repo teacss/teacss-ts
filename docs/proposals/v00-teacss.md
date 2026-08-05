@@ -368,7 +368,8 @@ exact official `cn`, so standard and icon conflicts resolve independently
 inside every resolved class.
 
 Every recipe function carries a read-only, non-enumerable, deep-frozen
-`config` introspection snapshot (`RecipeIntrospection`): `elements` lists the
+`config` introspection snapshot; the `RecipeIntrospection` type is exported
+from both `@teacss/classes` and the default `teacss` entry: `elements` lists the
 declared `className` object keys (empty for single-element recipes),
 `variants` maps each axis to its choice names, `defaultVariants` reports
 declared defaults with booleans normalized to `"true"`/`"false"`, and

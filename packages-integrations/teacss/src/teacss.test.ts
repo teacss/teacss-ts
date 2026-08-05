@@ -9,7 +9,7 @@ import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
-import { type ClassProp, cn, recipe, type VariantProps } from "./index";
+import { type ClassProp, cn, type RecipeIntrospection, recipe, type VariantProps } from "./index";
 import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
@@ -116,6 +116,27 @@ describe("teacss meta-package", () => {
     expect("createRecipeDefiner" in defaultEntry).toEqual(false);
   });
 
+  it("types the recipe config snapshot as RecipeIntrospection", () => {
+    const badge = recipe({
+      className: "d:inline-flex p:2",
+      variants: {
+        size: {
+          small: "p:2",
+          large: "p:4",
+        },
+      },
+      defaultVariants: {
+        size: "small",
+      },
+    });
+    const introspection: RecipeIntrospection = badge.config;
+
+    expect(introspection.elements).toEqual([]);
+    expect(introspection.variants).toEqual({ size: ["small", "large"] });
+    expect(introspection.defaultVariants).toEqual({ size: "small" });
+    expect(introspection.compoundVariants).toEqual(0);
+  });
+
   it("the default entry re-exports the standard constants", () => {
     const entry = defaultEntry as typeof defaultEntry & {
       breakpointKeywords?: typeof breakpointKeywords;
@@ -181,7 +202,7 @@ describe("teacss meta-package", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
     expect(declaration).toContain('import { type Merger, type RecipeDefiner } from "@teacss/classes";');
-    expect(declaration).toContain('export type { ClassProp, VariantProps } from "@teacss/classes";');
+    expect(declaration).toContain('export type { ClassProp, RecipeIntrospection, VariantProps } from "@teacss/classes";');
     expect(declaration).toContain('export * from "@teacss/preset-standard/constants";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).toContain("declare const recipe: RecipeDefiner;");
