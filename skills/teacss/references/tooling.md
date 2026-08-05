@@ -77,13 +77,16 @@ For `:css:`, confirm the active integration is listed as supported in the
 
 ## Unmatched-token diagnostics
 
-Build integrations warn once per token-shaped candidate that matches no rule,
-with near-miss suggestions (`text-decoration-line:underline` → did you mean
-`decoration-line:underline`?). Configure with `unmatched: "warn" | "error" |
-"off"` in the config file, or `--unmatched <mode>` on the CLI — `error` fails
-the build after listing every unmatched token, for CI. Programmatic consumers
-read `result.diagnostics.unmatched` from `generate()`; suggestions compute
-lazily on first read.
+Diagnostics are opt-in; by default unmatched tokens stay silent and generation
+pays no diagnostic cost. Enable with `unmatched: "warn" | "error"` in the
+config, or `--unmatched <mode>` on the CLI. `warn` reports each token-shaped
+candidate once with near-miss suggestions (`text-decoration-line:underline` →
+did you mean `decoration-line:underline`?); `error` fails the build after
+listing every unmatched token, for CI. Only candidates with a known or
+near-known prefix are reported — import specifiers, URLs, and unrelated
+`word:word` text never are. Programmatic consumers read
+`result.diagnostics.unmatched` from `generate()` when the option is enabled;
+suggestions compute lazily on first read.
 
 ## Vite inspector
 

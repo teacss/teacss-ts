@@ -54,7 +54,9 @@ function AstroInjectPlugin(injects: string[]): Plugin {
 
 export function pluginTeacss<Theme extends object>(options: AstroIntegrationConfig<Theme> = {}, defaults: UserConfigDefaults = {}): AstroIntegration {
   const { injectEntry = true, injectExtra = [], ...config } = options;
-  const viteConfig = Object.keys(config).length ? (config as TeacssVitePluginConfig<Theme>) : undefined;
+  // Explicitly-undefined fields must not count as an inline config — that
+  // would switch the vite plugin out of CSS-entry discovery.
+  const viteConfig = Object.values(config).some((value) => value !== undefined) ? (config as TeacssVitePluginConfig<Theme>) : undefined;
 
   const injects: string[] = [];
   if (injectEntry) injects.push(typeof injectEntry === "string" ? injectEntry : 'import "virtual:teacss.css";');

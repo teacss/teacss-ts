@@ -37,6 +37,9 @@ describe("recipe introspection", () => {
     expect(Object.isFrozen(button.config.variants.tone)).toEqual(true);
     expect(Object.propertyIsEnumerable.call(button, "config")).toEqual(false);
     expect(Object.keys(button)).toEqual([]);
+    // Plain-prototype snapshots keep the documented Record typing honest.
+    expect(Object.hasOwn(button.config.variants, "tone")).toEqual(true);
+    expect(Object.hasOwn(button.config.variants, "tone")).toEqual(true);
   });
 
   it("reports part names for multipart recipes", () => {

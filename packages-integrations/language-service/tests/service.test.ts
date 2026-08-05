@@ -469,8 +469,22 @@ it("returns independent document color values when cached utilities repeat", asy
 it("preserves alpha in color picker presentations", async () => {
   const { service } = await createWorkspace();
 
-  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 0.5 })).toEqual([{ label: "rgb(64 128 191 / 0.5)" }]);
-  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 })).toEqual([{ label: "rgb(64 128 191)" }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 0.5 })).toEqual([{ label: "#4080bf80" }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 })).toEqual([{ label: "#4080bf" }]);
+});
+
+it("keeps the utility token when the color picker commits a new color", async () => {
+  const { service } = await createWorkspace();
+  const range = { start: { line: 0, character: 12 }, end: { line: 0, character: 30 } };
+
+  // The edit swaps only the value, preserving prefix, important, and conditions.
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 }, range, "bg-color:red-500")).toEqual([{ label: "bg-color:[#4080bf]", textEdit: { range, newText: "bg-color:[#4080bf]" } }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 }, range, "bg-color:red-500@hover@md")).toEqual([{ label: "bg-color:[#4080bf]@hover@md", textEdit: { range, newText: "bg-color:[#4080bf]@hover@md" } }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 }, range, "bg-color:red-500!")).toEqual([{ label: "bg-color:[#4080bf]!", textEdit: { range, newText: "bg-color:[#4080bf]!" } }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 0.5 }, range, "text-color:[#123456]")).toEqual([{ label: "text-color:[#4080bf80]", textEdit: { range, newText: "text-color:[#4080bf80]" } }]);
+
+  // A token without a value slot is left unchanged rather than replaced with raw CSS.
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 }, range, "skeleton")).toEqual([{ label: "skeleton", textEdit: { range, newText: "skeleton" } }]);
 });
 
 it("logs repeated document-color failures once", async () => {

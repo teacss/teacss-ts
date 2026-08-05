@@ -96,9 +96,9 @@ export async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset = "standard" } = options;
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
-  // `--unmatched off` silences core warnings; `--unmatched error` also
-  // silences them because the CLI reports the collected list itself.
-  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched === "off" || options.unmatched === "error" ? { unmatched: "off" as const } : {}) });
+  // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
+  // defaults (an explicit config-file `unmatched` still wins).
+  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) });
   await ctx.updateRoot(cwd);
   await applyFallbackPreset(ctx, preset);
 
@@ -478,17 +478,6 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
     preflights: options.preflights,
     minify: options.minify,
   });
-
-  // Candidate extraction pre-filters to matched tokens per file, so unmatched
-  // diagnostics ride the prepared entries, not this final generate call.
-  if (options.unmatched === "error") {
-    const seen = new Set<string>();
-    const unmatched = files.flatMap((file) => preparedFiles.get(file)?.unmatched ?? []).filter(({ token }) => !seen.has(token) && seen.add(token));
-    if (unmatched.length) {
-      const lines = unmatched.map(({ token, suggestions }) => `  - ${token}${suggestions.length ? `  (did you mean ${suggestions.join(", ")}?)` : ""}`);
-      throw new PrettyError(`${unmatched.length} token(s) matched no rule:\n${lines.join("\n")}`);
-    }
-  }
 
   if (result.css) css.push(result.css);
   const matchedLen = result.matched.size;

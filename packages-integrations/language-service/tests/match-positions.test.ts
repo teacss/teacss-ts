@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
+import { getIdeCommentRanges } from "../src/defaults-ide";
 import { getMatchedPositions, getMatchedPositionsFromCode, getPlainClassMatchedPositionsForPug } from "../src/match-positions";
 
 it("does not evaluate the global safelist while locating source tokens", async () => {
@@ -236,5 +237,29 @@ describe("getPlainClassMatchedPositionsForPug", () => {
   it("matches variant classes only on an exact token", () => {
     expect(getPlainClassMatchedPositionsForPug("scale:100@hover", new Set(["scale:100@hover"]), 5)).toEqual([[5, 20, "scale:100@hover"]]);
     expect(getPlainClassMatchedPositionsForPug("div.scale:100@hover", new Set(["scale:100@hover"]), 0)).toEqual([]);
+  });
+});
+
+describe("getIdeCommentRanges host awareness", () => {
+  it("treats // as a line comment only in JS-like and indented-CSS hosts", () => {
+    const prose = "Docs: https://teacss.dev - try p:4 here";
+    expect(getIdeCommentRanges(prose, "/p/readme.md")).toEqual([]);
+    expect(getIdeCommentRanges(prose, "/p/index.html")).toEqual([]);
+
+    const css = "background: url(//cdn.example.com/a.png); .x { }";
+    expect(getIdeCommentRanges(css, "/p/styles.css")).toEqual([]);
+
+    const js = "// a comment\nconst x = 1;";
+    expect(getIdeCommentRanges(js, "/p/App.tsx")).toEqual([[0, 12]]);
+    expect(getIdeCommentRanges(js, "/p/styles.scss")).toEqual([[0, 12]]);
+
+    // Without a document id, the legacy union applies.
+    expect(getIdeCommentRanges(prose)).toEqual([[12, prose.length]]);
+  });
+
+  it("keeps html comments to html-like hosts", () => {
+    const code = '<!-- note --> <div class="p:4">';
+    expect(getIdeCommentRanges(code, "/p/index.html")).toEqual([[0, 13]]);
+    expect(getIdeCommentRanges(code, "/p/App.ts")).toEqual([]);
   });
 });

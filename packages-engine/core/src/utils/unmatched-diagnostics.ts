@@ -19,6 +19,11 @@ const TOKEN_PREFIX_RE = /^[a-z][a-z0-9-]*$/;
 const MAX_SUGGESTIONS = 3;
 const MAX_EDIT_DISTANCE = 2;
 const MIN_SHARED_AFFIX = 4;
+/** Unknown prefixes shorter than this never enter the near-miss scan: object
+ * literals (`a:1`) and single-letter noise would otherwise match everything. */
+const MIN_UNKNOWN_PREFIX_LENGTH = 3;
+// Import specifiers and URL schemes are token-shaped but never TeaCSS.
+const NON_TOKEN_SCHEMES = new Set(["about", "blob", "bun", "chrome", "data", "deno", "file", "ftp", "http", "https", "jsr", "mailto", "node", "npm", "tel", "urn", "vscode", "virtual", "ws", "wss"]);
 
 /**
  * Strip trailing `@…` condition chains: the base ends at the first `@` that
@@ -46,14 +51,18 @@ export function tokenConditionBase(token: string): string {
 /**
  * Extracted source text is mostly not TeaCSS. Only candidates that read as a
  * `prefix:value` token (optionally behind a condition chain) are diagnosed —
- * plain words and framework class names never are.
+ * plain words, framework class names, import specifiers, and URLs never are.
  */
 export function isTokenShaped(token: string): boolean {
   const base = tokenConditionBase(token);
   if (!base || base.startsWith("$") || base.startsWith("[")) return false;
   const separator = base.indexOf(":");
   if (separator <= 0 || separator === base.length - 1) return false;
-  return TOKEN_PREFIX_RE.test(base.slice(0, separator));
+  const prefix = base.slice(0, separator);
+  if (!TOKEN_PREFIX_RE.test(prefix)) return false;
+  // `https://…`, `file://…` — any scheme followed by an authority.
+  if (base.startsWith("//", separator + 1)) return false;
+  return !NON_TOKEN_SCHEMES.has(prefix);
 }
 
 interface SuggestionIndex {
@@ -76,7 +85,10 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
 const suggestionIndexes = new WeakMap<object, SuggestionIndex>();
 
 export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
-  const cached = suggestionIndexes.get(config);
+  // Keyed on the static rule map, not the config: mutable configs refresh
+  // their rule indexes in place, replacing `rulesStaticMap` while the config
+  // object identity stays the same.
+  const cached = suggestionIndexes.get(config.rulesStaticMap);
   if (cached) return cached;
 
   const prefixValues = new Map<string, Set<string>>();
@@ -99,7 +111,7 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
   }
 
   const index: SuggestionIndex = { prefixValues, dynamicPrefixes };
-  suggestionIndexes.set(config, index);
+  suggestionIndexes.set(config.rulesStaticMap, index);
   return index;
 }
 
@@ -140,23 +152,33 @@ function nearMissScore(written: string, candidate: string, minAffix: number): nu
   return undefined;
 }
 
-export function suggestForToken(token: string, config: SuggestionSource): string[] {
+/**
+ * Decide whether an unmatched, token-shaped candidate deserves a diagnostic
+ * and compute its suggestions in one pass. Returns `undefined` for candidates
+ * the vocabulary cannot say anything useful about — extracted source text is
+ * full of `word:word` shapes, and silence beats noise when no known or
+ * near-known prefix is involved.
+ */
+export function diagnoseUnmatchedToken(token: string, config: SuggestionSource): string[] | undefined {
   const base = tokenConditionBase(token);
   const separator = base.indexOf(":");
-  if (separator <= 0) return [];
+  if (separator <= 0) return undefined;
   const prefix = base.slice(0, separator);
   const value = base.slice(separator + 1);
   const { prefixValues, dynamicPrefixes } = suggestionIndexFor(config);
 
   const ranked: { suggestion: string; score: number }[] = [];
+  const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix);
 
-  if (prefixValues.has(prefix) || dynamicPrefixes.has(prefix)) {
+  if (knownPrefix) {
     // Known prefix, unmatched value: suggest the nearest known values.
     for (const known of prefixValues.get(prefix) ?? []) {
+      if (known === value) continue;
       const score = nearMissScore(value, known, 3);
       if (score !== undefined) ranked.push({ suggestion: `${prefix}:${known}`, score });
     }
   } else {
+    if (prefix.length < MIN_UNKNOWN_PREFIX_LENGTH) return undefined;
     // Unknown prefix: suggest near-miss prefixes, preferring ones that carry
     // the written value.
     const candidates = new Set([...prefixValues.keys(), ...dynamicPrefixes]);
@@ -166,13 +188,15 @@ export function suggestForToken(token: string, config: SuggestionSource): string
       const carriesValue = prefixValues.get(candidate)?.has(value) || dynamicPrefixes.has(candidate);
       ranked.push({ suggestion: `${candidate}:${value}`, score: carriesValue ? score : score + 10 });
     }
+    // An unknown prefix with no near-known candidate is not diagnosable.
+    if (ranked.length === 0) return undefined;
   }
 
   ranked.sort((a, b) => a.score - b.score || (a.suggestion < b.suggestion ? -1 : 1));
   const seen = new Set<string>();
   const suggestions: string[] = [];
   for (const { suggestion } of ranked) {
-    if (seen.has(suggestion)) continue;
+    if (seen.has(suggestion) || suggestion === base) continue;
     seen.add(suggestion);
     suggestions.push(suggestion);
     if (suggestions.length === MAX_SUGGESTIONS) break;

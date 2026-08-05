@@ -45,7 +45,10 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
   const shortcuts = Object.fromEntries(entry.shortcuts.map(({ name, expansion }) => [name, expansion]));
 
   return {
-    config: { presets, theme, content: { filesystem }, ...(entry.shortcuts.length ? { shortcuts } : {}) } as UserConfig,
+    // No `@source` leaves `content` undeclared so integrations keep their
+    // default-glob implicit source discovery — an empty `filesystem` array
+    // would silently scan nothing.
+    config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(entry.shortcuts.length ? { shortcuts } : {}) } as UserConfig,
     unknown,
     hasTeacss: entry.hasTeacss,
     sources: resolvedPresets.sources,

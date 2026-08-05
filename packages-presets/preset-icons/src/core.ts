@@ -92,7 +92,20 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
             let [full, body, _mode = mode] = matcher as [string, string, IconsOptions["mode"]];
 
             const usedProps: Record<string, string> = {};
-            const parsed = await resolveIcon(body, usedProps);
+            const parsedName = parseIconName(body, collectionNames);
+            // Loader initialization failures stay loud (and retryable) — they
+            // are configuration problems, not per-icon conditions.
+            const iconLoader = parsedName ? await getIconLoader() : undefined;
+            let parsed: Awaited<ReturnType<typeof resolveIcon>>;
+            try {
+              parsed = parsedName && iconLoader ? await loadParsedIcon(parsedName, iconLoader, { ...loaderOptions, usedProps }) : undefined;
+            } catch (error) {
+              // A rejected per-icon load (CDN fetch failure, invalid
+              // collection data) degrades like an unresolvable icon instead
+              // of aborting the whole generation.
+              if (warn && !flags.isESLint) warnOnce(`failed to load icon "${full}": ${error instanceof Error ? error.message : String(error)}`);
+              return;
+            }
 
             if (!parsed) {
               if (warn && !flags.isESLint) warnOnce(`failed to load icon "${full}"`);

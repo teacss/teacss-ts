@@ -267,14 +267,14 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
   const { createGenerator } = await import("@teacss/core");
   const loader = loadConfig ?? (await import("@teacss/config")).createRecoveryConfigLoader<UserConfig>();
   const resolved = config ? { config, sources: [] } : await loader(cwd, configPath);
-  return { generator: await createGenerator(resolved.config, { unmatched: "warn" }), sources: resolved.sources };
+  return { generator: await createGenerator(resolved.config), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
 async function resolveEntryGenerator(entryCss: string, base: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
   const { config, sources, unknown } = await resolveEntryConfig(entryCss, base);
-  return { generator: await createGenerator(config, { unmatched: "warn" }), sources, unknown, hasPreset: Boolean(config.presets?.length) };
+  return { generator: await createGenerator(config), sources, unknown, hasPreset: Boolean(config.presets?.length) };
 }
 
 /**
@@ -356,7 +356,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // `@teacss;` placeholder outside comments, strings, and nested CSS.
         const isEntry = entry?.hasTeacss === true;
         if (!isEntry && !applyCandidate) return code;
-        const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
+        const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0 || entry.shortcuts.length > 0));
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         const entryId = resourcePath || resolve(entryBase, "index.css");
         for (const source of entry?.sources ?? []) {

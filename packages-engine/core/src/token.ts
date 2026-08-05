@@ -122,8 +122,10 @@ export function parseClassToken(raw: string): ParsedClassToken {
 
   // Trailing depth-0 `!` on the declaration segment = `!important`.
   // (A literal `!` in the value must be inside `[]`, so it stays at depth > 0.)
+  // `declEnd > 0` keeps an `@`-leading token (empty declaration) from
+  // matching the `-1` "no bang" sentinel.
   let important = false;
-  if (lastDepthZeroBang === declEnd - 1) {
+  if (declEnd > 0 && lastDepthZeroBang === declEnd - 1) {
     important = true;
     declaration = declaration.slice(0, -1);
   }

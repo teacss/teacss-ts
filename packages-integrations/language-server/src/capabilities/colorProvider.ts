@@ -21,6 +21,10 @@ export function registerColorProvider(connection: Connection, documents: TextDoc
     const service = getService();
     if (!service) return [];
 
-    return service.getColorPresentations(params.color);
+    const doc = documents.get(params.textDocument.uri);
+    // The presentation range covers the whole matched token, so the service
+    // needs its text to build a token-preserving edit.
+    const tokenText = doc ? doc.getText(params.range) : undefined;
+    return service.getColorPresentations(params.color, params.range, tokenText);
   });
 }

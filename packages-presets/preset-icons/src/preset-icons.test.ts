@@ -343,3 +343,21 @@ it("retries icon loader initialization after a failure", async () => {
   expect([...matched]).toEqual(["icon:test-two"]);
   expect(initializations).toEqual(2);
 });
+
+it("degrades a failing CDN fetch to a warning instead of aborting generation", async () => {
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        warn: true,
+        cdn: "https://cdn.example/",
+        customFetch: async (url: string) => {
+          throw new Error(`404 ${url}`);
+        },
+      }),
+    ],
+  });
+
+  const result = await generator.generate(["icon:mdi-alarm", "icon:test-missing"], { preflights: false, minify: true });
+  expect([...result.matched]).toEqual([]);
+  expect(String(result.css ?? "")).toEqual("");
+});

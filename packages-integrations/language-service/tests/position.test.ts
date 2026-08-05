@@ -38,6 +38,29 @@ describe("shouldProvideAutocomplete", () => {
 
     expect(shouldProvideAutocomplete(code, "App.vue", code.length)).toEqual(false);
   });
+
+  it("gates non-SFC hosts on attribute position instead of always allowing", () => {
+    const plainString = 'const message = "hello wor';
+    expect(shouldProvideAutocomplete(plainString, "/p/App.tsx", plainString.length)).toEqual(false);
+
+    const comment = "// just a comment about p:4 here";
+    expect(shouldProvideAutocomplete(comment, "/p/App.tsx", comment.length)).toEqual(false);
+
+    const prose = "<p>plain text p:4</p>";
+    expect(shouldProvideAutocomplete(prose, "/p/index.html", prose.length)).toEqual(false);
+
+    const attribute = '<div className="p:';
+    expect(shouldProvideAutocomplete(attribute, "/p/App.tsx", attribute.length)).toEqual(true);
+
+    const htmlAttribute = '<div class="p:';
+    expect(shouldProvideAutocomplete(htmlAttribute, "/p/index.html", htmlAttribute.length)).toEqual(true);
+  });
+
+  it("always provides autocomplete in whole-document CSS hosts", () => {
+    const css = ".btn { ";
+    expect(shouldProvideAutocomplete(css, "/p/styles.css", css.length)).toEqual(true);
+    expect(shouldProvideAutocomplete(css, "/p/styles.scss", css.length)).toEqual(true);
+  });
 });
 
 describe("isVueWithPug", () => {

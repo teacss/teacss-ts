@@ -98,6 +98,18 @@ describe("searchAttrKey", () => {
     expect(searchAttrKey(astral, astral.length)).toEqual(undefined);
   });
 
+  it("survives JSX expression containers with arrows or comparisons in earlier props", () => {
+    const arrow = '<div onClick={() => go()} className="p:';
+    const comparison = '<div hidden={a > b} className="p:';
+    const nested = '<div render={() => (<span data-x={1 > 0} />)} className="p:';
+
+    expect(searchAttrKey(arrow, arrow.length)).toEqual("className");
+    expect(searchUsageBoundary(arrow, arrow.length, false)?.content).toEqual("p:");
+    expect(searchAttrKey(comparison, comparison.length)).toEqual("className");
+    expect(searchUsageBoundary(comparison, comparison.length, false)?.content).toEqual("p:");
+    expect(searchAttrKey(nested, nested.length)).toEqual("className");
+  });
+
   it("recognizes markup after a return keyword or adjacent HTML text", () => {
     const jsx = 'return<div className="p:';
     const html = 'hello<div class="m:';

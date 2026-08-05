@@ -33,7 +33,7 @@ export function getMatchedPositionsFromDoc(uno: TeacssGenerator, code: string, i
   }
 
   const options: GetMatchedPositionsOptions = {
-    excludeRanges: getIdeCommentRanges(code),
+    excludeRanges: getIdeCommentRanges(code, id),
     excludeRegex: defaultIdeMatchExclude,
     ...(strictAnnotationMatch ? { includeRegex: defaultIdeMatchInclude } : null),
   };

@@ -78,6 +78,11 @@ describe("resolveEntryConfig", () => {
     expect(config.shortcuts).toEqual({ a: "p:2" });
   });
 
+  test("an entry without @source leaves content undeclared so default-glob discovery applies", async () => {
+    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@teacss;`, here);
+    expect(config.content).toEqual(undefined);
+  });
+
   test("no @preset → no implicit default; resolves to zero presets", async () => {
     const { config } = await resolveEntryConfig("@teacss;", here);
     expect(config.presets?.length ?? 0).toBe(0);

@@ -34,6 +34,9 @@ export function shouldProvideAutocomplete(code: string, id: string, offset: numb
     }
   }
 
+  // Whole-document CSS hosts (and `@apply` files) always complete; for every
+  // other host the attribute/start-tag checks below decide, otherwise the
+  // strict setting is a no-op outside SFCs.
   const isInStyleTag = isSfcLike
     ? [...code.matchAll(styleTagsRe)].some((match) => {
         const start = match.index;
@@ -41,7 +44,7 @@ export function shouldProvideAutocomplete(code: string, id: string, offset: numb
         const isUnclosedAtEnd = end === code.length && !closingStyleTagRe.test(match[0]);
         return offset > start && (offset < end || (isUnclosedAtEnd && offset === end));
       })
-    : true;
+    : /\.(?:css|scss|sass|less|styl(?:us)?|pcss|postcss)$/i.test(id);
 
   if (isInStyleTag) return true;
   if (searchAttrKey(code, offset) !== undefined) return true;

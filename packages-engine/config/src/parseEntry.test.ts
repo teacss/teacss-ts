@@ -214,6 +214,15 @@ describe("parseEntry — @shortcut", () => {
     expect(parseEntry(`@shortcut a p:1;`).shortcuts).toEqual([]);
     expect(parseEntry(`@shortcut a "p:1" extra;`).shortcuts).toEqual([]);
   });
+  test("rejects names that are not bare classes — a property:value shape could shadow a built-in utility", () => {
+    expect(parseEntry(`@shortcut p:4 "m:2";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut 'a' "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut "a" "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut <script> "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut a@hover "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut -leading "p:1";`).shortcuts).toEqual([]);
+    expect(parseEntry(`@shortcut popup_surface "p:1";`).shortcuts).toEqual([{ name: "popup_surface", expansion: "p:1" }]);
+  });
   test("no @shortcut → empty; text inside strings is ignored", () => {
     expect(parseEntry(`@teacss;`).shortcuts).toEqual([]);
     expect(parseEntry(`.x { content: '@shortcut fake "p:1"'; }`).shortcuts).toEqual([]);

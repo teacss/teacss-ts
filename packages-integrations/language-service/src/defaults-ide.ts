@@ -14,13 +14,22 @@ function readQuoted(code: string, start: number, quote: string) {
   return code.length;
 }
 
+// `//` is a line comment only in these hosts; in markdown prose, plain CSS,
+// or HTML, a bare `https://…` or `url(//cdn…)` is ordinary text and masking
+// to end-of-line would hide real utilities behind it.
+const LINE_COMMENT_HOST_RE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|marko|php|phtml|scss|sass|less|styl(?:us)?)(?:$|\?)/i;
+const HTML_COMMENT_HOST_RE = /\.(?:html?|vue|svelte|astro|marko|mdx?|php|phtml)(?:$|\?)/i;
+
 /**
  * Comments are host-language syntax, not TeaCSS syntax. Mask them before
  * mapping confirmed utilities back to source ranges so editor coloring never
- * paints JSX comment braces or utilities shown only as prose examples.
+ * paints JSX comment braces or utilities shown only as prose examples. When a
+ * document id is given, only that host's comment syntaxes apply.
  */
-export function getIdeCommentRanges(code: string): [number, number][] {
+export function getIdeCommentRanges(code: string, id?: string): [number, number][] {
   const ranges: [number, number][] = [];
+  const lineComments = id === undefined || LINE_COMMENT_HOST_RE.test(id);
+  const htmlComments = id === undefined || HTML_COMMENT_HOST_RE.test(id);
 
   for (let i = 0; i < code.length; ) {
     const ch = code[i];
@@ -36,7 +45,7 @@ export function getIdeCommentRanges(code: string): [number, number][] {
       continue;
     }
 
-    if (code.startsWith("<!--", i)) {
+    if (htmlComments && code.startsWith("<!--", i)) {
       const end = code.indexOf("-->", i + 4);
       ranges.push([i, end < 0 ? code.length : end + 3]);
       i = ranges[ranges.length - 1][1];
@@ -50,7 +59,7 @@ export function getIdeCommentRanges(code: string): [number, number][] {
       continue;
     }
 
-    if (code.startsWith("//", i)) {
+    if (lineComments && code.startsWith("//", i)) {
       const lineEnd = code.slice(i + 2).search(/[\n\r]/);
       const end = lineEnd < 0 ? code.length : i + 2 + lineEnd;
       ranges.push([i, end]);

@@ -94,13 +94,15 @@ export function parseEntry(css: string): EntryConfig {
 
     if (rule.terminator !== ";") continue;
     if (rule.name === "shortcut") {
-      // `@shortcut <name> "<expansion>";` — name is the bare class, expansion
-      // is the quoted token list it stands for.
+      // `@shortcut <name> "<expansion>";` — name is a bare class (no `:`, no
+      // quotes: a `property:value` shape could silently shadow a built-in
+      // utility), expansion is the quoted token list it stands for.
       const spaceIndex = rule.prelude.search(/\s/);
       if (spaceIndex <= 0) continue;
       const name = rule.prelude.slice(0, spaceIndex);
+      if (!/^[A-Za-z_][\w-]*$/.test(name)) continue;
       const expansion = quotedPrelude(rule.prelude.slice(spaceIndex).trimStart())?.trim();
-      if (name && expansion) shortcuts.push({ name, expansion });
+      if (expansion) shortcuts.push({ name, expansion });
       continue;
     }
     if (rule.name !== "preset" && rule.name !== "source") continue;

@@ -82,6 +82,12 @@ class AddedTokenSet extends Set<string> {
 class RuntimeTokenSet extends Set<string> {
   private canonical = true;
   private publication: RuntimeTokenPublication | undefined;
+  // Tokens published by anonymous extraction (`ctx.extract(code)` with no
+  // id). They have no owning module, so rebuilds — which reconstruct the set
+  // from module ownership — must replay them as a persistent overlay;
+  // otherwise the next unrelated module extraction silently drops them.
+  // Direct `tokens.add(...)` mutations stay transient by contract.
+  private readonly anonymousTokens = new Set<string>();
 
   get isCanonical(): boolean {
     return this.canonical;
@@ -94,8 +100,15 @@ class RuntimeTokenSet extends Set<string> {
     return super.add(token);
   }
 
+  /** Anonymous-extraction publication: like `add`, but survives rebuilds. */
+  addAnonymous(token: string): this {
+    this.anonymousTokens.add(token);
+    return this.add(token);
+  }
+
   override clear(): void {
     this.canonical = false;
+    this.anonymousTokens.clear();
     if (this.publication) {
       for (const token of super.values()) this.publication.pendingDeletes.add(token);
     }
@@ -112,6 +125,7 @@ class RuntimeTokenSet extends Set<string> {
       this.canonical = false;
       this.publication?.pendingDeletes.add(token);
     }
+    this.anonymousTokens.delete(token);
     this.publication?.pendingAdds.delete(token);
     return deleted;
   }
@@ -163,6 +177,11 @@ class RuntimeTokenSet extends Set<string> {
         if (!publication?.pendingDeletes.has(token)) super.add(token);
       }
     }
+    // Replay anonymous-extraction tokens: they have no owning module, so a
+    // rebuild would otherwise silently drop them.
+    for (const token of this.anonymousTokens) {
+      if (!publication?.pendingDeletes.has(token)) super.add(token);
+    }
     for (const token of publication?.stagedTokens ?? []) {
       if (!publication?.pendingDeletes.has(token)) super.add(token);
     }
@@ -180,11 +199,7 @@ function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: R
   });
 }
 
-export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, contextDefaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
-  // Build integrations report unmatched token-shaped candidates by default —
-  // silence is the wrong default for a build tool (config can still say
-  // `unmatched: "off"` or `"error"`). Core's own programmatic default stays "off".
-  const defaults: UserConfigDefaults = { unmatched: "warn", ...contextDefaults };
+export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
   let context: TeacssPluginContext<Config>;
   let root = process.cwd();
   let rawConfig = {} as Config;
@@ -712,7 +727,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
     const before = tokens.size;
     for (const token of next.added) {
-      if (next.has(token)) tokens.add(token);
+      if (next.has(token)) tokens.addAnonymous(token);
     }
     if (tokens.size > before) invalidate();
   }

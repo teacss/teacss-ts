@@ -36,6 +36,7 @@ import type {
   SafeListContext,
   Shortcut,
   StringifiedUtil,
+  UnmatchedTokenDiagnostic,
   UserConfig,
   UserConfigDefaults,
   UtilObject,
@@ -47,7 +48,7 @@ import type {
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
-import { isTokenShaped, suggestForToken } from "./utils/unmatched-diagnostics";
+import { diagnoseUnmatchedToken, isTokenShaped, tokenConditionBase } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -986,7 +987,7 @@ interface GenerateResultOptions<Theme extends object, Matched> {
   scope: string | undefined;
   sheet: Map<string, StringifiedUtil<Theme>[]>;
   shortcutMergeOrders: WeakMap<object, ShortcutMergeOrder<Theme>>;
-  unmatchedTokens: readonly string[];
+  resolveUnmatched: () => UnmatchedTokenDiagnostic[];
 }
 
 interface AuthoredOutputOrder {
@@ -1011,7 +1012,7 @@ interface ShortcutMergeOrder<Theme extends object> {
   original?: StringifiedUtil<Theme>;
 }
 
-function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, unmatchedTokens }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
+function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, resolveUnmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const configuredLayers = { ...config.layers };
   const mergeSelectors = config.mergeSelectors;
@@ -1284,7 +1285,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     // Suggestions are computed on first read only — the non-diagnostic path
     // pays nothing beyond carrying the unmatched token list.
     get diagnostics() {
-      diagnostics ??= { unmatched: unmatchedTokens.map((token) => ({ token, suggestions: suggestForToken(token, config) })) };
+      diagnostics ??= { unmatched: resolveUnmatched() };
       return diagnostics;
     },
   };
@@ -1299,6 +1300,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   public config: ResolvedConfig<Theme> = undefined!;
   public cache: Map<string, StringifiedUtil<Theme>[] | null> = new BoundedMap(MAX_RUNTIME_CACHE_ENTRIES, undefined, true);
   public blocked: Set<string> = new BoundedSet(MAX_RUNTIME_CACHE_ENTRIES, undefined, true);
+  /** Unmatched tokens already warned about; per generator, reset with runtime caches. */
+  private _warnedUnmatched = new BoundedSet<string>(MAX_RUNTIME_CACHE_ENTRIES);
   public parentOrders = new Map<string, number>();
   public activatedRules = new Set<Rule<Theme>>();
 
@@ -1357,6 +1360,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (invalidateInFlight) this._runtimeRevision++;
     this._variantCacheOwner = {};
     this.blocked.clear();
+    this._warnedUnmatched.clear();
     this.parentOrders.clear();
     this.activatedRules.clear();
     this.cache.clear();
@@ -1950,6 +1954,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (isStale()) return retry();
     let positivePayloadCount = 0;
     let retainedKeysUnchanged = generationCache !== undefined;
+    // Diagnostics are strictly opt-in: with the default `unmatched: "off"`,
+    // unmatched tokens stay silent and this path costs nothing.
+    const collectUnmatched = config.unmatched === "warn" || config.unmatched === "error";
     const unmatchedTokens: string[] = [];
 
     try {
@@ -1960,8 +1967,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const payload = tokenPayloads[index];
         if (payload == null) {
           // Diagnose only token-shaped candidates: extracted source text is
-          // mostly not TeaCSS, and blocklisted tokens keep their own warning.
-          if (isTokenShaped(raw) && !this.isBlocked(raw)) appendOwn(unmatchedTokens, raw);
+          // mostly not TeaCSS. Deliberately excluded tokens (blocklist,
+          // preprocess, blocked variants — all recorded in `this.blocked`)
+          // and tokens whose exact static rule matched but stringified to
+          // nothing are not "unmatched".
+          if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw) && !Object.hasOwn(config.rulesStaticMap, tokenConditionBase(raw))) appendOwn(unmatchedTokens, raw);
           continue;
         }
         const generationPayload = this.copyStringifiedUtils(payload, true, true);
@@ -2046,15 +2056,28 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       throw error;
     }
     if (isStale()) return retry();
+    let resolvedUnmatched: UnmatchedTokenDiagnostic[] | undefined;
+    const resolveUnmatched = () => {
+      resolvedUnmatched ??= unmatchedTokens.flatMap((token) => {
+        const suggestions = diagnoseUnmatchedToken(token, config);
+        return suggestions === undefined ? [] : [{ token, suggestions }];
+      });
+      return resolvedUnmatched;
+    };
     if (unmatchedTokens.length && config.unmatched !== "off" && config.unmatched !== undefined) {
-      const describe = (token: string) => {
-        const suggestions = suggestForToken(token, config);
-        return suggestions.length ? `"${token}" (did you mean ${suggestions.map((s) => `"${s}"`).join(", ")}?)` : `"${token}"`;
-      };
+      const diagnosed = resolveUnmatched();
+      const describe = ({ token, suggestions }: UnmatchedTokenDiagnostic) => (suggestions.length ? `"${token}" (did you mean ${suggestions.map((s) => `"${s}"`).join(", ")}?)` : `"${token}"`);
       if (config.unmatched === "error") {
-        throw new Error(`[@teacss/core] ${unmatchedTokens.length} token${unmatchedTokens.length === 1 ? "" : "s"} matched no rule: ${unmatchedTokens.map(describe).join("; ")}`);
+        if (diagnosed.length) throw new Error(`[@teacss/core] ${diagnosed.length} token${diagnosed.length === 1 ? "" : "s"} matched no rule: ${diagnosed.map(describe).join("; ")}`);
+      } else if (config.warn) {
+        // Deduped per generator (not per process) so a token fixed and
+        // reintroduced after a config change warns again in watch mode.
+        for (const entry of diagnosed) {
+          if (this._warnedUnmatched.has(entry.token)) continue;
+          addBoundedSetValue(this._warnedUnmatched, entry.token);
+          console.warn("[Teacss]", `unmatched token ${describe(entry)}`);
+        }
       }
-      for (const token of unmatchedTokens) warnOnce(`unmatched token ${describe(token)}`);
     }
     let result: GenerateResult<unknown>;
     try {
@@ -2071,7 +2094,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         scope,
         sheet,
         shortcutMergeOrders: this._shortcutMergeOrders,
-        unmatchedTokens,
+        resolveUnmatched,
       });
       // Let a callback-scheduled commit run before accepting this materialization.
       await Promise.resolve();

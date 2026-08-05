@@ -243,14 +243,40 @@ export function getTokenSegments(token: string, tokenStart: number, classify?: S
  * declaration is decomposed recursively, and the trailing `!` / `@cond`s reuse
  * the shared condition logic. Offsets stay absolute and contiguous.
  */
+function bracketAwareIndex(text: string, target: string, from: number): number {
+  let depth = 0;
+  for (let index = from; index < text.length; index++) {
+    const character = text[index];
+    if (character === "\\") index++;
+    else if (character === "[" || character === "(") depth++;
+    else if (character === "]" || character === ")") depth--;
+    else if (character === target && depth <= 0) return index;
+  }
+  return -1;
+}
+
 function getGroupSegments(token: string, tokenStart: number, classify?: SegmentClassifier): TokenSegment[] {
   const segments: TokenSegment[] = [];
-  const close = token.indexOf("}");
+  // The matched span comes from a bracket-aware scanner, so the closing brace
+  // and declaration separators must be found bracket-aware too — a `}` or `;`
+  // inside an arbitrary value (`{content:['}'];p:4}`) is literal text.
+  const close = bracketAwareIndex(token, "}", 0);
 
   segments.push({ start: tokenStart, length: 1, type: "operator", modifiers: ["group"] }); // `{`
   let p = tokenStart + 1;
   const inner = token.slice(1, close);
-  inner.split(";").forEach((part, i) => {
+  const parts: string[] = [];
+  let partStart = 0;
+  for (;;) {
+    const separator = bracketAwareIndex(inner, ";", partStart);
+    if (separator === -1) {
+      parts.push(inner.slice(partStart));
+      break;
+    }
+    parts.push(inner.slice(partStart, separator));
+    partStart = separator + 1;
+  }
+  parts.forEach((part, i) => {
     if (i > 0) {
       segments.push({ start: p, length: 1, type: "operator", modifiers: ["group"] }); // `;`
       p += 1;

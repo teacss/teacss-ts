@@ -108,6 +108,23 @@ it("fails the build under --unmatched error and lists suggestions", () => {
   expect(res.stderr).toContain("decoration-line:underline");
 });
 
+it("does not rewrite sources when --unmatched error fails the build", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  const source = '<div class=":css: p:4"></div><span class="text-decoration-line:underline"></span>\n';
+  writeFileSync(join(dir, "index.html"), source);
+
+  const res = spawnSync("node", [bin, "index.html", "--out-file", "tea.css", "--no-preflights", "--rewrite", "--unmatched", "error"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(1);
+  expect(readFileSync(join(dir, "index.html"), "utf8")).toEqual(source);
+  expect(existsSync(join(dir, "tea.css"))).toEqual(false);
+});
+
 it("stays silent about unmatched tokens under --unmatched off", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
@@ -123,12 +140,27 @@ it("stays silent about unmatched tokens under --unmatched off", () => {
   expect(res.stderr).not.toContain("unmatched");
 });
 
-it("warns about unmatched token-shaped candidates by default", () => {
+it("stays silent about unmatched tokens by default (diagnostics are opt-in)", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
 
   const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(0);
+  expect(res.stderr).not.toContain("unmatched");
+});
+
+it("warns with suggestions under --unmatched warn", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "warn"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },

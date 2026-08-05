@@ -3,8 +3,8 @@ import { createAutocomplete } from "@teacss/autocomplete";
 import { diagnoseCustom, type ScannedCustomBlock, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
-import type { TextDocument } from "vscode-languageserver-textdocument";
-import type { Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
+import { TextDocument } from "vscode-languageserver-textdocument";
+import type { Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
 import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
@@ -223,7 +223,7 @@ export class TeacssLanguageService {
    * Resolve the closest context for a document and confirm the document is a
    * target for IDE features. Returns `null` when the document is out of scope.
    */
-  private async resolveTargetContext(doc: TextDocument): Promise<{ ctx: UnoContext; id: string; code: string } | null> {
+  private async resolveTargetContext(doc: TextDocument): Promise<{ ctx: UnoContext; id: string; code: string; doc: TextDocument } | null> {
     const id = uriToFsPath(doc.uri);
     if (!this.contextManager.isTarget(id)) return null;
 
@@ -236,7 +236,12 @@ export class TeacssLanguageService {
     const isTarget = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || this.contextManager.configSources.includes(id) || isCssId(id);
     if (!isTarget) return null;
 
-    return { ctx, id, code };
+    // Offsets and positions must be computed against the same text the
+    // matcher saw: `TextDocuments` mutates the live document in place when a
+    // didChange arrives during the awaits above, so hand back an immutable
+    // snapshot pinned to the captured `code`.
+    const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
+    return { ctx, id, code, doc: snapshot };
   }
 
   /** TeaCSS token-part highlighting as LSP semantic tokens. */
@@ -257,7 +262,7 @@ export class TeacssLanguageService {
         return empty;
       }
 
-      const { ctx, id, code } = target;
+      const { ctx, id, code, doc: snapshot } = target;
       const strictAnnotationMatch = settings.strictAnnotationMatch;
       const cached = this.semanticTokensCache.get(id);
       if (cached && cached.code === code && cached.generator === ctx.generator && cached.strictAnnotationMatch === strictAnnotationMatch) {
@@ -286,7 +291,7 @@ export class TeacssLanguageService {
 
         for (const segment of segments) {
           const segmentStart = start + segment.start;
-          const pos = doc.positionAt(segmentStart);
+          const pos = snapshot.positionAt(segmentStart);
           // Every TeaCSS token carries the `teacss` marker modifier.
           let modifiers = teacssBit;
           for (const modifier of segment.modifiers) modifiers |= modifierBit.get(modifier) ?? 0;
@@ -294,7 +299,7 @@ export class TeacssLanguageService {
         }
       }
 
-      if (customBlocks.length) tokens.push(...getCustomSemanticTokens(doc, classify, customBlocks));
+      if (customBlocks.length) tokens.push(...getCustomSemanticTokens(snapshot, classify, customBlocks));
 
       const result = encodeSemanticTokens(tokens);
       setBoundedMapValue(this.semanticTokensCache, id, { code, generator: ctx.generator, strictAnnotationMatch, result }, DOCUMENT_CACHE_LIMIT);
@@ -325,13 +330,13 @@ export class TeacssLanguageService {
         return [];
       }
 
-      const { ctx, code } = target;
+      const { ctx, code, doc: snapshot } = target;
 
       const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
       const themeKeys = Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
 
       const diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
-        range: { start: doc.positionAt(d.start), end: doc.positionAt(d.end) },
+        range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
         message: d.message,
         severity: DiagnosticSeverity.Warning,
         source: "teacss",
@@ -363,8 +368,8 @@ export class TeacssLanguageService {
         return null;
       }
 
-      const { ctx, id, code } = target;
-      const offset = doc.offsetAt(position);
+      const { ctx, id, code, doc: snapshot } = target;
+      const offset = snapshot.offsetAt(position);
       const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
       const matched = positions.find(([start, end]) => offset >= start && offset < end);
@@ -377,7 +382,7 @@ export class TeacssLanguageService {
       const md = await getPrettiedMarkdown(ctx.generator, matched[2], remToPxRatio);
       const hover: Hover = {
         contents: { kind: "markdown", value: md },
-        range: { start: doc.positionAt(matched[0]), end: doc.positionAt(matched[1]) },
+        range: { start: snapshot.positionAt(matched[0]), end: snapshot.positionAt(matched[1]) },
       };
 
       this.clearFeatureFailure(feature, doc.uri);
@@ -405,7 +410,7 @@ export class TeacssLanguageService {
         return [];
       }
 
-      const { ctx, id, code } = target;
+      const { ctx, id, code, doc: snapshot } = target;
       const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
       const colors: ColorInformation[] = [];
@@ -413,7 +418,7 @@ export class TeacssLanguageService {
       for (const [start, end, className] of positions) {
         try {
           const { color } = await getUtilityColor(ctx.generator, className);
-          if (color) colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color: { ...color } });
+          if (color) colors.push({ range: { start: snapshot.positionAt(start), end: snapshot.positionAt(end) }, color: { ...color } });
         } catch (error) {
           hadFailure = true;
           this.reportFeatureFailure(feature, doc.uri, error);
@@ -428,13 +433,35 @@ export class TeacssLanguageService {
     }
   }
 
-  /** Presentation strings for a picked color (color picker commit). */
-  getColorPresentations(color: Color): ColorPresentation[] {
+  /**
+   * Presentation strings for a picked color (color picker commit). The
+   * document-color range covers the whole matched token, so a bare CSS color
+   * label would replace the utility itself; with the token text available,
+   * the edit keeps the prefix and condition chain and swaps only the value
+   * (`bg-color:red-500@hover` -> `bg-color:[#4080bf]@hover`).
+   */
+  getColorPresentations(color: Color, range?: Range, tokenText?: string): ColorPresentation[] {
     const r = Math.round(color.red * 255);
     const g = Math.round(color.green * 255);
     const b = Math.round(color.blue * 255);
     const alpha = Math.min(1, Math.max(0, color.alpha));
-    return [{ label: alpha < 1 ? `rgb(${r} ${g} ${b} / ${Number(alpha.toFixed(3))})` : `rgb(${r} ${g} ${b})` }];
+    const hex = (component: number) => component.toString(16).padStart(2, "0");
+    const cssColor = alpha < 1 ? `#${hex(r)}${hex(g)}${hex(b)}${hex(Math.round(alpha * 255))}` : `#${hex(r)}${hex(g)}${hex(b)}`;
+
+    if (range && tokenText) {
+      const conditionStart = findTokenConditionStart(tokenText);
+      const base = tokenText.slice(0, conditionStart);
+      const suffix = tokenText.slice(conditionStart);
+      const separator = base.indexOf(":");
+      if (separator > 0) {
+        const important = base.endsWith("!") ? "!" : "";
+        const newText = `${base.slice(0, separator)}:[${cssColor}]${important}${suffix}`;
+        return [{ label: newText, textEdit: { range, newText } }];
+      }
+    }
+    // Without token context, never offer a bare-CSS replacement over the
+    // token range: an unchanged-label presentation keeps the picker harmless.
+    return tokenText && range ? [{ label: tokenText, textEdit: { range, newText: tokenText } }] : [{ label: cssColor }];
   }
 
   /** Matched TeaCSS token positions (annotations / decorations source). */
@@ -456,8 +483,11 @@ export class TeacssLanguageService {
     const ctx = await this.contextManager.resolveClosestContext(code, id);
     if (!ctx?.filter(code, id)) return null;
 
+    // Pin offsets/positions to the captured text: the live document may have
+    // changed during the awaits above.
+    const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
     const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
-    const offset = doc.offsetAt(position);
+    const offset = snapshot.offsetAt(position);
     const matched = positions.find((i) => i[0] <= offset && offset < i[1]);
 
     if (!matched?.[2]) return null;
@@ -466,7 +496,7 @@ export class TeacssLanguageService {
 
     const names = new Set(ctx.generator.getCachedEquivalentTokens(name));
 
-    return positions.filter((i) => names.has(i[2])).map((i) => ({ uri: doc.uri, range: { start: doc.positionAt(i[0]), end: doc.positionAt(i[1]) } }));
+    return positions.filter((i) => names.has(i[2])).map((i) => ({ uri: doc.uri, range: { start: snapshot.positionAt(i[0]), end: snapshot.positionAt(i[1]) } }));
   }
 
   /** Completion list for the cursor `position`. */
@@ -493,7 +523,10 @@ export class TeacssLanguageService {
         return null;
       }
 
-      const offset = doc.offsetAt(position);
+      // Pin offsets/positions to the captured text: the live document may
+      // have changed during the awaits above.
+      const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
+      const offset = snapshot.offsetAt(position);
       if (settings.autocompleteStrict && !shouldProvideAutocomplete(code, id, offset)) {
         this.clearFeatureFailure(feature, doc.uri);
         return null;
@@ -528,7 +561,7 @@ export class TeacssLanguageService {
           sortText: colorString ? (/-\d$/.test(label) ? "1" : "2") : undefined,
           data: { value, uri: doc.uri },
           textEdit: {
-            range: { start: doc.positionAt(resolved.start), end: doc.positionAt(resolved.end) },
+            range: { start: snapshot.positionAt(resolved.start), end: snapshot.positionAt(resolved.end) },
             newText: resolved.replacement,
           },
         };
@@ -596,4 +629,24 @@ export class TeacssLanguageService {
 
     return result;
   }
+}
+
+/** First top-level `@` (outside `[]`/`()`/quotes) — the condition chain start. */
+function findTokenConditionStart(token: string): number {
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = 0; index < token.length; index++) {
+    const character = token[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "\\") index++;
+    else if (character === "[" || character === "(") depth++;
+    else if (character === "]" || character === ")") depth--;
+    else if (character === "@" && depth === 0) return index;
+  }
+  return token.length;
 }
