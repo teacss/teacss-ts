@@ -142,6 +142,6 @@ Confirm that:
 Keep the TeaCSS package update and recipe-source migration in one reversible
 change. To roll back, restore top-level `className` fields to `styles`, restore
 compound `classKeys` selectors to `parts`, and pin the runtime package that
-owns the recipe definer together with its aligned TeaCSS packages to 0.3.0.
+owns the recipe reciper together with its aligned TeaCSS packages to 0.3.0.
 Restoring only one field or downgrading only part of the package set leaves the
 recipe contract inconsistent.

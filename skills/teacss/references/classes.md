@@ -1,6 +1,6 @@
 # Runtime Classes
 
-Normal applications import the merger and recipe definer already bound to the
+Normal applications import the merger and recipe reciper already bound to the
 official Standard and icon vocabularies:
 
 ```ts
@@ -296,6 +296,6 @@ An extending child may omit `className` and inherit its parent's mode, base
 fragments, and named classes. If supplied, child `className` must keep the same
 string/object mode; an object child may add names.
 
-Extension requires the exact definer function that created the parent. Keep
+Extension requires the exact reciper function that created the parent. Keep
 recipe schemas finite and concrete; avoid open index signatures or ambiguous
 union-shaped class and variant keys.

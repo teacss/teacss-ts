@@ -420,7 +420,7 @@ export function runRecipeFixture(): void {
   if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
     throw new Error("@teacss/classes exposes an integration-owned or superseded recipe runtime export");
   }
-  if ("createDefiner" in normalEntry || "defineRecipe" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "createRecipeDefiner" in normalEntry) {
+  if ("createReciper" in normalEntry || "defineRecipe" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "createRecipeDefiner" in normalEntry) {
     throw new Error("teacss exposes an advanced or superseded recipe runtime export");
   }
   if (typeof normalEntry.recipe !== "function") {

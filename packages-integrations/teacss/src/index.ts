@@ -2,7 +2,7 @@
 // `cn` is pre-bound to the standard and official icon vocabularies, engine-free.
 // Engine API: `teacss/core`.
 
-import { createDefiner, createMerger, type Merger, type RecipeDefiner } from "@teacss/classes";
+import { createMerger, createReciper, type Merger, type Reciper } from "@teacss/classes";
 import { pluginIcon } from "@teacss/preset-icons/merge";
 import { pluginStandard } from "@teacss/preset-standard/merge";
 
@@ -13,11 +13,11 @@ export const cn: Merger = createMerger({
   plugins: [pluginStandard, pluginIcon],
 });
 
-let boundRecipeDefiner: RecipeDefiner | undefined;
+let boundReciper: Reciper | undefined;
 
 export const recipe = ((definition: unknown) => {
-  boundRecipeDefiner ??= createDefiner({
+  boundReciper ??= createReciper({
     merge: cn,
   });
-  return boundRecipeDefiner(definition as never);
-}) as RecipeDefiner;
+  return boundReciper(definition as never);
+}) as Reciper;

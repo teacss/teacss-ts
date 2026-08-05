@@ -109,7 +109,7 @@ describe("teacss meta-package", () => {
     expect(badge({ size: "large", className: "p:6" })).toEqual("d:inline-flex p:6");
     expect(result.container({ className })).toEqual("d:inline-flex p:6");
     expect(result.icon()).toEqual("p:10 icon:carbon-moon");
-    expect("createDefiner" in defaultEntry).toEqual(false);
+    expect("createReciper" in defaultEntry).toEqual(false);
     expect("dr" in defaultEntry).toEqual(false);
     expect("defineRecipe" in defaultEntry).toEqual(false);
     expect("defineVariants" in defaultEntry).toEqual(false);
@@ -150,14 +150,14 @@ describe("teacss meta-package", () => {
   it("composes the official plugins directly without using preset-local mergers", () => {
     const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
 
-    expect(source.includes('import { createDefiner, createMerger, type Merger, type RecipeDefiner } from "@teacss/classes"')).toEqual(true);
+    expect(source.includes('import { createMerger, createReciper, type Merger, type Reciper } from "@teacss/classes"')).toEqual(true);
     expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
     expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
     expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
-    expect(source.includes("let boundRecipeDefiner: RecipeDefiner | undefined")).toEqual(true);
+    expect(source.includes("let boundReciper: Reciper | undefined")).toEqual(true);
     expect(source.includes("export const recipe = ((definition: unknown) => {")).toEqual(true);
     expect(source.includes("export const defineRecipe")).toEqual(false);
-    expect(source.includes("boundRecipeDefiner ??= createDefiner({")).toEqual(true);
+    expect(source.includes("boundReciper ??= createReciper({")).toEqual(true);
     expect(source.includes("merge: cn")).toEqual(true);
     expect(source.includes("createStandardMerger")).toEqual(false);
     expect(source.includes("standardCn")).toEqual(false);
@@ -201,11 +201,11 @@ describe("teacss meta-package", () => {
   it("declares the all-in-one runtime and recipe exports", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import { type Merger, type RecipeDefiner } from "@teacss/classes";');
+    expect(declaration).toContain('import { type Merger, type Reciper } from "@teacss/classes";');
     expect(declaration).toContain('export type { ClassProp, RecipeIntrospection, VariantProps } from "@teacss/classes";');
     expect(declaration).toContain('export * from "@teacss/preset-standard/constants";');
     expect(declaration).toContain("declare const cn: Merger;");
-    expect(declaration).toContain("declare const recipe: RecipeDefiner;");
+    expect(declaration).toContain("declare const recipe: Reciper;");
     expect(declaration).not.toContain("declare const defineRecipe");
     expect(declaration).not.toContain("declare const dr");
     expect(declaration).not.toContain("defineVariants");

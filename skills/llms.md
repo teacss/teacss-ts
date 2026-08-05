@@ -85,14 +85,14 @@ Generation rules:
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
 Reserve the term recipe for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.
-`createDefiner` constructs that integration-owned `recipe`; it does not
+`createReciper` constructs that integration-owned `recipe`; it does not
 introduce another recipe concept. Core and preset rules remain utilities;
 multi-declaration rule-layer tokens are composite utilities. The retired Core
 structured recipe model is not current TeaCSS behavior.
 Use `teacss#recipe` in normal applications; the integration creates it
 once from the official `cn`. `@teacss/classes` exports
-`createDefiner({ merge })` and no pre-bound definer; custom integrations
-create and export their own definer. `createDefiner` is not exported from
+`createReciper({ merge })` and no pre-bound reciper; custom integrations
+create and export their own reciper. `createReciper` is not exported from
 `teacss`.
 
 Every recipe definition without `extend` owns a top-level `className`. A
@@ -132,16 +132,16 @@ Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
 `className`, and pass it to the single-element recipe call or the selected
 multi-element named resolver.
 
-Extension accepts one parent created by the exact same definer, and every child
+Extension accepts one parent created by the exact same reciper, and every child
 inherits or explicitly keeps the parent's primitive-string or object mode.
 Normal recipe libraries peer-depend on and externalize `teacss`; custom
 integrations peer-depend on `@teacss/classes` and
-export the exact custom definer alongside extendable parents. Consumers
-deduplicate the integration that owns the definer. A recreated definer,
-duplicate or different-version runtime, or parent and definer loaded from
+export the exact custom reciper alongside extendable parents. Consumers
+deduplicate the integration that owns the reciper. A recreated reciper,
+duplicate or different-version runtime, or parent and reciper loaded from
 different provider-package instances fails extension identity even when types
 and mergers match. Deduplicating only `@teacss/classes` is insufficient when a
-custom-definer provider is duplicated. `VariantProps` extraction needs no
+custom-reciper provider is duplicated. `VariantProps` extraction needs no
 runtime identity; only `extend` does.
 
 Import custom merger and plugin APIs only from `@teacss/classes`. It also

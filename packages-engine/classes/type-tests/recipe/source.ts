@@ -1,10 +1,10 @@
-import { type ConflictMeta, createDefiner, createMerger, type VariantProps } from "@teacss/classes";
+import { type ConflictMeta, createMerger, createReciper, type VariantProps } from "@teacss/classes";
 import { type VariantProps as NormalVariantProps, recipe as normalRecipe } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
 
-const fixtureDefiner = createDefiner({
+const fixtureReciper = createReciper({
   merge: () => "",
 });
 
@@ -22,7 +22,7 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const generated = fixtureDefiner({
+  const generated = fixtureReciper({
     className: {
       root: "",
     },
@@ -34,7 +34,7 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const customRecipe = createDefiner({
+  const customRecipe = createReciper({
     merge: (...inputs) => inputs.join(" > "),
   });
   const custom = customRecipe({
@@ -58,16 +58,16 @@ function assertSourceEntryInference() {
   generated({ active: false }).root({ active: true, className: "opacity:50" });
   custom({ size: "large" }).root({ size: null, className: "p:2" });
 
-  // @ts-expect-error Public createDefiner rejects callable options.
-  createDefiner(callableOptions);
+  // @ts-expect-error Public createReciper rejects callable options.
+  createReciper(callableOptions);
 
-  type ExtractedDefinerOptions = Parameters<typeof createDefiner>[0];
-  // @ts-expect-error Extracted public createDefiner options retain the record contract.
-  const invalidExtractedDefinerOptions: ExtractedDefinerOptions = callableOptions;
-  void invalidExtractedDefinerOptions;
+  type ExtractedReciperOptions = Parameters<typeof createReciper>[0];
+  // @ts-expect-error Extracted public createReciper options retain the record contract.
+  const invalidExtractedReciperOptions: ExtractedReciperOptions = callableOptions;
+  void invalidExtractedReciperOptions;
 
-  // @ts-expect-error Generated definers reject callable definitions.
-  fixtureDefiner(callableDefinition);
+  // @ts-expect-error Generated recipers reject callable definitions.
+  fixtureReciper(callableDefinition);
 
   // @ts-expect-error Public recipes reject callable props.
   normal(callableRecipeProps);
@@ -121,7 +121,7 @@ function assertNamedInterfaceInference() {
   const conflicts: ConflictMeta<Keywords, Overlaps> = { keywords, overlaps };
   const invalidKeywords: InvalidKeywords = { p: Symbol("invalid") };
   const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
-  const recipe = fixtureDefiner({
+  const recipe = fixtureReciper({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
     className: { icon: "", root: "" } as Parts,
     variants: {
@@ -214,22 +214,22 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  fixtureDefiner({ className: styles, variants: optionalInvalidVariants });
+  fixtureReciper({ className: styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use known styles.
-  fixtureDefiner({ className: styles, variants: unionInvalidVariants });
+  fixtureReciper({ className: styles, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  fixtureDefiner({ className: styles, variants: unionInvalidValueVariants });
+  fixtureReciper({ className: styles, variants: unionInvalidValueVariants });
 
   // @ts-expect-error Callable objects cannot masquerade as public className records.
-  fixtureDefiner({ className: callableParts });
+  fixtureReciper({ className: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  fixtureDefiner({ className: styles, variants: { tone: { neutral: callableTarget } } });
+  fixtureReciper({ className: styles, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  fixtureDefiner({ className: styles, compoundVariants: [callableCompoundEntry], variants: { tone: { neutral: { root: "" } } } });
+  fixtureReciper({ className: styles, compoundVariants: [callableCompoundEntry], variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;

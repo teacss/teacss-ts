@@ -3,15 +3,15 @@
 Use `@teacss/classes` only when building a custom integration or merger.
 Normal applications should import `cn` and `recipe` from `teacss`.
 
-## Bind One Definer
+## Bind One Reciper
 
-`@teacss/classes` exports `createDefiner`, not a pre-bound definer:
+`@teacss/classes` exports `createReciper`, not a pre-bound reciper:
 
 ```ts
 import {
-  createDefiner,
+  createReciper,
   createMerger,
-  type RecipeDefiner,
+  type Reciper,
 } from "@teacss/classes";
 import { pluginIcon } from "@teacss/preset-icons/merge";
 import { pluginStandard } from "@teacss/preset-standard/merge";
@@ -20,27 +20,27 @@ const merge = createMerger({
   plugins: [pluginStandard, pluginIcon],
 });
 
-export const recipe = createDefiner({ merge }) as RecipeDefiner;
+export const recipe = createReciper({ merge }) as Reciper;
 ```
 
-- `createDefiner` requires `merge`; there is no `merger` alias or default
+- `createReciper` requires `merge`; there is no `merger` alias or default
   merger.
 - `createMerger()` without plugins resolves same-prefix tokens but lacks
   vocabulary-specific cross-prefix, composite, shortcut, and icon relations.
   Add plugins for every vocabulary whose conflicts it must understand.
-- `createDefiner` is not exported from `teacss`.
-- `RecipeDefiner` is the type-only named return contract.
+- `createReciper` is not exported from `teacss`.
+- `Reciper` is the type-only named return contract.
 
 ## Preserve Extension Identity
 
 The returned function owns the runtime identity used by `extend`. Export that
-exact definer beside every extendable parent. Recreating a definer from the
+exact reciper beside every extendable parent. Recreating a reciper from the
 same merger is not equivalent.
 
 Libraries using the official `recipe` from `teacss` should peer-depend on and
 externalize `teacss`. A custom integration should peer-depend on
-`@teacss/classes`, export its exact definer, and ensure consumers deduplicate
-the package that owns that definer. A duplicate integration instance can break
+`@teacss/classes`, export its exact reciper, and ensure consumers deduplicate
+the package that owns that reciper. A duplicate integration instance can break
 extension even when types and merge behavior look identical.
 
 `VariantProps` extraction is type-level and does not require runtime identity;

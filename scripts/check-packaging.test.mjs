@@ -21,20 +21,20 @@ describe("packaging policy", () => {
   it("requires exact-identity failures to be contextual recipe TypeErrors", () => {
     expect(
       recipeIdentityFailureError("@teacss/classes copy", () => {
-        throw new TypeError("[TeaCSS recipe] definition.extend: expected a recipe created by this definer");
+        throw new TypeError("[TeaCSS recipe] definition.extend: expected a recipe created by this reciper");
       }),
     ).toEqual(undefined);
     expect(recipeIdentityFailureError("normal copy", () => {})).toEqual("normal copy: expected extension to throw a contextual [TeaCSS recipe] TypeError");
     expect(
-      recipeIdentityFailureError("custom definer", () => {
-        throw new Error("[TeaCSS recipe] definition.extend: expected a recipe created by this definer");
+      recipeIdentityFailureError("custom reciper", () => {
+        throw new Error("[TeaCSS recipe] definition.extend: expected a recipe created by this reciper");
       }),
-    ).toEqual('custom definer: expected extension to throw a contextual [TeaCSS recipe] TypeError, received Error: "[TeaCSS recipe] definition.extend: expected a recipe created by this definer"');
+    ).toEqual('custom reciper: expected extension to throw a contextual [TeaCSS recipe] TypeError, received Error: "[TeaCSS recipe] definition.extend: expected a recipe created by this reciper"');
     expect(
       recipeIdentityFailureError("provider copy", () => {
-        throw new TypeError("expected a recipe created by this definer");
+        throw new TypeError("expected a recipe created by this reciper");
       }),
-    ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this definer"');
+    ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this reciper"');
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {
