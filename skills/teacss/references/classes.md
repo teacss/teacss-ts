@@ -263,13 +263,13 @@ Extension reflects the merged variant space in the child's snapshot.
 ## Pass-through attributes
 
 When a component accepts recipe props plus arbitrary DOM attributes, strip
-the component-owned names before spreading with `omitOwnedAttributes` from
+the component-owned names before spreading with `omitAttributes` from
 `@teacss/classes` (not exported from the default `teacss` entry):
 
 ```ts
-import { omitOwnedAttributes } from "@teacss/classes";
+import { omitAttributes } from "@teacss/classes";
 
-const rest = omitOwnedAttributes(props, ["tone", "size", "className"]);
+const rest = omitAttributes(props, ["tone", "size", "className"]);
 // spread `rest` onto the element; tone/size/className stay component-owned
 ```
 

@@ -1,4 +1,4 @@
-export { omitOwnedAttributes } from "./attributes";
+export { omitAttributes } from "./attributes";
 export type {
   ClassDict,
   ClassValue,

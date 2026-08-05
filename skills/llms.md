@@ -145,7 +145,7 @@ custom-definer provider is duplicated. `VariantProps` extraction needs no
 runtime identity; only `extend` does.
 
 Import custom merger and plugin APIs only from `@teacss/classes`. It also
-exports the attribute helper `omitOwnedAttributes(attributes, ownedNames)` —
+exports the attribute helper `omitAttributes(attributes, ownedNames)` —
 a non-mutating, case-insensitive omit for stripping component-owned
 attributes before spreading — which the default `teacss` entry does not
 re-export.
