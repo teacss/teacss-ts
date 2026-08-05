@@ -600,7 +600,7 @@ declaration builds can name an integration-owned definer without expanding its
 generic contract.
 
 `@teacss/classes` also exports the attribute helper
-`omitOwnedAttributes(attributes, ownedNames)`: it returns a shallow copy of
+`omitAttributes(attributes, ownedNames)`: it returns a shallow copy of
 `attributes` without the entries whose names appear in `ownedNames`, compared
 case-insensitively (HTML attribute names are case-insensitive). The input is
 not mutated, only own enumerable entries are copied, and symbol-keyed entries

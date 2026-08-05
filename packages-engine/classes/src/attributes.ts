@@ -10,7 +10,7 @@
  * Use it to strip component-owned attributes before spreading the rest onto an
  * element. The input object is not mutated; symbol-keyed entries are preserved.
  */
-export function omitOwnedAttributes<T extends object>(attributes: T, ownedNames: readonly string[]): Partial<T> {
+export function omitAttributes<T extends object>(attributes: T, ownedNames: readonly string[]): Partial<T> {
   const safeAttributes = { ...attributes } as Record<string, unknown>;
   const owned = new Set(ownedNames.map((name) => name.toLowerCase()));
 
