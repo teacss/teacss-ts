@@ -28,10 +28,10 @@ describe("recipe introspection", () => {
       compoundVariants: [{ tone: "accent", disabled: "true", className: "text-color:white" }],
     });
 
-    expect(button.config.elements).toEqual([]);
+    expect(button.config.slots).toEqual([]);
     expect(button.config.variants).toEqual({ tone: ["neutral", "accent"], disabled: ["true", "false"] });
     expect(button.config.defaultVariants).toEqual({ tone: "neutral", disabled: "false" });
-    expect(button.config.compoundVariants).toEqual(1);
+    expect(button.config.compoundVariantCount).toEqual(1);
     expect(Object.isFrozen(button.config)).toEqual(true);
     expect(Object.isFrozen(button.config.variants)).toEqual(true);
     expect(Object.isFrozen(button.config.variants.tone)).toEqual(true);
@@ -48,10 +48,10 @@ describe("recipe introspection", () => {
       variants: { size: { sm: { root: "gap:1" }, lg: { root: "gap:3" } } },
     });
 
-    expect(field.config.elements).toEqual(["root", "label"]);
+    expect(field.config.slots).toEqual(["root", "label"]);
     expect(field.config.variants).toEqual({ size: ["sm", "lg"] });
     expect(field.config.defaultVariants).toEqual({});
-    expect(field.config.compoundVariants).toEqual(0);
+    expect(field.config.compoundVariantCount).toEqual(0);
   });
 
   it("reflects the merged variant space after extension, and every combination resolves", () => {
