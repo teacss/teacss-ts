@@ -1,19 +1,20 @@
 import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { isCssLengthValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { directionSize } from "../helpers";
 import type { Theme } from "../types";
 
 const overflowClipVisualBoxes = new Set(["content-box", "padding-box", "border-box"]);
 
+// Grammar: `<visual-box> || <length [0,∞]>` — negative length literals are invalid.
 function resolveOverflowClipMargin(value: string): string | number | undefined {
   const resolved = h.bracket.cssvar.global.px(value) ?? (overflowClipVisualBoxes.has(value) ? value : undefined);
   if (resolved == null) return;
   if (typeof resolved === "number" || h.global(resolved) != null) return resolved;
   const components = splitTopLevelWhitespace(resolved);
   const visualBoxes = components.filter((component) => overflowClipVisualBoxes.has(component));
-  const lengths = components.filter(isCssLengthValue);
+  const lengths = components.filter((component) => isCssLengthValue(component) && !isNegativeNumericLiteral(component));
   return components.length >= 1 && components.length <= 2 && visualBoxes.length <= 1 && lengths.length <= 1 && visualBoxes.length + lengths.length === components.length ? resolved : undefined;
 }
 

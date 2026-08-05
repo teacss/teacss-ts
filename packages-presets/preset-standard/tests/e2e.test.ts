@@ -92,6 +92,34 @@ describe("condition grouping", () => {
   });
 });
 
+describe("preset `containers` option", () => {
+  async function cssWith(input: string, containers?: Record<string, string>) {
+    const gen = await createGenerator({ presets: [presetStandard({ containers })] });
+    return (await gen.generate(input, { preflights: false, minify: true })).css;
+  }
+
+  test("default scale without the option: @container-sm -> 24rem", async () => {
+    expect(await cssWith("d:flex@container-sm")).toBe("@container (min-width: 24rem){.d\\:flex\\@container-sm{display:flex;}}");
+  });
+
+  test("option overrides a default size: @container-sm -> 30rem", async () => {
+    expect(await cssWith("d:flex@container-sm", { sm: "30rem" })).toBe("@container (min-width: 30rem){.d\\:flex\\@container-sm{display:flex;}}");
+  });
+
+  test("unnamed defaults survive the merge: @container-md stays 28rem", async () => {
+    expect(await cssWith("d:flex@container-md", { sm: "30rem" })).toBe("@container (min-width: 28rem){.d\\:flex\\@container-md{display:flex;}}");
+  });
+
+  test("a custom name resolves for min and max forms", async () => {
+    expect(await cssWith("d:flex@container-card", { card: "20rem" })).toBe("@container (min-width: 20rem){.d\\:flex\\@container-card{display:flex;}}");
+    expect(await cssWith("d:flex@container-max-card", { card: "20rem" })).toBe("@container (max-width: 20rem){.d\\:flex\\@container-max-card{display:flex;}}");
+  });
+
+  test("an unconfigured name stays unmatched", async () => {
+    expect(await cssWith("d:flex@container-card")).toBe("");
+  });
+});
+
 describe("shortcut generation", () => {
   test("static shortcut compiles to a same-named class in the shortcuts layer", async () => {
     const gen = await createGenerator({ presets: [presetStandard()], shortcuts: { card: "p:4 bg-color:red-500" } });

@@ -1,6 +1,6 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -20,6 +20,15 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
   }
   if (size.startsWith("-") || /rpx$/i.test(size)) return;
   return spacingScale(theme, size);
+}
+
+// `<line-width>` entries are nonnegative; the value may be a comma-separated
+// width list, so negatives are checked per list item.
+function ruleWidthValue(value: string): string | number | undefined {
+  const resolved = h.bracket.cssvar.px(value);
+  if (resolved == null) return;
+  const components = splitTopLevelCommas(String(resolved)).flatMap((part) => splitTopLevelWhitespace(part));
+  return components.some(isNegativeNumericLiteral) ? undefined : resolved;
 }
 
 function insetEndpointValue(theme: Theme, value: string): string | number | undefined {
@@ -109,7 +118,7 @@ export const gutters: Rule<Theme>[] = [
   makeArbitraryValueRule(/^rule-column-style:(.+)$/, "column-rule-style", "rule-column-style:[]"),
   makeArbitraryValueRule(/^rule-row-style:(.+)$/, "row-rule-style", "rule-row-style:[]"),
 
-  [/^rule-width:(.+)$/, ([, v]) => ({ "rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "rule-width:<num>" }],
-  [/^rule-column-width:(.+)$/, ([, v]) => ({ "column-rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "rule-column-width:<num>" }],
-  [/^rule-row-width:(.+)$/, ([, v]) => ({ "row-rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "rule-row-width:<num>" }],
+  [/^rule-width:(.+)$/, ([, v]) => ({ "rule-width": ruleWidthValue(v) }), { autocomplete: "rule-width:<num>" }],
+  [/^rule-column-width:(.+)$/, ([, v]) => ({ "column-rule-width": ruleWidthValue(v) }), { autocomplete: "rule-column-width:<num>" }],
+  [/^rule-row-width:(.+)$/, ([, v]) => ({ "row-rule-width": ruleWidthValue(v) }), { autocomplete: "rule-row-width:<num>" }],
 ];

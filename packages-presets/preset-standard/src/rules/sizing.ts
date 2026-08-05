@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { h } from "@teacss/rule-helpers";
-import { hasDefiniteNegativeComponent, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
+import { hasDefiniteNegativeComponent, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
@@ -9,6 +9,8 @@ type SizeKind = "preferred" | "minimum" | "maximum";
 function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKind): string | number | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
+    // Sizing properties are single-value; shorthand-style lists are invalid.
+    if (splitTopLevelWhitespace(arbitrary).length !== 1) return;
     if (hasDefiniteNegativeComponent(arbitrary)) return;
     const keyword = normalizedCssIdentifier(arbitrary.trim());
     if (keyword === "auto") return kind === "maximum" ? undefined : arbitrary;

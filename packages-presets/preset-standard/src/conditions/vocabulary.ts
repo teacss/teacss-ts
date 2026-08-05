@@ -6,7 +6,7 @@ export type ContainerMap = Record<string, string>;
 /** Default viewport breakpoints = the preset's `theme.breakpoint` (single source). */
 export const DEFAULT_BREAKPOINTS: BreakpointMap = breakpoint;
 
-/** Default container sizes (mirrors `theme.container`). */
+/** Default container sizes for the `@container-*` conditions (overridable via the preset `containers` option). */
 export const DEFAULT_CONTAINERS: ContainerMap = {
   sm: "24rem",
   md: "28rem",

@@ -33,7 +33,7 @@ Generation rules:
 
 - Use colon syntax, not dash syntax: `p:4`, not `p-4`.
 - Put negative values on the value side: `m:-4`, not `-m:4`.
-- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback: `m:$gap|1rem`. Do not use `$name,fallback`.
+- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback: `m:$gap|1rem`. A fallback that is itself `$name` nests recursively: `m:$a|$b|1rem`. Do not use `$name,fallback`.
 - Use `!` after the value for important output: `bg-color:red-500!`.
 - Put conditions after the utility: `p:4@hover` and
   `content:empty@::before`; property-side forms such as `hover:p:4` and

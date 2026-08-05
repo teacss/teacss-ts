@@ -54,7 +54,15 @@ describe("overflow-anchor / overflow-m", () => {
   assertRule("overflow-m:5", ".overflow-m\\:5{overflow-clip-margin:5px;}");
   assertRule("overflow-m:content-box", ".overflow-m\\:content-box{overflow-clip-margin:content-box;}");
   assertRule("overflow-m:[10px]", ".overflow-m\\:\\[10px\\]{overflow-clip-margin:10px;}");
-  assertRule("overflow-m:-5", ".overflow-m\\:-5{overflow-clip-margin:-5px;}");
+  assertRule("overflow-m:0", ".overflow-m\\:0{overflow-clip-margin:0px;}");
+  assertRule("overflow-m:-5", "");
+  assertRule("overflow-m:[-2px]", "");
+  assertRule("overflow-m:[content-box_-2px]", "");
+  assertRule("overflow-m:[-2px_content-box]", "");
+  assertRule("overflow-m-t:-5", "");
+  assertRule("overflow-m-x:[-2px]", "");
+  // Math functions keep CSS's computed-value clamping behavior.
+  assertRule("overflow-m:[calc(-2px)]", ".overflow-m\\:\\[calc\\(-2px\\)\\]{overflow-clip-margin:calc(-2px);}");
   assertRule("overflow-m:[content-box_10px]", ".overflow-m\\:\\[content-box_10px\\]{overflow-clip-margin:content-box 10px;}");
   assertRule("overflow-m:foo", "");
   assertRule("overflow-m:2rpx", "");

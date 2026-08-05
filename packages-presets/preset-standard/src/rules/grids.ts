@@ -1,5 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
+import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { gridDirectionMap } from "../helpers";
 import type { Theme } from "../types";
@@ -26,6 +27,8 @@ function gridLineValue(value: string): string | number | undefined {
   return h.bracket.cssvar.global.auto(value);
 }
 
+// Bare numbers and fractions use the spacing scale (`4` → `calc(var(--spacing) * 4)`,
+// matching `gap:` / `p:`); explicit units pass through. `<track-size>` is nonnegative.
 function gridAutoTrackValue(value: string): string | undefined {
   const escaped = h.bracket.cssvar.global.auto(value);
   if (escaped != null) return escaped;
@@ -33,8 +36,13 @@ function gridAutoTrackValue(value: string): string | undefined {
   const mapped = getOwn(gridDirectionMap, value);
   if (mapped != null) return mapped;
 
-  const spacing = h.rem(value);
-  return spacing?.startsWith("-") ? undefined : spacing;
+  const multiplier = resolveNumber(value);
+  if (multiplier != null && multiplier < 0) return;
+  const spacing = h.spacing(value);
+  if (spacing != null) return spacing;
+
+  const length = h.rem(value);
+  return length?.startsWith("-") ? undefined : length;
 }
 
 export const grids: Rule<Theme>[] = [

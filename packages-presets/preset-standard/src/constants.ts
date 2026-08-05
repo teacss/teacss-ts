@@ -153,7 +153,7 @@ export const blockStepInsertValues = ["margin-box", "padding-box", "content-box"
 export const blockStepAlignValues = ["auto", "center", "start", "end"] as const;
 export const blockStepRoundValues = ["up", "down", "nearest"] as const;
 // globals omitted from the static set on purpose: they route through the `list-style-type:` prefix's `.global` fallback.
-export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek"] as const;
+export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;
 export const markerSideValues = ["match-self", "match-parent"] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.

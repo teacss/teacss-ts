@@ -20,11 +20,11 @@ function resolveTextStrokeWidth(value: string): string | number | undefined {
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
 }
 
-function resolveDecorationLength(value: string, keywords: ReadonlySet<string>, allowLineWidth = false): string | number | undefined {
+function resolveDecorationLength(value: string, keywords: ReadonlySet<string>): string | number | undefined {
   if (keywords.has(value)) return value;
   const resolved = h.bracket.cssvar.global.px(value);
   if (resolved == null || typeof resolved === "number") return resolved;
-  if (h.global(resolved) != null || resolved.startsWith("var(") || (allowLineWidth && lineWidthValues.has(resolved))) return resolved;
+  if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
 }
 
@@ -98,7 +98,9 @@ export const decorations: Rule<Theme>[] = [
   makeGlobalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),
   makeGlobalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
   [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
-  [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": resolveDecorationLength(b, decorationThicknessKeywords, true) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
+  // text-decoration-thickness accepts `auto | from-font | <length> | <percentage>` only —
+  // <line-width> keywords (thin/medium/thick) are not part of its grammar, unlike text-stroke-width.
+  [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": resolveDecorationLength(b, decorationThicknessKeywords) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `underline-offset:`; auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": resolveDecorationLength(s, underlineOffsetKeywords) }), { autocomplete: "underline-offset:<num>" }],
   makeGlobalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),

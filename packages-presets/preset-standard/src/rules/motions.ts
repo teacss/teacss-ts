@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { getOwn, h } from "@teacss/rule-helpers";
-import { cssLengthPercentageWithOptionalUnitRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { cssLengthPercentageWithOptionalUnitRe, cssNumberRe, isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { placementMap } from "../helpers";
 import type { Theme } from "../types";
 
@@ -15,6 +15,11 @@ function offsetPathValue(value: string) {
   return h.bracket.cssvar.global.none(value) ?? (coordBoxes.has(value) ? value : undefined);
 }
 
+function isUnitlessZero(value: string): boolean {
+  return cssNumberRe.test(value) && Number(value) === 0;
+}
+
+// The `offset-rotate` grammar has no unitless zero, so a bare 0 angle must be emitted as 0deg.
 function offsetRotateValue(value: string) {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
@@ -23,10 +28,12 @@ function offsetRotateValue(value: string) {
     const components = splitTopLevelWhitespace(arbitrary);
     const keywords = components.filter((component) => component === "auto" || component === "reverse");
     const angles = components.filter(isCssAngleOrZeroValue);
-    return components.length >= 1 && components.length <= 2 && keywords.length <= 1 && angles.length <= 1 && keywords.length + angles.length === components.length ? arbitrary : undefined;
+    if (components.length < 1 || components.length > 2 || keywords.length > 1 || angles.length > 1 || keywords.length + angles.length !== components.length) return;
+    return components.some(isUnitlessZero) ? components.map((component) => (isUnitlessZero(component) ? "0deg" : component)).join(" ") : arbitrary;
   }
   if (value === "auto" || value === "reverse") return value;
-  return h.degree(value);
+  const angle = h.degree(value);
+  return angle === "0" ? "0deg" : angle;
 }
 
 function offsetDistanceValue(value: string) {

@@ -100,6 +100,14 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:oblique", ".font-style\\:oblique{font-style:oblique;}");
   assertRule("font-style:[oblique_14deg]", ".font-style\\:\\[oblique_14deg\\]{font-style:oblique 14deg;}");
   assertRule("font-style:[oblique_91deg]", "");
+  // e-notation angles get the same [-90deg, 90deg] range check as plain notation.
+  assertRule("font-style:[oblique_1e2deg]", "");
+  assertRule("font-style:[oblique_-1e2deg]", "");
+  assertRule("font-style:[oblique_1e1deg]", ".font-style\\:\\[oblique_1e1deg\\]{font-style:oblique 1e1deg;}");
+  assertRule("font-style:[oblique_9e1deg]", ".font-style\\:\\[oblique_9e1deg\\]{font-style:oblique 9e1deg;}");
+  // 1e2grad = 100grad = 90deg, exactly on the bound.
+  assertRule("font-style:[oblique_1e2grad]", ".font-style\\:\\[oblique_1e2grad\\]{font-style:oblique 1e2grad;}");
+  assertRule("font-style:[oblique_2e2grad]", "");
   assertRule("font-style:[14deg]", "");
   assertRule("font-style:$x", ".font-style\\:\\$x{font-style:var(--x);}");
 

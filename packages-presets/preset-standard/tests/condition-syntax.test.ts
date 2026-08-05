@@ -39,3 +39,17 @@ describe("trailing condition syntax", () => {
   assertRule("d:none@![:has(>li)]", ".d\\:none\\@\\!\\[\\:has\\(\\>li\\)\\]:not(:has(>li)){display:none;}");
   assertRule("d:none@!print", "@media not print{.d\\:none\\@\\!print{display:none;}}");
 });
+
+describe("arbitrary condition :has() body validation", () => {
+  assertRule("d:none@[:has(>img)]", ".d\\:none\\@\\[\\:has\\(\\>img\\)\\]:has(>img){display:none;}");
+  assertRule("d:none@[:has(+img)]", ".d\\:none\\@\\[\\:has\\(\\+img\\)\\]:has(+img){display:none;}");
+  assertRule("d:none@[:has(~img)]", ".d\\:none\\@\\[\\:has\\(\\~img\\)\\]:has(~img){display:none;}");
+  assertRule("d:none@[:has(.a..b~~)]", "");
+  assertMatched("d:none@[:has(.a..b~~)]", []);
+  assertRule("d:none@[:has(>>><<)]", "");
+  assertMatched("d:none@[:has(>>><<)]", []);
+  assertRule("d:none@[:has(::before)]", "");
+  assertMatched("d:none@[:has(::before)]", []);
+  assertRule("d:none@[:has()]", "");
+  assertMatched("d:none@[:has()]", []);
+});

@@ -178,7 +178,7 @@ export const typography: Rule<Theme>[] = [
   ...makeGlobalRules("ruby-overhang", constants.rubyOverhangValues),
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
-  // theme key → var; `none` → `1`; `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.
+  // theme key → var; `none` rejected (retired value); `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.
   [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": resolveLineHeight(s, theme) }), { autocomplete: "line-height:$lineHeight" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": resolveInitialLetter(s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<integer>", "initial-letter:[2_1]"] }],

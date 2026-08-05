@@ -41,7 +41,7 @@ function isNumberValue(value: string): boolean {
 function isCursorImage(value: string): boolean {
   const components = splitTopLevelWhitespace(value);
   if (components.length !== 1 && components.length !== 3) return false;
-  return /^(?:url|url-set)\(.+\)$/i.test(components[0]) && components.slice(1).every(isNumberValue);
+  return /^(?:url|image-set)\(.+\)$/i.test(components[0]) && components.slice(1).every(isNumberValue);
 }
 
 function resolveCursor(value: string): string | undefined {

@@ -84,6 +84,9 @@ describe("cursor", () => {
 
   assertRule("cursor:[url(hand.cur),_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)\\,_pointer\\]{cursor:url(hand.cur), pointer;}");
   assertRule("cursor:[url(hand.cur)_4_12,_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)_4_12\\,_pointer\\]{cursor:url(hand.cur) 4 12, pointer;}");
+  assertRule("cursor:[image-set(url(hand.cur)_1x),_pointer]", ".cursor\\:\\[image-set\\(url\\(hand\\.cur\\)_1x\\)\\,_pointer\\]{cursor:image-set(url(hand.cur) 1x), pointer;}");
+  assertRule("cursor:[image-set(url(hand.cur)_1x)_4_12,_pointer]", ".cursor\\:\\[image-set\\(url\\(hand\\.cur\\)_1x\\)_4_12\\,_pointer\\]{cursor:image-set(url(hand.cur) 1x) 4 12, pointer;}");
+  assertRule("cursor:[url-set(hand.cur),_pointer]", "");
   assertRule("cursor:[url(hand.cur)]", "");
   assertRule("cursor:[url(hand.cur)_4,_pointer]", "");
   assertRule("cursor:[url(hand.cur),_foo]", "");

@@ -192,7 +192,14 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration-thickness:[3px]", ".decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
   assertRule("decoration-thickness:$x", ".decoration-thickness\\:\\$x{text-decoration-thickness:var(--x);}");
   assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
-  assertRule("decoration-thickness:[thin]", ".decoration-thickness\\:\\[thin\\]{text-decoration-thickness:thin;}");
+  // <line-width> keywords are not in the text-decoration-thickness grammar
+  // (`auto | from-font | <length> | <percentage>`), unlike text-stroke-width.
+  assertRule("decoration-thickness:[thin]", "");
+  assertRule("decoration-thickness:[medium]", "");
+  assertRule("decoration-thickness:[thick]", "");
+  assertRule("decoration-thickness:thin", "");
+  assertRule("decoration-thickness:medium", "");
+  assertRule("decoration-thickness:thick", "");
   assertRule("decoration-thickness:[1px_2px]", "");
   assertRule("text-decoration-thickness:auto", "");
   assertRule("decoration:auto", "");

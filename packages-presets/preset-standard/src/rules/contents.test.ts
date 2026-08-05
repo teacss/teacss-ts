@@ -20,7 +20,9 @@ describe("list-style-type", () => {
   assertRule("list-style-type:lower-roman", ".list-style-type\\:lower-roman{list-style-type:lower-roman;}");
   assertRule("list-style-type:upper-roman", ".list-style-type\\:upper-roman{list-style-type:upper-roman;}");
   assertRule("list-style-type:lower-greek", ".list-style-type\\:lower-greek{list-style-type:lower-greek;}");
-  assertRule("list-style-type:upper-greek", ".list-style-type\\:upper-greek{list-style-type:upper-greek;}");
+  // upper-greek is not a predefined counter style; a custom @counter-style of that name goes through the bracket escape.
+  assertRule("list-style-type:upper-greek", "");
+  assertRule("list-style-type:[upper-greek]", ".list-style-type\\:\\[upper-greek\\]{list-style-type:upper-greek;}");
   assertRule("list-style-type:lower-latin", ".list-style-type\\:lower-latin{list-style-type:lower-latin;}");
   assertRule("list-style-type:upper-latin", ".list-style-type\\:upper-latin{list-style-type:upper-latin;}");
   assertRule("list-style-type:lower-alpha", ".list-style-type\\:lower-alpha{list-style-type:lower-alpha;}");

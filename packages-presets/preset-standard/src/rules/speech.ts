@@ -1,6 +1,7 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import { consumeCssEscape, consumeCssName, decodeCssIdentifier, h, isCssNameStartCharacter, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { areCssSubstitutionFallbacksValid, isCssVariableSubstitutionValue, normalizedCssIdentifier, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { resolveNonnegativeTime } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 
@@ -118,12 +119,11 @@ function isVoiceVolumeValue(value: string): boolean {
 }
 
 function nonNegativeTime(value: string) {
-  const indirect = h.cssvar.global(value);
-  if (indirect != null) return indirect;
-  const arbitrary = h.bracket(value);
-  if (arbitrary != null) return arbitrary.startsWith("-") ? undefined : h.time(arbitrary);
-  if (value.startsWith("-")) return;
-  return h.time(value);
+  // These properties take a single <time>; the shared resolver also accepts
+  // comma lists (transition-duration style), which are invalid here.
+  const resolved = resolveNonnegativeTime(value);
+  if (resolved == null || splitTopLevelCommas(resolved).length !== 1) return;
+  return resolved;
 }
 
 function cueValue(value: string) {

@@ -69,6 +69,12 @@ export interface ModeSelectors {
 export interface PresetStandardOptions extends PresetOptions {
   /** Override the `dark` / `light` ancestor selectors, e.g. `{ dark: "[data-theme=dark]" }`. */
   modeSelectors?: ModeSelectors;
+  /**
+   * Container sizes for the `@container-*` conditions, merged over the default
+   * scale (`sm` 24rem … `2xl` 42rem), e.g. `{ sm: "30rem", card: "20rem" }`.
+   * Unrelated to the `theme.container` sizing scale (`1c…9c`).
+   */
+  containers?: Record<string, string>;
   /** Emit the theme/reset preflight. `"on-demand"` emits vars referenced by utilities or the reset itself. @default true */
   preflight?: boolean | "on-demand";
   /** Namespace for the engine's internal CSS variables. @default "T-" */

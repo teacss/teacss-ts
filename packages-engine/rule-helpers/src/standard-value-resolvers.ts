@@ -200,15 +200,25 @@ export function bracket(str: string) {
   return decodeArbitraryValue(str);
 }
 
-export function cssvar(str: string) {
+export function cssvar(str: string): string | undefined {
   if (!/^\$[^\s'"`;{}]/.test(str)) return;
   const body = str.slice(1);
   const fallbackSeparator = body.indexOf("|");
   const name = fallbackSeparator === -1 ? body : body.slice(0, fallbackSeparator);
-  const defaultValue = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
+  const fallback = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
 
   if (!name || /[,\s'"`;{}]/.test(name)) return;
-  if (fallbackSeparator !== -1 && !defaultValue) return;
+  if (fallbackSeparator !== -1 && !fallback) return;
+
+  // A fallback that is itself a `$var` token resolves recursively, so
+  // `$a|$b|2px` chains into nested `var()` fallbacks. A `$`-prefixed
+  // fallback that fails to resolve rejects the whole token rather than
+  // leaking a literal `$` into the emitted CSS.
+  let defaultValue = fallback;
+  if (fallback?.startsWith("$")) {
+    defaultValue = cssvar(fallback);
+    if (defaultValue == null) return;
+  }
 
   return `var(--${escapeSelector(name)}${defaultValue ? `, ${defaultValue}` : ""})`;
 }

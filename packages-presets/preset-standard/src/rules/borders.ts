@@ -342,7 +342,7 @@ export const borders: Rule<Theme>[] = [
   ...cornerStaticRules(),
 
   [
-    /^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-color:(.+)$/,
+    /^border(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?-color:(.+)$/,
     ([, direction = "", value]: string[], context: RuleContext<Theme>) => {
       if (!isDirectionKey(direction)) return;
       const declaration = borderColorDeclaration(direction, value, context);
