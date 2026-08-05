@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule, tester } from "../../tests/testers";
+import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("fill-color (SVG fill color)", () => {
@@ -193,7 +193,7 @@ describe("stroke-color (SVG stroke color)", () => {
 });
 
 it("suggests SVG palette leaves without exposing unparseable family nodes", async () => {
-  const autocomplete = createAutocomplete(tester.generator);
+  const autocomplete = createAutocomplete((await testerPromise).generator);
   const fillSuggestions = await autocomplete.suggest("fill-color:mau");
   const strokeSuggestions = await autocomplete.suggest("stroke-color:mau");
   const namedColorSuggestions = await autocomplete.suggest("fill-color:re");

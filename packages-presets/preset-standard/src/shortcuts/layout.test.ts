@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertMatched, assertMerge, assertShortcut, tester } from "../../tests/testers";
+import { assertMatched, assertMerge, assertShortcut, testerPromise } from "../../tests/testers";
 
 describe("layout", () => {
   assertShortcut("hstack", ".hstack{display:flex;flex-direction:row;align-items:center;}");
@@ -12,14 +12,14 @@ describe("layout", () => {
   assertShortcut("vstack!", ".vstack\\!{display:flex !important;flex-direction:column !important;}");
 
   it("keeps explicit layout utilities in the later utilities layer", async () => {
-    const result = await tester.generate("hstack flex-direction:column align-items:end");
+    const result = await (await testerPromise).generate("hstack flex-direction:column align-items:end");
 
     expect(result.getLayer("shortcuts")).toEqual(".hstack{display:flex;flex-direction:row;align-items:center;}");
     expect(result.getLayer("utilities")).toEqual(".flex-direction\\:column{flex-direction:column;}.align-items\\:end{align-items:flex-end;}");
   });
 
   it("keeps explicit inline-center utilities in the later utilities layer", async () => {
-    const result = await tester.generate("inline-center d:block justify-content:end");
+    const result = await (await testerPromise).generate("inline-center d:block justify-content:end");
 
     expect(result.getLayer("shortcuts")).toEqual(".inline-center{display:inline-flex;justify-content:center;align-items:center;}");
     expect(result.getLayer("utilities")).toEqual(".d\\:block{display:block;}.justify-content\\:end{justify-content:flex-end;}");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createAutocomplete } from "@teacss/autocomplete";
-import { assertMerge, assertPrimitives, assertRule, assertUtilities, tester } from "../../tests/testers";
+import { assertMerge, assertPrimitives, assertRule, assertUtilities, testerPromise } from "../../tests/testers";
 
 describe("border bare defaults removed", () => {
   assertPrimitives("border", "");
@@ -265,7 +265,7 @@ describe("border-radius (rd family)", () => {
 });
 
 it("suggests only the rd radius family", async () => {
-  const autocomplete = createAutocomplete(tester.generator);
+  const autocomplete = createAutocomplete((await testerPromise).generator);
   const rootSuggestions = await autocomplete.suggest("rd:");
   const sideSuggestions = await autocomplete.suggest("rd-t:");
   const cornerSuggestions = await autocomplete.suggest("rd-tl:");

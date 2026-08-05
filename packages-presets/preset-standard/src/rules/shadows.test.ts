@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertRule, tester } from "../../tests/testers";
+import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
@@ -349,11 +349,11 @@ describe("box-shadow composition — layers stack, no overwrite", () => {
 
 describe("shadow composition vars are @property inherits:false (no bleed to children)", () => {
   it("registers --T-shadow-color / --T-inset-shadow-color / --T-text-shadow-color / --T-shadow-outline-color with inherits:false", async () => {
-    const shadow = (await tester.properties("shadow:2x")) ?? "";
-    const inset = (await tester.properties("inset-shadow:2x")) ?? "";
-    const text = (await tester.properties("text-shadow:2x")) ?? "";
-    const shadowOutline = (await tester.properties("shadow-outline-width:2")) ?? "";
-    const insetShadowOutline = (await tester.properties("inset-shadow-outline-width:2")) ?? "";
+    const shadow = (await (await testerPromise).properties("shadow:2x")) ?? "";
+    const inset = (await (await testerPromise).properties("inset-shadow:2x")) ?? "";
+    const text = (await (await testerPromise).properties("text-shadow:2x")) ?? "";
+    const shadowOutline = (await (await testerPromise).properties("shadow-outline-width:2")) ?? "";
+    const insetShadowOutline = (await (await testerPromise).properties("inset-shadow-outline-width:2")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-inset-shadow-color{syntax:"*";inherits:false;}');
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
@@ -362,10 +362,10 @@ describe("shadow composition vars are @property inherits:false (no bleed to chil
   });
 
   it("registers composed box-shadow layer vars with inherits:false", async () => {
-    const shadow = (await tester.properties("shadow:2x")) ?? "";
-    const inset = (await tester.properties("inset-shadow:2x")) ?? "";
-    const shadowOutline = (await tester.properties("shadow-outline-width:2")) ?? "";
-    const insetShadowOutline = (await tester.properties("inset-shadow-outline-width:2")) ?? "";
+    const shadow = (await (await testerPromise).properties("shadow:2x")) ?? "";
+    const inset = (await (await testerPromise).properties("inset-shadow:2x")) ?? "";
+    const shadowOutline = (await (await testerPromise).properties("shadow-outline-width:2")) ?? "";
+    const insetShadowOutline = (await (await testerPromise).properties("inset-shadow-outline-width:2")) ?? "";
 
     expect(shadow).toContain('@property --T-shadow{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-inset-shadow{syntax:"*";inherits:false;}');

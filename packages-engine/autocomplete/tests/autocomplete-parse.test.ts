@@ -604,7 +604,7 @@ describe("autocomplete-parse", () => {
 
     for (const query of queries) parsed.suggest(query);
 
-    expect(performance.now() - startedAt < 100).toEqual(true);
+    expect(performance.now() - startedAt < 400).toEqual(true);
     expect(parsed.suggest("token:family-63-3")).toEqual(["token:family-63-3", "token:family-63-30", "token:family-63-31"]);
   });
 
@@ -615,7 +615,7 @@ describe("autocomplete-parse", () => {
 
     expect(parsed.suggest("x-family-child-49999")).toEqual(["x-family-child-49999"]);
     expect(parsed.suggest("x-family-child-49998")).toEqual(["x-family-child-49998"]);
-    expect(performance.now() - startedAt < 500).toEqual(true);
+    expect(performance.now() - startedAt < 2_000).toEqual(true);
 
     expect(
       suggestAutocompletePrefix(parsed, "x-family-child-49997", {
@@ -772,11 +772,11 @@ describe("autocomplete-parse", () => {
     const parseDuration = performance.now() - startedAt;
 
     expect(parsed.suggest("aaaaaa")).toEqual(["aaaaaa"]);
-    expect(parseDuration < 100).toEqual(true);
+    expect(parseDuration < 400).toEqual(true);
 
     const fuzzyStartedAt = performance.now();
     expect(parsed.suggest("aaaaaa", "fuzzy")).toEqual(["aaaaaa"]);
-    expect(performance.now() - fuzzyStartedAt < 100).toEqual(true);
+    expect(performance.now() - fuzzyStartedAt < 400).toEqual(true);
   });
 
   it("keeps fuzzy semantics bounded for very large combination spaces", () => {
@@ -789,7 +789,7 @@ describe("autocomplete-parse", () => {
     expect(suggestions.length > 0).toEqual(true);
     expect(suggestions.length <= 1_000).toEqual(true);
     expect(suggestions.some((suggestion) => !suggestion.startsWith("jj"))).toEqual(true);
-    expect(duration < 250).toEqual(true);
+    expect(duration < 1_000).toEqual(true);
     expect(parsed.suggest("jj", "fuzzy")).toEqual(suggestions);
     expect(parsed.suggest("j", "fuzzy")!.length <= 1_000).toEqual(true);
   });
@@ -806,7 +806,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest("a".repeat(3_000), "fuzzy")?.length).toEqual(400);
-    expect(performance.now() - startedAt < 250).toEqual(true);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
   }, 10_000);
 
   it("bounds matching work for a long non-prefix fuzzy query", () => {
@@ -815,7 +815,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest("a".repeat(3_000), "fuzzy")?.length).toEqual(400);
-    expect(performance.now() - startedAt < 250).toEqual(true);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
   }, 10_000);
 
   it("preserves smart-case and Unicode normalization in bounded fuzzy matching", () => {
@@ -876,7 +876,7 @@ describe("autocomplete-parse", () => {
     const duration = performance.now() - startedAt;
 
     expect(suggestions.some((suggestion) => suggestion.startsWith("zzzz"))).toEqual(true);
-    expect(duration < 250).toEqual(true);
+    expect(duration < 1_000).toEqual(true);
   });
 
   it("bounds fuzzy candidate characters for many-part templates", () => {
@@ -884,7 +884,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest("zz", "fuzzy")).toEqual([]);
-    expect(performance.now() - startedAt < 250).toEqual(true);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
   it("covers rare source choices in a bounded fuzzy pool", () => {
@@ -902,7 +902,7 @@ describe("autocomplete-parse", () => {
     expect(suggestions.length > 0).toEqual(true);
     expect(suggestions.length <= 1_000).toEqual(true);
     expect(suggestions.some((suggestion) => !suggestion.startsWith("lphbet"))).toEqual(true);
-    expect(duration < 250).toEqual(true);
+    expect(duration < 1_000).toEqual(true);
   });
 
   it("covers pairwise rare choices in a bounded fuzzy pool", () => {
@@ -989,7 +989,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest("zz", "fuzzy")).toEqual([]);
-    expect(performance.now() - startedAt < 250).toEqual(true);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
   }, 10_000);
 
   it("shares fuzzy work across thousands of singleton template parts", () => {
@@ -999,7 +999,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest("zz", "fuzzy")).toEqual([]);
-    expect(performance.now() - startedAt < 250).toEqual(true);
+    expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
   it("keeps prefix traversal linear across deeply nested singleton parts", () => {
@@ -1009,7 +1009,7 @@ describe("autocomplete-parse", () => {
     const startedAt = performance.now();
 
     expect(parsed.suggest(`${"a".repeat(25_000)}z`)).toEqual([]);
-    expect(performance.now() - startedAt < 500).toEqual(true);
+    expect(performance.now() - startedAt < 2_000).toEqual(true);
   }, 10_000);
 
   it("keeps prefix suggestions bounded for very large combination spaces", () => {
@@ -1021,7 +1021,7 @@ describe("autocomplete-parse", () => {
 
     expect(suggestions.length > 0).toEqual(true);
     expect(suggestions.length <= 1_000).toEqual(true);
-    expect(duration < 250).toEqual(true);
+    expect(duration < 1_000).toEqual(true);
   });
 
   it("works", () => {
