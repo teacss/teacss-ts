@@ -73,7 +73,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "sort-package-json": "4.0.0",
-    "storybook": "^10.5.4",
+    "storybook": "^10.5.5",
     "storybook-react-rsbuild": "^3.3.4",
     "tsdown": "^0.22.14",
     "typescript": "npm:typescript@^6.0.3",
