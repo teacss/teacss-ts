@@ -254,7 +254,7 @@ const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span
 function MultiColumnBlock({ className, children, variables, size = "standard", height = "auto", density = "normal" }: { className: string; children?: ReactNode; variables?: CSSProperties; size?: MultiColumnSize; height?: MultiColumnHeight; density?: keyof typeof multiColumnDensityClassNames }) {
   return (
     <LabeledSample label={className}>
-      <section data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin" aria-label={`Local preview for ${className}; scroll horizontally if columns overflow`}>
+      <section data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local preview for ${className}; scroll horizontally if columns overflow`}>
         <div className={`${className} ${multiColumnBaseClassName} ${multiColumnSizeClassNames[size]} ${multiColumnHeightClassNames[height]} ${multiColumnDensityClassNames[density]}`} data-multicol-card={className} style={variables}>
           {children ?? (
             <>

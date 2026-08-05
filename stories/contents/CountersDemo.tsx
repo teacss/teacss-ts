@@ -91,7 +91,6 @@ function counterGuidance(property: string, value: string) {
     if (value === "lower-roman") return "Uses lowercase Roman numerals such as i, ii, iii.";
     if (value === "upper-roman") return "Uses uppercase Roman numerals such as I, II, III.";
     if (value === "lower-greek") return "Uses lowercase Greek letter markers where the browser supports them.";
-    if (value === "upper-greek") return "Uses uppercase Greek letter markers where the browser supports them.";
     if (value === "lower-latin" || value === "lower-alpha") return "Uses lowercase Latin letter markers such as a, b, c.";
     if (value === "upper-latin" || value === "upper-alpha") return "Uses uppercase Latin letter markers such as A, B, C.";
     if (value === "armenian") return "Uses the Armenian numbering system where the browser supports it.";
@@ -217,7 +216,6 @@ export function ListStyleTypeDemo() {
           <MarkerListSample className="list-style-type:georgian" ordered />
           <MarkerListSample className="list-style-type:lower-alpha" ordered />
           <MarkerListSample className="list-style-type:upper-alpha" ordered />
-          <MarkerListSample className="list-style-type:upper-greek" ordered />
         </div>
       </DemoSection>
       <DemoSection label={tokenReferenceTitles.supportedForms} note="The TeaCSS zero alias and an arbitrary counter-style name demonstrate non-keyword authoring forms.">

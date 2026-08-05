@@ -264,11 +264,11 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`outline-offset`](outline-offset.md) | `outline-offset:` |
 | [`outline-style`](outline-style.md) | `outline-style:` |
 | [`outline-width`](outline-width.md) | `outline-width:` |
-| [`overflow`](overflow.md) | `overflow:`, `overflow-x:`, `overflow-y:`, `overflow-a:`, `overflow-c:` |
+| [`overflow`](overflow.md) | `overflow:`, `overflow-x:`, `overflow-y:`, `overflow-inline:`, `overflow-block:` |
 | [`overflow-anchor`](overflow-anchor.md) | `overflow-anchor:` |
 | [`overflow-clip-margin`](overflow-clip-margin.md) | `overflow-m:`, `overflow-m-x:`, `overflow-m-y:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-t:`, `overflow-m-r:`, `overflow-m-b:`, `overflow-m-l:`, `overflow-m-s:`, `overflow-m-e:`, `overflow-m-u:`, `overflow-m-n:` |
 | [`overflow-wrap`](overflow-wrap.md) | `overflow-wrap:` |
-| [`overscroll-behavior`](overscroll-behavior.md) | `overscroll:`, `overscroll-x:`, `overscroll-y:`, `overscroll-a:`, `overscroll-c:` |
+| [`overscroll-behavior`](overscroll-behavior.md) | `overscroll-behavior:`, `overscroll-behavior-x:`, `overscroll-behavior-y:`, `overscroll-behavior-inline:`, `overscroll-behavior-block:` |
 | [`padding`](padding.md) | `p:`, `p-x:`, `p-y:`, `p-a:`, `p-c:`, `p-s:`, `p-e:`, `p-u:`, `p-n:`, `p-t:`, `p-r:`, `p-b:`, `p-l:` |
 | [`page`](page.md) | `page:` |
 | [`paint-order`](paint-order.md) | `paint-order:` |
@@ -320,7 +320,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`scale-y`](scale-y.md) | `scale-y:` |
 | [`scale-z`](scale-z.md) | `scale-z:` |
 | [`screen-reader`](screen-reader.md) | `sr:` |
-| [`scroll-behavior`](scroll-behavior.md) | `scroll:` |
+| [`scroll-behavior`](scroll-behavior.md) | `scroll-behavior:` |
 | [`scroll-initial-target`](scroll-initial-target.md) | `scroll-initial-target:` |
 | [`scroll-margin`](scroll-margin.md) | `scroll-m:`, `scroll-m-x:`, `scroll-m-y:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-t:`, `scroll-m-r:`, `scroll-m-b:`, `scroll-m-l:`, `scroll-m-s:`, `scroll-m-e:`, `scroll-m-u:`, `scroll-m-n:` |
 | [`scroll-marker-group`](scroll-marker-group.md) | `scroll-marker-group:` |

@@ -4237,9 +4237,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-c:"
+          "overflow-block:"
         ],
-        "note": "Supported because `overflow-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-c:` so the class follows the canonical logical block-axis direction code while emitting the CSS overflow-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-block:`, so the class reads like the emitted declaration and matches the physical `overflow-x:` / `overflow-y:` forms in the same family. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin",
@@ -4257,9 +4257,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-a:"
+          "overflow-inline:"
         ],
-        "note": "Supported because `overflow-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-a:` so the class follows the canonical logical inline-axis direction code while emitting the CSS overflow-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-inline:`, so the class reads like the emitted declaration and matches the physical `overflow-x:` / `overflow-y:` forms in the same family. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-x",
@@ -4287,9 +4287,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "scroll:"
+          "scroll-behavior:"
         ],
-        "note": "Supported because `scroll-behavior` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `scroll:` so it pairs with the existing short scrolling family while still emitting the CSS scroll-behavior property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `scroll-behavior` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scroll-behavior:`, so the class reads like the emitted declaration and is not confused with the positional `scroll-m-*` / `scroll-p-*` families. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "scrollbar-gutter",
@@ -4488,9 +4488,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll:"
+          "overscroll-behavior:"
         ],
-        "note": "Supported because `overscroll-behavior` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `overscroll:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS keeps the W3C spelling as `overscroll-behavior:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-block",
@@ -4498,9 +4498,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-c:"
+          "overscroll-behavior-block:"
         ],
-        "note": "Supported because `overscroll-behavior-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-c:` so the class follows the canonical logical block-axis direction code while emitting the CSS overscroll-behavior-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-block:`, so the class reads like the emitted declaration and matches the physical `overscroll-behavior-x:` / `overscroll-behavior-y:` forms in the same family. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-inline",
@@ -4508,9 +4508,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-a:"
+          "overscroll-behavior-inline:"
         ],
-        "note": "Supported because `overscroll-behavior-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-a:` so the class follows the canonical logical inline-axis direction code while emitting the CSS overscroll-behavior-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-inline:`, so the class reads like the emitted declaration and matches the physical `overscroll-behavior-x:` / `overscroll-behavior-y:` forms in the same family. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-x",
@@ -4518,9 +4518,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-x:"
+          "overscroll-behavior-x:"
         ],
-        "note": "Supported because `overscroll-behavior-x` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-x:`, keeping the axis token compact while still emitting the CSS overscroll-behavior-x property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-x` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-x:`, keeping the axis token compact while still emitting the CSS overscroll-behavior-x property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-y",
@@ -4528,9 +4528,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-y:"
+          "overscroll-behavior-y:"
         ],
-        "note": "Supported because `overscroll-behavior-y` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-y:`, keeping the axis token compact while still emitting the CSS overscroll-behavior-y property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-y` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-y:`, keeping the axis token compact while still emitting the CSS overscroll-behavior-y property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
   },

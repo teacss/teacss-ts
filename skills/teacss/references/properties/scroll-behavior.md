@@ -6,4 +6,4 @@ Controls scroll behavior, one part of scrolling behavior or scrollbar presentati
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `scroll:` | named forms `auto`, `smooth`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scroll:auto`, `scroll:smooth` |
+| `scroll-behavior:` | named forms `auto`, `smooth`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scroll-behavior:auto`, `scroll-behavior:smooth` |

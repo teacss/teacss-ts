@@ -29,8 +29,8 @@ export const overflows: Rule<Theme>[] = [
   ...makeGlobalRules("overflow", constants.overflowValues),
   ...makeGlobalRules("overflow-x", constants.overflowValues),
   ...makeGlobalRules("overflow-y", constants.overflowValues),
-  ...makeGlobalRules("overflow-a", constants.overflowValues, { property: "overflow-inline" }),
-  ...makeGlobalRules("overflow-c", constants.overflowValues, { property: "overflow-block" }),
+  ...makeGlobalRules("overflow-inline", constants.overflowValues),
+  ...makeGlobalRules("overflow-block", constants.overflowValues),
 
   ...makeGlobalRules("overflow-anchor", constants.overflowAnchorValues),
 
@@ -40,8 +40,8 @@ export const overflows: Rule<Theme>[] = [
   makeArbitraryValueRule(/^overflow:(.+)$/, "overflow", "overflow:[]"),
   makeArbitraryValueRule(/^overflow-x:(.+)$/, "overflow-x", "overflow-x:[]"),
   makeArbitraryValueRule(/^overflow-y:(.+)$/, "overflow-y", "overflow-y:[]"),
-  makeArbitraryValueRule(/^overflow-a:(.+)$/, "overflow-inline", "overflow-a:[]"),
-  makeArbitraryValueRule(/^overflow-c:(.+)$/, "overflow-block", "overflow-c:[]"),
+  makeArbitraryValueRule(/^overflow-inline:(.+)$/, "overflow-inline", "overflow-inline:[]"),
+  makeArbitraryValueRule(/^overflow-block:(.+)$/, "overflow-block", "overflow-block:[]"),
   makeGlobalValueRule(/^overflow-anchor:(.+)$/, "overflow-anchor", "overflow-anchor:[]"),
   [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
   makeGlobalValueRule(/^text-overflow:(.+)$/, "text-overflow", "text-overflow:[]"),

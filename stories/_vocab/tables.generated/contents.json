@@ -191,10 +191,6 @@
       "css": "list-style-type:upper-alpha;"
     },
     {
-      "class": "list-style-type:upper-greek",
-      "css": "list-style-type:upper-greek;"
-    },
-    {
       "class": "list-style-type:[katakana]",
       "css": "list-style-type:katakana;"
     },

@@ -121,83 +121,83 @@
       "css": "overflow-y:unset;"
     },
     {
-      "class": "overflow-a:auto",
+      "class": "overflow-inline:auto",
       "css": "overflow-inline:auto;"
     },
     {
-      "class": "overflow-a:hidden",
+      "class": "overflow-inline:hidden",
       "css": "overflow-inline:hidden;"
     },
     {
-      "class": "overflow-a:clip",
+      "class": "overflow-inline:clip",
       "css": "overflow-inline:clip;"
     },
     {
-      "class": "overflow-a:visible",
+      "class": "overflow-inline:visible",
       "css": "overflow-inline:visible;"
     },
     {
-      "class": "overflow-a:scroll",
+      "class": "overflow-inline:scroll",
       "css": "overflow-inline:scroll;"
     },
     {
-      "class": "overflow-a:inherit",
+      "class": "overflow-inline:inherit",
       "css": "overflow-inline:inherit;"
     },
     {
-      "class": "overflow-a:initial",
+      "class": "overflow-inline:initial",
       "css": "overflow-inline:initial;"
     },
     {
-      "class": "overflow-a:revert",
+      "class": "overflow-inline:revert",
       "css": "overflow-inline:revert;"
     },
     {
-      "class": "overflow-a:revert-layer",
+      "class": "overflow-inline:revert-layer",
       "css": "overflow-inline:revert-layer;"
     },
     {
-      "class": "overflow-a:unset",
+      "class": "overflow-inline:unset",
       "css": "overflow-inline:unset;"
     },
     {
-      "class": "overflow-c:auto",
+      "class": "overflow-block:auto",
       "css": "overflow-block:auto;"
     },
     {
-      "class": "overflow-c:hidden",
+      "class": "overflow-block:hidden",
       "css": "overflow-block:hidden;"
     },
     {
-      "class": "overflow-c:clip",
+      "class": "overflow-block:clip",
       "css": "overflow-block:clip;"
     },
     {
-      "class": "overflow-c:visible",
+      "class": "overflow-block:visible",
       "css": "overflow-block:visible;"
     },
     {
-      "class": "overflow-c:scroll",
+      "class": "overflow-block:scroll",
       "css": "overflow-block:scroll;"
     },
     {
-      "class": "overflow-c:inherit",
+      "class": "overflow-block:inherit",
       "css": "overflow-block:inherit;"
     },
     {
-      "class": "overflow-c:initial",
+      "class": "overflow-block:initial",
       "css": "overflow-block:initial;"
     },
     {
-      "class": "overflow-c:revert",
+      "class": "overflow-block:revert",
       "css": "overflow-block:revert;"
     },
     {
-      "class": "overflow-c:revert-layer",
+      "class": "overflow-block:revert-layer",
       "css": "overflow-block:revert-layer;"
     },
     {
-      "class": "overflow-c:unset",
+      "class": "overflow-block:unset",
       "css": "overflow-block:unset;"
     }
   ],

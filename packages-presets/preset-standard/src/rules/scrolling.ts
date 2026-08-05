@@ -8,7 +8,7 @@ import type { Theme } from "../types";
 
 /**
  * Scroll utilities: `scroll`,
- * `overscroll` (+ `-x`/`-y` axes), `scroll-snap-type` / `-align` /
+ * `overscroll-behavior` (+ `-x`/`-y`/`-inline`/`-block` axes), `scroll-snap-type` / `-align` /
  * `-stop`, and the spacing-scale `scroll-margin` / `scroll-padding`.
  *
  * `scroll-margin` / `scroll-padding` mirror `p:` / `m:`: numeric values use the
@@ -116,12 +116,12 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 }
 
 export const scrolling: Rule<Theme>[] = [
-  ...makeGlobalRules("scroll", constants.scrollBehaviorValues, { property: "scroll-behavior" }),
-  ...makeGlobalRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
-  ...makeGlobalRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
-  ...makeGlobalRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
-  ...makeGlobalRules("overscroll-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
-  ...makeGlobalRules("overscroll-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
+  ...makeGlobalRules("scroll-behavior", constants.scrollBehaviorValues),
+  ...makeGlobalRules("overscroll-behavior", constants.overscrollBehaviorValues),
+  ...makeGlobalRules("overscroll-behavior-x", constants.overscrollBehaviorValues),
+  ...makeGlobalRules("overscroll-behavior-y", constants.overscrollBehaviorValues),
+  ...makeGlobalRules("overscroll-behavior-inline", constants.overscrollBehaviorValues),
+  ...makeGlobalRules("overscroll-behavior-block", constants.overscrollBehaviorValues),
   ...makeGlobalRules("scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
   ...makeGlobalRules("scroll-snap-align", constants.scrollSnapAlignValues),
   ...makeGlobalRules("scroll-snap-stop", constants.scrollSnapStopValues),
@@ -138,12 +138,12 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding", resolveScrollPaddingValue), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums win first; CSS-wide keywords use exact dynamic rules).
-  makeArbitraryValueRule(/^scroll:(.+)$/, "scroll-behavior", "scroll:[]"),
-  makeArbitraryValueRule(/^overscroll:(.+)$/, "overscroll-behavior", "overscroll:[]"),
-  makeArbitraryValueRule(/^overscroll-x:(.+)$/, "overscroll-behavior-x", "overscroll-x:[]"),
-  makeArbitraryValueRule(/^overscroll-y:(.+)$/, "overscroll-behavior-y", "overscroll-y:[]"),
-  makeArbitraryValueRule(/^overscroll-a:(.+)$/, "overscroll-behavior-inline", "overscroll-a:[]"),
-  makeArbitraryValueRule(/^overscroll-c:(.+)$/, "overscroll-behavior-block", "overscroll-c:[]"),
+  makeArbitraryValueRule(/^scroll-behavior:(.+)$/, "scroll-behavior", "scroll-behavior:[]"),
+  makeArbitraryValueRule(/^overscroll-behavior:(.+)$/, "overscroll-behavior", "overscroll-behavior:[]"),
+  makeArbitraryValueRule(/^overscroll-behavior-x:(.+)$/, "overscroll-behavior-x", "overscroll-behavior-x:[]"),
+  makeArbitraryValueRule(/^overscroll-behavior-y:(.+)$/, "overscroll-behavior-y", "overscroll-behavior-y:[]"),
+  makeArbitraryValueRule(/^overscroll-behavior-inline:(.+)$/, "overscroll-behavior-inline", "overscroll-behavior-inline:[]"),
+  makeArbitraryValueRule(/^overscroll-behavior-block:(.+)$/, "overscroll-behavior-block", "overscroll-behavior-block:[]"),
   makeArbitraryValueRule(/^scroll-snap-type:(.+)$/, "scroll-snap-type", "scroll-snap-type:[]"),
   makeArbitraryValueRule(/^scroll-snap-align:(.+)$/, "scroll-snap-align", "scroll-snap-align:[]"),
   makeArbitraryValueRule(/^scroll-snap-stop:(.+)$/, "scroll-snap-stop", "scroll-snap-stop:[]"),

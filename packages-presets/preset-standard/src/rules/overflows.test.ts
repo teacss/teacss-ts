@@ -7,12 +7,12 @@ describe("overflow", () => {
   assertRule("overflow:overlay", "");
   assertRule("overflow-x:overlay", "");
   assertRule("overflow-y:overlay", "");
-  assertRule("overflow-a:overlay", "");
-  assertRule("overflow-c:overlay", "");
+  assertRule("overflow-inline:overlay", "");
+  assertRule("overflow-block:overlay", "");
   assertRule("overflow-x:scroll", ".overflow-x\\:scroll{overflow-x:scroll;}");
   assertRule("overflow-y:auto", ".overflow-y\\:auto{overflow-y:auto;}");
-  assertRule("overflow-c:clip", ".overflow-c\\:clip{overflow-block:clip;}");
-  assertRule("overflow-a:auto", ".overflow-a\\:auto{overflow-inline:auto;}");
+  assertRule("overflow-block:clip", ".overflow-block\\:clip{overflow-block:clip;}");
+  assertRule("overflow-inline:auto", ".overflow-inline\\:auto{overflow-inline:auto;}");
 
   assertRule("overflow:[clip]", ".overflow\\:\\[clip\\]{overflow:clip;}");
   assertRule("overflow:[hidden_scroll]", ".overflow\\:\\[hidden_scroll\\]{overflow:hidden scroll;}");
@@ -20,27 +20,38 @@ describe("overflow", () => {
 
   assertRule("overflow-x:[clip]", ".overflow-x\\:\\[clip\\]{overflow-x:clip;}");
   assertRule("overflow-y:$x", ".overflow-y\\:\\$x{overflow-y:var(--x);}");
-  assertRule("overflow-c:[hidden]", ".overflow-c\\:\\[hidden\\]{overflow-block:hidden;}");
-  assertRule("overflow-a:$x", ".overflow-a\\:\\$x{overflow-inline:var(--x);}");
+  assertRule("overflow-block:[hidden]", ".overflow-block\\:\\[hidden\\]{overflow-block:hidden;}");
+  assertRule("overflow-inline:$x", ".overflow-inline\\:\\$x{overflow-inline:var(--x);}");
 
   assertRule("overflow:inherit", ".overflow\\:inherit{overflow:inherit;}");
   assertRule("overflow-x:inherit", ".overflow-x\\:inherit{overflow-x:inherit;}");
   assertRule("overflow-y:initial", ".overflow-y\\:initial{overflow-y:initial;}");
-  assertRule("overflow-c:inherit", ".overflow-c\\:inherit{overflow-block:inherit;}");
-  assertRule("overflow-a:unset", ".overflow-a\\:unset{overflow-inline:unset;}");
+  assertRule("overflow-block:inherit", ".overflow-block\\:inherit{overflow-block:inherit;}");
+  assertRule("overflow-inline:unset", ".overflow-inline\\:unset{overflow-inline:unset;}");
 
   assertRule("overflow:foo", "");
-  assertRule("overflow-c:foo", "");
-  assertRule("overflow-block:clip", "");
-  assertRule("overflow-inline:auto", "");
+  assertRule("overflow-block:foo", "");
+  assertRule("overflow-inline:foo", "");
+
+  // The logical axes spell the property out; the direction codes used by the
+  // positional `overflow-m-*` family are not accepted here.
+  assertRule("overflow-a:auto", "");
+  assertRule("overflow-c:clip", "");
+  assertRule("overflow-a:[hidden]", "");
+  assertRule("overflow-c:$x", "");
+  assertRule("overflow-a:inherit", "");
+  assertRule("overflow-c:unset", "");
 
   assertMerge(["overflow:hidden", "overflow-x:scroll"], "overflow:hidden overflow-x:scroll");
   assertMerge(["overflow-x:scroll", "overflow:hidden"], "overflow:hidden");
-  assertMerge(["overflow:hidden", "overflow-c:clip"], "overflow:hidden overflow-c:clip");
-  assertMerge(["overflow-c:clip", "overflow:hidden"], "overflow:hidden");
+  assertMerge(["overflow:hidden", "overflow-block:clip"], "overflow:hidden overflow-block:clip");
+  assertMerge(["overflow-block:clip", "overflow:hidden"], "overflow:hidden");
   assertMerge(["overflow:hidden", "overflow:auto"], "overflow:auto");
   assertMerge(["overflow-x:hidden", "overflow-x:scroll"], "overflow-x:scroll");
-  assertMerge(["overflow-c:hidden", "overflow-c:clip"], "overflow-c:clip");
+  assertMerge(["overflow-block:hidden", "overflow-block:clip"], "overflow-block:clip");
+  assertMerge(["overflow-inline:hidden", "overflow-inline:clip"], "overflow-inline:clip");
+  assertMerge(["overflow:hidden", "overflow-inline:clip"], "overflow:hidden overflow-inline:clip");
+  assertMerge(["overflow-inline:clip", "overflow:hidden"], "overflow:hidden");
   assertMerge(["overflow:hidden!", "overflow-x:scroll"], "overflow:hidden!");
   assertMerge(["overflow-x:scroll", "overflow:hidden!"], "overflow:hidden!");
   assertMerge(["overflow:hidden@hover", "overflow-x:scroll"], "overflow:hidden@hover overflow-x:scroll");

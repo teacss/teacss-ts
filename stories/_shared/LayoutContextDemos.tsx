@@ -279,7 +279,7 @@ const columnSampleWidthClassNames = {
 function ColumnSample({ className, children, size = "standard", variables }: { className: string; children?: ReactNode; size?: keyof typeof columnSampleWidthClassNames; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <section data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin" aria-label={`Local columns preview for ${className}; scroll horizontally if columns overflow`}>
+      <section data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local columns preview for ${className}; scroll horizontally if columns overflow`}>
         <div className={`${className} ${frameClassName} ${columnSampleWidthClassNames[size]} box-sizing:border-box max-w:full gap-column:[18px] rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.45]`} data-columns-sample={className} style={variables}>
           {children ?? <ColumnArticle />}
         </div>
