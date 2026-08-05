@@ -5548,12 +5548,12 @@
           "variable": true,
           "global": true
         },
-        "overflow-a": {
+        "overflow-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-c": {
+        "overflow-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -5706,7 +5706,7 @@
         "global": true
       },
       "prefixForms": {
-        "scroll": {
+        "scroll-behavior": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -5724,27 +5724,27 @@
         "global": true
       },
       "prefixForms": {
-        "overscroll": {
+        "overscroll-behavior": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overscroll-x": {
+        "overscroll-behavior-x": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overscroll-y": {
+        "overscroll-behavior-y": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overscroll-a": {
+        "overscroll-behavior-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overscroll-c": {
+        "overscroll-behavior-block": {
           "arbitrary": true,
           "variable": true,
           "global": true

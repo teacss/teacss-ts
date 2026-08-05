@@ -1,193 +1,193 @@
 {
   "scroll-behavior": [
     {
-      "class": "scroll:auto",
+      "class": "scroll-behavior:auto",
       "css": "scroll-behavior:auto;"
     },
     {
-      "class": "scroll:smooth",
+      "class": "scroll-behavior:smooth",
       "css": "scroll-behavior:smooth;"
     },
     {
-      "class": "scroll:inherit",
+      "class": "scroll-behavior:inherit",
       "css": "scroll-behavior:inherit;"
     },
     {
-      "class": "scroll:initial",
+      "class": "scroll-behavior:initial",
       "css": "scroll-behavior:initial;"
     },
     {
-      "class": "scroll:revert",
+      "class": "scroll-behavior:revert",
       "css": "scroll-behavior:revert;"
     },
     {
-      "class": "scroll:revert-layer",
+      "class": "scroll-behavior:revert-layer",
       "css": "scroll-behavior:revert-layer;"
     },
     {
-      "class": "scroll:unset",
+      "class": "scroll-behavior:unset",
       "css": "scroll-behavior:unset;"
     }
   ],
   "overscroll-behavior": [
     {
-      "class": "overscroll:auto",
+      "class": "overscroll-behavior:auto",
       "css": "overscroll-behavior:auto;"
     },
     {
-      "class": "overscroll:contain",
+      "class": "overscroll-behavior:contain",
       "css": "overscroll-behavior:contain;"
     },
     {
-      "class": "overscroll:none",
+      "class": "overscroll-behavior:none",
       "css": "overscroll-behavior:none;"
     },
     {
-      "class": "overscroll:inherit",
+      "class": "overscroll-behavior:inherit",
       "css": "overscroll-behavior:inherit;"
     },
     {
-      "class": "overscroll:initial",
+      "class": "overscroll-behavior:initial",
       "css": "overscroll-behavior:initial;"
     },
     {
-      "class": "overscroll:revert",
+      "class": "overscroll-behavior:revert",
       "css": "overscroll-behavior:revert;"
     },
     {
-      "class": "overscroll:revert-layer",
+      "class": "overscroll-behavior:revert-layer",
       "css": "overscroll-behavior:revert-layer;"
     },
     {
-      "class": "overscroll:unset",
+      "class": "overscroll-behavior:unset",
       "css": "overscroll-behavior:unset;"
     },
     {
-      "class": "overscroll-x:auto",
+      "class": "overscroll-behavior-x:auto",
       "css": "overscroll-behavior-x:auto;"
     },
     {
-      "class": "overscroll-x:contain",
+      "class": "overscroll-behavior-x:contain",
       "css": "overscroll-behavior-x:contain;"
     },
     {
-      "class": "overscroll-x:none",
+      "class": "overscroll-behavior-x:none",
       "css": "overscroll-behavior-x:none;"
     },
     {
-      "class": "overscroll-x:inherit",
+      "class": "overscroll-behavior-x:inherit",
       "css": "overscroll-behavior-x:inherit;"
     },
     {
-      "class": "overscroll-x:initial",
+      "class": "overscroll-behavior-x:initial",
       "css": "overscroll-behavior-x:initial;"
     },
     {
-      "class": "overscroll-x:revert",
+      "class": "overscroll-behavior-x:revert",
       "css": "overscroll-behavior-x:revert;"
     },
     {
-      "class": "overscroll-x:revert-layer",
+      "class": "overscroll-behavior-x:revert-layer",
       "css": "overscroll-behavior-x:revert-layer;"
     },
     {
-      "class": "overscroll-x:unset",
+      "class": "overscroll-behavior-x:unset",
       "css": "overscroll-behavior-x:unset;"
     },
     {
-      "class": "overscroll-y:auto",
+      "class": "overscroll-behavior-y:auto",
       "css": "overscroll-behavior-y:auto;"
     },
     {
-      "class": "overscroll-y:contain",
+      "class": "overscroll-behavior-y:contain",
       "css": "overscroll-behavior-y:contain;"
     },
     {
-      "class": "overscroll-y:none",
+      "class": "overscroll-behavior-y:none",
       "css": "overscroll-behavior-y:none;"
     },
     {
-      "class": "overscroll-y:inherit",
+      "class": "overscroll-behavior-y:inherit",
       "css": "overscroll-behavior-y:inherit;"
     },
     {
-      "class": "overscroll-y:initial",
+      "class": "overscroll-behavior-y:initial",
       "css": "overscroll-behavior-y:initial;"
     },
     {
-      "class": "overscroll-y:revert",
+      "class": "overscroll-behavior-y:revert",
       "css": "overscroll-behavior-y:revert;"
     },
     {
-      "class": "overscroll-y:revert-layer",
+      "class": "overscroll-behavior-y:revert-layer",
       "css": "overscroll-behavior-y:revert-layer;"
     },
     {
-      "class": "overscroll-y:unset",
+      "class": "overscroll-behavior-y:unset",
       "css": "overscroll-behavior-y:unset;"
     },
     {
-      "class": "overscroll-a:auto",
+      "class": "overscroll-behavior-inline:auto",
       "css": "overscroll-behavior-inline:auto;"
     },
     {
-      "class": "overscroll-a:contain",
+      "class": "overscroll-behavior-inline:contain",
       "css": "overscroll-behavior-inline:contain;"
     },
     {
-      "class": "overscroll-a:none",
+      "class": "overscroll-behavior-inline:none",
       "css": "overscroll-behavior-inline:none;"
     },
     {
-      "class": "overscroll-a:inherit",
+      "class": "overscroll-behavior-inline:inherit",
       "css": "overscroll-behavior-inline:inherit;"
     },
     {
-      "class": "overscroll-a:initial",
+      "class": "overscroll-behavior-inline:initial",
       "css": "overscroll-behavior-inline:initial;"
     },
     {
-      "class": "overscroll-a:revert",
+      "class": "overscroll-behavior-inline:revert",
       "css": "overscroll-behavior-inline:revert;"
     },
     {
-      "class": "overscroll-a:revert-layer",
+      "class": "overscroll-behavior-inline:revert-layer",
       "css": "overscroll-behavior-inline:revert-layer;"
     },
     {
-      "class": "overscroll-a:unset",
+      "class": "overscroll-behavior-inline:unset",
       "css": "overscroll-behavior-inline:unset;"
     },
     {
-      "class": "overscroll-c:auto",
+      "class": "overscroll-behavior-block:auto",
       "css": "overscroll-behavior-block:auto;"
     },
     {
-      "class": "overscroll-c:contain",
+      "class": "overscroll-behavior-block:contain",
       "css": "overscroll-behavior-block:contain;"
     },
     {
-      "class": "overscroll-c:none",
+      "class": "overscroll-behavior-block:none",
       "css": "overscroll-behavior-block:none;"
     },
     {
-      "class": "overscroll-c:inherit",
+      "class": "overscroll-behavior-block:inherit",
       "css": "overscroll-behavior-block:inherit;"
     },
     {
-      "class": "overscroll-c:initial",
+      "class": "overscroll-behavior-block:initial",
       "css": "overscroll-behavior-block:initial;"
     },
     {
-      "class": "overscroll-c:revert",
+      "class": "overscroll-behavior-block:revert",
       "css": "overscroll-behavior-block:revert;"
     },
     {
-      "class": "overscroll-c:revert-layer",
+      "class": "overscroll-behavior-block:revert-layer",
       "css": "overscroll-behavior-block:revert-layer;"
     },
     {
-      "class": "overscroll-c:unset",
+      "class": "overscroll-behavior-block:unset",
       "css": "overscroll-behavior-block:unset;"
     }
   ],

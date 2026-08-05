@@ -19,7 +19,7 @@ it("keeps property values static and resolves CSS-wide keywords dynamically", ()
 it("keeps CSS-wide keyword autocomplete suggestions", async () => {
   const autocomplete = createAutocomplete(tester.generator);
 
-  expect(await autocomplete.suggest("overflow-a:uns")).toEqual(["overflow-a:unset"]);
+  expect(await autocomplete.suggest("overflow-inline:uns")).toEqual(["overflow-inline:unset"]);
   expect(await autocomplete.suggest("box-decoration-break:inh")).toEqual(["box-decoration-break:inherit"]);
   expect(await autocomplete.suggest("flex:ini")).toEqual(["flex:initial"]);
 });

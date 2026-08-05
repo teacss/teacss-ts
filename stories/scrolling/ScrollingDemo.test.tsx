@@ -102,12 +102,11 @@ describe("OverscrollBehaviorDemo", () => {
   it("organizes overscroll examples by axis prefix", () => {
     const html = renderDemo(OverscrollBehaviorDemo);
 
-    expect(html.includes("overscroll:contain")).toEqual(true);
-    expect(html.includes("overscroll-x:contain")).toEqual(true);
-    expect(html.includes("overscroll-y:none")).toEqual(true);
-    expect(html.includes("overscroll-a:contain")).toEqual(true);
-    expect(html.includes("overscroll-c:none")).toEqual(true);
-    expect(html.includes("overscroll-behavior:contain")).toEqual(false);
+    expect(html.includes("overscroll-behavior:contain")).toEqual(true);
+    expect(html.includes("overscroll-behavior-x:contain")).toEqual(true);
+    expect(html.includes("overscroll-behavior-y:none")).toEqual(true);
+    expect(html.includes("overscroll-behavior-inline:contain")).toEqual(true);
+    expect(html.includes("overscroll-behavior-block:none")).toEqual(true);
   });
 
   it("demonstrates chaining with independently scrollable nested containers", () => {
@@ -119,7 +118,7 @@ describe("OverscrollBehaviorDemo", () => {
     expect(outer.includes("h:[220px]")).toEqual(true);
     expect(outer.includes('aria-label="Outer scroll container"')).toEqual(true);
     expect(outer.includes("style=")).toEqual(false);
-    expect(inner.includes("overscroll:contain")).toEqual(true);
+    expect(inner.includes("overscroll-behavior:contain")).toEqual(true);
     expect(inner.includes("overflow-y:auto")).toEqual(true);
     expect(inner.includes("h:[120px]")).toEqual(true);
     expect(inner.includes('aria-label="Contained inner scroll container"')).toEqual(true);

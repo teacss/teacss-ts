@@ -6,7 +6,7 @@ import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections"
 const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
 const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
 const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll:contain scrollbar-width:thin`;
+const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll-behavior:contain scrollbar-width:thin`;
 const mutedLabelClassName = "d:block m-b:[6px] font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 const displaySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0 max-w:full";
 
@@ -485,7 +485,7 @@ function PositionStickySample({ className }: { className: string }) {
   return (
     <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:0"]} />
-      <div className={`${demoCompactFrameClassName} box-sizing:border-box h:[128px] overflow:auto overscroll-y:contain scrollbar-width:thin`} data-position-sticky-scroll={className}>
+      <div className={`${demoCompactFrameClassName} box-sizing:border-box h:[128px] overflow:auto overscroll-behavior-y:contain scrollbar-width:thin`} data-position-sticky-scroll={className}>
         <div className={`${className} i-t:0 z-index:10 ${boxClassName}`} data-position-sticky-target={className}>
           sticky header
         </div>

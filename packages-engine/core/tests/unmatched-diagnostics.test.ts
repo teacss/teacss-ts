@@ -7,8 +7,8 @@ const RULES: [string, Record<string, string>][] = [
   ["underline-offset:4", { "text-underline-offset": "4px" }],
   ["align-items:start", { "align-items": "start" }],
   ["align-items:center", { "align-items": "center" }],
-  ["overscroll:contain", { "overscroll-behavior": "contain" }],
-  ["overscroll-a:contain", { "overscroll-behavior-inline": "contain" }],
+  ["overscroll-behavior:contain", { "overscroll-behavior": "contain" }],
+  ["overscroll-behavior-inline:contain", { "overscroll-behavior-inline": "contain" }],
   ["h:0", { height: "0" }],
   ["overflow:hidden", { overflow: "hidden" }],
 ];
@@ -24,7 +24,7 @@ describe("token shape filter", () => {
 
   it("diagnoses only prefix:value shapes", () => {
     expect(isTokenShaped("text-decoration-line:underline")).toEqual(true);
-    expect(isTokenShaped("overscroll-behavior:contain@hover")).toEqual(true);
+    expect(isTokenShaped("overscroll:contain@hover")).toEqual(true);
     expect(isTokenShaped("card")).toEqual(false);
     expect(isTokenShaped("active")).toEqual(false);
     expect(isTokenShaped("md")).toEqual(false);
@@ -48,15 +48,15 @@ describe("bounded edit distance", () => {
 describe("generate() diagnostics", () => {
   it("reports unmatched token-shaped candidates with near-miss suggestions", async () => {
     const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
-    const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "align-items:flex-start", "overscroll-behavior:contain", "h:0", "card", "active"], { preflights: false });
+    const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "align-items:flex-start", "overscroll:contain", "h:0", "card", "active"], { preflights: false });
 
     const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
-    expect([...byToken.keys()].sort()).toEqual(["align-items:flex-start", "overscroll-behavior:contain", "text-decoration-line:underline", "text-underline-offset:4"]);
+    expect([...byToken.keys()].sort()).toEqual(["align-items:flex-start", "overscroll:contain", "text-decoration-line:underline", "text-underline-offset:4"]);
     expect(byToken.get("text-decoration-line:underline")?.[0]).toEqual("decoration-line:underline");
     expect(byToken.get("text-underline-offset:4")?.[0]).toEqual("underline-offset:4");
     expect(byToken.get("align-items:flex-start")?.[0]).toEqual("align-items:start");
-    expect(byToken.get("overscroll-behavior:contain")?.[0]).toEqual("overscroll:contain");
-    expect(byToken.get("overscroll-behavior:contain")).toContain("overscroll-a:contain");
+    expect(byToken.get("overscroll:contain")?.[0]).toEqual("overscroll-behavior:contain");
+    expect(byToken.get("overscroll:contain")).toContain("overscroll-behavior-inline:contain");
   });
 
   it("keeps diagnostics off the warning path by default and excludes blocklisted tokens", async () => {

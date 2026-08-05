@@ -293,7 +293,7 @@ function axisPropertyAtoms(property: string, keys: readonly AxisPropertyKey[]): 
 
 function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readonly AxisPropertyKey[] = axisPropertyKeys): Overlaps {
   const out: Overlaps = { [prefix]: axisPropertyAtoms(property, rootKeys) };
-  for (const key of axisPropertyKeys) out[`${prefix}-${key}`] = [`${property}-${axisPropertyPart[key]}`];
+  for (const key of axisPropertyKeys) out[`${prefix}-${axisPropertyPart[key]}`] = [`${property}-${axisPropertyPart[key]}`];
   return out;
 }
 
@@ -435,7 +435,7 @@ const overlaps = defineOverlaps({
   "bg-position": "background-position",
   ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
   ...directional((direction) => (direction ? `overflow-m-${direction}` : "overflow-m"), "overflow-clip-margin"),
-  ...axisPropertyOverlaps("overscroll", "overscroll-behavior", ["x", "y", "c", "a"]),
+  ...axisPropertyOverlaps("overscroll-behavior", "overscroll-behavior", ["x", "y", "c", "a"]),
   "scroll-marker-group": sameAtom,
   "scroll-target-group": sameAtom,
   "scroll-initial-target": sameAtom,

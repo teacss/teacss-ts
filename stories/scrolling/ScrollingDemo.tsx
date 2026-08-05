@@ -136,7 +136,7 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "smooth") return "Animate anchor and programmatic scrolling smoothly.";
   }
   if (property === "overscroll-behavior") {
-    const axis = className.startsWith("overscroll-x:") ? "physical horizontal" : className.startsWith("overscroll-y:") ? "physical vertical" : className.startsWith("overscroll-a:") ? "logical inline" : className.startsWith("overscroll-c:") ? "logical block" : "both-axis";
+    const axis = className.startsWith("overscroll-behavior-x:") ? "physical horizontal" : className.startsWith("overscroll-behavior-y:") ? "physical vertical" : className.startsWith("overscroll-behavior-inline:") ? "logical inline" : className.startsWith("overscroll-behavior-block:") ? "logical block" : "both-axis";
     if (value === "auto") return `Let ${axis} scroll gestures chain to a parent scroller at the edge.`;
     if (value === "contain") return `Contain ${axis} scroll chaining inside this scroller while preserving local bounce affordances.`;
     if (value === "none") return `Block ${axis} scroll chaining and browser edge effects.`;
@@ -545,8 +545,8 @@ export function ScrollMarginDemo() {
 
 export function ScrollBehaviorDemo() {
   return (
-    <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
-      <div className={`scroll:smooth ${scrollBoxClassName} h:[100px] overflow-y:auto`}>
+    <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
+      <div className={`scroll-behavior:smooth ${scrollBoxClassName} h:[100px] overflow-y:auto`}>
         <a href="#scroll-bottom" className={scrollingLinkClassName}>
           jump to bottom ↓
         </a>
@@ -563,16 +563,16 @@ export function OverscrollBehaviorDemo() {
       title="overscroll-behavior"
       intro="Controls scroll chaining when a scrollable area reaches its edge."
       property="overscroll-behavior"
-      label="overscroll:"
+      label="overscroll-behavior:"
       note="Use the shorthand for both axes, physical x/y axis utilities, or logical a/c axis utilities when only one scroll direction should stop chaining."
       groupReferenceRowsByCssProperty
       splitDemoSections
     >
-      <DemoSection label="Both axes" note="overscroll:* writes the overscroll-behavior shorthand for both physical axes. This nested example gives the browser a real parent scroller to chain to.">
-        <p className={timelineHintClassName}>Scroll the inner panel to its edge, then keep scrolling. overscroll:contain keeps that gesture from moving the outer scroller.</p>
+      <DemoSection label="Both axes" note="overscroll-behavior:* writes the overscroll-behavior shorthand for both physical axes. This nested example gives the browser a real parent scroller to chain to.">
+        <p className={timelineHintClassName}>Scroll the inner panel to its edge, then keep scrolling. overscroll-behavior:contain keeps that gesture from moving the outer scroller.</p>
         <section data-overscroll-outer="" className={`${localScrollerClassName} h:[220px] overflow-y:auto d:grid gap:3x`} aria-label="Outer scroll container">
           <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content before the nested panel</div>
-          <section data-overscroll-inner="" className={`overscroll:contain ${ruleFrameClassName} box-sizing:border-box h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
+          <section data-overscroll-inner="" className={`overscroll-behavior:contain ${ruleFrameClassName} box-sizing:border-box h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
             <div className="min-h:[320px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
               <strong>Inner scroll starts here</strong>
               <span className="align-self:center">Keep scrolling inside this panel.</span>
@@ -582,22 +582,22 @@ export function OverscrollBehaviorDemo() {
           <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content after the nested panel</div>
         </section>
       </DemoSection>
-      <DemoSection label="Physical axes" note="overscroll-x/y:* target the physical horizontal and vertical overscroll properties.">
+      <DemoSection label="Physical axes" note="overscroll-behavior-x/y:* target the physical horizontal and vertical overscroll properties.">
         <div className={rulePreviewRowClassName}>
-          <section className={`overscroll-x:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Physical horizontal overscroll example">
+          <section className={`overscroll-behavior-x:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Physical horizontal overscroll example">
             <div className="w:[520px]">physical horizontal chaining is contained</div>
           </section>
-          <section className={`overscroll-y:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Physical vertical overscroll example">
+          <section className={`overscroll-behavior-y:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Physical vertical overscroll example">
             <div className="min-h:[260px]">physical vertical edge effects are blocked</div>
           </section>
         </div>
       </DemoSection>
-      <DemoSection label="Logical axes" note="overscroll-a/c:* target the logical inline and block overscroll properties.">
+      <DemoSection label="Logical axes" note="overscroll-behavior-inline/block:* target the logical inline and block overscroll properties.">
         <div className={rulePreviewRowClassName}>
-          <section className={`overscroll-a:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Logical inline overscroll example">
+          <section className={`overscroll-behavior-inline:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Logical inline overscroll example">
             <div className="w:[520px]">logical inline chaining is contained</div>
           </section>
-          <section className={`overscroll-c:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Logical block overscroll example">
+          <section className={`overscroll-behavior-block:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Logical block overscroll example">
             <div className="min-h:[260px]">logical block edge effects are blocked</div>
           </section>
         </div>
