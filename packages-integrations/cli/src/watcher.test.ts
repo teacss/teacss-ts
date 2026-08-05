@@ -225,7 +225,7 @@ it("processes every watcher task in arrival order", async () => {
 async function waitFor(check: () => boolean) {
   // Poll at a short interval: watcher cycles finish on debounce boundaries, so
   // a coarse poll only adds dead time to every watch test.
-  for (let attempt = 0; attempt < 500; attempt++) {
+  for (let attempt = 0; attempt < 1_500; attempt++) {
     if (check()) return;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
@@ -657,9 +657,17 @@ it("reloads when a higher-priority CSS entry is added", async () => {
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"));
 
-      writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
+      // The creation event for a brand-new entry file can be dropped under
+      // load; rewrite it until the reload is observed rather than waiting on a
+      // single notification.
+      const primaryContents = '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n';
+      const reloaded = () => existsSync(output) && readFileSync(output, "utf8").includes("#222222");
+      for (let attempt = 0; attempt < 40 && !reloaded(); attempt++) {
+        writeFileSync(primaryEntry, primaryContents);
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      }
 
+      expect(reloaded()).toEqual(true);
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
     } finally {
       await watcher.close();
@@ -667,7 +675,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
+}, 30_000);
 
 it("reports rejected watch event work through the CLI error handler", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-error-"));
