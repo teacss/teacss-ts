@@ -16,4 +16,16 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-There are no active specs.
+The v04 group answers the `@teasim/astro` upstream findings (63-family
+component-library audit against 0.3.1, re-verified against 0.3.2). Priority
+runs 1 (highest) to 5.
+
+| Spec | Title | Priority | Status |
+| --- | --- | --- | --- |
+| [v04.1](v04.1-unmatched-token-diagnostics.md) | Unmatched-token diagnostics + `generate()` group parity | 1 | proposed |
+| [v04.2](v04.2-vendor-pseudo-merge-isolation.md) | Vendor-pseudo merge isolation | 2 | proposed |
+| [v04.3](v04.3-standard-vocabulary-corrections.md) | Standard vocabulary corrections (`position-vis`, `overscroll` logical axes, `letter-spacing`) | 3 | proposed |
+| [v04.4](v04.4-arbitrary-value-escape-hatch.md) | Arbitrary-value escape hatch for keyword rules | 3 | proposed |
+| [v04.5](v04.5-reset-layer-ordering.md) | Reset layer ordering | 4 | proposed |
+| [v04.6](v04.6-recipe-introspection.md) | Recipe introspection | 4 | proposed |
+| [v04.7](v04.7-scoped-fragment-shortcuts.md) | Scoped fragments via shortcuts (rejects new scanner syntax) | 5 | proposed |
