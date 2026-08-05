@@ -8,6 +8,7 @@ import {
   cn,
   recipe,
   type ClassProp,
+  type RecipeIntrospection,
   type VariantProps,
 } from "teacss";
 ```
@@ -241,6 +242,23 @@ function noticeClassName({
 `VariantProps` extracts effective selections. `ClassProp` adds optional
 `className`; `class` is never an alias. Pass `className` directly to a
 single-element recipe or to one multi-element resolver.
+
+## Introspection
+
+Every recipe function carries a read-only, deep-frozen `config` snapshot
+typed as `RecipeIntrospection`, so tooling can enumerate the variant space
+without parsing source:
+
+```ts
+const introspection: RecipeIntrospection = notice.config;
+
+introspection.elements; // declared className object keys; [] for single-element
+introspection.variants; // axis -> choice names
+introspection.defaultVariants; // declared defaults; booleans as "true"/"false"
+introspection.compoundVariants; // declared compound entry count
+```
+
+Extension reflects the merged variant space in the child's snapshot.
 
 ## Extension
 
