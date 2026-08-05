@@ -266,28 +266,8 @@ it("refreshes cached transformed input after another file changes compile-class 
   expect([...generated.matched]).toEqual(["css-a"]);
 });
 
-it("stabilizes compile-class state before matching on the first build", async () => {
-  const ctx = createContext({ presets: [presetStandard()] });
-  await ctx.ready;
-  const dependent: FileEntryItem = {
-    id: "/repo/first-a.html",
-    code: '<div class=":css-a: css-b"></div>',
-    rewrite: false,
-  };
-  const owner: FileEntryItem = {
-    id: "/repo/first-b.html",
-    code: '<div class=":css-b: d:flex"></div>',
-    rewrite: false,
-  };
-
-  const prepared = await prepareFileEntries(ctx, [dependent, owner], createFileEntryCacheState());
-  const generated = await ctx.generator.generate("css-a", { preflights: false });
-
-  expect(prepared.get(dependent)!.input.includes("css-a")).toEqual(true);
-  expect([...prepared.get(dependent)!.tokens]).toEqual(["css-a"]);
-  expect([...generated.matched]).toEqual(["css-a"]);
-});
-
+// First-build stabilization for a direct two-file dependency is covered by the
+// chained fixed-point case below, which embeds it as its first hop.
 it("stabilizes chained compile-class dependencies to a fixed point", async () => {
   const ctx = createContext({ presets: [presetStandard()] });
   await ctx.ready;

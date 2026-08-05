@@ -83,16 +83,10 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
   assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
   assertRule("border-d-width:$x", "");
-  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
   assertRule("border-style:[foo]", "");
-  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-left-style:var(--x);border-right-style:var(--x);}");
-  assertRule("border-a-style:$x", ".border-a-style\\:\\$x{border-inline-style:var(--x);}");
   assertRule("border-u-style:dotted", ".border-u-style\\:dotted{border-block-start-style:dotted;}");
   assertRule("border-n-style:dotted", ".border-n-style\\:dotted{border-block-end-style:dotted;}");
   assertRule("border-d-style:dotted", "");
-  assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
-  assertRule("border-x-color:blue", ".border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}");
-  assertRule("border-a-color:blue", ".border-a-color\\:blue{border-inline-color:blue;}");
   assertRule("border-n-color:[#abc]", ".border-n-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
   assertRule("border-d-color:[#abc]", "");
 

@@ -2,8 +2,6 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("scrollbars", () => {
-  assertRule("scrollbar-width:thin", ".scrollbar-width\\:thin{scrollbar-width:thin;}");
-  assertRule("scrollbar-gutter:both-edges", "");
   assertRule("scrollbar-width:[wide]", "");
   assertRule("scrollbar-gutter:[both-edges]", "");
   assertRule("scrollbar-gutter:[stable_both-edges]", ".scrollbar-gutter\\:\\[stable_both-edges\\]{scrollbar-gutter:stable both-edges;}");

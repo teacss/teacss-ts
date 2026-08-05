@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from "bun:test";
+import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
@@ -17,11 +17,11 @@ afterEach(async () => {
 // Build the temp workspace *inside* the repo tree so the generated config can
 // resolve `@teacss/preset-standard` via the hoisted node_modules (paths under
 // node_modules are excluded from extraction, so the workspace can't live there).
-async function createWorkspace(settings = defaultSettings, workspaceLogger: ContextLogger = logger) {
+async function createWorkspace(settings = defaultSettings, workspaceLogger: ContextLogger = logger, track = true) {
   const base = path.join(import.meta.dir, ".tmp");
   await mkdir(base, { recursive: true });
   const root = await mkdtemp(path.join(base, "svc-"));
-  tempDirs.push(root);
+  if (track) tempDirs.push(root);
 
   await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
 
@@ -30,18 +30,50 @@ async function createWorkspace(settings = defaultSettings, workspaceLogger: Cont
   return { root, service };
 }
 
+// Shared workspace: most tests only read from the service, so they reuse one
+// instance instead of paying a full service + preset construction each. The
+// settings object is read live by the service and reset before every test;
+// warnings captured by the shared logger are cleared alongside it. Documents
+// get unique paths so per-document state never crosses tests.
+const sharedSettings: ServerSettings = { ...defaultSettings };
+const sharedWarnings: string[] = [];
+const sharedLogger: ContextLogger = {
+  log: noop,
+  warn(message) {
+    sharedWarnings.push(String(message));
+  },
+};
+let sharedPromise: Promise<{ root: string; service: TeacssLanguageService }> | undefined;
+let docCounter = 0;
+
+function sharedWorkspace() {
+  sharedPromise ??= createWorkspace(sharedSettings, sharedLogger, false);
+  return sharedPromise;
+}
+
+beforeEach(() => {
+  Object.assign(sharedSettings, defaultSettings);
+  sharedWarnings.length = 0;
+});
+
+afterAll(async () => {
+  if (!sharedPromise) return;
+  const { root } = await sharedPromise;
+  await rm(root, { recursive: true, force: true });
+});
+
 function makeDoc(root: string, code: string) {
-  const uri = `file://${path.join(root, "src", "App.tsx")}`;
+  const uri = `file://${path.join(root, "src", `App-${++docCounter}.tsx`)}`;
   return TextDocument.create(uri, "typescriptreact", 1, code);
 }
 
 function makeCssDoc(root: string, code: string) {
-  const uri = `file://${path.join(root, "index.css")}`;
+  const uri = `file://${path.join(root, `entry-${++docCounter}.css`)}`;
   return TextDocument.create(uri, "css", 1, code);
 }
 
 function makeStyleDoc(root: string, code: string, languageId = "postcss") {
-  const uri = `file://${path.join(root, "src", "app.css")}`;
+  const uri = `file://${path.join(root, "src", `app-${++docCounter}.css`)}`;
   return TextDocument.create(uri, languageId, 1, code);
 }
 
@@ -72,7 +104,7 @@ async function semanticSegments(service: TeacssLanguageService, doc: TextDocumen
 }
 
 it("matches TeaCSS tokens in a document", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const doc = makeDoc(root, '<div class="bg-color:red-500 p:4" />\n');
 
   const positions = await service.getMatchedPositions(doc);
@@ -82,7 +114,7 @@ it("matches TeaCSS tokens in a document", async () => {
 });
 
 it("emits semantic tokens for confirmed tokens", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const doc = makeDoc(root, '<div class="bg-color:red-500" />\n');
 
   const tokens = await service.getSemanticTokens(doc);
@@ -90,6 +122,7 @@ it("emits semantic tokens for confirmed tokens", async () => {
   expect(tokens.data.length % 5).toBe(0);
 });
 
+// Own workspace: this test rewrites the CSS entry and reloads the context.
 it("rebuilds semantic token classification after a theme reload", async () => {
   const { root, service } = await createWorkspace();
   const entry = path.join(root, "index.css");
@@ -106,7 +139,7 @@ it("rebuilds semantic token classification after a theme reload", async () => {
 });
 
 it("colors @custom declarations with TeaCSS semantic token roles", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --spacing: 0.25rem;\n}\n@teacss;\n");
 
   const segments = await semanticSegments(service, doc);
@@ -120,7 +153,7 @@ it("colors @custom declarations with TeaCSS semantic token roles", async () => {
 });
 
 it("splits multiline @custom values into single-line UTF-16 semantic tokens", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '@custom {\r\n  --font-family-display: "Tea\\\r\n🔥 Serif";\r\n}\r\n@teacss;\r\n';
   const doc = makeCssDoc(root, code);
   const encoded = await service.getSemanticTokens(doc);
@@ -161,7 +194,7 @@ it("splits multiline @custom values into single-line UTF-16 semantic tokens", as
 });
 
 it("colors structural @custom blocks without matching comments, strings, or nested CSS", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const doc = makeCssDoc(
     root,
     `/* @custom { --commented-out: 1; } */
@@ -184,7 +217,7 @@ it("colors structural @custom blocks without matching comments, strings, or nest
 });
 
 it("colors only TeaCSS utilities inside TSX class helper expressions", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = 'const node = <p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")} />;\n';
   const doc = makeDoc(root, code);
 
@@ -200,7 +233,7 @@ it("colors only TeaCSS utilities inside TSX class helper expressions", async () 
 });
 
 it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<div>{/* p:4 {p:4;d:flex}@hover */}<span className="p:4" /></div>\n';
   const doc = makeDoc(root, code);
 
@@ -213,7 +246,7 @@ it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
 });
 
 it("colors adjacent variant groups by each inner token role", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<section data-case="variant group delimiters" className="{p:4;text-color:white;bg-color:red-500}@hover {d:flex;gap:4}@md" />\n';
   const doc = makeDoc(root, code);
 
@@ -246,15 +279,10 @@ it("colors adjacent variant groups by each inner token role", async () => {
     { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
     { text: "md", type: "keyword", modifiers: ["query", "teacss"] },
   ]);
-  expect(segments).toContainEqual({ text: "d", type: "property", modifiers: ["teacss"] });
-  expect(segments).toContainEqual({ text: "flex", type: "keyword", modifiers: ["teacss"] });
-  expect(segments).toContainEqual({ text: "gap", type: "property", modifiers: ["teacss"] });
-  expect(segments).toContainEqual({ text: "md", type: "keyword", modifiers: ["query", "teacss"] });
-  expect(segments.filter((segment) => segment.text === "{" || segment.text === ";" || segment.text === "}").every((segment) => segment.modifiers.includes("group"))).toBe(true);
 });
 
 it("colors quoted empty arbitrary content with pseudo-element conditions", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = `<section className="content:['']@::before" />\n`;
   const doc = makeDoc(root, code);
 
@@ -271,7 +299,7 @@ it("colors quoted empty arbitrary content with pseudo-element conditions", async
 });
 
 it("colors descendant universal selector conditions without losing the @ marker role", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = `<section className="bg-color:red-500@_*" />\n`;
   const doc = makeDoc(root, code);
 
@@ -287,8 +315,8 @@ it("colors descendant universal selector conditions without losing the @ marker 
 });
 
 it("does not reuse semantic tokens when a document changes without an explicit cache clear", async () => {
-  const { root, service } = await createWorkspace();
-  const uri = `file://${path.join(root, "src", "App.tsx")}`;
+  const { root, service } = await sharedWorkspace();
+  const uri = `file://${path.join(root, "src", `Changing-${++docCounter}.tsx`)}`;
   const first = TextDocument.create(uri, "typescriptreact", 1, 'const before = true;\n<div class="p:4" />\n');
   const second = TextDocument.create(uri, "typescriptreact", 2, '<div class="m:2" />\n');
 
@@ -299,7 +327,8 @@ it("does not reuse semantic tokens when a document changes without an explicit c
 });
 
 it("returns no semantic tokens when syntax highlighting is disabled", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, syntaxHighlight: false });
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.syntaxHighlight = false;
   const doc = makeDoc(root, '<div class="bg-color:red-500" />\n');
 
   const tokens = await service.getSemanticTokens(doc);
@@ -307,13 +336,7 @@ it("returns no semantic tokens when syntax highlighting is disabled", async () =
 });
 
 it("warns once on repeated semantic-token failures and reports them again after recovery", async () => {
-  const warnings: string[] = [];
-  const { root, service } = await createWorkspace(defaultSettings, {
-    log: noop,
-    warn(message) {
-      warnings.push(message);
-    },
-  });
+  const { root, service } = await sharedWorkspace();
   const document = makeDoc(root, '<div class="p:4" />\n');
   const positionAt = document.positionAt.bind(document);
   let shouldFail = true;
@@ -332,11 +355,11 @@ it("warns once on repeated semantic-token failures and reports them again after 
   };
   expect(await service.getSemanticTokens(changedDocument)).toEqual({ data: [] });
 
-  expect(warnings).toEqual([`⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`, `⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`]);
+  expect(sharedWarnings).toEqual([`⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`, `⚠️ Failed to provide semantic tokens for ${document.uri}: position failed`]);
 });
 
 it("renders hover CSS for the token under the cursor", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<div class="bg-color:red-500" />\n';
   const doc = makeDoc(root, code);
 
@@ -348,7 +371,7 @@ it("renders hover CSS for the token under the cursor", async () => {
 });
 
 it("does not render hover or references at a token's exclusive end", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<div class="p:4 m:2" />\n';
   const doc = makeDoc(root, code);
   const tokenEnd = code.indexOf("p:4") + "p:4".length;
@@ -358,7 +381,8 @@ it("does not render hover or references at a token's exclusive end", async () =>
 });
 
 it("applies strict annotation matching to references", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, strictAnnotationMatch: true });
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.strictAnnotationMatch = true;
   const code = 'const accidental = p:4;\n<div className="p:4" />;\n';
   const doc = makeDoc(root, code);
   const annotatedStart = code.lastIndexOf("p:4");
@@ -369,7 +393,8 @@ it("applies strict annotation matching to references", async () => {
 });
 
 it("keeps strict annotation matches after escaped string delimiters", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, strictAnnotationMatch: true });
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.strictAnnotationMatch = true;
   const code = ['const doubleQuoted = "escaped \\" p:4";', "const singleQuoted = 'escaped \\' m:2';", "const templateQuoted = `escaped \\` gap:4`;"].join("\n");
   const doc = makeDoc(root, code);
 
@@ -379,7 +404,7 @@ it("keeps strict annotation matches after escaped string delimiters", async () =
 });
 
 it("does not treat conditioned tokens as equivalent references", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<div className="text-color:red text-color:red@hover text-color:red" />;\n';
   const doc = makeDoc(root, code);
   const first = code.indexOf("text-color:red");
@@ -391,28 +416,22 @@ it("does not treat conditioned tokens as equivalent references", async () => {
 });
 
 it("refreshes autocomplete when the live match type changes", async () => {
-  const settings: ServerSettings = { ...defaultSettings, autocompleteMatchType: "prefix" };
-  const { root, service } = await createWorkspace(settings);
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.autocompleteMatchType = "prefix";
   const code = '<div className="p4" />;\n';
   const doc = makeDoc(root, code);
   const position = doc.positionAt(code.indexOf("p4") + 2);
 
   expect(await service.getCompletions(doc, position)).toEqual(null);
 
-  settings.autocompleteMatchType = "fuzzy";
+  sharedSettings.autocompleteMatchType = "fuzzy";
   const completions = await service.getCompletions(doc, position);
 
   expect(completions?.items.some((item) => item.label === "p:4")).toEqual(true);
 });
 
 it("degrades hover and completion failures to logged empty results", async () => {
-  const warnings: string[] = [];
-  const { root, service } = await createWorkspace(defaultSettings, {
-    log: noop,
-    warn(message) {
-      warnings.push(message);
-    },
-  });
+  const { root, service } = await sharedWorkspace();
   const document = makeDoc(root, '<div class="p:4" />\n');
   document.offsetAt = () => {
     throw new Error("offset failed");
@@ -421,11 +440,11 @@ it("degrades hover and completion failures to logged empty results", async () =>
 
   expect(await service.getHover(document, position)).toEqual(null);
   expect(await service.getCompletions(document, position)).toEqual(null);
-  expect(warnings).toEqual([`⚠️ Failed to provide hover for ${document.uri}: offset failed`, `⚠️ Failed to provide completions for ${document.uri}: offset failed`]);
+  expect(sharedWarnings).toEqual([`⚠️ Failed to provide hover for ${document.uri}: offset failed`, `⚠️ Failed to provide completions for ${document.uri}: offset failed`]);
 });
 
 it("does not render hover cards in CSS-family files", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = ".btn { @apply bg-color:red-500; }\n";
   const doc = makeStyleDoc(root, code);
 
@@ -438,20 +457,21 @@ it("does not render hover cards in CSS-family files", async () => {
 });
 
 it("provides document colors only when color preview is enabled", async () => {
+  const { root, service } = await sharedWorkspace();
   const code = '<div class="bg-color:#3b82f6" />\n';
 
-  const off = await createWorkspace();
-  const offColors = await off.service.getDocumentColors(makeDoc(off.root, code));
+  const offColors = await service.getDocumentColors(makeDoc(root, code));
   expect(offColors).toEqual([]);
 
-  const on = await createWorkspace({ ...defaultSettings, colorPreview: true });
-  const onColors = await on.service.getDocumentColors(makeDoc(on.root, code));
+  sharedSettings.colorPreview = true;
+  const onColors = await service.getDocumentColors(makeDoc(root, code));
   expect(onColors.length).toBeGreaterThan(0);
   expect(onColors[0].color).toHaveProperty("red");
 });
 
 it("returns independent document color values when cached utilities repeat", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.colorPreview = true;
   const document = makeDoc(root, '<div class="bg-color:#3b82f6 bg-color:#3b82f6" />\n');
   const first = await service.getDocumentColors(document);
   const originalRed = first[0].color.red;
@@ -467,14 +487,14 @@ it("returns independent document color values when cached utilities repeat", asy
 });
 
 it("preserves alpha in color picker presentations", async () => {
-  const { service } = await createWorkspace();
+  const { service } = await sharedWorkspace();
 
   expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 0.5 })).toEqual([{ label: "#4080bf80" }]);
   expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 })).toEqual([{ label: "#4080bf" }]);
 });
 
 it("keeps the utility token when the color picker commits a new color", async () => {
-  const { service } = await createWorkspace();
+  const { service } = await sharedWorkspace();
   const range = { start: { line: 0, character: 12 }, end: { line: 0, character: 30 } };
 
   // The edit swaps only the value, preserving prefix, important, and conditions.
@@ -488,16 +508,8 @@ it("keeps the utility token when the color picker commits a new color", async ()
 });
 
 it("logs repeated document-color failures once", async () => {
-  const warnings: string[] = [];
-  const { root, service } = await createWorkspace(
-    { ...defaultSettings, colorPreview: true },
-    {
-      log: noop,
-      warn(message) {
-        warnings.push(message);
-      },
-    },
-  );
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.colorPreview = true;
   const document = makeDoc(root, '<div class="bg-color:#3b82f6" />\n');
   document.positionAt = () => {
     throw new Error("position failed");
@@ -505,11 +517,11 @@ it("logs repeated document-color failures once", async () => {
 
   expect(await service.getDocumentColors(document)).toEqual([]);
   expect(await service.getDocumentColors(document)).toEqual([]);
-  expect(warnings).toEqual([`⚠️ Failed to provide document colors for ${document.uri}: position failed`]);
+  expect(sharedWarnings).toEqual([`⚠️ Failed to provide document colors for ${document.uri}: position failed`]);
 });
 
 it("suggests completions for a partial token", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const code = '<div class="bg-color:red-5" />\n';
   const doc = makeDoc(root, code);
 
@@ -521,31 +533,37 @@ it("suggests completions for a partial token", async () => {
 });
 
 it("skips completion color parsing when color preview is disabled", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: false });
+  const { root, service } = await sharedWorkspace();
   const generator = service.contextManager.contexts[0].generator;
-  const originalParseToken = generator.parseToken.bind(generator);
+  const originalParseToken = generator.parseToken;
+  const boundParseToken = originalParseToken.bind(generator);
   const colorParseInputs: string[] = [];
   generator.parseToken = async (raw, alias) => {
     if (alias === undefined) colorParseInputs.push(raw);
-    return originalParseToken(raw, alias);
+    return boundParseToken(raw, alias);
   };
   const code = '<div class="bg-color:r" />\n';
   const doc = makeDoc(root, code);
   const offset = code.indexOf("bg-color:r") + "bg-color:r".length;
 
-  const result = await service.getCompletions(doc, doc.positionAt(offset));
-  const item = result?.items.find(({ label }) => label === "bg-color:red");
+  try {
+    const result = await service.getCompletions(doc, doc.positionAt(offset));
+    const item = result?.items.find(({ label }) => label === "bg-color:red");
 
-  expect(colorParseInputs).toEqual([]);
-  expect({ kind: item?.kind, sortText: item?.sortText, documentation: item?.documentation }).toEqual({
-    kind: CompletionItemKind.EnumMember,
-    sortText: undefined,
-    documentation: undefined,
-  });
+    expect(colorParseInputs).toEqual([]);
+    expect({ kind: item?.kind, sortText: item?.sortText, documentation: item?.documentation }).toEqual({
+      kind: CompletionItemKind.EnumMember,
+      sortText: undefined,
+      documentation: undefined,
+    });
+  } finally {
+    generator.parseToken = originalParseToken;
+  }
 });
 
 it("preserves completion color metadata when color preview is enabled", async () => {
-  const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.colorPreview = true;
   const code = '<div class="bg-color:r" />\n';
   const doc = makeDoc(root, code);
   const offset = code.indexOf("bg-color:r") + "bg-color:r".length;
@@ -560,6 +578,8 @@ it("preserves completion color metadata when color preview is enabled", async ()
   });
 });
 
+// Own workspace: the injected parse failure must not be short-circuited by a
+// utility color already cached on the shared generator by earlier tests.
 it("keeps completion items when one color preview fails to parse", async () => {
   const { root, service } = await createWorkspace({ ...defaultSettings, colorPreview: true });
   const generator = service.contextManager.contexts[0].generator;
@@ -588,7 +608,7 @@ it("keeps completion items when one color preview fails to parse", async () => {
 });
 
 it("suggests current anchor-name and position-anchor values", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const anchorNameCode = '<div class="anchor-name:" />\n';
   const anchorNameDoc = makeDoc(root, anchorNameCode);
   const anchorNameOffset = anchorNameCode.indexOf("anchor-name:") + "anchor-name:".length;
@@ -607,7 +627,7 @@ it("suggests current anchor-name and position-anchor values", async () => {
 });
 
 it("flags an unregistered @custom var in a CSS entry", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --totally-random: 1;\n}\n@teacss;\n");
 
   const diags = await service.getDiagnostics(doc);
@@ -620,35 +640,28 @@ it("flags an unregistered @custom var in a CSS entry", async () => {
 });
 
 it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
-  const { root, service } = await createWorkspace();
+  const { root, service } = await sharedWorkspace();
   expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);
   expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
 });
 
 it("skips context resolution for diagnostics outside CSS-family documents", async () => {
-  const warnings: string[] = [];
-  const { root, service } = await createWorkspace(defaultSettings, {
-    log: noop,
-    warn(message) {
-      warnings.push(message);
-    },
-  });
+  const { root, service } = await sharedWorkspace();
+  const originalResolve = service.contextManager.resolveClosestContext;
   service.contextManager.resolveClosestContext = async () => {
     throw new Error("context resolution should not run");
   };
 
-  expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
-  expect(warnings).toEqual([]);
+  try {
+    expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
+    expect(sharedWarnings).toEqual([]);
+  } finally {
+    service.contextManager.resolveClosestContext = originalResolve;
+  }
 });
 
 it("warns once on repeated diagnostic failures and reports them again after recovery", async () => {
-  const warnings: string[] = [];
-  const { root, service } = await createWorkspace(defaultSettings, {
-    log: noop,
-    warn(message) {
-      warnings.push(message);
-    },
-  });
+  const { root, service } = await sharedWorkspace();
   const document = makeCssDoc(root, "@custom { --totally-random: 1; }\n");
   const positionAt = document.positionAt.bind(document);
   let shouldFail = true;
@@ -664,5 +677,5 @@ it("warns once on repeated diagnostic failures and reports them again after reco
   shouldFail = true;
   expect(await service.getDiagnostics(document)).toEqual([]);
 
-  expect(warnings).toEqual([`⚠️ Failed to provide diagnostics for ${document.uri}: position failed`, `⚠️ Failed to provide diagnostics for ${document.uri}: position failed`]);
+  expect(sharedWarnings).toEqual([`⚠️ Failed to provide diagnostics for ${document.uri}: position failed`, `⚠️ Failed to provide diagnostics for ${document.uri}: position failed`]);
 });

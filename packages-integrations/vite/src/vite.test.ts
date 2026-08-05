@@ -255,10 +255,24 @@ it("reuses generated CSS after an unrelated file deletion", async () => {
   generate.mockRestore();
 });
 
-it("invalidates cached middleware CSS after source transforms without a ready client", async () => {
+it("invalidates cached middleware CSS after source transforms and releases invalidation state on close", async () => {
   const projectRoot = configTempDir("middleware-css-cache-");
   const moduleId = join(projectRoot, "target.tsx");
   const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const ctx = (plugins[1] as any).api.getContext();
+  const onInvalidate = ctx.onInvalidate.bind(ctx);
+  let activeInvalidationBindings = 0;
+  ctx.onInvalidate = (listener: () => void) => {
+    activeInvalidationBindings++;
+    const dispose = onInvalidate(listener);
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      activeInvalidationBindings--;
+      dispose();
+    };
+  };
   const server = await createServer({
     configFile: false,
     logLevel: "silent",
@@ -268,6 +282,7 @@ it("invalidates cached middleware CSS after source transforms without a ready cl
   });
   const send = spyOn(server.ws, "send");
   try {
+    expect(activeInvalidationBindings).toEqual(1);
     const main = plugins[0] as any;
     await main.transform('<div class="p:4"></div>', moduleId);
     const initial = await server.transformRequest("/__tea.css");
@@ -285,6 +300,7 @@ it("invalidates cached middleware CSS after source transforms without a ready cl
     send.mockRestore();
     await server.close();
   }
+  expect(activeInvalidationBindings).toEqual(0);
 });
 
 it("serves the resolved virtual stylesheet as a self-accepted ready-reporting module", async () => {
@@ -326,36 +342,6 @@ it("serves the resolved virtual stylesheet as a self-accepted ready-reporting mo
   } finally {
     await server.close();
   }
-});
-
-it("releases context invalidation state when a middleware Vite server closes", async () => {
-  const plugins = pluginTeacss({ presets: [presetStandard()] });
-  const ctx = (plugins[1] as any).api.getContext();
-  const onInvalidate = ctx.onInvalidate.bind(ctx);
-  let activeInvalidationBindings = 0;
-  ctx.onInvalidate = (listener: () => void) => {
-    activeInvalidationBindings++;
-    const dispose = onInvalidate(listener);
-    let disposed = false;
-    return () => {
-      if (disposed) return;
-      disposed = true;
-      activeInvalidationBindings--;
-      dispose();
-    };
-  };
-  const projectRoot = configTempDir("middleware-close-");
-  const server = await createServer({
-    configFile: false,
-    logLevel: "silent",
-    plugins,
-    root: projectRoot,
-    server: { middlewareMode: true },
-  });
-
-  expect(activeInvalidationBindings).toEqual(1);
-  await server.close();
-  expect(activeInvalidationBindings).toEqual(0);
 });
 
 it("refreshes generated CSS after public context state changes", async () => {
@@ -1505,15 +1491,17 @@ it("hashes and optimizes the final generated CSS after collecting every module",
   const runBuild = async (mainSource: string) => {
     writeFileSync(join(sourceDir, "main.jsx"), mainSource);
     await build({
-      build: { emptyOutDir: true, outDir: outputDir },
+      build: { emptyOutDir: true, outDir: outputDir, sourcemap: true },
       logLevel: "silent",
       plugins: pluginTeacss({ presets: [presetStandard()] }),
       root: projectRoot,
     });
-    const cssFiles = readdirSync(join(outputDir, "assets")).filter((file) => file.endsWith(".css"));
+    const assetFiles = readdirSync(join(outputDir, "assets"));
+    const cssFiles = assetFiles.filter((file) => file.endsWith(".css"));
     const cssFile = cssFiles[0];
     expect(cssFile === undefined).toEqual(false);
     return {
+      assetFiles,
       css: readFileSync(join(outputDir, "assets", cssFile!), "utf8"),
       cssFiles,
       file: cssFile!,
@@ -1530,6 +1518,9 @@ it("hashes and optimizes the final generated CSS after collecting every module",
   expect(first.html.includes(first.file)).toEqual(true);
   expect(second.file === first.file).toEqual(false);
   expect(first.css.includes("/* layer:")).toEqual(false);
+  // Late-generated CSS must not publish a stale sourcemap even with sourcemaps on.
+  expect(first.css.includes("sourceMappingURL")).toEqual(false);
+  expect(first.assetFiles.filter((file) => file.endsWith(".css.map"))).toEqual([]);
   expect(second.css.includes(".p\\:2")).toEqual(true);
   expect(second.css.includes(".m\\:2")).toEqual(true);
   expect(second.cssFiles).toEqual([second.file]);
@@ -1663,39 +1654,15 @@ it("keeps production watch hashes stable when an unrelated watched file rebuilds
   }
 }, 15_000);
 
-it("does not publish a stale sourcemap for late-generated CSS", async () => {
-  const projectRoot = configTempDir("production-css-sourcemap-");
-  const sourceDir = join(projectRoot, "src");
-  const outputDir = join(projectRoot, "dist");
-  mkdirSync(sourceDir, { recursive: true });
-  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
-  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
-
-  await build({
-    build: { outDir: outputDir, sourcemap: true },
-    logLevel: "silent",
-    plugins: pluginTeacss({ presets: [presetStandard()] }),
-    root: projectRoot,
-  });
-
-  const assetFiles = readdirSync(join(outputDir, "assets"));
-  const cssFile = assetFiles.find((file) => file.endsWith(".css"));
-  expect(cssFile === undefined).toEqual(false);
-  const css = readFileSync(join(outputDir, "assets", cssFile!), "utf8");
-
-  expect(css.includes(".p\\:4")).toEqual(true);
-  expect(css.includes("sourceMappingURL")).toEqual(false);
-  expect(assetFiles.filter((file) => file.endsWith(".css.map"))).toEqual([]);
-});
-
-it("does not rewrite unrelated emitted assets that contain the replaced CSS filename", async () => {
-  const projectRoot = configTempDir("production-binary-reference-");
+it("does not rewrite user JavaScript strings or unrelated emitted assets matching the replaced CSS filename", async () => {
+  const projectRoot = configTempDir("production-user-css-filename-");
   const sourceDir = join(projectRoot, "src");
   const outputDir = join(projectRoot, "dist");
   const binarySource = Buffer.concat([Buffer.from([0, 255]), Buffer.from("assets/placeholder.css"), Buffer.from([128, 0])]);
   mkdirSync(sourceDir, { recursive: true });
-  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
-  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
+  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.js"></script>');
+  writeFileSync(join(sourceDir, "main.js"), 'console.log("assets/placeholder.css"); import("./style.js");');
+  writeFileSync(join(sourceDir, "style.js"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
 
   await build({
     build: {
@@ -1730,100 +1697,31 @@ it("does not rewrite unrelated emitted assets that contain the replaced CSS file
     root: projectRoot,
   });
 
-  const html = readFileSync(join(outputDir, "index.html"), "utf8");
-  expect(readFileSync(join(outputDir, "assets", "reference.bin"))).toEqual(binarySource);
-  expect(readFileSync(join(outputDir, "extra.html"), "utf8")).toEqual('<link rel="stylesheet" href="https://cdn.example/assets/placeholder.css">');
-  expect(html.includes("assets/final.css")).toEqual(true);
-  expect(html.includes("assets/placeholder.css")).toEqual(false);
-});
-
-it("does not rewrite user JavaScript strings that equal the replaced CSS filename", async () => {
-  const projectRoot = configTempDir("production-user-css-filename-");
-  const sourceDir = join(projectRoot, "src");
-  const outputDir = join(projectRoot, "dist");
-  mkdirSync(sourceDir, { recursive: true });
-  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.js"></script>');
-  writeFileSync(join(sourceDir, "main.js"), 'console.log("assets/placeholder.css"); import("./style.js");');
-  writeFileSync(join(sourceDir, "style.js"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
-
-  await build({
-    build: {
-      outDir: outputDir,
-      rolldownOptions: {
-        output: {
-          assetFileNames(asset) {
-            if (asset.name?.endsWith(".css")) {
-              const source = typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
-              return source.includes("teacss-placeholder") ? "assets/placeholder.css" : "assets/final.css";
-            }
-            return "assets/[name].[ext]";
-          },
-        },
-      },
-    },
-    logLevel: "silent",
-    plugins: pluginTeacss({ presets: [presetStandard()] }),
-    root: projectRoot,
-  });
-
   const assetFiles = readdirSync(join(outputDir, "assets"));
   const jsFile = assetFiles.find((file) => file.endsWith(".js") && readFileSync(join(outputDir, "assets", file), "utf8").includes("__vite__mapDeps"));
   expect(jsFile === undefined).toEqual(false);
   const javascript = readFileSync(join(outputDir, "assets", jsFile!), "utf8");
 
+  // Vite's real preload helper is rewritten; the user string literal is not.
   expect(javascript.includes("assets/placeholder.css")).toEqual(true);
   expect(javascript.includes("assets/final.css")).toEqual(true);
   expect(assetFiles.includes("final.css")).toEqual(true);
   expect(assetFiles.includes("placeholder.css")).toEqual(false);
+  // Unrelated emitted assets that merely contain the replaced filename stay byte-identical.
+  expect(readFileSync(join(outputDir, "assets", "reference.bin"))).toEqual(binarySource);
+  expect(readFileSync(join(outputDir, "extra.html"), "utf8")).toEqual('<link rel="stylesheet" href="https://cdn.example/assets/placeholder.css">');
 });
 
-it("does not mistake a user __vite__mapDeps object for Vite's preload helper", async () => {
+it("does not mistake a user __vite__mapDeps object or a helper-shaped string for Vite's preload helper", async () => {
   const projectRoot = configTempDir("production-user-map-deps-");
   const sourceDir = join(projectRoot, "src");
   const outputDir = join(projectRoot, "dist");
   mkdirSync(sourceDir, { recursive: true });
   writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.js"></script>');
-  writeFileSync(join(sourceDir, "main.js"), 'function probe(){const __vite__mapDeps={};__vite__mapDeps.f=["assets/placeholder.css"];return __vite__mapDeps}console.log(probe());import "virtual:teacss.css";document.body.className="p:4";');
-
-  await build({
-    build: {
-      minify: false,
-      outDir: outputDir,
-      rolldownOptions: {
-        output: {
-          assetFileNames(asset) {
-            if (asset.name?.endsWith(".css")) {
-              const source = typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
-              return source.includes("teacss-placeholder") ? "assets/placeholder.css" : "assets/final.css";
-            }
-            return "assets/[name].[ext]";
-          },
-        },
-      },
-    },
-    logLevel: "silent",
-    plugins: pluginTeacss({ presets: [presetStandard()] }),
-    root: projectRoot,
-  });
-
-  const assetFiles = readdirSync(join(outputDir, "assets"));
-  const jsFile = assetFiles.find((file) => file.endsWith(".js"));
-  expect(jsFile === undefined).toEqual(false);
-  const javascript = readFileSync(join(outputDir, "assets", jsFile!), "utf8");
-
-  expect(javascript.includes('["assets/placeholder.css"]')).toEqual(true);
-  expect(javascript.includes('["assets/final.css"]')).toEqual(false);
-  expect(assetFiles.includes("final.css")).toEqual(true);
-  expect(assetFiles.includes("placeholder.css")).toEqual(false);
-});
-
-it("does not rewrite a helper-shaped user JavaScript string", async () => {
-  const projectRoot = configTempDir("production-user-map-deps-string-");
-  const sourceDir = join(projectRoot, "src");
-  const outputDir = join(projectRoot, "dist");
-  mkdirSync(sourceDir, { recursive: true });
-  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.js"></script>');
-  writeFileSync(join(sourceDir, "main.js"), 'console.log(`const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/placeholder.css"])))=>i.map(i=>d[i]);`);import "virtual:teacss.css";document.body.className="p:4";');
+  writeFileSync(
+    join(sourceDir, "main.js"),
+    'function probe(){const __vite__mapDeps={};__vite__mapDeps.f=["assets/placeholder.css"];return __vite__mapDeps}console.log(probe());console.log(`const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/placeholder.css"])))=>i.map(i=>d[i]);`);import "virtual:teacss.css";document.body.className="p:4";',
+  );
 
   await build({
     build: {
@@ -1955,37 +1853,6 @@ it("supports manifest output, a single CSS bundle, and fixed asset names", async
   expect(css.includes("teacss-placeholder")).toEqual(false);
   expect(html.includes(cssFile)).toEqual(true);
   expect(manifest.includes(cssFile)).toEqual(true);
-});
-
-it("updates CSS in place when an assetFileNames function keeps its fixed name", async () => {
-  const projectRoot = configTempDir("function-fixed-css-output-");
-  const sourceDir = join(projectRoot, "src");
-  const outputDir = join(projectRoot, "dist");
-  mkdirSync(sourceDir, { recursive: true });
-  writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
-  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "p:4";');
-
-  await build({
-    build: {
-      outDir: outputDir,
-      rolldownOptions: {
-        output: {
-          assetFileNames: () => "assets/style.css",
-        },
-      },
-    },
-    logLevel: "silent",
-    plugins: pluginTeacss({ presets: [presetStandard()] }),
-    root: projectRoot,
-  });
-
-  const assetFiles = readdirSync(join(outputDir, "assets"));
-  const css = readFileSync(join(outputDir, "assets", "style.css"), "utf8");
-  const html = readFileSync(join(outputDir, "index.html"), "utf8");
-  expect(assetFiles.filter((file) => file.endsWith(".css"))).toEqual(["style.css"]);
-  expect(css.includes(".p\\:4")).toEqual(true);
-  expect(css.includes("teacss-placeholder")).toEqual(false);
-  expect(html.includes("assets/style.css")).toEqual(true);
 });
 
 it("skips stylesheet generation when no CSS asset contains the build placeholder", async () => {

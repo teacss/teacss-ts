@@ -46,26 +46,9 @@ it("`teacss --help` prints usage and exits 0", () => {
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
 });
 
-it("`teacss <glob> --stdout --preset standard` generates CSS with no config", () => {
-  // No teacss.config — the --preset standard fallback applies presetStandard
+it("applies the documented standard preset fallback when --preset is omitted and keeps --stdout pure", () => {
+  // No teacss.config — the standard preset fallback applies presetStandard
   // (and the directives transformer, whose @iconify/utils data must resolve).
-  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
-  dirs.push(dir);
-  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
-
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--preset", "standard", "--no-preflights"], {
-    cwd: dir,
-    encoding: "utf8",
-    env: { ...process.env, CI: "", NODE_ENV: "production" },
-  });
-
-  expect(res.status).toEqual(0);
-  expect(res.stdout).toContain("padding");
-  expect(res.stdout).not.toContain("TeaCSS v");
-  expect(res.stdout).not.toContain("TeaCSS for production");
-});
-
-it("applies the documented standard preset fallback when --preset is omitted", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
@@ -78,6 +61,8 @@ it("applies the documented standard preset fallback when --preset is omitted", (
 
   expect(res.status).toEqual(0);
   expect(res.stdout).toContain("padding");
+  expect(res.stdout).not.toContain("TeaCSS v");
+  expect(res.stdout).not.toContain("TeaCSS for production");
 });
 
 it("rejects --stdout together with --out-file", () => {
@@ -91,24 +76,7 @@ it("rejects --stdout together with --out-file", () => {
   expect(res.stderr).toContain("Cannot use --stdout and --out-file at the same time");
 });
 
-it("fails the build under --unmatched error and lists suggestions", () => {
-  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
-  dirs.push(dir);
-  writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
-
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "error"], {
-    cwd: dir,
-    encoding: "utf8",
-    env: { ...process.env, CI: "", NODE_ENV: "production" },
-  });
-
-  expect(res.status).toEqual(1);
-  expect(res.stderr).toContain("matched no rule");
-  expect(res.stderr).toContain("text-decoration-line:underline");
-  expect(res.stderr).toContain("decoration-line:underline");
-});
-
-it("does not rewrite sources when --unmatched error fails the build", () => {
+it("fails the build under --unmatched error with suggestions and without rewriting sources", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
   const source = '<div class=":css: p:4"></div><span class="text-decoration-line:underline"></span>\n';
@@ -121,6 +89,9 @@ it("does not rewrite sources when --unmatched error fails the build", () => {
   });
 
   expect(res.status).toEqual(1);
+  expect(res.stderr).toContain("matched no rule");
+  expect(res.stderr).toContain("text-decoration-line:underline");
+  expect(res.stderr).toContain("decoration-line:underline");
   expect(readFileSync(join(dir, "index.html"), "utf8")).toEqual(source);
   expect(existsSync(join(dir, "tea.css"))).toEqual(false);
 });

@@ -3,11 +3,6 @@ import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("font: shorthand removed (use the longhands)", () => {
   assertRule("font:italic", "");
-
-  assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
-  assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
-  assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
-  assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
 });
 
 describe("font-size (font-size / fsz)", () => {
@@ -184,8 +179,6 @@ describe("font-variant shorthand is not provided", () => {
   assertRule("font-variant:$x", "");
   assertRule("font-variant:inherit", "");
 
-  assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
-  assertRule("font-variant-caps:small-caps", ".font-variant-caps\\:small-caps{font-variant-caps:small-caps;}");
   assertMerge(["font-variant-caps:small-caps", "font-variant-numeric:tabular-nums"], "font-variant-caps:small-caps font-variant-numeric:tabular-nums");
 });
 

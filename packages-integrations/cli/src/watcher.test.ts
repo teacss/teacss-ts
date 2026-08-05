@@ -1,5 +1,5 @@
 import { expect, it, setDefaultTimeout, spyOn } from "bun:test";
-import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, promises as fs, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
@@ -223,32 +223,14 @@ it("processes every watcher task in arrival order", async () => {
 });
 
 async function waitFor(check: () => boolean) {
-  for (let attempt = 0; attempt < 100; attempt++) {
+  // Poll at a short interval: watcher cycles finish on debounce boundaries, so
+  // a coarse poll only adds dead time to every watch test.
+  for (let attempt = 0; attempt < 500; attempt++) {
     if (check()) return;
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await new Promise((resolve) => setTimeout(resolve, 10));
   }
   throw new Error("timed out waiting for CLI watch output");
 }
-
-it("uses native file events by default", async () => {
-  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-native-"));
-  const source = join(root, "index.html");
-  const output = join(root, "tea.css");
-  writeFileSync(source, '<div class="p:4"></div>\n');
-
-  try {
-    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
-    const watcher = await getWatcher();
-    try {
-      expect(watcher.options.usePolling).toEqual(false);
-      await waitFor(() => existsSync(output));
-    } finally {
-      await watcher.close();
-    }
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
 
 it("returns independently disposable watch sessions", async () => {
   const firstRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-first-"));
@@ -382,7 +364,7 @@ it("coalesces initial watcher additions into one source rescan", async () => {
   }
 });
 
-it("retransforms the latest source in watch mode", async () => {
+it("retransforms the latest source in watch mode using native file events", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-"));
   const source = join(root, "index.html");
   const output = join(root, "tea.css");
@@ -392,6 +374,8 @@ it("retransforms the latest source in watch mode", async () => {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
+      // Watch sessions use native file events by default, never polling.
+      expect(watcher.options.usePolling).toEqual(false);
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
       writeFileSync(source, '<div class=":css: m:2"></div>\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
@@ -416,13 +400,16 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"));
       watcher.emit("all", "change", source);
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await waitFor(() => !readFileSync(source, "utf8").includes(":css-card:"));
 
-      expect(readFileSync(source, "utf8").includes(":css-card:")).toEqual(false);
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
 
+      // Let the self-write follow-up build settle so the next mtime change is
+      // attributable to the rescan triggered by the addDir event.
+      await Bun.sleep(150);
+      const rebuildBaseline = statSync(output).mtimeMs;
       watcher.emit("all", "addDir", root);
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await waitFor(() => statSync(output).mtimeMs > rebuildBaseline);
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
     } finally {
       await watcher.close();

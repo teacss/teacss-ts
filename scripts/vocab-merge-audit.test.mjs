@@ -96,14 +96,15 @@ describe("vocabulary merge audit", () => {
     expect(result.details).toEqual(['standard-local first returned "reset:li" for d:block reset:li; expected "d:block reset:li"', 'standard-local repeat returned "reset:li" for d:block reset:li; expected "d:block reset:li"']);
   });
 
+  // This spawn is the only place the full corpus check runs (the verify chain has
+  // no standalone vocab-merge-audit step), so it must stay. Exact corpus counters
+  // are intentionally not asserted: they change with every vocabulary change and
+  // carry no signal beyond the mismatch counts.
   it("checks the full corpus without importing it into the test process", () => {
     const result = spawnSync("bun", ["run", "scripts/vocab-merge-audit.mjs", "--check"], { encoding: "utf8" });
     const output = `${result.stdout}${result.stderr}`;
 
     expect(result.status).toEqual(0);
-    expect(output.includes("reset-boundary=594090")).toEqual(true);
-    expect(output.includes("reset-family=210")).toEqual(true);
-    expect(output.includes("comparisons=11222456")).toEqual(true);
-    expect(output.includes("mismatches=0 repeat-mismatches=0")).toEqual(true);
+    expect(/comparisons=[1-9]\d* mismatches=0 repeat-mismatches=0/.test(output)).toEqual(true);
   }, 30_000);
 });

@@ -216,13 +216,8 @@ describe("audit-standard-stories", () => {
     expect(properties[7]).toEqual("inset-shadow-color");
     expect(properties[8]).toEqual("inset-shadow-outline-width");
     expect(properties[9]).toEqual("inset-shadow-outline-color");
-    expect(properties.includes("shadow")).toEqual(true);
-    expect(properties.includes("inset-shadow")).toEqual(true);
-    expect(properties.includes("inset-shadow-color")).toEqual(true);
     expect(properties.includes("shadow-outline")).toEqual(false);
     expect(properties.includes("inset-shadow-outline")).toEqual(false);
-    expect(properties.includes("inset-shadow-outline-width")).toEqual(true);
-    expect(properties.includes("inset-shadow-outline-color")).toEqual(true);
     expect(properties.includes("boxrim")).toEqual(false);
     expect(properties.includes("boxrim-width")).toEqual(false);
     expect(properties.includes("boxrim-color")).toEqual(false);
@@ -257,13 +252,8 @@ describe("audit-standard-stories", () => {
     expect(stories[7]?.property).toEqual("inset-shadow-color");
     expect(stories[8]?.property).toEqual("inset-shadow-outline-width");
     expect(stories[9]?.property).toEqual("inset-shadow-outline-color");
-    expect(stories.some((story) => story.property === "shadow")).toEqual(true);
-    expect(stories.some((story) => story.property === "inset-shadow")).toEqual(true);
-    expect(stories.some((story) => story.property === "inset-shadow-color")).toEqual(true);
     expect(stories.some((story) => story.property === "shadow-outline")).toEqual(false);
     expect(stories.some((story) => story.property === "inset-shadow-outline")).toEqual(false);
-    expect(stories.some((story) => story.property === "inset-shadow-outline-width")).toEqual(true);
-    expect(stories.some((story) => story.property === "inset-shadow-outline-color")).toEqual(true);
     expect(stories.some((story) => story.property === "boxrim")).toEqual(false);
     expect(stories.some((story) => story.property === "boxrim-width")).toEqual(false);
     expect(stories.some((story) => story.property === "boxrim-color")).toEqual(false);
@@ -293,16 +283,15 @@ describe("audit-standard-stories", () => {
   it("audits the current standard story surface", () => {
     const audit = createStandardStoryAudit();
 
-    expect(audit.summary).toEqual({
-      categories: 37,
-      pages: 454,
-      tokens: 20382,
-      withDemo: 454,
-      withoutDemo: 0,
-      missingStories: 0,
-      extraStories: 0,
-      missingGeneratedRows: 0,
-    });
+    // The failure counters and full-coverage relations are the signal here; exact
+    // category/page/token totals churn with every vocabulary change and are already
+    // pinned by the gen-vocab golden hash test.
+    expect(audit.summary.pages > 0).toEqual(true);
+    expect(audit.summary.withDemo).toEqual(audit.summary.pages);
+    expect(audit.summary.withoutDemo).toEqual(0);
+    expect(audit.summary.missingStories).toEqual(0);
+    expect(audit.summary.extraStories).toEqual(0);
+    expect(audit.summary.missingGeneratedRows).toEqual(0);
     expect(audit.categorySummaries.some((summary) => summary.category === "anchors")).toEqual(false);
     expect(audit.pages.some((page) => page.category === "layouts" && page.property === "anchor-name")).toEqual(true);
     expect(audit.pages.some((page) => page.category === "layouts" && page.property === "position-try")).toEqual(true);

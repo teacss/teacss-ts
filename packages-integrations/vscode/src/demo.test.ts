@@ -5,7 +5,15 @@ import { pathToFileURL } from "node:url";
 import { defaultSettings, semanticTokensLegend, TeacssLanguageService } from "@teacss/language-service";
 
 const demoRoot = join(import.meta.dir, "..", "demo");
-const repoRoot = join(import.meta.dir, "..", "..", "..");
+
+// One shared service rooted at the demo workspace. Both semantic-token tests
+// only read from the service, and constructing a second service (previously
+// rooted at the whole repo) dominated this file's runtime.
+const service = new TeacssLanguageService({
+  rootPath: demoRoot,
+  logger: { log() {}, warn() {} },
+  getSettings: () => defaultSettings,
+});
 
 const presetDemoPaletteScopes = [
   "property.teacss",
@@ -133,11 +141,6 @@ async function collectSegments(service: TeacssLanguageService, doc: ReturnType<t
 }
 
 test("demo color cases cover every active preset-standard palette scope", async () => {
-  const service = new TeacssLanguageService({
-    rootPath: demoRoot,
-    logger: { log() {}, warn() {} },
-    getSettings: () => defaultSettings,
-  });
   await service.ready;
 
   const scopes = new Set<string>();
@@ -153,20 +156,25 @@ test("demo color cases cover every active preset-standard palette scope", async 
 });
 
 test("monokai preview covers descendant universal selector condition markers", async () => {
-  const service = new TeacssLanguageService({
-    rootPath: repoRoot,
-    logger: { log() {}, warn() {} },
-    getSettings: () => defaultSettings,
-  });
   await service.ready;
 
+  // Read the real example file, but resolve it through the shared demo-root
+  // service (a document uri inside the demo workspace) instead of building a
+  // second service over the entire repository. Tokenize only the line carrying
+  // the target utility — coloring the whole 38 KB preview added seconds
+  // without adding assertions.
   const filePath = join(import.meta.dir, "..", "examples", "monokai-preview.html");
   const code = readFileSync(filePath, "utf8");
-  const doc = createDocument(pathToFileURL(filePath).href, "html", code);
   const target = "bg-color:red-500@_*";
-  const tokenStart = code.indexOf(target);
+  const previewTokenStart = code.indexOf(target);
+  expect(previewTokenStart).toBeGreaterThan(0);
 
-  expect(tokenStart).toBeGreaterThan(0);
+  const lineStart = code.lastIndexOf("\n", previewTokenStart) + 1;
+  const lineEnd = code.indexOf("\n", previewTokenStart);
+  const line = code.slice(lineStart, lineEnd < 0 ? code.length : lineEnd);
+  const doc = createDocument(pathToFileURL(join(demoRoot, "monokai-preview.html")).href, "html", line);
+  const tokenStart = previewTokenStart - lineStart;
+
   expect((await collectSegments(service, doc)).filter((segment) => segment.start >= tokenStart && segment.start < tokenStart + target.length)).toEqual([
     { text: "bg-color", start: tokenStart, type: "property", modifiers: ["teacss"] },
     { text: ":", start: tokenStart + 8, type: "operator", modifiers: ["teacss"] },
