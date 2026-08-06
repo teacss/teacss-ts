@@ -67,6 +67,10 @@ The entry is the TeaCSS configuration source:
 - Include every source extension the application actually uses, such as
   `js`, `jsx`, `ts`, `tsx`, `html`, `astro`, `vue`, or `svelte`.
 - A leading `!` excludes matching sources.
+- `@safelist "<tokens>"` declares tokens to always generate — the escape for
+  classes composed at runtime that never appear literally in scanned source.
+  The quoted list is whitespace-separated, accepts group syntax, and multiple
+  directives accumulate.
 - `@custom` registers theme variables. In Standard, the base block defines the
   default light values and `@custom dark` overrides color values under a
   `.dark` ancestor.

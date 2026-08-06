@@ -30,7 +30,10 @@ Use this grammar:
 - Use `[CSS_value]` for arbitrary values and `_` for spaces:
   `w:[calc(100%_-_1rem)]`.
 - Use `$name` or `$name|fallback` for a CSS variable value.
-- Keep candidate classes complete and static so source scanning can find them.
+- Keep candidate classes complete and static so source scanning can find
+  them. When a class truly cannot appear literally in source (runtime
+  composition, CMS content), declare it in the CSS entry with
+  `@safelist "<tokens>"` instead.
 - Bare tokens such as `hstack` form a closed preset vocabulary. Do not invent
   bare aliases or assume a prefix accepts a value without checking its
   property reference.

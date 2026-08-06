@@ -36,6 +36,8 @@ export interface EntryConfig {
   custom: EntryCustomBlock[];
   /** `@shortcut <name> "<expansion>"` entries, in source order. */
   shortcuts: EntryShortcut[];
+  /** `@safelist "<tokens>"` quoted token lists, in source order. */
+  safelist: string[];
   /** Whether a `@teacss;` placeholder is present. */
   hasTeacss: boolean;
 }
@@ -85,6 +87,7 @@ export function parseEntry(css: string): EntryConfig {
   const presets: string[] = [];
   const sources: EntrySource[] = [];
   const shortcuts: EntryShortcut[] = [];
+  const safelist: string[] = [];
   let hasCustom = false;
   let hasTeacss = false;
 
@@ -105,11 +108,15 @@ export function parseEntry(css: string): EntryConfig {
       if (expansion) shortcuts.push({ name, expansion });
       continue;
     }
-    if (rule.name !== "preset" && rule.name !== "source") continue;
+    if (rule.name !== "preset" && rule.name !== "source" && rule.name !== "safelist") continue;
     const value = quotedPrelude(rule.prelude)?.trim();
     if (!value) continue;
     if (rule.name === "preset") {
       presets.push(value);
+      continue;
+    }
+    if (rule.name === "safelist") {
+      safelist.push(value);
       continue;
     }
     const exclude = value.startsWith("!");
@@ -124,5 +131,5 @@ export function parseEntry(css: string): EntryConfig {
       }))
     : [];
 
-  return { presets, sources, custom, shortcuts, hasTeacss };
+  return { presets, sources, custom, shortcuts, safelist, hasTeacss };
 }

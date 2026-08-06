@@ -75,6 +75,7 @@ they contain spaces.
 @preset "standard";
 @preset "articles";
 @source "./src/**/*.{ts,tsx,html}";
+@safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
 @teacss;
@@ -82,6 +83,10 @@ they contain spaces.
 
 - `@preset` selects each vocabulary explicitly.
 - `@source` controls scanning.
+- `@safelist` declares tokens to always generate, for classes composed at
+  runtime that never appear literally in scanned source. The quoted list is
+  whitespace-separated, accepts group syntax, and multiple directives
+  accumulate; declared tokens must still match the active vocabulary.
 - `@custom` registers theme variables and mode overrides.
 - `@teacss` is the generated-CSS insertion point.
 - TeaCSS has no `@theme` directive.

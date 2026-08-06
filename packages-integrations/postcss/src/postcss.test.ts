@@ -145,6 +145,31 @@ it("does not repeat an explicitly emitted layer", async () => {
   expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
 });
 
+it("strips consumed entry directives from the output stylesheet", async () => {
+  const result = await run(`@preset "standard";\n@source "./src/**/*.tsx";\n@shortcut popup-surface "p:1";\n@safelist "p:2@hover";\n@custom { --color-brand-500: #0f766e; }\n@custom dark { --color-brand-500: #2dd4bf; }\n@media (min-width: 640px) { .keep { color: red } }\n@teacss;`);
+
+  expect(result.css).not.toContain("@preset");
+  expect(result.css).not.toContain("@source");
+  expect(result.css).not.toContain("@shortcut");
+  expect(result.css).not.toContain("@safelist");
+  expect(result.css).not.toContain("@custom");
+  expect(result.css).toContain("@media (min-width: 640px)"); // ordinary CSS kept in place
+  expect(result.css).toContain(".keep");
+});
+
+it("generates safelisted tokens from a discovered CSS entry without any scanned source", async () => {
+  const dir = repoTempDir("postcss-safelist-");
+  const from = join(dir, "generated.css");
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@safelist "p:8@hover {m:2;text-color:red-500}@md";\n@teacss;\n');
+
+  const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process("@teacss;", { from });
+
+  expect(result.css).toContain(".p\\:8\\@hover:hover");
+  expect(result.css).toContain(".m\\:2\\@md");
+  expect(result.css).toContain(".text-color\\:red-500\\@md");
+  expect(result.css).not.toContain("@safelist");
+});
+
 it("processes directives when PostCSS does not provide a source file", async () => {
   const result = await postcss([
     pluginTeacss({
