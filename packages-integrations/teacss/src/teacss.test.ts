@@ -116,6 +116,67 @@ describe("teacss meta-package", () => {
     expect("createRecipeDefiner" in defaultEntry).toEqual(false);
   });
 
+  it("expands group syntax in every single-element recipe field", () => {
+    const badge = recipe({
+      className: "d:inline-flex {bg-color:red-500;text-color:white;p:4}@hover",
+      variants: {
+        tone: {
+          info: "{bg-color:blue-100;text-color:blue-900}@focus",
+        },
+        big: {
+          true: "{p:8;m:2}@hover",
+        },
+      },
+      compoundVariants: [{ tone: "info", big: true, className: "{border-width:1;border-color:blue-500}@active" }],
+    });
+
+    expect(badge()).toEqual("d:inline-flex bg-color:red-500@hover text-color:white@hover p:4@hover");
+    expect(badge({ tone: "info" })).toEqual("d:inline-flex bg-color:red-500@hover text-color:white@hover p:4@hover bg-color:blue-100@focus text-color:blue-900@focus");
+    expect(badge({ big: true })).toEqual("d:inline-flex bg-color:red-500@hover text-color:white@hover p:8@hover m:2@hover");
+    expect(badge({ tone: "info", big: true })).toEqual("d:inline-flex bg-color:red-500@hover text-color:white@hover bg-color:blue-100@focus text-color:blue-900@focus p:8@hover m:2@hover border-width:1@active border-color:blue-500@active");
+    expect(badge({ className: "{p:6;m:4}@hover" })).toEqual("d:inline-flex bg-color:red-500@hover text-color:white@hover p:6@hover m:4@hover");
+  });
+
+  it("expands group syntax with attached literals, conditions, and importance through recipes", () => {
+    const panel = recipe({
+      className: "{w:[calc(100%_-_1rem)];p:4!}@hover",
+      variants: {
+        on: {
+          true: "{bg-color:$brand|red-500;m:2}@hover@md",
+        },
+      },
+    });
+
+    expect(panel()).toEqual("w:[calc(100%_-_1rem)]@hover p:4!@hover");
+    expect(panel({ on: true })).toEqual("w:[calc(100%_-_1rem)]@hover p:4!@hover bg-color:$brand|red-500@hover@md m:2@hover@md");
+  });
+
+  it("expands group syntax across multi-element recipe slots and compound classKeys", () => {
+    const card = recipe({
+      className: {
+        root: "{bg-color:gray-100;p:4}@hover",
+        title: "f:16",
+      },
+      variants: {
+        size: {
+          sm: {
+            root: "{p:2;m:1}@md",
+            title: "f:14",
+          },
+        },
+      },
+      compoundVariants: [
+        { size: "sm", className: { root: "{border-width:1;border-color:red-500}@focus" } },
+        { size: "sm", className: "{o:75;cursor:wait}@active", classKeys: ["root", "title"] },
+      ],
+    });
+    const slots = card({ size: "sm" });
+
+    expect(slots.root()).toEqual("bg-color:gray-100@hover p:4@hover p:2@md m:1@md border-width:1@focus border-color:red-500@focus o:75@active cursor:wait@active");
+    expect(slots.title()).toEqual("f:14 o:75@active cursor:wait@active");
+    expect(slots.root({ className: "{p:8;m:4}@md" })).toEqual("bg-color:gray-100@hover p:4@hover border-width:1@focus border-color:red-500@focus o:75@active cursor:wait@active p:8@md m:4@md");
+  });
+
   it("types the recipe config snapshot as RecipeIntrospection", () => {
     const badge = recipe({
       className: "d:inline-flex p:2",
