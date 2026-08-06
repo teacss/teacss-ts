@@ -96,11 +96,9 @@ export async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset = "standard" } = options;
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
-  // `--unmatched warn|error|off` flows into the context defaults (an explicit
-  // config-file `unmatched` still wins). Without the flag, watch sessions are
-  // development and default to "warn"; one-shot builds stay silent.
-  const unmatched = options.unmatched ?? (options.watch ? "warn" : undefined);
-  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(unmatched !== undefined ? { unmatched } : {}) });
+  // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
+  // defaults (an explicit config-file `unmatched` still wins).
+  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) });
   await ctx.updateRoot(cwd);
   await applyFallbackPreset(ctx, preset);
 

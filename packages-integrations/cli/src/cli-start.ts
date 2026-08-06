@@ -29,7 +29,7 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
     .option("--debug", "Enable debug mode", { default: false })
     .option("--split-css [mode]", `Whether to output CSS files scanned from patterns to outFile. Options: ${green("true")}, ${green("false")}, ${green("multi")}, ${green("single")}`, { default: true })
     .option("--preset [default-preset]", `Use the ${green("standard")} preset as a fallback when the config supplies none.`, { default: "standard" })
-    .option("--unmatched [mode]", `Unmatched-token reporting: ${green("warn")}, ${green("error")} (fail the build), or ${green("off")}. Defaults to warn with --watch, off otherwise.`)
+    .option("--unmatched [mode]", `Opt-in unmatched-token reporting: ${green("warn")}, ${green("error")} (fail the build), or ${green("off")} (default).`, { default: "off" })
     .action(async (patterns: Array<string>, flags) => {
       Object.assign(options, {
         cwd,

@@ -714,14 +714,14 @@ export interface GeneratorOptions {
 
 export interface UserOnlyOptions<Theme extends object = object> {
   /**
-   * Reporting for token-shaped candidates that match no rule. With `"off"`,
-   * unmatched tokens stay silent, nothing is collected, and generation pays
-   * no diagnostic cost. `"warn"` logs each once with near-miss suggestions
-   * (respecting `warn: false`); `"error"` throws after the full list is
-   * collected. `GenerateResult.diagnostics` is populated only when this
-   * option is enabled.
+   * Opt-in reporting for token-shaped candidates that match no rule. With the
+   * default `"off"`, unmatched tokens stay silent, nothing is collected, and
+   * generation pays no diagnostic cost. `"warn"` logs each once with
+   * near-miss suggestions (respecting `warn: false`); `"error"` throws after
+   * the full list is collected. `GenerateResult.diagnostics` is populated
+   * only when this option is enabled.
    *
-   * @default `"warn"` when `envMode` is `dev`, otherwise `"off"`
+   * @default "off"
    */
   unmatched?: "warn" | "error" | "off";
 

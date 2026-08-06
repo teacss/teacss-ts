@@ -262,24 +262,19 @@ async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssG
 
 type ConfigLoader = (cwd?: string, configOrPath?: string | UserConfig) => Promise<{ config: UserConfig; sources: string[] }>;
 
-/** Dev-mode config defaults (explicit user config wins via spread order). */
-function devConfigDefaults(): Partial<UserConfig> {
-  return process.env.NODE_ENV === "development" ? { unmatched: "warn" } : {};
-}
-
 async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadConfig?: ConfigLoader): Promise<GeneratorSnapshot> {
   const { cwd = process.cwd(), configPath, config } = options;
   const { createGenerator } = await import("@teacss/core");
   const loader = loadConfig ?? (await import("@teacss/config")).createRecoveryConfigLoader<UserConfig>();
   const resolved = config ? { config, sources: [] } : await loader(cwd, configPath);
-  return { generator: await createGenerator({ ...devConfigDefaults(), ...resolved.config }), sources: resolved.sources };
+  return { generator: await createGenerator(resolved.config), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
 async function resolveEntryGenerator(entryCss: string, base: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
   const { config, sources, unknown } = await resolveEntryConfig(entryCss, base);
-  return { generator: await createGenerator({ ...devConfigDefaults(), ...config }), sources, unknown, hasPreset: Boolean(config.presets?.length) };
+  return { generator: await createGenerator(config), sources, unknown, hasPreset: Boolean(config.presets?.length) };
 }
 
 /**
