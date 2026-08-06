@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createMerger } from "@teacss/classes";
+import { omitAttributes as classesOmitAttributes, createMerger } from "@teacss/classes";
 import { cn as iconCn, pluginIcon } from "@teacss/preset-icons/merge";
 import { breakpointKeywords, globalKeywords } from "@teacss/preset-standard/constants";
 import { pluginStandard, cn as standardCn } from "@teacss/preset-standard/merge";
@@ -9,7 +9,7 @@ import * as ts from "typescript";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
-import { type ClassProp, cn, type RecipeIntrospection, recipe, type VariantProps } from "./index";
+import { type ClassProp, cn, omitAttributes, type RecipeIntrospection, recipe, type VariantProps } from "./index";
 import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
 import * as standardPresetEntry from "./preset-standard";
@@ -137,6 +137,11 @@ describe("teacss meta-package", () => {
     expect(introspection.compoundVariantCount).toEqual(0);
   });
 
+  it("the default entry re-exports the omitAttributes helper", () => {
+    expect(omitAttributes({ id: "a", tone: "accent" }, ["Tone"])).toEqual({ id: "a" });
+    expect(omitAttributes).toEqual(classesOmitAttributes);
+  });
+
   it("the default entry re-exports the standard constants", () => {
     const entry = defaultEntry as typeof defaultEntry & {
       breakpointKeywords?: typeof breakpointKeywords;
@@ -203,6 +208,7 @@ describe("teacss meta-package", () => {
 
     expect(declaration).toContain('import { type Merger, type Reciper } from "@teacss/classes";');
     expect(declaration).toContain('export type { ClassProp, RecipeIntrospection, VariantProps } from "@teacss/classes";');
+    expect(declaration).toContain('export { omitAttributes } from "@teacss/classes";');
     expect(declaration).toContain('export * from "@teacss/preset-standard/constants";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).toContain("declare const recipe: Reciper;");

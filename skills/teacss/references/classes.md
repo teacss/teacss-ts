@@ -6,6 +6,7 @@ official Standard and icon vocabularies:
 ```ts
 import {
   cn,
+  omitAttributes,
   recipe,
   type ClassProp,
   type RecipeIntrospection,
@@ -263,11 +264,10 @@ Extension reflects the merged variant space in the child's snapshot.
 ## Pass-through attributes
 
 When a component accepts recipe props plus arbitrary DOM attributes, strip
-the component-owned names before spreading with `omitAttributes` from
-`@teacss/classes` (not exported from the default `teacss` entry):
+the component-owned names before spreading with `omitAttributes`:
 
 ```ts
-import { omitAttributes } from "@teacss/classes";
+import { omitAttributes } from "teacss";
 
 const rest = omitAttributes(props, ["tone", "size", "className"]);
 // spread `rest` onto the element; tone/size/className stay component-owned

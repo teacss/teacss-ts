@@ -7,6 +7,7 @@ import { pluginIcon } from "@teacss/preset-icons/merge";
 import { pluginStandard } from "@teacss/preset-standard/merge";
 
 export type { ClassProp, RecipeIntrospection, VariantProps } from "@teacss/classes";
+export { omitAttributes } from "@teacss/classes";
 export * from "@teacss/preset-standard/constants";
 
 export const cn: Merger = createMerger({

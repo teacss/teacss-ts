@@ -7,8 +7,9 @@ Readable utilities for humans. Predictable syntax for AI agents.
 ## Purpose
 
 `teacss` is the application-facing package. Its root entry provides the
-official `cn` and `recipe` runtime helpers plus Standard preset constant
-tables, while its subpaths expose the engine and official presets.
+official `cn` and `recipe` runtime helpers, the `omitAttributes` attribute
+helper, and Standard preset constant tables, while its subpaths expose the
+engine and official presets.
 
 Use it for normal TeaCSS applications. Preset authors, custom integration
 authors, and tooling authors should import the narrower `@teacss/*` packages

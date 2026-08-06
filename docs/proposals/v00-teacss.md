@@ -605,8 +605,8 @@ generic contract.
 case-insensitively (HTML attribute names are case-insensitive). The input is
 not mutated, only own enumerable entries are copied, and symbol-keyed entries
 are preserved. Component authors use it to strip component-owned attributes
-before spreading the rest onto an element. It is not exported from the
-default `teacss` entry.
+before spreading the rest onto an element. The default `teacss` entry
+re-exports it, so normal applications import it alongside `cn` and `recipe`.
 
 Each reciper owns a private exact-identity extension registry. Recreating a
 custom reciper with the same merger, loading another physical or versioned

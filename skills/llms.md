@@ -147,11 +147,11 @@ runtime identity; only `extend` does.
 Import custom merger and plugin APIs only from `@teacss/classes`. It also
 exports the attribute helper `omitAttributes(attributes, ownedNames)` —
 a non-mutating, case-insensitive omit for stripping component-owned
-attributes before spreading — which the default `teacss` entry does not
-re-export.
+attributes before spreading.
 `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
 `mergePlugins` config. The default `teacss` entry exports `cn`,
-`recipe`, `ClassProp`, `RecipeIntrospection`, `VariantProps`, and the
+`recipe`, `omitAttributes`, `ClassProp`, `RecipeIntrospection`,
+`VariantProps`, and the
 Standard preset constant tables; there is no `teacss/constants` subpath. Use its `cn` for the standard
 vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
