@@ -25,6 +25,7 @@ pids/
 build/
 dist/
 .astro/
+.next/
 coverage/
 .nyc_output/
 storybook-static/

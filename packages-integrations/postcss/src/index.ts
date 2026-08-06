@@ -21,3 +21,8 @@ export function pluginTeacss(options: TeacssPostcssPluginOptions = {}) {
 
 // PostCSS recognizes a plugin by this marker.
 pluginTeacss.postcss = true;
+
+// String-form plugin references (`plugins: { "@teacss/postcss": {} }`) load
+// the package by name and call its default export; Next.js and other workers
+// that serialize the PostCSS config depend on this.
+export default pluginTeacss;

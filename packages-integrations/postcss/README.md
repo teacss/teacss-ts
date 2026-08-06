@@ -31,6 +31,17 @@ export default {
 };
 ```
 
+Runners that serialize the PostCSS configuration to workers (such as
+Next.js) load the plugin by package name through its default export:
+
+```js
+export default {
+  plugins: {
+    "@teacss/postcss": {},
+  },
+};
+```
+
 ```css
 @preset "standard";
 @source "./src/**/*.{ts,tsx,html}";

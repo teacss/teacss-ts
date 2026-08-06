@@ -12,6 +12,7 @@ alone does not install the adapter or its host.
 | Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
 | Bun Build | `bun add -d @teacss/bun` (Bun is the host) | `@teacss/bun` |
 | PostCSS | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` |
+| Next.js | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` (string form) |
 
 ## Astro
 
@@ -114,6 +115,30 @@ Process and include the CSS entry in the application stylesheet pipeline. The
 plugin resolves TeaCSS directives and injects utilities at `@teacss;`.
 Positive `@source` globs resolve from the CSS entry directory and produce
 dependency messages when the runner supports them.
+
+Non-entry stylesheets that use `@apply`, `theme()`, or `@screen` resolve
+their configuration by discovering the CSS entry at `index.css` or
+`src/index.css` beside the nearest `package.json`. Keep the entry at one of
+those two paths when other stylesheets depend on it.
+
+## Next.js
+
+Next.js runs PostCSS in build workers and serializes the configuration, so
+reference the plugin by package name instead of importing it:
+
+```js
+// postcss.config.mjs
+export default {
+  plugins: {
+    "@teacss/postcss": {},
+  },
+};
+```
+
+Put the CSS entry at `src/index.css`, import it once from the root layout,
+and import `virtual:teacss.css` nowhere — the processed entry itself carries
+the generated utilities. The string form calls the package's default export;
+both the default and the named `pluginTeacss` are the same plugin.
 
 ## CLI
 

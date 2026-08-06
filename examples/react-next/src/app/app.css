@@ -1,0 +1,15 @@
+.demo-shell {
+  @apply min-h:screen bg-color:slate-100 text-color:slate-950 font-family:sans;
+}
+
+.demo-card {
+  @apply rd:4x border-width:1 border-style:solid border-color:slate-500 bg-color:white p:6 shadow:2x;
+}
+
+.demo-button {
+  @apply d:inline-flex align-items:center rd:2x bg-color:brand-500 p-x:4 p-y:2 text-color:white transition:colors;
+}
+
+.demo-button:hover {
+  @apply bg-color:brand-850;
+}
