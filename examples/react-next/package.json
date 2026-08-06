@@ -1,0 +1,25 @@
+{
+  "name": "@example/react-next",
+  "private": true,
+  "homepage": "https://css.teasim.com",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "catalog:",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "teacss": "workspace:*"
+  },
+  "devDependencies": {
+    "@teacss/postcss": "workspace:*",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "postcss": "catalog:",
+    "typescript": "^7.0.2"
+  }
+}

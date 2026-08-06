@@ -11,7 +11,7 @@ import MagicString from "magic-string";
 import postcss from "postcss";
 import { parseApply as parsePostcssApply } from "./apply";
 import { createPlugin } from "./esm";
-import { pluginTeacss } from "./index";
+import defaultPluginTeacss, { pluginTeacss } from "./index";
 import type { TeacssPostcssPluginOptions } from "./types";
 
 const dirs: string[] = [];
@@ -45,6 +45,13 @@ function run(css: string) {
     }),
   ]).process(css, { from: "input.css" });
 }
+
+it("exposes the plugin factory as the default export for string-form configs", () => {
+  // Runners that serialize the PostCSS config (Next.js workers) load the
+  // package by name and call its default export.
+  expect(defaultPluginTeacss).toEqual(pluginTeacss);
+  expect(pluginTeacss.postcss).toEqual(true);
+});
 
 it("injects generated utilities at the @teacss at-rule", async () => {
   const result = await run("a{color:red}\n@teacss;");
