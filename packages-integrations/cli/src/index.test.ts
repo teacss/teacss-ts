@@ -138,3 +138,19 @@ it("reports the first source read error in scan order", async () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it("defaults unmatched reporting to warn in watch mode and off for one-shot builds", async () => {
+  const { initializeConfig } = await import("./index");
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-unmatched-"));
+  try {
+    const watch = await initializeConfig({ cwd: root, watch: true });
+    const oneShot = await initializeConfig({ cwd: root });
+    const explicit = await initializeConfig({ cwd: root, watch: true, unmatched: "off" });
+
+    expect(watch.config.unmatched).toEqual("warn");
+    expect(oneShot.config.unmatched).toEqual("off");
+    expect(explicit.config.unmatched).toEqual("off");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

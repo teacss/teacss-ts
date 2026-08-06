@@ -1954,8 +1954,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (isStale()) return retry();
     let positivePayloadCount = 0;
     let retainedKeysUnchanged = generationCache !== undefined;
-    // Diagnostics are strictly opt-in: with the default `unmatched: "off"`,
-    // unmatched tokens stay silent and this path costs nothing.
+    // Diagnostics default off outside dev (`unmatched` resolves to `"warn"`
+    // only under `envMode: "dev"`); when off this path costs nothing.
     const collectUnmatched = config.unmatched === "warn" || config.unmatched === "error";
     const unmatchedTokens: string[] = [];
 

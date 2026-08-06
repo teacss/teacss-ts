@@ -77,9 +77,12 @@ For `:css:`, confirm the active integration is listed as supported in the
 
 ## Unmatched-token diagnostics
 
-Diagnostics are opt-in; by default unmatched tokens stay silent and generation
-pays no diagnostic cost. Enable with `unmatched: "warn" | "error"` in the
-config, or `--unmatched <mode>` on the CLI. `warn` reports each token-shaped
+Development contexts report unmatched tokens by default: Vite dev
+(`envMode: "dev"`), Rsbuild dev, `watchTeacssBuild`, and CLI `--watch`
+default to `warn`. Production builds stay silent and pay no diagnostic cost
+unless configured. Set `unmatched: "warn" | "error" | "off"` in the config,
+or `--unmatched <mode>` on the CLI, to override either default. `warn`
+reports each token-shaped
 candidate once with near-miss suggestions (`text-decoration-line:underline` →
 did you mean `decoration-line:underline`?); `error` fails the build after
 listing every unmatched token, for CI. Only candidates with a known or
