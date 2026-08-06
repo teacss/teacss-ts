@@ -1,4 +1,4 @@
-import { resolveConfig, type UserConfig } from "@teacss/core";
+import { expandClassGroups, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
 import { parseEntry } from "./parseEntry";
 import { resolvePresetGraph } from "./resolvePresets";
@@ -24,7 +24,8 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
  * uses. `@preset` → presets (no implicit default — an entry with no `@preset`
  * gets no presets, and the caller warns); `@source` → `content.filesystem`
  * (`!`-prefixed = exclude); `@custom` → a theme patch; `@shortcut` → custom
- * shortcuts (later declarations of the same name win).
+ * shortcuts (later declarations of the same name win); `@safelist` → safelist
+ * tokens (group syntax expands, duplicates collapse).
  * Pure config, no generation. `base` is the entry file's directory (for `@preset`
  * relative specifiers).
  */
@@ -44,11 +45,13 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
 
   const shortcuts = Object.fromEntries(entry.shortcuts.map(({ name, expansion }) => [name, expansion]));
 
+  const safelist = [...new Set(entry.safelist.flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
+
   return {
     // No `@source` leaves `content` undeclared so integrations keep their
     // default-glob implicit source discovery — an empty `filesystem` array
     // would silently scan nothing.
-    config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(entry.shortcuts.length ? { shortcuts } : {}) } as UserConfig,
+    config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(entry.shortcuts.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
     unknown,
     hasTeacss: entry.hasTeacss,
     sources: resolvedPresets.sources,

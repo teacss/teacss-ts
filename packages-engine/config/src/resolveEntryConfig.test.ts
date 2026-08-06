@@ -78,6 +78,48 @@ describe("resolveEntryConfig", () => {
     expect(config.shortcuts).toEqual({ a: "p:2" });
   });
 
+  test("@safelist splits quoted token lists and expands group syntax", async () => {
+    const { config } = await resolveEntryConfig(
+      `
+@preset "@teacss/preset-standard";
+@safelist "bg-color:red-500 p:4@hover";
+@safelist "{m:2;text-color:white}@md";
+@teacss;
+`,
+      here,
+    );
+    expect(config.safelist).toEqual(["bg-color:red-500", "p:4@hover", "m:2@md", "text-color:white@md"]);
+  });
+
+  test("@safelist collapses duplicate tokens across directives", async () => {
+    const { config } = await resolveEntryConfig(`@safelist "p:1 p:1";\n@safelist "p:1 m:2";\n@teacss;`, here);
+    expect(config.safelist).toEqual(["p:1", "m:2"]);
+  });
+
+  test("an entry without @safelist leaves the safelist undeclared", async () => {
+    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@teacss;`, here);
+    expect(config.safelist).toEqual(undefined);
+  });
+
+  test("safelisted tokens generate CSS without appearing in any scanned content", async () => {
+    const { createGenerator } = await import("@teacss/core");
+    const { config } = await resolveEntryConfig(
+      `
+@preset "@teacss/preset-standard";
+@safelist "{bg-color:brand-500;p:4}@hover";
+@custom { --color-brand-500: #0f766e; }
+@teacss;
+`,
+      here,
+    );
+    const gen = await createGenerator(config);
+    const result = await gen.generate("", { preflights: false, minify: true });
+
+    expect(result.matched.has("bg-color:brand-500@hover")).toBe(true);
+    expect(result.matched.has("p:4@hover")).toBe(true);
+    expect(result.css).toContain("var(--color-brand-500)");
+  });
+
   test("an entry without @source leaves content undeclared so default-glob discovery applies", async () => {
     const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@teacss;`, here);
     expect(config.content).toEqual(undefined);

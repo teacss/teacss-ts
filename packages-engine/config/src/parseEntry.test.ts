@@ -131,10 +131,10 @@ describe("parseEntry — @teacss", () => {
     expect(parseEntry(`.example { content: "@teacss;"; }\n"@teacss;"`).hasTeacss).toEqual(false);
   });
   test("similarly named at-rules do not match entry directives", () => {
-    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("only an empty statement is an entry placeholder", () => {
-    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
     expect(parseEntry(`@teacss /* comment */;`).hasTeacss).toEqual(true);
   });
 });
@@ -147,18 +147,18 @@ describe("parseEntry — ignores non-TeaCSS CSS", () => {
 @custom { --spacing: 9rem; }
 @teacss;
 */`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("native @import and plain rules are ignored", () => {
     const out = parseEntry(`@import "./reset.css";\n.foo { color: red }\n@media (min-width: 600px) { .bar { display: flex } }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("garbage input → empty result, no throw", () => {
-    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("@recipe is no longer a TeaCSS entry directive", () => {
     const out = parseEntry(`@recipe btn { @apply d:inline-flex p:4 rd:2x; }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
 });
 
@@ -226,5 +226,29 @@ describe("parseEntry — @shortcut", () => {
   test("no @shortcut → empty; text inside strings is ignored", () => {
     expect(parseEntry(`@teacss;`).shortcuts).toEqual([]);
     expect(parseEntry(`.x { content: '@shortcut fake "p:1"'; }`).shortcuts).toEqual([]);
+  });
+});
+
+describe("parseEntry — @safelist", () => {
+  test("quoted token list", () => {
+    expect(parseEntry(`@safelist "bg-color:red-500 p:4@hover";`).safelist).toEqual(["bg-color:red-500 p:4@hover"]);
+  });
+  test("multiple directives accumulate in source order, single quotes work too", () => {
+    expect(parseEntry(`@safelist "p:1";\n@safelist 'm:2@md';`).safelist).toEqual(["p:1", "m:2@md"]);
+  });
+  test("keeps group syntax verbatim for the resolver to expand", () => {
+    expect(parseEntry(`@safelist "{bg-color:red-500;p:4}@hover";`).safelist).toEqual(["{bg-color:red-500;p:4}@hover"]);
+  });
+  test("rejects unquoted, empty, blank, and trailing-content preludes", () => {
+    expect(parseEntry(`@safelist p:1;`).safelist).toEqual([]);
+    expect(parseEntry(`@safelist "";`).safelist).toEqual([]);
+    expect(parseEntry(`@safelist "   ";`).safelist).toEqual([]);
+    expect(parseEntry(`@safelist "p:1" extra;`).safelist).toEqual([]);
+    expect(parseEntry(`@safelist;`).safelist).toEqual([]);
+  });
+  test("no @safelist → empty; text inside strings and blocks is ignored", () => {
+    expect(parseEntry(`@teacss;`).safelist).toEqual([]);
+    expect(parseEntry(`.x { content: '@safelist "p:1"'; }`).safelist).toEqual([]);
+    expect(parseEntry(`@safelist "p:1" { color: red; }`).safelist).toEqual([]);
   });
 });

@@ -147,6 +147,7 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 ```css
 @preset "standard";
 @source "./src/**/*.{ts,tsx}";
+@safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 @teacss;
@@ -165,8 +166,11 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   `@shortcut <name> "<expansion>"` declares an application shortcut (later
   declarations of a name win) — the scoped-fragment mechanism: a
   `fragment@condition` token composes the fragment's inner conditions under
-  the outer scope; `@teacss` marks generated-CSS insertion. There is no
-  `@theme` at-rule.
+  the outer scope; `@safelist "<tokens>"` declares tokens that always
+  generate regardless of scanning (the quoted whitespace-separated list
+  accepts group syntax, multiple directives accumulate, duplicates collapse,
+  and resolution maps them to the engine's `safelist` config); `@teacss`
+  marks generated-CSS insertion. There is no `@theme` at-rule.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
   Its public loaders accept the CSS entry or inline config plus caller defaults;

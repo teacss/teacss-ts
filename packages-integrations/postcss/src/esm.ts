@@ -77,6 +77,18 @@ function replaceRuleWithCss(rule: AtRule, generatedCss: string): void {
   rule.replaceWith(css);
 }
 
+// Entry configuration directives are consumed from the entry file by the
+// config loader; when the entry itself flows through PostCSS they must not
+// survive into the output (mirrors the splice semantics of other adapters).
+const ENTRY_STATEMENT_DIRECTIVES = new Set(["preset", "source", "shortcut", "safelist"]);
+
+function removeEntryDirectives(root: Root): void {
+  root.walkAtRules((rule) => {
+    if (rule.parent !== root) return;
+    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.nodes === undefined : rule.name === "custom" && rule.nodes !== undefined) rule.remove();
+  });
+}
+
 function replaceTeacssAtRules(root: Root, generation: GenerateResult, directiveName: string): void {
   const emittedLayers = new Set<string>();
   root.walkAtRules(directiveName, (rule) => {
@@ -324,6 +336,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     await parseApply(root, generator, directiveMap.apply);
     await parseTheme(root, generator);
     await parseScreen(root, generator, directiveMap.screen);
+    removeEntryDirectives(root);
 
     if (!isScanTarget) {
       if (result.opts.from) addDependency(from);

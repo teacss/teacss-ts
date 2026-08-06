@@ -16,6 +16,13 @@ describe("spliceEntry", () => {
     expect(out.match(/LAYERS/g)?.length).toBe(1);
   });
 
+  test("@safelist is stripped from the final stylesheet", () => {
+    const out = spliceEntry(`@safelist "bg-color:red-500 {p:4;m:2}@hover";\n@teacss;`, `LAYERS`);
+    expect(out).not.toContain("@safelist");
+    expect(out).not.toContain("bg-color:red-500");
+    expect(out.match(/LAYERS/g)?.length).toBe(1);
+  });
+
   test("@teacss inside a quoted @preset package name is not replaced", () => {
     const out = spliceEntry(`@preset "@teacss/preset-standard";\n@teacss;`, `LAYERS`);
     expect(out).toBe(`\nLAYERS`);
