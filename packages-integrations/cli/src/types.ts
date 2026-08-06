@@ -74,7 +74,7 @@ export interface CliOptions extends CliGenericOptions {
    * Built-in preset to use as a fallback when the resolved config supplies none.
    */
   preset?: "standard";
-  /** Unmatched-token reporting: warn, error (fail the build), or off. Defaults to warn in watch mode, off otherwise. */
+  /** Opt-in unmatched-token reporting: warn, error (fail the build), or off (default). */
   unmatched?: "warn" | "error" | "off";
 }
 

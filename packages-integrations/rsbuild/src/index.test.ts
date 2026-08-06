@@ -673,31 +673,6 @@ describe("@teacss/rsbuild transformCss (@apply in .css)", () => {
 });
 
 describe("@teacss/rsbuild generate", () => {
-  it("defaults unmatched reporting to warn under NODE_ENV=development, with explicit config and build mode staying silent", async () => {
-    const env = process.env as Record<string, string | undefined>;
-    const previousNodeEnv = env.NODE_ENV;
-    const warn = spyOn(console, "warn").mockImplementation(() => {});
-    const content = [`<div class="text-decoration-line:underline"></div>`];
-    const sawUnmatched = () => warn.mock.calls.some((call) => call.some((part) => String(part).includes("unmatched token")));
-    try {
-      env.NODE_ENV = "development";
-      await generate({ config: { presets: [presetStandard()] }, contents: content });
-      expect(sawUnmatched()).toEqual(true);
-
-      warn.mockClear();
-      await generate({ config: { presets: [presetStandard()], unmatched: "off" }, contents: content });
-      expect(sawUnmatched()).toEqual(false);
-
-      warn.mockClear();
-      env.NODE_ENV = "production";
-      await generate({ config: { presets: [presetStandard()] }, contents: content });
-      expect(sawUnmatched()).toEqual(false);
-    } finally {
-      env.NODE_ENV = previousNodeEnv;
-      warn.mockRestore();
-    }
-  });
-
   it("extracts + generates the utilities used in inline content (no PostCSS)", async () => {
     const { css, utilities, files } = await generate({
       config: { presets: [presetStandard()] },
