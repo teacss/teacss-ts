@@ -127,15 +127,18 @@ token set -> parse -> condition resolution -> normalization
   so a foreign-vendor pseudo cannot drop an unrelated selector's rule. Internal
   layers can optionally emit as native CSS `@layer`s.
 - Generation returns layered CSS and matched-token data. Unmatched or
-  unsupported values emit no CSS and stay silent by default. The opt-in
-  `unmatched` config option (`"warn" | "error"`, default `"off"` everywhere —
-  core, integrations, and the CLI's `--unmatched <mode>`) collects
-  token-shaped candidates that matched no rule onto `diagnostics.unmatched`
-  with lazily computed near-miss suggestions; only candidates with a known or
-  near-known prefix are reported, blocklisted and matched-but-empty tokens
-  never are, and `"error"` fails generation after listing the full set. With
-  the default `"off"` nothing is collected and generation pays no diagnostic
-  cost.
+  unsupported values emit no CSS. The `unmatched` config option
+  (`"warn" | "error" | "off"`) collects token-shaped candidates that matched
+  no rule onto `diagnostics.unmatched` with lazily computed near-miss
+  suggestions; only candidates with a known or near-known prefix are
+  reported, blocklisted and matched-but-empty tokens never are, and
+  `"error"` fails generation after listing the full set. Development
+  contexts default to `"warn"`: core resolves the default from
+  `envMode: "dev"` (mirroring `details`), Rsbuild applies it under
+  `NODE_ENV=development`, and `watchTeacssBuild` plus the CLI's `--watch`
+  inject it as a caller default. Everything else defaults to `"off"`,
+  collecting nothing and paying no diagnostic cost; an explicit config
+  value always wins.
 - `generate()` expands group syntax (`{a;b}@cond`) in explicit token-list
   inputs exactly as the source scanner does, so API validation matches build
   behavior.

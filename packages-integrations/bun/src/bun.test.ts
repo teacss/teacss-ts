@@ -434,6 +434,11 @@ describe("@teacss/bun plugin", () => {
 });
 
 describe("@teacss/bun watchTeacssBuild", () => {
+  it("defaults unmatched reporting on for watch sessions, with caller defaults still winning", () => {
+    const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
+    expect(source.includes('createContext<UserConfig<object>>(configOrPath, { unmatched: "warn", ...defaults })')).toEqual(true);
+  });
+
   it("keeps the last successful build state when throw:false returns an unsuccessful result", async () => {
     const watchRoot = mkdtempSync(join(tmpdir(), "teacss-bun-watch-failure-"));
     const source = join(watchRoot, "src", "content.tsx");

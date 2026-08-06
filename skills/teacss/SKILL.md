@@ -53,9 +53,10 @@ no effect. Three habits keep output correct:
    `z-index:10` not `z:10`, `i-t:0` not `top:0`, `vis:hidden` not
    `visibility:hidden`, `border-width:0` not `border:none`, gradient stops
    are `g-1-color:red-500` never `g-from:red-500`.
-3. Turn on unmatched-token diagnostics while developing or in CI: set
-   `unmatched: "warn"` (or `"error"` to fail the build) in the config, or pass
-   `--unmatched error` to the CLI. Each report includes near-miss suggestions.
+3. Watch the unmatched-token diagnostics: dev servers and watch modes warn
+   by default, and CI should set `unmatched: "error"` in the config or pass
+   `--unmatched error` to the CLI so a typo fails the build. Each report
+   includes near-miss suggestions.
    See [tooling](references/tooling.md#unmatched-token-diagnostics).
 
 ## Configure an application

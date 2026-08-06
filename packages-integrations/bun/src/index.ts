@@ -154,7 +154,9 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
   const root = resolve(buildConfig.root ?? process.cwd());
   const entrypoints = buildConfig.entrypoints.map((entrypoint) => (isAbsolute(entrypoint) ? entrypoint : resolve(root, entrypoint)));
   const { configOrPath, defaults = {}, debounce = 50, onBuild, onError } = options;
-  const ctx = createContext<UserConfig<object>>(configOrPath, defaults);
+  // Watch sessions are development: default unmatched-token reporting on
+  // (caller defaults and explicit config both still win).
+  const ctx = createContext<UserConfig<object>>(configOrPath, { unmatched: "warn", ...defaults });
 
   let buildInputs = new Set<string>();
   let rootInitialized = false;

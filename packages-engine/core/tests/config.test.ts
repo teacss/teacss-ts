@@ -74,6 +74,15 @@ describe("resolveConfig defaults", () => {
     expect(config.sortLayers(["b", "a"])).toEqual(["b", "a"]);
     expect(inherited.envMode).toEqual("dev");
   });
+
+  it("defaults unmatched to warn in dev and off in build, with explicit values winning", async () => {
+    expect((await resolveConfig({ envMode: "dev" })).unmatched).toEqual("warn");
+    expect((await resolveConfig({ envMode: "build" })).unmatched).toEqual("off");
+    expect((await resolveConfig({})).unmatched).toEqual("off");
+    expect((await resolveConfig({ envMode: "dev", unmatched: "off" })).unmatched).toEqual("off");
+    expect((await resolveConfig({ envMode: "dev", unmatched: "error" })).unmatched).toEqual("error");
+    expect((await resolveConfig({ envMode: "build", unmatched: "warn" })).unmatched).toEqual("warn");
+  });
 });
 
 describe("resolveConfig transformers", () => {
