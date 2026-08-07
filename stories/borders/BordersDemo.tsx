@@ -295,7 +295,7 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "All corners",
     note: "rd:* writes border-radius for every corner. Use none for square corners, scale tokens for normal rounding, and full for pill ends.",
-    samples: [radiusSample("rd:none", "none"), radiusSample("rd:1x", "1x"), radiusSample("rd:3x", "3x"), radiusSample("rd:9999px", "pill")],
+    samples: [radiusSample("rd:none", "none"), radiusSample("rd:1x", "1x"), radiusSample("rd:3x", "3x"), radiusSample("rd:100%", "circle"), radiusSample("rd:9999px", "pill")],
   },
   {
     title: "Physical side shorthands",
@@ -493,7 +493,8 @@ function borderRadiusGuidance(value: string, className: string) {
   const supportedForm = supportedFormGuidance(radiusCssProperty(className), value, `the radius on ${target}`, bracketGuidance);
   if (supportedForm) return supportedForm;
   if (value === "none") return `Removes rounding from ${target}.`;
-  if (value === "9999px") return `Uses a large fixed radius on ${target} so the corners read as a pill.`;
+  if (value === "100%") return `Uses a percentage radius on ${target}, which draws a circle on a square box and an ellipse on a wide one.`;
+  if (value === "9999px") return `Uses a radius larger than the box on ${target}, so the corners read as a pill at any width.`;
   if (sideShorthand) return `Uses radius scale ${value} on ${target} and emits both supported corner longhands.`;
   return `Uses radius scale ${value} on ${target}.`;
 }

@@ -9,14 +9,14 @@ const motionStageClassName = "pos:relative d:grid place-items:center min-w:0 max
 const motionCanvasClassName = "pos:relative d:grid place-items:center w:[calc(100%_-_32px)] h:[72px] m-t:[20px]";
 const motionRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3x min-w:0 max-w:100%";
 const motionLabelClassName = "pos:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const motionDotClassName = "pos:relative z-index:1 w:[16px] h:[16px] bg-color:#0f766e rd:9999px";
+const motionDotClassName = "pos:relative z-index:1 w:[16px] h:[16px] bg-color:#0f766e rd:100%";
 const motionMarkerClassName = "pos:relative z-index:1 w:[30px] h:[18px] bg-color:#0f766e clip-path:[polygon(0_0,70%_0,100%_50%,70%_100%,0_100%,25%_50%)]";
 const guideStrokeClassName = "border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_28%,transparent)]";
 const guideLineClassName = "pos:absolute h:[1px] bg-color:[color-mix(in_oklab,currentColor_24%,transparent)] transform-origin:left";
 // Static guides keep each computed motion-path value inspectable without timing-dependent animation.
 const motionGuideClassNames = {
   box: `pos:absolute i:0 ${guideStrokeClassName}`,
-  circle: `pos:absolute w:[64px] h:[64px] rd:9999px ${guideStrokeClassName}`,
+  circle: `pos:absolute w:[64px] h:[64px] rd:100% ${guideStrokeClassName}`,
   diagonal: `${guideLineClassName} i-l:50% i-t:50% w:[36px] rotate:-45`,
   horizontal: `${guideLineClassName} i-l:50% i-t:50% w:50%`,
   "auto-horizontal": `${guideLineClassName} i-l:[calc(50%_-_8px)] i-t:[calc(50%_-_8px)] w:[calc(50%_+_8px)]`,

@@ -67,7 +67,7 @@ const gapRuleVisibilityItemsValues = [...c.gapRuleVisibilityItemsValues, "$visib
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
 const borderRadiusSidePrefixes = ["rd-t", "rd-r", "rd-b", "rd-l", "rd-s", "rd-e", "rd-u", "rd-n"];
 const borderRadiusCornerPrefixes = ["rd-tl", "rd-tr", "rd-br", "rd-bl", "rd-ss", "rd-se", "rd-es", "rd-ee"];
-const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "$edgeRadius"] as const;
+const borderRadiusValues = [...c.borderRadiusValues, "100%", "10px", "[10px_20px]", "$edgeRadius"] as const;
 const borderRadiusShorthandValues = [...borderRadiusValues, "[10px_20px/30px_40px]"] as const;
 const cornerSidePrefixes = ["corner-t", "corner-r", "corner-b", "corner-l", "corner-s", "corner-e", "corner-u", "corner-n"];
 const cornerNamePrefixes = ["corner-tl", "corner-tr", "corner-br", "corner-bl", "corner-ss", "corner-se", "corner-es", "corner-ee"];
@@ -75,7 +75,7 @@ const cornerPrefixes = ["corner", ...cornerSidePrefixes, ...cornerNamePrefixes];
 const cornerShapePrefixes = ["corner-shape", ...cornerSidePrefixes.map((prefix) => `${prefix}-shape`), ...cornerNamePrefixes.map((prefix) => `${prefix}-shape`)];
 const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "squircle"] as const;
 const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape"] as const;
-const cornerValues = [...c.borderRadiusValues, ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner"] as const;
+const cornerValues = [...c.borderRadiusValues, "100%", "10px", ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner"] as const;
 const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%)_padding-box,_inset(10%)_content-box]", "$borderShape"] as const;
 const gapDecorationStatus = { tier: "experimental", browserGate: "CSS gap decorations are a draft feature with limited browser support." } as const;
 const borderShapeStatus = { tier: "experimental", browserGate: "CSS Borders Level 4 shape controls have limited browser support." } as const;
