@@ -170,8 +170,8 @@ const groupedCssKeywordProperties = {
     aliasDataValue: "position-bare-values",
     aliasTitle: "bare position values",
     prefixedDataValue: "position-prefixed-values",
-    prefixedPrefix: "position:",
-    prefixedTitle: "position:* forms",
+    prefixedPrefix: "pos:",
+    prefixedTitle: "pos:* forms",
   },
   visibility: {
     aliasDataValue: "visibility-aliases",

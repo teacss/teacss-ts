@@ -1554,11 +1554,11 @@ export function BorderImageWidthDemo() {
   function WidthSample({ className, children }: { className: string; children: ReactNode }) {
     return (
       <div className="d:inline-grid gap:[10px] justify-items:center p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
-        <div className="position:relative">
+        <div className="pos:relative">
           <div className={`${borderImageBoxClassName} w:[220px] h:[104px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-width-box="">
             {children}
           </div>
-          <div aria-hidden="true" className="position:absolute i:0 border:[1px_dashed_currentColor] opacity:70 pointer-events:none" />
+          <div aria-hidden="true" className="pos:absolute i:0 border:[1px_dashed_currentColor] opacity:70 pointer-events:none" />
         </div>
         <span className="font-size:[12px] opacity:70">Dashed line = same border box · color = painted band</span>
       </div>
@@ -1589,11 +1589,11 @@ export function BorderImageOutsetDemo() {
   function OutsetSample({ className, children }: { className: string; children: ReactNode }) {
     return (
       <div className="d:inline-grid gap:[10px] justify-items:center p:6x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
-        <div className="position:relative">
+        <div className="pos:relative">
           <div className={`${borderImageBoxClassName} w:[184px] h:[76px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-outset-box="">
             {children}
           </div>
-          <div aria-hidden="true" className="position:absolute i:0 border:[1px_dashed_currentColor] opacity:70 pointer-events:none" />
+          <div aria-hidden="true" className="pos:absolute i:0 border:[1px_dashed_currentColor] opacity:70 pointer-events:none" />
         </div>
         <span className="font-size:[12px] opacity:70">Dashed line = unchanged border box</span>
       </div>

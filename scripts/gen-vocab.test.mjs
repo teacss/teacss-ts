@@ -110,7 +110,7 @@ describe("gen-vocab script", () => {
     expect(mismatchedGlobals).toEqual([]);
     expect(generatedClasses.length).toEqual(20_362);
     expect(new Set(generatedClasses).size).toEqual(19_798);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("fc7adb6f069b187ad66b4ad50330392a866d594dbad169a8b6112bb87c619152");
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("b351a558b6aae56736625a17db0faa71bf08792651a9b39205aeda966dc37832");
   });
 
   it("leaves bare-name shortcuts out of the property vocabulary", () => {
@@ -193,7 +193,7 @@ describe("gen-vocab script", () => {
   it("keeps canonical representatives and omits stale entries for every cleaned non-typography family", () => {
     const tokens = new Set(Object.keys(categories).flatMap(authoredTokens));
     const staleRepresentatives = ["grid-auto-columns:1c", "grid-auto-rows:1c", "inherit", "blur:7x", "perspective:near", "perspective:-100", "perspective:50%", "transform:gpu", "i-shadow:3x", "text-shadow:6x", "property:transform"];
-    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "position:relative", "blur:6x", "perspective:800", "transform:none", "inset-shadow:3x", "text-shadow:5x", "transition-property:transform"];
+    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "pos:relative", "blur:6x", "perspective:800", "transform:none", "inset-shadow:3x", "text-shadow:5x", "transition-property:transform"];
 
     expect(staleRepresentatives.filter((token) => tokens.has(token))).toEqual([]);
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);
@@ -374,9 +374,9 @@ describe("gen-vocab script", () => {
   });
 
   it("publishes only the prefixed position values, the bare keywords having been retired", () => {
-    expect(tables.layouts.position.find((row) => row.class === "position:static")?.css).toEqual("position:static;");
-    expect(tables.layouts.position.find((row) => row.class === "position:relative")?.css).toEqual("position:relative;");
-    expect(tables.layouts.position.find((row) => row.class === "position:sticky")?.css).toEqual("position:sticky;");
+    expect(tables.layouts.position.find((row) => row.class === "pos:static")?.css).toEqual("position:static;");
+    expect(tables.layouts.position.find((row) => row.class === "pos:relative")?.css).toEqual("position:relative;");
+    expect(tables.layouts.position.find((row) => row.class === "pos:sticky")?.css).toEqual("position:sticky;");
     for (const retired of ["static", "relative", "absolute", "fixed", "sticky"]) {
       expect(tables.layouts.position.find((row) => row.class === retired)).toEqual(undefined);
     }

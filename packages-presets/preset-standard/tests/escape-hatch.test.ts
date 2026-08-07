@@ -62,7 +62,7 @@ describe("escape hatch direct rules", () => {
   const cases: ReadonlyArray<readonly [token: string, css: string]> = [
     ["position-vis:[anchors-visible]", ".position-vis\\:\\[anchors-visible\\]{position-visibility:anchors-visible;}"],
     ["box-sizing:[content-box]", ".box-sizing\\:\\[content-box\\]{box-sizing:content-box;}"],
-    ["position:[sticky]", ".position\\:\\[sticky\\]{position:sticky;}"],
+    ["pos:[sticky]", ".pos\\:\\[sticky\\]{position:sticky;}"],
     ["float:[inline-start]", ".float\\:\\[inline-start\\]{float:inline-start;}"],
     ["clear:[both]", ".clear\\:\\[both\\]{clear:both;}"],
     ["vis:[collapse]", ".vis\\:\\[collapse\\]{visibility:collapse;}"],
@@ -74,7 +74,7 @@ describe("escape hatch direct rules", () => {
     ["break-after:[recto]", ".break-after\\:\\[recto\\]{break-after:recto;}"],
     ["break-inside:[avoid-column]", ".break-inside\\:\\[avoid-column\\]{break-inside:avoid-column;}"],
     ["box-decoration-break:[clone]", ".box-decoration-break\\:\\[clone\\]{box-decoration-break:clone;}"],
-    ["position:$mode", ".position\\:\\$mode{position:var(--mode);}"],
+    ["pos:$mode", ".pos\\:\\$mode{position:var(--mode);}"],
   ];
 
   for (const [token, css] of cases) {

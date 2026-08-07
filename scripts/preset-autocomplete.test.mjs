@@ -42,7 +42,7 @@ describe("preset-standard autocomplete", () => {
     for (const prefix of ["stat", "rela", "abso", "fixe", "stick"]) {
       expect(await autocomplete.suggest(prefix)).toEqual([]);
     }
-    expect((await autocomplete.suggest("position:")).includes("position:absolute")).toEqual(true);
+    expect((await autocomplete.suggest("pos:")).includes("pos:absolute")).toEqual(true);
     expect(await autocomplete.suggest("trun")).toEqual(["truncate"]);
     expect(await autocomplete.suggest("skel")).toEqual(["skeleton"]);
     expect(await autocomplete.suggest("csta")).toEqual([]);
