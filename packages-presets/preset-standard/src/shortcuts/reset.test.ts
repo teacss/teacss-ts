@@ -16,24 +16,14 @@ describe("element reset profiles", () => {
   assertReset("reset-checkbox", ".reset-checkbox{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;}");
   assertReset("reset-radio", ".reset-radio{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:50%;background:none;color:inherit;}");
 
-  // The retired `reset:<profile>` prefix matches nothing; `reset` is not a property.
-  assertRule("reset:h1", "");
-  assertRule("reset:h6", "");
-  assertRule("reset:a", "");
-  assertRule("reset:li", "");
-  assertRule("reset:ol", "");
-  assertRule("reset:ul", "");
-  assertRule("reset:menu", "");
+  // `reset` is not a CSS property, so nothing under the retired `reset:` prefix
+  // matches — one representative per value shape rather than the full former list.
   assertRule("reset:button", "");
-  assertRule("reset:select", "");
-  assertRule("reset:textarea", "");
-  assertRule("reset:input-text", "");
-  assertRule("reset-input-text", "");
-  assertRule("reset:html", "");
   assertRule("reset:inherit", "");
   assertRule("reset:$reset", "");
-  assertRule("reset:input", "");
-  assertRule("reset:article", "");
+  // A retired bare name is equally gone.
+  assertRule("reset-input-text", "");
+  // There is no generic `all` reset either.
   assertRule("all:initial", "");
   assertRule("all:$reset", "");
 

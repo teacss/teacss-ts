@@ -137,58 +137,6 @@ function exampleGroupsFromDemoSections(children: ReactNode, title: ReactNode, no
   return groups;
 }
 
-const groupedCssKeywordProperties = {
-  "box-sizing": {
-    aliasDataValue: "box-sizing-aliases",
-    aliasTitle: "box-sizing aliases",
-    prefixedDataValue: "box-sizing",
-    prefixedPrefix: "box-sizing:",
-    prefixedTitle: "box-sizing",
-  },
-  clear: {
-    aliasDataValue: "clear-aliases",
-    aliasTitle: "clear aliases",
-    prefixedDataValue: "clear",
-    prefixedPrefix: "clear:",
-    prefixedTitle: "clear",
-  },
-  display: {
-    aliasDataValue: "display",
-    aliasTitle: "display",
-    prefixedDataValue: "display",
-    prefixedPrefix: "d:",
-    prefixedTitle: "display",
-  },
-  float: {
-    aliasDataValue: "float-aliases",
-    aliasTitle: "float aliases",
-    prefixedDataValue: "float",
-    prefixedPrefix: "float:",
-    prefixedTitle: "float",
-  },
-  position: {
-    aliasDataValue: "position-bare-values",
-    aliasTitle: "bare position values",
-    prefixedDataValue: "position-prefixed-values",
-    prefixedPrefix: "pos:",
-    prefixedTitle: "pos:* forms",
-  },
-  visibility: {
-    aliasDataValue: "visibility-aliases",
-    aliasTitle: "visibility aliases",
-    prefixedDataValue: "visibility",
-    prefixedPrefix: "vis:",
-    prefixedTitle: "visibility",
-  },
-  "z-index": {
-    aliasDataValue: "z-index-aliases",
-    aliasTitle: "z-index aliases",
-    prefixedDataValue: "z-index",
-    prefixedPrefix: "z-index:",
-    prefixedTitle: "z-index",
-  },
-} as const;
-
 const groupedPrefixReferenceProperties = {
   inset: [
     { title: "inset", dataValue: "i", prefix: "i:" },
@@ -221,24 +169,6 @@ const groupedPrefixReferenceProperties = {
     { title: "overflow-clip-margin-left", dataValue: "overflow-m-l", prefix: "overflow-m-l:" },
   ],
 } as const;
-
-function groupedCssKeywordSections(property: string, rows: readonly GeneratedGuidanceRow[]) {
-  const group = groupedCssKeywordProperties[property as keyof typeof groupedCssKeywordProperties];
-  if (!group) return null;
-
-  return [
-    {
-      title: group.prefixedTitle,
-      dataValue: group.prefixedDataValue,
-      rows: referenceRows(rows.filter((row) => row.className.startsWith(group.prefixedPrefix))),
-    },
-    {
-      title: group.aliasTitle,
-      dataValue: group.aliasDataValue,
-      rows: referenceRows(rows.filter((row) => !row.className.includes(":"))),
-    },
-  ].filter((section) => section.rows.length > 0);
-}
 
 function groupedPrefixReferenceSections(property: string, rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] | null {
   const groups = groupedPrefixReferenceProperties[property as keyof typeof groupedPrefixReferenceProperties];
@@ -387,7 +317,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   }
 
   if (cssKeywordRows.length) {
-    const cssKeywordSections = groupRowsByCssProperty ? cssPropertyReferenceSections(cssKeywordRows) : (groupedPrefixReferenceSections(property, cssKeywordRows) ?? groupedCssKeywordSections(property, cssKeywordRows));
+    const cssKeywordSections = groupRowsByCssProperty ? cssPropertyReferenceSections(cssKeywordRows) : groupedPrefixReferenceSections(property, cssKeywordRows);
     if (cssKeywordSections) {
       groups.push({
         title: cssKeywordTitle,
