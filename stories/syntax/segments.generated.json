@@ -610,10 +610,10 @@
         ]
       },
       {
-        "text": "position:relative",
+        "text": "pos:relative",
         "segments": [
           {
-            "text": "position",
+            "text": "pos",
             "role": "property"
           },
           {

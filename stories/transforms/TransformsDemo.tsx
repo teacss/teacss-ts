@@ -14,12 +14,12 @@ const transformsTable = transformsGeneratedTable as GeneratedVocabTable;
 
 const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
 const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:#0f766e`;
-const transformStageBaseClassName = "position:relative d:grid place-items:center min-w:0 max-w:full outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const transformStageBaseClassName = "pos:relative d:grid place-items:center min-w:0 max-w:full outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]", vertical: "h:[190px]", origin: "h:[220px]" } as const;
 const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:full";
 const transformWideRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap:3x min-w:0 max-w:full";
-const transformGhostClassName = "position:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
-const transformLabelClassName = "position:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
+const transformGhostClassName = "pos:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
+const transformLabelClassName = "pos:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const transformParentClassName = "w:full h:full d:grid place-items:center min-w:0";
 
 type TransformStageHeight = keyof typeof transformStageHeightClassNames;
@@ -161,16 +161,16 @@ function PerspectiveSample({ className, label, value }: { className: string; lab
   );
 }
 
-const depthSceneClassName = "position:relative w:[80px] h:[56px]";
-const depthFrontClassName = `${transformBoxLayoutClassName} position:absolute i:0 translate-z:[28px] bg-color:#0f766e`;
-const depthBackClassName = `${transformBoxLayoutClassName} position:absolute i:0 translate-z:[-28px] bg-color:#0ea5e9`;
+const depthSceneClassName = "pos:relative w:[80px] h:[56px]";
+const depthFrontClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[28px] bg-color:#0f766e`;
+const depthBackClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-28px] bg-color:#0ea5e9`;
 
 function ScaleZSample({ className, label }: { className: string; label: string }) {
   return (
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="scale-z-depth">
       <p className={transformLabelClassName}>{label}</p>
       <div className={`${depthSceneClassName} transform-style:preserve-3d rotate-y:45`} data-depth-rotator="">
-        <div className={`position:relative w:full h:full transform-style:preserve-3d ${className}`} data-depth-group="">
+        <div className={`pos:relative w:full h:full transform-style:preserve-3d ${className}`} data-depth-group="">
           <div className={depthFrontClassName} data-depth-layer="front">
             front
           </div>
@@ -188,10 +188,10 @@ function TransformStyleDepthSample({ className, label }: { className: string; la
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="transform-style-depth">
       <p className={transformLabelClassName}>{label}</p>
       <div className={`${depthSceneClassName} rotate-y:35 ${className}`} data-depth-group="">
-        <div className={`${transformBoxLayoutClassName} position:absolute i:0 translate-z:[36px] bg-color:#0f766e`} data-depth-layer="front">
+        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[36px] bg-color:#0f766e`} data-depth-layer="front">
           front
         </div>
-        <div className={`${transformBoxLayoutClassName} position:absolute i:0 translate-z:[-20px] bg-color:#0ea5e9`} data-depth-layer="back">
+        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-20px] bg-color:#0ea5e9`} data-depth-layer="back">
           back
         </div>
       </div>

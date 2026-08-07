@@ -123,15 +123,15 @@ describe("StandardGeneratedTokenReference", () => {
     const rows = [
       standardGeneratedReferenceRow("relative", "position:relative;", "Uses the bare relative value."),
       standardGeneratedReferenceRow("absolute", "position:absolute;", "Uses the bare absolute value."),
-      standardGeneratedReferenceRow("position:relative", "position:relative;", "Uses the prefixed relative value."),
-      standardGeneratedReferenceRow("position:absolute", "position:absolute;", "Uses the prefixed absolute value."),
+      standardGeneratedReferenceRow("pos:relative", "position:relative;", "Uses the prefixed relative value."),
+      standardGeneratedReferenceRow("pos:absolute", "position:absolute;", "Uses the prefixed absolute value."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="position-test" property="position" rows={rows} />);
 
     expect(html.includes('data-reference-subgroup="position-prefixed-values"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="position-bare-values"')).toEqual(true);
-    expect(html.includes(">position:* forms</p>")).toEqual(true);
+    expect(html.includes(">pos:* forms</p>")).toEqual(true);
     expect(html.includes(">bare position values</p>")).toEqual(true);
     expect(html.includes("position aliases")).toEqual(false);
   });

@@ -153,7 +153,7 @@ describe("@teacss/bun plugin", () => {
     writeFileSync(join(projectRoot, "node_modules", "fixture", "content.html"), '<div class="p:1"></div>\n');
     writeFileSync(join(projectRoot, "dist", "content.html"), '<div class="m:2"></div>\n');
     writeFileSync(join(projectRoot, "build", "content.html"), '<div class="d:grid"></div>\n');
-    writeFileSync(join(projectRoot, "storybook-static", "content.html"), '<div class="position:absolute"></div>\n');
+    writeFileSync(join(projectRoot, "storybook-static", "content.html"), '<div class="pos:absolute"></div>\n');
 
     try {
       const out = await Bun.build({
@@ -166,7 +166,7 @@ describe("@teacss/bun plugin", () => {
       expect(css.includes(".p\\:1")).toEqual(true);
       expect(css.includes(".m\\:2")).toEqual(true);
       expect(css.includes(".d\\:grid")).toEqual(true);
-      expect(css.includes(".position\\:absolute")).toEqual(true);
+      expect(css.includes(".pos\\:absolute")).toEqual(true);
     } finally {
       rmSync(projectRoot, { recursive: true, force: true });
     }

@@ -144,7 +144,7 @@ export const categories: Record<string, VocabGroup[]> = {
   layouts: [
     { property: "display", prefixes: ["d"], values: [...c.displayValues, "[inline_flow-root]", "$display"], globals: true },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues, globals: true },
-    { property: "position", prefixes: ["position"], values: c.positionValues, globals: true },
+    { property: "position", prefixes: ["pos"], values: c.positionValues, globals: true },
     { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues, globals: true },
     { property: "float", prefixes: ["float"], values: c.floatValues, globals: true },
     { property: "clear", prefixes: ["clear"], values: c.clearValues, globals: true },

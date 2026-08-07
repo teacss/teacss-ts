@@ -378,7 +378,7 @@ const overlaps = defineOverlaps({
   // Layout
   d: "display",
   "box-sizing": sameAtom,
-  position: [...positionAtoms],
+  pos: [...positionAtoms],
   "position-anchor": sameAtom,
   vis: "visibility",
   flex: flexAtoms,

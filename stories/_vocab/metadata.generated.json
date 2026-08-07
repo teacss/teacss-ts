@@ -444,7 +444,7 @@
         "global": true
       },
       "prefixForms": {
-        "position": {
+        "pos": {
           "arbitrary": true,
           "variable": true,
           "global": true

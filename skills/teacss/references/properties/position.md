@@ -6,4 +6,4 @@ Chooses how the element participates in layout and whether inset offsets can mov
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `position:` | named forms `static`, `fixed`, `absolute`, `relative`, `sticky`; CSS-wide keywords | `position:static`, `position:fixed`, `position:absolute` |
+| `pos:` | named forms `static`, `fixed`, `absolute`, `relative`, `sticky`; CSS-wide keywords | `pos:static`, `pos:fixed`, `pos:absolute` |
