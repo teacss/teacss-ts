@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ResetDemo } from "./ResetDemo";
 
 describe("ResetDemo", () => {
-  it("presents the six bare-name profiles over the shared preflight", () => {
+  it("presents the eight bare-name profiles over the shared preflight", () => {
     const html = renderToStaticMarkup(<ResetDemo />);
 
     expect(html.includes('class="reset-heading" data-reset-profile="heading" role="presentation"')).toEqual(true);

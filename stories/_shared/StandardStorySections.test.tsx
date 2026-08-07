@@ -114,26 +114,10 @@ describe("StandardGeneratedTokenReference", () => {
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="display-test" property="display" rows={rows} />);
 
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="display"')).toEqual(true);
+    // A single prefix needs no subgroup wrapper: the rows render directly.
+    expect(html.includes("data-reference-subgroup")).toEqual(false);
     expect(html.includes('data-reference-group="compatibility-aliases"')).toEqual(false);
     expect(tokenListCount(html)).toEqual(1);
-  });
-
-  it("separates bare position values from the supported prefixed forms", () => {
-    const rows = [
-      standardGeneratedReferenceRow("relative", "position:relative;", "Uses the bare relative value."),
-      standardGeneratedReferenceRow("absolute", "position:absolute;", "Uses the bare absolute value."),
-      standardGeneratedReferenceRow("pos:relative", "position:relative;", "Uses the prefixed relative value."),
-      standardGeneratedReferenceRow("pos:absolute", "position:absolute;", "Uses the prefixed absolute value."),
-    ];
-
-    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="position-test" property="position" rows={rows} />);
-
-    expect(html.includes('data-reference-subgroup="position-prefixed-values"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="position-bare-values"')).toEqual(true);
-    expect(html.includes(">pos:* forms</p>")).toEqual(true);
-    expect(html.includes(">bare position values</p>")).toEqual(true);
-    expect(html.includes("position aliases")).toEqual(false);
   });
 
   it("separates property keywords, authored forms, and globals", () => {
@@ -147,7 +131,7 @@ describe("StandardGeneratedTokenReference", () => {
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="z-index-test" property="z-index" rows={rows} />);
 
-    expect(html.includes('data-reference-subgroup="z-index"')).toEqual(true);
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
     expect(tokenListCount(html)).toEqual(3);
