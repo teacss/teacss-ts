@@ -280,7 +280,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`place-items`](place-items.md) | `place-items:` |
 | [`place-self`](place-self.md) | `place-self:` |
 | [`pointer-events`](pointer-events.md) | `pointer-events:` |
-| [`position`](position.md) | bare token, `position:` |
+| [`position`](position.md) | `position:` |
 | [`position-anchor`](position-anchor.md) | `position-anchor:` |
 | [`position-area`](position-area.md) | `position-area:` |
 | [`position-try`](position-try.md) | `position-try:` |

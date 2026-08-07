@@ -504,14 +504,14 @@ function PositionStickySample({ className }: { className: string }) {
 const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Normal and relative flow",
-    note: "static keeps the normal flow box and ignores inset offsets. relative keeps its slot but can be nudged by inset utilities.",
+    note: "position:static keeps the normal flow box and ignores inset offsets. position:relative keeps its slot but can be nudged by inset utilities.",
     samples: [
       {
         key: "position-flow",
         node: (
           <div className={samplesClassName}>
-            <PositionFlowSample className="static" label="static" />
-            <PositionFlowSample className="relative" label="relative" />
+            <PositionFlowSample className="position:static" label="position:static" />
+            <PositionFlowSample className="position:relative" label="position:relative" />
           </div>
         ),
       },
@@ -519,24 +519,24 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Absolute positioning",
-    note: "absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
+    note: "position:absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
     samples: [
       {
         key: "position-absolute",
-        node: <PositionCornerSample containerClassName="relative" childClassName="absolute" />,
+        node: <PositionCornerSample containerClassName="position:relative" childClassName="position:absolute" />,
       },
     ],
   },
   {
     title: "Viewport and sticky layers",
-    note: "fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. sticky flows normally until the scroll container reaches the chosen inset.",
+    note: "position:fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. position:sticky flows normally until the scroll container reaches the chosen inset.",
     samples: [
       {
         key: "position-layered",
         node: (
           <div className={samplesClassName}>
-            <PositionFixedSample className="fixed" />
-            <PositionStickySample className="sticky" />
+            <PositionFixedSample className="position:fixed" />
+            <PositionStickySample className="position:sticky" />
           </div>
         ),
       },

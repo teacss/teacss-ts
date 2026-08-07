@@ -38,11 +38,11 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("vsta")).toEqual(["vstack"]);
     expect(await autocomplete.suggest("cent")).toEqual(["centered"]);
     expect(await autocomplete.suggest("inline-c")).toEqual(["inline-centered"]);
-    expect(await autocomplete.suggest("stat")).toEqual(["static"]);
-    expect(await autocomplete.suggest("rela")).toEqual(["relative"]);
-    expect(await autocomplete.suggest("abso")).toEqual(["absolute"]);
-    expect(await autocomplete.suggest("fixe")).toEqual(["fixed"]);
-    expect(await autocomplete.suggest("stick")).toEqual(["sticky"]);
+    // The bare position keywords are retired: only the property:value form exists.
+    for (const prefix of ["stat", "rela", "abso", "fixe", "stick"]) {
+      expect(await autocomplete.suggest(prefix)).toEqual([]);
+    }
+    expect((await autocomplete.suggest("position:")).includes("position:absolute")).toEqual(true);
     expect(await autocomplete.suggest("trun")).toEqual(["truncate"]);
     expect(await autocomplete.suggest("skel")).toEqual(["skeleton"]);
     expect(await autocomplete.suggest("csta")).toEqual([]);
@@ -82,20 +82,17 @@ describe("preset-standard autocomplete", () => {
     const bareUtilities = (await enumeratedTokensPromise).filter((token) => !token.includes(":")).sort();
 
     expect(bareUtilities).toEqual([
-      "absolute",
       "backdrop-grayscale",
       "backdrop-invert",
       "backdrop-sepia",
       "centered",
       "divide-x",
       "divide-y",
-      "fixed",
       "hstack",
       "inline-centered",
       "mask-g-conic",
       "mask-g-linear",
       "mask-g-radial",
-      "relative",
       "reset-button",
       "reset-checkbox",
       "reset-heading",
@@ -109,13 +106,10 @@ describe("preset-standard autocomplete", () => {
       "space-c-reverse",
       "space-x-reverse",
       "space-y-reverse",
-      "static",
-      "sticky",
       "truncate",
       "vstack",
     ]);
-    const documentedBareTokens = `static relative absolute fixed sticky
-hstack vstack centered inline-centered
+    const documentedBareTokens = `hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input

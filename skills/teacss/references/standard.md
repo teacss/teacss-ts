@@ -220,7 +220,6 @@ as `bg-color:$brand|#0f766e`.
 The complete Standard no-colon vocabulary is:
 
 ```txt
-static relative absolute fixed sticky
 hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list
