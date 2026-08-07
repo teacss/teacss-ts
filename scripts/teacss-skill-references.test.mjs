@@ -32,6 +32,35 @@ function includesExactCondition(source, token) {
   return new RegExp(`${escaped}(?![\\w\\-/\\[])`).test(source);
 }
 
+// Bare Standard tokens carry no colon, so the token shape below cannot spot them.
+const BARE_TOKENS = new Set(["hstack", "vstack", "centered", "inline-centered", "truncate", "skeleton", "divide-x", "divide-y", "reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"]);
+// `<name>`, `…`, and a capitalized stand-in such as `line-clamp:N` mark a
+// placeholder the reader fills in; `$` and `&` are not generatable alone.
+const PLACEHOLDER = /[<>…&$A-Z]/;
+const TOKEN = /^[a-z][a-z\d-]*:[^\s]+$/;
+
+/**
+ * Every class a reader could copy out of a guidance page: inline code spans,
+ * `class` attributes in HTML examples, and quoted class strings in TypeScript
+ * examples. Each span splits on whitespace so multi-token examples are checked
+ * token by token.
+ */
+function guidanceTokens(source) {
+  const spans = [];
+  for (const match of source.matchAll(/`([^`\n]+)`/g)) spans.push(match[1]);
+  for (const match of source.matchAll(/class(?:Name)?="([^"]*)"/g)) spans.push(match[1]);
+  for (const match of source.matchAll(/^\s*"([^"]+)",?$/gm)) spans.push(match[1]);
+  const tokens = new Set();
+  for (const span of spans) {
+    for (const raw of span.split(/\s+/)) {
+      const token = raw.replaceAll("\\|", "|").replace(/[.,;]+$/, "");
+      if (!token || PLACEHOLDER.test(token)) continue;
+      if (TOKEN.test(token) || BARE_TOKENS.has(token)) tokens.add(token);
+    }
+  }
+  return tokens;
+}
+
 function propertyExamples(source) {
   const examples = [];
   for (const line of source.split("\n")) {
@@ -305,6 +334,23 @@ describe("TeaCSS skill", () => {
     expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 
+  it("keeps design guidance decision-shaped and executable", async () => {
+    const design = read(join(referencesDir, "design.md"));
+    const patterns = read(join(referencesDir, "patterns.md"));
+    const required = ["outer = inner + padding", "@focus-visible", "@motion-reduce", "@user-invalid", "@transparency-reduce", "@container-md", "shadow-outline-width:2"];
+    // Retired spellings and other-framework habits that would emit nothing.
+    const forbidden = [/\bposition:(?:static|relative|absolute|fixed|sticky)\b/, /\bshadow-(?:sm|md|lg)\b/, /\brounded-/, /\bhover:[a-z-]+:/, /\bmd:[a-z-]+:/];
+    const tokens = [...new Set([...guidanceTokens(design), ...guidanceTokens(patterns)])];
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
+
+    expect(design.includes("](patterns.md)")).toEqual(true);
+    expect(required.filter((phrase) => !`${design}\n${patterns}`.includes(phrase))).toEqual([]);
+    expect(forbidden.filter((pattern) => pattern.test(`${design}\n${patterns}`))).toEqual([]);
+    expect(tokens.length > 150).toEqual(true);
+    expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
+  });
+
   it("keeps published Markdown and MDX self-contained", () => {
     const broken = [];
     const escaped = [];
@@ -358,10 +404,12 @@ describe("TeaCSS skill", () => {
     const propertyFiles = markdownFiles(propertiesDir);
     const primaryFiles = allFiles.filter((path) => !path.startsWith(`${propertiesDir}/`));
     const propertySizes = propertyFiles.map((path) => statSync(path).size);
-    const primaryBytes = primaryFiles.reduce((total, path) => total + statSync(path).size, 0);
+    const primarySizes = primaryFiles.map((path) => statSync(path).size);
+    const primaryBytes = primarySizes.reduce((total, size) => total + size, 0);
     const propertyBytes = propertySizes.reduce((total, size) => total + size, 0);
 
-    expect(primaryBytes < 70_000).toEqual(true);
+    expect(primaryBytes < 95_000).toEqual(true);
+    expect(Math.max(...primarySizes) < 17_000).toEqual(true);
     expect(propertyBytes < 350_000).toEqual(true);
     expect(Math.max(...propertySizes) < 45_000).toEqual(true);
     expect(statSync(join(skillDir, "SKILL.md")).size < 6_000).toEqual(true);
