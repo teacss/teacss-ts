@@ -98,6 +98,21 @@ describe("value handlers (individual)", () => {
     expect(v.bracket("nope")).toBeUndefined();
   });
 
+  it("cssvar: rejects a fallback that could break out of the declaration", () => {
+    // The fallback is spliced into `var(…, …)`, so it gets the bracket guard.
+    expect(v.cssvar("$a|)}html{display:none}")).toBeUndefined();
+    expect(v.cssvar("$a|;color:red")).toBeUndefined();
+    expect(v.cssvar("$a|1px;position:fixed")).toBeUndefined();
+    expect(v.cssvar("$a|1px/*")).toBeUndefined();
+    expect(v.cssvar("$a|1px*/")).toBeUndefined();
+    expect(v.cssvar("$a|calc(1px")).toBeUndefined();
+    expect(v.cssvar("$a|1px)")).toBeUndefined();
+    // Balanced structure and a closed comment stay writable.
+    expect(v.cssvar("$a|calc(1px_+_2px)")).toBe("var(--a, calc(1px_+_2px))");
+    expect(v.cssvar("$a|1px/*x*/")).toBe("var(--a, 1px/*x*/)");
+    expect(v.cssvar("$a|url(data:image/png;base64,iVBORw0KGgo=)")).toBe("var(--a, url(data:image/png;base64,iVBORw0KGgo=))");
+  });
+
   it("cssvar: $name with pipe fallback", () => {
     expect(v.cssvar("$foo")).toBe("var(--foo)");
     expect(v.cssvar("$foo|red")).toBe("var(--foo, red)");

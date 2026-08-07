@@ -599,8 +599,10 @@ describe("@teacss/bun watchTeacssBuild", () => {
       expect(session.error instanceof Error).toEqual(true);
       expect(buildCalls).toEqual(0);
 
-      writeFileSync(missingPreset, 'export default { name: "recovered", rules: [] };\n');
-      await waitForBuildVersion(session, 1);
+      // Creating the missing preset is a single notification, and a native
+      // recursive watcher may drop it under load — rewrite until the rebuild
+      // is observable, like the config-graph recovery test below.
+      await rewriteUntilObserved(missingPreset, 'export default { name: "recovered", rules: [] };\n', () => session != null && session.version >= 1, "the recovered preset rebuild");
       expect(session.result).toEqual(successful);
       expect(session.error).toEqual(undefined);
     } finally {

@@ -42,6 +42,11 @@ function hasBalancedSquareBrackets(value: string): boolean {
   return depth === 0;
 }
 
+/**
+ * Emitted declaration values must not be able to break out of their rule.
+ * Shared by every path that splices caller text into a declaration: bracket
+ * values and `$name|fallback` fallbacks.
+ */
 // Emitted declaration values must not be able to break out of their rule: an
 // unclosed `(` swallows the closing brace and every following rule, an
 // unbalanced `{`/`}` or a top-level `;` splices new declarations or rules into
@@ -49,7 +54,7 @@ function hasBalancedSquareBrackets(value: string): boolean {
 // paren/brace depth 0 so `url(data:image/png;base64,…)` stays writable. Like
 // the bracket scan above, an unterminated quote replays its trailing region
 // without quote state instead of hiding the rest of the value.
-function hasSafeDeclarationStructure(value: string): boolean {
+export function hasSafeDeclarationStructure(value: string): boolean {
   const scan = (start: number, honorQuotes: boolean): boolean | number => {
     let depth = 0;
     let quote: string | undefined;
@@ -62,6 +67,14 @@ function hasSafeDeclarationStructure(value: string): boolean {
       }
       if (honorQuotes && (character === '"' || character === "'")) quote = character;
       else if (character === "\\") index++;
+      // A balanced comment is a legitimate part of a value (`[spin/*,*/,_pulse]`
+      // hides a comma). An unterminated `/*` comments out every rule that
+      // follows, and a stray `*/` closes a comment the value never opened.
+      else if (character === "/" && value[index + 1] === "*") {
+        const close = value.indexOf("*/", index + 2);
+        if (close === -1) return false;
+        index = close + 1;
+      } else if (character === "*" && value[index + 1] === "/") return false;
       else if (character === "(" || character === "{") depth++;
       else if (character === ")" || character === "}") {
         if (--depth < 0) return false;
@@ -101,6 +114,12 @@ function decodePlainArbitraryValue(value: string): string | undefined {
       case 123: // {
       case 125: // }
         return;
+      // `/` and `*` only matter next to each other: `/*` and `*/` are comment
+      // delimiters that would run past the value. Hand those to the full scan.
+      case 42: // *
+      case 47: // /
+        if (value.charCodeAt(index + 1) === 42 || value.charCodeAt(index + 1) === 47) return;
+        break;
     }
   }
 
@@ -264,8 +283,22 @@ function collectProtectedUnderscores(value: string): { indexes: ReadonlySet<numb
       continue;
     }
     const identifierEnd = consumeCssIdentifier(value, index);
-    if (identifierEnd == null || !hasIdentifierBoundary(value, index)) {
+    if (identifierEnd == null) {
       index++;
+      continue;
+    }
+    if (!hasIdentifierBoundary(value, index)) {
+      // `index` sits inside a name run that started earlier, and every inner
+      // segment ends at the same `identifierEnd`. Only a segment followed by
+      // `(` is a function call worth inspecting, so skip the run in one step
+      // instead of re-consuming it from each character — that retry made a
+      // value like `1px_1px_…` quadratic.
+      if (value[identifierEnd] !== "(") {
+        index = identifierEnd;
+        continue;
+      }
+      const lastUnderscore = value.lastIndexOf("_", identifierEnd - 1);
+      index = lastUnderscore > index ? lastUnderscore + 1 : identifierEnd;
       continue;
     }
 
