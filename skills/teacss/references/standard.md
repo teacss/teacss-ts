@@ -244,7 +244,6 @@ Do not infer another bare token from a CSS keyword.
 | `reset-list` | `list-style: none` — drops list markers on any list container |
 | `reset-button`, `reset-select`, `reset-textarea`, `reset-input` | neutralize a native control's appearance, display, radius, background, and typography |
 | `reset-checkbox`, `reset-radio` | neutralize a native box control without the typography half; the radius keeps each shape (square, round) |
-| `static`, `relative`, `absolute`, `fixed`, `sticky` | set the matching CSS `position` value |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
 | `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | reverse the edge used by the matching sibling `space-*:<size>` utility; they do not create a gap alone |
@@ -332,6 +331,7 @@ Common utilities whose Tailwind spelling does not survive translation:
 | `z-10` | `z-index:10` (`z:` is not a prefix) |
 | `top-0`, `inset-0` | `i-t:0`, `i:0` (`top:`, `right:`, `bottom:`, `left:` are not prefixes) |
 | `invisible` | `vis:hidden` (`visibility:` is not a prefix) |
+| `absolute`, `relative`, `sticky` | `pos:absolute`, `pos:relative`, `pos:sticky` (the bare keywords do not match) |
 | `gap-x-4`, `gap-y-4` | `gap-column:4`, `gap-row:4` (`gap-x:` does not match) |
 | `grid-cols-3` | `grid-columns:3` |
 | `col-span-2`, `col-span-full` | `grid-column-span:2`, `grid-column-span:full` |
