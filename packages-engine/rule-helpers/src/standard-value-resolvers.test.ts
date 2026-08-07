@@ -98,6 +98,13 @@ describe("value handlers (individual)", () => {
     expect(v.bracket("nope")).toBeUndefined();
   });
 
+  it("cssvar: rejects `@` in a name so it cannot absorb a condition", () => {
+    expect(v.cssvar("$a@_5")).toBeUndefined();
+    expect(v.cssvar("$a@hover")).toBeUndefined();
+    expect(v.cssvar("$a")).toBe("var(--a)");
+    expect(v.cssvar("$color-foreground")).toBe("var(--color-foreground)");
+  });
+
   it("cssvar: rejects a fallback that could break out of the declaration", () => {
     // The fallback is spliced into `var(…, …)`, so it gets the bracket guard.
     expect(v.cssvar("$a|)}html{display:none}")).toBeUndefined();

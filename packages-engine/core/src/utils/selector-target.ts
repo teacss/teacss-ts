@@ -1,0 +1,139 @@
+/**
+ * Structural validation for the target selector of a `@>li` / `@_p` / `@+span`
+ * condition.
+ *
+ * Core keeps the target verbatim so state written on the target survives
+ * (`@>li:hover`), which means whatever the class carries is what reaches the
+ * stylesheet. Text that cannot begin a compound selector — `@_5` produced the
+ * selector `.…\@_5 5` — makes the browser drop the whole rule, so the token
+ * must not match in the first place.
+ *
+ * This is CSS *syntax*, not preset vocabulary: it accepts one complex selector
+ * built from compounds and the three combinators a class token can spell. It
+ * deliberately does not know which type names, pseudo-classes, or attributes
+ * exist — that is the preset's business.
+ */
+
+const COMBINATORS = new Set([">", "+", "~"]);
+
+function isNameCharacter(character: string | undefined): boolean {
+  if (character === undefined) return false;
+  const code = character.charCodeAt(0);
+  return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || (code >= 48 && code <= 57) || character === "-" || character === "_" || code >= 0x80;
+}
+
+function isIdentifierStart(character: string | undefined): boolean {
+  if (character === undefined) return false;
+  const code = character.charCodeAt(0);
+  return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || character === "-" || character === "_" || code >= 0x80;
+}
+
+/** Consume a possibly escaped identifier, returning the index after it. */
+function consumeIdentifier(value: string, start: number): number | undefined {
+  let index = start;
+  if (value[index] === "\\") index += 2;
+  else if (isIdentifierStart(value[index])) index++;
+  else return;
+
+  while (index < value.length) {
+    if (value[index] === "\\") {
+      index += 2;
+      continue;
+    }
+    if (!isNameCharacter(value[index])) break;
+    index++;
+  }
+  return index > start ? index : undefined;
+}
+
+/** Consume a balanced `(…)` or `[…]` region, returning the index after it. */
+function consumeBalanced(value: string, start: number, open: string, close: string): number | undefined {
+  if (value[start] !== open) return;
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = start; index < value.length; index++) {
+    const character = value[index];
+    if (quote) {
+      if (character === "\\") index++;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === "\\") index++;
+    else if (character === '"' || character === "'") quote = character;
+    else if (character === open) depth++;
+    else if (character === close && --depth === 0) return index + 1;
+  }
+}
+
+/**
+ * Skip balanced `/* … *\/` comments, which a class token uses where a
+ * stylesheet would use whitespace. An unterminated comment is not skippable
+ * and leaves the index untouched so the caller rejects it.
+ */
+function skipComments(value: string, start: number): number {
+  let index = start;
+  while (value[index] === "/" && value[index + 1] === "*") {
+    const close = value.indexOf("*/", index + 2);
+    if (close === -1) return index;
+    index = close + 2;
+  }
+  return index;
+}
+
+/** Consume one compound selector, returning the index after it. */
+function consumeCompound(value: string, start: number): number | undefined {
+  let index = skipComments(value, start);
+  const bodyStart = index;
+  if (value[index] === "*" && !(value[index + 1] === "/" && index > start)) index++;
+  else {
+    const type = consumeIdentifier(value, index);
+    if (type !== undefined) index = type;
+  }
+
+  let parts = index > bodyStart ? 1 : 0;
+  while (index < value.length) {
+    const skipped = skipComments(value, index);
+    if (skipped !== index) {
+      index = skipped;
+      continue;
+    }
+    const character = value[index];
+    if (character === "." || character === "#") {
+      const name = consumeIdentifier(value, index + 1);
+      if (name === undefined) return;
+      index = name;
+    } else if (character === "[") {
+      const end = consumeBalanced(value, index, "[", "]");
+      if (end === undefined) return;
+      index = end;
+    } else if (character === ":") {
+      // A pseudo-element is split off before validation; a lone `:` here is a
+      // pseudo-class, optionally functional.
+      const name = consumeIdentifier(value, index + 1);
+      if (name === undefined) return;
+      index = name;
+      if (value[index] === "(") {
+        const end = consumeBalanced(value, index, "(", ")");
+        if (end === undefined) return;
+        index = end;
+      }
+    } else break;
+    parts++;
+  }
+  return parts > 0 ? index : undefined;
+}
+
+/** True when `target` is one complex selector that can begin a compound. */
+export function isValidTargetSelector(target: string): boolean {
+  if (!target) return false;
+  let index = 0;
+  for (;;) {
+    const end = consumeCompound(target, index);
+    if (end === undefined) return false;
+    index = skipComments(target, end);
+    if (index === target.length) return true;
+    if (!COMBINATORS.has(target[index])) return false;
+    index = skipComments(target, index + 1);
+    if (index === target.length) return false;
+  }
+}

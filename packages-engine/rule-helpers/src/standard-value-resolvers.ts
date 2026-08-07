@@ -202,7 +202,11 @@ export function cssvar(str: string): string | undefined {
   const name = fallbackSeparator === -1 ? body : body.slice(0, fallbackSeparator);
   const fallback = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
 
-  if (!name || /[,\s'"`;{}]/.test(name)) return;
+  // `@` starts the condition axis, so a name may not contain one: without this
+  // an unresolved condition (`rd:$a@_5`) is absorbed into the variable name and
+  // emits a rule for a property that can never resolve. Exotic names keep the
+  // bracket escape hatch (`[var(--a\\@b)]`).
+  if (!name || /[,@\s'"`;{}]/.test(name)) return;
   if (fallbackSeparator !== -1 && !fallback) return;
 
   // A fallback that is itself a `$var` token resolves recursively, so

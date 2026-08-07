@@ -21,6 +21,7 @@
 
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { toArray } from "./utils/basic";
+import { isValidTargetSelector } from "./utils/selector-target";
 
 function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
   let owner: object | null = source;
@@ -210,6 +211,10 @@ function resolveStructural(cond: ParsedCondition): ResolvedCondition | undefined
       if (combinator === undefined) return undefined;
       const target = cond.value.slice(1);
       const pseudoElementStart = findTopLevelPseudoElement(target);
+      // Text that cannot begin a compound selector would emit a rule the
+      // browser drops whole (`@_5` → `.…\@_5 5{…}`), so leave the condition
+      // unresolved and let the token go unmatched.
+      if (!isValidTargetSelector(pseudoElementStart === -1 ? target : target.slice(0, pseudoElementStart))) return undefined;
       if (pseudoElementStart === -1) return { combinator: `${combinator}${target}` };
       return {
         combinator: `${combinator}${target.slice(0, pseudoElementStart)}`,

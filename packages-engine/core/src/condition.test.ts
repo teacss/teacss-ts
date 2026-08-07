@@ -199,6 +199,26 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolveConditions(parseConditions([">li/* ::ignored [ */:after"])).resolved).toEqual([{ combinator: " > li/* ::ignored [ */", pseudoElement: ":after" }]);
   });
 
+  test("targets that cannot begin a compound selector stay unresolved", () => {
+    // `@_5` used to emit `.…\@_5 5{…}`, which the browser drops whole.
+    for (const target of ["_5", "_5<", "_x<", ">9", "_li,body", "_.", "_#", "_[a", "_:", "_li>", "_(a)", "_%x", "_li/*unterminated"]) {
+      expect(resolveConditions(parseConditions([target])).resolved).toEqual([]);
+    }
+  });
+
+  test("real target selectors keep resolving", () => {
+    expect(resolveConditions(parseConditions([">li"])).resolved).toEqual([{ combinator: " > li" }]);
+    expect(resolveConditions(parseConditions(["_p"])).resolved).toEqual([{ combinator: " p" }]);
+    expect(resolveConditions(parseConditions(["+span"])).resolved).toEqual([{ combinator: " + span" }]);
+    expect(resolveConditions(parseConditions(["~span"])).resolved).toEqual([{ combinator: " ~ span" }]);
+    expect(resolveConditions(parseConditions([">*"])).resolved).toEqual([{ combinator: " > *" }]);
+    expect(resolveConditions(parseConditions([">li:hover"])).resolved).toEqual([{ combinator: " > li:hover" }]);
+    expect(resolveConditions(parseConditions([">li.active"])).resolved).toEqual([{ combinator: " > li.active" }]);
+    expect(resolveConditions(parseConditions(["_.syntax-tag"])).resolved).toEqual([{ combinator: " .syntax-tag" }]);
+    expect(resolveConditions(parseConditions(['_input[type="text"]'])).resolved).toEqual([{ combinator: ' input[type="text"]' }]);
+    expect(resolveConditions(parseConditions([">li:not(.a)"])).resolved).toEqual([{ combinator: " > li:not(.a)" }]);
+  });
+
   test("negated target combinators stay unresolved", () => {
     const { resolved, unresolved } = resolveConditions(parseConditions(["!>li:hover"]));
     expect(resolved).toEqual([]);
