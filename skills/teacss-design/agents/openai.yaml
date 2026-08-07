@@ -1,0 +1,6 @@
+interface:
+  display_name: "TeaCSS Design"
+  short_description: "Design polished interfaces with TeaCSS classes"
+  default_prompt: "Use $teacss-design to review and improve this interface's color, type, surfaces, layout, and motion."
+policy:
+  allow_implicit_invocation: true
