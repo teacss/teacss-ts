@@ -42,34 +42,34 @@ describe("release configuration", () => {
     }
   });
 
-  it("keeps every versioned package at 0.3.5", () => {
+  it("keeps every versioned package at 0.3.6", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/astro@0.3.5",
-      "@teacss/autocomplete@0.3.5",
-      "@teacss/bun@0.3.5",
-      "@teacss/classes@0.3.5",
-      "@teacss/cli@0.3.5",
-      "@teacss/config@0.3.5",
-      "@teacss/core@0.3.5",
-      "@teacss/directives@0.3.5",
-      "@teacss/inspector@0.3.5",
-      "@teacss/language-server@0.3.5",
-      "@teacss/language-service@0.3.5",
-      "@teacss/postcss@0.3.5",
-      "@teacss/preset-articles@0.3.5",
-      "@teacss/preset-icons@0.3.5",
-      "@teacss/preset-standard@0.3.5",
-      "@teacss/rsbuild@0.3.5",
-      "@teacss/rule-helpers@0.3.5",
-      "@teacss/runtime@0.3.5",
-      "@teacss/vite@0.3.5",
-      "@teacss/vscode@0.3.5",
-      "@teacss/workspace@0.3.5",
-      "teacss@0.3.5",
+      "@teacss/astro@0.3.6",
+      "@teacss/autocomplete@0.3.6",
+      "@teacss/bun@0.3.6",
+      "@teacss/classes@0.3.6",
+      "@teacss/cli@0.3.6",
+      "@teacss/config@0.3.6",
+      "@teacss/core@0.3.6",
+      "@teacss/directives@0.3.6",
+      "@teacss/inspector@0.3.6",
+      "@teacss/language-server@0.3.6",
+      "@teacss/language-service@0.3.6",
+      "@teacss/postcss@0.3.6",
+      "@teacss/preset-articles@0.3.6",
+      "@teacss/preset-icons@0.3.6",
+      "@teacss/preset-standard@0.3.6",
+      "@teacss/rsbuild@0.3.6",
+      "@teacss/rule-helpers@0.3.6",
+      "@teacss/runtime@0.3.6",
+      "@teacss/vite@0.3.6",
+      "@teacss/vscode@0.3.6",
+      "@teacss/workspace@0.3.6",
+      "teacss@0.3.6",
     ]);
   });
 
@@ -78,7 +78,7 @@ describe("release configuration", () => {
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
     expect(versions.length).toEqual(21);
-    expect([...new Set(versions)]).toEqual(["0.3.5"]);
+    expect([...new Set(versions)]).toEqual(["0.3.6"]);
   });
 
   it("publishes every public workspace package through Nx", () => {
