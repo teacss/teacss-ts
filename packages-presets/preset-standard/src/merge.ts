@@ -174,11 +174,21 @@ const declarationGroups = nullRecord<readonly string[] | null>({
   "inset-shadow": null,
 });
 
+const resetProfileGroup = atomGroup(standardAtom("reset"));
+
 const exactKeywordGroups = nullRecord({
   hstack: layoutShortcutGroup,
   vstack: layoutShortcutGroup,
   center: layoutShortcutGroup,
   "inline-center": layoutShortcutGroup,
+  // One reset profile per element: a later profile replaces an earlier one,
+  // while direct utilities stay untouched so the cascade resolves them.
+  "reset-heading": resetProfileGroup,
+  "reset-list": resetProfileGroup,
+  "reset-button": resetProfileGroup,
+  "reset-select": resetProfileGroup,
+  "reset-textarea": resetProfileGroup,
+  "reset-input-text": resetProfileGroup,
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
   "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),
@@ -426,7 +436,6 @@ const overlaps = defineOverlaps({
   page: sameAtom,
   orphans: sameAtom,
   widows: sameAtom,
-  reset: standardAtom("reset"),
   "shape-inside": sameAtom,
   "border-boundary": sameAtom,
   "wrap-flow": sameAtom,

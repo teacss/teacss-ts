@@ -327,20 +327,22 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("reset:li", "reset:ul"); // "reset:ul"
-cn("d:block", "reset:li"); // "d:block reset:li"
+cn("reset-list", "reset-heading"); // "reset-heading"
+cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 The default `cn` is one direct merger composed from `pluginStandard` and
 `pluginIcon`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
-validate values, so an unsupported winner may emit no CSS. The supported
-`reset:*` profiles apply to the current element: headings (`reset:h1` through
-`reset:h6`), links and controls
-(`reset:a|button|select|input-text|textarea`), and lists
-(`reset:li|ol|ul|menu`). `reset:input-text` is only for text-like inputs; there
-is no generic `reset:input`. Profiles replace one another as a single opaque
-family and never delete an unrelated utility. Document-root and shadow-host
+validate values, so an unsupported winner may emit no CSS. The six reset profiles
+apply to the current element and are bare class names, never
+`property:value` utilities: `reset-heading`, `reset-list`, `reset-button`,
+`reset-select`, `reset-textarea`, and `reset-input-text`. `reset-input-text`
+is only for text-like inputs; button-like input types use `reset-button`.
+Element deltas expressible with ordinary utilities carry no profile — use
+`text-color:inherit decoration-line:none` for a link and
+`d:block text-align:unset` for a list item. Profiles replace one another as a
+single opaque family and never delete an unrelated utility. Document-root and shadow-host
 defaults come from the standard preset's automatic preflight.
 
 Generic class merging is a separate package for custom conflict metadata:

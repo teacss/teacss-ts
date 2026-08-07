@@ -47,7 +47,9 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("skel")).toEqual(["skeleton"]);
     expect(await autocomplete.suggest("csta")).toEqual([]);
     expect(await autocomplete.suggest("layout:")).toEqual([]);
-    expect(await autocomplete.suggest("reset:")).toEqual(["reset:a", "reset:button", "reset:input-text", "reset:li", "reset:menu", "reset:ol", "reset:select", "reset:textarea", "reset:ul", "reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6"]);
+    // `reset` is not a CSS property: the profiles are bare class names.
+    expect(await autocomplete.suggest("reset:")).toEqual([]);
+    expect(await autocomplete.suggest("reset-")).toEqual(["reset-button", "reset-heading", "reset-input-text", "reset-list", "reset-select", "reset-textarea"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
     expect(numericVariants.includes("font-variant-numeric:ordinal")).toEqual(true);
@@ -94,6 +96,12 @@ describe("preset-standard autocomplete", () => {
       "mask-g-linear",
       "mask-g-radial",
       "relative",
+      "reset-button",
+      "reset-heading",
+      "reset-input-text",
+      "reset-list",
+      "reset-select",
+      "reset-textarea",
       "skeleton",
       "space-a-reverse",
       "space-c-reverse",
@@ -107,6 +115,8 @@ describe("preset-standard autocomplete", () => {
     const documentedBareTokens = `static relative absolute fixed sticky
 hstack vstack center inline-center
 truncate skeleton
+reset-heading reset-list
+reset-button reset-select reset-textarea reset-input-text
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

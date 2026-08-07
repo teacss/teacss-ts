@@ -35,9 +35,9 @@ import { cn } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("reset:li", "reset:ul"); // "reset:ul"
-cn("float:left", "reset:li"); // "float:left reset:li"
-cn("reset:li", "float:left"); // "reset:li float:left"
+cn("reset-list", "reset-heading"); // "reset-heading"
+cn("float:left", "reset-list"); // "float:left reset-list"
+cn("reset-list", "float:left"); // "reset-list float:left"
 ```
 
 Property value constants are available from the dedicated public entry:
@@ -164,19 +164,32 @@ the programmatic preset API,
 reset while limiting theme variables to keys referenced by generated utilities
 or by the reset itself.
 
-The `reset:*` utilities apply explicit element-specific deltas on top of that
-foundational preflight. They cover headings (`reset:h1` through `reset:h6`),
-links and controls
-(`reset:a|button|select|input-text|textarea`), and lists
-(`reset:li|ol|ul|menu`). The deltas remove selected browser defaults with
-explicit declarations without repeating the preflight's shared box-model,
-spacing, border, or inherited tap-highlight baseline. They do not expose a
-generic CSS `all` reset, emit
+The reset profiles apply explicit element-specific deltas on top of that
+foundational preflight. They are bare class names, never `property:value`
+utilities: `reset` is not a CSS property, and each profile is an opaque bundle
+whose output cannot be inferred from its name.
+
+| Profile | Emits |
+| --- | --- |
+| `reset-heading` | `font: unset` |
+| `reset-list` | `list-style: none` |
+| `reset-button`, `reset-select`, `reset-textarea`, `reset-input-text` | native-control neutralization |
+
+A profile exists only where ordinary utilities cannot express the delta:
+`reset-heading` needs the `font` shorthand, `reset-list` the `list-style`
+shorthand, and the control profiles `-webkit-appearance` and `font: inherit`.
+Element deltas that are plain token combinations carry no profile — write
+`text-color:inherit decoration-line:none` for a link and
+`d:block text-align:unset` for a list item.
+
+The deltas remove selected browser defaults with explicit declarations without
+repeating the preflight's shared box-model, spacing, border, or inherited
+tap-highlight baseline. They do not expose a generic CSS `all` reset, emit
 focus/state/placeholder selector rules, or reset `outline`. Use
-`reset:input-text` only on text-like inputs, and use `reset:button` for
-button-like input types. A generic `reset:input` is intentionally unsupported so
-callers do not apply one broad profile across checkboxes, radios, file inputs,
-and other specialized controls.
+`reset-input-text` only on text-like inputs, and use `reset-button` for
+button-like input types. A generic input profile is intentionally unsupported
+so callers do not apply one broad profile across checkboxes, radios, file
+inputs, and other specialized controls.
 
 This is a TeaCSS-specific subset inspired by the
 [Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
@@ -190,7 +203,7 @@ preflight-only.
 The merger uses parsed utility shape and declared footprints; it does not ask
 the generator whether a value is supported. An unsupported or empty later value
 can therefore replace an earlier token and then emit no CSS. Reset profiles form
-one opaque merge family: one `reset:*` can replace another, but the merger does
+one opaque merge family: one profile can replace another, but the merger does
 not expand their declarations into conflicts with unrelated utilities. An
 important utility removes a non-important overlap only when its footprint fully
 covers the token being removed; partial shorthand/longhand overlaps survive.
@@ -231,6 +244,8 @@ Bare keywords are a closed standard-preset vocabulary:
 static relative absolute fixed sticky
 hstack vstack center inline-center
 truncate skeleton
+reset-heading reset-list
+reset-button reset-select reset-textarea reset-input-text
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

@@ -291,9 +291,16 @@ variables by default. `preflight: "on-demand"` retains the reset and emits only
 variables referenced by generated utilities or the reset itself;
 `preflight: false` disables both. Element-local
 `reset:*` profiles remain explicit utilities and still generate without the
-preflight. Implemented profiles cover `reset:h1`–`reset:h6`,
-`reset:a|button|select|input-text|textarea`, and `reset:li|ol|ul|menu`. There is
-no generic `reset:input` or CSS `all` reset. Resets emit into the `resets`
+preflight. They are bare class names, never `property:value` utilities:
+`reset` is not a CSS property and each profile is an opaque bundle. Six
+profiles exist, only where ordinary utilities cannot express the delta —
+`reset-heading` (the `font` shorthand), `reset-list` (the `list-style`
+shorthand), and `reset-button`, `reset-select`, `reset-textarea`,
+`reset-input-text` (which need `-webkit-appearance` and `font: inherit`).
+Element deltas that are plain token combinations carry no profile: links use
+`text-color:inherit decoration-line:none` and list items use
+`d:block text-align:unset`. There is no generic input profile or CSS `all`
+reset. Resets emit into the `resets`
 layer, ordered before `shortcuts`, so any shortcut or utility that sets the
 same property wins the cascade.
 
@@ -644,8 +651,8 @@ import { cn } from "teacss";
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
 cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
-cn("reset:li", "reset:ul"); // "reset:ul"
-cn("d:block", "reset:li"); // "d:block reset:li"
+cn("reset-list", "reset-heading"); // "reset-heading"
+cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 - Only tokens with the same ordered condition sequence can conflict. When

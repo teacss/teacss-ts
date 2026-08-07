@@ -27,64 +27,28 @@
   ],
   "reset": [
     {
-      "class": "reset:h1",
+      "class": "reset-heading",
       "css": "font:unset;"
     },
     {
-      "class": "reset:h2",
-      "css": "font:unset;"
+      "class": "reset-list",
+      "css": "list-style:none;"
     },
     {
-      "class": "reset:h3",
-      "css": "font:unset;"
-    },
-    {
-      "class": "reset:h4",
-      "css": "font:unset;"
-    },
-    {
-      "class": "reset:h5",
-      "css": "font:unset;"
-    },
-    {
-      "class": "reset:h6",
-      "css": "font:unset;"
-    },
-    {
-      "class": "reset:a",
-      "css": "color:inherit;text-decoration:none;"
-    },
-    {
-      "class": "reset:button",
+      "class": "reset-button",
       "css": "-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;"
     },
     {
-      "class": "reset:select",
+      "class": "reset-select",
       "css": "-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;"
     },
     {
-      "class": "reset:textarea",
+      "class": "reset-textarea",
       "css": "-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;white-space:pre-wrap;"
     },
     {
-      "class": "reset:input-text",
+      "class": "reset-input-text",
       "css": "-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;"
-    },
-    {
-      "class": "reset:li",
-      "css": "display:block;text-align:unset;"
-    },
-    {
-      "class": "reset:ol",
-      "css": "list-style:none;"
-    },
-    {
-      "class": "reset:ul",
-      "css": "list-style:none;"
-    },
-    {
-      "class": "reset:menu",
-      "css": "list-style:none;"
     }
   ]
 }
