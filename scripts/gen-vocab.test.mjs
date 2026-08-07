@@ -108,24 +108,17 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_373);
-    expect(new Set(generatedClasses).size).toEqual(19_809);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("3687617217887ab379f183e35ba10bcdfa633ec9bbaf875e0e0e113446a3a201");
+    expect(generatedClasses.length).toEqual(20_367);
+    expect(new Set(generatedClasses).size).toEqual(19_803);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("c208a7c4cb8a036809445eb22f1d4985b165e39d86f2c3ffe18b479b06e07894");
   });
 
-  it("keeps the explicit element reset profiles in authored order", () => {
-    const rows = tables.bases.reset;
-
-    // Bare class names, and every profile emits a distinct body: the retired
-    // `reset:<profile>` family had six identical heading tokens and three
-    // identical list tokens.
-    expect(rows.map((row) => row.class)).toEqual(["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"]);
-    expect(rows.find((row) => row.class === "reset-heading")?.css).toEqual("font:unset;");
-    expect(rows.find((row) => row.class === "reset-list")?.css).toEqual("list-style:none;");
-    expect(rows.find((row) => row.class === "reset-button")?.css).toEqual("-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;");
-    expect(new Set(rows.map((row) => row.css)).size).toEqual(rows.length);
-    expect(rows.some((row) => row.role === "alias")).toEqual(false);
-    expect(metadata.bases.reset.kind).toEqual("composite");
+  it("leaves bare-name shortcuts out of the property vocabulary", () => {
+    // Reset profiles are preset-owned shortcuts, documented in the standard
+    // reference's bare-token table — the same treatment as hstack/truncate.
+    // Their per-profile CSS is locked in preset-standard's shortcut tests.
+    expect(Object.keys(tables.bases)).toEqual(["variable"]);
+    expect(Object.hasOwn(metadata.bases, "reset")).toEqual(false);
   });
 
   it("keeps the aggregate table entry out of browser story modules", () => {

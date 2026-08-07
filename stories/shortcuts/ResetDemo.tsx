@@ -126,7 +126,17 @@ export function ResetDemo(): ReactNode {
   return (
     <DemoCanvas
       title="reset"
-      intro="The standard preset's reset preflight automatically establishes shared box sizing, zero margin, zero padding, a zero-width solid border, and the document-root and shadow-host baseline. The six reset profiles layer on top of it as element-specific deltas. They are bare class names, not property:value utilities: reset is not a CSS property, and each profile is an opaque bundle whose output cannot be inferred from its name. A profile exists only where ordinary utilities cannot express the delta — reset-heading needs the font shorthand, reset-list the list-style shorthand, and the control profiles -webkit-appearance and font: inherit."
+      intro={
+        <>
+          The standard preset's reset preflight automatically establishes shared box sizing, zero margin, zero padding, a zero-width solid border, and the document-root and shadow-host baseline. The six reset profiles layer on top of it as element-specific deltas. They are bare class names, not property:value
+          utilities: reset is not a CSS property, and each profile is an opaque bundle whose output cannot be inferred from its name. A profile exists only where ordinary utilities cannot express the delta — reset-heading needs the font shorthand, reset-list the list-style shorthand, and the control profiles
+          -webkit-appearance and font: inherit. Native control appearance follows{" "}
+          <a href="https://www.w3.org/TR/css-ui-4/#appearance-switching" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
+            W3C CSS Basic User Interface
+          </a>
+          .
+        </>
+      }
       examplesNote="These profiles use explicit TeaCSS declarations and do not reset outlines or add focus selectors. With preflights disabled, only the element-specific declarations are emitted, so provide an equivalent baseline when a complete reset is required."
     >
       <ResetExamplesSection />

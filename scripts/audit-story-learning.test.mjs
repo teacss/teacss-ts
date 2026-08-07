@@ -39,17 +39,19 @@ describe("inspectRenderedStory", () => {
   });
 
   it("accepts an explicitly non-W3C TeaCSS composite without a property link", () => {
-    const resetHtml = completeHtml.replaceAll("display", "reset").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
+    // `user-drag` is mapped to null in w3cCssPropertyAliases: a TeaCSS-owned
+    // name with no W3C property behind it.
+    const userDragHtml = completeHtml.replaceAll("display", "user-drag").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
 
     expect(
       inspectRenderedStory({
-        category: "bases",
-        property: "reset",
+        category: "interactions",
+        property: "user-drag",
         kind: "composite",
-        displayName: "reset",
-        html: resetHtml,
+        displayName: "user-drag",
+        html: userDragHtml,
         hasDemo: true,
-        referenceValues: ["reset:block"],
+        referenceValues: ["user-drag:block"],
         colorReference: false,
       }),
     ).toEqual([]);
