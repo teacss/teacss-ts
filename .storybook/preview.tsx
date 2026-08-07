@@ -33,6 +33,8 @@ const preview: Preview = {
         order: [
           "concept",
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
+          "shortcuts",
+          ["layout", "truncate", "skeleton", "reset"],
           "standard",
           [
             "bases",
@@ -72,8 +74,6 @@ const preview: Preview = {
             "animations",
             "adjustments",
             "navigations",
-            "shortcuts",
-            ["layout", "truncate", "skeleton"],
           ],
           "articles",
           ["article"],

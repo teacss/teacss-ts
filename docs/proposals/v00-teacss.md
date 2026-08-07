@@ -45,7 +45,7 @@ Current language rules:
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
   can add names. The standard preset currently owns the five `position`
   keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
-  `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the
+  `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
   six `reset-*` element profiles, the
   three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, the bare
@@ -226,8 +226,8 @@ or the separate `corner:*` and `corner-shape:*` families.
 
 The standard preset includes four fixed, theme-neutral flexbox shortcuts:
 `hstack` expands to `d:flex flex-direction:row align-items:center`, `vstack`
-expands to `d:flex flex-direction:column`, and `center` expands to
-`d:flex align-items:center justify-content:center`. `inline-center` expands to
+expands to `d:flex flex-direction:column`, and `centered` expands to
+`d:flex align-items:center justify-content:center`. `inline-centered` expands to
 `d:inline-flex align-items:center justify-content:center`. They emit in the
 built-in `shortcuts` layer, so later ordinary utilities can supply spacing,
 sizing, or overrides. Equally conditioned and equally important layout

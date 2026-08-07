@@ -207,7 +207,7 @@ resets(-60) shortcuts(-50) primitives(-10) utilities(0)
 
 Reset profiles live in the `resets` layer, so pairing a reset with any
 shortcut or utility that sets the same property yields the later layer's
-value — `reset-button inline-center` renders with the shortcut's
+value — `reset-button inline-centered` renders with the shortcut's
 `display:inline-flex`.
 
 Later normal layers win. Important declarations beat normal declarations;

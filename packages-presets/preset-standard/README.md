@@ -61,8 +61,8 @@ includes four fixed, theme-neutral flexbox shortcuts:
 | --- | --- |
 | `hstack` | `d:flex flex-direction:row align-items:center` |
 | `vstack` | `d:flex flex-direction:column` |
-| `center` | `d:flex align-items:center justify-content:center` |
-| `inline-center` | `d:inline-flex align-items:center justify-content:center` |
+| `centered` | `d:flex align-items:center justify-content:center` |
+| `inline-centered` | `d:inline-flex align-items:center justify-content:center` |
 
 They emit in the built-in `shortcuts` layer. Compose spacing, sizing, wrapping,
 and responsive changes with ordinary utilities; the later `utilities` layer can
@@ -250,7 +250,7 @@ Bare keywords are a closed standard-preset vocabulary:
 
 ```txt
 static relative absolute fixed sticky
-hstack vstack center inline-center
+hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input

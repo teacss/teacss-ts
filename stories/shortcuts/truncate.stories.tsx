@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { TruncateDemo } from "./TruncateDemo";
 
 const meta = {
-  title: "standard/shortcuts/truncate",
+  title: "shortcuts/truncate",
 } satisfies Meta;
 
 export default meta;
