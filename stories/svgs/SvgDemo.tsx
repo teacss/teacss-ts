@@ -66,7 +66,7 @@ const strokeOpacityClasses = [
   "stroke-opacity:95",
   "stroke-opacity:100",
 ] as const;
-const strokeWidthClasses = ["stroke-width:1", "stroke-width:2", "stroke-width:3", "stroke-width:4", "stroke-width:5", "stroke-width:6", "stroke-width:7", "stroke-width:8", "stroke-width:9", "stroke-width:thin", "stroke-width:medium", "stroke-width:thick"] as const;
+const strokeWidthClasses = ["stroke-width:1", "stroke-width:2", "stroke-width:3", "stroke-width:4", "stroke-width:5", "stroke-width:6", "stroke-width:7", "stroke-width:8", "stroke-width:9"] as const;
 const strokeDasharrayClasses = ["stroke-dasharray:1", "stroke-dasharray:2", "stroke-dasharray:3", "stroke-dasharray:4", "stroke-dasharray:5", "stroke-dasharray:6", "stroke-dasharray:7", "stroke-dasharray:8", "stroke-dasharray:9"] as const;
 const strokeDashoffsetClasses = ["stroke-dashoffset:1", "stroke-dashoffset:2", "stroke-dashoffset:3", "stroke-dashoffset:4", "stroke-dashoffset:5", "stroke-dashoffset:6", "stroke-dashoffset:7", "stroke-dashoffset:8", "stroke-dashoffset:9"] as const;
 const strokeLinecapWideClasses = ["stroke-linecap:inherit", "stroke-linecap:initial", "stroke-linecap:revert", "stroke-linecap:revert-layer", "stroke-linecap:unset"] as const;

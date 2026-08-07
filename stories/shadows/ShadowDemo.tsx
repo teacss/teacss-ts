@@ -11,12 +11,12 @@ import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFro
 import shadowsGeneratedTable from "../_vocab/tables.generated/shadows.json";
 
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
-const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
+const boxClassName = `${boxLayoutClassName} bg-color:white text-color:gray-950`;
 const elevatedShadowGridClassName = `${demoSampleGridClassName} gap-column:[72px] gap-row:[64px] p:[32px]`;
 // Shadow outlines draw outside the box, so give them margin to keep the outline off neighbors.
 const shadowOutlineBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
-const wellBoxClassName = `${boxLayoutClassName} bg-color:zinc-100 text-color:zinc-900`;
+const wellBoxClassName = `${boxLayoutClassName} bg-color:gray-150 text-color:gray-950`;
 const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
 const shadowsTable = shadowsGeneratedTable as GeneratedVocabTable;
 

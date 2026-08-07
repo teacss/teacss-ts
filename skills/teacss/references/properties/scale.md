@@ -8,4 +8,4 @@ See [transform composition](../composition.md#transforms) before combining this 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `scale:` | named forms `none`; numbers such as `50`, `100`, `150`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scale:none`, `scale:[1.25]`, `scale:$scale` |
+| `scale:` | named forms `none`; numbers such as `50`, `100`, `150`; percentages such as `10%`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `scale:none`, `scale:[1.25]`, `scale:$scale` |

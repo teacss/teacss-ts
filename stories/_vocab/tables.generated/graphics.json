@@ -39,8 +39,8 @@
       "css": "object-fit:scale-down;"
     },
     {
-      "class": "object-fit:[cover_scale-down]",
-      "css": "object-fit:cover scale-down;"
+      "class": "object-fit:[scale-down]",
+      "css": "object-fit:scale-down;"
     }
   ],
   "object-position": [

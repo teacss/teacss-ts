@@ -6,7 +6,7 @@ Controls CSS rule-inset-start, column-rule-inset-start, and row-rule-inset-start
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rule-inset-start:`, `rule-column-inset-start:`, `rule-row-inset-start:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-start:0`, `rule-inset-start:[10%]`, `rule-inset-start:$inset` |
+| `rule-inset-start:`, `rule-column-inset-start:`, `rule-row-inset-start:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; lengths such as `10px`; percentages such as `10%`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-start:0`, `rule-inset-start:[10%]`, `rule-inset-start:$inset` |
 
 ## Notes
 

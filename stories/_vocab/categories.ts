@@ -72,9 +72,11 @@ const borderRadiusShorthandValues = [...borderRadiusValues, "[10px_20px/30px_40p
 const cornerSidePrefixes = ["corner-t", "corner-r", "corner-b", "corner-l", "corner-s", "corner-e", "corner-u", "corner-n"];
 const cornerNamePrefixes = ["corner-tl", "corner-tr", "corner-br", "corner-bl", "corner-ss", "corner-se", "corner-es", "corner-ee"];
 const cornerPrefixes = ["corner", ...cornerSidePrefixes, ...cornerNamePrefixes];
-const cornerShapePrefixes = ["corner-shape", ...cornerSidePrefixes.map((prefix) => `${prefix}-shape`), ...cornerNamePrefixes.map((prefix) => `${prefix}-shape`)];
 const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "squircle"] as const;
+const cornerShapeMultiPrefixes = ["corner-shape", ...cornerSidePrefixes.map((prefix) => `${prefix}-shape`)];
+const cornerShapeSinglePrefixes = cornerNamePrefixes.map((prefix) => `${prefix}-shape`);
 const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape"] as const;
+const cornerShapeSingleValues = [...cornerShapeCoreValues, "[superellipse(2)]", "$cornerShape"] as const;
 const cornerValues = [...c.borderRadiusValues, "100%", "10px", ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner"] as const;
 const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%)_padding-box,_inset(10%)_content-box]", "$borderShape"] as const;
 const gapDecorationStatus = { tier: "experimental", browserGate: "CSS gap decorations are a draft feature with limited browser support." } as const;
@@ -362,7 +364,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-radius", prefixes: borderRadiusSidePrefixes, values: borderRadiusShorthandValues, globals: true },
     { property: "border-radius", prefixes: borderRadiusCornerPrefixes, values: borderRadiusValues, globals: true },
     { property: "corner", prefixes: cornerPrefixes, values: cornerValues, globals: true },
-    { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues, ...borderShapeStatus, globals: true },
+    // A single-corner longhand takes exactly one shape, so the two-value
+    // example belongs to the shorthand and the two-corner side prefixes only.
+    { property: "corner-shape", prefixes: cornerShapeMultiPrefixes, values: cornerShapeValues, ...borderShapeStatus, globals: true },
+    { property: "corner-shape", prefixes: cornerShapeSinglePrefixes, values: cornerShapeSingleValues, ...borderShapeStatus, globals: true },
   ],
 
   outlines: [
@@ -662,7 +667,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   graphics: [
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: [...c.aspectValues, "[auto_16/9]"] },
-    { property: "object-fit", prefixes: ["object-fit"], values: [...c.objectFitValues, "[cover_scale-down]"] },
+    { property: "object-fit", prefixes: ["object-fit"], values: [...c.objectFitValues, "[scale-down]"] },
     { property: "object-position", prefixes: ["object-position"], values: [...c.objectPositionValues, "[25%_75%]"] },
     { property: "will-change", prefixes: ["will-change"], values: [...c.willChangeValues, "[transform,opacity]"], globals: true },
     { property: "dynamic-range-limit", prefixes: ["dynamic-range-limit"], values: [...c.dynamicRangeLimitValues, "[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"], globals: true },
@@ -676,7 +681,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "fill-opacity", prefixes: ["fill-opacity"], values: percentRamp },
     { property: "fill-rule", prefixes: ["fill-rule"], values: c.fillRuleValues, globals: true },
     { property: "stroke-color", prefixes: ["stroke-color"], values: colorValues, globals: true },
-    { property: "stroke-width", prefixes: ["stroke-width"], values: ["0", ...c.strokeWidthValues, "1/2", "[2px]", "[thin,_2px,_10%]", "$strokeWidth"], globals: true },
+    { property: "stroke-width", prefixes: ["stroke-width"], values: ["0", ...c.strokeWidthValues, "1/2", "[2px]", "[2px,_10%]", "$strokeWidth"], globals: true },
     { property: "stroke-opacity", prefixes: ["stroke-opacity"], values: percentRamp },
     { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: ["none", ...c.strokeArrayValues, "[4px_2px]", "$dasharray"], globals: true },
     { property: "stroke-dashoffset", prefixes: ["stroke-dashoffset"], values: ["0", "-2", ...c.strokeOffsetValues, "[2px]", "$dashoffset"], globals: true },

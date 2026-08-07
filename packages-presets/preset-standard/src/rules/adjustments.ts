@@ -80,7 +80,8 @@ function resolveInterestDelay(value: string): string | number | undefined {
 }
 
 function validatedColorHandler(property: "accent-color" | "caret-color") {
-  const handleColor = colorHandler(property);
+  // Both properties take `auto` beside a <color>.
+  const handleColor = colorHandler(property, new Set(["auto"]));
   return (match: RegExpMatchArray, context: RuleContext<Theme>) => {
     const [, value] = match;
     const [color, opacity] = splitOpacity(value);

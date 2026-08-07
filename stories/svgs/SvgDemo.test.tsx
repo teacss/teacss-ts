@@ -61,13 +61,14 @@ describe("SVG story presentation", () => {
     expect(html.includes("CSS.supports(&quot;stroke-linejoin&quot;, &quot;miter round&quot;)")).toEqual(true);
   });
 
-  it("teaches the current stroke-width keywords in examples", () => {
+  it("teaches only the stroke-width forms Fill and Stroke 3 defines", () => {
     const html = renderDemo(StrokeWidthDemo);
 
-    expect(html.includes("stroke-width:thin")).toEqual(true);
-    expect(html.includes("stroke-width:medium")).toEqual(true);
-    expect(html.includes("stroke-width:thick")).toEqual(true);
-    expect(html.includes("stroke-width:hairline")).toEqual(false);
+    expect(html.includes("stroke-width:1")).toEqual(true);
+    // `<line-width>` keywords are not part of the `<length-percentage>#` grammar.
+    expect(html.includes("stroke-width:thin")).toEqual(false);
+    expect(html.includes("stroke-width:medium")).toEqual(false);
+    expect(html.includes("stroke-width:thick")).toEqual(false);
   });
 
   it("shows standards-valid lengths for dash patterns", () => {

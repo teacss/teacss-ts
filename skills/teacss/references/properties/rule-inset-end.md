@@ -6,7 +6,7 @@ Controls CSS rule-inset-end, column-rule-inset-end, and row-rule-inset-end. Use 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rule-inset-end:`, `rule-column-inset-end:`, `rule-row-inset-end:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-end:0`, `rule-inset-end:[10%]`, `rule-inset-end:$inset` |
+| `rule-inset-end:`, `rule-column-inset-end:`, `rule-row-inset-end:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; lengths such as `10px`; percentages such as `10%`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-end:0`, `rule-inset-end:[10%]`, `rule-inset-end:$inset` |
 
 ## Notes
 

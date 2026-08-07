@@ -312,7 +312,7 @@ export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility
 export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as const;
 
 // svgs
-export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...lineWidthKeywords] as const;
+export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 // W3C standard values only (no non-standard `auto`/`clip` aliases).

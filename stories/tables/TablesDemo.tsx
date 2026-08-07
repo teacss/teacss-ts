@@ -7,7 +7,7 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";
-const captionClassName = "p:[4px] text-color:zinc-500";
+const captionClassName = "p:[4px] text-color:gray-900";
 const tableWidthClassName = "w:[320px]";
 const narrowColumnClassName = "w:[80px]";
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;

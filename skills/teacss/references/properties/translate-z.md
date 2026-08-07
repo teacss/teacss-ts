@@ -8,7 +8,7 @@ See [transform composition](../composition.md#transforms) before combining this 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `translate-z:` | numbers such as `1`, `2`, `4`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `translate-z:1`, `translate-z:[12px]`, `translate-z:$translateZ` |
+| `translate-z:` | numbers such as `1`, `2`, `4`; lengths such as `10px`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `translate-z:1`, `translate-z:[12px]`, `translate-z:$translateZ` |
 
 ## Notes
 

@@ -6,7 +6,7 @@ Controls CSS rule-inset-cap, column-rule-inset-cap, and row-rule-inset-cap. Use 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rule-inset-cap:`, `rule-column-inset-cap:`, `rule-row-inset-cap:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-cap:0`, `rule-inset-cap:[10%]`, `rule-inset-cap:$inset` |
+| `rule-inset-cap:`, `rule-column-inset-cap:`, `rule-row-inset-cap:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; lengths such as `10px`; percentages such as `10%`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset-cap:0`, `rule-inset-cap:[10%]`, `rule-inset-cap:$inset` |
 
 ## Notes
 

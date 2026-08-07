@@ -203,13 +203,13 @@ bg-color:brand-500      -> background-color: var(--color-brand-500)
 bg-color:brand-500/50   -> 50% opacity via color-mix
 ```
 
-An **unregistered** family-step value passes through as literal CSS —
-`bg-color:brand-500` without registration emits the invalid declaration
-`background-color:brand-500`. The same passthrough applies to bare semantic
-role names (`bg-color:background` emits `background-color:background`) —
-always use the `$color-<role>` variable form. A missing step of a
-**registered** family (`brand-700` when only `500` and `600` exist) emits
-nothing.
+Color prefixes accept colors only: a registered palette family-step, a CSS
+named or system color, `current`, a hex value, a color function, an arbitrary
+`[…]` value, a variable, or a CSS-wide keyword. Everything else emits nothing
+— an unregistered family (`bg-color:brand-500` before `@custom`), a missing
+step of a registered family (`brand-700` when only `500` and `600` exist), a
+bare semantic role name (`bg-color:background`, which needs the
+`$color-<role>` variable form), and a non-color value such as `bg-color:10px`.
 
 Variable fallbacks are raw CSS, not palette references: `bg-color:$brand|red-500`
 emits `var(--brand, red-500)`, which is invalid. Write a real CSS color such
@@ -361,9 +361,8 @@ produced them:
 - Color steps are the closed set `100 150 200 300 400 500 600 700 800 850
   900 950`; `gray-50`, `red-250`, and other Tailwind steps do not match.
 - An unregistered palette family (`bg-color:brand-500` with no `@custom`
-  registration) and a bare semantic role name (`bg-color:background`) both
-  match and emit their literal text as the color value, producing invalid
-  CSS. See
+  registration) and a bare semantic role name (`bg-color:background`) are not
+  colors, so they emit nothing. See
   [Semantic roles and custom palettes](#semantic-roles-and-custom-palettes).
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.

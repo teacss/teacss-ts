@@ -20,6 +20,6 @@ export const outlines: Rule<Theme>[] = [
   [/^outline-width:(.+)$/, ([, v]) => ({ "outline-width": outlineWidth(v) }), { autocomplete: "outline-width:<num>" }],
   makeArbitraryValueRule(/^outline-style:(.+)$/, "outline-style", "outline-style:[]"),
   [/^outline-offset:(.+)$/, ([, v]) => ({ "outline-offset": v === "px" ? undefined : h.bracket.cssvar.global.px(v) }), { autocomplete: "outline-offset:<num>" }],
-  [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
+  [/^outline-color:(.+)$/, colorHandler("outline-color", new Set(["auto"])), { autocomplete: ["outline-color:$colors", "outline-color:auto"] }],
   makeGlobalValueRule(/^outline:(.+)$/, "outline", "outline:[]"),
 ];

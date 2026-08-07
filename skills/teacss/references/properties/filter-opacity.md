@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `filter-opacity:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `filter-opacity:0`, `filter-opacity:5`, `filter-opacity:10` |
+| `filter-opacity:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `filter-opacity:0`, `filter-opacity:5`, `filter-opacity:10` |

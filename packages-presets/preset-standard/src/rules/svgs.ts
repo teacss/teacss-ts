@@ -26,7 +26,6 @@ import type { Theme } from "../types";
 
 export { isCssAngleOrZeroValue, isCssAngleValue, isCssLengthValue, isCssNumberOrPercentageValue };
 
-const lineWidthKeywords: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 const barePaletteColorKeywords = Object.keys(defaultColors).filter((color) => cssNamedColors.has(color));
 
 function svgColorAutocomplete(property: "fill-color" | "stroke-color"): NonNullable<RuleMeta["autocomplete"]> {
@@ -95,8 +94,10 @@ function nonnegativeStrokeWidth(value: string) {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
     if (h.global(arbitrary) != null) return arbitrary;
+    // Fill and Stroke 3 defines `<length-percentage>#`, so a comma list is
+    // valid; `<line-width>` keywords are not part of the grammar.
     const widths = splitTopLevelCommas(arbitrary);
-    return widths.length > 0 && widths.every((width) => lineWidthKeywords.has(width) || isNonnegativeLengthPercentage(width)) ? arbitrary : undefined;
+    return widths.length > 0 && widths.every((width) => isNonnegativeLengthPercentage(width)) ? arbitrary : undefined;
   }
   const escaped = h.cssvar.global(value);
   if (escaped != null) return escaped;
@@ -167,7 +168,7 @@ export const svgs: Rule<Theme>[] = [
   // paint values (`none`, url(), context-fill/context-stroke) stay unsupported.
   [/^fill-color:(.+)$/, svgColorHandler("fill"), { autocomplete: svgColorAutocomplete("fill-color") }],
   [/^stroke-color:(.+)$/, svgColorHandler("stroke"), { autocomplete: svgColorAutocomplete("stroke-color") }],
-  [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": nonnegativeStrokeWidth(b) }), { autocomplete: ["stroke-width:<num>", "stroke-width:thin", "stroke-width:medium", "stroke-width:thick"] }],
+  [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": nonnegativeStrokeWidth(b) }), { autocomplete: ["stroke-width:<num>"] }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": nonnegativeDasharray(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
   [/^stroke-dashoffset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": strokeDashoffset(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
