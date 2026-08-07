@@ -669,9 +669,6 @@ const overlaps = defineOverlaps({
 const keywords: Record<string, ConflictAtoms> = {
   "divide-x": "divide-x-width",
   "divide-y": "divide-y-width",
-  "backdrop-grayscale": backdropFilterComponentAtoms["backdrop-grayscale"],
-  "backdrop-invert": backdropFilterComponentAtoms["backdrop-invert"],
-  "backdrop-sepia": backdropFilterComponentAtoms["backdrop-sepia"],
 };
 
 const conflicts: ConflictMeta = { keywords, overlaps };

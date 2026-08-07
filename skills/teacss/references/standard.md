@@ -227,7 +227,6 @@ reset-button reset-select reset-textarea reset-input
 reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
-backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
@@ -248,7 +247,6 @@ Do not infer another bare token from a CSS keyword.
 | `static`, `relative`, `absolute`, `fixed`, `sticky` | set the matching CSS `position` value |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
-| `backdrop-grayscale`, `backdrop-invert`, `backdrop-sepia` | apply the matching backdrop filter at `100%` |
 | `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | reverse the edge used by the matching sibling `space-*:<size>` utility; they do not create a gap alone |
 
 Conditions and importance apply to the complete shortcut:

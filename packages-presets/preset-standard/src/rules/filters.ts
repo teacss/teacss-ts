@@ -19,7 +19,6 @@ const filterCSS = filterKeys.map((i) => `var(--T-${i},)`).join(" ");
 const backdropKeys = ["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"];
 const backdropProps = backdropKeys.map((i) => defineProperty(`--T-${i}`));
 const backdropCSS = backdropKeys.map((i) => `var(--T-${i},)`).join(" ");
-const percentDefaultFilterNames = ["grayscale", "invert", "sepia"] as const;
 const nonnegativeCssNumberRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssLengthRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?([a-z]+)$/i;
 type FilterSurface = "filter" | "backdrop";
@@ -87,14 +86,6 @@ function filterMatcher(name: string, resolve: (value: string, theme: Theme) => s
   };
 }
 
-function percentDefaultFilterValue(name: (typeof percentDefaultFilterNames)[number], surface: FilterSurface = "filter"): CSSValueInput[] {
-  return filterFunctionValue(name, "100%", surface);
-}
-
-function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[number]): Rule<Theme>[] {
-  return [[`backdrop-${name}`, percentDefaultFilterValue(name, "backdrop")]];
-}
-
 const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
   let value: string | undefined;
   const dropShadow = getOwn(theme as unknown as Record<string, Theme["dropShadow"]>, "dropShadow");
@@ -110,7 +101,6 @@ const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
 };
 
 export const filters: Rule<Theme>[] = [
-  ...percentDefaultFilterNames.flatMap(percentDefaultFilterRules),
   ...makeGlobalRules("filter", constants.filterValues),
   ...makeGlobalRules("backdrop-filter", constants.filterValues),
   ...makeGlobalRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),

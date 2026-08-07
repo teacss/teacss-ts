@@ -407,7 +407,7 @@ describe("standard sequence finalizer", () => {
     expect(cn("filter:!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("brightness:20", "filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("backdrop-filter:invalid!", "backdrop-brightness:50", "backdrop-blur:2!")).toEqual("backdrop-brightness:50 backdrop-blur:2!");
-    expect(cn("backdrop-filter:none!", "backdrop-grayscale!")).toEqual("backdrop-grayscale!");
+    expect(cn("backdrop-filter:none!", "backdrop-grayscale:100!")).toEqual("backdrop-grayscale:100!");
     expect(cn("filter:none!", "grayscale:100!")).toEqual("grayscale:100!");
     expect(cn("filter:none!", "blur!")).toEqual("filter:none! blur!");
     expect(cn("blur:2!", "filter:none!")).toEqual("filter:none!");
