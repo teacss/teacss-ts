@@ -4,7 +4,26 @@ import { shortcuts } from "./index";
 
 describe("shortcuts", () => {
   it("uses bare class names for every official shortcut", () => {
-    expect(shortcuts).toEqual([
+    for (const [name] of shortcuts) expect(typeof name === "string" && !name.includes(":")).toEqual(true);
+  });
+
+  it("expands the reset profiles to declarations in the resets layer", () => {
+    // Declarations, not a token list: no token spells `-webkit-appearance`,
+    // `font: inherit`, `font: unset`, or the `list-style` shorthand.
+    const resets = shortcuts.filter(([name]) => typeof name === "string" && name.startsWith("reset-"));
+
+    expect(resets.map(([name]) => name)).toEqual(["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"]);
+    for (const [, expansion, meta] of resets) {
+      expect(Array.isArray(expansion)).toEqual(true);
+      expect(typeof (expansion as unknown[])[0]).toEqual("object");
+      expect(meta).toEqual({ layer: "resets" });
+    }
+    expect(resets.find(([name]) => name === "reset-heading")?.[1]).toEqual([{ font: "unset" }]);
+    expect(resets.find(([name]) => name === "reset-list")?.[1]).toEqual([{ "list-style": "none" }]);
+  });
+
+  it("keeps the token-expansion shortcuts literal", () => {
+    expect(shortcuts.filter(([, expansion]) => typeof expansion === "string")).toEqual([
       ["hstack", "d:flex flex-direction:row align-items:center"],
       ["vstack", "d:flex flex-direction:column"],
       ["center", "d:flex align-items:center justify-content:center"],

@@ -165,9 +165,12 @@ reset while limiting theme variables to keys referenced by generated utilities
 or by the reset itself.
 
 The reset profiles apply explicit element-specific deltas on top of that
-foundational preflight. They are bare class names, never `property:value`
-utilities: `reset` is not a CSS property, and each profile is an opaque bundle
-whose output cannot be inferred from its name.
+foundational preflight. They are preset-owned shortcuts with bare class names,
+never `property:value` utilities: `reset` is not a CSS property, and each
+profile is an opaque bundle whose output cannot be inferred from its name.
+They expand to declarations rather than to a token list because no token
+spells `-webkit-appearance`, `font: inherit`, `font: unset`, or the
+`list-style` shorthand.
 
 | Profile | Emits |
 | --- | --- |

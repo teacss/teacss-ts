@@ -284,9 +284,9 @@ Programmatic `presetStandard()` users can choose:
 - `preflight: false`: neither.
 
 Reset profiles apply an element-local delta and remain available when
-preflight is disabled. They are bare class names, never `property:value`
-utilities — `reset` is not a CSS property, and each profile is an opaque
-bundle whose output cannot be inferred from its name.
+preflight is disabled. They are preset-owned shortcuts with bare class names,
+never `property:value` utilities — `reset` is not a CSS property, and each
+profile is an opaque bundle whose output cannot be inferred from its name.
 
 A profile exists only where ordinary utilities cannot express the delta:
 `reset-heading` needs the `font` shorthand, `reset-list` the `list-style`

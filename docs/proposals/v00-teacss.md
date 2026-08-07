@@ -47,6 +47,7 @@ Current language rules:
   keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
   `hstack` / `vstack` / `center` / `inline-center` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
+  six `reset-*` element profiles, the
   three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, the bare
   `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
   four `space-*-reverse` modifiers. The five position keywords are direct
@@ -291,9 +292,12 @@ variables by default. `preflight: "on-demand"` retains the reset and emits only
 variables referenced by generated utilities or the reset itself;
 `preflight: false` disables both. Element-local
 `reset:*` profiles remain explicit utilities and still generate without the
-preflight. They are bare class names, never `property:value` utilities:
-`reset` is not a CSS property and each profile is an opaque bundle. Six
-profiles exist, only where ordinary utilities cannot express the delta —
+preflight. They are preset-owned shortcuts with bare class names, never
+`property:value` utilities: `reset` is not a CSS property and each profile is
+an opaque bundle. They expand to declarations rather than to a token list
+because no token spells `-webkit-appearance`, `font: inherit`, `font: unset`,
+or the `list-style` shorthand. Six profiles exist, only where ordinary
+utilities cannot express the delta —
 `reset-heading` (the `font` shorthand), `reset-list` (the `list-style`
 shorthand), and `reset-button`, `reset-select`, `reset-textarea`,
 `reset-input-text` (which need `-webkit-appearance` and `font: inherit`).
