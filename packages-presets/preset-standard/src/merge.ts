@@ -179,8 +179,8 @@ const resetProfileGroup = atomGroup(standardAtom("reset"));
 const exactKeywordGroups = nullRecord({
   hstack: layoutShortcutGroup,
   vstack: layoutShortcutGroup,
-  center: layoutShortcutGroup,
-  "inline-center": layoutShortcutGroup,
+  centered: layoutShortcutGroup,
+  "inline-centered": layoutShortcutGroup,
   // One reset profile per element: a later profile replaces an earlier one,
   // while direct utilities stay untouched so the cascade resolves them.
   "reset-heading": resetProfileGroup,

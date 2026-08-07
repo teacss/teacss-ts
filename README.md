@@ -337,7 +337,7 @@ custom plugin metadata are needed.
 ## Standard Shortcuts
 
 The standard preset includes a finite set of bare Shortcuts. Layout shortcuts
-use `hstack`, `vstack`, `center`, and `inline-center`; `truncate` supplies
+use `hstack`, `vstack`, `centered`, and `inline-centered`; `truncate` supplies
 single-line text truncation; and `skeleton` supplies a visual loading
 placeholder:
 

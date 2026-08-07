@@ -36,8 +36,8 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
     expect(await autocomplete.suggest("hsta")).toEqual(["hstack"]);
     expect(await autocomplete.suggest("vsta")).toEqual(["vstack"]);
-    expect(await autocomplete.suggest("cent")).toEqual(["center"]);
-    expect(await autocomplete.suggest("inline-c")).toEqual(["inline-center"]);
+    expect(await autocomplete.suggest("cent")).toEqual(["centered"]);
+    expect(await autocomplete.suggest("inline-c")).toEqual(["inline-centered"]);
     expect(await autocomplete.suggest("stat")).toEqual(["static"]);
     expect(await autocomplete.suggest("rela")).toEqual(["relative"]);
     expect(await autocomplete.suggest("abso")).toEqual(["absolute"]);
@@ -86,12 +86,12 @@ describe("preset-standard autocomplete", () => {
       "backdrop-grayscale",
       "backdrop-invert",
       "backdrop-sepia",
-      "center",
+      "centered",
       "divide-x",
       "divide-y",
       "fixed",
       "hstack",
-      "inline-center",
+      "inline-centered",
       "mask-g-conic",
       "mask-g-linear",
       "mask-g-radial",
@@ -115,7 +115,7 @@ describe("preset-standard autocomplete", () => {
       "vstack",
     ]);
     const documentedBareTokens = `static relative absolute fixed sticky
-hstack vstack center inline-center
+hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input

@@ -122,26 +122,33 @@ describe("Storybook preview config", () => {
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
   });
 
-  it("nests layout, truncate, and skeleton under shortcuts after navigations in the standard root", () => {
+  it("keeps shortcuts as a top-level root ordered before standard", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const layoutStorySource = readFileSync("stories/shortcuts/layout.stories.tsx", "utf8");
     const truncateStorySource = readFileSync("stories/shortcuts/truncate.stories.tsx", "utf8");
     const skeletonStorySource = readFileSync("stories/shortcuts/skeleton.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"navigations",\s*"shortcuts",\s*\[\s*"layout",\s*"truncate",\s*"skeleton"\s*\]/.test(previewSource)).toEqual(true);
-    expect(layoutStorySource.includes('title: "standard/shortcuts/layout"')).toEqual(true);
+    // Shortcuts is its own root beside concept/standard/articles, not a standard child.
+    expect(/"shortcuts",\s*\[\s*"layout",\s*"truncate",\s*"skeleton",\s*"reset"\s*\],\s*"standard",/.test(previewSource)).toEqual(true);
+    expect(/"navigations",\s*\]/.test(previewSource)).toEqual(true);
+    expect(layoutStorySource.includes('title: "shortcuts/layout"')).toEqual(true);
     expect(layoutStorySource.includes("export const Layout: Story")).toEqual(true);
     expect(layoutStorySource.includes('name: "layout"')).toEqual(true);
-    expect(truncateStorySource.includes('title: "standard/shortcuts/truncate"')).toEqual(true);
+    expect(truncateStorySource.includes('title: "shortcuts/truncate"')).toEqual(true);
     expect(truncateStorySource.includes("export const Truncate: Story")).toEqual(true);
     expect(truncateStorySource.includes('name: "truncate"')).toEqual(true);
-    expect(skeletonStorySource.includes('title: "standard/shortcuts/skeleton"')).toEqual(true);
+    expect(skeletonStorySource.includes('title: "shortcuts/skeleton"')).toEqual(true);
     expect(skeletonStorySource.includes("export const Skeleton: Story")).toEqual(true);
     expect(skeletonStorySource.includes('name: "skeleton"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/layout.stories.tsx",\n    exportName: "Layout",\n    displayName: "layout"');
     expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/truncate.stories.tsx",\n    exportName: "Truncate",\n    displayName: "truncate"');
     expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/skeleton.stories.tsx",\n    exportName: "Skeleton",\n    displayName: "skeleton"');
+    const resetStorySource = readFileSync("stories/shortcuts/reset.stories.tsx", "utf8");
+    expect(resetStorySource.includes('title: "shortcuts/reset"')).toEqual(true);
+    expect(resetStorySource.includes("export const Reset: Story")).toEqual(true);
+    expect(resetStorySource.includes('name: "reset"')).toEqual(true);
+    expect(learningAuditSource).toContain('storyPath: "stories/shortcuts/reset.stories.tsx",\n    exportName: "Reset",\n    displayName: "reset"');
   });
 
   it("redirects the old shortcuts story id to the nested standard story", () => {

@@ -59,14 +59,14 @@ describe("element reset profiles", () => {
   it("emits every reset in the resets layer, before shortcuts and utilities", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const resets = ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"];
-    const result = await generator.generate([...resets, "inline-center", "d:inline-flex"], { preflights: false, minify: true });
+    const result = await generator.generate([...resets, "inline-centered", "d:inline-flex"], { preflights: false, minify: true });
     const layered = result.getLayer("resets") ?? "";
     for (const token of resets) expect(layered.includes(`.${token}`)).toEqual(true);
 
     // Cascade contract: a display-setting shortcut wins over a reset's display.
     const css = String(result.css);
-    expect(css.indexOf(".reset-button") < css.indexOf(".inline-center")).toEqual(true);
-    expect(css.indexOf(".inline-center") < css.indexOf("d\\:inline-flex")).toEqual(true);
+    expect(css.indexOf(".reset-button") < css.indexOf(".inline-centered")).toEqual(true);
+    expect(css.indexOf(".inline-centered") < css.indexOf("d\\:inline-flex")).toEqual(true);
   });
 
   it("composes element-specific declarations with the foundational preflight", async () => {

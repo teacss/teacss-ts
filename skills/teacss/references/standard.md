@@ -221,7 +221,7 @@ The complete Standard no-colon vocabulary is:
 
 ```txt
 static relative absolute fixed sticky
-hstack vstack center inline-center
+hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input
@@ -238,8 +238,8 @@ Do not infer another bare token from a CSS keyword.
 | --- | --- |
 | `hstack` | `d:flex flex-direction:row align-items:center` |
 | `vstack` | `d:flex flex-direction:column` |
-| `center` | `d:flex align-items:center justify-content:center` |
-| `inline-center` | `d:inline-flex align-items:center justify-content:center` |
+| `centered` | `d:flex align-items:center justify-content:center` |
+| `inline-centered` | `d:inline-flex align-items:center justify-content:center` |
 | `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
 | `skeleton` | visual loading-placeholder reset and animation |
 | `reset-heading` | `font: unset` — drops the heading's browser typography |

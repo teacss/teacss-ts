@@ -36,16 +36,16 @@ export function LayoutDemo() {
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>center</TokenLabel>}>
-          <div data-layout-shortcut="center" className={`${demoFrameClassName} center min-block-size:[120px]`}>
+        <LabeledSample label={<TokenLabel>centered</TokenLabel>}>
+          <div data-layout-shortcut="centered" className={`${demoFrameClassName} centered min-block-size:[120px]`}>
             <span className={itemClassName}>Centered</span>
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>inline-center</TokenLabel>}>
+        <LabeledSample label={<TokenLabel>inline-centered</TokenLabel>}>
           <div className={demoFrameClassName}>
             Before{" "}
-            <span data-layout-shortcut="inline-center" className={`${itemClassName} inline-center min-block-size:[44px]`}>
+            <span data-layout-shortcut="inline-centered" className={`${itemClassName} inline-centered min-block-size:[44px]`}>
               Inline centered
             </span>{" "}
             after

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ResetDemo } from "./ResetDemo";
 
 const meta = {
-  title: "standard/shortcuts/reset",
+  title: "shortcuts/reset",
 } satisfies Meta;
 
 export default meta;
