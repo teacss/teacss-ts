@@ -408,8 +408,8 @@ describe("TeaCSS skill", () => {
     const primaryBytes = primarySizes.reduce((total, size) => total + size, 0);
     const propertyBytes = propertySizes.reduce((total, size) => total + size, 0);
 
-    expect(primaryBytes < 95_000).toEqual(true);
-    expect(Math.max(...primarySizes) < 17_000).toEqual(true);
+    expect(primaryBytes < 90_000).toEqual(true);
+    expect(Math.max(...primarySizes) < 16_000).toEqual(true);
     expect(propertyBytes < 350_000).toEqual(true);
     expect(Math.max(...propertySizes) < 45_000).toEqual(true);
     expect(statSync(join(skillDir, "SKILL.md")).size < 6_000).toEqual(true);
