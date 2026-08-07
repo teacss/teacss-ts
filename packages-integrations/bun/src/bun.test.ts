@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it, spyOn } from "bun:test";
+import { afterAll, afterEach, describe, expect, it, setDefaultTimeout, spyOn } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -26,20 +26,28 @@ function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>
   return session.result;
 }
 
-async function waitForBuildVersion(session: { version: number }, version: number) {
-  for (let attempt = 0; attempt < 300; attempt++) {
-    if (session.version >= version) return;
-    await Bun.sleep(20);
-  }
-  throw new Error(`Timed out waiting for Bun watch build ${version}`);
-}
+// Filesystem-event latency is the variable here: a correct rebuild can take
+// seconds while the suite runs 12-way parallel. The wait budget stays under the
+// per-test timeout so a slow rebuild reports which condition never held instead
+// of an opaque timeout.
+const WATCH_BUDGET = 15_000;
+setDefaultTimeout(20_000);
 
-async function waitFor(predicate: () => boolean, message: string) {
-  for (let attempt = 0; attempt < 300; attempt++) {
+async function waitUntil(predicate: () => boolean, message: string) {
+  const deadline = Bun.nanoseconds() + WATCH_BUDGET * 1e6;
+  while (Bun.nanoseconds() < deadline) {
     if (predicate()) return;
     await Bun.sleep(20);
   }
-  throw new Error(`Timed out waiting for ${message}`);
+  throw new Error(`Timed out after ${WATCH_BUDGET}ms waiting for ${message}`);
+}
+
+async function waitForBuildVersion(session: { version: number }, version: number) {
+  await waitUntil(() => session.version >= version, `Bun watch build ${version}`);
+}
+
+async function waitFor(predicate: () => boolean, message: string) {
+  await waitUntil(predicate, message);
 }
 
 // Native recursive watchers may drop a single notification under load. Rewrite
@@ -67,14 +75,27 @@ function fakeBuildOutput(success: boolean, inputs: string[] = []): BuildOutput {
   } as unknown as BuildOutput;
 }
 
+// A test that exceeds its timeout never reaches its own `finally`, so the stub
+// must be restorable from outside it: one slow watcher test used to leave
+// `Bun.build` replaced and fail every sibling that ran after it.
+const installedBuildStubs: Array<() => void> = [];
+
 function replaceBunBuild(build: (config: BuildConfig) => Promise<BuildOutput>) {
   const target = Bun as unknown as { build: typeof Bun.build };
   const original = target.build;
   target.build = build as typeof Bun.build;
-  return () => {
+  const restore = () => {
+    const index = installedBuildStubs.indexOf(restore);
+    if (index !== -1) installedBuildStubs.splice(index, 1);
     target.build = original;
   };
+  installedBuildStubs.push(restore);
+  return restore;
 }
+
+afterEach(() => {
+  while (installedBuildStubs.length > 0) installedBuildStubs.at(-1)?.();
+});
 
 function hasBrandColor(css: string, shortHex: "#111" | "#222") {
   return new RegExp(`--color-brand-500:\\s*${shortHex}(?:${shortHex.slice(1)})?(?:;|})`).test(css);
