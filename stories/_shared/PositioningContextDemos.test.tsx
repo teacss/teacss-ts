@@ -65,16 +65,16 @@ describe("PositionDemo", () => {
   it("uses real relative, absolute, fixed, and sticky contexts", () => {
     const html = renderToStaticMarkup(<PositionDemo />);
 
-    expect(html.includes('data-position-flow="static"')).toEqual(true);
-    expect(html.includes('data-position-flow="relative"')).toEqual(true);
-    expect(html.includes('data-position-corner-context="relative"')).toEqual(true);
-    expect(html.includes('data-position-corner-target="absolute"')).toEqual(true);
-    expect(html.includes('data-position-fixed-target="fixed"')).toEqual(true);
-    expect(html.includes('data-position-sticky-target="sticky"')).toEqual(true);
+    expect(html.includes('data-position-flow="position:static"')).toEqual(true);
+    expect(html.includes('data-position-flow="position:relative"')).toEqual(true);
+    expect(html.includes('data-position-corner-context="position:relative"')).toEqual(true);
+    expect(html.includes('data-position-corner-target="position:absolute"')).toEqual(true);
+    expect(html.includes('data-position-fixed-target="position:fixed"')).toEqual(true);
+    expect(html.includes('data-position-sticky-target="position:sticky"')).toEqual(true);
     expect(html.includes('data-position-fixed-context="transformed-containing-block"')).toEqual(true);
     expect(html.includes("transform:[translateZ(0)]")).toEqual(true);
     expect(html.includes("the transformed ancestor establishes the fixed-position containing block instead")).toEqual(true);
-    expect(html.includes('data-position-sticky-scroll="sticky"')).toEqual(true);
+    expect(html.includes('data-position-sticky-scroll="position:sticky"')).toEqual(true);
     expect(html.includes("overflow:auto")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
   });

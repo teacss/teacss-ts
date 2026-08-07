@@ -108,9 +108,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_367);
-    expect(new Set(generatedClasses).size).toEqual(19_803);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("c208a7c4cb8a036809445eb22f1d4985b165e39d86f2c3ffe18b479b06e07894");
+    expect(generatedClasses.length).toEqual(20_362);
+    expect(new Set(generatedClasses).size).toEqual(19_798);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("fc7adb6f069b187ad66b4ad50330392a866d594dbad169a8b6112bb87c619152");
   });
 
   it("leaves bare-name shortcuts out of the property vocabulary", () => {
@@ -373,13 +373,13 @@ describe("gen-vocab script", () => {
     expect(tables.tables["border-collapse"].find((row) => row.class === "border-collapse")).toEqual(undefined);
   });
 
-  it("publishes bare and prefixed position values on one reference page", () => {
-    expect(tables.layouts.position.find((row) => row.class === "static")?.css).toEqual("position:static;");
-    expect(tables.layouts.position.find((row) => row.class === "relative")?.css).toEqual("position:relative;");
-    expect(tables.layouts.position.find((row) => row.class === "absolute")?.css).toEqual("position:absolute;");
-    expect(tables.layouts.position.find((row) => row.class === "fixed")?.css).toEqual("position:fixed;");
-    expect(tables.layouts.position.find((row) => row.class === "sticky")?.css).toEqual("position:sticky;");
+  it("publishes only the prefixed position values, the bare keywords having been retired", () => {
+    expect(tables.layouts.position.find((row) => row.class === "position:static")?.css).toEqual("position:static;");
     expect(tables.layouts.position.find((row) => row.class === "position:relative")?.css).toEqual("position:relative;");
+    expect(tables.layouts.position.find((row) => row.class === "position:sticky")?.css).toEqual("position:sticky;");
+    for (const retired of ["static", "relative", "absolute", "fixed", "sticky"]) {
+      expect(tables.layouts.position.find((row) => row.class === retired)).toEqual(undefined);
+    }
   });
 
   it("does not publish unapproved duplicate non-escape tokens with identical CSS", () => {

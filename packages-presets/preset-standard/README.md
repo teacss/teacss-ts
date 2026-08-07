@@ -249,7 +249,6 @@ interaction utilities.
 Bare keywords are a closed standard-preset vocabulary:
 
 ```txt
-static relative absolute fixed sticky
 hstack vstack centered inline-centered
 truncate skeleton
 reset-heading reset-list

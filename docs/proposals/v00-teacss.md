@@ -43,16 +43,19 @@ Current language rules:
   values stay on the value side: `m:-4`.
 - Built-in bare `keyword` names come from closed preset-owned vocabularies; they
   are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
-  can add names. The standard preset currently owns the five `position`
-  keywords (`static`, `relative`, `absolute`, `fixed`, and `sticky`), the
+  can add names. The standard preset currently owns the
   `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
-  six `reset-*` element profiles, the
+  eight `reset-*` element profiles, the
   three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, the bare
   `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
-  four `space-*-reverse` modifiers. The five position keywords are direct
-  utilities; their `position:*` forms remain supported, and both spellings
-  share the same merge footprint.
+  four `space-*-reverse` modifiers. A bare name is reserved for behavior that
+  no `property:value` token expresses: an alias that merely restates one is
+  retired, which is why the former `static` / `relative` / `absolute` /
+  `fixed` / `sticky` keywords are gone and `position:*` is the only spelling.
+  `mask-g-*`, `divide-*`, and `space-*-reverse` stay generator rules rather
+  than shortcuts because they register `@property` values and emit
+  child-scoped selectors, and have no token to expand to.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback, and a
   fallback that is itself `$name` resolves recursively, so `$a|$b|2px` emits
   `var(--a, var(--b, 2px))`;

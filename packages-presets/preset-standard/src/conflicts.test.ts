@@ -7,18 +7,17 @@ const S = "@teacss/preset-standard:";
 describe("standard conflict metadata", () => {
   it("keeps the public conflict surface size and array shape", () => {
     expect(Object.keys(conflicts.overlaps).length).toEqual(492);
-    expect(Object.keys(conflicts.keywords).length).toEqual(10);
+    expect(Object.keys(conflicts.keywords).length).toEqual(5);
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });
 
   it("keeps representative CSS declaration footprints", () => {
     expect(conflicts.overlaps.p).toEqual(["padding-top", "padding-right", "padding-bottom", "padding-left", "padding-inline-start", "padding-inline-end", "padding-block-start", "padding-block-end"]);
     expect(conflicts.overlaps.position).toEqual(["position", "position-anchor"]);
-    expect(conflicts.keywords.static).toEqual(["position", "position-anchor"]);
-    expect(conflicts.keywords.relative).toEqual(["position", "position-anchor"]);
-    expect(conflicts.keywords.absolute).toEqual(["position", "position-anchor"]);
-    expect(conflicts.keywords.fixed).toEqual(["position", "position-anchor"]);
-    expect(conflicts.keywords.sticky).toEqual(["position", "position-anchor"]);
+    // The bare position keywords are retired, so they carry no keyword atoms.
+    for (const retired of ["static", "relative", "absolute", "fixed", "sticky"]) {
+      expect(Object.hasOwn(conflicts.keywords, retired)).toEqual(false);
+    }
     expect(Object.hasOwn(conflicts.overlaps, "pos")).toEqual(false);
     expect(conflicts.overlaps["p-x"]).toEqual(["padding-left", "padding-right"]);
     expect(conflicts.overlaps.gap).toEqual(["column-gap", "row-gap"]);
