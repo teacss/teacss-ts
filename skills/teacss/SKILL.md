@@ -129,7 +129,7 @@ one-off styling. See [shortcuts](references/syntax.md#shortcuts).
   [build integrations](references/integrations.md)
 - VS Code, inspector, and troubleshooting: [tooling](references/tooling.md)
 - Custom merger or reciper authors: [integration authors](references/integration-authors.md)
-
-For design decisions — color roles, type, elevation, layout, motion, and
-accessible interaction — use the companion
-[Design Skill](../teacss-design/SKILL.md).
+- Color roles, type, elevation, layout, motion, and accessible interaction:
+  [design decisions](references/design.md)
+- Button, field, card, dialog, menu, and table blueprints:
+  [patterns](references/patterns.md)

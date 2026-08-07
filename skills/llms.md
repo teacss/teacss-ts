@@ -203,9 +203,7 @@ Use only documentation distributed with this Skill:
   [build integrations](teacss/references/integrations.md).
 - Diagnose editor or generation behavior with
   [tooling](teacss/references/tooling.md).
-
-Design decisions made with that vocabulary — palette roles, type scales,
-surfaces and elevation, layout rhythm, motion, accessible interaction, and
-component blueprints — belong to the companion Skill, starting at
-[its entry point](teacss-design/SKILL.md). It never redefines syntax or
-vocabulary; confirm every prefix and value in the property reference above.
+- Make design decisions — palette roles, type scales, elevation, layout
+  rhythm, motion, and accessible interaction — with
+  [design](teacss/references/design.md) and its
+  [component blueprints](teacss/references/patterns.md).
