@@ -334,10 +334,10 @@ export function ColorSchemeDemo() {
   return (
     <InteractivityCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets." property="color-scheme" label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals.">
       <div className={rulePreviewRowClassName}>
-        <div className={`color-scheme:light ${colorSchemePanelClassName} bg-color:white text-color:zinc-900`}>
+        <div className={`color-scheme:light ${colorSchemePanelClassName} bg-color:white text-color:gray-950`}>
           <input aria-label="Light color-scheme field" className={colorSchemeInputClassName} defaultValue="light native widgets" />
         </div>
-        <div className={`color-scheme:dark ${colorSchemePanelClassName} bg-color:zinc-800 text-color:zinc-50`}>
+        <div className={`color-scheme:dark ${colorSchemePanelClassName} bg-color:gray-850 text-color:white`}>
           <input aria-label="Dark color-scheme field" className={colorSchemeInputClassName} defaultValue="dark native widgets" />
         </div>
         <div className={`color-scheme:light-dark ${colorSchemeDefaultPanelClassName}`}>

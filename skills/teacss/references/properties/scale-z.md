@@ -8,7 +8,7 @@ See [transform composition](../composition.md#transforms) before combining this 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `scale-z:` | numbers such as `50`, `75`, `90`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `scale-z:50`, `scale-z:[1.25]`, `scale-z:$scaleZ` |
+| `scale-z:` | numbers such as `50`, `75`, `90`; percentages such as `10%`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `scale-z:50`, `scale-z:[1.25]`, `scale-z:$scaleZ` |
 
 ## Notes
 

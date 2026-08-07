@@ -1,5 +1,6 @@
 import type { RuleContext } from "@teacss/core";
 import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
+import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { applyOpacity, isValidOpacityModifier, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
 
@@ -29,7 +30,7 @@ export function resolveStopColor(val: string, theme: Theme): string | undefined 
  * but whose `step` is absent (e.g. `red-20`), so the caller emits nothing rather
  * than bogus raw CSS like `color: red-20`.
  */
-function resolveColor(color: string, theme: Theme): string | undefined {
+function resolveColor(color: string, theme: Theme, extraKeywords?: ReadonlySet<string>): string | undefined {
   // Arbitrary value `[…]`: strip brackets + expand `_`→space via the shared
   // bracket handler, so space-separated color syntaxes work (`[oklch(0.7_0.1_200)]`
   // → `oklch(0.7 0.1 200)`, `[#fff]` → `#fff`, `[var(--x)]` → `var(--x)`).
@@ -55,8 +56,11 @@ function resolveColor(color: string, theme: Theme): string | undefined {
       return getOwn(family as Record<string, unknown>, step) != null ? `var(--color-${name}-${step})` : undefined;
     }
   }
-  // raw CSS value (bare keyword, hex, function, currentColor, transparent, …)
-  return color;
+  // Raw CSS value: a complete standard <color> only — named or system keyword,
+  // hex, or color function. A bare ident that is not a color (`10px`, `2x`, an
+  // unregistered `brand-500`) emits nothing instead of an invalid declaration.
+  if (extraKeywords?.has(color)) return color;
+  return isCssColorValue(color) || h.global(color) != null ? color : undefined;
 }
 
 /**
@@ -76,10 +80,10 @@ export function isDefiniteColor(value: string, theme: Theme): boolean {
 /**
  * Resolve a bare `value` as a color and assign it to `property`.
  */
-export function applyColor(property: string, value: string, theme: Theme): Record<string, string> | undefined {
+export function applyColor(property: string, value: string, theme: Theme, extraKeywords?: ReadonlySet<string>): Record<string, string> | undefined {
   const [colorPart, opacity] = splitOpacity(value);
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
-  const resolved = resolveColor(colorPart, theme);
+  const resolved = resolveColor(colorPart, theme, extraKeywords);
   // Invalid palette reference (e.g. `red-20`) — emit no declaration.
   if (resolved == null) return undefined;
   return { [property]: applyOpacity(resolved, opacity) };
@@ -88,6 +92,6 @@ export function applyColor(property: string, value: string, theme: Theme): Recor
 /**
  * Adapt {@link applyColor} to a regex rule handler for any CSS color property.
  */
-export function colorHandler(property: string) {
-  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => applyColor(property, value, theme);
+export function colorHandler(property: string, extraKeywords?: ReadonlySet<string>) {
+  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => applyColor(property, value, theme, extraKeywords);
 }

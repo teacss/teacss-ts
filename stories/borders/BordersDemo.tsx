@@ -910,7 +910,7 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Explicit border",
     note: "Width, style, and color are explicit, so the class states the complete visual result.",
-    samples: [borderSample("border-width:1 border-style:solid border-color:border", "theme border"), borderSample("border-width:1 border-style:solid border-color:current", "current")],
+    samples: [borderSample("border-width:1 border-style:solid border-color:$color-border", "theme border"), borderSample("border-width:1 border-style:solid border-color:current", "current")],
   },
   {
     title: "Axis pairs",
@@ -959,7 +959,7 @@ const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale widths",
     note: "Numeric widths map to pixel values; style and color remain explicit.",
-    samples: [borderSample("border-width:1 border-style:solid border-color:border", "1px"), borderSample("border-width:4 border-style:solid border-color:border", "4px")],
+    samples: [borderSample("border-width:1 border-style:solid border-color:$color-border", "1px"), borderSample("border-width:4 border-style:solid border-color:$color-border", "4px")],
   },
   {
     title: "Directional widths",
@@ -974,7 +974,7 @@ const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "Use bracket syntax or CSS variables with fallbacks when the width is not part of the numeric scale.",
-    samples: [borderSample("border-width:[3px] border-style:solid border-color:border", "3px"), borderSample("border-width:$lineWidth|3px border-style:solid border-color:border", "variable")],
+    samples: [borderSample("border-width:[3px] border-style:solid border-color:$color-border", "3px"), borderSample("border-width:$lineWidth|3px border-style:solid border-color:$color-border", "variable")],
   },
 ];
 const borderWidthExamplesNote = "Each example focuses on one border-width authoring form: numeric scale, directional width prefixes, and supported value forms.";
@@ -1231,7 +1231,7 @@ function outlineSample(className: string, children?: ReactNode): BorderSample {
   return {
     children: children ?? tokenValueFromClassName(className),
     className,
-    sampleClassName: `outline-width:1 outline-style:solid outline-color:border ${className} ${outlineBoxClassName}`,
+    sampleClassName: `outline-width:1 outline-style:solid outline-color:$color-border ${className} ${outlineBoxClassName}`,
   };
 }
 
@@ -1239,7 +1239,7 @@ const outlineExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Explicit outline",
     note: "Width, style, and color are explicit, so the class states the complete visual result.",
-    samples: [outlineSample("outline-width:1 outline-style:solid outline-color:border", "theme outline"), outlineSample("outline-width:1 outline-style:solid outline-color:current", "current")],
+    samples: [outlineSample("outline-width:1 outline-style:solid outline-color:$color-border", "theme outline"), outlineSample("outline-width:1 outline-style:solid outline-color:current", "current")],
   },
   {
     title: "Longhand composition",

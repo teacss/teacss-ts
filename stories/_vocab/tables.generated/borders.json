@@ -8311,10 +8311,6 @@
       "css": "corner-top-left-shape:squircle;"
     },
     {
-      "class": "corner-tl-shape:[round_scoop]",
-      "css": "corner-top-left-shape:round scoop;"
-    },
-    {
       "class": "corner-tl-shape:[superellipse(2)]",
       "css": "corner-top-left-shape:superellipse(2);"
     },
@@ -8365,10 +8361,6 @@
     {
       "class": "corner-tr-shape:squircle",
       "css": "corner-top-right-shape:squircle;"
-    },
-    {
-      "class": "corner-tr-shape:[round_scoop]",
-      "css": "corner-top-right-shape:round scoop;"
     },
     {
       "class": "corner-tr-shape:[superellipse(2)]",
@@ -8423,10 +8415,6 @@
       "css": "corner-bottom-right-shape:squircle;"
     },
     {
-      "class": "corner-br-shape:[round_scoop]",
-      "css": "corner-bottom-right-shape:round scoop;"
-    },
-    {
       "class": "corner-br-shape:[superellipse(2)]",
       "css": "corner-bottom-right-shape:superellipse(2);"
     },
@@ -8477,10 +8465,6 @@
     {
       "class": "corner-bl-shape:squircle",
       "css": "corner-bottom-left-shape:squircle;"
-    },
-    {
-      "class": "corner-bl-shape:[round_scoop]",
-      "css": "corner-bottom-left-shape:round scoop;"
     },
     {
       "class": "corner-bl-shape:[superellipse(2)]",
@@ -8535,10 +8519,6 @@
       "css": "corner-start-start-shape:squircle;"
     },
     {
-      "class": "corner-ss-shape:[round_scoop]",
-      "css": "corner-start-start-shape:round scoop;"
-    },
-    {
       "class": "corner-ss-shape:[superellipse(2)]",
       "css": "corner-start-start-shape:superellipse(2);"
     },
@@ -8589,10 +8569,6 @@
     {
       "class": "corner-se-shape:squircle",
       "css": "corner-start-end-shape:squircle;"
-    },
-    {
-      "class": "corner-se-shape:[round_scoop]",
-      "css": "corner-start-end-shape:round scoop;"
     },
     {
       "class": "corner-se-shape:[superellipse(2)]",
@@ -8647,10 +8623,6 @@
       "css": "corner-end-start-shape:squircle;"
     },
     {
-      "class": "corner-es-shape:[round_scoop]",
-      "css": "corner-end-start-shape:round scoop;"
-    },
-    {
       "class": "corner-es-shape:[superellipse(2)]",
       "css": "corner-end-start-shape:superellipse(2);"
     },
@@ -8701,10 +8673,6 @@
     {
       "class": "corner-ee-shape:squircle",
       "css": "corner-end-end-shape:squircle;"
-    },
-    {
-      "class": "corner-ee-shape:[round_scoop]",
-      "css": "corner-end-end-shape:round scoop;"
     },
     {
       "class": "corner-ee-shape:[superellipse(2)]",

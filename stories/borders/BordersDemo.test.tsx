@@ -71,7 +71,7 @@ describe("border story presentation", () => {
     expect(countOccurrences(borderHtml, 'data-border-example-row=""')).toEqual(5);
     expect(borderHtml.includes("border-width:1 border-style:solid border-color:current")).toEqual(true);
     expect(borderHtml.includes("border:[2px_solid_#0f766e]")).toEqual(true);
-    expect(widthHtml.includes("border-width:$lineWidth|3px border-style:solid border-color:border")).toEqual(true);
+    expect(widthHtml.includes("border-width:$lineWidth|3px border-style:solid border-color:$color-border")).toEqual(true);
     expect(styleHtml.includes("border-width:1 border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
     expect(colorHtml.includes("border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
     expect(colorHtml.includes("border-color:blue-500/50")).toEqual(true);

@@ -108,9 +108,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_390);
-    expect(new Set(generatedClasses).size).toEqual(19_826);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("32b4e8a74ff6789ac1b73c83ecc64cf7413e884c3388eaddfdf6b2148eb73f1d");
+    expect(generatedClasses.length).toEqual(20_379);
+    expect(new Set(generatedClasses).size).toEqual(19_815);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("5a86d6057469e7262aa38d66e6a137a0bd93ad9190cb4705e3d358cbc1cd17e0");
   });
 
   it("leaves bare-name shortcuts out of the property vocabulary", () => {

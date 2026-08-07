@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `grayscale:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `grayscale:0`, `grayscale:5`, `grayscale:10` |
+| `grayscale:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `grayscale:0`, `grayscale:5`, `grayscale:10` |

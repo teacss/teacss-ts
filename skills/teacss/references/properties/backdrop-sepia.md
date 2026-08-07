@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `backdrop-sepia:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `backdrop-sepia:0`, `backdrop-sepia:5`, `backdrop-sepia:10` |
+| `backdrop-sepia:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `backdrop-sepia:0`, `backdrop-sepia:5`, `backdrop-sepia:10` |

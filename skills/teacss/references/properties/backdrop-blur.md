@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `backdrop-blur:` | theme scale `1x…6x`; named forms `none`; variable `$name` / `$name\|fallback` | `backdrop-blur:none`, `backdrop-blur:1x`, `backdrop-blur:2x` |
+| `backdrop-blur:` | theme scale `1x…6x`; named forms `none`; lengths such as `10px`; variable `$name` / `$name\|fallback` | `backdrop-blur:none`, `backdrop-blur:1x`, `backdrop-blur:2x` |

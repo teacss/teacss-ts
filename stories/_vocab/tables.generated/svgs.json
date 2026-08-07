@@ -3217,18 +3217,6 @@
       "css": "stroke-width:9px;"
     },
     {
-      "class": "stroke-width:thin",
-      "css": "stroke-width:thin;"
-    },
-    {
-      "class": "stroke-width:medium",
-      "css": "stroke-width:medium;"
-    },
-    {
-      "class": "stroke-width:thick",
-      "css": "stroke-width:thick;"
-    },
-    {
       "class": "stroke-width:1/2",
       "css": "stroke-width:50%;"
     },
@@ -3237,8 +3225,8 @@
       "css": "stroke-width:2px;"
     },
     {
-      "class": "stroke-width:[thin,_2px,_10%]",
-      "css": "stroke-width:thin, 2px, 10%;"
+      "class": "stroke-width:[2px,_10%]",
+      "css": "stroke-width:2px, 10%;"
     },
     {
       "class": "stroke-width:$strokeWidth",

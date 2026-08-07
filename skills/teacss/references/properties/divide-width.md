@@ -6,4 +6,4 @@ Sets the width used by divide.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `divide-x-width:`, `divide-y-width:` | numbers such as `0`, `1`, `2`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `divide-x-width:0`, `divide-x-width:1`, `divide-x-width:2` |
+| `divide-x-width:`, `divide-y-width:` | numbers such as `0`, `1`, `2`; lengths such as `10px`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `divide-x-width:0`, `divide-x-width:1`, `divide-x-width:2` |

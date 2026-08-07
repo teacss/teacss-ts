@@ -6,7 +6,7 @@ Controls CSS rule-inset, column-rule-inset, and row-rule-inset. Use these classe
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rule-inset:`, `rule-column-inset:`, `rule-row-inset:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset:0`, `rule-inset:[2px_4px/6px_8px]`, `rule-inset:[10%]` |
+| `rule-inset:`, `rule-column-inset:`, `rule-row-inset:` | theme scale `1x`; named forms `overlap-join`; numbers such as `0`, `1`, `2`; lengths such as `10px`; percentages such as `10%`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-inset:0`, `rule-inset:[2px_4px/6px_8px]`, `rule-inset:[10%]` |
 
 ## Notes
 

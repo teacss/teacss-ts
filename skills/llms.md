@@ -62,9 +62,10 @@ Generation rules:
   application for surfaces/borders/text, steps `100–150` backgrounds,
   `200–400` UI backgrounds, `500–700` borders, `800–850` solids, `900–950`
   text. Palette variables flip in dark mode automatically — never hand-write
-  `@dark` step swaps. Register custom families with `@custom` before use: an
-  unregistered family-step (and a bare semantic role name such as
-  `bg-color:background`) emits its literal text as invalid CSS.
+  `@dark` step swaps. Register custom families with `@custom` before use: color
+  prefixes take colors only, so an unregistered family-step, a bare semantic
+  role name such as `bg-color:background`, and a non-color value such as
+  `bg-color:10px` all emit nothing.
 - Declare repeated utility fragments once as an application `@shortcut` and
   write the bare name, instead of duplicating the class string across
   elements.

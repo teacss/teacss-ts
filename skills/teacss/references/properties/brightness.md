@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `brightness:` | numbers such as `0`, `5`, `10`; variable `$name` / `$name\|fallback` | `brightness:0`, `brightness:5`, `brightness:10` |
+| `brightness:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `brightness:0`, `brightness:5`, `brightness:10` |

@@ -216,9 +216,9 @@ it("suggests SVG palette leaves without exposing unparseable family nodes", asyn
 
 describe("stroke-width (explicit) / stroke-color (explicit color escape)", () => {
   assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2px;}");
-  assertRule("stroke-width:thin", ".stroke-width\\:thin{stroke-width:thin;}");
-  assertRule("stroke-width:medium", ".stroke-width\\:medium{stroke-width:medium;}");
-  assertRule("stroke-width:thick", ".stroke-width\\:thick{stroke-width:thick;}");
+  assertRule("stroke-width:thin", "");
+  assertRule("stroke-width:medium", "");
+  assertRule("stroke-width:thick", "");
   assertRule("stroke-width:hairline", "");
   assertRule("stroke-width:1/2", ".stroke-width\\:1\\/2{stroke-width:50%;}");
   assertRule("stroke-width:+2", ".stroke-width\\:\\+2{stroke-width:+2px;}");
@@ -228,7 +228,8 @@ describe("stroke-width (explicit) / stroke-color (explicit color escape)", () =>
   assertRule("stroke-width:1Q", ".stroke-width\\:1Q{stroke-width:1Q;}");
   assertRule("stroke-width:1rpx", "");
   assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
-  assertRule("stroke-width:[thin,_2px,_10%]", ".stroke-width\\:\\[thin\\,_2px\\,_10\\%\\]{stroke-width:thin, 2px, 10%;}");
+  assertRule("stroke-width:[thin,_2px,_10%]", "");
+  assertRule("stroke-width:[2px,_10%]", ".stroke-width\\:\\[2px\\,_10\\%\\]{stroke-width:2px, 10%;}");
   assertRule("stroke-width:[-2px]", "");
   assertRule("stroke-width:[2px,_-1px]", "");
   assertRule("stroke-width:[-10%]", "");
@@ -291,8 +292,8 @@ describe("stroke-linecap / stroke-linejoin (standard names + values)", () => {
   assertRule("stroke-linejoin:crop", ".stroke-linejoin\\:crop{stroke-linejoin:crop;}");
   assertRule("stroke-linejoin:arcs", ".stroke-linejoin\\:arcs{stroke-linejoin:arcs;}");
   assertRule("stroke-linejoin:fallback", ".stroke-linejoin\\:fallback{stroke-linejoin:fallback;}");
-  assertRule("stroke-linejoin:[miter_round]", ".stroke-linejoin\\:\\[miter_round\\]{stroke-linejoin:miter round;}");
   assertRule("stroke-linejoin:miter-clip", "");
+  assertRule("stroke-linejoin:[miter_round]", ".stroke-linejoin\\:\\[miter_round\\]{stroke-linejoin:miter round;}");
   assertRule("stroke-linejoin:$x", ".stroke-linejoin\\:\\$x{stroke-linejoin:var(--x);}");
 
   assertRule("stroke-cap:round", "");
