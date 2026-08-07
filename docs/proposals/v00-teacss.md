@@ -296,11 +296,14 @@ preflight. They are preset-owned shortcuts with bare class names, never
 `property:value` utilities: `reset` is not a CSS property and each profile is
 an opaque bundle. They expand to declarations rather than to a token list
 because no token spells `-webkit-appearance`, `font: inherit`, `font: unset`,
-or the `list-style` shorthand. Six profiles exist, only where ordinary
+or the `list-style` shorthand. Eight profiles exist, only where ordinary
 utilities cannot express the delta —
 `reset-heading` (the `font` shorthand), `reset-list` (the `list-style`
 shorthand), and `reset-button`, `reset-select`, `reset-textarea`,
-`reset-input-text` (which need `-webkit-appearance` and `font: inherit`).
+`reset-input` (which need `-webkit-appearance` and `font: inherit`), plus
+`reset-checkbox` and `reset-radio`, which drop the typography half of the
+control bundle because a void element renders no text and differ only by the
+radius that keeps each shape.
 Element deltas that are plain token combinations carry no profile: links use
 `text-color:inherit decoration-line:none` and list items use
 `d:block text-align:unset`. There is no generic input profile or CSS `all`

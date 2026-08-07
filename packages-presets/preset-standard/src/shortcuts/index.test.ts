@@ -12,7 +12,7 @@ describe("shortcuts", () => {
     // `font: inherit`, `font: unset`, or the `list-style` shorthand.
     const resets = shortcuts.filter(([name]) => typeof name === "string" && name.startsWith("reset-"));
 
-    expect(resets.map(([name]) => name)).toEqual(["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"]);
+    expect(resets.map(([name]) => name)).toEqual(["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"]);
     for (const [, expansion, meta] of resets) {
       expect(Array.isArray(expansion)).toEqual(true);
       expect(typeof (expansion as unknown[])[0]).toEqual("object");
@@ -20,6 +20,10 @@ describe("shortcuts", () => {
     }
     expect(resets.find(([name]) => name === "reset-heading")?.[1]).toEqual([{ font: "unset" }]);
     expect(resets.find(([name]) => name === "reset-list")?.[1]).toEqual([{ "list-style": "none" }]);
+    // Checkbox and radio differ by radius, so the two names are not one output twice.
+    const radiusOf = (name: string) => (resets.find(([entry]) => entry === name)![1] as { "border-radius": unknown }[])[0]["border-radius"];
+    expect(radiusOf("reset-checkbox")).toEqual(0);
+    expect(radiusOf("reset-radio")).toEqual("50%");
   });
 
   it("keeps the token-expansion shortcuts literal", () => {

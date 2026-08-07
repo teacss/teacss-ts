@@ -49,7 +49,7 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("layout:")).toEqual([]);
     // `reset` is not a CSS property: the profiles are bare class names.
     expect(await autocomplete.suggest("reset:")).toEqual([]);
-    expect(await autocomplete.suggest("reset-")).toEqual(["reset-button", "reset-heading", "reset-input-text", "reset-list", "reset-select", "reset-textarea"]);
+    expect(await autocomplete.suggest("reset-")).toEqual(["reset-button", "reset-checkbox", "reset-heading", "reset-input", "reset-list", "reset-radio", "reset-select", "reset-textarea"]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
     expect(numericVariants.includes("font-variant-numeric:ordinal")).toEqual(true);
@@ -97,9 +97,11 @@ describe("preset-standard autocomplete", () => {
       "mask-g-radial",
       "relative",
       "reset-button",
+      "reset-checkbox",
       "reset-heading",
-      "reset-input-text",
+      "reset-input",
       "reset-list",
+      "reset-radio",
       "reset-select",
       "reset-textarea",
       "skeleton",
@@ -116,7 +118,8 @@ describe("preset-standard autocomplete", () => {
 hstack vstack center inline-center
 truncate skeleton
 reset-heading reset-list
-reset-button reset-select reset-textarea reset-input-text
+reset-button reset-select reset-textarea reset-input
+reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
