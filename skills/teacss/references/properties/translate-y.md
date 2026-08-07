@@ -8,7 +8,7 @@ See [transform composition](../composition.md#transforms) before combining this 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `translate-y:` | named forms `full`; numbers such as `1`, `2`, `4`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `translate-y:1`, `translate-y:1/2`, `translate-y:[12px]` |
+| `translate-y:` | named forms `none`; numbers such as `1`, `2`, `4`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `translate-y:1`, `translate-y:1/2`, `translate-y:[12px]` |
 
 ## Notes
 

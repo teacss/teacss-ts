@@ -11,7 +11,7 @@ import scrollbarsTable from "../_vocab/tables.generated/scrollbars.json";
 import scrollingGeneratedTable from "../_vocab/tables.generated/scrolling.json";
 
 const scrollingTable = { ...scrollingGeneratedTable, ...scrollbarsTable } as GeneratedVocabTable;
-const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:full max-w:[360px] min-w:0 box-sizing:border-box";
+const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:100% max-w:[360px] min-w:0 box-sizing:border-box";
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
 const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
 const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
@@ -20,19 +20,19 @@ const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text
 const scrollBoxClassName = "p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border-box max-w:full h:[80px] overflow-y:auto`;
+const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border-box max-w:100% h:[80px] overflow-y:auto`;
 const scrollablePlatformSampleClassName = `${scrollbarSampleClassName} w:[220px]`;
 const scrollablePlatformContentClassName = "h:[200px]";
-const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border-box w:[220px] max-w:full h:[92px] overflow-y:auto`;
+const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border-box w:[220px] max-w:100% h:[92px] overflow-y:auto`;
 const scrollbarColorContentClassName = "min-h:[190px] d:grid align-content:start gap:2x";
 const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const scrollingLinkClassName = "text-color:#0f766e";
-const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[360px] min-w:0 p:2x`;
+const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
-const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[220px] min-w:0 h:[100px] p:2x`;
+const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[220px] min-w:0 h:[100px] p:2x`;
 
 // Per-property demos: each renders above its property's reference list.
 

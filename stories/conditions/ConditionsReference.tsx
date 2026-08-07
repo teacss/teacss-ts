@@ -22,7 +22,7 @@ const sectionCountClassName = "font-size:[12px] font-weight:4x text-color:[color
 const sectionIntroClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
 const rowsClassName = "d:grid gap:[1px] min-w:0";
 const rowClassName = "d:grid grid-columns:[minmax(150px,0.8fr)_minmax(0,1.5fr)] grid-columns:[minmax(0,1fr)]@max-[520px] gap:3x align-items:baseline p-y:[3px] min-w:0";
-const tokenClassName = "m:0 justify-self:start max-w:full p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] text-color:$teacss-accent font-family:mono font-size:[12px] white-space:normal overflow-wrap:anywhere";
+const tokenClassName = "m:0 justify-self:start max-w:100% p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] text-color:$teacss-accent font-family:mono font-size:[12px] white-space:normal overflow-wrap:anywhere";
 const outputClassName = "m:0 min-w:0 font-family:mono font-size:[12px] line-height:[1.5]";
 const outputMetaClassName = "d:flex flex-wrap:wrap align-items:center gap:[5px_8px]";
 const effectClassName = "d:inline-flex p-y:[1px] p-x:[6px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] font-family:sans font-size:[10px] font-weight:7x letter-spacing:[0.02em] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -39,10 +39,10 @@ const learningHeaderCopyClassName = "d:grid gap:[3px] min-w:0";
 const learningTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:$color-foreground";
 const learningNoteClassName = "m:0 max-w:[72ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const learningContentClassName = "min-w:0";
-const teachingPanelClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:full p:4x border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
+const teachingPanelClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:100% p:4x border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
 const teachingEyebrowClassName = "m:0 font-family:mono font-size:[10.5px] font-weight:7x letter-spacing:[0.04em] text-color:$syntax-label-color";
 const teachingCopyClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_66%,transparent)] font-family:mono@_code";
-const anatomyTokenClassName = "d:flex flex-wrap:wrap align-items:baseline min-w:0 max-w:full p-y:[10px] p-x:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[14px] line-height:[1.7] overflow-wrap:anywhere";
+const anatomyTokenClassName = "d:flex flex-wrap:wrap align-items:baseline min-w:0 max-w:100% p-y:[10px] p-x:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[14px] line-height:[1.7] overflow-wrap:anywhere";
 const anatomyConditionClassName = "d:inline-flex";
 const anatomyLegendClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[620px] grid-columns:[minmax(0,1fr)]@max-[390px] gap:2x";
 const anatomyLegendItemClassName = "min-w:0 p-t:2x border-t-width:2 border-t-style:solid border-t-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_48%,transparent)]";
@@ -54,7 +54,7 @@ const resolutionLabelClassName = "d:block m-b:[3px] font-size:[10.5px] font-weig
 const resolutionCodeClassName = "font-family:mono font-size:[11.5px] overflow-wrap:anywhere";
 const normalizedSelectorClassName = "m:0 min-w:0 p-y:[9px] p-x:3x border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-family:mono font-size:[12px] overflow-wrap:anywhere";
 const generatedCssClassName =
-  "m:0 max-w:full overflow-x:auto p:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[#2d2a2e] text-color:[#e7e4e8] font-family:mono font-size:[11.5px] line-height:[1.6] white-space:pre text-color:[#A1A1AA]@_.syntax-comment text-color:[#D2A3FF]@_.syntax-string text-color:[#67C7C9]@_.syntax-at-rule text-color:[#C5BDF0]@_.syntax-variable text-color:[#BFA3E6]@_.syntax-selector text-color:[#AFCEF6]@_.syntax-property text-color:[#DFAE5E]@_.syntax-number text-color:[#67C7C9]@_.syntax-function text-color:[#BDBDC2]@_.syntax-punctuation";
+  "m:0 max-w:100% overflow-x:auto p:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[#2d2a2e] text-color:[#e7e4e8] font-family:mono font-size:[11.5px] line-height:[1.6] white-space:pre text-color:[#A1A1AA]@_.syntax-comment text-color:[#D2A3FF]@_.syntax-string text-color:[#67C7C9]@_.syntax-at-rule text-color:[#C5BDF0]@_.syntax-variable text-color:[#BFA3E6]@_.syntax-selector text-color:[#AFCEF6]@_.syntax-property text-color:[#DFAE5E]@_.syntax-number text-color:[#67C7C9]@_.syntax-function text-color:[#BDBDC2]@_.syntax-punctuation";
 const familyGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
 const familyCardClassName = "min-w:0 d:grid align-content:start gap:[4px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const familyCardTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
@@ -79,7 +79,7 @@ const relationControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:
 const relationButtonClassName = "appearance:none min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground font-family:mono font-size:[12px] cursor:pointer outline-offset:3";
 const relationStatusClassName = "font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationResultClassName =
-  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:$color-foreground@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:$color-foreground@group-data-active text-color:$color-background@group-data-active transition:full transition-property:colors";
+  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:$color-foreground@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:$color-foreground@group-data-active text-color:$color-background@group-data-active transition:all transition-property:colors";
 const relationResultTitleClassName = "m:0 font-size:[13px] font-weight:7x";
 const relationResultCopyClassName = "m:0 font-family:mono font-size:[11.5px] overflow-wrap:anywhere";
 

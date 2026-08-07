@@ -123,10 +123,6 @@
       "css": "flex-basis:auto;"
     },
     {
-      "class": "flex-basis:full",
-      "css": "flex-basis:100%;"
-    },
-    {
       "class": "flex-basis:content",
       "css": "flex-basis:content;"
     },
@@ -237,6 +233,10 @@
     {
       "class": "flex-basis:2/3",
       "css": "flex-basis:66.6666666667%;"
+    },
+    {
+      "class": "flex-basis:100%",
+      "css": "flex-basis:100%;"
     },
     {
       "class": "flex-basis:[10px]",

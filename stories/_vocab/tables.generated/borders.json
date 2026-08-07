@@ -5027,10 +5027,6 @@
       "css": "border-radius:0px;"
     },
     {
-      "class": "rd:full",
-      "css": "border-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd:1x",
       "css": "border-radius:var(--radius-1x);"
     },
@@ -5089,10 +5085,6 @@
     {
       "class": "rd-t:none",
       "css": "border-top-left-radius:0px;border-top-right-radius:0px;"
-    },
-    {
-      "class": "rd-t:full",
-      "css": "border-top-left-radius:calc(infinity * 1px);border-top-right-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-t:1x",
@@ -5155,10 +5147,6 @@
       "css": "border-top-right-radius:0px;border-bottom-right-radius:0px;"
     },
     {
-      "class": "rd-r:full",
-      "css": "border-top-right-radius:calc(infinity * 1px);border-bottom-right-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-r:1x",
       "css": "border-top-right-radius:var(--radius-1x);border-bottom-right-radius:var(--radius-1x);"
     },
@@ -5217,10 +5205,6 @@
     {
       "class": "rd-b:none",
       "css": "border-bottom-left-radius:0px;border-bottom-right-radius:0px;"
-    },
-    {
-      "class": "rd-b:full",
-      "css": "border-bottom-left-radius:calc(infinity * 1px);border-bottom-right-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-b:1x",
@@ -5283,10 +5267,6 @@
       "css": "border-top-left-radius:0px;border-bottom-left-radius:0px;"
     },
     {
-      "class": "rd-l:full",
-      "css": "border-top-left-radius:calc(infinity * 1px);border-bottom-left-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-l:1x",
       "css": "border-top-left-radius:var(--radius-1x);border-bottom-left-radius:var(--radius-1x);"
     },
@@ -5345,10 +5325,6 @@
     {
       "class": "rd-s:none",
       "css": "border-start-start-radius:0px;border-end-start-radius:0px;"
-    },
-    {
-      "class": "rd-s:full",
-      "css": "border-start-start-radius:calc(infinity * 1px);border-end-start-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-s:1x",
@@ -5411,10 +5387,6 @@
       "css": "border-start-end-radius:0px;border-end-end-radius:0px;"
     },
     {
-      "class": "rd-e:full",
-      "css": "border-start-end-radius:calc(infinity * 1px);border-end-end-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-e:1x",
       "css": "border-start-end-radius:var(--radius-1x);border-end-end-radius:var(--radius-1x);"
     },
@@ -5473,10 +5445,6 @@
     {
       "class": "rd-u:none",
       "css": "border-start-start-radius:0px;border-start-end-radius:0px;"
-    },
-    {
-      "class": "rd-u:full",
-      "css": "border-start-start-radius:calc(infinity * 1px);border-start-end-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-u:1x",
@@ -5539,10 +5507,6 @@
       "css": "border-end-start-radius:0px;border-end-end-radius:0px;"
     },
     {
-      "class": "rd-n:full",
-      "css": "border-end-start-radius:calc(infinity * 1px);border-end-end-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-n:1x",
       "css": "border-end-start-radius:var(--radius-1x);border-end-end-radius:var(--radius-1x);"
     },
@@ -5603,10 +5567,6 @@
       "css": "border-top-left-radius:0px;"
     },
     {
-      "class": "rd-tl:full",
-      "css": "border-top-left-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-tl:1x",
       "css": "border-top-left-radius:var(--radius-1x);"
     },
@@ -5661,10 +5621,6 @@
     {
       "class": "rd-tr:none",
       "css": "border-top-right-radius:0px;"
-    },
-    {
-      "class": "rd-tr:full",
-      "css": "border-top-right-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-tr:1x",
@@ -5723,10 +5679,6 @@
       "css": "border-bottom-right-radius:0px;"
     },
     {
-      "class": "rd-br:full",
-      "css": "border-bottom-right-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-br:1x",
       "css": "border-bottom-right-radius:var(--radius-1x);"
     },
@@ -5781,10 +5733,6 @@
     {
       "class": "rd-bl:none",
       "css": "border-bottom-left-radius:0px;"
-    },
-    {
-      "class": "rd-bl:full",
-      "css": "border-bottom-left-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-bl:1x",
@@ -5843,10 +5791,6 @@
       "css": "border-start-start-radius:0px;"
     },
     {
-      "class": "rd-ss:full",
-      "css": "border-start-start-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-ss:1x",
       "css": "border-start-start-radius:var(--radius-1x);"
     },
@@ -5901,10 +5845,6 @@
     {
       "class": "rd-se:none",
       "css": "border-start-end-radius:0px;"
-    },
-    {
-      "class": "rd-se:full",
-      "css": "border-start-end-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-se:1x",
@@ -5963,10 +5903,6 @@
       "css": "border-end-start-radius:0px;"
     },
     {
-      "class": "rd-es:full",
-      "css": "border-end-start-radius:calc(infinity * 1px);"
-    },
-    {
       "class": "rd-es:1x",
       "css": "border-end-start-radius:var(--radius-1x);"
     },
@@ -6021,10 +5957,6 @@
     {
       "class": "rd-ee:none",
       "css": "border-end-end-radius:0px;"
-    },
-    {
-      "class": "rd-ee:full",
-      "css": "border-end-end-radius:calc(infinity * 1px);"
     },
     {
       "class": "rd-ee:1x",
@@ -6083,10 +6015,6 @@
     {
       "class": "corner:none",
       "css": "corner:0px;"
-    },
-    {
-      "class": "corner:full",
-      "css": "corner:calc(infinity * 1px);"
     },
     {
       "class": "corner:1x",
@@ -6177,10 +6105,6 @@
       "css": "corner-top:0px;"
     },
     {
-      "class": "corner-t:full",
-      "css": "corner-top:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-t:1x",
       "css": "corner-top:var(--radius-1x);"
     },
@@ -6267,10 +6191,6 @@
     {
       "class": "corner-r:none",
       "css": "corner-right:0px;"
-    },
-    {
-      "class": "corner-r:full",
-      "css": "corner-right:calc(infinity * 1px);"
     },
     {
       "class": "corner-r:1x",
@@ -6361,10 +6281,6 @@
       "css": "corner-bottom:0px;"
     },
     {
-      "class": "corner-b:full",
-      "css": "corner-bottom:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-b:1x",
       "css": "corner-bottom:var(--radius-1x);"
     },
@@ -6451,10 +6367,6 @@
     {
       "class": "corner-l:none",
       "css": "corner-left:0px;"
-    },
-    {
-      "class": "corner-l:full",
-      "css": "corner-left:calc(infinity * 1px);"
     },
     {
       "class": "corner-l:1x",
@@ -6545,10 +6457,6 @@
       "css": "corner-inline-start:0px;"
     },
     {
-      "class": "corner-s:full",
-      "css": "corner-inline-start:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-s:1x",
       "css": "corner-inline-start:var(--radius-1x);"
     },
@@ -6635,10 +6543,6 @@
     {
       "class": "corner-e:none",
       "css": "corner-inline-end:0px;"
-    },
-    {
-      "class": "corner-e:full",
-      "css": "corner-inline-end:calc(infinity * 1px);"
     },
     {
       "class": "corner-e:1x",
@@ -6729,10 +6633,6 @@
       "css": "corner-block-start:0px;"
     },
     {
-      "class": "corner-u:full",
-      "css": "corner-block-start:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-u:1x",
       "css": "corner-block-start:var(--radius-1x);"
     },
@@ -6819,10 +6719,6 @@
     {
       "class": "corner-n:none",
       "css": "corner-block-end:0px;"
-    },
-    {
-      "class": "corner-n:full",
-      "css": "corner-block-end:calc(infinity * 1px);"
     },
     {
       "class": "corner-n:1x",
@@ -6913,10 +6809,6 @@
       "css": "corner-top-left:0px;"
     },
     {
-      "class": "corner-tl:full",
-      "css": "corner-top-left:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-tl:1x",
       "css": "corner-top-left:var(--radius-1x);"
     },
@@ -7003,10 +6895,6 @@
     {
       "class": "corner-tr:none",
       "css": "corner-top-right:0px;"
-    },
-    {
-      "class": "corner-tr:full",
-      "css": "corner-top-right:calc(infinity * 1px);"
     },
     {
       "class": "corner-tr:1x",
@@ -7097,10 +6985,6 @@
       "css": "corner-bottom-right:0px;"
     },
     {
-      "class": "corner-br:full",
-      "css": "corner-bottom-right:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-br:1x",
       "css": "corner-bottom-right:var(--radius-1x);"
     },
@@ -7187,10 +7071,6 @@
     {
       "class": "corner-bl:none",
       "css": "corner-bottom-left:0px;"
-    },
-    {
-      "class": "corner-bl:full",
-      "css": "corner-bottom-left:calc(infinity * 1px);"
     },
     {
       "class": "corner-bl:1x",
@@ -7281,10 +7161,6 @@
       "css": "corner-start-start:0px;"
     },
     {
-      "class": "corner-ss:full",
-      "css": "corner-start-start:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-ss:1x",
       "css": "corner-start-start:var(--radius-1x);"
     },
@@ -7371,10 +7247,6 @@
     {
       "class": "corner-se:none",
       "css": "corner-start-end:0px;"
-    },
-    {
-      "class": "corner-se:full",
-      "css": "corner-start-end:calc(infinity * 1px);"
     },
     {
       "class": "corner-se:1x",
@@ -7465,10 +7337,6 @@
       "css": "corner-end-start:0px;"
     },
     {
-      "class": "corner-es:full",
-      "css": "corner-end-start:calc(infinity * 1px);"
-    },
-    {
       "class": "corner-es:1x",
       "css": "corner-end-start:var(--radius-1x);"
     },
@@ -7555,10 +7423,6 @@
     {
       "class": "corner-ee:none",
       "css": "corner-end-end:0px;"
-    },
-    {
-      "class": "corner-ee:full",
-      "css": "corner-end-end:calc(infinity * 1px);"
     },
     {
       "class": "corner-ee:1x",

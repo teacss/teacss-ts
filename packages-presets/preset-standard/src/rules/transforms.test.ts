@@ -89,7 +89,8 @@ describe("translate", () => {
   assertRule("translate-z:2", `.translate-z\\:2{--T-translate-z:calc(var(--spacing) * 2);translate:${TR};}`);
   assertRule("translate-z:[-12px]", `.translate-z\\:\\[-12px\\]{--T-translate-z:-12px;translate:${TR};}`);
   assertRule("translate-x:-4", `.translate-x\\:-4{--T-translate-x:calc(var(--spacing) * -4);translate:${TR};}`);
-  assertRule("translate-y:full", `.translate-y\\:full{--T-translate-y:100%;translate:${TR};}`);
+  assertRule("translate-y:full", "");
+  assertRule("translate-y:100%", `.translate-y\\:100\\%{--T-translate-y:100%;translate:${TR};}`);
   assertRule("translate-x:1/2", `.translate-x\\:1\\/2{--T-translate-x:50%;translate:${TR};}`);
   assertRule("translate-x:1/0", "");
   assertRule("translate-x:[10px]", `.translate-x\\:\\[10px\\]{--T-translate-x:10px;translate:${TR};}`);

@@ -2,11 +2,10 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 const COMMON = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke";
-const DEFAULT = `${COMMON}, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter`;
 const T = (prop: string) => `transition-property:${prop};transition-timing-function:ease;transition-duration:150ms;`;
 
 describe("transition", () => {
-  assertRule("transition:full", `.transition\\:full{${T(DEFAULT)}}`);
+  assertRule("transition:full", "");
   assertRule("transition", "");
   assertRule("transition:all", `.transition\\:all{${T("all")}}`);
   assertRule("transition:colors", `.transition\\:colors{${T(COMMON)}}`);
@@ -23,19 +22,19 @@ describe("transition", () => {
   assertRule("transition:toString", "");
   assertRule("transition:__proto__", "");
 
-  assertMerge(["transition:full", "transition-property:opacity"], "transition:full transition-property:opacity");
-  assertMerge(["transition-property:opacity", "transition:full"], "transition:full");
-  assertMerge(["transition:full", "transition-duration:300"], "transition:full transition-duration:300");
-  assertMerge(["transition-duration:300", "transition:full"], "transition:full");
-  assertMerge(["transition:full", "transition-timing:linear"], "transition:full transition-timing:linear");
-  assertMerge(["transition-timing:linear", "transition:full"], "transition:full");
+  assertMerge(["transition:all", "transition-property:opacity"], "transition:all transition-property:opacity");
+  assertMerge(["transition-property:opacity", "transition:all"], "transition:all");
+  assertMerge(["transition:all", "transition-duration:300"], "transition:all transition-duration:300");
+  assertMerge(["transition-duration:300", "transition:all"], "transition:all");
+  assertMerge(["transition:all", "transition-timing:linear"], "transition:all transition-timing:linear");
+  assertMerge(["transition-timing:linear", "transition:all"], "transition:all");
   assertMerge(["transition:all", "transition:colors"], "transition:colors");
-  assertMerge(["transition:full", "transition-delay:100"], "transition:full transition-delay:100");
-  assertMerge(["transition-delay:100", "transition:full"], "transition-delay:100 transition:full");
-  assertMerge(["transition:full!", "transition-duration:300"], "transition:full!");
-  assertMerge(["transition-duration:300", "transition:full!"], "transition:full!");
-  assertMerge(["transition:full@hover", "transition-duration:300"], "transition:full@hover transition-duration:300");
-  assertMerge(["transition-duration:300@hover", "transition:full@hover"], "transition:full@hover");
+  assertMerge(["transition:all", "transition-delay:100"], "transition:all transition-delay:100");
+  assertMerge(["transition-delay:100", "transition:all"], "transition-delay:100 transition:all");
+  assertMerge(["transition:all!", "transition-duration:300"], "transition:all!");
+  assertMerge(["transition-duration:300", "transition:all!"], "transition:all!");
+  assertMerge(["transition:all@hover", "transition-duration:300"], "transition:all@hover transition-duration:300");
+  assertMerge(["transition-duration:300@hover", "transition:all@hover"], "transition:all@hover");
 });
 
 describe("transition-behavior", () => {

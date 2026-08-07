@@ -91,7 +91,6 @@ function gridGuidance(property: string, value: string) {
 
   if (property === "grid-column-span" || property === "grid-row-span") {
     const axis = property === "grid-column-span" ? "columns" : "rows";
-    if (value === "full") return `Spans from the first ${axis.slice(0, -1)} line to the last line.`;
     return `Spans ${value} ${axis}.`;
   }
 
@@ -177,7 +176,6 @@ function gridExampleTitle(label: string, property: string): ReactNode {
 
   if (property === "grid-column-span" || property === "grid-row-span") {
     const axis = property === "grid-column-span" ? "column" : "row";
-    if (value === "full") return `Full ${axis} span`;
     return `Span ${value} ${axis}${value === "1" ? "" : "s"}`;
   }
 
@@ -563,10 +561,10 @@ export function GridAutoFlowDemo() {
       </DemoSection>
       <DemoSection label="grid-auto-flow:column-dense" note="Two tall items leave the bottom of the first column open; column dense lets the later one-row item backfill that earlier vertical hole, so visual order differs from source order.">
         <div data-dense-fixture="column-dense" className={`d:grid grid-rows:3 grid-auto-flow:column-dense gap:2x ${frameClassName} h:[150px]`}>
-          <span data-grid-item="column-tall-a" className={`grid-row-span:2 ${boxClassName} h:full`}>
+          <span data-grid-item="column-tall-a" className={`grid-row-span:2 ${boxClassName} h:100%`}>
             tall a
           </span>
-          <span data-grid-item="column-tall-b" className={`grid-row-span:2 ${boxClassName} h:full`}>
+          <span data-grid-item="column-tall-b" className={`grid-row-span:2 ${boxClassName} h:100%`}>
             tall b
           </span>
           <span data-grid-item="column-later-single" className={boxClassName}>
@@ -791,14 +789,14 @@ export function GridRowDemo() {
     >
       <DemoSection label="grid-row:[1/3]" note="The item stretches down from row line 1 to line 3, covering two tracks.">
         <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
-          <span className={`grid-row:[1/3] ${boxClassName} h:full`}>1 / 3</span>
+          <span className={`grid-row:[1/3] ${boxClassName} h:100%`}>1 / 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row:[span_2/auto]" note="The item spans two rows starting from its auto-placed position.">
         <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
-          <span className={`grid-row:[span_2/auto] ${boxClassName} h:full`}>span 2</span>
+          <span className={`grid-row:[span_2/auto] ${boxClassName} h:100%`}>span 2</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
@@ -826,9 +824,9 @@ export function GridColumnSpanDemo() {
           <span className={boxClassName}>d</span>
         </div>
       </DemoSection>
-      <DemoSection label="grid-column-span:full" note="Uses the common full-width shortcut: the item starts at the first column line and ends at the last.">
+      <DemoSection label="grid-column:[1/-1]" note="Spans every column track: the item starts at the first column line and ends at the last.">
         <div className={`d:grid grid-columns:4 gap:2x ${frameClassName}`}>
-          <span className={`grid-column-span:full ${boxClassName}`}>full-width</span>
+          <span className={`grid-column:[1/-1] ${boxClassName}`}>full-width</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
           <span className={boxClassName}>d</span>
@@ -844,22 +842,22 @@ export function GridRowSpanDemo() {
     <GridCanvas property="grid-row-span" intro="Spans an item across a number of row tracks." note="Use grid-row-span when the item should keep its auto start line but cover more row tracks." referenceNote="TeaCSS-supported numeric spans and the full-row shorthand for grid-row-span.">
       <DemoSection label="grid-row-span:2" note="The first item spans two rows.">
         <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
-          <span className={`grid-row-span:2 ${boxClassName} h:full`}>span 2</span>
+          <span className={`grid-row-span:2 ${boxClassName} h:100%`}>span 2</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-span:3" note="The first item spans all three rows down the column.">
         <div className={`d:grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName}`}>
-          <span className={`grid-row-span:3 ${boxClassName} h:full`}>span 3</span>
+          <span className={`grid-row-span:3 ${boxClassName} h:100%`}>span 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
           <span className={boxClassName}>d</span>
         </div>
       </DemoSection>
-      <DemoSection label="grid-row-span:full" note="Uses the common full-height shortcut: the item starts at the first row line and ends at the last.">
+      <DemoSection label="grid-row:[1/-1]" note="Spans every row track: the item starts at the first row line and ends at the last.">
         <div className={`d:grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-span:full ${boxClassName} h:full`}>full-height</span>
+          <span className={`grid-row:[1/-1] ${boxClassName} h:100%`}>full-height</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
           <span className={boxClassName}>d</span>

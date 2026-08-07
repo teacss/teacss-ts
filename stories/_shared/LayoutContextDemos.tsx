@@ -220,7 +220,7 @@ function RoundDisplayShell({ className, children }: { className: string; childre
   return (
     <LabeledSample label={className}>
       <div
-        className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[260px] min-h:[176px] d:grid gap:2x align-content:start`}
+        className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[260px] min-h:[176px] d:grid gap:2x align-content:start`}
         data-boundary-target={isBoundarySample ? className : undefined}
         data-inside-shape-target={isBoundarySample ? undefined : className}
         data-layout-fallback={className}
@@ -279,8 +279,8 @@ const columnSampleWidthClassNames = {
 function ColumnSample({ className, children, size = "standard", variables }: { className: string; children?: ReactNode; size?: keyof typeof columnSampleWidthClassNames; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <section data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local columns preview for ${className}; scroll horizontally if columns overflow`}>
-        <div className={`${className} ${frameClassName} ${columnSampleWidthClassNames[size]} box-sizing:border-box max-w:full gap-column:[18px] rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.45]`} data-columns-sample={className} style={variables}>
+      <section data-columns-scroll="" className="min-w:0 max-w:100% overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local columns preview for ${className}; scroll horizontally if columns overflow`}>
+        <div className={`${className} ${frameClassName} ${columnSampleWidthClassNames[size]} box-sizing:border-box max-w:100% gap-column:[18px] rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.45]`} data-columns-sample={className} style={variables}>
           {children ?? <ColumnArticle />}
         </div>
       </section>
@@ -299,7 +299,7 @@ function FragmentationSample({ className, children }: { className: string; child
   if (!usesLiveColumnFragmentation(className)) {
     return (
       <LabeledSample label={className}>
-        <article className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[318px] min-h:[148px] d:grid gap:2x align-content:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
+        <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[318px] min-h:[148px] d:grid gap:2x align-content:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
           <strong className="text-color:[#0f766e]">Ordinary screen flow</strong>
           <p className="m:0 line-height:[1.45]">{children}</p>
           <p className={mutedTextClassName}>The class remains inspectable here, but this screen preview does not draw a page or region break that the browser did not create.</p>
@@ -309,7 +309,7 @@ function FragmentationSample({ className, children }: { className: string; child
   }
   return (
     <LabeledSample label={className}>
-      <div className={`columns:2 column-fill:auto h:[190px] w:[318px] max-w:full box-sizing:border-box gap-column:2x ${frameClassName} line-height:[1.4]`} data-fragmentation-sample={className} data-break-mode={breakMode} data-fragmentation-context="columns">
+      <div className={`columns:2 column-fill:auto h:[190px] w:[318px] max-w:100% box-sizing:border-box gap-column:2x ${frameClassName} line-height:[1.4]`} data-fragmentation-sample={className} data-break-mode={breakMode} data-fragmentation-context="columns">
         <p className="m:[0_0_8px]">Lead copy occupies the first column before the target.</p>
         <article className={`${className} ${boxClassName} break-inside:avoid m-b:2x min-h:[76px] d:grid gap:1x align-content:start`}>
           <strong>target</strong>
@@ -329,10 +329,10 @@ function OverflowSample({ axis, children, className }: { axis: "both" | "inline"
   const targetHeightClassName = hasBlockOverflow ? "h:[82px]" : "h:[64px]";
   const targetWidthClassName = axis === "inline" ? "w:[172px]" : "w:[154px]";
   const contentHeightClassName = hasBlockOverflow ? "min-h:[132px]" : "min-h:[48px]";
-  const contentWidthClassName = hasInlineOverflow ? "w:[260px]" : "w:full";
+  const contentWidthClassName = hasInlineOverflow ? "w:[260px]" : "w:100%";
   return (
     <LabeledSample label={className}>
-      <div data-overflow-axis={axis} data-overflow-sample={className} className={`${frameClassName} ${sampleWidthClassName} max-w:full box-sizing:border-box d:grid gap:2x`}>
+      <div data-overflow-axis={axis} data-overflow-sample={className} className={`${frameClassName} ${sampleWidthClassName} max-w:100% box-sizing:border-box d:grid gap:2x`}>
         <div className={`${stageHeightClassName} pos:relative`}>
           <div className={`${className} ${targetHeightClassName} ${targetWidthClassName} pos:relative bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)]`}>
             <div className={`${contentHeightClassName} ${contentWidthClassName} box-sizing:border-box d:grid gap:[6px] p:2x`}>
@@ -619,7 +619,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[240px] min-h:[164px] d:grid gap:2x align-content:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
+      <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[240px] min-h:[164px] d:grid gap:2x align-content:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
         <div className="d:flex justify-content:space-between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
           <span>{label}</span>
           <span>screen flow</span>
@@ -635,7 +635,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
   const hasMargin = className.includes("shape-margin");
   const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
   const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
-  const shapeClassName = shapeKind === "circle" ? "rd:full clip-path:[circle(50%)]" : "";
+  const shapeClassName = shapeKind === "circle" ? "rd:9999px clip-path:[circle(50%)]" : "";
   const marginClassName = hasMargin ? "m-e:[28px] shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
   return (
     <LabeledSample label={className}>
@@ -666,7 +666,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
 function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:full w:[340px] min-h:[224px] d:grid gap:2x align-content:start`}>
+      <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[224px] d:grid gap:2x align-content:start`}>
         <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary screen flow</strong>
         <div className={`${className} ${boxClassName} min-h:[58px] d:grid place-items:center text-align:center font-size:[11px] font-weight:7x`} data-wrap-flow-target={className}>
           declared exclusion target
@@ -681,7 +681,7 @@ function ExclusionSample({ className, children }: { className: string; children:
 function WrapThroughSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:full w:[340px] min-h:[164px] d:grid gap:2x align-content:start`}>
+      <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[164px] d:grid gap:2x align-content:start`}>
         <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary descendant flow</strong>
         <div className={`${className} d:grid gap:2x`} data-wrap-through-target={className}>
           <span className={`${boxClassName} d:block`}>declared wrapping context</span>
@@ -793,13 +793,13 @@ export function ColumnSpanDemo() {
     <GuidedContextDemo title="column-span" intro="Lets an element inside multi-column text stay in one column or span across all columns." note="The useful value is usually all, for headings that should interrupt the full column set." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="column-span:all">
-          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:full box-sizing:border-box`} data-column-span-context="columns:3">
+          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:100% box-sizing:border-box`} data-column-span-context="columns:3">
             <h3 className={`column-span:all ${boxClassName} m:[0_0_8px]`}>spans all columns</h3>
             {sampleText}
           </div>
         </LabeledSample>
         <LabeledSample label="column-span:none">
-          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:full box-sizing:border-box`} data-column-span-context="columns:3">
+          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:100% box-sizing:border-box`} data-column-span-context="columns:3">
             <strong className={`column-span:none ${boxClassName}`}>stays in flow</strong> {sampleText}
           </div>
         </LabeledSample>
@@ -989,14 +989,14 @@ export function OverflowAnchorDemo() {
       <DemoSection label="Scroll anchoring states" note="auto keeps this block eligible for browser scroll anchoring; none opts it out when automatic stabilization would be surprising.">
         <div className={demoSampleGridClassName}>
           <LabeledSample label="overflow-anchor:auto">
-            <div className={`overflow-anchor:auto ${frameClassName} d:grid gap:[6px] w:[236px] max-w:full box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:auto" data-overflow-anchor-state="auto">
+            <div className={`overflow-anchor:auto ${frameClassName} d:grid gap:[6px] w:[236px] max-w:100% box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:auto" data-overflow-anchor-state="auto">
               <span className={`${lineClassName} w:[74%]`} />
               <span className={`${boxClassName} d:block`}>anchoring candidate</span>
               <span className={`${lineClassName} w:[88%]`} />
             </div>
           </LabeledSample>
           <LabeledSample label="overflow-anchor:none">
-            <div className={`overflow-anchor:none ${frameClassName} d:grid gap:[6px] w:[236px] max-w:full box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none">
+            <div className={`overflow-anchor:none ${frameClassName} d:grid gap:[6px] w:[236px] max-w:100% box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none">
               <span className={`${lineClassName} w:[74%]`} />
               <span className={`${boxClassName} d:block bg-color:[#64748b]`}>opted out</span>
               <span className={`${lineClassName} w:[88%]`} />
@@ -1181,7 +1181,7 @@ export function AspectRatioDemo() {
           <div className={`aspect-ratio:square ${boxClassName} w:[96px] d:grid place-items:center`}>1:1</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:16/9">
-          <div className={`aspect-ratio:16/9 ${boxClassName} box-sizing:border-box w:[160px] max-w:full d:grid place-items:center`} data-aspect-ratio-example="16/9">
+          <div className={`aspect-ratio:16/9 ${boxClassName} box-sizing:border-box w:[160px] max-w:100% d:grid place-items:center`} data-aspect-ratio-example="16/9">
             160 × 90
           </div>
         </LabeledSample>

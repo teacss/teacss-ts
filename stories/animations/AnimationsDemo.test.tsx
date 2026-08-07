@@ -37,7 +37,7 @@ describe("finite animation replay", () => {
     expect(html.includes('aria-label="Replay finite animations"')).toEqual(true);
     expect(html.includes("Finite animations play once")).toEqual(true);
     expect(html.includes("prefers-reduced-motion")).toEqual(true);
-    expect(html.includes("flex-basis:full")).toEqual(true);
+    expect(html.includes("flex-basis:100%")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
     expect(html.match(/data-animation-replayable=""/g)?.length).toEqual(6);
     expect(html.includes("animation-play:paused!@motion-reduce")).toEqual(true);

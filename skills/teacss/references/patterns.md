@@ -46,7 +46,7 @@ Icon-only: same recipe with `w:9 h:9 p:0`,
   <label class="font-size:2x font-weight:5x" for="email">Email</label>
   <input
     id="email"
-    class="reset-input peer w:full h:9 p-x:3 rd:4x font-size:3x
+    class="reset-input peer w:100% h:9 p-x:3 rd:4x font-size:3x
            bg-color:gray-150 text-color:gray-950
            border-width:1 border-color:gray-600 border-color:gray-700@hover
            border-color:iris-800@focus-visible
@@ -90,7 +90,7 @@ ring. Nested cards are usually a grouping mistake — use a divider or spacing.
 <div class="pos:fixed i:0 z-index:50 centered p:4 bg-color:black/50">
   <div
     role="dialog"
-    class="vstack gap:5x w:full max-w:3c max-h:[85dvh]
+    class="vstack gap:5x w:100% max-w:3c max-h:[85dvh]
            overflow-y:auto overscroll-behavior:contain
            p:5x rd:9x bg-color:gray-150 shadow:5x
            animation:fade-in-up animation-duration:200
@@ -112,7 +112,7 @@ Content behind the dialog takes `interactivity:inert`.
 
 ```html
 <div class="vstack p:1 rd:5x bg-color:gray-150 shadow:4x border-width:1 border-color:gray-500">
-  <button class="hstack gap:2 w:full p-x:3 h:9 rd:4x text-align:start
+  <button class="hstack gap:2 w:100% p-x:3 h:9 rd:4x text-align:start
                  bg-color:gray-200@hover bg-color:gray-300@aria-selected
                  outline-width:2@focus-visible outline-offset:[-2px]
                  transition-property:colors transition-duration:75">
@@ -128,7 +128,7 @@ The row's `rd:4x` (8px) plus the container's `p:1` (4px) matches its `rd:5x`
 ## Table
 
 ```html
-<table class="w:full font-size:2x">
+<table class="w:100% font-size:2x">
   <thead class="pos:sticky i-u:0 bg-color:gray-150 z-index:10">
     <tr class="text-color:gray-900">
       <th class="p-y:2 p-x:3 font-weight:5x text-align:start">Name</th>
@@ -150,7 +150,7 @@ a measure. Dense tables shrink spacing before type.
 ## Status and empty states
 
 ```html
-<span class="inline-centered gap:1 h:6 p-x:2 rd:full font-size:1x font-weight:5x
+<span class="inline-centered gap:1 h:6 p-x:2 rd:9999px font-size:1x font-weight:5x
              bg-color:green-200 text-color:green-950">
   Active
 </span>

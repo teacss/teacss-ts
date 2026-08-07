@@ -8,7 +8,7 @@ import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tok
 import sizingGeneratedTable from "../_vocab/tables.generated/sizing.json";
 
 const sizingTable = sizingGeneratedTable as GeneratedVocabTable;
-const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere";
+const previewLabelClassName = "max-w:100% min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere";
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
 const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
@@ -23,11 +23,11 @@ const logicalAxisTargetClassName = "bg-color:#0f766e text-color:#fff d:grid plac
 const sizeContainerScaleValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 const sizeSpacingScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const sizeThemeValues = [...sizeContainerScaleValues, ...sizeSpacingScaleValues] as const;
-const sizeNumericLengthValues = ["0", "0.5", "4", "1/2", "px", "10px", "50%"] as const;
+const sizeNumericLengthValues = ["0", "0.5", "4", "1/2", "px", "10px", "50%", "100%"] as const;
 const sizeBaseCssKeywordValues = ["auto", "stretch", "contain"] as const;
 const sizeMaxOnlyCssKeywordValues = ["none"] as const;
 const sizeCssKeywordValues = [...sizeBaseCssKeywordValues, ...sizeMaxOnlyCssKeywordValues] as const;
-const sizeAliasValues = ["full", "min", "max", "fit"] as const;
+const sizeAliasValues = ["min", "max", "fit"] as const;
 const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] as const;
 const sizeVariableAndArbitraryValues = ["[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
 const sizeSupportedFormValues = [...sizeNumericLengthValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
@@ -58,7 +58,6 @@ function sizeValueGuidance(value: string, target: string) {
   if (value === "px") return `Sets ${target} to the fixed pixel length 1px.`;
   if (/^\d+px$/.test(value)) return `Sets ${target} to the fixed pixel length ${value}.`;
   if (value === "auto") return `Lets the browser calculate ${target}.`;
-  if (value === "full") return `Sets ${target} to 100% of the corresponding containing-block dimension.`;
   if (value === "screen") return `Sets ${target} to the corresponding full viewport axis: vw/vh for physical width/height and vi/vb for logical inline/block size.`;
   if (value === "dvw" || value === "dvh") return `Uses the dynamic viewport ${value.endsWith("w") ? "width" : "height"} unit, which follows browser UI changes.`;
   if (value === "lvw" || value === "lvh") return `Uses the large viewport ${value.endsWith("w") ? "width" : "height"} unit.`;
@@ -217,7 +216,7 @@ function WidthPreview() {
       <HorizontalSizeSample className="w:1c" />
       <HorizontalSizeSample className="w:9x" />
       <HorizontalSizeSample className="w:1/2" />
-      <HorizontalSizeSample className="w:full" />
+      <HorizontalSizeSample className="w:100%" />
     </>
   );
 }
@@ -234,8 +233,8 @@ function MinWidthPreview() {
 function MaxWidthPreview() {
   return (
     <>
-      <HorizontalSizeSample className="max-w:1c" baseClassName="w:full" />
-      <HorizontalSizeSample className="max-w:2c" baseClassName="w:full" />
+      <HorizontalSizeSample className="max-w:1c" baseClassName="w:100%" />
+      <HorizontalSizeSample className="max-w:2c" baseClassName="w:100%" />
     </>
   );
 }
@@ -329,8 +328,8 @@ function MinInlineSizePreview() {
 function MaxInlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="max-inline-size:1c" baseClassName="inline-size:full" />
-      <HorizontalSizeSample className="max-inline-size:2c" baseClassName="inline-size:full" />
+      <HorizontalSizeSample className="max-inline-size:1c" baseClassName="inline-size:100%" />
+      <HorizontalSizeSample className="max-inline-size:2c" baseClassName="inline-size:100%" />
     </>
   );
 }

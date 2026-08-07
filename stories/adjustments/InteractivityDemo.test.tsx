@@ -52,9 +52,9 @@ describe("AccentColorDemo", () => {
     const appearanceHtml = renderDemo(AppearanceDemo);
     const fieldSizingHtml = renderDemo(FieldSizingDemo);
 
-    expect(appearanceHtml.includes("w:[260px] max-w:full")).toEqual(true);
-    expect(fieldSizingHtml.includes("w:max max-w:full justify-self:start")).toEqual(true);
-    expect(/<input class="(?=[^"]*field-sizing:content)(?=[^"]*justify-self:start max-w:full)[^"]*"/.test(fieldSizingHtml)).toEqual(true);
+    expect(appearanceHtml.includes("w:[260px] max-w:100%")).toEqual(true);
+    expect(fieldSizingHtml.includes("w:max max-w:100% justify-self:start")).toEqual(true);
+    expect(/<input class="(?=[^"]*field-sizing:content)(?=[^"]*justify-self:start max-w:100%)[^"]*"/.test(fieldSizingHtml)).toEqual(true);
     expect(fieldSizingHtml.includes("field-sizing:fixed box-sizing:border-box min-w:0")).toEqual(true);
   });
 

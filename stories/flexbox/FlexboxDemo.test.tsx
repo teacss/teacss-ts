@@ -9,7 +9,7 @@ describe("FlexDirectionDemo", () => {
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes('data-flex-direction-sample="flex-direction:row"')).toEqual(true);
     expect(html.includes('data-flex-direction-sample="flex-direction:column-reverse"')).toEqual(true);
-    expect(html.includes("box-sizing:border-box min-w:0 max-w:full")).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:100%")).toEqual(true);
     expect(html.includes("Inline axis")).toEqual(true);
     expect(html.includes("Block axis")).toEqual(true);
     expect(html.includes("flex-row")).toEqual(false);
@@ -102,7 +102,7 @@ describe("FlexWrapDemo", () => {
     expect(html.includes('data-flex-wrap-sample="flex-wrap:nowrap"')).toEqual(true);
     expect(html.includes('data-flex-wrap-sample="flex-wrap:wrap"')).toEqual(true);
     expect(html.includes('data-flex-wrap-sample="flex-wrap:wrap-reverse"')).toEqual(true);
-    expect(html.includes("box-sizing:border-box min-w:0 max-w:full")).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:100%")).toEqual(true);
     expect(html.includes("align-content:start overflow:hidden")).toEqual(true);
     expect(html.includes("flex-shrink:0 min-w:[48px]")).toEqual(true);
     expect(html.includes("d:flex flex-nowrap")).toEqual(false);
@@ -118,7 +118,7 @@ describe("FlexDemo", () => {
     expect(html.includes('style="background')).toEqual(false);
     expect(html.includes('style="padding')).toEqual(false);
     expect(html.includes('style="--x:0 0 9rem"')).toEqual(true);
-    expect(html.includes("box-sizing:border-box min-w:0 max-w:full overflow:hidden")).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:100% overflow:hidden")).toEqual(true);
     expect(html.includes("flex:1")).toEqual(true);
     expect(html.includes("flex:2")).toEqual(true);
     expect(html.includes("Numeric values normalize to &lt;grow&gt; 1 0%. Brackets and variables carry a complete shorthand")).toEqual(true);

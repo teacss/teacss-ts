@@ -32,7 +32,7 @@ describe("Background demos", () => {
     expect(html.includes("bg-size:auto")).toEqual(true);
     expect(html.includes("bg-size:cover")).toEqual(true);
     expect(html.includes("bg-size:contain")).toEqual(true);
-    expect(html.includes("bg-size:full")).toEqual(true);
+    expect(html.includes("bg-size:100%")).toEqual(true);
     expect(html.includes("bg-size:[100%_100%]")).toEqual(true);
     expect(html.includes("can coincide visually with cover in this wide box")).toEqual(true);
     expect(html.includes("preserveAspectRatio%3D%22none%22")).toEqual(true);

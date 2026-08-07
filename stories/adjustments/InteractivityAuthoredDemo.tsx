@@ -15,10 +15,10 @@ const neutralControlClassName = `${controlButtonClassName} border-color:[color-m
 const disabledControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:0`;
 const editableInputClassName = "box-sizing:border-box min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] p-y:2x p-x:[10px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit";
-const appearanceControlClassName = "box-sizing:border-box w:[220px] max-w:full font-family:inherit font-size:inherit line-height:inherit";
+const appearanceControlClassName = "box-sizing:border-box w:[220px] max-w:100% font-family:inherit font-size:inherit line-height:inherit";
 const gesturePadClassName = `${frameClassName} box-sizing:border-box w:[210px] h:[132px] overflow:auto`;
 const gestureContentBaseClassName = "box-sizing:border-box d:grid gap:2x place-items:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const gestureLineBaseClassName = "d:block rd:full";
+const gestureLineBaseClassName = "d:block rd:9999px";
 const resizeBoxClassName = `${frameClassName} box-sizing:border-box w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
 const caretPreviewClassName = `${frameClassName} w:[210px] d:grid gap:2x`;
 const popoverClassName = `${frameClassName} m:0 max-w:[240px] bg-color:Canvas text-color:CanvasText`;
@@ -44,7 +44,7 @@ function ControlButton({ className, children, disabled = false, onClick, tone = 
   );
 }
 
-function EditableField({ className, inputClassName = "", inputType, label, value, sizeClassName = "w:[260px] max-w:full" }: { className: string; inputClassName?: string; inputType?: "search"; label: string; value: string; sizeClassName?: string }) {
+function EditableField({ className, inputClassName = "", inputType, label, value, sizeClassName = "w:[260px] max-w:100%" }: { className: string; inputClassName?: string; inputType?: "search"; label: string; value: string; sizeClassName?: string }) {
   return (
     <LabeledSample label={className}>
       <label className={`${editableFrameClassName} ${sizeClassName}`}>
@@ -209,7 +209,7 @@ export function PointerEventsDemo() {
       </DemoSection>
       <DemoSection label="pointer-events:stroke" note="SVG can target painted geometry such as a stroke instead of the whole box; the counter changes only when the painted ring is hit.">
         <LabeledSample label="pointer-events:stroke">
-          <div className={`${frameClassName} d:grid gap:2x justify-items:start w:[240px] max-w:full`}>
+          <div className={`${frameClassName} d:grid gap:2x justify-items:start w:[240px] max-w:100%`}>
             <button aria-label="Painted SVG stroke hit target" className="pointer-events:none appearance:none border-width:0 p:0 bg-color:transparent outline-offset:2" data-pointer-stroke-control="" onClick={activateStroke} type="button">
               <svg aria-hidden="true" className="w:[210px] h:[108px]" focusable="false" viewBox="0 0 140 72">
                 <circle className="pointer-events:stroke cursor:pointer" cx="70" cy="36" data-pointer-stroke-target="" fill="transparent" r="23" stroke="#0f766e" strokeWidth="16" />
@@ -351,9 +351,9 @@ export function WindowDragDemo() {
       <DemoSection label="window-drag:move" note="A custom title bar can become the drag region.">
         <Surface className="window-drag:move" title="drag region" detail="move the app window" sizeClassName="w:[320px]">
           <div className="d:flex gap:[6px]">
-            <span className="w:[10px] h:[10px] rd:full bg-color:red-500" />
-            <span className="w:[10px] h:[10px] rd:full bg-color:amber-500" />
-            <span className="w:[10px] h:[10px] rd:full bg-color:green-500" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:red-500" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:amber-500" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:green-500" />
           </div>
         </Surface>
       </DemoSection>
@@ -422,7 +422,7 @@ export function FieldSizingDemo() {
         <EditableField className="field-sizing:fixed" label="fixed control" value="short" />
       </DemoSection>
       <DemoSection label="field-sizing:content" note="Lets supported controls shrink-wrap their value instead of stretching to the fixed comparison width.">
-        <EditableField className="field-sizing:content" inputClassName="justify-self:start max-w:full" label="content-sized control" value="short" sizeClassName="w:max max-w:full justify-self:start" />
+        <EditableField className="field-sizing:content" inputClassName="justify-self:start max-w:100%" label="content-sized control" value="short" sizeClassName="w:max max-w:100% justify-self:start" />
         <BrowserGatedCssNote property="field-sizing" value="content" effect="guaranteed content-sized form controls in every browser" />
       </DemoSection>
     </AuthoredInteractivityCanvas>

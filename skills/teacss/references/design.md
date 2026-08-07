@@ -86,8 +86,9 @@ Radius is in pixels (`1x` 3, `2x` 4, `3x` 6, `4x` 8, `5x` 12, `6x` 16,
 resolve exactly — **outer = inner + padding**. An `rd:4x` control wants
 `rd:6x` inside `p:2`, `rd:7x` inside `p:3`, `rd:8x` inside `p:4`.
 
-- One base radius per application. `rd:full` is for pills, avatars, and
-  circular buttons; square any edge meeting a viewport or parent edge.
+- One base radius per application. A pill or avatar takes a radius larger
+  than the box (`rd:9999px`); square any edge meeting a viewport or parent
+  edge.
   Clipping a child to the parent corner needs `overflow:hidden` above it.
 
 | Level | Use |
@@ -113,7 +114,7 @@ resolve exactly — **outer = inner + padding**. An `rd:4x` control wants
   override:
 
 ```html
-<img class="rd:5x aspect-ratio:video object-fit:cover w:full
+<img class="rd:5x aspect-ratio:video object-fit:cover w:100%
             shadow-outline-width:1 shadow-outline-color:black/10
             shadow-outline-color:white/10@dark" />
 ```
@@ -138,7 +139,7 @@ items align across rows:
 
 - Space inside a group stays visibly smaller than space between groups, and
   the gap belongs to the container — child margins collapse and double up.
-- Page shell: `w:full max-w:6c m-x:auto p-x:4 p-x:6@md`. The `1c…9c` scale
+- Page shell: `w:100% max-w:6c m-x:auto p-x:4 p-x:6@md`. The `1c…9c` scale
   sizes those caps and is unrelated to breakpoints.
 - Write the narrow layout bare and add wider overrides. `@sm` means 768px and
   wider, not "small". Change layout where content breaks, not at every step.
@@ -166,7 +167,7 @@ items align across rows:
 
 Transitions handle state changes because they interrupt cleanly; keyframes
 are for elements that arrive or leave once. Name the properties —
-`transition:full` and `transition-property:all` sweep in unintended work.
+`transition:all` and `transition-property:all` sweep in unintended work.
 `transition-property:` takes `colors`, `opacity`, `shadow`, `transform`, or an
 exact list such as `[opacity,_scale]`.
 
@@ -237,7 +238,7 @@ Every interactive element defines rest, `@hover`, `@active`,
 | --- | --- |
 | `scale:1.05` for a hover zoom | `scale:105` — scale values are percentages |
 | `bg-color:gray-100 bg-color:gray-900@dark` | Drop it; palette steps already flip |
-| `transition:full` on a control | Name the properties |
+| `transition:all` on a control | Name the properties |
 | A border used only for depth | `shadow:2x`; keep borders structural |
 | Equal `rd:` on a card and its inner button | Make them concentric |
 | `outline-style:none` on a focusable control | Replace it with a `@focus-visible` ring |

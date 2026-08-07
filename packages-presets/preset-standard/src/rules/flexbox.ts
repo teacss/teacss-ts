@@ -30,12 +30,12 @@ function resolveFlexBasis(theme: Theme | undefined, value: string): string | num
   if (value === "none") return;
   const keyword = basisKeyword(value);
   if (keyword != null) return keyword;
-  const escaped = h.cssvar.global.auto.full(value);
+  const escaped = h.cssvar.global.auto(value);
   if (escaped != null) return escaped;
   if (value === "px") return "1px";
   const fraction = h.fraction(value);
   if (fraction != null) return typeof fraction === "string" && fraction.startsWith("-") ? undefined : fraction;
-  return resolveStandardThemeVariable(theme, "container", value) ?? resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value);
+  return resolveStandardThemeVariable(theme, "container", value) ?? resolveStandardThemeVariable(theme, "spacing", value) ?? h.fraction.spacing.rem(value);
 }
 
 function nonnegativeNumber(value: string): string | number | undefined {
@@ -88,7 +88,7 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>", "flex:[]", "flex:<globalKeyword>"] }],
 
   // ── flex-basis ─────────────────────────────────────────────────────────────
-  [/^flex-basis:(.+)$/, ([, value], { theme }) => ({ "flex-basis": resolveFlexBasis(theme, value) }), { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch|contain)"] }],
+  [/^flex-basis:(.+)$/, ([, value], { theme }) => ({ "flex-basis": resolveFlexBasis(theme, value) }), { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|content|min|max|fit|stretch|contain)"] }],
 
   // ── flex-grow ──────────────────────────────────────────────────────────────
   [/^flex-grow:(.+)$/, ([, d]) => ({ "flex-grow": nonnegativeNumber(d) }), { autocomplete: ["flex-grow:<num>"] }],

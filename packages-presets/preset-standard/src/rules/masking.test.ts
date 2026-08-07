@@ -26,7 +26,8 @@ describe("standard mask properties", () => {
   assertRule("mask-repeat:no-repeat", ".mask-repeat\\:no-repeat{mask-repeat:no-repeat;}");
   assertRule("mask-type:luminance", ".mask-type\\:luminance{mask-type:luminance;}");
   assertRule("mask-mode:match-source", ".mask-mode\\:match-source{mask-mode:match-source;}");
-  assertRule("mask-size:full", ".mask-size\\:full{mask-size:100%;}");
+  assertRule("mask-size:full", "");
+  assertRule("mask-size:100%", ".mask-size\\:100\\%{mask-size:100%;}");
   assertRule("mask-position:top-left", ".mask-position\\:top-left{mask-position:top left;}");
   assertRule("mask-composite:intersect", ".mask-composite\\:intersect{mask-composite:intersect;}");
   assertRule("mask-image:none", ".mask-image\\:none{mask-image:none;}");

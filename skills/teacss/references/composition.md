@@ -108,8 +108,8 @@ Both `text-overflow:truncate` and the bare `truncate` emit those three
 declarations, but in different layers:
 
 ```txt
-text-overflow:truncate w:full max-w:[260px]
-truncate w:full max-w:[260px]
+text-overflow:truncate w:100% max-w:[260px]
+truncate w:100% max-w:[260px]
 ```
 
 `line-clamp:N` is the multi-line compatibility composite.

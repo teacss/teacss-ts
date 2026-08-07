@@ -76,7 +76,7 @@ describe("gen-vocab script", () => {
     const sizing = JSON.parse(readFileSync("stories/_vocab/tables.generated/sizing.json", "utf8"));
     const loaderSource = readFileSync("stories/_vocab/tableLoaders.generated.ts", "utf8");
 
-    expect(sizing.width.some((row) => row.class === "w:full")).toEqual(true);
+    expect(sizing.width.some((row) => row.class === "w:100%")).toEqual(true);
     expect(loaderSource.includes('() => import("./tables.generated/sizing.json")')).toEqual(true);
     expect(loaderSource.includes('import sizing from "./tables.generated/sizing.json"')).toEqual(false);
   });
@@ -108,9 +108,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_362);
-    expect(new Set(generatedClasses).size).toEqual(19_798);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("b351a558b6aae56736625a17db0faa71bf08792651a9b39205aeda966dc37832");
+    expect(generatedClasses.length).toEqual(20_322);
+    expect(new Set(generatedClasses).size).toEqual(19_758);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("ac64649da96891813bcfd628c649aea71e1351005b3bb75965eac6e31ff803da");
   });
 
   it("leaves bare-name shortcuts out of the property vocabulary", () => {
@@ -293,7 +293,6 @@ describe("gen-vocab script", () => {
 
   it("includes complete transition shorthand escapes beside the named presets", () => {
     expect(tables.transitions.transition.map((row) => row.class)).toEqual([
-      "transition:full",
       "transition:none",
       "transition:all",
       "transition:colors",

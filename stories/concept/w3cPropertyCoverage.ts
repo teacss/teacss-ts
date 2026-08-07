@@ -6259,7 +6259,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "transition:"
         ],
-        "note": "Supported through complete CSS shorthand bracket values, shorthand variables, and CSS-wide keywords. Named forms such as `transition:full` and `transition:colors` remain TeaCSS presets that emit selected longhands; use `transition:[…]` or `transition:$value` when the value represents the complete CSS shorthand."
+        "note": "Supported through complete CSS shorthand bracket values, shorthand variables, and CSS-wide keywords. Named forms such as `transition:all` and `transition:colors` remain TeaCSS presets that emit selected longhands; use `transition:[…]` or `transition:$value` when the value represents the complete CSS shorthand."
       },
       {
         "property": "transition-delay",

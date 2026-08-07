@@ -11,18 +11,18 @@ const publishingTable = publishingGeneratedTable as GeneratedVocabTable;
 const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const articleCardClassName = "break-inside:avoid m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]";
 const articleKickerClassName = "d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";
-const multiColumnBaseClassName = `${frameClassName} box-sizing:border-box max-w:full min-w:0 gap-column:4x rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.42]`;
-const fallbackCardClassName = `${frameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:full max-w:[360px] min-w:0 m:0`;
+const multiColumnBaseClassName = `${frameClassName} box-sizing:border-box max-w:100% min-w:0 gap-column:4x rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.42]`;
+const fallbackCardClassName = `${frameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:100% max-w:[360px] min-w:0 m:0`;
 const fallbackEyebrowClassName = "m:0 text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase letter-spacing:[0.04em]";
 const fallbackTitleClassName = "m:0 font-size:[15px] line-height:[1.3] overflow-wrap:anywhere";
 const fallbackTextClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] overflow-wrap:anywhere";
 const fallbackContentClassName = "m:0 p:2x border-l-width:3 border-l-style:solid border-l-color:[#0f766e] bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
 
 const multiColumnSizeClassNames = {
-  narrow: "w:full max-w:[180px]",
-  medium: "w:full max-w:[300px]",
-  standard: "w:full max-w:[340px]",
-  wide: "w:full max-w:[360px]",
+  narrow: "w:100% max-w:[180px]",
+  medium: "w:100% max-w:[300px]",
+  standard: "w:100% max-w:[340px]",
+  wide: "w:100% max-w:[360px]",
 } as const;
 
 const multiColumnHeightClassNames = {
@@ -254,7 +254,7 @@ const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span
 function MultiColumnBlock({ className, children, variables, size = "standard", height = "auto", density = "normal" }: { className: string; children?: ReactNode; variables?: CSSProperties; size?: MultiColumnSize; height?: MultiColumnHeight; density?: keyof typeof multiColumnDensityClassNames }) {
   return (
     <LabeledSample label={className}>
-      <section data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local preview for ${className}; scroll horizontally if columns overflow`}>
+      <section data-multicol-scroll="" className="min-w:0 max-w:100% overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin" aria-label={`Local preview for ${className}; scroll horizontally if columns overflow`}>
         <div className={`${className} ${multiColumnBaseClassName} ${multiColumnSizeClassNames[size]} ${multiColumnHeightClassNames[height]} ${multiColumnDensityClassNames[density]}`} data-multicol-card={className} style={variables}>
           {children ?? (
             <>
@@ -285,7 +285,7 @@ function MultiColumnBlock({ className, children, variables, size = "standard", h
 function ColumnFillBlock({ className, label, variables }: { className: string; label: string; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={`${className} ${frameClassName} box-sizing:border-box w:full max-w:[300px] min-h:[132px] columns:3 gap-column:3x line-height:[1.35]`} style={variables}>
+      <div className={`${className} ${frameClassName} box-sizing:border-box w:100% max-w:[300px] min-h:[132px] columns:3 gap-column:3x line-height:[1.35]`} style={variables}>
         <strong className="d:block m-b:[6px]">{label}</strong>
         alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
       </div>
@@ -296,7 +296,7 @@ function ColumnFillBlock({ className, label, variables }: { className: string; l
 function ColumnSpanBlock({ className, label, variables }: { className: string; label: string; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={`columns:3 ${frameClassName} box-sizing:border-box w:full max-w:[340px] min-w:0 gap-column:[14px] line-height:[1.35]`}>
+      <div className={`columns:3 ${frameClassName} box-sizing:border-box w:100% max-w:[340px] min-w:0 gap-column:[14px] line-height:[1.35]`}>
         <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white`} style={variables}>
           {label}
         </h3>
@@ -309,7 +309,7 @@ function ColumnSpanBlock({ className, label, variables }: { className: string; l
 function BoxDecorationInlineSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <div className={`${frameClassName} box-sizing:border-box w:full max-w:[180px] min-w:0`}>
+      <div className={`${frameClassName} box-sizing:border-box w:100% max-w:[180px] min-w:0`}>
         <span className={`${className} p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white line-height:[2.2]`}>{children}</span>
       </div>
     </LabeledSample>

@@ -53,9 +53,9 @@ const paddingPrefixes = ["p", "p-x", "p-y", "p-a", "p-c", "p-s", "p-e", "p-u", "
 const marginPrefixes = ["m", "m-x", "m-y", "m-a", "m-c", "m-s", "m-e", "m-u", "m-n", "m-t", "m-r", "m-b", "m-l"];
 const paddingReferenceValues = [...spacingValues, "0", "0.5", "10", "10px", "10%", "[2px_4px]", "[calc(1rem_+_2px)]", "$padding", "$padding|2px"] as const;
 const directionalPaddingValues = [...spacingValues, "0", "4", "[2px]", "$padding"] as const;
-const preferredSizingReferenceValues = [...c.sizingValues, "0", "0.5", "4", "1/2", "px", "10px", "[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
-const maximumSizingReferenceValues = [...c.sizingValues.filter((value) => value !== "auto"), "none", "0", "4", "1/2", "px", "10px", "[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
-const flexBasisReferenceValues = [...c.flexBasisValues, ...spacingValues, "2", "1/2", "2/3", "[10px]", "$basis"] as const;
+const preferredSizingReferenceValues = [...c.sizingValues, "0", "0.5", "4", "1/2", "100%", "px", "10px", "[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
+const maximumSizingReferenceValues = [...c.sizingValues.filter((value) => value !== "auto"), "none", "0", "4", "1/2", "100%", "px", "10px", "[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
+const flexBasisReferenceValues = [...c.flexBasisValues, ...spacingValues, "2", "1/2", "2/3", "100%", "[10px]", "$basis"] as const;
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
 const gapRuleValues = ["[2px_solid_red]", "[thin_dashed_currentColor]", "[repeat(2,_1px_solid_red,_3px_dotted_blue)]", "$rule"] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
@@ -176,11 +176,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-auto-rows", prefixes: ["grid-auto-rows"], values: [...c.gridAutoRowsColumnsValues, "[minmax(0,_1fr)]", "$track"], globals: true },
     { property: "grid-area", prefixes: ["grid-area"], values: ["[1/1/2/3]", "[a]", "auto", "$area"], globals: true },
     { property: "grid-column", prefixes: ["grid-column"], values: ["[1/3]", "[span_2/auto]", "auto", "$line"], globals: true },
-    { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
+    { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3"] },
     { property: "grid-column-start", prefixes: ["grid-column-start"], values: ["1", "2", "-1", "auto", "[span_2]", "$line"], globals: true },
     { property: "grid-column-end", prefixes: ["grid-column-end"], values: ["1", "3", "-1", "auto", "[span_2]", "$line"], globals: true },
     { property: "grid-row", prefixes: ["grid-row"], values: ["[1/3]", "[span_2/auto]", "auto", "$line"], globals: true },
-    { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
+    { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3"] },
     { property: "grid-row-start", prefixes: ["grid-row-start"], values: ["1", "2", "-1", "auto", "[span_2]", "$line"], globals: true },
     { property: "grid-row-end", prefixes: ["grid-row-end"], values: ["1", "3", "-1", "auto", "[span_2]", "$line"], globals: true },
   ],
@@ -734,11 +734,11 @@ export const categories: Record<string, VocabGroup[]> = {
       property: "translate",
       prefixes: ["translate"],
       values: [...c.translateValues, "none", "1", "1/2", "[8px_4px]", "[8px_4px_2px]", "$translate"],
-      tokenKinds: Object.fromEntries(["full", "1", "1/2", "[8px_4px]", "[8px_4px_2px]"].map((value) => [`translate:${value}`, "composer"] as const)),
+      tokenKinds: Object.fromEntries(["none", "1", "1/2", "[8px_4px]", "[8px_4px_2px]"].map((value) => [`translate:${value}`, "composer"] as const)),
       globals: true,
     },
-    { property: "translate-x", prefixes: ["translate-x"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateX"], tier: "advanced", kind: "composer" },
-    { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "1/2", "full", "[12px]", "$translateY"], tier: "advanced", kind: "composer" },
+    { property: "translate-x", prefixes: ["translate-x"], values: ["1", "2", "4", "8", "1/2", "100%", "[12px]", "$translateX"], tier: "advanced", kind: "composer" },
+    { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "1/2", "100%", "[12px]", "$translateY"], tier: "advanced", kind: "composer" },
     { property: "translate-z", prefixes: ["translate-z"], values: ["1", "2", "4", "8", "[12px]", "[-12px]", "$translateZ"], tier: "advanced", kind: "composer" },
     {
       property: "scale",
@@ -772,7 +772,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   transitions: [
-    { property: "transition", prefixes: ["transition"], values: ["full", "none", "all", "colors", "opacity", "shadow", "transform", "[opacity_200ms_ease]", "$transition"], kind: "shorthand", globals: true },
+    { property: "transition", prefixes: ["transition"], values: ["none", "all", "colors", "opacity", "shadow", "transform", "[opacity_200ms_ease]", "$transition"], kind: "shorthand", globals: true },
     { property: "transition-property", prefixes: ["transition-property"], values: [...c.transitionPropertyValues, "[color,_opacity]", "$property"], globals: true },
     { property: "transition-duration", prefixes: ["transition-duration"], values: ["0", "75", "100", "150", "200", "300", "500", "700", "1000", "[250ms]", "$duration"], globals: true },
     { property: "transition-timing-function", prefixes: ["transition-timing"], values: timingValues, globals: true },

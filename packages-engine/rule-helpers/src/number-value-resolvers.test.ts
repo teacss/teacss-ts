@@ -5,7 +5,7 @@ describe("resolveNumber", () => {
   it("normalizes TeaCSS numbers and fractions", () => {
     expect(resolveNumber("4")).toEqual(4);
     expect(resolveNumber("1/2")).toEqual(0.5);
-    expect(resolveNumber("full")).toEqual(1);
+    expect(resolveNumber("full")).toEqual(undefined);
   });
 
   it("keeps repeating fractions rounded after the percentage step", () => {

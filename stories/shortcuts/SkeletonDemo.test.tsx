@@ -22,7 +22,7 @@ describe("SkeletonDemo", () => {
     expect((html.match(/data-skeleton-animation=/g) ?? []).length).toEqual(1);
     expect(html.includes('class="skeleton w:[42%]"')).toEqual(true);
     expect(html.includes('class="skeleton w:[72%]"')).toEqual(true);
-    expect(html.includes("skeleton w:[48px] h:[48px] rd:full")).toEqual(true);
+    expect(html.includes("skeleton w:[48px] h:[48px] rd:9999px")).toEqual(true);
     expect(html.includes("Northstar team")).toEqual(true);
     expect(html.includes('data-inline-skeleton="" class="skeleton"')).toEqual(true);
     expect(html.includes("animation:skeleton")).toEqual(false);

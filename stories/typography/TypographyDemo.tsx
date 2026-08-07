@@ -17,7 +17,7 @@ const typographyTable = { ...typographyGeneratedTable, ...overflowsTable } as Ge
 const typographyFrameClassName = `${demoFrameClassName} box-sizing:border-box m:0`;
 const supportNoteClassName = "m-t:[10px] m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 const chipClassName = "d:inline-block bg-color:[#0f766e] text-color:white p-y:[5px] p-x:2x";
-const inlineComparisonClassName = `${typographyFrameClassName} w:[380px] max-w:full font-size:[22px]`;
+const inlineComparisonClassName = `${typographyFrameClassName} w:[380px] max-w:100% font-size:[22px]`;
 const inlineComparisonChipClassName = `${chipClassName} font-size:[12px]`;
 const rhythmBlockClassName = "border-width:1 border-style:solid border-color:current p:[6px]";
 const initialLetterClassName = "font-weight:7x p-r:[6px]";
@@ -339,7 +339,7 @@ function TypographyExamplesSection({ note, rows, children }: { note: ReactNode; 
       renderSamples={(group) => (
         <div className="d:grid gap:3x">
           {group.samples.map((sample) => (
-            <div key={sample.key} className="min-w:0 max-w:full">
+            <div key={sample.key} className="min-w:0 max-w:100%">
               {sample.node}
             </div>
           ))}
@@ -372,11 +372,11 @@ function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: s
 function TextSample({ label, className, children, layoutClassName, lang, target = "block", before, after }: { label: string; className: string; children: ReactNode; layoutClassName?: string; lang?: string; target?: "block" | "inline"; before?: ReactNode; after?: ReactNode }) {
   const resolvedLayoutClassName = layoutClassName ?? "";
   const widthClassName = resolvedLayoutClassName.split(/\s+/).some((token) => token.startsWith("w:")) ? "" : "w:[380px]";
-  const responsiveMaxWidthClassName = resolvedLayoutClassName.includes("max-w:") ? "" : "max-w:full";
+  const responsiveMaxWidthClassName = resolvedLayoutClassName.includes("max-w:") ? "" : "max-w:100%";
   const sampleLayoutClassName = [widthClassName, resolvedLayoutClassName, responsiveMaxWidthClassName].filter(Boolean).join(" ");
 
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
       {target === "inline" ? (
         <p data-inline-typography-context={label} className={`${sampleLayoutClassName} ${typographyFrameClassName}`}>
           {before}
@@ -396,8 +396,8 @@ function TextSample({ label, className, children, layoutClassName, lang, target 
 
 function LineClampSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full">
-      <p className={`${className} ${demoFrameClassName} box-sizing:border-box w:full max-w:[250px] m:0`} data-line-clamp-sample={label}>
+    <LabeledSample label={label} className="min-w:0 max-w:100%">
+      <p className={`${className} ${demoFrameClassName} box-sizing:border-box w:100% max-w:[250px] m:0`} data-line-clamp-sample={label}>
         {children}
       </p>
     </LabeledSample>
@@ -406,8 +406,8 @@ function LineClampSample({ label, className, children }: { label: string; classN
 
 function GridRhythmSample({ label, className, children, layoutClassName }: { label: string; className: string; children: ReactNode; layoutClassName?: string }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <div className={`${className} ${layoutClassName ?? "w:[380px]"} ${gridRhythmClassName} max-w:full`}>{children}</div>
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <div className={`${className} ${layoutClassName ?? "w:[380px]"} ${gridRhythmClassName} max-w:100%`}>{children}</div>
     </LabeledSample>
   );
 }
@@ -424,8 +424,8 @@ function BlockStepSample({ label, className, children, style }: { label: string;
 
 function BaselineSourceSample({ label, className }: { label: string; className: string }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p data-baseline-source-context={label} className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[18px] line-height:[24px]`}>
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p data-baseline-source-context={label} className={`${typographyFrameClassName} w:[380px] max-w:100% font-family:sans font-size:[18px] line-height:[24px]`}>
         baseline reference
         <span data-baseline-source-target={label} className={`${className} d:inline-block w:[140px] m-x:1x vertical-align:baseline bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]`}>
           <span className="d:block">first line</span>
@@ -439,8 +439,8 @@ function BaselineSourceSample({ label, className }: { label: string; className: 
 
 function InlineMetricSample({ label, className }: { label: string; className: string }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[48px]`}>
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`${typographyFrameClassName} w:[380px] max-w:100% font-family:sans font-size:[32px] line-height:[48px]`}>
         line
         <span data-inline-metric-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
           Ágypq
@@ -453,9 +453,9 @@ function InlineMetricSample({ label, className }: { label: string; className: st
 
 function TextMetricBlockSample({ label, className }: { label: string; className: string }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <div data-text-metric-frame={label} className={`${typographyFrameClassName} w:[380px] max-w:full`}>
-        <p data-text-metric-target={label} className={`${className} m:0 w:full max-w:full bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <div data-text-metric-frame={label} className={`${typographyFrameClassName} w:[380px] max-w:100%`}>
+        <p data-text-metric-target={label} className={`${className} m:0 w:100% max-w:100% bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
           Ágypq typography metrics
         </p>
       </div>
@@ -465,8 +465,8 @@ function TextMetricBlockSample({ label, className }: { label: string; className:
 
 function InlineSizingSample({ label, className }: { label: string; className: string }) {
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[64px]`}>
+    <LabeledSample label={label} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`${typographyFrameClassName} w:[380px] max-w:100% font-family:sans font-size:[32px] line-height:[64px]`}>
         line
         <span data-inline-sizing-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_16%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px]`}>
           Ágypq
@@ -583,7 +583,7 @@ export function OverflowWrapDemo() {
           {longWord}
         </TextSample>
       </div>
-      <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x align-items:start min-w:0 max-w:full">
+      <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x align-items:start min-w:0 max-w:100%">
         <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word" layoutClassName="w:min max-w:[160px]">
           {longWord}
         </TextSample>
@@ -636,16 +636,16 @@ export function TabSizeDemo() {
     <GuidedTypographyDemo title="tab-size" intro="Sets how many character columns a tab occupies in preformatted text." note="Tab size only matters when tabs are preserved, usually inside preformatted code or data." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="tab-size:1">
-          <pre className={`tab-size:1 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
+          <pre className={`tab-size:1 ${typographyFrameClassName} w:[380px] max-w:100% font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:2">
-          <pre className={`tab-size:2 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
+          <pre className={`tab-size:2 ${typographyFrameClassName} w:[380px] max-w:100% font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:4">
-          <pre className={`tab-size:4 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
+          <pre className={`tab-size:4 ${typographyFrameClassName} w:[380px] max-w:100% font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:8">
-          <pre className={`tab-size:8 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
+          <pre className={`tab-size:8 ${typographyFrameClassName} w:[380px] max-w:100% font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
       </div>
     </GuidedTypographyDemo>
@@ -954,13 +954,13 @@ export function InitialLetterDemo() {
           This paragraph starts normally.
         </TextSample>
         <LabeledSample label="initial-letter:2">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:100%`}>
             <span className={`initial-letter:2 ${initialLetterClassName}`}>T</span>
             his paragraph opens with a two-line drop cap.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter:[2_1]">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:100%`}>
             <span className={`initial-letter:[2_1] ${initialLetterClassName}`}>O</span>
             nce size and sink are both set, the cap aligns to the first line.
           </p>
@@ -1023,7 +1023,7 @@ export function VerticalAlignDemo() {
 function SvgBaselineSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
-      <svg viewBox="0 0 260 86" role="img" aria-label={label} className={`${typographyFrameClassName} d:block w:[260px] h:[86px] max-w:full`}>
+      <svg viewBox="0 0 260 86" role="img" aria-label={label} className={`${typographyFrameClassName} d:block w:[260px] h:[86px] max-w:100%`}>
         <line x1="14" x2="246" y1="48" y2="48" stroke="currentColor" strokeOpacity={0.35} strokeDasharray="4 4" />
         <text x="22" y="48" className="font-size:[12px] fill-color:current opacity:70">
           baseline
@@ -1175,19 +1175,19 @@ export function InitialLetterAlignDemo() {
       <BrowserGatedCssNote property="initial-letter-align" value="alphabetic" effect="guaranteed live initial-letter alignment" />
       <div className={demoSampleGridClassName}>
         <LabeledSample label="initial-letter-align:alphabetic">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:100%`}>
             <span className={`initial-letter:2 initial-letter-align:alphabetic ${initialLetterClassName}`}>A</span>
             lphabetic alignment fits Latin drop caps.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:ideographic">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`} lang="ja">
+          <p className={`${typographyFrameClassName} w:[280px] max-w:100%`} lang="ja">
             <span className={`initial-letter:2 initial-letter-align:ideographic ${initialLetterClassName}`}>字</span>
             形に合わせて和文の頭文字を配置します。
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:border-box">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:100%`}>
             <span className={`initial-letter:2 initial-letter-align:border-box ${initialLetterClassName} border-width:1 border-style:solid border-color:current`}>B</span>
             order-box alignment uses box edges.
           </p>
@@ -1204,19 +1204,19 @@ export function InitialLetterWrapDemo() {
       <BrowserGatedCssNote property="initial-letter-wrap" value="all" effect="guaranteed live initial-letter contour wrapping" />
       <div className={demoSampleGridClassName}>
         <LabeledSample label="initial-letter-wrap:none">
-          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[290px] max-w:100%`}>
             <span className={`initial-letter:3 initial-letter-wrap:none ${wrappedInitialLetterClassName}`}>A</span>
             rectangular exclusion keeps the following lines aligned to the margin edge.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-wrap:all">
-          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[290px] max-w:100%`}>
             <span className={`initial-letter:3 initial-letter-wrap:all ${wrappedInitialLetterClassName}`}>A</span>
             contour wrapping lets every impacted line approach the glyph outline.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-wrap:-40%">
-          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[290px] max-w:100%`}>
             <span className={`initial-letter:3 initial-letter-wrap:-40% ${wrappedInitialLetterClassName}`}>V</span>a percentage offset can tune the contour fallback around a particular glyph.
           </p>
         </LabeledSample>
@@ -1231,12 +1231,12 @@ export function DirectionDemo() {
     <GuidedTypographyDemo title="direction" intro="Sets the base inline direction for text and inline ordering." note="Use semantic dir attributes when possible; use the utility when the layout surface itself needs an explicit direction." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="direction:ltr">
-          <div className={`direction:ltr ${typographyFrameClassName} w:[380px] max-w:full`}>
+          <div className={`direction:ltr ${typographyFrameClassName} w:[380px] max-w:100%`}>
             <span className={chipClassName}>1</span> <span className={chipClassName}>2</span> <span className={chipClassName}>3</span>
           </div>
         </LabeledSample>
         <LabeledSample label="direction:rtl">
-          <div className={`direction:rtl ${typographyFrameClassName} w:[380px] max-w:full`}>
+          <div className={`direction:rtl ${typographyFrameClassName} w:[380px] max-w:100%`}>
             <span className={chipClassName}>1</span> <span className={chipClassName}>2</span> <span className={chipClassName}>3</span>
           </div>
         </LabeledSample>

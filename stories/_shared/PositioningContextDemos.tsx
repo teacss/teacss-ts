@@ -8,7 +8,7 @@ const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
 const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll-behavior:contain scrollbar-width:thin`;
 const mutedLabelClassName = "d:block m-b:[6px] font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const displaySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0 max-w:full";
+const displaySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0 max-w:100%";
 
 function DisplayToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -106,7 +106,7 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const boxSizingSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:full";
+const boxSizingSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:100%";
 
 function BoxSizingToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -149,7 +149,7 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const floatSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:full";
+const floatSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:100%";
 const floatCopy = "Inline content wraps around the floated box and then continues below it when the line needs more space.";
 
 function FloatToken({ className }: { className: string }) {
@@ -246,7 +246,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const clearSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:full";
+const clearSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:100%";
 const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,#0f766e_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_42%,transparent)] text-color:[#134e4a] font-weight:[650]";
 
 function ClearToken({ className }: { className: string }) {
@@ -348,7 +348,7 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const visibilitySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:full";
+const visibilitySampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:100%";
 
 function VisibilityToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -419,7 +419,7 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const positionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[230px] min-w:0 max-w:full";
+const positionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[230px] min-w:0 max-w:100%";
 const positionSampleLabelClassName = `${sampleLabelClassName} d:flex flex-wrap:wrap gap:1x align-items:center`;
 const positionSurfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:hidden`;
 
@@ -544,7 +544,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:full";
+const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:100%";
 const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box pos:relative isolation:isolate`;
 const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
 

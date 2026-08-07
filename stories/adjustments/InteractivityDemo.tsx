@@ -13,10 +13,10 @@ const accentGroupClassName = `${demoFrameClassName} d:flex flex-wrap:wrap gap:[1
 const accentLegendClassName = "p:0 m-b:1x font-family:mono font-size:[12.5px] font-weight:7x text-color:$teacss-accent";
 const accentControlClassName = "d:inline-flex gap:[6px] align-items:center min-w:0";
 const adjustmentExampleSamplesClassName = "d:grid gap:3x min-w:0 min-w:0@>*";
-const caretColorInputClassName = `${demoFrameClassName} box-sizing:border-box w:[240px] max-w:full`;
+const caretColorInputClassName = `${demoFrameClassName} box-sizing:border-box w:[240px] max-w:100%`;
 const colorSchemePanelClassName = "box-sizing:border-box outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] p:3x";
 const colorSchemeDefaultPanelClassName = `${colorSchemePanelClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const colorSchemeInputClassName = "box-sizing:border-box w:[180px] max-w:full";
+const colorSchemeInputClassName = "box-sizing:border-box w:[180px] max-w:100%";
 export const adjustmentsTable = adjustmentsGeneratedTable as GeneratedVocabTable;
 
 type AdjustmentExampleGroup = CoreExampleGroup<ReactNode>;

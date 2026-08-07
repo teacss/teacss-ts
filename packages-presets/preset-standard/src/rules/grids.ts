@@ -36,6 +36,9 @@ function gridAutoTrackValue(value: string): string | undefined {
   const mapped = getOwn(gridDirectionMap, value);
   if (mapped != null) return mapped;
 
+  const percentage = h.fraction(value);
+  if (percentage != null) return percentage.startsWith("-") ? undefined : percentage;
+
   const multiplier = resolveNumber(value);
   if (multiplier != null && multiplier < 0) return;
   const spacing = h.spacing(value);
@@ -64,10 +67,9 @@ export const grids: Rule<Theme>[] = [
   [
     /^grid-(column|row)-span:(.+)$/,
     ([, c, s]) => {
-      if (s === "full") return { [`grid-${c}`]: "1/-1" };
       if (/^[1-9]\d*$/.test(s)) return { [`grid-${c}`]: `span ${s}/span ${s}` };
     },
-    { autocomplete: ["(grid-column|grid-row)-span:<integer>", "(grid-column|grid-row)-span:full"] },
+    { autocomplete: ["(grid-column|grid-row)-span:<integer>"] },
   ],
   [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<nonzero-integer>", "(grid-column|grid-row):auto"] }],

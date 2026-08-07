@@ -6,9 +6,8 @@ import * as constants from "../constants";
 import { placementMap } from "../helpers";
 import type { Theme } from "../types";
 
-/** Resolve a TeaCSS translate scalar: number → spacing, fraction/full → percentage, else a length. */
+/** Resolve a TeaCSS translate scalar: number → spacing, fraction → percentage, else a length. */
 function translateScalar(value: string): string | number | undefined {
-  if (value === "full") return "100%";
   const number = h.number(value);
   if (number != null) return `calc(var(--spacing) * ${number})`;
   return h.fraction.rem(value);

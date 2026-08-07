@@ -26,7 +26,7 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
 }
 
 const statusRecipe = recipe({
-  className: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:full font-size:[12px]",
+  className: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",
@@ -47,7 +47,7 @@ const statusRecipe = recipe({
 const noticeRecipe = recipe({
   className: {
     frame: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid rd:2x",
-    icon: "d:grid place-items:center w:[36px] h:[36px] rd:full font-size:[15px] font-weight:7x",
+    icon: "d:grid place-items:center w:[36px] h:[36px] rd:9999px font-size:[15px] font-weight:7x",
     content: "d:grid gap:1x min-w:0",
     title: "m:0 font-size:[14px] font-weight:7x",
     message: "m:0 font-size:[12.5px] line-height:[1.5]",
@@ -104,7 +104,7 @@ const noticeRecipe = recipe({
 const actionRecipe = recipe({
   className: {
     button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 rd:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
-    indicator: "d:block w:2x h:2x rd:full bg-color:gray-500",
+    indicator: "d:block w:2x h:2x rd:9999px bg-color:gray-500",
   },
   variants: {
     tone: {
@@ -218,7 +218,7 @@ const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:
 const singleRecipeExample = `import { recipe } from "teacss";
 
 const badge = recipe({
-  className: "d:inline-flex rd:full p-x:2x",
+  className: "d:inline-flex rd:9999px p-x:2x",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",

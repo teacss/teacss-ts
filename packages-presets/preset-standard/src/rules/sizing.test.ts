@@ -6,7 +6,8 @@ import { presetStandard } from "../index";
 describe("width sizing rules", () => {
   assertRule("w:auto", ".w\\:auto{width:auto;}");
   assertRule("w:a", "");
-  assertRule("w:full", ".w\\:full{width:100%;}");
+  assertRule("w:full", "");
+  assertRule("w:100%", ".w\\:100\\%{width:100%;}");
   assertRule("w:1c", ".w\\:1c{width:var(--container-1c);}");
   assertRule("w:1x", ".w\\:1x{width:var(--spacing-1x);}");
   assertRule("w:4", ".w\\:4{width:calc(var(--spacing) * 4);}");
@@ -112,7 +113,8 @@ describe("logical block-size rules", () => {
   assertRule("min-block-size:4", ".min-block-size\\:4{min-block-size:calc(var(--spacing) * 4);}");
   assertRule("min-block-size:screen", ".min-block-size\\:screen{min-block-size:100vb;}");
   assertRule("min-block-size:none", "");
-  assertRule("max-block-size:full", ".max-block-size\\:full{max-block-size:100%;}");
+  assertRule("max-block-size:full", "");
+  assertRule("max-block-size:100%", ".max-block-size\\:100\\%{max-block-size:100%;}");
   assertRule("max-block-size:screen", ".max-block-size\\:screen{max-block-size:100vb;}");
   assertRule("max-block-size:none", ".max-block-size\\:none{max-block-size:none;}");
   assertRule("max-block-size:auto", "");
@@ -121,7 +123,7 @@ describe("logical block-size rules", () => {
   assertRule("y-size:4", "");
   assertRule("c-size:4", "");
   assertRule("min-c-size:4", "");
-  assertRule("max-c-size:full", "");
+  assertRule("max-c-size:100%", "");
 });
 
 describe("sizing merge behavior", () => {
@@ -132,14 +134,14 @@ describe("sizing merge behavior", () => {
   assertMerge(["inline-size:4", "inline-size:8"], "inline-size:8");
   assertMerge(["block-size:4", "block-size:8"], "block-size:8");
   assertMerge(["min-inline-size:4", "min-inline-size:8"], "min-inline-size:8");
-  assertMerge(["max-block-size:full", "max-block-size:8"], "max-block-size:8");
+  assertMerge(["max-block-size:100%", "max-block-size:8"], "max-block-size:8");
 
   assertMerge(["inline-size:4", "w:8"], "inline-size:4 w:8");
   assertMerge(["w:8", "inline-size:4"], "w:8 inline-size:4");
   assertMerge(["block-size:4", "h:8"], "block-size:4 h:8");
   assertMerge(["min-w:8", "min-inline-size:4"], "min-w:8 min-inline-size:4");
-  assertMerge(["max-block-size:full", "max-h:8"], "max-block-size:full max-h:8");
-  assertMerge(["max-h:8", "max-block-size:full"], "max-h:8 max-block-size:full");
+  assertMerge(["max-block-size:100%", "max-h:8"], "max-block-size:100% max-h:8");
+  assertMerge(["max-h:8", "max-block-size:100%"], "max-h:8 max-block-size:100%");
 
   assertMerge(["inline-size:4!", "inline-size:8"], "inline-size:4!");
   assertMerge(["inline-size:4@hover", "inline-size:8"], "inline-size:4@hover inline-size:8");
@@ -159,12 +161,13 @@ describe("sizing reserved value precedence", () => {
     const preferredNone = await generator.generate("w:none", { minify: true, preflights: false });
     const contained = await generator.generate("w:contain", { minify: true, preflights: false });
     const maximumContained = await generator.generate("max-w:contain", { minify: true, preflights: false });
-    const full = await generator.generate("w:full", { minify: true, preflights: false });
+    const themedFull = await generator.generate("w:full", { minify: true, preflights: false });
 
     expect(maximumAuto.getLayer("utilities")).toEqual("");
     expect(preferredNone.getLayer("utilities")).toEqual("");
     expect(contained.getLayer("utilities")).toEqual(".w\\:contain{width:contain;}");
     expect(maximumContained.getLayer("utilities")).toEqual(".max-w\\:contain{max-width:contain;}");
-    expect(full.getLayer("utilities")).toEqual(".w\\:full{width:100%;}");
+    // `full` is no longer a grammar keyword, so a custom container key owns the name.
+    expect(themedFull.getLayer("utilities")).toEqual(".w\\:full{width:var(--container-full);}");
   });
 });

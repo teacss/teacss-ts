@@ -15,8 +15,6 @@ const PROPERTY_MAP: Record<string, string> = {
   shadow: "box-shadow",
   transform: "transform, translate, scale, rotate",
 };
-const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter";
-const TRANSITION_PRESET_MAP: Record<string, string> = { full: DEFAULT_TRANSITION, ...PROPERTY_MAP };
 const transitionBehaviorValues = new Set(["normal", "allow-discrete"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
 
@@ -63,12 +61,12 @@ export const transitions: Rule<Theme>[] = [
   [
     /^transition:(.+)$/,
     ([, v]) => {
-      const property = getOwn(TRANSITION_PRESET_MAP, v);
+      const property = getOwn(PROPERTY_MAP, v);
       if (property != null) return transitionDeclarations(property);
       const raw = h.bracket.cssvar.global(v);
       if (raw != null) return { transition: raw };
     },
-    { autocomplete: ["transition:(full|none|all|colors|opacity|shadow|transform)", "transition:[]"] },
+    { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)", "transition:[]"] },
   ],
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],

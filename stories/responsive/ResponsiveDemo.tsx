@@ -23,10 +23,10 @@ const sectionHeaderClassName = "d:grid gap:[3px] p-b:2x border-b-width:1 border-
 const sectionTitleClassName = "m:0 font-size:[15px] font-weight:6x";
 const sectionIntroClassName = "m:0 max-w:[66ch] font-size:[13px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
 const pillClassName = "font-family:mono font-size:[12px] font-weight:6x text-color:white bg-color:teal-700 p-y:1x p-x:[10px]";
-const responsiveSampleClassName = `${demoLabeledSampleClassName} flex-grow:1 flex-shrink:1 flex-basis:[340px] min-w:0 max-w:full`;
+const responsiveSampleClassName = `${demoLabeledSampleClassName} flex-grow:1 flex-shrink:1 flex-basis:[340px] min-w:0 max-w:100%`;
 const responsiveSampleLabelClassName = `${demoSampleLabelClassName} overflow-wrap:anywhere`;
-const responsiveSurfaceClassName = `${demoFrameClassName} box-sizing:border-box min-w:0 max-w:full p:4x`;
-const responsiveCodeBlockClassName = "box-sizing:border-box w:full max-w:full m:0 p:[14px] overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.6] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]";
+const responsiveSurfaceClassName = `${demoFrameClassName} box-sizing:border-box min-w:0 max-w:100% p:4x`;
+const responsiveCodeBlockClassName = "box-sizing:border-box w:100% max-w:100% m:0 p:[14px] overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.6] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]";
 const breakpointGridClassName = "d:grid grid-columns:[auto_auto_minmax(0,1fr)] gap:[4px_16px] align-items:baseline min-w:0 font-family:mono font-size:[12.5px]";
 const breakpointTokenClassName = "text-color:teal-700";
 const breakpointValueClassName = "min-w:0 text-color:[color-mix(in_oklab,currentColor_56%,transparent)] overflow-wrap:anywhere";
@@ -41,7 +41,7 @@ const arbitraryBannerClassName = "bg-color:slate-200 bg-color:sky-500@min-[600px
 const containerControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:2x m-b:3x";
 const containerButtonClassName =
   "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
-const queryContainerClassName = "container-type:inline-size box-sizing:border-box max-w:full overflow:auto p:3x border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
+const queryContainerClassName = "container-type:inline-size box-sizing:border-box max-w:100% overflow:auto p:3x border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const responsiveReferenceClassName = "d:grid gap:6x max-w:[860px] font-family:sans font-size:[14px] line-height:[1.5]";
 const responsiveReferenceStackClassName = "d:grid gap:1x min-w:0";
 const chipRowClassName = "d:flex flex-wrap:wrap gap:2x";
@@ -118,7 +118,7 @@ function ContainerConditionSample() {
         <div data-responsive-container={wide ? "wide" : "compact"} data-responsive-container-wide-class="w:[440px]" className={`${queryContainerClassName} ${wide ? "w:[440px]" : "w:[320px]"}`}>
           <div data-responsive-container-content="" className="d:flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
             <div className="flex-shrink:0 w:14 h:14 bg-color:teal-700" />
-            <div className={mutedSmallClassName}>The content stacks below 24rem and becomes a row when this query container reaches 24rem. On a narrow viewport, max-w:full safely keeps the wide state below the threshold.</div>
+            <div className={mutedSmallClassName}>The content stacks below 24rem and becomes a row when this query container reaches 24rem. On a narrow viewport, max-w:100% safely keeps the wide state below the threshold.</div>
           </div>
         </div>
       </div>

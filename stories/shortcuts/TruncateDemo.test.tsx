@@ -8,7 +8,7 @@ describe("TruncateDemo", () => {
 
     expect((html.match(/data-truncate-shortcut=/g) ?? []).length).toEqual(1);
     expect(html.includes('data-truncate-shortcut="truncate"')).toEqual(true);
-    expect(html.includes("truncate w:full max-w:[260px]")).toEqual(true);
+    expect(html.includes("truncate w:100% max-w:[260px]")).toEqual(true);
     expect(html.includes("data-demo-section-row")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
   });

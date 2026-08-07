@@ -34,16 +34,16 @@ export function TextSamples({ codeLabels = false, samples }: { codeLabels?: bool
   return (
     <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
-        <LabeledSample key={sample.className} label={codeLabels ? <TokenLabel>{sample.className}</TokenLabel> : sample.className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+        <LabeledSample key={sample.className} label={codeLabels ? <TokenLabel>{sample.className}</TokenLabel> : sample.className} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
           {sample.support ? <SampleSupport property={sample.support.property} value={sample.support.value} /> : null}
           {sample.contextClassName ? (
             <div className={sample.contextClassName}>
-              <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
+              <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:100%"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
                 {sample.children}
               </p>
             </div>
           ) : (
-            <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
+            <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:100%"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
               {sample.children}
             </p>
           )}

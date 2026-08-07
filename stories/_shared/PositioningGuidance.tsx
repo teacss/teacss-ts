@@ -67,7 +67,6 @@ function insetGuidance(value: string, className: string) {
                   : `the physical ${prefix} edge`;
 
   if (value === "auto") return `Leaves ${target} as auto, so normal positioning rules decide that edge.`;
-  if (value === "full") return `Offsets ${target} by 100%, often moving the positioned box completely across that side.`;
   if (value === "0") return `Pins ${target} directly to the containing block.`;
   if (value.startsWith("$")) return `Reads ${target} from CSS variable ${value}.`;
   if (value.startsWith("[")) return `Uses the exact authored value for ${target}.`;
