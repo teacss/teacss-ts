@@ -1,5 +1,5 @@
 import { escapeSelector } from "@teacss/core";
-import { decodeArbitraryValue } from "./arbitrary-value";
+import { decodeArbitraryValue, hasSafeDeclarationStructure } from "./arbitrary-value";
 import { globalKeywords } from "./constants";
 import { isCompleteCssFunction } from "./css-function";
 import { decodeCssIdentifier, isCssIdentifier } from "./css-identifier";
@@ -213,6 +213,11 @@ export function cssvar(str: string): string | undefined {
   if (fallback?.startsWith("$")) {
     defaultValue = cssvar(fallback);
     if (defaultValue == null) return;
+  } else if (fallback != null && !hasSafeDeclarationStructure(fallback)) {
+    // The fallback is spliced straight into `var(…, …)`, so it gets the same
+    // structural guard as a bracket value: no unbalanced `(`/`)`/`{`/`}`, no
+    // top-level `;`, no comment delimiter.
+    return;
   }
 
   return `var(--${escapeSelector(name)}${defaultValue ? `, ${defaultValue}` : ""})`;

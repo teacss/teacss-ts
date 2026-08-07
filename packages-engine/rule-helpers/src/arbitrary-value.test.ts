@@ -79,6 +79,33 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue(undefined as unknown as string)).toEqual(undefined);
   });
 
+  it("rejects an unterminated or stray comment while keeping balanced ones", () => {
+    // An unterminated `/*` comments out every rule that follows it.
+    expect(decodeArbitraryValue("[1px/*]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[/*]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[calc(1px/*)]")).toEqual(undefined);
+    // A stray `*/` closes a comment the value never opened.
+    expect(decodeArbitraryValue("[1px*/]")).toEqual(undefined);
+    // Balanced comments are a real technique — `[spin/*,*/,_pulse]` hides a comma.
+    expect(decodeArbitraryValue("[spin/*,*/,_pulse]")).toEqual("spin/*,*/, pulse");
+    expect(decodeArbitraryValue("[200Hz_/*3dB*/]")).toEqual("200Hz /*3dB*/");
+  });
+
+  it("decodes long underscore-separated values without quadratic rescanning", () => {
+    // `1px_1px_…` is one unbroken name run: re-consuming it from every
+    // character took 20s at this length before the run was skipped in one step.
+    const value = `[${"1px_".repeat(20_000)}]`;
+
+    expect(decodeArbitraryValue(value)).toEqual(`${"1px ".repeat(20_000)}`.trimEnd() + " ");
+  }, 750);
+
+  it("still protects underscores inside identifiers and functions after a run skip", () => {
+    expect(decodeArbitraryValue("[1px_var(--a_b)]")).toEqual("1px var(--a_b)");
+    expect(decodeArbitraryValue("[9x_url(a_b.png)]")).toEqual("9x url(a_b.png)");
+    expect(decodeArbitraryValue("[1a2b_attr(data_x)]")).toEqual("1a2b attr(data x)");
+    expect(decodeArbitraryValue("[2fr_minmax(1_rem,_2rem)]")).toEqual("2fr minmax(1 rem, 2rem)");
+  });
+
   it("decodes long attr identifiers without quadratic rescanning", () => {
     const attribute = `data${"_x".repeat(19_999)}`;
 
