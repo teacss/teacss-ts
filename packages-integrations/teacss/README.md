@@ -334,11 +334,13 @@ cn("d:block", "reset-list"); // "d:block reset-list"
 The default `cn` is one direct merger composed from `pluginStandard` and
 `pluginIcon`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
-validate values, so an unsupported winner may emit no CSS. The six reset profiles
-apply to the current element and are bare class names, never
+validate values, so an unsupported winner may emit no CSS. The eight reset
+profiles apply to the current element and are bare class names, never
 `property:value` utilities: `reset-heading`, `reset-list`, `reset-button`,
-`reset-select`, `reset-textarea`, and `reset-input-text`. `reset-input-text`
-is only for text-like inputs; button-like input types use `reset-button`.
+`reset-select`, `reset-textarea`, `reset-input`, `reset-checkbox`, and
+`reset-radio`. `reset-input` is only for text-like inputs; button-like input
+types use `reset-button`, and box controls take `reset-checkbox` /
+`reset-radio`.
 Element deltas expressible with ordinary utilities carry no profile — use
 `text-color:inherit decoration-line:none` for a link and
 `d:block text-align:unset` for a list item. Profiles replace one another as a

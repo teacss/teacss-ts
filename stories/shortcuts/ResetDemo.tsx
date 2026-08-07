@@ -17,11 +17,16 @@ const hostileResetCss = `
   color: #2563eb;
   text-decoration: underline;
 }
-:where([data-reset-profile="button"], [data-reset-profile="input-text"], [data-reset-profile="select"], [data-reset-profile="textarea"]) {
+:where([data-reset-profile="button"], [data-reset-profile="input"], [data-reset-profile="select"], [data-reset-profile="textarea"]) {
   appearance: auto;
   border-radius: 8px;
   background: #e5e7eb;
   font: menu;
+}
+:where([data-reset-profile="checkbox"], [data-reset-profile="radio"]) {
+  appearance: auto;
+  border-radius: 8px;
+  background: #e5e7eb;
 }
 :where([data-reset-profile="list"]) {
   list-style: disc outside;
@@ -50,7 +55,7 @@ function ControlProfileSample() {
       className={resetSampleClassName}
       label={
         <>
-          <TokenLabel>reset-button</TokenLabel> · <TokenLabel>reset-input-text</TokenLabel> · <TokenLabel>reset-select</TokenLabel>
+          <TokenLabel>reset-button</TokenLabel> · <TokenLabel>reset-input</TokenLabel> · <TokenLabel>reset-select</TokenLabel>
         </>
       }
     >
@@ -62,12 +67,38 @@ function ControlProfileSample() {
           <button className="reset-button" data-reset-profile="button" type="button">
             Button primitive
           </button>
-          <input className="reset-input-text" data-reset-profile="input-text" aria-label="Text input primitive" placeholder="Text input primitive" type="text" />
+          <input className="reset-input" data-reset-profile="input" aria-label="Text input primitive" placeholder="Text input primitive" type="text" />
           <select className="reset-select" data-reset-profile="select" aria-label="Select primitive" defaultValue="one">
             <option value="one">Select primitive</option>
             <option value="two">Second option</option>
           </select>
           <textarea className="reset-textarea" data-reset-profile="textarea" aria-label="Textarea primitive" defaultValue="Textarea primitive" />
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function BoxControlProfileSample() {
+  return (
+    <LabeledSample
+      className={resetSampleClassName}
+      label={
+        <>
+          <TokenLabel>reset-checkbox</TokenLabel> · <TokenLabel>reset-radio</TokenLabel>
+        </>
+      }
+    >
+      <div className={resetPreviewFrameClassName}>
+        <div className="hstack gap:4x">
+          <span className="hstack gap:2x">
+            <input className="reset-checkbox w:4x h:4x border-width:1 border-style:solid border-color:slate-500" data-reset-profile="checkbox" aria-label="Checkbox primitive" type="checkbox" />
+            <span>Checkbox</span>
+          </span>
+          <span className="hstack gap:2x">
+            <input className="reset-radio w:4x h:4x border-width:1 border-style:solid border-color:slate-500" data-reset-profile="radio" aria-label="Radio primitive" name="reset-radio-sample" type="radio" />
+            <span>Radio</span>
+          </span>
         </div>
       </div>
     </LabeledSample>
@@ -103,8 +134,8 @@ function ListProfileSample({ element }: { element: "ol" | "ul" | "menu" }) {
 const resetExampleGroups = [
   {
     title: "Text and controls",
-    note: "Each profile removes selected browser defaults from the current element on top of the reset preflight. reset-input-text is only for text-like inputs; button-like input types use reset-button. A link needs no profile — text-color:inherit decoration-line:none says it directly.",
-    samples: [<HeadingProfileSample key="reset-heading" />, <ControlProfileSample key="reset-controls" />],
+    note: "Each profile removes selected browser defaults from the current element on top of the reset preflight. reset-input is only for text-like inputs; button-like input types use reset-button, and checkboxes and radios have their own profiles. reset-checkbox and reset-radio drop the typography half of the control bundle — a void element renders no text — and differ only by the radius that keeps each shape. A link needs no profile — text-color:inherit decoration-line:none says it directly.",
+    samples: [<HeadingProfileSample key="reset-heading" />, <ControlProfileSample key="reset-controls" />, <BoxControlProfileSample key="reset-box-controls" />],
   },
   {
     title: "List elements",

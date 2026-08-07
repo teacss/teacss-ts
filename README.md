@@ -316,13 +316,15 @@ cn("p:4", "p:invalid"); // "p:invalid"
 
 Reset profiles are bare class names, never `property:value` utilities — `reset`
 is not a CSS property, and each profile is an opaque bundle whose output cannot
-be inferred from its name. Six profiles exist, only where ordinary utilities
+be inferred from its name. Eight profiles exist, only where ordinary utilities
 cannot express the delta: `reset-heading` (the `font` shorthand), `reset-list`
 (the `list-style` shorthand), and `reset-button`, `reset-select`,
-`reset-textarea`, `reset-input-text` (which need `-webkit-appearance` and
+`reset-textarea`, `reset-input` (which need `-webkit-appearance` and
 `font: inherit`). Anything else is a plain token combination — write
 `text-color:inherit decoration-line:none` for a link and `d:block
-text-align:unset` for a list item. Use `reset-input-text` only for text-like
+text-align:unset` for a list item. `reset-checkbox` and `reset-radio` drop
+the typography half of the control bundle — a void element renders no text —
+and differ only by the radius that keeps each shape. Use `reset-input` only for text-like
 inputs; button-like input types use `reset-button`. The merger treats the
 profiles as one opaque family: they replace one another without conflicting
 with ordinary property utilities. Document-root and shadow-host defaults come

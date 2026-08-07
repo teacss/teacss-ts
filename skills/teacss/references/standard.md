@@ -224,7 +224,8 @@ static relative absolute fixed sticky
 hstack vstack center inline-center
 truncate skeleton
 reset-heading reset-list
-reset-button reset-select reset-textarea reset-input-text
+reset-button reset-select reset-textarea reset-input
+reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -243,7 +244,8 @@ Do not infer another bare token from a CSS keyword.
 | `skeleton` | visual loading-placeholder reset and animation |
 | `reset-heading` | `font: unset` — drops the heading's browser typography |
 | `reset-list` | `list-style: none` — drops list markers on any list container |
-| `reset-button`, `reset-select`, `reset-textarea`, `reset-input-text` | neutralize a native control's appearance, display, radius, background, and typography |
+| `reset-button`, `reset-select`, `reset-textarea`, `reset-input` | neutralize a native control's appearance, display, radius, background, and typography |
+| `reset-checkbox`, `reset-radio` | neutralize a native box control without the typography half; the radius keeps each shape (square, round) |
 | `static`, `relative`, `absolute`, `fixed`, `sticky` | set the matching CSS `position` value |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
@@ -288,15 +290,14 @@ preflight is disabled. They are preset-owned shortcuts with bare class names,
 never `property:value` utilities — `reset` is not a CSS property, and each
 profile is an opaque bundle whose output cannot be inferred from its name.
 
-A profile exists only where ordinary utilities cannot express the delta:
-`reset-heading` needs the `font` shorthand, `reset-list` the `list-style`
-shorthand, and the four control profiles need `-webkit-appearance` and
-`font: inherit`. Everything else is a plain token combination — write
+A profile exists only where ordinary utilities cannot express the delta.
+Everything else is a plain token combination — write
 `text-color:inherit decoration-line:none` for a link and
 `d:block text-align:unset` for a list item.
 
-They are not a generic CSS `all` reset. Use `reset-input-text` only for
-text-like inputs; button-like input types use `reset-button`.
+They are not a generic CSS `all` reset. Use `reset-input` only for
+text-like inputs; button-like input types use `reset-button`, and checkboxes
+and radios take `reset-checkbox` / `reset-radio`.
 
 ## Translating Tailwind intent
 

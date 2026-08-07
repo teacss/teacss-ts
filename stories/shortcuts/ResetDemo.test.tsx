@@ -8,7 +8,11 @@ describe("ResetDemo", () => {
 
     expect(html.includes('class="reset-heading" data-reset-profile="heading" role="presentation"')).toEqual(true);
     expect(html.includes('class="reset-button"')).toEqual(true);
-    expect(html.includes('class="reset-input-text"')).toEqual(true);
+    expect(html.includes('class="reset-input"')).toEqual(true);
+    expect(html.includes("reset-checkbox ")).toEqual(true);
+    expect(html.includes("reset-radio ")).toEqual(true);
+    expect(html.includes('data-reset-profile="checkbox"')).toEqual(true);
+    expect(html.includes('data-reset-profile="radio"')).toEqual(true);
     expect(html.includes('class="reset-select"')).toEqual(true);
     expect(html.includes('class="reset-textarea"')).toEqual(true);
     expect(html.includes("reset-list ")).toEqual(true);
@@ -22,7 +26,7 @@ describe("ResetDemo", () => {
     expect(html.includes('class="d:block text-align:unset"')).toEqual(true);
     expect(html.includes("reset:")).toEqual(false);
     // Whole-token match: `reset-li` is a prefix of the surviving `reset-list`.
-    for (const retired of ["reset-a", "reset-li", "reset-ol", "reset-ul", "reset-menu", "reset-h1", "reset-h2", "reset-h6"]) {
+    for (const retired of ["reset-a", "reset-li", "reset-ol", "reset-ul", "reset-menu", "reset-h1", "reset-h2", "reset-h6", "reset-input-text"]) {
       expect(new RegExp(`\\b${retired}\\b`).test(html)).toEqual(false);
     }
   });

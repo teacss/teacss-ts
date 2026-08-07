@@ -176,11 +176,15 @@ spells `-webkit-appearance`, `font: inherit`, `font: unset`, or the
 | --- | --- |
 | `reset-heading` | `font: unset` |
 | `reset-list` | `list-style: none` |
-| `reset-button`, `reset-select`, `reset-textarea`, `reset-input-text` | native-control neutralization |
+| `reset-button`, `reset-select`, `reset-textarea`, `reset-input` | native-control neutralization |
+| `reset-checkbox`, `reset-radio` | box-control neutralization, square or round |
 
 A profile exists only where ordinary utilities cannot express the delta:
 `reset-heading` needs the `font` shorthand, `reset-list` the `list-style`
 shorthand, and the control profiles `-webkit-appearance` and `font: inherit`.
+`reset-checkbox` and `reset-radio` drop the typography half of the control
+bundle — a void element renders no text — and differ only by the radius that
+keeps each shape.
 Element deltas that are plain token combinations carry no profile — write
 `text-color:inherit decoration-line:none` for a link and
 `d:block text-align:unset` for a list item.
@@ -189,10 +193,11 @@ The deltas remove selected browser defaults with explicit declarations without
 repeating the preflight's shared box-model, spacing, border, or inherited
 tap-highlight baseline. They do not expose a generic CSS `all` reset, emit
 focus/state/placeholder selector rules, or reset `outline`. Use
-`reset-input-text` only on text-like inputs, and use `reset-button` for
-button-like input types. A generic input profile is intentionally unsupported
-so callers do not apply one broad profile across checkboxes, radios, file
-inputs, and other specialized controls.
+`reset-input` only on text-like inputs, use `reset-button` for button-like
+input types, and use `reset-checkbox` / `reset-radio` for those two. Other
+specialized controls such as file, range, and color inputs have no profile:
+their native rendering is not a shared shape, so compose the declarations the
+design actually needs.
 
 This is a TeaCSS-specific subset inspired by the
 [Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
@@ -248,7 +253,8 @@ static relative absolute fixed sticky
 hstack vstack center inline-center
 truncate skeleton
 reset-heading reset-list
-reset-button reset-select reset-textarea reset-input-text
+reset-button reset-select reset-textarea reset-input
+reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia

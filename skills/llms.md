@@ -157,12 +157,14 @@ vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win,
 while the six bare-name reset profiles (`reset-heading`, `reset-list`,
-`reset-button`, `reset-select`, `reset-textarea`, `reset-input-text`) form one
+`reset-button`, `reset-select`, `reset-textarea`, `reset-input`,
+`reset-checkbox`, `reset-radio`) form one
 opaque family that conflicts only with another profile. `reset` is not a CSS
 property, so these are never written `reset:<profile>`. A profile exists only
 where ordinary utilities cannot express the delta; links use
 `text-color:inherit decoration-line:none` and list items use
-`d:block text-align:unset`. Use `reset-input-text` only for text-like inputs;
+`d:block text-align:unset`. Use `reset-input` only for text-like inputs;
+checkboxes and radios take `reset-checkbox` / `reset-radio`;
 button-like input types use `reset-button`. Generic input profiles and CSS
 `all:*` resets are unsupported. Document-root and shadow-host defaults belong
 to the standard preset's preflight.

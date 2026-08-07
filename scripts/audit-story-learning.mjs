@@ -53,8 +53,8 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text", "bare class names, not property:value utilities"],
-    minimumMarkers: [{ marker: "data-reset-profile", count: 6 }],
+    requiredText: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio", "bare class names, not property:value utilities"],
+    minimumMarkers: [{ marker: "data-reset-profile", count: 8 }],
   },
   {
     storyPath: "stories/shortcuts/skeleton.stories.tsx",

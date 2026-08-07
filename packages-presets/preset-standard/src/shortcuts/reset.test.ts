@@ -12,7 +12,9 @@ describe("element reset profiles", () => {
   assertReset("reset-button", ".reset-button{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;}");
   assertReset("reset-select", ".reset-select{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;}");
   assertReset("reset-textarea", ".reset-textarea{-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;white-space:pre-wrap;}");
-  assertReset("reset-input-text", ".reset-input-text{-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;}");
+  assertReset("reset-input", ".reset-input{-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;}");
+  assertReset("reset-checkbox", ".reset-checkbox{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;}");
+  assertReset("reset-radio", ".reset-radio{-webkit-appearance:none;appearance:none;display:inline-block;border-radius:50%;background:none;color:inherit;}");
 
   // The retired `reset:<profile>` prefix matches nothing; `reset` is not a property.
   assertRule("reset:h1", "");
@@ -26,6 +28,7 @@ describe("element reset profiles", () => {
   assertRule("reset:select", "");
   assertRule("reset:textarea", "");
   assertRule("reset:input-text", "");
+  assertRule("reset-input-text", "");
   assertRule("reset:html", "");
   assertRule("reset:inherit", "");
   assertRule("reset:$reset", "");
@@ -50,10 +53,12 @@ describe("element reset profiles", () => {
   assertMerge(["d:list-item", "reset-list"], "d:list-item reset-list");
   assertMerge(["reset-list", "d:list-item"], "reset-list d:list-item");
   assertMerge(["reset-button", "d:block"], "reset-button d:block");
+  assertMerge(["reset-checkbox", "reset-radio"], "reset-radio");
+  assertMerge(["reset-radio", "rd:0"], "reset-radio rd:0");
 
   it("emits every reset in the resets layer, before shortcuts and utilities", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    const resets = ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"];
+    const resets = ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"];
     const result = await generator.generate([...resets, "inline-center", "d:inline-flex"], { preflights: false, minify: true });
     const layered = result.getLayer("resets") ?? "";
     for (const token of resets) expect(layered.includes(`.${token}`)).toEqual(true);
@@ -70,5 +75,31 @@ describe("element reset profiles", () => {
 
     expect((result.getLayer("preflights") ?? "").startsWith(resetPreflightCSS)).toEqual(true);
     expect(result.getLayer("resets")).toEqual(".reset-list{list-style:none;}");
+  });
+});
+
+describe("reset profile distinctness", () => {
+  it("gives every profile a different body, so no two names share one output", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const names = ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"];
+    const bodies = await Promise.all(
+      names.map(async (name) => {
+        const result = await generator.generate(name, { preflights: false, minify: true });
+        return (result.getLayer("resets") ?? "").replace(/^[^{]*/, "");
+      }),
+    );
+
+    expect(new Set(bodies).size).toEqual(names.length);
+  });
+
+  it("keeps the checkbox and radio bundles free of typography declarations", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+
+    for (const name of ["reset-checkbox", "reset-radio"]) {
+      const css = (await generator.generate(name, { preflights: false, minify: true })).getLayer("resets") ?? "";
+      for (const noise of ["font", "letter-spacing", "text-align", "text-indent", "cursor"]) {
+        expect(css.includes(`${noise}:`)).toEqual(false);
+      }
+    }
   });
 });
