@@ -47,12 +47,13 @@ Current language rules:
   `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
   eight `reset-*` element profiles, the
-  three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, the bare
-  `backdrop-grayscale` / `backdrop-invert` / `backdrop-sepia` defaults, and the
+  three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, and the
   four `space-*-reverse` modifiers. A bare name is reserved for behavior that
   no `property:value` token expresses: an alias that merely restates one is
   retired, which is why the former `static` / `relative` / `absolute` /
-  `fixed` / `sticky` keywords are gone and `position:*` is the only spelling.
+  `fixed` / `sticky` keywords are gone and `position:*` is the only spelling,
+  and why the former bare `backdrop-grayscale` / `backdrop-invert` /
+  `backdrop-sepia` defaults are gone in favor of `backdrop-*:100`.
   `mask-g-*`, `divide-*`, and `space-*-reverse` stay generator rules rather
   than shortcuts because they register `@property` values and emit
   child-scoped selectors, and have no token to expand to.

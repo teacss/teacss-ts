@@ -7,7 +7,7 @@ const S = "@teacss/preset-standard:";
 describe("standard conflict metadata", () => {
   it("keeps the public conflict surface size and array shape", () => {
     expect(Object.keys(conflicts.overlaps).length).toEqual(492);
-    expect(Object.keys(conflicts.keywords).length).toEqual(5);
+    expect(Object.keys(conflicts.keywords).length).toEqual(2);
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });
 
@@ -77,6 +77,9 @@ describe("standard conflict metadata", () => {
     expect(Object.hasOwn(conflicts.keywords, "grayscale")).toEqual(false);
     expect(Object.hasOwn(conflicts.keywords, "invert")).toEqual(false);
     expect(Object.hasOwn(conflicts.keywords, "sepia")).toEqual(false);
-    expect(conflicts.keywords["backdrop-grayscale"]).toEqual(`${S}backdrop-filter:grayscale`);
+    // The bare backdrop defaults are retired; the composer footprint now lives
+    // only on the `backdrop-*:` value forms.
+    expect(Object.hasOwn(conflicts.keywords, "backdrop-grayscale")).toEqual(false);
+    expect(conflicts.overlaps["backdrop-grayscale"]).toEqual([`${S}backdrop-filter:grayscale`]);
   });
 });

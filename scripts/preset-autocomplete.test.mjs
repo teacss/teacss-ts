@@ -82,9 +82,6 @@ describe("preset-standard autocomplete", () => {
     const bareUtilities = (await enumeratedTokensPromise).filter((token) => !token.includes(":")).sort();
 
     expect(bareUtilities).toEqual([
-      "backdrop-grayscale",
-      "backdrop-invert",
-      "backdrop-sepia",
       "centered",
       "divide-x",
       "divide-y",
@@ -116,7 +113,6 @@ reset-button reset-select reset-textarea reset-input
 reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
-backdrop-grayscale backdrop-invert backdrop-sepia
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
     expect(standardPresetReadme).toContain(documentedBareTokens);
