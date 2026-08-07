@@ -23,7 +23,6 @@ const directIntros: Record<string, string> = {
   "break-after": "Controls whether a page, column, or region break should happen after the element.",
   "break-before": "Controls whether a page, column, or region break should happen before the element.",
   "break-inside": "Controls whether the browser may split the element across pages, columns, or regions.",
-  reset: "Applies an explicit current-element profile that removes selected browser default styles.",
   all: "Resets nearly all CSS properties on the element through a CSS-wide cascade keyword.",
   "background-gradient": "Builds a generated background gradient from `bg-g:*` and shared `g-*` component tokens.",
   "block-size": "Sets the element's logical block dimension, which follows the writing mode.",

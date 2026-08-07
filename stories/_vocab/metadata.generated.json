@@ -11,18 +11,6 @@
         "global": false
       },
       "prefixForms": {}
-    },
-    "reset": {
-      "tier": "stable",
-      "kind": "composite",
-      "kinds": ["composite"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": false,
-        "variable": false,
-        "global": false
-      },
-      "prefixForms": {}
     }
   },
   "spacing": {

@@ -47,6 +47,16 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-truncate-shortcut", count: 1 }],
   },
   {
+    storyPath: "stories/shortcuts/reset.stories.tsx",
+    exportName: "Reset",
+    displayName: "reset",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text", "bare class names, not property:value utilities"],
+    minimumMarkers: [{ marker: "data-reset-profile", count: 6 }],
+  },
+  {
     storyPath: "stories/shortcuts/skeleton.stories.tsx",
     exportName: "Skeleton",
     displayName: "skeleton",

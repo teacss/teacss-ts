@@ -24,31 +24,5 @@
       "class": "w:$gap",
       "css": "width:var(--gap);"
     }
-  ],
-  "reset": [
-    {
-      "class": "reset-heading",
-      "css": "font:unset;"
-    },
-    {
-      "class": "reset-list",
-      "css": "list-style:none;"
-    },
-    {
-      "class": "reset-button",
-      "css": "-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;"
-    },
-    {
-      "class": "reset-select",
-      "css": "-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;"
-    },
-    {
-      "class": "reset-textarea",
-      "css": "-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;white-space:pre-wrap;"
-    },
-    {
-      "class": "reset-input-text",
-      "css": "-webkit-appearance:none;appearance:none;display:block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:start;text-indent:initial;cursor:text;"
-    }
   ]
 }
