@@ -137,16 +137,12 @@ shortcut mechanism is syntax-neutral. A condition on a shortcut applies to
 the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.
 
-Official preset shortcuts come from presets; applications declare their own
-in the CSS entry with `@shortcut`:
+Applications declare their own in the CSS entry with `@shortcut`, which is
+also how a repeated utility fragment stays consistent across components:
 
 ```css
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 ```
-
-Prefer declaring a shortcut over repeating the same utility fragment across
-elements or components: one declaration keeps the fragment consistent, and
-edits land in one place instead of every copy.
 
 Later declarations of the same name win. Integrations that construct Core
 presets may also use the lower-level custom shortcut API (`shortcuts` in a
@@ -154,25 +150,18 @@ programmatic `UserConfig`).
 
 ### Shared scoped fragments
 
-A component library that reuses a token fragment under different scopes
-declares it once as a shortcut and writes `fragment@condition` as a single
-literal token:
-
-```css
-@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
-```
+Reuse under different scopes writes `fragment@condition` as one literal token:
 
 ```ts
 const nativePicker = "popup-surface@supports(appearance:base-select)@::picker(select)";
 ```
 
-The scanner sees one literal token, and the engine composes the fragment's own
-inner conditions correctly under the outer scope (`bg-color:gray-200@hover`
-becomes `:hover::picker(select)`, not a mechanical suffix). Runtime string
-concatenation (`fragment.split(" ").map((t) => t + scope)`) can never work:
-the scanner reads source text, and composed class names never appear in it.
-Use plain string constants for unconditioned inline composition, and shortcuts
-for conditioned reuse.
+The engine composes the fragment's own inner conditions under the outer scope
+(`bg-color:gray-200@hover` becomes `:hover::picker(select)`, not a mechanical
+suffix). Runtime concatenation such as
+`fragment.split(" ").map((t) => t + scope)` can never work: the scanner reads
+source text, and composed names never appear there. Use plain string constants
+for unconditioned inline composition, shortcuts for conditioned reuse.
 
 ## Compile-Class Transformer
 

@@ -1,13 +1,10 @@
 # Component Patterns
 
-Blueprints that apply [the design rules](design.md) together: role-based
-color, concentric radius, five interaction states, named transitions, and a
-visible focus ring. Adapt family, radius, and rhythm to the project; keep the
-structure.
+Blueprints applying [the design rules](design.md): role-based color,
+concentric radius, five interaction states, named transitions, visible focus.
+Adapt family, radius, and rhythm to the project; keep the structure.
 
 ## Button
-
-Variants belong in a recipe so the states are written once:
 
 ```ts
 import { recipe, type ClassProp, type VariantProps } from "teacss";
@@ -39,7 +36,7 @@ export const button = recipe({
 export type ButtonProps = VariantProps<typeof button> & ClassProp;
 ```
 
-An icon-only button reuses the recipe with a square box (`w:9 h:9 p:0`),
+Icon-only: same recipe with `w:9 h:9 p:0`,
 `min-w:11@pointer-coarse min-h:11@pointer-coarse`, and a name in markup.
 
 ## Field
@@ -65,8 +62,8 @@ An icon-only button reuses the recipe with a square box (`w:9 h:9 p:0`),
 ```
 
 A text input always matches `@focus-visible`, so one condition covers pointer
-and keyboard. `reset-input` does not remove the browser outline — if you
-remove it, this ring replaces it.
+and keyboard. `reset-input` keeps the browser outline; if you remove it, this
+ring replaces it.
 
 ## Card
 
@@ -83,10 +80,9 @@ remove it, this ring replaces it.
 </article>
 ```
 
-The numbers are concentric: an `rd:4x` (8px) control inside `p:4` (16px)
-padding wants `rd:8x` (24px) on the card. A card that is itself a link adds
-`cursor:pointer` and the button's focus ring. Nested cards are usually a
-grouping mistake — use a divider or spacing.
+Concentric: an `rd:4x` (8px) control inside `p:4` (16px) wants `rd:8x` (24px).
+A card that is itself a link adds `cursor:pointer` and the button's focus
+ring. Nested cards are usually a grouping mistake — use a divider or spacing.
 
 ## Dialog
 
@@ -109,8 +105,8 @@ grouping mistake — use a divider or spacing.
 </div>
 ```
 
-`rd:9x` (32px) against `p:5x` (24px) keeps `rd:4x` controls concentric in the
-corners. Content behind the dialog takes `interactivity:inert`.
+`rd:9x` (32px) against `p:5x` (24px) keeps `rd:4x` controls concentric.
+Content behind the dialog takes `interactivity:inert`.
 
 ## Menu
 
@@ -148,12 +144,10 @@ The row's `rd:4x` (8px) plus the container's `p:1` (4px) matches its `rd:5x`
 </table>
 ```
 
-Numeric columns are right-aligned and tabular; text columns truncate at a
-measure. Dense tables shrink spacing before they shrink type.
+Numeric columns align right and use tabular figures; text columns truncate at
+a measure. Dense tables shrink spacing before type.
 
 ## Status and empty states
-
-A badge pairs color with a word, because the word carries the meaning:
 
 ```html
 <span class="inline-centered gap:1 h:6 p-x:2 rd:full font-size:1x font-weight:5x
@@ -162,15 +156,13 @@ A badge pairs color with a word, because the word carries the meaning:
 </span>
 ```
 
-An empty state names what is missing, says what the thing is for, and offers
-the action that fills it: `vstack gap:4 centered p:8x text-align:center` with
-a `max-w:[42ch] text-wrap:pretty` explanation. Loading is not empty — use
-`skeleton` placeholders shaped like the real content, and reserve the empty
-state for a confirmed absence.
+The word carries the meaning; the color reinforces it. An empty state
+(`vstack gap:4 centered p:8x text-align:center`, explanation capped at
+`max-w:[42ch] text-wrap:pretty`) names what is missing, says what it is for,
+and offers the action. Loading is not empty — use `skeleton` placeholders
+shaped like the real content.
 
 ## Extracting repetition
-
-A fragment shared across components belongs in the CSS entry:
 
 ```css
 @shortcut card-surface "bg-color:gray-150 border-width:1 border-color:gray-500 rd:8x shadow:2x";
@@ -178,5 +170,5 @@ A fragment shared across components belongs in the CSS entry:
 ```
 
 Conditions attach to the whole shortcut (`card-surface@md`). Use a shortcut
-for a shared static fragment, a recipe for typed variants, and plain
-utilities for one-off work.
+for a shared static fragment, a recipe for typed variants, plain utilities for
+one-off work.

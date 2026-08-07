@@ -69,8 +69,8 @@ cn("p:2", "p-x:4!");
 ```
 
 The important inline-axis override cannot erase the surviving block-axis
-padding. Official icon tokens merge as one icon family, while `reset:*`
-profiles form one opaque family independent from ordinary utilities.
+padding. Official icon tokens merge as one icon family, while the bare-name
+reset profiles form one opaque family independent from ordinary utilities.
 
 `cn` merges syntax; it does not generate CSS or validate values:
 
