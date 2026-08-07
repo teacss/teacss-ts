@@ -367,3 +367,8 @@ produced them:
   [Semantic roles and custom palettes](#semantic-roles-and-custom-palettes).
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.
+- In the spacing family (`p:`, `m:`, `gap:`, `space-*:`) `full` and fractions
+  are spacing multipliers, not percentages: `m:full` is one spacing unit and
+  `m:1/2` is half of one. Write `m:50%` for a percentage. The percentage
+  meaning belongs to sizing, inset, and translate, where `w:full` is `100%`
+  and `i:1/2` is `50%`.

@@ -94,7 +94,7 @@ provided by the active presets. Standard's scalar theme namespaces are:
 --font-family-<name>     --font-weight-<name>    --font-size-<name>
 --line-height-<name>     --letter-spacing-<name> --word-spacing-<name>
 --shadow-<name>          --inset-shadow-<name>   --text-shadow-<name>
---blur-<name>            --timing-<name>
+--blur-<name>            --drop-shadow-<name>    --timing-<name>
 ```
 
 Palette steps are limited to `100`, `150`, `200`, `300`, `400`, `500`, `600`,
