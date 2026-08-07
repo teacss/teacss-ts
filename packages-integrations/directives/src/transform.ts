@@ -6,6 +6,7 @@ import { parse, walk } from "css-tree";
 import { handleApply } from "./apply";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
+import { hasStrayEntryDirectives, stripStrayEntryDirectives } from "./stripEntryDirectives";
 import type { TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
@@ -22,6 +23,12 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   const hasApply = containsApplySyntax(parseCode);
   const hasScreen = parseCode.includes("@screen");
   const hasFn = hasThemeFn(parseCode) || hasIconFn(parseCode);
+
+  // Entry directives strayed into a non-entry stylesheet (an @import'ed
+  // shortcut/safelist file) are config input, not CSS — drop them from the
+  // output. Top-level invocation only: nested Raw re-entries carry offsets
+  // into the same MagicString.
+  if (originalCode === undefined && hasStrayEntryDirectives(parseCode)) stripStrayEntryDirectives(code);
 
   if (!hasApply && !hasFn && !hasScreen) return;
 

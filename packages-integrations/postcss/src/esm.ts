@@ -284,7 +284,10 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
           isScanTarget = true;
           return false;
         }
-        if (directiveNames.has(node.name)) isTarget = true;
+        // Entry directives strayed into an @import'ed file are config input
+        // that must not reach the output — treat the file as a target so the
+        // strip below runs even without @apply/@screen content.
+        if (directiveNames.has(node.name) || ENTRY_STATEMENT_DIRECTIVES.has(node.name) || node.name === "custom") isTarget = true;
       } else if (!isTarget && node.type === "decl" && (hasThemeFn(node.value) || hasIconFn(node.value))) {
         isTarget = true;
       }

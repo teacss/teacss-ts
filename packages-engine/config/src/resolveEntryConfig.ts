@@ -1,5 +1,6 @@
 import { expandClassGroups, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
+import { expandEntryImports } from "./expandEntryImports";
 import { parseEntry } from "./parseEntry";
 import { resolvePresetGraph } from "./resolvePresets";
 
@@ -26,11 +27,15 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
  * (`!`-prefixed = exclude); `@custom` → a theme patch; `@shortcut` → custom
  * shortcuts (later declarations of the same name win); `@safelist` → safelist
  * tokens (group syntax expands, duplicates collapse).
- * Pure config, no generation. `base` is the entry file's directory (for `@preset`
- * relative specifiers).
+ * Unconditional local `@import` statements are followed first, so entry
+ * directives in imported CSS files take effect at the import's position and
+ * the imported files join `sources` for watch invalidation.
+ * `base` is the entry file's directory (for `@preset` relative specifiers and
+ * `@import` resolution).
  */
 export async function resolveEntryConfig(entryCss: string, base: string): Promise<ResolveEntryResult> {
-  const entry = parseEntry(entryCss);
+  const imports = expandEntryImports(entryCss, base);
+  const entry = parseEntry(imports.css);
 
   const resolvedPresets = entry.presets.length ? await resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] };
   const presets = resolvedPresets.presets;
@@ -53,7 +58,9 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
     // would silently scan nothing.
     config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(entry.shortcuts.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
     unknown,
-    hasTeacss: entry.hasTeacss,
-    sources: resolvedPresets.sources,
+    // The insertion point belongs to the entry file itself — a stray bare
+    // `@teacss` inside an imported file must not flip it.
+    hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,
+    sources: [...imports.files, ...resolvedPresets.sources],
   };
 }

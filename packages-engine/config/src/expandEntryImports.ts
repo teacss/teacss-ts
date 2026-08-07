@@ -1,0 +1,139 @@
+import * as fs from "node:fs";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { scanTopLevelAtRules } from "./scanCustom";
+
+export interface ExpandedEntryImports {
+  /** Entry text with followed `@import` statements replaced by their file contents. */
+  css: string;
+  /** Absolute paths of every followed file, in first-visit order. */
+  files: string[];
+}
+
+const IMPORT_DEPTH_LIMIT = 32;
+
+/**
+ * Extract the path from an `@import` prelude when the prelude is nothing but
+ * the path: `"p"`, `'p'`, `url(p)`, `url("p")`, or `url('p')`. A prelude that
+ * carries anything after the path (layer, supports, media conditions) returns
+ * undefined — conditional imports cannot scope entry directives, so they stay
+ * native.
+ */
+function importPreludePath(prelude: string): string | undefined {
+  let body = prelude;
+  const urlMatch = /^url\(\s*([^)]*?)\s*\)$/i.exec(body);
+  if (urlMatch) body = urlMatch[1];
+  else if (/^url\(/i.test(body)) return undefined;
+  const quote = body[0];
+  if (quote === '"' || quote === "'") {
+    if (body.length < 2 || body[body.length - 1] !== quote) return undefined;
+    const inner = body.slice(1, -1);
+    return inner.includes(quote) ? undefined : inner;
+  }
+  // Unquoted form is only valid inside url().
+  return urlMatch ? body : undefined;
+}
+
+/** Whether the path is a local filesystem reference this expansion may follow. */
+function isFollowablePath(path: string): boolean {
+  if (!path || path.startsWith("//") || /^[a-z][\w+.-]*:/i.test(path)) return false;
+  return true;
+}
+
+function toPosix(path: string): string {
+  return path.split("\\").join("/");
+}
+
+/** Rewrite a `./`-style relative reference declared in `childDir` so it resolves identically from `parentDir`. */
+function rebaseRelative(reference: string, childDir: string, parentDir: string): string {
+  if (isAbsolute(reference) || (!reference.startsWith("./") && !reference.startsWith("../"))) return reference;
+  const rebased = toPosix(relative(parentDir, resolve(childDir, reference)));
+  return rebased.startsWith(".") ? rebased : `./${rebased}`;
+}
+
+interface Edit {
+  start: number;
+  end: number;
+  replacement: string;
+}
+
+function applyEdits(css: string, edits: Edit[]): string {
+  if (edits.length === 0) return css;
+  edits.sort((a, b) => a.start - b.start);
+  let out = "";
+  let cursor = 0;
+  for (const edit of edits) {
+    out += css.slice(cursor, edit.start) + edit.replacement;
+    cursor = edit.end;
+  }
+  return out + css.slice(cursor);
+}
+
+/**
+ * Rewrite path-bearing directive preludes (`@preset "./…"`, `@source "./…"`)
+ * declared in `childDir` so they keep their meaning once the text is spliced
+ * into a file resolved from `parentDir`. Named presets, package specifiers,
+ * and absolute paths pass through untouched.
+ */
+function rebaseDirectivePaths(css: string, childDir: string, parentDir: string): string {
+  if (childDir === parentDir) return css;
+  const edits: Edit[] = [];
+  for (const rule of scanTopLevelAtRules(css)) {
+    if (rule.terminator !== ";" || (rule.name !== "preset" && rule.name !== "source")) continue;
+    const quote = rule.prelude[0];
+    if ((quote !== '"' && quote !== "'") || rule.prelude[rule.prelude.length - 1] !== quote) continue;
+    const value = rule.prelude.slice(1, -1);
+    const exclude = rule.name === "source" && value.startsWith("!");
+    const reference = exclude ? value.slice(1) : value;
+    const rebased = rebaseRelative(reference, childDir, parentDir);
+    if (rebased === reference) continue;
+    const statement = css.slice(rule.start, rule.end);
+    const replacement = statement.replace(rule.prelude, `${quote}${exclude ? "!" : ""}${rebased}${quote}`);
+    edits.push({ start: rule.start, end: rule.end, replacement });
+  }
+  return applyEdits(css, edits);
+}
+
+function expand(css: string, base: string, visited: Set<string>, files: string[], depth: number): string {
+  if (depth > IMPORT_DEPTH_LIMIT) return css;
+  const edits: Edit[] = [];
+  for (const rule of scanTopLevelAtRules(css)) {
+    if (rule.name !== "import" || rule.terminator !== ";") continue;
+    const path = importPreludePath(rule.prelude);
+    if (path === undefined || !isFollowablePath(path)) continue;
+    const file = resolve(base, path);
+    let stats: fs.Stats;
+    try {
+      stats = fs.statSync(file);
+    } catch {
+      continue; // missing → stays a native @import
+    }
+    if (!stats.isFile()) continue;
+    if (visited.has(file)) {
+      // A file already inlined earlier expands to nothing, like CSS's own
+      // duplicate-import deduplication; this also breaks cycles.
+      edits.push({ start: rule.start, end: rule.end, replacement: "" });
+      continue;
+    }
+    visited.add(file);
+    files.push(file);
+    const childDir = dirname(file);
+    let childCss = expand(fs.readFileSync(file, "utf8"), childDir, visited, files, depth + 1);
+    childCss = rebaseDirectivePaths(childCss, childDir, base);
+    edits.push({ start: rule.start, end: rule.end, replacement: childCss });
+  }
+  return applyEdits(css, edits);
+}
+
+/**
+ * Recursively inline followable top-level `@import` statements so entry
+ * directives declared in imported local CSS files take effect exactly as if
+ * written at the import's position. Followed: an unconditional `@import` whose
+ * prelude is only a quoted path or `url(…)`, resolving to an existing local
+ * file relative to the importing file. Everything else (URLs, protocol paths,
+ * conditional imports, missing files) stays a native `@import`.
+ */
+export function expandEntryImports(css: string, base: string): ExpandedEntryImports {
+  if (!css.includes("@import")) return { css, files: [] };
+  const files: string[] = [];
+  return { css: expand(css, base, new Set(), files, 0), files };
+}

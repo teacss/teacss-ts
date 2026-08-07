@@ -171,6 +171,16 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   accepts group syntax, multiple directives accumulate, duplicates collapse,
   and resolution maps them to the engine's `safelist` config); `@teacss`
   marks generated-CSS insertion. There is no `@theme` at-rule.
+- Config resolution follows unconditional local `@import` statements
+  recursively (cycle- and duplicate-safe): entry directives in imported
+  files take effect at the import's position, relative `@preset`/`@source`
+  paths rebase from the imported file's directory, and imported files join
+  the config `sources` for watch invalidation. Conditional imports, URLs,
+  and missing files stay native. A bare `@teacss` inside an imported file
+  does not mark the entry insertion point. Entry directives that stray into
+  non-entry stylesheets are stripped from build output by the directives
+  transformer and the PostCSS adapter; a stylesheet carrying a bare
+  `@teacss` is the entry and keeps them for the splice step.
 - `@teacss/config` resolves the entry and bounded local-preset graph. Watch
   recovery keeps the last valid config while tracking missing candidates.
   Its public loaders accept the CSS entry or inline config plus caller defaults;

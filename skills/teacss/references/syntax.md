@@ -91,6 +91,14 @@ they contain spaces.
 - `@teacss` is the generated-CSS insertion point.
 - TeaCSS has no `@theme` directive.
 
+Entry directives may be split across files: an unconditional local
+`@import "./file.css";` in the entry is followed during config resolution,
+and the imported file's top-level entry directives take effect at the
+import's position (relative `@preset`/`@source` paths resolve from the
+imported file's own directory). Conditional imports (media, `layer(…)`,
+`supports(…)`), URLs, and missing files stay native CSS and contribute no
+configuration. The `@teacss` insertion point itself must live in the entry.
+
 ## `@apply` and CSS Helpers
 
 ```css

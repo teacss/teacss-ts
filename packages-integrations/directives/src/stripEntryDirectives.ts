@@ -1,0 +1,31 @@
+import { scanTopLevelAtRules } from "@teacss/config";
+import type { MagicStringLike } from "@teacss/core";
+
+const ENTRY_STATEMENT_DIRECTIVES = new Set(["preset", "source", "shortcut", "safelist"]);
+
+/**
+ * Remove entry configuration directives that strayed into a non-entry
+ * stylesheet (typically a file the entry `@import`s for its `@shortcut` /
+ * `@safelist` declarations). They are consumed during config resolution and
+ * would otherwise reach the browser as invalid at-rules.
+ *
+ * A file carrying a bare top-level `@teacss` statement is the entry itself:
+ * its directives feed config parsing and the splice step owns their removal,
+ * so it is left untouched.
+ */
+export function stripStrayEntryDirectives(code: MagicStringLike): void {
+  const css = code.original;
+  if (!css.includes("@")) return;
+  const rules = scanTopLevelAtRules(css);
+  if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return;
+  for (const rule of rules) {
+    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && rule.terminator === "block") {
+      code.remove(rule.start, rule.end);
+    }
+  }
+}
+
+/** Whether the stylesheet contains any stray entry directive worth a strip pass. */
+export function hasStrayEntryDirectives(css: string): boolean {
+  return css.includes("@preset") || css.includes("@source") || css.includes("@shortcut") || css.includes("@safelist") || css.includes("@custom");
+}
