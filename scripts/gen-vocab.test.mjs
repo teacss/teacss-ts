@@ -108,22 +108,24 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_382);
-    expect(new Set(generatedClasses).size).toEqual(19_818);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("407a4872e0f43fe0b8a783a4ff3192895083f101bdd4417fefe8502f37c731f5");
+    expect(generatedClasses.length).toEqual(20_373);
+    expect(new Set(generatedClasses).size).toEqual(19_809);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("3687617217887ab379f183e35ba10bcdfa633ec9bbaf875e0e0e113446a3a201");
   });
 
   it("keeps the explicit element reset profiles in authored order", () => {
     const rows = tables.bases.reset;
 
-    expect(rows.map((row) => row.class)).toEqual(["reset:h1", "reset:h2", "reset:h3", "reset:h4", "reset:h5", "reset:h6", "reset:a", "reset:button", "reset:select", "reset:textarea", "reset:input-text", "reset:li", "reset:ol", "reset:ul", "reset:menu"]);
-    expect(rows.find((row) => row.class === "reset:button")?.css).toEqual("-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;");
-    expect(rows.find((row) => row.class === "reset:li")?.css).toEqual("display:block;text-align:unset;");
-    expect(rows.find((row) => row.class === "reset:ol")?.css).toEqual(rows.find((row) => row.class === "reset:ul")?.css);
-    expect(rows.find((row) => row.class === "reset:ul")?.css).toEqual(rows.find((row) => row.class === "reset:menu")?.css);
+    // Bare class names, and every profile emits a distinct body: the retired
+    // `reset:<profile>` family had six identical heading tokens and three
+    // identical list tokens.
+    expect(rows.map((row) => row.class)).toEqual(["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"]);
+    expect(rows.find((row) => row.class === "reset-heading")?.css).toEqual("font:unset;");
+    expect(rows.find((row) => row.class === "reset-list")?.css).toEqual("list-style:none;");
+    expect(rows.find((row) => row.class === "reset-button")?.css).toEqual("-webkit-appearance:none;appearance:none;display:inline-block;border-radius:0;background:none;color:inherit;font:inherit;font-weight:normal;font-style:normal;letter-spacing:inherit;text-align:inherit;text-indent:initial;");
+    expect(new Set(rows.map((row) => row.css)).size).toEqual(rows.length);
     expect(rows.some((row) => row.role === "alias")).toEqual(false);
     expect(metadata.bases.reset.kind).toEqual("composite");
-    expect(metadata.bases.reset.prefixForms.reset).toEqual({ arbitrary: false, variable: false, global: false });
   });
 
   it("keeps the aggregate table entry out of browser story modules", () => {

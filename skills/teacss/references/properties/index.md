@@ -289,7 +289,6 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`quotes`](quotes.md) | `quotes:` |
 | [`reading-flow`](reading-flow.md) | `reading-flow:` |
 | [`reading-order`](reading-order.md) | `reading-order:` |
-| [`reset`](reset.md) | `reset:` |
 | [`resize`](resize.md) | `resize:` |
 | [`rest-after`](rest-after.md) | `rest-after:` |
 | [`rest-before`](rest-before.md) | `rest-before:` |

@@ -124,8 +124,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
     {
       property: "reset",
-      prefixes: ["reset"],
-      values: ["h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "select", "textarea", "input-text", "li", "ol", "ul", "menu"],
+      bare: true,
+      prefixes: [],
+      values: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input-text"],
       kind: "composite",
       allowEquivalentDeclarations: true,
     },

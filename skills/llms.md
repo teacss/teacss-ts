@@ -156,12 +156,16 @@ Standard preset constant tables; there is no `teacss/constants` subpath. Use its
 vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win,
-while current-element heading (`reset:h1` through `reset:h6`), link/control
-(`reset:a|button|select|input-text|textarea`), and list
-(`reset:li|ol|ul|menu`) profiles form one opaque family that conflicts only
-with another `reset:*`. Use `reset:input-text` only for text-like inputs;
-generic `reset:input` and CSS `all:*` resets are unsupported. Document-root
-and shadow-host defaults belong to the standard preset's preflight.
+while the six bare-name reset profiles (`reset-heading`, `reset-list`,
+`reset-button`, `reset-select`, `reset-textarea`, `reset-input-text`) form one
+opaque family that conflicts only with another profile. `reset` is not a CSS
+property, so these are never written `reset:<profile>`. A profile exists only
+where ordinary utilities cannot express the delta; links use
+`text-color:inherit decoration-line:none` and list items use
+`d:block text-align:unset`. Use `reset-input-text` only for text-like inputs;
+button-like input types use `reset-button`. Generic input profiles and CSS
+`all:*` resets are unsupported. Document-root and shadow-host defaults belong
+to the standard preset's preflight.
 
 Select the fixed semantic-descendant utility `article:base` with
 `@preset "articles"`. It sets no declarations on the article scope; compose

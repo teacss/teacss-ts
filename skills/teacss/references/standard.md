@@ -223,6 +223,8 @@ The complete Standard no-colon vocabulary is:
 static relative absolute fixed sticky
 hstack vstack center inline-center
 truncate skeleton
+reset-heading reset-list
+reset-button reset-select reset-textarea reset-input-text
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 backdrop-grayscale backdrop-invert backdrop-sepia
@@ -239,6 +241,9 @@ Do not infer another bare token from a CSS keyword.
 | `inline-center` | `d:inline-flex align-items:center justify-content:center` |
 | `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
 | `skeleton` | visual loading-placeholder reset and animation |
+| `reset-heading` | `font: unset` — drops the heading's browser typography |
+| `reset-list` | `list-style: none` — drops list markers on any list container |
+| `reset-button`, `reset-select`, `reset-textarea`, `reset-input-text` | neutralize a native control's appearance, display, radius, background, and typography |
 | `static`, `relative`, `absolute`, `fixed`, `sticky` | set the matching CSS `position` value |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
@@ -270,7 +275,7 @@ Standard emits foundational preflight and theme variables by default. The
 reset applies border-box sizing, removes default margins and padding, gives
 borders a predictable zero-width solid baseline, and establishes root
 typography and rendering defaults. Element-specific semantics remain opt-in
-through `reset:<profile>`.
+through the bare-name reset profiles.
 
 Programmatic `presetStandard()` users can choose:
 
@@ -278,11 +283,20 @@ Programmatic `presetStandard()` users can choose:
 - `preflight: "on-demand"`: reset and referenced theme variables;
 - `preflight: false`: neither.
 
-`reset:<profile>` applies an element-local profile and remains available when
-preflight is disabled. Current profiles cover `h1` through `h6`, `a`,
-`button`, `select`, `input-text`, `textarea`, `li`, `ol`, `ul`, and `menu`.
-They are not a generic CSS `all` reset. Use `reset:input-text` only for
-text-like inputs; `reset:input` is unsupported.
+Reset profiles apply an element-local delta and remain available when
+preflight is disabled. They are bare class names, never `property:value`
+utilities — `reset` is not a CSS property, and each profile is an opaque
+bundle whose output cannot be inferred from its name.
+
+A profile exists only where ordinary utilities cannot express the delta:
+`reset-heading` needs the `font` shorthand, `reset-list` the `list-style`
+shorthand, and the four control profiles need `-webkit-appearance` and
+`font: inherit`. Everything else is a plain token combination — write
+`text-color:inherit decoration-line:none` for a link and
+`d:block text-align:unset` for a list item.
+
+They are not a generic CSS `all` reset. Use `reset-input-text` only for
+text-like inputs; button-like input types use `reset-button`.
 
 ## Translating Tailwind intent
 

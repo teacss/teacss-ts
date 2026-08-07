@@ -22,13 +22,7 @@
         "variable": false,
         "global": false
       },
-      "prefixForms": {
-        "reset": {
-          "arbitrary": false,
-          "variable": false,
-          "global": false
-        }
-      }
+      "prefixForms": {}
     }
   },
   "spacing": {

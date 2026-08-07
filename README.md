@@ -300,8 +300,8 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
-cn("reset:li", "reset:ul"); // "reset:ul"
-cn("d:block", "reset:li"); // "d:block reset:li"
+cn("reset-list", "reset-heading"); // "reset-heading"
+cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
@@ -314,14 +314,19 @@ earlier token when the winner emits no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-`reset:*` applies an explicit profile to the current element. Supported profiles
-cover headings (`reset:h1` through `reset:h6`), links and controls
-(`reset:a|button|select|input-text|textarea`), and lists
-(`reset:li|ol|ul|menu`). Use `reset:input-text` only for text-like inputs;
-`reset:input` is intentionally unsupported. The merger treats the profiles as
-one opaque family: they replace one another without conflicting with ordinary
-property utilities. Document-root and shadow-host defaults come from the
-standard preset's automatic preflight instead of a reset utility.
+Reset profiles are bare class names, never `property:value` utilities — `reset`
+is not a CSS property, and each profile is an opaque bundle whose output cannot
+be inferred from its name. Six profiles exist, only where ordinary utilities
+cannot express the delta: `reset-heading` (the `font` shorthand), `reset-list`
+(the `list-style` shorthand), and `reset-button`, `reset-select`,
+`reset-textarea`, `reset-input-text` (which need `-webkit-appearance` and
+`font: inherit`). Anything else is a plain token combination — write
+`text-color:inherit decoration-line:none` for a link and `d:block
+text-align:unset` for a list item. Use `reset-input-text` only for text-like
+inputs; button-like input types use `reset-button`. The merger treats the
+profiles as one opaque family: they replace one another without conflicting
+with ordinary property utilities. Document-root and shadow-host defaults come
+from the standard preset's automatic preflight instead of a reset utility.
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only low-level class factories or

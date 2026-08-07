@@ -485,16 +485,18 @@ describe("standard sequence finalizer", () => {
 
 describe("element reset profile family", () => {
   it("merges reset only with reset under normal importance and condition rules", () => {
-    expect(cn("reset:ul", "reset:li")).toEqual("reset:li");
-    expect(cn("reset:ul!", "reset:li")).toEqual("reset:ul!");
-    expect(cn("reset:ul@hover", "reset:li")).toEqual("reset:ul@hover reset:li");
-    expect(cn("reset:ul@hover", "reset:li@hover")).toEqual("reset:li@hover");
+    expect(cn("reset-list", "reset-heading")).toEqual("reset-heading");
+    expect(cn("reset-list!", "reset-heading")).toEqual("reset-list!");
+    expect(cn("reset-list@hover", "reset-heading")).toEqual("reset-list@hover reset-heading");
+    expect(cn("reset-list@hover", "reset-heading@hover")).toEqual("reset-heading@hover");
+    expect(cn("reset-button", "reset-select")).toEqual("reset-select");
   });
 
   it("never removes or is removed by another prefix", () => {
-    expect(cn("d:block", "reset:li")).toEqual("d:block reset:li");
-    expect(cn("reset:li", "d:block")).toEqual("reset:li d:block");
-    expect(cn("p:4!", "reset:li")).toEqual("p:4! reset:li");
-    expect(cn("reset:li!", "p:4")).toEqual("reset:li! p:4");
+    expect(cn("d:block", "reset-list")).toEqual("d:block reset-list");
+    expect(cn("reset-list", "d:block")).toEqual("reset-list d:block");
+    expect(cn("p:4!", "reset-list")).toEqual("p:4! reset-list");
+    expect(cn("reset-list!", "p:4")).toEqual("reset-list! p:4");
+    expect(cn("reset-button", "d:block")).toEqual("reset-button d:block");
   });
 });

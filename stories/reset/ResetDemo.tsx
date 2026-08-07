@@ -1,35 +1,19 @@
 import type { ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import { type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
-import basesGeneratedTable from "../_vocab/tables.generated/bases.json";
+import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 
-const basesTable = basesGeneratedTable as GeneratedVocabTable;
 const resetSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[180px] min-w:0";
 const resetPreviewFrameClassName = `${ruleFrameClassName} min-h:[104px] d:grid place-items:center p:4x overflow:hidden`;
 const resetListClassName = "d:grid gap:1x min-w:[180px]";
 const resetControlStackClassName = "d:grid gap:[10px] w:[min(100%,320px)]";
 
-function resetGuidance(value: string) {
-  if (/^h[1-6]$/.test(value)) return "Resets the current " + value + " heading typography; the reset preflight already clears its margin.";
-  if (value === "a") return "Removes the default link color and decoration from the current anchor.";
-  if (value === "button") return "Neutralizes the current button or button-like input without setting outline.";
-  if (value === "input-text") return "Neutralizes a text-like input. Use this profile only on text-like input types; generic reset:input is not provided.";
-  if (value === "select") return "Neutralizes the current select without resetting its outline or adding state selectors.";
-  if (value === "textarea") return "Neutralizes the current textarea without setting resize or overflow.";
-  if (value === "li") return "Applies the explicit list-item reset profile to the current li element.";
-  return `Applies the explicit ${value} list-container reset profile to the current element.`;
-}
-
-const resetRows = rowsForGeneratedGuidance(basesTable, "reset", resetGuidance);
-
 const hostileResetCss = `
-:where([data-reset-profile="h2"]) {
+:where([data-reset-profile="heading"]) {
   font: bold 2rem serif;
 }
-:where([data-reset-profile="a"]) {
+:where([data-reset-profile="link"]) {
   color: #2563eb;
   text-decoration: underline;
 }
@@ -39,32 +23,20 @@ const hostileResetCss = `
   background: #e5e7eb;
   font: menu;
 }
-:where([data-reset-profile="ol"], [data-reset-profile="ul"], [data-reset-profile="menu"]) {
+:where([data-reset-profile="list"]) {
   list-style: disc outside;
 }
-:where([data-reset-profile="li"]) {
+:where([data-reset-profile="list-item"]) {
   display: list-item;
   text-align: center;
 }
 `;
 
-function ResetTokenReference() {
-  const groups: RuleReferenceGroup[] = [
-    {
-      title: "Element reset profiles",
-      dataValue: "element-profiles",
-      rows: resetRows,
-    },
-  ];
-
-  return <TokenReferenceGroups groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
-}
-
 function HeadingProfileSample() {
   return (
-    <LabeledSample className={resetSampleClassName} label={<TokenLabel>reset:h2</TokenLabel>}>
+    <LabeledSample className={resetSampleClassName} label={<TokenLabel>reset-heading</TokenLabel>}>
       <div className={resetPreviewFrameClassName}>
-        <h2 className="reset:h2" data-reset-profile="h2" role="presentation">
+        <h2 className="reset-heading" data-reset-profile="heading" role="presentation">
           Heading primitive
         </h2>
       </div>
@@ -78,49 +50,48 @@ function ControlProfileSample() {
       className={resetSampleClassName}
       label={
         <>
-          <TokenLabel>reset:a</TokenLabel> · <TokenLabel>reset:button</TokenLabel> · <TokenLabel>reset:input-text</TokenLabel>
+          <TokenLabel>reset-button</TokenLabel> · <TokenLabel>reset-input-text</TokenLabel> · <TokenLabel>reset-select</TokenLabel>
         </>
       }
     >
       <div className={resetPreviewFrameClassName} id="reset-interactive-sample">
         <div className={resetControlStackClassName}>
-          <a className="reset:a" data-reset-profile="a" href="#reset-interactive-sample">
+          <a className="text-color:inherit decoration-line:none" data-reset-profile="link" href="#reset-interactive-sample">
             Anchor primitive
           </a>
-          <button className="reset:button" data-reset-profile="button" type="button">
+          <button className="reset-button" data-reset-profile="button" type="button">
             Button primitive
           </button>
-          <input className="reset:input-text" data-reset-profile="input-text" aria-label="Text input primitive" placeholder="Text input primitive" type="text" />
-          <select className="reset:select" data-reset-profile="select" aria-label="Select primitive" defaultValue="one">
+          <input className="reset-input-text" data-reset-profile="input-text" aria-label="Text input primitive" placeholder="Text input primitive" type="text" />
+          <select className="reset-select" data-reset-profile="select" aria-label="Select primitive" defaultValue="one">
             <option value="one">Select primitive</option>
             <option value="two">Second option</option>
           </select>
-          <textarea className="reset:textarea" data-reset-profile="textarea" aria-label="Textarea primitive" defaultValue="Textarea primitive" />
+          <textarea className="reset-textarea" data-reset-profile="textarea" aria-label="Textarea primitive" defaultValue="Textarea primitive" />
         </div>
       </div>
     </LabeledSample>
   );
 }
 
-function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
-  const List = profile;
-  const className = `reset:${profile}`;
+function ListProfileSample({ element }: { element: "ol" | "ul" | "menu" }) {
+  const List = element;
 
   return (
     <LabeledSample
       className={resetSampleClassName}
       label={
         <>
-          <TokenLabel>{className}</TokenLabel> + <TokenLabel>reset:li</TokenLabel>
+          <TokenLabel>reset-list</TokenLabel> on {`<${element}>`}
         </>
       }
     >
       <div className={resetPreviewFrameClassName}>
-        <List className={`${className} ${resetListClassName}`} data-reset-profile={profile}>
-          <li className="reset:li" data-reset-profile="li">
+        <List className={`reset-list ${resetListClassName}`} data-reset-profile="list">
+          <li className="d:block text-align:unset" data-reset-profile="list-item">
             First item
           </li>
-          <li className="reset:li" data-reset-profile="li">
+          <li className="d:block text-align:unset" data-reset-profile="list-item">
             Second item
           </li>
         </List>
@@ -132,13 +103,13 @@ function ListProfileSample({ profile }: { profile: "ol" | "ul" | "menu" }) {
 const resetExampleGroups = [
   {
     title: "Text and controls",
-    note: "The element-specific deltas remove selected browser defaults from the current element on top of the reset preflight. reset:input-text is only for text-like inputs; button-like input types use reset:button.",
-    samples: [<HeadingProfileSample key="reset:h2" />, <ControlProfileSample key="reset:controls" />],
+    note: "Each profile removes selected browser defaults from the current element on top of the reset preflight. reset-input-text is only for text-like inputs; button-like input types use reset-button. A link needs no profile — text-color:inherit decoration-line:none says it directly.",
+    samples: [<HeadingProfileSample key="reset-heading" />, <ControlProfileSample key="reset-controls" />],
   },
   {
     title: "List elements",
-    note: "Each delta affects only the current element. Apply reset:li to each list item and the matching container profile to its list.",
-    samples: [<ListProfileSample key="reset:ul" profile="ul" />, <ListProfileSample key="reset:ol" profile="ol" />, <ListProfileSample key="reset:menu" profile="menu" />],
+    note: "reset-list removes markers from any list container. List items need no profile: d:block text-align:unset states the two declarations directly.",
+    samples: [<ListProfileSample key="reset-list-ul" element="ul" />, <ListProfileSample key="reset-list-ol" element="ol" />, <ListProfileSample key="reset-list-menu" element="menu" />],
   },
 ] as const satisfies readonly CoreExampleGroup<ReactNode>[];
 
@@ -153,14 +124,12 @@ function ResetExamplesSection() {
 
 export function ResetDemo(): ReactNode {
   return (
-    <DemoCanvasWithReference
+    <DemoCanvas
       title="reset"
-      intro="The standard preset's reset preflight automatically establishes shared box sizing, zero margin, zero padding, a zero-width solid border, and the document-root and shadow-host baseline. reset:<profile> utilities layer on top of the standard reset preflight as element-specific deltas that remove selected browser defaults from the current element without exposing a generic all reset."
-      examplesNote="These Radix Themes-inspired profiles use explicit TeaCSS declarations and do not reset outlines or add focus selectors. With preflights disabled, only the element-specific declarations are emitted, so provide an equivalent baseline when a complete reset is required. reset:input-text applies only to text-like inputs."
-      reference={<ResetTokenReference />}
-      referenceNote="All supported element-local deltas. The reset family merges only with another reset profile and stays independent from ordinary property utilities."
+      intro="The standard preset's reset preflight automatically establishes shared box sizing, zero margin, zero padding, a zero-width solid border, and the document-root and shadow-host baseline. The six reset profiles layer on top of it as element-specific deltas. They are bare class names, not property:value utilities: reset is not a CSS property, and each profile is an opaque bundle whose output cannot be inferred from its name. A profile exists only where ordinary utilities cannot express the delta — reset-heading needs the font shorthand, reset-list the list-style shorthand, and the control profiles -webkit-appearance and font: inherit."
+      examplesNote="These profiles use explicit TeaCSS declarations and do not reset outlines or add focus selectors. With preflights disabled, only the element-specific declarations are emitted, so provide an equivalent baseline when a complete reset is required."
     >
       <ResetExamplesSection />
-    </DemoCanvasWithReference>
+    </DemoCanvas>
   );
 }
