@@ -104,7 +104,6 @@ function backgroundGuidance(property: string, value: string, className: string) 
     if (normalizedValue === "auto") return "Keeps the image at its natural size.";
     if (normalizedValue === "cover") return "Scales the image until the box is covered; extra image area may be cropped.";
     if (normalizedValue === "contain") return "Scales the image so the whole image fits inside the box.";
-    if (normalizedValue === "full") return "Emits the single CSS size 100%, making the image width fill the positioning area while height remains auto.";
     return `Sizes the background image to ${normalizedValue}.`;
   }
 
@@ -424,7 +423,7 @@ const backgroundSizeSamples = [
   { className: "bg-size:auto", sampleClassName: "bg-size:auto" },
   { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
   { className: "bg-size:contain", sampleClassName: "bg-size:contain" },
-  { className: "bg-size:full", sampleClassName: "bg-size:full" },
+  { className: "bg-size:100%", sampleClassName: "bg-size:100%" },
   { className: "bg-size:[100%_100%]", sampleClassName: "bg-size:[100%_100%]" },
 ] as const;
 

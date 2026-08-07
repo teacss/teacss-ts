@@ -70,7 +70,7 @@ describe("overflows demos", () => {
     expect(html.includes('data-min-content-comparison="overflow-wrap"')).toEqual(true);
     expect(html.includes("grid-columns:[repeat(2,minmax(0,1fr))]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[480px]")).toEqual(true);
-    expect(html.includes("min-w:0 max-w:full overflow-x:auto")).toEqual(true);
+    expect(html.includes("min-w:0 max-w:100% overflow-x:auto")).toEqual(true);
     expect(html.includes("w:min max-w:[160px]")).toEqual(true);
     expect(html.includes("grid-template-columns:repeat(2,max-content)")).toEqual(false);
   });

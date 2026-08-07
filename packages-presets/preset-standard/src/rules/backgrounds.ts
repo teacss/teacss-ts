@@ -18,7 +18,7 @@ export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip" }),
   ...makeStaticRules("bg-image", constants.backgroundImageValues, { property: "background-image" }),
   ...makeStaticRules("bg-attachment", constants.backgroundAttachmentValues, { property: "background-attachment" }),
-  ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
+  ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size" }),
   // background-color — `bg-color:` only (no bare `bg:` / `background:` shorthand).
   [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
 

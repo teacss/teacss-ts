@@ -8,8 +8,8 @@ Rounds border corners. Use `rd:` for every corner,
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rd:`, `rd-t:`, `rd-r:`, `rd-b:`, `rd-l:`, `rd-s:`, `rd-e:`, `rd-u:`, `rd-n:` | theme scale `1x…9x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rd:none`, `rd:7x`, `rd:[10px_20px/30px_40px]` |
-| `rd-tl:`, `rd-tr:`, `rd-br:`, `rd-bl:`, `rd-ss:`, `rd-se:`, `rd-es:`, `rd-ee:` | theme scale `1x…9x`; named forms `none`, `full`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rd-tl:none`, `rd-tl:9x`, `rd-tl:$edgeRadius` |
+| `rd:`, `rd-t:`, `rd-r:`, `rd-b:`, `rd-l:`, `rd-s:`, `rd-e:`, `rd-u:`, `rd-n:` | theme scale `1x…9x`; named forms `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rd:none`, `rd:7x`, `rd:[10px_20px/30px_40px]` |
+| `rd-tl:`, `rd-tr:`, `rd-br:`, `rd-bl:`, `rd-ss:`, `rd-se:`, `rd-es:`, `rd-ee:` | theme scale `1x…9x`; named forms `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rd-tl:none`, `rd-tl:9x`, `rd-tl:$edgeRadius` |
 
 ## Usage notes
 

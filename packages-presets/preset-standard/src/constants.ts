@@ -55,7 +55,7 @@ export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
 export const flexDirectionValues = ["row", "row-reverse", "column", "column-reverse"] as const;
-export const flexBasisValues = ["auto", "full", "content", "min", "max", "fit", "stretch", "contain", "px", ...containerKeywords] as const;
+export const flexBasisValues = ["auto", "content", "min", "max", "fit", "stretch", "contain", "px", ...containerKeywords] as const;
 export const flexWrapValues = ["wrap", "nowrap", "wrap-reverse"] as const;
 export const flexShrinkValues = ["0", "1"] as const;
 export const flexGrowValues = ["0", "1"] as const;
@@ -69,7 +69,7 @@ export const gapRuleVisibilityItemsValues = ["all", "around", "between", "normal
 export const gapRuleWidthValues = [...lineWidthKeywords] as const;
 export const gridAreaValues = ["auto"] as const;
 export const gridTemplateRowsColumnsValues = ["none", "subgrid", "stretch", ...arabicnumKeywords] as const;
-export const gridColRowStartAndEnd = ["auto", "span-full", ...arabicnumKeywords] as const;
+export const gridColRowStartAndEnd = ["auto", ...arabicnumKeywords] as const;
 export const gridColRowStartOrEnd = ["auto", ...arabicnumKeywords] as const;
 export const gridAutoRowsColumnsValues = ["auto", "min", "max", "fr"] as const;
 export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "column-dense"] as const;
@@ -87,7 +87,7 @@ export const placeSelfValues = ["auto", "center", "safe-center", "start", "end",
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const marginValues = ["auto", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const insetValues = marginValues;
-export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplierKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "contain"] as const;
+export const sizingValues = ["auto", ...containerKeywords, ...multiplierKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "contain"] as const;
 
 // typography
 export const fontFamilyValues = ["sans", "classic", "mono"] as const;
@@ -218,8 +218,8 @@ export const backgroundColorValues = ["transparent", "current", "black", "white"
 export const backgroundOriginValues = ["border-box", "padding-box", "content-box"] as const;
 // W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`. Globals via the dynamic fallback.
 export const backgroundRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"] as const;
-// W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→`100%` (valueMap). <length-percentage>/globals via the dynamic fallback.
-export const backgroundSizeValues = ["auto", "cover", "contain", "full"] as const;
+// W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`. <length-percentage>/globals via the dynamic fallback.
+export const backgroundSizeValues = ["auto", "cover", "contain"] as const;
 
 // borders and tables
 export const borderStyleValues = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"] as const;
@@ -228,10 +228,10 @@ export const outlineStyleValues = ["auto", "none", "dotted", "dashed", "solid", 
 export const outlineWidthValues = [...lineWidthKeywords] as const;
 export const borderColorValues = ["transparent", "current", "black", "white"] as const;
 export const borderCollapseValues = ["collapse", "separate"] as const;
-export const borderRadiusValues = ["none", "full", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
+export const borderRadiusValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 export const cornerShapeValues = ["round", "scoop", "bevel", "notch", "square", "squircle"] as const;
 export const borderShapeValues = ["none"] as const;
-export const radiusFactorValues = ["none", ...magnitudeKeywords, "full"] as const;
+export const radiusFactorValues = ["none", ...magnitudeKeywords] as const;
 export const borderWidthValues = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const borderSpacingValues = ["none"] as const;
 export const tableLayoutValues = ["auto", "fixed"] as const;
@@ -253,8 +253,8 @@ export const maskModeValues = ["alpha", "luminance", "match-source"] as const;
 export const maskOriginValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"] as const;
 // W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`. Globals via the dynamic fallback.
 export const maskRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"] as const;
-// W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→`100%`. <length-percentage>/globals via the dynamic fallback.
-export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
+// W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`. <length-percentage>/globals via the dynamic fallback.
+export const maskSizeValues = ["auto", "cover", "contain"] as const;
 // W3C `luminance | alpha`. Globals via the dynamic fallback.
 export const maskTypeValues = ["luminance", "alpha"] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
@@ -276,7 +276,7 @@ export const transformValues = ["none"] as const;
 export const transformBoxValues = ["border-box", "content-box", "fill-box", "stroke-box", "view-box"] as const;
 export const rotateValues = ["none", "0", "45", "90", "180", "270", "360", "-45", "-90", "-180", "-270", "-360"] as const;
 export const scaleValues = ["none"] as const;
-export const translateValues = ["full"] as const;
+export const translateValues = ["none"] as const;
 
 // transitions
 export const transitionPropertyValues = ["none", "all", "colors", "opacity", "shadow", "transform"] as const;

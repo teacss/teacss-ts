@@ -6,4 +6,4 @@ Controls background size, one layer of the element's background painting.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `bg-size:` | named forms `auto`, `cover`, `contain`, `full`; percentages such as `50%`; lengths such as `100px`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `bg-size:auto`, `bg-size:[120px_60px]`, `bg-size:$size` |
+| `bg-size:` | named forms `auto`, `cover`, `contain`; percentages such as `50%`; lengths such as `100px`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `bg-size:auto`, `bg-size:[120px_60px]`, `bg-size:$size` |

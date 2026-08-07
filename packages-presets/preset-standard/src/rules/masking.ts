@@ -13,7 +13,7 @@ export const masking: Rule<Theme>[] = [
   ...makeStaticRules("mask-type", constants.maskTypeValues),
   ...makeStaticRules("mask-mode", constants.maskModeValues),
   ...makeStaticRules("mask-composite", constants.maskCompositeValues),
-  ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
+  ...makeStaticRules("mask-size", constants.maskSizeValues),
   ...makeGlobalRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
   ...makeStaticRules("mask-image", constants.maskImageValues),
   [/^clip-path:(.+)$/, ([, value]) => ({ "clip-path": h.bracket.cssvar.none.global(value) }), { autocomplete: ["clip-path:none", "clip-path:[]"] }],

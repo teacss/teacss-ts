@@ -66,7 +66,7 @@ describe("navigation layouts", () => {
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("min-w:0")).toEqual(true);
-    expect(html.includes("max-w:full")).toEqual(true);
+    expect(html.includes("max-w:100%")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[420px]")).toEqual(true);
   });
 

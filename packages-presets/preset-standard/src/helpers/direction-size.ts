@@ -13,7 +13,8 @@ type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, directi
  * - `-1x` (negative named key) → `calc(var(--spacing-1x) * -1)`
  * - `4` (number) → `calc(var(--spacing) * 4)` (`0` → `0`)
  * - `1x` (named scale key) → `var(--spacing-1x)`
- * - `full` / `auto` / fraction / `[…]` / `$x` → via the value handler chain
+ * - `1/2` (fraction) → `50%`, a percentage of the containing block
+ * - `auto` / `[…]` / `$x` → via the value handler chain
  *
  * Bracket values are limited to `maximumComponents` whitespace-separated
  * components so direction-suffixed longhands cannot receive shorthand lists.
@@ -31,6 +32,11 @@ export function resolveSpacingValue(size: string, theme: Theme, maximumComponent
       return `calc(var(--spacing-${key}) * -1)`;
     }
   }
+
+  // A fraction is a percentage of the containing block, not a spacing
+  // multiplier, so it resolves before the numeric scale sees it.
+  const percentage = handler.fraction(size);
+  if (percentage != null) return percentage;
 
   const v = resolveNumber(size, getOwn(spacing, size));
   if (v != null) {

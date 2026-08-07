@@ -88,7 +88,7 @@ A string top-level `className` value defines one element:
 
 ```ts
 const badge = recipe({
-  className: "d:inline-flex gap:1x p-y:1x p-x:2x rd:full",
+  className: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",

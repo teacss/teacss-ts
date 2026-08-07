@@ -101,13 +101,13 @@ function GeneratedDecorationSample({ property, row }: { property: string; row: G
   const emphasis = property.startsWith("text-emphasis");
   const ancestorDecoration = property === "text-decoration-skip-box" || property === "text-decoration-skip-self";
   return (
-    <LabeledSample label={<TokenLabel>{row.className}</TokenLabel>} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+    <LabeledSample label={<TokenLabel>{row.className}</TokenLabel>} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
       {ancestorDecoration ? (
-        <p data-decorations-generated-sample={row.className} className={`decoration-line:underline w:[380px] max-w:full ${textFrameClassName}`}>
+        <p data-decorations-generated-sample={row.className} className={`decoration-line:underline w:[380px] max-w:100% ${textFrameClassName}`}>
           Ancestor decoration <span className={`${row.className} d:inline-block m-x:1x p-x:1x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_28%,transparent)]`}>target box</span> continues
         </p>
       ) : (
-        <p data-decorations-generated-sample={row.className} className={`${row.className} ${decorationGeneratedContext(property)} w:[380px] max-w:full ${textFrameClassName}`} lang={emphasis ? "ja" : undefined}>
+        <p data-decorations-generated-sample={row.className} className={`${row.className} ${decorationGeneratedContext(property)} w:[380px] max-w:100% ${textFrameClassName}`} lang={emphasis ? "ja" : undefined}>
           {emphasis ? "日本語の装飾例" : "Decoration sample with glyph descenders"}
         </p>
       )}
@@ -162,9 +162,9 @@ function AncestorDecorationSamples({ property, samples }: { property: "text-deco
   return (
     <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
-        <LabeledSample key={sample.className} label={sample.className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+        <LabeledSample key={sample.className} label={sample.className} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
           <SampleSupport property={property} value={sample.supportValue} />
-          <p className={`decoration-line:underline w:[380px] max-w:full ${textFrameClassName}`} data-decoration-ancestor-sample={sample.className}>
+          <p className={`decoration-line:underline w:[380px] max-w:100% ${textFrameClassName}`} data-decoration-ancestor-sample={sample.className}>
             Ancestor decoration
             <span className={`${sample.className} d:inline-block m-x:1x p-x:1x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_28%,transparent)] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]`} data-decoration-target={sample.className}>
               {sample.label}

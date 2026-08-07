@@ -189,13 +189,9 @@
   ],
   "translate": [
     {
-      "class": "translate:full",
-      "css": "--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);",
-      "kind": "composer"
-    },
-    {
       "class": "translate:none",
-      "css": "translate:none;"
+      "css": "translate:none;",
+      "kind": "composer"
     },
     {
       "class": "translate:1",
@@ -264,7 +260,7 @@
       "css": "--T-translate-x:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
     },
     {
-      "class": "translate-x:full",
+      "class": "translate-x:100%",
       "css": "--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
     },
     {
@@ -298,7 +294,7 @@
       "css": "--T-translate-y:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
     },
     {
-      "class": "translate-y:full",
+      "class": "translate-y:100%",
       "css": "--T-translate-y:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
     },
     {

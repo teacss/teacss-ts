@@ -31,7 +31,7 @@ type CompleteTypographyExampleGroupsOptions = {
   rows: readonly GeneratedGuidanceRow[];
 };
 
-const generatedSampleClassName = `${demoCompactFrameClassName} box-sizing:border-box m:0 w:[380px] max-w:full`;
+const generatedSampleClassName = `${demoCompactFrameClassName} box-sizing:border-box m:0 w:[380px] max-w:100%`;
 const authoredSampleNoteClassName = "m:0 max-w:[58ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 
 export function isThemeTypographyRow(row: GeneratedGuidanceRow) {
@@ -85,7 +85,7 @@ function firstAuthoredClassName(node: ReactNode, rows: readonly GeneratedGuidanc
 
 function authoredDemoSectionSample({ children, label, note }: FilterableElementProps) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className="min-w:0 max-w:full">
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className="min-w:0 max-w:100%">
       {note ? <p className={authoredSampleNoteClassName}>{note}</p> : null}
       {children}
     </LabeledSample>
@@ -171,7 +171,7 @@ function supplementaryAuthoredContent(node: ReactNode, rows: readonly GeneratedG
 
 function GeneratedTypographySample({ label, row }: { label: string; row: GeneratedGuidanceRow }) {
   return (
-    <LabeledSample label={<TokenLabel>{row.className}</TokenLabel>} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+    <LabeledSample label={<TokenLabel>{row.className}</TokenLabel>} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
       <p data-typography-generated-sample={row.className} className={`${row.className} ${generatedSampleClassName}`}>
         {row.value.replaceAll("-", " ")} {label}
       </p>
@@ -188,7 +188,7 @@ function groupedSamples(groupRows: readonly GeneratedGuidanceRow[], children: Re
   return groupRows.map((row) => ({
     key: row.className,
     node: (
-      <div {...{ [coreTokenAttribute]: row.className }} className="min-w:0 max-w:full">
+      <div {...{ [coreTokenAttribute]: row.className }} className="min-w:0 max-w:100%">
         {exampleNode(row, children, rows, generatedSampleLabel, renderGeneratedSample)}
       </div>
     ),
@@ -239,7 +239,7 @@ export function completeTypographyExampleGroups({
   if (notes.length && groups.length) {
     groups[0] = {
       ...groups[0],
-      samples: [{ key: "browser-support", node: <div className="min-w:0 max-w:full">{notes}</div> }, ...groups[0].samples],
+      samples: [{ key: "browser-support", node: <div className="min-w:0 max-w:100%">{notes}</div> }, ...groups[0].samples],
     };
   }
 

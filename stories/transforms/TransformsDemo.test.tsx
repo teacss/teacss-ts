@@ -68,7 +68,7 @@ describe("representative transform values", () => {
     expect(html.includes("translate-z:[12px]")).toEqual(true);
     expect(html.includes("zoom:50%")).toEqual(true);
     expect(html.includes("zoom:1.5")).toEqual(true);
-    expect(html.includes("translate-z:full")).toEqual(false);
+    expect(html.includes("translate-z:100%")).toEqual(false);
   });
 });
 
@@ -111,8 +111,8 @@ describe("focused transform sample grids", () => {
     const translateYHtml = renderToStaticMarkup(<TranslateYDemo />);
 
     expect(rotateHtml.match(/data-transform-target=""/g)?.length).toEqual(5);
-    expect(translateXHtml.includes("translate-x:full")).toEqual(true);
-    expect(translateYHtml.includes("translate-y:full")).toEqual(true);
+    expect(translateXHtml.includes("translate-x:100%")).toEqual(true);
+    expect(translateYHtml.includes("translate-y:100%")).toEqual(true);
     expect(translateXHtml.includes("min(100%,240px)")).toEqual(true);
     expect(translateYHtml.includes("h:[190px]")).toEqual(true);
   });

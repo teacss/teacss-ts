@@ -148,7 +148,6 @@ function isValidRadiusSyntax(value: string, maxComponents: number, allowSlash: b
 }
 
 function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, allowSlash: boolean): string | number | undefined {
-  if (value === "full") return "calc(infinity * 1px)";
   if (value === "none") return "0px";
   const themed = resolveStandardThemeVariable(theme, "radius", value);
   if (themed != null) return themed;
@@ -386,7 +385,7 @@ export const borders: Rule<Theme>[] = [
       const radius = radiusValue(value, theme);
       return radius == null ? undefined : { "border-radius": radius };
     },
-    { autocomplete: ["rd:$radius", "rd:full", "rd:none", "rd:[]"] },
+    { autocomplete: ["rd:$radius", "rd:none", "rd:[]"] },
   ],
   [
     /^rd-(t|r|b|l|s|e|u|n):(.+)$/,

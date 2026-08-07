@@ -12,7 +12,7 @@ import type { Theme } from "../types";
  */
 function resolveBorderSpacingValue(theme: Theme, value: string): string | number | undefined {
   if (value === "auto" || value.startsWith("-")) return;
-  return resolveStandardThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.spacing.fraction.rem(value);
+  return resolveStandardThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.spacing.rem(value);
 }
 
 function isBorderSpacingLength(value: string | number): boolean {

@@ -7,7 +7,7 @@ const maskSampleClassName = "box-sizing:border-box w:[140px] h:[140px] bg-image:
 const maskBoxModelClassName = "p:6x border-width:8 border-style:dashed border-color:[rgba(255,255,255,0.55)]";
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
 const maskModeTile = "mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]";
-const solidMask = "mask-image:[linear-gradient(black,black)] mask-size:full mask-repeat:no-repeat";
+const solidMask = "mask-image:[linear-gradient(black,black)] mask-size:100% mask-repeat:no-repeat";
 const intrinsicMaskSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" preserveAspectRatio="none"><path fill="white" d="M4 4h68v20H40v32H4z"/><circle cx="96" cy="40" r="16" fill="white"/></svg>')}`;
 const intrinsicMaskAssetStyle = { maskImage: `url("${intrinsicMaskSourceUrl}")` } as CSSProperties;
 const compositeMaskClassName = "mask-image:[radial-gradient(circle_at_38%_50%,black_0_34%,transparent_35%),radial-gradient(circle_at_62%_50%,black_0_34%,transparent_35%)]";
@@ -207,7 +207,7 @@ export function MaskSizeDemo() {
           title: "Supported forms",
           note: "full emits the single CSS size 100% (width 100%, height auto), so it coincides visually with contain in this square box. The two-value arbitrary sample stretches the mask independently across both axes.",
           samples: [
-            <StaticMaskSample key="full" className="mask-repeat:no-repeat mask-position:center mask-size:full" label="mask-repeat:no-repeat mask-position:center mask-size:full" assetStyle={intrinsicMaskAssetStyle} fixture="intrinsic-asymmetric" />,
+            <StaticMaskSample key="full" className="mask-repeat:no-repeat mask-position:center mask-size:100%" label="mask-repeat:no-repeat mask-position:center mask-size:100%" assetStyle={intrinsicMaskAssetStyle} fixture="intrinsic-asymmetric" />,
             <StaticMaskSample key="arbitrary" className="mask-repeat:no-repeat mask-position:center mask-size:[100%_100%]" label="mask-repeat:no-repeat mask-position:center mask-size:[100%_100%]" assetStyle={intrinsicMaskAssetStyle} fixture="intrinsic-asymmetric" />,
           ],
         },

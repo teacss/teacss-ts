@@ -8,7 +8,7 @@ type StandardThemeVariableGroupKey = {
 }[keyof Theme] &
   string;
 
-const standardThemePassthroughKeys: ReadonlySet<string> = new Set(["DEFAULT", "none", "auto", "full", "base"]);
+const standardThemePassthroughKeys: ReadonlySet<string> = new Set(["DEFAULT", "none", "auto", "base"]);
 
 export function resolveStandardThemeVariable<GroupKey extends StandardThemeVariableGroupKey>(theme: Theme | undefined, groupKey: GroupKey, props: Arrayable<string>, variablePrefix?: string): string | undefined {
   return resolveThemeVariable(theme, groupKey, props, variablePrefix, standardThemePassthroughKeys);

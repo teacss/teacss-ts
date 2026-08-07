@@ -34,7 +34,7 @@ const dynamicRangeLabelClassName = "d:block m-b:[6px]";
 const dynamicRangeCaptionClassName = "font-size:[13px] line-height:[1.35]";
 const dynamicRangeCodeClassName = "d:block p-y:2x p-x:[10px] white-space:normal bg-color:gray-100 text-color:gray-900 border border-width:1 border-color:gray-300";
 const viewTransitionSampleStackClassName = "d:grid gap:2x min-w:0 max-w:[360px]";
-const viewTransitionStageClassName = "box-sizing:border-box d:grid align-items:center min-h:[112px] w:full p:3x overflow:hidden outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const viewTransitionStageClassName = "box-sizing:border-box d:grid align-items:center min-h:[112px] w:100% p:3x overflow:hidden outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const viewTransitionSubjectClassName = "box-sizing:border-box d:grid align-content:center gap:1x min-h:[68px] p-y:2x p-x:3x rd:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)]";
 const viewTransitionDetailClassName = "font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const viewTransitionControlClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
@@ -507,7 +507,7 @@ function ViewTransitionNameSample({ className, detail, label }: { className: str
           : "document.startViewTransition() is unavailable or was rejected; the state still changed without transition animation.";
 
   return (
-    <LabeledSample label={label} className="flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:full">
+    <LabeledSample label={label} className="flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:100%">
       <div className={viewTransitionSampleStackClassName}>
         <div className={viewTransitionStageClassName}>
           <div

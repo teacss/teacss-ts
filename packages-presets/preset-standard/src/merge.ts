@@ -23,7 +23,7 @@ function nullRecord<Value>(entries: Record<string, Value>): Readonly<Record<stri
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"] as const;
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"] as const;
-const transitionPresetValues = new Set(["full", "none", "all", "colors", "opacity", "shadow", "transform"]);
+const transitionPresetValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
 const transitionPresetAtoms = atomGroup(...transitionAtoms);
 const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
 const positionAtoms = atomGroup("position", "position-anchor");

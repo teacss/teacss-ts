@@ -10,7 +10,7 @@ const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-co
 const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
 const timelineHeaderClassName = "d:flex justify-content:space-between gap:2x";
 const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-behavior-y:contain d:grid justify-items:center bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
-const scrollSpacerClassName = "h:[112px] w:full d:grid place-items:center text-color:[color-mix(in_oklab,currentColor_48%,transparent)] font-size:[11px]";
+const scrollSpacerClassName = "h:[112px] w:100% d:grid place-items:center text-color:[color-mix(in_oklab,currentColor_48%,transparent)] font-size:[11px]";
 
 function MotionBox({ children, className = "", compact = false, scrollTarget = false }: { children: ReactNode; className?: string; compact?: boolean; scrollTarget?: boolean }) {
   return (

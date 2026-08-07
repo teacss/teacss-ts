@@ -26,7 +26,7 @@ const lengthValuePattern =
   /-?\d+(?:\.\d+)?%|var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100vw|100vh/;
 const lengthPropertyPattern =
   /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
-const cssKeywordValues = new Set(["auto", "normal", "none", "full", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
+const cssKeywordValues = new Set(["auto", "normal", "none", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
 const otherColorReferenceGroups = new Set(["css-color-keywords", "supported-forms", "global-keywords", "compatibility-aliases"]);
 
 type ReferenceProfile = "color" | "length" | "semantic";
@@ -127,7 +127,7 @@ export function directReferenceRows(rows: readonly VocabRow[]) {
 function isSupportedFormRow(row: VocabRow) {
   const value = normalizedValue(tokenValue(row.class));
   if (value.startsWith("$") || value.startsWith("[") || value.includes("|")) return true;
-  if (numericValuePattern.test(value) || value.includes("/") || value === "px" || value === "full") return true;
+  if (numericValuePattern.test(value) || value.includes("/") || value === "px") return true;
 
   const declaration = firstDeclaration(row.css);
   if (!declaration || isBare(row.class)) return false;

@@ -66,7 +66,7 @@ describe("border-spacing (bsp, x/y axes)", () => {
   assertRule("border-spacing:$x", ".border-spacing\\:\\$x{--T-bsp-x:var(--x);--T-bsp-y:var(--x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("border-spacing:-1", "");
   assertRule("border-spacing:auto", "");
-  assertRule("border-spacing:1/2", ".border-spacing\\:1\\/2{--T-bsp-x:calc(var(--spacing) * 0.5);--T-bsp-y:calc(var(--spacing) * 0.5);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("border-spacing:1/2", "");
   assertRule("border-spacing:[-1px]", "");
   assertRule("border-spacing-x:[1px_2px]", "");
   assertRule("border-spacing-x:inherit", "");

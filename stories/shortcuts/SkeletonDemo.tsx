@@ -1,7 +1,7 @@
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoFrameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 
-const loadingCardClassName = `${demoFrameClassName} box-sizing:border-box w:full max-w:[560px] d:grid gap:4x`;
+const loadingCardClassName = `${demoFrameClassName} box-sizing:border-box w:100% max-w:[560px] d:grid gap:4x`;
 
 export function SkeletonDemo() {
   return (
@@ -22,7 +22,7 @@ export function SkeletonDemo() {
         <div role="status" aria-busy="true" aria-label="Loading Northstar team summary" data-skeleton-example="" className={loadingCardClassName}>
           <div aria-hidden="true" className="d:grid gap:4x">
             <div className="hstack gap:3x min-w:0">
-              <div data-skeleton-children="" data-skeleton-animation="" className="skeleton w:[48px] h:[48px] rd:full flex-shrink:0 d:grid place-items:center">
+              <div data-skeleton-children="" data-skeleton-animation="" className="skeleton w:[48px] h:[48px] rd:9999px flex-shrink:0 d:grid place-items:center">
                 <span>Northstar team</span>
               </div>
               <div className="vstack gap:2x flex:1 min-w:0">

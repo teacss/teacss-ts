@@ -8,4 +8,4 @@ See [transform composition](../composition.md#transforms) before combining this 
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `translate:` | named forms `full`, `none`; numbers such as `1`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `translate:full`, `translate:1/2`, `translate:[8px_4px]` |
+| `translate:` | named forms `none`; numbers such as `1`; fractions such as `1/2`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `translate:none`, `translate:1/2`, `translate:[8px_4px]` |

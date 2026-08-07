@@ -65,7 +65,7 @@ describe("text demos", () => {
     expect(html.includes('data-text-sample="text-align:end"')).toEqual(true);
     expect(html.includes('dir="rtl"')).toEqual(true);
     expect(html.includes('class="text-align:right"><p class="text-align:match-parent')).toEqual(true);
-    expect(html.includes("text-align:justify w:[220px] max-w:full")).toEqual(true);
+    expect(html.includes("text-align:justify w:[220px] max-w:100%")).toEqual(true);
     expect(html.includes('data-support="browser-gated"')).toEqual(true);
     expect(html.includes('role="note"')).toEqual(true);
     expect(html.includes('data-support-status="browser-gated"')).toEqual(true);
@@ -80,19 +80,19 @@ describe("text demos", () => {
     const modeHtml = renderDemo(TextWrapModeDemo);
 
     expect(wrapHtml.includes('style="')).toEqual(false);
-    expect(wrapHtml.includes("text-wrap:nowrap overflow:hidden text-overflow:clip w:[260px] max-w:full")).toEqual(true);
+    expect(wrapHtml.includes("text-wrap:nowrap overflow:hidden text-overflow:clip w:[260px] max-w:100%")).toEqual(true);
     expect(overflowHtml.includes('style="')).toEqual(false);
-    expect(overflowHtml.includes("text-overflow:ellipsis w:[220px] max-w:full")).toEqual(true);
-    expect(overflowHtml.includes("min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]")).toEqual(true);
+    expect(overflowHtml.includes("text-overflow:ellipsis w:[220px] max-w:100%")).toEqual(true);
+    expect(overflowHtml.includes("min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]")).toEqual(true);
     expect(modeHtml.includes('style="')).toEqual(false);
-    expect(modeHtml.includes("text-wrap-mode:nowrap overflow:hidden text-overflow:clip w:[200px] max-w:full")).toEqual(true);
+    expect(modeHtml.includes("text-wrap-mode:nowrap overflow:hidden text-overflow:clip w:[200px] max-w:100%")).toEqual(true);
   });
 
   it("keeps text indentation teaching honest", () => {
     const html = renderDemo(TextIndentDemo);
 
     expect(html.includes('style="')).toEqual(false);
-    expect(html.includes("text-indent:8 w:[280px] max-w:full")).toEqual(true);
+    expect(html.includes("text-indent:8 w:[280px] max-w:100%")).toEqual(true);
     expect(html.includes("2rem first-line indent")).toEqual(true);
     expect(html.includes("two character widths")).toEqual(false);
   });

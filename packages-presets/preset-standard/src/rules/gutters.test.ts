@@ -5,6 +5,9 @@ describe("gap", () => {
   assertRule("gap:2", ".gap\\:2{gap:calc(var(--spacing) * 2);}");
   assertRule("gap:1x", ".gap\\:1x{gap:var(--spacing-1x);}");
   assertRule("gap:[2]", "");
+  // `gap:` documents no fraction form, so a fraction stays unmatched.
+  assertRule("gap:1/2", "");
+  assertRule("gap:full", "");
   assertRule("gap:[10px]", ".gap\\:\\[10px\\]{gap:10px;}");
   assertRule("gap:[10px_5%]", ".gap\\:\\[10px_5\\%\\]{gap:10px 5%;}");
   assertRule("gap:[-10px]", "");

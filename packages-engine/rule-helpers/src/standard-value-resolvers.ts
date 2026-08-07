@@ -93,10 +93,6 @@ export function auto(str: string) {
   if (str === "auto") return "auto";
 }
 
-export function full(str: string) {
-  if (str === "full") return "100%";
-}
-
 export function empty(str: string) {
   if (str === "empty") return '""';
 }
@@ -172,7 +168,6 @@ export function alpha(str: string) {
 
 export function fraction(str: string) {
   if (!str) return;
-  if (str === "full") return "100%";
   const separator = str.indexOf("/");
   if (separator <= 0 || separator !== str.lastIndexOf("/") || separator === str.length - 1) return;
   const left = str.slice(0, separator);
@@ -187,13 +182,13 @@ export function fraction(str: string) {
   }
 }
 
+// Fractions are percentages of the containing block, never spacing multipliers:
+// they resolve through `fraction` where the property accepts a percentage, and
+// stay unmatched where it does not.
 export function spacing(str: string) {
-  const v = fraction(str) || number(str);
-  if (v == null) return;
-  // Re-round after the /100 step: dividing the rounded percentage string
-  // reintroduces binary float noise (1/3 → 0.33333333333299997).
-  const n = String(v).endsWith("%") ? round(Number(String(v).slice(0, -1)) / 100) : Number(v);
-  return n === 0 ? "0" : `calc(var(--spacing) * ${n})`;
+  const n = number(str);
+  if (n == null) return;
+  return Number(n) === 0 ? "0" : `calc(var(--spacing) * ${n})`;
 }
 
 export function bracket(str: string) {

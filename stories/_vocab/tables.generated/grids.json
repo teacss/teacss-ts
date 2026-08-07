@@ -411,10 +411,6 @@
     {
       "class": "grid-column-span:3",
       "css": "grid-column:span 3/span 3;"
-    },
-    {
-      "class": "grid-column-span:full",
-      "css": "grid-column:1/-1;"
     }
   ],
   "grid-column-start": [
@@ -559,10 +555,6 @@
     {
       "class": "grid-row-span:3",
       "css": "grid-row:span 3/span 3;"
-    },
-    {
-      "class": "grid-row-span:full",
-      "css": "grid-row:1/-1;"
     }
   ],
   "grid-row-start": [

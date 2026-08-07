@@ -42,7 +42,7 @@ describe("ColumnsDemo", () => {
     expect(html.includes("columns:[14rem_2]")).toEqual(true);
     expect(html.includes("columns:$measure")).toEqual(true);
     expect(html.includes('data-columns-sample="columns:2"')).toEqual(true);
-    expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
+    expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:100% overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes('aria-label="Local columns preview for columns:3c; scroll horizontally if columns overflow"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
   });

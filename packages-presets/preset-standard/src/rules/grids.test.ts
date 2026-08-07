@@ -47,7 +47,8 @@ describe("grid-column", () => {
   assertRule("grid-column:inherit", ".grid-column\\:inherit{grid-column:inherit;}");
 
   assertRule("grid-column-span:2", ".grid-column-span\\:2{grid-column:span 2/span 2;}");
-  assertRule("grid-column-span:full", ".grid-column-span\\:full{grid-column:1/-1;}");
+  assertRule("grid-column-span:full", "");
+  assertRule("grid-column:[1/-1]", ".grid-column\\:\\[1\\/-1\\]{grid-column:1/-1;}");
   assertRule("grid-column-span:0", "");
   assertRule("grid-column-span:[inherit]", "");
 
@@ -94,7 +95,8 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row:$x", ".grid-row\\:\\$x{grid-row:var(--x);}");
   assertRule("grid-row:inherit", ".grid-row\\:inherit{grid-row:inherit;}");
   assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
-  assertRule("grid-row-span:full", ".grid-row-span\\:full{grid-row:1/-1;}");
+  assertRule("grid-row-span:full", "");
+  assertRule("grid-row:[1/-1]", ".grid-row\\:\\[1\\/-1\\]{grid-row:1/-1;}");
   assertRule("grid-row-span:0", "");
   assertRule("grid-row-span:[inherit]", "");
   assertRule("grid-row-start:2", ".grid-row-start\\:2{grid-row-start:2;}");
@@ -157,7 +159,7 @@ describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:4", ".grid-auto-columns\\:4{grid-auto-columns:calc(var(--spacing) * 4);}");
   assertRule("grid-auto-columns:0.5", ".grid-auto-columns\\:0\\.5{grid-auto-columns:calc(var(--spacing) * 0.5);}");
   assertRule("grid-auto-columns:0", ".grid-auto-columns\\:0{grid-auto-columns:0;}");
-  assertRule("grid-auto-columns:1/2", ".grid-auto-columns\\:1\\/2{grid-auto-columns:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-columns:1/2", ".grid-auto-columns\\:1\\/2{grid-auto-columns:50%;}");
   assertRule("grid-auto-columns:10px", ".grid-auto-columns\\:10px{grid-auto-columns:10px;}");
   assertRule("grid-auto-columns:-4", "");
   assertRule("grid-auto-columns:-0.5", "");
@@ -185,7 +187,7 @@ describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:4", ".grid-auto-rows\\:4{grid-auto-rows:calc(var(--spacing) * 4);}");
   assertRule("grid-auto-rows:0.5", ".grid-auto-rows\\:0\\.5{grid-auto-rows:calc(var(--spacing) * 0.5);}");
   assertRule("grid-auto-rows:0", ".grid-auto-rows\\:0{grid-auto-rows:0;}");
-  assertRule("grid-auto-rows:1/2", ".grid-auto-rows\\:1\\/2{grid-auto-rows:calc(var(--spacing) * 0.5);}");
+  assertRule("grid-auto-rows:1/2", ".grid-auto-rows\\:1\\/2{grid-auto-rows:50%;}");
   assertRule("grid-auto-rows:10px", ".grid-auto-rows\\:10px{grid-auto-rows:10px;}");
   assertRule("grid-auto-rows:-4", "");
   assertRule("grid-auto-rows:-0.5", "");

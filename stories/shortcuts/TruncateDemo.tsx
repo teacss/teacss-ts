@@ -20,7 +20,7 @@ export function TruncateDemo() {
     >
       <LabeledSample label={<TokenLabel>truncate</TokenLabel>}>
         <div className={`${demoFrameClassName} p:3x`}>
-          <p data-truncate-shortcut="truncate" className={`truncate w:full max-w:[260px] ${sampleClassName}`}>
+          <p data-truncate-shortcut="truncate" className={`truncate w:100% max-w:[260px] ${sampleClassName}`}>
             A long interface label stays on one line and ends with an ellipsis when the available space runs out.
           </p>
         </div>

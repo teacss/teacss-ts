@@ -163,10 +163,6 @@
       "css": "mask-size:contain;"
     },
     {
-      "class": "mask-size:full",
-      "css": "mask-size:100%;"
-    },
-    {
       "class": "mask-size:50%",
       "css": "mask-size:50%;"
     },

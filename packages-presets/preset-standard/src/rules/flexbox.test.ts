@@ -62,7 +62,8 @@ describe("flex-basis (flex-basis)", () => {
   assertRule("flex-basis:2", ".flex-basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
   assertRule("flex-basis:auto", ".flex-basis\\:auto{flex-basis:auto;}");
   assertRule("flex-basis:a", "");
-  assertRule("flex-basis:full", ".flex-basis\\:full{flex-basis:100%;}");
+  assertRule("flex-basis:full", "");
+  assertRule("flex-basis:100%", ".flex-basis\\:100\\%{flex-basis:100%;}");
   assertRule("flex-basis:1/2", ".flex-basis\\:1\\/2{flex-basis:50%;}");
   assertRule("flex-basis:2/3", ".flex-basis\\:2\\/3{flex-basis:66.6666666667%;}");
   assertRule("flex-basis:px", ".flex-basis\\:px{flex-basis:1px;}");
@@ -149,11 +150,12 @@ describe("flex-basis reserved value precedence", () => {
     const automatic = await generator.generate("flex-basis:auto", { minify: true, preflights: false });
     const none = await generator.generate("flex-basis:none", { minify: true, preflights: false });
     const contained = await generator.generate("flex-basis:contain", { minify: true, preflights: false });
-    const full = await generator.generate("flex-basis:full", { minify: true, preflights: false });
+    const themedFull = await generator.generate("flex-basis:full", { minify: true, preflights: false });
 
     expect(automatic.getLayer("utilities")).toEqual(".flex-basis\\:auto{flex-basis:auto;}");
     expect(none.getLayer("utilities")).toEqual("");
     expect(contained.getLayer("utilities")).toEqual(".flex-basis\\:contain{flex-basis:contain;}");
-    expect(full.getLayer("utilities")).toEqual(".flex-basis\\:full{flex-basis:100%;}");
+    // `full` is no longer a grammar keyword, so a custom container key owns the name.
+    expect(themedFull.getLayer("utilities")).toEqual(".flex-basis\\:full{flex-basis:var(--container-full);}");
   });
 });

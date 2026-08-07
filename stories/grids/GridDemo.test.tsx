@@ -78,7 +78,7 @@ describe("GridColumnSpanDemo", () => {
     const html = renderDemo(GridColumnSpanDemo);
 
     expect(html.includes(">Span 2 columns</h4>")).toEqual(true);
-    expect(html.includes(">Full column span</h4>")).toEqual(true);
+    expect(html.includes("grid-column:[1/-1]")).toEqual(true);
     expect(html.includes("grid-column-span:2")).toEqual(true);
   });
 });

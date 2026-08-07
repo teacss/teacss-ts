@@ -15,7 +15,8 @@ describe("padding spacing rules", () => {
   assertRule("p:9x", ".p\\:9x{padding:var(--spacing-9x);}");
   assertRule("p:0", ".p\\:0{padding:0;}");
   assertRule("p:0.5", ".p\\:0\\.5{padding:calc(var(--spacing) * 0.5);}");
-  assertRule("p:1/2", ".p\\:1\\/2{padding:calc(var(--spacing) * 0.5);}");
+  assertRule("p:1/2", ".p\\:1\\/2{padding:50%;}");
+  assertRule("p:full", "");
   assertRule("p:10", ".p\\:10{padding:calc(var(--spacing) * 10);}");
   assertRule("p:10px", ".p\\:10px{padding:10px;}");
   assertRule("p:10pt", ".p\\:10pt{padding:10pt;}");
@@ -211,7 +212,8 @@ describe("margin spacing rules", () => {
   assertRule("m:-9x", ".m\\:-9x{margin:calc(var(--spacing-9x) * -1);}");
   assertRule("m:0", ".m\\:0{margin:0;}");
   assertRule("m:0.5", ".m\\:0\\.5{margin:calc(var(--spacing) * 0.5);}");
-  assertRule("m:1/2", ".m\\:1\\/2{margin:calc(var(--spacing) * 0.5);}");
+  assertRule("m:1/2", ".m\\:1\\/2{margin:50%;}");
+  assertRule("m:full", "");
   assertRule("m:1/0", "");
   assertRule("m:10", ".m\\:10{margin:calc(var(--spacing) * 10);}");
   assertRule("m:10px", ".m\\:10px{margin:10px;}");
@@ -403,6 +405,8 @@ describe("space rules", () => {
   assertProperties("space-a:1x", '@property --T-space-a-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-x:0.5", ":where(.space-x\\:0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 0.5) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:[12px]", ":where(.space-y\\:\\[12px\\]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(12px * var(--T-space-y-reverse));margin-bottom: calc(12px * calc(1 - var(--T-space-y-reverse)));}");
+  assertRule("space-x:1/2", ":where(.space-x\\:1\\/2>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(50% * var(--T-space-x-reverse));margin-right: calc(50% * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:full", "");
   assertRule("space-x:[red]", "");
   assertRule("space-x:[auto]", "");
   assertRule("space-x:[inherit]", "");

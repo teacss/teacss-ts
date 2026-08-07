@@ -83,7 +83,6 @@ function maskGuidance(property: string, value: string) {
     if (normalizedValue === "auto") return "Uses the mask image's natural size.";
     if (normalizedValue === "cover") return "Scales the mask to cover the whole box.";
     if (normalizedValue === "contain") return "Scales the mask so the whole image fits inside the box.";
-    if (normalizedValue === "full") return "Emits the single CSS size 100%, making the mask image width fill its positioning area while height remains auto.";
     return `Sizes the mask image to ${normalizedValue}.`;
   }
 

@@ -246,12 +246,12 @@ describe("TeaCSS skill", () => {
         tokens: ["i:4", "i:-4", "i:4x", "i:-4x", "i:10px", "i:-10%", "i:1/2", "i:auto"],
       },
       "margin.md": {
-        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "auto", "full"],
-        tokens: ["m:4", "m:-4", "m:4x", "m:-4x", "m:10px", "m:-10%", "m:1/2", "m:auto", "m:full"],
+        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "auto"],
+        tokens: ["m:4", "m:-4", "m:4x", "m:-4x", "m:10px", "m:-10%", "m:1/2", "m:auto"],
       },
       "space.md": {
-        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions", "full"],
-        tokens: ["space-x:4", "space-x:-4", "space-x:4x", "space-x:-4x", "space-x:10px", "space-x:-10%", "space-x:1/2", "space-x:full"],
+        forms: ["1x…9x", "-1x…-9x", "numeric spacing", "lengths and percentages", "fractions"],
+        tokens: ["space-x:4", "space-x:-4", "space-x:4x", "space-x:-4x", "space-x:10px", "space-x:-10%", "space-x:1/2"],
       },
     };
     const missingDocumentation = [];

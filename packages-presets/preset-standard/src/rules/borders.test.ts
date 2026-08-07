@@ -205,7 +205,8 @@ describe("border-radius (rd family)", () => {
   assertRule("radius-t:2x", "");
   assertRule("radius-tl:1x", "");
   assertRule("rd:3x", ".rd\\:3x{border-radius:var(--radius-3x);}");
-  assertRule("rd:full", ".rd\\:full{border-radius:calc(infinity * 1px);}");
+  assertRule("rd:full", "");
+  assertRule("rd:[calc(infinity*1px)]", ".rd\\:\\[calc\\(infinity\\*1px\\)\\]{border-radius:calc(infinity*1px);}");
   assertRule("rd:none", ".rd\\:none{border-radius:0px;}");
   assertRule("rd:[10px]", ".rd\\:\\[10px\\]{border-radius:10px;}");
   assertRule("rd:[10px_20px_30px_40px]", ".rd\\:\\[10px_20px_30px_40px\\]{border-radius:10px 20px 30px 40px;}");
@@ -270,7 +271,8 @@ it("suggests only the rd radius family", async () => {
   const sideSuggestions = await autocomplete.suggest("rd-t:");
   const cornerSuggestions = await autocomplete.suggest("rd-tl:");
 
-  expect(rootSuggestions.includes("rd:full")).toEqual(true);
+  expect(rootSuggestions.includes("rd:full")).toEqual(false);
+  expect(rootSuggestions.includes("rd:none")).toEqual(true);
   expect(rootSuggestions.includes("rd:9x")).toEqual(true);
   expect(sideSuggestions.includes("rd-t:9x")).toEqual(true);
   expect(cornerSuggestions.includes("rd-tl:9x")).toEqual(true);

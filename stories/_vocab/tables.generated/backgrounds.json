@@ -1687,10 +1687,6 @@
       "css": "background-size:contain;"
     },
     {
-      "class": "bg-size:full",
-      "css": "background-size:100%;"
-    },
-    {
       "class": "bg-size:50%",
       "css": "background-size:50%;"
     },

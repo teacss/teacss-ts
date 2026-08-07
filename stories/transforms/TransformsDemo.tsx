@@ -14,13 +14,13 @@ const transformsTable = transformsGeneratedTable as GeneratedVocabTable;
 
 const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
 const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:#0f766e`;
-const transformStageBaseClassName = "pos:relative d:grid place-items:center min-w:0 max-w:full outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const transformStageBaseClassName = "pos:relative d:grid place-items:center min-w:0 max-w:100% outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]", vertical: "h:[190px]", origin: "h:[220px]" } as const;
-const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:full";
-const transformWideRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap:3x min-w:0 max-w:full";
+const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:100%";
+const transformWideRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap:3x min-w:0 max-w:100%";
 const transformGhostClassName = "pos:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
 const transformLabelClassName = "pos:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const transformParentClassName = "w:full h:full d:grid place-items:center min-w:0";
+const transformParentClassName = "w:100% h:100% d:grid place-items:center min-w:0";
 
 type TransformStageHeight = keyof typeof transformStageHeightClassNames;
 
@@ -61,13 +61,13 @@ function transformGuidance(property: string, value: string) {
   }
   if (property === "translate") {
     if (value === "none") return "Disables the individual translate property.";
-    if (value === "full") return "Moves along the x axis by the element's own full width.";
+    if (value === "100%") return "Moves along the x axis by the element's own full width.";
     if (value === "1/2") return "Moves along the x axis by 50% of the element size.";
     return `Moves along the x axis by spacing step ${value}.`;
   }
   if (property === "translate-x" || property === "translate-y" || property === "translate-z") {
     const axis = property.slice("translate-".length);
-    if (value === "full") return `Moves one full element size along the ${axis} axis.`;
+    if (value === "100%") return `Moves one full element size along the ${axis} axis.`;
     return `Moves along the ${axis} axis by spacing step ${value}.`;
   }
   if (property === "transform") {
@@ -170,7 +170,7 @@ function ScaleZSample({ className, label }: { className: string; label: string }
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="scale-z-depth">
       <p className={transformLabelClassName}>{label}</p>
       <div className={`${depthSceneClassName} transform-style:preserve-3d rotate-y:45`} data-depth-rotator="">
-        <div className={`pos:relative w:full h:full transform-style:preserve-3d ${className}`} data-depth-group="">
+        <div className={`pos:relative w:100% h:100% transform-style:preserve-3d ${className}`} data-depth-group="">
           <div className={depthFrontClassName} data-depth-layer="front">
             front
           </div>
@@ -263,14 +263,14 @@ export function ScaleDemo() {
 export function TranslateDemo() {
   return (
     <TransformCanvas property="translate" intro="Moves the element without affecting layout. A scalar sets x; bracket syntax can supply one to three components for x, y, and z. The dashed ghost marks the original position.">
-      <DemoSection label="translate:" note="translate:full shifts one element width on x; bracket values can provide explicit x/y offsets and an optional z length.">
+      <DemoSection label="translate:" note="translate:100% shifts one element width on x; bracket values can provide explicit x/y offsets and an optional z length.">
         <div className={transformWideRowClassName}>
           <TransformSampleCell className="translate:[8px_4px]" withGhost />
           <TransformSampleCell className="translate:[14px_6px]" withGhost />
           <TransformSampleCell className="translate:[8px_4px_18px]" label="translate: x y z" stageClassName="perspective:300" withGhost>
             3D
           </TransformSampleCell>
-          <TransformSampleCell className="translate:full" withGhost />
+          <TransformSampleCell className="translate:100%" withGhost />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -573,7 +573,7 @@ export function TranslateXDemo() {
   return (
     <TransformCanvas property="translate-x" intro="Moves the element along the x axis only.">
       <DemoSection label="translate-x:" note="Increasing rightward shift off the original position (the ghost); full means one box width.">
-        <TransformSampleGrid rowClassName={transformWideRowClassName} withGhost samples={[{ className: "translate-x:1" }, { className: "translate-x:2" }, { className: "translate-x:4" }, { className: "translate-x:8" }, { className: "translate-x:full" }]} />
+        <TransformSampleGrid rowClassName={transformWideRowClassName} withGhost samples={[{ className: "translate-x:1" }, { className: "translate-x:2" }, { className: "translate-x:4" }, { className: "translate-x:8" }, { className: "translate-x:100%" }]} />
       </DemoSection>
     </TransformCanvas>
   );
@@ -583,7 +583,7 @@ export function TranslateYDemo() {
   return (
     <TransformCanvas property="translate-y" intro="Moves the element along the y axis only.">
       <DemoSection label="translate-y:" note="Increasing downward shift off the original position (the ghost); full means one box height.">
-        <TransformSampleGrid stageHeight="vertical" withGhost samples={[{ className: "translate-y:1" }, { className: "translate-y:2" }, { className: "translate-y:4" }, { className: "translate-y:8" }, { className: "translate-y:full" }]} />
+        <TransformSampleGrid stageHeight="vertical" withGhost samples={[{ className: "translate-y:1" }, { className: "translate-y:2" }, { className: "translate-y:4" }, { className: "translate-y:8" }, { className: "translate-y:100%" }]} />
       </DemoSection>
     </TransformCanvas>
   );

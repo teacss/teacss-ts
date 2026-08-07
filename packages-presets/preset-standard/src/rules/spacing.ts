@@ -45,7 +45,7 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
       if (components.length !== 1 || !isSpaceLengthPercentage(components[0])) return;
       value = arbitrary;
     } else {
-      value = h.cssvar.spacing.fraction.rem(size);
+      value = h.cssvar.fraction.spacing.rem(size);
     }
   }
   if (value == null) return;
@@ -102,15 +102,7 @@ function resolvePaddingValue(size: string, theme: Theme, direction: SpacingDirec
   return resolveSpacingValue(size, theme);
 }
 
-// Inset values mirror the spacing scale for integers/named keys, but fractions
-// resolve to containing-block percentages (`i-t:1/2` -> 50%). `full` is not a
-// CSS inset keyword, so keep it out of this resolver even though spacing accepts it.
 function resolveInsetValue(size: string, theme: Theme, direction: SpacingDirection): string | number | undefined {
-  if (size === "full") return;
-  if (/^-?\d+\/\d+$/.test(size)) {
-    const pct = h.fraction(size);
-    if (pct != null) return pct;
-  }
   return resolveSpacingValue(size, theme, directionMaximumComponents(direction));
 }
 

@@ -149,6 +149,8 @@ describe("letter-spacing (full name only)", () => {
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
   assertRule("letter-spacing:tighter", ".letter-spacing\\:tighter{letter-spacing:-0.05em;}");
+  // letter-spacing takes lengths only, so a fraction percentage cannot apply.
+  assertRule("letter-spacing:1/2", "");
   assertRule("letter-spacing:tight", ".letter-spacing\\:tight{letter-spacing:-0.025em;}");
   assertRule("letter-spacing:wide", ".letter-spacing\\:wide{letter-spacing:0.025em;}");
   assertRule("letter-spacing:wider", ".letter-spacing\\:wider{letter-spacing:0.05em;}");

@@ -20,7 +20,7 @@ function isRemValue(value: string): boolean {
 }
 
 function isNumericPosition(value: string): boolean {
-  if (value === "full" || (NUMBER_RE.test(value) && !Number.isNaN(Number.parseFloat(value)))) return true;
+  if (NUMBER_RE.test(value) && !Number.isNaN(Number.parseFloat(value))) return true;
   const [left, right] = value.split("/");
   return right != null && !Number.isNaN(Number.parseFloat(left) / Number.parseFloat(right));
 }

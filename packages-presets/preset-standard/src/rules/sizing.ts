@@ -34,8 +34,6 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, kind: SizeKin
       return kind === "maximum" ? undefined : "auto";
     case "none":
       return kind === "maximum" ? "none" : undefined;
-    case "full":
-      return "100%";
     case "px":
       return "1px";
     case "dvw":
@@ -78,7 +76,7 @@ export const sizing: Rule<Theme>[] = [
       return [[sizeProp(mm ? `${mm}-` : "", axis as "w" | "h"), v]];
     },
     {
-      autocomplete: ["(w|h):<num>", "(w|h):$container", "(w|h):(full|screen|fit|min|max|auto|stretch|contain)", "min-(w|h):<num>", "min-(w|h):$container", "min-(w|h):(full|screen|fit|min|max|auto|stretch|contain)", "max-(w|h):<num>", "max-(w|h):$container", "max-(w|h):(full|screen|fit|min|max|none|stretch|contain)"],
+      autocomplete: ["(w|h):<num>", "(w|h):$container", "(w|h):(screen|fit|min|max|auto|stretch|contain)", "min-(w|h):<num>", "min-(w|h):$container", "min-(w|h):(screen|fit|min|max|auto|stretch|contain)", "max-(w|h):<num>", "max-(w|h):$container", "max-(w|h):(screen|fit|min|max|none|stretch|contain)"],
     },
   ],
 

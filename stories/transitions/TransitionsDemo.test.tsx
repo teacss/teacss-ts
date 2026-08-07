@@ -36,7 +36,7 @@ describe("basic Transition demos", () => {
   it("separates named TeaCSS presets from complete CSS shorthand escapes", () => {
     const html = renderToStaticMarkup(<TransitionDemo />);
 
-    expect(html.includes("transition:full applies TeaCSS&#x27;s complete common-property transition preset.")).toEqual(true);
+    expect(html.includes("transition:all applies TeaCSS&#x27;s complete common-property transition preset.")).toEqual(true);
     expect(html.includes("Bracket and variable values represent the complete CSS transition shorthand.")).toEqual(true);
     expect(html.includes('data-transition-active-class="opacity:50"')).toEqual(true);
   });

@@ -85,7 +85,7 @@ function isScrollMarginValue(value: string, maximumComponents: number): boolean 
 }
 
 function resolveScrollMarginValue(value: string, { theme }: RuleContext<Theme>, direction: DirectionKey): string | number | undefined {
-  if (value === "auto" || value === "full") return;
+  if (value === "auto") return;
 
   const maximumComponents = directionMaximumComponents(direction);
   const variable = h.cssvar(value);
@@ -156,7 +156,7 @@ export const scrolling: Rule<Theme>[] = [
   makeGlobalValueRule(/^view-timeline-axis:(.+)$/, "view-timeline-axis", "view-timeline-axis:[]"),
   // view-timeline-inset: `[ auto | <length-percentage> ]{1,2}` (pairs via `[…]`);
   // bare numbers use the spacing scale like `gap:` / `p:`.
-  [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.spacing.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
+  [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.fraction.spacing.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
   makeGlobalValueRule(/^scroll-marker-group:(.+)$/, "scroll-marker-group", ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"]),
   makeGlobalValueRule(/^scroll-target-group:(.+)$/, "scroll-target-group", ["scroll-target-group:auto", "scroll-target-group:none"]),
   makeGlobalValueRule(/^scroll-initial-target:(.+)$/, "scroll-initial-target", ["scroll-initial-target:none", "scroll-initial-target:nearest"]),

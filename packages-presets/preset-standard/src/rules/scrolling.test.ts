@@ -119,7 +119,7 @@ describe("scroll-margin", () => {
   assertRule("scroll-m-d:4", "");
   assertRule("scroll-m:0", ".scroll-m\\:0{scroll-margin:0;}");
   assertRule("scroll-m:-4", ".scroll-m\\:-4{scroll-margin:calc(var(--spacing) * -4);}");
-  assertRule("scroll-m:1/2", ".scroll-m\\:1\\/2{scroll-margin:calc(var(--spacing) * 0.5);}");
+  assertRule("scroll-m:1/2", "");
   assertRule("scroll-m:auto", "");
   assertRule("scroll-m:a", "");
   assertRule("scroll-m:[10px]", ".scroll-m\\:\\[10px\\]{scroll-margin:10px;}");
@@ -178,7 +178,7 @@ describe("scroll-padding", () => {
   assertRule("scroll-p-n:4", ".scroll-p-n\\:4{scroll-padding-block-end:calc(var(--spacing) * 4);}");
   assertRule("scroll-p-d:4", "");
   assertRule("scroll-p:0", ".scroll-p\\:0{scroll-padding:0;}");
-  assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
+  assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:50%;}");
   assertRule("scroll-p:a", "");
   assertRule("scroll-p:auto", ".scroll-p\\:auto{scroll-padding:auto;}");
   assertRule("scroll-p-t:auto", ".scroll-p-t\\:auto{scroll-padding-top:auto;}");
@@ -316,7 +316,7 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline-inset:0.5", ".view-timeline-inset\\:0\\.5{view-timeline-inset:calc(var(--spacing) * 0.5);}");
   assertRule("view-timeline-inset:0", ".view-timeline-inset\\:0{view-timeline-inset:0;}");
   assertRule("view-timeline-inset:-4", ".view-timeline-inset\\:-4{view-timeline-inset:calc(var(--spacing) * -4);}");
-  assertRule("view-timeline-inset:1/2", ".view-timeline-inset\\:1\\/2{view-timeline-inset:calc(var(--spacing) * 0.5);}");
+  assertRule("view-timeline-inset:1/2", ".view-timeline-inset\\:1\\/2{view-timeline-inset:50%;}");
   assertRule("view-timeline-inset:10px", ".view-timeline-inset\\:10px{view-timeline-inset:10px;}");
   assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");

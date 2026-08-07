@@ -101,8 +101,8 @@ const overflowReferenceProps = {
 
 function InlineOverflowSample({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <LabeledSample label={className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`overflow:hidden text-wrap:nowrap ${className} w:[220px] max-w:full ${textFrameClassName}`} data-text-overflow-sample={className}>
+    <LabeledSample label={className} className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`overflow:hidden text-wrap:nowrap ${className} w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample={className}>
         {children}
       </p>
     </LabeledSample>
@@ -111,8 +111,8 @@ function InlineOverflowSample({ className, children }: { className: string; chil
 
 function TextTruncateSample() {
   return (
-    <LabeledSample label="text-overflow:truncate" className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`text-overflow:truncate w:[220px] max-w:full ${textFrameClassName}`} data-text-overflow-sample="text-overflow:truncate">
+    <LabeledSample label="text-overflow:truncate" className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`text-overflow:truncate w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample="text-overflow:truncate">
         This filename is intentionally long so it demonstrates single-line truncation.
       </p>
     </LabeledSample>
@@ -123,11 +123,11 @@ const textAlignSamples = [
   { className: "text-align:left", children: "Left edge alignment" },
   { className: "text-align:center", children: "Centered inline text" },
   { className: "text-align:right", children: "Right edge alignment" },
-  { className: "text-align:justify", children: "Justified text spreads words so full lines reach both sides.", layoutClassName: "w:[220px] max-w:full" },
+  { className: "text-align:justify", children: "Justified text spreads words so full lines reach both sides.", layoutClassName: "w:[220px] max-w:100%" },
   { className: "text-align:start", children: "In RTL text, start is the right edge", dir: "rtl" },
   { className: "text-align:end", children: "In RTL text, end is the left edge", dir: "rtl" },
   { className: "text-align:match-parent", children: "This child resolves the parent's right alignment", contextClassName: "text-align:right", support: { property: "text-align", value: "match-parent" } },
-  { className: "text-align:justify-all", children: "Justifies every line when supported", layoutClassName: "w:[220px] max-w:full", support: { property: "text-align", value: "justify-all" } },
+  { className: "text-align:justify-all", children: "Justifies every line when supported", layoutClassName: "w:[220px] max-w:100%", support: { property: "text-align", value: "justify-all" } },
 ] as const;
 
 const textTransformSamples = [
@@ -252,10 +252,10 @@ export function TextIndentDemo() {
       note="Use text-indent for first-line paragraph indentation, not for moving the entire block."
     >
       <DemoSection label="text-indent:8" note="TeaCSS's quarter-rem spacing step makes this a 2rem first-line indent.">
-        <p className={`text-indent:8 w:[280px] max-w:full ${textFrameClassName}`}>The first line of this paragraph is indented while the following lines start flush at the edge.</p>
+        <p className={`text-indent:8 w:[280px] max-w:100% ${textFrameClassName}`}>The first line of this paragraph is indented while the following lines start flush at the edge.</p>
       </DemoSection>
       <DemoSection label="text-indent:16" note="A deeper 4rem first-line indent using the same TeaCSS spacing step.">
-        <p className={`text-indent:16 w:[280px] max-w:full ${textFrameClassName}`}>The first line of this paragraph is indented while the following lines start flush at the edge.</p>
+        <p className={`text-indent:16 w:[280px] max-w:100% ${textFrameClassName}`}>The first line of this paragraph is indented while the following lines start flush at the edge.</p>
       </DemoSection>
     </TypographyTextCanvas>
   );
@@ -290,13 +290,13 @@ export function TextAlignLastDemo() {
   return (
     <TypographyTextCanvas title="text-align-last" intro="Aligns the final line of a justified block." property="text-align-last" label="text-align-last:" note="Use this with multi-line text when the final line needs a different alignment than the earlier lines.">
       <DemoSection label="text-align-last:left" note="Leaves the last line at the start edge (the default).">
-        <p className={`text-align-last:left text-align:justify w:[240px] max-w:full ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line stays at the left edge.</p>
+        <p className={`text-align-last:left text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line stays at the left edge.</p>
       </DemoSection>
       <DemoSection label="text-align-last:center" note="Centers only the last line of the block.">
-        <p className={`text-align-last:center text-align:justify w:[240px] max-w:full ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line is centered on its own.</p>
+        <p className={`text-align-last:center text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line is centered on its own.</p>
       </DemoSection>
       <DemoSection label="text-align-last:justify" note="Stretches even the last line to both edges.">
-        <p className={`text-align-last:justify text-align:justify w:[240px] max-w:full ${textFrameClassName}`}>This justified paragraph spreads its lines, and the last line is justified too.</p>
+        <p className={`text-align-last:justify text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, and the last line is justified too.</p>
       </DemoSection>
     </TypographyTextCanvas>
   );
@@ -306,12 +306,12 @@ export function TextJustifyDemo() {
   return (
     <TypographyTextCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect." property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune.">
       <DemoSection label="text-justify:inter-word" note="Distributes extra space between words (default for Latin text).">
-        <p lang="en" className={`text-align:justify text-justify:inter-word w:[220px] max-w:full ${textFrameClassName}`}>
+        <p lang="en" className={`text-align:justify text-justify:inter-word w:[220px] max-w:100% ${textFrameClassName}`}>
           Justified copy spreads the spaces between words to fill each line.
         </p>
       </DemoSection>
       <DemoSection label="text-justify:none" note="Disables justification spacing entirely.">
-        <p lang="en" className={`text-align:justify text-justify:none w:[220px] max-w:full ${textFrameClassName}`}>
+        <p lang="en" className={`text-align:justify text-justify:none w:[220px] max-w:100% ${textFrameClassName}`}>
           Justified copy spreads the spaces between words to fill each line.
         </p>
       </DemoSection>
@@ -323,10 +323,10 @@ export function TextWrapModeDemo() {
   return (
     <TypographyTextCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no)." property="text-wrap-mode" label="text-wrap-mode:" note="This is the mode half of text-wrap; it answers whether soft wrapping is allowed at all.">
       <DemoSection label="text-wrap-mode:wrap" note="Soft wrapping enabled — text breaks onto new lines.">
-        <p className={`text-wrap-mode:wrap w:[200px] max-w:full ${textFrameClassName}`}>This sentence wraps onto multiple lines inside its box.</p>
+        <p className={`text-wrap-mode:wrap w:[200px] max-w:100% ${textFrameClassName}`}>This sentence wraps onto multiple lines inside its box.</p>
       </DemoSection>
       <DemoSection label="text-wrap-mode:nowrap" note="Wrapping is disabled; the local preview clips the long line so it cannot overflow the page.">
-        <p className={`text-wrap-mode:nowrap overflow:hidden text-overflow:clip w:[200px] max-w:full ${textFrameClassName}`}>This sentence stays on a single line regardless of width.</p>
+        <p className={`text-wrap-mode:nowrap overflow:hidden text-overflow:clip w:[200px] max-w:100% ${textFrameClassName}`}>This sentence stays on a single line regardless of width.</p>
       </DemoSection>
     </TypographyTextCanvas>
   );
@@ -337,11 +337,11 @@ export function TextWrapStyleDemo() {
     <TypographyTextCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few." property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed.">
       <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
         <SampleSupport property="text-wrap-style" value="balance" />
-        <p className={`text-wrap-style:balance w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
+        <p className={`text-wrap-style:balance w:[260px] max-w:100% ${textFrameClassName}`}>{wrapComparisonText}</p>
       </DemoSection>
       <DemoSection label="text-wrap-style:pretty" note="Tunes the last lines to avoid orphans in longer copy.">
         <SampleSupport property="text-wrap-style" value="pretty" />
-        <p className={`text-wrap-style:pretty w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
+        <p className={`text-wrap-style:pretty w:[260px] max-w:100% ${textFrameClassName}`}>{wrapComparisonText}</p>
       </DemoSection>
       <BrowserGatedCssNote property="text-wrap-style" value="pretty" effect="identical wrapping quality across browsers" />
     </TypographyTextCanvas>

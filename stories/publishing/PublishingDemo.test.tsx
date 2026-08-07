@@ -83,7 +83,7 @@ describe("ColumnHeightDemo", () => {
     expect(html.includes("column-height:[20ch]")).toEqual(true);
     expect(html.includes("column-height:$height")).toEqual(true);
     expect(html.includes("column-height:inherit")).toEqual(true);
-    expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
+    expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:100% overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes("CSS.supports(&quot;column-height&quot;, &quot;12px&quot;)")).toEqual(true);
     expect(html.includes("fixed-height fallback only contains the preview")).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
@@ -103,7 +103,7 @@ describe("ColumnWrapDemo", () => {
     expect(html.includes("column-wrap:wrap")).toEqual(true);
     expect(html.includes("column-wrap:$wrap")).toEqual(true);
     expect(html.includes("column-wrap:inherit")).toEqual(true);
-    expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
+    expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:100% overflow-x:auto overscroll-behavior-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes("overscroll-behavior-x:contain")).toEqual(true);
     expect(html.includes('aria-label="Local preview for column-wrap:nowrap column-height:12 column-count:3; scroll horizontally if columns overflow"')).toEqual(true);
     expect(html.includes('data-source="column-wrap:auto"')).toEqual(true);

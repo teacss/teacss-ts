@@ -129,7 +129,8 @@ describe("background-size (bg-size)", () => {
   assertRule("bg-size:cover", ".bg-size\\:cover{background-size:cover;}");
   assertRule("bg-size:contain", ".bg-size\\:contain{background-size:contain;}");
   assertRule("bg-size:auto", ".bg-size\\:auto{background-size:auto;}");
-  assertRule("bg-size:full", ".bg-size\\:full{background-size:100%;}");
+  assertRule("bg-size:full", "");
+  assertRule("bg-size:100%", ".bg-size\\:100\\%{background-size:100%;}");
 
   assertRule("bg-size:50%", ".bg-size\\:50\\%{background-size:50%;}");
   assertRule("bg-size:100px", ".bg-size\\:100px{background-size:100px;}");
