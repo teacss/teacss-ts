@@ -157,6 +157,22 @@ it("strips consumed entry directives from the output stylesheet", async () => {
   expect(result.css).toContain(".keep");
 });
 
+it("registers @shortcut from a file the entry @imports and strips it from that file's own output", async () => {
+  const dir = repoTempDir("postcss-import-shortcut-");
+  const from = join(dir, "generated.css");
+  writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n.plain { color: red }\n');
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@import "./shortcuts.css";\n@safelist "card-surface";\n@teacss;\n');
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+
+  const generated = await processor.process("@teacss;", { from });
+  expect(generated.css).toContain(".card-surface");
+  expect(generated.css).toContain("padding");
+
+  const imported = await processor.process('@shortcut card-surface "p:4 rd:2x";\n.plain { color: red }\n', { from: join(dir, "shortcuts.css") });
+  expect(imported.css).not.toContain("@shortcut");
+  expect(imported.css).toContain(".plain { color: red }");
+});
+
 it("generates safelisted tokens from a discovered CSS entry without any scanned source", async () => {
   const dir = repoTempDir("postcss-safelist-");
   const from = join(dir, "generated.css");

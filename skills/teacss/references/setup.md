@@ -74,8 +74,13 @@ The entry is the TeaCSS configuration source:
 - `@custom` registers theme variables. In Standard, the base block defines the
   default light values and `@custom dark` overrides color values under a
   `.dark` ancestor.
-- `@teacss;` is the generated-CSS insertion point.
-- Native `@import` remains native CSS.
+- `@teacss;` is the generated-CSS insertion point; it must live in the entry
+  file itself.
+- An unconditional local `@import "./file.css";` is followed during config
+  resolution: entry directives in the imported file take effect at the
+  import's position, so `@shortcut`, `@safelist`, `@custom`, and `@source`
+  declarations can be organized across files. Conditional imports, URLs, and
+  missing files remain native CSS.
 
 TeaCSS has no `teacss.config.*` and no `@theme` directive.
 

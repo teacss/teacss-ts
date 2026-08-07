@@ -1,0 +1,139 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { resolveEntryConfig } from "./resolveEntryConfig";
+
+const dirs: string[] = [];
+
+// Repo-internal scratch (see .gitignore `**/.tmp/`) so workspace package
+// specifiers like `@teacss/preset-standard` resolve from the fixture base.
+function fixtureDir(prefix: string): string {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, prefix));
+  dirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+describe("resolveEntryConfig — @import following", () => {
+  test("registers @shortcut declared in an imported file", async () => {
+    const dir = fixtureDir("teacss-import-basic-");
+    writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n');
+    const { config, sources } = await resolveEntryConfig(`@import "./shortcuts.css";\n@teacss;`, dir);
+
+    expect(config.shortcuts).toEqual({ "card-surface": "p:4 rd:2x" });
+    expect(sources).toEqual([join(dir, "shortcuts.css")]);
+  });
+
+  test("honors import position: a later import overrides an earlier entry declaration and vice versa", async () => {
+    const dir = fixtureDir("teacss-import-order-");
+    writeFileSync(join(dir, "a.css"), '@shortcut btn "p:2";\n');
+
+    const importLast = await resolveEntryConfig(`@shortcut btn "p:1";\n@import "./a.css";\n@teacss;`, dir);
+    expect(importLast.config.shortcuts).toEqual({ btn: "p:2" });
+
+    const importFirst = await resolveEntryConfig(`@import "./a.css";\n@shortcut btn "p:1";\n@teacss;`, dir);
+    expect(importFirst.config.shortcuts).toEqual({ btn: "p:1" });
+  });
+
+  test("follows nested imports and records both files as sources", async () => {
+    const dir = fixtureDir("teacss-import-nested-");
+    writeFileSync(join(dir, "outer.css"), '@import "./inner.css";\n@shortcut outer-name "m:2";\n');
+    writeFileSync(join(dir, "inner.css"), '@shortcut inner-name "p:1";\n');
+    const { config, sources } = await resolveEntryConfig(`@import "./outer.css";\n@teacss;`, dir);
+
+    expect(config.shortcuts).toEqual({ "inner-name": "p:1", "outer-name": "m:2" });
+    expect(sources).toEqual([join(dir, "outer.css"), join(dir, "inner.css")]);
+  });
+
+  test("survives an import cycle and parses each file once", async () => {
+    const dir = fixtureDir("teacss-import-cycle-");
+    writeFileSync(join(dir, "a.css"), '@import "./b.css";\n@shortcut from-a "p:1";\n');
+    writeFileSync(join(dir, "b.css"), '@import "./a.css";\n@shortcut from-b "m:2";\n');
+    const { config, sources } = await resolveEntryConfig(`@import "./a.css";\n@teacss;`, dir);
+
+    expect(config.shortcuts).toEqual({ "from-a": "p:1", "from-b": "m:2" });
+    expect(sources).toEqual([join(dir, "a.css"), join(dir, "b.css")]);
+  });
+
+  test("expands a duplicate import once", async () => {
+    const dir = fixtureDir("teacss-import-dupe-");
+    writeFileSync(join(dir, "a.css"), '@shortcut once "p:1";\n');
+    const { config, sources } = await resolveEntryConfig(`@import "./a.css";\n@import "./a.css";\n@teacss;`, dir);
+
+    expect(config.shortcuts).toEqual({ once: "p:1" });
+    expect(sources).toEqual([join(dir, "a.css")]);
+  });
+
+  test("leaves missing files, URLs, protocol paths, and conditional imports native", async () => {
+    const dir = fixtureDir("teacss-import-native-");
+    writeFileSync(join(dir, "real.css"), '@shortcut real-name "p:1";\n');
+    const { config, sources } = await resolveEntryConfig(['@import "./missing.css";', '@import "https://example.com/remote.css";', "@import url(//cdn.example.com/x.css);", '@import "./real.css" screen and (min-width: 640px);', '@import "./real.css" layer(base);', "@teacss;"].join("\n"), dir);
+
+    expect(config.shortcuts).toEqual(undefined);
+    expect(sources).toEqual([]);
+  });
+
+  test("follows the url() form", async () => {
+    const dir = fixtureDir("teacss-import-url-");
+    writeFileSync(join(dir, "a.css"), '@shortcut via-url "p:1";\n');
+    const { config } = await resolveEntryConfig(`@import url("./a.css");\n@import url(./a.css);\n@teacss;`, dir);
+
+    expect(config.shortcuts).toEqual({ "via-url": "p:1" });
+  });
+
+  test("rebases @source globs declared in an imported subdirectory file", async () => {
+    const dir = fixtureDir("teacss-import-rebase-");
+    mkdirSync(join(dir, "styles"));
+    writeFileSync(join(dir, "styles", "sources.css"), '@source "./content/**/*.html";\n@source "!./content/**/*.draft.html";\n');
+    const { config } = await resolveEntryConfig(`@import "./styles/sources.css";\n@teacss;`, dir);
+
+    expect(config.content?.filesystem).toEqual(["./styles/content/**/*.html", "!./styles/content/**/*.draft.html"]);
+  });
+
+  test("rebases a relative @preset specifier declared in an imported subdirectory file", async () => {
+    const dir = fixtureDir("teacss-import-preset-");
+    mkdirSync(join(dir, "styles"));
+    writeFileSync(join(dir, "styles", "preset.mjs"), 'export default { name: "imported-local-preset" };\n');
+    writeFileSync(join(dir, "styles", "presets.css"), '@preset "./preset.mjs";\n');
+    const { config, sources } = await resolveEntryConfig(`@import "./styles/presets.css";\n@teacss;`, dir);
+
+    expect(config.presets?.length).toBe(1);
+    expect((config.presets![0] as { name: string }).name).toEqual("imported-local-preset");
+    expect(sources).toContain(join(dir, "styles", "presets.css"));
+  });
+
+  test("registers @custom and @safelist from imported files", async () => {
+    const dir = fixtureDir("teacss-import-custom-");
+    writeFileSync(join(dir, "theme.css"), '@custom { --color-brand-500: #0f766e; }\n@safelist "p:8@hover";\n');
+    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@import "./theme.css";\n@teacss;`, dir);
+
+    expect((config.theme as any).colors.brand["500"]).toBe("#0f766e");
+    expect(config.safelist).toEqual(["p:8@hover"]);
+  });
+
+  test("a stray bare @teacss inside an imported file does not mark the entry insertion point", async () => {
+    const dir = fixtureDir("teacss-import-strayteacss-");
+    writeFileSync(join(dir, "stray.css"), "@teacss;\n");
+    const { hasTeacss } = await resolveEntryConfig(`@import "./stray.css";\n.keep { color: red }`, dir);
+
+    expect(hasTeacss).toBe(false);
+  });
+
+  test("imported shortcuts drive generation end-to-end", async () => {
+    const { createGenerator } = await import("@teacss/core");
+    const dir = fixtureDir("teacss-import-e2e-");
+    writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n');
+    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@import "./shortcuts.css";\n@teacss;`, dir);
+    const generator = await createGenerator(config);
+    const result = await generator.generate("card-surface", { preflights: false, minify: true });
+
+    expect(result.matched.has("card-surface")).toBe(true);
+    expect(result.css).toContain("card-surface");
+    expect(result.css).toContain("padding");
+  });
+});
