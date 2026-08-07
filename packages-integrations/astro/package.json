@@ -1,6 +1,6 @@
 {
   "name": "@teacss/astro",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Astro integration for TeaCSS — registers the Vite plugin and injects the generated stylesheet.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
