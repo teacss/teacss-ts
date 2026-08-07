@@ -86,9 +86,10 @@ Radius is in pixels (`1x` 3, `2x` 4, `3x` 6, `4x` 8, `5x` 12, `6x` 16,
 resolve exactly — **outer = inner + padding**. An `rd:4x` control wants
 `rd:6x` inside `p:2`, `rd:7x` inside `p:3`, `rd:8x` inside `p:4`.
 
-- One base radius per application. A pill or avatar takes a radius larger
-  than the box (`rd:9999px`); square any edge meeting a viewport or parent
-  edge.
+- One base radius per application. A circle or avatar takes `rd:100%`; a
+  pill needs a radius larger than its own box (`rd:9999px`), because `100%`
+  on a wide box draws an ellipse. Square any edge meeting a viewport or
+  parent edge.
   Clipping a child to the parent corner needs `overflow:hidden` above it.
 
 | Level | Use |

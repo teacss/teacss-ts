@@ -206,6 +206,9 @@ describe("border-radius (rd family)", () => {
   assertRule("radius-tl:1x", "");
   assertRule("rd:3x", ".rd\\:3x{border-radius:var(--radius-3x);}");
   assertRule("rd:full", "");
+  assertRule("rd:100%", ".rd\\:100\\%{border-radius:100%;}");
+  assertRule("rd:50%", ".rd\\:50\\%{border-radius:50%;}");
+  assertRule("rd-tl:100%", ".rd-tl\\:100\\%{border-top-left-radius:100%;}");
   assertRule("rd:[calc(infinity*1px)]", ".rd\\:\\[calc\\(infinity\\*1px\\)\\]{border-radius:calc(infinity*1px);}");
   assertRule("rd:none", ".rd\\:none{border-radius:0px;}");
   assertRule("rd:[10px]", ".rd\\:\\[10px\\]{border-radius:10px;}");
@@ -303,6 +306,8 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
 
   assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
   assertRule("corner:bevel", ".corner\\:bevel{corner:bevel;}");
+  assertRule("corner:100%", ".corner\\:100\\%{corner:100%;}");
+  assertRule("corner-tl:100%", ".corner-tl\\:100\\%{corner-top-left:100%;}");
   assertRule("corner:[10px_bevel]", ".corner\\:\\[10px_bevel\\]{corner:10px bevel;}");
   assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
   assertRule("corner-t:[10px_20px_scoop_notch]", ".corner-t\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");

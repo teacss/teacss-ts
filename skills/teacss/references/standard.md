@@ -323,7 +323,7 @@ Common utilities whose Tailwind spelling does not survive translation:
 | `italic`, `underline` | `font-style:italic`, `decoration-line:underline` |
 | `leading-6` | `line-height:1.5rem` (see false friends below) |
 | `tracking-tight`, `tracking-wide` | `letter-spacing:tight`, `letter-spacing:wide` |
-| `rounded-lg`, `rounded-full` | `rd:4x` (8px), `rd:9999px` (there is no `full` value) |
+| `rounded-lg`, `rounded-full` | `rd:4x` (8px); `rd:100%` for a circle or `rd:9999px` for a pill (there is no `full` value) |
 | `border`, `border-gray-200` | `border-width:1`, `border-color:gray-200` (preflight supplies the solid style) |
 | `border-none`, `outline-none` | `border-width:0`, `outline-style:none` (`border:none` and `outline:none` do not match) |
 | `shadow-md`, `shadow-none` | `shadow:1x…6x` by size, `shadow:none` (no `sm`/`md`/`lg` names) |
@@ -367,9 +367,8 @@ produced them:
   [Semantic roles and custom palettes](#semantic-roles-and-custom-palettes).
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.
-- `full` is not a TeaCSS value: `w:full`, `h:full`, `max-w:full`, `rd:full`,
-  and `transition:full` all match nothing. Write the CSS value instead —
-  `w:100%`, `rd:9999px`, `transition:all`.
-- A fraction is always a percentage of the containing block, never a spacing
-  multiplier: `m:1/2` and `w:1/2` are both `50%`. Length-only properties such
-  as `scroll-m:` reject fractions entirely.
+- `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`
+  match nothing. Write the CSS value: `w:100%`, `rd:100%`, `transition:all`.
+- A fraction is always a containing-block percentage, never a spacing
+  multiplier — `m:1/2` and `w:1/2` are both `50%`. Length-only properties
+  such as `scroll-m:` reject fractions.
