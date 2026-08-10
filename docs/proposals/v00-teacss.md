@@ -401,7 +401,7 @@ inside every resolved class.
 
 Every recipe function carries a read-only, non-enumerable, deep-frozen
 `config` introspection snapshot; the `RecipeIntrospection` type is exported
-from both `@teacss/classes` and the default `teacss` entry: `slots` lists the
+from both `@teacss/classes` and the default `teacss` entry: `anatomy` lists the
 declared `className` object keys (empty for single-element recipes),
 `variants` maps each axis to its choice names, `defaultVariants` reports
 declared defaults with booleans normalized to `"true"`/`"false"`, and

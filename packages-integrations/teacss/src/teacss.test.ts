@@ -192,7 +192,7 @@ describe("teacss meta-package", () => {
     });
     const introspection: RecipeIntrospection = badge.config;
 
-    expect(introspection.slots).toEqual([]);
+    expect(introspection.anatomy).toEqual([]);
     expect(introspection.variants).toEqual({ size: ["small", "large"] });
     expect(introspection.defaultVariants).toEqual({ size: "small" });
     expect(introspection.compoundVariantCount).toEqual(0);
