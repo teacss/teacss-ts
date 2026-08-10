@@ -43,7 +43,7 @@ type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelect
 /**
  * Read-only introspection snapshot carried by every recipe function so
  * tooling (dead-token guards, docs generators, Storybook controls) can
- * enumerate the variant space without parsing source. `slots` lists the
+ * enumerate the variant space without parsing source. `anatomy` lists the
  * declared `className` object keys (empty for single-element recipes),
  * `variants` maps each axis to its choice names, `defaultVariants` reports
  * declared defaults (booleans in their normalized `"true"`/`"false"`
@@ -51,7 +51,7 @@ type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelect
  * entries.
  */
 export interface RecipeIntrospection {
-  readonly slots: readonly string[];
+  readonly anatomy: readonly string[];
   readonly variants: Readonly<Record<string, readonly string[]>>;
   readonly defaultVariants: Readonly<Record<string, string>>;
   readonly compoundVariantCount: number;
@@ -921,7 +921,7 @@ function buildRecipeIntrospection(plan: CompiledPlan): RecipeIntrospection {
     if (typeof state === "string") setIntrospectionField(defaults, plan.variants[index].name, state);
   }
   return Object.freeze({
-    slots: Object.freeze([...plan.slotNames]),
+    anatomy: Object.freeze([...plan.slotNames]),
     variants: Object.freeze(variants),
     defaultVariants: Object.freeze(defaults),
     compoundVariantCount: plan.compounds.length,

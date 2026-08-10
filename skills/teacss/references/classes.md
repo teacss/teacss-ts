@@ -253,7 +253,7 @@ without parsing source:
 ```ts
 const introspection: RecipeIntrospection = notice.config;
 
-introspection.slots; // declared className object keys; [] for single-element
+introspection.anatomy; // declared className object keys; [] for single-element
 introspection.variants; // axis -> choice names
 introspection.defaultVariants; // declared defaults; booleans as "true"/"false"
 introspection.compoundVariantCount; // declared compound entry count
