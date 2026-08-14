@@ -79,7 +79,9 @@ const markerValue = (value: string) => {
   if (indirect != null) return indirect;
   if (value === "none") return value;
   const arbitrary = h.bracket(value);
-  return h.url(arbitrary ?? value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  return h.url(value);
 };
 
 function isNonnegativeLengthPercentage(value: string): boolean {

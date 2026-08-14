@@ -20,7 +20,12 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-name:$x", ".container-name\\:\\$x{container-name:var(--x);}");
   assertRule("container-name:inherit", ".container-name\\:inherit{container-name:inherit;}");
   assertRule("container-name:123", "");
-  assertRule("container-name:[sidebar_123]", "");
+  // Raw escape hatch: structural checks only; ident validation binds bare
+  // spellings only, and a lone bracketed dashed ident decodes to var().
+  assertRule("container-name:[sidebar_123]", ".container-name\\:\\[sidebar_123\\]{container-name:sidebar 123;}");
+  assertRule("container-name:[var(--n)]", ".container-name\\:\\[var\\(--n\\)\\]{container-name:var(--n);}");
+  assertRule("container-name:[--card]", ".container-name\\:\\[--card\\]{container-name:var(--card);}");
+  assertRule("container-name:[main_var(--n)]", ".container-name\\:\\[main_var\\(--n\\)\\]{container-name:main var(--n);}");
   assertRule("container-name:default", "");
 
   // css-contain-3 also reserves the query combinators, case-insensitively.
@@ -31,11 +36,11 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-name:Or", "");
   assertRule("container-name:NoT", "");
   assertRule("container-name:NONE", "");
-  assertRule("container-name:[card_and]", "");
-  assertRule("container-name:[card_or]", "");
-  assertRule("container-name:[card_not]", "");
-  assertRule("container-name:[card_none]", "");
-  assertRule("container-name:[and_card]", "");
+  assertRule("container-name:[card_and]", ".container-name\\:\\[card_and\\]{container-name:card and;}");
+  // The reserved-name check still binds the bare spelling; a bare underscore
+  // is part of the ident, not a separator.
+  assertRule("container-name:and", "");
+  assertRule("container-name:[and_card]", ".container-name\\:\\[and_card\\]{container-name:and card;}");
   assertRule("container-name:android", ".container-name\\:android{container-name:android;}");
   assertRule("container-name:nothing", ".container-name\\:nothing{container-name:nothing;}");
 });

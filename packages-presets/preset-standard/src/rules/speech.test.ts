@@ -59,7 +59,14 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-balance:-50", ".voice-balance\\:-50{voice-balance:-50;}");
   assertRule("voice-balance:[-50]", ".voice-balance\\:\\[-50\\]{voice-balance:-50;}");
   assertRule("voice-balance:101", "");
-  assertRule("voice-balance:[101]", "");
+  // Raw escape hatch: brackets emit verbatim; the range check binds bare
+  // spellings only.
+  assertRule("voice-balance:[101]", ".voice-balance\\:\\[101\\]{voice-balance:101;}");
+  assertRule("voice-balance:[+50]", ".voice-balance\\:\\[\\+50\\]{voice-balance:+50;}");
+  assertRule("voice-balance:[left]", ".voice-balance\\:\\[left\\]{voice-balance:left;}");
+  assertRule("voice-balance:[var(--b)]", ".voice-balance\\:\\[var\\(--b\\)\\]{voice-balance:var(--b);}");
+  assertRule("voice-balance:[calc(-50)]", ".voice-balance\\:\\[calc\\(-50\\)\\]{voice-balance:calc(-50);}");
+  assertRule("voice-balance:[left_right]", "");
 
   assertRule("voice-duration:auto", ".voice-duration\\:auto{voice-duration:auto;}");
   assertRule("voice-duration:500", ".voice-duration\\:500{voice-duration:500ms;}");

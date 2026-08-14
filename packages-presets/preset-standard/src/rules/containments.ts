@@ -32,9 +32,12 @@ function resolveContainerName(value: string): string | undefined {
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   if (value === "none" || h.global(value) != null) return value;
-  const candidate = h.bracket(value) ?? value;
-  const names = splitTopLevelWhitespace(candidate);
-  return names.length > 0 && names.every((name) => h.customIdent(name) != null && !reservedContainerNames.has(normalizedCssIdentifier(name))) ? candidate : undefined;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks only (space-separated name list);
+  // the custom-ident and reserved-name checks bind bare spellings only.
+  if (arbitrary != null) return arbitrary;
+  const names = splitTopLevelWhitespace(value);
+  return names.length > 0 && names.every((name) => h.customIdent(name) != null && !reservedContainerNames.has(normalizedCssIdentifier(name))) ? value : undefined;
 }
 
 /**

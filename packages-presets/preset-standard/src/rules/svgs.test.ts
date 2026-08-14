@@ -359,7 +359,11 @@ describe("SVG marker presentation attributes", () => {
   assertRule("marker-start:none", ".marker-start\\:none{marker-start:none;}");
   assertRule("marker-start:url(#arrow-start)", ".marker-start\\:url\\(\\#arrow-start\\){marker-start:url(#arrow-start);}");
   assertRule("marker-start:[url(#arrow-start)]", ".marker-start\\:\\[url\\(\\#arrow-start\\)\\]{marker-start:url(#arrow-start);}");
-  assertRule("marker-start:[foo]", "");
+  // Raw escape hatch: structural checks plus the single-value budget.
+  assertRule("marker-start:[foo]", ".marker-start\\:\\[foo\\]{marker-start:foo;}");
+  assertRule("marker-start:[none]", ".marker-start\\:\\[none\\]{marker-start:none;}");
+  assertRule("marker-end:[var(--m)]", ".marker-end\\:\\[var\\(--m\\)\\]{marker-end:var(--m);}");
+  assertRule("marker-start:[none_url(#a)]", "");
   assertRule("marker-start:$start-marker", ".marker-start\\:\\$start-marker{marker-start:var(--start-marker);}");
   assertRule("marker-start:inherit", ".marker-start\\:inherit{marker-start:inherit;}");
   assertRule("marker-start:arrow", "");

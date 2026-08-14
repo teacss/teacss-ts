@@ -4781,13 +4781,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "container-name": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8444,13 +8444,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "voice-balance": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }

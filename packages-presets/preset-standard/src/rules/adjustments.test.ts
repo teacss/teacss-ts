@@ -68,9 +68,12 @@ describe("color-scheme", () => {
 
   assertRule("color-scheme:[only_dark]", ".color-scheme\\:\\[only_dark\\]{color-scheme:only dark;}");
   assertRule("color-scheme:[light_brand_only]", ".color-scheme\\:\\[light_brand_only\\]{color-scheme:light brand only;}");
-  assertRule("color-scheme:[normal_dark]", "");
-  assertRule("color-scheme:[only]", "");
-  assertRule("color-scheme:[light_foo()]", "");
+  // Raw escape hatch: structural checks only; the scheme algebra binds bare
+  // spellings only.
+  assertRule("color-scheme:[normal_dark]", ".color-scheme\\:\\[normal_dark\\]{color-scheme:normal dark;}");
+  assertRule("color-scheme:[only]", ".color-scheme\\:\\[only\\]{color-scheme:only;}");
+  assertRule("color-scheme:[light_foo()]", ".color-scheme\\:\\[light_foo\\(\\)\\]{color-scheme:light foo();}");
+  assertRule("color-scheme:[var(--s)]", ".color-scheme\\:\\[var\\(--s\\)\\]{color-scheme:var(--s);}");
   assertRule("color-scheme:brand", "");
   assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");
 });
@@ -87,10 +90,13 @@ describe("cursor", () => {
   assertRule("cursor:[url(hand.cur)_4_12,_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)_4_12\\,_pointer\\]{cursor:url(hand.cur) 4 12, pointer;}");
   assertRule("cursor:[image-set(url(hand.cur)_1x),_pointer]", ".cursor\\:\\[image-set\\(url\\(hand\\.cur\\)_1x\\)\\,_pointer\\]{cursor:image-set(url(hand.cur) 1x), pointer;}");
   assertRule("cursor:[image-set(url(hand.cur)_1x)_4_12,_pointer]", ".cursor\\:\\[image-set\\(url\\(hand\\.cur\\)_1x\\)_4_12\\,_pointer\\]{cursor:image-set(url(hand.cur) 1x) 4 12, pointer;}");
-  assertRule("cursor:[url-set(hand.cur),_pointer]", "");
-  assertRule("cursor:[url(hand.cur)]", "");
-  assertRule("cursor:[url(hand.cur)_4,_pointer]", "");
-  assertRule("cursor:[url(hand.cur),_foo]", "");
+  assertRule("cursor:[url-set(hand.cur),_pointer]", ".cursor\\:\\[url-set\\(hand\\.cur\\)\\,_pointer\\]{cursor:url-set(hand.cur), pointer;}");
+  assertRule("cursor:[var(--c)]", ".cursor\\:\\[var\\(--c\\)\\]{cursor:var(--c);}");
+  assertRule("touch-action:[var(--t)_pan-y]", ".touch-action\\:\\[var\\(--t\\)_pan-y\\]{touch-action:var(--t) pan-y;}");
+  assertRule("touch-action:[pan-x_pan-y_pinch-zoom_foo]", "");
+  assertRule("cursor:[url(hand.cur)]", ".cursor\\:\\[url\\(hand\\.cur\\)\\]{cursor:url(hand.cur);}");
+  assertRule("cursor:[url(hand.cur)_4,_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)_4\\,_pointer\\]{cursor:url(hand.cur) 4, pointer;}");
+  assertRule("cursor:[url(hand.cur),_foo]", ".cursor\\:\\[url\\(hand\\.cur\\)\\,_foo\\]{cursor:url(hand.cur), foo;}");
   assertRule("cursor:$x", ".cursor\\:\\$x{cursor:var(--x);}");
 });
 
@@ -137,9 +143,9 @@ describe("touch-action", () => {
 
   assertRule("touch-action:[pan-x_pan-y]", ".touch-action\\:\\[pan-x_pan-y\\]{touch-action:pan-x pan-y;}");
   assertRule("touch-action:[pan-left_pan-up_pinch-zoom]", ".touch-action\\:\\[pan-left_pan-up_pinch-zoom\\]{touch-action:pan-left pan-up pinch-zoom;}");
-  assertRule("touch-action:[pan-left_pan-right]", "");
-  assertRule("touch-action:[auto_pinch-zoom]", "");
-  assertRule("touch-action:[pan-x_foo]", "");
+  assertRule("touch-action:[pan-left_pan-right]", ".touch-action\\:\\[pan-left_pan-right\\]{touch-action:pan-left pan-right;}");
+  assertRule("touch-action:[auto_pinch-zoom]", ".touch-action\\:\\[auto_pinch-zoom\\]{touch-action:auto pinch-zoom;}");
+  assertRule("touch-action:[pan-x_foo]", ".touch-action\\:\\[pan-x_foo\\]{touch-action:pan-x foo;}");
   assertRule("touch-action:$x", ".touch-action\\:\\$x{touch-action:var(--x);}");
 });
 

@@ -133,9 +133,12 @@ function cueValue(value: string) {
 function voiceBalance(value: string) {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  if (!numberRe.test(candidate)) return;
-  const balance = Number(candidate);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // [-100, 100] range check binds the bare spelling only.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  if (!numberRe.test(value)) return;
+  const balance = Number(value);
   return balance >= -100 && balance <= 100 ? balance : undefined;
 }
 

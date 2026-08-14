@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, hyphenToSpace, makeGlobalRules } from "@teacss/rule-helpers";
-import { cssNumberRe, inferNumericFunction, isCssColorValue, isCssTimeValue, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssColorValue, isCssTimeValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveKeyword, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -22,50 +22,34 @@ const printColorAdjustValues = new Set(constants.printColorAdjustValues);
 function resolveColorScheme(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value);
-  if (candidate == null) return;
-  if (candidate === "normal") return candidate;
-  const components = splitTopLevelWhitespace(candidate);
-  if (components.length === 0 || components.filter((component) => component === "only").length > 1) return;
-  const schemes = components.filter((component) => component !== "only");
-  const validScheme = (component: string) => component === "light" || component === "dark" || (component !== "normal" && h.customIdent(component) != null);
-  return schemes.length > 0 && schemes.every(validScheme) ? candidate : undefined;
-}
-
-function isNumberValue(value: string): boolean {
-  if (cssNumberRe.test(value)) return true;
-  const type = inferNumericFunction(value, new Set());
-  return type === "number" || type === "unknown";
-}
-
-function isCursorImage(value: string): boolean {
-  const components = splitTopLevelWhitespace(value);
-  if (components.length !== 1 && components.length !== 3) return false;
-  return /^(?:url|image-set)\(.+\)$/i.test(components[0]) && components.slice(1).every(isNumberValue);
+  // Raw escape hatch: structural checks only (space-separated list grammar).
+  return h.bracket(value) ?? undefined;
 }
 
 function resolveCursor(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
-  if (arbitrary == null) return cursorValues.has(value) ? value : undefined;
-  const items = splitTopLevelCommas(arbitrary);
-  const fallback = items.at(-1);
-  return fallback != null && cursorValues.has(fallback) && items.slice(0, -1).every(isCursorImage) ? arbitrary : undefined;
+  // Raw escape hatch: structural checks only (comma-separated list grammar).
+  if (arbitrary != null) return arbitrary;
+  return cursorValues.has(value) ? value : undefined;
 }
 
 function resolveTouchAction(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  if (candidate === "auto" || candidate === "none" || candidate === "manipulation") return candidate;
-  const components = splitTopLevelWhitespace(candidate);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the native component budget
+  // (pan-x/pan-y/pinch-zoom combine to at most three components).
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length <= 3 ? arbitrary : undefined;
+  if (value === "auto" || value === "none" || value === "manipulation") return value;
+  const components = splitTopLevelWhitespace(value);
   const horizontal = new Set(["pan-x", "pan-left", "pan-right"]);
   const vertical = new Set(["pan-y", "pan-up", "pan-down"]);
   const horizontalCount = components.filter((component) => horizontal.has(component)).length;
   const verticalCount = components.filter((component) => vertical.has(component)).length;
   const valid = components.length > 0 && components.every((component) => horizontal.has(component) || vertical.has(component) || component === "pinch-zoom") && horizontalCount <= 1 && verticalCount <= 1 && new Set(components).size === components.length;
-  return valid ? candidate : undefined;
+  return valid ? value : undefined;
 }
 
 function resolveInterestDelay(value: string): string | number | undefined {
