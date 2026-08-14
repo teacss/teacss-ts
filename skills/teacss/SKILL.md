@@ -32,8 +32,8 @@ Use this grammar:
 - Use `$name` or `$name|fallback` for a CSS variable value.
 - Keep candidate classes complete and static so source scanning can find
   them. When a class truly cannot appear literally in source (runtime
-  composition, CMS content), declare it in the CSS entry with
-  `@safelist "<tokens>"` instead.
+  composition, CMS content), declare it with `@safelist "<tokens>"` in the
+  CSS entry or an `@source`-matched `.css` file instead.
 - Bare tokens such as `hstack` form a closed preset vocabulary. Do not invent
   bare aliases or assume a prefix accepts a value without checking its
   property reference.

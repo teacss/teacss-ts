@@ -162,15 +162,30 @@ describe("resolveEntryConfig", () => {
     }
   });
 
-  test("@source excludes and non-.css matches register no @shortcut", async () => {
+  test("@safelist declarations in @source-matched .css files register and accumulate", async () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
     try {
       mkdirSync(join(directory, "src"));
-      writeFileSync(join(directory, "src", "legacy.css"), `@shortcut legacy "p:1";\n`);
+      writeFileSync(join(directory, "src", "card.css"), `@safelist "bg-color:red-500 {p:4;m:2}@hover";\n`);
+      const { config } = await resolveEntryConfig(`@source "./src/**/*.css";\n@safelist "p:4@hover m:9";\n@teacss;`, directory);
+
+      // Matched files resolve before the entry's own tokens; duplicates collapse.
+      expect(config.safelist).toEqual(["bg-color:red-500", "p:4@hover", "m:2@hover", "m:9"]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("@source excludes and non-.css matches register no @shortcut or @safelist", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      mkdirSync(join(directory, "src"));
+      writeFileSync(join(directory, "src", "legacy.css"), `@shortcut legacy "p:1";\n@safelist "m:9";\n`);
       writeFileSync(join(directory, "src", "page.html"), `<style>@shortcut markup "p:1";</style>`);
       const { config, sources } = await resolveEntryConfig(`@source "./src/**/*";\n@source "!./src/legacy.css";\n@teacss;`, directory);
 
       expect(config.shortcuts).toEqual(undefined);
+      expect(config.safelist).toEqual(undefined);
       expect(sources).toEqual([]);
     } finally {
       rmSync(directory, { recursive: true, force: true });

@@ -22,30 +22,34 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
   return Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
 }
 
-interface SourceShortcutScan {
+interface SourceDirectiveScan {
   /** `@shortcut` declarations from matched `.css` files, in visit order. */
   shortcuts: EntryShortcut[];
+  /** `@safelist` quoted token lists from matched `.css` files, in visit order. */
+  safelist: string[];
   /** Absolute paths of every matched `.css` file (for watch invalidation). */
   files: string[];
 }
 
 /**
  * Scan `.css` files matched by the entry's `@source` globs for `@shortcut`
- * declarations. Explicit `@source` globs are authoritative (no implicit
- * ignores, like the integrations' content scan); `!`-excluded globs apply,
- * and non-`.css` matches and files already inlined by `@import` are skipped.
- * Files are visited in sorted path order, so within the scan a later path
- * wins a name conflict. Every matched `.css` file is reported — one with no
- * `@shortcut` today can gain one later, so watchers must cover them all.
+ * and `@safelist` declarations. Explicit `@source` globs are authoritative
+ * (no implicit ignores, like the integrations' content scan); `!`-excluded
+ * globs apply, and non-`.css` matches and files already inlined by `@import`
+ * are skipped. Files are visited in sorted path order, so within the scan a
+ * later path wins a shortcut name conflict. Every matched `.css` file is
+ * reported — one with no registering directive today can gain one later, so
+ * watchers must cover them all.
  */
-async function scanSourceShortcuts(sources: EntrySource[], base: string, inlined: string[]): Promise<SourceShortcutScan> {
+async function scanSourceDirectives(sources: EntrySource[], base: string, inlined: string[]): Promise<SourceDirectiveScan> {
   const includes = sources.filter((s) => !s.exclude).map((s) => s.glob);
-  if (includes.length === 0) return { shortcuts: [], files: [] };
+  if (includes.length === 0) return { shortcuts: [], safelist: [], files: [] };
   const ignore = sources.filter((s) => s.exclude).map((s) => s.glob);
   const matched = await glob(includes, { cwd: base, absolute: true, ignore, expandDirectories: false });
   const skip = new Set(inlined);
   const files = matched.filter((file) => file.endsWith(".css") && !skip.has(file)).sort();
   const shortcuts: EntryShortcut[] = [];
+  const safelist: string[] = [];
   for (const file of files) {
     let css: string;
     try {
@@ -53,9 +57,12 @@ async function scanSourceShortcuts(sources: EntrySource[], base: string, inlined
     } catch {
       continue; // raced deletion — the next resolve settles it
     }
-    if (css.includes("@shortcut")) shortcuts.push(...parseEntry(css).shortcuts);
+    if (!css.includes("@shortcut") && !css.includes("@safelist")) continue;
+    const parsed = parseEntry(css);
+    shortcuts.push(...parsed.shortcuts);
+    safelist.push(...parsed.safelist);
   }
-  return { shortcuts, files };
+  return { shortcuts, safelist, files };
 }
 
 /**
@@ -68,10 +75,11 @@ async function scanSourceShortcuts(sources: EntrySource[], base: string, inlined
  * Unconditional local `@import` statements are followed first, so entry
  * directives in imported CSS files take effect at the import's position and
  * the imported files join `sources` for watch invalidation.
- * `.css` files matched by `@source` also register their `@shortcut`
- * declarations (only `@shortcut` — other entry directives stay entry/import
- * scoped): they resolve before the entry's own text, so the entry and its
- * `@import`s win name conflicts, and the matched files join `sources`.
+ * `.css` files matched by `@source` also register their `@shortcut` and
+ * `@safelist` declarations (only those two — other entry directives stay
+ * entry/import scoped): they resolve before the entry's own text, so the
+ * entry and its `@import`s win shortcut name conflicts while safelist
+ * tokens accumulate, and the matched files join `sources`.
  * `base` is the entry file's directory (for `@preset` relative specifiers and
  * `@import` resolution).
  */
@@ -79,7 +87,7 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
   const imports = expandEntryImports(entryCss, base);
   const entry = parseEntry(imports.css);
 
-  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceShortcuts(entry.sources, base, imports.files)]);
+  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files)]);
   const presets = resolvedPresets.presets;
 
   // Discover the theme's scale namespaces from the resolved presets, then map
@@ -90,12 +98,12 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
 
-  // Source-scanned shortcuts resolve first so the entry (and its @imports) win
-  // name conflicts over `@source`-matched `.css` declarations.
+  // Source-scanned declarations resolve first: the entry (and its @imports)
+  // win shortcut name conflicts, while safelist tokens just accumulate.
   const shortcutDecls = [...sourceScan.shortcuts, ...entry.shortcuts];
   const shortcuts = Object.fromEntries(shortcutDecls.map(({ name, expansion }) => [name, expansion]));
 
-  const safelist = [...new Set(entry.safelist.flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
+  const safelist = [...new Set([...sourceScan.safelist, ...entry.safelist].flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
 
   return {
     // No `@source` leaves `content` undeclared so integrations keep their
