@@ -14,6 +14,8 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:red/101", "");
   assertRule("bg-color:red/nope", "");
   assertRule("bg-color:current/50", ".bg-color\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
+  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix().
+  assertRule("bg-color:inherit/50", "");
   assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
   assertRule("bg-color:$x|red", ".bg-color\\:\\$x\\|red{background-color:var(--x, red);}");
   assertRule("bg-color:$x|rgb(0,0,0)", ".bg-color\\:\\$x\\|rgb\\(0\\,0\\,0\\){background-color:var(--x, rgb(0,0,0));}");

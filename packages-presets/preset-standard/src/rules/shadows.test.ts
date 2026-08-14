@@ -121,6 +121,7 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:red-800/50", ".shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   assertRule("shadow-color:none", "");
   assertRule("shadow-color:none/50", "");
+  assertRule("shadow-color:inherit/50", "");
   assertRule("shadow-color:red/nope", "");
   assertRule("shadow-color:red/101", "");
   assertRule("shadow-color:[red,_blue]", "");

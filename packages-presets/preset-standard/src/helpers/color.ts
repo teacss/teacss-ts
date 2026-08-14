@@ -19,6 +19,8 @@ import type { Theme } from "../types";
 export function resolveStopColor(val: string, theme: Theme): string | undefined {
   const [colorPart, opacity] = splitOpacity(val);
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
+  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix().
+  if (opacity != null && h.global(colorPart) != null) return undefined;
   const resolved = resolveColor(colorPart, theme);
   return resolved != null ? applyOpacity(resolved, opacity) : undefined;
 }
@@ -83,6 +85,8 @@ export function isDefiniteColor(value: string, theme: Theme): boolean {
 export function applyColor(property: string, value: string, theme: Theme, extraKeywords?: ReadonlySet<string>): Record<string, string> | undefined {
   const [colorPart, opacity] = splitOpacity(value);
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
+  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix().
+  if (opacity != null && h.global(colorPart) != null) return undefined;
   const resolved = resolveColor(colorPart, theme, extraKeywords);
   // Invalid palette reference (e.g. `red-20`) — emit no declaration.
   if (resolved == null) return undefined;
