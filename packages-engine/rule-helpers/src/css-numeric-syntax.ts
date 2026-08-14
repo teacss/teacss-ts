@@ -235,6 +235,44 @@ function inferMathExpression(value: string, allowedIdents: ReadonlySet<string>, 
   return result != null && index === value.length ? result : undefined;
 }
 
+/**
+ * The math functions whose result follows only from their argument count and
+ * argument types — no per-function argument grammar. Kept as data so the rule
+ * for each one reads at a glance and a new function is one row.
+ *
+ * `accepts` lists the argument types allowed ("unknown" stands in for a
+ * substitution whose type cannot be resolved statically); `sameType` demands
+ * every argument share one type; `result` is either the produced type, the
+ * first argument's type, or the combination of all of them.
+ */
+interface PlainNumericSignature {
+  arity: readonly number[];
+  accepts?: ReadonlySet<CssNumericType>;
+  sameType?: true;
+  result: CssNumericType | "argument" | "combined";
+}
+
+const numberArgument: ReadonlySet<CssNumericType> = new Set(["number", "unknown"]);
+const numberOrAngleArgument: ReadonlySet<CssNumericType> = new Set(["angle", "number", "unknown"]);
+
+const plainNumericSignatures = new Map<string, PlainNumericSignature>([
+  ["sin", { arity: [1], accepts: numberOrAngleArgument, result: "number" }],
+  ["cos", { arity: [1], accepts: numberOrAngleArgument, result: "number" }],
+  ["tan", { arity: [1], accepts: numberOrAngleArgument, result: "number" }],
+  ["asin", { arity: [1], accepts: numberArgument, result: "angle" }],
+  ["acos", { arity: [1], accepts: numberArgument, result: "angle" }],
+  ["atan", { arity: [1], accepts: numberArgument, result: "angle" }],
+  ["atan2", { arity: [2], sameType: true, result: "angle" }],
+  ["pow", { arity: [2], accepts: numberArgument, result: "number" }],
+  ["sqrt", { arity: [1], accepts: numberArgument, result: "number" }],
+  ["exp", { arity: [1], accepts: numberArgument, result: "number" }],
+  ["log", { arity: [1, 2], accepts: numberArgument, result: "number" }],
+  ["abs", { arity: [1], result: "argument" }],
+  ["sign", { arity: [1], result: "number" }],
+  ["mod", { arity: [2], result: "combined" }],
+  ["rem", { arity: [2], result: "combined" }],
+]);
+
 function inferMathFunction(name: string, args: string, allowedIdents: ReadonlySet<string>, allowAnyIdentifier = false, allowLengthPercentage = false): CssNumericType | undefined {
   if (name === "sibling-count" || name === "sibling-index") return args ? undefined : "number";
   if (isValidArbitrarySubstitutionFunction(name, args)) return "unknown";
@@ -338,15 +376,14 @@ function inferMathFunction(name: string, args: string, allowedIdents: ReadonlySe
 
   const types = inferParts(parts);
   if (types == null) return;
-  if (name === "sin" || name === "cos" || name === "tan") return types.length === 1 && (types[0] === "number" || types[0] === "angle" || types[0] === "unknown") ? "number" : undefined;
-  if (name === "asin" || name === "acos" || name === "atan") return types.length === 1 && (types[0] === "number" || types[0] === "unknown") ? "angle" : undefined;
-  if (name === "atan2") return types.length === 2 && sameNumericType(types) != null ? "angle" : undefined;
-  if (name === "pow") return types.length === 2 && types.every((type) => type === "number" || type === "unknown") ? "number" : undefined;
-  if (name === "sqrt" || name === "exp") return types.length === 1 && (types[0] === "number" || types[0] === "unknown") ? "number" : undefined;
-  if (name === "log") return (types.length === 1 || types.length === 2) && types.every((type) => type === "number" || type === "unknown") ? "number" : undefined;
-  if (name === "abs") return types.length === 1 ? types[0] : undefined;
-  if (name === "sign") return types.length === 1 ? "number" : undefined;
-  if (name === "mod" || name === "rem") return types.length === 2 ? commonNumericType(types, allowLengthPercentage) : undefined;
+  const signature = plainNumericSignatures.get(name);
+  if (!signature) return;
+  if (!signature.arity.includes(types.length)) return;
+  if (signature.accepts && types.some((type) => !signature.accepts!.has(type))) return;
+  if (signature.sameType && sameNumericType(types) == null) return;
+  if (signature.result === "argument") return types[0];
+  if (signature.result === "combined") return commonNumericType(types, allowLengthPercentage);
+  return signature.result;
 }
 
 export function inferNumericFunction(value: string, allowedIdents: ReadonlySet<string>, allowAnyIdentifier = false, allowLengthPercentage = false): CssNumericType | undefined {
