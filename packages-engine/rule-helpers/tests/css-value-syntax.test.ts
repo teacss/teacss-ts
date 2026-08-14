@@ -87,4 +87,37 @@ describe("CSS color facade", () => {
     expect(isCssColorValue("contrast-color()")).toEqual(false);
     expect(isCssColorValue("contrast-color(red, blue)")).toEqual(false);
   });
+
+  // `hsla()` and `oklab()` are registered but no value anywhere in the repo
+  // reaches the validator through them.
+  it("accepts hsla() and oklab() in both channel syntaxes", () => {
+    expect(isCssColorValue("hsla(0, 100%, 50%, 0.5)")).toEqual(true);
+    expect(isCssColorValue("hsla(0 100% 50% / 50%)")).toEqual(true);
+    expect(isCssColorValue("hsla(0, 100%)")).toEqual(false);
+    expect(isCssColorValue("oklab(0.5 0.1 -0.1)")).toEqual(true);
+    expect(isCssColorValue("oklab(0.5 0.1 -0.1 / 50%)")).toEqual(true);
+    expect(isCssColorValue("oklab(0.5 0.1)")).toEqual(false);
+  });
+
+  it("accepts the legacy comma channel syntax without mixing number and percentage", () => {
+    expect(isCssColorValue("rgb(0, 0, 0)")).toEqual(true);
+    expect(isCssColorValue("rgba(0, 0, 0, 0.5)")).toEqual(true);
+    expect(isCssColorValue("rgb(0%, 0%, 0%)")).toEqual(true);
+    expect(isCssColorValue("rgba(0%, 0%, 0%, 50%)")).toEqual(true);
+    expect(isCssColorValue("hsl(0, 100%, 50%)")).toEqual(true);
+    expect(isCssColorValue("rgb(0, 0)")).toEqual(false);
+    // Legacy rgb() takes all numbers or all percentages, never a mix.
+    expect(isCssColorValue("rgb(0, 0%, 0)")).toEqual(false);
+  });
+
+  it("accepts relative color syntax only where the origin and channels fit", () => {
+    expect(isCssColorValue("oklch(from red l c h)")).toEqual(true);
+    expect(isCssColorValue("rgb(from red r g b)")).toEqual(true);
+    expect(isCssColorValue("hsl(from var(--x) h s l)")).toEqual(true);
+    expect(isCssColorValue("lab(from red l a b / 50%)")).toEqual(true);
+    // A channel name that belongs to no color space.
+    expect(isCssColorValue("oklch(from red bogus c h)")).toEqual(false);
+    // device-cmyk() has no relative form.
+    expect(isCssColorValue("device-cmyk(from red c m y k)")).toEqual(false);
+  });
 });
