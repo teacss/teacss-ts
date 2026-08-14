@@ -16,7 +16,7 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-There are no active specs. The v00.67 predictable-rule-contracts spec
-(value-independent Standard prefix ownership, generator/merger footprint
-repairs, and public-guide synchronization) was implemented, folded into v00,
-and removed; it remains available through Git history.
+- [`v00.68-uniform-acceptance-contracts.md`](v00.68-uniform-acceptance-contracts.md)
+  — accepted P1 contract unifying escape-hatch validation (structural +
+  native arity only), slot CSS-wide rejection, and full CSS number grammar
+  across every Standard rule, with the audited alignment repairs.
