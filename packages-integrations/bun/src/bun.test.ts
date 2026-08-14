@@ -30,7 +30,10 @@ function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>
 // seconds while the suite runs 12-way parallel. The wait budget stays under the
 // per-test timeout so a slow rebuild reports which condition never held instead
 // of an opaque timeout.
-const WATCH_BUDGET = 15_000;
+// How long to wait for a filesystem watch event, not an assertion about speed:
+// native recursive watchers delay (and sometimes drop) notifications when the
+// suite runs 12-way parallel, so this only bounds a hang.
+const WATCH_BUDGET = 30_000;
 setDefaultTimeout(20_000);
 
 async function waitUntil(predicate: () => boolean, message: string) {

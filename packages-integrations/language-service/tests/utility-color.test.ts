@@ -235,7 +235,9 @@ it("matches generated color metadata across the complete standard autocomplete c
   }
 
   expect(mismatches).toEqual([]);
-}, 15_000);
+  // Resolving the whole standard corpus takes ~6s idle, so a 15s cap left only
+  // ~2x for a loaded 12-way suite. This bounds a hang, not a latency target.
+}, 60_000);
 
 it("coalesces color derivation and caches colorless utilities", async () => {
   let parseCalls = 0;

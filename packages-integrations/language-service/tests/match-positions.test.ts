@@ -184,18 +184,27 @@ describe("getMatchedPositions", () => {
     expect(result.length).toEqual(matched.length);
     expect(result[0]).toEqual([0, matched[0].length, matched[0]]);
     expect(result.at(-1)?.[2]).toEqual(matched.at(-1));
-    expect(performance.now() - started < 250).toEqual(true);
+    // A guard against a per-token rescan of the source, not a latency target.
+    // One indexed pass costs ~85ms here; the budget sits ~35x above that so
+    // JIT tiering and a loaded CI cannot flake it, while rescanning per token
+    // costs many seconds and still trips it.
+    expect(performance.now() - started < 3_000).toEqual(true);
   });
 
   it("filters many strict include ranges without scanning every range per token", () => {
-    const count = 10_000;
+    // Sized so the budget separates the two behaviors with margin on both
+    // sides: indexed lookup costs ~25ms here (a loaded CI inflates that ~20x,
+    // still well under budget), while scanning every range per token costs
+    // ~2s. A smaller input leaves no gap — at 10k the quadratic path finishes
+    // in ~500ms, close enough to the inflated linear cost to be unusable.
+    const count = 20_000;
     const code = Array.from({ length: count }, () => "p:4").join(" ");
     const started = performance.now();
 
     const result = getMatchedPositions(code, ["p:4"], [], { includeRegex: [/p:4/g] });
 
     expect(result.length).toEqual(count);
-    expect(performance.now() - started < 100).toEqual(true);
+    expect(performance.now() - started < 1_000).toEqual(true);
   });
 
   it("matches many Pug shorthand classes without scanning every candidate per token", () => {
@@ -208,6 +217,8 @@ describe("getMatchedPositions", () => {
     expect(result.length).toEqual(matched.length);
     expect(result[0]?.[2]).toEqual(matched[0]);
     expect(result.at(-1)?.[2]).toEqual(matched.at(-1));
+    // Left at 250ms deliberately: one pass costs ~4ms while scanning every
+    // candidate per token costs ~360ms, so this budget sits between them.
     expect(performance.now() - started < 250).toEqual(true);
   });
 

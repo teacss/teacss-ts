@@ -277,7 +277,10 @@ describe("teacss meta-package", () => {
     expect(declaration).not.toContain("declare const dr");
     expect(declaration).not.toContain("defineVariants");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
-  });
+    // Whichever declaration test runs first pays a full TypeScript program
+    // build, which alone approaches the default 5s timeout and exceeds it once
+    // the suite runs 12-way parallel.
+  }, 60_000);
 
   it("resolves the icon merger from workspace source before packages are built", () => {
     const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
@@ -305,7 +308,7 @@ describe("teacss meta-package", () => {
     expect("defineRecipe" in coreEntry).toEqual(false);
     expect("recipe" in coreEntry).toEqual(false);
     expect("dr" in coreEntry).toEqual(false);
-  });
+  }, 60_000);
 
   it("teacss/preset-standard re-exports the standard preset + config API", () => {
     expect(typeof presetStandard).toEqual("function");

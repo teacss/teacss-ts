@@ -350,9 +350,12 @@ it("keeps repeated unfinished skip regions responsive during inspection", async 
   const start = performance.now();
   await inspector.transform(code, "/a.tsx");
 
-  expect(performance.now() - start < 1_000).toEqual(true);
+  // A guard against rescanning the 10k unfinished regions quadratically, which
+  // costs seconds; the budget stays far above the linear cost so a loaded
+  // 12-way suite cannot flake it. The test timeout only bounds a hang.
+  expect(performance.now() - start < 3_000).toEqual(true);
   expect(extracted).toEqual(code);
-}, 1_000);
+}, 10_000);
 
 it("does not restore an unlinked module after an in-flight extraction", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
