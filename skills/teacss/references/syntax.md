@@ -137,14 +137,16 @@ shortcut mechanism is syntax-neutral. A condition on a shortcut applies to
 the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.
 
-Applications declare their own in the CSS entry with `@shortcut`, which is
+Applications declare their own with `@shortcut` — in the CSS entry, in a
+file it `@import`s, or in any `.css` file matched by `@source` — which is
 also how a repeated utility fragment stays consistent across components:
 
 ```css
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 ```
 
-Later declarations of the same name win. Integrations that construct Core
+Later declarations of the same name win, and the entry with its `@import`s
+wins over `@source`-matched declarations. Integrations that construct Core
 presets may also use the lower-level custom shortcut API (`shortcuts` in a
 programmatic `UserConfig`).
 

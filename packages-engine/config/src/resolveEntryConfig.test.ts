@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveEntryConfig } from "./resolveEntryConfig";
@@ -131,6 +131,80 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const gen = await createGenerator(config);
     expect((await gen.generate("flex", { preflights: false })).matched.size).toBe(0);
+  });
+
+  test("@shortcut declarations in @source-matched .css files register", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      mkdirSync(join(directory, "src"));
+      writeFileSync(join(directory, "src", "card.css"), `@shortcut card-surface "p:2 rd:2x";\n.card { color: red; }\n`);
+      const { config, sources } = await resolveEntryConfig(`@source "./src/**/*.css";\n@teacss;`, directory);
+
+      expect(config.shortcuts).toEqual({ "card-surface": "p:2 rd:2x" });
+      expect(sources).toContain(join(directory, "src", "card.css"));
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("the entry and its @imports win @shortcut name conflicts over @source-matched files", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      mkdirSync(join(directory, "src"));
+      writeFileSync(join(directory, "src", "a.css"), `@shortcut card "p:1";\n@shortcut chip "m:1";\n`);
+      writeFileSync(join(directory, "src", "b.css"), `@shortcut chip "m:2";\n`);
+      const { config } = await resolveEntryConfig(`@source "./src/**/*.css";\n@shortcut card "p:9";\n@teacss;`, directory);
+
+      // Entry beats matched files; among matched files the later path wins.
+      expect(config.shortcuts).toEqual({ card: "p:9", chip: "m:2" });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("@source excludes and non-.css matches register no @shortcut", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      mkdirSync(join(directory, "src"));
+      writeFileSync(join(directory, "src", "legacy.css"), `@shortcut legacy "p:1";\n`);
+      writeFileSync(join(directory, "src", "page.html"), `<style>@shortcut markup "p:1";</style>`);
+      const { config, sources } = await resolveEntryConfig(`@source "./src/**/*";\n@source "!./src/legacy.css";\n@teacss;`, directory);
+
+      expect(config.shortcuts).toEqual(undefined);
+      expect(sources).toEqual([]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("a file both @import-ed and @source-matched registers once, at the import's position", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      writeFileSync(join(directory, "shared.css"), `@shortcut card "p:1";\n`);
+      const { config, sources } = await resolveEntryConfig(`@import "./shared.css";\n@shortcut card "p:9";\n@source "./*.css";\n@teacss;`, directory);
+
+      expect(config.shortcuts).toEqual({ card: "p:9" });
+      expect(sources).toEqual([join(directory, "shared.css")]);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("a shortcut declared in an @source-matched file generates like an entry shortcut", async () => {
+    const { createGenerator } = await import("@teacss/core");
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    try {
+      writeFileSync(join(directory, "surface.css"), `@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n`);
+      // Base stays `here` so the workspace preset resolves; the glob is absolute.
+      const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
+      const gen = await createGenerator(config);
+      const css = String((await gen.generate(["popup-surface"], { preflights: false, minify: true })).css);
+
+      expect(css).toContain(".popup-surface{padding:calc(var(--spacing) * 1);}");
+      expect(css).toContain(".popup-surface:hover{background-color:var(--color-gray-200);}");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 
   test("runs preset theme and config hooks with and without @custom", async () => {

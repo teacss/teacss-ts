@@ -145,6 +145,7 @@
         "@teacss/core": "workspace:*",
         "consola": "catalog:",
         "jiti": "catalog:",
+        "tinyglobby": "catalog:",
       },
     },
     "packages-engine/core": {

@@ -24,7 +24,8 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "consola": "catalog:",
-    "jiti": "catalog:"
+    "jiti": "catalog:",
+    "tinyglobby": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"

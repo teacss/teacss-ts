@@ -181,7 +181,12 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   recursively (cycle- and duplicate-safe): entry directives in imported
   files take effect at the import's position, relative `@preset`/`@source`
   paths rebase from the imported file's directory, and imported files join
-  the config `sources` for watch invalidation. Conditional imports, URLs,
+  the config `sources` for watch invalidation. `.css` files matched by
+  `@source` globs also register their `@shortcut` declarations — only
+  `@shortcut`; other entry directives stay entry/import scoped. Matched
+  files resolve in sorted path order before the entry's own declarations,
+  so the entry and its imports win name conflicts, and every matched `.css`
+  file joins the config `sources`. Conditional imports, URLs,
   and missing files stay native. A bare `@teacss` inside an imported file
   does not mark the entry insertion point. Entry directives that stray into
   non-entry stylesheets are stripped from build output by the directives

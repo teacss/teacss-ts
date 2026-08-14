@@ -97,7 +97,8 @@ const badge = recipe({
 TeaCSS, `recipe` creates runtime class recipes.
 
 When the same utility fragment repeats across elements, declare it once as
-an application shortcut in the CSS entry instead of copying the string:
+an application shortcut instead of copying the string — in the CSS entry,
+or in any `.css` file matched by `@source`:
 
 ```css
 @shortcut card-surface "bg-color:gray-150 border-width:1 border-color:gray-500 rd:4x";

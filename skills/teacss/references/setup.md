@@ -81,6 +81,11 @@ The entry is the TeaCSS configuration source:
   import's position, so `@shortcut`, `@safelist`, `@custom`, and `@source`
   declarations can be organized across files. Conditional imports, URLs, and
   missing files remain native CSS.
+- A `@shortcut` in a `.css` file matched by `@source` also registers, so a
+  component stylesheet can declare a shortcut beside its usage. Only
+  `@shortcut` registers this way — `@custom`, `@preset`, and the rest still
+  require the entry or an `@import` — and the entry and its `@import`s win
+  name conflicts with `@source`-matched declarations.
 
 TeaCSS has no `teacss.config.*` and no `@theme` directive.
 
