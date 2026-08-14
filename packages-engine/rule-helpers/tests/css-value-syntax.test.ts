@@ -69,4 +69,22 @@ describe("CSS color facade", () => {
     expect(isCssColorValue("rgb(255, 0, 0) trailing")).toEqual(false);
     expect(isCssColorValue("#12")).toEqual(false);
   });
+
+  // light-dark() and contrast-color() had no coverage anywhere, so their arity
+  // and nested-color rules were unpinned.
+  it("requires light-dark() to take exactly two colors", () => {
+    expect(isCssColorValue("light-dark(white, black)")).toEqual(true);
+    expect(isCssColorValue("light-dark(#fff, #000)")).toEqual(true);
+    expect(isCssColorValue("light-dark(oklch(0.7 0.1 200), red)")).toEqual(true);
+    expect(isCssColorValue("light-dark(white)")).toEqual(false);
+    expect(isCssColorValue("light-dark(white, black, red)")).toEqual(false);
+    expect(isCssColorValue("light-dark(notacolor, black)")).toEqual(false);
+  });
+
+  it("requires contrast-color() to take exactly one color", () => {
+    expect(isCssColorValue("contrast-color(red)")).toEqual(true);
+    expect(isCssColorValue("contrast-color(oklch(0.7 0.1 200))")).toEqual(true);
+    expect(isCssColorValue("contrast-color()")).toEqual(false);
+    expect(isCssColorValue("contrast-color(red, blue)")).toEqual(false);
+  });
 });

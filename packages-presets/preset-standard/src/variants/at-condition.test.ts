@@ -58,6 +58,17 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@[:state(default)]", "");
   assertRule("d:block@[:active-view-transition-type(inherit)]", "");
   assertRule("d:block@[::view-transition-old(revert)]", "");
+  // Argument-bearing pseudos whose validators had no coverage: each rejects an
+  // empty or malformed body and keeps a well-formed one.
+  assertRule("d:block@[:host()]", "");
+  assertRule("d:block@[:host(div)]", ".d\\:block\\@\\[\\:host\\(div\\)\\]:host(div){display:block;}");
+  assertRule("d:block@[:host(.theme-dark)]", ".d\\:block\\@\\[\\:host\\(\\.theme-dark\\)\\]:host(.theme-dark){display:block;}");
+  assertRule("d:block@[:cue()]", "");
+  assertRule("d:block@[:cue(b)]", ".d\\:block\\@\\[\\:cue\\(b\\)\\]:cue(b){display:block;}");
+  assertRule("d:block@[::view-transition-group()]", "");
+  assertRule("d:block@[::view-transition-group(1bad)]", "");
+  assertRule("d:block@[::view-transition-group(card)]", ".d\\:block\\@\\[\\:\\:view-transition-group\\(card\\)\\]::view-transition-group(card){display:block;}");
+  assertRule("d:block@[::view-transition-image-pair(card)]", ".d\\:block\\@\\[\\:\\:view-transition-image-pair\\(card\\)\\]::view-transition-image-pair(card){display:block;}");
   assertRule("d:block@nth-[foo]", "");
   assertRule("d:block@nth-[2n++1]", "");
   assertRule("d:block@data-[x.y=z]", "");

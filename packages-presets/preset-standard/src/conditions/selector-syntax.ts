@@ -430,6 +430,41 @@ function isValidCustomIdentListArgument(value: string): boolean {
   return names.length > 0 && names.every((item) => isValidCustomIdentArgument(item));
 }
 
+/** Pseudos whose argument can nest further selectors, so they draw on the nesting budget. */
+const nestingBudgetedPseudos = new Set(["cue", "cue-region", "has", "host", "nth-child", "nth-last-child", "not", "slotted"]);
+
+type PseudoArgumentValidator = (body: string, nestedDepth: number) => boolean;
+
+/** Build one entry per name in a family that shares a validator. */
+function sharedValidator(names: readonly string[], validate: PseudoArgumentValidator): [string, PseudoArgumentValidator][] {
+  return names.map((name) => [name, validate]);
+}
+
+/**
+ * How each argument-bearing pseudo validates its body; a pseudo absent here
+ * accepts whatever the parenthesis matcher returned. Kept as data so the rule
+ * per pseudo reads at a glance, and so the name lists are allocated once
+ * instead of on every selector check.
+ */
+const pseudoArgumentValidators = new Map<string, PseudoArgumentValidator>([
+  ["not", (body, nestedDepth) => isValidSelectorList(body, true, false, false, nestedDepth)],
+  // `:has()` takes an unforgiving relative selector list; unlike `:is()`/`:where()`
+  // (forgiving lists), an invalid body invalidates the whole selector.
+  ["has", (body, nestedDepth) => isValidSelectorList(body, true, true, false, nestedDepth)],
+  ...sharedValidator(["host", "slotted"], (body, nestedDepth) => isValidCompoundSelector(body, nestedDepth)),
+  ...(["nth-child", "nth-last-child", "nth-of-type", "nth-last-of-type", "nth-col", "nth-last-col"] as const).map((name) => [name, (body: string, nestedDepth: number) => isValidNthArgumentAtDepth(name, body, nestedDepth)] as [string, PseudoArgumentValidator]),
+  ["lang", (body) => isValidLangArgument(body)],
+  ["dir", (body) => dirKeywords.has(consumeSingleIdentifier(body)?.toLowerCase() ?? "")],
+  ["active-view-transition-type", (body) => isValidCustomIdentListArgument(body)],
+  ["part", (body) => isValidPartArgument(body)],
+  ...sharedValidator(["cue", "cue-region"], (body, nestedDepth) => isValidSelectorList(body, false, false, true, nestedDepth)),
+  ...sharedValidator(["highlight", "state"], (body) => isValidCustomIdentArgument(body)),
+  ["picker", (body) => isValidNameArgument(body)],
+  ...sharedValidator(["view-transition-group", "view-transition-image-pair", "view-transition-old", "view-transition-new"], (body) => isValidCustomIdentArgument(body, true)),
+]);
+
+const dirKeywords = new Set(["ltr", "rtl"]);
+
 function consumePseudo(value: string, start: number, depth: number): PseudoResult | undefined {
   const doubleColon = value[start + 1] === ":";
   let nameStart = start + (doubleColon ? 2 : 1);
@@ -451,21 +486,9 @@ function consumePseudo(value: string, start: number, depth: number): PseudoResul
   if (hasForbiddenSelectorToken(body)) return;
 
   const nestedDepth = depth + 1;
-  if (nestedDepth > MAX_SELECTOR_NESTING && ["not", "has", "host", "slotted", "nth-child", "nth-last-child", "cue", "cue-region"].includes(name)) return;
-  if (name === "not" && !isValidSelectorList(body, true, false, false, nestedDepth)) return;
-  // `:has()` takes an unforgiving relative selector list; unlike `:is()`/`:where()`
-  // (forgiving lists), an invalid body invalidates the whole selector.
-  if (name === "has" && !isValidSelectorList(body, true, true, false, nestedDepth)) return;
-  if ((name === "host" || name === "slotted") && !isValidCompoundSelector(body, nestedDepth)) return;
-  if (["nth-child", "nth-last-child", "nth-of-type", "nth-last-of-type", "nth-col", "nth-last-col"].includes(name) && !isValidNthArgumentAtDepth(name, body, nestedDepth)) return;
-  if (name === "lang" && !isValidLangArgument(body)) return;
-  if (name === "dir" && !["ltr", "rtl"].includes(consumeSingleIdentifier(body)?.toLowerCase() ?? "")) return;
-  if (name === "active-view-transition-type" && !isValidCustomIdentListArgument(body)) return;
-  if (name === "part" && !isValidPartArgument(body)) return;
-  if ((name === "cue" || name === "cue-region") && !isValidSelectorList(body, false, false, true, nestedDepth)) return;
-  if ((name === "highlight" || name === "state") && !isValidCustomIdentArgument(body)) return;
-  if (name === "picker" && !isValidNameArgument(body)) return;
-  if (["view-transition-group", "view-transition-image-pair", "view-transition-old", "view-transition-new"].includes(name) && !isValidCustomIdentArgument(body, true)) return;
+  if (nestedDepth > MAX_SELECTOR_NESTING && nestingBudgetedPseudos.has(name)) return;
+  const isValidArgument = pseudoArgumentValidators.get(name);
+  if (isValidArgument && !isValidArgument(body, nestedDepth)) return;
 
   return { end: close + 1, name, pseudoElement };
 }
