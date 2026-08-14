@@ -368,10 +368,13 @@ carries the optical `Nx` ladder paired with `font-size:Nx` (larger steps are
 tighter) plus the width-ordered intent keywords
 `tighter | tight | wide | wider`.
 
-`@teacss/preset-icons` loads qualified Iconify resources and generates pure-CSS
+`@teacss/preset-icons` loads qualified icon resources and generates pure-CSS
 mask or background utilities with no runtime script. Select it with
-`@preset "icons"`. Collection-prefix matching uses a packaged offline catalog,
-including `griddy-icons`, plus configured custom names.
+`@preset "icons"`. It bundles one collection, `lucide`, whose data comes from
+the `@iconify-json/lucide` dependency and resolves as a module import, so
+generation never reaches the network, a registry, or the filesystem. Any other
+collection resolves only from data the caller supplies through `collections`;
+collection-prefix matching uses `lucide` plus those configured names.
 
 `@teacss/preset-articles` provides the fixed semantic-descendant utility
 `article:base` for readable long-form HTML. It emits an explicitly ordered set

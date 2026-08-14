@@ -13,13 +13,12 @@ Add the icon preset and install each Iconify JSON collection used:
 @teacss;
 ```
 
-```sh
-bun add @iconify-json/carbon
-```
+The preset bundles the Lucide set, so there is nothing to install and
+generation never reaches the network:
 
 ```html
-<span class="icon:carbon-sun"></span>
-<span class="icon:carbon-moon@dark"></span>
+<span class="icon:lucide-sun"></span>
+<span class="icon:lucide-moon@dark"></span>
 ```
 
 The only icon class grammar is:
@@ -28,15 +27,20 @@ The only icon class grammar is:
 icon:<collection>-<icon-name>
 ```
 
-The value always includes the collection. Optional `?mask`, `?bg`, or `?auto`
-suffixes override icon mode. Do not generate `i-carbon-sun`,
-`i-carbon:sun`, `icon:carbon:sun`, or custom prefixes.
+The value always includes the collection, so bundled icons are always written
+`icon:lucide-*`. Optional `?mask`, `?bg`, or `?auto` suffixes override icon
+mode. Do not generate `i-lucide-sun`, `i-lucide:sun`, `icon:lucide:sun`, or
+custom prefixes.
+
+`lucide` is the only collection with bundled data. Another collection resolves
+only from data passed to `presetIcons({ collections })`; a collection with
+neither emits nothing.
 
 The CSS helper receives the raw qualified value:
 
 ```css
 .logo {
-  background-image: icon("carbon-sun");
+  background-image: icon("lucide-sun");
 }
 ```
 

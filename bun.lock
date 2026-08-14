@@ -403,11 +403,11 @@
       "name": "@teacss/preset-icons",
       "version": "0.3.8",
       "dependencies": {
+        "@iconify-json/lucide": "catalog:",
         "@iconify/types": "catalog:",
         "@iconify/utils": "catalog:",
         "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
-        "ofetch": "catalog:",
       },
     },
     "packages-presets/preset-standard": {
@@ -434,6 +434,7 @@
   },
   "catalog": {
     "@colordx/core": "^5.5.0",
+    "@iconify-json/lucide": "^1.2.123",
     "@iconify/types": "^2.0.0",
     "@iconify/utils": "^3.1.4",
     "@jridgewell/remapping": "^2.3.5",
@@ -842,6 +843,8 @@
     "@example/react-tailwind": ["@example/react-tailwind@workspace:examples/react-tailwind"],
 
     "@example/react-vite": ["@example/react-vite@workspace:examples/react-vite"],
+
+    "@iconify-json/lucide": ["@iconify-json/lucide@1.2.123", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-0CozmpKXEOEEhltrfT2zt+/t1hez67Y+hM2VJWoIcBKdBrb83VYuKf+b5A0QU9HfQm+RNn2GjFWlTOwi+Ss6IA=="],
 
     "@iconify/types": ["@iconify/types@2.0.0", "", {}, "sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg=="],
 

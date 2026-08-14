@@ -1,16 +1,6 @@
-import { loadIcon } from "@iconify/utils";
-import { createCDNLoader } from "./cdn";
-import { combineLoaders, createCDNFetchLoader, createPresetIcons } from "./core";
-
-export * from "./core";
-
-export const presetIcons = createPresetIcons(async (options) => {
-  const loaders = [loadIcon];
-  const fetcher = options?.customFetch;
-  const cdn = options?.cdn;
-  if (fetcher && cdn) loaders.push(createCDNFetchLoader(fetcher, cdn));
-  else if (cdn) loaders.push(await createCDNLoader(cdn));
-  return combineLoaders(loaders);
-});
-
-export default presetIcons;
+// Node and browser resolve identically now that icon data is bundled: there
+// is no filesystem lookup or CDN fetch left for an environment to differ on.
+// The subpath stays so existing `@teacss/preset-icons/browser` imports keep
+// working.
+export * from "./index";
+export { default } from "./index";

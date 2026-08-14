@@ -179,8 +179,8 @@ cn("p:2@hover", "p:4@hover");
 cn("p:2", "p-x:4!");
 // "p:2 p-x:4!"
 
-cn("icon:carbon-sun", "icon:carbon-moon");
-// "icon:carbon-moon"`;
+cn("icon:lucide-sun", "icon:lucide-moon");
+// "icon:lucide-moon"`;
 
 const componentCnExample = `function Button({
   active,

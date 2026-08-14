@@ -45,7 +45,7 @@ Generation rules:
 - Treat `{…}` grouping as local expansion only; it does not emit CSS itself.
 - Preserve `()` and `[]` literal-region parsing rules.
 - Use `icon:<collection>-<icon-name>` for preset-icons utilities, such as
-  `icon:carbon-sun`; do not invent `i-*`, custom-prefix, or second-colon forms.
+  `icon:lucide-sun`; do not invent `i-*`, custom-prefix, or second-colon forms.
 - Treat unmatched tokens as silent: they emit no CSS and no error. Confirm
   every unfamiliar prefix and value in the bundled property reference before
   writing it, and enable unmatched-token diagnostics (`unmatched: "warn"` /
@@ -79,7 +79,7 @@ Generation rules:
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-articles` | Fixed semantic-descendant utility `article:base` for readable long-form HTML. |
-| `@teacss/preset-icons` | Iconify utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
+| `@teacss/preset-icons` | Bundled `lucide` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 

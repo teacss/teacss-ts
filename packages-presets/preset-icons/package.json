@@ -28,11 +28,11 @@
     "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
+    "@iconify-json/lucide": "catalog:",
     "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",
     "@teacss/classes": "workspace:*",
-    "@teacss/core": "workspace:*",
-    "ofetch": "catalog:"
+    "@teacss/core": "workspace:*"
   },
   "engines": {
     "node": ">=22.12.0"

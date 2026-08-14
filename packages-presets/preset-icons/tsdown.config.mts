@@ -9,7 +9,9 @@ export default defineConfig({
     "src/merge.ts",
   ],
   deps: {
-    neverBundle: ["@iconify/types"],
+    // Icon data stays an installed dependency instead of being copied into the
+    // published bundle, so consumers dedupe and update it like any other package.
+    neverBundle: ["@iconify/types", "@iconify-json/lucide"],
   },
   format: ["esm"],
   sourcemap: false,

@@ -1,9 +1,8 @@
 import { expect, it } from "bun:test";
-import type { IconifyJSON } from "@iconify/types";
 import { createGenerator } from "@teacss/core";
 import * as browserEntry from "./browser";
 import * as nodeEntry from "./index";
-import presetIcons, { createCDNFetchLoader, createPresetIcons, type IconsAPI, icons } from "./index";
+import presetIcons, { type IconsAPI, icons } from "./index";
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
@@ -15,14 +14,42 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-it("recognizes current Iconify collections without dropping legacy names", () => {
-  expect(icons.includes("at-icons")).toEqual(true);
-  expect(icons.includes("ginetex")).toEqual(true);
-  expect(icons.includes("griddy-icons")).toEqual(true);
-  expect(icons.includes("osmic")).toEqual(true);
-  expect(icons.includes("pinhead")).toEqual(true);
-  expect(icons.includes("selfhst")).toEqual(true);
-  expect(icons.includes("bubbles")).toEqual(true);
+it("recognizes lucide as the only collection with bundled data", () => {
+  expect(icons).toEqual(["lucide"]);
+});
+
+it("generates a bundled lucide icon without any loader configuration", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate("icon:lucide-house", { preflights: false });
+
+  expect([...matched]).toEqual(["icon:lucide-house"]);
+  expect(css).toContain("icon\\:lucide-house");
+  expect(css).toContain("data:image/svg+xml");
+  // Lucide strokes with currentColor, so auto mode resolves to mask.
+  expect(css.toLowerCase()).toContain("-webkit-mask");
+  expect(css).toContain("currentColor");
+});
+
+it("resolves a bundled lucide alias to its parent icon", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const alias = await generator.generate("icon:lucide-alarm-check", { preflights: false });
+  const parent = await generator.generate("icon:lucide-alarm-clock-check", { preflights: false });
+
+  expect([...alias.matched]).toEqual(["icon:lucide-alarm-check"]);
+  const aliasSvg = /url\("data:image\/svg\+xml;utf8,([^"]+)"\)/.exec(alias.css)?.[1];
+  const parentSvg = /url\("data:image\/svg\+xml;utf8,([^"]+)"\)/.exec(parent.css)?.[1];
+  expect(aliasSvg).toEqual(parentSvg);
+});
+
+it("emits nothing for a collection without bundled data or a collections entry", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate(["icon:carbon-sun", "icon:mdi-alarm"], { preflights: false, minify: true });
+
+  expect([...matched]).toEqual([]);
+  expect(String(css ?? "")).toEqual("");
 });
 
 it("exposes the same public symbols from Node and browser entries", () => {
@@ -85,16 +112,18 @@ const BG_SVG = '<svg viewBox="0 0 24 24"><path fill="#f00" d="M4 4h16v16H4z"/></
 
 it("uses the longest known collection prefix without data-dependent fallback", async () => {
   const calls: string[] = [];
-  const factory = createPresetIcons(async () => async (collection, name) => {
+  const record = (collection: string) => async (name: string) => {
     calls.push(`${collection}:${name}`);
     return collection === "test" && name === "icons-tea" ? SVG : undefined;
-  });
+  };
   const generator = await createGenerator({
-    presets: [factory({ iconifyCollectionsNames: ["test", "test-icons"] })],
+    presets: [presetIcons({ collections: { test: record("test"), "test-icons": record("test-icons") } })],
   });
 
   const { matched } = await generator.generate("icon:test-icons-tea", { preflights: false });
 
+  // `test-icons` wins the split, so the shorter `test` collection that would
+  // have resolved `icons-tea` is never consulted.
   expect([...matched]).toEqual([]);
   expect(calls).toEqual(["test-icons:tea"]);
 });
@@ -189,13 +218,16 @@ it("registers the configured icon layer priority", async () => {
   expect(generator.config.layers?.glyphs).toEqual(-30);
 });
 
-it("does not initialize a loader for malformed icon names", async () => {
-  let initializations = 0;
-  const factory = createPresetIcons(async () => {
-    initializations++;
-    return async () => SVG;
+it("does not consult a collection loader for malformed icon names", async () => {
+  let calls = 0;
+  const preset = presetIcons({
+    collections: {
+      test: async () => {
+        calls++;
+        return SVG;
+      },
+    },
   });
-  const preset = factory({ collections: { test: { tea: SVG } } });
   const api = preset.api as IconsAPI;
 
   const missingIcon = await api.resolveIcon("test-");
@@ -205,72 +237,28 @@ it("does not initialize a loader for malformed icon names", async () => {
   expect(missingIcon).toEqual(undefined);
   expect(emptySegment).toEqual(undefined);
   expect(extraColon).toEqual(undefined);
-  expect(initializations).toEqual(0);
+  expect(calls).toEqual(0);
 });
 
-it("retries a CDN collection after a transient fetch failure", async () => {
-  let calls = 0;
-  const loader = createCDNFetchLoader(async () => {
-    calls++;
-    if (calls === 1) throw new Error("temporary failure");
-    return {
-      prefix: "academicons",
-      width: 24,
-      height: 24,
-      icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
-    };
-  }, "https://cdn.example/");
-
-  let rejected = false;
-  try {
-    await loader("academicons", "tea", {});
-  } catch {
-    rejected = true;
-  }
-  expect(rejected).toEqual(true);
-
-  const svg = await loader("academicons", "tea", {});
-  expect(calls).toEqual(2);
-  expect(svg?.includes("<svg")).toEqual(true);
-});
-
-it("rejects malformed CDN collection data with a clear error", async () => {
-  const loader = createCDNFetchLoader(async () => ({}) as unknown as IconifyJSON, "https://cdn.example/");
-  let message = "";
-
-  try {
-    await loader("academicons", "tea", {});
-  } catch (error) {
-    message = error instanceof Error ? error.message : String(error);
-  }
-
-  expect(message).toEqual('Invalid Iconify collection data for "academicons"');
-});
-
-it("uses a custom CDN fetcher from the Node entry", async () => {
-  let requestedUrl = "";
+it("resolves a locally supplied collection alongside the bundled data", async () => {
   const generator = await createGenerator({
     presets: [
       presetIcons({
-        cdn: "invalid:///",
-        iconifyCollectionsNames: ["future-icons"],
-        customFetch: async (url) => {
-          requestedUrl = url;
-          return {
+        collections: {
+          "future-icons": () => ({
             prefix: "future-icons",
             width: 24,
             height: 24,
             icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
-          };
+          }),
         },
       }),
     ],
   });
 
-  const { matched } = await generator.generate("icon:future-icons-tea", { preflights: false });
+  const { matched } = await generator.generate(["icon:future-icons-tea", "icon:lucide-house"], { preflights: false });
 
-  expect([...matched]).toEqual(["icon:future-icons-tea"]);
-  expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+  expect([...matched].sort()).toEqual(["icon:future-icons-tea", "icon:lucide-house"]);
 });
 
 it("calls a missing custom collection loader only once in the Node entry", async () => {
@@ -294,70 +282,31 @@ it("calls a missing custom collection loader only once in the Node entry", async
   expect(calls).toEqual(1);
 });
 
-it("initializes one icon loader for concurrent icon rules", async () => {
-  const loaderStarted = deferred<void>();
-  const releaseLoader = deferred<void>();
-  let initializations = 0;
-  const factory = createPresetIcons(async () => {
-    initializations++;
-    loaderStarted.resolve();
-    await releaseLoader.promise;
-    return async () => SVG;
-  });
-  const generator = await createGenerator({
-    presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
-  });
+it("resolves concurrent icon rules from the one bundled dataset", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
 
-  const generation = generator.generate("icon:test-one icon:test-two", { preflights: false });
-  await loaderStarted.promise;
-  await Promise.resolve();
-  const concurrentInitializations = initializations;
-  releaseLoader.resolve();
+  const { matched } = await generator.generate("icon:lucide-sun icon:lucide-moon icon:lucide-house", { preflights: false });
 
-  const { matched } = await generation;
-  expect([...matched].sort()).toEqual(["icon:test-one", "icon:test-two"]);
-  expect(concurrentInitializations).toEqual(1);
-  expect(initializations).toEqual(1);
+  expect([...matched].sort()).toEqual(["icon:lucide-house", "icon:lucide-moon", "icon:lucide-sun"]);
 });
 
-it("retries icon loader initialization after a failure", async () => {
-  let initializations = 0;
-  const factory = createPresetIcons(async () => {
-    initializations++;
-    if (initializations === 1) throw new Error("temporary loader failure");
-    return async () => SVG;
-  });
-  const generator = await createGenerator({
-    presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
-  });
-
-  let rejected = false;
-  try {
-    await generator.generate("icon:test-one", { preflights: false });
-  } catch {
-    rejected = true;
-  }
-  expect(rejected).toEqual(true);
-
-  const { matched } = await generator.generate("icon:test-two", { preflights: false });
-  expect([...matched]).toEqual(["icon:test-two"]);
-  expect(initializations).toEqual(2);
-});
-
-it("degrades a failing CDN fetch to a warning instead of aborting generation", async () => {
+it("degrades a throwing collection loader to a warning instead of aborting generation", async () => {
   const generator = await createGenerator({
     presets: [
       presetIcons({
         warn: true,
-        cdn: "https://cdn.example/",
-        customFetch: async (url: string) => {
-          throw new Error(`404 ${url}`);
+        collections: {
+          test: async () => {
+            throw new Error("unreadable collection data");
+          },
         },
       }),
     ],
   });
 
-  const result = await generator.generate(["icon:mdi-alarm", "icon:test-missing"], { preflights: false, minify: true });
-  expect([...result.matched]).toEqual([]);
-  expect(String(result.css ?? "")).toEqual("");
+  const result = await generator.generate(["icon:test-missing", "icon:lucide-house"], { preflights: false, minify: true });
+
+  // The failing collection degrades; the bundled icon still generates.
+  expect([...result.matched]).toEqual(["icon:lucide-house"]);
+  expect(String(result.css ?? "")).toContain("icon\\:lucide-house");
 });

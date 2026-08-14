@@ -11,6 +11,9 @@
 - [Radius Utility Prefix Migration](radius-prefix-migration.md): move Standard
   border-radius classes from the former long-form family to the closed `rd*`
   family without renaming theme or native CSS radius concepts.
+- [Preset Icons Bundled Lucide Migration](preset-icons-lucide-migration.md):
+  the icons preset bundles `lucide` and resolves it offline; move other
+  collections, `cdn`, and `autoInstall` setups onto the `collections` option.
 - [Build Integration Import Migration](build-integration-import-migration.md):
   move applications from retired `teacss/*` adapter facades to the owning
   `@teacss/*` packages.

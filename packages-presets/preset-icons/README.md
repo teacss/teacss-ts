@@ -5,11 +5,16 @@
 ## Purpose
 
 `@teacss/preset-icons` is the official opt-in icon preset for application
-authors who want Iconify assets compiled from
-`icon:<collection>-<icon-name>` classes. It loads installed, custom, or CDN
-collection data, emits icons as CSS masks or backgrounds, and exposes
-icon-specific merge metadata for custom runtime mergers. The generated icons
-require no client-side runtime script.
+authors who want icons compiled from `icon:<collection>-<icon-name>` classes.
+It bundles the Lucide dataset, emits icons as CSS masks or backgrounds, and
+exposes icon-specific merge metadata for custom runtime mergers. The generated
+icons require no client-side runtime script.
+
+Icon data comes from the `@iconify-json/lucide` package this preset depends
+on, so it installs with the preset and resolves as an ordinary module import.
+**Generation never reaches the network**: there is no CDN fetch, no registry
+install, and no filesystem probing for collection packages. A build works
+fully offline.
 
 This package owns only the icon vocabulary and its loading behavior:
 `@teacss/core` owns parsing and CSS generation,
@@ -26,43 +31,52 @@ None of those other preset vocabularies are bundled here.
 ```
 
 The `icons` short name works with either the application-facing `teacss`
-package or a direct `@teacss/preset-icons` installation.
+package or a direct `@teacss/preset-icons` installation. Nothing else to
+install or configure — the bundled data resolves immediately.
 
 ```html
-<span class="icon:carbon-sun"></span>
-<span class="icon:carbon-moon@dark"></span>
+<span class="icon:lucide-sun"></span>
+<span class="icon:lucide-moon@dark"></span>
 ```
 
 The only utility grammar is `icon:<collection>-<icon-name>`. The value must
-include its Iconify collection. When collection names overlap, the longest
-known collection prefix determines the split and TeaCSS loads that collection
-only; missing icons do not fall back to a shorter collection name.
-Collection-prefix matching uses the preset's packaged, offline Iconify catalog
-(including `griddy-icons`) plus configured custom names; it does not perform
-runtime catalog discovery.
+include its collection, so bundled icons are always written `icon:lucide-*`.
+When collection names overlap, the longest known collection prefix determines
+the split and TeaCSS loads that collection only; missing icons do not fall
+back to a shorter collection name.
 
 `mode: "auto"` chooses a mask for `currentColor` icons and a background image
-for multicolor icons. Override one icon with `?mask`, `?bg`, or `?auto`, for
-example `icon:carbon-sun?mask`.
+for multicolor icons. Lucide strokes with `currentColor`, so its icons resolve
+to masks and take their color from the surrounding text. Override one icon
+with `?mask`, `?bg`, or `?auto`, for example `icon:lucide-sun?bg`.
 
-Install the Iconify collections you use, such as `@iconify-json/carbon`. CSS
-integrations also resolve the raw qualified name through `icon(...)`:
+CSS integrations also resolve the raw qualified name through `icon(...)`:
 
 ```css
 .logo {
-  background-image: icon("carbon-sun");
+  background-image: icon("lucide-sun");
 }
 ```
 
-When configuring `presetIcons()` with `cdn`, `customFetch` can replace the
-default CDN loader. It receives the complete collection URL and must resolve
-to parsed `IconifyJSON` collection data, not a raw `Response` object.
+### Other collections
 
-Programmatic integrations should use the preset's `api.resolveIcon(name)` so
-they share its configured loader and cache. For lower-level composition,
-`parseIconWithLoader()` resolves a qualified name with one loader,
-`createCDNFetchLoader()` creates the CDN step, and `combineLoaders()` composes
-multiple sources.
+`lucide` is the only collection with bundled data. Add another one by handing
+the preset data it can read locally through `collections` — an inline map, a
+loader function, or a helper such as `FileSystemIconLoader` from
+`@iconify/utils/lib/loader/fs`:
+
+```ts
+import { icons as carbon } from "@iconify-json/carbon";
+
+presetIcons({ collections: { carbon: () => carbon } });
+```
+
+A collection with neither bundled data nor a `collections` entry emits
+nothing. Set `warn: true` to report those tokens during generation.
+
+Programmatic integrations should use the preset's `api.resolveIcon(name)`, which
+resolves a qualified name against the bundled data and the configured
+`collections`.
 
 For runtime class merging, the `/merge` entry exports both a lazy icon-only
 `cn` and the self-contained plugin:
@@ -80,18 +94,18 @@ import {
 
 const cn = createMerger({ plugins: [pluginIcon] });
 
-iconCn("icon:carbon-sun", "icon:not-real-name"); // "icon:not-real-name"
+iconCn("icon:lucide-sun", "icon:not-real-name"); // "icon:not-real-name"
 ```
 
 The application `cn` from `teacss` already composes this plugin with the
 standard vocabulary. The zero-config `cn` from
 `@teacss/preset-standard/merge` remains standard-only. Runtime merging checks
-only the canonical lexical grammar, not whether a collection or icon is
-installed. Canonical nonexistent resources
-merge normally; non-canonical `icon:*` declarations are opaque, so different
-raw strings survive and exact duplicates keep their last position. The bare
-keyword `icon` has no canonical value and is opaque as well.
+only the canonical lexical grammar, not whether a collection or icon exists.
+Canonical nonexistent resources merge normally; non-canonical `icon:*`
+declarations are opaque, so different raw strings survive and exact duplicates
+keep their last position. The bare keyword `icon` has no canonical value and
+is opaque as well.
 
 ## Status
 
-Pre-1.0. Icon output follows the installed Iconify collection data.
+Pre-1.0. Icon output follows the bundled `@iconify-json/lucide` data.

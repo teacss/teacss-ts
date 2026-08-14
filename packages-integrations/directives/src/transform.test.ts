@@ -393,31 +393,14 @@ it("resolves the icon() function from a preset-icons collection", async () => {
   expect(out).not.toContain("icon(");
 });
 
-it("resolves icon() through the preset CDN loader", async () => {
-  let requestedUrl = "";
-  const generator = await createGenerator({
-    presets: [
-      presetIcons({
-        cdn: "invalid:///",
-        iconifyCollectionsNames: ["future-icons"],
-        customFetch: async (url) => {
-          requestedUrl = url;
-          return {
-            prefix: "future-icons",
-            width: 24,
-            height: 24,
-            icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
-          };
-        },
-      }),
-    ],
-  });
-  const code = new MagicString(".a{ background-image: icon('future-icons-tea'); }");
+it("resolves icon() from the bundled lucide data without configuration", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+  const code = new MagicString(".a{ background-image: icon('lucide-house'); }");
 
   await transformDirectives(code, generator as any, {}, "test.css");
 
   expect(code.toString()).toContain("data:image/svg+xml");
-  expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+  expect(code.toString()).not.toContain("icon(");
 });
 
 it("applies a color argument to icon()", async () => {
@@ -456,25 +439,24 @@ it("keeps async function replacements inside their rule while nested @apply reso
 });
 
 it("processes async functions in one nested rule in source order", async () => {
-  const requestedCollections: string[] = [];
+  const events: string[] = [];
+  // The slow collection comes first in source. Sequential processing keeps its
+  // start/end paired; overlapping would let the fast one finish in between.
+  const trace = (collection: string, delay: number) => async () => {
+    events.push(`${collection}:start`);
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    events.push(`${collection}:end`);
+    return ICON_SVG;
+  };
   const generator = await createGenerator({
-    presets: [
-      presetIcons({
-        cdn: "invalid:///",
-        iconifyCollectionsNames: ["aa", "bb"],
-        customFetch: async (url) => {
-          const collection = url.includes("/aa/") ? "aa" : "bb";
-          requestedCollections.push(collection);
-          await new Promise((resolve) => setTimeout(resolve, collection === "aa" ? 20 : 1));
-          throw new Error(`${collection} failed`);
-        },
-      }),
-    ],
+    presets: [presetIcons({ collections: { aa: trace("aa", 20), bb: trace("bb", 1) } })],
   });
   const code = new MagicString('.outer{.a{background:icon("aa-one")};color:red;.b{background:icon("bb-two")}}');
 
-  await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow("aa failed");
-  expect(requestedCollections).toEqual(["aa"]);
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(events).toEqual(["aa:start", "aa:end", "bb:start", "bb:end"]);
+  expect(code.toString()).not.toContain("icon(");
 });
 
 it("resolves the theme() function from the config theme", async () => {

@@ -362,33 +362,15 @@ it("resolves icon() functions from preset-icons collections", async () => {
   expect(result.css).not.toContain("icon(");
 });
 
-it("resolves icon() functions through the preset CDN loader", async () => {
-  let requestedUrl = "";
+it("resolves icon() functions from the bundled lucide data without configuration", async () => {
   const result = await postcss([
     pluginTeacss({
-      configOrPath: {
-        presets: [
-          presetIcons({
-            cdn: "invalid:///",
-            iconifyCollectionsNames: ["future-icons"],
-            customFetch: async (url) => {
-              requestedUrl = url;
-              return {
-                prefix: "future-icons",
-                width: 24,
-                height: 24,
-                icons: { tea: { body: '<path d="M0 0h24v24H0z"/>' } },
-              };
-            },
-          }),
-        ],
-        content: { filesystem: [] },
-      } as any,
+      configOrPath: { presets: [presetIcons()], content: { filesystem: [] } } as any,
     }),
-  ]).process('.x{ background-image: icon("future-icons-tea"); }', { from: "input.css" });
+  ]).process('.x{ background-image: icon("lucide-house"); }', { from: "input.css" });
 
   expect(result.css).toContain("data:image/svg+xml");
-  expect(requestedUrl).toEqual("invalid:///@iconify-json/future-icons/icons.json");
+  expect(result.css).not.toContain("icon(");
 });
 
 it("detects target syntax from the PostCSS tree without serializing the whole stylesheet", async () => {
