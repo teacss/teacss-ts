@@ -190,8 +190,12 @@ function hasExplainedCoreGroups(html) {
   return /<h4\b/.test(core) && /<p\b/.test(core);
 }
 
-function hasCompleteColorReference(html) {
-  return colorReferenceHeadings.every((heading) => html.includes(heading));
+function hasCompleteColorReference(html, requiresGlobalGroup) {
+  // Slot color prefixes reject CSS-wide keywords, so their pages legitimately
+  // carry no "Global keywords" group; require it only when the vocabulary
+  // publishes global rows for the property.
+  const headings = requiresGlobalGroup ? colorReferenceHeadings : colorReferenceHeadings.filter((heading) => heading !== "Global keywords");
+  return headings.every((heading) => html.includes(heading));
 }
 
 function countOccurrences(value, marker) {
@@ -204,7 +208,7 @@ function referencedValues(html) {
   return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeRenderedHtml(match[1])));
 }
 
-export function inspectRenderedStory({ property, kind = "direct", displayName, html, hasDemo, referenceValues, colorReference }) {
+export function inspectRenderedStory({ property, kind = "direct", displayName, html, hasDemo, referenceValues, colorReference, colorReferenceGlobals = true }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
   const hasTokenReference = html.includes('data-token-reference="collapsed"');
@@ -223,7 +227,7 @@ export function inspectRenderedStory({ property, kind = "direct", displayName, h
     if (referenceValues.some((value) => !tokenValues.has(value))) issues.push("Token reference is missing directly named values");
   }
 
-  if (colorReference && !hasCompleteColorReference(html)) issues.push("color Token reference is not grouped like background-color");
+  if (colorReference && !hasCompleteColorReference(html, colorReferenceGlobals)) issues.push("color Token reference is not grouped like background-color");
   return issues;
 }
 
@@ -331,6 +335,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
         hasDemo: Boolean(storyExport.demo),
         referenceValues,
         colorReference: isPaletteReference(storyExport.property, rows),
+        colorReferenceGlobals: rows.some((row) => /:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class)),
       });
 
       pages.push({

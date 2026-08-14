@@ -19,8 +19,9 @@ import type { Theme } from "../types";
 export function resolveStopColor(val: string, theme: Theme): string | undefined {
   const [colorPart, opacity] = splitOpacity(val);
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
-  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix().
-  if (opacity != null && h.global(colorPart) != null) return undefined;
+  // Stops fill custom-property slots, which reject CSS-wide keywords; the
+  // full-surface spellings carry them.
+  if (h.global(colorPart) != null) return undefined;
   const resolved = resolveColor(colorPart, theme);
   return resolved != null ? applyOpacity(resolved, opacity) : undefined;
 }
@@ -85,8 +86,10 @@ export function isDefiniteColor(value: string, theme: Theme): boolean {
 export function applyColor(property: string, value: string, theme: Theme, extraKeywords?: ReadonlySet<string>): Record<string, string> | undefined {
   const [colorPart, opacity] = splitOpacity(value);
   if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
-  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix().
-  if (opacity != null && h.global(colorPart) != null) return undefined;
+  // A CSS-wide keyword is not a <color>, so it cannot enter color-mix(); and
+  // a `--T-*` slot owns one composed component, so CSS-wide keywords stay on
+  // the full-surface spellings.
+  if ((opacity != null || property.startsWith("--")) && h.global(colorPart) != null) return undefined;
   const resolved = resolveColor(colorPart, theme, extraKeywords);
   // Invalid palette reference (e.g. `red-20`) — emit no declaration.
   if (resolved == null) return undefined;

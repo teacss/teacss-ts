@@ -1573,7 +1573,7 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "bg-g": {
@@ -1654,92 +1654,92 @@
         "g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "bg-g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-1-position": {
           "arbitrary": true,
@@ -2021,7 +2021,7 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "border-g": {
@@ -2102,92 +2102,92 @@
         "g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "border-g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-1-position": {
           "arbitrary": true,
@@ -2469,7 +2469,7 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "mask-g": {
@@ -2550,92 +2550,92 @@
         "g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "g-1-position": {
           "arbitrary": true,
@@ -2955,47 +2955,47 @@
         "mask-g-linear-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-linear-1-position": {
           "arbitrary": true,
@@ -3090,47 +3090,47 @@
         "mask-g-radial-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-radial-1-position": {
           "arbitrary": true,
@@ -3225,47 +3225,47 @@
         "mask-g-conic-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-2-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-3-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-4-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-5-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-6-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-7-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-8-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-g-conic-1-angle": {
           "arbitrary": false,
@@ -3367,68 +3367,68 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "mask-t-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-t-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-b-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-b-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-l-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-l-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-r-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-r-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-x-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-x-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-y-1-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-y-9-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "mask-t-1-position": {
           "arbitrary": true,
@@ -4681,13 +4681,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "divide-style": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -4699,13 +4699,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "divide-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     }
@@ -6154,13 +6154,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "scrollbar-thumb": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -6172,13 +6172,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "scrollbar-track": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8612,13 +8612,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "shadow-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8648,13 +8648,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "shadow-outline-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8684,13 +8684,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "shadow-outline-offset-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8720,13 +8720,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "inset-shadow-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8756,13 +8756,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "inset-shadow-outline-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8798,13 +8798,13 @@
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "text-shadow-color": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },

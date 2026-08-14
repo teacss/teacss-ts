@@ -19,10 +19,12 @@ describe("dividers", () => {
   assertRule("divide-x-width:inherit", `:where(.divide-x-width\\:inherit>:not(:last-child)){--T-divide-x-width:inherit;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-style:[wavy]", `:where(.divide-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-style:wavy;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-style:$style", `:where(.divide-style\\:\\$style>:not(:last-child)){--T-divide-style:var(--style);${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-style:inherit", `:where(.divide-style\\:inherit>:not(:last-child)){--T-divide-style:inherit;${DIVIDE_COMPOSITION}}`);
+  // Slot prefixes reject CSS-wide values.
+  assertRule("divide-style:inherit", "");
   assertRule("divide-style:wavy", "");
   assertRule("divide-color:teal-500", `:where(.divide-color\\:teal-500>:not(:last-child)){--T-divide-color:var(--color-teal-500);${DIVIDE_COMPOSITION}}`);
   assertRule("divide-color:inherit/50", "");
+  assertRule("divide-color:inherit", "");
   assertProperties("divide-x", DIVIDE_PROPERTIES);
   assertProperties("divide-y", DIVIDE_PROPERTIES);
   assertProperties("divide-x-width:2", DIVIDE_PROPERTIES);

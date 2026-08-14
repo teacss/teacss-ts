@@ -1567,26 +1567,6 @@
     {
       "class": "scrollbar-thumb:red-500/50",
       "css": "--T-scrollbar-thumb:color-mix(in oklab, var(--color-red-500) 50%, transparent);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-thumb:inherit",
-      "css": "--T-scrollbar-thumb:inherit;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-thumb:initial",
-      "css": "--T-scrollbar-thumb:initial;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-thumb:revert",
-      "css": "--T-scrollbar-thumb:revert;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-thumb:revert-layer",
-      "css": "--T-scrollbar-thumb:revert-layer;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-thumb:unset",
-      "css": "--T-scrollbar-thumb:unset;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
     }
   ],
   "scrollbar-track": [
@@ -3109,26 +3089,6 @@
     {
       "class": "scrollbar-track:red-500/50",
       "css": "--T-scrollbar-track:color-mix(in oklab, var(--color-red-500) 50%, transparent);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-track:inherit",
-      "css": "--T-scrollbar-track:inherit;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-track:initial",
-      "css": "--T-scrollbar-track:initial;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-track:revert",
-      "css": "--T-scrollbar-track:revert;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-track:revert-layer",
-      "css": "--T-scrollbar-track:revert-layer;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
-    },
-    {
-      "class": "scrollbar-track:unset",
-      "css": "--T-scrollbar-track:unset;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
     }
   ],
   "scrollbar-gutter": [

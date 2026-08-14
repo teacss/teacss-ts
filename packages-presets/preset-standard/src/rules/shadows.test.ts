@@ -122,6 +122,11 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:none", "");
   assertRule("shadow-color:none/50", "");
   assertRule("shadow-color:inherit/50", "");
+  // Slot prefixes reject CSS-wide values; box-shadow:/text-shadow: carry them.
+  assertRule("shadow-color:inherit", "");
+  assertRule("inset-shadow-color:unset", "");
+  assertRule("text-shadow-color:inherit", "");
+  assertRule("shadow-outline-color:revert", "");
   assertRule("shadow-color:red/nope", "");
   assertRule("shadow-color:red/101", "");
   assertRule("shadow-color:[red,_blue]", "");

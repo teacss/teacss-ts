@@ -53,8 +53,8 @@ function divideWidth(axis: DivideAxis, value: string | number, selector: Propert
 }
 
 function divideColor(value: string, ctx: RuleContext<Theme>) {
-  const color = applyColor("border-color", value, ctx.theme);
-  const resolved = color?.["border-color"];
+  const color = applyColor("--T-divide-color", value, ctx.theme);
+  const resolved = color?.["--T-divide-color"];
   return typeof resolved === "string" || typeof resolved === "number" ? divideComposition(ctx.symbols.selector, { "--T-divide-color": resolved }) : undefined;
 }
 
@@ -63,7 +63,8 @@ export const dividers: Rule<Theme>[] = [
   [
     /^divide-style:(.+)$/,
     ([, value]: string[], { symbols }: RuleContext<Theme>) => {
-      const style = h.bracket.cssvar.global(value) ?? ((constants.borderStyleValues as readonly string[]).includes(value) ? value : undefined);
+      // Slot prefixes reject CSS-wide values, so no `.global` arm here.
+      const style = h.bracket.cssvar(value) ?? ((constants.borderStyleValues as readonly string[]).includes(value) ? value : undefined);
       return style == null ? undefined : divideComposition(symbols.selector, { "--T-divide-style": style });
     },
     { autocomplete: ["divide-style:(solid|dashed|dotted|double)", "divide-style:[]", "divide-style:<cssvar>"] },

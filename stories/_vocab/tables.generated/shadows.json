@@ -1561,26 +1561,6 @@
     {
       "class": "shadow-color:red-500/50",
       "css": "--T-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "shadow-color:inherit",
-      "css": "--T-shadow-color:inherit;"
-    },
-    {
-      "class": "shadow-color:initial",
-      "css": "--T-shadow-color:initial;"
-    },
-    {
-      "class": "shadow-color:revert",
-      "css": "--T-shadow-color:revert;"
-    },
-    {
-      "class": "shadow-color:revert-layer",
-      "css": "--T-shadow-color:revert-layer;"
-    },
-    {
-      "class": "shadow-color:unset",
-      "css": "--T-shadow-color:unset;"
     }
   ],
   "shadow-outline-width": [
@@ -3145,26 +3125,6 @@
     {
       "class": "shadow-outline-color:red-500/50",
       "css": "--T-shadow-outline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "shadow-outline-color:inherit",
-      "css": "--T-shadow-outline-color:inherit;"
-    },
-    {
-      "class": "shadow-outline-color:initial",
-      "css": "--T-shadow-outline-color:initial;"
-    },
-    {
-      "class": "shadow-outline-color:revert",
-      "css": "--T-shadow-outline-color:revert;"
-    },
-    {
-      "class": "shadow-outline-color:revert-layer",
-      "css": "--T-shadow-outline-color:revert-layer;"
-    },
-    {
-      "class": "shadow-outline-color:unset",
-      "css": "--T-shadow-outline-color:unset;"
     }
   ],
   "shadow-outline-offset": [
@@ -4729,26 +4689,6 @@
     {
       "class": "shadow-outline-offset-color:red-500/50",
       "css": "--T-shadow-outline-offset-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "shadow-outline-offset-color:inherit",
-      "css": "--T-shadow-outline-offset-color:inherit;"
-    },
-    {
-      "class": "shadow-outline-offset-color:initial",
-      "css": "--T-shadow-outline-offset-color:initial;"
-    },
-    {
-      "class": "shadow-outline-offset-color:revert",
-      "css": "--T-shadow-outline-offset-color:revert;"
-    },
-    {
-      "class": "shadow-outline-offset-color:revert-layer",
-      "css": "--T-shadow-outline-offset-color:revert-layer;"
-    },
-    {
-      "class": "shadow-outline-offset-color:unset",
-      "css": "--T-shadow-outline-offset-color:unset;"
     }
   ],
   "inset-shadow": [
@@ -6301,26 +6241,6 @@
     {
       "class": "inset-shadow-color:red-500/50",
       "css": "--T-inset-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "inset-shadow-color:inherit",
-      "css": "--T-inset-shadow-color:inherit;"
-    },
-    {
-      "class": "inset-shadow-color:initial",
-      "css": "--T-inset-shadow-color:initial;"
-    },
-    {
-      "class": "inset-shadow-color:revert",
-      "css": "--T-inset-shadow-color:revert;"
-    },
-    {
-      "class": "inset-shadow-color:revert-layer",
-      "css": "--T-inset-shadow-color:revert-layer;"
-    },
-    {
-      "class": "inset-shadow-color:unset",
-      "css": "--T-inset-shadow-color:unset;"
     }
   ],
   "inset-shadow-outline-width": [
@@ -7885,26 +7805,6 @@
     {
       "class": "inset-shadow-outline-color:red-500/50",
       "css": "--T-inset-shadow-outline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "inset-shadow-outline-color:inherit",
-      "css": "--T-inset-shadow-outline-color:inherit;"
-    },
-    {
-      "class": "inset-shadow-outline-color:initial",
-      "css": "--T-inset-shadow-outline-color:initial;"
-    },
-    {
-      "class": "inset-shadow-outline-color:revert",
-      "css": "--T-inset-shadow-outline-color:revert;"
-    },
-    {
-      "class": "inset-shadow-outline-color:revert-layer",
-      "css": "--T-inset-shadow-outline-color:revert-layer;"
-    },
-    {
-      "class": "inset-shadow-outline-color:unset",
-      "css": "--T-inset-shadow-outline-color:unset;"
     }
   ],
   "text-shadow": [
@@ -9495,26 +9395,6 @@
     {
       "class": "text-shadow-color:red-500/50",
       "css": "--T-text-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
-    },
-    {
-      "class": "text-shadow-color:inherit",
-      "css": "--T-text-shadow-color:inherit;"
-    },
-    {
-      "class": "text-shadow-color:initial",
-      "css": "--T-text-shadow-color:initial;"
-    },
-    {
-      "class": "text-shadow-color:revert",
-      "css": "--T-text-shadow-color:revert;"
-    },
-    {
-      "class": "text-shadow-color:revert-layer",
-      "css": "--T-text-shadow-color:revert-layer;"
-    },
-    {
-      "class": "text-shadow-color:unset",
-      "css": "--T-text-shadow-color:unset;"
     }
   ],
   "box-shadow": [

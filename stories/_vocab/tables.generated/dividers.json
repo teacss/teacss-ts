@@ -121,26 +121,6 @@
     {
       "class": "divide-style:none",
       "css": "--T-divide-style:none;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-style:inherit",
-      "css": "--T-divide-style:inherit;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-style:initial",
-      "css": "--T-divide-style:initial;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-style:revert",
-      "css": "--T-divide-style:revert;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-style:revert-layer",
-      "css": "--T-divide-style:revert-layer;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-style:unset",
-      "css": "--T-divide-style:unset;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
     }
   ],
   "divide-color": [
@@ -1663,26 +1643,6 @@
     {
       "class": "divide-color:red-500/50",
       "css": "--T-divide-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-color:inherit",
-      "css": "--T-divide-color:inherit;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-color:initial",
-      "css": "--T-divide-color:initial;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-color:revert",
-      "css": "--T-divide-color:revert;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-color:revert-layer",
-      "css": "--T-divide-color:revert-layer;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
-    },
-    {
-      "class": "divide-color:unset",
-      "css": "--T-divide-color:unset;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
     }
   ]
 }

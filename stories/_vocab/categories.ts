@@ -381,8 +381,8 @@ export const categories: Record<string, VocabGroup[]> = {
 
   dividers: [
     { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues, kind: "composer" },
-    { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues, kind: "composer", globals: true },
-    { property: "divide-color", prefixes: ["divide-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues, kind: "composer" },
+    { property: "divide-color", prefixes: ["divide-color"], values: colorValues, kind: "composer" },
   ],
 
   containments: [
@@ -483,8 +483,8 @@ export const categories: Record<string, VocabGroup[]> = {
   scrollbars: [
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
     { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: ["auto", "[red_blue]", "$value"], globals: true },
-    { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues, kind: "composer", globals: true },
-    { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues, kind: "composer", globals: true },
+    { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues, kind: "composer" },
+    { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues, kind: "composer" },
     { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "[stable_both-edges]"] },
   ],
 
@@ -644,15 +644,15 @@ export const categories: Record<string, VocabGroup[]> = {
 
   shadows: [
     { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow"], kind: "composer" },
-    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues, kind: "composer" },
     { property: "shadow-outline-width", prefixes: ["shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
-    { property: "shadow-outline-color", prefixes: ["shadow-outline-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "shadow-outline-color", prefixes: ["shadow-outline-color"], values: colorValues, kind: "composer" },
     { property: "shadow-outline-offset", prefixes: ["shadow-outline-offset"], values: c.borderWidthValues, kind: "composer" },
-    { property: "shadow-outline-offset-color", prefixes: ["shadow-outline-offset-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "shadow-outline-offset-color", prefixes: ["shadow-outline-offset-color"], values: colorValues, kind: "composer" },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow"], kind: "composer" },
-    { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues, kind: "composer" },
     { property: "inset-shadow-outline-width", prefixes: ["inset-shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
-    { property: "inset-shadow-outline-color", prefixes: ["inset-shadow-outline-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "inset-shadow-outline-color", prefixes: ["inset-shadow-outline-color"], values: colorValues, kind: "composer" },
     {
       property: "text-shadow",
       prefixes: ["text-shadow"],
@@ -663,7 +663,7 @@ export const categories: Record<string, VocabGroup[]> = {
       tokenBrowserGates: { "text-shadow:[0_1px_2px_3px_red_inset]": "CSS Text Decoration Level 4 spread and inset text shadows have limited browser support." },
       globals: true,
     },
-    { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues, kind: "composer" },
     { property: "box-shadow", prefixes: ["box-shadow"], values: ["[0_1px_2px_red]", "$boxShadow"], kind: "shorthand", globals: true },
   ],
 

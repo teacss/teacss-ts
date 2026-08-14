@@ -90,6 +90,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-color:red-800", `.mask-t-1-color\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
   assertRule("mask-t-1-color:red/101", "");
   assertRule("mask-t-1-color:unset/30", "");
+  assertRule("mask-t-1-color:inherit", "");
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
   assertRule("mask-t-1-position:1e1%", `.mask-t-1-position\\:1e1\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:10%;}`);
   assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
@@ -299,6 +300,7 @@ describe("gradient custom property registrations", () => {
 describe("generated gradient indexed stops", () => {
   assertUtilities("g-1-color:teal-500", ".g-1-color\\:teal-500{--T-g-1-color:var(--color-teal-500);--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);--T-g-1-angle:, var(--T-g-1-color,transparent) var(--T-g-1-at-angle,0%);}");
   assertRule("g-1-color:inherit/50", "");
+  assertRule("g-1-color:inherit", "");
   assertUtilities("g-2-color:cyan-400", ".g-2-color\\:cyan-400{--T-g-2-color:var(--color-cyan-400);--T-g-2-position:, var(--T-g-2-color,transparent) var(--T-g-2-at-position,20%);--T-g-2-angle:, var(--T-g-2-color,transparent) var(--T-g-2-at-angle,20%);}");
   assertUtilities("g-9-position:100%", ".g-9-position\\:100\\%{--T-g-9-at-position:100%;--T-g-9-position:, var(--T-g-9-color,transparent) var(--T-g-9-at-position,100%);}");
   assertUtilities("g-5-color:orange-400", ".g-5-color\\:orange-400{--T-g-5-color:var(--color-orange-400);--T-g-5-position:, var(--T-g-5-color,transparent) var(--T-g-5-at-position,50%);--T-g-5-angle:, var(--T-g-5-color,transparent) var(--T-g-5-at-angle,50%);}");
