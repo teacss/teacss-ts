@@ -24,9 +24,9 @@ export const backgrounds: Rule<Theme>[] = [
 
   // Arbitrary-value / css-var fallbacks.
   // background-position: `bg-position:`. Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
-  [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position:[]" }],
+  [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : h.rem(s)) }), { autocomplete: "bg-position:[]" }],
   makeGlobalValueRule(/^bg-image:(.+)$/, "background-image", "bg-image:[]"),
-  [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-size:[]" }],
+  [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : h.rem(s)) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],
   [/^bg-clip:(.+)$/, ([, s]) => ({ "background-clip": h.bracket.cssvar.global(s) })],
   [/^bg-origin:(.+)$/, ([, s]) => ({ "background-origin": h.bracket.cssvar.global(s) })],

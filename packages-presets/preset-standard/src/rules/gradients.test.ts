@@ -94,6 +94,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
   assertRule("mask-t-1-position:1e1%", `.mask-t-1-position\\:1e1\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:10%;}`);
   assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
+  assertRule("mask-t-1-position:2rpx", "");
   assertRule("mask-t-1-position:4", `.mask-t-1-position\\:4{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:calc(var(--spacing) * 4);}`);
   assertRule("mask-t-1-position:1/2", `.mask-t-1-position\\:1\\/2{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
   assertRule("mask-t-1-position:1/3", `.mask-t-1-position\\:1\\/3{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:33.3333333333%;}`);

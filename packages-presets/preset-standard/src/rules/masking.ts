@@ -23,7 +23,7 @@ export const masking: Rule<Theme>[] = [
   makeGlobalValueRule(/^mask-type:(.+)$/, "mask-type", "mask-type:[]"),
   makeGlobalValueRule(/^mask-mode:(.+)$/, "mask-mode", "mask-mode:[]"),
   makeGlobalValueRule(/^mask-composite:(.+)$/, "mask-composite", "mask-composite:[]"),
-  [/^mask-size:(.+)$/, ([, value]) => ({ "mask-size": h.bracket.cssvar.global.rem(value) }), { autocomplete: "mask-size:[]" }],
-  [/^mask-position:(.+)$/, ([, value]) => ({ "mask-position": h.bracket.cssvar.global.rem(value) }), { autocomplete: "mask-position:[]" }],
+  [/^mask-size:(.+)$/, ([, value]) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : h.rem(value)) }), { autocomplete: "mask-size:[]" }],
+  [/^mask-position:(.+)$/, ([, value]) => ({ "mask-position": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : h.rem(value)) }), { autocomplete: "mask-position:[]" }],
   makeGlobalValueRule(/^mask-image:(.+)$/, "mask-image", "mask-image:[]"),
 ];
