@@ -17,9 +17,9 @@ describe("css speech aural box properties", () => {
   assertRule("pause-after:[var(--t)]", ".pause-after\\:\\[var\\(--t\\)\\]{pause-after:var(--t);}");
   assertRule("pause-after:[calc(1s*2)]", ".pause-after\\:\\[calc\\(1s\\*2\\)\\]{pause-after:calc(1s * 2);}");
   assertRule("pause-before:-1s", "");
-  assertRule("pause-before:[-1s]", "");
+  assertRule("pause-before:[-1s]", ".pause-before\\:\\[-1s\\]{pause-before:-1s;}");
   assertRule("pause-after:-1s", "");
-  assertRule("pause-after:[-1s]", "");
+  assertRule("pause-after:[-1s]", ".pause-after\\:\\[-1s\\]{pause-after:-1s;}");
   // Single <time> only: comma lists stay rejected.
   assertRule("pause-before:[1s,2s]", "");
 
@@ -37,8 +37,8 @@ describe("css speech aural box properties", () => {
   assertRule("rest:none", "");
   assertRule("rest-after:-50", "");
   assertRule("rest-before:-1s", "");
-  assertRule("rest-before:[-1s]", "");
-  assertRule("rest-after:[-1s]", "");
+  assertRule("rest-before:[-1s]", ".rest-before\\:\\[-1s\\]{rest-before:-1s;}");
+  assertRule("rest-after:[-1s]", ".rest-after\\:\\[-1s\\]{rest-after:-1s;}");
 
   assertRule("cue-before:none", ".cue-before\\:none{cue-before:none;}");
   assertRule("cue-before:url(#chime)", ".cue-before\\:url\\(\\#chime\\){cue-before:url(#chime);}");
@@ -75,7 +75,7 @@ describe("css speech speaking and voice properties", () => {
   assertRule("voice-duration:[var(--t)]", ".voice-duration\\:\\[var\\(--t\\)\\]{voice-duration:var(--t);}");
   assertRule("voice-duration:[calc(1s*2)]", ".voice-duration\\:\\[calc\\(1s\\*2\\)\\]{voice-duration:calc(1s * 2);}");
   assertRule("voice-duration:-1s", "");
-  assertRule("voice-duration:[-1s]", "");
+  assertRule("voice-duration:[-1s]", ".voice-duration\\:\\[-1s\\]{voice-duration:-1s;}");
 
   assertRule("voice-family:preserve", ".voice-family\\:preserve{voice-family:preserve;}");
   assertRule("voice-family:male", ".voice-family\\:male{voice-family:male;}");

@@ -22,12 +22,12 @@ describe("perspective", () => {
   assertRule("perspective:50%", "");
 
   assertRule("perspective:[800px]", ".perspective\\:\\[800px\\]{perspective:800px;}");
-  assertRule("perspective:[px]", "");
+  assertRule("perspective:[px]", ".perspective\\:\\[px\\]{perspective:px;}");
   assertRule("perspective:[50vmin]", ".perspective\\:\\[50vmin\\]{perspective:50vmin;}");
-  assertRule("perspective:[-1px]", "");
-  assertRule("perspective:[50%]", "");
+  assertRule("perspective:[-1px]", ".perspective\\:\\[-1px\\]{perspective:-1px;}");
+  assertRule("perspective:[50%]", ".perspective\\:\\[50\\%\\]{perspective:50%;}");
   assertRule("perspective:[calc(100px_+_1rem)]", ".perspective\\:\\[calc\\(100px_\\+_1rem\\)\\]{perspective:calc(100px + 1rem);}");
-  assertRule("perspective:[calc(1deg)]", "");
+  assertRule("perspective:[calc(1deg)]", ".perspective\\:\\[calc\\(1deg\\)\\]{perspective:calc(1deg);}");
   assertRule("perspective:$x", ".perspective\\:\\$x{perspective:var(--x);}");
 
   assertRule("perspective:inherit", ".perspective\\:inherit{perspective:inherit;}");

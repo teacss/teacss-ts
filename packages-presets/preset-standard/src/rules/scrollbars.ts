@@ -6,20 +6,21 @@ import type { Theme } from "../types";
 
 const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
 
-function hasTwoTopLevelValues(value: string) {
+function _hasTwoTopLevelValues(value: string) {
   return splitTopLevelWhitespace(value).length === 2;
 }
 
-function scrollbarColor([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) {
+function scrollbarColor([, value]: RegExpMatchArray) {
   if (value === "auto" || h.global(value) != null) return { "scrollbar-color": value };
 
   const cssVar = h.cssvar(value);
   if (cssVar != null) return { "scrollbar-color": cssVar };
 
-  if (!value.startsWith("[") || !value.endsWith("]")) return undefined;
-  const color = resolveStopColor(value, theme);
-  if (color == null || !hasTwoTopLevelValues(color)) return undefined;
-  return { "scrollbar-color": color };
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the native component budget
+  // (css-scrollbars-1 scrollbar-color: auto | <color>{2}).
+  if (arbitrary == null || splitTopLevelWhitespace(arbitrary).length > 2) return undefined;
+  return { "scrollbar-color": arbitrary };
 }
 
 function scrollbarHalf(part: "thumb" | "track") {

@@ -4,13 +4,13 @@ import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../.
 describe("gap", () => {
   assertRule("gap:2", ".gap\\:2{gap:calc(var(--spacing) * 2);}");
   assertRule("gap:1x", ".gap\\:1x{gap:var(--spacing-1x);}");
-  assertRule("gap:[2]", "");
+  assertRule("gap:[2]", ".gap\\:\\[2\\]{gap:2;}");
   // `gap:` documents no fraction form, so a fraction stays unmatched.
   assertRule("gap:1/2", "");
   assertRule("gap:full", "");
   assertRule("gap:[10px]", ".gap\\:\\[10px\\]{gap:10px;}");
   assertRule("gap:[10px_5%]", ".gap\\:\\[10px_5\\%\\]{gap:10px 5%;}");
-  assertRule("gap:[-10px]", "");
+  assertRule("gap:[-10px]", ".gap\\:\\[-10px\\]{gap:-10px;}");
   assertRule("gap:[10px_5%_2rem]", "");
   assertRule("gap:normal", ".gap\\:normal{gap:normal;}");
   assertRule("gap:$x", ".gap\\:\\$x{gap:var(--x);}");
@@ -46,7 +46,7 @@ describe("gap-row", () => {
   assertRule("gap-row:4", ".gap-row\\:4{row-gap:calc(var(--spacing) * 4);}");
   assertRule("gap-row:1x", ".gap-row\\:1x{row-gap:var(--spacing-1x);}");
   assertRule("gap-row:[10px]", ".gap-row\\:\\[10px\\]{row-gap:10px;}");
-  assertRule("gap-row:[-10px]", "");
+  assertRule("gap-row:[-10px]", ".gap-row\\:\\[-10px\\]{row-gap:-10px;}");
   assertRule("gap-row:normal", ".gap-row\\:normal{row-gap:normal;}");
   assertRule("gap-row:$x", ".gap-row\\:\\$x{row-gap:var(--x);}");
   assertRule("gap-row:inherit", ".gap-row\\:inherit{row-gap:inherit;}");

@@ -219,9 +219,9 @@ describe("border-radius (rd family)", () => {
   assertRule("rd:none", ".rd\\:none{border-radius:0px;}");
   assertRule("rd:[10px]", ".rd\\:\\[10px\\]{border-radius:10px;}");
   assertRule("rd:[10px_20px_30px_40px]", ".rd\\:\\[10px_20px_30px_40px\\]{border-radius:10px 20px 30px 40px;}");
-  assertRule("rd:[-10px]", "");
+  assertRule("rd:[-10px]", ".rd\\:\\[-10px\\]{border-radius:-10px;}");
   assertRule("rd:[10px_20px_30px_40px_50px]", "");
-  assertRule("rd:[1rpx]", "");
+  assertRule("rd:[1rpx]", ".rd\\:\\[1rpx\\]{border-radius:1rpx;}");
   assertRule("rd:$x", ".rd\\:\\$x{border-radius:var(--x);}");
   assertRule("rd:1/2", ".rd\\:1\\/2{border-radius:50%;}");
   assertRule("rd:inherit", ".rd\\:inherit{border-radius:inherit;}");

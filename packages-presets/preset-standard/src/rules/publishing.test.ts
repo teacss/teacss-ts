@@ -42,8 +42,9 @@ describe("multicol longhands", () => {
   assertRule("column-count:0", "");
   assertRule("column-count:-1", "");
   assertRule("column-count:1.5", "");
-  assertRule("column-count:[0]", "");
-  assertRule("column-count:[1.5]", "");
+  // Raw escape hatch: the positive-integer grammar binds bare spellings only.
+  assertRule("column-count:[0]", ".column-count\\:\\[0\\]{column-count:0;}");
+  assertRule("column-count:[1.5]", ".column-count\\:\\[1\\.5\\]{column-count:1.5;}");
   assertRule("column-count:[3]", ".column-count\\:\\[3\\]{column-count:3;}");
 
   assertRule("column-height:auto", ".column-height\\:auto{column-height:auto;}");

@@ -20,13 +20,16 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
+const _fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 
 function resolveFontSize(value: string, theme: Theme): string | number | undefined {
   const themed = resolveStandardThemeVariable(theme, "fontSize", value);
   if (themed != null) return themed;
   if (fontSizeKeywordSet.has(value)) return value;
-  const resolved = h.bracket.cssvar.global.rem(value);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const resolved = h.cssvar.global.rem(value);
   if (resolved == null) return;
   if (typeof resolved === "number" || h.global(resolved) != null) return resolved;
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
@@ -36,7 +39,10 @@ function resolveFontWeight(value: string, theme: Theme): string | number | undef
   const themed = resolveStandardThemeVariable(theme, "fontWeight", value);
   if (themed != null) return themed;
   if (fontWeightKeywordSet.has(value)) return value;
-  const resolved = h.bracket.global.number.cssvar(value);
+  const weightArbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (weightArbitrary != null) return splitTopLevelWhitespace(weightArbitrary).length === 1 ? weightArbitrary : undefined;
+  const resolved = h.global.number.cssvar(value);
   if (resolved == null || typeof resolved === "number") return typeof resolved === "number" && resolved >= 1 && resolved <= 1000 ? resolved : undefined;
   if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
   if (cssNumberRe.test(resolved)) {
@@ -51,7 +57,10 @@ function resolveFontStretch(value: string): string | undefined {
   if (fontStretchKeywordSet.has(value)) return value;
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
-  const candidate = h.bracket(value) ?? h.global(value);
+  const stretchArbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (stretchArbitrary != null) return splitTopLevelWhitespace(stretchArbitrary).length === 1 ? stretchArbitrary : undefined;
+  const candidate = h.global(value);
   if (candidate == null || h.global(candidate) != null) return candidate;
   if (splitTopLevelWhitespace(candidate).length !== 1) return;
   if (cssPercentageRe.test(candidate)) return Number.parseFloat(candidate) >= 0 ? candidate : undefined;
@@ -59,7 +68,7 @@ function resolveFontStretch(value: string): string | undefined {
   return type === "percentage" || type === "unknown" ? candidate : undefined;
 }
 
-function angleWithinObliqueRange(value: string): boolean {
+function _angleWithinObliqueRange(value: string): boolean {
   if (!isCssAngleValue(value)) return false;
   // Same literal shape as `cssAngleRe` (including e-notation) with the number
   // captured; a non-match here is a substitution (var()/calc()) whose angle is
@@ -78,31 +87,35 @@ function resolveFontStyle(value: string): string | undefined {
   if (indirect != null) return indirect;
   const candidate = h.bracket(value);
   if (candidate == null) return;
-  const components = splitTopLevelWhitespace(candidate);
-  return components.length === 2 && components[0] === "oblique" && angleWithinObliqueRange(components[1]) ? candidate : undefined;
+  // Raw escape hatch: structural checks plus the native component budget
+  // (`oblique <angle>?` — two components at most).
+  return splitTopLevelWhitespace(candidate).length <= 2 ? candidate : undefined;
 }
 
 function resolveFontSizeAdjust(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none" || value === "from-font") return value;
-  const candidate = h.bracket(value) ?? value;
-  const components = splitTopLevelWhitespace(candidate);
+  const adjustArbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the native component budget
+  // (`[<metric>]? <number|from-font>` — two components at most).
+  if (adjustArbitrary != null) return splitTopLevelWhitespace(adjustArbitrary).length <= 2 ? adjustArbitrary : undefined;
   const nonnegativeNumber = (component: string) => cssNumberRe.test(component) && Number(component) >= 0;
-  if (components.length === 1) return nonnegativeNumber(components[0]) ? candidate : undefined;
-  return components.length === 2 && fontSizeAdjustMetrics.has(components[0]) && (components[1] === "from-font" || nonnegativeNumber(components[1])) ? candidate : undefined;
+  return nonnegativeNumber(value) ? value : undefined;
 }
 
 function resolveFontPalette(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (!value.startsWith("[") || !value.endsWith("]")) return;
+  // Raw escape hatch: structural checks plus the single-value budget. A lone
+  // dashed ident stays the literal palette name (the property's own grammar),
+  // so decode the bracket without the var() shorthand.
   const candidate = value
     .slice(1, -1)
     .replace(/(^|[^\\])_/g, "$1 ")
     .replace(/\\_/g, "_");
-  if (/^--[-_A-Za-z0-9]+$/.test(candidate)) return candidate;
-  return candidate.startsWith("palette-mix(") && candidate.endsWith(")") ? candidate : undefined;
+  return splitTopLevelWhitespace(candidate).length === 1 ? candidate : undefined;
 }
 
 export const fonts: Rule<Theme>[] = [

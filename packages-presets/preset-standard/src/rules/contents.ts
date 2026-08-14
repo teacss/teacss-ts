@@ -14,7 +14,10 @@ function resolveCounterValue(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none") return value;
-  const candidate = h.bracket(value) ?? value;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks only (repeated name/int pairs).
+  if (arbitrary != null) return arbitrary;
+  const candidate = value;
   const components = splitTopLevelWhitespace(candidate);
   if (components.length === 0) return;
   let hasName = false;

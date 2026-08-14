@@ -16,7 +16,7 @@ describe("line-height (full name only)", () => {
   assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
   assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
   assertRule("line-height:-1", "");
-  assertRule("line-height:[-1px]", "");
+  assertRule("line-height:[-1px]", ".line-height\\:\\[-1px\\]{line-height:-1px;}");
   assertRule("line-height:[1_2]", "");
   assertRule("line-h:none", "");
 
@@ -85,7 +85,7 @@ describe("CSS Rhythm properties", () => {
   assertRule("block-step-size:$step", ".block-step-size\\:\\$step{block-step-size:var(--step);}");
   assertRule("block-step-size:inherit", ".block-step-size\\:inherit{block-step-size:inherit;}");
   assertRule("block-step-size:-4", "");
-  assertRule("block-step-size:[-4px]", "");
+  assertRule("block-step-size:[-4px]", ".block-step-size\\:\\[-4px\\]{block-step-size:-4px;}");
   assertRule("block-step-size:50%", "");
 
   assertRule("block-step-insert:margin-box", ".block-step-insert\\:margin-box{block-step-insert:margin-box;}");
@@ -130,7 +130,7 @@ describe("CSS Rhythm properties", () => {
   assertRule("line-height-step:inherit", ".line-height-step\\:inherit{line-height-step:inherit;}");
   assertRule("line-height-step:none", "");
   assertRule("line-height-step:-4", "");
-  assertRule("line-height-step:[-4px]", "");
+  assertRule("line-height-step:[-4px]", ".line-height-step\\:\\[-4px\\]{line-height-step:-4px;}");
   assertRule("line-height-step:50%", "");
 
   assertMerge(["block-step-size:none", "block-step-size:6"], "block-step-size:6");
@@ -464,8 +464,8 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:digits", ".text-combine-upright\\:digits{text-combine-upright:digits;}");
   assertRule("text-combine-upright:[digits]", ".text-combine-upright\\:\\[digits\\]{text-combine-upright:digits;}");
   assertRule("text-combine-upright:[digits_2]", ".text-combine-upright\\:\\[digits_2\\]{text-combine-upright:digits 2;}");
-  assertRule("text-combine-upright:[digits_1]", "");
-  assertRule("text-combine-upright:[digits_5]", "");
+  assertRule("text-combine-upright:[digits_1]", ".text-combine-upright\\:\\[digits_1\\]{text-combine-upright:digits 1;}");
+  assertRule("text-combine-upright:[digits_5]", ".text-combine-upright\\:\\[digits_5\\]{text-combine-upright:digits 5;}");
   assertRule("text-combine-upright:[digits_2_3]", "");
   assertRule("text-combine-upright:inherit", ".text-combine-upright\\:inherit{text-combine-upright:inherit;}");
   assertMerge(["text-combine-upright:digits", "text-combine-upright:[digits_2]"], "text-combine-upright:[digits_2]");
@@ -504,8 +504,8 @@ describe("initial-letter", () => {
   assertRule("initial-letter:inherit", ".initial-letter\\:inherit{initial-letter:inherit;}");
   assertRule("initial-letter:0", "");
   assertRule("initial-letter:0.5", "");
-  assertRule("initial-letter:[2_0]", "");
-  assertRule("initial-letter:[2_1.5]", "");
+  assertRule("initial-letter:[2_0]", ".initial-letter\\:\\[2_0\\]{initial-letter:2 0;}");
+  assertRule("initial-letter:[2_1.5]", ".initial-letter\\:\\[2_1\\.5\\]{initial-letter:2 1.5;}");
   assertRule("initial-letter:foo", "");
 });
 

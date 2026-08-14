@@ -1582,12 +1582,12 @@
           "global": false
         },
         "g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -1602,12 +1602,12 @@
           "global": false
         },
         "g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -1642,12 +1642,12 @@
           "global": false
         },
         "g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2030,12 +2030,12 @@
           "global": false
         },
         "g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2050,12 +2050,12 @@
           "global": false
         },
         "g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2090,12 +2090,12 @@
           "global": false
         },
         "g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2478,12 +2478,12 @@
           "global": false
         },
         "g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2498,12 +2498,12 @@
           "global": false
         },
         "g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2538,12 +2538,12 @@
           "global": false
         },
         "g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2908,7 +2908,7 @@
           "global": false
         },
         "mask-g-linear-to": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2918,7 +2918,7 @@
           "global": false
         },
         "mask-g-linear-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2933,12 +2933,12 @@
           "global": false
         },
         "mask-g-radial-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-from": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2948,7 +2948,7 @@
           "global": false
         },
         "mask-g-conic-in": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -4656,20 +4656,20 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "divide-x-width": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         },
         "divide-y-width": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -5029,13 +5029,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "column-count": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -7291,13 +7291,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "hyphenate-limit-lines": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8463,13 +8463,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "voice-duration": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8482,13 +8482,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "pause-before": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8500,13 +8500,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "pause-after": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8518,13 +8518,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "rest-before": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -8536,13 +8536,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "rest-after": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -9432,13 +9432,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "drop-shadow": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }

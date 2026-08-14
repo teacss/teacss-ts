@@ -54,6 +54,40 @@ describe("escape hatch sweep", () => {
     expect(missing).toEqual([]);
     expect(staleExclusions).toEqual([]);
   }, 60_000);
+
+  it("brackets are never narrower than the accepted bare spelling of the same value", async () => {
+    const simpleValue = /^[a-z][a-z0-9-]*$/i;
+    const narrower: string[] = [];
+    for (const groups of Object.values(categories)) {
+      for (const group of groups) {
+        if (("bare" in group && group.bare) || !("prefixes" in group)) continue;
+        for (const prefix of group.prefixes ?? []) {
+          if (EXCLUDED_COMPOSED_PREFIXES.has(prefix)) continue;
+          const sample = (group.values as readonly string[]).find((value) => simpleValue.test(value));
+          if (sample == null) continue;
+          const bare = await generator.generate([`${prefix}:${sample}`], { preflights: false, minify: true });
+          if (!String(bare.css ?? "").includes("{")) continue;
+          const bracket = await generator.generate([`${prefix}:[${sample}]`], { preflights: false, minify: true });
+          if (!String(bracket.css ?? "").includes("{")) narrower.push(`${prefix}:[${sample}]`);
+        }
+      }
+    }
+    expect(narrower).toEqual([]);
+  }, 60_000);
+
+  it("no custom-property slot prefix matches a CSS-wide keyword", async () => {
+    const slotGlobals: string[] = [];
+    for (const groups of Object.values(categories)) {
+      for (const group of groups) {
+        if (("bare" in group && group.bare) || !("prefixes" in group)) continue;
+        for (const prefix of group.prefixes ?? []) {
+          const result = await generator.generate([`${prefix}:inherit`], { preflights: false, minify: true });
+          if (/--T-[\w-]*:\s*inherit/.test(String(result.css ?? ""))) slotGlobals.push(`${prefix}:inherit`);
+        }
+      }
+    }
+    expect(slotGlobals).toEqual([]);
+  }, 60_000);
 });
 
 describe("escape hatch direct rules", () => {

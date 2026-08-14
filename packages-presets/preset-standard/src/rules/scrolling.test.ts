@@ -255,7 +255,7 @@ describe("scrollbar", () => {
   assertRule("scrollbar-color:red", "");
   assertRule("scrollbar-color:current", "");
   assertRule("scrollbar-color:rgb(0,0,0)", "");
-  assertRule("scrollbar-color:[red]", "");
+  assertRule("scrollbar-color:[red]", ".scrollbar-color\\:\\[red\\]{scrollbar-color:red;}");
   assertRule("scrollbar-color:[red_blue_green]", "");
   assertRule("scrollbar-color:red-800/50", "");
   assertRule("scrollbar-width:$x", ".scrollbar-width\\:\\$x{scrollbar-width:var(--x);}");

@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules } from "@teacss/rule-helpers";
-import { inferNumericFunction, isCssString, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { inferNumericFunction, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeyword } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import type { Theme } from "../types";
@@ -30,10 +30,10 @@ function resolveNavigationTarget(value: string): string | undefined {
   if (value === "auto") return value;
   const arbitrary = h.bracket(value);
   if (arbitrary == null) return;
+  // Raw escape hatch: structural checks plus the native component budget
+  // (`#target [current | root | <string>]?` — two components at most).
   const components = splitTopLevelWhitespace(arbitrary);
-  if (components.length < 1 || components.length > 2 || !/^#(?:-?[_A-Za-z]|--)[-_A-Za-z0-9]*$/.test(components[0])) return;
-  const target = components[1];
-  return target == null || target === "current" || target === "root" || isCssString(target) ? arbitrary : undefined;
+  return components.length >= 1 && components.length <= 2 ? arbitrary : undefined;
 }
 
 /**

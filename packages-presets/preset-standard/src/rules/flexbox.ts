@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules } from "@teacss/rule-helpers";
-import { cssNumberRe, hasDefiniteNegativeComponent, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssNumberRe, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
+import { cssNumberRe, hasDefiniteNegativeComponent, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssNumberRe, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -62,12 +62,8 @@ function flexShorthandValue(value: string): string | undefined {
 
 function integerValue(value: string): string | undefined {
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) {
-    if (h.global(normalizedCssIdentifier(arbitrary.trim())) != null) return arbitrary;
-    if (/^[+-]?\d+$/.test(arbitrary)) return arbitrary;
-    const type = inferNumericFunction(arbitrary, new Set());
-    return type === "number" || type === "unknown" ? arbitrary : undefined;
-  }
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   return h.cssvar.global(value) ?? (/^[+-]?\d+$/.test(value) ? value : undefined);
 }
 

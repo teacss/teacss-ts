@@ -43,7 +43,8 @@ function perspectiveValue(value: string): string | undefined {
   if (indirect != null) return indirect;
 
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isCssLengthValue(arbitrary) && !isNegativeNumericLiteral(arbitrary) ? arbitrary : undefined;
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
 
   const number = h.number(value);
   if (number != null) return Number(number) >= 0 ? `${number}px` : undefined;

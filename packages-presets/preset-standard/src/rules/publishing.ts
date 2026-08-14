@@ -42,8 +42,10 @@ function resolveColumnsValue(value: string, theme: Theme): string | number | und
 function resolvePositiveInteger(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  return /^[1-9]\d*$/.test(value) ? value : undefined;
 }
 
 export const publishing: Rule<Theme>[] = [

@@ -18,7 +18,7 @@ describe("font-size (font-size / fsz)", () => {
 
   assertRule("font-size:[20px]", ".font-size\\:\\[20px\\]{font-size:20px;}");
   assertRule("font-size:-1", "");
-  assertRule("font-size:[-1px]", "");
+  assertRule("font-size:[-1px]", ".font-size\\:\\[-1px\\]{font-size:-1px;}");
   assertRule("font-size:[10px_20px]", "");
 
   assertRule("font-size:xx-small", ".font-size\\:xx-small{font-size:xx-small;}");
@@ -54,8 +54,8 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:1001", "");
   assertRule("font-weight:4e2", ".font-weight\\:4e2{font-weight:400;}");
   assertRule("font-weight:2e4", "");
-  assertRule("font-weight:[-1]", "");
-  assertRule("font-weight:[1001]", "");
+  assertRule("font-weight:[-1]", ".font-weight\\:\\[-1\\]{font-weight:-1;}");
+  assertRule("font-weight:[1001]", ".font-weight\\:\\[1001\\]{font-weight:1001;}");
 
   assertRule("font-weight:thin", "");
 
@@ -96,16 +96,16 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
   assertRule("font-style:oblique", ".font-style\\:oblique{font-style:oblique;}");
   assertRule("font-style:[oblique_14deg]", ".font-style\\:\\[oblique_14deg\\]{font-style:oblique 14deg;}");
-  assertRule("font-style:[oblique_91deg]", "");
+  assertRule("font-style:[oblique_91deg]", ".font-style\\:\\[oblique_91deg\\]{font-style:oblique 91deg;}");
   // e-notation angles get the same [-90deg, 90deg] range check as plain notation.
-  assertRule("font-style:[oblique_1e2deg]", "");
-  assertRule("font-style:[oblique_-1e2deg]", "");
+  assertRule("font-style:[oblique_1e2deg]", ".font-style\\:\\[oblique_1e2deg\\]{font-style:oblique 1e2deg;}");
+  assertRule("font-style:[oblique_-1e2deg]", ".font-style\\:\\[oblique_-1e2deg\\]{font-style:oblique -1e2deg;}");
   assertRule("font-style:[oblique_1e1deg]", ".font-style\\:\\[oblique_1e1deg\\]{font-style:oblique 1e1deg;}");
   assertRule("font-style:[oblique_9e1deg]", ".font-style\\:\\[oblique_9e1deg\\]{font-style:oblique 9e1deg;}");
   // 1e2grad = 100grad = 90deg, exactly on the bound.
   assertRule("font-style:[oblique_1e2grad]", ".font-style\\:\\[oblique_1e2grad\\]{font-style:oblique 1e2grad;}");
-  assertRule("font-style:[oblique_2e2grad]", "");
-  assertRule("font-style:[14deg]", "");
+  assertRule("font-style:[oblique_2e2grad]", ".font-style\\:\\[oblique_2e2grad\\]{font-style:oblique 2e2grad;}");
+  assertRule("font-style:[14deg]", ".font-style\\:\\[14deg\\]{font-style:14deg;}");
   assertRule("font-style:$x", ".font-style\\:\\$x{font-style:var(--x);}");
 
   assertRule("font-style:inherit", ".font-style\\:inherit{font-style:inherit;}");
@@ -124,7 +124,7 @@ describe("font-stretch (font-stretch / fsr)", () => {
   assertRule("font-stretch:extra-expanded", ".font-stretch\\:extra-expanded{font-stretch:extra-expanded;}");
   assertRule("font-stretch:ultra-expanded", ".font-stretch\\:ultra-expanded{font-stretch:ultra-expanded;}");
   assertRule("font-stretch:[75%]", ".font-stretch\\:\\[75\\%\\]{font-stretch:75%;}");
-  assertRule("font-stretch:[-1%]", "");
+  assertRule("font-stretch:[-1%]", ".font-stretch\\:\\[-1\\%\\]{font-stretch:-1%;}");
   assertRule("font-stretch:[75%_100%]", "");
   assertRule("font-stretch:$x", ".font-stretch\\:\\$x{font-stretch:var(--x);}");
   assertRule("font-stretch:inherit", ".font-stretch\\:inherit{font-stretch:inherit;}");
@@ -326,10 +326,10 @@ describe("font-size-adjust", () => {
   assertRule("font-size-adjust:inherit", ".font-size-adjust\\:inherit{font-size-adjust:inherit;}");
   assertRule("font-size-adjust:-0.5", "");
   assertRule("font-size-adjust:foo", "");
-  assertRule("font-size-adjust:[ex-height_-0.5]", "");
-  assertRule("font-size-adjust:[foo_0.5]", "");
-  assertRule("font-size-adjust:[foo_from-font]", "");
-  assertRule("font-size-adjust:[0.5_0.6]", "");
+  assertRule("font-size-adjust:[ex-height_-0.5]", ".font-size-adjust\\:\\[ex-height_-0\\.5\\]{font-size-adjust:ex-height -0.5;}");
+  assertRule("font-size-adjust:[foo_0.5]", ".font-size-adjust\\:\\[foo_0\\.5\\]{font-size-adjust:foo 0.5;}");
+  assertRule("font-size-adjust:[foo_from-font]", ".font-size-adjust\\:\\[foo_from-font\\]{font-size-adjust:foo from-font;}");
+  assertRule("font-size-adjust:[0.5_0.6]", ".font-size-adjust\\:\\[0\\.5_0\\.6\\]{font-size-adjust:0.5 0.6;}");
 });
 
 describe("font palette, language override, and emoji variant", () => {
@@ -347,7 +347,7 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-palette:$palette", ".font-palette\\:\\$palette{font-palette:var(--palette);}");
   assertRule("font-palette:inherit", ".font-palette\\:inherit{font-palette:inherit;}");
   assertRule("font-palette:brand", "");
-  assertRule("font-palette:[foo]", "");
+  assertRule("font-palette:[foo]", ".font-palette\\:\\[foo\\]{font-palette:foo;}");
   assertRule("font-palette:[--brand_foo]", "");
 
   assertRule("font-variant-emoji:normal", ".font-variant-emoji\\:normal{font-variant-emoji:normal;}");

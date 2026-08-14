@@ -42,9 +42,11 @@ function resolveCustomIdentSequence(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "none") return value;
-  const candidate = h.bracket(value) ?? value;
-  const items = splitTopLevelWhitespace(candidate);
-  return items.length > 0 && items.every((item) => item !== "none" && h.customIdent(item) != null) ? candidate : undefined;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks only (space-separated ident list).
+  if (arbitrary != null) return arbitrary;
+  const items = splitTopLevelWhitespace(value);
+  return items.length > 0 && items.every((item) => item !== "none" && h.customIdent(item) != null) ? value : undefined;
 }
 
 export const transitions: Rule<Theme>[] = [

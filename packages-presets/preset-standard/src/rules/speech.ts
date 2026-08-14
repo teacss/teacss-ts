@@ -119,6 +119,9 @@ function isVoiceVolumeValue(value: string): boolean {
 }
 
 function nonNegativeTime(value: string) {
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 && splitTopLevelCommas(arbitrary).length === 1 ? arbitrary : undefined;
   // These properties take a single <time>; the shared resolver also accepts
   // comma lists (transition-duration style), which are invalid here.
   const resolved = resolveNonnegativeTime(value);

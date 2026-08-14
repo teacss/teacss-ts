@@ -8,11 +8,11 @@ import type { Theme } from "../types";
 const letterSpacingIntentKeywords: Record<string, string> = { tighter: "-0.05em", tight: "-0.025em", wide: "0.025em", wider: "0.05em" };
 
 function nonNegativeLength(value: string): string | undefined {
-  const arbitrary = h.bracket.cssvar.global(value);
-  if (arbitrary != null) {
-    if (h.global(arbitrary) != null || arbitrary.startsWith("var(")) return arbitrary;
-    return splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !isNegativeNumericLiteral(arbitrary) ? arbitrary : undefined;
-  }
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const indirect = h.cssvar.global(value);
+  if (indirect != null) return indirect;
   if (value.startsWith("-") || value.includes("%")) return;
   return h.rem(value);
 }
@@ -21,14 +21,12 @@ function resolveInitialLetter(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   if (value === "normal") return value;
-  const candidate = h.bracket(value) ?? value;
-  const components = splitTopLevelWhitespace(candidate);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the native component budget
+  // (`<number> && [<integer> | drop | raise]?` — two components at most).
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length <= 2 ? arbitrary : undefined;
   const size = (component: string) => cssNumberRe.test(component) && Number(component) >= 1;
-  const sink = (component: string) => /^[1-9]\d*$/.test(component);
-  if (components.length === 1) return size(components[0]) ? candidate : undefined;
-  if (components.length !== 2) return;
-  if (size(components[0]) && (sink(components[1]) || components[1] === "drop" || components[1] === "raise")) return candidate;
-  return (components[0] === "drop" || components[0] === "raise") && size(components[1]) ? candidate : undefined;
+  return size(value) ? value : undefined;
 }
 
 function resolveLineHeight(value: string, theme: Theme): string | number | undefined {
@@ -36,7 +34,10 @@ function resolveLineHeight(value: string, theme: Theme): string | number | undef
   if (value === "1" || value === "normal") return value;
   const themed = resolveStandardThemeVariable(theme, "lineHeight", value);
   if (themed != null) return themed;
-  const resolved = h.bracket.cssvar.global.number.rem(value);
+  const lineHeightArbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (lineHeightArbitrary != null) return splitTopLevelWhitespace(lineHeightArbitrary).length === 1 ? lineHeightArbitrary : undefined;
+  const resolved = h.cssvar.global.number.rem(value);
   if (resolved == null) return;
   if (typeof resolved === "number") return resolved >= 0 ? resolved : undefined;
   if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
@@ -47,7 +48,10 @@ function resolveLineHeight(value: string, theme: Theme): string | number | undef
 }
 
 function resolveInitialLetterWrap(value: string): string | number | undefined {
-  const resolved = h.bracket.cssvar.global.rem(value);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const resolved = h.cssvar.global.rem(value);
   if (resolved == null || typeof resolved === "number") return resolved;
   if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
@@ -64,8 +68,10 @@ function resolveHyphenateLimitChars(value: string): string | undefined {
 function resolveNonNegativeInteger(value: string, keyword?: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null || value === keyword) return indirect ?? value;
-  const candidate = h.bracket(value) ?? value;
-  return /^\d+$/.test(candidate) ? candidate : undefined;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  return /^\d+$/.test(value) ? value : undefined;
 }
 
 function resolveLinePadding(value: string): string | undefined {
@@ -104,9 +110,9 @@ function resolveTextCombineUpright(value: string): string | undefined {
   if (indirect != null) return indirect;
   const candidate = h.bracket(value);
   if (candidate == null) return;
-  const components = splitTopLevelWhitespace(candidate);
-  if (components.length === 1) return components[0] === "digits" ? candidate : undefined;
-  return components.length === 2 && components[0] === "digits" && /^[2-4]$/.test(components[1]) ? candidate : undefined;
+  // Raw escape hatch: structural checks plus the native component budget
+  // (`digits <integer [2,4]>?` — two components at most).
+  return splitTopLevelWhitespace(candidate).length <= 2 ? candidate : undefined;
 }
 
 function resolveTabSize(value: string): string | number | undefined {

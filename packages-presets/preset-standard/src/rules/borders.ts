@@ -153,7 +153,14 @@ function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, 
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isValidRadiusSyntax(arbitrary, maxComponents, allowSlash) ? arbitrary : undefined;
+  if (arbitrary != null) {
+    // Raw escape hatch: structural checks plus the native component budget
+    // (per slash half where the shorthand allows one).
+    const [first, second] = splitTopLevelSlash(arbitrary);
+    if (!allowSlash && second != null) return undefined;
+    const withinBudget = (part: string | undefined) => part == null || (part.length > 0 && splitTopLevelWhitespace(part).length <= maxComponents);
+    return withinBudget(first) && withinBudget(second) && first.length > 0 ? arbitrary : undefined;
+  }
   if (value.startsWith("-") || /rpx$/i.test(value)) return;
   const resolved = h.fraction(value) ?? h.rem(value);
   return resolved != null && isValidRadiusSyntax(String(resolved), maxComponents, allowSlash) ? resolved : undefined;

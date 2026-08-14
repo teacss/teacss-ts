@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { h, hyphenToSpace, makeGlobalRules } from "@teacss/rule-helpers";
-import { isCssColorValue, isCssTimeValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssTimeValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveKeyword, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -73,16 +73,10 @@ function validatedColorHandler(property: "accent-color" | "caret-color") {
 
     const arbitrary = h.bracket(color);
     if (arbitrary != null) {
-      const components = splitTopLevelWhitespace(arbitrary);
-      if (property === "accent-color") {
-        if (components.length !== 1 || (h.global(arbitrary) == null && !isCssColorValue(arbitrary))) return;
-      } else {
-        const first = components[0];
-        const second = components[1];
-        const validFirst = first != null && isCssColorValue(first);
-        const validSecond = second == null || second === "auto" || isCssColorValue(second);
-        if (h.global(arbitrary) == null && (components.length > 2 || !validFirst || !validSecond)) return;
-      }
+      // Raw escape hatch: structural checks plus the native component budget
+      // (accent-color takes one component; caret-color takes up to two).
+      const budget = property === "accent-color" ? 1 : 2;
+      if (splitTopLevelWhitespace(arbitrary).length > budget) return;
     }
 
     return handleColor(match, context);

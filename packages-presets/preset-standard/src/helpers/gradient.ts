@@ -35,6 +35,10 @@ function resolveComponentVariable(value: string, isValidFallback: (fragment: str
 
 export function resolveGradientSideComponent(value: string): string | undefined {
   if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "to"));
+  // Raw escape hatch: the side-or-corner keyword algebra binds bare
+  // spellings only.
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return `to ${arbitrary}`;
   const placement = h.placement(value);
   if (placement == null || placement === "center") return;
   return resolveGradientDirective("to", value);
@@ -42,6 +46,8 @@ export function resolveGradientSideComponent(value: string): string | undefined 
 
 export function resolveGradientFromComponent(value: string): string | undefined {
   if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "from"));
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return `from ${arbitrary}`;
   if (!angleRE.test(value)) return;
   return `from ${value}`;
 }
@@ -74,6 +80,8 @@ export function resolveGradientShapeComponent(value: string): string | undefined
 
 export function resolveGradientInComponent(value: string): string | undefined {
   if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "in"));
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return `in ${arbitrary}`;
   if (COLOR_SPACES.has(value)) return `in ${value}`;
 
   const separator = value.lastIndexOf("-");

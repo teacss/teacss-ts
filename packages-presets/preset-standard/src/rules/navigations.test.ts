@@ -43,8 +43,8 @@ describe("directional navigation", () => {
   assertRule('nav-down:[#next_"sidebar"]', '.nav-down\\:\\[\\#next_\\"sidebar\\"\\]{nav-down:#next "sidebar";}');
   assertRule("nav-up:next", "");
   assertRule("nav-up:[#next_current_root]", "");
-  assertRule("nav-up:[#next_sidebar]", "");
-  assertRule("nav-up:[next_current]", "");
+  assertRule("nav-up:[#next_sidebar]", ".nav-up\\:\\[\\#next_sidebar\\]{nav-up:#next sidebar;}");
+  assertRule("nav-up:[next_current]", ".nav-up\\:\\[next_current\\]{nav-up:next current;}");
 
   assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
 });

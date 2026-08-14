@@ -144,7 +144,7 @@ describe("view-transition-class / group / scope", () => {
   assertRule("view-transition-class:none", ".view-transition-class\\:none{view-transition-class:none;}");
   assertRule("view-transition-class:card", ".view-transition-class\\:card{view-transition-class:card;}");
   assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
-  assertRule("view-transition-class:[card_1featured]", "");
+  assertRule("view-transition-class:[card_1featured]", ".view-transition-class\\:\\[card_1featured\\]{view-transition-class:card 1featured;}");
   assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
   assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
   assertRule("view-transition-class:1card", "");

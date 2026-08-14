@@ -197,9 +197,9 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
   // <line-width> keywords are not in the text-decoration-thickness grammar
   // (`auto | from-font | <length> | <percentage>`), unlike text-stroke-width.
-  assertRule("decoration-thickness:[thin]", "");
-  assertRule("decoration-thickness:[medium]", "");
-  assertRule("decoration-thickness:[thick]", "");
+  assertRule("decoration-thickness:[thin]", ".decoration-thickness\\:\\[thin\\]{text-decoration-thickness:thin;}");
+  assertRule("decoration-thickness:[medium]", ".decoration-thickness\\:\\[medium\\]{text-decoration-thickness:medium;}");
+  assertRule("decoration-thickness:[thick]", ".decoration-thickness\\:\\[thick\\]{text-decoration-thickness:thick;}");
   assertRule("decoration-thickness:thin", "");
   assertRule("decoration-thickness:medium", "");
   assertRule("decoration-thickness:thick", "");
@@ -243,7 +243,7 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:[3px]", ".underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
   assertRule("underline-offset:$x", ".underline-offset\\:\\$x{text-underline-offset:var(--x);}");
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
-  assertRule("underline-offset:[thin]", "");
+  assertRule("underline-offset:[thin]", ".underline-offset\\:\\[thin\\]{text-underline-offset:thin;}");
   assertRule("underline-offset:[1px_2px]", "");
   assertRule("text-underline-offset:auto", "");
 });

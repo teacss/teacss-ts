@@ -12,11 +12,11 @@ describe("dividers", () => {
   assertRule("divide-y-width:2", `:where(.divide-y-width\\:2>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x-width:-2", "");
   assertRule("divide-x-width:2rpx", "");
-  assertRule("divide-x-width:[-2px]", "");
+  assertRule("divide-x-width:[-2px]", `:where(.divide-x-width\\:\\[-2px\\]>:not(:last-child)){--T-divide-x-width:-2px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x-width:[2px_4px]", "");
   assertRule("divide-x-width:[3px]", `:where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){--T-divide-x-width:3px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x-width:$width", `:where(.divide-x-width\\:\\$width>:not(:last-child)){--T-divide-x-width:var(--width);${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-x-width:inherit", `:where(.divide-x-width\\:inherit>:not(:last-child)){--T-divide-x-width:inherit;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:inherit", "");
   assertRule("divide-style:[wavy]", `:where(.divide-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-style:wavy;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-style:$style", `:where(.divide-style\\:\\$style>:not(:last-child)){--T-divide-style:var(--style);${DIVIDE_COMPOSITION}}`);
   // Slot prefixes reject CSS-wide values.

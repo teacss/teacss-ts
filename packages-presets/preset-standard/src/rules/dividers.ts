@@ -1,5 +1,6 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, h, notLastChildSelector } from "@teacss/rule-helpers";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { applyColor } from "../helpers";
@@ -34,10 +35,13 @@ const DIVIDE_COMPOSITION = {
 
 function divideWidthValue(value: string): string | number | undefined {
   if (value === "px") return;
-  const global = h.global(value);
-  if (global != null) return global;
+  // Slot prefixes reject CSS-wide values; brackets stay raw within the
+  // single-value budget.
+  if (h.global(value) != null) return;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   if (!isNonnegativeLengthValue(value)) return;
-  return h.bracket.cssvar.px(value);
+  return h.cssvar.px(value);
 }
 
 function divideDeclaration(selector: PropertyKey, declaration: Record<string, string | number>) {

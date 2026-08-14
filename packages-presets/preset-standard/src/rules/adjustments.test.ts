@@ -29,7 +29,7 @@ describe("accent-color", () => {
   assertRule("accent-color:inherit/50", "");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
   assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
-  assertRule("accent-color:[foo]", "");
+  assertRule("accent-color:[foo]", ".accent-color\\:\\[foo\\]{accent-color:foo;}");
   assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
   assertRule("accent-color:blue-800/50", ".accent-color\\:blue-800\\/50{accent-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("accent-color:blue-800/101", "");
@@ -48,8 +48,8 @@ describe("caret-color", () => {
   assertRule("caret-color:[#abc]", ".caret-color\\:\\[\\#abc\\]{caret-color:#abc;}");
   assertRule("caret-color:[black_white]", ".caret-color\\:\\[black_white\\]{caret-color:black white;}");
   assertRule("caret-color:[black_auto]", ".caret-color\\:\\[black_auto\\]{caret-color:black auto;}");
-  assertRule("caret-color:[auto_black]", "");
-  assertRule("caret-color:[foo]", "");
+  assertRule("caret-color:[auto_black]", ".caret-color\\:\\[auto_black\\]{caret-color:auto black;}");
+  assertRule("caret-color:[foo]", ".caret-color\\:\\[foo\\]{caret-color:foo;}");
   assertRule("caret-color:$x", ".caret-color\\:\\$x{caret-color:var(--x);}");
   assertRule("caret-color:blue-800/50", ".caret-color\\:blue-800\\/50{caret-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("caret-color:red-800!", ".caret-color\\:red-800\\!{caret-color:var(--color-red-800) !important;}");

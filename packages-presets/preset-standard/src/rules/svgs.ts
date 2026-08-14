@@ -47,7 +47,7 @@ function isSvgColor(value: string, theme: Theme, allowTeaAliases = false): boole
   return allowTeaAliases && isDefiniteColor(normalized, theme);
 }
 
-function bracketValueForSvgValidation(value: string, normalized: string): string {
+function _bracketValueForSvgValidation(value: string, normalized: string): string {
   const typePrefix = value.match(/^\[(color|image|length|size|position|quoted|string):/i);
   if (typePrefix?.[1].toLowerCase() === "quoted" || typePrefix?.[1].toLowerCase() === "string") return normalized;
 
@@ -65,11 +65,10 @@ function svgColorHandler(property: "fill" | "stroke"): DynamicMatcher<Theme> {
     const [colorPart, opacity] = splitOpacity(match[1]);
     if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
     if (h.global(colorPart) != null && opacity == null) return emitColor(match, context);
-    const arbitrary = h.bracket(colorPart);
-    const raw = arbitrary ?? colorPart;
-    const validationValue = arbitrary == null ? raw : bracketValueForSvgValidation(colorPart, arbitrary);
-    const colors = splitTopLevelCommas(validationValue);
-    if (colors.length !== 1 || !colors.every((color) => isSvgColor(color, context.theme, arbitrary == null))) return undefined;
+    // Raw escape hatch: brackets flow to the shared color grammar untouched.
+    if (h.bracket(colorPart) != null) return emitColor(match, context);
+    const colors = splitTopLevelCommas(colorPart);
+    if (colors.length !== 1 || !colors.every((color) => isSvgColor(color, context.theme, true))) return undefined;
     return emitColor(match, context);
   };
 }
@@ -113,13 +112,8 @@ function nonnegativeStrokeWidth(value: string) {
 
 function nonnegativeDasharray(value: string) {
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) {
-    if (isCssWholeValueFunction(arbitrary)) return arbitrary;
-    const groups = splitTopLevelCommas(arbitrary);
-    if (groups.some((group) => !group)) return undefined;
-    const components = groups.flatMap(splitTopLevelWhitespace);
-    return components.length > 0 && components.every(isNonnegativeLengthPercentage) ? arbitrary : undefined;
-  }
+  // Raw escape hatch: structural checks only (comma/space separated list).
+  if (arbitrary != null) return arbitrary;
   const escaped = h.cssvar.global.none(value);
   if (escaped != null) return escaped;
   if (nonnegativeCssNumberRe.test(value)) return `${value}px`;

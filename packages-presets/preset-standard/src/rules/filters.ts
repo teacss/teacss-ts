@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import { defineProperty, getOwn, h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { isValidDropShadowArgument, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -99,8 +99,9 @@ const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
   if (getOwn(dropShadow, input) != null) value = `var(--drop-shadow-${input})`;
   else if (input === "none") value = "";
   else {
+    // Raw escape hatch: the drop-shadow argument grammar binds nothing here.
     const arbitrary = h.bracket.cssvar(input);
-    if (arbitrary != null && isValidDropShadowArgument(arbitrary)) value = `drop-shadow(${arbitrary})`;
+    if (arbitrary != null) value = `drop-shadow(${arbitrary})`;
   }
   if (value == null) return;
   return composedFilterValue("--T-drop-shadow", value, "filter");

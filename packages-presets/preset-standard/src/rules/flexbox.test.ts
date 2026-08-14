@@ -136,7 +136,7 @@ describe("order", () => {
 
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
   assertRule("order:1.5", "");
-  assertRule("order:[1.5]", "");
+  assertRule("order:[1.5]", ".order\\:\\[1\\.5\\]{order:1.5;}");
   assertRule("order:[INHERIT]", ".order\\:\\[INHERIT\\]{order:INHERIT;}");
 });
 

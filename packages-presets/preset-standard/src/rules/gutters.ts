@@ -1,6 +1,6 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { isCssLengthValue, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -14,9 +14,9 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(size);
   if (arbitrary != null) {
-    if (h.global(arbitrary) != null) return arbitrary;
+    // Raw escape hatch: structural checks plus the native component budget.
     const components = splitTopLevelWhitespace(arbitrary);
-    return components.length >= 1 && components.length <= maxComponents && components.every(isNonnegativeCssLengthPercentageValue) ? arbitrary : undefined;
+    return components.length >= 1 && components.length <= maxComponents ? arbitrary : undefined;
   }
   if (size.startsWith("-") || /rpx$/i.test(size)) return;
   return spacingScale(theme, size);

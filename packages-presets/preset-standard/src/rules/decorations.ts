@@ -26,7 +26,10 @@ function resolveTextStrokeWidth(value: string): string | number | undefined {
 
 function resolveDecorationLength(value: string, keywords: ReadonlySet<string>): string | number | undefined {
   if (keywords.has(value)) return value;
-  const resolved = h.bracket.cssvar.global.px(value);
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const resolved = h.cssvar.global.px(value);
   if (resolved == null || typeof resolved === "number") return resolved;
   if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
   return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
