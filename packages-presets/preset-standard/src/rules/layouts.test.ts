@@ -152,7 +152,10 @@ describe("anchor-scope", () => {
   assertRule("anchor-scope:none", ".anchor-scope\\:none{anchor-scope:none;}");
   assertRule("anchor-scope:all", ".anchor-scope\\:all{anchor-scope:all;}");
   assertRule("anchor-scope:--card", ".anchor-scope\\:--card{anchor-scope:--card;}");
-  assertRule("anchor-scope:[--card]", ".anchor-scope\\:\\[--card\\]{anchor-scope:--card;}");
+  // The lone bracketed dashed ident takes the uniform var() decode; write a
+  // literal name bare, or a comma list for several names.
+  assertRule("anchor-scope:[--card]", ".anchor-scope\\:\\[--card\\]{anchor-scope:var(--card);}");
+  assertRule("anchor-scope:--card", ".anchor-scope\\:--card{anchor-scope:--card;}");
   assertRule("anchor-scope:[--card,_--menu]", ".anchor-scope\\:\\[--card\\,_--menu\\]{anchor-scope:--card, --menu;}");
   assertRule("anchor-scope:$scope", ".anchor-scope\\:\\$scope{anchor-scope:var(--scope);}");
   assertRule("anchor-scope:inherit", ".anchor-scope\\:inherit{anchor-scope:inherit;}");

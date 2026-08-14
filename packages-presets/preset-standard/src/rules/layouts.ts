@@ -1,21 +1,11 @@
 import type { Rule } from "@teacss/core";
 import { h, isBareDashedIdentifier, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { inferNumericFunction, normalizedCssIdentifier, splitTopLevelCommas } from "@teacss/rule-helpers/css-value-syntax";
+import { inferNumericFunction, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import type { Theme } from "../types";
 
 function dashedIdent(value: string): string | undefined {
   return isBareDashedIdentifier(value) ? value : undefined;
-}
-
-function bracketDashedIdentList(value: string): string | undefined {
-  if (!value.startsWith("[") || !value.endsWith("]")) return;
-  const arbitrary = value
-    .slice(1, -1)
-    .replace(/(^|[^\\])_/g, "$1 ")
-    .replace(/\\_/g, "_");
-  const names = splitTopLevelCommas(arbitrary);
-  return names.length > 0 && names.every((name) => isBareDashedIdentifier(name.trim())) ? arbitrary : undefined;
 }
 
 function integerValue(value: string): string | undefined {
@@ -69,7 +59,7 @@ export const layouts: Rule<Theme>[] = [
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": integerValue(v) }), { autocomplete: ["z-index:<num>"] }],
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": anchorNameValue(v) }), { autocomplete: ["anchor-name:(none|--anchor|inherit|initial|revert|revert-layer|unset)", "anchor-name:[--anchor,_--tooltip]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": positionAnchorValue(v) }), { autocomplete: ["position-anchor:(normal|none|auto|match-parent|--anchor|inherit|initial|revert|revert-layer|unset)"] }],
-  [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
+  [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
   [/^position-try:(.+)$/, ([, v]) => ({ "position-try": positionTryValue(v) }), { autocomplete: ["position-try:flip-block", "position-try:[most-height_flip-block]", "position-try:[]"] }],
   [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": positionVisibilityValue(v) }), { autocomplete: ["position-vis:always", "position-vis:anchor-visible", "position-vis:anchors-visible", "position-vis:[anchor-valid_no-overflow]", "position-vis:[]"] }],
