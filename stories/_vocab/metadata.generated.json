@@ -4582,13 +4582,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "outline-width": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -4956,12 +4956,12 @@
           "global": true
         },
         "border-spacing-x": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-spacing-y": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }

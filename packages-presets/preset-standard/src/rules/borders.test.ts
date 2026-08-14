@@ -62,10 +62,14 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);}");
   assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
   assertRule("border-width:[calc(1px_+_2px)]", ".border-width\\:\\[calc\\(1px_\\+_2px\\)\\]{border-width:calc(1px + 2px);}");
-  assertRule("border-width:[-3px]", "");
-  assertRule("border-width:[3px_4px]", "");
-  assertRule("border-width:[10%]", "");
-  assertRule("border-width:[1rpx]", "");
+  // Raw escape hatch: structural checks plus the native component budget
+  // (border-width takes one to four components; sides take one).
+  assertRule("border-width:[-3px]", ".border-width\\:\\[-3px\\]{border-width:-3px;}");
+  assertRule("border-width:[3px_4px]", ".border-width\\:\\[3px_4px\\]{border-width:3px 4px;}");
+  assertRule("border-width:[10%]", ".border-width\\:\\[10\\%\\]{border-width:10%;}");
+  assertRule("border-width:[1rpx]", ".border-width\\:\\[1rpx\\]{border-width:1rpx;}");
+  assertRule("border-width:[1px_2px_3px_4px_5px]", "");
+  assertRule("border-t-width:[3px_4px]", "");
   assertRule("border-width:-3", "");
   assertRule("border-width:10%", "");
   assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);}");
@@ -83,7 +87,9 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
   assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
   assertRule("border-d-width:$x", "");
-  assertRule("border-style:[foo]", "");
+  assertRule("border-style:[foo]", ".border-style\\:\\[foo\\]{border-style:foo;}");
+  assertRule("border-style:[solid_dashed]", ".border-style\\:\\[solid_dashed\\]{border-style:solid dashed;}");
+  assertRule("border-t-style:[solid_dashed]", "");
   assertRule("border-u-style:dotted", ".border-u-style\\:dotted{border-block-start-style:dotted;}");
   assertRule("border-n-style:dotted", ".border-n-style\\:dotted{border-block-end-style:dotted;}");
   assertRule("border-d-style:dotted", "");
@@ -418,9 +424,9 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
   assertRule("border-repeat:[stretch_round]", ".border-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
   assertRule("border-repeat:[inherit]", ".border-repeat\\:\\[inherit\\]{border-image-repeat:inherit;}");
-  assertRule("border-repeat:[inherit_round]", "");
+  assertRule("border-repeat:[inherit_round]", ".border-repeat\\:\\[inherit_round\\]{border-image-repeat:inherit round;}");
   assertRule("border-repeat:[stretch_round_space]", "");
-  assertRule("border-repeat:[stretch_foo]", "");
+  assertRule("border-repeat:[stretch_foo]", ".border-repeat\\:\\[stretch_foo\\]{border-image-repeat:stretch foo;}");
   assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");
   assertRule("border-repeat:inherit", ".border-repeat\\:inherit{border-image-repeat:inherit;}");
   assertRule("border-repeat:foo", "");

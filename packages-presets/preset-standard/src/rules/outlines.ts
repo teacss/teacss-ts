@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -8,16 +8,20 @@ import type { Theme } from "../types";
 
 function outlineWidth(value: string): string | number | undefined {
   if (value === "px") return;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   const global = h.global(value);
   if (global != null) return global;
   if (!isNonnegativeLengthValue(value)) return;
-  return h.bracket.cssvar.px(value);
+  return h.cssvar.px(value);
 }
 
 function outlineOffset(value: string): string | number | undefined {
   if (value === "px") return;
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return arbitrary;
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const resolved = h.px(value);

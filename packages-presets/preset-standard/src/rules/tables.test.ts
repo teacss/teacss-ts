@@ -72,6 +72,9 @@ describe("border-spacing (bsp, x/y axes)", () => {
   assertRule("border-spacing:1/2", "");
   assertRule("border-spacing:[-1px]", ".border-spacing\\:\\[-1px\\]{border-spacing:-1px;}");
   assertRule("border-spacing-x:[1px_2px]", "");
+  // The axis bracket is raw within its single-component budget.
+  assertRule("border-spacing-x:[10%]", ".border-spacing-x\\:\\[10\\%\\]{--T-bsp-x:10%;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("border-spacing-x:[-1px]", ".border-spacing-x\\:\\[-1px\\]{--T-bsp-x:-1px;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("border-spacing-x:inherit", "");
 
   assertRule("bsp:2", "");

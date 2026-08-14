@@ -25,6 +25,12 @@ function borderSpacingAxisDeclarations(value: string | number, axis: string): CS
 }
 
 const borderSpacingAxis: DynamicMatcher<Theme> = ([, axis, size], { theme }) => {
+  const arbitrary = h.bracket(size);
+  // Raw escape hatch: structural checks plus the single-value slot budget.
+  if (arbitrary != null) {
+    if (splitTopLevelWhitespace(arbitrary).length !== 1) return;
+    return { [`--T-bsp-${axis}`]: arbitrary, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
+  }
   const value = resolveBorderSpacingValue(theme, size);
   return value == null ? undefined : borderSpacingAxisDeclarations(value, axis);
 };

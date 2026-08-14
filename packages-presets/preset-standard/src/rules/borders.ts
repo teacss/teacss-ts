@@ -49,7 +49,6 @@ const CORNER_STATIC_KEYS = [...CORNER_SIDE_KEYS, ...CORNER_KEYS] as const;
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
 const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
-const lineWidthValues: ReadonlySet<string> = new Set(constants.lineWidthKeywords);
 
 function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
   return BORDER_PROPERTIES_BY_DIRECTION[direction].shorthand;
@@ -237,34 +236,39 @@ function cornerValueRule(matcher: RegExp, autocomplete: string): Rule<Theme> {
   return [matcher, ([, key, value]: string[], { theme }: RuleContext<Theme>) => cornerDeclaration(key, cornerValue(value, theme)), { autocomplete }];
 }
 
-function resolveBorderWidth(value: string, theme: Theme): string | number | undefined {
+function resolveBorderWidth(value: string, theme: Theme, maxComponents: number): string | number | undefined {
   const themed = resolveStandardThemeVariable(theme, "spacing", value);
   if (themed != null) return themed;
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
-    if (h.global(arbitrary) != null) return arbitrary;
-    const components = splitTopLevelWhitespace(arbitrary);
-    return components.length === 1 && (lineWidthValues.has(components[0]) || isNonnegativeLength(components[0])) ? arbitrary : undefined;
+    // Raw escape hatch: structural checks plus the native component budget
+    // (css-backgrounds-3 border-width takes 1-4 components; sides take one).
+    return splitTopLevelWhitespace(arbitrary).length <= maxComponents ? arbitrary : undefined;
   }
   if (value === "px" || value.startsWith("-") || value.endsWith("%") || /rpx$/i.test(value)) return;
   const resolved = h.px(value);
   return resolved != null && isNonnegativeLength(String(resolved)) ? resolved : undefined;
 }
 
-function resolveBorderStyle(value: string): string | undefined {
+function resolveBorderStyle(value: string, maxComponents: number): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  return h.global(candidate) ?? (borderStyleValues.has(candidate) ? candidate : undefined);
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    // Raw escape hatch: structural checks plus the native component budget
+    // (css-backgrounds-3 border-style takes 1-4 keywords; sides take one).
+    return splitTopLevelWhitespace(arbitrary).length <= maxComponents ? arbitrary : undefined;
+  }
+  return borderStyleValues.has(value) ? value : undefined;
 }
 
 const matchBorderWidth: DynamicMatcher<Theme> = ([, directionOrValue = "", matchedValue], { symbols, theme }) => {
   const direction = matchedValue == null ? "" : directionOrValue;
   const value = matchedValue ?? directionOrValue;
   if (!isDirectionKey(direction) || value === "px") return;
-  const width = resolveBorderWidth(value, theme);
+  const width = resolveBorderWidth(value, theme, direction === "" ? 4 : 1);
   return width == null ? undefined : { [symbols.sort]: directionSort(direction), ...borderPropertyDeclaration(direction, "width", width) };
 };
 
@@ -272,7 +276,7 @@ const matchBorderStyle: DynamicMatcher<Theme> = ([, directionOrValue = "", match
   const direction = matchedValue == null ? "" : directionOrValue;
   const value = matchedValue ?? directionOrValue;
   if (!isDirectionKey(direction)) return;
-  const style = resolveBorderStyle(value);
+  const style = resolveBorderStyle(value, direction === "" ? 4 : 1);
   return style == null ? undefined : { [symbols.sort]: directionSort(direction), ...propertiesDeclaration(borderPropertyNames(direction, "style"), style) };
 };
 
@@ -311,10 +315,13 @@ function resolveBorderImageOutset(value: string): string | number | undefined {
 function resolveBorderImageRepeat(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
-  if (h.global(candidate) != null) return candidate;
-  const components = splitTopLevelWhitespace(candidate);
-  return components.length >= 1 && components.length <= 2 && components.every((component) => borderImageRepeatValues.has(component)) ? candidate : undefined;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    // Raw escape hatch: structural checks plus the native component budget
+    // (css-backgrounds-3 border-image-repeat takes 1-2 components).
+    return splitTopLevelWhitespace(arbitrary).length <= 2 ? arbitrary : undefined;
+  }
+  return borderImageRepeatValues.has(value) ? value : undefined;
 }
 
 export const borders: Rule<Theme>[] = [
