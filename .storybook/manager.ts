@@ -19,7 +19,7 @@ const fonts = {
 const managerThemes = {
   light: create({
     base: "light",
-    brandTitle: "TeaCSS",
+    brandTitle: "css.teasim.com",
     colorPrimary: "#0f766e",
     colorSecondary: "#0f766e",
     appBg: "#ffffff",
@@ -48,7 +48,7 @@ const managerThemes = {
   }),
   dark: create({
     base: "dark",
-    brandTitle: "TeaCSS",
+    brandTitle: "css.teasim.com",
     colorPrimary: "#5eead4",
     colorSecondary: "#5eead4",
     appBg: "#0a0a0b",
@@ -79,7 +79,7 @@ const managerThemes = {
 
 const updateDocumentTitle = () => {
   const title = document.title;
-  const nextTitle = title === "Storybook" || title === "TeaCSS - Storybook" ? "TeaCSS" : title.replace(/ ⋅ Storybook$/, " · TeaCSS");
+  const nextTitle = title === "Storybook" || title === "css.teasim.com - Storybook" ? "css.teasim.com" : title.replace(/ ⋅ Storybook$/, " · css.teasim.com");
 
   if (title !== nextTitle) document.title = nextTitle;
 };

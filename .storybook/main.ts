@@ -82,7 +82,7 @@ const legacyStoryRedirectScript = `
 `;
 
 const config: StorybookConfig = {
-  title: "TeaCSS",
+  title: "css.teasim.com",
 
   stories: ["../stories/**/*.stories.tsx"],
 
@@ -93,7 +93,7 @@ const config: StorybookConfig = {
   experimental_indexers: experimentalIndexers,
 
   docs: {
-    defaultName: "TeaCSS",
+    defaultName: "css.teasim.com",
   },
 
   typescript: {
