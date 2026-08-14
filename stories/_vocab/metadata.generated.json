@@ -11063,18 +11063,6 @@
     }
   },
   "navigations": {
-    "screen-reader": {
-      "tier": "stable",
-      "kind": "composite",
-      "kinds": ["composite"],
-      "aliases": [],
-      "forms": {
-        "arbitrary": false,
-        "variable": false,
-        "global": false
-      },
-      "prefixForms": {}
-    },
     "reading-flow": {
       "tier": "stable",
       "kind": "direct",

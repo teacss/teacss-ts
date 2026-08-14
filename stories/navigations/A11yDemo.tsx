@@ -2,25 +2,16 @@ import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import adjustmentsTable from "../_vocab/tables.generated/adjustments.json";
-import navigationsTable from "../_vocab/tables.generated/navigations.json";
 
-const a11yTable = { ...adjustmentsTable, ...navigationsTable } as GeneratedVocabTable;
-const buttonClassName =
-  "appearance:none justify-self:start p-y:[10px] p-x:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] text-color:inherit font-family:inherit font-size:inherit line-height:inherit cursor:pointer outline-offset:3";
-const sampleFrameClassName = `${ruleFrameClassName} m:0 p:3x line-height:[1.6]`;
+const a11yTable = adjustmentsTable as GeneratedVocabTable;
 const forcedColorSampleClassName = "box-sizing:border-box min-w:0 p:3x text-color:white bg-image:[linear-gradient(135deg,#0f766e,#ec4899)] border-width:2 border-style:solid border-color:transparent";
 
 type A11yExampleGroup = CoreExampleGroup<ReactNode>;
-
-function screenReaderGuidance(_value: string, className: string) {
-  if (className === "sr-only") return "Use to keep extra context available to assistive technology while removing it from the visual layout.";
-  return "Use after sr-only to return content to the normal visual flow, such as focus-revealed skip links.";
-}
 
 function forcedColorAdjustGuidance(value: string) {
   if (value === "auto") return "Use the browser and operating system defaults for forced-colors mode.";
@@ -35,19 +26,6 @@ function rowsForA11y(property: string, guidance: (value: string, className: stri
 
 function A11yCoreExamples({ groups }: { groups: readonly A11yExampleGroup[] }) {
   return <CoreExampleGroups groups={groups} listAttribute="data-a11y-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-a11y-example-row" />;
-}
-
-function ScreenReaderTokenReference() {
-  const rows = rowsForA11y("screen-reader", screenReaderGuidance);
-  const groups: RuleReferenceGroup[] = [
-    {
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(rows),
-    },
-  ];
-
-  return <TokenReferenceGroups anchorPrefix="screen-reader" groups={groups} />;
 }
 
 function ForcedColorAdjustTokenReference() {
@@ -66,55 +44,6 @@ function ForcedColorAdjustTokenReference() {
   ];
 
   return <TokenReferenceGroups anchorPrefix="forced-color-adjust" groups={groups} />;
-}
-
-export function ScreenReaderDemo() {
-  const groups: A11yExampleGroup[] = [
-    {
-      title: "Assistive-only context",
-      note: "Use sr-only for accessible labels or hidden context that should remain available to assistive technology.",
-      samples: [
-        <LabeledSample key="published" label="sr-only">
-          <p className={sampleFrameClassName}>
-            <span className="sr-only">Screen reader only: </span>
-            <strong>Published</strong>
-          </p>
-        </LabeledSample>,
-        <LabeledSample key="profile" label="sr-only">
-          <button type="button" className={buttonClassName}>
-            <span className="sr-only">Open account settings: </span>
-            Edit profile
-          </button>
-        </LabeledSample>,
-      ],
-    },
-    {
-      title: "Visible reset",
-      note: "Use sr-visible after sr-only to return content to the normal visual flow, such as focus-revealed skip links.",
-      samples: [
-        <LabeledSample key="visible" label="sr-only sr-visible@focus">
-          <a href="#screen-reader-demo-target" className={`sr-only sr-visible@focus ${buttonClassName}`}>
-            Skip to example target
-          </a>
-          <p id="screen-reader-demo-target" tabIndex={-1} className={sampleFrameClassName}>
-            Focused skip links use sr-visible to re-enter the visual layout.
-          </p>
-        </LabeledSample>,
-      ],
-    },
-  ];
-
-  return (
-    <DemoCanvasWithReference
-      title="screen-reader"
-      intro="Screen-reader utilities hide content visually while preserving or restoring assistive-technology access."
-      examplesNote="Core screen-reader forms: visually hidden assistive-only content and the visible reset utility."
-      reference={<ScreenReaderTokenReference />}
-      referenceNote="TeaCSS-supported screen-reader utility forms."
-    >
-      <A11yCoreExamples groups={groups} />
-    </DemoCanvasWithReference>
-  );
 }
 
 export function ForcedColorAdjustDemo() {

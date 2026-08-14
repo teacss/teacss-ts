@@ -100,7 +100,6 @@ const filterPercentRamp = [...percentRamp, "125", "150", "200"];
 const animationNames = Object.keys(animation.keyframes);
 const timingValues = [...c.easingKeywords, ...Object.keys(timing), "[cubic-bezier(.2,0,.1,1)]", "[steps(4,end)]", "$timing"] as const;
 const transitionPresetShortcutValues = ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] as const;
-const screenReaderShortcutValues = ["sr-only", "sr-visible"] as const;
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
@@ -852,7 +851,6 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   navigations: [
-    { property: "screen-reader", bare: true, prefixes: [], values: screenReaderShortcutValues, kind: "composite", tokenKinds: Object.fromEntries(screenReaderShortcutValues.map((token) => [token, "composite"] as const)) },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues, globals: true },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
     { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },

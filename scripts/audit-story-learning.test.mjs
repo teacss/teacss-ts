@@ -57,18 +57,18 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
-  it("still requires a property link for composites with a W3C property mapping", () => {
-    const screenReaderHtml = completeHtml.replaceAll("display", "screen-reader").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
+  it("still requires a property link for composites without an explicit null mapping", () => {
+    const lineClampHtml = completeHtml.replaceAll("display", "line-clamp").replace(/\s*<a href="https:\/\/www\.w3\.org[^>]*>[^<]*<\/a>/, "");
 
     expect(
       inspectRenderedStory({
-        category: "navigations",
-        property: "screen-reader",
+        category: "overflows",
+        property: "line-clamp",
         kind: "composite",
-        displayName: "screen-reader",
-        html: screenReaderHtml,
+        displayName: "line-clamp",
+        html: lineClampHtml,
         hasDemo: true,
-        referenceValues: ["screen-reader:block"],
+        referenceValues: ["line-clamp:block"],
         colorReference: false,
       }),
     ).toEqual(["W3C property link is missing"]);

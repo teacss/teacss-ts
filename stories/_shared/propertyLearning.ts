@@ -193,7 +193,6 @@ const directIntros: Record<string, string> = {
   "scroll-marker-group": "Places generated scroll marker controls before or after a scroll container.",
   "scroll-target-group": "Controls whether scroll targets are grouped for scroll marker navigation.",
   "scroll-initial-target": "Marks the element that the nearest scroll container should initially scroll to.",
-  "screen-reader": "Provides utilities for visually hiding content while keeping it available to assistive technology, or restoring it visually.",
   "border-boundary": "Constrains border drawing to a parent or round display boundary.",
   "shape-image-threshold": "Sets the alpha threshold used when a shape is extracted from an image.",
   "shape-inside": "Shapes content inside a block, including fitting content to a round display edge.",

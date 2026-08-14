@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { ScreenReaderDemo } from "./A11yDemo";
 import { NavDownDemo, NavLeftDemo, NavRightDemo, NavUpDemo, ReadingFlowDemo, ReadingOrderDemo, SpatialNavigationActionDemo, SpatialNavigationContainDemo, SpatialNavigationFunctionDemo } from "./NavigationsDemo";
 
 const meta = {
@@ -10,7 +9,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ScreenReader: Story = standardStory("navigations", "screen-reader", ScreenReaderDemo);
 export const ReadingFlow: Story = standardStory("navigations", "reading-flow", ReadingFlowDemo);
 export const ReadingOrder: Story = standardStory("navigations", "reading-order", ReadingOrderDemo);
 export const NavUp: Story = standardStory("navigations", "nav-up", NavUpDemo);

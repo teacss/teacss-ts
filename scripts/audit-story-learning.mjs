@@ -73,6 +73,16 @@ const companionStories = [
     ],
   },
   {
+    storyPath: "stories/shortcuts/screen-reader.stories.tsx",
+    exportName: "ScreenReader",
+    displayName: "screen-reader",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["sr-only", "sr-visible", "Assistive-only context"],
+    minimumMarkers: [{ marker: "data-screen-reader-shortcut", count: 3 }],
+  },
+  {
     storyPath: "stories/bases/bases.stories.tsx",
     exportName: "Condition",
     displayName: "condition",

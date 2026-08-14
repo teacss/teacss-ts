@@ -319,7 +319,6 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`scale-x`](scale-x.md) | `scale-x:` |
 | [`scale-y`](scale-y.md) | `scale-y:` |
 | [`scale-z`](scale-z.md) | `scale-z:` |
-| [`screen-reader`](screen-reader.md) | `sr-only`, `sr-visible` |
 | [`scroll-behavior`](scroll-behavior.md) | `scroll-behavior:` |
 | [`scroll-initial-target`](scroll-initial-target.md) | `scroll-initial-target:` |
 | [`scroll-margin`](scroll-margin.md) | `scroll-m:`, `scroll-m-x:`, `scroll-m-y:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-t:`, `scroll-m-r:`, `scroll-m-b:`, `scroll-m-l:`, `scroll-m-s:`, `scroll-m-e:`, `scroll-m-u:`, `scroll-m-n:` |

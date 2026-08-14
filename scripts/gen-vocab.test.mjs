@@ -108,9 +108,9 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_384);
-    expect(new Set(generatedClasses).size).toEqual(19_820);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("9a3e70fcacdf425cbcdb62d831acde9bd4f2e1624df9528150a8528c2a43503f");
+    expect(generatedClasses.length).toEqual(20_382);
+    expect(new Set(generatedClasses).size).toEqual(19_818);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("1f505d32ff5f45068a9082e64b335e886b528505dd88d7b000d9af5f67e20456");
   });
 
   it("keeps dedicated shortcut stories out of property vocabulary while publishing property-owned bare shortcuts", () => {
@@ -120,7 +120,9 @@ describe("gen-vocab script", () => {
     expect(Object.keys(tables.bases)).toEqual(["variable"]);
     expect(Object.hasOwn(metadata.bases, "reset")).toEqual(false);
     expect(tables.transitions.transition.slice(0, 6).map((row) => row.class)).toEqual(["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"]);
-    expect(tables.navigations["screen-reader"].map((row) => row.class)).toEqual(["sr-only", "sr-visible"]);
+    // The screen-reader shortcuts are dedicated shortcut stories, not
+    // property vocabulary; only their bare tokens exist.
+    expect(Object.hasOwn(tables.navigations, "screen-reader")).toEqual(false);
   });
 
   it("keeps the aggregate table entry out of browser story modules", () => {
@@ -337,7 +339,7 @@ describe("gen-vocab script", () => {
     expect(groupFor("typography", "text-wrap-mode")?.tier).toEqual("advanced");
     expect(groupFor("typography", "text-group-align")?.tier).toEqual("experimental");
     expect(groupFor("overflows", "line-clamp")?.kind).toEqual("composite");
-    expect(groupFor("navigations", "screen-reader")?.kind).toEqual("composite");
+    expect(groupFor("navigations", "screen-reader")).toEqual(undefined);
     expect(groupFor("transforms", "translate-x")?.kind).toEqual("composer");
     expect(groupFor("decorations", "text-emphasis")?.kind).toEqual("shorthand");
     expect(groupFor("decorations", "text-stroke")?.kind).toEqual("shorthand");

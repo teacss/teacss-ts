@@ -49,7 +49,6 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   "scale-x": "scale",
   "scale-y": "scale",
   "scale-z": "scale",
-  "screen-reader": "clip",
   "scrollbar-thumb": "scrollbar-color",
   "scrollbar-track": "scrollbar-color",
   sepia: "filter",
