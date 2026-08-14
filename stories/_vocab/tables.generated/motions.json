@@ -24,7 +24,7 @@
     },
     {
       "class": "offset-distance:10",
-      "css": "offset-distance:2.5rem;"
+      "css": "offset-distance:calc(var(--spacing) * 10);"
     },
     {
       "class": "offset-distance:50%",

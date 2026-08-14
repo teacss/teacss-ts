@@ -124,7 +124,10 @@ describe("text-color (text-color)", () => {
 });
 
 describe("text-indent", () => {
-  assertRule("text-indent:2", ".text-indent\\:2{text-indent:0.5rem;}");
+  // Bare numbers ride the shared --spacing scale with spacing theme keys.
+  assertRule("text-indent:2", ".text-indent\\:2{text-indent:calc(var(--spacing) * 2);}");
+  assertRule("text-indent:1x", ".text-indent\\:1x{text-indent:var(--spacing-1x);}");
+  assertRule("text-indent:2rpx", "");
   assertRule("text-indent:50%", ".text-indent\\:50\\%{text-indent:50%;}");
   assertRule("text-indent:1/2", ".text-indent\\:1\\/2{text-indent:50%;}");
   assertRule("text-indent:[2em]", ".text-indent\\:\\[2em\\]{text-indent:2em;}");

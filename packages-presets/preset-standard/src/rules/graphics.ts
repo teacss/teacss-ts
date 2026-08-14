@@ -52,7 +52,8 @@ export const graphics: Rule<Theme>[] = [
   // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": willChangeValue(v) }), { autocomplete: "will-change:[]" }],
   makeGlobalValueRule(/^object-fit:(.+)$/, "object-fit", "object-fit:[]"),
-  makeGlobalValueRule(/^object-position:(.+)$/, "object-position", "object-position:[]"),
+  // The same bare <length-percentage> fallback as bg-position/mask-position.
+  [/^object-position:(.+)$/, ([, s]) => ({ "object-position": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : h.rem(s)) }), { autocomplete: "object-position:[]" }],
   makeArbitraryValueRule(/^text-rendering:(.+)$/, "text-rendering", "text-rendering:[]"),
   makeArbitraryValueRule(/^image-rendering:(.+)$/, "image-rendering", "image-rendering:[]"),
   [/^image-resolution:(.+)$/, ([, v]) => ({ "image-resolution": imageResolutionValue(v) }), { autocomplete: ["image-resolution:from-image", "image-resolution:300dpi", "image-resolution:[from-image_300dpi]"] }],

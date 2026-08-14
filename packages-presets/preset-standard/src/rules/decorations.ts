@@ -2,7 +2,7 @@ import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
-import { colorHandler } from "../helpers";
+import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");
@@ -96,7 +96,8 @@ export const decorations: Rule<Theme>[] = [
   makeGlobalValueRule(/^text-orientation:(.+)$/, "text-orientation", "text-orientation:[]"),
   // Color uses `text-color:` only; set alignment via `text-align:`, transform via `text-transform:`, and so on.
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
-  [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
+  // Bare numbers ride the shared --spacing scale with spacing theme keys.
+  [/^text-indent:(.+)$/, ([, s], { theme }) => ({ "text-indent": /rpx$/i.test(s) ? undefined : (resolveStandardThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.fraction.spacing.rem(s)) }), { autocomplete: "text-indent:<num>" }],
   makeGlobalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),
   makeGlobalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
   [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],

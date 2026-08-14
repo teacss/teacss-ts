@@ -10230,13 +10230,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "offset-distance": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }

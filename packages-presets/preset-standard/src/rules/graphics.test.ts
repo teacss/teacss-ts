@@ -35,6 +35,10 @@ describe("object-fit and object-position utilities; the object shorthand is unsu
   assertRule("object-position:left", ".object-position\\:left{object-position:left;}");
   assertRule("object-position:right", ".object-position\\:right{object-position:right;}");
   assertRule("object-position:center", ".object-position\\:center{object-position:center;}");
+  // The same bare <length-percentage> fallback as bg-position/mask-position.
+  assertRule("object-position:50%", ".object-position\\:50\\%{object-position:50%;}");
+  assertRule("object-position:10px", ".object-position\\:10px{object-position:10px;}");
+  assertRule("object-position:2rpx", "");
   assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
   assertRule("object-position:top-right", ".object-position\\:top-right{object-position:top right;}");
   assertRule("object-position:bottom-left", ".object-position\\:bottom-left{object-position:bottom left;}");

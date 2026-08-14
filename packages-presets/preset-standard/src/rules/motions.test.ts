@@ -13,20 +13,23 @@ describe("offset-path", () => {
 });
 
 describe("offset-distance", () => {
+  // Bare numbers ride the shared --spacing scale with spacing theme keys,
+  // like every other spacing-scale length utility.
   assertRule("offset-distance:0", ".offset-distance\\:0{offset-distance:0;}");
-  assertRule("offset-distance:2", ".offset-distance\\:2{offset-distance:0.5rem;}");
-  assertRule("offset-distance:10", ".offset-distance\\:10{offset-distance:2.5rem;}");
+  assertRule("offset-distance:2", ".offset-distance\\:2{offset-distance:calc(var(--spacing) * 2);}");
+  assertRule("offset-distance:10", ".offset-distance\\:10{offset-distance:calc(var(--spacing) * 10);}");
+  assertRule("offset-distance:1x", ".offset-distance\\:1x{offset-distance:var(--spacing-1x);}");
   assertRule("offset-distance:50%", ".offset-distance\\:50\\%{offset-distance:50%;}");
   assertRule("offset-distance:100%", ".offset-distance\\:100\\%{offset-distance:100%;}");
-  assertRule("offset-distance:-10", ".offset-distance\\:-10{offset-distance:-2.5rem;}");
+  assertRule("offset-distance:-10", ".offset-distance\\:-10{offset-distance:calc(var(--spacing) * -10);}");
   assertRule("offset-distance:+2px", ".offset-distance\\:\\+2px{offset-distance:2px;}");
   assertRule("offset-distance:1e2px", ".offset-distance\\:1e2px{offset-distance:100px;}");
   assertRule("offset-distance:1Q", ".offset-distance\\:1Q{offset-distance:1Q;}");
   assertRule("offset-distance:10rpx", "");
-  assertRule("offset-distance:+.5", ".offset-distance\\:\\+\\.5{offset-distance:0.125rem;}");
-  assertRule("offset-distance:1e2", ".offset-distance\\:1e2{offset-distance:25rem;}");
+  assertRule("offset-distance:+.5", ".offset-distance\\:\\+\\.5{offset-distance:calc(var(--spacing) * 0.5);}");
+  assertRule("offset-distance:1e2", ".offset-distance\\:1e2{offset-distance:calc(var(--spacing) * 100);}");
   assertRule("offset-distance:[10px]", ".offset-distance\\:\\[10px\\]{offset-distance:10px;}");
-  assertRule("offset-distance:[foo]", "");
+  assertRule("offset-distance:[foo]", ".offset-distance\\:\\[foo\\]{offset-distance:foo;}");
   assertRule("offset-distance:[10px_20px]", "");
   assertRule("offset-distance:$x", ".offset-distance\\:\\$x{offset-distance:var(--x);}");
   assertRule("offset-distance:inherit", ".offset-distance\\:inherit{offset-distance:inherit;}");
