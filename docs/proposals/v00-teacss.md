@@ -334,11 +334,28 @@ layer, ordered before `shortcuts`, so any shortcut or utility that sets the
 same property wins the cascade.
 
 Standard keyword vocabularies keep the escape hatch open: every direct
-`prefix → property` rule accepts `[…]` and `$var` forms validated
-syntactically only (balanced brackets, parentheses, braces, and quotes, and no
-top-level `;`), never against the keyword table — bracket values are emitted
-verbatim, so static `valueMap` normalizations such as `grid-auto-flow:row-dense`
-→ `row dense` do not apply inside `[…]`. `position-vis:*` accepts both Anchor Positioning keyword
+`prefix → property` rule accepts `[…]` and `$var` forms, and a `[…]` value
+receives exactly two checks — the structural validation (balanced brackets,
+parentheses, braces, and quotes, and no top-level `;`) and, where the native
+grammar has a fixed top-level arity, a component-count budget equal to that
+native range (an `outline-offset` bracket carries one component; a
+`border-width` root bracket carries one to four while sides carry one).
+Nothing else runs inside brackets: no keyword tables, no value-type filters,
+and no rewriting — bracket values are emitted verbatim, so keyword, range, and
+grammar validation bind bare spellings only, and static `valueMap`
+normalizations such as `grid-auto-flow:row-dense` → `row dense` do not apply
+inside `[…]`. A lone bracketed dashed ident decodes to `var(--x)` uniformly
+(`anchor-name:[--btn]` and `anchor-scope:[--card]` alike); literal dashed
+idents are written bare. Prefixes that write `--T-*` custom-property slots
+(the shadow, filter, transform, divide, and scrollbar components and the
+gradient/mask stops) reject CSS-wide keywords in every spelling — the
+full-surface spellings (`box-shadow:`, `text-shadow:`, `scrollbar-color:`)
+carry them. Wherever a bare CSS number, dimension, or percentage resolves, the
+complete css-values-4 number grammar is accepted (leading sign and scientific
+notation) on the same scale; spellings that resolve through the shared number
+helpers normalize their numeric text. Bare numbers on `offset-distance:` and
+`text-indent:` ride the shared `--spacing` scale with spacing theme keys like
+every other spacing-scale length utility. `position-vis:*` accepts both Anchor Positioning keyword
 generations (`anchor-valid`/`anchor-visible` and the shipped-browser
 `anchors-valid`/`anchors-visible`), each emitted verbatim. `letter-spacing:*`
 carries the optical `Nx` ladder paired with `font-size:Nx` (larger steps are

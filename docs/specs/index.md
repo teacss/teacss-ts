@@ -16,7 +16,8 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [`v00.68-uniform-acceptance-contracts.md`](v00.68-uniform-acceptance-contracts.md)
-  — accepted P1 contract unifying escape-hatch validation (structural +
-  native arity only), slot CSS-wide rejection, and full CSS number grammar
-  across every Standard rule, with the audited alignment repairs.
+There are no active specs. The v00.68 uniform-acceptance-contracts spec
+(raw escape hatch with structural + native-arity validation only, slot
+CSS-wide rejection, full CSS number grammar, and the audited alignment
+repairs) was implemented, folded into v00, and removed; it remains
+available through Git history.
