@@ -13,12 +13,13 @@ Add the icon preset and install each Iconify JSON collection used:
 @teacss;
 ```
 
-The preset bundles the Lucide set, so there is nothing to install and
-generation never reaches the network:
+The preset bundles the Lucide (UI icons) and Flagpack (country flags) sets, so
+there is nothing to install and generation never reaches the network:
 
 ```html
 <span class="icon:lucide-sun"></span>
 <span class="icon:lucide-moon@dark"></span>
+<span class="icon:flagpack-nl"></span>
 ```
 
 The only icon class grammar is:
@@ -27,14 +28,17 @@ The only icon class grammar is:
 icon:<collection>-<icon-name>
 ```
 
-The value always includes the collection, so bundled icons are always written
-`icon:lucide-*`. Optional `?mask`, `?bg`, or `?auto` suffixes override icon
-mode. Do not generate `i-lucide-sun`, `i-lucide:sun`, `icon:lucide:sun`, or
-custom prefixes.
+The value always includes the collection, so bundled icons are written
+`icon:lucide-*` or `icon:flagpack-*` (flag ids are lowercase ISO country
+codes, such as `icon:flagpack-jp`). Optional `?mask`, `?bg`, or `?auto`
+suffixes override icon mode; Lucide icons default to a mask and take the
+surrounding text color, while multicolor Flagpack flags default to a
+background image.  Do not generate `i-lucide-sun`, `i-lucide:sun`,
+`icon:lucide:sun`, or custom prefixes.
 
-`lucide` is the only collection with bundled data. Another collection resolves
-only from data passed to `presetIcons({ collections })`; a collection with
-neither emits nothing.
+`lucide` and `flagpack` are the only collections with bundled data. Another
+collection resolves only from data passed to `presetIcons({ collections })`; a
+collection with neither emits nothing.
 
 The CSS helper receives the raw qualified value:
 

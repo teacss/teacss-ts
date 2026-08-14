@@ -128,7 +128,8 @@ pipelines also resolve `@screen`, `theme("...")`, and `icon("...")`:
 `theme()` reads a dot-separated path from the active theme and accepts an
 optional CSS fallback after the comma. `@screen md`, `@screen lt-md`, and
 `@screen at-md` mean the minimum, below, and bounded named breakpoint ranges.
-`icon()` requires the icons preset, which bundles the `lucide` collection;
+`icon()` requires the icons preset, which bundles the `lucide` and `flagpack`
+collections;
 its argument is the raw qualified name, while the class form is
 `icon:lucide-sun`.
 

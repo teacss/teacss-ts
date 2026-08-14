@@ -6,12 +6,16 @@
 
 `@teacss/preset-icons` is the official opt-in icon preset for application
 authors who want icons compiled from `icon:<collection>-<icon-name>` classes.
-It bundles the Lucide dataset, emits icons as CSS masks or backgrounds, and
-exposes icon-specific merge metadata for custom runtime mergers. The generated
-icons require no client-side runtime script.
+It bundles the Lucide (UI icons) and Flagpack (country flags) datasets, emits
+icons as CSS masks or backgrounds, and exposes icon-specific merge metadata for
+custom runtime mergers. The generated icons require no client-side runtime
+script.
 
-Icon data comes from the `@iconify-json/lucide` package this preset depends
-on, so it installs with the preset and resolves as an ordinary module import.
+Icon data comes from the `@iconify-json/lucide` and `@iconify-json/flagpack`
+packages this preset depends on, so it installs with the preset and resolves as
+an ordinary module import. Each dataset is imported only when one of its icons
+is used, so a build that never writes `icon:flagpack-*` does not load the flag
+data.
 **Generation never reaches the network**: there is no CDN fetch, no registry
 install, and no filesystem probing for collection packages. A build works
 fully offline.
@@ -37,18 +41,22 @@ install or configure — the bundled data resolves immediately.
 ```html
 <span class="icon:lucide-sun"></span>
 <span class="icon:lucide-moon@dark"></span>
+<span class="icon:flagpack-nl"></span>
 ```
 
 The only utility grammar is `icon:<collection>-<icon-name>`. The value must
-include its collection, so bundled icons are always written `icon:lucide-*`.
-When collection names overlap, the longest known collection prefix determines
-the split and TeaCSS loads that collection only; missing icons do not fall
-back to a shorter collection name.
+include its collection, so bundled icons are written `icon:lucide-*` or
+`icon:flagpack-*`. Flagpack ids are lowercase ISO country codes
+(`icon:flagpack-jp`). When collection names overlap, the longest known
+collection prefix determines the split and TeaCSS loads that collection only;
+missing icons do not fall back to a shorter collection name.
 
 `mode: "auto"` chooses a mask for `currentColor` icons and a background image
 for multicolor icons. Lucide strokes with `currentColor`, so its icons resolve
-to masks and take their color from the surrounding text. Override one icon
-with `?mask`, `?bg`, or `?auto`, for example `icon:lucide-sun?bg`.
+to masks and take their color from the surrounding text; Flagpack flags are
+multicolor, so they resolve to background images and ignore text color.
+Override one icon with `?mask`, `?bg`, or `?auto`, for example
+`icon:lucide-sun?bg`.
 
 CSS integrations also resolve the raw qualified name through `icon(...)`:
 
@@ -60,9 +68,9 @@ CSS integrations also resolve the raw qualified name through `icon(...)`:
 
 ### Other collections
 
-`lucide` is the only collection with bundled data. Add another one by handing
-the preset data it can read locally through `collections` — an inline map, a
-loader function, or a helper such as `FileSystemIconLoader` from
+`lucide` and `flagpack` are the collections with bundled data. Add another one
+by handing the preset data it can read locally through `collections` — an
+inline map, a loader function, or a helper such as `FileSystemIconLoader` from
 `@iconify/utils/lib/loader/fs`:
 
 ```ts
@@ -108,4 +116,5 @@ is opaque as well.
 
 ## Status
 
-Pre-1.0. Icon output follows the bundled `@iconify-json/lucide` data.
+Pre-1.0. Icon output follows the bundled `@iconify-json/lucide` and
+`@iconify-json/flagpack` data.

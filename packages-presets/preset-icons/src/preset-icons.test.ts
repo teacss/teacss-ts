@@ -14,8 +14,28 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-it("recognizes lucide as the only collection with bundled data", () => {
-  expect(icons).toEqual(["lucide"]);
+it("recognizes exactly the collections with bundled data", () => {
+  expect(icons).toEqual(["flagpack", "lucide"]);
+});
+
+it("generates a bundled flagpack icon in background mode", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate("icon:flagpack-nl", { preflights: false });
+
+  expect([...matched]).toEqual(["icon:flagpack-nl"]);
+  // Flags are multicolor, so auto mode resolves to a background image.
+  expect(css).toContain("background:url(");
+  expect(css).toContain("data:image/svg+xml");
+  expect(css).toContain("mask:none");
+});
+
+it("resolves both bundled collections in one generation", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { matched } = await generator.generate("icon:lucide-house icon:flagpack-jp", { preflights: false });
+
+  expect([...matched].sort()).toEqual(["icon:flagpack-jp", "icon:lucide-house"]);
 });
 
 it("generates a bundled lucide icon without any loader configuration", async () => {

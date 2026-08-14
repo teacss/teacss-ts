@@ -79,7 +79,7 @@ Generation rules:
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-articles` | Fixed semantic-descendant utility `article:base` for readable long-form HTML. |
-| `@teacss/preset-icons` | Bundled `lucide` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
+| `@teacss/preset-icons` | Bundled `lucide` and `flagpack` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 

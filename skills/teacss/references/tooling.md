@@ -72,8 +72,9 @@ Check the full path from configuration to the page:
 7. The generated stylesheet is imported or linked by the application.
 
 For `icon:*`, confirm the token names a bundled collection: the preset ships
-`lucide`, so only `icon:lucide-*` resolves without configuration. Any other
-collection needs its data passed to `presetIcons({ collections })`.
+`lucide` and `flagpack`, so only `icon:lucide-*` and `icon:flagpack-*` resolve
+without configuration. Any other collection needs its data passed to
+`presetIcons({ collections })`.
 For `:css:`, confirm the active integration is listed as supported in the
 [compile-class matrix](syntax.md#compile-class-transformer).
 

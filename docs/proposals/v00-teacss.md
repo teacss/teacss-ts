@@ -370,11 +370,13 @@ tighter) plus the width-ordered intent keywords
 
 `@teacss/preset-icons` loads qualified icon resources and generates pure-CSS
 mask or background utilities with no runtime script. Select it with
-`@preset "icons"`. It bundles one collection, `lucide`, whose data comes from
-the `@iconify-json/lucide` dependency and resolves as a module import, so
-generation never reaches the network, a registry, or the filesystem. Any other
-collection resolves only from data the caller supplies through `collections`;
-collection-prefix matching uses `lucide` plus those configured names.
+`@preset "icons"`. It bundles two collections, `lucide` and `flagpack`, whose
+data comes from the matching `@iconify-json/*` dependencies and resolves as a
+module import, so generation never reaches the network, a registry, or the
+filesystem. Each dataset is imported only when one of its icons is used. Any
+other collection resolves only from data the caller supplies through
+`collections`; collection-prefix matching uses the bundled names plus those
+configured ones.
 
 `@teacss/preset-articles` provides the fixed semantic-descendant utility
 `article:base` for readable long-form HTML. It emits an explicitly ordered set

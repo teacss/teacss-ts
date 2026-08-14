@@ -3,20 +3,18 @@ import { loadIcon } from "@iconify/utils";
 import { encodeSvgForCss } from "@iconify/utils/lib/svg/encode-svg-for-css";
 import type { CSSObject } from "@teacss/core";
 import { definePreset, getEnvFlags, warnOnce } from "@teacss/core";
+import { BUNDLED_COLLECTIONS, loadBundledIcon } from "./bundled";
 import { iconRuleRE } from "./syntax";
 import type { IconsOptions, ParsedIcon } from "./types";
 
-/** The only collection with bundled data — see `./lucide.ts`. */
-export const BUNDLED_COLLECTION = "lucide";
-
 /**
- * Collection prefixes the preset recognizes on its own. Only `lucide` ships
- * data; any other prefix has to be supplied through the `collections` option,
+ * Collection prefixes the preset recognizes on its own — the ones with bundled
+ * data. Any other prefix has to be supplied through the `collections` option,
  * whose keys join this set per instance.
  */
-const icons = [BUNDLED_COLLECTION];
+const icons = BUNDLED_COLLECTIONS;
 
-export { type IconsOptions, icons, type ParsedIcon };
+export { BUNDLED_COLLECTIONS, type IconsOptions, icons, type ParsedIcon };
 
 interface ParsedIconName {
   collection: string;
@@ -32,13 +30,11 @@ export interface IconsAPI {
 }
 
 /**
- * Load the bundled `lucide` data, then fall back to `loadIcon` for the
- * caller's `collections` entries. The dynamic import keeps the dataset in its
- * own chunk, fetched once the first icon is matched; the module system caches
- * it, so no memoization is needed here.
+ * Try the bundled datasets first, then `loadIcon` for the caller's
+ * `collections` entries. Bundled data is imported on demand and cached by the
+ * module system, so no memoization is needed here.
  */
 async function loadAnyIcon(collection: string, name: string, options: IconifyLoaderOptions): Promise<string | undefined> {
-  const { loadBundledIcon } = await import("./lucide");
   return (await loadBundledIcon(collection, name, options)) ?? (await loadIcon(collection, name, options));
 }
 

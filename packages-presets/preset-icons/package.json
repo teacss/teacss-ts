@@ -28,6 +28,7 @@
     "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
+    "@iconify-json/flagpack": "catalog:",
     "@iconify-json/lucide": "catalog:",
     "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",

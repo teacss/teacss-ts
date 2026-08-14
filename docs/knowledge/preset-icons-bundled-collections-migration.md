@@ -1,9 +1,11 @@
-# Preset Icons: Bundled Lucide Migration
+# Preset Icons: Bundled Collections Migration
 
-`@teacss/preset-icons` now bundles one collection, `lucide`, and resolves it
-from the `@iconify-json/lucide` package it depends on. Generation reads that
-data as an ordinary module import, so it never reaches the network, a package
-registry, or the filesystem.
+`@teacss/preset-icons` now bundles two collections — `lucide` (UI icons) and
+`flagpack` (country flags) — and resolves them from the matching
+`@iconify-json/*` packages it depends on. Generation reads that data as an
+ordinary module import, so it never reaches the network, a package registry, or
+the filesystem. Each dataset is imported on demand, so a build only pays for the
+collections it actually uses.
 
 ## Why
 
@@ -15,12 +17,13 @@ icons resolved only if the application separately installed the matching
 build: `cdn` fetched collection JSON over HTTPS, and `autoInstall` spawned a
 package manager against the npm registry.
 
-Bundling one set makes `@preset "icons"` work with no extra install, and
+Bundling the sets makes `@preset "icons"` work with no extra install, and
 removing the outward paths means no configuration can reintroduce them.
 
 ## What changed
 
-- `icon:lucide-*` resolves out of the box. `icons` now exports `["lucide"]`.
+- `icon:lucide-*` and `icon:flagpack-*` resolve out of the box. `icons` now
+  exports `["flagpack", "lucide"]`.
 - Any other collection resolves only from data passed to `collections`.
   A collection with neither bundled data nor a `collections` entry emits
   nothing; set `warn: true` to report those tokens.
@@ -29,14 +32,15 @@ removing the outward paths means no configuration can reintroduce them.
 - Removed exports: `createCDNFetchLoader`, `createPresetIcons`,
   `combineLoaders`, and `parseIconWithLoader` (the last also leaves
   `IconsAPI`). They existed to assemble and inject a loader stack across
-  environments; with one bundled dataset and no CDN, Node and browser share a
-  single built-in loader, so nothing is left to compose. `api.resolveIcon` and
+  environments; with bundled data and no CDN, Node and browser share a single
+  built-in loader, so nothing is left to compose. `api.resolveIcon` and
   `api.encodeSvgForCss` are unchanged, and `presetIcons` is now a plain preset
   rather than a factory's product.
 - A `collections` loader that rejects no longer propagates out of generation:
   `@iconify/utils` reports custom-collection failures and resolves undefined,
   so the token degrades to an unresolved icon. Set `warn: true` to see it.
-- Removed dependency: `ofetch`. Added dependency: `@iconify-json/lucide`.
+- Removed dependency: `ofetch`. Added dependencies: `@iconify-json/lucide` and
+  `@iconify-json/flagpack`.
 - The Node and browser entries now resolve identically, since no filesystem
   or CDN step remains to differ on. `@teacss/preset-icons/browser` still
   exists and re-exports the root entry.
@@ -47,7 +51,7 @@ removing the outward paths means no configuration can reintroduce them.
 
 ## Migrating
 
-**Using a non-lucide collection.** Keep the installed `@iconify-json/*`
+**Using an unbundled collection.** Keep the installed `@iconify-json/*`
 package and hand its data to the preset:
 
 ```ts
@@ -57,7 +61,7 @@ presetIcons({ collections: { carbon: () => carbon } });
 ```
 
 Applications configured through a CSS entry (`@preset "icons"`) cannot pass
-options, so a non-lucide collection there needs a programmatic preset in the
+options, so an unbundled collection there needs a programmatic preset in the
 integration's config instead.
 
 **Using `cdn` / `customFetch`.** Replace the fetch with local data. Any loader
@@ -67,5 +71,5 @@ that resolves without the network works, including `FileSystemIconLoader` from
 **Using `autoInstall`.** Install the collection package normally and register
 it through `collections`. Nothing installs packages during a build anymore.
 
-**Using `iconifyCollectionsNames`.** Collection names now come from `lucide`
-plus the keys of `collections`, so registering the data is enough.
+**Using `iconifyCollectionsNames`.** Collection names now come from the bundled
+collections plus the keys of `collections`, so registering the data is enough.
