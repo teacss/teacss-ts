@@ -20,7 +20,8 @@ function gridTemplateValue(v: string): string | number | undefined {
 }
 
 function gridLineValue(value: string): string | number | undefined {
-  if (/^-?\d+$/.test(value)) {
+  // CSS <integer>: optional sign then digits only — no exponent spellings.
+  if (/^[+-]?\d+$/.test(value)) {
     const number = h.number(value);
     return typeof number === "number" && number !== 0 ? number : undefined;
   }

@@ -37,6 +37,9 @@ describe("grid-template-rows (grid-rows)", () => {
 
 describe("grid-column", () => {
   assertRule("grid-column:2", ".grid-column\\:2{grid-column:2;}");
+  assertRule("grid-column:+2", ".grid-column\\:\\+2{grid-column:2;}");
+  // Scientific notation is a <number>, not a CSS <integer>.
+  assertRule("grid-column:2e1", "");
   assertRule("grid-column:-2", ".grid-column\\:-2{grid-column:-2;}");
   assertRule("grid-column:0", "");
   assertRule("grid-column:1.5", "");

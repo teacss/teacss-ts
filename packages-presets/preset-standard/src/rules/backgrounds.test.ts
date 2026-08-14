@@ -32,6 +32,8 @@ describe("background-color (bg-color)", () => {
 
 describe("background-position (bg-position)", () => {
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
+  assertRule("bg-position:+10px", ".bg-position\\:\\+10px{background-position:10px;}");
+  assertRule("bg-size:1e2px", ".bg-size\\:1e2px{background-size:100px;}");
   assertRule("bg-position:top", ".bg-position\\:top{background-position:top;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
   assertRule("bg-position:bottom-right", ".bg-position\\:bottom-right{background-position:bottom right;}");

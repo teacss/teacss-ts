@@ -9,6 +9,7 @@ describe("line-height (full name only)", () => {
   assertRule("line-height:normal", ".line-height\\:normal{line-height:normal;}");
   assertRule("line-height:1x", ".line-height\\:1x{line-height:var(--line-height-1x);}");
   assertRule("line-height:1.5", ".line-height\\:1\\.5{line-height:1.5;}");
+  assertRule("line-height:1e2", ".line-height\\:1e2{line-height:100;}");
   assertRule("line-height:24px", ".line-height\\:24px{line-height:24px;}");
   assertRule("line-height:50%", ".line-height\\:50\\%{line-height:50%;}");
   assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
@@ -158,6 +159,7 @@ describe("letter-spacing (full name only)", () => {
   assertRule("letter-spacing:widest", "");
   assertRule("letter-spacing:0.1em", ".letter-spacing\\:0\\.1em{letter-spacing:0.1em;}");
   assertRule("letter-spacing:2px", ".letter-spacing\\:2px{letter-spacing:2px;}");
+  assertRule("letter-spacing:2e1", ".letter-spacing\\:2e1{letter-spacing:calc(var(--spacing) * 20);}");
   assertRule("letter-spacing:-0.05em", ".letter-spacing\\:-0\\.05em{letter-spacing:-0.05em;}");
   assertRule("letter-spacing:1", ".letter-spacing\\:1{letter-spacing:calc(var(--spacing) * 1);}");
   assertRule("letter-spacing:[0.1em]", ".letter-spacing\\:\\[0\\.1em\\]{letter-spacing:0.1em;}");

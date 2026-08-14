@@ -52,6 +52,8 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:$x", ".font-weight\\:\\$x{font-weight:var(--x);}");
   assertRule("font-weight:0", "");
   assertRule("font-weight:1001", "");
+  assertRule("font-weight:4e2", ".font-weight\\:4e2{font-weight:400;}");
+  assertRule("font-weight:2e4", "");
   assertRule("font-weight:[-1]", "");
   assertRule("font-weight:[1001]", "");
 

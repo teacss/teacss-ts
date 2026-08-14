@@ -1,10 +1,10 @@
-import { decodeArbitraryValue, numberWithUnitRE, unitOnlyRE } from "@teacss/rule-helpers";
+import { angleRE, decodeArbitraryValue, numberRE, numberWithUnitRE, percentRE, unitOnlyRE } from "@teacss/rule-helpers";
 import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { isCssVariableToken } from "@teacss/rule-helpers/value-resolvers";
 
-const ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
-const PERCENT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/;
-const NUMBER_RE = /^-?\d*(?:\.\d+)?$/;
+const ANGLE_RE = angleRE;
+const PERCENT_RE = percentRE;
+const NUMBER_RE = numberRE;
 
 export type MaskStopField = "color" | "position" | "angle";
 export type ResolvedMaskStopField = "color" | "position";

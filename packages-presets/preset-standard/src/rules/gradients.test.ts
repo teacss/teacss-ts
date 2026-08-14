@@ -91,6 +91,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-color:red/101", "");
   assertRule("mask-t-1-color:unset/30", "");
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
+  assertRule("mask-t-1-position:1e1%", `.mask-t-1-position\\:1e1\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:10%;}`);
   assertRule("mask-t-1-position:1q", `.mask-t-1-position\\:1q{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:1q;}`);
   assertRule("mask-t-1-position:4", `.mask-t-1-position\\:4{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:calc(var(--spacing) * 4);}`);
   assertRule("mask-t-1-position:1/2", `.mask-t-1-position\\:1\\/2{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
@@ -216,6 +217,7 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-to:right", ".g-to\\:right{--T-g-linear:to right;}");
   assertUtilities("g-to:top-right", ".g-to\\:top-right{--T-g-linear:to top right;}");
   assertUtilities("g-angle:45deg", ".g-angle\\:45deg{--T-g-linear:45deg;}");
+  assertUtilities("g-angle:+45deg", ".g-angle\\:\\+45deg{--T-g-linear:+45deg;}");
   assertUtilities("g-from:90deg", ".g-from\\:90deg{--T-g-conic:from 90deg;}");
   assertUtilities("g-at:center", ".g-at\\:center{--T-g-at:at center;}");
   assertUtilities("g-at:[left_2rem_top_25%]", ".g-at\\:\\[left_2rem_top_25\\%\\]{--T-g-at:at left 2rem top 25%;}");

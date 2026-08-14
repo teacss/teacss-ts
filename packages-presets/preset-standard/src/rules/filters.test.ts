@@ -72,9 +72,11 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("blur:2", `.blur\\:2{--T-blur:blur(2px);filter:${F};}`);
   assertRule("blur:0", `.blur\\:0{--T-blur:blur(0px);filter:${F};}`);
   assertRule("blur:1.5rem", `.blur\\:1\\.5rem{--T-blur:blur(1.5rem);filter:${F};}`);
-  assertRule("blur:+2px", `.blur\\:\\+2px{--T-blur:blur(+2px);filter:${F};}`);
-  assertRule("blur:+.5px", `.blur\\:\\+\\.5px{--T-blur:blur(+.5px);filter:${F};}`);
-  assertRule("blur:1e2px", `.blur\\:1e2px{--T-blur:blur(1e2px);filter:${F};}`);
+  // Signed and exponent spellings resolve through the shared number
+  // resolver, which normalizes the numeric text.
+  assertRule("blur:+2px", `.blur\\:\\+2px{--T-blur:blur(2px);filter:${F};}`);
+  assertRule("blur:+.5px", `.blur\\:\\+\\.5px{--T-blur:blur(0.5px);filter:${F};}`);
+  assertRule("blur:1e2px", `.blur\\:1e2px{--T-blur:blur(100px);filter:${F};}`);
   assertRule("blur:1Q", `.blur\\:1Q{--T-blur:blur(1Q);filter:${F};}`);
   assertRule("blur:2rpx", "");
   assertRule("blur:50%", "");
