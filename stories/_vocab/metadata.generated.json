@@ -6006,13 +6006,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "scroll-timeline-name": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -6042,13 +6042,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "view-timeline-name": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -9270,13 +9270,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "blur": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9288,13 +9288,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "brightness": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9306,13 +9306,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "contrast": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9324,13 +9324,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "grayscale": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9342,13 +9342,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "invert": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9360,13 +9360,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "filter-opacity": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9378,13 +9378,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "saturate": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9396,13 +9396,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "sepia": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9414,13 +9414,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "hue-rotate": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9468,13 +9468,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-blur": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9486,13 +9486,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-brightness": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9504,13 +9504,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-contrast": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9522,13 +9522,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-grayscale": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9540,13 +9540,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-invert": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9558,13 +9558,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-saturate": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9576,13 +9576,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-sepia": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9594,13 +9594,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-hue-rotate": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }
@@ -9612,13 +9612,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": false
       },
       "prefixForms": {
         "backdrop-opacity": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         }

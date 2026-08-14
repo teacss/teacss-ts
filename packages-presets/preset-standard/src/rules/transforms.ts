@@ -148,7 +148,15 @@ const translateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
 
 const rotateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   if (!axis && value === "none") return { rotate: "none" };
-  const resolved = h.bracket.cssvar.global.degree(value);
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    // Raw escape hatch: structural checks plus the native component budget
+    // (css-transforms-2 rotate: none | <angle> | [x|y|z|<number>{3}] && <angle>).
+    const components = splitTopLevelWhitespace(arbitrary).length;
+    if (!axis) return components <= 4 ? { rotate: arbitrary } : undefined;
+    return components === 1 ? [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${arbitrary})`, transform: TRANSFORM_CSS }, ...transformProps] : undefined;
+  }
+  const resolved = h.cssvar.global.degree(value);
   if (resolved == null) return;
   // global keywords can't sit inside a function/var() — apply to the composed property directly.
   if (typeof resolved === "string" && h.global(resolved) != null) return axis ? undefined : { rotate: resolved };

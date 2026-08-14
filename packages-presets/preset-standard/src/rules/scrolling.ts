@@ -23,17 +23,14 @@ import type { Theme } from "../types";
  */
 
 function dashedIdentList(value: string): string | undefined {
-  let candidate = value;
-  if (value.startsWith("[") && value.endsWith("]")) {
-    candidate = value
-      .slice(1, -1)
-      .replace(/(^|[^\\])_/g, "$1 ")
-      .replace(/\\_/g, "_");
-  }
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   if (value === "none" || h.global(value) != null) return value;
-  const parts = candidate.split(",").map((part) => part.trim());
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks only (comma-separated name list);
+  // the dashed-ident validation binds bare spellings only.
+  if (arbitrary != null) return arbitrary;
+  const parts = value.split(",").map((part) => part.trim());
   return parts.every((part) => part.startsWith("--") && h.customIdent(part) != null) ? parts.join(",") : undefined;
 }
 

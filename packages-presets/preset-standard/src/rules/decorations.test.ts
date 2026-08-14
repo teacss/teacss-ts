@@ -254,13 +254,16 @@ describe("text-stroke (complete shorthand + -webkit longhands)", () => {
   assertRule("text-stroke:$value", ".text-stroke\\:\\$value{-webkit-text-stroke:var(--value);}");
   assertRule("text-stroke:inherit", ".text-stroke\\:inherit{-webkit-text-stroke:inherit;}");
   assertRule("text-stroke-width:1", ".text-stroke-width\\:1{-webkit-text-stroke-width:1px;}");
+  // Bare <line-width> keywords match like outline-width and rule-width.
+  assertRule("text-stroke-width:thin", ".text-stroke-width\\:thin{-webkit-text-stroke-width:thin;}");
+  assertRule("text-stroke-width:medium", ".text-stroke-width\\:medium{-webkit-text-stroke-width:medium;}");
   assertRule("text-stroke-width:px", "");
   assertRule("text-stroke-width:2", ".text-stroke-width\\:2{-webkit-text-stroke-width:2px;}");
   assertRule("text-stroke-width:[thin]", ".text-stroke-width\\:\\[thin\\]{-webkit-text-stroke-width:thin;}");
   assertRule("text-stroke-width:$x", ".text-stroke-width\\:\\$x{-webkit-text-stroke-width:var(--x);}");
   assertRule("text-stroke-width:inherit", ".text-stroke-width\\:inherit{-webkit-text-stroke-width:inherit;}");
   assertRule("text-stroke-width:-1", "");
-  assertRule("text-stroke-width:[-1px]", "");
+  assertRule("text-stroke-width:[-1px]", ".text-stroke-width\\:\\[-1px\\]{-webkit-text-stroke-width:-1px;}");
   assertRule("text-stroke-width:[1px_2px]", "");
   assertRule("text-stroke-color:red-800", ".text-stroke-color\\:red-800{-webkit-text-stroke-color:var(--color-red-800);}");
   assertRule("text-stroke-color:current", ".text-stroke-color\\:current{-webkit-text-stroke-color:currentColor;}");

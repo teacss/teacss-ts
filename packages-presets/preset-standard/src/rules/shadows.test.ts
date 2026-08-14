@@ -246,8 +246,9 @@ describe("text-shadow: (own property, not composed) — themed key resolves loca
   assertRule("text-shadow:[0_1px_2px_red]", ".text-shadow\\:\\[0_1px_2px_red\\]{text-shadow:0 1px 2px red;}");
   assertRule("text-shadow:[0_1px_2px_3px_red_inset]", ".text-shadow\\:\\[0_1px_2px_3px_red_inset\\]{text-shadow:0 1px 2px 3px red inset;}");
   assertRule("text-shadow:[-1px_-2px_2px_3px_red_inset]", ".text-shadow\\:\\[-1px_-2px_2px_3px_red_inset\\]{text-shadow:-1px -2px 2px 3px red inset;}");
-  assertRule("text-shadow:[0_1px_-2px_red]", "");
-  assertRule("text-shadow:[0_1px_2px_-3px_red_inset]", "");
+  // Raw escape hatch: the radius sign guard binds theme spellings only.
+  assertRule("text-shadow:[0_1px_-2px_red]", ".text-shadow\\:\\[0_1px_-2px_red\\]{text-shadow:0 1px -2px red;}");
+  assertRule("text-shadow:[0_1px_2px_-3px_red_inset]", ".text-shadow\\:\\[0_1px_2px_-3px_red_inset\\]{text-shadow:0 1px 2px -3px red inset;}");
   assertRule("text-shadow:$x", ".text-shadow\\:\\$x{text-shadow:var(--x);}");
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
   assertRule("text-shadow:2x/30", "");

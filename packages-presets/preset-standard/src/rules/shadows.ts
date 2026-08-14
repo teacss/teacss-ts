@@ -136,7 +136,6 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     const escaped = h.bracket.cssvar(value);
     if (escaped != null) {
       if (layerVar != null && h.global(escaped) != null) return;
-      if (scaleKey === "textShadow" && h.global(escaped) == null && hasInvalidTextShadowRadius(escaped)) return;
       return [shadowDeclaration(property, layerVar, escaped), ...properties];
     }
 

@@ -294,11 +294,18 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-name:--t", ".scroll-timeline-name\\:--t{scroll-timeline-name:--t;}");
   assertRule("scroll-timeline-name:--t,--page", ".scroll-timeline-name\\:--t\\,--page{scroll-timeline-name:--t,--page;}");
   assertRule("scroll-timeline-name:main", "");
-  assertRule("scroll-timeline-name:[main]", "");
-  assertRule("scroll-timeline-name:[--t_--page]", "");
+  // Raw escape hatch: structural checks only; ident validation binds bare
+  // spellings only.
+  assertRule("scroll-timeline-name:[main]", ".scroll-timeline-name\\:\\[main\\]{scroll-timeline-name:main;}");
+  assertRule("scroll-timeline-name:[none]", ".scroll-timeline-name\\:\\[none\\]{scroll-timeline-name:none;}");
+  // An underscore is a valid ident character, so the lone bracketed dashed
+  // ident takes the uniform var() decode; write two names with a comma list.
+  assertRule("scroll-timeline-name:[--t_--page]", ".scroll-timeline-name\\:\\[--t_--page\\]{scroll-timeline-name:var(--t_--page);}");
   assertRule("view-timeline-name:--v", ".view-timeline-name\\:--v{view-timeline-name:--v;}");
   assertRule("view-timeline-name:main", "");
-  assertRule("view-timeline-name:[main]", "");
+  assertRule("view-timeline-name:[main]", ".view-timeline-name\\:\\[main\\]{view-timeline-name:main;}");
+  assertRule("view-timeline-name:[none]", ".view-timeline-name\\:\\[none\\]{view-timeline-name:none;}");
+  assertRule("timeline-scope:[none]", ".timeline-scope\\:\\[none\\]{timeline-scope:none;}");
   assertRule("timeline-scope:none", ".timeline-scope\\:none{timeline-scope:none;}");
   assertRule("timeline-scope:--reveal", ".timeline-scope\\:--reveal{timeline-scope:--reveal;}");
   assertRule("timeline-scope:--reveal,--page", ".timeline-scope\\:--reveal\\,--page{timeline-scope:--reveal,--page;}");

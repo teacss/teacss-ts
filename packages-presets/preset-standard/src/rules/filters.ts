@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import { defineProperty, getOwn, h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue, isValidDropShadowArgument } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue, isValidDropShadowArgument, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -30,7 +30,9 @@ function isDirectNegative(value: string): boolean {
 function filterAmount(value?: string) {
   if (!value) return "100%";
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isDirectNegative(arbitrary) || !isCssNumberOrPercentageValue(arbitrary) ? undefined : arbitrary;
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // nonnegative number/percentage grammar binds bare spellings only.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   const variable = h.cssvar(value);
   if (variable != null) return variable;
   if (value.startsWith("-")) return;
@@ -40,7 +42,9 @@ function filterAmount(value?: string) {
 
 function nonnegativeLength(value: string) {
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isDirectNegative(arbitrary) || !isCssLengthValue(arbitrary) ? undefined : arbitrary;
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // nonnegative length grammar binds bare spellings only.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   const variable = h.cssvar(value);
   if (variable != null) return variable;
   if (value.includes("%")) return;
@@ -54,7 +58,9 @@ function nonnegativeLength(value: string) {
 
 function hueRotateValue(value: string): string | undefined {
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isCssAngleOrZeroValue(arbitrary) ? arbitrary : undefined;
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // angle grammar binds bare spellings only.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   return h.cssvar.degree(value);
 }
 

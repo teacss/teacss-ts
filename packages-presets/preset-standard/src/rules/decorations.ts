@@ -13,11 +13,15 @@ const underlineOffsetKeywords = new Set(["auto"]);
 
 function resolveTextStrokeWidth(value: string): string | number | undefined {
   if (value === "px") return;
-  const resolved = h.bracket.cssvar.global.px(value);
+  if (lineWidthValues.has(value)) return value;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const resolved = h.cssvar.global.px(value);
   if (resolved == null) return;
   if (typeof resolved === "number" || h.global(resolved) != null) return typeof resolved === "number" && resolved < 0 ? undefined : resolved;
-  if (resolved.startsWith("var(") || lineWidthValues.has(resolved)) return resolved;
-  return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
+  if (resolved.startsWith("var(")) return resolved;
+  return isCssLengthValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
 }
 
 function resolveDecorationLength(value: string, keywords: ReadonlySet<string>): string | number | undefined {
