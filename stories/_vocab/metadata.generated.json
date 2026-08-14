@@ -1832,92 +1832,92 @@
           "global": false
         },
         "g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "bg-g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2280,92 +2280,92 @@
           "global": false
         },
         "g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "border-g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -2728,92 +2728,92 @@
           "global": false
         },
         "g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
@@ -3268,47 +3268,47 @@
           "global": false
         },
         "mask-g-conic-1-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-2-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-3-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-4-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-5-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-6-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-7-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-8-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },
         "mask-g-conic-9-angle": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": false
         },

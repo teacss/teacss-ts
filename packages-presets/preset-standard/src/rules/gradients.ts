@@ -1,5 +1,6 @@
 import { type CSSObject, type CSSValueInput, type DynamicMatcher, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
 import { angleRE, type CSSCustomPropertyName, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
+import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
 import { type MaskStopField, resolveMaskExplicitStopSyntax, resolveMaskInferredStopSyntax } from "../helpers/mask";
 import type { Theme } from "../types";
@@ -267,16 +268,16 @@ function scopedComponentAutocomplete(name: string, values: readonly string[]): s
   return scopedGradientAutocomplete(values.map((value) => `${name}:${value}`));
 }
 
-const mathFunctionRE = /^(?:calc|min|max|clamp)\(/i;
-
 function resolveStopPosition(kind: StopPositionKind, value: string): string | undefined {
-  const raw = h.bracket.cssvar(value) ?? value;
-  if (raw.startsWith("var(") || percentRE.test(raw)) return raw;
-  // Bracketed math functions pass through as deferred arbitrary values; bare
-  // literals stay restricted to the stop kind's dimension.
-  if (value[0] === "[" && mathFunctionRE.test(raw)) return raw;
-  if (kind === "angle") return angleRE.test(raw) ? raw : undefined;
-  return lengthRE.test(raw) ? raw : undefined;
+  const arbitrary = h.bracket(value);
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // dimension grammar binds bare spellings only.
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
+  const indirect = h.cssvar(value);
+  if (indirect != null) return indirect;
+  if (percentRE.test(value)) return value;
+  if (kind === "angle") return angleRE.test(value) ? value : undefined;
+  return lengthRE.test(value) ? value : undefined;
 }
 
 function authoredStopFragment(scope: string | undefined, index: number, kind: StopPositionKind): string {

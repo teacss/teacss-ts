@@ -365,10 +365,16 @@ describe("generated gradient stop math functions", () => {
     "mask-g-conic-1-angle:[calc(360deg/3)]",
     ".mask-g-conic-1-angle\\:\\[calc\\(360deg\\/3\\)\\]{--T-g-mask-conic-1-at-angle:calc(360deg / 3);--T-g-mask-conic-1-angle:, var(--T-g-mask-conic-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent))) var(--T-g-mask-conic-1-at-angle,var(--T-g-mask-1-at-angle,var(--T-g-1-at-angle,0%)));}",
   );
-  assertMatched("g-1-position:[foo]", []);
-  assertMatched("g-1-position:[calcx(1px)]", []);
-  assertMatched("g-1-position:[calc]", []);
-  assertMatched("g-1-angle:[10px]", []);
+  // Raw escape hatch: structural checks plus the single-value budget; the
+  // dimension grammar binds bare spellings only.
+  assertUtilities("g-1-position:[foo]", ".g-1-position\\:\\[foo\\]{--T-g-1-at-position:foo;--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertUtilities("g-1-position:[calcx(1px)]", ".g-1-position\\:\\[calcx\\(1px\\)\\]{--T-g-1-at-position:calcx(1px);--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertUtilities("g-1-position:[calc]", ".g-1-position\\:\\[calc\\]{--T-g-1-at-position:calc;--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertUtilities("g-1-position:[round(up,_50%,_10px)]", ".g-1-position\\:\\[round\\(up\\,_50\\%\\,_10px\\)\\]{--T-g-1-at-position:round(up, 50%, 10px);--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertUtilities("g-1-position:[env(safe-area-inset-top)]", ".g-1-position\\:\\[env\\(safe-area-inset-top\\)\\]{--T-g-1-at-position:env(safe-area-inset-top);--T-g-1-position:, var(--T-g-1-color,transparent) var(--T-g-1-at-position,0%);}");
+  assertUtilities("g-9-angle:[mod(400deg,_360deg)]", ".g-9-angle\\:\\[mod\\(400deg\\,_360deg\\)\\]{--T-g-9-at-angle:mod(400deg, 360deg);--T-g-9-angle:, var(--T-g-9-color,transparent) var(--T-g-9-at-angle,100%);}");
+  assertMatched("g-1-position:[1px_2px]", []);
+  assertUtilities("g-1-angle:[10px]", ".g-1-angle\\:\\[10px\\]{--T-g-1-at-angle:10px;--T-g-1-angle:, var(--T-g-1-color,transparent) var(--T-g-1-at-angle,0%);}");
   assertMatched("g-1-position:calc(50%+10px)", []);
 });
 

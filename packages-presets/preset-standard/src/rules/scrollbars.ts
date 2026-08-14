@@ -34,15 +34,17 @@ function scrollbarWidth(value: string): string | undefined {
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   const candidate = h.bracket(value);
-  if (candidate == null) return;
-  return candidate === "auto" || candidate === "thin" || candidate === "none" || h.global(candidate) != null ? candidate : undefined;
+  // Raw escape hatch: structural checks plus the single-value budget.
+  return candidate != null && splitTopLevelWhitespace(candidate).length === 1 ? candidate : undefined;
 }
 
 function scrollbarGutter(value: string): string | undefined {
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   const candidate = h.bracket(value);
-  return candidate != null && (candidate === "auto" || candidate === "stable" || candidate === "stable both-edges" || h.global(candidate) != null) ? candidate : undefined;
+  // Raw escape hatch: structural checks plus the native component budget
+  // (css-overflow-3 scrollbar-gutter: auto | stable && both-edges?).
+  return candidate != null && splitTopLevelWhitespace(candidate).length <= 2 ? candidate : undefined;
 }
 
 export const scrollbars: Rule<Theme>[] = [

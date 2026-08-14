@@ -2,8 +2,12 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("scrollbars", () => {
-  assertRule("scrollbar-width:[wide]", "");
-  assertRule("scrollbar-gutter:[both-edges]", "");
+  // Raw escape hatch: structural checks plus the native component budget.
+  assertRule("scrollbar-width:[wide]", ".scrollbar-width\\:\\[wide\\]{scrollbar-width:wide;}");
+  assertRule("scrollbar-width:[thin_auto]", "");
+  assertRule("scrollbar-gutter:[both-edges]", ".scrollbar-gutter\\:\\[both-edges\\]{scrollbar-gutter:both-edges;}");
+  assertRule("scrollbar-gutter:[both-edges_stable]", ".scrollbar-gutter\\:\\[both-edges_stable\\]{scrollbar-gutter:both-edges stable;}");
+  assertRule("scrollbar-gutter:[auto_stable_both-edges]", "");
   assertRule("scrollbar-gutter:[stable_both-edges]", ".scrollbar-gutter\\:\\[stable_both-edges\\]{scrollbar-gutter:stable both-edges;}");
   assertMerge(["scrollbar-gutter:auto", "scrollbar-gutter:[stable_both-edges]"], "scrollbar-gutter:[stable_both-edges]");
   assertRule("scrollbar-thumb:blue-500", ".scrollbar-thumb\\:blue-500{--T-scrollbar-thumb:var(--color-blue-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);}");
