@@ -99,6 +99,8 @@ const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "
 const filterPercentRamp = [...percentRamp, "125", "150", "200"];
 const animationNames = Object.keys(animation.keyframes);
 const timingValues = [...c.easingKeywords, ...Object.keys(timing), "[cubic-bezier(.2,0,.1,1)]", "[steps(4,end)]", "$timing"] as const;
+const transitionPresetShortcutValues = ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] as const;
+const screenReaderShortcutValues = ["sr-only", "sr-visible"] as const;
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
@@ -456,7 +458,7 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-a", "overflow-m-c", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-n"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
-    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"], tokenKinds: { "text-overflow:truncate": "composite" } },
+    { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "composite", browserGate: "Uses the legacy WebKit clamp composite utility; it is not the standard line-clamp shorthand." },
   ],
 
@@ -642,13 +644,13 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   shadows: [
-    { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow"], kind: "composer", tokenKinds: Object.fromEntries(c.globalKeywords.map((value) => [`shadow:${value}`, "direct"] as const)), globals: true },
+    { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow"], kind: "composer" },
     { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues, kind: "composer", globals: true },
     { property: "shadow-outline-width", prefixes: ["shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
     { property: "shadow-outline-color", prefixes: ["shadow-outline-color"], values: colorValues, kind: "composer", globals: true },
     { property: "shadow-outline-offset", prefixes: ["shadow-outline-offset"], values: c.borderWidthValues, kind: "composer" },
     { property: "shadow-outline-offset-color", prefixes: ["shadow-outline-offset-color"], values: colorValues, kind: "composer", globals: true },
-    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow"], kind: "composer", tokenKinds: Object.fromEntries(c.globalKeywords.map((value) => [`inset-shadow:${value}`, "direct"] as const)), globals: true },
+    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow"], kind: "composer" },
     { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues, kind: "composer", globals: true },
     { property: "inset-shadow-outline-width", prefixes: ["inset-shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
     { property: "inset-shadow-outline-color", prefixes: ["inset-shadow-outline-color"], values: colorValues, kind: "composer", globals: true },
@@ -663,6 +665,7 @@ export const categories: Record<string, VocabGroup[]> = {
       globals: true,
     },
     { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues, kind: "composer", globals: true },
+    { property: "box-shadow", prefixes: ["box-shadow"], values: ["[0_1px_2px_red]", "$boxShadow"], kind: "shorthand", globals: true },
   ],
 
   graphics: [
@@ -777,7 +780,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   transitions: [
-    { property: "transition", prefixes: ["transition"], values: ["none", "all", "colors", "opacity", "shadow", "transform", "[opacity_200ms_ease]", "$transition"], kind: "shorthand", globals: true },
+    { property: "transition", bare: true, prefixes: [], values: transitionPresetShortcutValues, tokenKinds: Object.fromEntries(transitionPresetShortcutValues.map((token) => [token, "composite"] as const)) },
+    { property: "transition", prefixes: ["transition"], values: ["none", "[opacity_200ms_ease]", "$transition"], kind: "shorthand", globals: true },
     { property: "transition-property", prefixes: ["transition-property"], values: [...c.transitionPropertyValues, "[color,_opacity]", "$property"], globals: true },
     { property: "transition-duration", prefixes: ["transition-duration"], values: ["0", "75", "100", "150", "200", "300", "500", "700", "1000", "[250ms]", "$duration"], globals: true },
     { property: "transition-timing-function", prefixes: ["transition-timing"], values: timingValues, globals: true },
@@ -848,7 +852,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   navigations: [
-    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "composite" },
+    { property: "screen-reader", bare: true, prefixes: [], values: screenReaderShortcutValues, kind: "composite", tokenKinds: Object.fromEntries(screenReaderShortcutValues.map((token) => [token, "composite"] as const)) },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues, globals: true },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
     { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...directionalFocusNavigationStatus },

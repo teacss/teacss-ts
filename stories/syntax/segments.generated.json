@@ -576,7 +576,7 @@
         ]
       },
       {
-        "text": "text-overflow:truncate",
+        "text": "text-overflow:ellipsis",
         "segments": [
           {
             "text": "text-overflow",
@@ -587,7 +587,7 @@
             "role": "separator"
           },
           {
-            "text": "truncate",
+            "text": "ellipsis",
             "role": "value"
           }
         ]

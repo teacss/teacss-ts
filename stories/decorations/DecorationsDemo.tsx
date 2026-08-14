@@ -70,7 +70,7 @@ function decorationGuidance(property: string, value: string): ReactNode {
   }
   if (property === "text-emphasis-color") return colorGuidance("emphasis marks", value);
   if (property === "text-emphasis") {
-    if (value === "filled") return "Applies the default filled emphasis marks using --color-emphasis.";
+    if (value === "filled") return "Applies the native filled emphasis style without changing text-emphasis-color.";
     return supportedValueGuidance("text-emphasis", value);
   }
   if (property === "text-stroke-width") {
@@ -433,9 +433,9 @@ export function TextEmphasisDemo() {
       intro="Choose a style value to pair it with the semantic emphasis color, or pass a complete text-emphasis shorthand through brackets or a CSS variable."
       property="text-emphasis"
       label="text-emphasis:"
-      note="Style values use `--color-emphasis`; use `:[…]` or `:$value` for a fully explicit shorthand, and longhands when one component needs to cascade independently."
+      note="Each value is passed to the native shorthand. Use text-emphasis-color: when the mark color should change independently."
     >
-      <DemoSection label="text-emphasis:filled" note="Applies the default filled emphasis marks using --color-emphasis.">
+      <DemoSection label="text-emphasis:filled" note="Applies filled marks while preserving the cascaded emphasis color.">
         <p lang="ja" className={`text-emphasis:filled ${textFrameClassName}`}>
           既定の強調表示
         </p>

@@ -98,19 +98,39 @@ generate keyframes. `animation-name:<name>` only references existing
 keyframes. Define raw keyframes at stylesheet top level or use the themed
 `animation:<name>` resource. There is no public `keyframes:<name>` utility.
 
+The element declaration always contains only `animation`. Theme animation
+data cannot inject `transform-origin`, `backface-visibility`, or another
+property; compose those explicitly when an effect needs them.
+
+## Transitions
+
+`transition:none`, `transition:[…]`, and `transition:$value` are complete
+native shorthands. The Standard convenience sets are bare shortcuts:
+
+```txt
+transition-none transition-all transition-colors
+transition-opacity transition-shadow transition-transform
+```
+
+Each shortcut expands to an explicit `transition-property`, `150ms` duration,
+and `ease` timing function. Use `transition-property:`,
+`transition-duration:`, and `transition-timing:` directly for another
+combination. Property-shaped forms such as `transition:colors` are unmatched.
+
 ## Truncation and overflow
 
 `text-overflow:clip` and `text-overflow:ellipsis` choose only the marker.
 Visible one-line truncation also needs constrained inline space, hidden
 overflow, and no wrapping.
 
-Both `text-overflow:truncate` and the bare `truncate` emit those three
-declarations, but in different layers:
+The bare `truncate` shortcut emits those three declarations:
 
 ```txt
-text-overflow:truncate w:100% max-w:[260px]
 truncate w:100% max-w:[260px]
 ```
+
+`text-overflow:truncate` is unmatched so every `text-overflow:*` utility
+continues to represent only the native `text-overflow` property.
 
 `line-clamp:N` is the multi-line compatibility composite.
 

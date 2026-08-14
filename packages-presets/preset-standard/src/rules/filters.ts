@@ -34,7 +34,7 @@ function filterAmount(value?: string) {
   const variable = h.cssvar(value);
   if (variable != null) return variable;
   if (value.startsWith("-")) return;
-  if (nonnegativeCssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
+  if (nonnegativeCssNumberRe.test(value)) return `${value}%`;
   return h.percent(value);
 }
 

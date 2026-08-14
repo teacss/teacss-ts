@@ -1970,35 +1970,35 @@
   "text-emphasis": [
     {
       "class": "text-emphasis:none",
-      "css": "text-emphasis:none var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:none;"
     },
     {
       "class": "text-emphasis:filled",
-      "css": "text-emphasis:filled var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:filled;"
     },
     {
       "class": "text-emphasis:open",
-      "css": "text-emphasis:open var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:open;"
     },
     {
       "class": "text-emphasis:dot",
-      "css": "text-emphasis:dot var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:dot;"
     },
     {
       "class": "text-emphasis:circle",
-      "css": "text-emphasis:circle var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:circle;"
     },
     {
       "class": "text-emphasis:double-circle",
-      "css": "text-emphasis:double-circle var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:double-circle;"
     },
     {
       "class": "text-emphasis:triangle",
-      "css": "text-emphasis:triangle var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:triangle;"
     },
     {
       "class": "text-emphasis:sesame",
-      "css": "text-emphasis:sesame var(--color-emphasis, #D9D9D9);"
+      "css": "text-emphasis:sesame;"
     },
     {
       "class": "text-emphasis:[filled_red]",

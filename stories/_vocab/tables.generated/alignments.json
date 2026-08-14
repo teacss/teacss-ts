@@ -10,15 +10,23 @@
     },
     {
       "class": "justify-content:start",
-      "css": "justify-content:flex-start;"
+      "css": "justify-content:start;"
     },
     {
       "class": "justify-content:end",
+      "css": "justify-content:end;"
+    },
+    {
+      "class": "justify-content:flex-start",
+      "css": "justify-content:flex-start;"
+    },
+    {
+      "class": "justify-content:flex-end",
       "css": "justify-content:flex-end;"
     },
     {
       "class": "justify-content:safe-end",
-      "css": "justify-content:safe flex-end;"
+      "css": "justify-content:safe end;"
     },
     {
       "class": "justify-content:normal",
@@ -192,10 +200,18 @@
     },
     {
       "class": "align-content:start",
-      "css": "align-content:flex-start;"
+      "css": "align-content:start;"
     },
     {
       "class": "align-content:end",
+      "css": "align-content:end;"
+    },
+    {
+      "class": "align-content:flex-start",
+      "css": "align-content:flex-start;"
+    },
+    {
+      "class": "align-content:flex-end",
       "css": "align-content:flex-end;"
     },
     {
@@ -262,15 +278,23 @@
     },
     {
       "class": "align-items:start",
-      "css": "align-items:flex-start;"
+      "css": "align-items:start;"
     },
     {
       "class": "align-items:end",
+      "css": "align-items:end;"
+    },
+    {
+      "class": "align-items:flex-start",
+      "css": "align-items:flex-start;"
+    },
+    {
+      "class": "align-items:flex-end",
       "css": "align-items:flex-end;"
     },
     {
       "class": "align-items:safe-end",
-      "css": "align-items:safe flex-end;"
+      "css": "align-items:safe end;"
     },
     {
       "class": "align-items:baseline",
@@ -328,15 +352,23 @@
     },
     {
       "class": "align-self:start",
-      "css": "align-self:flex-start;"
+      "css": "align-self:start;"
     },
     {
       "class": "align-self:end",
+      "css": "align-self:end;"
+    },
+    {
+      "class": "align-self:flex-start",
+      "css": "align-self:flex-start;"
+    },
+    {
+      "class": "align-self:flex-end",
       "css": "align-self:flex-end;"
     },
     {
       "class": "align-self:safe-end",
-      "css": "align-self:safe flex-end;"
+      "css": "align-self:safe end;"
     },
     {
       "class": "align-self:baseline",

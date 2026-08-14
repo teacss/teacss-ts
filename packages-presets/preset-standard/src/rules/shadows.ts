@@ -1,8 +1,8 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
-import { type CSSCustomPropertyName, colorToString, defineProperty, getOwn, h, parseCssColor } from "@teacss/rule-helpers";
+import { type CSSCustomPropertyName, defineProperty, getOwn, h } from "@teacss/rule-helpers";
 import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
-import { applyOpacity, hasInvalidTextShadowRadius, isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
+import { hasInvalidTextShadowRadius, isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
 import { colorHandler } from "../helpers";
 import type { Theme } from "../types";
 
@@ -77,20 +77,6 @@ function themedShadowValue(layers: string[] | string, colorVar: string): string 
   return values.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
 }
 
-function opaqueShadowColor(value: string): string {
-  const parsed = parseCssColor(value);
-  if (parsed == null) return value;
-  if (parsed.type === "rgb" && parsed.components.every((component) => Number(component) === 0)) return "#000";
-  if (parsed.type === "rgb" && parsed.components.every((component) => Number(component) === 255)) return "#fff";
-  return colorToString(parsed, 1);
-}
-
-function themedShadowOpacityColor(layers: string[] | string, opacity: string): string {
-  const values = typeof layers === "string" ? splitShadowLayers(layers) : layers;
-  const color = shadowComponents(values[0] ?? "").find((component) => isShadowColorComponent(component.value))?.value ?? "currentColor";
-  return applyOpacity(opaqueShadowColor(color), opacity);
-}
-
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
   return layerVar ? { [layerVar]: value, "box-shadow": BOX_SHADOW } : { [property]: value };
 }
@@ -135,35 +121,30 @@ function shadowOutlineRules(): Rule<Theme>[] {
   ];
 }
 
-// Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
-// globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing —
+// Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, or `$var`.
+// `text-shadow:` also accepts CSS-wide values because it owns the native property; composed box-shadow
+// slots reject them. NOT a color: a bare color value returns nothing —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
 function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {
     const scale = getOwn(theme as unknown as Record<string, Record<string, string[] | string>>, scaleKey);
-    // CSS-wide keywords keep one stable meaning even if a custom theme declares a colliding key.
-    if (h.global(value) != null) return [{ [property]: value }, ...properties];
-    // `shadow:<key>/<NN>` — themed size + opacity modifier: applies TeaCSS opacity mixing to the theme step's default color.
-    const [shadowKey, opacity] = splitOpacity(value);
-    if (opacity != null && !isValidOpacityModifier(opacity)) return;
-    const opacityLayers = getOwn(scale, shadowKey);
-    if (opacity != null && opacityLayers) {
-      const layers = opacityLayers;
-      const themed = themedShadowValue(layers, colorVar);
-      return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: themedShadowOpacityColor(layers, opacity) }, ...properties];
+    const global = h.global(value);
+    if (global != null) return layerVar == null ? [{ [property]: global }, ...properties] : undefined;
+
+    const escaped = h.bracket.cssvar(value);
+    if (escaped != null) {
+      if (layerVar != null && h.global(escaped) != null) return;
+      if (scaleKey === "textShadow" && h.global(escaped) == null && hasInvalidTextShadowRadius(escaped)) return;
+      return [shadowDeclaration(property, layerVar, escaped), ...properties];
     }
+
+    // Opacity belongs to the explicit *-shadow-color: utilities, not a size token.
+    if (value.includes("/")) return;
 
     const layers = getOwn(scale, value);
     if (layers) return [shadowDeclaration(property, layerVar, themedShadowValue(layers, colorVar)), ...properties];
-
-    const arbitrary = h.bracket.cssvar(value);
-    // A bare color does not dispatch here; use the explicit *-color: prefix.
-    if (arbitrary == null) return;
-    if (scaleKey === "textShadow" && hasInvalidTextShadowRadius(arbitrary)) return;
-    // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
-    return [shadowDeclaration(property, layerVar, arbitrary), ...properties];
   };
 }
 
@@ -175,6 +156,10 @@ export const shadows: Rule<Theme>[] = [
   [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
   [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
   [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
+
+  // Complete box-shadow surface. Theme-looking bare values stay unmatched so
+  // they cannot be confused with the composed shadow slots.
+  [/^box-shadow:(.+)$/, ([, value]) => ({ "box-shadow": h.bracket.cssvar.global(value) }), { autocomplete: ["box-shadow:[]", "box-shadow:<cssvar>"] }],
 
   // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
   ...shadowOutlineRules(),

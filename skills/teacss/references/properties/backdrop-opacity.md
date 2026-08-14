@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `backdrop-opacity:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `backdrop-opacity:0`, `backdrop-opacity:5`, `backdrop-opacity:10` |
+| `backdrop-opacity:` | nonnegative bare CSS numbers, including decimals and exponent notation, use the percentage scale; explicit percentages; arbitrary `[value]` for a native factor; variable `$name` / `$name\|fallback` | `backdrop-opacity:50`, `backdrop-opacity:.5`, `backdrop-opacity:1e2`, `backdrop-opacity:[0.5]` |

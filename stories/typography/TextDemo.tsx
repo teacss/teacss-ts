@@ -111,8 +111,8 @@ function InlineOverflowSample({ className, children }: { className: string; chil
 
 function TextTruncateSample() {
   return (
-    <LabeledSample label="text-overflow:truncate" className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`text-overflow:truncate w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample="text-overflow:truncate">
+    <LabeledSample label="truncate" className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`truncate w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample="truncate">
         This filename is intentionally long so it demonstrates single-line truncation.
       </p>
     </LabeledSample>

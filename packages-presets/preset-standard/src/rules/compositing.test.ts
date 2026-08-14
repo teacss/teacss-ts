@@ -3,16 +3,16 @@ import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:50", ".opacity\\:50{opacity:50%;}");
-  assertRule("opacity:.5", ".opacity\\:\\.5{opacity:.5;}");
-  assertRule("opacity:+.5", ".opacity\\:\\+\\.5{opacity:+.5;}");
-  assertRule("opacity:1e-1", ".opacity\\:1e-1{opacity:1e-1;}");
+  assertRule("opacity:.5", ".opacity\\:\\.5{opacity:.5%;}");
+  assertRule("opacity:+.5", ".opacity\\:\\+\\.5{opacity:+.5%;}");
+  assertRule("opacity:1e-1", ".opacity\\:1e-1{opacity:1e-1%;}");
   assertRule("opacity:+50", ".opacity\\:\\+50{opacity:+50%;}");
-  assertRule("opacity:1e2", ".opacity\\:1e2{opacity:1e2;}");
-  assertRule("opacity:-.5", ".opacity\\:-\\.5{opacity:-.5;}");
-  assertRule("opacity:-1e-1", ".opacity\\:-1e-1{opacity:-1e-1;}");
+  assertRule("opacity:1e2", ".opacity\\:1e2{opacity:1e2%;}");
+  assertRule("opacity:-.5", ".opacity\\:-\\.5{opacity:-.5%;}");
+  assertRule("opacity:-1e-1", ".opacity\\:-1e-1{opacity:-1e-1%;}");
   assertRule("opacity:-50", ".opacity\\:-50{opacity:-50%;}");
   assertRule("opacity:-10%", ".opacity\\:-10\\%{opacity:-10%;}");
-  assertRule("opacity:1.5", ".opacity\\:1\\.5{opacity:1.5;}");
+  assertRule("opacity:1.5", ".opacity\\:1\\.5{opacity:1.5%;}");
   assertRule("opacity:50%", ".opacity\\:50\\%{opacity:50%;}");
   assertRule("opacity:[0.5]", ".opacity\\:\\[0\\.5\\]{opacity:0.5;}");
   assertRule("opacity:[calc(1_-_0.5)]", ".opacity\\:\\[calc\\(1_-_0\\.5\\)\\]{opacity:calc(1 - 0.5);}");

@@ -12,3 +12,4 @@ Controls CSS rule-inset-cap, column-rule-inset-cap, and row-rule-inset-cap. Use 
 
 - Tier: `experimental`
 - Browser gate: CSS gap decorations are a draft feature with limited browser support.
+- Cap forms are shorthands, so an arbitrary value may contain multiple top-level components.

@@ -260,7 +260,7 @@ describe("teacss meta-package", () => {
   it("preserves the standard sequence finalizer under unified direct composition", () => {
     expect(cn("filter:none!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
     expect(cn("filter:invalid!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
-    expect(cn("shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("inset-shadow:1x shadow-outline-width:1!");
+    expect(cn("box-shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("inset-shadow:1x shadow-outline-width:1!");
     expect(cn("filter:none!@dark", "brightness:50@dark", "blur:2!@dark")).toEqual("brightness:50@dark blur:2!@dark");
   });
 

@@ -108,7 +108,7 @@ describe("overflow-anchor / overflow-m", () => {
 describe("text-overflow", () => {
   assertRule("text-overflow:clip", ".text-overflow\\:clip{text-overflow:clip;}");
   assertRule("text-overflow:ellipsis", ".text-overflow\\:ellipsis{text-overflow:ellipsis;}");
-  assertRule("text-overflow:truncate", ".text-overflow\\:truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}");
+  assertRule("text-overflow:truncate", "");
   assertRule("text-truncate", "");
   assertRule("text:clip", "");
   assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
@@ -116,17 +116,6 @@ describe("text-overflow", () => {
   assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
 
   assertMerge(["text-overflow:clip", "text-overflow:ellipsis"], "text-overflow:ellipsis");
-
-  assertMerge(["text-overflow:truncate", "overflow:visible"], "text-overflow:truncate overflow:visible");
-  assertMerge(["overflow:visible", "text-overflow:truncate"], "text-overflow:truncate");
-  assertMerge(["text-overflow:truncate", "text-overflow:clip"], "text-overflow:truncate text-overflow:clip");
-  assertMerge(["text-overflow:clip", "text-overflow:truncate"], "text-overflow:truncate");
-  assertMerge(["text-overflow:truncate", "white-space:normal"], "text-overflow:truncate white-space:normal");
-  assertMerge(["white-space:normal", "text-overflow:truncate"], "text-overflow:truncate");
-  assertMerge(["text-overflow:truncate!", "overflow:visible"], "text-overflow:truncate!");
-  assertMerge(["overflow:visible", "text-overflow:truncate!"], "text-overflow:truncate!");
-  assertMerge(["text-overflow:truncate@hover", "overflow:visible"], "text-overflow:truncate@hover overflow:visible");
-  assertMerge(["overflow:visible@hover", "text-overflow:truncate@hover"], "text-overflow:truncate@hover");
 });
 
 describe("line-clamp", () => {

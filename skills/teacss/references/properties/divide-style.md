@@ -6,4 +6,4 @@ Sets the visual style used by divide.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `divide-style:` | named forms `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`, `hidden`, `none`; CSS-wide keywords | `divide-style:solid`, `divide-style:dashed`, `divide-style:dotted` |
+| `divide-style:` | named forms `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`, `hidden`, `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `divide-style:solid`, `divide-style:[wavy]`, `divide-style:$style` |

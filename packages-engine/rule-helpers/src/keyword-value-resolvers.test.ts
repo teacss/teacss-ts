@@ -9,11 +9,13 @@ describe("keyword value resolvers", () => {
     expect(resolveKeyword("[safe]", keywords)).toEqual("safe");
     expect(resolveKeyword("$mode", keywords)).toEqual("var(--mode)");
     expect(resolveKeyword("inherit", keywords)).toEqual("inherit");
-    expect(resolveKeyword("[other]", keywords)).toEqual(undefined);
+    expect(resolveKeyword("[other]", keywords)).toEqual("other");
+    expect(resolveKeyword("other", keywords)).toEqual(undefined);
   });
 
-  it("validates comma-separated arbitrary keyword lists", () => {
+  it("keeps arbitrary keyword lists as a structural raw escape", () => {
     expect(resolveKeywordList("[normal,_safe]", keywords)).toEqual("normal, safe");
-    expect(resolveKeywordList("[normal,_other]", keywords)).toEqual(undefined);
+    expect(resolveKeywordList("[normal,_other]", keywords)).toEqual("normal, other");
+    expect(resolveKeywordList("other", keywords)).toEqual(undefined);
   });
 });

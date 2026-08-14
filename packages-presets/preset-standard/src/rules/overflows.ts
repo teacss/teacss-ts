@@ -36,7 +36,6 @@ export const overflows: Rule<Theme>[] = [
 
   ...makeStaticRules("text-overflow", constants.textOverflowValues),
 
-  ["text-overflow:truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
   makeArbitraryValueRule(/^overflow:(.+)$/, "overflow", "overflow:[]"),
   makeArbitraryValueRule(/^overflow-x:(.+)$/, "overflow-x", "overflow-x:[]"),
   makeArbitraryValueRule(/^overflow-y:(.+)$/, "overflow-y", "overflow-y:[]"),

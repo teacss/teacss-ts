@@ -151,7 +151,7 @@ function DirectionPad({ className, direction, explicit = false }: { className: s
     <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[320px] min-w:0 max-w:100%">
       <div className={`${frameClassName} d:grid gap:[10px] w:100% max-w:[360px]`}>
         <fieldset className="m:0 p:0 border-width:0 d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-rows:[repeat(3,54px)] gap:[7px] min-w:0">
-          <legend className="sr:only">{direction} directional focus candidates</legend>
+          <legend className="sr-only">{direction} directional focus candidates</legend>
           {(["up", "right", "down", "left"] as Direction[]).map((item) => {
             const itemCopy = directionCopy[item];
             const isExplicitTarget = explicit && item === direction;
@@ -191,7 +191,7 @@ function SpatialGrid({ className, title, caption }: { className: string; title: 
           <span className={mutedTextClassName}>{caption}</span>
         </div>
         <fieldset className="m:0 p:0 border-width:0 d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:[7px] min-w:0">
-          <legend className="sr:only">{title} focus candidates</legend>
+          <legend className="sr-only">{title} focus candidates</legend>
           <button type="button" className={focusableCardClassName}>
             A
           </button>
@@ -253,7 +253,7 @@ function SpatialFunctionMap({ className, title, caption, aligned = false }: { cl
           <span className={mutedTextClassName}>{caption}</span>
         </div>
         <fieldset className={`m:0 p:0 border-width:0 ${candidateLayoutClassName}`}>
-          <legend className="sr:only">{title} focus candidates</legend>
+          <legend className="sr-only">{title} focus candidates</legend>
           <button type="button" className={focusableCardClassName}>
             current
           </button>

@@ -62,39 +62,39 @@
   "border-spacing": [
     {
       "class": "border-spacing:1x",
-      "css": "--T-bsp-x:var(--spacing-1x);--T-bsp-y:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-1x);"
     },
     {
       "class": "border-spacing:2x",
-      "css": "--T-bsp-x:var(--spacing-2x);--T-bsp-y:var(--spacing-2x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-2x);"
     },
     {
       "class": "border-spacing:3x",
-      "css": "--T-bsp-x:var(--spacing-3x);--T-bsp-y:var(--spacing-3x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-3x);"
     },
     {
       "class": "border-spacing:4x",
-      "css": "--T-bsp-x:var(--spacing-4x);--T-bsp-y:var(--spacing-4x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-4x);"
     },
     {
       "class": "border-spacing:5x",
-      "css": "--T-bsp-x:var(--spacing-5x);--T-bsp-y:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-5x);"
     },
     {
       "class": "border-spacing:6x",
-      "css": "--T-bsp-x:var(--spacing-6x);--T-bsp-y:var(--spacing-6x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-6x);"
     },
     {
       "class": "border-spacing:7x",
-      "css": "--T-bsp-x:var(--spacing-7x);--T-bsp-y:var(--spacing-7x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-7x);"
     },
     {
       "class": "border-spacing:8x",
-      "css": "--T-bsp-x:var(--spacing-8x);--T-bsp-y:var(--spacing-8x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-8x);"
     },
     {
       "class": "border-spacing:9x",
-      "css": "--T-bsp-x:var(--spacing-9x);--T-bsp-y:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
+      "css": "border-spacing:var(--spacing-9x);"
     },
     {
       "class": "border-spacing-x:1x",

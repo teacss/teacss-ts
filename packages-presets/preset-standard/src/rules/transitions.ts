@@ -6,7 +6,7 @@ import * as constants from "../constants";
 import { resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
-// `transition:colors` etc → the property list it animates.
+// `transition-property:colors` etc. resolve to the property list they animate.
 const PROPERTY_MAP: Record<string, string> = {
   none: "none",
   all: "all",
@@ -47,26 +47,20 @@ function resolveCustomIdentSequence(value: string): string | undefined {
   return items.length > 0 && items.every((item) => item !== "none" && h.customIdent(item) != null) ? candidate : undefined;
 }
 
-function transitionDeclarations(property: string) {
-  return { "transition-property": property, "transition-timing-function": "ease", "transition-duration": "150ms" };
-}
-
 export const transitions: Rule<Theme>[] = [
   // transition-behavior
   ...makeGlobalRules("transition-behavior", constants.transitionBehaviorValues),
   ...makeGlobalRules("view-transition-group", constants.viewTransitionGroupValues),
   ...makeGlobalRules("view-transition-scope", constants.viewTransitionScopeValues),
   [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
-  // transition:<preset> → property list plus the default timing and duration.
+  // The root owns the native shorthand. Convenience presets are bare shortcuts.
   [
     /^transition:(.+)$/,
     ([, v]) => {
-      const property = getOwn(PROPERTY_MAP, v);
-      if (property != null) return transitionDeclarations(property);
-      const raw = h.bracket.cssvar.global(v);
+      const raw = v === "none" ? v : h.bracket.cssvar.global(v);
       if (raw != null) return { transition: raw };
     },
-    { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)", "transition:[]"] },
+    { autocomplete: ["transition:none", "transition:[]"] },
   ],
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],

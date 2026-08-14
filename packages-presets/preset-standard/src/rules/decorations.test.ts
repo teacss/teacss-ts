@@ -291,8 +291,8 @@ describe("text-align-last", () => {
 
 describe("text-emphasis (complete shorthand + longhands)", () => {
   assertPrimitives("text-emphasis", "");
-  assertRule("text-emphasis:filled", ".text-emphasis\\:filled{text-emphasis:filled var(--color-emphasis, #D9D9D9);}");
-  assertRule("text-emphasis:sesame", ".text-emphasis\\:sesame{text-emphasis:sesame var(--color-emphasis, #D9D9D9);}");
+  assertRule("text-emphasis:filled", ".text-emphasis\\:filled{text-emphasis:filled;}");
+  assertRule("text-emphasis:sesame", ".text-emphasis\\:sesame{text-emphasis:sesame;}");
   assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");
   assertRule("text-emphasis-style:sesame", ".text-emphasis-style\\:sesame{text-emphasis-style:sesame;}");
   assertRule("text-emphasis-style:[filled_dot]", ".text-emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
@@ -300,7 +300,7 @@ describe("text-emphasis (complete shorthand + longhands)", () => {
   assertRule("text-emphasis-color:red-500", ".text-emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
   assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
   assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
-  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none var(--color-emphasis, #D9D9D9);}");
+  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none;}");
   assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
   assertRule("text-emphasis:$value", ".text-emphasis\\:\\$value{text-emphasis:var(--value);}");
   assertRule("text-emphasis:inherit", ".text-emphasis\\:inherit{text-emphasis:inherit;}");

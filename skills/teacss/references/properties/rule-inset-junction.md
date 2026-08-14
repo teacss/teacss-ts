@@ -12,3 +12,4 @@ Controls CSS rule-inset-junction, column-rule-inset-junction, and row-rule-inset
 
 - Tier: `experimental`
 - Browser gate: CSS gap decorations are a draft feature with limited browser support.
+- Junction forms are shorthands, so an arbitrary value may contain multiple top-level components.

@@ -30,7 +30,9 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-offset:1", ".outline-offset\\:1{outline-offset:1px;}");
   assertRule("outline-offset:px", "");
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
+  assertRule("outline-offset:10%", "");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
+  assertRule("outline-offset:[10%]", ".outline-offset\\:\\[10\\%\\]{outline-offset:10%;}");
   assertRule("outline-color:red-800", ".outline-color\\:red-800{outline-color:var(--color-red-800);}");
   assertRule("outline-color:current", ".outline-color\\:current{outline-color:currentColor;}");
   // CSS UI 4 removed `invert` for lack of implementations; `auto` replaced it.

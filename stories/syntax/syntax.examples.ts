@@ -11,7 +11,7 @@ export const SECTIONS: SyntaxSection[] = [
   { label: "Declarations & values", tokens: ["p:4", "m:-2", "bg-color:red-500", "text-align:center", "font-weight:bold", "z-index:10", "w:1.5", "text-color:#fff", "bg-color:red-500/50", "opacity:50"] },
   { label: "Arbitrary values  [ ]", tokens: ["m:[10px]", "m:[1rem_2rem]", "border:[1px_solid_red]", "grid-columns:[1fr_2fr]", "font-size:[var(--x)]"] },
   { label: "Important & variables", tokens: ["bg-color:red-500!", "p:4!", "m:$gap", "m:$gap|1rem", "text-color:$brand|red", "$size:2.5rem", "$brand:#0f766e"] },
-  { label: "Display and explicit-value utilities", tokens: ["d:flex", "d:block", "d:grid", "d:none", "text-overflow:truncate", "font-style:italic", "pos:relative"] },
+  { label: "Display and explicit-value utilities", tokens: ["d:flex", "d:block", "d:grid", "d:none", "text-overflow:ellipsis", "font-style:italic", "pos:relative"] },
   {
     label: "Pseudo-classes",
     tokens: ["bg-color:red-500@hover", "bg-color:red-500@focus", "bg-color:red-500@active", "bg-color:red-500@checked", "bg-color:red-500@disabled", "bg-color:red-500@first", "bg-color:red-500@last", "bg-color:red-500@odd", "bg-color:red-500@empty", "bg-color:red-500@required", "bg-color:red-500@focus-visible"],

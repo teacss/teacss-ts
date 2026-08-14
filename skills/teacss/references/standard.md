@@ -222,6 +222,8 @@ The complete Standard no-colon vocabulary is:
 ```txt
 hstack vstack centered inline-centered
 truncate skeleton
+sr-only sr-visible
+transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input
 reset-checkbox reset-radio
@@ -240,6 +242,9 @@ Do not infer another bare token from a CSS keyword.
 | `inline-centered` | `d:inline-flex align-items:center justify-content:center` |
 | `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
 | `skeleton` | visual loading-placeholder reset and animation |
+| `sr-only` | visually hide content while keeping it readable by assistive technology |
+| `sr-visible` | restore static position, auto size, visible overflow, and normal wrapping |
+| `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` | expand to `transition-property:<preset> transition-timing:ease transition-duration:150` |
 | `reset-heading` | `font: unset` — drops the heading's browser typography |
 | `reset-list` | `list-style: none` — drops list markers on any list container |
 | `reset-button`, `reset-select`, `reset-textarea`, `reset-input` | neutralize a native control's appearance, display, radius, background, and typography |
@@ -337,7 +342,7 @@ Common utilities whose Tailwind spelling does not survive translation:
 | `col-span-2`, `col-span-full` | `grid-column-span:2`, `grid-column:[1/-1]` |
 | `w-min`, `w-max`, `w-fit` | `w:min`, `w:max`, `w:fit` (`w:min-content` does not match) |
 | `select-none` | `user-select:none` |
-| `sr-only` | `sr:only` |
+| `sr-only` | `sr-only` |
 | `duration-150`, `delay-75` | `transition-duration:150`, `transition-delay:75` (bare numbers mean `ms`) |
 | `scale-105` | `scale:105` (see false friends below) |
 | `bg-gradient-to-r from-red-500 to-blue-500` | `bg-g:linear g-to:right g-1-color:red-500 g-9-color:blue-500` |
@@ -367,7 +372,8 @@ produced them:
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.
 - `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`
-  match nothing. Write the CSS value: `w:100%`, `rd:100%`, `transition:all`.
+  match nothing. Write `w:100%`, `rd:100%`, or the bare `transition-all`
+  shortcut.
 - A fraction is always a containing-block percentage, never a spacing
   multiplier — `m:1/2` and `w:1/2` are both `50%`. Length-only properties
   such as `scroll-m:` reject fractions.

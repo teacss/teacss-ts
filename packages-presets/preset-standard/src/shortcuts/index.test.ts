@@ -32,6 +32,12 @@ describe("shortcuts", () => {
       ["vstack", "d:flex flex-direction:column"],
       ["centered", "d:flex align-items:center justify-content:center"],
       ["inline-centered", "d:inline-flex align-items:center justify-content:center"],
+      ["transition-none", "transition-property:none transition-timing:ease transition-duration:150"],
+      ["transition-all", "transition-property:all transition-timing:ease transition-duration:150"],
+      ["transition-colors", "transition-property:colors transition-timing:ease transition-duration:150"],
+      ["transition-opacity", "transition-property:opacity transition-timing:ease transition-duration:150"],
+      ["transition-shadow", "transition-property:shadow transition-timing:ease transition-duration:150"],
+      ["transition-transform", "transition-property:transform transition-timing:ease transition-duration:150"],
       ["truncate", "overflow:hidden text-overflow:ellipsis white-space:nowrap"],
       [
         "skeleton",

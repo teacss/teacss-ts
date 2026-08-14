@@ -1,6 +1,5 @@
 import { type ConflictAtoms, type ConflictMeta, createMerger, type Merger, type MergerPlugin, MergerProtocolError, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "@teacss/classes";
 import { getOwn } from "@teacss/rule-helpers";
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 // Shared merge vocabulary
@@ -11,8 +10,6 @@ function standardAtom(...parts: string[]): string {
   return `${STANDARD_ATOM_PREFIX}${parts.join(":")}`;
 }
 
-const cssWideKeywords = new Set<string>(globalKeywords);
-
 function atomGroup(...atoms: string[]): readonly string[] {
   return Object.freeze(atoms);
 }
@@ -22,10 +19,7 @@ function nullRecord<Value>(entries: Record<string, Value>): Readonly<Record<stri
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"] as const;
-const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"] as const;
-const transitionPresetValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
-const transitionPresetAtoms = atomGroup(...transitionAtoms);
-const transitionShorthandAtoms = atomGroup(...transitionPresetAtoms, "transition-delay", "transition-behavior");
+const transitionShorthandAtoms = atomGroup("transition-property", "transition-timing-function", "transition-duration", "transition-delay", "transition-behavior");
 const positionAtoms = atomGroup("position", "position-anchor");
 
 const filterComponentAtoms = {
@@ -71,10 +65,11 @@ const filterComponentPrefixes = new Set(Object.keys(filterComponentAtoms));
 const backdropFilterComponentPrefixes = new Set(Object.keys(backdropFilterComponentAtoms));
 const scrollbarColorHalfPrefixes = new Set(Object.keys(scrollbarColorAtoms));
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
-const shadowRootPrefixes = new Set(["shadow", "inset-shadow"]);
-const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowComposerPrefixes]);
+const shadowFamilyPrefixes = new Set(["box-shadow", ...shadowComposerPrefixes]);
+const borderSpacingFamilyPrefixes = new Set(["border-spacing", "border-spacing-x", "border-spacing-y"]);
+const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowFamilyPrefixes]);
 
-type ResolverFamily = "shadow" | "filter" | "scrollbar" | "individual-transform" | "raw-transform" | "gradient-stop" | "image" | "screen-reader";
+type ResolverFamily = "shadow" | "filter" | "scrollbar" | "border-spacing" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
 
 function resolverIndex(groups: readonly (readonly [ResolverFamily, Iterable<string>])[]): Readonly<Record<string, ResolverFamily>> {
   const index: Record<string, ResolverFamily> = Object.create(null);
@@ -85,9 +80,10 @@ function resolverIndex(groups: readonly (readonly [ResolverFamily, Iterable<stri
 }
 
 const resolverFamilies = resolverIndex([
-  ["shadow", shadowComposerPrefixes],
+  ["shadow", shadowFamilyPrefixes],
   ["filter", ["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes]],
   ["scrollbar", ["scrollbar-color", ...scrollbarColorHalfPrefixes]],
+  ["border-spacing", borderSpacingFamilyPrefixes],
   ["individual-transform", ["translate", "translate-x", "translate-y", "translate-z", "scale", "scale-x", "scale-y", "scale-z"]],
   ["raw-transform", ["transform", ...Object.keys(rawTransformAtoms)]],
   ["image", ["bg-image", "bg-g", "border-image", "border-image-source", "border-g", "mask-image", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]],
@@ -111,9 +107,7 @@ function resolverFamily(prefix: string): ResolverFamily | null {
   return isGradientDetailCandidate(prefix) ? "gradient-stop" : null;
 }
 
-function standardResolverFamily(token: MergerTokenView): ResolverFamily | null {
-  return !token.keyword && token.prefix === "sr" ? "screen-reader" : resolverFamily(token.prefix);
-}
+const standardResolverFamily = (token: MergerTokenView): ResolverFamily | null => resolverFamily(token.prefix);
 
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
@@ -127,25 +121,25 @@ const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
 const gradientStopPattern = /^(?:mask-g-(linear|radial|conic)|(?:(bg|border|mask)-)?g)-([1-9])(?:-(color|position|angle))?$/;
 const maskEdgeStopPattern = /^mask-(x|y|t|b|l|r)-(1|9)-(color|position)$/;
 
-const shadowValueAtom = standardAtom("shadow", "value");
-const shadowOutlineWidthAtom = standardAtom("shadow", "outline-width");
-const shadowInsetOutlineWidthAtom = standardAtom("shadow", "inset-outline-width");
-const fullShadowFootprint = atomGroup(shadowValueAtom, shadowOutlineWidthAtom, shadowInsetOutlineWidthAtom);
+const shadowLayerAtom = standardAtom("shadow", "outer");
+const insetShadowLayerAtom = standardAtom("shadow", "inset");
+const shadowOutlineLayerAtom = standardAtom("shadow", "outer-outline");
+const insetShadowOutlineLayerAtom = standardAtom("shadow", "inset-outline");
+const fullShadowFootprint = atomGroup(shadowLayerAtom, insetShadowLayerAtom, shadowOutlineLayerAtom, insetShadowOutlineLayerAtom);
 const translateXAtom = standardAtom("translate", "x");
 const translateYAtom = standardAtom("translate", "y");
 const translateZAtom = standardAtom("translate", "z");
 const translateXFootprint = atomGroup(translateXAtom);
-const translateXYFootprint = atomGroup(translateXAtom, translateYAtom);
 const translateXYZFootprint = atomGroup(translateXAtom, translateYAtom, translateZAtom);
 const scaleXAtom = standardAtom("scale", "x");
 const scaleYAtom = standardAtom("scale", "y");
 const scaleZAtom = standardAtom("scale", "z");
 const scaleXFootprint = atomGroup(scaleXAtom);
-const scaleXYFootprint = atomGroup(scaleXAtom, scaleYAtom);
 const scaleXYZFootprint = atomGroup(scaleXAtom, scaleYAtom, scaleZAtom);
-const truncateFootprint = atomGroup("overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim");
 const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "source");
 const layoutShortcutGroup = atomGroup(standardAtom("shortcut", "layout"));
+const transitionShortcutGroup = atomGroup(standardAtom("shortcut", "transition"));
+const screenReaderShortcutGroup = atomGroup(standardAtom("shortcut", "screen-reader"));
 
 const declarationGroups = nullRecord<readonly string[] | null>({
   "space-x": atomGroup(standardAtom("space", "x", "value")),
@@ -166,12 +160,14 @@ const declarationGroups = nullRecord<readonly string[] | null>({
   "bg-g": atomGroup("background-image", standardAtom("gradient", "bg", "source"), standardAtom("gradient", "bg", "type")),
   "border-g": atomGroup("border-image-source", standardAtom("gradient", "border", "source"), standardAtom("gradient", "border", "type")),
   "mask-g": atomGroup("mask-image", standardAtom("gradient", "mask", "source"), standardAtom("gradient", "mask", "type")),
-  transition: null,
-  translate: null,
-  scale: null,
-  "text-overflow": null,
-  shadow: null,
-  "inset-shadow": null,
+  transition: transitionShorthandAtoms,
+  translate: translateXYZFootprint,
+  scale: scaleXYZFootprint,
+  shadow: atomGroup(shadowLayerAtom),
+  "inset-shadow": atomGroup(insetShadowLayerAtom),
+  "shadow-outline-width": atomGroup(shadowOutlineLayerAtom),
+  "inset-shadow-outline-width": atomGroup(insetShadowOutlineLayerAtom),
+  "box-shadow": fullShadowFootprint,
 });
 
 const resetProfileGroup = atomGroup(standardAtom("reset"));
@@ -181,6 +177,14 @@ const exactKeywordGroups = nullRecord({
   vstack: layoutShortcutGroup,
   centered: layoutShortcutGroup,
   "inline-centered": layoutShortcutGroup,
+  "transition-none": transitionShortcutGroup,
+  "transition-all": transitionShortcutGroup,
+  "transition-colors": transitionShortcutGroup,
+  "transition-opacity": transitionShortcutGroup,
+  "transition-shadow": transitionShortcutGroup,
+  "transition-transform": transitionShortcutGroup,
+  "sr-only": screenReaderShortcutGroup,
+  "sr-visible": screenReaderShortcutGroup,
   // One reset profile per element: a later profile replaces an earlier one,
   // while direct utilities stay untouched so the cascade resolves them.
   "reset-heading": resetProfileGroup,
@@ -225,10 +229,6 @@ function defineOverlaps(definitions: OverlapDefinitions): Overlaps {
 
 function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): string[] {
   return sides.map((side) => `${family}-${side}`);
-}
-
-function spacingAtoms(family: string): string[] {
-  return sideAtoms(family, directionConflictMap[""]);
 }
 
 function prefixDirection(prefix: string, direction: string): string {
@@ -310,12 +310,10 @@ function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readon
 }
 
 const flexAtoms = ["flex-grow", "flex-shrink", "flex-basis"];
-const columnAtoms = ["column-width", "column-count"];
+const columnAtoms = ["column-width", "column-count", "column-height", "column-wrap"];
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const screenReaderVisibleAtoms = ["position", "position-anchor", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms];
-const screenReaderAtoms = [...screenReaderVisibleAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-composition", "animation-timeline", "animation-range-start", "animation-range-end"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
@@ -341,7 +339,6 @@ const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
   break: "break",
   color: "color",
-  inset: "inset",
   style: "style",
   vis: "visibility-items",
   width: "width",
@@ -367,6 +364,37 @@ function ruleFacetOverlaps(): Overlaps {
     out[`rule-${facet}`] = ruleFacetAtoms(facet);
     for (const axis of ruleAxes) out[`rule-${axis}-${facet}`] = [ruleProperty(axis, facet)];
   }
+  return out;
+}
+
+const ruleInsetKinds = ["cap", "junction"] as const;
+const ruleInsetEnds = ["start", "end"] as const;
+type RuleInsetKind = (typeof ruleInsetKinds)[number];
+type RuleInsetEnd = (typeof ruleInsetEnds)[number];
+
+function ruleInsetAtom(axis: RuleAxis, kind: RuleInsetKind, end: RuleInsetEnd): string {
+  return `${axis}-rule-inset-${kind}-${end}`;
+}
+
+function ruleInsetAtoms(axes: readonly RuleAxis[], kinds: readonly RuleInsetKind[], ends: readonly RuleInsetEnd[]): string[] {
+  return axes.flatMap((axis) => kinds.flatMap((kind) => ends.map((end) => ruleInsetAtom(axis, kind, end))));
+}
+
+function ruleInsetOverlaps(): Overlaps {
+  const out: Overlaps = {
+    "rule-inset": ruleInsetAtoms(ruleAxes, ruleInsetKinds, ruleInsetEnds),
+  };
+
+  for (const axis of ruleAxes) out[`rule-${axis}-inset`] = ruleInsetAtoms([axis], ruleInsetKinds, ruleInsetEnds);
+  for (const kind of ruleInsetKinds) {
+    out[`rule-inset-${kind}`] = ruleInsetAtoms(ruleAxes, [kind], ruleInsetEnds);
+    for (const axis of ruleAxes) out[`rule-${axis}-inset-${kind}`] = ruleInsetAtoms([axis], [kind], ruleInsetEnds);
+  }
+  for (const end of ruleInsetEnds) {
+    out[`rule-inset-${end}`] = ruleInsetAtoms(ruleAxes, ruleInsetKinds, [end]);
+    for (const axis of ruleAxes) out[`rule-${axis}-inset-${end}`] = ruleInsetAtoms([axis], ruleInsetKinds, [end]);
+  }
+
   return out;
 }
 
@@ -409,6 +437,7 @@ const overlaps = defineOverlaps({
   "rule-row": rowRuleAtoms,
   "rule-overlap": sameAtom,
   ...ruleFacetOverlaps(),
+  ...ruleInsetOverlaps(),
   "place-content": ["align-content", "justify-content"],
   "align-content": sameAtom,
   "justify-content": sameAtom,
@@ -434,6 +463,8 @@ const overlaps = defineOverlaps({
   columns: columnAtoms,
   "column-count": sameAtom,
   "column-width": sameAtom,
+  "column-height": sameAtom,
+  "column-wrap": sameAtom,
   "column-fill": sameAtom,
   page: sameAtom,
   orphans: sameAtom,
@@ -461,7 +492,6 @@ const overlaps = defineOverlaps({
 
   // Typography
   "line-clamp": ["-webkit-line-clamp", ...overflowAtoms, "display", "-webkit-box-orient"],
-  sr: screenReaderAtoms,
   "text-overflow": sameAtom,
   "text-wrap": textWrapAtoms,
   "text-wrap-mode": sameAtom,
@@ -574,23 +604,24 @@ const overlaps = defineOverlaps({
   ...filterComponentAtoms,
   ...backdropFilterComponentAtoms,
 
-  shadow: shadowValueAtom,
-  "inset-shadow": shadowValueAtom,
-  "shadow-outline-width": [shadowValueAtom, shadowOutlineWidthAtom],
-  "inset-shadow-outline-width": [shadowValueAtom, shadowInsetOutlineWidthAtom],
+  "box-shadow": [...fullShadowFootprint],
+  shadow: shadowLayerAtom,
+  "inset-shadow": insetShadowLayerAtom,
+  "shadow-outline-width": shadowOutlineLayerAtom,
+  "inset-shadow-outline-width": insetShadowOutlineLayerAtom,
 
-  translate: translateXAtom,
+  translate: [...translateXYZFootprint],
   "translate-x": translateXAtom,
   "translate-y": translateYAtom,
   "translate-z": translateZAtom,
-  scale: [scaleXAtom, scaleYAtom],
+  scale: [...scaleXYZFootprint],
   "scale-x": scaleXAtom,
   "scale-y": scaleYAtom,
   "scale-z": scaleZAtom,
   transform: ["transform", ...Object.values(rawTransformAtoms)],
   ...rawTransformAtoms,
 
-  transition: [...transitionAtoms],
+  transition: [...transitionShorthandAtoms],
   "transition-behavior": sameAtom,
   "transition-property": sameAtom,
   "transition-duration": sameAtom,
@@ -681,71 +712,8 @@ interface MaskEdgeStopInfo {
   field: "color" | "position";
 }
 
-function bracketComponentCount(value: string): number | null {
-  if (!value.startsWith("[") || !value.endsWith("]")) return null;
-  const body = value.slice(1, -1);
-  let count = 0;
-  let depth = 0;
-  let quote: string | undefined;
-  let hasContent = false;
-
-  for (let index = 0; index < body.length; index++) {
-    const char = body[index];
-    if (quote) {
-      hasContent = true;
-      if (char === "\\") index++;
-      else if (char === quote) quote = undefined;
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      quote = char;
-      hasContent = true;
-      continue;
-    }
-    if (char === "(") {
-      depth++;
-      hasContent = true;
-      continue;
-    }
-    if (char === ")") {
-      depth = Math.max(0, depth - 1);
-      hasContent = true;
-      continue;
-    }
-    if (depth === 0 && (char === "_" || /\s/.test(char))) {
-      if (hasContent) count++;
-      hasContent = false;
-      continue;
-    }
-    hasContent = true;
-  }
-
-  return count + (hasContent ? 1 : 0);
-}
-
 function directIndividualRoot(token: MergerTokenView): boolean {
-  const value = token.value;
-  if (token.keyword || value == null) return false;
-  if (value === "none" || cssWideKeywords.has(value) || value.startsWith("$")) return true;
-  if (!value.startsWith("[") || !value.endsWith("]")) return false;
-  const inner = value.slice(1, -1).trim();
-  return inner === "none" || cssWideKeywords.has(inner) || inner.startsWith("var(");
-}
-
-function individualTransformGroup(token: MergerTokenView): readonly string[] {
-  if (directIndividualRoot(token)) return token.prefix === "translate" ? translateXYZFootprint : scaleXYZFootprint;
-
-  const count = token.value == null ? null : bracketComponentCount(token.value);
-  if (token.prefix === "translate") {
-    if (count != null && count >= 3) return translateXYZFootprint;
-    if (count === 2) return translateXYFootprint;
-    return translateXFootprint;
-  }
-  return count != null && count >= 3 ? scaleXYZFootprint : scaleXYFootprint;
-}
-
-function transitionGroup(token: MergerTokenView): readonly string[] {
-  return token.value != null && transitionPresetValues.has(token.value) ? transitionPresetAtoms : transitionShorthandAtoms;
+  return !token.keyword && (token.prefix === "translate" || token.prefix === "scale");
 }
 
 function gradientComponentName(raw: string): string {
@@ -803,21 +771,12 @@ function maskEdgeGroup(token: MergerTokenView): readonly string[] | null {
   return ["mask-image", "mask-composite", ...stop.sides.map((side) => standardAtom("gradient", "mask", "edge", side, stop.index, stop.field))];
 }
 
-function shadowGroup(token: MergerTokenView): readonly string[] | null {
-  return token.value != null && cssWideKeywords.has(token.value) ? fullShadowFootprint : null;
-}
-
 function groupStandardToken(token: MergerTokenView): readonly string[] | null {
   if (token.keyword) return exactKeywordGroups[token.prefix] ?? null;
 
   const declaration = declarationGroups[token.prefix];
   if (declaration !== undefined && declaration !== null) return declaration;
 
-  if (token.prefix === "transition") return transitionGroup(token);
-  if (token.prefix === "translate" || token.prefix === "scale") return individualTransformGroup(token);
-  if (token.prefix === "text-overflow") return token.value === "truncate" ? truncateFootprint : null;
-  if (token.prefix === "sr" && token.value === "visible") return screenReaderVisibleAtoms;
-  if (token.prefix === "shadow" || token.prefix === "inset-shadow") return shadowGroup(token);
   if (isGradientDetailCandidate(token.prefix)) return gradientComponentGroup(token);
   return isMaskEdgeCandidate(token.prefix) ? maskEdgeGroup(token) : null;
 }
@@ -872,12 +831,12 @@ function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): 
 }
 
 function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  if (earlier.keyword || later.keyword || !shadowComposerPrefixes.has(earlier.prefix) || !shadowComposerPrefixes.has(later.prefix)) return null;
-  const earlierReset = shadowRootPrefixes.has(earlier.prefix) && earlier.value != null && cssWideKeywords.has(earlier.value);
-  const laterReset = shadowRootPrefixes.has(later.prefix) && later.value != null && cssWideKeywords.has(later.value);
-  if (earlier.prefix === later.prefix && !earlierReset && !laterReset) return null;
-  if (!earlierReset && !laterReset) return "none";
-  return replacementVerdictByImportance(earlier, later);
+  if (earlier.keyword || later.keyword || !shadowFamilyPrefixes.has(earlier.prefix) || !shadowFamilyPrefixes.has(later.prefix)) return null;
+  const earlierWhole = earlier.prefix === "box-shadow";
+  const laterWhole = later.prefix === "box-shadow";
+  if (earlierWhole !== laterWhole) return replacementVerdictByImportance(earlier, later);
+  if (!earlierWhole && earlier.prefix !== later.prefix) return "none";
+  return null;
 }
 
 function filterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
@@ -927,13 +886,21 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
   return replacementVerdictByImportance(earlier, later);
 }
 
+function resolveBorderSpacingComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  if (earlier.keyword || later.keyword) return null;
+  const earlierRoot = earlier.prefix === "border-spacing";
+  const laterRoot = later.prefix === "border-spacing";
+  if (earlierRoot === laterRoot) return null;
+  return replacementVerdictByImportance(earlier, later);
+}
+
 function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
   const family = standardResolverFamily(earlier);
   if (family == null || family !== standardResolverFamily(later)) return null;
-  if (family === "screen-reader") return replacementVerdictByImportance(earlier, later);
   if (family === "shadow") return resolveShadowComposition(earlier, later);
   if (family === "filter") return resolveRawFilter(earlier, later);
   if (family === "scrollbar") return resolveScrollbarColorComposition(earlier, later);
+  if (family === "border-spacing") return resolveBorderSpacingComposition(earlier, later);
   if (family === "individual-transform") return resolveDirectIndividualTransform(earlier, later);
   if (family === "raw-transform") return resolveRawTransform(earlier, later);
   if (family === "gradient-stop") return resolveGradientStop(earlier, later);
@@ -942,6 +909,14 @@ function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView,
 
 function preservePartialImportantOverlap(earlier: MergerTokenView, later: MergerTokenView, context: { readonly covers: boolean; readonly earlierCoversLater: boolean }, verdict: ResolveVerdict | null): ResolveVerdict | null {
   if (verdict === null || earlier.important === later.important) return verdict;
+  const family = standardResolverFamily(earlier);
+  // These root/component pairs both emit the same native property. Their
+  // dedicated resolver intentionally makes the boundary mutually exclusive,
+  // even though the conceptual component atoms only partially overlap.
+  if (family === standardResolverFamily(later)) {
+    if (family === "border-spacing" && resolveBorderSpacingComposition(earlier, later) != null) return verdict;
+    if (family === "individual-transform" && resolveDirectIndividualTransform(earlier, later) != null) return verdict;
+  }
   if (verdict === "earlier" && !context.covers) return "none";
   if (verdict === "later" && !context.earlierCoversLater) return "none";
   return verdict;
@@ -953,8 +928,8 @@ function isShadowComposer(token: MergerTokenView): boolean {
   return !token.keyword && shadowComposerPrefixes.has(token.prefix);
 }
 
-function isShadowReset(token: MergerTokenView): boolean {
-  return isShadowComposer(token) && shadowRootPrefixes.has(token.prefix) && token.value != null && cssWideKeywords.has(token.value);
+function isShadowBarrier(token: MergerTokenView): boolean {
+  return !token.keyword && token.prefix === "box-shadow";
 }
 
 function isSequenceFinalizerCandidate(token: MergerTokenView): boolean {
@@ -1009,8 +984,7 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
       continue;
     }
 
-    const shadowBarrier = isShadowReset(token);
-    if (shadowBarrier) {
+    if (isShadowBarrier(token)) {
       if (seenImportantShadowComposer && shadowCutoff < 0) shadowCutoff = index;
     } else if (isShadowComposer(token)) {
       seenImportantShadowComposer = true;
@@ -1030,7 +1004,7 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
       (surface === "filter" && index <= filterCutoff) ||
       (surface === "backdrop-filter" && index <= backdropFilterCutoff) ||
       (index <= scrollbarCutoff && !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token))) ||
-      (index <= shadowCutoff && isShadowComposer(token));
+      (index <= shadowCutoff && !token.keyword && shadowFamilyPrefixes.has(token.prefix));
     if (shouldDrop) {
       dropped ??= [];
       appendOwnArrayValue(dropped, occurrence.id);

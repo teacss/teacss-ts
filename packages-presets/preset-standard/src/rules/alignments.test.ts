@@ -6,9 +6,11 @@ describe("justify-content (justify-content)", () => {
 
   assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
   assertRule("justify-content:safe-center", ".justify-content\\:safe-center{justify-content:safe center;}");
-  assertRule("justify-content:start", ".justify-content\\:start{justify-content:flex-start;}");
-  assertRule("justify-content:end", ".justify-content\\:end{justify-content:flex-end;}");
-  assertRule("justify-content:safe-end", ".justify-content\\:safe-end{justify-content:safe flex-end;}");
+  assertRule("justify-content:start", ".justify-content\\:start{justify-content:start;}");
+  assertRule("justify-content:end", ".justify-content\\:end{justify-content:end;}");
+  assertRule("justify-content:flex-start", ".justify-content\\:flex-start{justify-content:flex-start;}");
+  assertRule("justify-content:flex-end", ".justify-content\\:flex-end{justify-content:flex-end;}");
+  assertRule("justify-content:safe-end", ".justify-content\\:safe-end{justify-content:safe end;}");
   assertRule("justify-content:normal", ".justify-content\\:normal{justify-content:normal;}");
   assertRule("justify-content:between", "");
   assertRule("justify-content:around", "");
@@ -60,8 +62,10 @@ describe("align-content (align-content)", () => {
   assertRule("align-c:center", "");
 
   assertRule("align-content:center", ".align-content\\:center{align-content:center;}");
-  assertRule("align-content:start", ".align-content\\:start{align-content:flex-start;}");
-  assertRule("align-content:end", ".align-content\\:end{align-content:flex-end;}");
+  assertRule("align-content:start", ".align-content\\:start{align-content:start;}");
+  assertRule("align-content:end", ".align-content\\:end{align-content:end;}");
+  assertRule("align-content:flex-start", ".align-content\\:flex-start{align-content:flex-start;}");
+  assertRule("align-content:flex-end", ".align-content\\:flex-end{align-content:flex-end;}");
   assertRule("align-content:normal", ".align-content\\:normal{align-content:normal;}");
   assertRule("align-content:between", "");
   assertRule("align-content:around", "");
@@ -82,9 +86,11 @@ describe("align-items (align-items)", () => {
 
   assertRule("align-items:center", ".align-items\\:center{align-items:center;}");
   assertRule("align-items:safe-center", ".align-items\\:safe-center{align-items:safe center;}");
-  assertRule("align-items:start", ".align-items\\:start{align-items:flex-start;}");
-  assertRule("align-items:end", ".align-items\\:end{align-items:flex-end;}");
-  assertRule("align-items:safe-end", ".align-items\\:safe-end{align-items:safe flex-end;}");
+  assertRule("align-items:start", ".align-items\\:start{align-items:start;}");
+  assertRule("align-items:end", ".align-items\\:end{align-items:end;}");
+  assertRule("align-items:flex-start", ".align-items\\:flex-start{align-items:flex-start;}");
+  assertRule("align-items:flex-end", ".align-items\\:flex-end{align-items:flex-end;}");
+  assertRule("align-items:safe-end", ".align-items\\:safe-end{align-items:safe end;}");
   assertRule("align-items:baseline", ".align-items\\:baseline{align-items:baseline;}");
   assertRule("align-items:last", ".align-items\\:last{align-items:last baseline;}");
   assertRule("align-items:stretch", ".align-items\\:stretch{align-items:stretch;}");
@@ -102,9 +108,11 @@ describe("align-self (align-self)", () => {
   assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
   assertRule("align-self:center", ".align-self\\:center{align-self:center;}");
   assertRule("align-self:safe-center", ".align-self\\:safe-center{align-self:safe center;}");
-  assertRule("align-self:start", ".align-self\\:start{align-self:flex-start;}");
-  assertRule("align-self:end", ".align-self\\:end{align-self:flex-end;}");
-  assertRule("align-self:safe-end", ".align-self\\:safe-end{align-self:safe flex-end;}");
+  assertRule("align-self:start", ".align-self\\:start{align-self:start;}");
+  assertRule("align-self:end", ".align-self\\:end{align-self:end;}");
+  assertRule("align-self:flex-start", ".align-self\\:flex-start{align-self:flex-start;}");
+  assertRule("align-self:flex-end", ".align-self\\:flex-end{align-self:flex-end;}");
+  assertRule("align-self:safe-end", ".align-self\\:safe-end{align-self:safe end;}");
   assertRule("align-self:baseline", ".align-self\\:baseline{align-self:baseline;}");
   assertRule("align-self:last", ".align-self\\:last{align-self:last baseline;}");
   assertRule("align-self:stretch", ".align-self\\:stretch{align-self:stretch;}");

@@ -1,6 +1,6 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import { h, makeArbitraryValueRule, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { colorHandler, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -22,17 +22,20 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
   return spacingScale(theme, size);
 }
 
-// `<line-width>` entries are nonnegative; the value may be a comma-separated
-// width list, so negatives are checked per list item.
+// Bare `<line-width>` entries are nonnegative lengths. Brackets stay raw so
+// future CSS grammar can pass through without another Standard vocabulary edit.
 function ruleWidthValue(value: string): string | number | undefined {
-  const resolved = h.bracket.cssvar.px(value);
-  if (resolved == null) return;
-  const components = splitTopLevelCommas(String(resolved)).flatMap((part) => splitTopLevelWhitespace(part));
-  return components.some(isNegativeNumericLiteral) ? undefined : resolved;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return arbitrary;
+  const indirect = h.cssvar.global(value);
+  if (indirect != null) return indirect;
+  const resolved = h.px(value);
+  return resolved != null && isCssLengthValue(String(resolved)) && !isNegativeNumericLiteral(String(resolved)) ? resolved : undefined;
 }
 
 function insetEndpointValue(theme: Theme, value: string): string | number | undefined {
-  if (value.startsWith("[") && value.includes("_")) return;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return splitTopLevelWhitespace(arbitrary).length === 1 ? arbitrary : undefined;
   return spacingScale(theme, value);
 }
 

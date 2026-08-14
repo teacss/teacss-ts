@@ -46,12 +46,13 @@ Current language rules:
   can add names. The standard preset currently owns the
   `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
-  eight `reset-*` element profiles, the
+  `sr-only` / `sr-visible` screen-reader shortcuts, the six `transition-*`
+  transition presets, the eight `reset-*` element profiles, the
   three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, and the
   four `space-*-reverse` modifiers. A bare name is reserved for behavior that
   no `property:value` token expresses: an alias that merely restates one is
   retired, which is why the former `static` / `relative` / `absolute` /
-  `fixed` / `sticky` keywords are gone and `position:*` is the only spelling,
+  `fixed` / `sticky` keywords are gone and `pos:*` is the only spelling,
   and why the former bare `backdrop-grayscale` / `backdrop-invert` /
   `backdrop-sepia` defaults are gone in favor of `backdrop-*:100`.
   `mask-g-*`, `divide-*`, and `space-*-reverse` stay generator rules rather
@@ -240,8 +241,8 @@ shortcuts form one last-token-wins merge family.
 The standard preset also includes the bare `truncate` text Shortcut. It
 expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
 built-in `shortcuts` layer, so later ordinary utilities can override any
-default. The existing `text-overflow:truncate` utilities-layer composite
-utility remains supported.
+default. `text-overflow:*` remains a one-property family; the property-shaped
+`text-overflow:truncate` spelling is unmatched.
 
 The standard preset also includes the bare `skeleton` visual-placeholder
 Shortcut with this exact TeaCSS expansion:
@@ -290,6 +291,23 @@ accessibility semantics; components remain responsible for `aria-busy`,
 `aria-hidden`, `inert`, and replacement content where appropriate. There are no
 `skeleton:*` variants, aliases, component APIs, or generated accessibility
 attributes.
+
+The standard preset also includes six bare transition preset Shortcuts:
+`transition-none`, `transition-all`, `transition-colors`,
+`transition-opacity`, `transition-shadow`, and `transition-transform`. Each
+expands to the token list
+`transition-property:<preset> transition-timing:ease transition-duration:150`
+in the built-in `shortcuts` layer, so later ordinary utilities can retune any
+longhand. `transition:` itself accepts only the raw native shorthand forms —
+`none`, a complete `[…]` value, `$var`, or a CSS-wide keyword — so the former
+property-shaped preset spellings such as `transition:colors` are unmatched.
+
+The standard preset also includes the bare `sr-only` and `sr-visible`
+screen-reader Shortcuts. `sr-only` visually hides an element while assistive
+technology still reads it; `sr-visible` restores static position, auto sizing,
+visible overflow, and normal wrapping. They expand to declarations rather than
+to a token list because no token spells the legacy `clip:rect(0,0,0,0)` hiding
+stack. The former `sr:only` / `sr:visible` spellings are unmatched.
 
 The standard preset emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains the reset and emits only

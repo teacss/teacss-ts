@@ -78,6 +78,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`border-style`](border-style.md) | `border-style:`, `border-t-style:`, `border-r-style:`, `border-b-style:`, `border-l-style:`, `border-x-style:`, `border-y-style:`, `border-a-style:`, `border-c-style:`, `border-s-style:`, `border-e-style:`, `border-u-style:`, `border-n-style:` |
 | [`border-width`](border-width.md) | `border-width:`, `border-t-width:`, `border-r-width:`, `border-b-width:`, `border-l-width:`, `border-x-width:`, `border-y-width:`, `border-a-width:`, `border-c-width:`, `border-s-width:`, `border-e-width:`, `border-u-width:`, `border-n-width:` |
 | [`box-decoration-break`](box-decoration-break.md) | `box-decoration-break:` |
+| [`box-shadow`](box-shadow.md) | `box-shadow:` |
 | [`box-sizing`](box-sizing.md) | `box-sizing:` |
 | [`box-snap`](box-snap.md) | `box-snap:` |
 | [`break-after`](break-after.md) | `break-after:` |
@@ -261,7 +262,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`orphans`](orphans.md) | `orphans:` |
 | [`outline`](outline.md) | `outline:` |
 | [`outline-color`](outline-color.md) | `outline-color:` |
-| [`outline-offset`](outline-offset.md) | `outline-offset:` |
+| [`outline-offset`](outline-offset.md) | `outline-offset:`, `outline-offset:[value]` |
 | [`outline-style`](outline-style.md) | `outline-style:` |
 | [`outline-width`](outline-width.md) | `outline-width:` |
 | [`overflow`](overflow.md) | `overflow:`, `overflow-x:`, `overflow-y:`, `overflow-inline:`, `overflow-block:` |
@@ -311,14 +312,14 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`rule-overlap`](rule-overlap.md) | `rule-overlap:` |
 | [`rule-style`](rule-style.md) | `rule-style:`, `rule-column-style:`, `rule-row-style:` |
 | [`rule-visibility-items`](rule-visibility-items.md) | `rule-vis:`, `rule-column-vis:`, `rule-row-vis:` |
-| [`rule-width`](rule-width.md) | `rule-width:`, `rule-column-width:`, `rule-row-width:` |
+| [`rule-width`](rule-width.md) | `rule-width:`, `rule-column-width:`, `rule-row-width:`, the same prefixes with `[value]` |
 | [`running`](running.md) | `running:` |
 | [`saturate`](saturate.md) | `saturate:` |
 | [`scale`](scale.md) | `scale:` |
 | [`scale-x`](scale-x.md) | `scale-x:` |
 | [`scale-y`](scale-y.md) | `scale-y:` |
 | [`scale-z`](scale-z.md) | `scale-z:` |
-| [`screen-reader`](screen-reader.md) | `sr:` |
+| [`screen-reader`](screen-reader.md) | `sr-only`, `sr-visible` |
 | [`scroll-behavior`](scroll-behavior.md) | `scroll-behavior:` |
 | [`scroll-initial-target`](scroll-initial-target.md) | `scroll-initial-target:` |
 | [`scroll-margin`](scroll-margin.md) | `scroll-m:`, `scroll-m-x:`, `scroll-m-y:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-t:`, `scroll-m-r:`, `scroll-m-b:`, `scroll-m-l:`, `scroll-m-s:`, `scroll-m-e:`, `scroll-m-u:`, `scroll-m-n:` |
@@ -411,7 +412,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`transform-box`](transform-box.md) | `transform-box:` |
 | [`transform-origin`](transform-origin.md) | `transform-origin:` |
 | [`transform-style`](transform-style.md) | `transform-style:` |
-| [`transition`](transition.md) | `transition:` |
+| [`transition`](transition.md) | `transition:`, Shortcut, `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` |
 | [`transition-behavior`](transition-behavior.md) | `transition-behavior:` |
 | [`transition-delay`](transition-delay.md) | `transition-delay:` |
 | [`transition-duration`](transition-duration.md) | `transition-duration:` |

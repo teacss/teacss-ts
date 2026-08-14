@@ -14,10 +14,8 @@ const EXCLUDED_COMPOSED_PREFIXES = new Set([
   ...["linear", "radial", "conic"].flatMap((kind) => Array.from({ length: 9 }, (_, i) => `mask-g-${kind}-${i + 1}`)),
   // Multi-declaration utility bundles with no single property slot.
   "reset",
-  "sr",
   "font-smoothing",
-  // Composed engines: child-selector CSS variable, `span N` composition.
-  "divide-style",
+  // Composed engines: `span N` composition.
   "grid-column-span",
   "grid-row-span",
 ]);

@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("columns", () => {
   assertRule("columns:auto", ".columns\\:auto{columns:auto;}");
@@ -12,6 +14,9 @@ describe("columns", () => {
   assertRule("columns:$x", ".columns\\:\\$x{columns:var(--x);}");
 
   assertRule("columns:[200px_3]", ".columns\\:\\[200px_3\\]{columns:200px 3;}");
+  assertRule("columns:[200px_/_400px]", ".columns\\:\\[200px_\\/_400px\\]{columns:200px / 400px;}");
+  assertRule("columns:[3_/_400px]", ".columns\\:\\[3_\\/_400px\\]{columns:3 / 400px;}");
+  assertRule("columns:[200px_3_/_400px]", ".columns\\:\\[200px_3_\\/_400px\\]{columns:200px 3 / 400px;}");
 
   assertRule("columns:inherit", ".columns\\:inherit{columns:inherit;}");
   assertRule("columns:3!", ".columns\\:3\\!{columns:3 !important;}");
@@ -20,6 +25,13 @@ describe("columns", () => {
   assertRule("columns:0", "");
   assertRule("columns:-1", "");
   assertRule("columns:1.5", "");
+
+  it("resolves a definite positive integer before a colliding container theme key", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], theme: { container: { "3": "48rem" } } });
+    const result = await generator.generate("columns:3", { minify: true, preflights: false });
+
+    expect(result.getLayer("utilities")).toEqual(".columns\\:3{columns:3;}");
+  });
 });
 
 describe("multicol longhands", () => {
@@ -71,6 +83,10 @@ describe("multicol longhands", () => {
   assertMerge(["column-count:2", "columns:3"], "columns:3");
   assertMerge(["columns:3", "column-width:20"], "columns:3 column-width:20");
   assertMerge(["column-width:20", "columns:3"], "columns:3");
+  assertMerge(["columns:3", "column-height:20"], "columns:3 column-height:20");
+  assertMerge(["column-height:20", "columns:3"], "columns:3");
+  assertMerge(["columns:3", "column-wrap:wrap"], "columns:3 column-wrap:wrap");
+  assertMerge(["column-wrap:wrap", "columns:3"], "columns:3");
   assertMerge(["column-count:2", "column-count:4"], "column-count:4");
   assertMerge(["column-width:20", "column-width:30"], "column-width:30");
   assertMerge(["column-height:auto", "column-height:1c"], "column-height:1c");
@@ -180,6 +196,16 @@ describe("pagination line controls", () => {
 
   assertMerge(["orphans:2", "orphans:4"], "orphans:4");
   assertMerge(["widows:2", "widows:4"], "widows:4");
+});
+
+describe("running (GCPM alternative proposal)", () => {
+  assertRule("running:none", ".running\\:none{running:none;}");
+  assertRule("running:chapter", ".running\\:chapter{running:chapter;}");
+  assertRule("running:--folio", ".running\\:--folio{running:--folio;}");
+  assertRule("running:[chapter]", ".running\\:\\[chapter\\]{running:chapter;}");
+  assertRule("running:$name", ".running\\:\\$name{running:var(--name);}");
+  assertRule("running:inherit", ".running\\:inherit{running:inherit;}");
+  assertRule("running:123", "");
 });
 
 describe("properties not provided without Chromium support", () => {

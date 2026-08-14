@@ -22,9 +22,7 @@ describe("text", () => {
   assertMerge(["text-overflow:clip", "truncate"], "text-overflow:clip truncate");
   assertMerge(["truncate", "white-space:normal"], "truncate white-space:normal");
   assertMerge(["white-space:normal", "truncate"], "white-space:normal truncate");
-  assertMerge(["truncate", "text-overflow:truncate"], "truncate text-overflow:truncate");
-  assertMerge(["text-overflow:truncate", "truncate"], "text-overflow:truncate truncate");
-
   assertMatched("text-truncate", []);
+  assertMatched("text-overflow:truncate", []);
   assertMatched("truncate:2", []);
 });

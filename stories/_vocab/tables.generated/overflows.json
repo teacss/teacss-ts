@@ -533,11 +533,6 @@
     {
       "class": "text-overflow:ellipsis",
       "css": "text-overflow:ellipsis;"
-    },
-    {
-      "class": "text-overflow:truncate",
-      "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;",
-      "kind": "composite"
     }
   ],
   "line-clamp": [

@@ -10,5 +10,9 @@ Names an element as a running header or footer source for paged media.
 
 ## Notes
 
-- Tier: `advanced`
-- Browser gate: Paged-media behavior depends on print engines and document formatters; verify the target renderer.
+- Tier: `experimental`
+- `running:` follows the separate `running` property in the GCPM alternative
+  proposal. It is not the `position:running(<name>)` syntax from the primary
+  proposal.
+- Browser gate: support is renderer-dependent. Verify the target print engine
+  or document formatter before relying on it.

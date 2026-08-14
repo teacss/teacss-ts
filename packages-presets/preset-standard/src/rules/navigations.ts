@@ -1,5 +1,5 @@
 import type { Rule } from "@teacss/core";
-import { h, makeGlobalRules, makeStaticRules } from "@teacss/rule-helpers";
+import { h, makeGlobalRules } from "@teacss/rule-helpers";
 import { inferNumericFunction, isCssString, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeyword } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
@@ -38,8 +38,7 @@ function resolveNavigationTarget(value: string): string | undefined {
 
 /**
  * Navigation and reading-order utilities: `reading-flow`, `reading-order`,
- * spatial navigation, directional nav targets, and the screen-reader visibility
- * helpers (`sr:only` / `sr:visible`).
+ * spatial navigation, and directional nav targets.
  */
 
 export const navigations: Rule<Theme>[] = [
@@ -51,31 +50,6 @@ export const navigations: Rule<Theme>[] = [
   ...makeGlobalRules("spatial-nav-contain", constants.spatialNavigationContainValues, { property: "spatial-navigation-contain" }),
   ...makeGlobalRules("spatial-nav-action", constants.spatialNavigationActionValues, { property: "spatial-navigation-action" }),
   ...makeGlobalRules("spatial-nav-function", constants.spatialNavigationFunctionValues, { property: "spatial-navigation-function" }),
-  ...makeStaticRules("sr", constants.screenReadersValues, {
-    valueMap: {
-      only: {
-        position: "absolute",
-        width: "1px",
-        height: "1px",
-        padding: "0",
-        margin: "-1px",
-        overflow: "hidden",
-        clip: "rect(0,0,0,0)",
-        "white-space": "nowrap",
-        "border-width": 0,
-      },
-      visible: {
-        position: "static",
-        width: "auto",
-        height: "auto",
-        padding: "0",
-        margin: "0",
-        overflow: "visible",
-        clip: "auto",
-        "white-space": "normal",
-      },
-    },
-  }),
   [/^reading-flow:(.+)$/, keywordRule("reading-flow", readingFlowValues), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
   [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveReadingOrder(v) }), { autocomplete: ["reading-order:<integer>"] }],
   [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: resolveNavigationTarget(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],

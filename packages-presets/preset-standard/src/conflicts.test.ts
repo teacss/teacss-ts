@@ -6,7 +6,7 @@ const S = "@teacss/preset-standard:";
 
 describe("standard conflict metadata", () => {
   it("keeps the public conflict surface size and array shape", () => {
-    expect(Object.keys(conflicts.overlaps).length).toEqual(492);
+    expect(Object.keys(conflicts.overlaps).length).toEqual(506);
     expect(Object.keys(conflicts.keywords).length).toEqual(2);
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });
@@ -43,7 +43,7 @@ describe("standard conflict metadata", () => {
       "corner-end-start-shape",
       "corner-end-end-shape",
     ]);
-    expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
+    expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration", "transition-delay", "transition-behavior"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
     // Reset profiles are bare class names, so they carry no declaration
     // prefix — their merge group is resolved by the keyword group() hook.
@@ -69,12 +69,12 @@ describe("standard conflict metadata", () => {
       `${S}backdrop-filter:saturate`,
       `${S}backdrop-filter:sepia`,
     ]);
-    expect(conflicts.overlaps.shadow).toEqual([`${S}shadow:value`]);
-    expect(conflicts.overlaps["inset-shadow"]).toEqual([`${S}shadow:value`]);
-    expect(conflicts.overlaps["shadow-outline-width"]).toEqual([`${S}shadow:value`, `${S}shadow:outline-width`]);
-    expect(conflicts.overlaps["inset-shadow-outline-width"]).toEqual([`${S}shadow:value`, `${S}shadow:inset-outline-width`]);
-    expect(conflicts.overlaps.translate).toEqual([`${S}translate:x`]);
-    expect(conflicts.overlaps.scale).toEqual([`${S}scale:x`, `${S}scale:y`]);
+    expect(conflicts.overlaps.shadow).toEqual([`${S}shadow:outer`]);
+    expect(conflicts.overlaps["inset-shadow"]).toEqual([`${S}shadow:inset`]);
+    expect(conflicts.overlaps["shadow-outline-width"]).toEqual([`${S}shadow:outer-outline`]);
+    expect(conflicts.overlaps["inset-shadow-outline-width"]).toEqual([`${S}shadow:inset-outline`]);
+    expect(conflicts.overlaps.translate).toEqual([`${S}translate:x`, `${S}translate:y`, `${S}translate:z`]);
+    expect(conflicts.overlaps.scale).toEqual([`${S}scale:x`, `${S}scale:y`, `${S}scale:z`]);
     expect(conflicts.overlaps.transform).toEqual(["transform", `${S}transform:rotate-x`, `${S}transform:rotate-y`, `${S}transform:rotate-z`, `${S}transform:skew`, `${S}transform:skew-x`, `${S}transform:skew-y`]);
     expect(Object.hasOwn(conflicts.keywords, "grayscale")).toEqual(false);
     expect(Object.hasOwn(conflicts.keywords, "invert")).toEqual(false);

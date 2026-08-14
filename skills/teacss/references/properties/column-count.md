@@ -6,4 +6,4 @@ Sets the preferred number of columns for multi-column content.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `column-count:` | named forms `auto`; numbers such as `1`, `2`, `3`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `column-count:auto`, `column-count:1`, `column-count:2` |
+| `column-count:` | named forms `auto`; positive integers such as `1`, `2`, `3`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `column-count:auto`, `column-count:2`, `column-count:[3]` |

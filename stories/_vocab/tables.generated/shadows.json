@@ -39,31 +39,6 @@
     {
       "class": "shadow:$shadow",
       "css": "--T-shadow:var(--shadow);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
-    },
-    {
-      "class": "shadow:inherit",
-      "css": "box-shadow:inherit;",
-      "kind": "direct"
-    },
-    {
-      "class": "shadow:initial",
-      "css": "box-shadow:initial;",
-      "kind": "direct"
-    },
-    {
-      "class": "shadow:revert",
-      "css": "box-shadow:revert;",
-      "kind": "direct"
-    },
-    {
-      "class": "shadow:revert-layer",
-      "css": "box-shadow:revert-layer;",
-      "kind": "direct"
-    },
-    {
-      "class": "shadow:unset",
-      "css": "box-shadow:unset;",
-      "kind": "direct"
     }
   ],
   "shadow-color": [
@@ -4804,31 +4779,6 @@
     {
       "class": "inset-shadow:$insetShadow",
       "css": "--T-inset-shadow:var(--insetShadow);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
-    },
-    {
-      "class": "inset-shadow:inherit",
-      "css": "box-shadow:inherit;",
-      "kind": "direct"
-    },
-    {
-      "class": "inset-shadow:initial",
-      "css": "box-shadow:initial;",
-      "kind": "direct"
-    },
-    {
-      "class": "inset-shadow:revert",
-      "css": "box-shadow:revert;",
-      "kind": "direct"
-    },
-    {
-      "class": "inset-shadow:revert-layer",
-      "css": "box-shadow:revert-layer;",
-      "kind": "direct"
-    },
-    {
-      "class": "inset-shadow:unset",
-      "css": "box-shadow:unset;",
-      "kind": "direct"
     }
   ],
   "inset-shadow-color": [
@@ -9565,6 +9515,36 @@
     {
       "class": "text-shadow-color:unset",
       "css": "--T-text-shadow-color:unset;"
+    }
+  ],
+  "box-shadow": [
+    {
+      "class": "box-shadow:[0_1px_2px_red]",
+      "css": "box-shadow:0 1px 2px red;"
+    },
+    {
+      "class": "box-shadow:$boxShadow",
+      "css": "box-shadow:var(--boxShadow);"
+    },
+    {
+      "class": "box-shadow:inherit",
+      "css": "box-shadow:inherit;"
+    },
+    {
+      "class": "box-shadow:initial",
+      "css": "box-shadow:initial;"
+    },
+    {
+      "class": "box-shadow:revert",
+      "css": "box-shadow:revert;"
+    },
+    {
+      "class": "box-shadow:revert-layer",
+      "css": "box-shadow:revert-layer;"
+    },
+    {
+      "class": "box-shadow:unset",
+      "css": "box-shadow:unset;"
     }
   ]
 }

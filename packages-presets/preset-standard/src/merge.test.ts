@@ -181,7 +181,9 @@ describe("standard merge plugin", () => {
   it("keeps observable group footprints stable and rejects lookalike prefixes", () => {
     expect(pluginStandard.group?.(view("hstack", "hstack", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:layout"]);
     expect(pluginStandard.group?.(view("space-x:1", "space-x", "1", false))).toEqual(["@teacss/preset-standard:space:x:value"]);
-    expect(pluginStandard.group?.(view("translate:1", "translate", "1", false))).toEqual(["@teacss/preset-standard:translate:x"]);
+    expect(pluginStandard.group?.(view("translate:1", "translate", "1", false))).toEqual(["@teacss/preset-standard:translate:x", "@teacss/preset-standard:translate:y", "@teacss/preset-standard:translate:z"]);
+    expect(pluginStandard.group?.(view("transition-all", "transition-all", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:transition"]);
+    expect(pluginStandard.group?.(view("sr-only", "sr-only", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:screen-reader"]);
     expect(pluginStandard.group?.(view("g-to:right", "g-to", "right", false))).toEqual(["@teacss/preset-standard:gradient:g:linear-direction"]);
     expect(pluginStandard.group?.(view("mxxx-x-1-color:red", "mxxx-x-1-color", "red", false))).toEqual(null);
   });
@@ -247,37 +249,37 @@ describe("shape-driven standard merge", () => {
     expect(cn("space-x:reverse", "space-x:1")).toEqual("space-x:1");
   });
 
-  it("uses the complete transition shorthand as the unmatched default", () => {
+  it("uses the complete transition shorthand footprint for every value shape", () => {
     expect(cn("transition-duration:100", "transition:full")).toEqual("transition:full");
-    expect(cn("transition-delay:100", "transition:all")).toEqual("transition-delay:100 transition:all");
+    expect(cn("transition-delay:100", "transition:all")).toEqual("transition:all");
     expect(cn("transition-delay:100", "transition:foo")).toEqual("transition:foo");
     expect(cn("transition-delay:100", "transition:")).toEqual("transition:");
     expect(cn("transition-behavior:normal", "transition:$value")).toEqual("transition:$value");
     expect(cn("transition:[opacity_200ms]", "transition-delay:100")).toEqual("transition:[opacity_200ms] transition-delay:100");
   });
 
-  it("uses X as the unmatched translate root footprint", () => {
+  it("uses the complete translate root footprint for every value shape", () => {
     expect(cn("translate-x:2", "translate:foo")).toEqual("translate:foo");
-    expect(cn("translate-y:2", "translate:foo")).toEqual("translate-y:2 translate:foo");
+    expect(cn("translate-y:2", "translate:foo")).toEqual("translate:foo");
     expect(cn("translate-x:2", "translate:")).toEqual("translate:");
     expect(cn("translate-y:2", "translate:[1_2]")).toEqual("translate:[1_2]");
-    expect(cn("translate-z:2", "translate:[1_2]")).toEqual("translate-z:2 translate:[1_2]");
+    expect(cn("translate-z:2", "translate:[1_2]")).toEqual("translate:[1_2]");
     expect(cn("translate-z:2", "translate:[1_2_3]")).toEqual("translate:[1_2_3]");
     expect(cn("translate-z:2", "translate:none")).toEqual("translate:none");
     expect(cn("translate-z:2", "translate:$position")).toEqual("translate:$position");
   });
 
-  it("uses XY as the unmatched scale root footprint", () => {
+  it("uses the complete scale root footprint for every value shape", () => {
     expect(cn("scale-x:2", "scale:foo")).toEqual("scale:foo");
     expect(cn("scale-y:2", "scale:")).toEqual("scale:");
-    expect(cn("scale-z:2", "scale:foo")).toEqual("scale-z:2 scale:foo");
+    expect(cn("scale-z:2", "scale:foo")).toEqual("scale:foo");
     expect(cn("scale-z:2", "scale:[1_2_3]")).toEqual("scale:[1_2_3]");
     expect(cn("scale-z:2", "scale:none")).toEqual("scale:none");
   });
 
-  it("uses text-overflow truncate only as the expanded discriminator", () => {
-    expect(cn("overflow-x:hidden", "text-overflow:truncate")).toEqual("text-overflow:truncate");
-    expect(cn("white-space:nowrap", "text-overflow:truncate")).toEqual("text-overflow:truncate");
+  it("keeps text-overflow to its single native property footprint", () => {
+    expect(cn("overflow-x:hidden", "text-overflow:truncate")).toEqual("overflow-x:hidden text-overflow:truncate");
+    expect(cn("white-space:nowrap", "text-overflow:truncate")).toEqual("white-space:nowrap text-overflow:truncate");
     expect(cn("overflow-x:hidden", "text-overflow:foo")).toEqual("overflow-x:hidden text-overflow:foo");
     expect(cn("text-overflow:ellipsis", "text-overflow:")).toEqual("text-overflow:");
   });
@@ -369,17 +371,19 @@ describe("standard pair resolvers", () => {
     expect(cn("backdrop-filter:", "backdrop-opacity:50")).toEqual("backdrop-opacity:50");
   });
 
-  it("keeps ordinary shadow layers but lets CSS-wide roots reset the surface", () => {
+  it("keeps composed shadow slots independent and uses box-shadow as the whole-surface barrier", () => {
     expect(cn("shadow:1x", "inset-shadow:1x")).toEqual("shadow:1x inset-shadow:1x");
     expect(cn("shadow:1x", "shadow:invalid")).toEqual("shadow:invalid");
     expect(cn("shadow:1x", "shadow:")).toEqual("shadow:");
     expect(cn("shadow:inherit", "shadow:1x")).toEqual("shadow:1x");
     expect(cn("shadow:1x", "shadow:inherit")).toEqual("shadow:inherit");
     expect(cn("inset-shadow:initial", "inset-shadow:1x")).toEqual("inset-shadow:1x");
-    expect(cn("shadow-outline-width:1", "shadow:inherit")).toEqual("shadow:inherit");
-    expect(cn("shadow:inherit", "inset-shadow:1x")).toEqual("inset-shadow:1x");
-    expect(cn("shadow:inherit!", "inset-shadow:1x")).toEqual("shadow:inherit!");
+    expect(cn("shadow-outline-width:1", "shadow:inherit")).toEqual("shadow-outline-width:1 shadow:inherit");
+    expect(cn("shadow:inherit", "inset-shadow:1x")).toEqual("shadow:inherit inset-shadow:1x");
+    expect(cn("shadow:inherit!", "inset-shadow:1x")).toEqual("shadow:inherit! inset-shadow:1x");
     expect(cn("shadow:invalid", "inset-shadow-outline-width:1")).toEqual("shadow:invalid inset-shadow-outline-width:1");
+    expect(cn("shadow:1x", "box-shadow:inherit")).toEqual("box-shadow:inherit");
+    expect(cn("box-shadow:inherit", "shadow:1x")).toEqual("shadow:1x");
   });
 
   it("makes raw transform and transform-function utilities mutually replacing", () => {
@@ -458,12 +462,12 @@ describe("standard sequence finalizer", () => {
     expect(cn("filter:none!", "blur:1", "filter:none!", "blur:2!")).toEqual("blur:2!");
   });
 
-  it("removes an important CSS-wide shadow barrier for a later important composer", () => {
-    expect(cn("shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("inset-shadow:1x shadow-outline-width:1!");
-    expect(cn("inset-shadow:1x", "shadow:initial!", "shadow-outline-width:1!")).toEqual("shadow-outline-width:1!");
-    expect(cn("shadow:revert-layer!", "inset-shadow:foo", "shadow:!")).toEqual("inset-shadow:foo shadow:!");
+  it("removes an important box-shadow barrier for a later important composer", () => {
+    expect(cn("box-shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("inset-shadow:1x shadow-outline-width:1!");
+    expect(cn("inset-shadow:1x", "box-shadow:initial!", "shadow-outline-width:1!")).toEqual("shadow-outline-width:1!");
+    expect(cn("box-shadow:[none]!", "inset-shadow:foo", "box-shadow:$value!")).toEqual("box-shadow:$value!");
     expect(cn("shadow:foo!", "inset-shadow:1x", "shadow-outline-width:1!")).toEqual("shadow:foo! inset-shadow:1x shadow-outline-width:1!");
-    expect(cn("shadow:inherit!@hover", "shadow-outline-width:1!")).toEqual("shadow:inherit!@hover shadow-outline-width:1!");
+    expect(cn("box-shadow:inherit!@hover", "shadow-outline-width:1!")).toEqual("box-shadow:inherit!@hover shadow-outline-width:1!");
   });
 
   it("isolates barrier replacement by ordered conditions", () => {
@@ -471,7 +475,7 @@ describe("standard sequence finalizer", () => {
   });
 
   it("tracks filter, scrollbar, and shadow barriers independently", () => {
-    expect(cn("filter:none!", "scrollbar-color:auto!", "shadow:inherit!", "blur:1!", "scrollbar-thumb:black!", "shadow-outline-width:1!")).toEqual("blur:1! scrollbar-thumb:black! shadow-outline-width:1!");
+    expect(cn("filter:none!", "scrollbar-color:auto!", "box-shadow:inherit!", "blur:1!", "scrollbar-thumb:black!", "shadow-outline-width:1!")).toEqual("blur:1! scrollbar-thumb:black! shadow-outline-width:1!");
   });
 
   it("drops through the latest superseded barrier without removing later values", () => {

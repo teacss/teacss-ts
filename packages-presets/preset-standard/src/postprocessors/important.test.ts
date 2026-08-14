@@ -14,8 +14,8 @@ describe("preset important option (force-all)", () => {
   });
 
   test("important: true → multi-declaration rule marks each declaration", async () => {
-    // sr:only emits several declarations; all must be important.
-    const out = await css("sr:only", true);
+    // sr-only emits several declarations; all must be important.
+    const out = await css("sr-only", true);
     expect(out).toContain("position:absolute !important");
     expect(out).toContain("overflow:hidden !important");
   });

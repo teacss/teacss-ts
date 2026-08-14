@@ -12,14 +12,14 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
   assertRule(
     "animation:bounce-alt",
-    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:bounce-alt 1s infinite;transform-origin:center bottom;}",
+    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:bounce-alt 1s infinite;}",
   );
 
   assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
 
   assertRule("animation:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}");
 
-  assertRule("animation:rotate-out-up-right", "@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:rotate-out-up-right 1s;transform-origin:right bottom;}");
+  assertRule("animation:rotate-out-up-right", "@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:rotate-out-up-right 1s;}");
 
   assertRule("animation:back-in-right", "@keyframes back-in-right{0%{opacity:0.7;transform:translateX(2000px) scale(0.7)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:1;transform:scale(1)}}.animation\\:back-in-right{animation:back-in-right 1s;}");
 
@@ -78,6 +78,18 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
     expect(result).toEqual(undefined);
     expect(Array.isArray(auxiliaryResult) ? auxiliaryResult[0] : undefined).toEqual({ animation: "probe 1s" });
+  });
+
+  it("does not let theme animation data inject unrelated declarations", async () => {
+    const handler = animations[0][1] as DynamicMatcher<Theme>;
+    const match = "animation:probe".match(animations[0][0] as RegExp);
+    const animation = {
+      keyframes: { probe: "from{opacity:0}to{opacity:1}" },
+      properties: { probe: { opacity: "0", "transform-origin": "left", "backface-visibility": "visible !important" } },
+    } as unknown as Theme["animation"];
+    const result = match && (await handler(match, { symbols, theme: { animation } } as RuleContext<Theme>));
+
+    expect(Array.isArray(result) ? result[0] : undefined).toEqual({ animation: "probe 1s" });
   });
 
   assertMerge(["animation:none", "animation-name:spin"], "animation:none animation-name:spin");
@@ -227,10 +239,10 @@ describe("animation-direction", () => {
   assertRule("animation-direction:initial", ".animation-direction\\:initial{animation-direction:initial;}");
   assertRule("animation-direction:[inherit]", ".animation-direction\\:\\[inherit\\]{animation-direction:inherit;}");
   assertRule("animation-direction:[normal,_reverse]", ".animation-direction\\:\\[normal\\,_reverse\\]{animation-direction:normal, reverse;}");
-  assertRule("animation-direction:[inherit,_normal]", "");
+  assertRule("animation-direction:[inherit,_normal]", ".animation-direction\\:\\[inherit\\,_normal\\]{animation-direction:inherit, normal;}");
   assertRule("animation-direction:$direction", ".animation-direction\\:\\$direction{animation-direction:var(--direction);}");
   assertRule("animation-direction:foo", "");
-  assertRule("animation-direction:[normal,_foo]", "");
+  assertRule("animation-direction:[normal,_foo]", ".animation-direction\\:\\[normal\\,_foo\\]{animation-direction:normal, foo;}");
 
   assertMerge(["animation-direction:normal", "animation-direction:reverse"], "animation-direction:reverse");
 });
@@ -244,7 +256,7 @@ describe("animation-fill-mode (animation-fill)", () => {
   assertRule("animation-fill:[none,_both]", ".animation-fill\\:\\[none\\,_both\\]{animation-fill-mode:none, both;}");
   assertRule("animation-fill:$fillMode", ".animation-fill\\:\\$fillMode{animation-fill-mode:var(--fillMode);}");
   assertRule("animation-fill:foo", "");
-  assertRule("animation-fill:[none,_foo]", "");
+  assertRule("animation-fill:[none,_foo]", ".animation-fill\\:\\[none\\,_foo\\]{animation-fill-mode:none, foo;}");
   assertRule("animation-fill-mode:both", "");
 
   assertMerge(["animation-fill:none", "animation-fill:both"], "animation-fill:both");
@@ -257,7 +269,7 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play:[running,_paused]", ".animation-play\\:\\[running\\,_paused\\]{animation-play-state:running, paused;}");
   assertRule("animation-play:$playState", ".animation-play\\:\\$playState{animation-play-state:var(--playState);}");
   assertRule("animation-play:foo", "");
-  assertRule("animation-play:[running,_foo]", "");
+  assertRule("animation-play:[running,_foo]", ".animation-play\\:\\[running\\,_foo\\]{animation-play-state:running, foo;}");
   assertRule("animation-play-state:paused", "");
 
   assertMerge(["animation-play:running", "animation-play:paused"], "animation-play:paused");
@@ -267,7 +279,7 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-composition:replace", ".animation-composition\\:replace{animation-composition:replace;}");
   assertRule("animation-composition:accumulate", ".animation-composition\\:accumulate{animation-composition:accumulate;}");
   assertRule("animation-composition:foo", "");
-  assertRule("animation-composition:[replace,_foo]", "");
+  assertRule("animation-composition:[replace,_foo]", ".animation-composition\\:\\[replace\\,_foo\\]{animation-composition:replace, foo;}");
   assertRule("animation-timeline:auto", ".animation-timeline\\:auto{animation-timeline:auto;}");
   assertRule("animation-timeline:none", ".animation-timeline\\:none{animation-timeline:none;}");
   assertRule("animation-timeline:--t", ".animation-timeline\\:--t{animation-timeline:--t;}");

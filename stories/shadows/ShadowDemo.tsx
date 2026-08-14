@@ -1,5 +1,5 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -24,6 +24,7 @@ type ShadowSample = {
   className: string;
   sampleClassName?: string;
   children?: ReactNode;
+  style?: CSSProperties;
   surfaceClassName?: string;
 };
 
@@ -60,7 +61,9 @@ function ShadowSamples({ gridClassName = demoSampleGridClassName, samples, surfa
     <div className={gridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
-          <div className={`${sample.sampleClassName ?? sample.className} ${sample.surfaceClassName ?? surfaceClassName}`}>{sample.children ?? tokenValueFromClassName(sample.className)}</div>
+          <div className={`${sample.sampleClassName ?? sample.className} ${sample.surfaceClassName ?? surfaceClassName}`} style={sample.style}>
+            {sample.children ?? tokenValueFromClassName(sample.className)}
+          </div>
         </LabeledSample>
       ))}
     </div>
@@ -224,11 +227,14 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
 
 function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
   const isComposedShadowValue = title === "shadow" || title === "inset-shadow" || title === "text-shadow";
-  const referenceNote = shadowColorTarget(title)
-    ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
-    : isComposedShadowValue
-      ? `Theme tokens, TeaCSS-supported forms, and global keywords for ${title}.`
-      : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`;
+  const referenceNote =
+    title === "box-shadow"
+      ? "Complete bracketed values, CSS variables, and CSS-wide keywords for the native box-shadow surface."
+      : shadowColorTarget(title)
+        ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
+        : isComposedShadowValue
+          ? `Theme tokens, TeaCSS-supported forms, and global keywords for ${title}.`
+          : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`;
 
   return (
     <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={<ShadowTokenReference property={title} />} referenceNote={referenceNote}>
@@ -243,6 +249,11 @@ function shadowGuidance(property: string, value: string) {
 
   const colorTarget = shadowColorTarget(property);
   if (colorTarget) return shadowColorGuidance(colorTarget, value);
+
+  if (property === "box-shadow") {
+    if (value.startsWith("[")) return "Writes a complete arbitrary box-shadow value directly, outside TeaCSS's composed shadow slots.";
+    if (value.startsWith("$")) return "Reads the complete native box-shadow value from a CSS variable, outside TeaCSS's composed shadow slots.";
+  }
 
   if (property === "shadow") {
     if (value === "none") return "Uses the theme's transparent none token to clear the outer shadow layer while preserving shadow composition.";
@@ -373,6 +384,48 @@ export function ShadowDemo() {
       title="shadow"
       intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a shadow outline or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
+      groups={groups}
+    />
+  );
+}
+
+export function BoxShadowDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "complete native surface",
+      note: "The direct box-shadow form accepts only a bracketed complete value, a CSS variable, or a CSS-wide keyword. Theme steps stay on shadow: and inset-shadow:.",
+      samples: [
+        shadowSamplesNode("box-shadow-whole-values", [
+          { className: "box-shadow:[0_12px_28px_#0f766e55]", children: "bracketed" },
+          {
+            className: "box-shadow:$boxShadow",
+            children: "variable",
+            style: { "--boxShadow": "0 12px 28px rgb(14 116 144 / 0.34)" } as CSSProperties,
+          },
+          { className: "box-shadow:initial", children: "CSS-wide" },
+        ]),
+      ],
+    },
+    {
+      title: "whole surface versus composed slots",
+      note: "box-shadow: owns the complete native property. The shadow:, inset-shadow:, and outline utilities instead own separate slots that intentionally coexist in one generated stack.",
+      samples: [
+        shadowSamplesNode("box-shadow-composed-slots", [
+          {
+            className: "shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:teal-500",
+            children: "composed slots",
+            surfaceClassName: `${boxClassName} m:[8px]`,
+          },
+        ]),
+      ],
+    },
+  ];
+
+  return (
+    <ShadowDemoCanvas
+      title="box-shadow"
+      intro="box-shadow: is the explicit whole-surface escape for the native CSS property. It accepts only complete bracketed values, CSS variables, and CSS-wide keywords, and it replaces the composed shadow surface as one unit. Use the shadow slot utilities when independent outer, inset, and outline layers should coexist."
+      examplesNote="Examples contrast accepted whole-property inputs with TeaCSS's independently composed shadow slots."
       groups={groups}
     />
   );

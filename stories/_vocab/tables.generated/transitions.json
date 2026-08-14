@@ -1,28 +1,38 @@
 {
   "transition": [
     {
+      "class": "transition-none",
+      "css": "transition-property:none;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
+      "class": "transition-all",
+      "css": "transition-property:all;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
+      "class": "transition-colors",
+      "css": "transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
+      "class": "transition-opacity",
+      "css": "transition-property:opacity;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
+      "class": "transition-shadow",
+      "css": "transition-property:box-shadow;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
+      "class": "transition-transform",
+      "css": "transition-property:transform, translate, scale, rotate;transition-duration:150ms;transition-timing-function:ease;",
+      "kind": "composite"
+    },
+    {
       "class": "transition:none",
-      "css": "transition-property:none;transition-timing-function:ease;transition-duration:150ms;"
-    },
-    {
-      "class": "transition:all",
-      "css": "transition-property:all;transition-timing-function:ease;transition-duration:150ms;"
-    },
-    {
-      "class": "transition:colors",
-      "css": "transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-timing-function:ease;transition-duration:150ms;"
-    },
-    {
-      "class": "transition:opacity",
-      "css": "transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;"
-    },
-    {
-      "class": "transition:shadow",
-      "css": "transition-property:box-shadow;transition-timing-function:ease;transition-duration:150ms;"
-    },
-    {
-      "class": "transition:transform",
-      "css": "transition-property:transform, translate, scale, rotate;transition-timing-function:ease;transition-duration:150ms;"
+      "css": "transition:none;"
     },
     {
       "class": "transition:[opacity_200ms_ease]",

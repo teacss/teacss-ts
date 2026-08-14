@@ -14,7 +14,7 @@ describe("appearance", () => {
 
   assertRule("appearance:[base-select]", ".appearance\\:\\[base-select\\]{appearance:base-select;}");
   assertRule("appearance:[inherit]", ".appearance\\:\\[inherit\\]{appearance:inherit;}");
-  assertRule("appearance:[foo]", "");
+  assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 
   assertMerge(["appearance:none", "appearance:[inherit]"], "appearance:[inherit]");
@@ -99,7 +99,7 @@ describe("field-sizing", () => {
   assertRule("field-sizing:content", ".field-sizing\\:content{field-sizing:content;}");
 
   assertRule("field-sizing:$x", ".field-sizing\\:\\$x{field-sizing:var(--x);}");
-  assertRule("field-sizing:[foo]", "");
+  assertRule("field-sizing:[foo]", ".field-sizing\\:\\[foo\\]{field-sizing:foo;}");
 });
 
 describe("pointer-events", () => {
@@ -110,7 +110,7 @@ describe("pointer-events", () => {
   assertRule("pointer-events:bounding-box", ".pointer-events\\:bounding-box{pointer-events:bounding-box;}");
 
   assertRule("pointer-events:$x", ".pointer-events\\:\\$x{pointer-events:var(--x);}");
-  assertRule("pointer-events:[foo]", "");
+  assertRule("pointer-events:[foo]", ".pointer-events\\:\\[foo\\]{pointer-events:foo;}");
 });
 
 describe("resize", () => {
@@ -122,7 +122,7 @@ describe("resize", () => {
   assertRule("resize:x", "");
 
   assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
-  assertRule("resize:[foo]", "");
+  assertRule("resize:[foo]", ".resize\\:\\[foo\\]{resize:foo;}");
 });
 
 describe("touch-action", () => {
@@ -150,7 +150,7 @@ describe("user-select", () => {
   assertRule("user-select:all", ".user-select\\:all{user-select:all;}");
 
   assertRule("user-select:$x", ".user-select\\:\\$x{user-select:var(--x);}");
-  assertRule("user-select:[foo]", "");
+  assertRule("user-select:[foo]", ".user-select\\:\\[foo\\]{user-select:foo;}");
 });
 
 describe("user-drag", () => {
@@ -167,11 +167,11 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret-shape:underscore", ".caret-shape\\:underscore{caret-shape:underscore;}");
   assertRule("caret-shape:$x", ".caret-shape\\:\\$x{caret-shape:var(--x);}");
   assertRule("caret-shape:foo", "");
-  assertRule("caret-shape:[foo]", "");
+  assertRule("caret-shape:[foo]", ".caret-shape\\:\\[foo\\]{caret-shape:foo;}");
   assertRule("print-color-adjust:exact", ".print-color-adjust\\:exact{print-color-adjust:exact;}");
   assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");
   assertRule("print-color-adjust:foo", "");
-  assertRule("print-color-adjust:[foo]", "");
+  assertRule("print-color-adjust:[foo]", ".print-color-adjust\\:\\[foo\\]{print-color-adjust:foo;}");
 
   assertRule("caret:red-500", "");
 });
@@ -184,7 +184,7 @@ describe("forced-color-adjust", () => {
   assertRule("forced-color-adjust:auto!", ".forced-color-adjust\\:auto\\!{forced-color-adjust:auto !important;}");
   assertRule("forced-color-adjust:$mode", ".forced-color-adjust\\:\\$mode{forced-color-adjust:var(--mode);}");
   assertRule("forced-color-adjust:[preserve-parent-color]", ".forced-color-adjust\\:\\[preserve-parent-color\\]{forced-color-adjust:preserve-parent-color;}");
-  assertRule("forced-color-adjust:[foo]", "");
+  assertRule("forced-color-adjust:[foo]", ".forced-color-adjust\\:\\[foo\\]{forced-color-adjust:foo;}");
   assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none"], "forced-color-adjust:none");
   assertMerge(["forced-color-adjust:none", "sr:only"], "forced-color-adjust:none sr:only");
 });
@@ -195,14 +195,14 @@ describe("CSS UI interaction properties", () => {
   assertRule("caret-animation:$mode", ".caret-animation\\:\\$mode{caret-animation:var(--mode);}");
   assertRule("caret-animation:inherit", ".caret-animation\\:inherit{caret-animation:inherit;}");
   assertRule("caret-animation:none", "");
-  assertRule("caret-animation:[foo]", "");
+  assertRule("caret-animation:[foo]", ".caret-animation\\:\\[foo\\]{caret-animation:foo;}");
 
   assertRule("interactivity:auto", ".interactivity\\:auto{interactivity:auto;}");
   assertRule("interactivity:inert", ".interactivity\\:inert{interactivity:inert;}");
   assertRule("interactivity:$state", ".interactivity\\:\\$state{interactivity:var(--state);}");
   assertRule("interactivity:inherit", ".interactivity\\:inherit{interactivity:inherit;}");
   assertRule("interactivity:none", "");
-  assertRule("interactivity:[foo]", "");
+  assertRule("interactivity:[foo]", ".interactivity\\:\\[foo\\]{interactivity:foo;}");
 
   assertRule("interest-delay:200", "");
   assertRule("interest-delay:normal", "");
@@ -221,7 +221,7 @@ describe("CSS UI interaction properties", () => {
   assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
   assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
   assertRule("window-drag:auto", "");
-  assertRule("window-drag:[auto]", "");
+  assertRule("window-drag:[auto]", ".window-drag\\:\\[auto\\]{window-drag:auto;}");
 });
 
 describe("merge behavior", () => {

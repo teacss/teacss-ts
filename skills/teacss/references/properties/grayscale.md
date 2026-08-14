@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `grayscale:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `grayscale:0`, `grayscale:5`, `grayscale:10` |
+| `grayscale:` | nonnegative bare CSS numbers, including decimals and exponent notation, use the percentage scale; explicit percentages; arbitrary `[value]` for a native factor; variable `$name` / `$name\|fallback` | `grayscale:50`, `grayscale:.5`, `grayscale:1e2`, `grayscale:[0.5]` |

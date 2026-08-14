@@ -16,6 +16,7 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-There are no active specs. The v04 group (answers to the `@teasim/astro`
-upstream findings) was implemented in 0.3.3, folded into v00, and removed;
-its specs remain available through Git history.
+There are no active specs. The v00.67 predictable-rule-contracts spec
+(value-independent Standard prefix ownership, generator/merger footprint
+repairs, and public-guide synchronization) was implemented, folded into v00,
+and removed; it remains available through Git history.

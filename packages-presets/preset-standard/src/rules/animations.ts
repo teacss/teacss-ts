@@ -9,13 +9,13 @@ import type { Theme } from "../types";
 /**
  * Animation utilities. `animation:<name>` is the named-animation helper — it resolves
  * a `theme.animation` keyframes entry into the full `animation` shorthand (duration /
- * timing / count from the theme) plus any per-name extra declarations, and emits the
- * matching `@keyframes` ON DEMAND (only for names actually used). `animation:[…]` / `$var` are the
+ * timing / count from the theme), and emits the matching `@keyframes` ON DEMAND (only
+ * for names actually used). `animation:[…]` / `$var` are the
  * raw shorthand escape hatch (verbatim, no theme expansion / @keyframes — bring your own keyframes).
  * Duration/delay use the time handler; timing-function shares the `--timing-*` theme easings with
  * transitions.
  */
-/** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
+/** Resolve a theme animation name to its shorthand and @keyframes block. */
 function resolveAnimation(animation: Theme["animation"], name: string) {
   if (animation == null || !isKeyframesName(name)) return undefined;
   const keyframes = getOwn(animation, "keyframes");
@@ -24,10 +24,9 @@ function resolveAnimation(animation: Theme["animation"], name: string) {
   const durations = getOwn(animation, "durations");
   const timingFns = getOwn(animation, "timingFns");
   const iterations = getOwn(animation, "iterations");
-  const properties = getOwn(animation, "properties");
   // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
   const shorthand = [name, getOwn(durations, name) ?? "1s", getOwn(timingFns, name), getOwn(iterations, name)].filter(Boolean).join(" ");
-  return { shorthand, keyframes: body, extra: getOwn(properties, name) as Record<string, string> | undefined };
+  return { shorthand, keyframes: body };
 }
 
 /** Keep generated keyframes in the normal utility pipeline so postprocessors can inspect their body. */
@@ -129,7 +128,7 @@ const animationShorthandRule: Rule<Theme> = [
     const animation = getOwn(theme as unknown as Record<string, Theme["animation"]>, "animation");
     const resolved = resolveAnimation(animation, v);
     if (!resolved) return;
-    return [{ animation: resolved.shorthand, ...resolved.extra }, keyframesRule(v, resolved.keyframes, symbols)];
+    return [{ animation: resolved.shorthand }, keyframesRule(v, resolved.keyframes, symbols)];
   },
   { autocomplete: "animation:$animation.keyframes" },
 ];
@@ -137,7 +136,7 @@ const animationShorthandRule: Rule<Theme> = [
 export const animations: Rule<Theme>[] = [
   animationShorthandRule,
   // animation:<name> — named theme animation → full shorthand (duration/timing/count from the theme)
-  // + per-name extra declarations + on-demand @keyframes (emitted only for names used). `animation:none`
+  // + on-demand @keyframes (emitted only for names used). `animation:none`
   // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — verbatim, no theme
   // expansion or @keyframes (you supply timing & keyframes yourself) — consistent with `[…]` elsewhere.
   // Keep shorthand constituents after `animation:` in generated CSS so they

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { ShadowDemo, TextShadowDemo } from "./ShadowDemo";
+import { BoxShadowDemo, ShadowDemo, TextShadowDemo } from "./ShadowDemo";
 
 describe("shadow story presentation", () => {
   it("marks the current text-shadow spread and inset form as browser-gated", () => {
@@ -17,7 +17,18 @@ describe("shadow story presentation", () => {
     expect(html.includes("gap-column:[72px] gap-row:[64px] p:[32px]")).toEqual(true);
   });
 
-  it("describes the reserved box-shadow shorthand and draft longhands as Planned", () => {
+  it("teaches box-shadow as the explicit whole-surface escape", () => {
+    const html = renderDemo(BoxShadowDemo);
+
+    expect(html.includes("box-shadow:[0_12px_28px_#0f766e55]")).toEqual(true);
+    expect(html.includes("box-shadow:$boxShadow")).toEqual(true);
+    expect(html.includes("box-shadow:initial")).toEqual(true);
+    expect(html.includes("shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:teal-500")).toEqual(true);
+    expect(html.includes("box-shadow:1x")).toEqual(false);
+    expect(html.includes("box-shadow:none")).toEqual(false);
+  });
+
+  it("describes the supported box-shadow shorthand and draft longhands accurately", () => {
     const borders = w3cPropertyCoverageGroups.find((group) => group.module === "css-borders-4");
     const shorthand = borders?.rows.find((row) => row.property === "box-shadow");
     const blur = borders?.rows.find((row) => row.property === "box-shadow-blur");
@@ -26,8 +37,8 @@ describe("shadow story presentation", () => {
     const position = borders?.rows.find((row) => row.property === "box-shadow-position");
     const spread = borders?.rows.find((row) => row.property === "box-shadow-spread");
 
-    expect(shorthand?.teacss).toEqual("planned");
-    expect(shorthand?.syntax).toEqual([]);
+    expect(shorthand?.teacss).toEqual("supported");
+    expect(shorthand?.syntax).toEqual(["box-shadow:"]);
     expect(blur?.teacss).toEqual("planned");
     expect(color?.teacss).toEqual("planned");
     expect(offset?.teacss).toEqual("planned");
@@ -35,6 +46,7 @@ describe("shadow story presentation", () => {
     expect(spread?.teacss).toEqual("planned");
     expect(offset?.syntax).toEqual([]);
     expect(color?.syntax).toEqual([]);
+    expect(shorthand?.note.includes("whole-surface escape")).toEqual(true);
     expect(offset?.note.includes("Use `shadow:` with a complete value today")).toEqual(true);
   });
 });

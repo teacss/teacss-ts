@@ -129,6 +129,8 @@ export const flexboxPlaceMap: Record<string, string> = {
   auto: "auto",
   start: "start",
   end: "end",
+  "flex-start": "flex-start",
+  "flex-end": "flex-end",
   "safe-end": "safe end",
   center: "center",
   "safe-center": "safe center",
@@ -143,9 +145,6 @@ export const flexboxPlaceMap: Record<string, string> = {
 
 export const flexboxAlignMap: Record<string, string> = {
   ...flexboxPlaceMap,
-  start: "flex-start",
-  end: "flex-end",
-  "safe-end": "safe flex-end",
 };
 
 export const gridDirectionMap: Record<string, string> = {

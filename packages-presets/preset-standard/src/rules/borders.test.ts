@@ -383,6 +383,9 @@ describe("divide escapes: composable axis width + shared color / style", () => {
   assertRule("divide-color:$x", `:where(.divide-color\\:\\$x>:not(:last-child)){--T-divide-color:var(--x);${DIVIDE_COMPOSITION}}`);
   assertRule("divide-style:dashed", `:where(.divide-style\\:dashed>:not(:last-child)){--T-divide-style:dashed;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-style:dotted", `:where(.divide-style\\:dotted>:not(:last-child)){--T-divide-style:dotted;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:[wavy]", `:where(.divide-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-style:wavy;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:$style", `:where(.divide-style\\:\\$style>:not(:last-child)){--T-divide-style:var(--style);${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:inherit", `:where(.divide-style\\:inherit>:not(:last-child)){--T-divide-style:inherit;${DIVIDE_COMPOSITION}}`);
 
   assertMerge(["divide-x-width:1", "divide-x-width:2"], "divide-x-width:2");
   assertMerge(["divide-y-width:1", "divide-y-width:2"], "divide-y-width:2");

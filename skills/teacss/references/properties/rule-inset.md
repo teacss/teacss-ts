@@ -12,3 +12,4 @@ Controls CSS rule-inset, column-rule-inset, and row-rule-inset. Use these classe
 
 - Tier: `experimental`
 - Browser gate: CSS gap decorations are a draft feature with limited browser support.
+- Bracket values preserve the authored CSS value after TeaCSS decodes `_` as a space.

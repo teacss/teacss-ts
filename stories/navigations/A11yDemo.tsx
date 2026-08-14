@@ -18,8 +18,8 @@ const forcedColorSampleClassName = "box-sizing:border-box min-w:0 p:3x text-colo
 type A11yExampleGroup = CoreExampleGroup<ReactNode>;
 
 function screenReaderGuidance(_value: string, className: string) {
-  if (className === "sr:only") return "Use to keep extra context available to assistive technology while removing it from the visual layout.";
-  return "Use after sr:only to return content to the normal visual flow, such as focus-revealed skip links.";
+  if (className === "sr-only") return "Use to keep extra context available to assistive technology while removing it from the visual layout.";
+  return "Use after sr-only to return content to the normal visual flow, such as focus-revealed skip links.";
 }
 
 function forcedColorAdjustGuidance(value: string) {
@@ -72,17 +72,17 @@ export function ScreenReaderDemo() {
   const groups: A11yExampleGroup[] = [
     {
       title: "Assistive-only context",
-      note: "Use sr:only for accessible labels or hidden context that should remain available to assistive technology.",
+      note: "Use sr-only for accessible labels or hidden context that should remain available to assistive technology.",
       samples: [
-        <LabeledSample key="published" label="sr:only">
+        <LabeledSample key="published" label="sr-only">
           <p className={sampleFrameClassName}>
-            <span className="sr:only">Screen reader only: </span>
+            <span className="sr-only">Screen reader only: </span>
             <strong>Published</strong>
           </p>
         </LabeledSample>,
-        <LabeledSample key="profile" label="sr:only">
+        <LabeledSample key="profile" label="sr-only">
           <button type="button" className={buttonClassName}>
-            <span className="sr:only">Open account settings: </span>
+            <span className="sr-only">Open account settings: </span>
             Edit profile
           </button>
         </LabeledSample>,
@@ -90,14 +90,14 @@ export function ScreenReaderDemo() {
     },
     {
       title: "Visible reset",
-      note: "Use sr:visible after sr:only to return content to the normal visual flow, such as focus-revealed skip links.",
+      note: "Use sr-visible after sr-only to return content to the normal visual flow, such as focus-revealed skip links.",
       samples: [
-        <LabeledSample key="visible" label="sr:only sr:visible@focus">
-          <a href="#screen-reader-demo-target" className={`sr:only sr:visible@focus ${buttonClassName}`}>
+        <LabeledSample key="visible" label="sr-only sr-visible@focus">
+          <a href="#screen-reader-demo-target" className={`sr-only sr-visible@focus ${buttonClassName}`}>
             Skip to example target
           </a>
           <p id="screen-reader-demo-target" tabIndex={-1} className={sampleFrameClassName}>
-            Focused skip links use sr:visible to re-enter the visual layout.
+            Focused skip links use sr-visible to re-enter the visual layout.
           </p>
         </LabeledSample>,
       ],

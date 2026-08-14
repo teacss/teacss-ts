@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `flood-opacity:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `flood-opacity:0`, `flood-opacity:5`, `flood-opacity:10` |
+| `flood-opacity:` | every bare CSS number, including decimals and exponent notation, uses the percentage scale; explicit percentages; arbitrary `[value]` for a native factor; variable `$name` / `$name\|fallback`; CSS-wide keywords | `flood-opacity:50`, `flood-opacity:.5`, `flood-opacity:1e2`, `flood-opacity:[0.5]` |

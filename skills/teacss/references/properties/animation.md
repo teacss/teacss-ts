@@ -41,3 +41,8 @@ back-in-up back-in-down back-in-right back-in-left
 back-out-up back-out-down back-out-right back-out-left
 spinner skeleton
 ```
+
+A named theme animation emits one `animation` declaration on the element plus
+its on-demand `@keyframes` resource. It never injects unrelated element
+properties. Add requirements such as `transform-origin:` or `backface-vis:`
+explicitly beside the animation utility.

@@ -25,27 +25,18 @@ function resolveColumnLength(value: string, theme: Theme): string | number | und
 }
 
 function resolveColumnsValue(value: string, theme: Theme): string | number | undefined {
-  const container = resolveStandardThemeVariable(theme, "container", value);
-  if (container != null) return container;
   const global = h.global(value);
   if (global != null || value === "auto") return global ?? value;
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
+  // A definite integer is always the native column count, even if a custom
+  // container scale declares the same key.
   const count = h.positiveInteger(value);
   if (count != null) return count;
+  const container = resolveStandardThemeVariable(theme, "container", value);
+  if (container != null) return container;
   const arbitrary = h.bracket(value);
-  if (arbitrary == null) return;
-
-  const components = splitTopLevelWhitespace(arbitrary);
-  if (components.length === 1) {
-    const component = components[0];
-    if (component === "auto" || h.positiveInteger(component) != null || (isCssLengthValue(component) && !isNegativeNumericLiteral(component))) return arbitrary;
-    return;
-  }
-  if (components.length !== 2) return;
-  const counts = components.filter((component) => h.positiveInteger(component) != null);
-  const widths = components.filter((component) => component === "auto" || (isCssLengthValue(component) && !isNegativeNumericLiteral(component)));
-  return counts.length === 1 && widths.length === 1 ? arbitrary : undefined;
+  return arbitrary;
 }
 
 function resolvePositiveInteger(value: string): string | undefined {
@@ -75,8 +66,9 @@ export const publishing: Rule<Theme>[] = [
   ...makeGlobalRules("running", constants.runningValues),
   ...makeGlobalRules("footnote-display", constants.footnoteDisplayValues),
   ...makeGlobalRules("footnote-policy", constants.footnotePolicyValues),
-  // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
-  // (number), or arbitrary / css-var.
+  // columns: a column count, container key (`3c` → var(--container-3c)),
+  // `auto`, or an arbitrary / css-var shorthand. Arbitrary values include
+  // Multicol L2's optional `/ <column-height>` segment.
   [
     /^columns:(.+)$/,
     ([, v], { theme }) => {

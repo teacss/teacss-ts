@@ -108,17 +108,19 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_379);
-    expect(new Set(generatedClasses).size).toEqual(19_815);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("5a86d6057469e7262aa38d66e6a137a0bd93ad9190cb4705e3d358cbc1cd17e0");
+    expect(generatedClasses.length).toEqual(20_384);
+    expect(new Set(generatedClasses).size).toEqual(19_820);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("9a3e70fcacdf425cbcdb62d831acde9bd4f2e1624df9528150a8528c2a43503f");
   });
 
-  it("leaves bare-name shortcuts out of the property vocabulary", () => {
+  it("keeps dedicated shortcut stories out of property vocabulary while publishing property-owned bare shortcuts", () => {
     // Reset profiles are preset-owned shortcuts, documented in the standard
     // reference's bare-token table — the same treatment as hstack/truncate.
     // Their per-profile CSS is locked in preset-standard's shortcut tests.
     expect(Object.keys(tables.bases)).toEqual(["variable"]);
     expect(Object.hasOwn(metadata.bases, "reset")).toEqual(false);
+    expect(tables.transitions.transition.slice(0, 6).map((row) => row.class)).toEqual(["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"]);
+    expect(tables.navigations["screen-reader"].map((row) => row.class)).toEqual(["sr-only", "sr-visible"]);
   });
 
   it("keeps the aggregate table entry out of browser story modules", () => {
@@ -291,14 +293,15 @@ describe("gen-vocab script", () => {
     expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
   });
 
-  it("includes complete transition shorthand escapes beside the named presets", () => {
+  it("separates bare transition presets from complete shorthand escapes", () => {
     expect(tables.transitions.transition.map((row) => row.class)).toEqual([
+      "transition-none",
+      "transition-all",
+      "transition-colors",
+      "transition-opacity",
+      "transition-shadow",
+      "transition-transform",
       "transition:none",
-      "transition:all",
-      "transition:colors",
-      "transition:opacity",
-      "transition:shadow",
-      "transition:transform",
       "transition:[opacity_200ms_ease]",
       "transition:$transition",
       "transition:inherit",
@@ -426,9 +429,9 @@ describe("gen-vocab script", () => {
     expect(invalidRoles).toEqual([]);
     expect(metadata.typography["text-group-align"].tier).toEqual("experimental");
     expect(metadata.overflows["line-clamp"].kind).toEqual("composite");
-    expect(metadata.overflows["text-overflow"].kind).toEqual("mixed");
-    expect(metadata.overflows["text-overflow"].kinds).toEqual(["direct", "composite"]);
-    expect(tables.overflows["text-overflow"].find((row) => row.class === "text-overflow:truncate")?.kind).toEqual("composite");
+    expect(metadata.overflows["text-overflow"].kind).toEqual("direct");
+    expect(metadata.overflows["text-overflow"].kinds).toEqual(["direct"]);
+    expect(tables.overflows["text-overflow"].find((row) => row.class === "text-overflow:truncate")).toEqual(undefined);
     expect(metadata.gradients["background-gradient"].kind).toEqual("composer");
     expect(metadata.filters.blur.kind).toEqual("composer");
     expect(metadata.scrollbars["scrollbar-thumb"].kind).toEqual("composer");
@@ -436,8 +439,10 @@ describe("gen-vocab script", () => {
     expect(metadata.transforms.translate.kind).toEqual("mixed");
     expect(metadata.transforms.scale.kind).toEqual("mixed");
     expect(metadata.transforms.skew.kind).toEqual("composer");
-    expect(metadata.shadows.shadow.kind).toEqual("mixed");
-    expect(metadata.shadows["inset-shadow"].kind).toEqual("mixed");
+    expect(metadata.shadows.shadow.kind).toEqual("composer");
+    expect(metadata.shadows["inset-shadow"].kind).toEqual("composer");
+    expect(metadata.shadows["box-shadow"].kind).toEqual("shorthand");
+    expect(tables.shadows["box-shadow"].map((row) => row.class)).toEqual(["box-shadow:[0_1px_2px_red]", "box-shadow:$boxShadow", "box-shadow:inherit", "box-shadow:initial", "box-shadow:revert", "box-shadow:revert-layer", "box-shadow:unset"]);
     expect(metadata.shadows["text-shadow"].kind).toEqual("mixed");
     expect(tables.shadows["text-shadow"].find((row) => row.class === "text-shadow:[0_1px_2px_3px_red_inset]")).toEqual({
       class: "text-shadow:[0_1px_2px_3px_red_inset]",

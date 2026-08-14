@@ -8,4 +8,4 @@ See [filter composition](../composition.md#filters) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `backdrop-invert:` | numbers such as `0`, `5`, `10`; percentages such as `10%`; variable `$name` / `$name\|fallback` | `backdrop-invert:0`, `backdrop-invert:5`, `backdrop-invert:10` |
+| `backdrop-invert:` | nonnegative bare CSS numbers, including decimals and exponent notation, use the percentage scale; explicit percentages; arbitrary `[value]` for a native factor; variable `$name` / `$name\|fallback` | `backdrop-invert:50`, `backdrop-invert:.5`, `backdrop-invert:1e2`, `backdrop-invert:[0.5]` |

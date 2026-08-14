@@ -47,7 +47,6 @@ function resolveContainerName(value: string): string | undefined {
 export const containments: Rule<Theme>[] = [
   // contain: `size | layout | style | paint | strict | content | none` (+ combinations via `[…]`).
   ...makeGlobalRules("contain", constants.containValues),
-  // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("content-vis", constants.contentVisibilityValues, { property: "content-visibility" }),
   // container-query DEFINITION. container-type: `normal | [[size | inline-size] || scroll-state]`;
   // container-name: `none | <custom-ident>+` (raw ident passthrough).

@@ -11,7 +11,7 @@ export function resolveAlphaValue(value: string): string | undefined {
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
-  if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
+  if (cssNumberRe.test(value)) return `${value}%`;
   return h.alpha(value);
 }
 

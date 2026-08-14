@@ -69,11 +69,9 @@ export const decorations: Rule<Theme>[] = [
   ...makeGlobalRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
 
   // ── text-emphasis shorthand values and longhands ───────────────────────────────
-  // Direct style values form a complete shorthand with the theme's semantic
-  // emphasis color. Focused longhands use their full CSS property names.
-  ...makeGlobalRules("text-emphasis", constants.textEmphasisStyleValues, {
-    valueMap: (value) => (h.global(value) == null ? `${value} var(--color-emphasis, #D9D9D9)` : value),
-  }),
+  // Direct style values remain native shorthand values. Focused longhands use
+  // their full CSS property names, including explicit color selection.
+  ...makeGlobalRules("text-emphasis", constants.textEmphasisStyleValues),
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
   ...makeGlobalRules("text-emphasis-style", constants.textEmphasisStyleValues),
   // position: `over | under` (combos like `over right` via `[…]`).

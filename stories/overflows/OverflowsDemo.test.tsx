@@ -45,20 +45,20 @@ describe("overflows demos", () => {
     expect(html.includes(">Single-line truncation</h4>")).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:ellipsis"')).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:clip"')).toEqual(true);
-    expect(html.includes('data-text-overflow-sample="text-overflow:truncate"')).toEqual(true);
-    expect(html.includes("text-truncate")).toEqual(false);
+    expect(html.includes('data-text-overflow-sample="truncate"')).toEqual(true);
+    expect(html.includes("text-overflow:truncate")).toEqual(false);
   });
 
   it("organizes line-clamp examples around clamped and one-line forms", () => {
     const html = renderToStaticMarkup(<LineClampDemo />);
     const lineClampSample = html.match(/<p class="[^"]*" data-line-clamp-sample="line-clamp:3"[^>]*>/)?.[0] ?? "";
-    const truncateSample = html.match(/<p class="[^"]*" data-line-clamp-sample="text-overflow:truncate"[^>]*>/)?.[0] ?? "";
+    const truncateSample = html.match(/<p class="[^"]*" data-line-clamp-sample="truncate"[^>]*>/)?.[0] ?? "";
 
     expect(html.includes("line-clamp:none")).toEqual(false);
     expect(html.includes(">Multi-line clamps</h4>")).toEqual(true);
     expect(html.includes(">Single-line shortcut</h4>")).toEqual(true);
     expect(html.includes('data-line-clamp-sample="line-clamp:3"')).toEqual(true);
-    expect(html.includes('data-line-clamp-sample="text-overflow:truncate"')).toEqual(true);
+    expect(html.includes('data-line-clamp-sample="truncate"')).toEqual(true);
     expect(lineClampSample.includes("max-w:[250px]")).toEqual(true);
     expect(lineClampSample.includes("style=")).toEqual(false);
     expect(truncateSample.includes("style=")).toEqual(false);

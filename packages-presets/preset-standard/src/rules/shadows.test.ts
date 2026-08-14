@@ -26,13 +26,14 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
   assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:${SHADOW_1X};${BOX}}`);
   assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}`);
   assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:${SHADOW_6X};${BOX}}`);
-  assertRule("shadow:1x/20", `.shadow\\:1x\\/20{--T-shadow:${SHADOW_1X};${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
-  assertRule("shadow:2x/50", `.shadow\\:2x\\/50{--T-shadow:${SHADOW_2X};${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
+  assertRule("shadow:1x/20", "");
+  assertRule("shadow:2x/50", "");
   assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
   assertRule("shadow:[0_8px_18px_rgb(15_23_42_/_0.16)]", `.shadow\\:\\[0_8px_18px_rgb\\(15_23_42_\\/_0\\.16\\)\\]{--T-shadow:0 8px 18px rgb(15 23 42 / 0.16);${BOX}}`);
   assertRule("shadow:[--shadow()]", `.shadow\\:\\[--shadow\\(\\)\\]{--T-shadow:--shadow();${BOX}}`);
   assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
-  assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
+  assertRule("shadow:inherit", "");
+  assertRule("shadow:[inherit]", "");
   assertRule("shadow:red-800", "");
 
   assertMerge(["shadow:1x", "shadow:2x"], "shadow:2x");
@@ -72,7 +73,7 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
     expect(variableLength.getLayer("utilities")).toEqual(`.shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, red);${BOX}}`);
   });
 
-  it("keeps CSS-wide keywords reserved when custom theme keys collide", async () => {
+  it("rejects CSS-wide slot values even when custom theme keys collide", async () => {
     const generator = await createGenerator({
       presets: [presetStandard()],
       theme: {
@@ -85,12 +86,12 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
     const inset = await generator.generate("inset-shadow:initial", { minify: true, preflights: false });
     const text = await generator.generate("text-shadow:unset", { minify: true, preflights: false });
 
-    expect(shadow.getLayer("utilities")).toEqual(".shadow\\:inherit{box-shadow:inherit;}");
-    expect(inset.getLayer("utilities")).toEqual(".inset-shadow\\:initial{box-shadow:initial;}");
+    expect(shadow.getLayer("utilities")).toEqual("");
+    expect(inset.getLayer("utilities")).toEqual("");
     expect(text.getLayer("utilities")).toEqual(".text-shadow\\:unset{text-shadow:unset;}");
   });
 
-  it("preserves a custom theme step's default color in opacity modifiers", async () => {
+  it("rejects opacity modifiers on shadow values", async () => {
     const generator = await createGenerator({
       presets: [presetStandard()],
       theme: {
@@ -105,11 +106,11 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
     const inset = await generator.generate("inset-shadow:warm/20", { minify: true, preflights: false });
     const text = await generator.generate("text-shadow:warm/20", { minify: true, preflights: false });
 
-    expect(shadow.getLayer("utilities")).toEqual(`.shadow\\:warm\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, red);${BOX}--T-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
+    expect(shadow.getLayer("utilities")).toEqual("");
     expect(invalidShadow.getLayer("utilities")).toEqual("");
-    expect(shadowWithAlpha.getLayer("utilities")).toEqual(`.shadow\\:warmAlpha\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, #f008);${BOX}--T-shadow-color:color-mix(in oklab, rgb(255 0 0 / 1) 20%, transparent);}`);
-    expect(inset.getLayer("utilities")).toEqual(`.inset-shadow\\:warm\\/20{--T-inset-shadow:inset 0 1px 2px var(--T-inset-shadow-color, red);${BOX}--T-inset-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
-    expect(text.getLayer("utilities")).toEqual(".text-shadow\\:warm\\/20{text-shadow:0 1px 2px var(--T-text-shadow-color, red);--T-text-shadow-color:color-mix(in oklab, red 20%, transparent);}");
+    expect(shadowWithAlpha.getLayer("utilities")).toEqual("");
+    expect(inset.getLayer("utilities")).toEqual("");
+    expect(text.getLayer("utilities")).toEqual("");
   });
 });
 
@@ -130,13 +131,27 @@ describe("shadow-color: (color escape)", () => {
   assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 
-describe("planned CSS Borders 4 box-shadow shorthand and longhands", () => {
+describe("box-shadow: (complete surface escape)", () => {
   assertRule("box-shadow:1x", "");
+  assertRule("box-shadow:none", "");
+  assertRule("box-shadow:[none]", ".box-shadow\\:\\[none\\]{box-shadow:none;}");
+  assertRule("box-shadow:[0_1px_2px_red]", ".box-shadow\\:\\[0_1px_2px_red\\]{box-shadow:0 1px 2px red;}");
+  assertRule("box-shadow:$value", ".box-shadow\\:\\$value{box-shadow:var(--value);}");
+  assertRule("box-shadow:inherit", ".box-shadow\\:inherit{box-shadow:inherit;}");
   assertRule("box-shadow-color:red-800", "");
   assertRule("box-shadow-offset:2", "");
   assertRule("box-shadow-blur:4", "");
   assertRule("box-shadow-spread:2", "");
   assertRule("box-shadow-position:inset", "");
+
+  assertMerge(["shadow:2x", "box-shadow:[none]"], "box-shadow:[none]");
+  assertMerge(["box-shadow:[none]", "shadow:2x"], "shadow:2x");
+  assertMerge(["inset-shadow:2x", "box-shadow:$value"], "box-shadow:$value");
+  assertMerge(["box-shadow:$value", "inset-shadow:2x"], "inset-shadow:2x");
+  assertMerge(["shadow-outline-width:2", "box-shadow:inherit"], "box-shadow:inherit");
+  assertMerge(["box-shadow:inherit", "shadow-outline-width:2"], "shadow-outline-width:2");
+  assertMerge(["inset-shadow-outline-width:2", "box-shadow:[none]"], "box-shadow:[none]");
+  assertMerge(["box-shadow:[none]", "inset-shadow-outline-width:2"], "inset-shadow-outline-width:2");
 });
 
 describe("removed abbreviated inset shadow and shadow-outline spellings", () => {
@@ -187,8 +202,9 @@ describe("inset-shadow: (value prefix) — themed key resolves locally; color vi
   assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:${INSET_3X};${BOX}}`);
   assertRule("inset-shadow:[inset_0_2px_4px_red]", `.inset-shadow\\:\\[inset_0_2px_4px_red\\]{--T-inset-shadow:inset 0 2px 4px red;${BOX}}`);
   assertRule("inset-shadow:$x", `.inset-shadow\\:\\$x{--T-inset-shadow:var(--x);${BOX}}`);
-  assertRule("inset-shadow:inherit", ".inset-shadow\\:inherit{box-shadow:inherit;}");
-  assertRule("inset-shadow:1x/20", `.inset-shadow\\:1x\\/20{--T-inset-shadow:${INSET_1X};${BOX}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
+  assertRule("inset-shadow:inherit", "");
+  assertRule("inset-shadow:[inherit]", "");
+  assertRule("inset-shadow:1x/20", "");
   assertRule("inset-shadow:red-800", "");
 
   assertMerge(["inset-shadow:1x", "inset-shadow:2x"], "inset-shadow:2x");
@@ -228,7 +244,7 @@ describe("text-shadow: (own property, not composed) — themed key resolves loca
   assertRule("text-shadow:[0_1px_2px_-3px_red_inset]", "");
   assertRule("text-shadow:$x", ".text-shadow\\:\\$x{text-shadow:var(--x);}");
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
-  assertRule("text-shadow:2x/30", `.text-shadow\\:2x\\/30{text-shadow:${TEXT_2X};--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);}`);
+  assertRule("text-shadow:2x/30", "");
   assertRule("text-shadow:red-800", "");
 
   assertMerge(["text-shadow:1x", "text-shadow:2x"], "text-shadow:2x");

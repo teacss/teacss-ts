@@ -15,7 +15,10 @@ describe("color opacity helpers", () => {
 
   it("resolves alpha values and applies valid color opacity", () => {
     expect(resolveAlphaValue("50")).toEqual("50%");
-    expect(resolveAlphaValue("0.5")).toEqual("0.5");
+    expect(resolveAlphaValue("0.5")).toEqual("0.5%");
+    expect(resolveAlphaValue(".5")).toEqual(".5%");
+    expect(resolveAlphaValue("1e2")).toEqual("1e2%");
+    expect(resolveAlphaValue("[0.5]")).toEqual("0.5");
     expect(resolveAlphaValue("[calc(50%)]")).toEqual("calc(50%)");
     expect(applyOpacity("red", "40")).toEqual("color-mix(in oklab, red 40%, transparent)");
     expect(applyOpacity("red", "invalid")).toEqual("red");

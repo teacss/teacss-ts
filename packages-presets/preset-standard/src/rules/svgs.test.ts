@@ -309,20 +309,20 @@ describe("W3C: global keywords", () => {
 });
 
 describe("fill-opacity / stroke-opacity", () => {
-  assertRule("fill-opacity:0.5", ".fill-opacity\\:0\\.5{fill-opacity:0.5;}");
-  assertRule("fill-opacity:+.5", ".fill-opacity\\:\\+\\.5{fill-opacity:+.5;}");
-  assertRule("fill-opacity:-.5", ".fill-opacity\\:-\\.5{fill-opacity:-.5;}");
-  assertRule("fill-opacity:1e-1", ".fill-opacity\\:1e-1{fill-opacity:1e-1;}");
-  assertRule("fill-opacity:-1e-1", ".fill-opacity\\:-1e-1{fill-opacity:-1e-1;}");
+  assertRule("fill-opacity:0.5", ".fill-opacity\\:0\\.5{fill-opacity:0.5%;}");
+  assertRule("fill-opacity:+.5", ".fill-opacity\\:\\+\\.5{fill-opacity:+.5%;}");
+  assertRule("fill-opacity:-.5", ".fill-opacity\\:-\\.5{fill-opacity:-.5%;}");
+  assertRule("fill-opacity:1e-1", ".fill-opacity\\:1e-1{fill-opacity:1e-1%;}");
+  assertRule("fill-opacity:-1e-1", ".fill-opacity\\:-1e-1{fill-opacity:-1e-1%;}");
   assertRule("fill-opacity:50", ".fill-opacity\\:50{fill-opacity:50%;}");
   assertRule("fill-opacity:[var(--o)]", ".fill-opacity\\:\\[var\\(--o\\)\\]{fill-opacity:var(--o);}");
   assertRule("fill-opacity:[1px]", "");
   assertRule("fill-opacity:$x", ".fill-opacity\\:\\$x{fill-opacity:var(--x);}");
-  assertRule("stroke-opacity:0.25", ".stroke-opacity\\:0\\.25{stroke-opacity:0.25;}");
-  assertRule("stroke-opacity:-.25", ".stroke-opacity\\:-\\.25{stroke-opacity:-.25;}");
-  assertRule("stroke-opacity:-1e-1", ".stroke-opacity\\:-1e-1{stroke-opacity:-1e-1;}");
+  assertRule("stroke-opacity:0.25", ".stroke-opacity\\:0\\.25{stroke-opacity:0.25%;}");
+  assertRule("stroke-opacity:-.25", ".stroke-opacity\\:-\\.25{stroke-opacity:-.25%;}");
+  assertRule("stroke-opacity:-1e-1", ".stroke-opacity\\:-1e-1{stroke-opacity:-1e-1%;}");
   assertRule("stroke-opacity:+50", ".stroke-opacity\\:\\+50{stroke-opacity:+50%;}");
-  assertRule("stroke-opacity:1e2", ".stroke-opacity\\:1e2{stroke-opacity:1e2;}");
+  assertRule("stroke-opacity:1e2", ".stroke-opacity\\:1e2{stroke-opacity:1e2%;}");
   assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
   assertRule("stroke-opacity:[1_2]", "");
 });

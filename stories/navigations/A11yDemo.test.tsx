@@ -8,9 +8,9 @@ describe("accessibility demos", () => {
 
     expect(html.includes("style=")).toEqual(false);
     expect(/<button(?=[^>]*type="button")[^>]*>/.test(html)).toEqual(true);
-    expect(html.includes("sr:only")).toEqual(true);
-    expect(html.includes("sr:visible")).toEqual(true);
-    expect(/<a(?=[^>]*href="#screen-reader-demo-target")(?=[^>]*class="[^"]*sr:only sr:visible@focus)[^>]*>/.test(html)).toEqual(true);
+    expect(html.includes("sr-only")).toEqual(true);
+    expect(html.includes("sr-visible")).toEqual(true);
+    expect(/<a(?=[^>]*href="#screen-reader-demo-target")(?=[^>]*class="[^"]*sr-only sr-visible@focus)[^>]*>/.test(html)).toEqual(true);
     expect(html.includes('id="screen-reader-demo-target"')).toEqual(true);
   });
 

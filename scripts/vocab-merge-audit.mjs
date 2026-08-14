@@ -43,7 +43,7 @@ const EXPLICIT_RECORDS = [
   { relation: "sequence", input: ["brightness:20", "filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" },
   { relation: "sequence", input: ["filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" },
   { relation: "sequence", input: ["filter:none!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" },
-  { relation: "sequence", input: ["shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!"], baselineOutput: "inset-shadow:1x shadow-outline-width:1!" },
+  { relation: "sequence", input: ["box-shadow:inherit!", "inset-shadow:1x", "shadow-outline-width:1!"], baselineOutput: "inset-shadow:1x shadow-outline-width:1!" },
 ];
 
 function compareText(left, right) {
@@ -135,15 +135,36 @@ function addRecord(records, record) {
   if (previous == null) records.set(key, { relation: record.relation, input: [...record.input], baselineOutput: record.baselineOutput });
 }
 
+function isOpaqueBareComposite(row) {
+  return !row.class.includes(":") && row.kind === "composite";
+}
+
+function addOpaqueShortcutBoundaryRecords(records, shortcuts, utilities) {
+  for (const shortcut of shortcuts) {
+    for (const utility of utilities) {
+      addRecord(records, { relation: "shortcut-boundary", input: [shortcut.class, utility.class], baselineOutput: `${shortcut.class} ${utility.class}` });
+      addRecord(records, { relation: "shortcut-boundary", input: [utility.class, shortcut.class], baselineOutput: `${utility.class} ${shortcut.class}` });
+    }
+  }
+}
+
 function addPageRecords(records, property, rows, vocabularyTokens) {
   const sortedRows = [...rows].sort((left, right) => compareText(left.class, right.class));
   for (const row of sortedRows) vocabularyTokens.add(row.class);
   if (property === "reset") return;
 
-  const pageProperties = [...new Set(sortedRows.flatMap((row) => declarationProperties(row.css)))].sort(compareText);
+  // Preset-owned bare composite shortcuts emit from the earlier `shortcuts`
+  // layer. Their expanded declarations describe generated CSS, not merger
+  // ownership over later `utilities`-layer tokens, so keep that boundary
+  // opaque instead of deriving false shorthand/longhand containment.
+  const opaqueShortcuts = sortedRows.filter(isOpaqueBareComposite);
+  const utilityRows = sortedRows.filter((row) => !isOpaqueBareComposite(row));
+  addOpaqueShortcutBoundaryRecords(records, opaqueShortcuts, utilityRows);
+
+  const pageProperties = [...new Set(utilityRows.flatMap((row) => declarationProperties(row.css)))].sort(compareText);
   const groups = new Map();
 
-  for (const row of sortedRows) {
+  for (const row of utilityRows) {
     const token = tokenParts(row.class);
     const ownProperties = declarationProperties(row.css);
     const footprint = ownProperties.includes(property) ? [...new Set([...ownProperties, ...pageProperties])].sort(compareText) : ownProperties;

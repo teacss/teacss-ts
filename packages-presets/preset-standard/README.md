@@ -87,8 +87,9 @@ truncate -> overflow:hidden text-overflow:ellipsis white-space:nowrap
 ```
 
 It emits in the built-in `shortcuts` layer, so later ordinary utilities can
-override any default. The existing `text-overflow:truncate` utilities-layer
-composite utility remains supported.
+override any default. The property-shaped `text-overflow:truncate` spelling is
+unmatched; use `text-overflow:clip` or `text-overflow:ellipsis` when only the
+native marker should change.
 
 ## Skeleton Shortcut
 
@@ -251,6 +252,8 @@ Bare keywords are a closed standard-preset vocabulary:
 ```txt
 hstack vstack centered inline-centered
 truncate skeleton
+sr-only sr-visible
+transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input
 reset-checkbox reset-radio
@@ -259,14 +262,15 @@ divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-The five position keywords are direct utilities; their `position:*` forms
-remain supported and share the same merge footprint. The layout keywords are
-fixed shortcuts. `truncate` is the fixed single-line text Shortcut, and
-`skeleton` is the fixed visual loading-placeholder Shortcut. The mask keywords
-activate additive generated-mask families. The divide keywords create `1px`
-physical separators. The backdrop keywords apply their filter at `100%`. The
-spacing keywords are independent reverse modifiers that coexist with
-`space-*:<size>`. Do not infer other bare utilities from CSS keywords.
+The layout keywords are fixed shortcuts. `truncate` is the fixed single-line
+text Shortcut, and `skeleton` is the fixed visual loading-placeholder Shortcut.
+`sr-only` and `sr-visible` are the fixed screen-reader visibility Shortcuts.
+The `transition-*` keywords are fixed transition presets that expand to
+`transition-property:<preset> transition-timing:ease transition-duration:150`.
+The mask keywords activate additive generated-mask families. The divide
+keywords create `1px` physical separators. The spacing keywords are independent
+reverse modifiers that coexist with `space-*:<size>`. Do not infer other bare
+utilities from CSS keywords.
 
 Withdrawn draft property names are not retained as compatibility utilities.
 Use `scroll-initial-target:*`, not `scroll-start-target:*`; the removed Grid 3

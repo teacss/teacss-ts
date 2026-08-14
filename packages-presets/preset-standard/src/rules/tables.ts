@@ -19,32 +19,25 @@ function isBorderSpacingLength(value: string | number): boolean {
   return typeof value === "number" ? value >= 0 : isCssLengthValue(value) && !isNegativeNumericLiteral(value);
 }
 
-function borderSpacingDeclarations(value: string | number | readonly [string, string], axis?: string): CSSObject | undefined {
-  if (axis != null) {
-    if (Array.isArray(value) || !isBorderSpacingLength(value as string | number)) return;
-    return { [`--T-bsp-${axis}`]: value as string | number, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
-  }
-  if (Array.isArray(value)) return { "--T-bsp-x": value[0], "--T-bsp-y": value[1], "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
-  if (!isBorderSpacingLength(value as string | number)) return;
-  return { "--T-bsp-x": value as string | number, "--T-bsp-y": value as string | number, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
+function borderSpacingAxisDeclarations(value: string | number, axis: string): CSSObject | undefined {
+  if (!isBorderSpacingLength(value)) return;
+  return { [`--T-bsp-${axis}`]: value, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
 }
 
 const borderSpacingAxis: DynamicMatcher<Theme> = ([, axis, size], { theme }) => {
   const value = resolveBorderSpacingValue(theme, size);
-  return value == null ? undefined : borderSpacingDeclarations(value, axis);
+  return value == null ? undefined : borderSpacingAxisDeclarations(value, axis);
 };
 
 const borderSpacing: DynamicMatcher<Theme> = ([, size], { theme }) => {
-  const global = h.global(size);
-  if (global != null) return { "border-spacing": global };
-  const value = resolveBorderSpacingValue(theme, size);
+  const escaped = h.bracket.cssvar.global(size);
+  if (escaped != null) return { "border-spacing": escaped };
+  if (size === "auto" || size.startsWith("-")) return;
+  const value = resolveStandardThemeVariable(theme, "spacing", size) ?? h.spacing.rem(size);
   if (value == null) return;
-  if (typeof value === "string") {
-    const components = splitTopLevelWhitespace(value);
-    if (components.length === 2 && components.every(isBorderSpacingLength)) return borderSpacingDeclarations(components as [string, string]);
-    if (components.length !== 1) return;
-  }
-  return borderSpacingDeclarations(value);
+  const components = typeof value === "number" ? [value] : splitTopLevelWhitespace(value);
+  if (components.length === 0 || components.length > 2 || !components.every(isBorderSpacingLength)) return;
+  return { "border-spacing": value };
 };
 
 export const tables: Rule<Theme>[] = [
@@ -60,7 +53,7 @@ export const tables: Rule<Theme>[] = [
   makeGlobalValueRule(/^caption-side:(.+)$/, "caption-side", "caption-side:[]"),
   makeGlobalValueRule(/^empty-cells:(.+)$/, "empty-cells", "empty-cells:[]"),
 
-  // border-spacing / bsp (spacing scale, x/y axes)
+  // The root owns the complete native property; explicit x/y axes compose.
   [/^border-spacing:(.+)$/, borderSpacing, { autocomplete: ["border-spacing:$spacing"] }],
   [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],
 ];

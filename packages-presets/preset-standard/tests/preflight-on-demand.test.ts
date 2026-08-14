@@ -27,12 +27,20 @@ describe("on-demand theme preflight", () => {
     expect(css).toEqual(":where(:root){--font-family-sans:AuditSans;}");
   });
 
-  it("includes the default text-emphasis semantic color and its palette dependency", async () => {
-    const css = await generateOnDemandPreflight("text-emphasis:filled");
-    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+  it("pulls emphasis color variables only through the explicit text-emphasis-color utility", async () => {
+    // `text-emphasis:<style>` emits the native shorthand value only; it no
+    // longer injects a semantic color, so no color variable is referenced.
+    const styleOnly = await generateOnDemandPreflight("text-emphasis:filled");
+    const styleRoot = styleOnly.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
 
-    expect(root.includes("--color-emphasis:var(--color-gray-500)")).toEqual(true);
+    expect(styleRoot.includes("--color-emphasis:")).toEqual(false);
+    expect(styleRoot.includes("--color-gray-500:")).toEqual(false);
+
+    const explicit = await generateOnDemandPreflight("text-emphasis:filled text-emphasis-color:gray-500");
+    const root = explicit.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+
     expect(root.includes("--color-gray-500:oklch(88.4% 0 0)")).toEqual(true);
+    expect(root.includes("--color-emphasis:")).toEqual(false);
     expect(root.includes("--color-gray-600:")).toEqual(false);
   });
 

@@ -103,11 +103,21 @@ describe("preset-standard autocomplete", () => {
       "space-c-reverse",
       "space-x-reverse",
       "space-y-reverse",
+      "sr-only",
+      "sr-visible",
+      "transition-all",
+      "transition-colors",
+      "transition-none",
+      "transition-opacity",
+      "transition-shadow",
+      "transition-transform",
       "truncate",
       "vstack",
     ]);
     const documentedBareTokens = `hstack vstack centered inline-centered
 truncate skeleton
+sr-only sr-visible
+transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list
 reset-button reset-select reset-textarea reset-input
 reset-checkbox reset-radio

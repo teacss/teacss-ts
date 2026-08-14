@@ -38,7 +38,7 @@ describe("SyntaxReference", () => {
     expect(html.includes("data-token-reference")).toEqual(false);
     expect(tokens.includes("grid-columns:[1fr_2fr]")).toEqual(true);
     expect(tokens.includes("font-size:[var(--x)]")).toEqual(true);
-    expect(tokens.includes("text-overflow:truncate")).toEqual(true);
+    expect(tokens.includes("text-overflow:ellipsis")).toEqual(true);
     expect(tokens.includes("font-style:italic")).toEqual(true);
     expect(tokens.includes("grid-cols:[1fr_2fr]")).toEqual(false);
     expect(tokens.includes("text:[var(--x)]")).toEqual(false);

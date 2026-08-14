@@ -6,4 +6,8 @@ Provides utilities for visually hiding content while keeping it available to ass
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `sr:` | named forms `only`, `visible` | `sr:only`, `sr:visible` |
+| `sr-only`, `sr-visible` | no values | `sr-only`, `sr-visible`, `sr-visible@focus` |
+
+These are preset-owned bare shortcuts, so they do not use a property/value
+colon. `sr-only` visually hides an element while preserving it for assistive
+technology; `sr-visible` restores the corresponding visual properties.

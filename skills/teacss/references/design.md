@@ -168,7 +168,7 @@ items align across rows:
 
 Transitions handle state changes because they interrupt cleanly; keyframes
 are for elements that arrive or leave once. Name the properties —
-`transition:all` and `transition-property:all` sweep in unintended work.
+`transition-all` and `transition-property:all` sweep in unintended work.
 `transition-property:` takes `colors`, `opacity`, `shadow`, `transform`, or an
 exact list such as `[opacity,_scale]`.
 
@@ -230,7 +230,7 @@ Every interactive element defines rest, `@hover`, `@active`,
 - `disabled` leaves the tab order — prefer `aria-disabled` when the reason
   matters, styled `opacity:60@aria-disabled cursor:not-allowed@aria-disabled`
   and still readable. `interactivity:inert` removes a subtree behind a modal.
-- `sr:only` keeps content announced but unseen; `sr:only sr:visible@focus` is
+- `sr-only` keeps content announced but unseen; `sr-only sr-visible@focus` is
   the skip link.
 
 ## Common mistakes
@@ -239,7 +239,7 @@ Every interactive element defines rest, `@hover`, `@active`,
 | --- | --- |
 | `scale:1.05` for a hover zoom | `scale:105` — scale values are percentages |
 | `bg-color:gray-100 bg-color:gray-900@dark` | Drop it; palette steps already flip |
-| `transition:all` on a control | Name the properties |
+| `transition-all` on a control | Name the properties |
 | A border used only for depth | `shadow:2x`; keep borders structural |
 | Equal `rd:` on a card and its inner button | Make them concentric |
 | `outline-style:none` on a focusable control | Replace it with a `@focus-visible` ring |

@@ -46,12 +46,12 @@ describe("W3C coverage invariants", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       alias: 2,
       compatibility: 1,
-      direct: 567,
+      direct: 568,
       groups: 85,
       pending: 1,
-      planned: 6,
+      planned: 5,
       composite: 2,
-      supported: 572,
+      supported: 573,
       total: 725,
       unsupported: 146,
     });

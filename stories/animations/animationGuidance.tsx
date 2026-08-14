@@ -63,7 +63,7 @@ export function AnimationReplayGroup({ children, replayableCount }: { children: 
   return (
     <>
       <fieldset className={replayControlsClassName} data-animation-replay-controls="">
-        <legend className="sr:only">Animation playback controls</legend>
+        <legend className="sr-only">Animation playback controls</legend>
         <button className={replayButtonClassName} type="button" data-animation-motion-control="" aria-pressed={paused} onClick={() => setPaused((current) => !current)}>
           Pause animations
         </button>
@@ -83,7 +83,7 @@ export function AnimationReplayGroup({ children, replayableCount }: { children: 
         <p className={replayNoteClassName}>
           Pause every moving preview at once. Finite animations play once and can replay from a shared start; replay also resumes a paused comparison. With <code>prefers-reduced-motion: reduce</code>, every preview stays paused while its TeaCSS classes remain inspectable.
         </p>
-        <span className="sr:only" aria-live="polite" aria-atomic="true">
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
           {replayRun > 0 ? `Finite animations replayed. Run ${replayRun}.` : ""}
         </span>
       </fieldset>

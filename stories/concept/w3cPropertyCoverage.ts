@@ -1400,10 +1400,12 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "box-shadow",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow",
-        "teacss": "planned",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Planned, but not implemented as current TeaCSS standard-property syntax. The CSS `box-shadow` shorthand itself is widely implemented, but TeaCSS reserves `box-shadow:` for a future review together with the five CSS Borders 4 longhands instead of mixing one standard-property spelling with a separate draft family. Use `shadow:` for themed values, variables, global keywords, or a complete bracketed outer-shadow value; it writes TeaCSS's outer-shadow layer and emits the composed `box-shadow` declaration."
+        "syntax": [
+          "box-shadow:"
+        ],
+        "note": "Supported as an explicit whole-surface escape for the native CSS `box-shadow` property. TeaCSS accepts only a complete bracketed value, a CSS variable, or a CSS-wide keyword on this spelling, so a bare theme-looking value cannot be confused with the separate composed shadow slots. Use `shadow:`, `inset-shadow:`, and the shadow-outline utilities when independently owned layers should coexist; use `box-shadow:` when one class should own and replace the complete native surface. The five CSS Borders 4 shadow longhands remain planned until their draft behavior is mature enough to expose predictably."
       },
       {
         "property": "box-shadow-blur",
@@ -5985,7 +5987,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "text-emphasis:"
         ],
-        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. TeaCSS requires an explicit value: direct style values pair with `--color-emphasis`, while bracket and CSS-variable forms accept a fully explicit shorthand; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. Every accepted value writes only the native shorthand; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "text-emphasis-color",
@@ -6259,7 +6261,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "transition:"
         ],
-        "note": "Supported through complete CSS shorthand bracket values, shorthand variables, and CSS-wide keywords. Named forms such as `transition:all` and `transition:colors` remain TeaCSS presets that emit selected longhands; use `transition:[…]` or `transition:$value` when the value represents the complete CSS shorthand."
+        "note": "Every `transition:*` value represents the complete native CSS shorthand. TeaCSS convenience sets use bare shortcuts such as `transition-all` and `transition-colors`, while `transition:[…]` and `transition:$value` remain explicit whole-shorthand forms."
       },
       {
         "property": "transition-delay",

@@ -15,14 +15,14 @@ describe("layout", () => {
     const result = await (await testerPromise).generate("hstack flex-direction:column align-items:end");
 
     expect(result.getLayer("shortcuts")).toEqual(".hstack{display:flex;flex-direction:row;align-items:center;}");
-    expect(result.getLayer("utilities")).toEqual(".flex-direction\\:column{flex-direction:column;}.align-items\\:end{align-items:flex-end;}");
+    expect(result.getLayer("utilities")).toEqual(".flex-direction\\:column{flex-direction:column;}.align-items\\:end{align-items:end;}");
   });
 
   it("keeps explicit inline-centered utilities in the later utilities layer", async () => {
     const result = await (await testerPromise).generate("inline-centered d:block justify-content:end");
 
     expect(result.getLayer("shortcuts")).toEqual(".inline-centered{display:inline-flex;justify-content:center;align-items:center;}");
-    expect(result.getLayer("utilities")).toEqual(".d\\:block{display:block;}.justify-content\\:end{justify-content:flex-end;}");
+    expect(result.getLayer("utilities")).toEqual(".d\\:block{display:block;}.justify-content\\:end{justify-content:end;}");
   });
 
   assertMerge(["hstack", "vstack"], "vstack");

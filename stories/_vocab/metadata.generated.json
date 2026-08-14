@@ -4679,14 +4679,14 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       },
       "prefixForms": {
         "divide-style": {
-          "arbitrary": false,
-          "variable": false,
+          "arbitrary": true,
+          "variable": true,
           "global": true
         }
       }
@@ -4945,13 +4945,13 @@
       "kinds": ["composer"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "border-spacing": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         },
@@ -5011,13 +5011,13 @@
       "kinds": ["direct"],
       "aliases": [],
       "forms": {
-        "arbitrary": false,
+        "arbitrary": true,
         "variable": true,
         "global": true
       },
       "prefixForms": {
         "columns": {
-          "arbitrary": false,
+          "arbitrary": true,
           "variable": true,
           "global": true
         }
@@ -5640,8 +5640,8 @@
     },
     "text-overflow": {
       "tier": "stable",
-      "kind": "mixed",
-      "kinds": ["direct", "composite"],
+      "kind": "direct",
+      "kinds": ["direct"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -8588,19 +8588,19 @@
   "shadows": {
     "shadow": {
       "tier": "stable",
-      "kind": "mixed",
-      "kinds": ["composer", "direct"],
+      "kind": "composer",
+      "kinds": ["composer"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "shadow": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8696,19 +8696,19 @@
     },
     "inset-shadow": {
       "tier": "stable",
-      "kind": "mixed",
-      "kinds": ["composer", "direct"],
+      "kind": "composer",
+      "kinds": ["composer"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
-        "global": true
+        "global": false
       },
       "prefixForms": {
         "inset-shadow": {
           "arbitrary": true,
           "variable": true,
-          "global": true
+          "global": false
         }
       }
     },
@@ -8802,6 +8802,24 @@
       },
       "prefixForms": {
         "text-shadow-color": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        }
+      }
+    },
+    "box-shadow": {
+      "tier": "stable",
+      "kind": "shorthand",
+      "kinds": ["shorthand"],
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "prefixForms": {
+        "box-shadow": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -10282,8 +10300,8 @@
   "transitions": {
     "transition": {
       "tier": "stable",
-      "kind": "shorthand",
-      "kinds": ["shorthand"],
+      "kind": "mixed",
+      "kinds": ["composite", "shorthand"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -11055,13 +11073,7 @@
         "variable": false,
         "global": false
       },
-      "prefixForms": {
-        "sr": {
-          "arbitrary": false,
-          "variable": false,
-          "global": false
-        }
-      }
+      "prefixForms": {}
     },
     "reading-flow": {
       "tier": "stable",

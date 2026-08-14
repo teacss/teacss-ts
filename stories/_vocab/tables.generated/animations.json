@@ -22,7 +22,7 @@
     },
     {
       "class": "animation:bounce-alt",
-      "css": "animation:bounce-alt 1s infinite;transform-origin:center bottom;"
+      "css": "animation:bounce-alt 1s infinite;"
     },
     {
       "class": "animation:flash",
@@ -50,7 +50,7 @@
     },
     {
       "class": "animation:swing",
-      "css": "animation:swing 1s;transform-origin:top center;"
+      "css": "animation:swing 1s;"
     },
     {
       "class": "animation:tada",
@@ -62,7 +62,7 @@
     },
     {
       "class": "animation:jello",
-      "css": "animation:jello 1s;transform-origin:center;"
+      "css": "animation:jello 1s;"
     },
     {
       "class": "animation:heart-beat",
@@ -70,7 +70,7 @@
     },
     {
       "class": "animation:hinge",
-      "css": "animation:hinge 2s;transform-origin:top left;"
+      "css": "animation:hinge 2s;"
     },
     {
       "class": "animation:jack-in-the-box",
@@ -94,63 +94,63 @@
     },
     {
       "class": "animation:flip",
-      "css": "animation:flip 1s;backface-visibility:visible;"
+      "css": "animation:flip 1s;"
     },
     {
       "class": "animation:flip-in-x",
-      "css": "animation:flip-in-x 1s;backface-visibility:visible !important;"
+      "css": "animation:flip-in-x 1s;"
     },
     {
       "class": "animation:flip-in-y",
-      "css": "animation:flip-in-y 1s;backface-visibility:visible !important;"
+      "css": "animation:flip-in-y 1s;"
     },
     {
       "class": "animation:flip-out-x",
-      "css": "animation:flip-out-x 0.75s;backface-visibility:visible !important;"
+      "css": "animation:flip-out-x 0.75s;"
     },
     {
       "class": "animation:flip-out-y",
-      "css": "animation:flip-out-y 0.75s;backface-visibility:visible !important;"
+      "css": "animation:flip-out-y 0.75s;"
     },
     {
       "class": "animation:rotate-in",
-      "css": "animation:rotate-in 1s;transform-origin:center;"
+      "css": "animation:rotate-in 1s;"
     },
     {
       "class": "animation:rotate-in-down-left",
-      "css": "animation:rotate-in-down-left 1s;transform-origin:left bottom;"
+      "css": "animation:rotate-in-down-left 1s;"
     },
     {
       "class": "animation:rotate-in-down-right",
-      "css": "animation:rotate-in-down-right 1s;transform-origin:right bottom;"
+      "css": "animation:rotate-in-down-right 1s;"
     },
     {
       "class": "animation:rotate-in-up-left",
-      "css": "animation:rotate-in-up-left 1s;transform-origin:left bottom;"
+      "css": "animation:rotate-in-up-left 1s;"
     },
     {
       "class": "animation:rotate-in-up-right",
-      "css": "animation:rotate-in-up-right 1s;transform-origin:right bottom;"
+      "css": "animation:rotate-in-up-right 1s;"
     },
     {
       "class": "animation:rotate-out",
-      "css": "animation:rotate-out 1s;transform-origin:center;"
+      "css": "animation:rotate-out 1s;"
     },
     {
       "class": "animation:rotate-out-down-left",
-      "css": "animation:rotate-out-down-left 1s;transform-origin:left bottom;"
+      "css": "animation:rotate-out-down-left 1s;"
     },
     {
       "class": "animation:rotate-out-down-right",
-      "css": "animation:rotate-out-down-right 1s;transform-origin:right bottom;"
+      "css": "animation:rotate-out-down-right 1s;"
     },
     {
       "class": "animation:rotate-out-up-left",
-      "css": "animation:rotate-out-up-left 1s;transform-origin:left bottom;"
+      "css": "animation:rotate-out-up-left 1s;"
     },
     {
       "class": "animation:rotate-out-up-right",
-      "css": "animation:rotate-out-up-right 1s;transform-origin:right bottom;"
+      "css": "animation:rotate-out-up-right 1s;"
     },
     {
       "class": "animation:roll-in",
@@ -186,19 +186,19 @@
     },
     {
       "class": "animation:zoom-out-down",
-      "css": "animation:zoom-out-down 1s;transform-origin:center bottom;"
+      "css": "animation:zoom-out-down 1s;"
     },
     {
       "class": "animation:zoom-out-left",
-      "css": "animation:zoom-out-left 1s;transform-origin:left center;"
+      "css": "animation:zoom-out-left 1s;"
     },
     {
       "class": "animation:zoom-out-right",
-      "css": "animation:zoom-out-right 1s;transform-origin:right center;"
+      "css": "animation:zoom-out-right 1s;"
     },
     {
       "class": "animation:zoom-out-up",
-      "css": "animation:zoom-out-up 1s;transform-origin:center bottom;"
+      "css": "animation:zoom-out-up 1s;"
     },
     {
       "class": "animation:bounce-in",

@@ -102,14 +102,16 @@ function isRotateValue(value: string): boolean {
   return parts.length === 4 && parts.slice(0, 3).every((part) => /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(part)) && isAngleValue(parts[3]);
 }
 
-// translate is composed from per-axis vars so `translate-x` / `-y` / `-z` stack
-// instead of overwriting each other. The vars are
+// Explicit translate axes compose through per-axis vars so `translate-x` /
+// `-y` / `-z` stack instead of overwriting each other. The root `translate:`
+// always owns the complete native property. The vars are
 // @property-registered (inherits: false) so a parent's axis never bleeds into a child;
 // unset axes fall back to `0` via the inline fallback.
 const TRANSLATE_CSS = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
 const translateProps = (["--T-translate-x", "--T-translate-y", "--T-translate-z"] as const).map((v) => defineProperty(v));
 
-// scale is composed the same way as translate, but the identity (unset) value is `1`.
+// Explicit scale axes compose the same way as translate, but the identity
+// (unset) value is `1`. The root `scale:` always owns the complete property.
 const SCALE_CSS = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
 const scaleProps = (["--T-scale-x", "--T-scale-y", "--T-scale-z"] as const).map((v) => defineProperty(v));
 
@@ -138,13 +140,9 @@ const translateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   if (parts[2] != null && !isTranslateZValue(parts[2])) return;
   if (axis === "z" && !isTranslateZValue(parts[0])) return;
 
-  const vars = axis
-    ? { [`--T-translate-${axis}`]: parts[0] }
-    : {
-        "--T-translate-x": parts[0],
-        ...(parts[1] ? { "--T-translate-y": parts[1] } : {}),
-        ...(parts[2] ? { "--T-translate-z": parts[2] } : {}),
-      };
+  if (!axis) return { translate: parts.join(" ") };
+
+  const vars = { [`--T-translate-${axis}`]: parts[0] };
   return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
 };
 
@@ -177,13 +175,9 @@ const scaleMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   const parts = splitTranslateComponents(String(resolved));
   if (parts == null || parts.length === 0 || parts.length > 3 || (axis && parts.length !== 1) || !parts.every(isScaleComponent)) return;
 
-  const vars = axis
-    ? { [`--T-scale-${axis}`]: parts[0] }
-    : {
-        "--T-scale-x": parts[0],
-        "--T-scale-y": parts[1] ?? parts[0],
-        ...(parts[2] ? { "--T-scale-z": parts[2] } : {}),
-      };
+  if (!axis) return { scale: parts.join(" ") };
+
+  const vars = { [`--T-scale-${axis}`]: parts[0] };
   return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];
 };
 
@@ -218,14 +212,14 @@ export const transforms: Rule<Theme>[] = [
   makeGlobalValueRule(/^transform-box:(.+)$/, "transform-box", "transform-box:[]"),
   makeGlobalValueRule(/^transform-style:(.+)$/, "transform-style", "transform-style:[]"),
 
-  // translate (individual property) — composed from per-axis vars so axes stack.
+  // translate (individual property) — root owns the native property; explicit axes compose.
   [/^translate(?:-([xyz]))?:(.+)$/, translateMatcher, { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] }],
 
   // rotate: plain `rotate:<angle>` uses the `rotate` property (2D); `rotate-x/-y/-z`
   // compose through the shared `transform` chain so they stack with each other and skew.
   [/^rotate(?:-([xyz]))?:(.+)$/, rotateMatcher, { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] }],
 
-  // scale (individual property) — composed from per-axis vars so axes stack.
+  // scale (individual property) — root owns the native property; explicit axes compose.
   [/^scale(?:-([xyz]))?:(.+)$/, scaleMatcher, { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] }],
 
   // skew (transform property) — composes through the shared transform chain with rotate.

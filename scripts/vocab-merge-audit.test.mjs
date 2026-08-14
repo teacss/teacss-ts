@@ -15,6 +15,10 @@ const tables = {
       { class: "reset:ul", css: "list-style:none;" },
       { class: "reset:li", css: "display:block;text-align:unset;" },
     ],
+    transition: [
+      { class: "transition-all", css: "transition-property:all;transition-duration:150ms;transition-timing-function:ease;", kind: "composite" },
+      { class: "transition:$value", css: "transition:var(--value);" },
+    ],
   },
 };
 
@@ -47,10 +51,22 @@ describe("vocabulary merge corpus", () => {
           { class: "reset:li", css: "display:block;text-align:unset;" },
           { class: "reset:ul", css: "list-style:none;" },
         ],
+        transition: [
+          { class: "transition:$value", css: "transition:var(--value);" },
+          { class: "transition-all", css: "transition-property:all;transition-duration:150ms;transition-timing-function:ease;", kind: "composite" },
+        ],
       },
     };
 
     expect(buildVocabularyMergeCorpus(reversedTables)).toEqual(buildVocabularyMergeCorpus(tables));
+  });
+
+  it("treats preset-owned bare composite shortcuts as cross-layer opaque", () => {
+    const corpus = buildVocabularyMergeCorpus(tables);
+
+    expect(corpus.some((record) => record.input.includes("transition-all") && ["contained-by-later", "contains-later", "equal-footprint"].includes(record.relation))).toEqual(false);
+    expect(corpus.find((record) => record.relation === "shortcut-boundary" && record.input.join(" ") === "transition-all transition:$value")).toEqual({ relation: "shortcut-boundary", input: ["transition-all", "transition:$value"], baselineOutput: "transition-all transition:$value" });
+    expect(corpus.find((record) => record.relation === "shortcut-boundary" && record.input.join(" ") === "transition:$value transition-all")).toEqual({ relation: "shortcut-boundary", input: ["transition:$value", "transition-all"], baselineOutput: "transition:$value transition-all" });
   });
 
   it("includes reset family, reset boundary, sequence, and icon audit records", () => {
