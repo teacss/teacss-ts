@@ -34,6 +34,11 @@ describe("background-position (bg-position)", () => {
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
   assertRule("bg-position:+10px", ".bg-position\\:\\+10px{background-position:10px;}");
   assertRule("bg-size:1e2px", ".bg-size\\:1e2px{background-size:100px;}");
+  // Bare numbers ride the shared --spacing scale with spacing theme keys.
+  assertRule("bg-position:4", ".bg-position\\:4{background-position:calc(var(--spacing) * 4);}");
+  assertRule("bg-position:1x", ".bg-position\\:1x{background-position:var(--spacing-1x);}");
+  assertRule("bg-size:4", ".bg-size\\:4{background-size:calc(var(--spacing) * 4);}");
+  assertRule("bg-size:1x", ".bg-size\\:1x{background-size:var(--spacing-1x);}");
   // The spacing-only rpx unit never reaches standard CSS properties.
   assertRule("bg-size:2rpx", "");
   assertRule("bg-position:2rpx", "");

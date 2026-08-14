@@ -3,6 +3,9 @@ import { assertMerge, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("display", () => {
   assertRule("d:flex", ".d\\:flex{display:flex;}");
+  // CSS Display 3 keywords missing from the original vocabulary.
+  assertRule("d:run-in", ".d\\:run-in{display:run-in;}");
+  assertRule("d:math", ".d\\:math{display:math;}");
   assertRule("d:inline-block", ".d\\:inline-block{display:inline-block;}");
   assertRule("d:grid", ".d\\:grid{display:grid;}");
   assertRule("d:contents", ".d\\:contents{display:contents;}");

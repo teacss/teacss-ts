@@ -30,6 +30,9 @@ describe("standard mask properties", () => {
   assertRule("mask-size:100%", ".mask-size\\:100\\%{mask-size:100%;}");
   assertRule("mask-size:2rpx", "");
   assertRule("mask-position:2rpx", "");
+  // Bare numbers ride the shared --spacing scale with spacing theme keys.
+  assertRule("mask-position:4", ".mask-position\\:4{mask-position:calc(var(--spacing) * 4);}");
+  assertRule("mask-size:1x", ".mask-size\\:1x{mask-size:var(--spacing-1x);}");
   assertRule("mask-position:top-left", ".mask-position\\:top-left{mask-position:top left;}");
   assertRule("mask-composite:intersect", ".mask-composite\\:intersect{mask-composite:intersect;}");
   assertRule("mask-image:none", ".mask-image\\:none{mask-image:none;}");

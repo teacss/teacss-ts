@@ -25,7 +25,7 @@ export const breakAfterValues = ["auto", "avoid", "always", "all", "avoid-page",
 export const boxDecorationValues = ["slice", "clone"] as const;
 export const boxSizingValues = ["border-box", "content-box"] as const;
 // biome-ignore format: display-array-line-length: display array has many values
-export const displayValues = ["block", "inline", "inline-block", "inline-flex", "inline-grid", "inline-table", "flex", "grid", "table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row", "table-row-group", "flow", "flow-root", "ruby", "ruby-base", "ruby-text", "ruby-base-container", "ruby-text-container", "list-item", "contents", "none"] as const;
+export const displayValues = ["block", "inline", "inline-block", "inline-flex", "inline-grid", "inline-table", "flex", "grid", "table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row", "table-row-group", "flow", "flow-root", "ruby", "ruby-base", "ruby-text", "ruby-base-container", "ruby-text-container", "list-item", "contents", "none", "run-in", "math"] as const;
 export const floatValues = ["left", "right", "inline-start", "inline-end", "none"] as const;
 export const clearValues = ["left", "right", "both", "inline-start", "inline-end", "none"] as const;
 export const isolationValues = ["auto", "isolate"] as const;

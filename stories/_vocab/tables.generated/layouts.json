@@ -109,6 +109,14 @@
       "css": "display:none;"
     },
     {
+      "class": "d:run-in",
+      "css": "display:run-in;"
+    },
+    {
+      "class": "d:math",
+      "css": "display:math;"
+    },
+    {
       "class": "d:[inline_flow-root]",
       "css": "display:inline flow-root;"
     },

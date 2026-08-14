@@ -19,6 +19,8 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-width:1", ".outline-width\\:1{outline-width:1px;}");
   assertRule("outline-width:px", "");
   assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;}");
+  // Spacing theme keys resolve like border-width.
+  assertRule("outline-width:1x", ".outline-width\\:1x{outline-width:var(--spacing-1x);}");
   assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;}");
   assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;}");
   assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");

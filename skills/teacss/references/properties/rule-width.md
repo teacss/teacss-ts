@@ -6,7 +6,7 @@ Sets the width used by rule.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `rule-width:`, `rule-column-width:`, `rule-row-width:` | named forms `thin`, `medium`, `thick`; nonnegative numbers such as `1`, `2`; nonnegative lengths such as `10px`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-width:thin`, `rule-width:2`, `rule-width:$ruleWidth` |
+| `rule-width:`, `rule-column-width:`, `rule-row-width:` | named forms `thin`, `medium`, `thick`; nonnegative numbers such as `1`, `2`; nonnegative theme spacing keys such as `1x`; lengths such as `10px`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `rule-width:thin`, `rule-width:2`, `rule-width:$ruleWidth` |
 | the same prefixes with `[value]` | structurally valid raw CSS | `rule-width:[1px,_2px]`, `rule-width:[10%]` |
 
 ## Notes

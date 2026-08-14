@@ -1,7 +1,7 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { placementMap } from "../helpers";
+import { placementMap, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /** Standard mask and clipping properties. Generated gradients and edge masks live in gradients.ts. */
@@ -23,7 +23,8 @@ export const masking: Rule<Theme>[] = [
   makeGlobalValueRule(/^mask-type:(.+)$/, "mask-type", "mask-type:[]"),
   makeGlobalValueRule(/^mask-mode:(.+)$/, "mask-mode", "mask-mode:[]"),
   makeGlobalValueRule(/^mask-composite:(.+)$/, "mask-composite", "mask-composite:[]"),
-  [/^mask-size:(.+)$/, ([, value]) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : h.rem(value)) }), { autocomplete: "mask-size:[]" }],
-  [/^mask-position:(.+)$/, ([, value]) => ({ "mask-position": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : h.rem(value)) }), { autocomplete: "mask-position:[]" }],
+  // Bare numbers ride the shared --spacing scale with spacing theme keys.
+  [/^mask-size:(.+)$/, ([, value], { theme }) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-size:[]" }],
+  [/^mask-position:(.+)$/, ([, value], { theme }) => ({ "mask-position": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-position:[]" }],
   makeGlobalValueRule(/^mask-image:(.+)$/, "mask-image", "mask-image:[]"),
 ];

@@ -289,6 +289,9 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
   assertRule("rule-width:thin", ".rule-width\\:thin{rule-width:thin;}");
   assertRule("rule-width:medium", ".rule-width\\:medium{rule-width:medium;}");
   assertRule("rule-width:2", ".rule-width\\:2{rule-width:2px;}");
+  // Spacing theme keys resolve like border-width.
+  assertRule("rule-width:1x", ".rule-width\\:1x{rule-width:var(--spacing-1x);}");
+  assertRule("rule-column-width:1x", ".rule-column-width\\:1x{column-rule-width:var(--spacing-1x);}");
   assertRule("rule-width:10%", "");
   assertRule("rule-width:[10%]", ".rule-width\\:\\[10\\%\\]{rule-width:10%;}");
   assertRule("rule-width:[1px,_2px]", ".rule-width\\:\\[1px\\,_2px\\]{rule-width:1px, 2px;}");

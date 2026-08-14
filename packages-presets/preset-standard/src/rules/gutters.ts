@@ -24,9 +24,12 @@ function gapValue(theme: Theme, size: string, maxComponents: number): string | n
 
 // Bare `<line-width>` entries are nonnegative lengths. Brackets stay raw so
 // future CSS grammar can pass through without another Standard vocabulary edit.
-function ruleWidthValue(value: string): string | number | undefined {
+function ruleWidthValue(value: string, theme: Theme): string | number | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) return arbitrary;
+  // Spacing theme keys resolve like border-width.
+  const themed = resolveStandardThemeVariable(theme, "spacing", value);
+  if (themed != null) return themed;
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const resolved = h.px(value);
@@ -121,7 +124,7 @@ export const gutters: Rule<Theme>[] = [
   makeArbitraryValueRule(/^rule-column-style:(.+)$/, "column-rule-style", "rule-column-style:[]"),
   makeArbitraryValueRule(/^rule-row-style:(.+)$/, "row-rule-style", "rule-row-style:[]"),
 
-  [/^rule-width:(.+)$/, ([, v]) => ({ "rule-width": ruleWidthValue(v) }), { autocomplete: "rule-width:<num>" }],
-  [/^rule-column-width:(.+)$/, ([, v]) => ({ "column-rule-width": ruleWidthValue(v) }), { autocomplete: "rule-column-width:<num>" }],
-  [/^rule-row-width:(.+)$/, ([, v]) => ({ "row-rule-width": ruleWidthValue(v) }), { autocomplete: "rule-row-width:<num>" }],
+  [/^rule-width:(.+)$/, ([, v], { theme }: RuleContext<Theme>) => ({ "rule-width": ruleWidthValue(v, theme) }), { autocomplete: "rule-width:<num>" }],
+  [/^rule-column-width:(.+)$/, ([, v], { theme }: RuleContext<Theme>) => ({ "column-rule-width": ruleWidthValue(v, theme) }), { autocomplete: "rule-column-width:<num>" }],
+  [/^rule-row-width:(.+)$/, ([, v], { theme }: RuleContext<Theme>) => ({ "row-rule-width": ruleWidthValue(v, theme) }), { autocomplete: "rule-row-width:<num>" }],
 ];
