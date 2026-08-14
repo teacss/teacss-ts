@@ -56,7 +56,10 @@ function hasBalancedSquareBrackets(value: string): boolean {
 // without quote state instead of hiding the rest of the value.
 export function hasSafeDeclarationStructure(value: string): boolean {
   const scan = (start: number, honorQuotes: boolean): boolean | number => {
-    let depth = 0;
+    // The closer each open bracket still needs. A plain depth counter would let
+    // `(` be closed by `}`, which stays balanced here while emitting a `}` that
+    // ends the rule early and swallows the rule after it.
+    const closers: string[] = [];
     let quote: string | undefined;
     for (let index = start; index < value.length; index++) {
       const character = value[index];
@@ -75,13 +78,14 @@ export function hasSafeDeclarationStructure(value: string): boolean {
         if (close === -1) return false;
         index = close + 1;
       } else if (character === "*" && value[index + 1] === "/") return false;
-      else if (character === "(" || character === "{") depth++;
+      else if (character === "(") closers.push(")");
+      else if (character === "{") closers.push("}");
       else if (character === ")" || character === "}") {
-        if (--depth < 0) return false;
-      } else if (character === ";" && depth === 0) return false;
+        if (closers.pop() !== character) return false;
+      } else if (character === ";" && closers.length === 0) return false;
     }
     if (quote !== undefined) return value.length;
-    return depth === 0;
+    return closers.length === 0;
   };
 
   const result = scan(0, true);

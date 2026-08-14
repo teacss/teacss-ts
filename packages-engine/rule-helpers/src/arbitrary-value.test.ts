@@ -1,5 +1,39 @@
 import { describe, expect, it } from "bun:test";
-import { decodeArbitraryValue, isBareDashedIdentifier } from "./arbitrary-value";
+import { decodeArbitraryValue, hasSafeDeclarationStructure, isBareDashedIdentifier } from "./arbitrary-value";
+
+describe("hasSafeDeclarationStructure", () => {
+  it("accepts values whose brackets, comments, and quotes all close", () => {
+    expect(hasSafeDeclarationStructure("calc(1px + 2px)")).toEqual(true);
+    expect(hasSafeDeclarationStructure("url(x)")).toEqual(true);
+    expect(hasSafeDeclarationStructure("spin/*,*/, pulse")).toEqual(true);
+    expect(hasSafeDeclarationStructure('"a;b"')).toEqual(true);
+    expect(hasSafeDeclarationStructure("url(data:image/png;base64,AA)")).toEqual(true);
+  });
+
+  it("rejects structure that would escape the declaration", () => {
+    expect(hasSafeDeclarationStructure("a(b")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a{b")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a;b")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a/*b")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a*/b")).toEqual(false);
+  });
+
+  // A `(` closed by `}` keeps the depth balanced while emitting a `}` into the
+  // declaration, which ends the rule early and swallows the next one.
+  it("rejects a bracket closed by the wrong kind of bracket", () => {
+    expect(hasSafeDeclarationStructure("foo(}")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a{)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("calc(1px}")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a({)}")).toEqual(false);
+    expect(hasSafeDeclarationStructure("url(x}")).toEqual(false);
+  });
+
+  it("keeps an odd quote from masking real structure", () => {
+    expect(hasSafeDeclarationStructure("url(/img/o'brien.png)")).toEqual(true);
+    expect(hasSafeDeclarationStructure("o'brien(")).toEqual(false);
+  });
+});
 
 describe("isBareDashedIdentifier", () => {
   it("accepts complete CSS dashed identifiers only", () => {
