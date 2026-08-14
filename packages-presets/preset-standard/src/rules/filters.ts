@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import { defineProperty, getOwn, h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
-import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue, isValidDropShadowArgument, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { isValidDropShadowArgument, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
@@ -23,7 +23,7 @@ const nonnegativeCssNumberRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssLengthRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?([a-z]+)$/i;
 type FilterSurface = "filter" | "backdrop";
 
-function isDirectNegative(value: string): boolean {
+function _isDirectNegative(value: string): boolean {
   return /^\s*-(?:\d|\.\d)/.test(value);
 }
 
