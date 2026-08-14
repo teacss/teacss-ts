@@ -23,10 +23,6 @@ const nonnegativeCssNumberRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssLengthRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?([a-z]+)$/i;
 type FilterSurface = "filter" | "backdrop";
 
-function _isDirectNegative(value: string): boolean {
-  return /^\s*-(?:\d|\.\d)/.test(value);
-}
-
 function filterAmount(value?: string) {
   if (!value) return "100%";
   const arbitrary = h.bracket(value);

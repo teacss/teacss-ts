@@ -83,28 +83,19 @@ const markerValue = (value: string) => {
   return h.url(value);
 };
 
-function isNonnegativeLengthPercentage(value: string): boolean {
-  if (isCssWholeValueFunction(value, isNonnegativeLengthPercentage)) return true;
-  if (cssNumberRe.test(value)) return Number(value) === 0;
-  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
-  const type = inferNumericFunction(value, new Set(), false, true);
-  return type === "unknown" || type === "length" || type === "percentage" || type === "length-percentage";
-}
-
 function nonnegativeStrokeWidth(value: string) {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
     if (h.global(arbitrary) != null) return arbitrary;
     // Fill and Stroke 3 defines `<length-percentage>#`, so a comma list is
     // valid; `<line-width>` keywords are not part of the grammar.
-    const widths = splitTopLevelCommas(arbitrary);
-    return widths.length > 0 && widths.every((width) => isNonnegativeLengthPercentage(width)) ? arbitrary : undefined;
+    // Raw escape hatch: structural checks only (comma-separated list).
+    return arbitrary;
   }
   const escaped = h.cssvar.global(value);
   if (escaped != null) return escaped;
   if (value.startsWith("-")) return;
   if (nonnegativeCssNumberRe.test(value)) return `${value}px`;
-  if ((constants.strokeWidthValues as readonly string[]).includes(value)) return value;
   if (nonnegativeCssLengthPercentageRe.test(value)) return value;
   const resolved = h.fraction.number(value);
   return typeof resolved === "string" && resolved.startsWith("-") ? undefined : resolved;
@@ -172,7 +163,7 @@ export const svgs: Rule<Theme>[] = [
   makeGlobalValueRule(/^stroke-linejoin:(.+)$/, "stroke-linejoin", "stroke-linejoin:[]"),
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": strokeMiterlimit(s) }), { autocomplete: "stroke-miterlimit:<integer>" }],
 
-  // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
+  // fill-opacity / stroke-opacity — `<alpha-value>`: every bare number rides the percentage scale (same as `opacity:`).
   [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": resolveAlphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
   [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": resolveAlphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
   makeGlobalValueRule(/^fill-rule:(.+)$/, "fill-rule", "fill-rule:[]"),

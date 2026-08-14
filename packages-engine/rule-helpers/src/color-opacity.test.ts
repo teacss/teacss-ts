@@ -21,6 +21,9 @@ describe("color opacity helpers", () => {
     expect(resolveAlphaValue("[0.5]")).toEqual("0.5");
     expect(resolveAlphaValue("[calc(50%)]")).toEqual("calc(50%)");
     expect(applyOpacity("red", "40")).toEqual("color-mix(in oklab, red 40%, transparent)");
-    expect(applyOpacity("red", "invalid")).toEqual("red");
+    // An invalid modifier throws instead of silently passing the color
+    // through; callers pre-validate with isValidOpacityModifier.
+    expect(() => applyOpacity("red", "invalid")).toThrow("invalid opacity modifier");
+    expect(() => applyOpacity("red", "0.5")).toThrow("invalid opacity modifier");
   });
 });

@@ -15,10 +15,16 @@ export function resolveAlphaValue(value: string): string | undefined {
   return h.alpha(value);
 }
 
-/** Apply an optional `/NN` opacity (number 0–100) to a color via `color-mix(in oklab, …)`; otherwise return the color unchanged. */
+/**
+ * Apply an optional `/NN` opacity (integer 0–100) to a color via
+ * `color-mix(in oklab, …)`. An invalid modifier throws instead of silently
+ * passing the color through — callers must pre-validate with
+ * {@link isValidOpacityModifier}.
+ */
 export function applyOpacity(color: string, opacity?: string): string {
-  if (opacity != null && isValidOpacityModifier(opacity)) return `color-mix(in oklab, ${color} ${Number(opacity)}%, transparent)`;
-  return color;
+  if (opacity == null) return color;
+  if (!isValidOpacityModifier(opacity)) throw new Error(`applyOpacity received an invalid opacity modifier: ${opacity}`);
+  return `color-mix(in oklab, ${color} ${Number(opacity)}%, transparent)`;
 }
 
 /** Split a color value on a depth-0 `/` into [color, opacity?]. */
