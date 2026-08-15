@@ -121,8 +121,18 @@ itself must live in the entry.
 }
 ```
 
-Conditioned tokens become host-scoped sibling rules. Supported directive
-pipelines also resolve `@screen`, `theme("...")`, and `icon("...")`:
+Conditioned tokens become host-scoped sibling rules. `@apply` takes the same
+class list every other composition surface does, so [group
+syntax](#grouping) works here too:
+
+```css
+.button {
+  @apply {p:4;m:2}@hover;
+}
+```
+
+Supported directive pipelines also resolve `@screen`, `theme("...")`, and
+`icon("...")`:
 
 ```css
 .card {

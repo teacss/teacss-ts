@@ -87,7 +87,7 @@ Current language rules:
   semicolon behavior.
 - `{decl;decl}@cond` expands locally into atomic tokens and emits no group CSS.
   A group body may hold another group, and the outer chain lands after the
-  inner one.
+  inner one. Every class-list surface reads it, `@apply` included.
 - Presets own concrete utility names, theme values, condition aliases, and
   property-specific value grammars. Standard preset values prefer explicit CSS
   spellings. Icons use `icon:<collection>-<icon-name>`, optionally followed by

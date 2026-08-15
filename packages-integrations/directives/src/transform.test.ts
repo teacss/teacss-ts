@@ -39,6 +39,52 @@ it("resolves theme() inside @apply arbitrary values", async () => {
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
+it("expands group syntax in @apply", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+
+  const atRule = new MagicString(".btn{ @apply {p:4;m:2}@hover; }");
+  await transformDirectives(atRule, generator, {}, "test.css");
+  expect(atRule.toString()).toEqual(".btn:hover{padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2);}");
+
+  const variable = new MagicString(".btn{ --at-apply: {p:4;m:2}@hover; }");
+  await transformDirectives(variable, generator, {}, "test.css");
+  expect(variable.toString()).toEqual(".btn:hover{padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2);}");
+
+  const unconditioned = new MagicString(".btn{ @apply {p:4;m:2}; }");
+  await transformDirectives(unconditioned, generator, {}, "test.css");
+  expect(unconditioned.toString()).toEqual(".btn{ padding:calc(var(--spacing) * 4);margin:calc(var(--spacing) * 2); }");
+});
+
+it("keeps surrounding declarations while an @apply group is consumed", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+
+  const trailing = new MagicString(".btn{ @apply {p:4;m:2}@hover; color: red; }");
+  await transformDirectives(trailing, generator, {}, "test.css");
+  expect(trailing.toString()).toContain("color: red");
+  expect(trailing.toString()).not.toContain("@apply");
+  expect(trailing.toString()).not.toContain("@hover");
+
+  const leading = new MagicString(".btn{ color: red; @apply {p:4;m:2}@hover }");
+  await transformDirectives(leading, generator, {}, "test.css");
+  expect(leading.toString()).toContain("color: red");
+  expect(leading.toString()).not.toContain("@apply");
+});
+
+it("expands a nested @apply group and keeps an attached literal whole", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+
+  const nested = new MagicString(".btn{ @apply {p:4;{m:2}@hover}@md; }");
+  await transformDirectives(nested, generator, {}, "test.css");
+  expect(nested.toString()).toContain("@media (min-width: 1024px)");
+  expect(nested.toString()).toContain(".btn:hover{margin:");
+  expect(nested.toString()).not.toContain("@apply");
+
+  const literal = new MagicString('.btn{ @apply {content:["{a;b}"];p:4}@hover; }');
+  await transformDirectives(literal, generator, {}, "test.css");
+  expect(literal.toString()).toContain('content:"{a;b}"');
+  expect(literal.toString()).not.toContain("@apply");
+});
+
 it("resolves a theme() fallback inside @apply arbitrary values", async () => {
   const generator = await createGenerator({ presets: [presetStandard()], theme: { colors: { brand: { 500: "#0f766e" } } } });
 

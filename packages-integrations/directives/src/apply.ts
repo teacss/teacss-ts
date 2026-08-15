@@ -1,4 +1,4 @@
-import { expandVariantGroup, splitClassTokens } from "@teacss/core";
+import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
 import { transformThemeFn } from "@teacss/rule-helpers";
 import type { CssNode, Rule, SelectorList } from "css-tree";
 import { generate } from "css-tree";
@@ -55,8 +55,15 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
   const original = code.original;
 
   let body: string | undefined;
+  // Where the directive ends. A `{…}` group is read as the at-rule's own block,
+  // so the trailing `@cond` lands past `loc` as a separate node and the range
+  // this directive consumes has to be measured from the source.
+  let directiveEnd = childNode.loc!.end.offset;
   if (childNode.type === "Atrule" && childNode.name === "apply" && childNode.prelude && childNode.prelude.type === "Raw") {
     body = removeQuotes(childNode.prelude.value.trim());
+  } else if (childNode.type === "Atrule" && childNode.name === "apply" && !childNode.prelude && childNode.block) {
+    directiveEnd = trailingConditionEnd(original, directiveEnd);
+    body = original.slice(childNode.loc!.start.offset + "@apply".length, directiveEnd).trim();
   } else if (childNode!.type === "Declaration" && applyVariable.includes(childNode.property) && (childNode.value.type === "Value" || childNode.value.type === "Raw")) {
     // Get raw value of the declaration
     // as csstree would try to parse the content with operators, but we don't need them.
@@ -75,7 +82,7 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
   // removed declaration.
   body = transformThemeFn(body, generator.config.theme, options.throwOnMissing ?? true);
 
-  const classNames = splitClassTokens(expandVariantGroup(body));
+  const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(body)));
 
   // Resolve each token; track the ones that matched no rule (typo / undefined
   // token) so unknown @apply fails loudly instead of silently shipping raw.
@@ -87,8 +94,8 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
 
   const utils = prepareApplyUtilities(parsed, generator.parentOrders);
 
-  const semicolonOffset = original[childNode.loc!.end.offset] === ";" ? 1 : 0;
-  const consumedRange: [number, number] = [childNode.loc!.start.offset, childNode.loc!.end.offset + semicolonOffset];
+  const semicolonOffset = original[directiveEnd] === ";" ? 1 : 0;
+  const consumedRange: [number, number] = [childNode.loc!.start.offset, directiveEnd + semicolonOffset];
 
   // Nothing resolved (and not throwing) — strip the directive so raw `@apply`
   // never ships to the browser.
@@ -120,9 +127,25 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
       code.appendLeft(childNode.loc!.start.offset, utility.body);
     }
   }
-  consumedRange[1] = childNode.loc!.end.offset + semicolonOffset;
   code.remove(...consumedRange);
   return { consumedRange, hasInlineUtility, standaloneCss };
+}
+
+/** Walk the `@cond` run that follows a group's closing `}`. */
+function trailingConditionEnd(code: string, from: number): number {
+  let end = from;
+  while (code[end] === "@") {
+    let depth = 0;
+    end++;
+    while (end < code.length) {
+      const character = code[end];
+      if (character === "[" || character === "(") depth++;
+      else if (character === "]" || character === ")") depth--;
+      else if (depth === 0 && (/\s/.test(character) || character === ";" || character === "{" || character === "}")) break;
+      end++;
+    }
+  }
+  return end;
 }
 
 function removeQuotes(value: string) {
