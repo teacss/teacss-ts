@@ -246,6 +246,31 @@ it("does not rescan its own multi-mode output on a repeated build", () => {
   ).toEqual(["bundle.css", "input.css"]);
 });
 
+it("does not rescan a multi-mode output whose source file was deleted", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-multi-orphan-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "one.css"), ".one { color: red; }\n");
+  writeFileSync(join(dir, "two.css"), ".two { color: blue; }\n");
+  const args = [bin, "*.css", "--out-file", "bundle.css", "--split-css", "multi", "--preset", "standard", "--no-preflights"];
+
+  const first = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+  const generated = readdirSync(dir).filter((file) => /-[\da-z]{6}\.css$/.test(file));
+  expect(first.status).toEqual(0);
+  expect(generated.length).toEqual(2);
+
+  // The orphan may stay on disk, but it is still this build's own output and
+  // must not be read back in as a source.
+  rmSync(join(dir, "one.css"));
+  const second = spawnSync("node", args, { cwd: dir, encoding: "utf8" });
+
+  expect(second.status).toEqual(0);
+  // No second-generation output, and nothing carrying a doubled Source header.
+  expect(readdirSync(dir).filter((file) => /-[\da-z]{6}-[\da-z]{6}\.css$/.test(file))).toEqual([]);
+  for (const file of readdirSync(dir).filter((file) => file.endsWith(".css"))) {
+    expect(readFileSync(join(dir, file), "utf8").split("/* Source:").length - 1).toBeLessThan(2);
+  }
+});
+
 it("keeps repeated single-mode output byte-stable", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-single-"));
   dirs.push(dir);

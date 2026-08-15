@@ -105,6 +105,25 @@ export async function initializeConfig(options: CliOptions) {
   return { ctx, config: ctx.generator.config };
 }
 
+const multiOutputRE = /^(.*)-([\da-z]{6})\.css$/;
+
+/**
+ * Whether this path is one of multi mode's own outputs.
+ *
+ * Deriving the output set from the sources present right now only recognises an
+ * output while its origin still exists. Delete `one.css` and `one-6gigsf.css`
+ * stops counting as an output, gets globbed back in as a *source*, and the build
+ * emits `one-6gigsf-fqvaey.css` under a doubled `/* Source: *\/` header — a new
+ * file in the source tree, re-emitted on every later build.
+ *
+ * The name carries its own proof: the suffix is a hash of the origin path, so
+ * recompute it rather than asking whether the origin is still there.
+ */
+function isMultiOutputPath(file: string): boolean {
+  const match = multiOutputRE.exec(file);
+  return match !== null && hash(`${match[1]}.css`) === match[2];
+}
+
 async function parseEntries(options: ResolvedCliOptions, cache: Map<string, FileEntryItem[]>) {
   const newCache = new Map<string, FileEntryItem[]>();
   const reusableEntries = new Map<string, FileEntryItem[]>();
@@ -127,8 +146,8 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const resolvedOutFile = resolve(options.cwd, outFile);
     const resolvedSingleFile = resolve(options.cwd, singleKey);
-    const multiOutputFiles = entry.splitCss === "multi" ? new Set(files.filter((file) => file.endsWith(".css")).map((file) => file.replace(/(\.css)?$/, `-${hash(file)}.css`))) : undefined;
-    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && !multiOutputFiles?.has(file));
+    const isMultiOutput = entry.splitCss === "multi" ? isMultiOutputPath : () => false;
+    const sourceFiles = files.filter((file) => file !== resolvedOutFile && file !== resolvedSingleFile && !isMultiOutput(file));
     const cssFiles = sourceFiles.filter((file) => file.endsWith(".css"));
     const otherFiles = sourceFiles.filter((file) => !file.endsWith(".css"));
 
