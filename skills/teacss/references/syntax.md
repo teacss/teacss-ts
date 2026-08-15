@@ -68,6 +68,10 @@ This expands to:
 p:4@md m:2@hover@md
 ```
 
+Groups nest five levels deep. Past that, scanned source drops the outermost
+condition chain with no diagnostic, and `@apply` reports the leftover group as an
+unmatched token.
+
 The group emits no CSS itself. Do not use spaces as group separators.
 
 ## Source Scanning

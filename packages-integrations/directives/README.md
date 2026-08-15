@@ -35,6 +35,12 @@ lifecycle; applications should normally select a build integration instead.
 `@apply` splits only whitespace outside attached `[]` literal regions, so
 spaces in arbitrary values remain part of one TeaCSS utility.
 
+`@apply` also reads `{a;b}@cond` group syntax, in both the at-rule and
+`--at-apply` forms, like every other class-list surface; a group body may hold
+another group, and the outer condition chain lands after the inner one.
+`theme("key", fallback)` inside an arbitrary value resolves the fallback when
+the key is missing.
+
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
 When an integration splices a CSS entry, a BOM and native `@charset` remain
 before hoisted `@import` rules.

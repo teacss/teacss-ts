@@ -160,7 +160,10 @@ for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 while the eight bare-name reset profiles (`reset-heading`, `reset-list`,
 `reset-button`, `reset-select`, `reset-textarea`, `reset-input`,
 `reset-checkbox`, `reset-radio`) form one opaque family that conflicts only
-with another profile. `reset` is not a CSS property, so these are never
+with another profile, and the eight bare-name directional marks (`chevron-up`,
+`chevron-down`, `chevron-left`, `chevron-right`, `triangle-up`,
+`triangle-down`, `triangle-left`, `triangle-right`) likewise form one, since
+they all own the host's `::after`. `reset` is not a CSS property, so these are never
 written `reset:<profile>`. Links use `text-color:inherit decoration-line:none`
 and list items use `d:block text-align:unset` — no profile. Use `reset-input`
 only for text-like inputs; button-like types use `reset-button`. Generic input

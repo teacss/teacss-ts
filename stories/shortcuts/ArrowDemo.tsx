@@ -49,10 +49,11 @@ export function ArrowDemo() {
           </div>
         </LabeledSample>
 
-        <LabeledSample label={<TokenLabel>sized and dimmed with ordinary utilities</TokenLabel>}>
+        <LabeledSample label={<TokenLabel>the mark is on ::after, so utilities aimed at it carry @::after</TokenLabel>}>
           <div className={`${demoFrameClassName} ${rowClassName}`}>
-            <span className={`${markClassName} triangle-right w:8x h:8x`} />
-            <span className={`${markClassName} chevron-down opacity:50`} />
+            <span className={`${markClassName} triangle-right w:4@::after h:4@::after`} />
+            <span className={`${markClassName} chevron-down opacity:50@::after`} />
+            <span className={`${markClassName} triangle-up text-color:[#b91c1c]`} />
           </div>
         </LabeledSample>
       </div>

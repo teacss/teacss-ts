@@ -75,9 +75,13 @@ Current language rules:
 - Conditions contributing different selector roles are assembled canonically;
   conditions within the same role retain their authored order.
 - Core handles structural conditions on the subject (`@.class`, `@#id`,
-  `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`).
-  Presets resolve named and arbitrary conditions. An unresolved condition leaves
-  the token unmatched.
+  `@::before`) and targets (`@>li`, `@_p`, `@+span`, `@~span`); every identifier
+  in a target must be one CSS accepts, so a lone `-` or a `-` before a digit
+  leaves the token unmatched while `--custom`, `-webkit-any`, and `_private`
+  resolve. Presets resolve named and arbitrary conditions; inside `@[…]` the
+  implicit `&` is one simple selector, so a type selector must precede it —
+  `@[li&]`, not `@[li]` or `@[&li]`. An unresolved condition leaves the token
+  unmatched.
 - `()` and `[]` are literal regions. Inside `[]`, `_` means a space and `\_`
   means a literal underscore. Unambiguous identifier positions preserve `_`,
   including `var(--my_var)`, `attr(data_label)`, and
@@ -120,7 +124,10 @@ token set -> parse -> condition resolution -> normalization
   uses the same unquoted attribute boundary.
 - Rules may be asynchronous. Matched-token iteration and the generated-utility
   list exposed to preflights remain in input order; CSS remains deterministic
-  under layer, parent, rule, and configured sorting. String tie-breakers use
+  under layer, parent, rule, and configured sorting, and does not depend on the
+  order class names appear in scanned source. Among at-rule parents, non-width
+  parents order lexically and width media queries emit last, so the mobile-first
+  cascade they express has the final word. String tie-breakers use
   locale-independent UTF-16 code-unit order. `tokenConcurrency` changes
   scheduling, not results.
 - Configuration candidates are prepared in isolation and committed only while
@@ -253,6 +260,14 @@ expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
 built-in `shortcuts` layer, so later ordinary utilities can override any
 default. `text-overflow:*` remains a one-property family; the property-shaped
 `text-overflow:truncate` spelling is unmatched.
+
+The standard preset also includes eight bare directional-mark Shortcuts.
+`chevron-up` / `chevron-down` / `chevron-left` / `chevron-right` draw a stroked
+corner — a square showing only its right and bottom borders, rotated — and
+`triangle-up` / `triangle-down` / `triangle-left` / `triangle-right` draw a solid
+one, the same box filled and clipped to three corners. Every declaration lands on
+the host's `::after`, so a utility aimed at a mark carries `@::after`. All eight
+form one last-token-wins merge family, because they own that one pseudo-element.
 
 The standard preset also includes the bare `skeleton` visual-placeholder
 Shortcut with this exact TeaCSS expansion:

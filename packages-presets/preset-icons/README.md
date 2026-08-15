@@ -57,6 +57,13 @@ variant, which is not bundled. When collection names overlap, the longest known
 collection prefix determines the split and TeaCSS loads that collection only;
 missing icons do not fall back to a shorter collection name.
 
+`<icon-name>` is the collection's own kebab-case id. Its camelCase spelling
+resolves to the same icon for every bundled id — `icon:carbon-db2Database`,
+`icon:lucide-barChart3`, `icon:lucide-arrowDown01` — and both spellings are
+case-insensitive. Nothing else resolves: a partial or arbitrary re-hyphenation
+such as `icon:lucide-bar-chart3` or `icon:carbon-add--alt` emits no CSS. The
+kebab id stays canonical.
+
 `mode: "auto"` chooses a mask for `currentColor` icons and a background image
 for multicolor icons. Lucide and Carbon use `currentColor`, so their icons
 resolve to masks and take their color from the surrounding text; Flagpack flags and `crypto`

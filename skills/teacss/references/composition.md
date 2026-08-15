@@ -117,6 +117,27 @@ and `ease` timing function. Use `transition-property:`,
 `transition-duration:`, and `transition-timing:` directly for another
 combination. Property-shaped forms such as `transition:colors` are unmatched.
 
+## Directional marks
+
+The eight bare arrow shortcuts draw a mark on the host's `::after`:
+
+```txt
+chevron-up chevron-down chevron-left chevron-right
+triangle-up triangle-down triangle-left triangle-right
+```
+
+A chevron is a small square showing only its right and bottom borders, rotated
+until that corner points where the name says; a triangle is the same box filled
+and clipped to three corners. Both transition the transform group, so a rotation
+composes into a disclosure toggle:
+
+```txt
+chevron-right rotate:90@::after@[[aria-expanded="true"]&]
+```
+
+Utilities aimed at the mark carry `@::after`; without it they style the host
+box. `text-color` is the exception — set on the host, the mark inherits it.
+
 ## Truncation and overflow
 
 `text-overflow:clip` and `text-overflow:ellipsis` choose only the marker.

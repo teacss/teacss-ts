@@ -266,7 +266,7 @@ Definitions without `extend` must declare `className`. A child may omit
 `className` to inherit the parent's string or object mode, base fragments, and
 existing named classes. If the child declares `className`, it must keep the
 same mode; an object child may add new class names. Children extend only
-recipes created by the exact same definer:
+recipes created by the exact same reciper:
 
 ```ts
 const primaryBadge = recipe({
@@ -279,10 +279,10 @@ const primaryBadge = recipe({
 });
 ```
 
-`@teacss/classes` deliberately exports `createDefiner` instead of any
-pre-bound definer. Integration authors bind their merger once through
-`createDefiner({ merge })` and export the resulting integration-owned definer.
-Its type-only `RecipeDefiner` return contract keeps that exported definer
+`@teacss/classes` deliberately exports `createReciper` instead of any
+pre-bound reciper. Integration authors bind their merger once through
+`createReciper({ merge })` and export the resulting integration-owned reciper.
+Its type-only `Reciper` return contract keeps that exported reciper
 nameable in generated declarations.
 
 Typed recipe definitions use one finite, concrete key set. Narrow optional or

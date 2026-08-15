@@ -173,11 +173,15 @@ still means its color, and both families compose with the same utilities.
 
 The mark follows the surrounding text color, and `display:inline-block` sizes it
 on an ordinary inline host rather than only inside a flex row. Neither family
-carries spacing, opacity, or a size beyond the square — compose those with
-ordinary utilities:
+carries spacing, opacity, or a size beyond the square.
+
+Every declaration lands on the host's `::after`, so a utility aimed at the mark
+carries an `@::after` condition; a bare one styles the host box instead. The
+mark inherits the host's color, so `text-color:` needs no condition:
 
 ```html
-<span class="hstack gap:2x triangle-right w:8x h:8x opacity:80">More</span>
+<span class="hstack gap:2x triangle-right w:4@::after opacity:80@::after">More</span>
+<span class="triangle-up text-color:red-700">Rising</span>
 ```
 
 `transition-property:transform` covers `rotate` in this preset, so a state that

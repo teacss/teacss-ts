@@ -231,6 +231,11 @@ Target forms:
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
 
+Every identifier in a target must be one CSS accepts. A lone `-`, or a `-`
+before a digit, is not, so `@>-`, `@_-5`, `@+.-`, and `@~a.-` leave the token
+unmatched — as `@_5` already did. Identifiers that merely begin with a hyphen or
+underscore are fine: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
+
 Keep target-owned state inside the target segment:
 
 ```txt
@@ -251,10 +256,17 @@ Use one balanced selector relative to the classed subject:
 @[:where(:first-child)]
 @[.parent_&]
 @[[data-state=active]_~_&]
+@[li&]
 ```
 
 `_` decodes to a space. `&` is implicit at the front when omitted; otherwise
 write exactly one explicit `&`. Top-level selector lists are rejected.
+
+`&` stands for one simple selector, so a type selector or `*` cannot follow it.
+Put the element before the `&`: write `@[li&]`, `@[li.active&]`, and
+`@[input&[type=text]]`. `@[li]`, `@[&li]`, and `@[li.active]` leave the token
+unmatched. A class, ID, attribute, pseudo-class, or combinator may still follow
+it — `@[&.active]`, `@[&>div]`.
 
 Only these functional at-rule names are available:
 

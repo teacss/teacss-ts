@@ -64,6 +64,15 @@ import {
 import type { TeacssGenerator } from "@teacss/core";
 ```
 
+`resolveApplyTokens` takes token names that are already expanded, so the adapter
+owns the two steps before it. Turn the directive's body text into names with
+`splitClassTokens(expandVariantGroup(expandClassGroups(body)))` — all three from
+`@teacss/core` — or `{a;b}@cond` group syntax resolves to nothing. Resolve
+`theme()` in the same body first, with
+`transformThemeFn(body, generator.config.theme, throwOnMissing)` from
+`@teacss/rule-helpers`: the declaration-level walker cannot reach inside a
+utility that `@apply` is about to remove.
+
 The minimal `@apply` flow is asynchronous and must branch on the prepared
 utility kind:
 

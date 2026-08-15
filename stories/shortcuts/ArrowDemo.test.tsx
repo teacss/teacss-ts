@@ -19,10 +19,13 @@ describe("ArrowDemo", () => {
     expect(html.includes("More")).toEqual(true);
   });
 
-  it("shows that ordinary utilities size and dim a mark", () => {
+  it("shows that a utility aimed at the mark carries @::after", () => {
     const html = renderToStaticMarkup(<ArrowDemo />);
 
-    expect(html.includes("triangle-right w:8x h:8x")).toEqual(true);
-    expect(html.includes("chevron-down opacity:50")).toEqual(true);
+    // The declarations live on the pseudo-element, so a bare `w:4` would resize
+    // the host box instead of the mark.
+    expect(html.includes("triangle-right w:4@::after h:4@::after")).toEqual(true);
+    expect(html.includes("chevron-down opacity:50@::after")).toEqual(true);
+    expect(html.includes("triangle-up text-color:[#b91c1c]")).toEqual(true);
   });
 });

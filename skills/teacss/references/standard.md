@@ -276,6 +276,12 @@ provides visuals only; add loading and accessibility semantics in markup. It
 hides descendants and renders an empty element as a block; add
 `data-inline-skeleton` when an inline text-shaped placeholder is required.
 
+Every `chevron-*` and `triangle-*` declaration lands on the host's `::after`, so
+overriding one takes an `@::after` condition — `triangle-right w:3@::after`, not
+`triangle-right w:3`. The mark is a `2`-scale square painted in `currentColor`
+with a 200ms transform transition that `@motion-reduce` disables. All eight are
+one merge family: a later mark replaces an earlier one.
+
 ## Preflight and element resets
 
 Standard emits foundational preflight and theme variables by default. The

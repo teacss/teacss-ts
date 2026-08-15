@@ -81,13 +81,22 @@ For `:css:`, confirm the active integration is listed as supported in the
 ## Unmatched-token diagnostics
 
 Diagnostics are opt-in; by default unmatched tokens stay silent and generation
-pays no diagnostic cost. Enable with `unmatched: "warn" | "error"` in the
-config, or `--unmatched <mode>` on the CLI. `warn` reports each token-shaped
-candidate once with near-miss suggestions (`text-decoration-line:underline` →
-did you mean `decoration-line:underline`?); `error` fails the build after
-listing every unmatched token, for CI. Only candidates with a known or
-near-known prefix are reported — import specifiers, URLs, and unrelated
-`word:word` text never are. Programmatic consumers read
+pays no diagnostic cost. Enable with `unmatched: "warn" | "error" | "off"` in
+the config, or `--unmatched warn|error|off` on the CLI, where the flag overrides
+a mode the config or a preset set. `off` is the default everywhere. `warn`
+reports each token-shaped candidate once with near-miss suggestions
+(`text-decoration-line:underline` → did you mean `decoration-line:underline`?);
+`error` fails the build after listing every reported token, for CI.
+
+Only candidates with a known or near-known prefix are reported — import
+specifiers, URLs, and unrelated `word:word` text never are. "Near-known" is
+deliberately narrow, because scanned source is mostly not TeaCSS: an undeclared
+prefix qualifies only when it is at least six characters and one edit from a
+real prefix, or shares a whole hyphen segment with one. So
+`justify-contnt:center` and `bg-colour:red-500` are reported while a short typo
+such as `flexx:1` is not — neither mode fails a build on those.
+
+Programmatic consumers read
 `result.diagnostics.unmatched` from `generate()` when the option is enabled;
 suggestions compute lazily on first read.
 

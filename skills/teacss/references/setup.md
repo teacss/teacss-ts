@@ -110,8 +110,15 @@ a TeaCSS theme value. Define an ordinary application variable in native CSS,
 or attach it to an element with the
 [`$name:value` utility](properties/variable.md), instead.
 
+`@custom` reaches value scales only. A preset's structural theme records are not
+namespaces — Standard's `animation` keyframes, durations, and timing functions
+among them — so `--animation-*` names report as unknown and register nothing.
+Declare keyframes as ordinary CSS.
+
 Mode blocks are color-only: use `@custom dark` for palette or semantic color
-overrides. The ancestor `.dark` activates both those variables and `@dark`
+overrides. A non-color declaration inside a mode block is not reported as
+unknown and never reaches the output, so author mode overrides for spacing,
+radius, and the other scales as ordinary CSS. The ancestor `.dark` activates both those variables and `@dark`
 utilities. `@os-dark` follows the operating-system preference and does not
 activate the dark theme variables by itself.
 

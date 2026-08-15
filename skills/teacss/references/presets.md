@@ -45,8 +45,10 @@ colors and default to a background image.  Do not generate `i-lucide-sun`, `i-lu
 resolves to the same icon, including where digits absorb the separator, so
 `icon:carbon-add-alt` and `icon:carbon-addAlt` are one icon, as are
 `icon:lucide-bar-chart-3` and `icon:lucide-barChart3`. Prefer the kebab id.
-Nothing else resolves: an arbitrary re-hyphenation such as
-`icon:carbon-add--alt` emits no CSS.
+Both spellings are case-insensitive, so `icon:lucide-SUN` resolves too. Nothing
+beyond those two resolves: a partial re-hyphenation such as
+`icon:lucide-bar-chart3`, or an arbitrary one such as `icon:carbon-add--alt`,
+emits no CSS.
 
 `lucide`, `carbon`, `flagpack`, and `crypto` are the only collections with
 bundled data. Another collection resolves only from data passed to `presetIcons({ collections })`; a

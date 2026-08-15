@@ -22,6 +22,10 @@
 - [Build Integration Import Migration](build-integration-import-migration.md):
   move applications from retired `teacss/*` adapter facades to the owning
   `@teacss/*` packages.
+- [TeaCSS 0.4.0 Release Notes and Migration](v04-release-and-migration.md):
+  the three narrow condition and `@apply` breaking changes, the bundled-icon and
+  directional-mark additions, and a search-and-fix checklist for updating from
+  the 0.3.x line.
 - [TeaCSS 0.3.0 Release Notes and Migration](v03-release-and-migration.md):
   the new package, configuration, syntax, and integration contracts, with a
   reversible migration checklist for users of the previous npm lines.

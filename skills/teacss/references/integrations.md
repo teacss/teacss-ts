@@ -116,10 +116,14 @@ plugin resolves TeaCSS directives and injects utilities at `@teacss;`.
 Positive `@source` globs resolve from the CSS entry directory and produce
 dependency messages when the runner supports them.
 
-Non-entry stylesheets that use `@apply`, `theme()`, or `@screen` resolve
-their configuration by discovering the CSS entry at `index.css` or
-`src/index.css` beside the nearest `package.json`. Keep the entry at one of
-those two paths when other stylesheets depend on it.
+Non-entry stylesheets that use `@apply`, `theme()`, or `@screen` resolve their
+configuration from the same discovered entry, and discovery runs once per plugin
+instance from the plugin's `cwd` — not from the stylesheet's own directory, and
+never walking upward. That directory's `package.json` may name the entry with
+`"teacss": { "entry": "./styles/app.css" }`; otherwise `index.css` and then
+`src/index.css` are tried, and only a file containing a bare `@teacss;` counts.
+Pass `configOrPath` to point elsewhere. Anywhere the PostCSS runner starts
+outside the project root, set `cwd` or `configOrPath` explicitly.
 
 ## Next.js
 
