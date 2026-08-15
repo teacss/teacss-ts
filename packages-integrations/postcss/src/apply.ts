@@ -1,11 +1,46 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { expandVariantGroup, splitClassTokens } from "@teacss/core";
+import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
 import type { ApplyHost } from "@teacss/directives/core";
 import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "@teacss/directives/core";
 import type { Rule, SelectorList } from "css-tree";
 import { generate, parse } from "css-tree";
 import type { AtRule, ChildNode, Root } from "postcss";
 import postcss from "postcss";
+
+interface GroupApply {
+  body: string;
+  consumed: ChildNode[];
+}
+
+/**
+ * `@apply {a;b}@cond;` — PostCSS reads the group as the at-rule's own block, so
+ * `params` is empty and the trailing condition arrives as a separate sibling
+ * at-rule. Recover the authored text from the source, and report the siblings
+ * that belong to this directive so they are removed with it rather than
+ * surviving into the output as a bare `@hover;`.
+ */
+function readGroupApply(rule: AtRule, directiveName: string): GroupApply | undefined {
+  if (rule.params !== "" || !rule.nodes) return;
+  const input = rule.source?.input?.css;
+  const start = rule.source?.start?.offset;
+  let end = rule.source?.end?.offset;
+  if (input == null || start == null || end == null) return;
+
+  // A condition binds to the group only when it is attached to the closing `}`.
+  const consumed: ChildNode[] = [];
+  let next = rule.next();
+  while (next?.type === "atrule" && next.source?.start?.offset === end && next.source?.end?.offset != null) {
+    end = next.source.end.offset;
+    consumed.push(next);
+    next = next.next();
+  }
+
+  const body = input
+    .slice(start + directiveName.length + 1, end)
+    .replace(/;\s*$/, "")
+    .trim();
+  return body ? { body, consumed } : undefined;
+}
 
 export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
   const rules: AtRule[] = [];
@@ -19,17 +54,19 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
   // completion timing cannot reorder conditioned sibling rules in the cascade.
   const resolvedRules = await Promise.all(
     rules.map(async (rule) => {
-      const classNames = splitClassTokens(expandVariantGroup(rule.params));
+      const group = readGroupApply(rule, directiveName);
+      const classNames = splitClassTokens(expandVariantGroup(expandClassGroups(group ? group.body : rule.params)));
       const parsed = await resolveApplyTokens(classNames, generator);
       const missing = missingApplyTokens(parsed);
       if (missing.length) throw rule.error(formatMissingApplyTokens(missing));
-      return { parsed, rule };
+      return { parsed, rule, consumed: group?.consumed ?? [] };
     }),
   );
 
-  for (const { parsed, rule } of resolvedRules) {
+  for (const { parsed, rule, consumed } of resolvedRules) {
     const hostRule = rule.parent;
     if (!hostRule) continue;
+    for (const node of consumed) node.remove();
 
     const source = rule.source;
 
