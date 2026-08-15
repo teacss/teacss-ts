@@ -101,6 +101,9 @@ describe("expandGroups", () => {
     expect(expandGroups("function f(): /*type*/ {a:string;b:number} {a();b()}")).toEqual("function f(): /*type*/ {a:string;b:number} {a();b()}");
     expect(expandGroups("function f(): // type\n {a:string;b:number} {a();b()}")).toEqual("function f(): // type\n {a:string;b:number} {a();b()}");
     expect(expandGroups("function f(): keyof {a:string;b:number} {a();b()}")).toEqual("function f(): keyof {a:string;b:number} {a();b()}");
+    expect(expandGroups("function f(): {a:string;b:{c:number}} {a();b()}")).toEqual("function f(): {a:string;b:{c:number}} {a();b()}");
+    expect(expandGroups("function f(): {a:{c:number};b:{d:string}} {a();b()}")).toEqual("function f(): {a:{c:number};b:{d:string}} {a();b()}");
+    expect(expandGroups("function f(): {a:string;b:{c:number}} { for (;;) { a() } }")).toEqual("function f(): {a:string;b:{c:number}} { for (;;) { a() } }");
     expect(expandGroups("function f(): T extends U ? {a:string} : never {a();b()}")).toEqual("function f(): T extends U ? {a:string} : never {a();b()}");
     expect(expandGroups("import type {Foo, Bar} from 'x'")).toEqual("import type {Foo, Bar} from 'x'");
     expect(expandGroups("export type {Foo, Bar}")).toEqual("export type {Foo, Bar}");
@@ -110,6 +113,7 @@ describe("expandGroups", () => {
     expect(expandGroups("const ok=x instanceof {a:1;b:2}")).toEqual("const ok=x instanceof {a:1;b:2}");
     expect(expandGroups('@dec class X { value="{p:4;m:2}@h"; }')).toEqual('@dec class X { value="p:4@h m:2@h"; }');
     expect(expandGroups('<div {...props} className="{p:4;m:2}@hover" />')).toEqual('<div {...props} className="p:4@hover m:2@hover" />');
+    expect(expandGroups('function f(): {a:string;b:{c:number}} { return "{p:4;m:2}@hover" }')).toEqual('function f(): {a:string;b:{c:number}} { return "p:4@hover m:2@hover" }');
   });
 
   test("preserves bare JavaScript blocks at program and statement boundaries", () => {

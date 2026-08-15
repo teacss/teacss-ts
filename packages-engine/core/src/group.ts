@@ -803,12 +803,19 @@ function applyRestrictedLineBoundary(state: HostExpressionState, braceDepth: num
   return true;
 }
 
-function applySemicolonBoundary(state: HostExpressionState): void {
+/**
+ * A `;` ends a statement, and a statement can never be mid-signature — so it
+ * discards the function whose body the scanner is still waiting for. Inside a
+ * return type (`{a:string;b:number}`) the same character separates members
+ * instead, and discarding there loses the record that turns the next `{` into
+ * that function's body.
+ */
+function applySemicolonBoundary(state: HostExpressionState, insideReturnType = false): void {
   state.labelCandidate = false;
   state.labelColon = -1;
   state.lastSignificant = ";";
   state.lastWord = "";
-  state.pendingFunctions.length = 0;
+  if (!insideReturnType) state.pendingFunctions.length = 0;
   state.restrictedLineStatement = false;
   state.statementStart = true;
   state.typeDeclaration = false;
@@ -1668,7 +1675,7 @@ function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, num
     if (!/\s/.test(char)) frame.expression.forceRegex = false;
     frame.expression.canEnd = updateExpressionEndState(code, index, frame.expression.canEnd, frame.expression);
     if (char === ";") {
-      applySemicolonBoundary(frame.expression);
+      applySemicolonBoundary(frame.expression, frame.braceKinds.at(-1) === "T");
       if (frame.braceKinds.length === 0) frame.declarationBoundary = index + 1;
     }
     index++;
@@ -2063,7 +2070,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
       if (!/\s/.test(ch)) hostExpression.forceRegex = false;
       hostExpression.canEnd = updateExpressionEndState(code, i, hostExpression.canEnd, hostExpression);
       if (ch === ";") {
-        applySemicolonBoundary(hostExpression);
+        applySemicolonBoundary(hostExpression, hostBraceKinds.at(-1) === "T");
         if (hostBraceKinds.length === 0) hostDeclarationBoundary = i + 1;
       }
       out += ch;
