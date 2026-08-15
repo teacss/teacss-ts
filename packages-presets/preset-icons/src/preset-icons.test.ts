@@ -1,6 +1,7 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import * as browserEntry from "./browser";
+import { bundledSpellingId } from "./bundled";
 import * as nodeEntry from "./index";
 import presetIcons, { type IconsAPI, icons } from "./index";
 
@@ -68,6 +69,52 @@ it("resolves every bundled collection in one generation", async () => {
   const { matched } = await generator.generate("icon:lucide-house icon:flagpack-jp icon:crypto-eth icon:carbon-sun", { preflights: false });
 
   expect([...matched].sort()).toEqual(["icon:carbon-sun", "icon:crypto-eth", "icon:flagpack-jp", "icon:lucide-house"]);
+});
+
+it("resolves the camelCase spelling of every bundled id, digits included", async () => {
+  // Guessing the kebab form back from the written name cannot work: once the
+  // case boundary is gone `barChart3` could be `bar-chart3` or `bar-chart-3`.
+  // These four used to be the failing half of that guess.
+  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+
+  const { matched } = await generator.generate("icon:carbon-addAlt icon:carbon-db2Database icon:lucide-barChart3 icon:lucide-arrowDown01 icon:carbon-bottles01Dash", { preflights: false });
+
+  expect([...matched].sort()).toEqual(["icon:carbon-addAlt", "icon:carbon-bottles01Dash", "icon:carbon-db2Database", "icon:lucide-arrowDown01", "icon:lucide-barChart3"]);
+});
+
+it("resolves a camelCase spelling to the same icon as its kebab id", async () => {
+  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+
+  const kebab = (await generator.generate("icon:carbon-add-alt", { preflights: false, minify: true })).css;
+  const camel = (await generator.generate("icon:carbon-addAlt", { preflights: false, minify: true })).css;
+
+  expect(kebab).toContain("data:image/svg+xml");
+  expect(camel.replace("icon\\:carbon-addAlt", "icon\\:carbon-add-alt")).toEqual(kebab);
+});
+
+it("resolves a shared camel spelling through the id with fewer separators", async () => {
+  // A camel spelling joins whatever it cannot separate, so `arrowDown01` reads
+  // as `arrow-down-01`, not `arrow-down-0-1`. Both render the same icon here —
+  // each pair is an id and its own alias — so this pins the choice, not the SVG.
+  const lucide = (await import("@iconify-json/lucide")).icons;
+  const carbon = (await import("@iconify-json/carbon")).icons;
+
+  expect(bundledSpellingId(lucide, "arrowDown01")).toEqual("arrow-down-01");
+  expect(bundledSpellingId(lucide, "arrowUp10")).toEqual("arrow-up-10");
+  expect(bundledSpellingId(lucide, "arrowDownAZ")).toEqual("arrow-down-az");
+  expect(bundledSpellingId(carbon, "navaidVorDme")).toEqual("navaid-vordme");
+
+  // Already joined, so the choice does not move.
+  expect(bundledSpellingId(lucide, "grid2x2Check")).toEqual("grid-2x2-check");
+  expect(bundledSpellingId(lucide, "rotate3d")).toEqual("rotate-3d");
+});
+
+it("accepts case and digit-joining but not an arbitrary re-hyphenation", async () => {
+  const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
+
+  const { matched } = await generator.generate("icon:carbon-Sun icon:carbon-rotate180 icon:carbon-add--alt icon:carbon-noSuchIcon", { preflights: false });
+
+  expect([...matched].sort()).toEqual(["icon:carbon-Sun", "icon:carbon-rotate180"]);
 });
 
 it("generates a bundled lucide icon without any loader configuration", async () => {

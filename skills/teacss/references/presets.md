@@ -41,6 +41,13 @@ and take the surrounding text color, while Flagpack flags and `crypto` coins kee
 colors and default to a background image.  Do not generate `i-lucide-sun`, `i-lucide:sun`,
 `icon:lucide:sun`, or custom prefixes.
 
+`<icon-name>` is the collection's own kebab-case id. Its camelCase spelling
+resolves to the same icon, including where digits absorb the separator, so
+`icon:carbon-add-alt` and `icon:carbon-addAlt` are one icon, as are
+`icon:lucide-bar-chart-3` and `icon:lucide-barChart3`. Prefer the kebab id.
+Nothing else resolves: an arbitrary re-hyphenation such as
+`icon:carbon-add--alt` emits no CSS.
+
 `lucide`, `carbon`, `flagpack`, and `crypto` are the only collections with
 bundled data. Another collection resolves only from data passed to `presetIcons({ collections })`; a
 collection with neither emits nothing.

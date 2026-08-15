@@ -91,7 +91,8 @@ Current language rules:
 - Presets own concrete utility names, theme values, condition aliases, and
   property-specific value grammars. Standard preset values prefer explicit CSS
   spellings. Icons use `icon:<collection>-<icon-name>`, optionally followed by
-  `?mask`, `?bg`, or `?auto`.
+  `?mask`, `?bg`, or `?auto`. `<icon-name>` is the collection's own kebab-case
+  id; its camelCase spelling resolves to the same icon, and nothing else does.
 - Official preset-owned shortcuts use bare keyword names without `:`; within
   official vocabulary, `:` remains the `property:value` separator. Core's
   custom shortcut mechanism remains syntax-neutral.
