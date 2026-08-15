@@ -56,6 +56,13 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15));}");
   });
 
+  it("wraps a single-string dropShadow entry, which is all `@custom` can produce", async () => {
+    // `@custom { --drop-shadow-brand: … }` is a documented namespace and can only
+    // yield a string; it used to throw `layers.map is not a function`.
+    const css = await getPreflightCSS({ preflight: true }, { dropShadow: { brand: "0 1px 2px rgb(0 0 0 / 0.2)" } as never });
+    expect(css).toBe(":where(:root){--drop-shadow-brand:drop-shadow(0 1px 2px rgb(0 0 0 / 0.2));}");
+  });
+
   it("emits the timing scale as --timing-<key> vars", async () => {
     // `timing:accelerate` references var(--timing-accelerate); the preflight must define it.
     const css = await getPreflightCSS({ preflight: true }, { timing: { accelerate: "cubic-bezier(0.4, 0, 1, 1)", tooltip: "cubic-bezier(0.16, 1, 0.3, 1)" } });

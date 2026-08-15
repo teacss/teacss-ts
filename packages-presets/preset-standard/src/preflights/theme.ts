@@ -67,7 +67,11 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
   if (dropShadow) {
     for (const [name, layers] of Object.entries(dropShadow)) {
       if (layers == null) continue;
-      base[name === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${name}`] = layers.map((l) => `drop-shadow(${l})`).join(" ");
+      // `@custom { --drop-shadow-<name>: … }` can only produce a string, and this
+      // is a documented `@custom` namespace, so a lone layer arrives unwrapped —
+      // the sibling shadow scales above already guard the same way.
+      const wrapped = (Array.isArray(layers) ? layers : [layers]).map((layer) => `drop-shadow(${layer})`).join(" ");
+      base[name === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${name}`] = wrapped;
     }
   }
 
