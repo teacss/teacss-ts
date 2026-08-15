@@ -1,6 +1,6 @@
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
-import { diagnoseCustom, type ScannedCustomBlock, scanCustomBlocks } from "@teacss/config";
+import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
 import { TextDocument } from "vscode-languageserver-textdocument";
@@ -348,7 +348,7 @@ export class TeacssLanguageService {
       const { ctx, code, doc: snapshot } = target;
 
       const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
-      const themeKeys = Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
+      const themeKeys = scaleThemeKeys(theme);
 
       const diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
         range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },

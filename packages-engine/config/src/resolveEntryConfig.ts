@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expandClassGroups, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { glob } from "tinyglobby";
-import { customToTheme } from "./customToTheme";
+import { customToTheme, scaleThemeKeys } from "./customToTheme";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
 import { resolvePresetGraph } from "./resolvePresets";
@@ -15,11 +15,6 @@ export interface ResolveEntryResult {
   hasTeacss: boolean;
   /** Absolute files that drive this config: followed `@import`s, `@source`-matched `.css`, and local preset modules. */
   sources: string[];
-}
-
-/** The theme's scale-namespace keys (drops `modes` / `defaultMode` and any non-object). */
-function scaleKeys(theme: Record<string, unknown>): string[] {
-  return Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
 }
 
 interface SourceDirectiveScan {
@@ -93,7 +88,7 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
   // Discover the theme's scale namespaces from the resolved presets, then map
   // @custom into a theme patch (deep-merged by the generator).
   const probe = await resolveConfig({ presets });
-  const themeKeys = scaleKeys(probe.theme as Record<string, unknown>);
+  const themeKeys = scaleThemeKeys(probe.theme as Record<string, unknown>);
   const { theme, unknown } = customToTheme(entry.custom, themeKeys);
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];

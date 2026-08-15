@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { customToTheme } from "./customToTheme";
+import { customToTheme, scaleThemeKeys } from "./customToTheme";
 import type { EntryCustomBlock } from "./parseEntry";
 
 const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily", "shadow", "insetShadow"];
@@ -84,6 +84,25 @@ describe("customToTheme — modes", () => {
     expect(Reflect.get(theme!.colors, "__proto__")).toEqual({ "500": "#123456" });
     expect(Object.hasOwn(theme!.modes, "__proto__")).toEqual(true);
     expect(Reflect.get(theme!.modes, "__proto__")).toEqual({ spacing: { DEFAULT: "1rem" } });
+  });
+});
+
+describe("scaleThemeKeys", () => {
+  test("keeps flat scales and the two-level colors scale", () => {
+    const theme = { colors: { red: { "500": "#f00" } }, spacing: { "1x": "4px" }, shadow: { px: ["0 1px red"] }, fontWeight: { "1x": 100 } };
+    expect(scaleThemeKeys(theme).sort()).toEqual(["colors", "fontWeight", "shadow", "spacing"]);
+  });
+
+  test("drops structural records, which `@custom` cannot address", () => {
+    // `--animation-keyframes` used to classify as known: it reported nothing,
+    // emitted nothing, and replaced the keyframe registry with a string.
+    const theme = { spacing: { "1x": "4px" }, animation: { keyframes: { spin: { from: { rotate: "0deg" } } }, durations: { spin: "1s" } } };
+    expect(scaleThemeKeys(theme)).toEqual(["spacing"]);
+  });
+
+  test("drops the mode bookkeeping keys and non-objects", () => {
+    const theme = { spacing: { "1x": "4px" }, modes: { dark: {} }, defaultMode: "light", preflights: null };
+    expect(scaleThemeKeys(theme)).toEqual(["spacing"]);
   });
 });
 

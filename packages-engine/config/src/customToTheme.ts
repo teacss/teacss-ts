@@ -30,6 +30,27 @@ export interface Namespace {
 }
 
 /** Build the var-prefix → theme-key table, longest prefix first so nested namespaces stay deterministic. */
+/**
+ * The theme keys `@custom` may write, i.e. the var scales.
+ *
+ * A scale maps a name straight to its value, so `--radius-pill` and
+ * `--shadow-brand` mean something. `animation` is a structural config record
+ * (`keyframes`, `durations`, `timingFns`, …) rather than a scale, and it was
+ * accepted only because it happens to be an object: `--animation-keyframes`
+ * classified as known, reported nothing, emitted nothing, and replaced the
+ * keyframe registry with a string, so every `animation:*` utility stopped
+ * matching. `colors` is the one scale that is deliberately two-level.
+ */
+export function scaleThemeKeys(theme: Record<string, unknown>): string[] {
+  return Object.keys(theme).filter((key) => {
+    if (key === "modes" || key === "defaultMode") return false;
+    const value = theme[key];
+    if (value == null || typeof value !== "object") return false;
+    if (key === "colors") return true;
+    return Object.values(value as Record<string, unknown>).every((entry) => entry == null || typeof entry === "string" || typeof entry === "number" || Array.isArray(entry));
+  });
+}
+
 export function buildNamespaces(themeKeys: string[]): Namespace[] {
   return themeKeys
     .map((key) => ({
