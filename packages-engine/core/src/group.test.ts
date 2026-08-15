@@ -677,6 +677,17 @@ describe("expandClassGroups", () => {
     expect(expandClassGroups("{ p:4 ; m:2 }@hover")).toEqual("p:4@hover m:2@hover");
   });
 
+  test("expands a group nested in a group body, keeping both condition chains", () => {
+    expect(expandClassGroups("{p:4;{m:2}@hover}@md")).toEqual("p:4@md m:2@hover@md");
+    expect(expandClassGroups("{p:4;{m:2}@hover;p:8}@md")).toEqual("p:4@md m:2@hover@md p:8@md");
+    expect(expandClassGroups("{{m:2}@hover}@md")).toEqual("m:2@hover@md");
+  });
+
+  test("keeps a literal whole while an enclosing nested group expands", () => {
+    expect(expandClassGroups('{p:4;{content:["{a;b}"]}@hover}@md')).toEqual('p:4@md content:["{a;b}"]@hover@md');
+    expect(expandClassGroups("{p:4;{custom:fn({a;b})}@hover}@md")).toEqual("p:4@md custom:fn({a;b})@hover@md");
+  });
+
   test("recovers valid groups after an unmatched literal in an earlier class token", () => {
     expect(expandClassGroups("x:[{a;b} p:4")).toEqual("x:[{a;b} p:4");
     expect(expandClassGroups("broken:fn( p:4 {m:2;mt:1}@hover")).toEqual("broken:fn( p:4 m:2@hover mt:1@hover");

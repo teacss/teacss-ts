@@ -126,6 +126,20 @@ describe("generate() group parity", () => {
     expect(result.css).toContain("::details-content");
   });
 
+  it("expands a group nested in a group body, keeping both condition chains", async () => {
+    const generator = await createGenerator({
+      rules: RULES,
+      variants: [
+        (matcher) => (matcher.endsWith("@[&::details-content]") ? { matcher: matcher.slice(0, -"@[&::details-content]".length), selector: (s) => `${s}::details-content` } : undefined),
+        (matcher) => (matcher.endsWith("@[&:hover]") ? { matcher: matcher.slice(0, -"@[&:hover]".length), selector: (s) => `${s}:hover` } : undefined),
+      ],
+    });
+    const result = await generator.generate(["{h:0;{overflow:hidden}@[&:hover]}@[&::details-content]"], { preflights: false, minify: true });
+
+    expect([...result.matched].sort()).toEqual(["h:0@[&::details-content]", "overflow:hidden@[&:hover]@[&::details-content]"]);
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
   it("keeps plain tokens and counted inputs intact", async () => {
     const generator = await createGenerator({ rules: RULES });
     const result = await generator.generate(["h:0", "overflow:hidden"], { preflights: false, minify: true });

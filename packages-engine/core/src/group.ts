@@ -2168,12 +2168,28 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
   return out;
 }
 
+/**
+ * A group body may hold another group. One pass expands the inner one and
+ * leaves the outer `{` in place, because a `{` inside a body ends the candidate
+ * — that guard is what keeps host object literals out. Repeating settles the
+ * outer group too; without it the leftover braces reach the whitespace split,
+ * which eats them and detaches the outer `@cond`.
+ *
+ * Each pass is a verbatim copy apart from the groups it expands, so an
+ * unchanged pass means nothing is left to expand and the loop stops.
+ */
+export const MAX_GROUP_NESTING = 5;
+
 /** Expand groups in host source, including groups nested in strings/arrays. */
 export function expandGroups(code: string): string {
   return expandHostGroups(code, "auto");
 }
 
-/** Internal source-aware entry used by the default extractor. */
+/**
+ * Internal source-aware entry used by the default extractor. One pass only:
+ * the extractor re-masks attached literals between rounds, and expanding
+ * again without that would read a literal the previous round kept whole.
+ */
 export function expandGroupsWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string {
   return expandHostGroups(code, jsxPolicy);
 }
@@ -2249,6 +2265,19 @@ function attachedClassFunctionRanges(code: string): readonly BracketRange[] {
 
 /** Expand groups in a class list while preserving braces inside attached literals. */
 export function expandClassGroups(code: string): string {
+  let expanded = expandClassGroupPass(code);
+  if (expanded === code) return expanded;
+
+  // Each pass re-reads the attached literals, so a nested group settles here.
+  for (let depth = 1; depth < MAX_GROUP_NESTING && expanded.includes("{"); depth++) {
+    const next = expandClassGroupPass(expanded);
+    if (next === expanded) break;
+    expanded = next;
+  }
+  return expanded;
+}
+
+function expandClassGroupPass(code: string): string {
   if (!code.includes("{")) return code;
 
   let out = "";

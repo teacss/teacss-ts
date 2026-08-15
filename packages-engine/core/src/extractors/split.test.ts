@@ -84,6 +84,15 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
     expect(splitCode("{custom:fn({a;b});p:4}@hover")).toEqual(["custom:fn({a;b})@hover", "p:4@hover"]);
     expect(splitCode('{custom:fn("x;{a;b}");p:4}@hover')).toEqual(['custom:fn("x;{a;b}")@hover', "p:4@hover"]);
   });
+
+  it("expands a group nested in a group body instead of shredding the outer one", () => {
+    expect(tokens('<div class="{p:4;{m:2}@hover}@md">')).toEqual(["<div", "class=", "p:4@md", "m:2@hover@md", ">"]);
+    expect(tokens('const c = "{p:4;{m:2}@hover}@md";')).toEqual(["const", "c", "=", "p:4@md", "m:2@hover@md"]);
+  });
+
+  it("protects an attached literal exposed by a nested group's expansion", () => {
+    expect(tokens('p:2 {p:4;{custom:fn("x;{a;b}")}@hover}@md')).toEqual(["p:2", "p:4@md", 'custom:fn("x;{a;b}")@hover@md']);
+  });
 });
 
 describe("splitCode — bracket regions survive the split", () => {

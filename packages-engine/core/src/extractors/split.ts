@@ -1,4 +1,4 @@
-import { expandGroupsWithJsxPolicy, type SourceJsxPolicy } from "../group";
+import { expandGroupsWithJsxPolicy, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
 import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
@@ -666,7 +666,23 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
 
   // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
-  code = expandGroupsWithJsxPolicy(code, jsxPolicy);
+  const expandedOnce = expandGroupsWithJsxPolicy(code, jsxPolicy);
+  // A group body may hold another group: that pass expanded the inner one and
+  // left the outer brace, so keep going until the text settles. Only a pass
+  // that expanded something can leave an outer group behind, so ordinary
+  // source — every file with a `{` in it — pays nothing for this. Each round
+  // re-masks first: an expansion can expose an attached literal the round
+  // before had no reason to protect, and expanding it would shred it.
+  const expandedGroup = expandedOnce !== code;
+  code = expandedOnce;
+  for (let round = 1; expandedGroup && round < MAX_GROUP_NESTING && code.includes("{"); round++) {
+    let masked = code;
+    if (masked.includes("[")) masked = maskBracketRegions(masked, skipMap);
+    if (masked.includes("(")) masked = maskAttachedParentheses(masked, skipMap);
+    const expanded = expandGroupsWithJsxPolicy(masked, jsxPolicy);
+    if (expanded === masked) break;
+    code = expanded;
+  }
   // Group expansion can expose bracket literals that previously looked like a
   // host object value (`{content:[…];…}`). Mask those on the expanded text too.
   if (code.includes("[")) code = maskBracketRegions(code, skipMap);

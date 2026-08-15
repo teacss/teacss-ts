@@ -992,6 +992,11 @@ describe("semantic merge — precise (default)", () => {
     expect(cn('content:["{a;b}"] {p:1;m:2}@hover custom:fn({c;d})')).toEqual('content:["{a;b}"] p:1@hover m:2@hover custom:fn({c;d})');
     expect(cn('{content:["{a;b}"];p:1}@hover')).toEqual('content:["{a;b}"]@hover p:1@hover');
   });
+
+  it("expands a group nested in a group body", () => {
+    expect(cn("{p:1;{m:2}@hover}@md")).toEqual("p:1@md m:2@hover@md");
+    expect(cn('{p:1;{content:["{a;b}"]}@hover}@md')).toEqual('p:1@md content:["{a;b}"]@hover@md');
+  });
 });
 
 describe("important cascade", () => {

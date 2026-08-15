@@ -4,7 +4,7 @@ import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVaria
 import { resolveConfig } from "./config";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
-import { expandGroups } from "./group";
+import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
@@ -337,7 +337,10 @@ function mergeShortcutVariantHandlers(innerHandlers: VariantHandler[], outerHand
 /**
  * Expand group syntax (`{a;b}@cond`) in explicit token-list inputs so
  * `generate()` validates the same forms the source scanner builds — a string
- * that works in a build must not report "no match" through the API.
+ * that works in a build must not report "no match" through the API. These are
+ * complete class tokens rather than host source, so the class-list expander is
+ * the one that reads them: it keeps an attached `[…]` literal whole and has no
+ * host block to mistake a group for.
  */
 function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens: T): T {
   let expanded: string[] | undefined;
@@ -348,7 +351,7 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
   }
   if (!expanded) return tokens;
   for (const token of expanded) {
-    const parts = splitClassTokens(expandGroups(token));
+    const parts = splitClassTokens(expandClassGroups(token));
     if (parts.length === 1 && parts[0] === token) continue;
     const count = isCountableSet(tokens) ? tokens.getCount(token) : 1;
     tokens.delete(token);

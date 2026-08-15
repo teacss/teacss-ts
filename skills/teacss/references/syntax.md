@@ -56,6 +56,18 @@ This expands to:
 bg-color:red-500@hover text-color:white@hover p:4@hover
 ```
 
+A group body may hold another group. The outer chain lands after the inner one:
+
+```txt
+{p:4;{m:2}@hover}@md
+```
+
+This expands to:
+
+```txt
+p:4@md m:2@hover@md
+```
+
 The group emits no CSS itself. Do not use spaces as group separators.
 
 ## Source Scanning
