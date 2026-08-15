@@ -39,6 +39,20 @@ it("resolves theme() inside @apply arbitrary values", async () => {
   expect(conditioned.toString()).not.toContain("theme(");
 });
 
+it("resolves a theme() fallback inside @apply arbitrary values", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()], theme: { colors: { brand: { 500: "#0f766e" } } } });
+
+  const present = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.500",#ff0000)]; }');
+  await transformDirectives(present, generator, {}, "test.css");
+  expect(present.toString()).toContain("background-color:#0f766e");
+  expect(present.toString()).not.toContain("theme(");
+
+  const missing = new MagicString('.btn{ @apply bg-color:[theme("colors.brand.900",#ff0000)]; }');
+  await transformDirectives(missing, generator, {}, "test.css");
+  expect(missing.toString()).toContain("background-color:#ff0000");
+  expect(missing.toString()).not.toContain("theme(");
+});
+
 it("preserves URL slashes inside an arbitrary @apply value", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply bg-image:[url(https://example.com/a.png)]; }");

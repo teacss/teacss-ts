@@ -27,7 +27,9 @@ export function transformThemeFn(code: string, theme: Record<string, any>, throw
     if (!call.valid) continue;
     if (!call.argument) throw new Error("theme() expect exact one argument, but got 0");
 
-    const value = transformThemeString(call.argument, theme, throwOnMissing);
+    // A declared fallback answers a missing key, so only a call without one reports.
+    const resolved = transformThemeString(call.argument, theme, call.fallback === undefined && throwOnMissing);
+    const value = resolved ?? (call.fallback === undefined ? undefined : transformThemeFn(call.fallback, theme, throwOnMissing));
     if (value !== undefined) {
       output.push(code.slice(copiedUntil, start), value);
       copiedUntil = call.end;
@@ -41,8 +43,47 @@ export function transformThemeFn(code: string, theme: Record<string, any>, throw
 
 interface ParsedThemeCall {
   argument: string;
+  /** The CSS after the argument's `,`, when the call declares a fallback. */
+  fallback?: string;
   end: number;
   valid: boolean;
+}
+
+interface ThemeArgumentScan {
+  /** Index of the `)` closing the call, or -1 when the call never closes. */
+  end: number;
+  /** Index of the first top-level `,`, or -1 when the call takes one argument. */
+  separator: number;
+}
+
+/** Scan a `theme()` argument list, keeping nested calls and strings whole. */
+function scanThemeArguments(code: string, start: number): ThemeArgumentScan {
+  let depth = 0;
+  let separator = -1;
+  let quote: string | undefined;
+
+  for (let cursor = start; cursor < code.length; cursor++) {
+    const character = code[cursor];
+    if (quote != null) {
+      if (character === "\\") cursor++;
+      else if (character === quote) quote = undefined;
+      continue;
+    }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "(") depth++;
+    else if (character === ")") {
+      if (depth === 0) return { end: cursor, separator };
+      depth--;
+    } else if (character === "," && depth === 0 && separator === -1) separator = cursor;
+  }
+
+  return { end: -1, separator: -1 };
+}
+
+function themeCallWithFallback(code: string, argument: string, fallbackStart: number, end: number): ParsedThemeCall {
+  const fallback = code.slice(fallbackStart, end).trim();
+  // A trailing comma declares no fallback, so a missing key still reports.
+  return fallback ? { argument, fallback, end: end + 1, valid: true } : { argument, end: end + 1, valid: true };
 }
 
 function parseThemeCall(code: string, start: number): ParsedThemeCall | undefined {
@@ -67,13 +108,18 @@ function parseThemeCall(code: string, start: number): ParsedThemeCall | undefine
     const argument = code.slice(argumentStart, cursor);
     cursor++;
     while (/\s/.test(code[cursor] ?? "")) cursor++;
-    if (code[cursor] !== ")") return { argument, end: skipMalformedThemeCall(code, cursor), valid: false };
-    return { argument, end: cursor + 1, valid: true };
+    if (code[cursor] === ")") return { argument, end: cursor + 1, valid: true };
+    if (code[cursor] !== ",") return { argument, end: skipMalformedThemeCall(code, cursor), valid: false };
+
+    const scan = scanThemeArguments(code, cursor + 1);
+    if (scan.end === -1) return undefined;
+    return themeCallWithFallback(code, argument, cursor + 1, scan.end);
   }
 
-  while (cursor < code.length && code[cursor] !== ")") cursor++;
-  if (cursor >= code.length) return undefined;
-  return { argument: code.slice(argumentStart, cursor).trim(), end: cursor + 1, valid: true };
+  const scan = scanThemeArguments(code, cursor);
+  if (scan.end === -1) return undefined;
+  if (scan.separator === -1) return { argument: code.slice(argumentStart, scan.end).trim(), end: scan.end + 1, valid: true };
+  return themeCallWithFallback(code, code.slice(argumentStart, scan.separator).trim(), scan.separator + 1, scan.end);
 }
 
 function skipMalformedThemeCall(code: string, cursor: number): number {

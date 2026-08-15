@@ -108,6 +108,35 @@ describe("transformThemeFn", () => {
     expect(transformThemeFn("color: theme(colors.blue)", theme, false)).toBe("color: theme(colors.blue)");
   });
 
+  it("resolves the key over a declared fallback", () => {
+    expect(transformThemeFn("color: theme(colors.red, #00f)", theme)).toBe("color: #f00");
+    expect(transformThemeFn("padding: theme('spacing.4', 2rem)", theme)).toBe("padding: 1rem");
+  });
+
+  it("uses the fallback for a missing key instead of throwing", () => {
+    expect(transformThemeFn("color: theme(colors.blue, #00f)", theme)).toBe("color: #00f");
+    expect(transformThemeFn('color: theme("colors.blue", #00f)', theme)).toBe("color: #00f");
+    expect(transformThemeFn("padding: theme(spacing.8, calc(1rem + 2px))", theme)).toBe("padding: calc(1rem + 2px)");
+  });
+
+  it("resolves a theme() call nested in the fallback", () => {
+    expect(transformThemeFn("color: theme(colors.blue, theme(colors.red))", theme)).toBe("color: #f00");
+  });
+
+  it("keeps a string fallback whole", () => {
+    expect(transformThemeFn('content: theme(colors.blue, ")")', theme)).toBe('content: ")"');
+  });
+
+  it("reads a trailing comma as no fallback", () => {
+    expect(() => transformThemeFn("color: theme(colors.blue,)", theme)).toThrow();
+    expect(() => transformThemeFn('color: theme("colors.blue",)', theme)).toThrow();
+  });
+
+  it("keeps a fallback call that never closes", () => {
+    expect(transformThemeFn("color: theme(colors.blue, #00f", theme)).toBe("color: theme(colors.blue, #00f");
+    expect(transformThemeFn('color: theme("colors.blue", #00f', theme)).toBe('color: theme("colors.blue", #00f');
+  });
+
   it("keeps an unfinished whitespace-heavy call responsive", () => {
     const code = `)theme(${" ".repeat(2_000)}`;
     const repeatedCalls = `)${"theme(".repeat(20_000)}`;
