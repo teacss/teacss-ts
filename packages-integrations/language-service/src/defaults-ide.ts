@@ -2,6 +2,10 @@ import { SKIP_END_COMMENT, SKIP_START_COMMENT } from "@teacss/core";
 
 const SKIP_COMMENT_MATCHER = new RegExp(`(//\\s*?${SKIP_START_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_START_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_START_COMMENT}\\s*?-->)[\\s\\S]*?(//\\s*?${SKIP_END_COMMENT}\\s*?|\\/\\*\\s*?${SKIP_END_COMMENT}\\s*?\\*\\/|<!--\\s*?${SKIP_END_COMMENT}\\s*?-->)`, "g");
 
+function isLineTerminator(ch: string | undefined): boolean {
+  return ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029";
+}
+
 function readQuoted(code: string, start: number, quote: string) {
   for (let i = start + 1; i < code.length; i++) {
     const ch = code[i];
@@ -10,6 +14,11 @@ function readQuoted(code: string, start: number, quote: string) {
       continue;
     }
     if (ch === quote) return i + 1;
+    // Only a template literal spans lines. An unterminated `'` or `"` is prose,
+    // not a string — the apostrophe in "Don't" — and running it to end of file
+    // dropped every comment after it from the mask, so the editor painted and
+    // hovered utilities that are only shown as examples.
+    if (quote !== "`" && isLineTerminator(ch)) return i;
   }
   return code.length;
 }

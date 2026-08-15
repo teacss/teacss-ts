@@ -273,4 +273,28 @@ describe("getIdeCommentRanges host awareness", () => {
     expect(getIdeCommentRanges(code, "/p/index.html")).toEqual([[0, 13]]);
     expect(getIdeCommentRanges(code, "/p/App.ts")).toEqual([]);
   });
+
+  it("keeps masking comments after a prose apostrophe", () => {
+    // `'` and `"` cannot hold a newline, so an unterminated one is prose.
+    const jsx = "<p>Don't forget</p>\n// TODO: replace m:2";
+    expect(getIdeCommentRanges(jsx, "/p/App.tsx")).toEqual([[20, 40]]);
+
+    const block = "<p>It's here</p>\n/* p:9 */";
+    expect(getIdeCommentRanges(block, "/p/App.tsx")).toEqual([[17, 26]]);
+
+    const html = "<p>Don't</p>\n<!-- m:2 -->";
+    expect(getIdeCommentRanges(html, "/p/index.html")).toEqual([[13, 25]]);
+  });
+
+  it("still skips comment syntax inside a real string", () => {
+    const single = "const a = '// not a comment';\n// real m:2";
+    expect(getIdeCommentRanges(single, "/p/App.tsx")).toEqual([[30, 41]]);
+
+    const escaped = "const a = 'it\\'s fine';\n// real m:2";
+    expect(getIdeCommentRanges(escaped, "/p/App.tsx")).toEqual([[24, 35]]);
+
+    // A template literal is the one quote that does span lines.
+    const template = "const a = `line1\n// not a comment\nline2`;\n// real m:2";
+    expect(getIdeCommentRanges(template, "/p/App.tsx")).toEqual([[42, 53]]);
+  });
 });
