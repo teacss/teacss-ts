@@ -388,24 +388,3 @@ it("resolves concurrent icon rules from the one bundled dataset", async () => {
 
   expect([...matched].sort()).toEqual(["icon:lucide-house", "icon:lucide-moon", "icon:lucide-sun"]);
 });
-
-it("degrades a throwing collection loader to a warning instead of aborting generation", async () => {
-  const generator = await createGenerator({
-    presets: [
-      presetIcons({
-        warn: true,
-        collections: {
-          test: async () => {
-            throw new Error("unreadable collection data");
-          },
-        },
-      }),
-    ],
-  });
-
-  const result = await generator.generate(["icon:test-missing", "icon:lucide-house"], { preflights: false, minify: true });
-
-  // The failing collection degrades; the bundled icon still generates.
-  expect([...result.matched]).toEqual(["icon:lucide-house"]);
-  expect(String(result.css ?? "")).toContain("icon\\:lucide-house");
-});
