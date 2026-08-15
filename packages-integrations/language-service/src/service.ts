@@ -12,6 +12,7 @@ import { ContextManager } from "./core/context";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { setBoundedMapValue } from "./utils/bounded-map";
 import { createSegmentClassifier } from "./utils/classifier";
+import { parseColorToRGBA } from "./utils/color";
 import { getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
 import { isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
 import { getTokenSegments, type SegmentClassifier, type TokenSegmentType, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
@@ -61,6 +62,20 @@ async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, 
  * truth the generator uses — so color values and breakpoints are recognized from
  * the user's theme rather than a hard-coded list.
  */
+/**
+ * Whether a picked color may replace this value wholesale. A swatch is offered
+ * for any token whose CSS holds a color anywhere, so a compound arbitrary value
+ * — `border:[1px_solid_#3b82f6]` — gets one too, and swapping the whole value
+ * would delete the width and style the user never touched. Only an arbitrary
+ * value that is *entirely* a color is safe to replace; a bare value such as
+ * `red-500` has no components to lose.
+ */
+function isWholeValueColor(value: string): boolean {
+  if (!value.startsWith("[") || !value.endsWith("]")) return true;
+  const decoded = value.slice(1, -1).replace(/\\?_/g, (match) => (match === "_" ? " " : "_"));
+  return parseColorToRGBA(decoded.trim()) !== undefined;
+}
+
 function getClassifier(generator: TeacssGenerator): SegmentClassifier {
   const cached = classifierCache.get(generator);
   if (cached?.config === generator.config) return cached.classifier;
@@ -455,8 +470,11 @@ export class TeacssLanguageService {
       const separator = base.indexOf(":");
       if (separator > 0) {
         const important = base.endsWith("!") ? "!" : "";
-        const newText = `${base.slice(0, separator)}:[${cssColor}]${important}${suffix}`;
-        return [{ label: newText, textEdit: { range, newText } }];
+        const value = base.slice(separator + 1, base.length - important.length);
+        if (isWholeValueColor(value)) {
+          const newText = `${base.slice(0, separator)}:[${cssColor}]${important}${suffix}`;
+          return [{ label: newText, textEdit: { range, newText } }];
+        }
       }
     }
     // Without token context, never offer a bare-CSS replacement over the

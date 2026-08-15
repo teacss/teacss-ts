@@ -507,6 +507,23 @@ it("keeps the utility token when the color picker commits a new color", async ()
   expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 }, range, "skeleton")).toEqual([{ label: "skeleton", textEdit: { range, newText: "skeleton" } }]);
 });
 
+it("leaves a compound arbitrary value alone when the color picker commits", async () => {
+  const { service } = await sharedWorkspace();
+  const range = { start: { line: 0, character: 12 }, end: { line: 0, character: 30 } };
+  const picked = { red: 0.25, green: 0.5, blue: 0.75, alpha: 1 };
+
+  // A swatch is offered for any token whose CSS holds a color anywhere, so these
+  // get one too — but the color is one component, and swapping the whole value
+  // would delete the width, style, and offsets the user never touched.
+  for (const token of ["border:[1px_solid_#3b82f6]", "box-shadow:[0_0_2px_#3b82f6]", "outline:[2px_dashed_red]"]) {
+    expect(service.getColorPresentations(picked, range, token)).toEqual([{ label: token, textEdit: { range, newText: token } }]);
+  }
+
+  // An arbitrary value that is entirely a color still swaps.
+  expect(service.getColorPresentations(picked, range, "bg-color:[rgb(0_0_0)]")).toEqual([{ label: "bg-color:[#4080bf]", textEdit: { range, newText: "bg-color:[#4080bf]" } }]);
+  expect(service.getColorPresentations(picked, range, "bg-color:[#3b82f6]!@hover")).toEqual([{ label: "bg-color:[#4080bf]!@hover", textEdit: { range, newText: "bg-color:[#4080bf]!@hover" } }]);
+});
+
 it("logs repeated document-color failures once", async () => {
   const { root, service } = await sharedWorkspace();
   sharedSettings.colorPreview = true;
