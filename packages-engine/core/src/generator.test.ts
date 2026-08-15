@@ -2624,6 +2624,44 @@ test("parent blocks keep explicit, numeric media-width, and lexical ordering", a
   expect(css.indexOf("@media (min-width: 100rem)") < css.indexOf("@media (min-width: 1px)")).toEqual(true);
 });
 
+test("parent block order does not depend on the order tokens arrive in", async () => {
+  const parents: Record<string, string> = {
+    "min-sm": "@media (min-width: 520px)",
+    "min-lg": "@media (min-width: 1640px)",
+    "not-md": "@media not (min-width: 1024px)",
+    portrait: "@media (orientation: portrait)",
+    "container-xl": "@container (min-width: 36rem)",
+    supports: "@supports (display: grid)",
+  };
+  const build = async () =>
+    createGenerator({
+      rules: [["stable", { color: "red" }]],
+      variants: [
+        (matcher) => {
+          const separator = matcher.indexOf(":");
+          const parent = parents[matcher.slice(0, separator)];
+          return parent ? { matcher: matcher.slice(separator + 1), parent } : undefined;
+        },
+      ],
+    });
+
+  const tokens = Object.keys(parents).map((name) => `${name}:stable`);
+  const emit = async (list: string[]) => (await (await build()).generate(new Set(list), { preflights: false, minify: true })).css;
+
+  // A width query cannot be compared to a non-width parent numerically, so it
+  // used to fall back to lexical order — a relation with cycles, which let
+  // Array#sort return a different cascade for a different insertion order.
+  const reference = await emit(tokens);
+  expect(await emit([...tokens].reverse())).toEqual(reference);
+  expect(await emit([tokens[3], tokens[0], tokens[5], tokens[1], tokens[4], tokens[2]])).toEqual(reference);
+  expect(await emit([tokens[4], tokens[2], tokens[1], tokens[5], tokens[3], tokens[0]])).toEqual(reference);
+
+  // Width queries stay mobile-first among themselves and land after the rest.
+  expect(reference.indexOf("@media (min-width: 520px)") < reference.indexOf("@media (min-width: 1640px)")).toEqual(true);
+  expect(reference.indexOf("@supports (display: grid)") < reference.indexOf("@media (min-width: 520px)")).toEqual(true);
+  expect(reference.indexOf("@media not (min-width: 1024px)") < reference.indexOf("@media (min-width: 520px)")).toEqual(true);
+});
+
 test("media parent ordering is ASCII case-insensitive", async () => {
   const generator = await createGenerator({
     rules: [["stable", { color: "red" }]],

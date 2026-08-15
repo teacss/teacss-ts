@@ -84,6 +84,12 @@ export interface PreparedGeneratorConfig<Theme extends object = object> {
  * keep their existing (lexicographic) ordering.
  */
 function mediaWidthSortKey(parent: string): number | null {
+  // Only a plain `@media` width query earns a key, as the comment above says.
+  // `@container (min-width: …)` is not a media query, and `@media not (…)`
+  // matches the complement of its width, so ordering either one by that number
+  // places it wrong — and mixing them into the numeric group is what let the
+  // comparison cycle.
+  if (!/^@media\b/i.test(parent) || /\bnot\b/i.test(parent)) return null;
   const min = parent.match(/\(\s*min-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
   if (min) return mediaLengthToPx(min[1], min[2]);
   const max = parent.match(/\(\s*max-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
@@ -414,6 +420,15 @@ function compareParents(parentOrders: Map<string, number>, a: string, b: string)
   if (explicit) return explicit;
   const ka = mediaWidthSortKey(a);
   const kb = mediaWidthSortKey(b);
+  // Comparing a width query against a non-width parent lexically made this
+  // relation intransitive: A could precede B numerically while B preceded C and
+  // C preceded A lexically. `Array#sort` is then free to return different orders
+  // for different insertion orders, and since blocks are collected in token
+  // order, the emitted cascade depended on where class names sat in the scanned
+  // source. Keeping the two groups apart is what makes this a strict weak
+  // ordering — and width queries come last, so the mobile-first cascade they
+  // exist to express has the final word.
+  if ((ka == null) !== (kb == null)) return ka == null ? -1 : 1;
   if (ka != null && kb != null && ka !== kb) return ka - kb;
   return compareCodeUnits(a, b);
 }
