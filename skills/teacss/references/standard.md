@@ -222,6 +222,7 @@ The complete Standard no-colon vocabulary is:
 ```txt
 hstack vstack centered inline-centered
 truncate skeleton
+chevron-up chevron-down chevron-left chevron-right
 sr-only sr-visible
 transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list
@@ -242,6 +243,7 @@ Do not infer another bare token from a CSS keyword.
 | `inline-centered` | `d:inline-flex align-items:center justify-content:center` |
 | `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
 | `skeleton` | visual loading-placeholder reset and animation |
+| `chevron-up`, `chevron-down`, `chevron-left`, `chevron-right` | draw a directional chevron on `::after` from a square's right and bottom borders; the mark takes the surrounding text color |
 | `sr-only` | visually hide content while keeping it readable by assistive technology |
 | `sr-visible` | restore static position, auto size, visible overflow, and normal wrapping |
 | `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` | expand to `transition-property:<preset> transition-timing:ease transition-duration:150` |

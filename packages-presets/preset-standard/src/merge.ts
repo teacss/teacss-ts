@@ -140,6 +140,7 @@ const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "s
 const layoutShortcutGroup = atomGroup(standardAtom("shortcut", "layout"));
 const transitionShortcutGroup = atomGroup(standardAtom("shortcut", "transition"));
 const screenReaderShortcutGroup = atomGroup(standardAtom("shortcut", "screen-reader"));
+const chevronShortcutGroup = atomGroup(standardAtom("shortcut", "chevron"));
 
 const declarationGroups = nullRecord<readonly string[] | null>({
   "space-x": atomGroup(standardAtom("space", "x", "value")),
@@ -185,6 +186,12 @@ const exactKeywordGroups = nullRecord({
   "transition-transform": transitionShortcutGroup,
   "sr-only": screenReaderShortcutGroup,
   "sr-visible": screenReaderShortcutGroup,
+  // One direction per element: the mark is a single `::after`, so a later
+  // chevron replaces an earlier one instead of fighting it over `rotate`.
+  "chevron-up": chevronShortcutGroup,
+  "chevron-down": chevronShortcutGroup,
+  "chevron-left": chevronShortcutGroup,
+  "chevron-right": chevronShortcutGroup,
   // One reset profile per element: a later profile replaces an earlier one,
   // while direct utilities stay untouched so the cascade resolves them.
   "reset-heading": resetProfileGroup,

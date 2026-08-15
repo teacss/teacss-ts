@@ -69,6 +69,22 @@ describe("shortcuts", () => {
       font-family:sans@[:where([data-inline-skeleton])]
     `,
       ],
+      [
+        "chevron-up",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:225@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+      ],
+      [
+        "chevron-down",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:45@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+      ],
+      [
+        "chevron-left",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:135@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+      ],
+      [
+        "chevron-right",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:315@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+      ],
     ]);
   });
 

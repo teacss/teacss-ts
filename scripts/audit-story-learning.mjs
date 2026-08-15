@@ -117,6 +117,16 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-reset-profile", count: 8 }],
   },
   {
+    storyPath: "stories/shortcuts/chevron.stories.tsx",
+    exportName: "Chevron",
+    displayName: "chevron",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["chevron-up", "chevron-down", "chevron-left", "chevron-right"],
+    minimumMarkers: [{ marker: "data-chevron-shortcut", count: 4 }],
+  },
+  {
     storyPath: "stories/shortcuts/skeleton.stories.tsx",
     exportName: "Skeleton",
     displayName: "skeleton",

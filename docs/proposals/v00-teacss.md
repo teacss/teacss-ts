@@ -46,6 +46,7 @@ Current language rules:
   can add names. The standard preset currently owns the
   `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
   `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
+  four `chevron-*` directional marks, the
   `sr-only` / `sr-visible` screen-reader shortcuts, the six `transition-*`
   transition presets, the eight `reset-*` element profiles, the
   three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, and the

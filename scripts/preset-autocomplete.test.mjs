@@ -83,6 +83,10 @@ describe("preset-standard autocomplete", () => {
 
     expect(bareUtilities).toEqual([
       "centered",
+      "chevron-down",
+      "chevron-left",
+      "chevron-right",
+      "chevron-up",
       "divide-x",
       "divide-y",
       "hstack",
@@ -116,6 +120,7 @@ describe("preset-standard autocomplete", () => {
     ]);
     const documentedBareTokens = `hstack vstack centered inline-centered
 truncate skeleton
+chevron-up chevron-down chevron-left chevron-right
 sr-only sr-visible
 transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list

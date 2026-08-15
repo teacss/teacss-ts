@@ -151,6 +151,32 @@ so components remain responsible for `aria-busy`, `aria-hidden`, `inert`, and
 replacement-content behavior where appropriate. There are no `skeleton:*`
 variants or compatibility aliases.
 
+## Chevron Shortcuts
+
+`chevron-up`, `chevron-down`, `chevron-left`, and `chevron-right` draw a
+directional mark on the element's `::after`: a square showing only its right and
+bottom borders, so the visible ink is one corner, rotated until that corner
+points where the name says. The corner rests pointing south-east and `rotate`
+turns clockwise, so `chevron-down` is 45deg and each further quarter turn moves
+one step round.
+
+```html
+<span class="chevron-right">Continue</span>
+```
+
+`border-color` is `currentColor`, so the mark follows the surrounding text
+color, and `display:inline-block` sizes it on an ordinary inline host rather
+than only inside a flex row. It carries no spacing, opacity, or size beyond the
+square — compose those with ordinary utilities:
+
+```html
+<span class="hstack gap:2x chevron-down opacity:80">More</span>
+```
+
+`transition-property:transform` covers `rotate` in this preset, so a state that
+re-rotates the mark animates, and `motion-reduce` turns that off. One direction
+applies per element: `cn("chevron-up", "chevron-down")` keeps only the later.
+
 ## Preflight
 
 The standard preset emits a low-specificity foundational reset and its theme
@@ -252,6 +278,7 @@ Bare keywords are a closed standard-preset vocabulary:
 ```txt
 hstack vstack centered inline-centered
 truncate skeleton
+chevron-up chevron-down chevron-left chevron-right
 sr-only sr-visible
 transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list
