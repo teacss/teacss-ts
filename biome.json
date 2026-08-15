@@ -22,6 +22,9 @@
   },
   "linter": {
     "rules": {
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      },
       "suspicious": {
         "noThenProperty": "off"
       }
