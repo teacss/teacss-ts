@@ -78,7 +78,7 @@ const preview: Preview = {
             "navigations",
           ],
           "articles",
-          ["article", "zh", "zh-vertical"],
+          ["base", "zh", "zh-vertical"],
           "*",
         ],
         // No `method` → within each category, stories keep their CSF export order,

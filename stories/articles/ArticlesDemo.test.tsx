@@ -6,7 +6,7 @@ describe("ArticlesDemo", () => {
   it("keeps Core examples focused on one editorial article template", () => {
     const html = renderToStaticMarkup(<ArticlesDemo />);
 
-    expect(html.includes(">article</h2>")).toEqual(true);
+    expect(html.includes(">base</h2>")).toEqual(true);
     expect(html.includes('data-article-template=""')).toEqual(true);
     expect(html.includes('<article data-article-template="" class="article:base">')).toEqual(true);
     expect(html.includes('data-demo-section-row=""')).toEqual(false);

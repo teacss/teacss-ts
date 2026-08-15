@@ -6,7 +6,7 @@ const mediaPreview = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 export function ArticlesDemo(): ReactNode {
   return (
     <DemoCanvas
-      title="article"
+      title="base"
       intro={
         <>
           The articles preset supplies the fixed semantic-descendant utility <code>article:base</code> with zero-specificity selectors. Compose width, centering, root scale, inherited color, responsive changes, and descendant overrides with normal utilities. Its selector model follows{" "}
