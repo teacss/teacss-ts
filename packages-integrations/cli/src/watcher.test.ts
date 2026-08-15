@@ -227,8 +227,10 @@ it("processes every watcher task in arrival order", async () => {
 
 async function waitFor(check: () => boolean) {
   // Poll at a short interval: watcher cycles finish on debounce boundaries, so
-  // a coarse poll only adds dead time to every watch test.
-  for (let attempt = 0; attempt < 1_500; attempt++) {
+  // a coarse poll only adds dead time to every watch test. The attempt count
+  // bounds a hang rather than asserting latency — native watch events arrive
+  // late under the 12-way parallel suite, so it is generous on purpose.
+  for (let attempt = 0; attempt < 4_500; attempt++) {
     if (check()) return;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
