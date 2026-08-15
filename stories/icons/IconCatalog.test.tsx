@@ -1,0 +1,92 @@
+import { describe, expect, it } from "bun:test";
+import { icons as carbon } from "@iconify-json/carbon";
+import { icons as cryptocurrency } from "@iconify-json/cryptocurrency-color";
+import { icons as flagpack } from "@iconify-json/flagpack";
+import { icons as lucide } from "@iconify-json/lucide";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CarbonDemo } from "./CarbonDemo";
+import { CryptocurrencyDemo } from "./CryptocurrencyDemo";
+import { FlagpackDemo } from "./FlagpackDemo";
+import { collectionEntries } from "./IconCatalog";
+import { LucideDemo } from "./LucideDemo";
+
+describe("collectionEntries", () => {
+  it("lists every visible icon plus its aliases, sorted", () => {
+    const entries = collectionEntries(lucide);
+    const names = entries.map((entry) => entry.name);
+
+    expect(names.includes("house")).toEqual(true);
+    // `alarm-check` is an alias of `alarm-clock-check`.
+    const alias = entries.find((entry) => entry.name === "alarm-check");
+    expect(alias?.aliasOf).toEqual("alarm-clock-check");
+    expect(alias?.body).toEqual(lucide.icons["alarm-clock-check"].body);
+    expect([...names].sort((left, right) => left.localeCompare(right))).toEqual(names);
+  });
+
+  it("leaves out the deprecated spellings the set hides", () => {
+    const hidden = Object.entries(lucide.icons)
+      .filter(([, icon]) => (icon as { hidden?: boolean }).hidden)
+      .map(([name]) => name);
+    const names = new Set(collectionEntries(lucide).map((entry) => entry.name));
+
+    expect(hidden.length > 0).toEqual(true);
+    expect(hidden.some((name) => names.has(name))).toEqual(false);
+  });
+});
+
+describe("icon catalogs", () => {
+  it("renders every lucide icon as a copy button carrying the class name", () => {
+    const html = renderToStaticMarkup(<LucideDemo />);
+    const entries = collectionEntries(lucide);
+
+    expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
+    expect((html.match(/data-icon-cell=/g) ?? []).length).toEqual(entries.length);
+    expect(html.includes('aria-label="icon:lucide-house"')).toEqual(true);
+    expect(html.includes('title="icon:lucide-house"')).toEqual(true);
+    expect(html.includes('viewBox="0 0 24 24"')).toEqual(true);
+  });
+
+  it("renders every flagpack icon on its own aspect ratio", () => {
+    const html = renderToStaticMarkup(<FlagpackDemo />);
+    const entries = collectionEntries(flagpack);
+
+    expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
+    expect(html.includes('aria-label="icon:flagpack-nl"')).toEqual(true);
+    expect(html.includes('viewBox="0 0 32 24"')).toEqual(true);
+  });
+
+  it("renders every crypto icon, including ids starting with a digit", () => {
+    const html = renderToStaticMarkup(<CryptocurrencyDemo />);
+    const entries = collectionEntries(cryptocurrency);
+
+    expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
+    expect(html.includes('aria-label="icon:crypto-btc"')).toEqual(true);
+    expect(html.includes('aria-label="icon:crypto-0xbtc"')).toEqual(true);
+    expect(html.includes('viewBox="0 0 32 32"')).toEqual(true);
+    // Coins carry their own brand colors rather than currentColor.
+    expect(html.includes("#F7931A")).toEqual(true);
+  });
+
+  it("renders every carbon icon", () => {
+    const html = renderToStaticMarkup(<CarbonDemo />);
+    const entries = collectionEntries(carbon);
+
+    expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
+    expect(html.includes('aria-label="icon:carbon-sun"')).toEqual(true);
+    expect(html.includes('viewBox="0 0 32 32"')).toEqual(true);
+  });
+
+  it("names an alias after itself and points at what it aliases", () => {
+    const html = renderToStaticMarkup(<LucideDemo />);
+
+    expect(html.includes('aria-label="icon:lucide-alarm-check — alias of alarm-clock-check"')).toEqual(true);
+  });
+
+  // The class name is a tooltip and an accessible name, never a visible label:
+  // that is what keeps the grid dense.
+  it("shows no class name as visible text", () => {
+    const html = renderToStaticMarkup(<FlagpackDemo />);
+
+    expect(html.includes(">icon:flagpack-")).toEqual(false);
+  });
+});

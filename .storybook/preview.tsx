@@ -33,6 +33,8 @@ const preview: Preview = {
         order: [
           "concept",
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
+          "icons",
+          ["lucide", "carbon", "flagpack", "crypto"],
           "shortcuts",
           ["layout", "truncate", "skeleton", "reset"],
           "standard",
