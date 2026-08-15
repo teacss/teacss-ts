@@ -7,7 +7,10 @@ import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
 import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFile, isWatchPathRelevant, planWatchRootReconciliation, resolveConfigWatchFiles, resolveExistingWatchRoots, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
-setDefaultTimeout(10_000);
+// Bounds a hang, not a latency target: these tests wait on native filesystem
+// watch events, which the 12-way parallel suite delays well past the ~6s this
+// file takes on its own.
+setDefaultTimeout(30_000);
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {

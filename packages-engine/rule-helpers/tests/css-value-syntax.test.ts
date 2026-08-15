@@ -120,4 +120,12 @@ describe("CSS color facade", () => {
     // device-cmyk() has no relative form.
     expect(isCssColorValue("device-cmyk(from red c m y k)")).toEqual(false);
   });
+
+  it("keeps each HDR color space to its own relative channel names", () => {
+    expect(isCssColorValue("jzczhz(from red j c h)")).toEqual(true);
+    expect(isCssColorValue("jzazbz(from red j a b)")).toEqual(true);
+    expect(isCssColorValue("ictcp(from red i ct cp)")).toEqual(true);
+    // `l` belongs to lch, not jzczhz.
+    expect(isCssColorValue("jzczhz(from red l c h)")).toEqual(false);
+  });
 });
