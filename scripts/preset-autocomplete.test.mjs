@@ -115,12 +115,17 @@ describe("preset-standard autocomplete", () => {
       "transition-opacity",
       "transition-shadow",
       "transition-transform",
+      "triangle-down",
+      "triangle-left",
+      "triangle-right",
+      "triangle-up",
       "truncate",
       "vstack",
     ]);
     const documentedBareTokens = `hstack vstack centered inline-centered
 truncate skeleton
 chevron-up chevron-down chevron-left chevron-right
+triangle-up triangle-down triangle-left triangle-right
 sr-only sr-visible
 transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 reset-heading reset-list

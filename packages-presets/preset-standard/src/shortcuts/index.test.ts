@@ -71,20 +71,24 @@ describe("shortcuts", () => {
       ],
       [
         "chevron-up",
-        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:225@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:225@::after",
       ],
       [
         "chevron-down",
-        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:45@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:45@::after",
       ],
       [
         "chevron-left",
-        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:135@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:135@::after",
       ],
       [
         "chevron-right",
-        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:315@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after",
+        "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after border-style:solid@::after border-t-width:0@::after border-l-width:0@::after border-r-width:2@::after border-b-width:2@::after border-color:current@::after rotate:315@::after",
       ],
+      ["triangle-up", "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after bg-color:current@::after clip-path:[polygon(50%_0,100%_100%,0_100%)]@::after"],
+      ["triangle-down", "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after bg-color:current@::after clip-path:[polygon(0_0,100%_0,50%_100%)]@::after"],
+      ["triangle-left", "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after bg-color:current@::after clip-path:[polygon(0_50%,100%_0,100%_100%)]@::after"],
+      ["triangle-right", "content:empty@::after d:inline-block@::after flex-shrink:0@::after w:2@::after h:2@::after transition-property:transform@::after transition-duration:200@::after transition:none@motion-reduce@::after bg-color:current@::after clip-path:[polygon(0_0,100%_50%,0_100%)]@::after"],
     ]);
   });
 
