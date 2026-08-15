@@ -137,3 +137,66 @@ describe("color mode preflights", () => {
     expect(pf).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 });
+
+describe("unmatched diagnostics against the real vocabulary", () => {
+  // Core's own test for this contract builds an 8-rule toy generator, where no
+  // short word has a neighbour. Standard declares ~1000 prefixes, which is the
+  // condition the contract is actually about.
+  const noise = [
+    "word:word",
+    "fix:later",
+    "use:action",
+    "type:string",
+    "name:value",
+    "state:open",
+    "role:button",
+    "lang:en",
+    "let:item",
+    "bind:value",
+    "v-on:click",
+    "xlink:href",
+    "slot:content",
+    "aria:label",
+    "top:left",
+    "min:max",
+    "from:to",
+    "src:image",
+    "dir:ltr",
+    "key:val",
+    "id:main",
+    "ref:node",
+    "class:active",
+    "style:none",
+    "href:link",
+    "rel:next",
+    "for:input",
+    "tag:div",
+    "url:path",
+    "node:fs",
+    "bun:test",
+    "todo:fixme",
+    "step:one",
+  ];
+
+  test("unrelated word:word source text is never reported", async () => {
+    const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
+    const result = await gen.generate(noise, { preflights: false });
+
+    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual([]);
+  });
+
+  test("`unmatched: error` does not throw on that text", async () => {
+    // The docs recommend this mode for CI, so a false positive fails a build.
+    const gen = await createGenerator({ presets: [presetStandard()], unmatched: "error", warn: false });
+    expect((await gen.generate(noise, { preflights: false })).css).toEqual("");
+  });
+
+  test("a real near-miss is still reported", async () => {
+    const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
+    const result = await gen.generate(["justify-contnt:center", "letter-spacng:1x"], { preflights: false });
+    const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
+
+    expect(byToken.get("justify-contnt:center")?.[0]).toEqual("justify-content:center");
+    expect(byToken.get("letter-spacng:1x")?.[0]).toEqual("letter-spacing:1x");
+  });
+});

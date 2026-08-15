@@ -80,6 +80,46 @@ describe("generate() diagnostics", () => {
     expect(result.diagnostics.unmatched).toEqual([]);
   });
 
+  it("stays silent on word:word noise against a vocabulary large enough to neighbour it", async () => {
+    // The toy RULES above cannot catch this: a real preset declares ~1000
+    // prefixes, and at edit distance 2 every short English word lands next to
+    // one — `use`→`rule`, `fix`→`flex`, `let`→`flex` — while four aligned
+    // letters make `word`, `name`, `type`, and `state` affixes of real names.
+    const vocabulary: [string, Record<string, string>][] = [
+      ["rule:a", { a: "1" }],
+      ["flex:a", { a: "1" }],
+      ["vis:a", { a: "1" }],
+      ["pos:a", { a: "1" }],
+      ["rd:a", { a: "1" }],
+      ["word-spacing:a", { a: "1" }],
+      ["word-break:a", { a: "1" }],
+      ["anchor-name:a", { a: "1" }],
+      ["mask-type:a", { a: "1" }],
+      ["bookmark-state:a", { a: "1" }],
+      ["font-language-override:a", { a: "1" }],
+    ];
+    const generator = await createGenerator({ rules: vocabulary, unmatched: "warn", warn: false });
+    const noise = ["word:word", "fix:later", "use:action", "type:string", "name:value", "state:open", "role:button", "lang:en", "let:item", "top:left"];
+    const result = await generator.generate(noise, { preflights: false });
+
+    expect(result.diagnostics.unmatched).toEqual([]);
+  });
+
+  it("still diagnoses a real typo and a segment-aligned near-miss", async () => {
+    const vocabulary: [string, Record<string, string>][] = [
+      ["justify-content:center", { "justify-content": "center" }],
+      ["overscroll-behavior:contain", { "overscroll-behavior": "contain" }],
+      ["text-decoration-line:underline", { "text-decoration-line": "underline" }],
+    ];
+    const generator = await createGenerator({ rules: vocabulary, unmatched: "warn", warn: false });
+    const result = await generator.generate(["justify-contnt:center", "overscroll:contain", "decoration-line:underline"], { preflights: false });
+    const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
+
+    expect(byToken.get("justify-contnt:center")?.[0]).toEqual("justify-content:center");
+    expect(byToken.get("overscroll:contain")?.[0]).toEqual("overscroll-behavior:contain");
+    expect(byToken.get("decoration-line:underline")?.[0]).toEqual("text-decoration-line:underline");
+  });
+
   it("does not diagnose a token whose exact static rule matched but emitted nothing, and never suggests the token itself", async () => {
     const generator = await createGenerator({ rules: [...RULES, ["empty:body", {}] as [string, Record<string, string>]], unmatched: "warn", warn: false });
     const result = await generator.generate(["empty:body"], { preflights: false });

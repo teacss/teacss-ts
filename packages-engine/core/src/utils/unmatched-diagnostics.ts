@@ -19,6 +19,18 @@ const TOKEN_PREFIX_RE = /^[a-z][a-z0-9-]*$/;
 const MAX_SUGGESTIONS = 3;
 const MAX_EDIT_DISTANCE = 2;
 const MIN_SHARED_AFFIX = 4;
+/**
+ * The unknown-prefix scan is where non-TeaCSS source text lands, and a known
+ * prefix is the only thing that proves TeaCSS intent. Against Standard's ~1000
+ * prefixes a distance of 2 puts every short English word next to something —
+ * `use`→`rule`, `fix`→`flex`, `let`→`flex`, `word`→`rd` — so a prefix nobody
+ * declared has to look structurally like one: long enough that a single edit
+ * reads as a typo rather than a coincidence, or sharing a whole segment run.
+ * The value scan behind a known prefix keeps the looser gate.
+ */
+const MIN_SINGLE_SEGMENT_AFFIX = 6;
+const UNKNOWN_PREFIX_GATE: NearMissGate = { minAffix: MIN_SHARED_AFFIX, maxDistance: 1, minDistanceLength: 6, segmentAffix: true };
+const KNOWN_PREFIX_VALUE_GATE: NearMissGate = { minAffix: 3, maxDistance: MAX_EDIT_DISTANCE, minDistanceLength: 0, segmentAffix: false };
 /** Unknown prefixes shorter than this never enter the near-miss scan: object
  * literals (`a:1`) and single-letter noise would otherwise match everything. */
 const MIN_UNKNOWN_PREFIX_LENGTH = 3;
@@ -141,14 +153,43 @@ function sharedPrefixLength(a: string, b: string): number {
   return length;
 }
 
+interface NearMissGate {
+  /** Shortest shared affix worth scoring. */
+  minAffix: number;
+  /** Largest edit distance that still counts as a typo. */
+  maxDistance: number;
+  /** Below this length an edit-distance hit is coincidence, not a typo. */
+  minDistanceLength: number;
+  /** Require the shared affix to be a whole segment run, not four aligned letters. */
+  segmentAffix: boolean;
+}
+
+/**
+ * Whether `shorter` is a segment-aligned affix of `longer` substantial enough to
+ * read as an attempt at the same name. `overscroll` of `overscroll-behavior` and
+ * `decoration-line` of `text-decoration-line` do. `word` of `word-spacing`,
+ * `name` of `anchor-name`, and `type` of `mask-type` do not — a short single
+ * segment is an ordinary English word that happens to line up, which is exactly
+ * the `word:word` noise the contract rules out.
+ */
+function isSegmentAffix(shorter: string, longer: string): boolean {
+  const aligned = longer.startsWith(shorter) ? longer[shorter.length] === "-" : longer.endsWith(shorter) && longer[longer.length - shorter.length - 1] === "-";
+  return aligned && (shorter.includes("-") || shorter.length >= MIN_SINGLE_SEGMENT_AFFIX);
+}
+
 /** Near-miss score, lower is better; undefined when the pair is unrelated. */
-function nearMissScore(written: string, candidate: string, minAffix: number): number | undefined {
-  const distance = boundedEditDistance(written, candidate, MAX_EDIT_DISTANCE);
-  if (distance !== Number.POSITIVE_INFINITY) return distance;
+function nearMissScore(written: string, candidate: string, gate: NearMissGate): number | undefined {
+  if (written.length >= gate.minDistanceLength) {
+    const distance = boundedEditDistance(written, candidate, gate.maxDistance);
+    if (distance !== Number.POSITIVE_INFINITY) return distance;
+  }
   const shorter = written.length <= candidate.length ? written : candidate;
   const longer = written.length <= candidate.length ? candidate : written;
-  if (shorter.length >= minAffix && (longer.startsWith(shorter) || longer.endsWith(shorter) || longer.includes(shorter))) return 3 + (longer.length - shorter.length) / 100;
-  if (sharedPrefixLength(written, candidate) >= minAffix) return 5 + Math.abs(written.length - candidate.length) / 100;
+  if (shorter.length >= gate.minAffix) {
+    const related = gate.segmentAffix ? isSegmentAffix(shorter, longer) : longer.startsWith(shorter) || longer.endsWith(shorter) || longer.includes(shorter);
+    if (related) return 3 + (longer.length - shorter.length) / 100;
+  }
+  if (!gate.segmentAffix && sharedPrefixLength(written, candidate) >= gate.minAffix) return 5 + Math.abs(written.length - candidate.length) / 100;
   return undefined;
 }
 
@@ -174,7 +215,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource):
     // Known prefix, unmatched value: suggest the nearest known values.
     for (const known of prefixValues.get(prefix) ?? []) {
       if (known === value) continue;
-      const score = nearMissScore(value, known, 3);
+      const score = nearMissScore(value, known, KNOWN_PREFIX_VALUE_GATE);
       if (score !== undefined) ranked.push({ suggestion: `${prefix}:${known}`, score });
     }
   } else {
@@ -183,7 +224,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource):
     // the written value.
     const candidates = new Set([...prefixValues.keys(), ...dynamicPrefixes]);
     for (const candidate of candidates) {
-      const score = nearMissScore(prefix, candidate, MIN_SHARED_AFFIX);
+      const score = nearMissScore(prefix, candidate, UNKNOWN_PREFIX_GATE);
       if (score === undefined) continue;
       const carriesValue = prefixValues.get(candidate)?.has(value) || dynamicPrefixes.has(candidate);
       ranked.push({ suggestion: `${candidate}:${value}`, score: carriesValue ? score : score + 10 });
