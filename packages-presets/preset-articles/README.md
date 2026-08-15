@@ -123,9 +123,16 @@ vocabulary:
 The shared table is written in logical properties throughout, so its block and
 inline axes turn with the flow rather than needing a second table — including
 the measure, since `max-inline-size` bounds the axis text runs along, which is
-line length horizontally and column height once turned. The Chinese variants
-also pin `pre` to `writing-mode: horizontal-tb`, which restates the initial value
-until the article turns and keeps code from losing every alignment it has.
+line length horizontally and column height once turned.
+
+`pre` is the one element that does not turn: the Chinese variants pin it to
+`writing-mode: horizontal-tb`, which restates the initial value until the
+article turns and then keeps code from losing every alignment it has. That pin
+makes the code block an orthogonal box, and margins resolve in the box's own
+writing mode — so a logical `margin-block` would land on the column's cross axis
+and stop separating the code from the text around it. The variants give `pre` a
+physical `margin` instead, which clears the text in either flow at the cost of a
+matching inset on the flat page.
 
 Upright two-digit runs (縦中横) are not automatic. `text-combine-upright:
 digits <n>` has shipped in no engine — only the `all` value has, and `all` needs

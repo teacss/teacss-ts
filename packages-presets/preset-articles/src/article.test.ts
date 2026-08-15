@@ -194,6 +194,10 @@ it("keeps the whole base table under each Chinese variant", async () => {
 
     expect(baseBodies.length > 0).toEqual(true);
     for (const body of baseBodies) expect(variantCss.includes(body)).toEqual(true);
+    // Every article selector has zero specificity, so a refinement only wins by
+    // landing after the block it refines. Containment alone is order-blind.
+    expect(variantCss.indexOf("line-height:1.8;") > variantCss.lastIndexOf("line-height:1.75;")).toEqual(true);
+    expect(variantCss.indexOf("line-height:1.4;") > variantCss.lastIndexOf("line-height:1.25;")).toEqual(true);
   }
 });
 
@@ -208,6 +212,14 @@ it("gives Chinese the spacing, leading, and justification Han text needs", async
   expect(css).toContain("text-spacing-trim:space-first");
   expect(css).toContain("line-break:strict");
   expect(css).toContain("text-justify:inter-character");
+  // Han lines carry more ink, so body and headings both take more leading.
+  expect(css).toContain("line-height:1.8");
+  expect(css).toContain("line-height:1.4");
+  expect(css).toContain("word-break:normal");
+  // An underline at the Latin baseline cuts through Han glyphs, and pinyin or
+  // bopomofo sits over the base text.
+  expect(css).toContain("text-underline-offset:0.15em");
+  expect(css).toContain("ruby-position:over");
   // Web Chinese separates paragraphs by space, never by an indent.
   expect(css).not.toContain("text-indent");
 });
@@ -216,12 +228,10 @@ it("selects each script on the scope, since a face and a glyph set inherit", asy
   const simplified = await (await createGenerator({ presets: [presetArticles()] })).generate("article:hans", { minify: true, preflights: false });
   const traditional = await (await createGenerator({ presets: [presetArticles()] })).generate("article:hant", { minify: true, preflights: false });
 
-  expect(simplified.css).toContain("font-variant-east-asian:simplified");
-  expect(traditional.css).toContain("font-variant-east-asian:traditional");
-  expect(simplified.css).toContain("PingFang SC");
-  expect(traditional.css).toContain("PingFang TC");
-  // One cap measures line length horizontally and column height once turned.
-  for (const css of [simplified.css, traditional.css]) expect(css).toContain("max-inline-size:36em");
+  // Pinned whole: a direction added anywhere in the scope has to fail here, and
+  // a positional substring check would only catch it as the first declaration.
+  expect(simplified.css).toContain('.article\\:hans{font-family:"PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;font-variant-east-asian:simplified;max-inline-size:36em;}');
+  expect(traditional.css).toContain('.article\\:hant{font-family:"PingFang TC", "Hiragino Sans CNS", "Source Han Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;font-variant-east-asian:traditional;max-inline-size:36em;}');
 });
 
 // Direction is an ordinary property, so it composes rather than doubling the
@@ -241,8 +251,9 @@ it("carries the vertical refinements without naming a direction", async () => {
   expect(css).not.toContain("text-combine-upright");
   // Code would lose every alignment it has if it rotated.
   expect(css).toMatch(/pre\)[^{]*\{[^}]*writing-mode:horizontal-tb/);
-  // The scope names a script and a measure, never a flow direction.
-  expect(css).not.toContain(".article\\:hant{writing-mode");
+  // Pinning makes it an orthogonal box, and margins resolve in the box's own
+  // mode — so a logical margin here would stop separating code from the columns.
+  expect(css).toMatch(/pre\)[^{]*\{[^}]*margin:1\.5em/);
 });
 
 it("rejects an unknown article variant", async () => {

@@ -3,25 +3,29 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { AnalectsContent } from "./AnalectsContent";
 import { AnalectsTraditional } from "./AnalectsTraditional";
 
-/**
- * One canvas for the Chinese variants: the pages differ by the class on the
- * article and by which script the passage is written in, and by nothing else,
- * so what they compare is the typography.
- *
- * `vertical` turns the flow with an ordinary utility rather than a variant of
- * its own, which is the point the vertical page makes.
- */
 // Written out rather than interpolated so the source scan sees the tokens.
 const scopeClasses = { hans: "article:hans", hant: "article:hant" } as const;
+const verticalClasses = { hans: "article:hans writing-mode:vertical-rl", hant: "article:hant writing-mode:vertical-rl" } as const;
 
-export function ArticlesChineseDemo({ variant, vertical = false }: { variant: "hans" | "hant"; vertical?: boolean }): ReactNode {
+const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:$teacss-accent overflow-wrap:anywhere";
+const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]";
+
+/**
+ * One canvas per script, showing that script flat and turned.
+ *
+ * Direction is not a variant, so the two samples differ by one ordinary
+ * utility and by nothing else — which is the comparison the page is for.
+ */
+export function ArticlesChineseDemo({ variant }: { variant: "hans" | "hant" }): ReactNode {
   const traditional = variant === "hant";
   const script = traditional ? "traditional" : "simplified";
-  const className = vertical ? `${scopeClasses[variant]} writing-mode:vertical-rl` : scopeClasses[variant];
+  const passage = traditional ? <AnalectsTraditional /> : <AnalectsContent />;
+  const title = traditional ? "論語·學而篇第一" : "论语·学而篇第一";
 
   return (
     <DemoCanvas
-      title={vertical ? "vertical" : variant}
+      title={variant}
       intro={
         <>
           <code>article:{variant}</code> starts from everything <code>article:base</code> emits and adds what Han text needs: the spacing between Han and Latin that{" "}
@@ -30,25 +34,39 @@ export function ArticlesChineseDemo({ variant, vertical = false }: { variant: "h
           </a>{" "}
           inserts, punctuation squeezing through <code>text-spacing-trim</code>, <code>line-break: strict</code> for 避头尾, leading raised to 1.8, justification across the uniform-width glyphs, and paragraphs separated by space rather than indented. It selects {script} glyphs and a matching face, and caps the measure
           at a countable 36 characters.
-          {vertical ? (
-            <>
-              {" "}
-              Direction is not part of the variant: the ordinary{" "}
-              <a href="https://www.w3.org/TR/css-writing-modes-4/#block-flow" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
-                W3C CSS Writing Modes writing-mode
-              </a>{" "}
-              utility turns the flow into right-to-left columns, the logical properties throughout the shared table turn with it, that one measure now caps column height, and <code>pre</code> returns to horizontal. Upright two-digit runs (縦中横) stay manual, since no engine has shipped{" "}
-              <code>text-combine-upright: digits</code> and <code>all</code> needs a wrapper per number. <code>article:hans</code> composes the same way.
-            </>
-          ) : null}
         </>
       }
-      examplesNote={`《${traditional ? "論語·學而篇第一" : "论语·学而篇第一"}》 from ${vertical ? "the two classes" : "the variant"} alone — no other utility on the scope and no class on any descendant.`}
+      examplesNote={`《${title}》 flat and turned. Direction is not part of the variant, so the second sample adds one ordinary utility — no other utility on either scope and no class on any descendant.`}
     >
-      <div className={`p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]${vertical ? " overflow-x:auto" : ""}`}>
-        <article data-article-template="" data-article-chinese={variant} className={className}>
-          {traditional ? <AnalectsTraditional /> : <AnalectsContent />}
-        </article>
+      <div>
+        <p className={sampleLabelClassName}>
+          <code>{scopeClasses[variant]}</code>
+        </p>
+        <p className={sampleNoteClassName}>Horizontal is the initial flow, so the variant names no direction at all. The measure caps line length here.</p>
+        <div className={sampleFrameClassName}>
+          <article data-article-template="" data-article-chinese={variant} data-article-flow="horizontal" className={scopeClasses[variant]}>
+            {passage}
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <p className={sampleLabelClassName}>
+          <code>{verticalClasses[variant]}</code>
+        </p>
+        <p className={sampleNoteClassName}>
+          The ordinary{" "}
+          <a href="https://www.w3.org/TR/css-writing-modes-4/#block-flow" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
+            W3C CSS Writing Modes writing-mode
+          </a>{" "}
+          utility turns the flow into right-to-left columns. The logical properties throughout the shared table turn with it, and that same measure now caps column height. <code>pre</code> is the one element that stays horizontal — code would lose every alignment it has — which makes it an orthogonal box, so the
+          variants give it a physical margin that clears the text either way. Upright two-digit runs (縦中横) stay manual, since no engine has shipped <code>text-combine-upright: digits</code> and <code>all</code> needs a wrapper per number.
+        </p>
+        <div className={`${sampleFrameClassName} overflow-x:auto`}>
+          <article data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
+            {passage}
+          </article>
+        </div>
       </div>
     </DemoCanvas>
   );

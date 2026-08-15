@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { categories } from "../stories/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
@@ -113,19 +113,25 @@ describe("Storybook preview config", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
     const chineseStorySource = readFileSync("stories/articles/hans.stories.tsx", "utf8");
-    const verticalStorySource = readFileSync("stories/articles/vertical.stories.tsx", "utf8");
+    const traditionalStorySource = readFileSync("stories/articles/hant.stories.tsx", "utf8");
+    const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant",\s*"vertical"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);
     expect(storySource.includes('name: "base"')).toEqual(true);
     expect(chineseStorySource.includes('title: "articles/hans"')).toEqual(true);
-    expect(verticalStorySource.includes('title: "articles/vertical"')).toEqual(true);
+    expect(traditionalStorySource.includes('title: "articles/hant"')).toEqual(true);
+    // Direction is not a variant, so it has no leaf: each script page shows the
+    // passage flat and turned instead.
+    expect(existsSync("stories/articles/vertical.stories.tsx")).toEqual(false);
+    expect(chineseDemoSource.includes('"article:hans writing-mode:vertical-rl"')).toEqual(true);
+    expect(chineseDemoSource.includes('"article:hant writing-mode:vertical-rl"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Base",\n    displayName: "base"');
     expect(learningAuditSource).toContain('storyPath: "stories/articles/hans.stories.tsx",\n    exportName: "Hans",\n    displayName: "hans"');
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/vertical.stories.tsx",\n    exportName: "Vertical",\n    displayName: "vertical"');
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/hant.stories.tsx",\n    exportName: "Hant",\n    displayName: "hant"');
   });
 
   it("keeps shortcuts as a top-level root ordered before standard", () => {

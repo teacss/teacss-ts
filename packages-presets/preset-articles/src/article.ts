@@ -177,10 +177,11 @@ const articleStyles: readonly ArticleStyle[] = [
  *
  * Direction is not a variant here: `writing-mode` is an ordinary property, so
  * `article:hans writing-mode:vertical-rl` composes the two axes rather than
- * multiplying the vocabulary. That works because every entry below either reads
- * the same in both flows or is inert in one of them: `text-justify` lands along
- * whichever axis text runs on, and pinning `pre` to `horizontal-tb` restates the
- * initial value until the article turns.
+ * multiplying the vocabulary. That works because every entry below reads the same
+ * in both flows: `text-justify` lands along whichever axis text runs on, and
+ * pinning `pre` to `horizontal-tb` restates the initial value until the article
+ * turns — the one entry that does something different once turned, and the
+ * reason that rule carries a physical margin.
  *
  * Upright two-digit runs (縦中横) are deliberately absent. The property for it,
  * `text-combine-upright: digits <n>`, has shipped in no engine — only the `all`
@@ -256,6 +257,12 @@ const chineseStyles: readonly ArticleStyle[] = [
     declarations: {
       "writing-mode": "horizontal-tb",
       "text-autospace": "no-autospace",
+      // Pinning the flow makes this an orthogonal box, and margins resolve in
+      // the box's own writing mode — so the shared table's `margin-block` lands
+      // on the column's cross axis once the article turns and stops separating
+      // the code from the text around it. A physical margin is the one form
+      // that clears both flows.
+      margin: "1.5em",
     },
   },
 ];

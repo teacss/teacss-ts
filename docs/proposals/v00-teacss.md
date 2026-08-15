@@ -384,10 +384,12 @@ readable long-form HTML: `article:base` for mixed Latin and CJK, and
 emits an explicitly ordered set of zero-specificity rules for supported semantic
 descendants. The Chinese variants add CSS Text 4 spacing and punctuation
 trimming, strict line breaking, Han leading, inter-character justification, and
-paragraphs separated by space rather than indented, and they carry the
-refinements a turned article needs — upright two-digit runs and horizontal
-`pre` — since each is inert while the article runs flat. Direction itself is not
-a variant: an ordinary `writing-mode:` utility composes with either script, and
+paragraphs separated by space rather than indented, and they pin `pre` to
+`horizontal-tb` so code never rotates, with a physical margin that clears the
+text whichever way the article runs. Upright two-digit runs (縦中横) are left
+out: no engine has shipped `text-combine-upright: digits`, and `all` needs an
+inline wrapper no scope-level rule can supply. Direction itself is not a
+variant: an ordinary `writing-mode:` utility composes with either script, and
 the logical properties throughout the set turn with it. Only the Chinese
 variants declare on the article scope, and only the face, glyph set, and reading
 measure, which are inherited or axis-relative and so cannot be set per

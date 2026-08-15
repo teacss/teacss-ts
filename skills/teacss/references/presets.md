@@ -55,7 +55,7 @@ The CSS helper receives the raw qualified value:
 
 ## Articles
 
-The fixed Articles preset provides one semantic-descendant utility:
+The fixed Articles preset provides three semantic-descendant utilities — `article:base`, `article:hans`, and `article:hant`:
 
 ```css
 @preset "standard";
@@ -94,8 +94,13 @@ compose it:
 <article class="article:hant writing-mode:vertical-rl">...</article>
 ```
 
-The descendant set is logical throughout, so its axes turn with the flow, and
-the variants already keep two-digit runs upright and `pre` horizontal.
+The descendant set is logical throughout, so its axes turn with the flow. The
+one exception is `pre`, pinned to `horizontal-tb` so code never rotates: pinning
+makes it an orthogonal box whose margins resolve in its own mode, so the
+variants give it a physical margin that clears the text either way. Upright
+two-digit runs (縦中横) are not automatic — no engine ships
+`text-combine-upright: digits`, and `all` needs a wrapper per number — so wrap
+those numbers in `text-combine-upright:all` where a turned article needs them.
 
 Normal utilities override the preset's zero-specificity descendant selectors:
 
