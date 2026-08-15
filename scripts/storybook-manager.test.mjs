@@ -109,17 +109,23 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles after standard as a top-level root with one article leaf", () => {
+  it("keeps articles after standard as a top-level root, one leaf per variant", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
+    const chineseStorySource = readFileSync("stories/articles/zh.stories.tsx", "utf8");
+    const verticalStorySource = readFileSync("stories/articles/zh-vertical.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"article"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"article",\s*"zh",\s*"zh-vertical"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/article"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Article: Story")).toEqual(true);
     expect(storySource.includes('name: "article"')).toEqual(true);
+    expect(chineseStorySource.includes('title: "articles/zh"')).toEqual(true);
+    expect(verticalStorySource.includes('title: "articles/zh-vertical"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Article",\n    displayName: "article"');
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/zh.stories.tsx",\n    exportName: "Zh",\n    displayName: "zh"');
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/zh-vertical.stories.tsx",\n    exportName: "ZhVertical",\n    displayName: "zh-vertical"');
   });
 
   it("keeps shortcuts as a top-level root ordered before standard", () => {

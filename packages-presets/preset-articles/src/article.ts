@@ -261,14 +261,6 @@ const verticalChineseStyles: readonly ArticleStyle[] = [
   },
   {
     order: 71,
-    target: ":is(img, video)",
-    // The shared table caps the inline size, which is the *height* once the
-    // flow turns; cap the block size too so a wide figure cannot overrun the
-    // column.
-    declarations: { "max-block-size": "100%" },
-  },
-  {
-    order: 72,
     target: "pre",
     // Code stays horizontal: rotating it would break every alignment it has.
     declarations: {
@@ -418,7 +410,15 @@ const articleVariants: Readonly<Record<string, ArticleVariant>> = {
     // Classical Chinese runs in columns, right to left. The shared table is
     // written in logical properties throughout, so its block and inline axes
     // turn with the flow rather than needing a second table.
-    scope: { "writing-mode": "vertical-rl" },
+    //
+    // The inline axis is the one text runs along, which is vertical here, so
+    // bounding `inline-size` is what lets lines wrap into a new column — a
+    // `block-size` would cap the width the columns accumulate into and let the
+    // text run off the page instead. Columns then extend along the block axis,
+    // which is horizontal, so that is where the overflow goes. Both are
+    // defaults an ordinary utility overrides, since utilities sort after this
+    // preset's shortcut layer.
+    scope: { "writing-mode": "vertical-rl", "inline-size": "32em", "overflow-x": "auto" },
   },
 };
 

@@ -117,9 +117,13 @@ orthogonal — a traditional-script article is as often horizontal as vertical �
 so it stays composable through the `lang` attribute, a font stack, or the
 standard preset's `font-variant-east-asian:` utility.
 
-One thing this leaves to the application: a vertical article needs a block size
-to flow its columns into. That is a layout decision, so compose it with ordinary
-utilities.
+`zh-vertical` also carries the column height itself, so the variant alone is
+enough — no utility on the scope and no class on any descendant. The inline axis
+is the one text runs along, which is vertical here, so bounding `inline-size` is
+what lets lines wrap into a new column; columns then accumulate along the
+horizontal block axis, which is where the overflow goes. Both are defaults that
+an ordinary utility overrides, since utilities sort after this preset's shortcut
+layer.
 
 ## JavaScript
 

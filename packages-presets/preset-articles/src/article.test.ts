@@ -221,7 +221,7 @@ it("turns the flow for vertical Chinese and leaves the scope carrying it", async
 
   expect([...matched]).toEqual(["article:zh-vertical"]);
   // writing-mode is inherited, so it belongs on the scope, not on descendants.
-  expect(css).toContain(".article\\:zh-vertical{writing-mode:vertical-rl;}");
+  expect(css).toContain(".article\\:zh-vertical{writing-mode:vertical-rl;inline-size:32em;overflow-x:auto;}");
   // Two-digit runs stay upright inside the column (縦中横).
   expect(css).toContain("text-combine-upright:digits 2");
   // Code would lose every alignment it has if it rotated.
