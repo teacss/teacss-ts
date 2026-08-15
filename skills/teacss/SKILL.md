@@ -93,8 +93,7 @@ const badge = recipe({
 });
 ```
 
-`cn` merges compatible TeaCSS conflicts but does not validate values. In
-TeaCSS, `recipe` creates runtime class recipes.
+`cn` merges compatible TeaCSS conflicts but does not validate values.
 
 When the same utility fragment repeats across elements, declare it once as
 an application shortcut instead of copying the string — in the CSS entry,

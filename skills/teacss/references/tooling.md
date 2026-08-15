@@ -18,13 +18,7 @@ Use root `index.css`, `src/index.css`, or declare a custom entry:
 }
 ```
 
-Remember that `@source` is relative to that file. A root entry can use:
-
-```css
-@preset "standard";
-@source "./src/**/*.{ts,tsx,html}";
-@teacss;
-```
+Remember that `@source` is relative to that file.
 
 Useful settings:
 

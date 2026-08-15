@@ -99,8 +99,7 @@ they contain spaces.
 
 - `@preset` selects each vocabulary explicitly.
 - `@source` controls scanning.
-- `@safelist` declares tokens to always generate, for classes composed at
-  runtime that never appear literally in scanned source. The quoted list is
+- `@safelist` declares tokens to always generate. The quoted list is
   whitespace-separated, accepts group syntax, and multiple directives
   accumulate; declared tokens must still match the active vocabulary.
 - `@custom` registers theme variables and mode overrides.

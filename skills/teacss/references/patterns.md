@@ -161,14 +161,3 @@ The word carries the meaning; the color reinforces it. An empty state
 `max-w:[42ch] text-wrap:pretty`) names what is missing, says what it is for,
 and offers the action. Loading is not empty — use `skeleton` placeholders
 shaped like the real content.
-
-## Extracting repetition
-
-```css
-@shortcut card-surface "bg-color:gray-150 border-width:1 border-color:gray-500 rd:8x shadow:2x";
-@shortcut focus-ring "outline-width:2@focus-visible outline-offset:2 outline-color:iris-800";
-```
-
-Conditions attach to the whole shortcut (`card-surface@md`). Use a shortcut
-for a shared static fragment, a recipe for typed variants, plain utilities for
-one-off work.

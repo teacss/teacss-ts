@@ -4,7 +4,7 @@ Select only the vocabularies used by the application.
 
 ## Icons
 
-Add the icon preset and install each Iconify JSON collection used:
+Add the icon preset:
 
 ```css
 @preset "standard";
@@ -51,8 +51,8 @@ beyond those two resolves: a partial re-hyphenation such as
 emits no CSS.
 
 `lucide`, `carbon`, `flagpack`, and `crypto` are the only collections with
-bundled data. Another collection resolves only from data passed to `presetIcons({ collections })`; a
-collection with neither emits nothing.
+bundled data. Another collection resolves only from Iconify-format data passed to
+`presetIcons({ collections })`; a collection with neither emits nothing.
 
 The CSS helper receives the raw qualified value:
 
