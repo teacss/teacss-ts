@@ -11,6 +11,9 @@
 - [Radius Utility Prefix Migration](radius-prefix-migration.md): move Standard
   border-radius classes from the former long-form family to the closed `rd*`
   family without renaming theme or native CSS radius concepts.
+- [Composite Family Merge Alignment](composite-family-merge-alignment.md): all
+  four composite families now drop an ordinary whole-surface token an important
+  component has already overridden, as `scrollbar-color` always did.
 - [Preset Icons Bundled Collections Migration](preset-icons-bundled-collections-migration.md):
   the icons preset bundles `lucide` and `flagpack` and resolves them offline;
   move other collections, `cdn`, and `autoInstall` setups onto the

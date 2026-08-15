@@ -942,7 +942,13 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
   let seenBackdropFilterComponent = false;
   let seenImportantScrollbarHalf = false;
   let seenImportantShadowComposer = false;
+  // Whole-surface tokens written without `!` in this group. An important
+  // component writes the same native property with `!important`, so once one
+  // exists these can never apply and are dropped whatever their order.
   let ordinaryScrollbarColor = false;
+  let ordinaryFilter = false;
+  let ordinaryBackdropFilter = false;
+  let ordinaryShadowBarrier = false;
   let filterCutoff = -1;
   let backdropFilterCutoff = -1;
   let scrollbarCutoff = -1;
@@ -952,7 +958,13 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
     const token = tokens[index].view;
     if (rejectConditions && token.conditions.length !== 0 && isSequenceFinalizerCandidate(token)) return;
     if (!token.important) {
-      if (!token.keyword && token.prefix === "scrollbar-color") ordinaryScrollbarColor = true;
+      if (!token.keyword) {
+        const ordinarySurface = ownedFilterSurface(token);
+        if (token.prefix === "scrollbar-color") ordinaryScrollbarColor = true;
+        else if (ordinarySurface === "filter" && token.prefix === ordinarySurface) ordinaryFilter = true;
+        else if (ordinarySurface === "backdrop-filter" && token.prefix === ordinarySurface) ordinaryBackdropFilter = true;
+        else if (isShadowBarrier(token)) ordinaryShadowBarrier = true;
+      }
       continue;
     }
     if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
@@ -992,7 +1004,10 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
   }
 
   const dropOrdinaryScrollbarColor = seenImportantScrollbarHalf && ordinaryScrollbarColor;
-  if (!dropOrdinaryScrollbarColor && filterCutoff < 0 && backdropFilterCutoff < 0 && scrollbarCutoff < 0 && shadowCutoff < 0) return null;
+  const dropOrdinaryFilter = seenFilterComponent && ordinaryFilter;
+  const dropOrdinaryBackdropFilter = seenBackdropFilterComponent && ordinaryBackdropFilter;
+  const dropOrdinaryShadowBarrier = seenImportantShadowComposer && ordinaryShadowBarrier;
+  if (!dropOrdinaryScrollbarColor && !dropOrdinaryFilter && !dropOrdinaryBackdropFilter && !dropOrdinaryShadowBarrier && filterCutoff < 0 && backdropFilterCutoff < 0 && scrollbarCutoff < 0 && shadowCutoff < 0) return null;
 
   for (let index = 0; index < tokens.length; index++) {
     const occurrence = tokens[index];
@@ -1001,6 +1016,9 @@ function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], reject
     const surface = ownedFilterSurface(token);
     const shouldDrop =
       (dropOrdinaryScrollbarColor && !token.keyword && !token.important && token.prefix === "scrollbar-color") ||
+      (dropOrdinaryFilter && !token.keyword && !token.important && surface === "filter" && token.prefix === surface) ||
+      (dropOrdinaryBackdropFilter && !token.keyword && !token.important && surface === "backdrop-filter" && token.prefix === surface) ||
+      (dropOrdinaryShadowBarrier && !token.keyword && !token.important && isShadowBarrier(token)) ||
       (surface === "filter" && index <= filterCutoff) ||
       (surface === "backdrop-filter" && index <= backdropFilterCutoff) ||
       (index <= scrollbarCutoff && !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token))) ||

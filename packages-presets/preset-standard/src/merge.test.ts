@@ -485,6 +485,33 @@ describe("standard sequence finalizer", () => {
   it("preserves composer-only sequences without a superseded barrier", () => {
     expect(cn("blur:1", "brightness:2!", "scrollbar-thumb:black!", "shadow-outline-width:1!")).toEqual("blur:1 brightness:2! scrollbar-thumb:black! shadow-outline-width:1!");
   });
+
+  // An important component already writes the whole native property with
+  // `!important`, so an ordinary whole-surface token in the same condition
+  // group can never apply. Every family drops it, in either order.
+  it("drops an ordinary whole-surface token beaten by an important component", () => {
+    expect(cn("blur:2!", "filter:none")).toEqual("blur:2!");
+    expect(cn("filter:none", "blur:2!")).toEqual("blur:2!");
+    expect(cn("backdrop-blur:1!", "backdrop-filter:none")).toEqual("backdrop-blur:1!");
+    expect(cn("backdrop-filter:none", "backdrop-blur:1!")).toEqual("backdrop-blur:1!");
+    expect(cn("shadow:1x!", "box-shadow:inherit")).toEqual("shadow:1x!");
+    expect(cn("box-shadow:inherit", "shadow:1x!")).toEqual("shadow:1x!");
+    expect(cn("scrollbar-thumb:black!", "scrollbar-color:auto")).toEqual("scrollbar-thumb:black!");
+  });
+
+  it("keeps the whole-surface token when no component is important", () => {
+    expect(cn("blur:2", "filter:none")).toEqual("filter:none");
+    expect(cn("backdrop-blur:1", "backdrop-filter:none")).toEqual("backdrop-filter:none");
+    expect(cn("shadow:1x", "box-shadow:inherit")).toEqual("box-shadow:inherit");
+    expect(cn("scrollbar-thumb:black", "scrollbar-color:auto")).toEqual("scrollbar-color:auto");
+  });
+
+  it("keeps the whole-surface token when the important component is conditioned apart", () => {
+    expect(cn("blur:2!@hover", "filter:none")).toEqual("blur:2!@hover filter:none");
+    expect(cn("backdrop-blur:1!@hover", "backdrop-filter:none")).toEqual("backdrop-blur:1!@hover backdrop-filter:none");
+    expect(cn("shadow:1x!@hover", "box-shadow:inherit")).toEqual("shadow:1x!@hover box-shadow:inherit");
+    expect(cn("scrollbar-thumb:black!@hover", "scrollbar-color:auto")).toEqual("scrollbar-thumb:black!@hover scrollbar-color:auto");
+  });
 });
 
 describe("element reset profile family", () => {

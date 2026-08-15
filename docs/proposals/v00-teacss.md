@@ -720,6 +720,13 @@ cn("d:block", "reset-list"); // "d:block reset-list"
   composite semantics, and surviving tokens keep their original order.
 - Merge does not validate values or restore an earlier token when a winning
   value emits no CSS.
+- In the composite families whose components each write one native property —
+  `filter`, `backdrop-filter`, `box-shadow`, and `scrollbar-color` — an
+  important component writes that property with `!important`, so an ordinary
+  whole-surface token sharing its condition sequence can never apply and is
+  removed whatever the authored order. A whole-surface token survives when no
+  component is important, or when the important one carries different
+  conditions.
 - Class values accept readonly arrays and tuples. Tagged-template literal and
   expression segments concatenate exactly, so callers author the whitespace
   between separate tokens. Group-like braces inside attached `[]` values and
