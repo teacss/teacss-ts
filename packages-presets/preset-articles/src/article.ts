@@ -173,7 +173,20 @@ const articleStyles: readonly ArticleStyle[] = [
 ];
 
 /**
- * Typography every Chinese variant wants, whichever direction it runs.
+ * Typography Chinese wants, whichever direction it runs.
+ *
+ * Direction is not a variant here: `writing-mode` is an ordinary property, so
+ * `article:hans writing-mode:vertical-rl` composes the two axes rather than
+ * multiplying the vocabulary. That works because every entry below either reads
+ * the same in both flows or is inert in one of them: `text-justify` lands along
+ * whichever axis text runs on, and pinning `pre` to `horizontal-tb` restates the
+ * initial value until the article turns.
+ *
+ * Upright two-digit runs (縦中横) are deliberately absent. The property for it,
+ * `text-combine-upright: digits <n>`, has shipped in no engine — only the `all`
+ * value has — and `all` needs an inline wrapper per number, which no scope-level
+ * rule can supply. Wrap those spans in `text-combine-upright:all` where a turned
+ * article needs them.
  *
  * The `:where(…)` scope carries no specificity, so an ordinary utility on the
  * same element still wins; these only move the baseline. Orders sit above the
@@ -202,12 +215,6 @@ const chineseStyles: readonly ArticleStyle[] = [
     },
   },
   {
-    order: 61,
-    target: "p",
-    // Chinese prose indents the first line rather than spacing paragraphs apart.
-    declarations: { "text-indent": "2em" },
-  },
-  {
     order: 62,
     target: ":is(h1, h2, h3, h4, h5, h6)",
     declarations: {
@@ -216,8 +223,6 @@ const chineseStyles: readonly ArticleStyle[] = [
       "line-break": "strict",
       // Han headings are dense; 1.25 crowds them.
       "line-height": "1.4",
-      // A heading is never indented, even where the paragraph rule would.
-      "text-indent": "0",
     },
   },
   {
@@ -232,42 +237,25 @@ const chineseStyles: readonly ArticleStyle[] = [
     // Pinyin and bopomofo annotations sit over the base text.
     declarations: { "ruby-position": "over" },
   },
-];
-
-const horizontalChineseStyles: readonly ArticleStyle[] = [
-  ...chineseStyles,
   {
     order: 70,
     target: ":is(p, li, dd, blockquote)",
     declarations: {
-      // Han glyphs are uniform width, so justification lands evenly without the
-      // rivers it opens in Latin text.
+      // Han glyphs are uniform width, so justification lands evenly along the
+      // inline axis — horizontal or vertical — without the rivers it opens in
+      // Latin text.
       "text-align": "justify",
       "text-justify": "inter-character",
-    },
-  },
-];
-
-const verticalChineseStyles: readonly ArticleStyle[] = [
-  ...chineseStyles,
-  {
-    order: 70,
-    target: ":is(p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6)",
-    declarations: {
-      // Runs of two digits sit upright inside the vertical line (縦中横)
-      // instead of rotating with the surrounding Latin.
-      "text-combine-upright": "digits 2",
     },
   },
   {
     order: 71,
     target: "pre",
-    // Code stays horizontal: rotating it would break every alignment it has.
+    // Code stays horizontal however the article runs: rotating it would break
+    // every alignment it has.
     declarations: {
       "writing-mode": "horizontal-tb",
-      "text-combine-upright": "none",
       "text-autospace": "no-autospace",
-      "text-indent": "0",
     },
   },
 ];
@@ -391,35 +379,56 @@ interface ArticleVariant {
   readonly styles: readonly ArticleStyle[];
   /**
    * Declarations for the article scope itself. Only a variant that changes an
-   * inherited property needs these — `writing-mode` cannot be set per
-   * descendant, since every descendant has to inherit one flow direction.
+   * inherited property needs these — a face and a glyph set cannot be set per
+   * descendant, since every descendant has to inherit one of each.
    */
   readonly scope?: CSSObject;
 }
 
+/**
+ * Han glyphs are uniform width, so the comfortable measure is countable:
+ * roughly 36 characters a line. `max-inline-size` measures along the axis text
+ * runs on, so the same cap bounds line length horizontally and column height
+ * once the article turns. A cap rather than a size, and an ordinary utility
+ * overrides it.
+ */
+const readingMeasure: CSSObject = {
+  "max-inline-size": "36em",
+};
+
+/**
+ * What separates a simplified from a traditional setting, on the scope because
+ * both properties inherit.
+ *
+ * `font-variant-east-asian` is the mechanism CSS provides for the choice, but
+ * it only bites where one font carries both glyph sets; in practice the two
+ * scripts ship as separate faces, so the stack is what actually decides. This
+ * is the one place the preset names a font, and it is the reason the two
+ * variants exist rather than one — an ordinary `font-family:` utility overrides
+ * it, since utilities sort after this preset's shortcut layer.
+ */
+const simplifiedScope: CSSObject = {
+  "font-family": '"PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
+  "font-variant-east-asian": "simplified",
+};
+
+const traditionalScope: CSSObject = {
+  "font-family": '"PingFang TC", "Hiragino Sans CNS", "Source Han Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif',
+  "font-variant-east-asian": "traditional",
+};
+
+const chineseArticleStyles: readonly ArticleStyle[] = [...articleStyles, ...chineseStyles];
+
+/**
+ * Script is the only axis the variants name. Direction is an ordinary property,
+ * so `article:hans writing-mode:vertical-rl` turns the flow by composition
+ * instead of doubling the vocabulary — and the shared table is logical
+ * throughout, so its axes turn with it.
+ */
 const articleVariants: Readonly<Record<string, ArticleVariant>> = {
   base: { styles: articleStyles },
-  // Named for the direction, not the script: `writing-mode` starts horizontal,
-  // so only the variant that departs from it carries a suffix. Simplified and
-  // traditional glyph selection is orthogonal to direction and stays
-  // composable through `lang` and the standard preset's
-  // `font-variant-east-asian:` utility.
-  zh: { styles: [...articleStyles, ...horizontalChineseStyles] },
-  "zh-vertical": {
-    styles: [...articleStyles, ...verticalChineseStyles],
-    // Classical Chinese runs in columns, right to left. The shared table is
-    // written in logical properties throughout, so its block and inline axes
-    // turn with the flow rather than needing a second table.
-    //
-    // The inline axis is the one text runs along, which is vertical here, so
-    // bounding `inline-size` is what lets lines wrap into a new column — a
-    // `block-size` would cap the width the columns accumulate into and let the
-    // text run off the page instead. Columns then extend along the block axis,
-    // which is horizontal, so that is where the overflow goes. Both are
-    // defaults an ordinary utility overrides, since utilities sort after this
-    // preset's shortcut layer.
-    scope: { "writing-mode": "vertical-rl", "inline-size": "32em", "overflow-x": "auto" },
-  },
+  hans: { styles: chineseArticleStyles, scope: { ...simplifiedScope, ...readingMeasure } },
+  hant: { styles: chineseArticleStyles, scope: { ...traditionalScope, ...readingMeasure } },
 };
 
 const articleVariantNames = Object.keys(articleVariants);

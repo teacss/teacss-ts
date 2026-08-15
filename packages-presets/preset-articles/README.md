@@ -5,9 +5,9 @@
 `@teacss/preset-articles` is the official opt-in content preset for blogs,
 documentation, CMS output, and other pages whose semantic long-form HTML needs
 a readable baseline. It provides three fixed semantic-descendant utilities —
-`article:base` for mixed Latin and CJK running horizontally, `article:zh` for
-horizontal Chinese, and `article:zh-vertical` for vertical Chinese — each of
-which styles supported descendants rather than the article scope.
+`article:base` for mixed Latin and CJK, and `article:hans` and `article:hant`
+for simplified and traditional Chinese — all of which style supported
+descendants rather than the article scope.
 
 This package does not implement TeaCSS parsing or generation; that remains the
 role of `@teacss/core`. It also does not replace
@@ -38,10 +38,8 @@ important utilities used in this example.
 </article>
 ```
 
-The variants add declarations only to supported semantic descendants — with one
-deliberate exception, `article:zh-vertical`, which sets `writing-mode` on the scope
-because the property is inherited and every descendant has to share one flow
-direction. None of them set the article scope's width, centering, font, color,
+`article:base` adds declarations only to supported semantic descendants and
+sets nothing at all on the article scope: not its width, centering, font, color,
 line height, or breakpoint behavior. Compose those decisions with ordinary
 utilities:
 
@@ -53,8 +51,9 @@ utilities:
 </article>
 ```
 
-Autocomplete enumerates and prefix-suggests the fixed semantic-descendant
-utilities `article:base`, `article:zh`, and `article:zh-vertical` when this
+The Chinese variants do declare on the scope, because a face and a glyph set are
+inherited and every descendant has to share them; what they set is described
+below. Autocomplete enumerates and prefix-suggests all three utilities when this
 preset is configured.
 
 The utility's rules default to TeaCSS's built-in `shortcuts` layer
@@ -81,8 +80,17 @@ subtree.
 
 ## Chinese variants
 
-`article:zh` and `article:zh-vertical` start from everything `article:base`
-emits and add what Han text needs on top:
+`article:hans` and `article:hant` select simplified or traditional Chinese. They
+are separate variants rather than one because the two scripts do not share a
+face. `font-variant-east-asian: simplified | traditional` is the mechanism CSS
+provides for the choice, but it only bites where a single font carries both
+glyph sets; in practice the two ship as separate families, so the font stack is
+what actually decides. This is the one place the preset names a font, and an
+ordinary `font-family:` utility overrides it, since utilities sort after this
+preset's shortcut layer.
+
+Both start from everything `article:base` emits and add what Han text needs on
+top:
 
 - `text-autospace: normal` inserts the gap Chinese typesetting expects between
   Han and adjacent Latin or digits; `text-spacing-trim: space-first` squeezes
@@ -92,38 +100,42 @@ emits and add what Han text needs on top:
   ending with an opening one (避头尾), and `word-break: normal` leaves Latin
   words whole so the CJK breaker does the work.
 - Leading rises to `1.8` for body text and `1.4` for headings, since Han lines
-  carry more ink than Latin ones, and paragraphs indent by `2em` rather than
-  relying on the gap between them.
+  carry more ink than Latin ones. Paragraphs are separated by the space between
+  them and are not indented, which is how Chinese reads on the web.
+- Body text is justified with `text-justify: inter-character`, which lands
+  evenly across uniform-width Han glyphs.
+- `max-inline-size: 36em` caps the measure: with uniform-width glyphs the
+  comfortable measure is countable, roughly 36 characters a line.
 - Link underlines gain `text-underline-offset` so they clear the Han glyphs
   they would otherwise cut through, and `ruby` annotations sit over the base
   text for pinyin and bopomofo.
 
-`article:zh` then justifies body text with `text-justify: inter-character`,
-which lands evenly across uniform-width Han glyphs, and asks for simplified
-glyphs where a font ships both.
+## Vertical Chinese
 
-`article:zh-vertical` instead turns the flow with `writing-mode: vertical-rl` on
-the scope. The shared table is written in logical properties throughout, so its
-block and inline axes turn with it rather than needing a second table. On top of
-that it keeps two-digit runs upright inside the column with
-`text-combine-upright: digits 2` (縦中横), caps a figure's block size so it
-cannot overrun the column, and returns `pre` to horizontal flow, since rotating
-code would break every alignment it has.
+Direction is not a variant. `writing-mode` is an ordinary property, so the
+standard preset's utility composes with either script instead of doubling the
+vocabulary:
 
-The variants are named for direction rather than script, because direction is
-what they change: `writing-mode` starts out horizontal, so only the variant that
-departs from it carries a suffix. Simplified and traditional glyph selection is
-orthogonal — a traditional-script article is as often horizontal as vertical —
-so it stays composable through the `lang` attribute, a font stack, or the
-standard preset's `font-variant-east-asian:` utility.
+```html
+<article class="article:hant writing-mode:vertical-rl">...</article>
+```
 
-`zh-vertical` also carries the column height itself, so the variant alone is
-enough — no utility on the scope and no class on any descendant. The inline axis
-is the one text runs along, which is vertical here, so bounding `inline-size` is
-what lets lines wrap into a new column; columns then accumulate along the
-horizontal block axis, which is where the overflow goes. Both are defaults that
-an ordinary utility overrides, since utilities sort after this preset's shortcut
-layer.
+The shared table is written in logical properties throughout, so its block and
+inline axes turn with the flow rather than needing a second table — including
+the measure, since `max-inline-size` bounds the axis text runs along, which is
+line length horizontally and column height once turned. The Chinese variants
+also pin `pre` to `writing-mode: horizontal-tb`, which restates the initial value
+until the article turns and keeps code from losing every alignment it has.
+
+Upright two-digit runs (縦中横) are not automatic. `text-combine-upright:
+digits <n>` has shipped in no engine — only the `all` value has, and `all` needs
+an inline wrapper around each number, which no scope-level rule can supply. Wrap
+those numbers in `text-combine-upright:all` where a turned article needs them.
+
+Columns accumulate along the horizontal block axis, so that is where a turned
+article overflows; bound it with an ordinary `overflow-x:` utility on the
+container. Every scope declaration is a default an ordinary utility overrides,
+since utilities sort after this preset's shortcut layer.
 
 ## JavaScript
 

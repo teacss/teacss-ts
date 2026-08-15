@@ -112,20 +112,20 @@ describe("Storybook preview config", () => {
   it("keeps articles after standard as a top-level root, one leaf per variant", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
-    const chineseStorySource = readFileSync("stories/articles/zh.stories.tsx", "utf8");
-    const verticalStorySource = readFileSync("stories/articles/zh-vertical.stories.tsx", "utf8");
+    const chineseStorySource = readFileSync("stories/articles/hans.stories.tsx", "utf8");
+    const verticalStorySource = readFileSync("stories/articles/vertical.stories.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"zh",\s*"zh-vertical"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant",\s*"vertical"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);
     expect(storySource.includes('name: "base"')).toEqual(true);
-    expect(chineseStorySource.includes('title: "articles/zh"')).toEqual(true);
-    expect(verticalStorySource.includes('title: "articles/zh-vertical"')).toEqual(true);
+    expect(chineseStorySource.includes('title: "articles/hans"')).toEqual(true);
+    expect(verticalStorySource.includes('title: "articles/vertical"')).toEqual(true);
     expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Base",\n    displayName: "base"');
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/zh.stories.tsx",\n    exportName: "Zh",\n    displayName: "zh"');
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/zh-vertical.stories.tsx",\n    exportName: "ZhVertical",\n    displayName: "zh-vertical"');
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/hans.stories.tsx",\n    exportName: "Hans",\n    displayName: "hans"');
+    expect(learningAuditSource).toContain('storyPath: "stories/articles/vertical.stories.tsx",\n    exportName: "Vertical",\n    displayName: "vertical"');
   });
 
   it("keeps shortcuts as a top-level root ordered before standard", () => {

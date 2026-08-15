@@ -78,7 +78,7 @@ Generation rules:
 | `@teacss/classes` | Generic runtime class joining, typed recipe composition, conflict resolution, extension hooks, and merger types. |
 | `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
-| `@teacss/preset-articles` | Fixed semantic-descendant utilities `article:base`, `article:zh`, and `article:zh-vertical` for readable long-form HTML. |
+| `@teacss/preset-articles` | Fixed semantic-descendant utilities `article:base`, `article:hans`, and `article:hant` for readable long-form HTML. |
 | `@teacss/preset-icons` | Bundled `lucide`, `carbon`, `flagpack`, and `crypto` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
@@ -167,9 +167,11 @@ only for text-like inputs; button-like types use `reset-button`. Generic input
 profiles and CSS `all:*` resets are unsupported. Document-root and shadow-host
 defaults belong to the standard preset's preflight.
 
-Select a fixed semantic-descendant utility — `article:base`, `article:zh`,
-or `article:zh-vertical` — with
-`@preset "articles"`. It sets no declarations on the article scope; compose
+Select a fixed semantic-descendant utility — `article:base`, `article:hans`,
+or `article:hant` — with
+`@preset "articles"`. `article:base` sets no declarations on the article scope,
+and the Chinese variants set only the face, glyph set, and reading measure;
+`writing-mode:vertical-rl` composes with either script for vertical Chinese. Compose
 width, centering, root size, inherited color, breakpoints, and descendant
 overrides with normal utilities. Preset-owned descendant selectors default to
 the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the default layer

@@ -19,8 +19,8 @@ describe("preset-articles autocomplete", () => {
     const generator = await createGenerator({ presets: [presetArticles()] });
     const autocomplete = createAutocomplete(generator);
 
-    expect(await autocomplete.suggest("article:")).toEqual(["article:base", "article:zh", "article:zh-vertical"]);
-    expect([...(await autocomplete.enumerate())]).toEqual(["article:base", "article:zh", "article:zh-vertical"]);
+    expect(await autocomplete.suggest("article:")).toEqual(["article:base", "article:hans", "article:hant"]);
+    expect([...(await autocomplete.enumerate())]).toEqual(["article:base", "article:hans", "article:hant"]);
   });
 });
 

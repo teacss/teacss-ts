@@ -82,6 +82,21 @@ It covers headings, paragraphs, links, quotations, rules, lists, code, media
 figures, and tables. It does not style application layout, forms, SVG, MathML,
 iframes, or generic sectioning elements.
 
+`article:hans` and `article:hant` add what Han text needs to that set: CSS Text 4
+`text-autospace` and `text-spacing-trim`, `line-break: strict`, Han leading,
+inter-character justification, and paragraphs separated by space rather than
+indented. They are two variants because the scripts ship as separate faces, so
+each names a font stack and a `font-variant-east-asian` value on the scope,
+along with a `max-inline-size: 36em` measure. Direction is not a variant —
+compose it:
+
+```html
+<article class="article:hant writing-mode:vertical-rl">...</article>
+```
+
+The descendant set is logical throughout, so its axes turn with the flow, and
+the variants already keep two-digit runs upright and `pre` horizontal.
+
 Normal utilities override the preset's zero-specificity descendant selectors:
 
 ```html

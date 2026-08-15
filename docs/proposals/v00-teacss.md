@@ -164,7 +164,7 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   they contain a top-level empty `@teacss` statement. No preset is implicit.
 - `@preset "standard"` selects the official standard vocabulary, and
   `@preset "articles"` selects the fixed semantic-descendant utilities
-  `article:base`, `article:zh`, and `article:zh-vertical`, while
+  `article:base`, `article:hans`, and `article:hant`, while
   `@preset "icons"` selects the official icon vocabulary. Each short name
   resolves from either `teacss` or its scoped preset package. Explicit package
   and local-file specifiers remain supported. `@source` declares include or
@@ -379,16 +379,20 @@ other collection resolves only from data the caller supplies through
 configured ones.
 
 `@teacss/preset-articles` provides fixed semantic-descendant utilities for
-readable long-form HTML: `article:base` for mixed Latin and CJK running
-horizontally, `article:zh` for horizontal Chinese, and `article:zh-vertical` for vertical
-Chinese. Each emits an explicitly ordered set of zero-specificity
-rules for supported semantic descendants. The Chinese variants add CSS Text 4
-spacing and punctuation trimming, strict line breaking, Han leading, and first
-line indentation to that set; `zh` justifies body text, while
-`zh-vertical` turns the flow. Only `zh-vertical` declares on the article scope, and only `writing-mode`, which is
-inherited and so cannot be set per descendant. Applications compose width, centering, root
-typography, inherited color, responsive behavior, and descendant overrides with
-ordinary utilities.
+readable long-form HTML: `article:base` for mixed Latin and CJK, and
+`article:hans` and `article:hant` for simplified and traditional Chinese. Each
+emits an explicitly ordered set of zero-specificity rules for supported semantic
+descendants. The Chinese variants add CSS Text 4 spacing and punctuation
+trimming, strict line breaking, Han leading, inter-character justification, and
+paragraphs separated by space rather than indented, and they carry the
+refinements a turned article needs — upright two-digit runs and horizontal
+`pre` — since each is inert while the article runs flat. Direction itself is not
+a variant: an ordinary `writing-mode:` utility composes with either script, and
+the logical properties throughout the set turn with it. Only the Chinese
+variants declare on the article scope, and only the face, glyph set, and reading
+measure, which are inherited or axis-relative and so cannot be set per
+descendant. Applications compose width, centering, root typography, inherited
+color, responsive behavior, and descendant overrides with ordinary utilities.
 Muted article values derive from `currentColor`; preset-standard is optional.
 The presence attribute `data-teacss-article-exclude` removes the marked element
 and its complete subtree from direct article selectors without resetting

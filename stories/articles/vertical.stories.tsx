@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ArticlesChineseDemo } from "./ArticlesChineseDemo";
 
 const meta = {
-  title: "articles/zh",
+  title: "articles/vertical",
 } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Zh: Story = {
-  name: "zh",
-  render: () => <ArticlesChineseDemo />,
+export const Vertical: Story = {
+  name: "vertical",
+  render: () => <ArticlesChineseDemo variant="hant" vertical />,
 };

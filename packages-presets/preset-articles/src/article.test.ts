@@ -187,7 +187,7 @@ it("keeps the whole base table under each Chinese variant", async () => {
   const generator = await createGenerator({ presets: [presetArticles()] });
   const base = await generator.generate("article:base", { minify: true, preflights: false });
 
-  for (const variant of ["zh", "zh-vertical"]) {
+  for (const variant of ["hans", "hant"]) {
     const scoped = await (await createGenerator({ presets: [presetArticles()] })).generate(`article:${variant}`, { minify: true, preflights: false });
     const baseBodies = String(base.css).match(/\{[^}]+\}/g) ?? [];
     const variantCss = String(scoped.css).replaceAll(`article\\:${variant}`, "article\\:base");
@@ -197,43 +197,58 @@ it("keeps the whole base table under each Chinese variant", async () => {
   }
 });
 
-it("gives horizontal Chinese its spacing and justification", async () => {
+it("gives Chinese the spacing, leading, and justification Han text needs", async () => {
   const generator = await createGenerator({ presets: [presetArticles()] });
 
-  const { css, matched } = await generator.generate("article:zh", { minify: true, preflights: false });
+  const { css, matched } = await generator.generate("article:hans", { minify: true, preflights: false });
 
-  expect([...matched]).toEqual(["article:zh"]);
+  expect([...matched]).toEqual(["article:hans"]);
   // CSS Text 4 spacing between Han and Latin, and punctuation squeezing.
   expect(css).toContain("text-autospace:normal");
   expect(css).toContain("text-spacing-trim:space-first");
   expect(css).toContain("line-break:strict");
-  // Chinese prose indents its first line instead of spacing paragraphs apart.
-  expect(css).toContain("text-indent:2em");
   expect(css).toContain("text-justify:inter-character");
-  // Horizontal flow is the initial value; the variant must not set it.
-  expect(css).not.toContain("writing-mode");
+  // Web Chinese separates paragraphs by space, never by an indent.
+  expect(css).not.toContain("text-indent");
 });
 
-it("turns the flow for vertical Chinese and leaves the scope carrying it", async () => {
-  const generator = await createGenerator({ presets: [presetArticles()] });
+it("selects each script on the scope, since a face and a glyph set inherit", async () => {
+  const simplified = await (await createGenerator({ presets: [presetArticles()] })).generate("article:hans", { minify: true, preflights: false });
+  const traditional = await (await createGenerator({ presets: [presetArticles()] })).generate("article:hant", { minify: true, preflights: false });
 
-  const { css, matched } = await generator.generate("article:zh-vertical", { minify: true, preflights: false });
+  expect(simplified.css).toContain("font-variant-east-asian:simplified");
+  expect(traditional.css).toContain("font-variant-east-asian:traditional");
+  expect(simplified.css).toContain("PingFang SC");
+  expect(traditional.css).toContain("PingFang TC");
+  // One cap measures line length horizontally and column height once turned.
+  for (const css of [simplified.css, traditional.css]) expect(css).toContain("max-inline-size:36em");
+});
 
-  expect([...matched]).toEqual(["article:zh-vertical"]);
-  // writing-mode is inherited, so it belongs on the scope, not on descendants.
-  expect(css).toContain(".article\\:zh-vertical{writing-mode:vertical-rl;inline-size:32em;overflow-x:auto;}");
-  // Two-digit runs stay upright inside the column (縦中横).
-  expect(css).toContain("text-combine-upright:digits 2");
+// Direction is an ordinary property, so it composes rather than doubling the
+// vocabulary: what the variant carries is whatever reads the same in both flows
+// or is inert in one of them.
+it("carries the vertical refinements without naming a direction", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: false }), presetArticles()] });
+
+  const { css, matched } = await generator.generate("article:hant writing-mode:vertical-rl", { minify: true, preflights: false });
+
+  expect([...matched]).toEqual(["article:hant", "writing-mode:vertical-rl"]);
+  // The turn itself is the ordinary utility, and it sorts after the preset.
+  expect(css).toContain(".writing-mode\\:vertical-rl{writing-mode:vertical-rl;}");
+  expect(css.indexOf(".article\\:hant{") < css.indexOf(".writing-mode\\:vertical-rl{")).toEqual(true);
+  // 縦中横 is left out: no engine has shipped the `digits` value, and `all`
+  // would need an inline wrapper this scope cannot supply.
+  expect(css).not.toContain("text-combine-upright");
   // Code would lose every alignment it has if it rotated.
   expect(css).toMatch(/pre\)[^{]*\{[^}]*writing-mode:horizontal-tb/);
-  // Justification is a horizontal-only refinement.
-  expect(css).not.toContain("text-justify");
+  // The scope names a script and a measure, never a flow direction.
+  expect(css).not.toContain(".article\\:hant{writing-mode");
 });
 
 it("rejects an unknown article variant", async () => {
   const generator = await createGenerator({ presets: [presetArticles()] });
 
-  const { css, matched } = await generator.generate(["article:zh-hans", "article:zh-vertical-x", "article:"], { minify: true, preflights: false });
+  const { css, matched } = await generator.generate(["article:zh", "article:hans-vertical", "article:hans-x", "article:"], { minify: true, preflights: false });
 
   expect([...matched]).toEqual([]);
   expect(css).toEqual("");
